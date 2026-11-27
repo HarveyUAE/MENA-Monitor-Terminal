@@ -406,7 +406,7 @@ def merge(new, old, now):
 
 
 DIRECT_HLS = {
-    "Al Jazeera English": "https://live-hls-aje-ak.getaj.net/AJE/index.m3u8",
+    "Al Jazeera English": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
     "Al Jazeera Arabic": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
     "Al Arabiya": "https://shls-live-enc.edgenextcdn.net/out/v1/f5f319206ed740f9a831f2097c2ead23/index.m3u8",
     "Sky News Arabia": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",

@@ -22,7 +22,7 @@
    PICTURE the command centre's risk map beside alerts, signals and the scenario bar; rooms for scenarios (multi-asset ranges), scorecards (tinted heatmap, radar, compare), wires and analysis
    COLOUR navy rail; white / deep navy content; one teal for data; green→red only for risk, tinted not saturated
    TYPE IBM Plex Sans (UI), Plex Sans Condensed (headings, figures), Source Serif 4 for long reading only
-   LAYOUT 236px rail + content ≤1360 on desktop; 761–1180 two-up cards; phone: top bar with 5 tabs + More sheet, alerts and signals first */
+   LAYOUT 236px rail + content ≤1360 on desktop; 761–1180 two-up cards; phone: top bar with 5 tabs + More sheet, map and live TV near the top */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0a1520);--panel:light-dark(#ffffff,#111f2e);--panel2:light-dark(#f6f8fb,#152639);--line:light-dark(#e1e6ed,#223548);--ink:light-dark(#0e1b29,#e8eef5);--mute:light-dark(#4a5768,#a6b8ca);--data:light-dark(#0a6f7a,#4fc3cf);--onData:light-dark(#ffffff,#06262b);--bad:light-dark(#b42318,#f07167);--good:light-dark(#1f7a4a,#4cc38a);--rail:#0b1928;--rail2:#12263a;--railink:#cfdbe7;--land:light-dark(#e6ebf0,#1a2e42);--landk:light-dark(#cfd8e1,#2a4560);--sea:light-dark(#f8fbfd,#0d1c2b);--new:#4fc3cf;--scrollbar-track:light-dark(#e8edf3,#0e1824);--scrollbar-thumb:light-dark(#768699,#586c82);--target-size:24px}
 :root:has(> head > meta[name="color-scheme"][content="light"]),:root[data-theme=light]{color-scheme:light}
 :root:has(> head > meta[name="color-scheme"][content="dark"]),:root[data-theme=dark]{color-scheme:dark}
@@ -105,14 +105,14 @@ button{font-family:inherit}
 .kpi .src a{color:var(--mute);text-decoration:none}.kpi .src a:hover{text-decoration:underline}
 .stale{font-size:10.5px;font-weight:700;color:light-dark(#8a5a00,#f0c35a);margin-left:4px}
 .mapbox{position:relative;height:clamp(330px,38vw,500px)}
-.mapcard{display:flex;flex-direction:column}.mapcard .mapbox{flex:none;height:auto;min-height:0;aspect-ratio:3/2;max-height:640px}[data-pid="map"]{align-self:start}
+.mapcard{display:flex;flex-direction:column;align-self:start}.mapcard .mapbox{height:auto;aspect-ratio:2;min-height:260px;max-height:440px}
 h1:focus{outline:none}
 .mapbox svg.m{position:absolute;inset:0;width:100%;height:100%}
 .mtip{position:absolute;z-index:3;pointer-events:none;max-width:280px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 20px rgba(0,0,0,.35)}.mtip b{display:block;font-size:13px}
-.mapbox .ctrl{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.mapcard .ctrl{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line)}
 .mapbox .info{position:absolute;left:10px;bottom:10px;max-width:min(340px,calc(100% - 20px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.14)}
-.mapbox .key{position:absolute;right:10px;bottom:10px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11.5px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 20px)}
-.mapbox .key span{display:flex;align-items:center;gap:4px}.mapbox .key i{width:9px;height:9px;border-radius:50%}
+.mapcard .key{border-top:1px solid var(--line);padding:6px 10px;font-size:11.5px;color:var(--mute);display:flex;gap:4px 8px;flex-wrap:wrap}
+.mapcard .key span{display:flex;align-items:center;gap:4px}.mapcard .key i{width:9px;height:9px;border-radius:50%}
 .mk,.cid,.cpk{cursor:pointer}.mk:focus,.cid:focus,.cpk:focus{outline:none}.mk:hover circle.b,.mk:focus-visible circle.b{stroke:var(--ink);stroke-width:3.5}.cid:hover,.cid:focus-visible{stroke:var(--ink)!important;stroke-width:1.8px!important;filter:brightness(1.12)}.cpk:hover rect,.cpk:focus-visible rect{stroke:var(--data)!important;stroke-width:2.5px!important}
 svg text{font-family:"IBM Plex Sans",sans-serif}
 .halo{paint-order:stroke;stroke:var(--sea);stroke-width:3.5px}
@@ -365,22 +365,20 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .sheet a{display:flex;justify-content:space-between;padding:11px 6px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
 .fresh{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px}
 .fresh b{color:var(--ink);font-weight:600}.fresh.old{border-color:#e0a21b;background:color-mix(in srgb,#e0a21b 8%,var(--panel))}
-.ticker{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px;display:flex;align-items:center}
-.ticker .lbl{flex:none;font:700 11.5px "IBM Plex Sans",sans-serif;background:var(--bad);color:#fff;padding:9px 12px;letter-spacing:.04em}
-.ticker .lbl{position:relative;z-index:2}
-.tview{flex:1;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 96%,transparent)}
-.ticker .trk{display:inline-flex;gap:40px;white-space:nowrap;padding:9px 0 9px 16px;animation:tick var(--dur,40s) linear infinite;will-change:transform}
-.ticker .sep{color:var(--amber,var(--data));margin-left:-28px;margin-right:-12px}
-.ticker:hover .trk,.ticker:focus-within .trk{animation-play-state:paused}
-.ticker button{all:unset;cursor:pointer;font-size:13.5px;color:var(--ink)}.ticker button:hover,.ticker button:focus-visible{text-decoration:underline;color:var(--data)}
-.ticker .src{color:var(--mute);font-size:12px;margin-left:6px}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
+.ticker .lbl{font:700 11.5px "IBM Plex Sans",sans-serif;background:var(--bad);color:#fff;padding:5px 8px;letter-spacing:.04em;border-radius:4px;justify-self:start}
+.ticker-story{font:600 14px/1.4 "IBM Plex Sans",sans-serif;background:none;border:0;color:var(--ink);text-align:left;padding:0;cursor:pointer}
+.ticker-story:hover,.ticker-story:focus-visible{text-decoration:underline;color:var(--data)}
+.ticker .src{font-size:12px;color:var(--mute);line-height:1.4}
+.ticker-nav{display:flex;align-items:center;gap:7px}
+.ticker-nav .ib{justify-content:center;min-width:max(30px,var(--target-size));font-size:20px;line-height:1;border-color:var(--line)}
+.ticker-count{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);min-width:7ch;text-align:center}
+@media(max-width:600px){.ticker{grid-template-columns:minmax(0,1fr) auto}.ticker-headline{grid-column:1/-1;grid-row:2}.ticker-nav{grid-column:2;grid-row:1}}
 mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .preset{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.preset button{border:0;background:var(--panel);color:var(--ink);font:600 13px "IBM Plex Sans",sans-serif;padding:7px 12px;cursor:pointer;min-block-size:max(var(--target-size),36px)}.preset button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 .flag{display:inline-flex;align-items:center;min-block-size:20px;font:700 11px "IBM Plex Sans",sans-serif;padding:1px 7px;border-radius:4px;white-space:nowrap}.flag.alert{background:var(--bad);color:#fff}.flag.opp{background:var(--good);color:#fff}
 .bankonly,.geoonly{display:none}body.bank .bankonly{display:block}body.geo .geoonly{display:block}
 .clock .tz{display:grid;grid-template-columns:1fr auto;font-size:12.5px}
-@media(prefers-reduced-motion:reduce){.ticker .trk{animation:none;overflow-x:auto}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .conv{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
 .convb{display:inline-flex;align-items:center;gap:4px;min-block-size:20px;font:700 11px "IBM Plex Sans",sans-serif;padding:1px 7px;border-radius:4px;border:1.5px dashed #7a4fd1;color:light-dark(#5b34b0,#c4a8ff);white-space:nowrap}
@@ -423,15 +421,13 @@ html.term .headline{font:500 clamp(16px,1.4vw,18px)/1.45 "IBM Plex Sans",sans-se
 html.term h1{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(20px,1.9vw,24px);letter-spacing:.02em;text-transform:uppercase}
 html.term .vhead{margin-bottom:10px}
 html.term .ticker{border-radius:6px;margin-bottom:8px}html.term .ticker .lbl{background:var(--amber);color:light-dark(#ffffff,#1a1000);font-family:"IBM Plex Mono",monospace}
-html.term .ticker button{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
 html.term .btn{border-radius:5px}html.term .btn[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .preset button[aria-pressed=true]{background:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .nav a[aria-current=page]{background:#121a23;box-shadow:inset 3px 0 0 var(--amber)}
 html.term .mtabs a[aria-current=page]{background:#121a23;color:var(--amber)}
 html.term .item .t{font-weight:500}
 html.term .tape .kpi{border-color:var(--line)}
-html.term .mapbox .key{background:color-mix(in srgb,var(--panel) 92%,transparent)}
-html.term .mapbox .ctrl .btn{background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--mute);border-color:var(--line)}html.term .mapbox .ctrl .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
+html.term .mapcard .ctrl .btn{background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--mute);border-color:var(--line)}html.term .mapcard .ctrl .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
 html.term .tabs .btn[aria-pressed=true],html.term .filters .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
 html.term .fresh{background:transparent;border-color:var(--line);font-size:11.5px}
 html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:"IBM Plex Mono",monospace}
@@ -489,7 +485,23 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 :where([data-density="compact"]) .brow{padding:5px 12px;font-size:13px}
 :where([data-density="compact"]) table.t th,:where([data-density="compact"]) table.t td{padding:6px 9px;font-size:13px}
 @supports not (scrollbar-color:auto){html,.scroll,.heatwrap,.feed.tall,.drawer .db,.rail,.cmd ul{scrollbar-width:auto}html::-webkit-scrollbar,.scroll::-webkit-scrollbar,.heatwrap::-webkit-scrollbar,.feed.tall::-webkit-scrollbar,.drawer .db::-webkit-scrollbar,.rail::-webkit-scrollbar,.cmd ul::-webkit-scrollbar{width:10px;height:10px}html::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb,.heatwrap::-webkit-scrollbar-thumb,.feed.tall::-webkit-scrollbar-thumb,.drawer .db::-webkit-scrollbar-thumb,.rail::-webkit-scrollbar-thumb,.cmd ul::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:5px}html::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track,.heatwrap::-webkit-scrollbar-track,.feed.tall::-webkit-scrollbar-track,.drawer .db::-webkit-scrollbar-track,.rail::-webkit-scrollbar-track,.cmd ul::-webkit-scrollbar-track{background:var(--scrollbar-track)}}
-.ovgrid{grid-auto-flow:row dense}
+.ovgrid{grid-auto-flow:row dense;align-items:start}
+.ovgrid [data-pid]{order:var(--panel-order)}
+.ovgrid:is(.custom-layout,.editing){align-items:stretch}
+.ov-stack{display:contents}
+.overview-tv .pad{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.overview-tv video{display:block;width:100%;aspect-ratio:16/9;background:#05080c}
+.overview-tv .note{margin:0}
+#overviewTVStatus:empty{display:none}
+@media(min-width:1181px){
+  .ovgrid [data-pid]{grid-column:span var(--panel-width);grid-row:span var(--panel-height)}
+  .geo .ovgrid:not(.custom-layout,.editing)>.ov-stack{display:grid;align-content:start;gap:inherit;order:1}
+  .geo .ovgrid:not(.custom-layout,.editing)>.ov-left-stack{grid-column:span 8}
+  .geo .ovgrid:not(.custom-layout,.editing)>.ov-right-stack{grid-column:span 4}
+  .geo .ovgrid:not(.custom-layout,.editing) .ov-stack>[data-pid]{grid-area:auto}
+}
+@media(min-width:761px) and (max-width:1180px){.geo .ovgrid:not(.custom-layout,.editing) .overview-tv{grid-column:1/-1}}
+@media(max-width:760px){.geo .ovgrid:not(.custom-layout,.editing) .o-tape{order:3}}
 .layoutbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 12px;border:1px dashed var(--amber,var(--data));border-radius:6px;margin-bottom:10px;font-size:13px}
 .editing [data-pid]{outline:1px dashed color-mix(in srgb,var(--amber,var(--data)) 60%,transparent);position:relative}
 .editing [data-pid] .ch{cursor:grab}
@@ -500,7 +512,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 @media(max-width:1280px){.tape{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi:nth-child(4n){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 @media(max-width:1180px){.c8,.c7{grid-column:span 12}.c6,.c5,.c4,.c3{grid-column:span 6}.ths,.lens{grid-template-columns:repeat(2,minmax(0,1fr))}.trigs{grid-template-columns:minmax(0,1fr)}.trig{border-right:0;border-bottom:1px solid var(--line)}.mgrid,.tvgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mtabs{display:flex;position:sticky;top:0;z-index:30;background:var(--rail);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));gap:2px;align-items:center}.mtabs a,.mtabs button{flex:1;text-align:center;color:var(--railink);text-decoration:none;font:600 12px "IBM Plex Sans",sans-serif;padding:8px 4px;border-radius:7px;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative;min-block-size:var(--target-size)}.mtabs a[aria-current=page]{background:#173452;color:#fff}.mtabs .bdg{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#4fc3cf}.brief,.reps{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto}.rcard{min-width:250px}}
-@media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.ovsig{order:-2}.ovalert{order:-3}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.mapbox .key{display:none}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
+@media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.ovsig{order:-2}.ovalert{order:-3}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
 </style>
 </head>
@@ -529,16 +541,34 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   <div class="vhead"><div><h1 tabindex="-1">Command centre</h1><p class="headline" id="headline">Loading the latest assessment…</p></div><div class="acts"><button class="btn" id="layoutBtn" aria-pressed="false" title="Move, resize, remove or add panels">Customize layout</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
   <div class="card bankonly" id="soWhatCard" style="margin-bottom:12px"><div class="ch"><h2>So what for the book</h2><p>Desk judgment, sourced</p></div><ul class="list" id="soWhat"></ul></div>
   <div class="topmeta" id="topMeta"><div class="snapban" id="snapBan" hidden><b>Live public edition.</b> Headlines refresh every 15 minutes; the brief, scenarios and scores update every 2–6 hours. Analysis from public sources; not investment advice.</div><div class="fresh" id="freshBar"><span id="fresh"><span class="dot"></span>Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
-  <div class="ticker" id="ticker" hidden><span class="lbl">LATEST</span><div class="tview"><div class="trk" id="trk"></div></div></div>
+  <div class="ticker" id="ticker" role="region" aria-label="Latest headlines" hidden>
+    <span class="lbl">LATEST</span>
+    <div class="ticker-headline" aria-live="polite"><button type="button" class="ticker-story" id="tickerStory"></button><div class="src" id="tickerSource"></div></div>
+    <div class="ticker-nav" role="group" aria-label="Browse headlines">
+      <button type="button" class="ib" id="tickerPrev" aria-label="Previous headline">‹</button>
+      <span class="ticker-count" id="tickerCount"></span>
+      <button type="button" class="ib" id="tickerNext" aria-label="Next headline">›</button>
+    </div>
+  </div>
   <div class="since" id="since" hidden></div>
   <div class="layoutbar" id="layoutBar" hidden><span><b>Layout mode</b> · drag a panel by its header to move it · drag the corner to resize · ✕ to remove</span><span style="display:flex;gap:6px;flex-wrap:wrap"><select class="btn sm" id="addPanel" aria-label="Add a panel"></select><button class="btn sm" id="resetLayout">Reset</button><button class="btn sm pri" id="doneLayout">Done</button></span></div>
   <div class="grid ovgrid" id="ovgrid">
     <div class="card c12 o-tape" data-pid="tape" data-ptitle="Market tape"><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
-    <div class="card c8 mapcard o-map" data-pid="map" data-ptitle="Risk map"><div class="ch"><h2>Risk map</h2><div class="tools"><button class="ib" data-png="map" title="Download map as PNG">↓ PNG</button></div></div><div class="mapbox" id="map"><div class="ctrl" id="layers"></div><div class="mtip" id="mtip" hidden></div><div class="info" id="mapinfo" hidden></div><div class="key"><span><i style="background:#2e8b57"></i>Calm</span><span><i style="background:#8fae3a"></i>Watch</span><span><i style="background:#e0a21b"></i>Elevated</span><span><i style="background:#e2661d"></i>High</span><span><i style="background:#c8312f"></i>Conflict</span><span>◆ chokepoint</span><span><i style="background:none;border:1.5px dashed #7a4fd1"></i>convergence</span><span id="legRisk">▦ country shading = risk score</span><span>– – lane coloured by status</span></div></div></div>
-    <div class="card c4 ovalert o-right" data-pid="alerts" data-ptitle="Alerts"><div class="ch"><h2>Alerts</h2><a class="more" href="#alerts">Manage →</a></div><ul class="list" id="alertMini"><li class="empty">Loading…</li></ul></div>
+    <div class="ov-stack ov-left-stack">
+      <div class="card c8 mapcard o-map" data-pid="map" data-ptitle="Risk map"><div class="ch"><h2>Risk map</h2><div class="tools"><button class="ib" data-png="map" title="Download map as PNG">↓ PNG</button></div></div><div class="ctrl" id="layers" role="group" aria-label="Map layers"></div><div class="mapbox" id="map"><div class="mtip" id="mtip" hidden></div><div class="info" id="mapinfo" hidden></div></div><div class="key"><span><i style="background:#2e8b57"></i>Calm</span><span><i style="background:#8fae3a"></i>Watch</span><span><i style="background:#e0a21b"></i>Elevated</span><span><i style="background:#e2661d"></i>High</span><span><i style="background:#c8312f"></i>Conflict</span><span>◆ chokepoint</span><span><i style="background:none;border:1.5px dashed #7a4fd1"></i>convergence</span><span id="legRisk">▦ country shading = risk score</span><span>– – lane coloured by status</span></div></div>
+      <div class="card c4 overview-tv" data-pid="overview-tv" data-ptitle="Al Jazeera English" hidden>
+        <div class="ch"><h2>Al Jazeera English</h2><a class="more" href="#tv">Live TV wall →</a></div>
+        <div class="pad"><button type="button" class="btn sm pri" id="overviewPlay">Watch live</button><a class="note" href="https://www.aljazeera.com/video/live/" target="_blank" rel="noopener">Broadcaster ↗</a><span class="note" id="overviewTVStatus" role="status"></span></div>
+        <video id="overviewVideo" aria-label="Al Jazeera English live stream" controls playsinline muted hidden></video>
+      </div>
+      <div class="card c12 o-brief" data-pid="brief" data-ptitle="60-second morning read"><div class="ch"><h2 id="ovBriefT">60-second morning read</h2><a class="more" href="#brief">Full brief →</a></div><details class="bluf" open><summary><span id="ovBrief" class="headline" style="margin:0;font-size:16.5px">Loading…</span><span class="mute" style="font-size:12px">Key judgments &amp; 72h watch ▾</span></summary><div class="bluf-grid" id="ovBluf"></div></details></div>
+      <div class="card c4" data-pid="scen" data-ptitle="Scenarios"><div class="ch"><h2>Scenarios</h2><a class="more" href="#scenarios">Open →</a></div><div class="pad" id="scMini"><p class="mute">Loading…</p></div></div>
+    </div>
+    <div class="ov-stack ov-right-stack">
+      <div class="card c4 ovalert o-right" data-pid="alerts" data-ptitle="Alerts"><div class="ch"><h2>Alerts</h2><a class="more" href="#alerts">Manage →</a></div><ul class="list" id="alertMini"><li class="empty">Loading…</li></ul></div>
       <div class="card c4 ovsig" data-pid="signals" data-ptitle="Signals"><div class="ch"><h2>Signals</h2><p id="sigAsOf"></p></div><ul class="list" id="signals"><li class="empty">—</li></ul></div>
       <div class="card c4" data-pid="next7" data-ptitle="Next 7 days"><div class="ch"><h2>Next 7 days</h2><a class="more" href="#scenarios">Calendar →</a></div><ul class="evl" id="ev7"></ul></div>
-      <div class="card c4" data-pid="scen" data-ptitle="Scenarios"><div class="ch"><h2>Scenarios</h2><a class="more" href="#scenarios">Open →</a></div><div class="pad" id="scMini"><p class="mute">Loading…</p></div></div>
+    </div>
     <div class="card c4 o-board" data-pid="board" data-ptitle="Risk board"><div class="ch"><h2>Risk board</h2><a class="more" href="#theatres">All theatres →</a></div><div id="board"></div><p class="note" style="padding:4px 12px 10px;margin:0">Bars = level 1–5 · ▲ worsening · ▼ improving · ● unchanged · ◇ structural (assessed weekly)</p></div>
     <div class="card c5 o-news" data-pid="news" data-ptitle="Latest headlines"><div class="ch"><h2>Latest headlines</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),26px);font-size:12px;padding:1px 24px 1px 8px"></select><a class="more" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="topNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c3 o-rank" data-pid="rank" data-ptitle="Country risk"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scores →</a></div><div class="pad"><div id="rankMini"></div><p class="note">Weighted overall, 1 low to 10 severe</p></div></div>
@@ -546,7 +576,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     <div class="card c12 bankonly o-mk" data-pid="mk" data-ptitle="Gulf markets"><div class="ch"><h2>Gulf markets</h2><a class="more" href="#markets">Indices, issuance, credit →</a></div><div class="scroll" tabindex="0" role="region" aria-label="Gulf market indices"><table class="t" id="ovMk"></table></div></div>
     <div class="card c12 bankonly o-impact" data-pid="impact" data-ptitle="Book impact"><div class="ch"><h2>Book impact by scenario</h2><a class="more" href="#scenarios">Ranges and detail →</a></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact by scenario"><table class="impact" id="ovImpact"></table></div></div>
     <div class="card c12 geoonly" data-pid="dis" data-ptitle="Where analysts disagree"><div class="ch"><h2>Where analysts disagree</h2><a class="more" href="#theatres">Theatre profiles →</a></div><div class="pad" id="ovDis"></div></div>
-    <div class="card c12 o-brief" data-pid="brief" data-ptitle="60-second morning read"><div class="ch"><h2 id="ovBriefT">60-second morning read</h2><a class="more" href="#brief">Full brief →</a></div><details class="bluf" open><summary><span id="ovBrief" class="headline" style="margin:0;font-size:16.5px">Loading…</span><span class="mute" style="font-size:12px">Key judgments &amp; 72h watch ▾</span></summary><div class="bluf-grid" id="ovBluf"></div></details></div>
   </div>
 </section>
 
@@ -813,7 +842,7 @@ function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelect
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"overview"};
 let pendingCountry=null;
-function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;
+function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;if(v!=="overview")stopOverviewTV();
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
   if(v==="wires")watchReg();if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
@@ -878,19 +907,58 @@ function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00
 document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderReg();renderTicker();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
-const LDEF={tape:[12,1],brief:[12,1],map:[8,4],alerts:[4,1],signals:[4,1],next7:[4,1],scen:[4,1],board:[4,1],news:[5,1],rank:[3,1],choke:[12,1],mk:[12,1],impact:[12,1],dis:[12,1]};
+const LDEF={tape:[12,1],brief:[12,1],map:[8,1],"overview-tv":[4,1],alerts:[4,1],signals:[4,1],next7:[4,1],scen:[4,1],board:[4,1],news:[5,1],rank:[3,1],choke:[12,1],mk:[12,1],impact:[12,1],dis:[12,1]};
 let layoutKey=()=>"menaLayout_"+preset;let lay=null;
-function getLay(){const L=store.get(layoutKey(),null);const ids=[...document.querySelectorAll("#ovgrid>[data-pid]")].map(e=>e.dataset.pid);const GO=["tape","brief",...ids.filter(i=>i!=="tape"&&i!=="brief")];const BO=["tape","brief","mk","impact","choke","alerts","signals","scen","next7","rank","map","news","board","dis"];const base={hidden:preset==="bank"?["dis"]:[],order:preset==="bank"?[...BO.filter(i=>ids.includes(i)),...ids.filter(i=>!BO.includes(i))]:GO,size:{}};if(!L)return base;L.order=[...L.order.filter(i=>ids.includes(i)),...ids.filter(i=>!L.order.includes(i))];L.size=L.size||{};L.hidden=L.hidden||[];return L}
-function applyLayout(){lay=getLay();const g=$("ovgrid");const wide=innerWidth>1180;lay.order.forEach((id,k)=>{const el=g.querySelector(`[data-pid="${id}"]`);if(!el)return;el.style.order=k;const [w,hh]=lay.size[id]||LDEF[id]||[6,1];if(wide){el.style.gridColumn=`span ${w}`;el.style.gridRow=`span ${hh}`}else{el.style.gridColumn="";el.style.gridRow=""}el.hidden=lay.hidden.includes(id)||(el.classList.contains("bankonly")&&preset!=="bank")||(el.classList.contains("geoonly")&&preset==="bank");if(!el.querySelector(".pctl")){const ch=el.querySelector(".ch")||el;const c=document.createElement("span");c.className="pctl";c.innerHTML=`<button data-lw="-" title="Narrower">−W</button><button data-lw="+" title="Wider">+W</button><button data-lh="-" title="Shorter">−H</button><button data-lh="+" title="Taller">+H</button><button data-lx="1" title="Remove panel">✕</button>`;(el.querySelector(".ch .tools")||ch).appendChild(c);const r=document.createElement("span");r.className="rsz";r.title="Drag to resize";el.appendChild(r);el.setAttribute("draggable","false")}});const hid=lay.hidden;$("addPanel").innerHTML=`<option value="">+ Add panel${hid.length?" ("+hid.length+")":""}</option>`+hid.map(id=>`<option value="${id}">${esc(g.querySelector(`[data-pid="${id}"]`)?.dataset.ptitle||id)}</option>`).join("");setTimeout(()=>{drawMap();drawRanges&&drawRanges()},30)}
+function getLay(saved,ids){
+  const geo=["tape","map","overview-tv","alerts","signals","next7","brief","scen"];
+  const bank=["tape","brief","mk","impact","choke","alerts","signals","scen","next7","rank","map","overview-tv","news","board","dis"];
+  const order=preset==="bank"?bank:geo;
+  if(!saved)return {hidden:preset==="bank"?["dis"]:[],order:[...order.filter(id=>ids.includes(id)),...ids.filter(id=>!order.includes(id))],size:{}};
+  const savedOrder=saved.order.filter(id=>ids.includes(id));
+  if(ids.includes("overview-tv")&&!savedOrder.includes("overview-tv"))savedOrder.splice(savedOrder.indexOf("map")+1,0,"overview-tv");
+  return {order:[...savedOrder,...ids.filter(id=>!savedOrder.includes(id))],size:saved.size||{},hidden:saved.hidden||[]};
+}
+function applyLayout(){
+  const g=$("ovgrid"),saved=store.get(layoutKey(),null);
+  const panels=new Map([...g.querySelectorAll("[data-pid]")].map(el=>[el.dataset.pid,el]));
+  if(!SITE)panels.delete("overview-tv");
+  lay=getLay(saved,[...panels.keys()]);
+  g.classList.toggle("custom-layout",!!saved);
+  lay.order.forEach((id,k)=>{
+    const el=panels.get(id);
+    const [w,h]=lay.size[id]||LDEF[id]||[6,1];
+    el.style.setProperty("--panel-order",k);
+    el.style.setProperty("--panel-width",w);
+    el.style.setProperty("--panel-height",h);
+    el.hidden=lay.hidden.includes(id)||(el.classList.contains("bankonly")&&preset!=="bank")||(el.classList.contains("geoonly")&&preset==="bank");
+    if(id==="overview-tv"&&el.hidden)stopOverviewTV();
+    if(el.querySelector(".pctl"))return;
+    const header=el.querySelector(".ch .tools")||el.querySelector(".ch")||el;
+    const controls=document.createElement("span");
+    controls.className="pctl";
+    controls.innerHTML=`<button data-lw="-" title="Narrower">−W</button><button data-lw="+" title="Wider">+W</button><button data-lh="-" title="Shorter">−H</button><button data-lh="+" title="Taller">+H</button><button data-lx="1" title="Remove panel">✕</button>`;
+    const handle=document.createElement("span");
+    handle.className="rsz";
+    handle.title="Drag to resize";
+    header.appendChild(controls);
+    el.appendChild(handle);
+    el.draggable=false;
+  });
+  const hidden=lay.hidden;
+  $("addPanel").innerHTML=`<option value="">+ Add panel${hidden.length?" ("+hidden.length+")":""}…</option>`+
+    hidden.map(id=>`<option value="${id}">${esc(panels.get(id)?.dataset.ptitle||id)}</option>`).join("");
+  setTimeout(()=>{drawMap();drawRanges()},30);
+}
+
 const saveLay=()=>{store.set(layoutKey(),lay);applyLayout()};
 const SPANS=[3,4,5,6,7,8,12];
 function setSize(id,dw,dh){const [w,hh]=lay.size[id]||LDEF[id]||[6,1];let wi=SPANS.indexOf(w);if(wi<0)wi=3;const nw=SPANS[Math.max(0,Math.min(SPANS.length-1,wi+dw))];const nh=Math.max(1,Math.min(6,hh+dh));lay.size[id]=[nw,nh];saveLay()}
-let editing=false;function setEditing(on){editing=on;$("ovgrid").classList.toggle("editing",on);$("layoutBar").hidden=!on;$("layoutBtn").setAttribute("aria-pressed",String(on));document.querySelectorAll("#ovgrid>[data-pid]").forEach(el=>el.setAttribute("draggable",String(on)))}
+let editing=false;function setEditing(on){editing=on;$("ovgrid").classList.toggle("editing",on);$("layoutBar").hidden=!on;$("layoutBtn").setAttribute("aria-pressed",String(on));document.querySelectorAll("#ovgrid [data-pid]").forEach(el=>el.setAttribute("draggable",String(on)))}
 document.addEventListener("click",e=>{if(e.target.closest("#layoutBtn")){setEditing(!editing);return}if(e.target.closest("#doneLayout")){setEditing(false);return}if(e.target.closest("#resetLayout")){store.set(layoutKey(),null);applyLayout();return}const b=e.target.closest(".pctl button");if(b){e.preventDefault();e.stopPropagation();const id=b.closest("[data-pid]").dataset.pid;if(b.dataset.lx){lay.hidden=[...new Set([...lay.hidden,id])];saveLay()}else setSize(id,b.dataset.lw==="+"?1:b.dataset.lw==="-"?-1:0,b.dataset.lh==="+"?1:b.dataset.lh==="-"?-1:0)}},true);
 document.addEventListener("change",e=>{if(e.target.id==="addPanel"&&e.target.value){lay.hidden=lay.hidden.filter(x=>x!==e.target.value);saveLay()}});
-let dragId=null;document.addEventListener("dragstart",e=>{const el=e.target.closest?.("#ovgrid>[data-pid]");if(!el||!editing)return;dragId=el.dataset.pid;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(err){}});
-document.addEventListener("dragover",e=>{const el=e.target.closest?.("#ovgrid>[data-pid]");if(!el||!dragId)return;e.preventDefault();document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));el.classList.add("dragover")});
-document.addEventListener("drop",e=>{const el=e.target.closest?.("#ovgrid>[data-pid]");document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));if(!el||!dragId)return;e.preventDefault();const to=el.dataset.pid;if(to!==dragId){const o=lay.order.filter(x=>x!==dragId);o.splice(o.indexOf(to),0,dragId);lay.order=o;saveLay()}dragId=null});
+let dragId=null;document.addEventListener("dragstart",e=>{const el=e.target.closest?.("#ovgrid [data-pid]");if(!el||!editing)return;dragId=el.dataset.pid;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(err){}});
+document.addEventListener("dragover",e=>{const el=e.target.closest?.("#ovgrid [data-pid]");if(!el||!dragId)return;e.preventDefault();document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));el.classList.add("dragover")});
+document.addEventListener("drop",e=>{const el=e.target.closest?.("#ovgrid [data-pid]");document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"));if(!el||!dragId)return;e.preventDefault();const to=el.dataset.pid;if(to!==dragId){const o=lay.order.filter(x=>x!==dragId);o.splice(o.indexOf(to),0,dragId);lay.order=o;saveLay()}dragId=null});
 document.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".dragover").forEach(x=>x.classList.remove("dragover"))});
 let rs=null;document.addEventListener("pointerdown",e=>{const h0=e.target.closest(".rsz");if(!h0||!editing)return;e.preventDefault();const el=h0.closest("[data-pid]");const r=el.getBoundingClientRect();const g=$("ovgrid").getBoundingClientRect();rs={id:el.dataset.pid,x:e.clientX,y:e.clientY,w:r.width,h:r.height,col:(g.width+10)/12};h0.setPointerCapture?.(e.pointerId)});
 document.addEventListener("pointerup",e=>{if(!rs)return;const dw=Math.round((e.clientX-rs.x)/rs.col),dh=Math.round((e.clientY-rs.y)/140);const [w,hh]=lay.size[rs.id]||LDEF[rs.id]||[6,1];lay.size[rs.id]=[Math.max(3,Math.min(12,w+dw)),Math.max(1,Math.min(6,hh+dh))];rs=null;saveLay()});
@@ -902,7 +970,32 @@ function applyPreset(){setTimeout(applyLayout,0);document.body.classList.toggle(
 document.addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(!b)return;preset=b.dataset.preset;store.set("menaPreset",preset);applyPreset();renderOvExtras();renderTape();window.scrollTo({top:0,behavior:"smooth"});toast(preset==="bank"?"Bank risk desk: so-what, book impact, chokepoints and alerts moved to the top":"Geopolitics desk: map, theatres and competing interpretations first")});
 function renderOvExtras(){const cs=arr(scen?.cases).filter(c=>c.impact);const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact)))];$("ovImpact").innerHTML=cs.length?`<thead><tr><th>Exposure</th>${cs.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${esc(c.prob)}%</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${cs.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:"";
   const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);$("ovDis").innerHTML=D.length?D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="font-size:14.5px;margin-bottom:4px"><button class="fn" style="font-size:14.5px;vertical-align:baseline;color:var(--ink)" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as the desk logs them.</p>`}
-let tickSig="";function renderTicker(){const t0=Date.now()-36*3600e3;const L=news.filter(x=>new Date(x.t).getTime()>t0).sort((a,b)=>(Number(b.weight)>=3)-(Number(a.weight)>=3)||String(b.t).localeCompare(a.t)).slice(0,20);$("ticker").hidden=!L.length;if(!L.length)return;const sig=L.map(x=>x.t+x.title).join("|")+kw.join(",");if(sig===tickSig)return;tickSig=sig;const one=L.map(x=>`<button data-rd="n:${news.indexOf(x)}">${Number(x.weight)>=3?'<b style="color:var(--bad)">● </b>':""}${hl(x.title)}<span class="src">${esc(x.source)} · ${esc(fmtT(x.t))}</span></button>`).join("");$("trk").innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');requestAnimationFrame(()=>{const w=$("trk").scrollWidth/2;$("trk").style.setProperty("--dur",Math.max(20,Math.round(w/95))+"s")})}
+let tickerStories=[],tickerIndex=0;
+const tickerKey=x=>x?.url||x?.title;
+function paintTicker(){
+  const x=tickerStories[tickerIndex],story=$("tickerStory");
+  story.dataset.rd="n:"+news.indexOf(x);
+  const title=hl(x.title);
+  if(story.innerHTML!==title)story.innerHTML=title;
+  $("tickerSource").textContent=[x.source,fmtT(x.t)].filter(Boolean).join(" · ");
+  $("tickerCount").textContent=`${tickerIndex+1} / ${tickerStories.length}`;
+}
+function renderTicker(){
+  const cutoff=Date.now()-36*3600e3,selected=tickerKey(tickerStories[tickerIndex]);
+  tickerStories=news.filter(x=>new Date(x.t).getTime()>cutoff)
+    .sort((a,b)=>(Number(b.weight)>=3)-(Number(a.weight)>=3)||String(b.t).localeCompare(a.t)).slice(0,20);
+  $("ticker").hidden=!tickerStories.length;
+  $("tickerPrev").disabled=$("tickerNext").disabled=tickerStories.length<2;
+  if(!tickerStories.length)return;
+  tickerIndex=Math.max(0,tickerStories.findIndex(x=>tickerKey(x)===selected));
+  paintTicker();
+}
+function stepTicker(step){
+  tickerIndex=(tickerIndex+step+tickerStories.length)%tickerStories.length;
+  paintTicker();
+}
+$("tickerPrev").addEventListener("click",()=>stepTicker(-1));
+$("tickerNext").addEventListener("click",()=>stepTicker(1));
 const RUNS_UTC=[3,5,7,9,11,13,15,21];function nextRefresh(){const n=new Date();const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),0,11));for(let i=0;i<72;i++){if(d>n&&RUNS_UTC.includes(d.getUTCHours()))return d;d.setUTCHours(d.getUTCHours()+1)}return d}
 function renderFreshBar(){if(!snap)return;const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;const nx=nextRefresh();const srcN=new Set(news.map(x=>x.source).concat(research.map(x=>x.org))).size;$("freshBar").classList.toggle("old",age>7);$("freshMeta").innerHTML=`<span>Next ≈ ${nx.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf</span><span>${news.length} headlines · ${research.length} research · ${srcN} sources</span>${siteFeedAt?`<span>Feed ${esc(fmtAgo(new Date(siteFeedAt)))}</span>`:""}<span>Brief 06:40 Gulf</span>${SITE?'<button class="btn sm" id="siteRefreshBtn" title="Fetch the latest headlines, desk analysis and TV streams">↻ Check now</button>':""}${isOwnerV&&!snapMode?'<button class="btn sm" id="refreshNow" title="Run the wire refresh now (about 10–15 minutes)">Refresh now</button>':""}${age>7?'<span style="color:light-dark(#7a4f00,#f0c35a);font-weight:600">Data older than 7 hours</span>':""}`}
 
@@ -1310,7 +1403,35 @@ $("rCite").addEventListener("click",()=>{const r=reports.find(x=>x.id===selRep)|
 function renderReview(){const open=challenges.filter(c=>c.status!=="answered").length;badges.method=open;renderNav();$("revList").innerHTML=challenges.length?challenges.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).map(c=>`<li class="item"><div class="meta"><span class="pill ${c.status==="answered"?"ok":"on"}">${c.status==="answered"?"Answered":"Open"}</span><time>${esc(fmtD(c.ts))}</time><span>${esc(c.label)}</span></div><p style="font-size:14.5px;margin-top:4px">${esc(c.text)} ${safeUrl(c.url)?`<button class="fn" data-url="${esc(c.url)}" data-title="Supporting link">[link]</button>`:""}</p>${c.response?`<div class="why" style="margin:8px 0 0;font-size:14px;padding:8px 12px;border-left:3px solid var(--data);background:var(--panel2)"><b>Desk response:</b> ${esc(c.response)}</div>`:""}</li>`).join(""):`<li class="empty">No challenges yet. Use ⚑ Challenge on any scenario, assumption, trigger or score.</li>`}
 
 /* ---------- live TV ---------- */
-const CH=[["Al Jazeera English","English","Middle East","Qatar-based network","https://www.youtube.com/@aljazeeraenglish/live","https://www.aljazeera.com/live/",""],["Al Jazeera Arabic","Arabic","Arab world","Qatar-based network","https://www.youtube.com/@aljazeera/live","https://www.aljazeera.net/live",""],["Al Arabiya","Arabic","Gulf","Saudi-owned","https://www.youtube.com/@AlArabiya/live","https://www.alarabiya.net/",""],["Sky News Arabia","Arabic","Gulf","Abu Dhabi based","https://www.youtube.com/@skynewsarabia/live","https://www.skynewsarabia.com/",""],["Asharq News","Arabic","Business","Saudi-owned, with Bloomberg","https://www.youtube.com/@asharqnews/live","https://asharq.com/",""],["i24NEWS English","English","Israel","Israeli broadcaster","https://www.youtube.com/@i24NEWS_EN/live","https://www.i24news.tv/en/live",""],["BBC News Arabic","Arabic","Regional","UK public broadcaster","https://www.youtube.com/@BBCNewsArabic/live","https://www.bbc.com/arabic",""],["France 24 English","English","Global","French public broadcaster","https://www.youtube.com/@France24_en/live","https://www.france24.com/en/live",""],["DW News","English","Global","German public broadcaster","https://www.youtube.com/@dwnews/live","https://www.dw.com/en/live-tv/channel-english",""],["TRT World","English","Turkey","Turkish state broadcaster","https://www.youtube.com/@trtworld/live","https://www.trtworld.com/live","State"],["Bloomberg TV","English","Markets","Business","https://www.youtube.com/@markets/live","https://www.bloomberg.com/live",""],["Sky News","English","Global","UK","https://www.youtube.com/@SkyNews/live","https://news.sky.com/watch-live",""],["CNBC Arabia","Arabic","Gulf markets","Business","https://www.youtube.com/@CNBCArabia/live","https://www.cnbcarabia.com/",""]];;
+const CH=[["Al Jazeera English","English","Middle East","Qatar-based network","https://www.youtube.com/@aljazeeraenglish/live","https://www.aljazeera.com/video/live/",""],["Al Jazeera Arabic","Arabic","Arab world","Qatar-based network","https://www.youtube.com/@aljazeera/live","https://www.aljazeera.net/live",""],["Al Arabiya","Arabic","Gulf","Saudi-owned","https://www.youtube.com/@AlArabiya/live","https://www.alarabiya.net/",""],["Sky News Arabia","Arabic","Gulf","Abu Dhabi based","https://www.youtube.com/@skynewsarabia/live","https://www.skynewsarabia.com/",""],["Asharq News","Arabic","Business","Saudi-owned, with Bloomberg","https://www.youtube.com/@asharqnews/live","https://asharq.com/",""],["i24NEWS English","English","Israel","Israeli broadcaster","https://www.youtube.com/@i24NEWS_EN/live","https://www.i24news.tv/en/live",""],["BBC News Arabic","Arabic","Regional","UK public broadcaster","https://www.youtube.com/@BBCNewsArabic/live","https://www.bbc.com/arabic",""],["France 24 English","English","Global","French public broadcaster","https://www.youtube.com/@France24_en/live","https://www.france24.com/en/live",""],["DW News","English","Global","German public broadcaster","https://www.youtube.com/@dwnews/live","https://www.dw.com/en/live-tv/channel-english",""],["TRT World","English","Turkey","Turkish state broadcaster","https://www.youtube.com/@trtworld/live","https://www.trtworld.com/live","State"],["Bloomberg TV","English","Markets","Business","https://www.youtube.com/@markets/live","https://www.bloomberg.com/live",""],["Sky News","English","Global","UK","https://www.youtube.com/@SkyNews/live","https://news.sky.com/watch-live",""],["CNBC Arabia","Arabic","Gulf markets","Business","https://www.youtube.com/@CNBCArabia/live","https://www.cnbcarabia.com/",""]];;
+const OVERVIEW_CHANNEL="Al Jazeera English";
+const overviewVideo=$("overviewVideo"),overviewPlay=$("overviewPlay"),overviewTVStatus=$("overviewTVStatus");
+let overviewTVStop=null,overviewStartupTimer;
+function stopOverviewTV(message=""){
+  clearTimeout(overviewStartupTimer);
+  if(overviewTVStop)overviewTVStop();
+  overviewTVStop=null;
+  overviewVideo.hidden=true;
+  overviewPlay.textContent="Watch live";
+  overviewTVStatus.textContent=message;
+}
+const overviewTVError=()=>stopOverviewTV("Stream unavailable. Use the broadcaster link.");
+overviewPlay.addEventListener("click",()=>{
+  if(overviewTVStop){stopOverviewTV();return}
+  const url=siteTV?.channels?.[OVERVIEW_CHANNEL]?.hls;
+  if(!url){overviewTVError();return}
+  overviewVideo.muted=true;
+  overviewVideo.hidden=false;
+  overviewPlay.textContent="Stop";
+  overviewTVStatus.textContent="Connecting…";
+  overviewVideo.scrollIntoView({block:"nearest"});
+  overviewStartupTimer=setTimeout(overviewTVError,12000);
+  overviewTVStop=playHls(overviewVideo,url,overviewTVError);
+});
+overviewVideo.addEventListener("playing",()=>{
+  clearTimeout(overviewStartupTimer);
+  overviewTVStatus.textContent="";
+});
 const tvIdx=n=>CH.findIndex(c=>c[0]===n);const TVP={"Gulf wall":["Al Arabiya","Sky News Arabia","Asharq News","CNBC Arabia"],"Levant and Iran wall":["Al Jazeera English","Al Jazeera Arabic","i24NEWS English","BBC News Arabic"],"Markets wall":["Bloomberg TV","Asharq News","CNBC Arabia","Al Jazeera English"]};
 let tvNow=null;
 let tvLang="All",tvSel=store.get("menaTvSel",[]),browserApp=null,isMac=false;
@@ -1381,7 +1502,20 @@ function rangesSvg(){const R=scen?.ranges;if(!R)return null;const cs=arr(scen.ca
   const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:"+W+"px";host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" style="display:block;width:${W}px;height:${H}px">${s}</svg>`;document.body.appendChild(host);s0tmp=host;return host.querySelector("svg")}
 
 /* ---------- PDF / PPTX ---------- */
-const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`)){res();return}const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const scriptLoads=new Map();
+function loadJs(src){
+  if(scriptLoads.has(src))return scriptLoads.get(src);
+  if(document.querySelector(`script[src="${src}"]`))return Promise.resolve();
+  const pending=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src=src;
+    script.onload=resolve;
+    script.onerror=()=>{script.remove();scriptLoads.delete(src);reject(new Error("Could not load "+src))};
+    document.head.appendChild(script);
+  });
+  scriptLoads.set(src,pending);
+  return pending;
+}
 const plain=s=>String(s??"").replace(/[–—−]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"");
 const hex=h=>{const x=String(h).replace("#","");return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};
 const solidHeat=v=>RC[sev(v)];
@@ -1478,16 +1612,60 @@ async function siteLoad(){const g=async u=>{try{const r=await fetch(u+"?v="+Date
     const add=f.items.filter(x=>x&&x.url&&x.title&&!isDup(x)).map((x,i)=>["feed"+i,x]);cols.news=[...(cols.news||[]),...add]}
   siteFeedAt=f?.updated||siteFeedAt;if(tv)siteTV=tv;return {asOf:D.asOf,cols}}
 const SITE_BAN='<b>Live public edition.</b> Headlines refresh every 15 minutes; the brief, scenarios and scores update every 2–6 hours. Analysis from public sources; not investment advice.';
-const TVW_DEF=["Al Jazeera English","Al Arabiya","Sky News Arabia","Al Jazeera Arabic"];let tvWall=store.get("menaTvWall",TVW_DEF),tvSlots=[false,false,false,false],tvMode=store.get("menaTvMode","hls"),tvSig="",hlsInsts=[];
+const TVW_DEF=["Al Jazeera English","Al Arabiya","Sky News Arabia","Al Jazeera Arabic"];let tvWall=store.get("menaTvWall",TVW_DEF),tvSlots=[false,false,false,false],tvMode=store.get("menaTvMode","hls"),tvSig="",wallPlayers=[];
 const tvEmbedUrl=(n,k)=>{const info=siteTV?.channels?.[n];if(!info)return "";const base=info.video?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(info.video)}`:`https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(info.channel)}`;return `${base}${base.includes("?")?"&":"?"}autoplay=1&mute=${k?1:0}&playsinline=1`};
-function destroyHls(){hlsInsts.forEach(h=>{try{h.destroy()}catch(e){}});hlsInsts=[]}
-async function mountHlsPlayers(){const vids=[...document.querySelectorAll("video[data-hlsslot]")];if(!vids.length)return;let HlsCtor=window.Hls||null;if(!HlsCtor){try{await loadJs("https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js");HlsCtor=window.Hls||null}catch(e){}}
-  vids.forEach(v=>{const k=+v.dataset.hlsslot,url=v.dataset.hls,msg=$("tvmsg"+k);if(!url)return;const failMsg=()=>{if(msg)msg.innerHTML='Stream unavailable or blocked — <a href="'+esc((CH.find(c=>c[0]===tvWall[k])||[])[5]||"#")+'" target="_blank" rel="noopener">Open broadcaster site ↗</a>'};
-    if(HlsCtor&&HlsCtor.isSupported()){const h=new HlsCtor({lowLatencyMode:true,enableWorker:true});h.loadSource(url);h.attachMedia(v);h.on(HlsCtor.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{})});let rec=0;h.on(HlsCtor.Events.ERROR,(ev,d)=>{if(!d.fatal)return;if(d.type===HlsCtor.ErrorTypes.NETWORK_ERROR&&rec<1){rec++;h.startLoad()}else if(d.type===HlsCtor.ErrorTypes.MEDIA_ERROR&&rec<1){rec++;h.recoverMediaError()}else failMsg()});hlsInsts.push(h)}
-    else if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=url;v.addEventListener("error",failMsg);v.play().catch(()=>{})}
-    else failMsg()})}
+function playHls(video,url,onFailure){
+  let stopped=false,player=null;
+  function stop(){
+    if(stopped)return;
+    stopped=true;
+    player?.destroy();
+    video.removeEventListener("error",fail);
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+  function fail(){
+    if(stopped)return;
+    stop();
+    onFailure();
+  }
+  async function load(){
+    const play=()=>video.play().catch(()=>{});
+    const Hls=window.Hls||await loadJs("https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js").then(()=>window.Hls,()=>null);
+    if(stopped)return;
+    if(!Hls?.isSupported()){
+      if(!video.canPlayType("application/vnd.apple.mpegurl")){fail();return}
+      video.addEventListener("error",fail);
+      video.src=url;
+      play();
+      return;
+    }
+    player=new Hls({lowLatencyMode:true,enableWorker:true,capLevelToPlayerSize:true});
+    let recovered=false;
+    player.on(Hls.Events.MANIFEST_PARSED,play);
+    player.on(Hls.Events.ERROR,(event,error)=>{
+      if(!error.fatal)return;
+      if(recovered){fail();return}
+      recovered=true;
+      if(error.type===Hls.ErrorTypes.NETWORK_ERROR)player.startLoad();
+      else if(error.type===Hls.ErrorTypes.MEDIA_ERROR)player.recoverMediaError();
+      else fail();
+    });
+    player.loadSource(url);
+    player.attachMedia(video);
+  }
+  load().catch(fail);
+  return stop;
+}
+function mountHlsPlayers(){
+  wallPlayers=[...$("siteTV").querySelectorAll("video[data-hlsslot]")].map(video=>{
+    const slot=Number(video.dataset.hlsslot),message=$("tvmsg"+slot);
+    return playHls(video,video.dataset.hls,()=>{message.textContent="Stream unavailable. Use the broadcaster link."});
+  });
+}
 function siteTVHtml(){const can=n=>tvMode==="hls"?!!siteTV?.channels?.[n]?.hls:!!siteTV?.channels?.[n]?.channel;const avail=CH.filter(c=>can(c[0]));const anyOn=tvSlots.some(Boolean);return `<div class="card" style="margin-bottom:14px"><div class="ch"><h2>Watch wall</h2><div class="tools"><div class="preset" role="group" aria-label="Stream source"><button data-tvm="hls" aria-pressed="${tvMode==="hls"}">Direct stream</button><button data-tvm="yt" aria-pressed="${tvMode==="yt"}">YouTube</button></div>${Object.keys(TVP).map(k=>`<button class="btn sm" data-sitetvp="${esc(k)}">${esc(k)}</button>`).join("")}<button class="btn sm ${anyOn?"":"pri"}" id="tvOnBtn">${anyOn?"■ Stop all":"▶ Start all four"}</button></div></div><div class="tvwall">${tvWall.map((n,k)=>{const meta=CH.find(c=>c[0]===n);const siteUrl=meta?.[5]||"";const chInfo=siteTV?.channels?.[n]||{};const ready=can(n);const player=tvMode==="hls"&&chInfo.hls?`<video data-hlsslot="${k}" data-hls="${esc(chInfo.hls)}" playsinline autoplay ${k?"muted":""} controls aria-label="${esc(n)} live stream"></video>`:`<iframe src="${esc(tvEmbedUrl(n,k))}" title="${esc(n)} live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return `<div class="tvslot"><select class="btn sm" data-slot="${k}" aria-label="Channel for screen ${k+1}">${avail.map(c=>`<option ${c[0]===n?"selected":""}>${esc(c[0])}</option>`).join("")}</select>${tvSlots[k]&&ready?player:`<button class="tvph" data-tvstart="${k}">▶ ${esc(n)}</button>`}<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px"><span class="tvmsg" id="tvmsg${k}"></span>${siteUrl?`<a href="${esc(siteUrl)}" target="_blank" rel="noopener">Broadcaster ↗</a>`:""}</div></div>`}).join("")}</div><p class="note" style="padding:0 14px 12px;margin:0">${tvMode==="hls"?"Direct broadcaster HLS live streams — bypasses YouTube Workspace restrictions. Screen 1 plays with sound; screens 2–4 start muted. Switch to YouTube or use Broadcaster ↗ if a feed pauses.":"Privacy-enhanced YouTube embeds (blocked in some Google Workspace networks; switch back to Direct stream if unavailable)."}</p></div>`}
-function renderSiteTV(){if(!SITE||!siteTV)return;const sig=JSON.stringify([tvMode,tvWall,tvSlots,Object.entries(siteTV.channels||{}).map(([k,v])=>[k,v?.hls,v?.channel])]);if(sig===tvSig)return;tvSig=sig;destroyHls();$("siteTV").hidden=false;$("siteTV").innerHTML=siteTVHtml();if(tvMode==="hls"&&tvSlots.some(Boolean))mountHlsPlayers()}
+function renderSiteTV(){if(!SITE||!siteTV)return;const sig=JSON.stringify([tvMode,tvWall,tvSlots,Object.entries(siteTV.channels||{}).map(([k,v])=>[k,v?.hls,v?.channel])]);if(sig===tvSig)return;tvSig=sig;wallPlayers.forEach(stop=>stop());wallPlayers=[];$("siteTV").hidden=false;$("siteTV").innerHTML=siteTVHtml();if(tvMode==="hls"&&tvSlots.some(Boolean))mountHlsPlayers()}
 document.addEventListener("change",e=>{const s=e.target.closest("[data-slot]");if(!s)return;tvWall[+s.dataset.slot]=s.value;store.set("menaTvWall",tvWall);renderSiteTV()});
 document.addEventListener("click",e=>{const tm=e.target.closest("[data-tvm]");if(tm){tvMode=tm.dataset.tvm;store.set("menaTvMode",tvMode);renderSiteTV();return}if(e.target.closest("#tvOnBtn")){const anyOn=tvSlots.some(Boolean);tvSlots=[!anyOn,!anyOn,!anyOn,!anyOn];renderSiteTV();return}const tp=e.target.closest("[data-sitetvp]");if(tp&&TVP[tp.dataset.sitetvp]){tvWall=[...TVP[tp.dataset.sitetvp]].slice(0,4);store.set("menaTvWall",tvWall);tvSlots=[true,true,true,true];renderSiteTV();return}const st=e.target.closest("[data-tvstart]");if(st){tvSlots[+st.dataset.tvstart]=true;renderSiteTV();return}const h=e.target.closest("[data-tvhere]");if(h){const n=CH[+h.dataset.tvhere][0];tvWall=[n,...tvWall.filter(x=>x!==n)].slice(0,4);store.set("menaTvWall",tvWall);tvSlots[0]=true;renderSiteTV();$("siteTV").scrollIntoView({behavior:"smooth",block:"start"})}});
 
