@@ -28,9 +28,13 @@ FEEDS = [
     ("BBC News", "https://feeds.bbci.co.uk/news/business/rss.xml", "global", "B2"),
     ("Financial Times", "https://www.ft.com/middle-east-north-africa?format=rss", "global", "B2"),
     ("Financial Times", "https://www.ft.com/world/mideast?format=rss", "global", "B2"),
+    ("France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"),
     ("Semafor", "https://www.semafor.com/rss.xml", "global", "B3"),
     ("Al-Monitor", "https://www.al-monitor.com/rss", "regional", "B3"),
     ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"),
+    ("Amwaj.media", "https://amwaj.media/rss", "regional", "B3"),
+    ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
+    ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
     ("Gulf News", "https://gulfnews.com/feed", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml", "regional", "B3"),
@@ -43,6 +47,8 @@ FEEDS = [
     ("OilPrice", "https://oilprice.com/rss/main", "business", "C3"),
     ("Splash247", "https://splash247.com/feed/", "business", "B3"),
     ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/feed/", "business", "C3"),
+    ("gCaptain", "https://gcaptain.com/feed/", "business", "B3"),
+    ("Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"),
     ("Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"),
     ("Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"),
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
@@ -51,23 +57,43 @@ FEEDS = [
     ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
     ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
+    ("GN", G + "site:mees.com+when:7d", "aggregator", None),
+    ("GN", G + "site:middleeasteye.net+when:1d", "aggregator", None),
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
 ]
+# Headline-only Google News index links to Tier-1 outlets inherit B reliability but are credibility-capped at 3 (B3).
 RELIABLE = {
-    "Reuters": "B2", "AP News": "B2", "Associated Press": "B2", "Lloyd's List": "B2", "S&P Global": "B2",
+    "Reuters": "B3", "AP News": "B3", "Associated Press": "B3",
+    "Lloyd's List": "B3", "S&P Global": "B3", "Bloomberg": "B3", "Bloomberg.com": "B3",
     "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3",
+    "The National": "B3", "Al-Monitor": "B3", "MEES": "B3",
     "The Times of Israel": "B3", "Times of Israel": "B3",
 }
-STATE = {"Tehran Times", "Press TV", "PressTV", "IRNA", "Tasnim News Agency", "Fars News Agency"}
+SRC_ALIAS = {
+    "Crude Oil Prices Today | OilPrice.com": "OilPrice",
+    "www.thenationalnews.com": "The National",
+    "Al Jazeera": "Al Jazeera English",
+    "www.mees.com": "MEES",
+    "ASHARQ AL-AWSAT English": "Asharq Al-Awsat",
+    "Times of Israel": "The Times of Israel",
+    "Associated Press": "AP News",
+    "Bloomberg.com": "Bloomberg",
+    "Fana News -": "Fana News",
+}
+STATE = {
+    "Tehran Times", "Press TV", "PressTV", "IRNA", "Tasnim News Agency",
+    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency",
+}
+PARTISAN = {"Middle East Eye", "Iran International", "thecradle.co"}
 LOCAL_GENERAL = {"Gulf News", "The National", "Daily News Egypt", "Arabian Business"}
 
 BLOCKED_SRC = re.compile(
-    r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun)\b",
+    r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun|livetube\.tv|debuglies\.com|Cineuropa|Kursiv Media|WGAL|ABC27)\b|巴士的報|联合早报",
     re.I,
 )
 KW = re.compile(
-    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade)\b",
+    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade)\b",
     re.I,
 )
 RISK_KW = re.compile(
@@ -76,7 +102,7 @@ RISK_KW = re.compile(
 )
 AR = re.compile(r"[؀-ۿ]")
 NOISE = re.compile(
-    r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|theatre review|Sherlock Holmes|mahjong|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|visits .{0,40}(show|exhibition|stand|pavilion)",
+    r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|theatre review|movie review|film review|^Review:|Sherlock Holmes|mahjong|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|yacht|f-bomb|entertainer|visits .{0,40}(show|exhibition|stand|pavilion)",
     re.I,
 )
 
@@ -144,13 +170,22 @@ def parse(data):
             if ct == "title":
                 d["title"] = "".join(c.itertext()).strip()
             elif ct == "link":
-                d.setdefault("link", (c.text or "").strip() or c.get("href", ""))
+                if c.get("rel") != "self":
+                    d.setdefault("link", (c.text or "").strip() or c.get("href", ""))
             elif ct in ("pubDate", "date", "published", "updated"):
                 d.setdefault("date", (c.text or "").strip())
             elif ct in ("description", "summary"):
-                d.setdefault("desc", "".join(c.itertext()).strip())
+                val = "".join(c.itertext()).strip()
+                if val:
+                    d.setdefault("desc", val)
+            elif ct == "encoded" or c.tag in ("{http://www.w3.org/2005/Atom}content", "content"):
+                val = "".join(c.itertext()).strip()
+                if val:
+                    d.setdefault("content", val)
             elif ct == "source":
                 d["src"] = (c.text or "").strip()
+        if not d.get("desc") and d.get("content"):
+            d["desc"] = d["content"]
         out.append(d)
     return out
 
@@ -170,9 +205,44 @@ def to_utc(s):
     return d.astimezone(timezone.utc)
 
 
-def clean(s, n):
+def clean(s, n, ellipsis=False):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
-    return re.sub(r"\s+", " ", s).strip()[:n]
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) <= n:
+        return s
+    if not ellipsis:
+        return s[:n]
+    cut = s[: n - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:-") + "…"
+
+
+def clean_summary(raw, title, n=300):
+    s = clean(raw, 1200)
+    if not s:
+        return ""
+    if title and s.lower().startswith(title.lower()):
+        s = s[len(title) :].lstrip(" :-–—")
+    s = re.sub(
+        r"^Submitted by [^0-9]+ on (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),\s*\d{2}/\d{2}/\d{4}\s*-\s*\d{2}:\d{2}\s*",
+        "",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(
+        r"^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4}\s*",
+        "",
+        s,
+    )
+    if title and s.lower().startswith(title.lower()):
+        s = s[len(title) :].lstrip(" :-–—")
+    return clean(s, n, ellipsis=True)
+
+
+def norm_src(src):
+    s = (src or "").strip()
+    return SRC_ALIAS.get(s, s)
 
 
 def classify_scored(title, desc, rules, default):
@@ -207,18 +277,19 @@ def collect(now):
                 if not d or d < cut or d > now + timedelta(hours=1):
                     continue
                 title = clean(it.get("title"), 300)
-                desc = clean(it.get("desc"), 320)
+                desc = clean_summary(it.get("desc"), title, 300)
                 src, lab, gr = name, label, grade
                 if name == "GN":
-                    src = it.get("src") or (title.rsplit(" - ", 1)[-1] if " - " in title else "Google News")
-                    if title.endswith(" - " + src):
-                        title = title[: -len(src) - 3]
-                    if BLOCKED_SRC.search(src):
+                    raw_src = it.get("src") or (title.rsplit(" - ", 1)[-1] if " - " in title else "Google News")
+                    if title.endswith(" - " + raw_src):
+                        title = title[: -len(raw_src) - 3]
+                    src_base = norm_src(raw_src)
+                    if BLOCKED_SRC.search(src_base):
                         continue
                     desc = ""
-                    gr = RELIABLE.get(src, "C3")
-                    lab = "state" if src in STATE else "aggregator"
-                    src = src + " (via Google News)"
+                    gr = RELIABLE.get(src_base, "C3")
+                    lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else "aggregator"
+                    src = src_base + " (via Google News)"
                 text = title + " " + desc
                 if not title or AR.search(title) or NOISE.search(title) or not KW.search(text):
                     continue
@@ -245,15 +316,56 @@ def collect(now):
     return items
 
 
+def _sanitize_also(lst, lead_base):
+    out = []
+    for raw in lst or []:
+        s = norm_src(str(raw).replace(" (via Google News)", ""))
+        if s and s != lead_base and not BLOCKED_SRC.search(s) and s not in out:
+            out.append(s)
+    return out
+
+
 def merge(new, old, now):
     cut = now - timedelta(hours=KEEP_HOURS)
     byurl = {}
-    for x in old + new:
-        if x.get("url", "").startswith("https://") and to_utc(x["t"]) and to_utc(x["t"]) >= cut:
-            src_base = x.get("source", "").replace(" (via Google News)", "")
-            if BLOCKED_SRC.search(src_base) or NOISE.search(x.get("title", "")):
-                continue
-            byurl[x["url"]] = x
+    for raw in old + new:
+        url = raw.get("url", "")
+        d = to_utc(raw.get("t"))
+        if not url.startswith("https://") or not d or d < cut:
+            continue
+        title = clean(raw.get("title"), 300)
+        raw_source = raw.get("source", "")
+        is_gn = raw_source.endswith(" (via Google News)")
+        src_base = norm_src(raw_source[: -len(" (via Google News)")] if is_gn else raw_source)
+        if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or NOISE.search(title):
+            continue
+        desc = "" if is_gn else clean_summary(raw.get("summary"), title, 300)
+        text = title + " " + desc
+        if not KW.search(text) or not RISK_KW.search(text):
+            continue
+        tg = classify_scored(title, desc, TAGS, "Diplomacy")
+        th = classify_scored(title, desc, THEATRES, "gulf")
+        if is_gn:
+            gr = RELIABLE.get(src_base, "C3")
+            lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else "aggregator"
+            src = src_base + " (via Google News)"
+        else:
+            gr = raw.get("grade") or "C3"
+            lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else (raw.get("label") or "regional")
+            src = src_base
+        x = dict(raw)
+        x.update({
+            "title": title,
+            "source": src,
+            "label": lab,
+            "theatre": th,
+            "tag": tg,
+            "summary": desc,
+            "grade": gr,
+            "weight": 2 if (tg == "Conflict" and gr and gr[0] in "AB") else 1,
+            "alsoReportedBy": _sanitize_also(raw.get("alsoReportedBy"), src_base),
+        })
+        byurl[url] = x
     rank = lambda x: (x["grade"] or "F6")
     out = []
     for x in sorted(byurl.values(), key=lambda x: (x["t"], "" if rank(x) == "F6" else rank(x)), reverse=True):
@@ -262,26 +374,22 @@ def merge(new, old, now):
         for y in out:
             B = toks(y["title"])
             inter = len(A & B)
-            if inter >= 3 and inter / (len(A | B) or 1) >= 0.5:
+            if inter >= 3 and inter / (len(A | B) or 1) >= 0.42:
                 dup = y
                 break
         if dup is None:
-            clean_also = [
-                s for s in dict.fromkeys(x.get("alsoReportedBy", []))
-                if s and s != x["source"].replace(" (via Google News)", "")
-            ]
-            item = dict(x, alsoReportedBy=clean_also)
-            out.append(item)
+            out.append(x)
         else:
             base = dup["source"].replace(" (via Google News)", "")
             other = x["source"].replace(" (via Google News)", "")
-            if rank(x) < rank(dup):  # keep the better-graded copy as lead
+            better_grade = rank(x) < rank(dup)
+            prefer_summary = rank(x) == rank(dup) and bool(x.get("summary")) and not dup.get("summary")
+            if better_grade or prefer_summary:  # keep the better-graded (or fuller-summary) copy as lead
                 dup.update({k: x[k] for k in ("title", "source", "label", "url", "grade", "summary", "weight", "tag", "theatre")})
                 other = base
             lead_base = dup["source"].replace(" (via Google News)", "")
-            dup["alsoReportedBy"] = [s for s in dup["alsoReportedBy"] if s != lead_base]
-            if other and other not in dup["alsoReportedBy"] and other != lead_base:
-                dup["alsoReportedBy"].append(other)
+            merged_also = _sanitize_also(dup["alsoReportedBy"] + [other] + x.get("alsoReportedBy", []), lead_base)
+            dup["alsoReportedBy"] = merged_also
             if len(dup["alsoReportedBy"]) >= 2 and dup.get("weight", 1) < 2:
                 dup["weight"] = 2
     capped, per, gn_c3 = [], {}, 0
