@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
-Also refreshes data/tv.json (YouTube channel ids for the live TV wall) once a day.
+Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
 import gzip, html, json, os, re, sys, urllib.request, zlib
 import xml.etree.ElementTree as ET
@@ -14,6 +14,8 @@ TV_OUT = os.path.join(ROOT, "data", "tv.json")
 UA = "Mozilla/5.0 (compatible; MENARiskTerminal/1.0; +https://github.com)"
 KEEP_HOURS = 72
 MAX_ITEMS = 250
+PER_SOURCE = 30
+MAX_GN_C3 = 60
 G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 
 # (source name, url, label, grade)
@@ -52,161 +54,324 @@ FEEDS = [
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
 ]
-RELIABLE = {"Reuters": "B2", "AP News": "B2", "Associated Press": "B2", "Lloyd's List": "B2", "S&P Global": "B2",
-            "Asharq Al-Awsat": "B3", "Arab News": "B3", "The Times of Israel": "B3", "Times of Israel": "B3"}
+RELIABLE = {
+    "Reuters": "B2", "AP News": "B2", "Associated Press": "B2", "Lloyd's List": "B2", "S&P Global": "B2",
+    "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3",
+    "The Times of Israel": "B3", "Times of Israel": "B3",
+}
 STATE = {"Tehran Times", "Press TV", "PressTV", "IRNA", "Tasnim News Agency", "Fars News Agency"}
+LOCAL_GENERAL = {"Gulf News", "The National", "Daily News Egypt", "Arabian Business"}
 
-KW = re.compile(r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade)\b", re.I)
+BLOCKED_SRC = re.compile(
+    r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun)\b",
+    re.I,
+)
+KW = re.compile(
+    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade)\b",
+    re.I,
+)
+RISK_KW = re.compile(
+    r"\b(strike\w*|attack\w*|missile\w*|drone\w*|killed|killing|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Houthi\w*|Hezbollah|Hamas|RSF|IDF|CENTCOM|UKMTO|UNIFIL|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|cabinet|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|container\w*|Hormuz|Bab el-Mandeb|Red Sea|Suez|\boil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|central bank|econom\w*|GDP|inflation|currency|devaluat\w*|peg|reserves|deficit|debt|CDS|rating\w*|Moody|Fitch|S&P|IMF|World Bank|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|ADQ|QIA|KIA|market\w*|budget|fiscal|deal\w*|billion|million|export\w*|import\w*|trade|security|intelligence|espionage|spy|cyber|arrest\w*|court|crackdown|smuggl\w*|protest\w*|unrest|refugee\w*|aid|famine|hunger|water|dam|GERD)\b",
+    re.I,
+)
 AR = re.compile(r"[؀-ۿ]")
-NOISE = re.compile(r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|visits .{0,40}(show|exhibition|stand|pavilion)", re.I)
-PER_SOURCE = 30
+NOISE = re.compile(
+    r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|theatre review|Sherlock Holmes|mahjong|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|visits .{0,40}(show|exhibition|stand|pavilion)",
+    re.I,
+)
+
 THEATRES = [
-    ("hormuz", r"Hormuz|UKMTO|Khasab|Strait|tanker"), ("redsea", r"Houthi|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen|Jazan|Yanbu|Aden|Suez"),
-    ("lebanon", r"Lebanon|Hezbollah|Beirut|UNIFIL"), ("syria", r"Syria|Damascus|Aleppo"), ("iraq", r"Iraq|Baghdad|Kurd|Erbil|Basra"),
-    ("iran", r"Iran|Tehran|IRGC|Khamenei|Araghchi|nuclear"), ("levant", r"Israel|Gaza|West Bank|Netanyahu|Jordan|Hamas|Palestin"),
-    ("turkey", r"Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara"), ("sudan", r"Sudan|Khartoum|RSF|Darfur"),
-    ("horn", r"Somalia|Somaliland|Ethiopia|Eritrea|Djibouti"), ("libya", r"Libya|Tripoli|Benghazi"),
-    ("nile", r"Egypt|Cairo|Nile|GERD"), ("maghreb", r"Morocco|Algeria|Tunisia|Western Sahara|Rabat|Algiers"),
-    ("eastmed", r"Cyprus|Eastern Mediterranean|Leviathan"), ("opec", r"OPEC|Brent|crude|oil price"),
+    ("hormuz", r"\b(Hormuz|UKMTO|JMIC|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
+    ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Jazan|Yanbu|Aden|Suez)\b"),
+    ("opec", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Aramco OSP)\b"),
+    ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Pezeshkian|Isfahan|Natanz|Fordow|nuclear)\b"),
+    ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Jerusalem|IDF|Knesset|Jordan\w*|Amman|Hamas|Palestin\w*)\b"),
+    ("lebanon", r"\b(Lebanon|Lebanese|Hezbollah|Beirut|UNIFIL|Litani)\b"),
+    ("syria", r"\b(Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
+    ("iraq", r"\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra|Kirkuk)\b"),
+    ("sudan", r"\b(Sudan\w*|Khartoum|RSF|SAF|Darfur|El Fasher|Port Sudan)\b"),
+    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara|PKK|lira)\b"),
+    ("horn", r"\b(Somalia|Somaliland|Ethiopia\w*|Eritrea\w*|Djibouti|Addis Ababa|Mogadishu)\b"),
+    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC)\b"),
+    ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound)\b"),
+    ("maghreb", r"\b(Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
+    ("eastmed", r"\b(Cyprus|Eastern Mediterranean|Leviathan|Tamar|Karish|EastMed)\b"),
+    ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf)\b"),
 ]
-TAGS = [("Conflict", r"strike|attack|missile|drone|killed|war\b|military|clash|troops|bomb|raid"),
-        ("Shipping", r"tanker|shipping|vessel|freight|port\b|ships?\b|maritime|container"),
-        ("Sanctions", r"sanction|OFAC|blockade|Treasury|designat"),
-        ("Energy", r"\boil\b|gas\b|LNG|refiner|OPEC|crude|Aramco|ADNOC|energy"),
-        ("Diplomacy", r"talks|ceasefire|minister|summit|negotiat|envoy|mediat|truce|diplomat"),
-        ("Markets", r"stock|bond|sukuk|IPO|bank|econom|GDP|inflation|currency|invest|fund|market|budget|deal")]
+TAGS = [
+    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
+    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
+    ("Sanctions", r"\b(sanction\w*|OFAC|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze)\b"),
+    ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
+    ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million)\b"),
+    ("Diplomacy", r"\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|accord|UN\b|United Nations|coalition|election\w*|parliament|court|ruling)\b"),
+]
+
 
 def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip, deflate", "Accept-Language": "en-US,en;q=0.9"})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept-Encoding": "gzip, deflate",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read(8_000_000); enc = r.headers.get("Content-Encoding", "")
-    if enc == "gzip": data = gzip.decompress(data)
-    elif enc == "deflate": data = zlib.decompress(data)
+        data = r.read(8_000_000)
+        enc = r.headers.get("Content-Encoding", "")
+    if enc == "gzip":
+        data = gzip.decompress(data)
+    elif enc == "deflate":
+        data = zlib.decompress(data)
     return data
 
-def tag(e): return e.split("}", 1)[-1]
+
+def tag(e):
+    return e.split("}", 1)[-1]
+
 
 def parse(data):
-    root = ET.fromstring(data); out = []
+    root = ET.fromstring(data)
+    out = []
     for it in root.iter():
         t = tag(it.tag)
-        if t not in ("item", "entry"): continue
+        if t not in ("item", "entry"):
+            continue
         d = {}
         for c in it:
             ct = tag(c.tag)
-            if ct == "title": d["title"] = "".join(c.itertext()).strip()
-            elif ct == "link": d.setdefault("link", (c.text or "").strip() or c.get("href", ""))
-            elif ct in ("pubDate", "date", "published", "updated"): d.setdefault("date", (c.text or "").strip())
-            elif ct in ("description", "summary"): d.setdefault("desc", "".join(c.itertext()).strip())
-            elif ct == "source": d["src"] = (c.text or "").strip()
+            if ct == "title":
+                d["title"] = "".join(c.itertext()).strip()
+            elif ct == "link":
+                d.setdefault("link", (c.text or "").strip() or c.get("href", ""))
+            elif ct in ("pubDate", "date", "published", "updated"):
+                d.setdefault("date", (c.text or "").strip())
+            elif ct in ("description", "summary"):
+                d.setdefault("desc", "".join(c.itertext()).strip())
+            elif ct == "source":
+                d["src"] = (c.text or "").strip()
         out.append(d)
     return out
 
+
 def to_utc(s):
-    if not s: return None
-    try: d = parsedate_to_datetime(s)
+    if not s:
+        return None
+    try:
+        d = parsedate_to_datetime(s)
     except Exception:
-        try: d = datetime.fromisoformat(s.replace("Z", "+00:00"))
-        except Exception: return None
-    if d.tzinfo is None: d = d.replace(tzinfo=timezone.utc)
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
     return d.astimezone(timezone.utc)
+
 
 def clean(s, n):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
     return re.sub(r"\s+", " ", s).strip()[:n]
 
-def classify(text, rules, default):
-    for name, rx in rules:
-        if re.search(rx, text, re.I): return name
-    return default
 
-def toks(s): return {w for w in re.findall(r"[a-z0-9]{4,}", s.lower())}
+def classify_scored(title, desc, rules, default):
+    """Score rules with 3x weight on headline matches and 1x on description matches."""
+    best, best_score = default, 0
+    for name, rx in rules:
+        score = 3 * len(re.findall(rx, title, re.I)) + len(re.findall(rx, desc, re.I))
+        if score > best_score:
+            best, best_score = name, score
+    return best
+
+
+def toks(s):
+    return {w for w in re.findall(r"[a-z0-9]{4,}", s.lower())}
+
 
 def get(f):
-    try: return f, parse(fetch(f[1]))
+    try:
+        return f, parse(fetch(f[1]))
     except Exception as e:
-        print("feed failed:", f[0], f[1][:60], repr(e)[:80], file=sys.stderr); return f, []
+        print("feed failed:", f[0], f[1][:60], repr(e)[:80], file=sys.stderr)
+        return f, []
+
 
 def collect(now):
-    cut = now - timedelta(hours=KEEP_HOURS); items = []
+    cut = now - timedelta(hours=KEEP_HOURS)
+    items = []
     with ThreadPoolExecutor(12) as ex:
         for (name, url, label, grade), entries in ex.map(get, FEEDS):
             for it in entries:
                 d = to_utc(it.get("date"))
-                if not d or d < cut or d > now + timedelta(hours=1): continue
-                title = clean(it.get("title"), 300); desc = clean(it.get("desc"), 320)
+                if not d or d < cut or d > now + timedelta(hours=1):
+                    continue
+                title = clean(it.get("title"), 300)
+                desc = clean(it.get("desc"), 320)
                 src, lab, gr = name, label, grade
                 if name == "GN":
                     src = it.get("src") or (title.rsplit(" - ", 1)[-1] if " - " in title else "Google News")
-                    if title.endswith(" - " + src): title = title[: -len(src) - 3]
+                    if title.endswith(" - " + src):
+                        title = title[: -len(src) - 3]
+                    if BLOCKED_SRC.search(src):
+                        continue
                     desc = ""
-                    gr = RELIABLE.get(src, "C3"); lab = "state" if src in STATE else "aggregator"
+                    gr = RELIABLE.get(src, "C3")
+                    lab = "state" if src in STATE else "aggregator"
                     src = src + " (via Google News)"
-                if not title or AR.search(title) or NOISE.search(title) or not KW.search(title + " " + desc): continue
                 text = title + " " + desc
-                tg = classify(text, TAGS, "Diplomacy")
-                items.append({"t": d.strftime("%Y-%m-%dT%H:%M:%SZ"), "title": title, "source": src, "label": lab,
-                              "url": it.get("link", ""), "theatre": classify(text, THEATRES, "gulf"), "tag": tg,
-                              "weight": 2 if (tg == "Conflict" and gr and gr[0] in "AB") else 1, "summary": desc,
-                              "grade": gr or "C3", "alsoReportedBy": [], "auto": True})
+                if not title or AR.search(title) or NOISE.search(title) or not KW.search(text):
+                    continue
+                if name in LOCAL_GENERAL and not RISK_KW.search(text):
+                    continue
+                if not RISK_KW.search(text):
+                    continue
+                tg = classify_scored(title, desc, TAGS, "Diplomacy")
+                th = classify_scored(title, desc, THEATRES, "gulf")
+                items.append({
+                    "t": d.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "title": title,
+                    "source": src,
+                    "label": lab,
+                    "url": it.get("link", ""),
+                    "theatre": th,
+                    "tag": tg,
+                    "weight": 2 if (tg == "Conflict" and gr and gr[0] in "AB") else 1,
+                    "summary": desc,
+                    "grade": gr or "C3",
+                    "alsoReportedBy": [],
+                    "auto": True,
+                })
     return items
+
 
 def merge(new, old, now):
     cut = now - timedelta(hours=KEEP_HOURS)
     byurl = {}
     for x in old + new:
-        if x.get("url", "").startswith("https://") and to_utc(x["t"]) and to_utc(x["t"]) >= cut: byurl[x["url"]] = x
+        if x.get("url", "").startswith("https://") and to_utc(x["t"]) and to_utc(x["t"]) >= cut:
+            src_base = x.get("source", "").replace(" (via Google News)", "")
+            if BLOCKED_SRC.search(src_base) or NOISE.search(x.get("title", "")):
+                continue
+            byurl[x["url"]] = x
     rank = lambda x: (x["grade"] or "F6")
     out = []
-    for x in sorted(byurl.values(), key=lambda x: x["t"], reverse=True):
-        A = toks(x["title"]); dup = None
+    for x in sorted(byurl.values(), key=lambda x: (x["t"], "" if rank(x) == "F6" else rank(x)), reverse=True):
+        A = toks(x["title"])
+        dup = None
         for y in out:
-            B = toks(y["title"]); inter = len(A & B)
-            if inter >= 3 and inter / (len(A | B) or 1) >= 0.5: dup = y; break
-        if dup is None: out.append(dict(x, alsoReportedBy=list(x.get("alsoReportedBy", []))))
+            B = toks(y["title"])
+            inter = len(A & B)
+            if inter >= 3 and inter / (len(A | B) or 1) >= 0.5:
+                dup = y
+                break
+        if dup is None:
+            clean_also = [
+                s for s in dict.fromkeys(x.get("alsoReportedBy", []))
+                if s and s != x["source"].replace(" (via Google News)", "")
+            ]
+            item = dict(x, alsoReportedBy=clean_also)
+            out.append(item)
         else:
-            base = dup["source"].replace(" (via Google News)", ""); other = x["source"].replace(" (via Google News)", "")
+            base = dup["source"].replace(" (via Google News)", "")
+            other = x["source"].replace(" (via Google News)", "")
             if rank(x) < rank(dup):  # keep the better-graded copy as lead
-                dup.update({k: x[k] for k in ("title", "source", "label", "url", "grade", "summary")}); other = base
-            if other not in dup["alsoReportedBy"] and other != dup["source"]: dup["alsoReportedBy"].append(other)
-    capped, per = [], {}
+                dup.update({k: x[k] for k in ("title", "source", "label", "url", "grade", "summary", "weight", "tag", "theatre")})
+                other = base
+            lead_base = dup["source"].replace(" (via Google News)", "")
+            dup["alsoReportedBy"] = [s for s in dup["alsoReportedBy"] if s != lead_base]
+            if other and other not in dup["alsoReportedBy"] and other != lead_base:
+                dup["alsoReportedBy"].append(other)
+            if len(dup["alsoReportedBy"]) >= 2 and dup.get("weight", 1) < 2:
+                dup["weight"] = 2
+    capped, per, gn_c3 = [], {}, 0
     for x in out:
-        k = x["source"]; per[k] = per.get(k, 0) + 1
-        if per[k] <= PER_SOURCE: capped.append(x)
+        if x.get("source", "").endswith(" (via Google News)") and x.get("grade") == "C3":
+            if gn_c3 >= MAX_GN_C3:
+                continue
+            gn_c3 += 1
+        k = x["source"]
+        per[k] = per.get(k, 0) + 1
+        if per[k] <= PER_SOURCE:
+            capped.append(x)
     return capped[:MAX_ITEMS]
 
+
 def refresh_tv(now):
-    try: tv = json.load(open(TV_OUT))
-    except Exception: tv = {"channels": {}}
+    try:
+        tv = json.load(open(TV_OUT))
+    except Exception:
+        tv = {"channels": {}}
+    handles = {
+        "Al Jazeera English": "aljazeeraenglish",
+        "Al Jazeera Arabic": "aljazeera",
+        "Al Arabiya": "AlArabiya",
+        "Sky News Arabia": "skynewsarabia",
+        "Asharq News": "asharqnews",
+        "i24NEWS English": "i24NEWS_EN",
+        "BBC News Arabic": "BBCNewsArabic",
+        "France 24 English": "France24_en",
+        "DW News": "dwnews",
+        "TRT World": "trtworld",
+        "Bloomberg TV": "markets",
+        "Sky News": "SkyNews",
+        "CNBC Arabia": "CNBCArabia",
+    }
+    prev_ch = tv.get("channels", {})
     last = tv.get("updated")
-    if last and (now - to_utc(last)) < timedelta(hours=24) and tv.get("channels"): return False
-    handles = {"Al Jazeera English": "aljazeeraenglish", "Al Jazeera Arabic": "aljazeera", "Al Arabiya": "AlArabiya",
-               "Sky News Arabia": "skynewsarabia", "Asharq News": "asharqnews", "BBC News Arabic": "BBCNewsArabic",
-               "DW News": "dwnews", "TRT World": "trtworld", "Bloomberg TV": "markets", "Sky News": "SkyNews", "CNBC Arabia": "CNBCArabia"}
-    ch = dict(tv.get("channels", {}))
+    all_present = all(name in prev_ch for name in handles)
+    if last and to_utc(last) and (now - to_utc(last)) < timedelta(hours=2) and all_present:
+        return False
+    ch = dict(prev_ch)
     for name, h in handles.items():
         try:
-            s = fetch(f"https://www.youtube.com/@{h}", 20).decode("utf8", "replace")
-            m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', s)
-                 or re.search(r'"externalId":"(UC[\w-]{22})"', s) or re.search(r'<meta itemprop="identifier" content="(UC[\w-]{22})"', s))
-            if m: ch[name] = {"channel": m.group(1), "handle": h}
+            try:
+                s = fetch(f"https://www.youtube.com/@{h}/live", 20).decode("utf8", "replace")
+            except Exception:
+                s = fetch(f"https://www.youtube.com/@{h}", 20).decode("utf8", "replace")
+            m = (
+                re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', s)
+                or re.search(r'"channelId":"(UC[\w-]{22})"', s)
+                or re.search(r'"externalId":"(UC[\w-]{22})"', s)
+                or re.search(r'<meta itemprop="identifier" content="(UC[\w-]{22})"', s)
+            )
+            vid = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', s)
+            is_live = bool(re.search(r'"isLive":true', s))
+            if m:
+                entry = {"channel": m.group(1), "handle": h}
+                if vid and is_live:
+                    entry["video"] = vid.group(1)
+                ch[name] = entry
         except Exception as e:
             print("tv lookup failed:", name, repr(e)[:80], file=sys.stderr)
+    if ch == prev_ch and os.path.exists(TV_OUT):
+        return False
     json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "channels": ch}, open(TV_OUT, "w"), indent=1)
     return True
 
+
 def main():
     now = datetime.now(timezone.utc)
-    try: old = json.load(open(FEED_OUT)).get("items", [])
-    except Exception: old = []
+    try:
+        old = json.load(open(FEED_OUT)).get("items", [])
+    except Exception:
+        old = []
     new = collect(now)
     items = merge(new, old, now)
     if len(new) == 0 and old:
-        print("no feed returned items; keeping previous file"); return
-    json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(items), "items": items},
-              open(FEED_OUT, "w"), ensure_ascii=False, separators=(",", ":"))
-    print(f"feed: {len(new)} fresh, {len(items)} kept")
+        print("no feed returned items; keeping previous file")
+    elif items == old and os.path.exists(FEED_OUT):
+        print(f"feed: {len(new)} fresh, {len(items)} kept (unchanged)")
+    else:
+        json.dump(
+            {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(items), "items": items},
+            open(FEED_OUT, "w"),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        print(f"feed: {len(new)} fresh, {len(items)} kept")
     print("tv refreshed" if refresh_tv(now) else "tv unchanged")
+
 
 if __name__ == "__main__":
     main()
