@@ -405,6 +405,23 @@ def merge(new, old, now):
     return capped[:MAX_ITEMS]
 
 
+DIRECT_HLS = {
+    "Al Jazeera English": "https://live-hls-aje-ak.getaj.net/AJE/index.m3u8",
+    "Al Jazeera Arabic": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+    "Al Arabiya": "https://shls-live-enc.edgenextcdn.net/out/v1/f5f319206ed740f9a831f2097c2ead23/index.m3u8",
+    "Sky News Arabia": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
+    "Asharq News": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8",
+    "i24NEWS English": "https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8",
+    "BBC News Arabic": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.m3u8",
+    "France 24 English": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+    "DW News": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+    "TRT World": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+    "Bloomberg TV": "https://www.bloomberg.com/media-manifest/streams/eu.m3u8",
+    "Sky News": "https://linear901-oo-hls0-prd-gtm.delivery.skycdp.com/17501/sde-fast-skynews/master.m3u8",
+    "CNBC Arabia": "https://cnbc-live.akamaized.net/cnbc/master.m3u8",
+}
+
+
 def refresh_tv(now):
     try:
         tv = json.load(open(TV_OUT))
@@ -428,10 +445,13 @@ def refresh_tv(now):
     prev_ch = tv.get("channels", {})
     last = tv.get("updated")
     all_present = all(name in prev_ch for name in handles)
-    if last and to_utc(last) and (now - to_utc(last)) < timedelta(hours=2) and all_present:
+    all_hls = all(prev_ch.get(name, {}).get("hls") == DIRECT_HLS.get(name) for name in handles)
+    if last and to_utc(last) and (now - to_utc(last)) < timedelta(hours=2) and all_present and all_hls:
         return False
     ch = dict(prev_ch)
     for name, h in handles.items():
+        hls_url = DIRECT_HLS.get(name)
+        existing = ch.get(name, {})
         try:
             try:
                 s = fetch(f"https://www.youtube.com/@{h}/live", 20).decode("utf8", "replace")
@@ -449,9 +469,19 @@ def refresh_tv(now):
                 entry = {"channel": m.group(1), "handle": h}
                 if vid and is_live:
                     entry["video"] = vid.group(1)
+                if hls_url:
+                    entry["hls"] = hls_url
+                ch[name] = entry
+            elif hls_url and existing:
+                entry = dict(existing)
+                entry["hls"] = hls_url
                 ch[name] = entry
         except Exception as e:
             print("tv lookup failed:", name, repr(e)[:80], file=sys.stderr)
+            if hls_url and existing:
+                entry = dict(existing)
+                entry["hls"] = hls_url
+                ch[name] = entry
     if ch == prev_ch and os.path.exists(TV_OUT):
         return False
     json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "channels": ch}, open(TV_OUT, "w"), indent=1)

@@ -2,7 +2,7 @@ name: Refresh headlines
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,9 +27,7 @@ jobs:
         run: |
           if git fetch --depth 1 origin claude/desk-data 2>/dev/null; then
             git show FETCH_HEAD:data/desk.json > /tmp/desk.json 2>/dev/null || true
-            if [ -s /tmp/desk.json ] && python -c "import json,sys;json.load(open('/tmp/desk.json'))"; then
-              cp /tmp/desk.json data/desk.json
-            fi
+            python scripts/sync_desk.py /tmp/desk.json
           fi
       - name: Commit if changed
         run: |
