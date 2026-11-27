@@ -1,0 +1,42 @@
+name: Refresh headlines
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-headlines
+  cancel-in-progress: false
+
+jobs:
+  headlines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect headlines
+        run: python scripts/fetch_feeds.py
+      - name: Pick up the latest desk analysis
+        run: |
+          if git fetch --depth 1 origin claude/desk-data 2>/dev/null; then
+            git show FETCH_HEAD:data/desk.json > /tmp/desk.json 2>/dev/null || true
+            if [ -s /tmp/desk.json ] && python -c "import json,sys;json.load(open('/tmp/desk.json'))"; then
+              cp /tmp/desk.json data/desk.json
+            fi
+          fi
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feed.json data/tv.json data/desk.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh headlines and desk data"
+          git pull --rebase --autostash
+          git push
