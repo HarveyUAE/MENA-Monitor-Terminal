@@ -486,7 +486,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 :where([data-density="compact"]) table.t th,:where([data-density="compact"]) table.t td{padding:6px 9px;font-size:13px}
 @supports not (scrollbar-color:auto){html,.scroll,.heatwrap,.feed.tall,.drawer .db,.rail,.cmd ul{scrollbar-width:auto}html::-webkit-scrollbar,.scroll::-webkit-scrollbar,.heatwrap::-webkit-scrollbar,.feed.tall::-webkit-scrollbar,.drawer .db::-webkit-scrollbar,.rail::-webkit-scrollbar,.cmd ul::-webkit-scrollbar{width:10px;height:10px}html::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb,.heatwrap::-webkit-scrollbar-thumb,.feed.tall::-webkit-scrollbar-thumb,.drawer .db::-webkit-scrollbar-thumb,.rail::-webkit-scrollbar-thumb,.cmd ul::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:5px}html::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track,.heatwrap::-webkit-scrollbar-track,.feed.tall::-webkit-scrollbar-track,.drawer .db::-webkit-scrollbar-track,.rail::-webkit-scrollbar-track,.cmd ul::-webkit-scrollbar-track{background:var(--scrollbar-track)}}
 .ovgrid{grid-auto-flow:row dense;align-items:start}
-.ovgrid [data-pid]{order:var(--panel-order)}
+.grid.ovgrid [data-pid]{order:var(--panel-order)}
 .ovgrid:is(.custom-layout,.editing){align-items:stretch}
 .ov-stack{display:contents}
 .overview-tv .pad{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
