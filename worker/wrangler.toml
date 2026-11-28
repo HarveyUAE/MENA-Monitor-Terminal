@@ -1,0 +1,16 @@
+name = "mena-desk"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Runs the repository's refresh workflows every 15 minutes (GitHub's own scheduler skips many runs).
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+ALLOWED_ORIGIN = "https://harveyuae.github.io"
+GITHUB_REPO = "HarveyUAE/MENA-Monitor-Terminal"
+GEMINI_MODEL = "gemini-flash-latest"
+REFRESH_WORKFLOWS = "refresh-headlines.yml,refresh-situation.yml"
+
+# Secrets are set with `wrangler secret put NAME` or in the dashboard, never in this file:
+#   GEMINI_API_KEY, GITHUB_TOKEN, FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional)

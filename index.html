@@ -16,6 +16,7 @@
 <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dp=localStorage.getItem("menaDisp");if(dp!=='"paper"')document.documentElement.classList.add("term");var dn=localStorage.getItem("menaDensity");if(dn==='"compact"'||dn==="compact")document.documentElement.dataset.density="compact";}catch(e){}})()</script>
 <link rel="stylesheet" href="situation.css">
 <link rel="stylesheet" href="map.css">
+<meta name="mena-worker" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -874,7 +875,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 </section>
 
 <section class="view" data-view="ask" hidden>
-  <div class="vhead"><div><h1 tabindex="-1">Ask the desk</h1><p>Analysis from Claude grounded in the desk's current tape, wire, scenarios, scores, brief and deep dive, citing desk items by number. Unreviewed AI analysis: verify before use.</p></div></div>
+  <div class="vhead"><div><h1 tabindex="-1">Ask the desk</h1><p>AI analysis grounded in the desk's current tape, wire, scenarios, scores, brief and deep dive, citing desk items by number. Unreviewed AI analysis: verify before use.</p></div></div>
   <div class="grid">
     <div class="card ask c8"><div class="presets" id="presets"></div><textarea id="aq" aria-label="Question for the desk">How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?</textarea><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="ago" style="min-height:44px;padding:0 18px">Ask the desk</button><button class="btn" id="aCopy" hidden>Copy</button><button class="btn" id="aSave" hidden>Save as note</button></div><p class="note" id="astate"></p><div class="out" id="aout" hidden></div><div id="aRefs"></div></div>
     <div class="card c4"><div class="ch"><h2>My notes</h2><p>Saved in this browser</p></div><ul class="list" id="notes"><li class="empty">Saved answers appear here.</li></ul></div>
@@ -2404,7 +2405,20 @@ const P=[["Hormuz: one more month","How would a further month of Hormuz restrict
 $("presets").innerHTML=P.map((p,i)=>`<button class="btn sm" data-i="${i}">${p[0]}</button>`).join("");
 $("presets").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)$("aq").value=P[b.dataset.i][1]});
 let sample=null,ctl=null,lastAns=null,REFS=[];
-use("sample").then(s=>{sample=s;if(!s){$("ago").textContent="Copy grounded prompt for Claude / ChatGPT";$("astate").textContent="Built-in AI sampling runs inside Claude Desktop. On the public web edition, clicking above builds and copies a full ICD-203 grounded prompt with numbered desk sources for Claude, ChatGPT, or Gemini."}});
+// On the public site, the edge worker (meta "mena-worker") answers with Gemini, streaming the reply.
+const ASK_WORKER=(()=>{try{const u=new URL(document.querySelector('meta[name="mena-worker"]')?.content||"");return u.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(u.hostname)?u.href.replace(/\/+$/,""):""}catch{return ""}})();
+async function workerSample(prompt,{signal,onText}={}){
+  const r=await fetch(ASK_WORKER+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt}),signal,credentials:"omit"});
+  if(r.status===429)throw Object.assign(Error("rate limited"),{code:"rate_limited"});
+  if(!r.ok||!r.body)throw Error("ask failed "+r.status);
+  const reader=r.body.getReader(),dec=new TextDecoder();let buf="",text="",finish="";
+  for(;;){const {done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});
+    const lines=buf.split("\n");buf=lines.pop();
+    for(const line of lines){const d=line.trim();if(!d.startsWith("data:"))continue;const v=d.slice(5).trim();if(v==="[DONE]")continue;
+      try{const j=JSON.parse(v);const c=j.choices?.[0];if(c?.delta?.content){text+=c.delta.content;onText?.({text})}if(c?.finish_reason)finish=c.finish_reason}catch{}}}
+  return {text,truncated:finish==="length"};
+}
+use("sample").then(s=>{sample=s||(ASK_WORKER?workerSample:null);if(!s&&ASK_WORKER){$("astate").textContent="Answers come from Gemini through the desk's server, grounded in the desk items below. Unreviewed AI analysis: verify before use.";return}if(!s){$("ago").textContent="Copy grounded prompt for Claude / ChatGPT";$("astate").textContent="Built-in AI sampling runs inside Claude Desktop. On the public web edition, clicking above builds and copies a full ICD-203 grounded prompt with numbered desk sources for Claude, ChatGPT, or Gemini."}});
 function buildRefs(){const R=[];news.slice(0,12).forEach(x=>R.push({k:"news",t:x.title,s:x.source,u:x.url}));research.slice(0,6).forEach(x=>R.push({k:"research",t:x.title,s:x.org,u:x.url}));arr(briefs[0]?.sources).forEach(x=>R.push({k:"brief source",t:x.t,s:"",u:x.url}));return R}
 function buildAskPrompt(q){
   REFS=buildRefs();const b=briefs[0],r=reports[0];const ctxs=[snap?"Market tape as of "+(snap.asOf||"")+": "+JSON.stringify(arr(snap.kpis).map(k=>({l:k.label,v:k.value+" "+(k.unit||""),d:k.delta})))+"\nTheatre levels: "+JSON.stringify(snap.theatres||{}):"",scen?"Scenarios ("+scen.title+"), current state: "+(scen.currentState||"")+" Cases: "+JSON.stringify(arr(scen.cases).map(c=>({name:c.name,prob:c.prob,threshold:c.threshold,markets:c.markets,signposts:arr(c.signposts).map(s=>s.text+" ["+s.status+"]")}))):"",score?"Scorecards (1 low-10 severe, weighted overall): "+JSON.stringify(arr(score.countries).map(c=>({n:c.name,overall:+overall(c).toFixed(1),...Object.fromEntries(dims().map(k=>[k,c[k]]))}))):"",b?"Brief "+b.date+": "+b.bottomLine:"",r?"Deep dive '"+r.title+"': "+arr(r.keyFindings).join(" "):"","NUMBERED DESK ITEMS (cite as [n]):\n"+REFS.map((x,i)=>`[${i+1}] ${x.t} (${x.s||x.k})`).join("\n")].filter(Boolean).join("\n\n");

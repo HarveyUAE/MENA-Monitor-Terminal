@@ -12,8 +12,12 @@
   const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
   const EONET = "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&days=10&bbox=-20,46,66,-2";
   const BOX = {w:-20, s:-2, e:66, n:46};
-  // adsb.lol sends no CORS headers, so live flight data goes through the public relay the wire already uses.
+  // adsb.lol sends no CORS headers. With the edge worker configured (meta "mena-worker"), flight data,
+  // fires and outages come from it; otherwise flights go through the public relay the wire already uses.
+  const WORKER = (() => { try { const u = new URL(document.querySelector('meta[name="mena-worker"]')?.content || ""); return u.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(u.hostname) ? u.href.replace(/\/+$/, "") : ""; } catch { return ""; } })();
   const RELAY = "https://allorigins.hexlet.app/raw?cacheMaxAge=60&url=";
+  const ISO_NAME = {AE:"UAE", SA:"Saudi Arabia", QA:"Qatar", KW:"Kuwait", OM:"Oman", BH:"Bahrain", EG:"Egypt", IQ:"Iraq", JO:"Jordan",
+    IR:"Iran", IL:"Israel", PS:"Palestine", TR:"Turkey", LB:"Lebanon", SD:"Sudan", YE:"Yemen", SY:"Syria", LY:"Libya", TN:"Tunisia", DZ:"Algeria", MA:"Morocco"};
   const ADSB = "https://api.adsb.lol/v2/";
   // Centres of 250 nm sampling circles that together cover most MENA airspace.
   const HOME = {center:[42, 27.5], zoom:3.6};
@@ -25,6 +29,7 @@
     ["risk", "Intelligence", "Country risk score", "#e57373", "fill"],
     ["maritime", "Intelligence", "Maritime incidents", "#00e5ff", "point"],
     ...Object.entries(TAG_COLORS).map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", tag, color, "wire"]),
+    ["outages", "Infrastructure", "Internet outages (Cloudflare Radar)", "#7c4dff", "point", "worker"],
     ["chokepoints", "Infrastructure", "Chokepoints", "#fdd835", "point"],
     ["energy", "Infrastructure", "Energy terminals", "#ff9800", "point"],
     ["pipelines", "Infrastructure", "Pipelines (approx.)", "#ff7043", "line"],
@@ -36,13 +41,14 @@
     ["gps", "Air", "GPS interference (6 h)", "#ffea00", "fill"],
     ["quakes", "Natural", "Earthquakes M4.5+", "#f06292", "point"],
     ["natural", "Natural", "Fires, storms & dust (NASA)", "#ff8a65", "point"],
+    ["fires", "Natural", "Satellite fire detections (NASA FIRMS, 24 h)", "#ff3d00", "point", "worker"],
   ];
   const WIRE = LAYERS.filter(l => l[4] === "wire").map(l => l[0]);
   const PRESETS = {
-    default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "aircraft-emg", "quakes"],
-    conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear"],
+    default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "aircraft-emg", "outages", "quakes"],
+    conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear", "outages", "fires"],
     shipping: ["maritime", "w-shipping", "chokepoints", "energy", "pipelines", "cables", "gps"],
-    energy: ["w-energy", "w-markets", "energy", "pipelines", "chokepoints"],
+    energy: ["w-energy", "w-markets", "energy", "pipelines", "chokepoints", "fires"],
     military: ["maritime", "w-conflict", "bases", "nuclear", "chokepoints", "aircraft-mil", "aircraft-emg", "gps"],
     all: LAYERS.map(l => l[0]),
     minimal: ["risk", "maritime", "chokepoints"],
@@ -85,7 +91,8 @@
 
   // ---------- state ----------
   const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null};
-  const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
+  const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
+  const available = id => WORKER || LAYERS.find(l => l[0] === id)?.[5] !== "worker";
   let map, loadingLib, refreshTimer, popup, saveTimer, styleDark;
 
   function readHash() {
@@ -196,7 +203,7 @@
   const inBox = a => Number.isFinite(a.lat) && Number.isFinite(a.lon) && a.lon >= BOX.w && a.lon <= BOX.e && a.lat >= BOX.s && a.lat <= BOX.n;
   // A plain GET: cache options add a Cache-Control header, which triggers a preflight the relay refuses.
   const viaRelay = async path => {
-    const r = await fetch(RELAY + encodeURIComponent(ADSB + path), {credentials:"omit", signal:AbortSignal.timeout(15000)});
+    const r = await fetch(WORKER ? `${WORKER}/adsb/${path}` : RELAY + encodeURIComponent(ADSB + path), {credentials:"omit", signal:AbortSignal.timeout(15000)});
     if (!r.ok) throw Error("relay " + r.status);
     return r.json();
   };
@@ -238,6 +245,32 @@
       if (ok) { data.aircraft = [...planes.values()]; data.loaded.air = new Date(now).toISOString(); delete data.errors.air; } else data.errors.air = true;
     } else data.aircraft = [];
   }
+  // Fires and outages need keys, so they come only from the edge worker.
+  async function loadWorkerLayers() {
+    if (!WORKER) return;
+    const [f, o] = await Promise.allSettled([
+      state.layers.has("fires") ? getJson(WORKER + "/firms", 20000) : null,
+      state.layers.has("outages") ? getJson(WORKER + "/outages", 20000) : null,
+    ]);
+    if (state.layers.has("fires")) {
+      if (f.status === "fulfilled" && f.value?.features) { data.fires = f.value; data.loaded.fires = f.value.generatedAt; delete data.errors.fires; }
+      else data.errors.fires = true;
+    }
+    if (state.layers.has("outages")) {
+      if (o.status === "fulfilled" && Array.isArray(o.value?.items)) {
+        data.outages = o.value.items.flatMap((x, i) => {
+          const name = ISO_NAME[x.country], place = D.places.find(p => p[0] === name), t = Date.parse(x.start);
+          if (!place || !Number.isFinite(t)) return [];
+          const cause = String(x.cause || "Outage").toLowerCase().replace(/_/g, " ");
+          return [{id:"o" + x.country + t + i, layer:"outages", title:`${name}: internet outage (${cause})`, source:"Cloudflare Radar",
+                   url:x.url || "https://radar.cloudflare.com/outage-center", time:t, tag:"Outage", where:x.end ? "Ended " + timeFmt.format(Date.parse(x.end)) + " Dubai" : "Ongoing",
+                   note:x.description, asns:x.asns, approx:true, pt:jitter([place[1], place[2]], x.country + t, 0.6)}];
+        });
+        data.loaded.outages = o.value.generatedAt; delete data.errors.outages;
+      } else data.errors.outages = true;
+    }
+  }
+
   // GPS interference comes from data/layers/gps.json, built server-side by scripts/gps_scan.py:
   // area queries through the browser relay are too slow. Snapshots older than 12 hours are hidden.
   async function loadGps() {
@@ -261,7 +294,7 @@
   const staticPoints = (rows, layer, color) => ({type:"FeatureCollection", features:rows.map(([name, lon, lat, note, link]) => ({
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
   // Aircraft are current positions, so the time window does not apply to them.
-  const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft];
+  const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
   const timed = () => allItems().filter(i => state.layers.has(i.layer) && (i.live || inWindow(i)));
 
   function sources() {
@@ -275,6 +308,8 @@
       aircraft:{type:"FeatureCollection", features:data.aircraft.filter(i => state.layers.has(i.layer)).map(i =>
         point(i, {color:i.layer === "aircraft-emg" ? "#ff1744" : "#b39ddb", track:i.track, emergency:i.layer === "aircraft-emg"}))},
       gps:state.layers.has("gps") && data.gps ? data.gps : {type:"FeatureCollection", features:[]},
+      outages:{type:"FeatureCollection", features:state.layers.has("outages") ? data.outages.filter(i => !i.where.startsWith("Ended") || inWindow(i)).map(i => point(i, {color:"#7c4dff"})) : []},
+      fires:state.layers.has("fires") && data.fires ? {type:"FeatureCollection", features:data.fires.features.map((f, i) => ({...f, properties:{...f.properties, id:"f" + i, layer:"fires", title:"Fire detection"}}))} : {type:"FeatureCollection", features:[]},
     };
   }
 
@@ -316,6 +351,12 @@
     map.addLayer({id:"gps", type:"fill", source:"gps", paint:{
       "fill-color":["match", ["get", "level"], "high", "#ff1744", "#ffea00"], "fill-opacity":0.32,
       "fill-outline-color":["match", ["get", "level"], "high", "#ff1744", "#ffd600"]}});
+    add("fires", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"fires", type:"circle", source:"fires", paint:{
+      "circle-radius":["interpolate", ["linear"], ["get", "frp"], 0, 2, 50, 4, 300, 7], "circle-color":["interpolate", ["linear"], ["get", "frp"], 0, "#ffab00", 60, "#ff3d00", 300, "#d50000"],
+      "circle-opacity":0.85, "circle-stroke-width":0}});
+    add("outages", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"outages", type:"circle", source:"outages", paint:{"circle-radius":8, "circle-color":"rgba(124,77,255,0.35)", "circle-stroke-color":"#7c4dff", "circle-stroke-width":2}});
     add("quakes", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"quakes", type:"circle", source:"quakes", paint:{
       "circle-radius":["interpolate", ["linear"], ["get", "mag"], 4.5, 5, 7, 14], "circle-color":"rgba(240,98,146,0.25)",
@@ -354,7 +395,7 @@
     return {width:size, height:size, data:img.data};
   }
 
-  const CLICKABLE = ["aircraft", "maritime", "wire", "quakes", "natural", "chokepoints", "energy", "bases", "nuclear", "gps", "pipelines", "cables", "risk-fill"];
+  const CLICKABLE = ["aircraft", "maritime", "outages", "wire", "quakes", "natural", "fires", "chokepoints", "energy", "bases", "nuclear", "gps", "pipelines", "cables", "risk-fill"];
   function bindEvents() {
     for (const id of CLICKABLE) {
       map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
@@ -386,7 +427,19 @@
         <p>Measured from the position accuracy (NIC) that aircraft broadcast over ADS-B in this 1° square over the last ${esc(data.gpsCoverage?.split(" over ")[1] || "6 h")}. Above 10% usually indicates jamming or spoofing.</p>
         <div class="mp-meta">Source: adsb.lol · scan ${data.loaded.gps ? esc(timeFmt.format(Date.parse(data.loaded.gps))) + " Dubai" : ""}</div>`;
     }
+    if (layer === "fires") {
+      return `<div class="mp-tag" style="--c:#ff3d00">Satellite fire detection · ${esc(p.confidence)} confidence</div>
+        <b>Fire radiative power ${esc(Math.round(p.frp))} MW</b>
+        <div class="mp-meta">Detected ${esc(timeFmt.format(Date.parse(p.time)))} Dubai (${esc(p.daynight)} pass) · NASA FIRMS VIIRS</div>
+        <p>Heat detected from orbit. In this region many persistent detections are gas flares or industrial sites rather than strikes or wildfires; check against reporting.</p>`;
+    }
     const item = itemById(p.id);
+    if (item?.layer === "outages") {
+      return `<div class="mp-tag" style="--c:#7c4dff">Internet outage · Cloudflare Radar</div><b>${esc(item.title)}</b>
+        <div class="mp-meta">Started ${esc(timeFmt.format(item.time))} Dubai · ${esc(item.where)}</div>
+        ${item.note ? `<p>${esc(item.note)}</p>` : ""}${item.asns?.length ? `<div class="mp-meta">Networks: ${esc(item.asns.join(", "))}</div>` : ""}
+        <div class="mp-acts"><a class="btn sm pri" href="${esc(safeUrl(item.url) || "https://radar.cloudflare.com/outage-center")}" target="_blank" rel="noopener">Details ↗</a></div>`;
+    }
     if (item?.live) {
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)} aircraft · live</div><b>${esc(item.title)}</b>
         <div class="mp-meta">${esc(item.where)}${item.reg ? " · " + esc(item.reg) : ""}${item.type ? " · " + esc(item.type) : ""}</div>
@@ -433,13 +486,14 @@
     c.chokepoints = D.chokepoints.length; c.energy = D.energy.length; c.bases = D.bases.length; c.nuclear = D.nuclear.length;
     c.pipelines = D.pipelines.length; c.cables = data.cables?.features?.length || 0; c.risk = data.risk?.features?.length || 0;
     for (const a of data.aircraft) c[a.layer] = (c[a.layer] || 0) + 1;
+    c.outages = data.outages.length; c.fires = data.fires?.features?.length || 0;
     c.gps = data.gps?.features?.length || 0;
     return c;
   }
   function renderControls() {
     const c = counts();
     const groups = [...new Set(LAYERS.map(l => l[1]))];
-    $("mapLayers").innerHTML = groups.map(g => `<fieldset><legend>${esc(g)}</legend>${LAYERS.filter(l => l[1] === g).map(([id,, label, color]) =>
+    $("mapLayers").innerHTML = groups.map(g => `<fieldset><legend>${esc(g)}</legend>${LAYERS.filter(l => l[1] === g && available(l[0])).map(([id,, label, color]) =>
       `<label class="ml-row"><input type="checkbox" data-map-layer="${id}" ${state.layers.has(id) ? "checked" : ""}>
         <i style="--c:${color}"></i><span>${esc(label)}</span><small>${c[id] ?? 0}</small></label>`).join("")}</fieldset>`).join("") +
       `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
@@ -474,6 +528,7 @@
     render(); saveHash();
     // Fetch live air data when an air layer is newly switched on.
     if (["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id) && !airBefore.includes(id))) loadAir(true).then(render);
+    if (WORKER && ((state.layers.has("fires") && !data.fires) || (state.layers.has("outages") && !data.loaded.outages))) loadWorkerLayers().then(render);
   }
   view.addEventListener("change", e => {
     const box = e.target.closest("[data-map-layer]");
@@ -507,7 +562,7 @@
   async function refresh(force) {
     $("mapRefresh")?.setAttribute("aria-busy", "true");
     data.errors = {};
-    await Promise.all([loadCore(), loadLive(), loadAir(force)]).catch(() => {});
+    await Promise.all([loadCore(), loadLive(), loadAir(force), loadWorkerLayers()]).catch(() => {});
     $("mapRefresh")?.removeAttribute("aria-busy");
     render();
     if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
@@ -554,7 +609,7 @@
   window.menaMapCommands = () => [
     ...Object.entries(PRESET_LABELS).map(([k, label]) => ({g:"Map", t:`Map preset: ${label}`, s:`${PRESETS[k].length} layers`,
       run:() => onMap(() => setLayers(PRESETS[k], k), `/${state.window}/${k}`)})),
-    ...LAYERS.map(([id,, label]) => ({g:"Map", t:`${state.layers.has(id) ? "Hide" : "Show"} layer: ${label}`, s:"Live map layer",
+    ...LAYERS.filter(l => available(l[0])).map(([id,, label]) => ({g:"Map", t:`${state.layers.has(id) ? "Hide" : "Show"} layer: ${label}`, s:"Live map layer",
       run:() => onMap(() => { const n = new Set(state.layers); n.has(id) ? n.delete(id) : n.add(id); setLayers([...n]); })})),
     ...Object.keys(WINDOWS).map(w => ({g:"Map", t:`Map window: last ${w}`, s:"Show events from this period",
       run:() => onMap(() => { state.window = w; render(); saveHash(); })})),
