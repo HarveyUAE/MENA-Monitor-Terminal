@@ -365,14 +365,22 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .sheet a{display:flex;justify-content:space-between;padding:11px 6px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
 .fresh{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px}
 .fresh b{color:var(--ink);font-weight:600}.fresh.old{border-color:#e0a21b;background:color-mix(in srgb,#e0a21b 8%,var(--panel))}
-.ticker{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
+.ticker{--ticker-gap:36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
 .ticker .lbl{font:700 11.5px "IBM Plex Sans",sans-serif;background:var(--bad);color:#fff;padding:5px 8px;letter-spacing:.04em;border-radius:4px;justify-self:start}
 .ticker-story{font:600 14px/1.4 "IBM Plex Sans",sans-serif;background:none;border:0;color:var(--ink);text-align:left;padding:0;cursor:pointer}
 .ticker-story:hover,.ticker-story:focus-visible{text-decoration:underline;color:var(--data)}
 .ticker .src{font-size:12px;color:var(--mute);line-height:1.4}
+.ticker[data-crawling] .ticker-headline{overflow:hidden}
+.ticker[data-crawling] .ticker-track,.ticker-following{display:flex;align-items:center;gap:var(--ticker-gap);width:max-content}
+.ticker[data-crawling] .ticker-item{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.ticker-following .ticker-item{position:relative;cursor:pointer}
+.ticker-following .ticker-item::before{content:"";position:absolute;left:calc(var(--ticker-gap) / -2);top:50%;width:4px;height:4px;border-radius:50%;background:var(--data)}
 .ticker-nav{display:flex;align-items:center;gap:7px}
-.ticker-nav .ib{justify-content:center;min-width:max(30px,var(--target-size));font-size:20px;line-height:1;border-color:var(--line)}
+.ticker-nav .ib{justify-content:center;min-width:32px;font-size:20px;line-height:1;border-color:var(--line);color:var(--ink)}
+.ticker-pause svg{width:14px;height:14px}
+.ticker-pause[data-paused=true] .pause-icon,.ticker-pause:not([data-paused=true]) .play-icon{display:none}
 .ticker-count{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);min-width:7ch;text-align:center}
+@media(max-width:760px),(any-pointer:coarse){.ticker-nav .ib,.overview-tv #overviewPlay{min-inline-size:44px;min-block-size:44px}}
 @media(max-width:600px){.ticker{grid-template-columns:minmax(0,1fr) auto}.ticker-headline{grid-column:1/-1;grid-row:2}.ticker-nav{grid-column:2;grid-row:1}}
 mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .preset{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.preset button{border:0;background:var(--panel);color:var(--ink);font:600 13px "IBM Plex Sans",sans-serif;padding:7px 12px;cursor:pointer;min-block-size:max(var(--target-size),36px)}.preset button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
@@ -489,6 +497,9 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 .grid.ovgrid [data-pid]{order:var(--panel-order)}
 .ovgrid:is(.custom-layout,.editing){align-items:stretch}
 .ov-stack{display:contents}
+.overview-tv-shortcut{display:none}
+@media(max-width:760px){.overview-tv-shortcut{display:inline-flex;min-block-size:44px}}
+@media(max-width:360px){.view[data-view="overview"] .acts .btn{padding-inline:8px;font-size:12px}}
 .overview-tv .pad{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
 .overview-tv video{display:block;width:100%;aspect-ratio:16/9;background:#05080c}
 .overview-tv .note{margin:0}
@@ -538,16 +549,22 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview">
-  <div class="vhead"><div><h1 tabindex="-1">Command centre</h1><p class="headline" id="headline">Loading the latest assessment…</p></div><div class="acts"><button class="btn" id="layoutBtn" aria-pressed="false" title="Move, resize, remove or add panels">Customize layout</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
+  <div class="vhead"><div><h1 tabindex="-1">Command centre</h1><p class="headline" id="headline">Loading the latest assessment…</p></div><div class="acts"><button type="button" class="btn overview-tv-shortcut" id="overviewTVJump" aria-label="Go to Al Jazeera English live TV" hidden>Al Jazeera ↓</button><button class="btn" id="layoutBtn" aria-pressed="false" title="Move, resize, remove or add panels">Customize layout</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
   <div class="card bankonly" id="soWhatCard" style="margin-bottom:12px"><div class="ch"><h2>So what for the book</h2><p>Desk judgment, sourced</p></div><ul class="list" id="soWhat"></ul></div>
   <div class="topmeta" id="topMeta"><div class="snapban" id="snapBan" hidden><b>Live public edition.</b> Headlines refresh every 15 minutes; the brief, scenarios and scores update every 2–6 hours. Analysis from public sources; not investment advice.</div><div class="fresh" id="freshBar"><span id="fresh"><span class="dot"></span>Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
   <div class="ticker" id="ticker" role="region" aria-label="Latest headlines" hidden>
     <span class="lbl">LATEST</span>
-    <div class="ticker-headline" aria-live="polite"><button type="button" class="ticker-story" id="tickerStory"></button><div class="src" id="tickerSource"></div></div>
+    <div class="ticker-headline" id="tickerViewport">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-item" id="tickerCurrent" aria-live="off"><button type="button" class="ticker-story" id="tickerStory"></button><div class="src" id="tickerSource"></div></div>
+        <div class="ticker-following" id="tickerFollowing" aria-hidden="true" hidden></div>
+      </div>
+    </div>
     <div class="ticker-nav" role="group" aria-label="Browse headlines">
       <button type="button" class="ib" id="tickerPrev" aria-label="Previous headline">‹</button>
-      <span class="ticker-count" id="tickerCount"></span>
+      <button type="button" class="ib ticker-pause" id="tickerPause" aria-label="Pause headlines" title="Pause headlines"><svg class="pause-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg><svg class="play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2l9 6-9 6z"/></svg></button>
       <button type="button" class="ib" id="tickerNext" aria-label="Next headline">›</button>
+      <span class="ticker-count" id="tickerCount"></span>
     </div>
   </div>
   <div class="since" id="since" hidden></div>
@@ -842,7 +859,8 @@ function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelect
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"overview"};
 let pendingCountry=null;
-function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;if(v!=="overview")stopOverviewTV();
+function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;
+  if(v!=="overview"){stopOverviewTV();stopTickerCrawl()}else if(tickerStories.length&&!tickerAnimation){paintTicker()}
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
   if(v==="wires")watchReg();if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
@@ -931,7 +949,10 @@ function applyLayout(){
     el.style.setProperty("--panel-width",w);
     el.style.setProperty("--panel-height",h);
     el.hidden=lay.hidden.includes(id)||(el.classList.contains("bankonly")&&preset!=="bank")||(el.classList.contains("geoonly")&&preset==="bank");
-    if(id==="overview-tv"&&el.hidden)stopOverviewTV();
+    if(id==="overview-tv"){
+      $("overviewTVJump").hidden=el.hidden;
+      if(el.hidden)stopOverviewTV();
+    }
     if(el.querySelector(".pctl"))return;
     const header=el.querySelector(".ch .tools")||el.querySelector(".ch")||el;
     const controls=document.createElement("span");
@@ -970,32 +991,95 @@ function applyPreset(){setTimeout(applyLayout,0);document.body.classList.toggle(
 document.addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(!b)return;preset=b.dataset.preset;store.set("menaPreset",preset);applyPreset();renderOvExtras();renderTape();window.scrollTo({top:0,behavior:"smooth"});toast(preset==="bank"?"Bank risk desk: so-what, book impact, chokepoints and alerts moved to the top":"Geopolitics desk: map, theatres and competing interpretations first")});
 function renderOvExtras(){const cs=arr(scen?.cases).filter(c=>c.impact);const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact)))];$("ovImpact").innerHTML=cs.length?`<thead><tr><th>Exposure</th>${cs.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${esc(c.prob)}%</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${cs.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:"";
   const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);$("ovDis").innerHTML=D.length?D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="font-size:14.5px;margin-bottom:4px"><button class="fn" style="font-size:14.5px;vertical-align:baseline;color:var(--ink)" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as the desk logs them.</p>`}
-let tickerStories=[],tickerIndex=0;
+const TICKER_PIXELS_PER_SECOND=32;
+const ticker=$("ticker"),tickerStory=$("tickerStory"),tickerSource=$("tickerSource");
+const tickerViewport=$("tickerViewport"),tickerTrack=$("tickerTrack"),tickerFollowing=$("tickerFollowing");
+const tickerPause=$("tickerPause"),tickerMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let tickerStories=[],tickerIndex=0,tickerAnimation=null,tickerHovered=false;
+let tickerPaused=tickerMotion.matches||store.get("menaTickerPaused",false);
 const tickerKey=x=>x?.url||x?.title;
-function paintTicker(){
-  const x=tickerStories[tickerIndex],story=$("tickerStory");
-  story.dataset.rd="n:"+news.indexOf(x);
+const tickerMeta=x=>[x.source,fmtT(x.t)].filter(Boolean).join(" · ");
+function stopTickerCrawl(){
+  tickerAnimation?.cancel();
+  tickerAnimation=null;
+  tickerHovered=false;
+}
+function paintTicker(resumeAt=0){
+  tickerAnimation?.cancel();
+  tickerAnimation=null;
+  const x=tickerStories[tickerIndex],canCrawl=!tickerPaused&&tickerStories.length>1&&tickerViewport.clientWidth>0;
+  ticker.toggleAttribute("data-crawling",canCrawl);
+  tickerFollowing.hidden=!canCrawl;
+  $("tickerCurrent").setAttribute("aria-live",canCrawl?"off":"polite");
+  const action=tickerPaused?"Resume headlines":"Pause headlines";
+  tickerPause.dataset.paused=String(tickerPaused);
+  tickerPause.setAttribute("aria-label",action);
+  tickerPause.title=action;
+  tickerStory.dataset.rd="n:"+news.indexOf(x);
   const title=hl(x.title);
-  if(story.innerHTML!==title)story.innerHTML=title;
-  $("tickerSource").textContent=[x.source,fmtT(x.t)].filter(Boolean).join(" · ");
+  if(tickerStory.innerHTML!==title)tickerStory.innerHTML=title;
+  tickerSource.textContent=tickerMeta(x);
   $("tickerCount").textContent=`${tickerIndex+1} / ${tickerStories.length}`;
+  if(!canCrawl)return;
+
+  const upcoming=Array.from({length:6},(_,offset)=>tickerStories[(tickerIndex+1+offset)%tickerStories.length]);
+  tickerFollowing.innerHTML=upcoming.map(item=>`<span class="ticker-item" data-rd="n:${news.indexOf(item)}"><span class="ticker-story">${hl(item.title)}</span><span class="src">${esc(tickerMeta(item))}</span></span>`).join("");
+  const distance=tickerFollowing.firstElementChild.getBoundingClientRect().left-tickerStory.getBoundingClientRect().left;
+  const duration=1000*distance/TICKER_PIXELS_PER_SECOND;
+  tickerAnimation=tickerTrack.animate([{transform:"translateX(0)"},{transform:`translateX(-${distance}px)`}],{duration,fill:"forwards"});
+  tickerAnimation.currentTime=Math.min(resumeAt,Math.max(0,duration-1));
+  if(tickerHovered)tickerAnimation.pause();
+  tickerAnimation.onfinish=()=>{
+    tickerIndex=(tickerIndex+1)%tickerStories.length;
+    paintTicker();
+  };
 }
 function renderTicker(){
   const cutoff=Date.now()-36*3600e3,selected=tickerKey(tickerStories[tickerIndex]);
   tickerStories=news.filter(x=>new Date(x.t).getTime()>cutoff)
     .sort((a,b)=>(Number(b.weight)>=3)-(Number(a.weight)>=3)||String(b.t).localeCompare(a.t)).slice(0,20);
-  $("ticker").hidden=!tickerStories.length;
-  $("tickerPrev").disabled=$("tickerNext").disabled=tickerStories.length<2;
-  if(!tickerStories.length)return;
-  tickerIndex=Math.max(0,tickerStories.findIndex(x=>tickerKey(x)===selected));
-  paintTicker();
+  ticker.hidden=!tickerStories.length;
+  $("tickerPrev").disabled=$("tickerNext").disabled=tickerPause.disabled=tickerStories.length<2;
+  if(!tickerStories.length){
+    stopTickerCrawl();
+    return;
+  }
+  const retained=tickerStories.findIndex(x=>tickerKey(x)===selected);
+  tickerIndex=Math.max(0,retained);
+  paintTicker(retained>=0?tickerAnimation?.currentTime||0:0);
 }
 function stepTicker(step){
   tickerIndex=(tickerIndex+step+tickerStories.length)%tickerStories.length;
+  tickerPaused=true;
   paintTicker();
 }
 $("tickerPrev").addEventListener("click",()=>stepTicker(-1));
 $("tickerNext").addEventListener("click",()=>stepTicker(1));
+tickerPause.addEventListener("click",()=>{
+  tickerPaused=!tickerPaused;
+  store.set("menaTickerPaused",tickerPaused);
+  paintTicker();
+});
+tickerMotion.addEventListener("change",({matches})=>{
+  if(!matches)return;
+  tickerPaused=true;
+  if(tickerStories.length)paintTicker();
+});
+tickerStory.addEventListener("focus",()=>{
+  if(tickerPaused||!tickerStory.matches(":focus-visible"))return;
+  tickerPaused=true;
+  paintTicker();
+});
+tickerViewport.addEventListener("pointerenter",e=>{
+  if(e.pointerType!=="mouse")return;
+  tickerHovered=true;
+  tickerAnimation?.pause();
+});
+tickerViewport.addEventListener("pointerleave",e=>{
+  if(e.pointerType!=="mouse")return;
+  tickerHovered=false;
+  tickerAnimation?.play();
+});
 const RUNS_UTC=[3,5,7,9,11,13,15,21];function nextRefresh(){const n=new Date();const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),0,11));for(let i=0;i<72;i++){if(d>n&&RUNS_UTC.includes(d.getUTCHours()))return d;d.setUTCHours(d.getUTCHours()+1)}return d}
 function renderFreshBar(){if(!snap)return;const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;const nx=nextRefresh();const srcN=new Set(news.map(x=>x.source).concat(research.map(x=>x.org))).size;$("freshBar").classList.toggle("old",age>7);$("freshMeta").innerHTML=`<span>Next ≈ ${nx.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf</span><span>${news.length} headlines · ${research.length} research · ${srcN} sources</span>${siteFeedAt?`<span>Feed ${esc(fmtAgo(new Date(siteFeedAt)))}</span>`:""}<span>Brief 06:40 Gulf</span>${SITE?'<button class="btn sm" id="siteRefreshBtn" title="Fetch the latest headlines, desk analysis and TV streams">↻ Check now</button>':""}${isOwnerV&&!snapMode?'<button class="btn sm" id="refreshNow" title="Run the wire refresh now (about 10–15 minutes)">Refresh now</button>':""}${age>7?'<span style="color:light-dark(#7a4f00,#f0c35a);font-weight:600">Data older than 7 hours</span>':""}`}
 
@@ -1416,6 +1500,10 @@ function stopOverviewTV(message=""){
   overviewTVStatus.textContent=message;
 }
 const overviewTVError=()=>stopOverviewTV("Stream unavailable. Use the broadcaster link.");
+$("overviewTVJump").addEventListener("click",()=>{
+  overviewPlay.closest(".overview-tv").scrollIntoView({block:"start"});
+  overviewPlay.focus({preventScroll:true});
+});
 overviewPlay.addEventListener("click",()=>{
   if(overviewTVStop){stopOverviewTV();return}
   const url=siteTV?.channels?.[OVERVIEW_CHANNEL]?.hls;
