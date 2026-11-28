@@ -48,3 +48,18 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 - The terminal can read the independent service through its `situation-endpoint` meta tag, with the repository snapshot available as a fallback. The scope counts describe the check behind the displayed snapshot.
 - AI-assisted assessments in `data/situation-assessments.json` are shown only while their evidence version and citations still match. New or changed records use an attributed source brief until a matching assessment is published.
 - The comparison records exact primary-record overlap with the broad wire. Publication dates and notice creation times are retained at their original precision. Publisher-availability lag and duplicate judgments need their own review.
+
+## AI drafts (Gemini first)
+
+[`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The AI brief is the main brief: it replaces the desk brief for the same date on the Brief page, labelled with the model and "unreviewed". Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs after each data refresh and hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
+
+| Setting | Where | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | Repository secret | Main provider (Google AI Studio key) |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-2.5-flash`, tried in order |
+| `OPENROUTER_API_KEY` | Repository secret, optional | Fallback provider |
+| `AI_MODELS` | Repository variable, optional | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` |
+| `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |
+| `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
+
+Every draft is checked before it is written. Each brief point and assessment line must cite a real source, or it is dropped. A percentage is allowed only if it matches a desk scenario probability, so the model cannot invent one. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
