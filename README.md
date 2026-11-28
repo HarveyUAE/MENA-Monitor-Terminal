@@ -32,6 +32,7 @@ The Overview shows up to four recent material developments and a timestamped des
 - `mena-geo.json` — map geometry
 - `map.js`, `map-data.js`, `map.css` — the live map and its curated reference layers
 - `data/layers/cables.geojson` — undersea cables clipped to the region
+- `data/layers/gps.json` — rolling six-hour GPS interference estimate (`scripts/gps_scan.py`)
 - `scripts/fetch_feeds.py` — RSS headline collector & TV channel refresher (Python standard library only)
 - `scripts/sync_desk.py` — timestamp- and coverage-preserving `desk.json` synchroniser
 
@@ -53,13 +54,16 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 
 ## Live map
 
-Open **Live map** (`#map`) for a full interactive map of the region: dark basemap, layer panel, presets (Overview, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
+The **Live map** is the landing page (`#map`, or press **M**). Open it for a full interactive map of the region: dark basemap, layer panel, presets (Overview, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. Press **Ctrl+K** (or **/**) for map commands: presets, layers, time windows, fly to any of about 120 places, or find a live aircraft. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
 
 | Layer | Source | Refresh |
 |---|---|---|
 | Country risk score | Desk scorecards, weighted 0–10 | With the desk data |
 | Maritime incidents | Situation monitor (UKMTO notices and reports) | With the situation snapshot |
 | Live wire by tag (Conflict, Shipping, Energy, Sanctions, Diplomacy, Markets) | The MENA wire, located by place names in each headline; theatre-only stories are placed approximately | Every 5 minutes while open |
+| Military aircraft | adsb.lol ADS-B (via the public relay, since adsb.lol sends no CORS headers); many military aircraft do not broadcast | Every 5 minutes while open |
+| Emergency squawks (7500 hijack, 7600 radio failure, 7700 emergency) | adsb.lol | Every 5 minutes while open |
+| GPS interference | `scripts/gps_scan.py` samples adsb.lol in 13 circles across the region and flags 1° squares where at least 5 aircraft were seen and over 2% (yellow) or 10% (red) reported degraded accuracy (NIC below 7 or lost GPS), over a rolling 6 hours. Hidden when older than 12 hours | With the situation refresh |
 | Earthquakes M4.5+ | USGS | Live |
 | Fires, storms and dust | NASA EONET | Live |
 | Chokepoints, energy terminals, pipelines, military bases, nuclear sites | Curated public locations in `map-data.js` (approximate; pipeline routes simplified) | Static |

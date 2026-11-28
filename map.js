@@ -12,6 +12,10 @@
   const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
   const EONET = "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&days=10&bbox=-20,46,66,-2";
   const BOX = {w:-20, s:-2, e:66, n:46};
+  // adsb.lol sends no CORS headers, so live flight data goes through the public relay the wire already uses.
+  const RELAY = "https://allorigins.hexlet.app/raw?cacheMaxAge=60&url=";
+  const ADSB = "https://api.adsb.lol/v2/";
+  // Centres of 250 nm sampling circles that together cover most MENA airspace.
   const HOME = {center:[42, 27.5], zoom:3.6};
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "7d":168};
   const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
@@ -27,16 +31,19 @@
     ["cables", "Infrastructure", "Undersea cables", "#4dd0e1", "line"],
     ["bases", "Military", "Military bases", "#90a4ae", "point"],
     ["nuclear", "Military", "Nuclear sites", "#c6ff00", "point"],
+    ["aircraft-mil", "Air", "Military aircraft (live)", "#b39ddb", "point"],
+    ["aircraft-emg", "Air", "Emergency squawks (live)", "#ff1744", "point"],
+    ["gps", "Air", "GPS interference (6 h)", "#ffea00", "fill"],
     ["quakes", "Natural", "Earthquakes M4.5+", "#f06292", "point"],
     ["natural", "Natural", "Fires, storms & dust (NASA)", "#ff8a65", "point"],
   ];
   const WIRE = LAYERS.filter(l => l[4] === "wire").map(l => l[0]);
   const PRESETS = {
-    default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "quakes"],
+    default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "aircraft-emg", "quakes"],
     conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear"],
-    shipping: ["maritime", "w-shipping", "chokepoints", "energy", "pipelines", "cables"],
+    shipping: ["maritime", "w-shipping", "chokepoints", "energy", "pipelines", "cables", "gps"],
     energy: ["w-energy", "w-markets", "energy", "pipelines", "chokepoints"],
-    military: ["maritime", "w-conflict", "bases", "nuclear", "chokepoints"],
+    military: ["maritime", "w-conflict", "bases", "nuclear", "chokepoints", "aircraft-mil", "aircraft-emg", "gps"],
     all: LAYERS.map(l => l[0]),
     minimal: ["risk", "maritime", "chokepoints"],
   };
@@ -78,7 +85,7 @@
 
   // ---------- state ----------
   const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null};
-  const data = {wire:[], maritime:[], quakes:[], natural:[], risk:null, cables:null, loaded:{}, errors:{}};
+  const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
   let map, loadingLib, refreshTimer, popup, saveTimer, styleDark;
 
   function readHash() {
@@ -103,7 +110,9 @@
       history.replaceState(history.state, "", `#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
     }, 250);
   }
-  const isActive = () => location.hash.slice(1).split("/")[0] === "map";
+  // The map is also the landing page, so an empty or unknown hash counts as the map.
+  const KNOWN = new Set([...document.querySelectorAll(".view")].map(v => v.dataset.view).concat(["reports", "countries", "country", "sources", "review", "lenses"]));
+  const isActive = () => { const h = location.hash.slice(1).split("/")[0]; return h === "map" || !KNOWN.has(h); };
 
   // ---------- data ----------
   function riskScores(desk) {
@@ -182,13 +191,78 @@
     } else data.errors.natural = true;
   }
 
+  // ---------- air ----------
+  const airOn = () => ["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id));
+  const inBox = a => Number.isFinite(a.lat) && Number.isFinite(a.lon) && a.lon >= BOX.w && a.lon <= BOX.e && a.lat >= BOX.s && a.lat <= BOX.n;
+  // A plain GET: cache options add a Cache-Control header, which triggers a preflight the relay refuses.
+  const viaRelay = async path => {
+    const r = await fetch(RELAY + encodeURIComponent(ADSB + path), {credentials:"omit", signal:AbortSignal.timeout(15000)});
+    if (!r.ok) throw Error("relay " + r.status);
+    return r.json();
+  };
+  function aircraftItem(a, layer, now) {
+    const call = (a.flight || "").trim() || a.r || a.hex;
+    const seen = Number.isFinite(a.seen_pos) ? a.seen_pos : a.seen || 0;
+    const alt = a.alt_baro === "ground" ? "on the ground" : Number.isFinite(a.alt_baro) ? `${Math.round(a.alt_baro).toLocaleString("en-GB")} ft` : "altitude unknown";
+    const squawk = {"7500":"Hijack (7500)", "7600":"Radio failure (7600)", "7700":"General emergency (7700)"}[a.squawk];
+    return {id:"a" + a.hex, layer, title:`${squawk ? squawk + " · " : ""}${call}${a.t ? " · " + a.t : ""}`, source:"adsb.lol", hex:a.hex,
+            url:`https://globe.adsb.lol/?icao=${encodeURIComponent(a.hex)}`, time:now - seen * 1000, tag:squawk ? "Emergency" : "Military",
+            where:alt + (Number.isFinite(a.gs) ? ` · ${Math.round(a.gs)} kt` : ""), reg:a.r || "", type:a.t || "", pt:[a.lon, a.lat],
+            track:Number.isFinite(a.track) ? a.track : Number.isFinite(a.true_heading) ? a.true_heading : 0, live:true};
+  }
+  async function loadAir(force) {
+    if (!airOn() || (!force && Date.now() - data.airAt < 4 * 60e3)) return;
+    data.airAt = Date.now();
+    // Aircraft and the GPS scan run side by side; each redraws the map as soon as it lands.
+    await Promise.all([loadAircraft().then(render), loadGps().then(render)]);
+  }
+  async function loadAircraft() {
+    const now = Date.now();
+    const jobs = [];
+    if (state.layers.has("aircraft-mil")) jobs.push(viaRelay("mil").then(d => ({kind:"mil", d})));
+    if (state.layers.has("aircraft-emg")) for (const sq of ["7500", "7600", "7700"]) jobs.push(viaRelay("sqk/" + sq).then(d => ({kind:"emg", d})));
+    const results = await Promise.allSettled(jobs);
+    const planes = new Map();
+    let ok = 0;
+    for (const r of results) {
+      if (r.status !== "fulfilled") continue;
+      ok++;
+      for (const a of r.value.d?.ac || []) {
+        if (!inBox(a)) continue;
+        const layer = r.value.kind === "emg" ? "aircraft-emg" : "aircraft-mil";
+        if (layer === "aircraft-mil" && planes.has(a.hex)) continue;
+        planes.set(a.hex, aircraftItem(a, layer, now));
+      }
+    }
+    if (jobs.length) {
+      if (ok) { data.aircraft = [...planes.values()]; data.loaded.air = new Date(now).toISOString(); delete data.errors.air; } else data.errors.air = true;
+    } else data.aircraft = [];
+  }
+  // GPS interference comes from data/layers/gps.json, built server-side by scripts/gps_scan.py:
+  // area queries through the browser relay are too slow. Snapshots older than 12 hours are hidden.
+  async function loadGps() {
+    if (!state.layers.has("gps")) return;
+    try {
+      const g = await getJson("data/layers/gps.json");
+      const made = Date.parse(g?.generatedAt);
+      if (g?.version !== 1 || !Number.isFinite(made) || Date.now() - made > 12 * 3600e3) { data.gps = null; data.errors.gps = true; return; }
+      data.gps = {type:"FeatureCollection", features:g.features || []};
+      data.gpsAircraft = g.aircraft;
+      data.gpsCoverage = `${g.areas} areas over ${g.windowHours} h`;
+      data.loaded.gps = g.generatedAt;
+      delete data.errors.gps;
+    } catch { data.errors.gps = true; }
+  }
+
   // ---------- features ----------
   const inWindow = item => Date.now() - item.time <= WINDOWS[state.window] * 3600e3;
   const point = (item, extra = {}) => ({type:"Feature", geometry:{type:"Point", coordinates:item.pt},
     properties:{id:item.id, title:item.title, color:extra.color || "#fff", layer:item.layer, ...extra}});
   const staticPoints = (rows, layer, color) => ({type:"FeatureCollection", features:rows.map(([name, lon, lat, note, link]) => ({
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
-  const timed = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural].filter(i => state.layers.has(i.layer) && inWindow(i));
+  // Aircraft are current positions, so the time window does not apply to them.
+  const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft];
+  const timed = () => allItems().filter(i => state.layers.has(i.layer) && (i.live || inWindow(i)));
 
   function sources() {
     const wire = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i));
@@ -198,6 +272,9 @@
       maritime:{type:"FeatureCollection", features:state.layers.has("maritime") ? data.maritime.filter(inWindow).map(i => point(i, {color:i.status === "official" ? "#00e5ff" : "#80deea", official:i.status === "official"})) : []},
       quakes:{type:"FeatureCollection", features:state.layers.has("quakes") ? data.quakes.filter(inWindow).map(i => point(i, {color:colorOf("quakes"), mag:i.mag})) : []},
       natural:{type:"FeatureCollection", features:state.layers.has("natural") ? data.natural.filter(inWindow).map(i => point(i, {color:colorOf("natural")})) : []},
+      aircraft:{type:"FeatureCollection", features:data.aircraft.filter(i => state.layers.has(i.layer)).map(i =>
+        point(i, {color:i.layer === "aircraft-emg" ? "#ff1744" : "#b39ddb", track:i.track, emergency:i.layer === "aircraft-emg"}))},
+      gps:state.layers.has("gps") && data.gps ? data.gps : {type:"FeatureCollection", features:[]},
     };
   }
 
@@ -235,6 +312,10 @@
         "circle-radius":id === "chokepoints" ? 8 : 5, "circle-color":id === "chokepoints" ? "rgba(253,216,53,0.15)" : color,
         "circle-stroke-color":color, "circle-stroke-width":id === "chokepoints" ? 2.5 : 1.2, "circle-opacity":0.9}});
     }
+    add("gps", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"gps", type:"fill", source:"gps", paint:{
+      "fill-color":["match", ["get", "level"], "high", "#ff1744", "#ffea00"], "fill-opacity":0.32,
+      "fill-outline-color":["match", ["get", "level"], "high", "#ff1744", "#ffd600"]}});
     add("quakes", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"quakes", type:"circle", source:"quakes", paint:{
       "circle-radius":["interpolate", ["linear"], ["get", "mag"], 4.5, 5, 7, 14], "circle-color":"rgba(240,98,146,0.25)",
@@ -253,9 +334,27 @@
     add("maritime", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"maritime-halo", type:"circle", source:"maritime", paint:{"circle-radius":13, "circle-color":"rgba(0,229,255,0.12)", "circle-stroke-color":"rgba(0,229,255,0.5)", "circle-stroke-width":1}});
     map.addLayer({id:"maritime", type:"circle", source:"maritime", paint:{"circle-radius":6, "circle-color":["get", "color"], "circle-stroke-color":"#003b44", "circle-stroke-width":1.5}});
+    if (!map.hasImage("plane")) map.addImage("plane", planeIcon(), {sdf:true});
+    add("aircraft", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"aircraft", type:"symbol", source:"aircraft", layout:{
+      "icon-image":"plane", "icon-rotate":["get", "track"], "icon-rotation-alignment":"map", "icon-allow-overlap":true,
+      "icon-size":["case", ["get", "emergency"], 0.95, 0.7]},
+      paint:{"icon-color":["get", "color"], "icon-halo-color":"#000000", "icon-halo-width":1}});
+  }
+  // A simple aircraft silhouette pointing north, drawn once and tinted per layer.
+  function planeIcon() {
+    const size = 32, c = document.createElement("canvas");
+    c.width = c.height = size;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.beginPath();
+    for (const [x, y] of [[16,1],[19,11],[30,17],[30,20],[19,17],[18,26],[22,29],[22,31],[16,29.5],[10,31],[10,29],[14,26],[13,17],[2,20],[2,17],[13,11]]) g.lineTo(x, y);
+    g.closePath(); g.fill();
+    const img = g.getImageData(0, 0, size, size);
+    return {width:size, height:size, data:img.data};
   }
 
-  const CLICKABLE = ["maritime", "wire", "quakes", "natural", "chokepoints", "energy", "bases", "nuclear", "pipelines", "cables", "risk-fill"];
+  const CLICKABLE = ["aircraft", "maritime", "wire", "quakes", "natural", "chokepoints", "energy", "bases", "nuclear", "gps", "pipelines", "cables", "risk-fill"];
   function bindEvents() {
     for (const id of CLICKABLE) {
       map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
@@ -268,20 +367,32 @@
         map.getSource("wire").getClusterExpansionZoom(cluster.properties.cluster_id).then(z => map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3}));
         return;
       }
-      const f = hits.find(h => h.layer.id !== "risk-fill") || hits[0];
+      const f = hits.find(h => !["risk-fill", "gps"].includes(h.layer.id)) || hits[0];
       if (f) showPopup(f, e.lngLat);
     });
     map.on("moveend", saveHash);
   }
 
-  const itemById = id => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural].find(i => i.id === id);
+  const itemById = id => allItems().find(i => i.id === id);
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
     if (layer === "risk-fill") {
       return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
         <p>${esc(p.note)}</p><a class="btn sm" href="#country/${esc(p.id)}">Open country scorecard</a>`;
     }
+    if (layer === "gps") {
+      return `<div class="mp-tag" style="--c:${p.level === "high" ? "#ff1744" : "#ffd600"}">GPS interference · ${p.level === "high" ? "high" : "medium"}</div>
+        <b>${esc(p.bad)} of ${esc(p.total)} aircraft (${esc(p.ratio)}%) reported degraded GPS accuracy</b>
+        <p>Measured from the position accuracy (NIC) that aircraft broadcast over ADS-B in this 1° square over the last ${esc(data.gpsCoverage?.split(" over ")[1] || "6 h")}. Above 10% usually indicates jamming or spoofing.</p>
+        <div class="mp-meta">Source: adsb.lol · scan ${data.loaded.gps ? esc(timeFmt.format(Date.parse(data.loaded.gps))) + " Dubai" : ""}</div>`;
+    }
     const item = itemById(p.id);
+    if (item?.live) {
+      return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)} aircraft · live</div><b>${esc(item.title)}</b>
+        <div class="mp-meta">${esc(item.where)}${item.reg ? " · " + esc(item.reg) : ""}${item.type ? " · " + esc(item.type) : ""}</div>
+        <div class="mp-meta">Position ${esc(ago(item.time))} · ADS-B via adsb.lol. Many military aircraft do not broadcast, so this is a partial picture.</div>
+        <div class="mp-acts"><a class="btn sm pri" href="${esc(item.url)}" target="_blank" rel="noopener">Track on adsb.lol ↗</a></div>`;
+    }
     if (item) {
       const url = safeUrl(item.url);
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}${item.grade ? " · " + esc(item.grade) : ""}</div>
@@ -321,6 +432,8 @@
     for (const i of [...data.wire, ...data.maritime, ...data.quakes, ...data.natural]) if (inWindow(i)) c[i.layer] = (c[i.layer] || 0) + 1;
     c.chokepoints = D.chokepoints.length; c.energy = D.energy.length; c.bases = D.bases.length; c.nuclear = D.nuclear.length;
     c.pipelines = D.pipelines.length; c.cables = data.cables?.features?.length || 0; c.risk = data.risk?.features?.length || 0;
+    for (const a of data.aircraft) c[a.layer] = (c[a.layer] || 0) + 1;
+    c.gps = data.gps?.features?.length || 0;
     return c;
   }
   function renderControls() {
@@ -330,7 +443,8 @@
       `<label class="ml-row"><input type="checkbox" data-map-layer="${id}" ${state.layers.has(id) ? "checked" : ""}>
         <i style="--c:${color}"></i><span>${esc(label)}</span><small>${c[id] ?? 0}</small></label>`).join("")}</fieldset>`).join("") +
       `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
-       <p class="ml-note">Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate.</p>`;
+       <div class="ml-legend ml-gps"><span>GPS interference (share of aircraft with degraded accuracy)</span><i style="--c:#ffea00"></i><small>2–10%</small><i style="--c:#ff1744"></i><small>over 10%</small></div>
+       <p class="ml-note">Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open.${data.gpsCoverage ? ` GPS layer: ${esc(data.gpsAircraft)} aircraft observations, ${esc(data.gpsCoverage)}.` : ""}</p>`;
     view.querySelectorAll("[data-map-window]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapWindow === state.window)));
     view.querySelectorAll("[data-map-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapPreset === state.preset)));
     $("mapLayerCount").textContent = state.layers.size;
@@ -342,18 +456,24 @@
       (failed.length ? ` · unavailable: ${failed.join(", ")}` : "");
   }
   function renderList() {
-    const items = timed().sort((a, b) => b.time - a.time).slice(0, 120);
+    // Emergencies first, then the newest reports; military aircraft follow the reports.
+    const rank = i => i.layer === "aircraft-emg" ? 2 : i.layer === "aircraft-mil" ? 0 : 1;
+    const items = timed().sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
     $("mapList").innerHTML = items.length ? items.map(i => {
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
+      const when = i.live ? "live" : ago(i.time);
       return `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${color}"></i>
         <span class="mi-title">${esc(i.title)}</span>
-        <span class="mi-meta">${esc(i.source || "")} · ${esc(ago(i.time))} · ${esc(i.where || "")}</span></button></li>`;
+        <span class="mi-meta">${esc(i.source || "")} · ${esc(when)} · ${esc(i.where || "")}</span></button></li>`;
     }).join("") : `<li class="mute" style="padding:12px">No events for these layers in the last ${esc(state.window)}.</li>`;
   }
 
   function setLayers(ids, preset = "") {
+    const airBefore = ["aircraft-mil", "aircraft-emg", "gps"].filter(id => state.layers.has(id));
     state.layers = new Set(ids); state.preset = preset;
     render(); saveHash();
+    // Fetch live air data when an air layer is newly switched on.
+    if (["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id) && !airBefore.includes(id))) loadAir(true).then(render);
   }
   view.addEventListener("change", e => {
     const box = e.target.closest("[data-map-layer]");
@@ -377,7 +497,7 @@
       if (!item) return;
       map.flyTo({center:item.pt, zoom:Math.max(map.getZoom(), 5.5), duration:900});
       map.once("moveend", () => {
-        const layer = item.layer.startsWith("w-") ? "wire" : item.layer;
+        const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
         showPopup({layer:{id:layer}, properties:{id:item.id, color:TAG_COLORS[item.tag] || ""}, geometry:{type:"Point", coordinates:item.pt}});
       });
       if (matchMedia("(max-width: 900px)").matches) view.querySelector(".map-stage")?.scrollIntoView({behavior:"smooth"});
@@ -387,7 +507,7 @@
   async function refresh(force) {
     $("mapRefresh")?.setAttribute("aria-busy", "true");
     data.errors = {};
-    await Promise.all([loadCore(), loadLive()]).catch(() => {});
+    await Promise.all([loadCore(), loadLive(), loadAir(force)]).catch(() => {});
     $("mapRefresh")?.removeAttribute("aria-busy");
     render();
     if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
@@ -421,6 +541,28 @@
     if (isActive()) enter();
     else { clearInterval(refreshTimer); refreshTimer = null; popup?.remove(); }
   }
+  // Commands for the Ctrl+K palette: presets, layers, time windows, places and live aircraft.
+  function onMap(action, hashTail) {
+    if (isActive() && map) { action(); return; }
+    location.hash = "map" + (hashTail || "");
+    if (!hashTail) setTimeout(action, 400);
+  }
+  function flyTo(pt, zoom) {
+    onMap(() => map.flyTo({center:pt, zoom, duration:900}), `/${state.window}/${state.preset || [...state.layers].join(".")}/${pt[1]},${pt[0]},${zoom}`);
+  }
+  window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
+  window.menaMapCommands = () => [
+    ...Object.entries(PRESET_LABELS).map(([k, label]) => ({g:"Map", t:`Map preset: ${label}`, s:`${PRESETS[k].length} layers`,
+      run:() => onMap(() => setLayers(PRESETS[k], k), `/${state.window}/${k}`)})),
+    ...LAYERS.map(([id,, label]) => ({g:"Map", t:`${state.layers.has(id) ? "Hide" : "Show"} layer: ${label}`, s:"Live map layer",
+      run:() => onMap(() => { const n = new Set(state.layers); n.has(id) ? n.delete(id) : n.add(id); setLayers([...n]); })})),
+    ...Object.keys(WINDOWS).map(w => ({g:"Map", t:`Map window: last ${w}`, s:"Show events from this period",
+      run:() => onMap(() => { state.window = w; render(); saveHash(); })})),
+    ...D.places.map(([name, lon, lat], i) => ({g:"Fly to", t:name, s:i >= firstCountry ? "Country on the live map" : "Place on the live map",
+      run:() => flyTo([lon, lat], i >= firstCountry ? 5 : 7)})),
+    ...data.aircraft.map(a => ({g:"Live aircraft", t:a.title, s:`${a.where}${a.reg ? " · " + a.reg : ""}`, run:() => flyTo(a.pt, 7)})),
+  ];
+
   addEventListener("hashchange", route);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && isActive()) refresh(); });
   route();
