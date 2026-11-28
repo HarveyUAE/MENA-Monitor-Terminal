@@ -8,11 +8,13 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 | Layer | What | How often | How |
 |---|---|---|---|
-| Headlines | ~40 public news feeds (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
+| Headlines | ~40 public news feeds (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Desk analysis | Daily brief, scenarios & probabilities, 20/20 country scores & profiles, 16/16 theatre contexts, chokepoint status ladder, Gulf markets, fiscal breakevens | Every 2 hours in Gulf business hours (07:00–19:00), every 6 hours overnight | Research runs sync `data/desk.json` via [`scripts/sync_desk.py`](scripts/sync_desk.py) without clobbering newer enrichment |
 | Live TV | 13 regional and business broadcasters | Live | Direct HLS (`.m3u8`) streams by default (works in restricted Workspace networks), with optional privacy-enhanced YouTube fallback and broadcaster direct links |
 
-The browser polls `data/feed.json`, `data/desk.json`, and `data/tv.json` every 5 minutes when the tab is visible, refreshes immediately on tab focus if stale, and includes a manual **Check now** button in the freshness bar.
+The browser checks for updates every five minutes while visible and on return after a missed interval. **Check now** checks the latest available data immediately. The terminal compares the GitHub Pages headline snapshot with the repository's current feed. When a successful collection pass is more than 20 minutes old, the browser also checks seven existing publisher feeds through the [Hexlet All Origins RSS relay](https://github.com/Hexlet/hexlet-allorigins). Limited coverage or an unavailable wire is shown on Overview and Wires. Publisher publication times stay separate from the time of the source check.
+
+The Overview shows up to four recent material developments and a timestamped desk assessment. The full wire retains broader coverage. The map, ticker, market tape and other panels are available from the Overview links and the expandable dashboard.
 
 ## Key capabilities
 

@@ -2,7 +2,7 @@
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
 Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
-import gzip, html, json, os, re, sys, urllib.request, zlib
+import argparse, gzip, html, json, os, re, sys, urllib.request, zlib
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -264,14 +264,17 @@ def get(f):
         return f, parse(fetch(f[1]))
     except Exception as e:
         print("feed failed:", f[0], f[1][:60], repr(e)[:80], file=sys.stderr)
-        return f, []
+        return f, None
 
 
 def collect(now):
     cut = now - timedelta(hours=KEEP_HOURS)
-    items = []
+    items, reachable = [], 0
     with ThreadPoolExecutor(12) as ex:
         for (name, url, label, grade), entries in ex.map(get, FEEDS):
+            if entries is None:
+                continue
+            reachable += 1
             for it in entries:
                 d = to_utc(it.get("date"))
                 if not d or d < cut or d > now + timedelta(hours=1):
@@ -313,7 +316,7 @@ def collect(now):
                     "alsoReportedBy": [],
                     "auto": True,
                 })
-    return items
+    return items, reachable
 
 
 def _sanitize_also(lst, lead_base):
@@ -488,27 +491,46 @@ def refresh_tv(now):
     return True
 
 
-def main():
-    now = datetime.now(timezone.utc)
+def iso(now):
+    return now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def refresh_headlines():
     try:
-        old = json.load(open(FEED_OUT)).get("items", [])
-    except Exception:
-        old = []
-    new = collect(now)
-    items = merge(new, old, now)
-    if len(new) == 0 and old:
-        print("no feed returned items; keeping previous file")
-    elif items == old and os.path.exists(FEED_OUT):
-        print(f"feed: {len(new)} fresh, {len(items)} kept (unchanged)")
-    else:
-        json.dump(
-            {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(items), "items": items},
-            open(FEED_OUT, "w"),
-            ensure_ascii=False,
-            separators=(",", ":"),
-        )
-        print(f"feed: {len(new)} fresh, {len(items)} kept")
-    print("tv refreshed" if refresh_tv(now) else "tv unchanged")
+        with open(FEED_OUT, encoding="utf8") as f:
+            previous = json.load(f)
+    except (OSError, ValueError):
+        previous = {}
+    now = datetime.now(timezone.utc)
+    old = previous.get("items", [])
+    new, reachable = collect(now)
+    items = merge(new, old, now) if reachable else old
+    checked = iso(datetime.now(timezone.utc))
+    # A failed or heavily degraded pass should not reset the wire's freshness clock.
+    healthy = reachable * 2 >= len(FEEDS)
+    feed = {
+        "updated": checked if items != old else previous.get("updated"),
+        "checkedAt": checked,
+        "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
+        "sources": {"reachable": reachable, "configured": len(FEEDS)},
+        "count": len(items),
+        "items": items,
+    }
+    with open(FEED_OUT, "w", encoding="utf8") as f:
+        json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"feed: {reachable}/{len(FEEDS)} sources reachable, {len(new)} candidates, {len(items)} kept")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--headlines-only", action="store_true")
+    mode.add_argument("--tv-only", action="store_true")
+    args = parser.parse_args()
+    if not args.tv_only:
+        refresh_headlines()
+    if not args.headlines_only:
+        print("tv refreshed" if refresh_tv(datetime.now(timezone.utc)) else "tv unchanged")
 
 
 if __name__ == "__main__":
