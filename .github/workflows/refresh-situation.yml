@@ -1,0 +1,38 @@
+name: Refresh situation backup
+
+on:
+  schedule:
+    - cron: "2,17,32,47 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/event_monitor.py
+      - .github/workflows/refresh-situation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-headlines
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/event_monitor.py
+      - name: Publish backup snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/situation.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh situation backup"
+          git pull --rebase --autostash
+          git push

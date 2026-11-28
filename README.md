@@ -36,3 +36,15 @@ The Overview shows up to four recent material developments and a timestamped des
 ## Standards & disclaimer
 
 Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and NATO Admiralty-style source reliability / information credibility grades. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
+
+## Situation monitor pilot
+
+Open **Situation** to follow Hormuz, Red Sea and Suez, and Gulf sanctions. The development list and map share a coverage filter. Each event has a permanent link within the retained window, an evidence drawer, a reporting timeline, and separate publication and assessment times. The source coverage panel distinguishes an empty, successful check from an unavailable source.
+
+The pilot collects direct UKMTO and OFAC records alongside selected English and Arabic feeds. Data is kept by source and URL. Identified syndicated copies are grouped without overwriting the publication time or losing the source links. The existing MENA wire continues to run alongside it.
+
+- `python scripts/event_monitor.py` updates the Pages backup and seven-day comparison in `data/situation.json`.
+- `python scripts/situation_service.py` runs the independent collector every five minutes. It serves `/situation.json` and `/health`. Set `MENA_SITUATION_STATE` to persistent storage and `PORT` to the listening port. The Dockerfile bundles the initial fallback and drops privileges before it starts listening.
+- The terminal can read the independent service through its `situation-endpoint` meta tag, with the repository snapshot available as a fallback. The scope counts describe the check behind the displayed snapshot.
+- AI-assisted assessments in `data/situation-assessments.json` are shown only while their evidence version and citations still match. New or changed records use an attributed source brief until a matching assessment is published.
+- The comparison records exact primary-record overlap with the broad wire. Publication dates and notice creation times are retained at their original precision. Publisher-availability lag and duplicate judgments need their own review.

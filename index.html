@@ -14,6 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dp=localStorage.getItem("menaDisp");if(dp!=='"paper"')document.documentElement.classList.add("term");var dn=localStorage.getItem("menaDensity");if(dn==='"compact"'||dn==="compact")document.documentElement.dataset.density="compact";}catch(e){}})()</script>
+<link rel="stylesheet" href="situation.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -603,6 +604,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     </section>
   </div>
   <nav class="monitor-links" aria-label="Explore the terminal">
+    <a class="btn pri" href="#situation">Situation monitor</a>
     <button class="btn" id="overviewMapJump" type="button">Risk map</button>
     <a class="btn" href="#markets">Markets</a>
     <a class="btn" href="#alerts">Alerts</a>
@@ -660,6 +662,42 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     <div class="card c12 geoonly" data-pid="dis" data-ptitle="Where analysts disagree"><div class="ch"><h2>Where analysts disagree</h2><a class="more" href="#theatres">Theatre profiles →</a></div><div class="pad" id="ovDis"></div></div>
   </div>
     </div>
+  </details>
+</section>
+
+<section class="view situation" data-view="situation" hidden>
+  <div class="vhead"><h1 tabindex="-1">Situation monitor</h1><a class="btn" href="#wires">Full MENA wire</a></div>
+  <div class="sit-toolbar">
+    <label for="sitScope">Coverage</label>
+    <select class="btn" id="sitScope"><option value="all">All pilot coverage</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and Suez</option><option value="sanctions">Gulf sanctions</option></select>
+    <label for="sitWindow">Window</label>
+    <select class="btn" id="sitWindow"><option value="24h">Past 24 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
+    <button class="btn sm" id="sitCheck" type="button">Check now</button>
+    <span id="sitStatus" role="status">Checking coverage…</span>
+  </div>
+  <div class="sit-grid">
+    <section class="card sit-developments" aria-labelledby="sitNewsTitle">
+      <div class="ch"><h2 id="sitNewsTitle">Developments</h2><span id="sitCount" class="mute"></span></div>
+      <div class="sit-news" id="sitList"><p class="empty">Loading developments…</p></div>
+    </section>
+    <section class="card sit-context" aria-labelledby="sitInsightTitle">
+      <div class="ch"><h2 id="sitInsightTitle">Assessment</h2><span id="sitInsightAge" class="mute"></span></div>
+      <div id="sitInsight" class="sit-assessment pad"><p class="mute">Loading assessment…</p></div>
+    </section>
+    <details class="card sit-map-card" id="sitMapPanel" open>
+      <summary><h2>Regional map</h2></summary>
+      <div class="sit-map" id="sitMap">
+        <canvas id="sitCanvas" aria-hidden="true"></canvas>
+        <button type="button" data-sit-map="hormuz" class="sit-pin">Hormuz</button>
+        <button type="button" data-sit-map="redsea" class="sit-pin">Red Sea &amp; Suez</button>
+        <button type="button" data-sit-map="sanctions" class="sit-pin">Gulf sanctions</button>
+      </div>
+      <p class="sit-map-note">Markers select coverage areas.</p>
+    </details>
+  </div>
+  <details class="card sit-coverage">
+    <summary><h2>Sources and coverage</h2></summary>
+    <div class="pad" id="sitCoverage"><p class="mute">Source status is loading…</p></div>
   </details>
 </section>
 
@@ -862,6 +900,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   </div>
 </dialog>
 
+<script src="situation.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -916,25 +955,26 @@ const markRead=x=>{const k=itemKey(x);if(!k||readSet.has(k))return;readSet.add(k
 const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))savedSet.delete(k);else savedSet.add(k);store.set("menaSaved",[...savedSet].slice(-200));return savedSet.has(k)};
 
 /* ---------- navigation ---------- */
-const IC={overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
-const NAV=[["Monitor",[["overview","Overview"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
+const IC={situation:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
+const NAV=[["Monitor",[["overview","Overview"],["situation","Situation"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
 const ALIAS={reports:"brief",countries:"scorecards",country:"scorecards",sources:"markets",review:"method",lenses:"theatres"};
 const LBL=Object.fromEntries(NAV.flatMap(g=>g[1]));
 const badges={};
 function renderNav(){$("nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[id]}"/></svg>${n}${badges[id]?`<span class="bdg ${id==="alerts"?"al":""}" aria-label="${badges[id]} new">${badges[id]}</span>`:""}</a>`).join("")).join("");
-  $("mtabs").innerHTML=[["overview","Overview"],["brief","Brief"],["scenarios","Scenarios"],["scorecards","Countries"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
+  $("mtabs").innerHTML=[["overview","Overview"],["situation","Situation"],["brief","Brief"],["scorecards","Countries"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
   $("sheet").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}<span>${badges[id]?badges[id]+" new":"›"}</span></a>`).join("")).join("");
   markNav()}
 function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelectorAll("#nav a,#mtabs a,#sheet a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"overview"};
 let pendingCountry=null;
+let routedView;
 function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;
   if(v!=="overview"){stopOverviewTV();stopTickerCrawl()}else if(tickerStories.length&&!tickerAnimation){paintTicker()}
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
   if(v==="wires")watchReg();if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
-  if(location.hash){window.scrollTo(0,0);document.querySelector(`.view[data-view="${v}"] h1`)?.focus({preventScroll:true})}}
+  if(location.hash&&(v!=="situation"||routedView!==v)){window.scrollTo(0,0);document.querySelector(`.view[data-view="${v}"] h1`)?.focus({preventScroll:true})}routedView=v}
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(e.target.closest("#moreBtn")){$("sheet").hidden=!$("sheet").hidden;return}if(!$("sheet").hidden&&!e.target.closest("#sheet"))$("sheet").hidden=true});
 const tick=()=>{const o={hour:"2-digit",minute:"2-digit",hour12:false};try{$("clkG").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"Asia/Dubai"});$("clkU").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"UTC"});[["clkT","Asia/Tehran"],["clkJ","Asia/Jerusalem"],["clkC","Africa/Cairo"]].forEach(([i,z])=>$(i).textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:z}))}catch(e){}};tick();setInterval(tick,30000);
@@ -1004,8 +1044,7 @@ function overviewEvents(events,now){
     const lead=pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
     const primary=eventPrimaryRecords({items:eligible}).length||eligible.some(x=>x.label==="official");
     const material=eligible.some(x=>MATERIAL_WIRE.test(x.title));
-    const origin=x=>reportingOrigin(x)||x.source?.replace(/ \(via Google News\)$/i,"");
-    const corroborated=new Set(eligible.map(origin).filter(Boolean)).size>1;
+    const corroborated=new Set(eligible.map(reportingOrigin).filter(Boolean)).size>1;
     if(!primary&&!material&&!corroborated&&!eligible.some(x=>x.why))return [];
     return [{...event,lead,published,primary,material,corroborated}];
   }).sort((a,b)=>{
@@ -1031,7 +1070,7 @@ function renderTopNews(){
   }
   const html=picks.map(({lead,corroborated})=>{
     const meta=[lead.source,fmtAgo(new Date(lead.t)),corroborated?"Multiple outlets":""].filter(Boolean).join(" · ");
-    return `<li class="item"><button class="t" data-rd="n:${news.indexOf(lead)}">${esc(lead.title)}</button><div class="meta"><span>${esc(meta)}</span></div></li>`;
+    return `<li class="item"><button class="t" data-cover="n:${news.indexOf(lead)}">${esc(lead.title)}</button><div class="meta"><span>${esc(meta)}</span></div></li>`;
   }).join("")||'<li class="empty">No qualifying developments in the past 12 hours. The full wire has broader coverage.</li>';
   if($("topNews").innerHTML!==html)$("topNews").innerHTML=html;
 }
@@ -1531,7 +1570,7 @@ use("mcp").then(m=>{mcp=m;watchReg();renderTV()});
 /* ---------- drawer: reader, source, theatre, challenge ---------- */
 let lastFocus=null;
 function openDrawer(kind,html,wide){$("drawer").classList.toggle("wide",!!wide);$("drKind").textContent=kind;$("drB").innerHTML=html;lastFocus=document.activeElement;$("drawer").hidden=false;$("scrim").hidden=false;$("app").inert=true;$("drB").scrollTop=0;$("drX").focus()}
-function closeDrawer(){$("drawer").hidden=true;$("scrim").hidden=true;$("app").inert=false;lastFocus?.focus?.()}
+function closeDrawer(){const situation=$("drKind").textContent==="Event evidence";$("drawer").hidden=true;$("scrim").hidden=true;$("app").inert=false;lastFocus?.focus?.();if(situation)document.dispatchEvent(new Event("situation:closed"))}
 function citedIn(url){if(!safeUrl(url))return [];const out=[];briefs.slice(0,1).forEach(b=>{if(arr(b.sources).some(s=>s.url===url))out.push(["Daily brief · "+(b.title||b.date),"brief/"+b.date])});reports.forEach(r=>{if(arr(r.evidence).some(e=>e.url===url))out.push(["Deep dive · "+r.title,"reports/"+r.id])});if(scen)arr(scen.cases).forEach(c=>arr(c.signposts).forEach(s=>{if(s.url===url)out.push([`Signpost · ${c.name}: ${s.text}`,"scenarios"])}));arr(snap?.signals).forEach(s=>{if(s.url===url)out.push(["Signal · "+s.text,"overview"])});arr(snap?.kpis).forEach(k=>{if(k.url===url)out.push(["Market tape · "+k.label,"overview"])});arr(score?.countries).forEach(c=>Object.entries(c.src||{}).forEach(([k,u])=>{if(u===url)out.push([`Score rationale · ${c.name} ${DN[k]||k}`,"scorecards"])}));return out}
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 function openUrl(url,title){if(!safeUrl(url)){toast("No source link for this item");return}const ni=news.findIndex(x=>x.url===url);if(ni>=0)return openReader("n:"+ni);const ri=research.findIndex(x=>x.url===url);if(ri>=0)return openReader("t:"+ri);
@@ -2355,6 +2394,7 @@ let notes=store.get("menaNotes",[]);function renderNotes(){$("notes").innerHTML=
 $("aSave").addEventListener("click",()=>{if(!lastAns)return;notes=[...notes,lastAns].slice(-30);store.set("menaNotes",notes);renderNotes();toast("Saved to My notes")});
 $("notes").addEventListener("click",e=>{const d=e.target.closest("[data-delnote]");if(d){notes.splice(+d.dataset.delnote,1);store.set("menaNotes",notes);renderNotes();return}const n=e.target.closest("[data-note]");if(n){const x=notes[+n.dataset.note];$("aq").value=x.q;$("aout").hidden=false;$("aout").textContent=x.a;lastAns=x;$("aCopy").hidden=false}});
 renderNotes();
+window.startMenaSituation?.({openDrawer,copyText,desk:()=>snap});
 }
 </script>
 
