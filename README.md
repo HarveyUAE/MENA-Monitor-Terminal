@@ -30,6 +30,8 @@ The Overview shows up to four recent material developments and a timestamped des
 - `data/desk.json` — structured desk assessment, scorecards, scenarios, theatre contexts, profiles, and markets
 - `data/tv.json` — broadcaster HLS stream URLs and YouTube live IDs
 - `mena-geo.json` — map geometry
+- `map.js`, `map-data.js`, `map.css` — the live map and its curated reference layers
+- `data/layers/cables.geojson` — undersea cables clipped to the region
 - `scripts/fetch_feeds.py` — RSS headline collector & TV channel refresher (Python standard library only)
 - `scripts/sync_desk.py` — timestamp- and coverage-preserving `desk.json` synchroniser
 
@@ -48,6 +50,22 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 - The terminal can read the independent service through its `situation-endpoint` meta tag, with the repository snapshot available as a fallback. The scope counts describe the check behind the displayed snapshot.
 - AI-assisted assessments in `data/situation-assessments.json` are shown only while their evidence version and citations still match. New or changed records use an attributed source brief until a matching assessment is published.
 - The comparison records exact primary-record overlap with the broad wire. Publication dates and notice creation times are retained at their original precision. Publisher-availability lag and duplicate judgments need their own review.
+
+## Live map
+
+Open **Live map** (`#map`) for a full interactive map of the region: dark basemap, layer panel, presets (Overview, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
+
+| Layer | Source | Refresh |
+|---|---|---|
+| Country risk score | Desk scorecards, weighted 0–10 | With the desk data |
+| Maritime incidents | Situation monitor (UKMTO notices and reports) | With the situation snapshot |
+| Live wire by tag (Conflict, Shipping, Energy, Sanctions, Diplomacy, Markets) | The MENA wire, located by place names in each headline; theatre-only stories are placed approximately | Every 5 minutes while open |
+| Earthquakes M4.5+ | USGS | Live |
+| Fires, storms and dust | NASA EONET | Live |
+| Chokepoints, energy terminals, pipelines, military bases, nuclear sites | Curated public locations in `map-data.js` (approximate; pipeline routes simplified) | Static |
+| Undersea cables | TeleGeography Submarine Cable Map (CC BY-NC-SA 3.0), clipped by `scripts/build_layers.py` | Rebuild occasionally |
+
+The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStreetMap contributors, © CARTO), loaded only when the map is opened.
 
 ## AI drafts (Gemini first)
 

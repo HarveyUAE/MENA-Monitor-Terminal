@@ -1,0 +1,427 @@
+(() => {
+  "use strict";
+  // Live MENA map: one interactive map with toggleable layers, presets, a time window and a
+  // synced event list. Map state lives in the URL (#map/<window>/<layers>/<lat>,<lon>,<zoom>).
+  const D = window.MENA_MAP_DATA;
+  const view = document.querySelector('.view[data-view="map"]');
+  if (!D || !view) return;
+
+  const LIB = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/";
+  const STYLE = {dark:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+                 light:"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"};
+  const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
+  const EONET = "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&days=10&bbox=-20,46,66,-2";
+  const BOX = {w:-20, s:-2, e:66, n:46};
+  const HOME = {center:[42, 27.5], zoom:3.6};
+  const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "7d":168};
+  const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
+
+  // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
+  const LAYERS = [
+    ["risk", "Intelligence", "Country risk score", "#e57373", "fill"],
+    ["maritime", "Intelligence", "Maritime incidents", "#00e5ff", "point"],
+    ...Object.entries(TAG_COLORS).map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", tag, color, "wire"]),
+    ["chokepoints", "Infrastructure", "Chokepoints", "#fdd835", "point"],
+    ["energy", "Infrastructure", "Energy terminals", "#ff9800", "point"],
+    ["pipelines", "Infrastructure", "Pipelines (approx.)", "#ff7043", "line"],
+    ["cables", "Infrastructure", "Undersea cables", "#4dd0e1", "line"],
+    ["bases", "Military", "Military bases", "#90a4ae", "point"],
+    ["nuclear", "Military", "Nuclear sites", "#c6ff00", "point"],
+    ["quakes", "Natural", "Earthquakes M4.5+", "#f06292", "point"],
+    ["natural", "Natural", "Fires, storms & dust (NASA)", "#ff8a65", "point"],
+  ];
+  const WIRE = LAYERS.filter(l => l[4] === "wire").map(l => l[0]);
+  const PRESETS = {
+    default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "quakes"],
+    conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear"],
+    shipping: ["maritime", "w-shipping", "chokepoints", "energy", "pipelines", "cables"],
+    energy: ["w-energy", "w-markets", "energy", "pipelines", "chokepoints"],
+    military: ["maritime", "w-conflict", "bases", "nuclear", "chokepoints"],
+    all: LAYERS.map(l => l[0]),
+    minimal: ["risk", "maritime", "chokepoints"],
+  };
+  const PRESET_LABELS = {default:"Overview", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
+
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username ? u.href : ""; } catch { return ""; } };
+  const timeFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
+  const $ = id => document.getElementById(id);
+  const isDark = () => {
+    // A dark basemap reads best for a monitoring wall; use the light one only when the page is set to light.
+    return document.documentElement.getAttribute("data-theme") !== "light";
+  };
+  const getJson = async (url, ms = 12000) => {
+    const r = await fetch(url, {cache:"no-cache", credentials:"omit", signal:AbortSignal.timeout(ms)});
+    if (!r.ok) throw Error(url + " " + r.status);
+    return r.json();
+  };
+  const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  // Spread items that share a place so they don't sit exactly on top of each other.
+  const jitter = (pt, key, amount = 0.12) => [pt[0] + ((hash(key) % 1000) / 1000) * amount - amount / 2,
+                                              pt[1] + ((hash(key + "y") % 1000) / 1000) * amount - amount / 2];
+
+  // ---------- locating headlines ----------
+  const firstCountry = D.places.findIndex(p => p[0] === "Iran");
+  const matchers = D.places.map(([name, lon, lat, ...aliases], index) => {
+    const latin = [name, ...aliases].filter(a => !/[؀-ۿ]/.test(a)).map(a => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const arabic = [name, ...aliases].filter(a => /[؀-ۿ]/.test(a));
+    const re = latin.length ? new RegExp(`(?:^|[^\\p{L}])(?:${latin.join("|")})(?![\\p{L}])`, "iu") : null;
+    return {name, pt:[lon, lat], country:index >= firstCountry, test: text => (re && re.test(text)) || arabic.some(a => text.includes(a))};
+  });
+  const locate = (text, theatre) => {
+    const hit = matchers.find(m => m.test(text));
+    if (hit) return {pt:hit.pt, where:hit.name, approx:hit.country};
+    const t = D.theatres[theatre];
+    return t ? {pt:t, where:"Theatre: " + theatre, approx:true} : null;
+  };
+
+  // ---------- state ----------
+  const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null};
+  const data = {wire:[], maritime:[], quakes:[], natural:[], risk:null, cables:null, loaded:{}, errors:{}};
+  let map, loadingLib, refreshTimer, popup, saveTimer, styleDark;
+
+  function readHash() {
+    const parts = location.hash.slice(1).split("/");
+    if (parts[0] !== "map") return false;
+    if (WINDOWS[parts[1]]) state.window = parts[1];
+    if (parts[2]) {
+      if (PRESETS[parts[2]]) { state.preset = parts[2]; state.layers = new Set(PRESETS[parts[2]]); }
+      else { const ids = parts[2].split(".").filter(id => LAYERS.some(l => l[0] === id)); if (ids.length) { state.layers = new Set(ids); state.preset = ""; } }
+    }
+    const v = (parts[3] || "").split(",").map(Number);
+    if (v.length === 3 && v.every(Number.isFinite)) state.view = {center:[v[1], v[0]], zoom:v[2]};
+    return true;
+  }
+  function saveHash() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      if (!isActive()) return;
+      const layers = state.preset || [...state.layers].join(".");
+      const c = map ? map.getCenter() : {lat:HOME.center[1], lng:HOME.center[0]};
+      const z = map ? map.getZoom() : HOME.zoom;
+      history.replaceState(history.state, "", `#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
+    }, 250);
+  }
+  const isActive = () => location.hash.slice(1).split("/")[0] === "map";
+
+  // ---------- data ----------
+  function riskScores(desk) {
+    const sc = desk?.cols?.scorecards?.[0]?.[1];
+    const w = sc?.weights || {};
+    const out = {};
+    for (const c of sc?.countries || []) {
+      const score = Object.entries(w).reduce((sum, [dim, weight]) => sum + (Number(c[dim]) || 0) * weight, 0);
+      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score:Math.round(score * 10) / 10, id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade};
+    }
+    return out;
+  }
+  async function loadCore() {
+    const [feed, situation, desk, geo, cables] = await Promise.allSettled([
+      getJson("data/feed.json"), getJson("data/situation.json"), getJson("data/desk.json"),
+      data.risk ? null : getJson("mena-geo.json"), data.cables ? null : getJson("data/layers/cables.geojson"),
+    ]);
+    if (feed.status === "fulfilled" && feed.value?.items) {
+      data.wire = feed.value.items.flatMap(x => {
+        const t = Date.parse(x.publishedAt || x.t);
+        const loc = Number.isFinite(t) && locate(`${x.title} ${x.summary || ""}`, x.theatre);
+        if (!loc || !TAG_COLORS[x.tag]) return [];
+        return [{id:"w" + hash(x.url), layer:"w-" + x.tag.toLowerCase(), title:x.title, source:x.source, url:x.url, time:t,
+                 tag:x.tag, grade:x.grade, label:x.label, where:loc.where, approx:loc.approx, pt:jitter(loc.pt, x.url, loc.approx ? 0.6 : 0.15)}];
+      });
+      data.loaded.wire = feed.value.lastSuccessfulCheck || feed.value.checkedAt;
+    } else data.errors.wire = true;
+    if (situation.status === "fulfilled" && situation.value?.events) {
+      data.maritime = situation.value.events.flatMap(ev => {
+        const lead = ev.reports.find(r => r.id === ev.leadId) || ev.reports[0];
+        const place = ev.title.split("·").pop();
+        const loc = locate(place, "") || locate(ev.title, ev.scope === "sanctions" ? "gulf" : ev.scope);
+        const t = Date.parse(ev.latestReportAt || ev.publishedAt);
+        if (!loc || !Number.isFinite(t) || ev.scope === "sanctions") return [];
+        return [{id:"m" + ev.id, layer:"maritime", title:ev.title, source:lead?.publisher, url:lead?.url, time:t,
+                 tag:ev.status === "official" ? "Official record" : "Report", where:loc.where, approx:true,
+                 status:ev.status, count:ev.reports.length, pt:jitter(loc.pt, ev.id, 0.35), event:ev.id}];
+      });
+      data.loaded.maritime = situation.value.checkedAt;
+    } else data.errors.maritime = true;
+    if (desk.status === "fulfilled") data.scores = riskScores(desk.value);
+    if (geo.status === "fulfilled" && geo.value) data.geo = geo.value;
+    if (cables.status === "fulfilled" && cables.value) data.cables = cables.value;
+    if (data.geo && data.scores) {
+      // The outline file has some empty or open rings; drop and close them so the map accepts every country.
+      const clean = polys => polys.map(poly => poly.filter(r => Array.isArray(r) && r.length >= 3)
+        .map(r => (r[0][0] === r.at(-1)[0] && r[0][1] === r.at(-1)[1]) ? r : [...r, r[0]]))
+        .filter(poly => poly.length && poly[0].length >= 4);
+      data.risk = {type:"FeatureCollection", features:data.geo.filter(c => data.scores[c.n]).map(c => ({
+        type:"Feature", properties:{...data.scores[c.n], geoName:c.n}, geometry:{type:"MultiPolygon", coordinates:clean(c.p)}}))
+        .filter(f => f.geometry.coordinates.length)};
+    }
+  }
+  async function loadLive() {
+    const [q, n] = await Promise.allSettled([getJson(USGS), getJson(EONET)]);
+    if (q.status === "fulfilled") {
+      data.quakes = (q.value.features || []).flatMap(f => {
+        const [lon, lat] = f.geometry?.coordinates || [];
+        if (!(lon >= BOX.w && lon <= BOX.e && lat >= BOX.s && lat <= BOX.n)) return [];
+        return [{id:"q" + f.id, layer:"quakes", title:`M${f.properties.mag} · ${f.properties.place}`, source:"USGS",
+                 url:f.properties.url, time:f.properties.time, tag:"Earthquake", mag:f.properties.mag, where:f.properties.place, pt:[lon, lat]}];
+      });
+      data.loaded.quakes = new Date().toISOString();
+    } else data.errors.quakes = true;
+    if (n.status === "fulfilled") {
+      data.natural = (n.value.features || []).flatMap(f => {
+        const g = f.geometry;
+        const pt = g?.type === "Point" ? g.coordinates : g?.type === "Polygon" ? g.coordinates[0][0] : null;
+        const t = Date.parse(f.properties?.date);
+        if (!pt || !Number.isFinite(t)) return [];
+        const cat = f.properties?.categories?.[0]?.title || "Natural event";
+        return [{id:"n" + f.properties.id + t, layer:"natural", title:f.properties.title, source:"NASA EONET",
+                 url:f.properties.sources?.[0]?.url || f.properties.link, time:t, tag:cat, where:cat, pt}];
+      });
+      data.loaded.natural = new Date().toISOString();
+    } else data.errors.natural = true;
+  }
+
+  // ---------- features ----------
+  const inWindow = item => Date.now() - item.time <= WINDOWS[state.window] * 3600e3;
+  const point = (item, extra = {}) => ({type:"Feature", geometry:{type:"Point", coordinates:item.pt},
+    properties:{id:item.id, title:item.title, color:extra.color || "#fff", layer:item.layer, ...extra}});
+  const staticPoints = (rows, layer, color) => ({type:"FeatureCollection", features:rows.map(([name, lon, lat, note, link]) => ({
+    type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
+  const timed = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural].filter(i => state.layers.has(i.layer) && inWindow(i));
+
+  function sources() {
+    const wire = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i));
+    const colorOf = id => LAYERS.find(l => l[0] === id)?.[3];
+    return {
+      wire:{type:"FeatureCollection", features:wire.map(i => point(i, {color:TAG_COLORS[i.tag]}))},
+      maritime:{type:"FeatureCollection", features:state.layers.has("maritime") ? data.maritime.filter(inWindow).map(i => point(i, {color:i.status === "official" ? "#00e5ff" : "#80deea", official:i.status === "official"})) : []},
+      quakes:{type:"FeatureCollection", features:state.layers.has("quakes") ? data.quakes.filter(inWindow).map(i => point(i, {color:colorOf("quakes"), mag:i.mag})) : []},
+      natural:{type:"FeatureCollection", features:state.layers.has("natural") ? data.natural.filter(inWindow).map(i => point(i, {color:colorOf("natural")})) : []},
+    };
+  }
+
+  // ---------- map ----------
+  function loadLibrary() {
+    if (window.maplibregl) return Promise.resolve();
+    if (loadingLib) return loadingLib;
+    loadingLib = new Promise((resolve, reject) => {
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = LIB + "maplibre-gl.min.css";
+      document.head.appendChild(css);
+      const s = document.createElement("script");
+      s.src = LIB + "maplibre-gl.min.js"; s.async = true;
+      s.onload = resolve; s.onerror = () => { loadingLib = null; reject(Error("Map library unavailable")); };
+      document.head.appendChild(s);
+    });
+    return loadingLib;
+  }
+
+  function addLayers() {
+    const add = (id, src, layer) => { if (!map.getSource(id)) map.addSource(id, src); };
+    add("risk", {type:"geojson", data:data.risk || {type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"risk-fill", type:"fill", source:"risk", paint:{
+      "fill-color":["interpolate", ["linear"], ["get", "score"], 2, "#2e7d32", 4, "#c0ca33", 6, "#fb8c00", 8, "#e53935", 10, "#8e0000"],
+      "fill-opacity":0.34}});
+    map.addLayer({id:"risk-line", type:"line", source:"risk", paint:{"line-color":"#ffffff", "line-opacity":0.18, "line-width":0.6}});
+    add("cables", {type:"geojson", data:data.cables || {type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"cables", type:"line", source:"cables", paint:{"line-color":"#4dd0e1", "line-opacity":0.45, "line-width":1}});
+    add("pipelines", {type:"geojson", data:{type:"FeatureCollection", features:D.pipelines.map(([name, note, coords]) => ({
+      type:"Feature", properties:{id:"p" + name, title:name, note, layer:"pipelines"}, geometry:{type:"LineString", coordinates:coords}}))}});
+    map.addLayer({id:"pipelines", type:"line", source:"pipelines", paint:{"line-color":"#ff7043", "line-width":2.2, "line-dasharray":[2, 1.2], "line-opacity":0.85}});
+    for (const [id, rows, color] of [["chokepoints", D.chokepoints, "#fdd835"], ["energy", D.energy, "#ff9800"], ["bases", D.bases, "#90a4ae"], ["nuclear", D.nuclear, "#c6ff00"]]) {
+      add(id, {type:"geojson", data:staticPoints(rows, id, color)});
+      map.addLayer({id, type:"circle", source:id, paint:{
+        "circle-radius":id === "chokepoints" ? 8 : 5, "circle-color":id === "chokepoints" ? "rgba(253,216,53,0.15)" : color,
+        "circle-stroke-color":color, "circle-stroke-width":id === "chokepoints" ? 2.5 : 1.2, "circle-opacity":0.9}});
+    }
+    add("quakes", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"quakes", type:"circle", source:"quakes", paint:{
+      "circle-radius":["interpolate", ["linear"], ["get", "mag"], 4.5, 5, 7, 14], "circle-color":"rgba(240,98,146,0.25)",
+      "circle-stroke-color":"#f06292", "circle-stroke-width":1.5}});
+    add("natural", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"natural", type:"circle", source:"natural", paint:{"circle-radius":5, "circle-color":"#ff8a65", "circle-stroke-color":"#bf360c", "circle-stroke-width":1}});
+    add("wire", {type:"geojson", data:{type:"FeatureCollection", features:[]}, cluster:true, clusterRadius:38, clusterMaxZoom:7});
+    map.addLayer({id:"wire-clusters", type:"circle", source:"wire", filter:["has", "point_count"], paint:{
+      "circle-color":"rgba(239,83,80,0.22)", "circle-stroke-color":"#ef5350", "circle-stroke-width":1.5,
+      "circle-radius":["step", ["get", "point_count"], 13, 10, 17, 30, 22, 80, 28]}});
+    map.addLayer({id:"wire-count", type:"symbol", source:"wire", filter:["has", "point_count"], layout:{
+      "text-field":["get", "point_count_abbreviated"], "text-font":["Open Sans Bold"], "text-size":12, "text-allow-overlap":true},
+      paint:{"text-color":isDark() ? "#ffffff" : "#5d0000"}});
+    map.addLayer({id:"wire", type:"circle", source:"wire", filter:["!", ["has", "point_count"]], paint:{
+      "circle-radius":5, "circle-color":["get", "color"], "circle-stroke-color":"#000", "circle-stroke-width":0.6, "circle-opacity":0.95}});
+    add("maritime", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"maritime-halo", type:"circle", source:"maritime", paint:{"circle-radius":13, "circle-color":"rgba(0,229,255,0.12)", "circle-stroke-color":"rgba(0,229,255,0.5)", "circle-stroke-width":1}});
+    map.addLayer({id:"maritime", type:"circle", source:"maritime", paint:{"circle-radius":6, "circle-color":["get", "color"], "circle-stroke-color":"#003b44", "circle-stroke-width":1.5}});
+  }
+
+  const CLICKABLE = ["maritime", "wire", "quakes", "natural", "chokepoints", "energy", "bases", "nuclear", "pipelines", "cables", "risk-fill"];
+  function bindEvents() {
+    for (const id of CLICKABLE) {
+      map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
+    }
+    map.on("click", e => {
+      const hits = map.queryRenderedFeatures(e.point, {layers:CLICKABLE.filter(id => map.getLayer(id))});
+      const cluster = map.queryRenderedFeatures(e.point, {layers:["wire-clusters"]})[0];
+      if (cluster && !hits.some(h => h.layer.id !== "risk-fill")) {
+        map.getSource("wire").getClusterExpansionZoom(cluster.properties.cluster_id).then(z => map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3}));
+        return;
+      }
+      const f = hits.find(h => h.layer.id !== "risk-fill") || hits[0];
+      if (f) showPopup(f, e.lngLat);
+    });
+    map.on("moveend", saveHash);
+  }
+
+  const itemById = id => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural].find(i => i.id === id);
+  function popupHtml(f) {
+    const p = f.properties, layer = f.layer.id;
+    if (layer === "risk-fill") {
+      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
+        <p>${esc(p.note)}</p><a class="btn sm" href="#country/${esc(p.id)}">Open country scorecard</a>`;
+    }
+    const item = itemById(p.id);
+    if (item) {
+      const url = safeUrl(item.url);
+      return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}${item.grade ? " · " + esc(item.grade) : ""}</div>
+        <b>${esc(item.title)}</b>
+        <div class="mp-meta">${esc(item.source || "")} · ${esc(timeFmt.format(item.time))} Dubai · ${esc(ago(item.time))}</div>
+        <div class="mp-meta">${item.approx ? "Approximate position: " : "Located from: "}${esc(item.where)}</div>
+        <div class="mp-acts">${url ? `<a class="btn sm pri" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
+        ${item.event ? `<a class="btn sm" href="#situation/all/7d/${esc(item.event)}">Evidence</a>` : ""}</div>`;
+    }
+    const kind = {chokepoints:"Chokepoint", energy:"Energy terminal", bases:"Military base", nuclear:"Nuclear site", pipelines:"Pipeline", cables:"Undersea cable"}[layer] || "";
+    return `<div class="mp-tag">${esc(kind)}</div><b>${esc(p.title || p.name)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ""}
+      ${p.link ? `<a class="btn sm" href="#theatres/${esc(p.link)}">Open theatre context</a>` : ""}
+      <div class="mp-meta">${layer === "cables" ? "Source: TeleGeography Submarine Cable Map (CC BY-NC-SA)" : "Approximate location from public sources"}</div>`;
+  }
+  function showPopup(f, at) {
+    popup?.remove();
+    popup = new maplibregl.Popup({maxWidth:"320px", className:"mp-popup", focusAfterOpen:false})
+      .setLngLat(f.geometry.type === "Point" ? f.geometry.coordinates : at).setHTML(popupHtml(f)).addTo(map);
+  }
+
+  function render() {
+    renderControls();
+    renderList();
+    if (!map || !map.getSource("wire")) return;
+    const s = sources();
+    for (const [id, fc] of Object.entries(s)) map.getSource(id)?.setData(fc);
+    if (data.risk) map.getSource("risk")?.setData(data.risk);
+    if (data.cables) map.getSource("cables")?.setData(data.cables);
+    const vis = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
+    vis(["risk-fill", "risk-line"], state.layers.has("risk"));
+    for (const id of ["chokepoints", "energy", "bases", "nuclear", "pipelines", "cables"]) vis([id], state.layers.has(id));
+  }
+
+  // ---------- panels ----------
+  function counts() {
+    const c = {};
+    for (const i of [...data.wire, ...data.maritime, ...data.quakes, ...data.natural]) if (inWindow(i)) c[i.layer] = (c[i.layer] || 0) + 1;
+    c.chokepoints = D.chokepoints.length; c.energy = D.energy.length; c.bases = D.bases.length; c.nuclear = D.nuclear.length;
+    c.pipelines = D.pipelines.length; c.cables = data.cables?.features?.length || 0; c.risk = data.risk?.features?.length || 0;
+    return c;
+  }
+  function renderControls() {
+    const c = counts();
+    const groups = [...new Set(LAYERS.map(l => l[1]))];
+    $("mapLayers").innerHTML = groups.map(g => `<fieldset><legend>${esc(g)}</legend>${LAYERS.filter(l => l[1] === g).map(([id,, label, color]) =>
+      `<label class="ml-row"><input type="checkbox" data-map-layer="${id}" ${state.layers.has(id) ? "checked" : ""}>
+        <i style="--c:${color}"></i><span>${esc(label)}</span><small>${c[id] ?? 0}</small></label>`).join("")}</fieldset>`).join("") +
+      `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
+       <p class="ml-note">Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate.</p>`;
+    view.querySelectorAll("[data-map-window]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapWindow === state.window)));
+    view.querySelectorAll("[data-map-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapPreset === state.preset)));
+    $("mapLayerCount").textContent = state.layers.size;
+    const total = timed().length;
+    const updated = Object.values(data.loaded).map(Date.parse).filter(Number.isFinite);
+    const failed = Object.keys(data.errors);
+    $("mapStatus").textContent = `${total} events in ${state.window}` +
+      (updated.length ? ` · updated ${timeFmt.format(Math.max(...updated))} Dubai` : "") +
+      (failed.length ? ` · unavailable: ${failed.join(", ")}` : "");
+  }
+  function renderList() {
+    const items = timed().sort((a, b) => b.time - a.time).slice(0, 120);
+    $("mapList").innerHTML = items.length ? items.map(i => {
+      const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
+      return `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${color}"></i>
+        <span class="mi-title">${esc(i.title)}</span>
+        <span class="mi-meta">${esc(i.source || "")} · ${esc(ago(i.time))} · ${esc(i.where || "")}</span></button></li>`;
+    }).join("") : `<li class="mute" style="padding:12px">No events for these layers in the last ${esc(state.window)}.</li>`;
+  }
+
+  function setLayers(ids, preset = "") {
+    state.layers = new Set(ids); state.preset = preset;
+    render(); saveHash();
+  }
+  view.addEventListener("change", e => {
+    const box = e.target.closest("[data-map-layer]");
+    if (!box) return;
+    const next = new Set(state.layers);
+    box.checked ? next.add(box.dataset.mapLayer) : next.delete(box.dataset.mapLayer);
+    const preset = Object.keys(PRESETS).find(k => PRESETS[k].length === next.size && PRESETS[k].every(id => next.has(id))) || "";
+    setLayers([...next], preset);
+  });
+  view.addEventListener("click", e => {
+    const w = e.target.closest("[data-map-window]");
+    if (w) { state.window = w.dataset.mapWindow; render(); saveHash(); return; }
+    const p = e.target.closest("[data-map-preset]");
+    if (p) { setLayers(PRESETS[p.dataset.mapPreset], p.dataset.mapPreset); return; }
+    if (e.target.closest("#mapLayerToggle")) { view.classList.toggle("ml-open"); return; }
+    if (e.target.closest("#mapHome")) { map?.flyTo({...HOME, duration:800}); return; }
+    if (e.target.closest("#mapRefresh")) { refresh(true); return; }
+    const it = e.target.closest("[data-map-item]");
+    if (it && map) {
+      const item = itemById(it.dataset.mapItem);
+      if (!item) return;
+      map.flyTo({center:item.pt, zoom:Math.max(map.getZoom(), 5.5), duration:900});
+      map.once("moveend", () => {
+        const layer = item.layer.startsWith("w-") ? "wire" : item.layer;
+        showPopup({layer:{id:layer}, properties:{id:item.id, color:TAG_COLORS[item.tag] || ""}, geometry:{type:"Point", coordinates:item.pt}});
+      });
+      if (matchMedia("(max-width: 900px)").matches) view.querySelector(".map-stage")?.scrollIntoView({behavior:"smooth"});
+    }
+  });
+
+  async function refresh(force) {
+    $("mapRefresh")?.setAttribute("aria-busy", "true");
+    data.errors = {};
+    await Promise.all([loadCore(), loadLive()]).catch(() => {});
+    $("mapRefresh")?.removeAttribute("aria-busy");
+    render();
+    if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
+  }
+
+  async function enter() {
+    readHash();
+    renderControls();
+    if (!map) {
+      try { await loadLibrary(); }
+      catch { $("mapCanvas").innerHTML = '<p class="empty" style="padding:24px">The map library could not load. Check your connection and reload.</p>'; return; }
+      styleDark = isDark();
+      map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
+        center:state.view?.center || HOME.center, zoom:state.view?.zoom ?? HOME.zoom, minZoom:2.5, maxZoom:12,
+        attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
+      map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
+      map.on("load", () => { addLayers(); bindEvents(); render(); });
+      // Keep the basemap in step with the page theme.
+      new MutationObserver(() => {
+        if (isDark() !== styleDark && map) { styleDark = isDark(); map.setStyle(styleDark ? STYLE.dark : STYLE.light); map.once("styledata", () => { addLayers(); render(); }); }
+      }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
+    } else {
+      if (state.view) map.jumpTo(state.view);
+      map.resize();
+    }
+    if (!data.wire.length || !refreshTimer) await refresh();
+    clearInterval(refreshTimer);
+    refreshTimer = setInterval(() => { if (isActive() && !document.hidden) refresh(); }, 5 * 60e3);
+  }
+  function route() {
+    if (isActive()) enter();
+    else { clearInterval(refreshTimer); refreshTimer = null; popup?.remove(); }
+  }
+  addEventListener("hashchange", route);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && isActive()) refresh(); });
+  route();
+})();
