@@ -1,85 +1,253 @@
 {
-  "version": 1,
-  "entries": {
-    "273936d66a0c08d08b1b": {
-      "evidenceVersion": "f37a261530dc81904907",
-      "generatedAt": "2026-11-28T10:25:57Z",
-      "what": {
-        "text": "UKMTO published a report from a cargo ship’s master that armed people boarded and took control of the vessel in the Gulf of Aden.",
-        "refs": [
-          "9acf9275216b1ec9f418"
-        ]
-      },
-      "why": {
-        "text": "For Red Sea operators, a sustained boarding risk could change route and voyage-security decisions even if the wider passage remains open.",
-        "refs": [
-          "9acf9275216b1ec9f418"
-        ]
-      },
-      "watch": {
-        "text": "Check UKMTO’s next notice for the vessel and crew status, and look for dated routing changes from carriers.",
-        "refs": []
-      }
-    },
-    "179fbaceb6450e305dc0": {
-      "evidenceVersion": "674c05391cd96f590792",
-      "generatedAt": "2026-11-28T10:25:57Z",
-      "what": {
-        "text": "The Financial Times reported repeated strikes on some vessels using the Strait of Hormuz.",
-        "refs": [
-          "2332ecbbb4fe1d12ae5a"
-        ]
-      },
-      "why": {
-        "text": "Repeated incidents could change operator routing and insurer assessments. The article gives an account of incidents and needs to be read alongside dated passage data.",
-        "refs": [
-          "2332ecbbb4fe1d12ae5a"
-        ]
-      },
-      "watch": {
-        "text": "Compare subsequent UKMTO incident records with the next transit series release.",
-        "refs": []
-      }
-    },
-    "f32f6ed4ae764c5d9107": {
-      "evidenceVersion": "f1136a5bc392285c15b8",
-      "generatedAt": "2026-11-28T10:25:57Z",
-      "what": {
-        "text": "UKMTO records a local authority’s report that a projectile struck an outbound tanker off Khasab while it was transiting Hormuz.",
-        "refs": [
-          "932ea2905b996bd54226"
-        ]
-      },
-      "why": {
-        "text": "A repeated pattern could raise voyage and insurance costs. Passage volume needs separate evidence.",
-        "refs": [
-          "932ea2905b996bd54226"
-        ]
-      },
-      "watch": {
-        "text": "Watch for the next dated Hormuz transit count on the same vessel basis and any follow-up UKMTO notice.",
-        "refs": []
-      }
-    },
-    "3955be6e976e2d6ba166": {
-      "evidenceVersion": "6377149cee6c78c05f33",
-      "generatedAt": "2026-11-28T10:25:57Z",
-      "what": {
-        "text": "OFAC added Iran-related parties to the SDN List on 23 November. Its notice includes entities listed at UAE addresses.",
-        "refs": [
-          "89bb0e8b02ddf5ee04e3"
-        ]
-      },
-      "why": {
-        "text": "The UAE connection is relevant for Gulf screening and transaction reviews when names, aliases or counterparties match the notice.",
-        "refs": [
-          "89bb0e8b02ddf5ee04e3"
-        ]
-      },
-      "watch": {
-        "text": "Use the source record to check the exact legal names, aliases, programme and applicable ownership or licensing facts.",
-        "refs": []
-      }
-    }
+ "version": 1,
+ "entries": {
+  "273936d66a0c08d08b1b": {
+   "evidenceVersion": "f37a261530dc81904907",
+   "generatedAt": "2026-11-28T10:25:57Z",
+   "what": {
+    "text": "UKMTO published a report from a cargo ship’s master that armed people boarded and took control of the vessel in the Gulf of Aden.",
+    "refs": [
+     "9acf9275216b1ec9f418"
+    ]
+   },
+   "why": {
+    "text": "For Red Sea operators, a sustained boarding risk could change route and voyage-security decisions even if the wider passage remains open.",
+    "refs": [
+     "9acf9275216b1ec9f418"
+    ]
+   },
+   "watch": {
+    "text": "Check UKMTO’s next notice for the vessel and crew status, and look for dated routing changes from carriers.",
+    "refs": []
+   }
+  },
+  "179fbaceb6450e305dc0": {
+   "evidenceVersion": "674c05391cd96f590792",
+   "generatedAt": "2026-11-28T10:25:57Z",
+   "what": {
+    "text": "The Financial Times reported repeated strikes on some vessels using the Strait of Hormuz.",
+    "refs": [
+     "2332ecbbb4fe1d12ae5a"
+    ]
+   },
+   "why": {
+    "text": "Repeated incidents could change operator routing and insurer assessments. The article gives an account of incidents and needs to be read alongside dated passage data.",
+    "refs": [
+     "2332ecbbb4fe1d12ae5a"
+    ]
+   },
+   "watch": {
+    "text": "Compare subsequent UKMTO incident records with the next transit series release.",
+    "refs": []
+   }
+  },
+  "f32f6ed4ae764c5d9107": {
+   "evidenceVersion": "f1136a5bc392285c15b8",
+   "generatedAt": "2026-11-28T10:25:57Z",
+   "what": {
+    "text": "UKMTO records a local authority’s report that a projectile struck an outbound tanker off Khasab while it was transiting Hormuz.",
+    "refs": [
+     "932ea2905b996bd54226"
+    ]
+   },
+   "why": {
+    "text": "A repeated pattern could raise voyage and insurance costs. Passage volume needs separate evidence.",
+    "refs": [
+     "932ea2905b996bd54226"
+    ]
+   },
+   "watch": {
+    "text": "Watch for the next dated Hormuz transit count on the same vessel basis and any follow-up UKMTO notice.",
+    "refs": []
+   }
+  },
+  "3955be6e976e2d6ba166": {
+   "evidenceVersion": "6377149cee6c78c05f33",
+   "generatedAt": "2026-11-28T10:25:57Z",
+   "what": {
+    "text": "OFAC added Iran-related parties to the SDN List on 23 November. Its notice includes entities listed at UAE addresses.",
+    "refs": [
+     "89bb0e8b02ddf5ee04e3"
+    ]
+   },
+   "why": {
+    "text": "The UAE connection is relevant for Gulf screening and transaction reviews when names, aliases or counterparties match the notice.",
+    "refs": [
+     "89bb0e8b02ddf5ee04e3"
+    ]
+   },
+   "watch": {
+    "text": "Use the source record to check the exact legal names, aliases, programme and applicable ownership or licensing facts.",
+    "refs": []
+   }
+  },
+  "a1ada12e107bc29e214e": {
+   "evidenceVersion": "f0a60578affd85702f69",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera Arabic reported that a mine exploded on an oil tanker and commandos recaptured two ships in the Strait of Hormuz, amid stalled negotiations, ongoing military escalation, and Iranian demands to lift sanctions and end a naval blockade.",
+    "refs": [
+     "c356577a4b3f696f323f"
+    ]
+   },
+   "why": {
+    "text": "Reported mine explosions and ship seizures in the Strait of Hormuz could elevate security risks for commercial shipping and may disrupt regional energy flows.",
+    "refs": [
+     "c356577a4b3f696f323f"
+    ]
+   },
+   "watch": {
+    "text": "Check for updates from maritime security agencies on vessel operations in the Strait of Hormuz and diplomatic responses regarding Iran's demands.",
+    "refs": []
+   }
+  },
+  "ca114d249f5228c4792b": {
+   "evidenceVersion": "3c8e6007bb36e6f0ca8c",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported receiving an advisory concerning an incident involving a cargo vessel and military forces in the Gulf of Oman.",
+    "refs": [
+     "45d6686a18ab44b840a5"
+    ]
+   },
+   "why": {
+    "text": "Military encounters with commercial vessels in the Gulf of Oman may heighten maritime security risks and could disrupt commercial shipping near key regional transit routes.",
+    "refs": [
+     "45d6686a18ab44b840a5"
+    ]
+   },
+   "watch": {
+    "text": "Watch for follow-up advisories from UKMTO regarding the status of the vessel, crew safety, and specific guidance for ships in the area.",
+    "refs": []
+   }
+  },
+  "0c496c52eb76cd36e524": {
+   "evidenceVersion": "84fa6fe5b7885dca29d8",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that the US military said it disabled a commercial ship attempting to run a US blockade of Iran, while an adviser to Iran's supreme leader vowed to break the blockade and said Tehran would keep the Strait of Hormuz shut.",
+    "refs": [
+     "6af27ab17f64e4f83a2e"
+    ]
+   },
+   "why": {
+    "text": "Enforcement of the blockade and threats to keep the Strait of Hormuz closed could disrupt commercial maritime shipping and impact energy flows through the corridor.",
+    "refs": [
+     "6af27ab17f64e4f83a2e"
+    ]
+   },
+   "watch": {
+    "text": "Watch for further US interdictions or retaliatory moves by Iran around the Strait of Hormuz.",
+    "refs": []
+   }
+  },
+  "c66a7d41e047ed3e73c0": {
+   "evidenceVersion": "dfe9871b91dc9f857b40",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, Vortexa data indicates that tanker traffic through the Strait of Hormuz has risen this month despite an increase in attacks on vessels in the waterway.",
+    "refs": [
+     "9b45abda72dad456f49c"
+    ]
+   },
+   "why": {
+    "text": "Sustained tanker flows amid rising incidents could affect maritime insurance rates and risk calculations for regional energy shipping.",
+    "refs": [
+     "9b45abda72dad456f49c"
+    ]
+   },
+   "watch": {
+    "text": "Track subsequent tanker transit data and further reports of vessel security incidents in the Strait of Hormuz.",
+    "refs": []
+   }
+  },
+  "00d85cb1f2310f07ea73": {
+   "evidenceVersion": "35e159aaa1b0559b81ea",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "The National reported that the body of a missing Jordanian sailor was recovered off the UAE coast after an oil tanker was attacked in the Strait of Hormuz, citing Jordan's Foreign Ministry.",
+    "refs": [
+     "f2fa51bb01247d0c8618"
+    ]
+   },
+   "why": {
+    "text": "Attacks on tankers in the Strait of Hormuz could escalate regional maritime security risks and impact commercial shipping operations.",
+    "refs": [
+     "f2fa51bb01247d0c8618"
+    ]
+   },
+   "watch": {
+    "text": "Official statements regarding responsibility for the tanker attack and any security advisories issued for the Strait of Hormuz.",
+    "refs": []
+   }
+  },
+  "0976d73d2197ce02f54a": {
+   "evidenceVersion": "15bf2b5fd8e75a37d99b",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported receiving a report of an incident 50 nautical miles west of Dubai, UAE, where the master of a tanker reported an explosion.",
+    "refs": [
+     "eaadc14a7d6993ed15b5"
+    ]
+   },
+   "why": {
+    "text": "An explosion involving a tanker near Dubai could disrupt regional shipping routes and impact maritime security assessments.",
+    "refs": [
+     "eaadc14a7d6993ed15b5"
+    ]
+   },
+   "watch": {
+    "text": "Watch for follow-up advisories from UKMTO regarding vessel damage, casualties, or navigational warnings in the area.",
+    "refs": []
+   }
+  },
+  "8b29e99f5e5d0d529d6a": {
+   "evidenceVersion": "72f050140b7409d56f35",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO issued a warning stating it received a time-late report of an attack incident occurring in the Strait of Hormuz on 22 November 2026 at 2042 UTC.",
+    "refs": [
+     "e6d923bb6469d434f41b"
+    ]
+   },
+   "why": {
+    "text": "Reported attacks in the Strait of Hormuz could disrupt commercial navigation and may impact maritime shipping security in the waterway.",
+    "refs": [
+     "e6d923bb6469d434f41b"
+    ]
+   },
+   "watch": {
+    "text": "Watch for follow-up incident details or advisory updates from UKMTO.",
+    "refs": []
+   }
+  },
+  "564e60b4aea7a77e6755": {
+   "evidenceVersion": "b0172af563ac99b66c5e",
+   "generatedAt": "2026-11-28T11:54:36Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported receiving a time-late report of an attack incident occurring in the Strait of Hormuz on 22 November 2026 at 2032 UTC.",
+    "refs": [
+     "efe59ec18497ab67064e"
+    ]
+   },
+   "why": {
+    "text": "Attacks in the Strait of Hormuz could elevate security risks for commercial shipping and may disrupt maritime navigation and energy transport through the corridor.",
+    "refs": [
+     "efe59ec18497ab67064e"
+    ]
+   },
+   "watch": {
+    "text": "Watch for follow-up incident assessments or advisories released by UKMTO detailing the vessel involved and the nature of the attack.",
+    "refs": []
+   }
   }
+ }
 }
