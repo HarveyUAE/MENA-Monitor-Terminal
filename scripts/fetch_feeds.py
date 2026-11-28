@@ -4,6 +4,7 @@ Also refreshes data/tv.json (YouTube channel ids and active live video ids for t
 Standard library only. Usage: python scripts/fetch_feeds.py"""
 import argparse, gzip, html, json, os, re, sys, urllib.request, zlib
 import xml.etree.ElementTree as ET
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -13,7 +14,7 @@ FEED_OUT = os.path.join(ROOT, "data", "feed.json")
 TV_OUT = os.path.join(ROOT, "data", "tv.json")
 UA = "Mozilla/5.0 (compatible; MENARiskTerminal/1.0; +https://github.com)"
 KEEP_HOURS = 72
-MAX_ITEMS = 250
+MAX_ITEMS = 350
 PER_SOURCE = 30
 MAX_GN_C3 = 60
 G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
@@ -255,10 +256,6 @@ def classify_scored(title, desc, rules, default):
     return best
 
 
-def toks(s):
-    return {w for w in re.findall(r"[a-z0-9]{4,}", s.lower())}
-
-
 def get(f):
     try:
         return f, parse(fetch(f[1]))
@@ -303,7 +300,8 @@ def collect(now):
                 tg = classify_scored(title, desc, TAGS, "Diplomacy")
                 th = classify_scored(title, desc, THEATRES, "gulf")
                 items.append({
-                    "t": d.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "t": iso(d),
+                    "publishedAt": iso(d),
                     "title": title,
                     "source": src,
                     "label": lab,
@@ -314,6 +312,7 @@ def collect(now):
                     "summary": desc,
                     "grade": gr or "C3",
                     "alsoReportedBy": [],
+                    "reportingOrigin": reporting_origin(src, it.get("desc") or ""),
                     "auto": True,
                 })
     return items, reachable
@@ -328,13 +327,37 @@ def _sanitize_also(lst, lead_base):
     return out
 
 
+def canonical_url(value):
+    try:
+        url = urlsplit(value)
+        if url.scheme != "https" or not url.hostname or url.username or url.password:
+            return ""
+        query = urlencode([(k, v) for k, v in parse_qsl(url.query, keep_blank_values=True)
+                           if not k.lower().startswith(("utm_", "at_"))])
+        return urlunsplit((url.scheme, url.netloc.lower(), url.path, query, ""))
+    except (TypeError, ValueError):
+        return ""
+
+
+def reporting_origin(source, desc):
+    name = source.replace(" (via Google News)", "")
+    if name in {"AP News", "Associated Press"}:
+        return "Associated Press"
+    for wire in ("Reuters", "Associated Press", "AFP"):
+        # A credit in the lead signals syndication. A later quote of another outlet
+        # does not establish which newsroom produced the story.
+        if name == wire or re.search(r"\(" + wire + r"\)\s*[-–—]|^\s*(?:by )?" + wire + r"\b", clean(desc, 240), re.I):
+            return wire
+    return ""
+
+
 def merge(new, old, now):
     cut = now - timedelta(hours=KEEP_HOURS)
     byurl = {}
     for raw in old + new:
-        url = raw.get("url", "")
-        d = to_utc(raw.get("t"))
-        if not url.startswith("https://") or not d or d < cut:
+        url = canonical_url(raw.get("url", ""))
+        d = to_utc(raw.get("publishedAt") or raw.get("t"))
+        if not url or not d or d < cut or d > now + timedelta(hours=1):
             continue
         title = clean(raw.get("title"), 300)
         raw_source = raw.get("source", "")
@@ -359,6 +382,7 @@ def merge(new, old, now):
         x = dict(raw)
         x.update({
             "title": title,
+            "t": iso(d),
             "source": src,
             "label": lab,
             "theatre": th,
@@ -369,32 +393,9 @@ def merge(new, old, now):
             "alsoReportedBy": _sanitize_also(raw.get("alsoReportedBy"), src_base),
         })
         byurl[url] = x
-    rank = lambda x: (x["grade"] or "F6")
-    out = []
-    for x in sorted(byurl.values(), key=lambda x: (x["t"], "" if rank(x) == "F6" else rank(x)), reverse=True):
-        A = toks(x["title"])
-        dup = None
-        for y in out:
-            B = toks(y["title"])
-            inter = len(A & B)
-            if inter >= 3 and inter / (len(A | B) or 1) >= 0.42:
-                dup = y
-                break
-        if dup is None:
-            out.append(x)
-        else:
-            base = dup["source"].replace(" (via Google News)", "")
-            other = x["source"].replace(" (via Google News)", "")
-            better_grade = rank(x) < rank(dup)
-            prefer_summary = rank(x) == rank(dup) and bool(x.get("summary")) and not dup.get("summary")
-            if better_grade or prefer_summary:  # keep the better-graded (or fuller-summary) copy as lead
-                dup.update({k: x[k] for k in ("title", "source", "label", "url", "grade", "summary", "weight", "tag", "theatre")})
-                other = base
-            lead_base = dup["source"].replace(" (via Google News)", "")
-            merged_also = _sanitize_also(dup["alsoReportedBy"] + [other] + x.get("alsoReportedBy", []), lead_base)
-            dup["alsoReportedBy"] = merged_also
-            if len(dup["alsoReportedBy"]) >= 2 and dup.get("weight", 1) < 2:
-                dup["weight"] = 2
+    # Keep each article intact. The event view can group reports without
+    # overwriting publication dates or discarding the original URLs.
+    out = sorted(byurl.values(), key=lambda x: x["t"], reverse=True)
     capped, per, gn_c3 = [], {}, 0
     for x in out:
         if x.get("source", "").endswith(" (via Google News)") and x.get("grade") == "C3":

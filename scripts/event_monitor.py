@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Collect a small MENA pilot and publish a dated, source-linked event snapshot."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin
+
+from fetch_feeds import canonical_url, clean, clean_summary, fetch, iso, parse, reporting_origin, to_utc
+
+ROOT = Path(__file__).resolve().parents[1]
+SCOPES = {
+    "hormuz": "Strait of Hormuz",
+    "redsea": "Red Sea and Suez",
+    "sanctions": "Gulf sanctions",
+}
+UKMTO = "https://www.ukmto.org/recent-incidents"
+UKMTO_FEED = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
+OFAC = "https://ofac.treasury.gov/recent-actions"
+SOURCES = {
+    "ukmto": ("UKMTO", UKMTO, ("hormuz", "redsea"), True),
+    "ofac": ("OFAC", OFAC, ("sanctions",), True),
+    "ft": ("Financial Times", "https://www.ft.com/middle-east-north-africa?format=rss", ("hormuz", "redsea", "sanctions"), False),
+    "monitor": ("Al-Monitor", "https://www.al-monitor.com/rss", ("hormuz", "redsea", "sanctions"), False),
+    "aj": ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", ("hormuz", "redsea", "sanctions"), False),
+    "national": ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", ("hormuz", "redsea", "sanctions"), False),
+    "gcap": ("gCaptain", "https://gcaptain.com/feed/", ("hormuz", "redsea"), False),
+    "bbc-ar": ("BBC News Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml", ("hormuz", "redsea", "sanctions"), False),
+    "f24-ar": ("France 24 Arabic", "https://www.france24.com/ar/rss", ("hormuz", "redsea", "sanctions"), False),
+    "aj-ar": ("Al Jazeera Arabic", "https://www.aljazeera.net/aljazeerarss/ar/arabic", ("hormuz", "redsea", "sanctions"), False),
+}
+HORMUZ = re.compile(r"\b(?:Hormuz|Khasab|Musandam|Fujairah|Jask|Bandar Abbas|Persian Gulf|Arabian Gulf|Gulf of Oman)\b|هرمز|خصب|الفجيرة", re.I)
+REDSEA = re.compile(r"\b(?:Red Sea|Gulf of Aden|Bab el.Mandeb|Bab al.Mandab|Suez|Balhaf|Houthi\w*|Yemen\w*)\b|البحر الأحمر|باب المندب|خليج عدن|السويس|الحوثي", re.I)
+MARITIME = re.compile(r"\b(?:ship\w*|vessel\w*|tanker\w*|transit\w*|choke\w*|blockade|port\w*|piracy|freight|insurance|projectile\w*)\b|سفين|ناقل|ملاح|الشحن|مضيق|موان|حصار", re.I)
+SANCTIONS = re.compile(r"\b(?:sanction\w*|designat\w*|OFAC|asset freeze|export controls?)\b|عقوبات|تجميد أصول", re.I)
+GULF = re.compile(r"\b(?:Iran\w*|Iraq\w*|Yemen\w*|Houthi\w*|Saudi\w*|Riyadh|Gulf|UAE|Emirat\w*|Dubai|Oman\w*|Qatar\w*|Kuwait\w*|Bahrain\w*)\b|إيران|العراق|اليمن|الخليج|الإمارات|السعودية|قطر|عمان|البحرين|الكويت", re.I)
+ROUNDUP = re.compile(
+    r"\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b"
+    r"|\bnews round[ -]?up\b|[،؛].{0,35}\bوالسعودية تعلن",
+    re.I,
+)
+ARABIC = re.compile(r"[\u0600-\u06ff]")
+HOUR = timedelta(hours=1)
+WINDOW = timedelta(days=7)
+CLUSTER_WINDOW = timedelta(hours=36)
+MATERIAL = {
+    "hormuz": {
+        "impact": "A sustained change in passage would affect tanker and LNG schedules and could raise shipping or insurance costs.",
+        "watch": "Compare the next dated transit count with its own baseline and check for a follow-up maritime notice.",
+    },
+    "redsea": {
+        "impact": "A sustained disruption could change route choices, voyage times and costs for Red Sea and Suez traffic.",
+        "watch": "Watch for a revised maritime notice and dated passage figures that distinguish rerouting from a temporary delay.",
+    },
+    "sanctions": {
+        "impact": "A relevant new action may change the screening or transaction review for affected parties and activities.",
+        "watch": "Check the original notice and instrument for scope, status, and any stated effective date.",
+    },
+}
+
+
+class Links(HTMLParser):
+    """Read the labels and targets of links on an official index page."""
+
+    def __init__(self, body):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.link = None
+        self.feed(body)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.link = (dict(attrs).get("href", ""), [])
+
+    def handle_data(self, value):
+        if self.link:
+            self.link[1].append(value)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.link:
+            url, text = self.link
+            self.links.append((url, clean(" ".join(text), 300)))
+            self.link = None
+
+
+def changed_key(*values):
+    data = json.dumps(values, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(data.encode()).hexdigest()[:20]
+
+
+def classify(title, summary="", official=False):
+    context = title + " " + summary
+    if SANCTIONS.search(title) and GULF.search(context):
+        return "sanctions"
+    if official or MARITIME.search(title) or HORMUZ.search(title) and MARITIME.search(summary):
+        if HORMUZ.search(context):
+            return "hormuz"
+        if REDSEA.search(context):
+            return "redsea"
+    return ""
+
+
+def article(source, title, url, published, summary="", topic=None, precision="minute", record=None):
+    publisher, _, _, official = SOURCES[source]
+    normalized = canonical_url(url)
+    scope = topic or classify(title, summary, official)
+    if not scope or not normalized or not to_utc(published) or not title:
+        return None
+    return {
+        "id": changed_key(normalized),
+        "title": title,
+        "url": normalized,
+        "publisher": publisher,
+        "origin": publisher if official else reporting_origin(publisher, summary),
+        "source": source,
+        "scope": scope,
+        "publishedAt": published,
+        "precision": precision,
+        "language": "ar" if ARABIC.search(title) else "en",
+        "kind": "official" if official else "report",
+        "excerpt": clean_summary(summary, title, 250),
+        "recordId": record,
+    }
+
+
+def ofac_rows(body):
+    entries = {}
+    for href, title in Links(body).links:
+        match = re.fullmatch(r"/recent-actions/(\d{8})(?:-\d+)?", href)
+        if not match or not title:
+            continue
+        date = datetime.strptime(match[1], "%Y%m%d").date().isoformat()
+        entries[href] = article("ofac", title, urljoin(OFAC, href), date,
+                                precision="day", record=href)
+    if not entries:
+        raise ValueError("No action records on the index")
+    return [entry for entry in entries.values() if entry]
+
+
+def ukmto_rows():
+    documents = json.loads(fetch(UKMTO_FEED, timeout=12))
+    if not isinstance(documents, list) or not any(isinstance(r,dict) and r.get("sitecoreId") and r.get("utcDateCreated") for r in documents):
+        raise ValueError("No incident records in the source response")
+    rows = []
+    for record in documents:
+        if not isinstance(record,dict):
+            continue
+        number = record.get("incidentNumber")
+        key = str(record.get("sitecoreId") or "")
+        created = to_utc(record.get("utcDateCreated"))
+        place = clean(record.get("place"), 85)
+        kind = clean(record.get("incidentTypeName"), 55)
+        if not (number and key and created and place and kind) or record.get("incidentIssuer") != "UKMTO":
+            continue
+        details = " ".join(clean(record.get("otherDetails"), 300).split()[:22])
+        warning = re.search(r"UKMTO WARNING (\d{1,3}-\d{2})", details, re.I)
+        shown_number = f" #{number}" if isinstance(number,int) and 0 < number < 1000 else f" {warning[1]}" if warning else ""
+        title = f"UKMTO{shown_number} · {kind} · {place}"
+        url = UKMTO + "#" + key
+        row = article("ukmto", title, url, iso(created), details, record="ukmto:"+key)
+        if row:
+            row["id"] = changed_key("ukmto", key)
+            row["url"] = url
+            row["clockLabel"] = "Notice record created"
+            observed = to_utc(record.get("utcDateOfIncident"))
+            row["eventAt"] = iso(observed) if observed else None
+            rows.append(row)
+    return rows
+
+
+def rss_rows(source, body):
+    entries = parse(body)
+    if not entries:
+        raise ValueError("Feed contains no entries")
+    rows = []
+    for entry in entries[:45]:
+        title = clean(entry.get("title"), 280)
+        published = to_utc(entry.get("date"))
+        if published is None or ROUNDUP.search(title):
+            continue
+        raw = entry.get("desc") or ""
+        summary = clean_summary(raw, title, 300)
+        row = article(source, title, entry.get("link", ""), iso(published), summary)
+        if row:
+            row["origin"] = reporting_origin(row["publisher"], clean(raw, 240)) or row["origin"]
+            rows.append(row)
+    return rows
+
+
+def words(title):
+    text = re.sub(r"\b(?:ships?|vessels?|tankers?)\b", " vessel ", title, flags=re.I)
+    text = re.sub(r"\b(?:strikes?|struck|hit|hits|attacks?|attacked)\b", " attack ", text, flags=re.I)
+    text = re.sub(r"\b(?:the|with|from|after|report\w*|says|about|into|their|gulf|today)\b", " ", text, flags=re.I)
+    return set(re.findall(r"[^\W\d_]{4,}", text.lower()))
+
+
+def report_matches(a, b):
+    if a["scope"] != b["scope"]:
+        return False
+    if a["id"] == b["id"]:
+        return True
+    if a.get("recordId") and b.get("recordId"):
+        return a["recordId"] == b["recordId"]
+    if abs(to_utc(a["publishedAt"]) - to_utc(b["publishedAt"])) > CLUSTER_WINDOW:
+        return False
+    left, right = words(a["title"]), words(b["title"])
+    shared = len(left & right)
+    return shared >= 4 and shared / len(left | right) >= 0.55
+
+
+def report_score(row):
+    return (row["kind"] == "official", row["language"] == "en", bool(row["origin"]), row["publishedAt"])
+
+
+def assessment(scope, lead, evidence_key):
+    # The base brief attributes its facts directly and works without a model.
+    # Curated or model-assisted editions can be keyed to the same evidence.
+    copy = MATERIAL[scope]
+    return {
+        "method": "source-brief",
+        "evidenceVersion": evidence_key,
+        "what": {"text": lead["title"], "refs": [lead["id"]]},
+        "why": {"text": copy["impact"], "refs": [lead["id"]]},
+        "watch": {"text": copy["watch"], "refs": []},
+    }
+
+
+def build_events(articles, previous, now):
+    article_order = sorted(articles, key=lambda row: to_utc(row["publishedAt"]), reverse=True)
+    prior_by_article = {row["id"]: event for event in previous for row in event["reports"]}
+    groups = []
+    for row in article_order:
+        found = next((group for group in groups if report_matches(row, group[0])), None)
+        if found is None:
+            groups.append([row])
+        else:
+            found.append(row)
+    used = set()
+    events = []
+    for rows in groups:
+        scope = rows[0]["scope"]
+        prior = next((event for row in rows if (event := prior_by_article.get(row["id"]))
+                      and event["scope"] == scope and event["id"] not in used), None)
+        eid = prior["id"] if prior else changed_key(scope, rows[-1]["id"])
+        used.add(eid)
+        lead = max(rows, key=report_score)
+        origins = sorted({row["origin"] for row in rows if row["origin"]})
+        publishers = {row["publisher"] for row in rows}
+        # Syndicated copies share origin even if their headlines are phrased differently.
+        # Without a known origin we can show additional reports without inferring independence.
+        unique_records = {}
+        for row in reversed(rows):
+            origin = row["origin"] or row["publisher"]
+            unique_records.setdefault(origin, (origin, " ".join(sorted(words(row["title"]))),
+                                                 row["excerpt"] if row["kind"] == "official" else ""))
+        material = sorted(unique_records.values())
+        evidence_key = changed_key(scope, material)
+        same = prior and prior["evidenceVersion"] == evidence_key
+        if same:
+            lead = next((row for row in rows if row["id"]==prior["leadId"]), lead)
+        latest = max((r["publishedAt"] for r in rows), key=to_utc)
+        moment = iso(now)
+        event = {
+            "id": eid, "scope": scope, "title": lead["title"], "leadId": lead["id"],
+            "firstSeenAt": prior["firstSeenAt"] if prior else moment,
+            "updatedAt": prior["updatedAt"] if same else moment,
+            "publishedAt": lead["publishedAt"], "precision": lead["precision"],
+            "clockLabel": lead.get("clockLabel","Published"),
+            "latestReportAt": latest,
+            "materialReportAt": prior.get("materialReportAt",prior["latestReportAt"]) if same else latest,
+            "evidenceVersion": evidence_key, "reports": rows,
+            "origins": origins,
+            "status": "official" if any(r["kind"] == "official" for r in rows) else
+                      "corroborated" if len(origins) >= 2 else
+                      "multiple" if len(publishers) >= 2 else "single",
+            "insight": prior["insight"] if same else {**assessment(scope, lead, evidence_key), "generatedAt": moment},
+        }
+        # A replaced lead can cite a different report from the same origin.
+        # Preserve the prior brief only while all of its source refs still resolve.
+        available = {row["id"] for row in rows}
+        if any(ref not in available for field in ("what", "why", "watch") for ref in event["insight"][field]["refs"]):
+            event["insight"] = {**assessment(scope, lead, evidence_key), "generatedAt": moment}
+        events.append(event)
+    events.sort(key=lambda event: (to_utc(event["materialReportAt"]), event["status"] == "official"), reverse=True)
+    return events
+
+
+def load_json(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    try:
+        with temp:
+            json.dump(data, temp, ensure_ascii=False, separators=(",", ":"))
+            temp.write("\n")
+        os.chmod(temp.name, 0o644)
+        os.replace(temp.name, path)
+    finally:
+        if os.path.exists(temp.name):
+            os.unlink(temp.name)
+
+
+def fetch_source(key, previous):
+    publisher, url, scopes, official = SOURCES[key]
+    now = iso(datetime.now(timezone.utc))
+    metadata = {"name": publisher, "url": url, "scopes": scopes,
+                "kind": "official" if official else "report", "checkedAt": now}
+    try:
+        if key == "ukmto":
+            rows = ukmto_rows()
+        else:
+            body = fetch(url, timeout=12)
+            rows = ofac_rows(body.decode("utf-8")) if key == "ofac" else rss_rows(key, body)
+        return {**metadata, "status": "ok", "lastSuccessAt": now, "rows": rows}
+    except (ValueError, RuntimeError, OSError, ET.ParseError) as error:
+        print(f"{key}: {type(error).__name__}: {str(error)[:180]}", file=sys.stderr)
+        return {**metadata, "status": "retained" if previous.get("lastSuccessAt") else "unavailable",
+                "lastSuccessAt": previous.get("lastSuccessAt"), "rows": previous.get("rows", [])}
+
+
+def collect_snapshot(snapshot_path, *, now=None, broad=None):
+    now = now or datetime.now(timezone.utc)
+    previous = load_json(snapshot_path)
+    before = previous.get("events", [])
+    carried = defaultdict(list)
+    for event in before:
+        for row in event["reports"]:
+            carried[row["source"]].append(row)
+    older_status = previous.get("sources", {})
+
+    def run(key):
+        return key, fetch_source(key, {**older_status.get(key, {}), "rows": carried[key]})
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        source_data = dict(executor.map(run, SOURCES))
+    records = {}
+    active_sources = set(source_data)
+    for key in active_sources:
+        for row in carried[key]:
+            records[row["id"]] = row
+    for info in source_data.values():
+        for row in info.pop("rows"):
+            old = records.get(row["id"], {})
+            records[row["id"]] = {**row, "firstSeenAt": old.get("firstSeenAt", iso(now))}
+    valid = [row for row in records.values()
+             if now - WINDOW <= to_utc(row["publishedAt"]) <= now + HOUR]
+    events = build_events(valid, before, now)
+    snapshot = {
+        "version": 1, "checkedAt": iso(now), "sources": source_data, "events": events,
+        "shadow": shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
+    }
+    write_json(snapshot_path, snapshot)
+    print(f"{sum(x['status'] == 'ok' for x in source_data.values())}/{len(SOURCES)} sources reached, {len(events)} events")
+    return snapshot
+
+
+def source_link(url):
+    return url if isinstance(url,str) and url.startswith(UKMTO+"#") else canonical_url(url)
+
+
+def shadow_run(previous, events, sources, now, broad=None):
+    milestone = previous.get("startedAt") or iso(now)
+    if previous.get("finishedAt"):
+        return previous
+    if broad is None:
+        broad = load_json(ROOT / "data" / "feed.json")
+    baseline = {source_link(row.get("url","")) for row in broad.get("items", [])}
+    official = {row["id"]: row for event in events for row in event["reports"]
+                if row["kind"] == "official" and row.get("firstSeenAt")
+                and to_utc(row["firstSeenAt"]) > to_utc(milestone)}
+    observed = {**previous.get("priorityRecords", {})}
+    for key, row in official.items():
+        result = observed.get(key, {})
+        observed[key] = {**result, "url": row["url"], "publishedAt": row["publishedAt"],
+                         "firstSeenAt": row["firstSeenAt"],
+                         "seenInBroad": result.get("seenInBroad", False) or source_link(row["url"]) in baseline,
+                         "precision": row["precision"], "clockLabel": row.get("clockLabel","Published")}
+    finished = now - to_utc(milestone) >= WINDOW
+    return {
+        "startedAt": milestone, "finishedAt": iso(now) if finished else None,
+        "runs": previous.get("runs", 0) + 1,
+        "completeRuns": previous.get("completeRuns", 0) + int(all(x["status"] == "ok" for x in sources.values())),
+        "priorityRecords": observed, "baselineCheckedAt": broad.get("lastSuccessfulCheck"),
+        "note": "Exact primary-link overlap with the broad snapshot. Independently observed availability and duplicate labels require review.",
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "data" / "situation.json")
+    args = parser.parse_args()
+    collect_snapshot(args.output)
+
+
+if __name__ == "__main__":
+    main()
