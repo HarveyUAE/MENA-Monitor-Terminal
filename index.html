@@ -1429,10 +1429,7 @@ function evidenceLink(url,label){
 }
 function sourceRecord(url){
   if(!safeUrl(url))return null;
-  const address=new URL(url);
-  address.search="";
-  address.hash="";
-  const canonical=address.href;
+  const canonical=url.split(/[?#]/,1)[0];
   return PRIMARY_RECORDS[canonical]||Object.values(PRIMARY_RECORDS).find(([,recordUrl])=>recordUrl===canonical);
 }
 function eventPrimaryRecords(event){
