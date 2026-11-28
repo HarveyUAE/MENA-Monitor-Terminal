@@ -591,7 +591,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 <nav class="mtabs" id="mtabs" aria-label="Desk sections"></nav>
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
-<section class="view" data-view="overview">
+<section class="view" data-view="overview" hidden>
   <div class="vhead monitor-head"><h1 tabindex="-1">MENA Risk Terminal</h1></div>
   <div class="monitor-grid">
     <section class="card monitor-wire" aria-labelledby="monitorWireTitle">
@@ -666,7 +666,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   </details>
 </section>
 
-<section class="view mapview" data-view="map" hidden>
+<section class="view mapview" data-view="map">
   <div class="map-bar">
     <h1 tabindex="-1">Live map</h1>
     <div class="map-chips" role="group" aria-label="Time window"><button type="button" data-map-window="1h">1h</button><button type="button" data-map-window="6h">6h</button><button type="button" data-map-window="24h">24h</button><button type="button" data-map-window="48h">48h</button><button type="button" data-map-window="7d">7d</button></div>
@@ -902,7 +902,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
       <div class="kd-r"><span>Wires: save / open item</span><span><kbd>s</kbd> / <kbd>Enter</kbd></span></div>
     </div>
     <div>
-      <div class="kd-r"><span>Overview</span><kbd>1</kbd></div>
+      <div class="kd-r"><span>Live map</span><kbd>M</kbd></div><div class="kd-r"><span>Overview</span><kbd>1</kbd></div>
       <div class="kd-r"><span>Alerts</span><kbd>2</kbd></div>
       <div class="kd-r"><span>Wires</span><kbd>3</kbd></div>
       <div class="kd-r"><span>Daily brief</span><kbd>4</kbd></div>
@@ -973,17 +973,17 @@ const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))s
 
 /* ---------- navigation ---------- */
 const IC={map:"M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM12 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",situation:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
-const NAV=[["Monitor",[["overview","Overview"],["map","Live map"],["situation","Situation"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
+const NAV=[["Monitor",[["map","Live map"],["overview","Overview"],["situation","Situation"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
 const ALIAS={reports:"brief",countries:"scorecards",country:"scorecards",sources:"markets",review:"method",lenses:"theatres"};
 const LBL=Object.fromEntries(NAV.flatMap(g=>g[1]));
 const badges={};
 function renderNav(){$("nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[id]}"/></svg>${n}${badges[id]?`<span class="bdg ${id==="alerts"?"al":""}" aria-label="${badges[id]} new">${badges[id]}</span>`:""}</a>`).join("")).join("");
-  $("mtabs").innerHTML=[["overview","Overview"],["map","Map"],["situation","Situation"],["brief","Brief"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
+  $("mtabs").innerHTML=[["map","Map"],["overview","Overview"],["situation","Situation"],["brief","Brief"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
   $("sheet").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}<span>${badges[id]?badges[id]+" new":"›"}</span></a>`).join("")).join("");
   markNav()}
 function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelectorAll("#nav a,#mtabs a,#sheet a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
-const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"overview"};
+const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"map"};
 let pendingCountry=null;
 let routedView;
 function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;
@@ -1674,10 +1674,11 @@ $("drX").addEventListener("click",closeDrawer);$("scrim").addEventListener("clic
 /* ---------- command bar & keyboard shortcuts ---------- */
 let cmdItems=[],cmdSel=0,cmdCache=[],cmdCacheSig="";
 function cmdIndex(){
-  const sig=[news.length,research.length,briefs.length,reports.length,snap?.updated||"",scen?.asOf||"",score?.asOf||"",alertsCfg?.rules?.length||0,userAlerts.length].join("|");
+  const sig=[news.length,research.length,briefs.length,reports.length,snap?.updated||"",scen?.asOf||"",score?.asOf||"",alertsCfg?.rules?.length||0,userAlerts.length,window.menaMapSig?.()||""].join("|");
   if(cmdCache.length&&sig===cmdCacheSig)return cmdCache;
   const I=[];
   NAV.forEach(([g,items])=>items.forEach(([id,n])=>I.push({g:"Go to",t:n,s:"",run:()=>location.hash=id})));
+  (window.menaMapCommands?.()||[]).forEach(x=>I.push(x));
   arr(snap?.kpis).forEach(k=>I.push({g:"Market tape",t:k.label+" · "+k.value+" "+(k.unit||""),s:k.delta+" ("+(k.source||"")+")",run:()=>openChartCard(k.id)}));
   CP.forEach(([id,n])=>{const st=cpSt(id),c=snap?.chokepoints?.[id];I.push({g:"Chokepoints",t:n+(st?" · "+st[0]:""),s:c?.figure||"Chokepoint status",run:()=>{location.hash="overview";setTimeout(()=>$("cpLadder")?.scrollIntoView({behavior:"smooth",block:"center"}),40)}})});
   evalAlerts().forEach(a=>I.push({g:"Alerts",t:a.label,s:(a.on?"BREACHED":"OK")+(a.v!=null?" · now "+a.v:""),run:()=>location.hash="alerts"}));
@@ -1706,7 +1707,7 @@ const kbdDlg=$("kbdDlg");
 function openKbd(){if(!kbdDlg)return;if(kbdDlg.open)kbdDlg.close();else kbdDlg.showModal()}
 if(kbdDlg){$("openKbd")?.addEventListener("click",openKbd);$("kbdClose")?.addEventListener("click",()=>kbdDlg.close());
   if(!("closedBy" in HTMLDialogElement.prototype)){kbdDlg.addEventListener("click",e=>{if(e.target!==kbdDlg)return;const r=kbdDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)kbdDlg.close()})}}
-const KEY_VIEWS={"1":"overview","2":"alerts","3":"wires","4":"brief","5":"scenarios","6":"ask","7":"theatres","8":"scorecards","9":"markets","0":"tv"};
+const KEY_VIEWS={"m":"map","1":"overview","2":"alerts","3":"wires","4":"brief","5":"scenarios","6":"ask","7":"theatres","8":"scorecards","9":"markets","0":"tv"};
 function moveWireFocus(dir){const items=[...document.querySelectorAll("#feed>.item")];if(!items.length)return;items.forEach(el=>el.classList.remove("kbd-focus"));kbdWireIdx=Math.max(0,Math.min(items.length-1,(kbdWireIdx<0?0:kbdWireIdx+dir)));const el=items[kbdWireIdx];el.classList.add("kbd-focus");el.scrollIntoView({block:"nearest"});el.querySelector("button.t")?.focus({preventScroll:true})}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(kbdDlg?.open){kbdDlg.close();return}if(!$("cmd").hidden){closeCmd();return}if(!$("drawer").hidden){closeDrawer();return}document.querySelectorAll(".pop").forEach(p=>{if(!p.hidden){p.hidden=true;p.previousElementSibling?.setAttribute("aria-expanded","false");p.previousElementSibling?.focus()}});$("sheet").hidden=true;return}
   const tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea"||tag==="select"||e.target.isContentEditable)return;

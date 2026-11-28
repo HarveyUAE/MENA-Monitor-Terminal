@@ -53,3 +53,7 @@
   .mapview.ml-open #mapLayers{display:block}
   #mapStatus{margin-left:0;flex-basis:100%}
 }
+.ml-gps{grid-template-columns:12px auto 12px 1fr;margin-top:10px}
+.ml-gps span{grid-column:1/-1}
+.ml-gps i{width:12px;height:10px;border-radius:2px;background:var(--c);opacity:.75}
+.ml-gps small{grid-column:auto!important;justify-self:start!important;margin:0!important}
