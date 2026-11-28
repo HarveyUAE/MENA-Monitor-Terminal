@@ -27,12 +27,14 @@ jobs:
   drafts:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       AI_MODELS: ${{ vars.AI_MODELS }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+      AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
     steps:
       - uses: actions/checkout@v4
         with:

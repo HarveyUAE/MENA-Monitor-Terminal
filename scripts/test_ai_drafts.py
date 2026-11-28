@@ -75,21 +75,64 @@ def test_failed_drafts_leave_no_entry():
     assert written == 0 and len(failures) == 2 and result["entries"] == {}
 
 
-def test_brief_maps_numbered_refs_to_sources_and_drops_bad_ones():
-    sources = [{"title": f"T{i}", "url": f"https://x/{i}", "publisher": "P"} for i in range(1, 4)]
-    raw = {"bottomLine": "Shipping risk rose.", "watch": ["UKMTO"],
-           "points": [{"text": "A", "refs": [1, 2]}, {"text": "B", "refs": ["3"]}, {"text": "C", "refs": [99]}]}
-    brief = valid_brief(raw, sources)
-    assert [p["text"] for p in brief["points"]] == ["A", "B"]
-    assert brief["points"][0]["sources"][1]["url"] == "https://x/2"
+def test_brief_maps_refs_renumbers_sources_and_drops_unsupported_points():
+    sources = [{"title": f"T{i}", "url": f"https://x/{i}", "publisher": "P"} for i in range(1, 6)]
+    raw = {"title": "Hormuz", "bottomLine": "Shipping risk rose; stalemate stays most likely (48%).",
+           "keyJudgments": [{"t": "A convoy is likely.", "conf": "moderate"},
+                            {"t": "War is 70% likely.", "conf": "high"},      # invented probability
+                            {"t": "Bad confidence.", "conf": "certain"}],
+           "sections": [{"h": "What changed", "points": [{"t": "A", "s": [3, 1]}, {"t": "B", "s": [3]},
+                                                         {"t": "No source", "s": []}]},
+                        {"h": "Markets", "points": [{"t": "C", "s": [99]}, {"t": "D", "s": ["5"]}]}],
+           "watch": ["OPEC+"], "implications": {"investors": ["Stress Gulf energy"], "policy": []}}
+    brief = valid_brief(raw, sources, allowed_probs=[48, 32])
+    assert [p["t"] for s in brief["sections"] for p in s["points"]] == ["A", "B", "D"]
+    assert [x["url"] for x in brief["sources"]] == ["https://x/3", "https://x/1", "https://x/5"]
+    assert brief["sections"][0]["points"][0]["s"] == [0, 1] and brief["sections"][1]["points"][0]["s"] == [2]
+    assert [k["t"] for k in brief["keyJudgments"]] == ["A convoy is likely."]
+
+
+def test_brief_with_invented_probability_in_bottom_line_is_rejected():
+    sources = [{"title": "T", "url": "https://x/1", "publisher": "P"}]
+    raw = {"bottomLine": "War is 90% likely.", "sections": [{"h": "H", "points": [{"t": t, "s": [1]} for t in "ABC"]}]}
+    assert valid_brief(raw, sources, allowed_probs=[48]) is None
 
 
 def test_brief_is_not_redrafted_while_fresh(tmp_path):
     path = tmp_path / "ai-brief.json"
-    path.write_text(json.dumps({"generatedAt": "2026-11-28T09:00:00Z"}))
+    path.write_text(json.dumps({"version": 2, "generatedAt": "2026-11-28T09:00:00Z"}))
     models = FakeModels([])
     _, status = update_brief(path, {}, {}, models, NOW, every_hours=6)
     assert status == "fresh" and models.calls == 0
+
+
+def test_gemini_is_tried_first_then_openrouter(monkeypatch):
+    seen = []
+
+    def fake_post(url, payload, headers, timeout=90):
+        seen.append((url, payload["model"]))
+        if "googleapis" in url:
+            raise DraftError("HTTP 404: model not found")
+        return {"model": "deepseek/deepseek-v4.1-flash", "choices": [{"message": {"content": "{}"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "sleep", lambda s: None)
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"})
+    assert models.complete("hi", 100) == ("{}", "deepseek/deepseek-v4.1-flash")
+    assert [u.split("/")[2] for u, _ in seen] == ["generativelanguage.googleapis.com"] * 2 + ["openrouter.ai"]
+    assert [m for _, m in seen[:2]] == ["gemini-flash-latest", "gemini-2.5-flash"]
+
+
+def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
+    def fake_post(url, payload, headers, timeout=90):
+        if payload["model"] == "gemini-flash-latest":
+            raise DraftError("HTTP 404")
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
+    assert models.complete("a", 10) == ("ok", "google/gemini-2.5-flash")
+    assert models.gemini_models[0] == "gemini-2.5-flash"
 
 
 def test_no_keys_skips_quietly(monkeypatch, capsys):
@@ -101,6 +144,7 @@ def test_no_keys_skips_quietly(monkeypatch, capsys):
 
 
 def test_model_list_and_gemini_fallback_configuration():
-    models = ai_drafts.Models({"AI_MODELS": "a/b, c/d:free", "GEMINI_API_KEY": "k"})
-    assert models.models == ["a/b", "c/d:free"] and models.available
-    assert ai_drafts.Models({}).models[0] == "deepseek/deepseek-v4.1-flash"
+    models = ai_drafts.Models({"AI_MODELS": "a/b, c/d:free", "GEMINI_API_KEY": "k", "GEMINI_MODEL": "gemini-x"})
+    assert models.models == ["a/b", "c/d:free"] and models.available and models.gemini_models == ["gemini-x"]
+    assert ai_drafts.Models({}).order == ["gemini", "openrouter"]
+    assert ai_drafts.Models({"AI_PROVIDERS": "openrouter,gemini"}).order == ["openrouter", "gemini"]

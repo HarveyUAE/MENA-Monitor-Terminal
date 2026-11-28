@@ -773,7 +773,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   <div class="brief">
     <article class="card" style="padding:4px 24px 20px" id="bBody"><p class="empty">Loading the latest brief…</p></article>
     <aside class="side">
-      <div class="card pad ai-brief" id="aiBriefCard" hidden aria-labelledby="aiBriefTitle"></div>
       <div class="card pad"><h3>Watch in the next 72 hours</h3><ul id="bWatch"><li class="mute">—</li></ul></div>
       <div class="card pad" id="bSrcCard"><h3>Sources</h3><ol id="bSrc"><li class="mute">—</li></ol></div>
       <div class="card pad" id="rhCard" hidden><h3>Red herrings</h3><p class="note" style="margin:2px 0 0" id="rhWeek"></p><ul class="rh" id="rhList"></ul><h3 style="margin-top:12px">Under the radar</h3><ul class="rh" id="urList"></ul></div>
@@ -902,7 +901,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 </dialog>
 
 <script src="situation.js"></script>
-<script src="ai-brief.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1707,7 +1705,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(kbdDlg?.open){kb
 
 /* ---------- brief and reports ---------- */
 function renderBrief(){const b=briefs.find(x=>x.date===selDate)||briefs[0];if(!b){$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}selDate=b.date;
-  $("bTitle").textContent=b.title||"Daily brief";$("bDate").textContent=b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+  $("bTitle").textContent=b.title||"Daily brief";$("bDate").textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"")+(b.aiModel?` · AI draft by ${b.aiModel.split("/").pop()}, ${new Date(b.generatedAt).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Dubai · unreviewed, verify against the sources`:"");
   const fns=s=>arr(s).map(i=>`<button class="fn" data-src="${+i}" aria-label="Source ${+i+1}">[${+i+1}]</button>`).join("");
   $("bBody").innerHTML=`<p class="bl">${esc(b.bottomLine)}</p>${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<h3 class="sub" style="font-size:13px;color:var(--mute);margin:4px 0 8px">Key judgments</h3><ul class="kj">${b.keyJudgments.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:""}${soWhat(b)}`+arr(b.sections).map(s=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map(p=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`).join("")+briefTail(b);
   $("bWatch").innerHTML=arr(b.watch).map(x=>`<li>${esc(x)}</li>`).join("")||`<li class="mute">—</li>`;$("bSrc").innerHTML=arr(b.sources).map((x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn" style="font-size:13.5px;vertical-align:baseline;font-weight:500;color:var(--ink);text-decoration:none" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?gradeChip(m.grade)+` <span class="mute" style="font-size:12px">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`}).join("")||`<li class="mute">—</li>`;
@@ -2142,6 +2140,14 @@ function canonicalWireUrl(value){
     return url.href;
   }catch{return ""}
 }
+// The AI-drafted brief (data/ai-brief.json, written by the ai-drafts workflow) is the main daily
+// brief: it replaces the desk brief for the same date. Drafts older than two days are ignored.
+function withAiBrief(D,ai){
+  const b=ai?.version===2&&ai.brief,made=Date.parse(ai?.generatedAt);
+  if(!D?.cols||!b?.date||!b.bottomLine||!Array.isArray(b.sections)||!Number.isFinite(made)||Date.now()-made>48*3600e3)return D;
+  const rows=(D.cols.briefs||[]).filter(([id])=>id!==b.date);
+  return {...D,cols:{...D.cols,briefs:[[b.date,{...b,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
+}
 function siteCollections(){
   const D=siteDesk||window.__DESK||{cols:{}},cols={...(D.cols||{})},merged=new Map();
   const add=(id,x)=>{
@@ -2159,12 +2165,13 @@ function siteCollections(){
   return {asOf:D.asOf,cols};
 }
 async function loadSiteSnapshots(checkRaw=true){
-  const [desk,feed,raw,tv]=await Promise.all([
+  const [desk,feed,raw,tv,aiBrief]=await Promise.all([
     getSiteJson("data/desk.json",true),getSiteJson("data/feed.json",true),
     checkRaw&&location.hostname==="harveyuae.github.io"?getSiteJson(GITHUB_FEED):null,
-    getSiteJson("data/tv.json",true)
+    getSiteJson("data/tv.json",true),getSiteJson("data/ai-brief.json",true)
   ]);
-  if(desk?.cols&&JSON.stringify(desk)!==JSON.stringify(siteDesk))siteDesk=desk;
+  const withAi=withAiBrief(desk?.cols?desk:siteDesk,aiBrief);
+  if(withAi?.cols&&JSON.stringify(withAi)!==JSON.stringify(siteDesk))siteDesk=withAi;
   if(tv?.channels)siteTV=tv;
   const feeds=[feed,raw].filter(x=>Array.isArray(x?.items)&&wireChecked(x));
   const newest=feeds.sort((a,b)=>wireChecked(b)-wireChecked(a)||Date.parse(b.checkedAt||b.updated)-Date.parse(a.checkedAt||a.updated))[0];
