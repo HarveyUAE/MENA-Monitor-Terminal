@@ -15,6 +15,7 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dp=localStorage.getItem("menaDisp");if(dp!=='"paper"')document.documentElement.classList.add("term");var dn=localStorage.getItem("menaDensity");if(dn==='"compact"'||dn==="compact")document.documentElement.dataset.density="compact";}catch(e){}})()</script>
 <link rel="stylesheet" href="situation.css">
+<link rel="stylesheet" href="map.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -665,6 +666,20 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   </details>
 </section>
 
+<section class="view mapview" data-view="map" hidden>
+  <div class="map-bar">
+    <h1 tabindex="-1">Live map</h1>
+    <div class="map-chips" role="group" aria-label="Time window"><button type="button" data-map-window="1h">1h</button><button type="button" data-map-window="6h">6h</button><button type="button" data-map-window="24h">24h</button><button type="button" data-map-window="48h">48h</button><button type="button" data-map-window="7d">7d</button></div>
+    <div class="map-chips" role="group" aria-label="Layer presets"><button type="button" data-map-preset="default">Overview</button><button type="button" data-map-preset="conflict">Conflict</button><button type="button" data-map-preset="shipping">Shipping</button><button type="button" data-map-preset="energy">Energy</button><button type="button" data-map-preset="military">Military</button><button type="button" data-map-preset="all">All</button><button type="button" data-map-preset="minimal">Minimal</button></div>
+    <button class="btn sm" type="button" id="mapRefresh">Refresh</button>
+    <span id="mapStatus" role="status">Loading map…</span>
+  </div>
+  <div class="map-shell">
+    <aside class="map-layers" aria-label="Map layers"><button class="btn sm" type="button" id="mapLayerToggle">Layers <b id="mapLayerCount"></b></button><div id="mapLayers"></div></aside>
+    <div class="map-stage"><div id="mapCanvas" role="region" aria-label="Interactive map of MENA risk events"></div><button class="btn sm" type="button" id="mapHome">Reset view</button></div>
+    <aside class="map-feed" aria-label="Events on the map"><h2>Live events</h2><ol id="mapList"></ol></aside>
+  </div>
+</section>
 <section class="view situation" data-view="situation" hidden>
   <div class="vhead"><h1 tabindex="-1">Situation monitor</h1><a class="btn" href="#wires">Full MENA wire</a></div>
   <div class="sit-toolbar">
@@ -901,6 +916,8 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 </dialog>
 
 <script src="situation.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -955,13 +972,13 @@ const markRead=x=>{const k=itemKey(x);if(!k||readSet.has(k))return;readSet.add(k
 const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))savedSet.delete(k);else savedSet.add(k);store.set("menaSaved",[...savedSet].slice(-200));return savedSet.has(k)};
 
 /* ---------- navigation ---------- */
-const IC={situation:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
-const NAV=[["Monitor",[["overview","Overview"],["situation","Situation"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
+const IC={map:"M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM12 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",situation:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
+const NAV=[["Monitor",[["overview","Overview"],["map","Live map"],["situation","Situation"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
 const ALIAS={reports:"brief",countries:"scorecards",country:"scorecards",sources:"markets",review:"method",lenses:"theatres"};
 const LBL=Object.fromEntries(NAV.flatMap(g=>g[1]));
 const badges={};
 function renderNav(){$("nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[id]}"/></svg>${n}${badges[id]?`<span class="bdg ${id==="alerts"?"al":""}" aria-label="${badges[id]} new">${badges[id]}</span>`:""}</a>`).join("")).join("");
-  $("mtabs").innerHTML=[["overview","Overview"],["situation","Situation"],["brief","Brief"],["scorecards","Countries"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
+  $("mtabs").innerHTML=[["overview","Overview"],["map","Map"],["situation","Situation"],["brief","Brief"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
   $("sheet").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}<span>${badges[id]?badges[id]+" new":"›"}</span></a>`).join("")).join("");
   markNav()}
 function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelectorAll("#nav a,#mtabs a,#sheet a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
