@@ -72,6 +72,10 @@
       }
       return ev.insight;
     };
+    // Drafts written by the open-model workflow carry the model that answered; curated ones do not.
+    const methodLabel = a => a?.method!=="ai-assisted" ? "Source brief" : a.model ? "Open-model draft" : "AI-assisted";
+    const preparedText = a => `Prepared ${date(a?.generatedAt)}` +
+      (a?.model ? ` · ${String(a.model).split("/").pop().replace(/:free$/,"")} · unreviewed` : "");
     const assessmentText = (ev, full) => {
       const a = insightFor(ev);
       if (!a?.what) return '<p class="mute">Assessment unavailable for this event.</p>';
@@ -164,8 +168,8 @@
         </button>`;
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
       const a=current && insightFor(current);
-      byId("sitInsightAge").textContent = a ? (a.method==="ai-assisted"?"AI-assisted":"Source brief") : "";
-      rendering(byId("sitInsight"), current ? `<div class="sit-meta" style="margin:0 0 .55rem">Prepared ${esc(date(a?.generatedAt))}</div>
+      byId("sitInsightAge").textContent = a ? methodLabel(a) : "";
+      rendering(byId("sitInsight"), current ? `<div class="sit-meta" style="margin:0 0 .55rem">${esc(preparedText(a))}</div>
         ${assessmentText(current,false)}<button class="btn sm" data-sit-event="${esc(current.id)}">Open evidence</button>` :
         '<p class="mute">Select a development to see its evidence and implications.</p>');
       rendering(byId("sitCoverage"), relevant.length ? `<ul class="sit-sources">${relevant.map(info=>
@@ -196,8 +200,8 @@
         <span class="sit-evidence-label">${esc(evidenceLabel[event.status])}</span></div>
         <h2 class="rt" id="drT">${sourceTitle(primary(event) || event)}</h2>
         <p class="sit-meta">First seen ${esc(date(event.firstSeenAt))} · Evidence changed ${esc(date(event.updatedAt))}</p>
-        <section class="bsec sit-drawer-lead"><h3>${a?.method==="ai-assisted"?"AI-assisted assessment":"Source brief"}</h3>
-          <p class="sit-meta">Prepared ${esc(date(a?.generatedAt))}</p>
+        <section class="bsec sit-drawer-lead"><h3>${a?.method==="ai-assisted"?esc(methodLabel(a))+" assessment":"Source brief"}</h3>
+          <p class="sit-meta">${esc(preparedText(a))}</p>
           <div class="sit-assessment">${assessmentText(event,true)}</div>
         </section>
         <section class="bsec"><h3>Reporting timeline</h3><ul class="rel sit-event-reports">${reports.map(row=>

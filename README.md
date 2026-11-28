@@ -48,3 +48,17 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 - The terminal can read the independent service through its `situation-endpoint` meta tag, with the repository snapshot available as a fallback. The scope counts describe the check behind the displayed snapshot.
 - AI-assisted assessments in `data/situation-assessments.json` are shown only while their evidence version and citations still match. New or changed records use an attributed source brief until a matching assessment is published.
 - The comparison records exact primary-record overlap with the broad wire. Publication dates and notice creation times are retained at their original precision. Publisher-availability lag and duplicate judgments need their own review.
+
+## Open-model drafts
+
+[`scripts/ai_drafts.py`](scripts/ai_drafts.py) uses open models to draft the Situation assessments ("What changed / Why it matters / What to watch") and a short brief, shown as **Open-model draft · unreviewed** beside the desk's daily brief. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs after each data refresh and hourly. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
+
+| Setting | Where | Default |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Repository secret | Required (the workflow skips quietly without a key) |
+| `AI_MODELS` | Repository variable | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free`. The first model is the primary; OpenRouter falls back to the next on errors or rate limits |
+| `GEMINI_API_KEY` | Repository secret, optional | Last-resort fallback through Google's OpenAI-compatible endpoint |
+| `GEMINI_MODEL` | Repository variable, optional | `gemini-flash-latest` |
+| `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
+
+Each draft is checked before it is written: every citation must point at a report in the snapshot, and text length is capped. The page re-checks the evidence version, so a draft disappears as soon as the evidence behind it changes. Drafts older than 48 hours are hidden.

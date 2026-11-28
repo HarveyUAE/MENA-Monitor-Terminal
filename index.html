@@ -773,6 +773,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   <div class="brief">
     <article class="card" style="padding:4px 24px 20px" id="bBody"><p class="empty">Loading the latest brief…</p></article>
     <aside class="side">
+      <div class="card pad ai-brief" id="aiBriefCard" hidden aria-labelledby="aiBriefTitle"></div>
       <div class="card pad"><h3>Watch in the next 72 hours</h3><ul id="bWatch"><li class="mute">—</li></ul></div>
       <div class="card pad" id="bSrcCard"><h3>Sources</h3><ol id="bSrc"><li class="mute">—</li></ol></div>
       <div class="card pad" id="rhCard" hidden><h3>Red herrings</h3><p class="note" style="margin:2px 0 0" id="rhWeek"></p><ul class="rh" id="rhList"></ul><h3 style="margin-top:12px">Under the radar</h3><ul class="rh" id="urList"></ul></div>
@@ -901,6 +902,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 </dialog>
 
 <script src="situation.js"></script>
+<script src="ai-brief.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

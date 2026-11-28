@@ -1,0 +1,58 @@
+name: Open-model drafts
+
+# Drafts Situation assessments and a short brief after each data refresh.
+# Needs the OPENROUTER_API_KEY secret (and optionally GEMINI_API_KEY); skips quietly without them.
+on:
+  workflow_run:
+    workflows: ["Refresh situation backup", "Refresh headlines"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_brief:
+        description: "Redraft the brief even if the last one is recent"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-drafts
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      AI_MODELS: ${{ vars.AI_MODELS }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Draft assessments and brief
+        run: python scripts/ai_drafts.py ${{ inputs.force_brief && '--force-brief' || '' }}
+      - name: Publish drafts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in data/situation-assessments.json data/ai-brief.json; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh open-model drafts"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
