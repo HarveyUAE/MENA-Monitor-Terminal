@@ -6,7 +6,7 @@
 <title>MENA Risk Terminal</title>
 <meta name="description" content="MENA Risk Terminal: geopolitical and market risk from the Gulf to the Maghreb. Live headlines, scenarios, country risk and live TV.">
 <meta property="og:title" content="MENA Risk Terminal">
-<meta property="og:description" content="Geopolitical and market risk, Gulf to Maghreb. Live headlines every 15 minutes.">
+<meta property="og:description" content="Geopolitical and market risk, Gulf to Maghreb. Source-linked regional headlines and dated desk analysis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harveyuae.github.io/MENA-Monitor-Terminal/">
 <meta name="twitter:card" content="summary">
@@ -528,6 +528,44 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mtabs{display:flex;position:sticky;top:0;z-index:30;background:var(--rail);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));gap:2px;align-items:center}.mtabs a,.mtabs button{flex:1;text-align:center;color:var(--railink);text-decoration:none;font:600 12px "IBM Plex Sans",sans-serif;padding:8px 4px;border-radius:7px;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative;min-block-size:var(--target-size)}.mtabs a[aria-current=page]{background:#173452;color:#fff}.mtabs .bdg{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#4fc3cf}.brief,.reps{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto}.rcard{min-width:250px}}
 @media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.ovsig{order:-2}.ovalert{order:-3}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+/* Overview opens with the wire and the dated desk read. */
+.monitor-head{margin-bottom:12px}
+.monitor-head .monitor-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.monitor-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:14px;margin:0 0 14px}
+.monitor-grid .ch{padding:12px 16px}
+.monitor-grid .ch a.more{font-size:14px}
+.monitor-grid .pad,.monitor-grid .item{font-size:15px;line-height:1.45}
+.monitor-grid .ov-changes{margin:0}
+.monitor-grid .item{padding:10px 16px}
+.monitor-grid .item .t{font-size:16px;font-weight:600}
+.monitor-grid .item .meta{font-size:13px;margin-top:3px}
+.monitor-grid .item:last-child{border-bottom:0}
+.monitor-grid .empty{padding:14px 16px}
+.monitor-grid .desk-time{margin-bottom:9px;font-size:13px;color:var(--mute)}
+.monitor-grid .ov-change-items{margin-top:8px}
+.monitor-grid .ov-changes summary{font-size:14px;margin-top:10px}
+.wire-status{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;padding:8px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.wire-status[data-state="delayed"],.wire-status[data-state="offline"]{color:light-dark(#795200,#f1c169)}
+.wire-status[data-state="current"]{color:var(--data)}
+.wire-page-status{margin-bottom:12px;border:1px solid var(--line);border-radius:8px}
+.wire-status .btn{font-size:13px}
+.monitor-links{display:flex;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px}
+.monitor-links a,.monitor-links button{display:inline-flex;align-items:center;min-block-size:max(var(--target-size),36px);font-size:14px}
+.monitor-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-block-size:48px;padding:8px 15px;cursor:pointer;font-size:16px;font-weight:600;list-style:none}
+.monitor-more>summary::-webkit-details-marker{display:none}
+.monitor-more>summary::after{content:"+";color:var(--data);font-size:20px}
+.monitor-more[open]>summary::after{content:"−"}
+.monitor-more[open]>summary{border-bottom:1px solid var(--line)}
+.monitor-more>.monitor-panels{padding:12px}
+.monitor-tools{margin-bottom:10px}
+.monitor-tools>summary{min-block-size:max(var(--target-size),34px);cursor:pointer;color:var(--data);font-size:14px}
+.monitor-tools .topmeta{margin-top:8px}
+@media(max-width:760px){
+  .monitor-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .monitor-head{align-items:center}
+  .monitor-grid .item .t{min-block-size:0;padding:3px 0}
+  .monitor-grid .item .t:hover{color:var(--data)}
+}
 </style>
 </head>
 <body>
@@ -552,13 +590,31 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview">
-  <div class="vhead"><div><h1 tabindex="-1">Command centre</h1></div><div class="acts"><button type="button" class="btn overview-tv-shortcut" id="overviewTVJump" aria-label="Go to Al Jazeera English live TV" hidden>Al Jazeera ↓</button><button class="btn" id="layoutBtn" aria-pressed="false" title="Move, resize, remove or add panels">Customize layout</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
-  <section class="card ov-changes" aria-labelledby="ovChangesTitle">
-    <div class="ch"><h2 id="ovChangesTitle">What changed</h2><a class="more" href="#brief">Daily brief →</a></div>
-    <div class="pad" id="ovChanges"><p class="mute">Loading the latest assessment…</p></div>
-  </section>
-  <div class="card bankonly" id="soWhatCard" style="margin-bottom:12px"><div class="ch"><h2>So what for the book</h2><p>Desk judgment, sourced</p></div><ul class="list" id="soWhat"></ul></div>
-  <div class="topmeta" id="topMeta"><div class="snapban" id="snapBan" hidden><b>Live public edition.</b> Headlines refresh every 15 minutes; the brief, scenarios and scores update every 2–6 hours. Analysis from public sources; not investment advice.</div><div class="fresh" id="freshBar"><span id="fresh"><span class="dot"></span>Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
+  <div class="vhead monitor-head"><h1 tabindex="-1">MENA Risk Terminal</h1></div>
+  <div class="monitor-grid">
+    <section class="card monitor-wire" aria-labelledby="monitorWireTitle">
+      <div class="ch"><h2 id="monitorWireTitle">Latest developments</h2><a class="more" href="#wires">Open full wire</a></div>
+      <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
+      <ul class="list" id="topNews"><li class="empty">Loading headlines…</li></ul>
+    </section>
+    <section class="card ov-changes" aria-labelledby="ovChangesTitle">
+      <div class="ch"><h2 id="ovChangesTitle">Desk assessment</h2><a class="more" href="#brief">Daily brief</a></div>
+      <div class="pad" id="ovChanges"><p class="mute">Loading the latest assessment…</p></div>
+    </section>
+  </div>
+  <nav class="monitor-links" aria-label="Explore the terminal">
+    <button class="btn" id="overviewMapJump" type="button">Risk map</button>
+    <a class="btn" href="#markets">Markets</a>
+    <a class="btn" href="#alerts">Alerts</a>
+    <a class="btn" href="#tv">Live TV</a>
+  </nav>
+  <details class="card monitor-more" id="overviewPanels">
+    <summary>Dashboard panels</summary>
+    <div class="monitor-panels">
+    <div class="acts" style="margin-bottom:10px"><button type="button" class="btn overview-tv-shortcut" id="overviewTVJump" aria-label="Go to Al Jazeera English live TV" hidden>Al Jazeera</button><button class="btn" id="layoutBtn" aria-pressed="false">Customize layout</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <details class="monitor-tools" id="overviewTools">
+    <summary>Headline ticker and update details</summary>
+    <div class="topmeta" id="topMeta"><div class="snapban" id="snapBan" hidden>Public data. See methodology for coverage and limitations.</div><div class="fresh" id="freshBar"><span id="fresh">Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
   <div class="ticker" id="ticker" role="region" aria-label="Latest headlines" hidden>
     <span class="lbl">LATEST</span>
     <div class="ticker-headline" id="tickerViewport">
@@ -575,6 +631,8 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     </div>
   </div>
   <div class="since" id="since" hidden></div>
+    </details>
+  <div class="card bankonly" id="soWhatCard" style="margin-bottom:12px"><div class="ch"><h2>So what for the book</h2><p>Desk judgment, sourced</p></div><ul class="list" id="soWhat"></ul></div>
   <div class="layoutbar" id="layoutBar" hidden><span><b>Layout mode</b> · drag a panel by its header to move it · drag the corner to resize · ✕ to remove</span><span style="display:flex;gap:6px;flex-wrap:wrap"><select class="btn sm" id="addPanel" aria-label="Add a panel"></select><button class="btn sm" id="resetLayout">Reset</button><button class="btn sm pri" id="doneLayout">Done</button></span></div>
   <div class="grid ovgrid" id="ovgrid">
     <div class="card c12 o-tape" data-pid="tape" data-ptitle="Market tape"><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
@@ -594,13 +652,15 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
       <div class="card c4" data-pid="next7" data-ptitle="Next 7 days"><div class="ch"><h2>Next 7 days</h2><a class="more" href="#scenarios">Calendar →</a></div><ul class="evl" id="ev7"></ul></div>
     </div>
     <div class="card c4 o-board" data-pid="board" data-ptitle="Risk board"><div class="ch"><h2>Risk board</h2><a class="more" href="#theatres">All theatres →</a></div><div id="board"></div><p class="note" style="padding:4px 12px 10px;margin:0">Bars = level 1–5 · ▲ worsening · ▼ improving · ● unchanged · ◇ structural (assessed weekly)</p></div>
-    <div class="card c5 o-news" data-pid="news" data-ptitle="Latest headlines"><div class="ch"><h2>Latest headlines</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),26px);font-size:12px;padding:1px 24px 1px 8px"></select><a class="more" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="topNews"><li class="empty">Loading…</li></ul></div>
+    <div class="card c5 o-news" data-pid="news" data-ptitle="Headlines by country"><div class="ch"><h2>Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),26px);font-size:12px;padding:1px 24px 1px 8px"></select><a class="more" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c3 o-rank" data-pid="rank" data-ptitle="Country risk"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scores →</a></div><div class="pad"><div id="rankMini"></div><p class="note">Weighted overall, 1 low to 10 severe</p></div></div>
     <div class="card c12 o-choke" data-pid="choke" data-ptitle="Chokepoints"><div class="ch"><h2>Chokepoints</h2><p>Status ladder: Open · Conditional · Restricted · Closed (<a href="#method">criteria</a>)</p></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
     <div class="card c12 bankonly o-mk" data-pid="mk" data-ptitle="Gulf markets"><div class="ch"><h2>Gulf markets</h2><a class="more" href="#markets">Indices, issuance, credit →</a></div><div class="scroll" tabindex="0" role="region" aria-label="Gulf market indices"><table class="t" id="ovMk"></table></div></div>
     <div class="card c12 bankonly o-impact" data-pid="impact" data-ptitle="Book impact"><div class="ch"><h2>Book impact by scenario</h2><a class="more" href="#scenarios">Ranges and detail →</a></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact by scenario"><table class="impact" id="ovImpact"></table></div></div>
     <div class="card c12 geoonly" data-pid="dis" data-ptitle="Where analysts disagree"><div class="ch"><h2>Where analysts disagree</h2><a class="more" href="#theatres">Theatre profiles →</a></div><div class="pad" id="ovDis"></div></div>
   </div>
+    </div>
+  </details>
 </section>
 
 <section class="view" data-view="alerts" hidden>
@@ -662,6 +722,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 
 <section class="view" data-view="wires" hidden>
   <div class="vhead"><div><h1 tabindex="-1">Wires</h1><p>News from 40+ graded sources and think-tank research: live headlines every 15 minutes, desk synthesis every 2 hours in Gulf business hours (07:00–19:00) and every 6 hours overnight. Open any item for the reader and full coverage.</p></div></div>
+  <div class="wire-status wire-page-status" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>News wire</h2><p id="newsCount"></p></div><div class="filters" id="nfil"></div><ul class="list feed tall" id="feed"><li class="empty">Loading the wire…</li></ul><div class="pad" style="border-top:1px solid var(--line)"><h3 style="font-size:14px;margin-bottom:6px">News velocity, last 7 days <span class="mute" style="font-weight:400;font-size:12px">(click a theatre to filter)</span></h3><div id="vel"></div></div></div>
     <div class="card c5"><div class="ch"><h2>Research and policy</h2><p id="regState"></p></div><div class="filters" id="rtabs"></div><ul class="list feed tall" id="rfeed"><li class="empty">Loading…</li></ul></div>
@@ -746,7 +807,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 14px" id="weightNote"></p></div>
     <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 14px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline.</p></div>
     <div class="card"><div class="ch"><h2>Process and cadence</h2></div><table class="mtable"><tbody>
-      <tr><td><b>Every 15 min / 2–6h</b></td><td>Headlines refresh every 15 minutes; wires, research, market tape, theatre levels, chokepoints and alerts update every 2 hours in Gulf business hours (07:00–19:00) and every 6 hours overnight.</td></tr>
+      <tr><td><b>Every 15 min / 2–6h</b></td><td>The headline collector targets a 15-minute cadence. The browser checks every five minutes while visible and can use a limited publisher feed during delays. Desk analysis follows its own schedule.</td></tr>
       <tr><td><b>Daily, 06:40 Gulf</b></td><td>Brief; signposts and scenario probabilities re-assessed; open challenges answered in the log.</td></tr>
       <tr><td><b>Mondays</b></td><td>Country scores re-assessed; new deep dive.</td></tr>
       <tr><td><b>Trends</b></td><td>Arrows appear only once a previous assessment exists; until then items show "New".</td></tr></tbody></table></div>
@@ -831,7 +892,9 @@ const stPill=s=>{const k=["holding","strain","broken"].includes(s)?s:"holding";r
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast("Copy is not available here")}};
 let notifyOk=false;
 const PUBLIC=true;
-const SITE=!window.claude;let siteFeedAt=null,siteTV=null;
+const SITE=!window.claude;
+const WIRE_POLL=5*60e3,WIRE_DELAY=20*60e3,OVERVIEW_WINDOW=12*36e5;
+let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,liveWireAttempted=false;
 let snapMode=false,isOwnerV=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],regdb=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let disp=store.get("menaDisp","term");
@@ -926,7 +989,51 @@ function renderBoard(){const L=[...T].sort((a,b)=>lv(b[0])-lv(a[0]));$("board").
 $("board").addEventListener("click",e=>{const r=e.target.closest(".brow");if(r)openTheatre(r.dataset.t)});
 function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
-function renderTopNews(){$("ovCtry").innerHTML=ctryOpts(ovCtry);const L0=news.filter(x=>inCtry(x,ovCtry));const CL=filteredEvents(L0);const strong=c=>!c.lead.auto||c.items.length>1||Number(c.lead.weight)>=2;const CL2=[...CL.filter(strong),...CL.filter(c=>!strong(c))];$("topNews").innerHTML=L0.length?CL2.slice(0,8).map(c=>newsC(c,0)).join(""):`<li class="empty">The wire fills at the next refresh.</li>`}
+const MATERIAL_WIRE=/\b(intercept\w*|strike\w*|attack\w*|missile\w*|drone\w*|ceasefire|blockade|sanction\w*|designat\w*|suspend\w*|reopen\w*|clos(?:ed|ure|ing)|disable\w*|seiz\w*|(?:killed|kill)\b|resign\w*|elect\w*|default\w*|downgrade\w*|rate (?:cut|hike)|sukuk|IPO|outage|halt\w*|peace deal|central bank)\b/i;
+const isStrongSource=x=>/^[AB]/.test(x.grade||"")&&!["state","partisan"].includes(x.label);
+function overviewEvents(events,now){
+  return events.flatMap(event=>{
+    const recent=event.items.filter(x=>{
+      const age=now-Date.parse(x.t);
+      return age>=-5*60e3&&age<OVERVIEW_WINDOW;
+    });
+    const eligible=recent.filter(isStrongSource);
+    if(!eligible.length)return [];
+    const published=Math.max(...eligible.map(x=>Date.parse(x.t)));
+    const lead=pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
+    const primary=eventPrimaryRecords({items:eligible}).length||eligible.some(x=>x.label==="official");
+    const material=eligible.some(x=>MATERIAL_WIRE.test(x.title));
+    const origin=x=>reportingOrigin(x)||x.source?.replace(/ \(via Google News\)$/i,"");
+    const corroborated=new Set(eligible.map(origin).filter(Boolean)).size>1;
+    if(!primary&&!material&&!corroborated&&!eligible.some(x=>x.why))return [];
+    return [{...event,lead,published,primary,material,corroborated}];
+  }).sort((a,b)=>{
+    const priority=x=>Number(x.primary)*3+Number(x.material)*2+Number(x.corroborated);
+    const fresh=x=>now-x.published<4*36e5;
+    return Number(fresh(b))-Number(fresh(a))||priority(b)-priority(a)||b.published-a.published;
+  });
+}
+function renderTopNews(){
+  const filter=$("ovCtry");
+  if(filter.value!==ovCtry||!filter.options.length)filter.innerHTML=ctryOpts(ovCtry);
+  const byCountry=filteredEvents(news.filter(x=>inCtry(x,ovCtry)));
+  $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>newsC(c,0)).join(""):'<li class="empty">No headlines match this country.</li>';
+  const events=overviewEvents(wireEvents(),Date.now());
+  const picks=[],theatres=new Map();
+  for(const event of events){
+    const theatre=event.lead.theatre;
+    const count=theatres.get(theatre)||0;
+    if(count>=2)continue;
+    theatres.set(theatre,count+1);
+    picks.push(event);
+    if(picks.length===4)break;
+  }
+  const html=picks.map(({lead,corroborated})=>{
+    const meta=[lead.source,fmtAgo(new Date(lead.t)),corroborated?"Multiple outlets":""].filter(Boolean).join(" · ");
+    return `<li class="item"><button class="t" data-rd="n:${news.indexOf(lead)}">${esc(lead.title)}</button><div class="meta"><span>${esc(meta)}</span></div></li>`;
+  }).join("")||'<li class="empty">No qualifying developments in the past 12 hours. The full wire has broader coverage.</li>';
+  if($("topNews").innerHTML!==html)$("topNews").innerHTML=html;
+}
 function renderOvBrief(){const b=briefs[0];const el=$("ovBluf");if(!b){if(el)el.innerHTML="";return}$("ovBriefT").textContent="60-second morning read · "+(b.title||"");$("ovBrief").textContent=b.bottomLine||"";if(!el)return;const kjs=arr(b.keyJudgments).slice(0,3);const w72=arr(b.watch).slice(0,4);const onAl=evalAlerts().filter(a=>a.on);el.innerHTML=`<div><h4>Top judgments</h4><ul>${kjs.map(k=>`<li>${confChip(k.conf)} ${esc(k.t)}</li>`).join("")||'<li class="mute">No key judgments yet.</li>'}</ul></div><div><h4>Watch next 72 hours</h4><ul>${w72.map(x=>`<li>${esc(x)}</li>`).join("")||'<li class="mute">—</li>'}</ul></div><div><h4>Breached alerts (${onAl.length})</h4><ul>${onAl.slice(0,4).map(a=>`<li><b style="color:var(--bad)">${esc(a.label)}</b>: ${esc(a.v)}</li>`).join("")||'<li class="mute">No alerts breached.</li>'}</ul>${onAl.length?'<a href="#alerts" style="font-size:12px">Manage alerts →</a>':""}</div>`}
 function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():null;const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR=prevVisit?research.filter(x=>isNew(x.date+"T23:00:00")):[];const nB=bt?news.filter(x=>!x.auto&&new Date(x.t).getTime()>bt):[];const nb=prevVisit&&briefs[0]&&isNew(briefs[0].date+"T03:00:00");
   const h0=arr(scen?.history);let sc="";if(h0.length>1){const a=h0[h0.length-2].p,b=h0[h0.length-1].p;sc=arr(scen.cases).map(c=>{const d=(b?.[c.id]??0)-(a?.[c.id]??0);return d?`${c.name} ${d>0?"+":""}${d}`:""}).filter(Boolean).join(", ")}
@@ -1048,7 +1155,12 @@ function paintTicker(resumeAt=0){
     paintTicker();
   };
 }
+$("overviewTools").addEventListener("toggle",()=>{
+  if($("overviewTools").open)renderTicker();
+  else stopTickerCrawl();
+});
 function renderTicker(){
+  if(!$("overviewTools").open){stopTickerCrawl();return}
   const cutoff=Date.now()-36*3600e3,selected=tickerKey(tickerStories[tickerIndex]);
   tickerStories=news.filter(x=>new Date(x.t).getTime()>cutoff)
     .sort((a,b)=>(Number(b.weight)>=3)-(Number(a.weight)>=3)||String(b.t).localeCompare(a.t)).slice(0,20);
@@ -1094,18 +1206,35 @@ tickerViewport.addEventListener("pointerleave",e=>{
   tickerHovered=false;
   tickerAnimation?.play();
 });
+const gulfTime=t=>t?new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":"time unavailable";
+const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
+function renderWireStatus(){
+  const feedAt=wireChecked(siteFeed),recent=Date.now()-feedAt<=WIRE_DELAY;
+  let state="delayed",message;
+  if(!SITE){state="current";message="Desk wire"}
+  else if(recent&&!siteWireFailed){state="current";message="Sources checked "+gulfTime(feedAt)}
+  else if(liveWireCount){message=`Limited coverage · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds checked · ${gulfTime(liveWireChecked)}`}
+  else if(siteWireFailed){state="offline";message=siteFeed||liveWireItems.length?"Wire unavailable · showing the last saved headlines":"Wire unavailable"}
+  else if(feedAt){message=(liveWireAttempted?"Wire delayed · publisher check unavailable · last full check ":"Wire delayed · last checked ")+gulfTime(feedAt)}
+  else{message=siteChecking?"Checking the wire…":"Waiting for the first source check"}
+  document.querySelectorAll("[data-wire-status]").forEach(bar=>{
+    const btn=bar.querySelector("[data-check-wire]"),label=bar.querySelector("[data-wire-state]");
+    btn.hidden=!SITE;
+    btn.disabled=siteChecking;
+    btn.textContent=siteChecking?"Checking…":"Check now";
+    bar.dataset.state=state;
+    if(label.textContent!==message)label.textContent=message;
+  });
+}
 const RUNS_UTC=[3,5,7,9,11,13,15,21];function nextRefresh(){const n=new Date();const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),0,11));for(let i=0;i<72;i++){if(d>n&&RUNS_UTC.includes(d.getUTCHours()))return d;d.setUTCHours(d.getUTCHours()+1)}return d}
 function renderFreshBar(){
+  renderWireStatus();
   if(!snap)return;
-  const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99,nx=nextRefresh();
+  const age=(Date.now()-Date.parse(snap.updated))/36e5,nx=nextRefresh();
   $("freshBar").classList.toggle("old",age>7);
-  const refreshed=siteFeedAt&&isoT(siteFeedAt);
   $("freshMeta").innerHTML=`
-    <span>Wire refreshed <b>${esc(refreshed||"time unavailable")}</b></span>
-    <span>Next desk check ≈ ${nx.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf</span>
-    ${SITE?'<button class="btn sm" id="siteRefreshBtn" title="Fetch the latest headlines, desk analysis and TV streams">↻ Check now</button>':""}
-    ${isOwnerV&&!snapMode?'<button class="btn sm" id="refreshNow">Refresh now</button>':""}
-    ${age>7?'<span class="mute">Desk assessment older than 7 hours</span>':""}`;
+    <span>Next desk check ≈ ${nx.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Dubai</span>
+    ${isOwnerV&&!snapMode?'<button class="btn sm" id="refreshNow">Refresh now</button>':""}`;
 }
 
 /* ---------- chokepoints, transits, calendar, ledger, red herrings ---------- */
@@ -1568,8 +1697,21 @@ function stopOverviewTV(message=""){
   overviewPlay.textContent="Watch live";
   overviewTVStatus.textContent=message;
 }
+$("overviewPanels").addEventListener("toggle",()=>{
+  if($("overviewPanels").open)drawMap();
+  else stopOverviewTV();
+});
+$("overviewMapJump").addEventListener("click",()=>{
+  const panel=$("ovgrid").querySelector('[data-pid="map"]');
+  if(panel.hidden){location.hash="theatres";return}
+  $("overviewPanels").open=true;
+  drawMap();
+  panel.scrollIntoView({block:"start"});
+  panel.querySelector("a").focus({preventScroll:true});
+});
 const overviewTVError=()=>stopOverviewTV("Stream unavailable. Use the broadcaster link.");
 $("overviewTVJump").addEventListener("click",()=>{
+  $("overviewPanels").open=true;
   overviewPlay.closest(".overview-tv").scrollIntoView({block:"start"});
   overviewPlay.focus({preventScroll:true});
 });
@@ -1723,30 +1865,77 @@ $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).f
 
 /* ---------- freshness and data ---------- */
 function renderOverviewChanges(){
+  const panel=$("ovChanges"),expanded=panel.querySelector("details")?.open;
+  if(!snap){panel.innerHTML='<p class="mute">Desk assessment unavailable.</p>';return}
   const signals=new Map();
-  for(const signal of arr(snap?.signals)){
+  for(const signal of arr(snap.signals)){
     const text=String(signal?.text||"").trim();
     if(text&&!signals.has(text))signals.set(text,signal);
-    if(signals.size===3)break;
+    if(signals.size===2)break;
   }
-  const implication=arr(snap?.soWhat).find(s=>s.t),detail=snap?.headline||"";
-  const panel=$("ovChanges"),expanded=panel.querySelector("details")?.open;
+  const detail=snap.headline||"",first=arr(snap.soWhat).find(s=>s.t);
+  const age=(Date.now()-Date.parse(snap.updated))/36e5;
   const items=[...signals].map(([text,signal])=>`<li>${esc(text)} ${evidenceLink(signal.url,"Source")}</li>`).join("");
-  panel.innerHTML=`${items?`<ul class="ov-change-items">${items}</ul>`:`<p>${esc(detail||"No desk update available yet.")}</p>`}
-    ${implication?`<p><b>Why it matters</b> ${esc(implication.t)} ${evidenceLink(implication.url,"Evidence")}</p>`:""}
-    ${items&&detail?`<details${expanded?" open":""}><summary>Full desk assessment</summary><p>${esc(detail)}</p></details>`:""}`;
+  panel.innerHTML=`<p class="desk-time">${esc(snap.updated?gulfTime(snap.updated):snap.asOf||"Time unavailable")}${age>7?" · assessment overdue":""}</p>
+    ${first?`<p>${esc(first.t)} ${evidenceLink(first.url,"Evidence")}</p>`:`<p>${esc(detail||"No desk update available.")}</p>`}
+    ${items?`<details${expanded?" open":""}><summary>Assessment details</summary><ul class="ov-change-items">${items}</ul></details>`:""}`;
 }
-function renderFresh(state){const f=$("fresh");if(state==="nodb"){f.innerHTML=`<span class="dot"></span>Desk data unavailable in this view`;$("railFresh").textContent="offline";return}if(state==="slow"&&!snap){f.innerHTML=`<span class="dot stale"></span>Desk data can't be reached yet`;return}if(!snap)return;const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;f.innerHTML=`<span class="dot ${age<8?"live":"stale"}"></span><span title="${esc(up?isoT(up):"")}">Desk assessment <b>${esc(isoT(snap.updated)||snap.asOf||"time unavailable")}</b>${age>=30?" · may be out of date":""}</span>`;$("railFresh").textContent=up?fmtAgo(up):"—";renderOverviewChanges()}
+function renderFresh(state){const f=$("fresh");if(state==="nodb"){f.innerHTML=`<span class="dot"></span>Desk data unavailable in this view`;$("railFresh").textContent="offline";return}if(state==="slow"&&!snap){f.innerHTML=`<span class="dot stale"></span>Desk data can't be reached yet`;return}if(!snap){renderOverviewChanges();return}const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;f.innerHTML=`<span class="dot ${age<8?"live":"stale"}"></span><span title="${esc(up?isoT(up):"")}">Desk assessment <b>${esc(isoT(snap.updated)||snap.asOf||"time unavailable")}</b>${age>=30?" · may be out of date":""}</span>`;$("railFresh").textContent=up?fmtAgo(up):"—";renderOverviewChanges()}
 function renderSnap(){renderFreshBar();renderChoke();renderSignals();renderBoard();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)renderRanges()}
 applyPreset();renderKw();renderNav();route();renderLayers();renderBoard();renderTheatres();renderC();renderS();renderTape();renderNews();renderReg();renderTV();renderReview();
 const browserDownloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
 use("downloads").then(d=>{downloads=d||browserDownloads});
 use("desktop").then(async d=>{desktop=d;if(d?.permissions?.state){try{const ps=await d.permissions.state();notifyOk=ps.notifications==="granted";if(ps["full-access"]==="granted")findBrowser().then(renderTV)}catch(e){}}if(!d?.childProcess&&d?.install){try{if((await d.install.state())==="available")$("installBox").hidden=false}catch(e){}}renderTV();renderAlerts()});
 use("user").then(async u=>{if(!u)return;try{myId=await u.id();canEdit=!!(await u.canEdit());isOwnerV=!!(await u.isOwner())}catch(e){}renderAlerts();renderFreshBar()});
-let siteRefreshAt=Date.now();
-use("db").then(async db=>{let sdb=null;const refreshSiteData=async manual=>{if(!sdb)return;const btn=$("siteRefreshBtn");if(manual&&btn){btn.disabled=true;btn.textContent="Checking…"}try{const data=await siteLoad();sdb._push(data);siteRefreshAt=Date.now();renderSiteTV();if(manual){renderFreshBar();toast("Data checked ("+(siteFeedAt?fmtAgo(new Date(siteFeedAt)):"now")+")")}}finally{const b2=$("siteRefreshBtn");if(manual&&b2){b2.disabled=false;b2.textContent="↻ Check now"}}};
-  if(!db&&SITE){sdb=deskDb(await siteLoad());db=sdb;snapMode=true;$("snapBan").innerHTML=SITE_BAN;$("snapBan").hidden=false;setInterval(()=>{if(!document.hidden)refreshSiteData(false)},5*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-siteRefreshAt>120e3)refreshSiteData(false)});document.addEventListener("click",e=>{if(e.target.closest("#siteRefreshBtn"))refreshSiteData(true)})}else if(!db&&window.__DESK){db=deskDb(window.__DESK);snapMode=true;$("snapBan").hidden=false}dbRef=snapMode?null:db;
-  if(!db){renderFresh("nodb");["tape","topNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Open this page signed in to claude.ai to see live desk data.</p>`);return}
+use("db").then(async db=>{
+  if(!db&&SITE){
+    const initial=await loadSiteSnapshots(false);
+    const sdb=deskDb(initial);
+    db=sdb;
+    snapMode=true;
+    $("snapBan").hidden=false;
+    let lastAttempt=Date.now(),pending=null;
+    const refresh=manual=>{
+      if(pending){
+        if(manual){siteChecking=true;renderWireStatus()}
+        return pending;
+      }
+      lastAttempt=Date.now();
+      siteChecking=manual;
+      renderWireStatus();
+      pending=(async()=>{
+        sdb._push(await loadSiteSnapshots());
+        renderSiteTV();
+        renderWireStatus();
+        if(Date.now()-wireChecked(siteFeed)>WIRE_DELAY||siteWireFailed){
+          await loadPublisherWire();
+          sdb._push(siteCollections());
+          renderWireStatus();
+        }else{
+          liveWireCount=0;
+        }
+      })().catch(error=>console.warn("Wire refresh failed",error)).finally(()=>{
+        pending=null;
+        siteChecking=false;
+        renderWireStatus();
+        renderTopNews();
+      });
+      return pending;
+    };
+    if(Date.now()-wireChecked(siteFeed)>WIRE_DELAY||siteWireFailed)refresh(false);
+    setInterval(()=>{if(!document.hidden)refresh(false)},WIRE_POLL);
+    const whenVisible=()=>{if(!document.hidden&&Date.now()-lastAttempt>=WIRE_POLL)refresh(false)};
+    document.addEventListener("visibilitychange",whenVisible);
+    window.addEventListener("focus",whenVisible);
+    document.addEventListener("click",e=>{if(e.target.closest("[data-check-wire]"))refresh(true)});
+    renderWireStatus();
+  }else if(!db&&window.__DESK){
+    db=deskDb(window.__DESK);
+    snapMode=true;
+    $("snapBan").hidden=false;
+  }
+  dbRef=snapMode?null:db;
+  if(!db){renderFresh("nodb");["tape","topNews","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Open this page signed in to claude.ai to see live desk data.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?s.data():null;renderSnap()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();renderSinceBrief()},()=>{});
@@ -1783,7 +1972,7 @@ function reportingOrigin(x){
     const explicit=new RegExp(`(?:^|[ (·/])${name}(?:$|[ )·/])`,"i");
     const credit=new RegExp(String.raw`\(${name}\)|\b${name} (?:reported|reports|was first to report)\b`,"i");
     return explicit.test(source)||credit.test(String(x.summary||"").slice(0,500));
-  })||x.reportingOrigin||"";
+  })||x.reportingOrigin||({ "AP News":"Associated Press" }[source])||"";
 }
 function pickLead(items){
   const byline=x=>/\(Reuters\)\s*[-–—]/i.test(x.summary||"");
@@ -1791,10 +1980,20 @@ function pickLead(items){
     Number(!!b.why)-Number(!!a.why)||(Number(b.weight)||1)-(Number(a.weight)||1)||
     String(a.grade||"F6").localeCompare(String(b.grade||"F6")))[0];
 }
+function eventHeadline(title){
+  return toks(title.toLowerCase()
+    .replace(/\b(?:doctors without borders|m[ée]decins sans fronti[èe]res|msf)\b/g,"medicalcharitymsf")
+    .replace(/\b(?:killed?|kills|dead|deaths?|fatal(?:ities)?)\b/g,"fatal")
+    .replace(/\bstrikes\b/g,"strike"));
+}
+function sameHeadlineEvent(a,b){
+  const shared=[...a].filter(word=>b.has(word));
+  return shared.includes("medicalcharitymsf")&&shared.includes("fatal")&&shared.length>=4;
+}
 function clusterNews(L){
   const out=[];
   for(const x of L){
-    const key=eventKey(x),A=toks(x.title+" "+(x.summary||"")),t=Date.parse(x.t);
+    const key=eventKey(x),A=toks(x.title+" "+(x.summary||"")),headline=eventHeadline(x.title),t=Date.parse(x.t);
     let best=null,score=0;
     for(const c of out){
       if(Math.abs(c.t-t)>48*36e5)continue;
@@ -1802,13 +2001,14 @@ function clusterNews(L){
         if(key&&key===c.key){best=c;break}
         continue;
       }
+      if(x.theatre===c.theatre&&Math.abs(c.t-t)<18*36e5&&sameHeadlineEvent(headline,c.headline)){best=c;break}
       let shared=0;
       A.forEach(w=>{if(c.A.has(w))shared++});
       const similarity=shared/(A.size+c.A.size-shared||1);
       if(shared>=3&&similarity>=.25&&similarity>score){best=c;score=similarity}
     }
     if(best)best.items.push(x);
-    else out.push({key,A,t,items:[x]});
+    else out.push({key,A,headline,theatre:x.theatre,t,items:[x]});
   }
   return out.map(c=>({items:c.items,lead:pickLead(c.items)}));
 }
@@ -1832,23 +2032,154 @@ function newsC(c,ws){
   return card.replace(/<\/div><\/li>$/,`${tags}${records}${related}</div></li>`);
 }
 function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b==="iran"?1:0);if(!ids.length)return `<p class="mute">No scenario set yet.</p>`;const S0=scenSel;const out=ids.map(id=>{scenSel=id;return withScen(()=>{const s=scen;if(!s)return "";const {cs}=normCases();return `<div class="scm"><a class="scmh" href="#scenarios" data-scs="${esc(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a><div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${esc(c.prob)}% <span class="wep">${wep(c.prob)}</span></b></div>`).join("")}</div><span class="scenario-review mute">Human review · ${esc(s.review?.status||"Status unavailable")}</span></div>`})}).join("");scenSel=S0;return out}
-function deskDb(D){let C=D.cols||{};const L=[];const key=x=>String(x&&(x.t||x.date||x.published)||"");
-  const eq=(c,cb)=>cb({docs:(C[c]||[]).slice().sort((a,b)=>key(b[1]).localeCompare(key(a[1]))).map(([id,x])=>({id,data:()=>x})),metadata:{fromCache:false}});
-  const ed=(p,cb)=>{const k=p.split("/");const r=(C[k[0]]||[]).find(e=>e[0]===k[1]);cb({exists:!!r,data:()=>r?r[1]:undefined,metadata:{fromCache:false}})};
-  return {doc:p=>({onSnapshot(cb){L.push(()=>ed(p,cb));setTimeout(()=>ed(p,cb),0);return()=>{}}}),collection:c=>({orderBy(){return this},limit(){return this},where(){return this},onSnapshot(cb){L.push(()=>eq(c,cb));setTimeout(()=>eq(c,cb),0);return()=>{}}}),_push(D2){C=D2.cols||{};L.forEach(f=>{try{f()}catch(e){}})}}}
-async function siteLoad(){const g=async u=>{try{const r=await fetch(u+"?v="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}};
-  const [d,f,tv]=await Promise.all([g("data/desk.json"),g("data/feed.json"),g("data/tv.json")]);const D=d||window.__DESK||{cols:{}};const cols={...(D.cols||{})};
-  if(f&&Array.isArray(f.items)){
-    const seen=new Set((cols.news||[]).map(([,x])=>x?.url).filter(Boolean));
-    const add=f.items.filter(x=>{
-      if(!x?.url||!x.title||seen.has(x.url))return false;
-      seen.add(x.url);
-      return true;
-    }).map((x,i)=>["feed"+i,x]);
-    cols.news=[...(cols.news||[]),...add];
+function deskDb(data){
+  let cols=data.cols||{};
+  const watchers=[];
+  const key=x=>String(x&&(x.t||x.date||x.published)||"");
+  const subscribe=(column,notify)=>{
+    const watcher={column,notify};
+    watchers.push(watcher);
+    setTimeout(notify,0);
+    return ()=>watchers.splice(watchers.indexOf(watcher),1);
+  };
+  return {
+    doc:path=>({onSnapshot(cb){
+      const [column,id]=path.split("/");
+      return subscribe(column,()=>{
+        const row=(cols[column]||[]).find(([k])=>k===id);
+        cb({exists:!!row,data:()=>row?.[1],metadata:{fromCache:false}});
+      });
+    }}),
+    collection:column=>({orderBy(){return this},limit(){return this},where(){return this},onSnapshot(cb){
+      return subscribe(column,()=>{
+        const docs=(cols[column]||[]).slice().sort((a,b)=>key(b[1]).localeCompare(key(a[1])))
+          .map(([id,x])=>({id,data:()=>x}));
+        cb({docs,metadata:{fromCache:false}});
+      });
+    }}),
+    _push(next){
+      const previous=cols;
+      cols=next.cols||{};
+      for(const {column,notify} of watchers){
+        if(previous[column]===cols[column])continue;
+        try{notify()}catch(error){console.warn("Could not update "+column,error)}
+      }
+    }
+  };
+}
+const GITHUB_FEED="https://raw.githubusercontent.com/HarveyUAE/MENA-Monitor-Terminal/main/data/feed.json";
+const PUBLISHER_FEEDS=[
+  ["BBC News","https://feeds.bbci.co.uk/news/world/middle_east/rss.xml","global","B2"],
+  ["Financial Times","https://www.ft.com/middle-east-north-africa?format=rss","global","B2"],
+  ["The National","https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml","regional","B3"],
+  ["Al-Monitor","https://www.al-monitor.com/rss","regional","B3"],
+  ["Al Jazeera English","https://www.aljazeera.com/xml/rss/all.xml","regional","B3"],
+  ["Reuters","https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d","aggregator","B3"],
+  ["AP News","https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d","aggregator","B3"],
+];
+const PUBLISHER_PROXY="https://allorigins.hexlet.app/raw?cacheMaxAge=300&url=";
+const WIRE_REGIONAL=/\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Sudan\w*|Khartoum|Gaza|Israel\w*|Palestin\w*|West Bank|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Libya\w*|Turkey|Turkish|Saudi\w*|Riyadh|Kuwait\w*|Qatar\w*|Oman\w*|Bahrain\w*|Emirat\w*|UAE|Dubai|Abu Dhabi|Egypt\w*|Cairo|Red Sea|Suez|Gulf|GCC|Tunisi\w*|Algeri\w*|Morocc\w*|Jordan\w*|OPEC|MENA|Middle East)\b/i;
+const LIVE_HISTORY=24*36e5;
+const publisherCache=new Map();
+let lastSiteNews=[];
+async function getSiteJson(url,bust=false){
+  try{
+    const request=bust?url+"?v="+Date.now():url;
+    const response=await fetch(request,{cache:bust?"no-store":"default",signal:AbortSignal.timeout(8000)});
+    return response.ok?await response.json():null;
+  }catch{return null}
+}
+function canonicalWireUrl(value){
+  if(!safeUrl(value))return "";
+  try{
+    const url=new URL(value);
+    for(const key of [...url.searchParams.keys()]){
+      if(/^(utm_|at_)/i.test(key))url.searchParams.delete(key);
+    }
+    url.hash="";
+    return url.href;
+  }catch{return ""}
+}
+function siteCollections(){
+  const D=siteDesk||window.__DESK||{cols:{}},cols={...(D.cols||{})},merged=new Map();
+  const add=(id,x)=>{
+    const url=canonicalWireUrl(x?.url);
+    if(url&&x.title&&!merged.has(url))merged.set(url,[id,x]);
+  };
+  for(const [id,x] of cols.news||[])add(id,x);
+  for(const x of siteFeed?.items||[])add(x.url,x);
+  for(const x of liveWireItems){
+    if(Date.now()-Date.parse(x.t)<LIVE_HISTORY)add(x.url,x);
   }
-  siteFeedAt=f?.updated||siteFeedAt;if(tv)siteTV=tv;return {asOf:D.asOf,cols}}
-const SITE_BAN='<b>Live public edition.</b> Headlines refresh every 15 minutes; the brief, scenarios and scores update every 2–6 hours. Analysis from public sources; not investment advice.';
+  const rows=[...merged.values()];
+  if(rows.length!==lastSiteNews.length||rows.some(([id,x],i)=>id!==lastSiteNews[i][0]||x!==lastSiteNews[i][1]))lastSiteNews=rows;
+  cols.news=lastSiteNews;
+  return {asOf:D.asOf,cols};
+}
+async function loadSiteSnapshots(checkRaw=true){
+  const [desk,feed,raw,tv]=await Promise.all([
+    getSiteJson("data/desk.json",true),getSiteJson("data/feed.json",true),
+    checkRaw&&location.hostname==="harveyuae.github.io"?getSiteJson(GITHUB_FEED):null,
+    getSiteJson("data/tv.json",true)
+  ]);
+  if(desk?.cols&&JSON.stringify(desk)!==JSON.stringify(siteDesk))siteDesk=desk;
+  if(tv?.channels)siteTV=tv;
+  const feeds=[feed,raw].filter(x=>Array.isArray(x?.items)&&wireChecked(x));
+  const newest=feeds.sort((a,b)=>wireChecked(b)-wireChecked(a)||Date.parse(b.checkedAt||b.updated)-Date.parse(a.checkedAt||a.updated))[0];
+  siteWireFailed=!newest||(Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources?.reachable===0);
+  if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&JSON.stringify(newest)!==JSON.stringify(siteFeed))siteFeed=newest;
+  return siteCollections();
+}
+function publisherTheatre(title){
+  if(/\b(Hormuz|Fujairah)\b/i.test(title))return "hormuz";
+  if(/\b(Houthi\w*|Red Sea|Suez|Yemen\w*)\b/i.test(title))return "redsea";
+  const lookup={IR:"iran",IL:"levant",JO:"levant",LB:"lebanon",SD:"sudan",SY:"syria",IQ:"iraq",TR:"turkey",LY:"libya",EG:"nile",DZ:"maghreb",MA:"maghreb",TN:"maghreb"};
+  const country=Object.keys(CKW).find(id=>inCtry({title},id));
+  return lookup[country]||(/\b(OPEC|Brent)\b/i.test(title)?"opec":"gulf");
+}
+function publisherTag(title){
+  if(/\b(sanction\w*|designat\w*|embargo)\b/i.test(title))return "Sanctions";
+  if(/\b(strike\w*|attack\w*|missile\w*|drone\w*|intercept\w*|kill\w*|ceasefire)\b/i.test(title))return "Conflict";
+  if(/\b(tanker\w*|ship\w*|vessel\w*|Hormuz|blockade)\b/i.test(title))return "Shipping";
+  if(/\b(oil|gas|OPEC|LNG)\b/i.test(title))return "Energy";
+  if(/\b(bank\w*|sukuk|IPO|rate (?:cut|hike)|default|downgrade)\b/i.test(title))return "Markets";
+  return "Diplomacy";
+}
+async function getPublisherRows([name,url,label,grade]){
+  const response=await fetch(PUBLISHER_PROXY+encodeURIComponent(url),{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error("Publisher unavailable");
+  const doc=new DOMParser().parseFromString(await response.text(),"application/xml");
+  if(doc.documentElement.localName!=="rss")throw Error("Invalid RSS");
+  const now=Date.now();
+  return [...doc.querySelectorAll("channel > item")].slice(0,35).flatMap(item=>{
+    const field=k=>item.querySelector(k)?.textContent.trim()||"";
+    const attributed=field("source");
+    if(label==="aggregator"&&attributed!==name&&!(name==="AP News"&&attributed==="Associated Press"))return [];
+    const rawTitle=field("title"),suffix=" - "+attributed;
+    const title=(label==="aggregator"&&rawTitle.endsWith(suffix)?rawTitle.slice(0,-suffix.length):rawTitle).slice(0,300);
+    const t=Date.parse(field("pubDate")),link=canonicalWireUrl(field("link"));
+    if(!link||!t||t>now+5*60e3||now-t>=LIVE_HISTORY||!WIRE_REGIONAL.test(title)||!MATERIAL_WIRE.test(title))return [];
+    const tag=publisherTag(title),theatre=publisherTheatre(title);
+    const credits=field("description").slice(0,200);
+    const reportingOrigin=label==="aggregator"?(name==="AP News"?"Associated Press":name):
+      ["Reuters","Associated Press","AFP"].find(wire=>credits.includes("("+wire+")"))||"";
+    return [{t:new Date(t).toISOString(),title,source:label==="aggregator"?name+" (via Google News)":name,
+      grade,label,url:link,theatre,tag,summary:"",weight:tag==="Conflict"?2:1,reportingOrigin,auto:true}];
+  });
+}
+async function loadPublisherWire(){
+  const results=await Promise.allSettled(PUBLISHER_FEEDS.map(getPublisherRows));
+  liveWireCount=0;
+  liveWireAttempted=true;
+  results.forEach((result,i)=>{
+    if(result.status==="fulfilled"){
+      publisherCache.set(i,result.value);
+      liveWireCount++;
+    }
+  });
+  liveWireItems=[...publisherCache.values()].flat();
+  if(liveWireCount)liveWireChecked=Date.now();
+}
 const TVW_DEF=["Al Jazeera English","Al Arabiya","Sky News Arabia","Al Jazeera Arabic"];let tvWall=store.get("menaTvWall",TVW_DEF),tvSlots=[false,false,false,false],tvMode=store.get("menaTvMode","hls"),tvSig="",wallPlayers=[];
 const tvEmbedUrl=(n,k)=>{const info=siteTV?.channels?.[n];if(!info)return "";const base=info.video?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(info.video)}`:`https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(info.channel)}`;return `${base}${base.includes("?")?"&":"?"}autoplay=1&mute=${k?1:0}&playsinline=1`};
 function playHls(video,url,onFailure,{preferNative=false}={}){
