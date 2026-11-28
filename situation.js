@@ -141,12 +141,23 @@
       const relevant = Object.values(snapshot?.sources || {}).filter(stateScope);
       const healthy = relevant.filter(info=>info.status==="ok");
       const primaryFeeds = relevant.filter(info=>info.kind==="official");
-      const delayed = Date.now()-Date.parse(snapshot?.checkedAt)>20*6e4;
-      const limited = delayed || loadFailed || primaryFeeds.some(info=>info.status!=="ok") || healthy.length!==relevant.length;
+      const age = Date.now()-Date.parse(snapshot?.checkedAt);
+      const delayed = age>20*6e4;
+      const missingPrimary = primaryFeeds.filter(info=>info.status!=="ok");
+      const feedGap = healthy.length!==relevant.length;
+      const limited = delayed || loadFailed || feedGap;
+      // Say why coverage is limited: a stale snapshot and a failed feed need different responses.
+      const ageText = mins => mins<90 ? `${mins} min` : `${Math.round(mins/60)} h`;
+      const reasons = [
+        missingPrimary.length ? `${missingPrimary.map(info=>info.name).join(", ")} unavailable` :
+          feedGap ? `${relevant.length-healthy.length} feed${relevant.length-healthy.length===1?"":"s"} unavailable` : "",
+        delayed ? `snapshot ${ageText(Math.round(age/6e4))} old` : "",
+        loadFailed ? "latest check failed" : "",
+      ].filter(Boolean);
       const status = byId("sitStatus");
       status.dataset.level = limited ? "limited" : "normal";
       status.textContent = snapshot ?
-        `${limited?"Limited coverage":"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
+        `${limited?"Limited coverage: "+reasons.join(", "):"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
         loadFailed ? "Coverage unavailable" : "Checking coverage…";
       $check.disabled = Boolean(loading);
       $check.textContent = loading ? "Checking…" : "Check now";
