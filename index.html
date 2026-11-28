@@ -1514,7 +1514,7 @@ overviewPlay.addEventListener("click",()=>{
   overviewTVStatus.textContent="Connecting…";
   overviewVideo.scrollIntoView({block:"nearest"});
   overviewStartupTimer=setTimeout(overviewTVError,12000);
-  overviewTVStop=playHls(overviewVideo,url,overviewTVError);
+  overviewTVStop=playHls(overviewVideo,url,overviewTVError,{preferNative:true});
 });
 overviewVideo.addEventListener("playing",()=>{
   clearTimeout(overviewStartupTimer);
@@ -1702,13 +1702,15 @@ async function siteLoad(){const g=async u=>{try{const r=await fetch(u+"?v="+Date
 const SITE_BAN='<b>Live public edition.</b> Headlines refresh every 15 minutes; the brief, scenarios and scores update every 2–6 hours. Analysis from public sources; not investment advice.';
 const TVW_DEF=["Al Jazeera English","Al Arabiya","Sky News Arabia","Al Jazeera Arabic"];let tvWall=store.get("menaTvWall",TVW_DEF),tvSlots=[false,false,false,false],tvMode=store.get("menaTvMode","hls"),tvSig="",wallPlayers=[];
 const tvEmbedUrl=(n,k)=>{const info=siteTV?.channels?.[n];if(!info)return "";const base=info.video?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(info.video)}`:`https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(info.channel)}`;return `${base}${base.includes("?")?"&":"?"}autoplay=1&mute=${k?1:0}&playsinline=1`};
-function playHls(video,url,onFailure){
-  let stopped=false,player=null;
+function playHls(video,url,onFailure,{preferNative=false}={}){
+  let stopped=false,player=null,mediaError=null;
+  const canPlayNative=video.canPlayType("application/vnd.apple.mpegurl");
+  const play=()=>video.play().catch(()=>{});
   function stop(){
     if(stopped)return;
     stopped=true;
     player?.destroy();
-    video.removeEventListener("error",fail);
+    if(mediaError)video.removeEventListener("error",mediaError);
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -1718,15 +1720,25 @@ function playHls(video,url,onFailure){
     stop();
     onFailure();
   }
-  async function load(){
-    const play=()=>video.play().catch(()=>{});
+  function playNative(onError){
+    mediaError=onError;
+    video.addEventListener("error",mediaError,{once:true});
+    video.src=url;
+    play();
+  }
+  function retryWithLibrary(){
+    if(stopped)return;
+    mediaError=null;
+    video.removeAttribute("src");
+    video.load();
+    load(false).catch(fail);
+  }
+  async function load(allowNative){
     const Hls=window.Hls||await loadJs("https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js").then(()=>window.Hls,()=>null);
     if(stopped)return;
     if(!Hls?.isSupported()){
-      if(!video.canPlayType("application/vnd.apple.mpegurl")){fail();return}
-      video.addEventListener("error",fail);
-      video.src=url;
-      play();
+      if(allowNative&&canPlayNative)playNative(fail);
+      else fail();
       return;
     }
     player=new Hls({lowLatencyMode:true,enableWorker:true,capLevelToPlayerSize:true});
@@ -1743,7 +1755,8 @@ function playHls(video,url,onFailure){
     player.loadSource(url);
     player.attachMedia(video);
   }
-  load().catch(fail);
+  if(preferNative&&canPlayNative&&typeof video.webkitSetPresentationMode==="function")playNative(retryWithLibrary);
+  else load(true).catch(fail);
   return stop;
 }
 function mountHlsPlayers(){
