@@ -495,7 +495,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 :where([data-density="compact"]) .brow{padding:5px 12px;font-size:13px}
 :where([data-density="compact"]) table.t th,:where([data-density="compact"]) table.t td{padding:6px 9px;font-size:13px}
 @supports not (scrollbar-color:auto){html,.scroll,.heatwrap,.feed.tall,.drawer .db,.rail,.cmd ul{scrollbar-width:auto}html::-webkit-scrollbar,.scroll::-webkit-scrollbar,.heatwrap::-webkit-scrollbar,.feed.tall::-webkit-scrollbar,.drawer .db::-webkit-scrollbar,.rail::-webkit-scrollbar,.cmd ul::-webkit-scrollbar{width:10px;height:10px}html::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb,.heatwrap::-webkit-scrollbar-thumb,.feed.tall::-webkit-scrollbar-thumb,.drawer .db::-webkit-scrollbar-thumb,.rail::-webkit-scrollbar-thumb,.cmd ul::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:5px}html::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track,.heatwrap::-webkit-scrollbar-track,.feed.tall::-webkit-scrollbar-track,.drawer .db::-webkit-scrollbar-track,.rail::-webkit-scrollbar-track,.cmd ul::-webkit-scrollbar-track{background:var(--scrollbar-track)}}
-.ov-changes{margin-bottom:12px}.ov-changes .pad>*+*{margin-top:8px}.ov-changes summary{cursor:pointer;color:var(--data);font-size:13px}.scm .scenario-review{display:block;margin-top:7px;font-size:12px}
+.ov-changes{margin-bottom:12px}.ov-change-items{margin:0;padding-inline-start:20px}.ov-change-items li+li{margin-top:5px}@media(max-width:760px),(any-pointer:coarse){#nPrimaryOnly{min-block-size:44px}}.ov-changes .pad>*+*{margin-top:8px}.ov-changes summary{cursor:pointer;color:var(--data);font-size:13px}.scm .scenario-review{display:block;margin-top:7px;font-size:12px}
 .ovgrid{grid-auto-flow:row dense;align-items:start}
 .grid.ovgrid [data-pid]{order:var(--panel-order)}
 .ovgrid:is(.custom-layout,.editing){align-items:stretch}
@@ -1338,20 +1338,21 @@ const ro3=new ResizeObserver(()=>{if(score){renderProfile();renderCompare();draw
 function renderAnchors(){const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;$("weightNote").textContent=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":""}
 
 /* ---------- wires ---------- */
-const TAGS=["All","Conflict","Energy","Shipping","Diplomacy","Markets","Sanctions"];let ntag="All",nth="all",nsev=1,nlab="all",nctry="all",ntriage="all",nq="",nhideAgg=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
+const TAGS=["All","Conflict","Energy","Shipping","Diplomacy","Markets","Sanctions"];let ntag="All",nth="all",nsev=1,nlab="all",nctry="all",ntriage="all",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
 const CKW={DZ:["Algeria","Algiers","Algerian","Sonatrach"],MA:["Morocco","Rabat","Moroccan","Western Sahara"],TN:["Tunisia","Tunis","Tunisian"],AE:["UAE","Emirati","Dubai","Abu Dhabi","ADNOC","Fujairah","ADX","DFM","Mubadala","ADIA"],SA:["Saudi","Riyadh","Aramco","PIF","Tadawul","Jeddah","Yanbu","Rabigh","Jazan","Ras Tanura","Maaden"],QA:["Qatar","Doha","QIA","Ras Laffan"],KW:["Kuwait"],OM:["Oman","Muscat","Duqm","Sohar","Khasab"],BH:["Bahrain","Manama"],IR:["Iran","Tehran","IRGC","Khamenei","Araghchi","Isfahan"],IQ:["Iraq","Baghdad","Basra","Kurdistan","Erbil"],EG:["Egypt","Egyptian","Cairo","Suez"],IL:["Israel","Netanyahu","IDF","Gaza"],JO:["Jordan","Amman"],LB:["Lebanon","Lebanese","Hezbollah","Beirut"],TR:["Turkey","Turkiye","Türkiye","Turkish","Erdogan","Ankara"],SY:["Syria","Damascus"],YE:["Yemen","Houthi","Sanaa","Aden"],LY:["Libya","Libyan","Benghazi","Tripoli"],SD:["Sudan","Sudanese","Khartoum","RSF","Darfur","Kordofan"]};
 const CNAME={DZ:"Algeria",MA:"Morocco",TN:"Tunisia",AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",IR:"Iran",IQ:"Iraq",EG:"Egypt",IL:"Israel",JO:"Jordan",LB:"Lebanon",TR:"Turkey",SY:"Syria",YE:"Yemen",LY:"Libya",SD:"Sudan"};
 const inCtry=(x,c)=>{if(c==="all")return true;const txt=(x.title+" "+(x.summary||"")).toLowerCase();return (CKW[c]||[]).some(k=>txt.includes(k.toLowerCase()))};
 const ctryOpts=sel=>`<option value="all">All countries</option>${Object.entries(CNAME).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v}</option>`).join("")}`;
 function initNewsFilters(){const box=$("nfil");if(!box||box.dataset.ready==="1")return;box.dataset.ready="1";
-  box.innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap;width:100%;align-items:center">${[["all","All"],["tier1","Tier 1 (A/B)"],["unread","Unread"],["saved","Saved"]].map(([k,l])=>`<button class="btn sm" data-triage="${k}" aria-pressed="${ntriage===k}">${l}</button>`).join("")}<button class="btn sm" id="nHideAgg" aria-pressed="${nhideAgg}" title="Hide low-grade Google News aggregators">Hide aggregators</button><input id="nq" type="search" placeholder="Filter wire headlines…" aria-label="Filter wire headlines" value="${esc(nq)}"><button class="btn sm" id="nReset" hidden>Reset</button></div><div style="display:flex;gap:5px;flex-wrap:wrap;width:100%;align-items:center">${TAGS.map(t=>`<button class="btn sm" data-tag="${t}" aria-pressed="${t===ntag}">${t}</button>`).join("")}<select class="btn sm" id="nsev" aria-label="Minimum severity"><option value="1">All severities</option><option value="2">Notable and major</option><option value="3">Major only</option></select><select class="btn sm" id="nctry" aria-label="Country">${ctryOpts(nctry)}</select><select class="btn sm" id="nlab" aria-label="Source type"><option value="all">All source types</option>${["wire","global","regional","business","official","aggregator","state","partisan"].map(l=>`<option value="${l}">${l}</option>`).join("")}</select><select class="btn sm" id="nth" aria-label="Filter by theatre"><option value="all">All theatres</option>${T.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("")}</select></div>`}
+  box.innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap;width:100%;align-items:center">${[["all","All"],["tier1","Tier 1 (A/B)"],["unread","Unread"],["saved","Saved"]].map(([k,l])=>`<button class="btn sm" data-triage="${k}" aria-pressed="${ntriage===k}">${l}</button>`).join("")}<button class="btn sm" id="nHideAgg" aria-pressed="${nhideAgg}" title="Hide low-grade Google News aggregators">Hide aggregators</button><button type="button" class="btn sm" id="nPrimaryOnly" aria-pressed="${nPrimaryOnly}">Primary records</button><input id="nq" type="search" placeholder="Filter wire headlines…" aria-label="Filter wire headlines" value="${esc(nq)}"><button class="btn sm" id="nReset" hidden>Reset</button></div><div style="display:flex;gap:5px;flex-wrap:wrap;width:100%;align-items:center">${TAGS.map(t=>`<button class="btn sm" data-tag="${t}" aria-pressed="${t===ntag}">${t}</button>`).join("")}<select class="btn sm" id="nsev" aria-label="Minimum severity"><option value="1">All severities</option><option value="2">Notable and major</option><option value="3">Major only</option></select><select class="btn sm" id="nctry" aria-label="Country">${ctryOpts(nctry)}</select><select class="btn sm" id="nlab" aria-label="Source type"><option value="all">All source types</option>${["wire","global","regional","business","official","aggregator","state","partisan"].map(l=>`<option value="${l}">${l}</option>`).join("")}</select><select class="btn sm" id="nth" aria-label="Filter by theatre"><option value="all">All theatres</option>${T.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("")}</select></div>`}
 function syncNewsFilters(){initNewsFilters();const box=$("nfil");if(!box)return;
   box.querySelectorAll("[data-triage]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.triage===ntriage)));
   box.querySelectorAll("[data-tag]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tag===ntag)));
+  $("nPrimaryOnly").setAttribute("aria-pressed",String(nPrimaryOnly));
   const ha=$("nHideAgg");if(ha)ha.setAttribute("aria-pressed",String(nhideAgg));
   const ns=$("nsev");if(ns){ns.options[0].text=`All severities (${news.length})`;ns.options[1].text=`Notable and major (${news.filter(x=>x.weight>=2).length})`;ns.options[2].text=`Major only (${news.filter(x=>x.weight>=3).length})`;ns.value=String(nsev)}
   if($("nctry"))$("nctry").value=nctry;if($("nlab"))$("nlab").value=nlab;if($("nth"))$("nth").value=nth;
-  const dirty=ntag!=="All"||nth!=="all"||nsev!==1||nlab!=="all"||nctry!=="all"||ntriage!=="all"||nhideAgg||nq.trim().length>0;
+  const dirty=ntag!=="All"||nth!=="all"||nsev!==1||nlab!=="all"||nctry!=="all"||ntriage!=="all"||nhideAgg||nPrimaryOnly||nq.trim().length>0;
   if($("nReset"))$("nReset").hidden=!dirty}
 function renderNews(){syncNewsFilters();const q=nq.trim().toLowerCase();
   const L=news.filter(x=>{
@@ -1366,16 +1367,17 @@ function renderNews(){syncNewsFilters();const q=nq.trim().toLowerCase();
     if(!inCtry(x,nctry))return false;
     if(q&&!(x.title+" "+(x.summary||"")+" "+(x.source||"")).toLowerCase().includes(q))return false;
     return true});
-  const cl=filteredEvents(L);kbdWireIdx=-1;
-  $("newsCount").textContent=news.length?`${cl.length} events · ${L.length} matching reports`:"";
-  $("feed").innerHTML=L.length?cl.map(c=>newsC(c)).join(""):`<li class="empty">${news.length?"No items match the current filters.":"The wire fills at the next refresh."}</li>`;
+  const cl=filteredEvents(L).filter(c=>!nPrimaryOnly||eventPrimaryRecords(c).length);kbdWireIdx=-1;
+  $("newsCount").textContent=news.length?`${cl.length} events · ${cl.reduce((total,c)=>total+c.matchCount,0)} matching reports`:"";
+  $("feed").innerHTML=cl.length?cl.map(c=>newsC(c)).join(""):`<li class="empty">${news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":"No items match the current filters."):"The wire fills at the next refresh."}</li>`;
   const wk=Date.now()-7*864e5,cnt={};news.forEach(x=>{if(new Date(x.t)>wk)cnt[x.theatre]=(cnt[x.theatre]||0)+1});const mx=Math.max(1,...Object.values(cnt));
   $("vel").innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button class="vrow" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}"><span>${esc(TM[id]?.[1]||id)}</span><div><div class="vbar" style="width:${(c/mx*100).toFixed(0)}%;background:${RC[lv(id)]}"></div></div><b>${c}</b></button>`).join("")||`<p class="mute" style="font-size:13px">No items in the last 7 days.</p>`;renderTopNews()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
 $("nfil").addEventListener("click",e=>{
   const tr=e.target.closest("[data-triage]");if(tr){ntriage=tr.dataset.triage;renderNews();return}
   if(e.target.closest("#nHideAgg")){nhideAgg=!nhideAgg;renderNews();return}
-  if(e.target.closest("#nReset")){ntag="All";nth="all";nsev=1;nlab="all";nctry="all";ntriage="all";nhideAgg=false;nq="";if($("nq"))$("nq").value="";renderNews();return}
+  if(e.target.closest("#nPrimaryOnly")){nPrimaryOnly=!nPrimaryOnly;renderNews();return}
+  if(e.target.closest("#nReset")){ntag="All";nth="all";nsev=1;nlab="all";nctry="all";ntriage="all";nhideAgg=false;nPrimaryOnly=false;nq="";if($("nq"))$("nq").value="";renderNews();return}
   const b=e.target.closest("[data-tag]");if(b){ntag=b.dataset.tag;renderNews()}
 });
 $("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews()}});
@@ -1415,6 +1417,8 @@ function openReader(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+
 const STOP=new Set("the a an and or of to in on for with as at by from after over amid says said its it is are was were be new more than into about us u.s. this that".split(" "));
 const toks=s=>new Set(String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g," ").split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));
 const PRIMARY_RECORDS={
+  "https://www.aljazeera.com/news/2026/11/27/australia-sanctions-suspects-in-iran-linked-anti-semitic-attacks":
+    ["Australian government sanctions release","https://www.foreignminister.gov.au/minister/penny-wong/media-release/further-action-against-irans-irgc-attacks-australia"],
   "https://www.stripes.com/theaters/us/2026-11-19/senate-war-powers-resolution-23519149.html":
     ["Senate vote record","https://www.govinfo.gov/content/pkg/CREC-2026-11-19/html/CREC-2026-11-19-pt1-PgS5791.htm"],
   "https://regalert.today/document/iran-related-designations-11312efe-67ea-4a2b-b72c-8e42da1f7136":
@@ -1423,8 +1427,24 @@ const PRIMARY_RECORDS={
 function evidenceLink(url,label){
   return safeUrl(url)?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`:"";
 }
+function sourceRecord(url){
+  if(!safeUrl(url))return null;
+  const address=new URL(url);
+  address.search="";
+  address.hash="";
+  const canonical=address.href;
+  return PRIMARY_RECORDS[canonical]||Object.values(PRIMARY_RECORDS).find(([,recordUrl])=>recordUrl===canonical);
+}
+function eventPrimaryRecords(event){
+  const records=new Map();
+  for(const report of event.items){
+    const record=sourceRecord(report.url);
+    if(record)records.set(record[1],record);
+  }
+  return [...records.values()];
+}
 function primaryEvidence(url){
-  const record=PRIMARY_RECORDS[url];
+  const record=sourceRecord(url);
   return record?evidenceLink(record[1],record[0]):"";
 }
 function openWireEvent(x){
@@ -1435,6 +1455,7 @@ function openWireEvent(x){
   openDrawer("Event coverage",`<h2 class="rt" id="drT">${esc(event.lead.title)}</h2>
     <p class="mute">${event.items.length} ${event.items.length===1?"report":"reports"} · ${esc(attribution)}</p>
     <p class="note">Outlet mentions and unattributed copies do not count toward identified origins. Separate origins alone do not establish independent confirmation.</p>
+    ${eventPrimaryRecords(event).map(([label,url])=>`<p>${evidenceLink(url,label)}</p>`).join("")}
     <h3 class="sub">Reports</h3><ul class="rel">${event.items.map(y=>{
       const origin=reportingOrigin(y);
       return `<li><button data-rd="n:${news.indexOf(y)}">${esc(y.title)}</button><div class="meta"><span>${esc(y.source)} · ${esc(fmtT(y.t))}</span>${origin?`<span>Reporting: ${esc(origin)}</span>`:""}${safeUrl(y.url)?`<a href="${esc(y.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}</div></li>`;
@@ -1705,11 +1726,18 @@ $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).f
 
 /* ---------- freshness and data ---------- */
 function renderOverviewChanges(){
-  const signal=arr(snap?.signals).find(s=>s.text),implication=arr(snap?.soWhat).find(s=>s.t);
-  const detail=snap?.headline||"";
-  $("ovChanges").innerHTML=`${signal?`<p>${esc(signal.text)} ${evidenceLink(signal.url,"Source")}</p>`:`<p>${esc(detail||"No desk update available yet.")}</p>`}
+  const signals=new Map();
+  for(const signal of arr(snap?.signals)){
+    const text=String(signal?.text||"").trim();
+    if(text&&!signals.has(text))signals.set(text,signal);
+    if(signals.size===3)break;
+  }
+  const implication=arr(snap?.soWhat).find(s=>s.t),detail=snap?.headline||"";
+  const panel=$("ovChanges"),expanded=panel.querySelector("details")?.open;
+  const items=[...signals].map(([text,signal])=>`<li>${esc(text)} ${evidenceLink(signal.url,"Source")}</li>`).join("");
+  panel.innerHTML=`${items?`<ul class="ov-change-items">${items}</ul>`:`<p>${esc(detail||"No desk update available yet.")}</p>`}
     ${implication?`<p><b>Why it matters</b> ${esc(implication.t)} ${evidenceLink(implication.url,"Evidence")}</p>`:""}
-    ${signal&&detail?`<details><summary>Full desk assessment</summary><p>${esc(detail)}</p></details>`:""}`;
+    ${items&&detail?`<details${expanded?" open":""}><summary>Full desk assessment</summary><p>${esc(detail)}</p></details>`:""}`;
 }
 function renderFresh(state){const f=$("fresh");if(state==="nodb"){f.innerHTML=`<span class="dot"></span>Desk data unavailable in this view`;$("railFresh").textContent="offline";return}if(state==="slow"&&!snap){f.innerHTML=`<span class="dot stale"></span>Desk data can't be reached yet`;return}if(!snap)return;const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;f.innerHTML=`<span class="dot ${age<8?"live":"stale"}"></span><span title="${esc(up?isoT(up):"")}">Desk assessment <b>${esc(isoT(snap.updated)||snap.asOf||"time unavailable")}</b>${age>=30?" · may be out of date":""}</span>`;$("railFresh").textContent=up?fmtAgo(up):"—";renderOverviewChanges()}
 function renderSnap(){renderFreshBar();renderChoke();renderSignals();renderBoard();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)renderRanges()}
@@ -1795,15 +1823,16 @@ function filteredEvents(articles){
   const included=new Set(articles);
   return wireEvents().flatMap(event=>{
     const match=event.items.filter(x=>included.has(x));
-    return match.length?[{...event,lead:included.has(event.lead)?event.lead:pickLead(match)}]:[];
+    return match.length?[{...event,matchCount:match.length,lead:included.has(event.lead)?event.lead:pickLead(match)}]:[];
   });
 }
 function newsC(c,ws){
   const card=newsItem(c.lead,ws);
-  if(c.items.length<2)return card;
+  const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
   const tags=theatres.length>1?`<span class="mute">${esc(theatres.join(" · "))}</span>`:"";
-  return card.replace(/<\/div><\/li>$/,`${tags}<button class="relb" data-cover="n:${news.indexOf(c.lead)}">${c.items.length} reports · Event coverage</button></div></li>`);
+  const related=c.items.length>1?`<button class="relb" data-cover="n:${news.indexOf(c.lead)}">${c.items.length} reports · Event coverage</button>`:"";
+  return card.replace(/<\/div><\/li>$/,`${tags}${records}${related}</div></li>`);
 }
 function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b==="iran"?1:0);if(!ids.length)return `<p class="mute">No scenario set yet.</p>`;const S0=scenSel;const out=ids.map(id=>{scenSel=id;return withScen(()=>{const s=scen;if(!s)return "";const {cs}=normCases();return `<div class="scm"><a class="scmh" href="#scenarios" data-scs="${esc(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a><div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${esc(c.prob)}% <span class="wep">${wep(c.prob)}</span></b></div>`).join("")}</div><span class="scenario-review mute">Human review · ${esc(s.review?.status||"Status unavailable")}</span></div>`})}).join("");scenSel=S0;return out}
 function deskDb(D){let C=D.cols||{};const L=[];const key=x=>String(x&&(x.t||x.date||x.published)||"");
