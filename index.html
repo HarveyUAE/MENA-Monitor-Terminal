@@ -990,6 +990,7 @@ $("board").addEventListener("click",e=>{const r=e.target.closest(".brow");if(r)o
 function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
 const MATERIAL_WIRE=/\b(intercept\w*|strike\w*|attack\w*|missile\w*|drone\w*|ceasefire|blockade|sanction\w*|designat\w*|suspend\w*|reopen\w*|clos(?:ed|ure|ing)|disable\w*|seiz\w*|(?:killed|kill)\b|resign\w*|elect\w*|default\w*|downgrade\w*|rate (?:cut|hike)|sukuk|IPO|outage|halt\w*|peace deal|central bank)\b/i;
+const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
 const isStrongSource=x=>/^[AB]/.test(x.grade||"")&&!["state","partisan"].includes(x.label);
 function overviewEvents(events,now){
   return events.flatMap(event=>{
@@ -997,7 +998,7 @@ function overviewEvents(events,now){
       const age=now-Date.parse(x.t);
       return age>=-5*60e3&&age<OVERVIEW_WINDOW;
     });
-    const eligible=recent.filter(isStrongSource);
+    const eligible=recent.filter(x=>isStrongSource(x)&&!WIRE_ROUNDUP.test(x.title));
     if(!eligible.length)return [];
     const published=Math.max(...eligible.map(x=>Date.parse(x.t)));
     const lead=pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
