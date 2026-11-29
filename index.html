@@ -532,6 +532,22 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 @media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.ovsig{order:-2}.ovalert{order:-3}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
 /* Overview opens with the wire and the dated desk read. */
+.sev-strip{margin:0 0 14px}
+.sev-sum{margin:0;padding:8px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.sev-sum b{color:var(--ink)}
+.sev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sev-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 16px;background:none;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;color:var(--ink);cursor:pointer;font:inherit;min-block-size:var(--target-size)}
+.sev-t:hover{background:var(--panel2)}
+.sev-t b{font-size:14px;font-weight:600;line-height:1.25}
+.sev-t .seg{width:78px}
+.sev-t .lvw{font-size:12.5px;color:var(--mute);grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sev-t .lvw strong{font-weight:600;color:var(--ink)}
+.sev-t .chg{font:600 10.5px "IBM Plex Sans",sans-serif;border-radius:4px;padding:0 5px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.sev-t .chg.dn{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.sev-t .chn{grid-column:1/-1}
+.sev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
+.sev-foot .note{margin:0;font-size:13px}
+@media(max-width:760px){.sev-grid{grid-template-columns:minmax(0,1fr)}.sev-t{border-right:0;padding:7px 14px;gap:2px 10px}.sev-t .chn{display:none}.sev-t b{font-size:14.5px}}
 .monitor-head{margin-bottom:12px}
 .monitor-head .monitor-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .monitor-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:14px;margin:0 0 14px}
@@ -607,6 +623,12 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
       <button class="btn sm" type="button" id="riskCheck">Refresh</button>
     </div>
   </header>
+  <section class="card sev-strip" aria-labelledby="sevTitle">
+    <div class="watch-panel-head"><h2 id="sevTitle">Theatre severity</h2><a class="more" href="#theatres">All theatres</a></div>
+    <p class="sev-sum" id="sevSum" role="status">Loading theatre levels…</p>
+    <div class="sev-grid" id="sevGrid"></div>
+    <div class="sev-foot"><button class="btn sm" type="button" id="sevMore" aria-expanded="false" hidden></button><a class="note" href="#method">What the levels mean</a></div>
+  </section>
   <div class="watch-grid">
     <section class="card watch-map" aria-label="Regional situation map" id="overviewMapMount"></section>
     <section class="card watch-developments" aria-labelledby="riskFocusTitle">
@@ -897,6 +919,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   <div class="tabs vtabs"><a class="btn sm" href="#method" aria-pressed="true">Standards</a><a class="btn sm" href="#review">Challenges</a></div>
   <div class="vhead"><div><h1 tabindex="-1">Methodology and analytic standards</h1><p>How the desk rates risk, states probability and confidence, grades evidence and invites challenge.</p></div></div>
   <div class="mgrid">
+    <div class="card" id="lvdefs"><div class="ch"><h2>Theatre levels</h2><p>What each 1–5 level means</p></div><table class="mtable"><thead><tr><th>Level</th><th>Criterion</th></tr></thead><tbody id="lvDefT"></tbody></table><p class="note" style="padding:6px 16px 12px;margin:0">A theatre takes the highest level whose criterion is met on dated, graded evidence. ▲/▼ show the desk's direction of travel. ◇ Structural means no fresh reporting this cycle; it is reassessed weekly. A change badge appears when a level moves.</p></div>
     <div class="card"><div class="ch"><h2>Words of estimative probability</h2><p>ICD 203; lower bound inclusive</p></div><table class="mtable"><thead><tr><th>Term</th><th>Range</th></tr></thead><tbody id="wepT"></tbody></table></div>
     <div class="card"><div class="ch"><h2>Analytic confidence</h2></div><table class="mtable"><tbody>
       <tr><td><span class="conf high"><i><b></b><b></b><b></b></i>High</span></td><td>High-quality, corroborated information from several independent sources; little room for a reasonable alternative view.</td></tr>
@@ -1096,6 +1119,23 @@ function renderWatchMarkets(kpis){
 }
 function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);if(preset==='bank')k=[...k].sort((a,b)=>(BANKORD.indexOf(a.id)+99)%99-(BANKORD.indexOf(b.id)+99)%99);$('soWhat').innerHTML=arr(snap?.soWhat).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><span class="delta" title="${esc(x.delta)}"><i style="background:${x.tone==="bad"?"var(--bad)":x.tone==="good"?"var(--good)":"var(--mute)"}" aria-hidden="true"></i>${esc(x.delta)}</span>${sparkSvg(x.spark,x.tone,x.id)}<span class="src">${link(x.url,x.source)}${/stale/i.test(x.note||"")?'<span class="stale">STALE</span>':""}</span><small class="mute" style="font-size:11px">${esc(marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
 function renderBoard(){const L=[...T].sort((a,b)=>lv(b[0])-lv(a[0]));$("board").innerHTML=L.map(t=>{const s=lvl(t[0]),n=lv(t[0]);return `<button class="brow" data-t="${t[0]}" aria-label="${esc(t[1])}: ${RN[n]}, ${cwWord(s.trend)}" title="${cwWord(s.trend)}"><b>${t[1]} ${s.converge?'<span class="convb" style="height:16px;font-size:10px;padding:0 5px;vertical-align:2px" title="Convergence">◎</span>':""}${s.flag==="alert"?'<span class="flag alert" style="height:16px;font-size:10px;padding:0 5px;vertical-align:2px">Alert</span>':""}</b><div class="seg" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i style="${i<=n?`background:${RC[n]}`:""}"></i>`).join("")}</div><span class="trend">${s.basis==="structural"?'<span class="mute" title="Structural: slow-moving, assessed weekly">◇</span>':arrowT(s.trend)}</span></button>`}).join("")}
+/* ---------- landing severity strip ---------- */
+const LVDEF=["No current desk assessment.","No material incidents; politics, trade and markets run normally.","Rising tension, rhetoric or isolated incidents, with no effect yet on trade, energy or markets.","Repeated incidents or a live political crisis, with limited and contained effects on trade, energy or capital flows.","Sustained armed violence, or state action that disrupts trade, energy flows or payments, with a real risk of spread.","Open war or state-on-state strikes, a chokepoint closed or under regular attack, or mass-casualty fighting."];
+const sevSeen=store.get("menaSeenLevels",null);let sevOpen=store.get("menaSevOpen",false);
+const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)return "";return h<1?"under 1h ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+"d ago"};
+function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.theatres){$("sevSum").textContent="Theatre levels unavailable right now.";grid.innerHTML="";$("sevMore").hidden=true;return}
+  const L=[...T].sort((a,b)=>(lv(b[0])-lv(a[0]))||((lvl(b[0]).trend==="up")-(lvl(a[0]).trend==="up")));
+  const moved=id=>{const s=lvl(id),n=lv(id);if(sevSeen&&sevSeen[id]!=null&&sevSeen[id]!==n)return {from:sevSeen[id],mine:true};if(Number(s.prev)&&Number(s.prev)!==n&&s.changedAt&&(Date.now()-Date.parse(s.changedAt))<72*36e5)return {from:Number(s.prev),at:s.changedAt};return null};
+  const tile=t=>{const id=t[0],s=lvl(id),n=lv(id),m=moved(id),up=m&&n>m.from;const ch=m?`<span class="chg${up?"":" dn"}" title="${m.mine?"Since your last visit":"Desk change "+esc(isoT(m.at))}">${up?"Up":"Down"} from ${m.from}${m.at?" · "+agoT(m.at):""}</span>`:"";
+    return `<button class="sev-t" type="button" data-th="${id}" title="${esc(RN[n]+": "+LVDEF[n])}" aria-label="${esc(t[1])}: level ${n}, ${RN[n]}, ${s.basis==="structural"?"structural":cwWord(s.trend)}${m?", "+(up?"up":"down")+" from "+m.from:""}"><b>${esc(t[1])}</b><div class="seg" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i style="${i<=n?`background:${RC[n]}`:""}"></i>`).join("")}</div><span class="lvw"><strong>${n} · ${RN[n]}</strong>${s.basis==="structural"?'<span class="mute" title="Structural: slow-moving, assessed weekly">◇ structural</span>':arrowT(s.trend)}${s.flag==="alert"?'<span class="flag alert" style="height:16px;font-size:10px;padding:0 5px">Alert</span>':""}${ch}</span>${chnChips(id)}</button>`};
+  const floor=matchMedia("(max-width:760px)").matches?4:3,hot=L.filter(t=>lv(t[0])>=floor||moved(t[0])),rest=L.filter(t=>!hot.includes(t));
+  grid.innerHTML=(sevOpen?L:hot).map(tile).join("");
+  const mb=$("sevMore");mb.hidden=!rest.length;mb.textContent=sevOpen?"Show fewer":`Show ${rest.length} quieter theatre${rest.length===1?"":"s"}`;mb.setAttribute("aria-expanded",String(sevOpen));
+  const cnt=k=>L.filter(t=>lv(t[0])===k).length,worse=L.filter(t=>lvl(t[0]).basis!=="structural"&&lvl(t[0]).trend==="up").length,chg=L.filter(t=>moved(t[0])).length;
+  $("sevSum").innerHTML=[cnt(5)&&`<b>${cnt(5)}</b> active conflict`,cnt(4)&&`<b>${cnt(4)}</b> high`,cnt(3)&&`<b>${cnt(3)}</b> elevated`,worse&&`<b>${worse}</b> worsening`,chg?`<b>${chg}</b> changed level`+(sevSeen?" since your last visit":" recently"):(sevSeen?"no level changes since your last visit":"")].filter(Boolean).join(" · ")+(snap.asOf?` <span class="mute">· desk ${esc(snap.asOf)}</span>`:"");
+  store.set("menaSeenLevels",Object.fromEntries(T.map(t=>[t[0],lv(t[0])])))}
+(()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}</td></tr>`).join("")})();
+document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
 $("board").addEventListener("click",e=>{const r=e.target.closest(".brow");if(r)openTheatre(r.dataset.t)});
 function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
@@ -1987,8 +2027,8 @@ function renderOverviewChanges(){
     ${items?`<details${expanded?" open":""}><summary>Assessment details</summary><ul class="ov-change-items">${items}</ul></details>`:""}`;
 }
 function renderFresh(state){const f=$("fresh");if(state==="nodb"){f.innerHTML=`<span class="dot"></span>Desk data unavailable in this view`;$("railFresh").textContent="offline";return}if(state==="slow"&&!snap){f.innerHTML=`<span class="dot stale"></span>Desk data can't be reached yet`;return}if(!snap){renderOverviewChanges();return}const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;f.innerHTML=`<span class="dot ${age<8?"live":"stale"}"></span><span title="${esc(up?isoT(up):"")}">Desk assessment <b>${esc(isoT(snap.updated)||snap.asOf||"time unavailable")}</b>${age>=30?" · may be out of date":""}</span>`;$("railFresh").textContent=up?fmtAgo(up):"—";renderOverviewChanges()}
-function renderSnap(){renderFreshBar();renderChoke();renderSignals();renderBoard();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)renderRanges()}
-applyPreset();renderKw();renderNav();route();renderLayers();renderBoard();renderTheatres();renderC();renderS();renderTape();renderNews();renderReg();renderTV();renderReview();
+function renderSnap(){renderFreshBar();renderChoke();renderSignals();renderBoard();renderSevStrip();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)renderRanges()}
+applyPreset();renderKw();renderNav();route();renderLayers();renderBoard();renderSevStrip();renderTheatres();renderC();renderS();renderTape();renderNews();renderReg();renderTV();renderReview();
 const browserDownloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
 use("downloads").then(d=>{downloads=d||browserDownloads});
 use("desktop").then(async d=>{desktop=d;if(d?.permissions?.state){try{const ps=await d.permissions.state();notifyOk=ps.notifications==="granted";if(ps["full-access"]==="granted")findBrowser().then(renderTV)}catch(e){}}if(!d?.childProcess&&d?.install){try{if((await d.install.state())==="available")$("installBox").hidden=false}catch(e){}}renderTV();renderAlerts()});
