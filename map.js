@@ -3,7 +3,7 @@
   // Live MENA map: one interactive map with toggleable layers, presets, a time window and a
   // synced event list. Map state lives in the URL (#map/<window>/<layers>/<lat>,<lon>,<zoom>).
   const D = window.MENA_MAP_DATA;
-  const view = document.querySelector('.view[data-view="map"]');
+  const view = document.getElementById("mapWorkspace");
   if (!D || !view) return;
 
   const LIB = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/";
@@ -20,8 +20,8 @@
     IR:"Iran", IL:"Israel", PS:"Palestine", TR:"Turkey", LB:"Lebanon", SD:"Sudan", YE:"Yemen", SY:"Syria", LY:"Libya", TN:"Tunisia", DZ:"Algeria", MA:"Morocco"};
   const ADSB = "https://api.adsb.lol/v2/";
   // Centres of 250 nm sampling circles that together cover most MENA airspace.
-  const HOME = {center:[42, 27.5], zoom:3.6};
-  const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "7d":168};
+  const HOME = {center:[26, 25], zoom:3.1};
+  const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
 
   // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
@@ -93,7 +93,7 @@
   const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null};
   const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
   const available = id => WORKER || LAYERS.find(l => l[0] === id)?.[5] !== "worker";
-  let map, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, styleDark;
+  let map, mapReady = false, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, styleDark;
 
   function readHash() {
     const parts = location.hash.slice(1).split("/");
@@ -110,15 +110,25 @@
   function saveHash() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      if (!isActive()) return;
+      if (!fullMapActive()) return;
       const layers = state.preset || [...state.layers].join(".");
       const current = state.view || HOME;
-      const c = map ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
-      const z = map ? map.getZoom() : current.zoom;
+      const c = mapReady ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
+      const z = mapReady ? map.getZoom() : current.zoom;
       history.replaceState(history.state, "", `#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
     }, 250);
   }
-  const isActive = () => location.hash.slice(1).split("/")[0] === "map";
+  const fullMapActive = () => location.hash.slice(1).split("/")[0] === "map";
+  const compact = () => view.parentElement?.id === "overviewMapMount";
+  const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
+  const scopeViews = {
+    all: {...HOME,preset:"default"},
+    hormuz: {center:[56.3,26.3],zoom:5.5,preset:"shipping"},
+    redsea: {center:[39.5,19],zoom:4.6,preset:"shipping"},
+    sanctions: {center:[48,26],zoom:4.2,preset:"conflict"},
+  };
+  let watchScope = "all";
+  let watchWindow = "24h";
 
   // ---------- data ----------
   function riskScores(desk) {
@@ -465,9 +475,81 @@
       .setLngLat(f.geometry.type === "Point" ? f.geometry.coordinates : at).setHTML(popupHtml(f)).addTo(map);
   }
 
+  function fallbackMap() {
+    const fallback = $("mapFallback");
+    if (mapReady) { fallback.hidden = true; return; }
+    fallback.hidden = false;
+    if (!data.geo) {
+      fallback.innerHTML = `<p class="empty">${checked ? "Regional map geometry is unavailable." : "Loading regional map…"}</p>`;
+      return;
+    }
+    const width = 760, height = 410;
+    const focus = state.view || HOME;
+    const scale = 7.65 * Math.pow(2,focus.zoom - HOME.zoom);
+    const project = ([lon,lat]) => [width/2+(lon-focus.center[0])*scale,height/2-(lat-focus.center[1])*scale];
+    const inside = ([x,y]) => x >= 0 && y >= 0 && x <= width && y <= height;
+    const points = (ring) => ring.map(pt=>project(pt).map(n=>n.toFixed(1)).join(",")).join("L");
+    const countries = data.geo.map(country=>{
+      const score = data.scores?.[country.n];
+      const risk = score && state.layers.has("risk") ? Math.min(4,Math.floor(score.score/2)) : -1;
+      const path = country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join("");
+      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score+"/10" : ""}</title></path>`;
+      return score ? `<a href="#country/${esc(score.id)}" aria-label="${esc(country.n)} risk profile">${shape}</a>` : shape;
+    }).join("");
+    const grid = [];
+    for (let lon=-20;lon<=70;lon+=10) {
+      const [x] = project([lon,0]);
+      if (x>0 && x<width) grid.push(`<path d="M${x} 0V${height}"/>`);
+    }
+    for (let lat=0;lat<=50;lat+=10) {
+      const [,y] = project([0,lat]);
+      if (y>0 && y<height) grid.push(`<path d="M0 ${y}H${width}"/>`);
+    }
+    const corridors = state.layers.has("chokepoints") ? D.chokepoints.map(([name,lon,lat,,theatre])=>{
+      const loc = project([lon,lat]);
+      if (!inside(loc)) return "";
+      const [x,y] = loc;
+      const label = name.replace(/^Strait of /,"");
+      return `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context"><path class="fallback-choke" d="M${x} ${y-5}l5 5-5 5-5-5z"/><text x="${x+7}" y="${y-6}">${esc(label)}</text></a>`;
+    }).join("") : "";
+    const lineRows = [
+      ["pipelines",D.pipelines.map(([name,,coords])=>({name,lines:[coords]}))],
+      ["cables",(data.cables?.features || []).map(feature=>({
+        name:feature.properties?.name || "Undersea cable",
+        lines:feature.geometry.type==="LineString" ? [feature.geometry.coordinates] :
+          feature.geometry.type==="MultiLineString" ? feature.geometry.coordinates : [],
+      }))],
+    ];
+    const lineLayers = lineRows.filter(([layer])=>state.layers.has(layer)).flatMap(([layer,rows])=>
+      rows.flatMap(row=>row.lines.map(line=>`<path class="fallback-${layer}" d="M${points(line)}"><title>${esc(row.name)}</title></path>`))).join("");
+    const staticMarkers = [["energy",D.energy],["bases",D.bases],["nuclear",D.nuclear]]
+      .filter(([layer])=>state.layers.has(layer)).flatMap(([layer,rows])=>rows.map(([name,lon,lat])=>{
+        const loc = project([lon,lat]);
+        return inside(loc) ? `<circle class="fallback-${layer}" cx="${loc[0]}" cy="${loc[1]}" r="3.7"><title>${esc(name)}</title></circle>` : "";
+      })).join("");
+    const gps = state.layers.has("gps") ? (data.gps?.features || []).map(feature=>
+      feature.geometry.type==="Polygon" ? `<path class="fallback-gps ${feature.properties?.level==="high"?"high":""}" d="${feature.geometry.coordinates.map(ring=>"M"+points(ring)+"Z").join("")}"><title>Reported GPS interference · aggregate estimate</title></path>` : "").join("") : "";
+    const fires = state.layers.has("fires") ? (data.fires?.features || []).slice(0,120).map(feature=>{
+      if (feature.geometry.type!=="Point") return "";
+      const loc = project(feature.geometry.coordinates);
+      return inside(loc) ? `<circle class="fallback-fire" cx="${loc[0]}" cy="${loc[1]}" r="2.5"><title>Satellite fire detection</title></circle>` : "";
+    }).join("") : "";
+    const recent = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time).slice(0,45);
+    const marks = recent.reverse().map(item=>{
+      const [x,y] = project(item.pt);
+      const url = item.event ? "#situation/all/7d/"+item.event : safeUrl(item.url);
+      const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
+      const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      return url ? `<a href="${esc(url)}"${item.event?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
+    }).join("");
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid slice"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Regional map · up to 45 recent items · approximate locations</p>`;
+    $("mapHome").hidden = false;
+  }
+
   function render() {
     renderControls();
-    renderList();
+    if (!compact()) renderList();
+    if (!mapReady) fallbackMap();
     if (!map || !map.getSource("wire")) return;
     const s = sources();
     for (const [id, fc] of Object.entries(s)) map.getSource(id)?.setData(fc);
@@ -502,6 +584,13 @@
     view.querySelectorAll("[data-map-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapPreset === state.preset)));
     $("mapLayerCount").textContent = state.layers.size;
     $("mapStatus").textContent = eventStatus(timed().length);
+    if (compact()) {
+      const c = mapReady ? map.getCenter() : null;
+      const current = state.view || HOME;
+      const [lon,lat] = c ? [c.lng,c.lat] : current.center;
+      const zoom = mapReady ? map.getZoom() : current.zoom;
+      $("watchOpenMap").href = `#map/${state.window}/${state.preset || [...state.layers].join(".")}/${lat.toFixed(2)},${lon.toFixed(2)},${zoom.toFixed(1)}`;
+    }
   }
   function eventStatus(total) {
     const enabled = [...state.layers];
@@ -539,7 +628,7 @@
       const when = i.live ? "live" : ago(i.time);
       const label = `<i style="--c:${color}"></i><span class="mi-title">${esc(i.title)}</span>
         <span class="mi-meta">${esc(i.source || "")} · ${esc(when)} · ${esc(i.where || "")}</span>`;
-      if (map) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
+      if (mapReady) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
       const source = i.event ? `#situation/all/7d/${esc(i.event)}` : safeUrl(i.url);
       return source ? `<li><a class="map-list-source" href="${esc(source)}"${i.event ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
         `<li><div class="map-list-source">${label}</div></li>`;
@@ -567,8 +656,16 @@
     if (w) { state.window = w.dataset.mapWindow; render(); saveHash(); return; }
     const p = e.target.closest("[data-map-preset]");
     if (p) { setLayers(PRESETS[p.dataset.mapPreset], p.dataset.mapPreset); return; }
-    if (e.target.closest("#mapLayerToggle")) { view.classList.toggle("ml-open"); return; }
-    if (e.target.closest("#mapHome")) { map?.flyTo({...HOME, duration:800}); return; }
+    if (e.target.closest("#mapLayerToggle")) {
+      $("mapLayerToggle").setAttribute("aria-expanded",String(view.classList.toggle("ml-open")));
+      return;
+    }
+    if (e.target.closest("#mapHome")) {
+      state.view = compact()?scopeViews[watchScope]:HOME;
+      if (mapReady) map.flyTo({...state.view,duration:800}); else fallbackMap();
+      saveHash();
+      return;
+    }
     if (e.target.closest("#mapRefresh")) { refresh(true); return; }
     const it = e.target.closest("[data-map-item]");
     if (it && map) {
@@ -597,7 +694,7 @@
       if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
     });
     renderControls();
-    renderList();
+    if (!compact()) renderList();
     return refreshing;
   }
 
@@ -607,10 +704,19 @@
     styleDark = isDark();
     map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
       center:state.view?.center || HOME.center, zoom:state.view?.zoom ?? HOME.zoom, minZoom:2.5, maxZoom:12,
+      cooperativeGestures:true,
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
     $("mapHome").hidden = false;
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
-    map.on("load", () => { addLayers(); bindEvents(); render(); });
+    map.on("load", () => {
+      addLayers();
+      bindEvents();
+      mapReady = true;
+      $("mapFallback").hidden = true;
+      $("mapCanvas").classList.add("map-ready");
+      render();
+    });
+    map.on("moveend",()=>{if (compact()) renderControls();});
     new MutationObserver(() => {
       if (isDark() !== styleDark && map) {
         styleDark = isDark();
@@ -620,7 +726,7 @@
     }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
   }
   function enter() {
-    readHash();
+    if (fullMapActive()) readHash();
     if (!refreshTimer) {
       refresh();
       refreshTimer = setInterval(() => { if (isActive() && !document.hidden) refresh(); }, 5 * 60e3);
@@ -631,18 +737,41 @@
       render();
     } else if (!initializingMap) {
       initializingMap = initMap().catch(() => {
-        $("mapHome").hidden = true;
-        $("mapCanvas").innerHTML = '<p class="empty">The basemap is unavailable. You can still open sources from the event list.</p>';
+        fallbackMap();
       }).finally(() => { initializingMap = null; });
     }
   }
+  function applyWatchFilter(recenter) {
+    const target = scopeViews[watchScope] || scopeViews.all;
+    state.window = watchWindow;
+    if (recenter) {
+      state.view = {center:target.center,zoom:target.zoom};
+      setLayers(PRESETS[target.preset],target.preset);
+      map?.jumpTo(state.view);
+    } else render();
+  }
   function route() {
-    if (isActive()) enter();
-    else { clearInterval(refreshTimer); refreshTimer = null; popup?.remove(); }
+    const next = fullMapActive() ? $("fullMapMount") :
+      !$("overviewMapMount").closest(".view").hidden ? $("overviewMapMount") : null;
+    if (!next) {
+      clearInterval(refreshTimer);
+      refreshTimer = null;
+      popup?.remove();
+      return;
+    }
+    if (view.parentElement !== next) {
+      next.append(view);
+      view.classList.remove("ml-open");
+      $("mapLayerToggle").setAttribute("aria-expanded","false");
+      popup?.remove();
+      if (compact()) applyWatchFilter(true);
+      else state.view = null;
+    }
+    enter();
   }
   // Commands for the Ctrl+K palette: presets, layers, time windows, places and live aircraft.
   function onMap(action, hashTail) {
-    if (isActive() && map) { action(); return; }
+    if (fullMapActive() && mapReady) { action(); return; }
     location.hash = "map" + (hashTail || "");
     if (!hashTail) setTimeout(action, 400);
   }
@@ -662,7 +791,11 @@
     ...data.aircraft.map(a => ({g:"Live aircraft", t:a.title, s:`${a.where}${a.reg ? " · " + a.reg : ""}`, run:() => flyTo(a.pt, 7)})),
   ];
 
-  addEventListener("hashchange", route);
+  document.addEventListener("mena:view",route);
+  document.addEventListener("mena:watch-filter",event=>{
+    watchScope=event.detail.scope;
+    watchWindow=event.detail.window;
+    if (compact()) applyWatchFilter(event.detail.recenter);
+  });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && isActive()) refresh(); });
-  route();
 })();

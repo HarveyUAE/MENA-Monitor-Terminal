@@ -14,7 +14,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 The browser checks for updates every five minutes while visible and on return after a missed interval. **Check now** checks the latest available data immediately. The terminal compares the GitHub Pages headline snapshot with the repository's current feed. When a successful collection pass is more than 20 minutes old, the browser also checks seven existing publisher feeds through the [Hexlet All Origins RSS relay](https://github.com/Hexlet/hexlet-allorigins). Limited coverage or an unavailable wire is shown on Overview and Wires. Publisher publication times stay separate from the time of the source check.
 
-The default Gulf risk briefing shows up to three developments from the past 24 hours, with one per covered topic and priority for official records and independently sourced reporting. Each card links to its evidence and the original source. The Hormuz panel shows the dated desk status and published transit observations. The full wire and expandable dashboard retain broader coverage.
+MENA watch is the default workspace. A shared map and development list support regional, Hormuz, Red Sea and Suez, and Gulf sanctions coverage. Developments open a source-linked evidence drawer. The snapshot row shows the Gulf risk brief, dated Hormuz status and transit evidence, and market indicators with chart links. The full map, wire, and specialist workspaces remain available from the desktop rail and mobile navigation. If the interactive basemap fails, the geographic fallback uses the same feed timestamps and links.
 
 ## Key capabilities
 

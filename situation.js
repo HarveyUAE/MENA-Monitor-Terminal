@@ -36,7 +36,8 @@
   window.startMenaSituation = ({openDrawer, copyText, desk}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
-    const $riskCheck = byId("riskCheck");
+    const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
+    let watchScope = "all";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
     const target = document.querySelector('meta[name="situation-endpoint"]')?.content;
     let snapshot, geo, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected, opened;
@@ -165,6 +166,8 @@
     }
     function renderHormuz() {
       if (!homeActive()) return;
+      const panel = byId("riskHormuz");
+      const expanded = Boolean(panel.querySelector("details")?.open);
       const snapshot = desk();
       const corridor = snapshot?.chokepoints?.hormuz;
       const history = [...(corridor?.history || [])].sort((a,b) => String(b.d).localeCompare(String(a.d)));
@@ -172,46 +175,45 @@
       const transits = (snapshot?.transits?.sources || []).filter(row => row.value && row.unit && validUrl(row.url));
       const assessed = snapshot?.updated || snapshot?.asOf;
       const overdue = Date.now() - Date.parse(assessed) > 7 * 36e5;
-      rendering(byId("riskHormuz"), corridor ? `
+      rendering(panel, corridor ? `
         <p><strong>Desk status · ${esc(corridor.ladder || corridor.status || "Unavailable")}</strong> · Assessed ${esc(date(assessed, assessed?.length === 10 ? "day" : undefined))}${overdue ? " · assessment overdue" : ""}</p>
+        ${corridor.figure ? `<p>${esc(corridor.figure)}</p>` : ""}
+        <details${expanded?" open":""}><summary>Transit observations and sources</summary>
         ${latest ? `<p>Latest status on record · ${esc(date(latest.d, "day"))} · ${esc(latest.level)}. ${esc(latest.why || "")} ${latest.url ? evidenceLink("Source", latest.url) : ""}</p>` : ""}
-        <p class="risk-transit-note">Transit observations below use different periods and vessel classes. A like-for-like daily change is unavailable.</p>
+        <p class="risk-transit-note">Observation periods and vessel classes differ. A like-for-like daily change is unavailable.</p>
         ${transits.length ? `<ul class="sit-sources">${transits.slice(0,3).map(row => `<li>${evidenceLink(row.source,row.url)} · ${esc(row.value)} ${esc(row.unit)} · ${esc(row.scope)}</li>`).join("")}</ul>` : '<p class="mute">Dated transit observations unavailable.</p>'}
+        </details>
         <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The desk’s corridor assessment is unavailable.</p>');
     }
     function renderHome() {
       if (!homeActive()) return;
-      const health = coverage("all");
+      const health = coverage(watchScope);
       showCoverage(byId("riskCoverage"), health);
       $riskCheck.disabled = Boolean(loading);
-      $riskCheck.textContent = loading ? "Checking…" : "Check now";
+      $riskCheck.textContent = loading ? "Refreshing…" : "Refresh";
+      const range = $watchWindow.value;
+      byId("watchSituation").href = hashFor(watchScope, range);
       const strength = {official:3, corroborated:2, multiple:1, single:0};
-      const since = Date.now() - 24*36e5;
-      const recent = filtered({scope:"all", window:"24h"})
-        .filter(ev => Date.parse(ev.materialReportAt || ev.latestReportAt) >= since)
-        .sort((a,b) => (strength[b.status] ?? 0) - (strength[a.status] ?? 0) ||
-          Date.parse(b.materialReportAt || b.latestReportAt) - Date.parse(a.materialReportAt || a.latestReportAt));
-      const chosen = new Map();
+      const recent = filtered({scope:watchScope, window:range})
+        .sort((a,b) => Date.parse(b.materialReportAt || b.latestReportAt) - Date.parse(a.materialReportAt || a.latestReportAt));
+      // Keep the highest-quality recent record in each scope on the first screen.
+      const priority = new Map();
       for (const event of recent) {
-        if (!chosen.has(event.scope)) chosen.set(event.scope,event);
+        const existing = priority.get(event.scope);
+        if (!existing || (strength[event.status] ?? 0) > (strength[existing.status] ?? 0)) priority.set(event.scope, event);
       }
-      const events = [...chosen.values()].slice(0,3);
-      rendering(byId("riskEvents"), events.length ? events.map(ev => {
+      const events = [...new Set([...priority.values(), ...recent])].slice(0,7);
+      rendering(byId("riskEvents"), events.length ? `<ul class="watch-event-list">${events.map(ev => {
         const lead = primary(ev);
-        const assessment = insightFor(ev);
-        const map = ev.scope === "hormuz" ? "#map/48h/shipping/26.3,56.3,5.5" :
-          ev.scope === "redsea" ? "#map/48h/shipping/19,39.5,4.6" : "";
-        return `<article class="card risk-event">
-          <div class="sit-meta"><span>${esc(scopeNames[ev.scope])}</span><span>${esc(evidenceLabel[ev.status])}</span>
-          <time>${esc(date(ev.materialReportAt || ev.latestReportAt,ev.precision))}</time></div>
-          <h3>${sourceTitle(lead || ev)}</h3>
-          ${assessment?.what ? `<p class="risk-assessment-byline">${esc(methodLabel(assessment))} · ${esc(preparedText(assessment))}</p>` : ""}
-          <div class="sit-assessment">${assessmentText(ev,false)}</div>
-          <div class="risk-event-links"><a class="btn sm" href="${hashFor(ev.scope,"72h",ev.id)}">Open evidence</a>
-          ${lead ? evidenceLink("Original source",lead.url) : ""}
-          ${map ? `<a href="${map}">Open corridor map</a>` : ""}</div>
-        </article>`;
-      }).join("") : `<p class="empty">${snapshot ? health.limited ? "No recent developments in the available coverage." : "No developments found in the monitored sources in the past 24 hours." : loadFailed ? "Developments could not be loaded." : "Loading developments…"}</p>`);
+        return `<li><a href="${hashFor(ev.scope,range,ev.id)}" data-watch-event="${esc(ev.id)}" class="watch-event">
+          <span class="watch-event-title">${sourceTitle(lead || ev)}</span>
+          <span class="watch-event-meta"><span class="watch-evidence" data-evidence="${esc(ev.status)}">${esc(evidenceLabel[ev.status] || "Report")}</span><span>${esc(lead?.publisher || scopeNames[ev.scope])}</span>
+          <time>${esc(date(ev.publishedAt,ev.precision))}</time></span></a></li>`;
+      }).join("")}</ul>` : `<p class="empty">${snapshot ? health.limited ? "No matching developments in the available coverage." : "No developments found in the selected window." : loadFailed ? "Developments could not be loaded." : "Loading developments…"}</p>`);
+    }
+    function filterWatch(recenter) {
+      renderHome();
+      document.dispatchEvent(new CustomEvent("mena:watch-filter",{detail:{scope:watchScope,window:$watchWindow.value,recenter}}));
     }
     function render() {
       renderHome();
@@ -263,7 +265,7 @@
       }
       opened=event.id;
       state=locationState();
-      const href = new URL(hashFor(state.scope,state.window,event.id),location.href).href;
+      const href = new URL(hashFor(state.active ? state.scope : event.scope,state.active ? state.window : $watchWindow.value,event.id),location.href).href;
       const a=insightFor(event);
       const reports = [...event.reports].sort((l,r)=>Date.parse(r.publishedAt)-Date.parse(l.publishedAt));
       openDrawer("Event evidence", `<div class="sit-meta"><span>${esc(scopeNames[event.scope])}</span>
@@ -332,7 +334,28 @@
     $scope.addEventListener("change",filterChanged);
     $window.addEventListener("change",filterChanged);
     $check.addEventListener("click",refresh);
-    $riskCheck.addEventListener("click",refresh);
+    $riskCheck.addEventListener("click",()=>{
+      refresh();
+      byId("mapRefresh").click();
+      document.querySelector("#wireStatus [data-check-wire]")?.click();
+    });
+    $watchWindow.addEventListener("change",()=>filterWatch(false));
+    $watchScopes.addEventListener("click",event=>{
+      const button = event.target.closest("[data-watch-scope]");
+      if (!button || button.dataset.watchScope === watchScope) return;
+      watchScope = button.dataset.watchScope;
+      $watchScopes.querySelectorAll("button").forEach(control=>control.setAttribute("aria-pressed",String(control===button)));
+      if (watchScope === "sanctions") $watchWindow.value = "7d";
+      filterWatch(true);
+    });
+    byId("riskEvents").addEventListener("click",event=>{
+      const link = event.target.closest("[data-watch-event]");
+      if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const result = snapshot?.events.find(row=>row.id===link.dataset.watchEvent);
+      if (!result) return;
+      event.preventDefault();
+      showEvent(result,false);
+    });
     document.addEventListener("mena:desk-updated",renderHormuz);
     $map.addEventListener("click",e=>{
       const marker=e.target.closest("[data-sit-map]");

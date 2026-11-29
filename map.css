@@ -7,7 +7,7 @@
 .map-chips button:focus-visible,.map-feed button:focus-visible,.map-feed a:focus-visible,#mapLayerToggle:focus-visible{outline:2px solid #29b6f6;outline-offset:2px}
 #mapStatus{font-size:12.5px;color:var(--mute);margin-left:auto}
 #mapRefresh[aria-busy="true"]{opacity:.6;pointer-events:none}
-.map-shell{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:10px;height:max(560px,calc(100vh - 170px))}
+.map-shell{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:10px;height:max(560px,calc(100vh - 190px))}
 .map-layers,.map-feed{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:auto;min-height:0}
 .map-layers{padding:10px 12px}
 #mapLayerToggle{display:none}
@@ -58,3 +58,51 @@
 .ml-gps span{grid-column:1/-1}
 .ml-gps i{width:12px;height:10px;border-radius:2px;background:var(--c);opacity:.75}
 .ml-gps small{grid-column:auto!important;justify-self:start!important;margin:0!important}
+
+
+.map-bar h2,.map-open-full{display:none}
+.watch-map{overflow:visible!important}
+.watch-map .mapview{padding:0;position:relative}
+.watch-map .map-bar{padding:4px 8px;min-height:36px;margin:0;border-bottom:1px solid var(--line);background:var(--panel2)}
+.watch-map .map-bar h2,.watch-map .map-open-full{display:inline;font-size:.84rem}
+.watch-map .map-open-full{font-size:.76rem;margin-inline-start:auto}
+.watch-map .map-bar .map-chips{display:none}
+.watch-map #mapRefresh{display:none}
+.watch-map #mapLayerToggle{display:inline-flex;gap:4px}
+.watch-map #mapStatus{flex:1 0 100%;margin:0;font-size:.69rem;line-height:1.3}
+.watch-map .map-shell{display:block;height:var(--watch-map-height);position:relative}
+.watch-map .map-stage{height:100%;min-height:0;border:0;border-radius:0 0 5px 5px}
+.watch-map .map-feed,.watch-map .map-layers{display:none}
+.watch-map .ml-open .map-layers{display:block;position:absolute;z-index:5;top:4px;left:5px;bottom:4px;width:min(235px,75%);border-radius:5px;padding:7px 9px;overscroll-behavior:contain}
+.watch-map .ml-open #mapLayers{display:block;margin:0}
+.watch-map .ml-row{min-height:max(var(--target-size),25px);font-size:.79rem}
+.watch-map #mapHome{top:6px;left:6px}
+@media(max-width:760px){
+  .watch-map .map-bar{gap:4px 8px}
+  .watch-map #mapHome{padding-inline:7px;font-size:.71rem}
+}
+#mapCanvas:not(.map-ready){visibility:hidden}
+#mapFallback{position:absolute;inset:0;overflow:hidden;background:light-dark(#dbe7ee,#0d2232);color:light-dark(#1a3548,#d9edf4)}
+#mapFallback svg{display:block;width:100%;height:100%}
+#mapFallback .fallback-grid path{stroke:light-dark(#b3cad9,#244758);stroke-width:.7;fill:none}
+#mapFallback .fallback-land{fill:light-dark(#f5f3e9,#233a40);stroke:light-dark(#829eab,#48616b);stroke-width:.6}
+#mapFallback .fallback-land.risk-0{fill:light-dark(#dbe7d2,#315348)}
+#mapFallback .fallback-land.risk-1{fill:light-dark(#d3e4c4,#3a5c49)}
+#mapFallback .fallback-land.risk-2{fill:light-dark(#ebdfbb,#615c40)}
+#mapFallback .fallback-land.risk-3{fill:light-dark(#ebc8a8,#755242)}
+#mapFallback .fallback-land.risk-4{fill:light-dark(#ebbbb3,#794a42)}
+#mapFallback a:hover .fallback-land,#mapFallback a:focus .fallback-land{stroke:var(--data);stroke-width:1.7}
+#mapFallback circle{stroke:light-dark(#233e4c,#def0ee);stroke-width:.6}
+#mapFallback a:hover circle,#mapFallback a:focus circle{stroke-width:2;r:6}
+#mapFallback .fallback-choke{fill:light-dark(#805013,#f7c65f);stroke:light-dark(#fff,#08141d);stroke-width:.8}
+#mapFallback text{fill:currentColor;paint-order:stroke;stroke:light-dark(#eaf2f5,#12242e);stroke-width:2.3px;font:650 11px "IBM Plex Sans",sans-serif}
+#mapFallback .fallback-map-note{position:absolute;bottom:5px;left:6px;padding:2px 5px;background:var(--panel);color:var(--mute);border:1px solid var(--line);font-size:.68rem;pointer-events:none}
+#mapFallback .fallback-pipelines,#mapFallback .fallback-cables{fill:none;stroke-width:1.2;opacity:.64}
+#mapFallback .fallback-pipelines{stroke:#d8673b;stroke-dasharray:5 2}
+#mapFallback .fallback-cables{stroke:#338d9a}
+#mapFallback .fallback-energy{fill:#ff9800}
+#mapFallback .fallback-bases{fill:#78909c}
+#mapFallback .fallback-nuclear{fill:#8ca626}
+#mapFallback .fallback-fire{fill:#ff641d;opacity:.8}
+#mapFallback .fallback-gps{fill:#ffd83d;stroke:#bc9f22;opacity:.34}
+#mapFallback .fallback-gps.high{fill:#ff4160;stroke:#ad2540}
