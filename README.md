@@ -71,6 +71,10 @@ The **Live map** is the landing page (`#map`, or press **M**). Open it for a ful
 
 The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStreetMap contributors, © CARTO), loaded only when the map is opened.
 
+## Edge worker (optional)
+
+[`worker/`](worker/) is a free Cloudflare Worker that runs the refreshes every 15 minutes (GitHub's scheduler skips many runs), answers **Ask the desk** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
+
 ## AI drafts (Gemini first)
 
 [`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The AI brief is the main brief: it replaces the desk brief for the same date on the Brief page, labelled with the model and "unreviewed". Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs after each data refresh and hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
