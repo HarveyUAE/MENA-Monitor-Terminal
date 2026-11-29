@@ -7,6 +7,7 @@
 //   /adsb/point/:lat/:lon/:nm     aircraft in a circle (nm <= 250), cached 60 s
 //   /firms                        NASA FIRMS VIIRS fire detections over MENA, last 24 h, GeoJSON, cached 30 min
 //   /outages                      Cloudflare Radar internet outages in MENA, last 7 days, cached 15 min
+//   /wire                         live MENA headlines from ~30 fast feeds, refreshed at most every 2.5 min
 //   POST /ask                     Ask the desk: the page's grounded prompt answered by Gemini, streamed
 // Cron: dispatches the repository's refresh workflows, because GitHub's own scheduler skips many runs.
 //
@@ -37,8 +38,9 @@ export default {
     try {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          refresh: !!env.GITHUB_TOKEN}, cors, 0);
+          refresh: !!env.GITHUB_TOKEN, wire: true}, cors, 0);
       }
+      if (path === "/wire" && request.method === "GET") return json(await wire(ctx), cors, 60);
       if (path.startsWith("/adsb/") && request.method === "GET") return await adsb(path, cors, ctx);
       if (path === "/firms" && request.method === "GET") return await firms(env, cors, ctx);
       if (path === "/outages" && request.method === "GET") return await outages(env, cors, ctx);
@@ -196,4 +198,166 @@ export async function dispatchRefresh(env) {
     if (r.status !== 204) console.log(`dispatch ${wf}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
   }
   return results;
+}
+
+// ---------- live wire ----------
+// The GitHub job builds the full, graded wire every 15 minutes. This route fills the gap between runs:
+// it reads the fastest feeds directly (kept under the free plan's 50 outbound requests per call),
+// applies the same regional and materiality filters, and is cached for 150 seconds.
+const G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=";
+export const WIRE_FEEDS = [
+  ["BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"],
+  ["Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"],
+  ["Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"],
+  ["France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"],
+  ["Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"],
+  ["Al-Monitor", "https://www.al-monitor.com/rss", "regional", "B3"],
+  ["The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", "regional", "B3"],
+  ["Gulf News", "https://gulfnews.com/feed", "regional", "B3"],
+  ["Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"],
+  ["Amwaj.media", "https://amwaj.media/rss", "regional", "B3"],
+  ["The New Arab", "https://www.newarab.com/rss", "regional", "C3"],
+  ["AGBI", "https://www.agbi.com/feed/", "business", "B3"],
+  ["gCaptain", "https://gcaptain.com/feed/", "business", "B3"],
+  ["Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"],
+  ["Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"],
+  ["Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"],
+  ["UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"],
+  ["GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+UAE+OR+Qatar+OR+Israel+OR+Iraq+OR+Lebanon)+when:6h"],
+  ["GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Saudi+OR+UAE+OR+Israel+OR+Gaza+OR+Lebanon)+when:6h"],
+  ["GN", G + "(site:english.aawsat.com+OR+site:arabnews.com)+when:6h"],
+  ["GN", G + "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net)+when:6h"],
+  ["GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+UAE+OR+Dubai)+when:6h"],
+  ["GN", G + "(DFSA+OR+FSRA+OR+ADGM+OR+DIFC+OR+CBUAE+OR+SAMA+OR+QFCRA+OR+%22money+laundering%22)+(UAE+OR+Dubai+OR+Saudi+OR+Qatar+OR+Bahrain+OR+Kuwait+OR+Oman)+when:1d"],
+  ["GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+attack)+when:6h"],
+  ["GN", G + "(OPEC%2B+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+Brent)+when:6h"],
+  ["GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza+OR+%22West+Bank%22)+when:3h"],
+  ["GN", G + "(Sudan+OR+Libya+OR+Iraq+OR+Yemen)+(attack+OR+killed+OR+talks+OR+ceasefire+OR+oil)+when:6h"],
+  ["GN", G + "(Tadawul+OR+%22Gulf+stocks%22+OR+sukuk+OR+PIF+OR+Mubadala+OR+ADIA+OR+%22Qatar+Investment+Authority%22)+when:1d"],
+];
+const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloomberg", "Financial Times", "The Wall Street Journal",
+  "The New York Times", "The Washington Post", "The Guardian", "BBC", "BBC News", "CNN", "Politico", "Axios", "Al Jazeera English",
+  "Al-Monitor", "Asharq Al-Awsat", "ASHARQ AL-AWSAT English", "Arab News", "The National", "Gulf News", "Khaleej Times", "Zawya",
+  "Al Arabiya English", "Saudi Gazette", "The Peninsula", "Kuwait Times", "Jordan Times", "L'Orient Today", "Rudaw", "The New Arab",
+  "Middle East Eye", "Iran International", "IranWire", "Ahram Online", "Hurriyet Daily News", "Daily Sabah", "Anadolu Agency",
+  "Libya Herald", "Sudan Tribune", "Radio Dabanga", "Enab Baladi", "The Arab Weekly", "The Times of Israel", "Times of Israel",
+  "Haaretz", "Ynetnews", "The Jerusalem Post", "The Defense Post", "Breaking Defense", "Lloyd's List", "TradeWinds", "Splash247",
+  "gCaptain", "S&P Global", "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "UN News"]);
+const RELIABLE = {"Reuters": "B3", "AP News": "B3", "Associated Press": "B3", "Bloomberg": "B3", "Financial Times": "B3",
+  "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3", "The National": "B3", "Al-Monitor": "B3",
+  "Khaleej Times": "B3", "Zawya": "B3", "The Times of Israel": "B3", "The Guardian": "B3", "The Washington Post": "B3"};
+const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq Al-Awsat", "Times of Israel": "The Times of Israel",
+  "Al Jazeera": "Al Jazeera English", "Bloomberg.com": "Bloomberg"};
+const REGION = /\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Saudi\w*|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|Gulf|GCC|Egypt\w*|Cairo|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Baghdad|Kurd\w*|Turkey|Turkish|Libya\w*|Sudan\w*|Jordan\w*|OPEC|Brent|LNG|PIF|Tadawul|sukuk|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Djibouti|Middle East|Mideast|CENTCOM|UKMTO|DFSA|FSRA|ADGM|DIFC|CBUAE|SAMA|QFCRA|Mubadala|ADIA|ADQ|QIA)\b/i;
+const MATERIAL = /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Hamas|RSF|IDF|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|Hormuz|Suez|oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|market\w*|budget|deal\w*|billion|export\w*|trade|security|intelligence|spy|cyber|arrest\w*|court|smuggl\w*|protest\w*|refugee\w*|aid|famine|regulat\w*|AML|laundering|terrorist financing|FATF|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption)\b/i;
+const NOISE = /boat show|air ?show|award|festival|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|luxury|villa|restaurant|Black Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|lottery|yacht/i;
+const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez)\b/gi],
+  ["opec", /\b(OPEC\+?|Brent|oil price|crude price)\b/gi], ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
+  ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL)\b/gi],
+  ["syria", /\b(Syria\w*|Damascus|Aleppo|Idlib)\b/gi], ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
+  ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara)\b/gi],
+  ["horn", /\b(Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti)\b/gi], ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar)\b/gi],
+  ["nile", /\b(Egypt\w*|Cairo|Nile|GERD)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
+  ["gulf", /\b(Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf|DFSA|DIFC|ADGM)\b/gi]];
+const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|intercept\w*|shelling|navy|armed|hostage\w*)\b/gi],
+  ["Shipping", /\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|rerout\w*|convoy)\b/gi],
+  ["Sanctions", /\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e)\b/gi],
+  ["Regulation", /\b(regulator\w*|regulatory|AML|anti-money|laundering|terrorist financing|FATF|grey list|compliance|enforcement action|penalt\w*|fined|fines|DFSA|FSRA|ADGM|DIFC|CBUAE|QFCRA|SAMA|fraud|bribery|corruption)\b/gi],
+  ["Energy", /\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|pipeline\w*|energy|petrochemical\w*|barrels)\b/gi],
+  ["Markets", /\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|PIF|Mubadala|ADIA|QIA|Tadawul|market\w*|budget|deal\w*|billion)\b/gi],
+  ["Diplomacy", /\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|UN\b|United Nations|election\w*|parliament|court)\b/gi]];
+
+const wireState = {at: 0, data: null, pending: null, breaker: new Map()};
+
+function decode(s) {
+  return String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+}
+
+export function parseFeed(xml) {
+  const out = [];
+  for (const m of String(xml).matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
+    const block = m[0];
+    const field = name => { const r = block.match(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, "i")); return r ? decode(r[1]) : ""; };
+    let link = field("link");
+    if (!link) { const h = block.match(/<link\b[^>]*href="([^"]+)"/i); link = h ? h[1].replace(/&amp;/g, "&") : ""; }
+    out.push({title: field("title"), link, date: field("pubDate") || field("published") || field("updated") || field("dc:date"),
+      source: field("source"), desc: field("description") || field("summary")});
+  }
+  return out;
+}
+
+function classify(title, rules, fallback) {
+  let best = fallback, score = 0;
+  for (const [name, rx] of rules) { const n = (title.match(rx) || []).length; if (n > score) { best = name; score = n; } }
+  return best;
+}
+
+export function wireItems(feed, entries, now = Date.now()) {
+  const [name, url, label = "aggregator", grade = null] = feed;
+  const open = name === "GN" && !url.includes("site:");
+  const rows = [];
+  for (const e of entries.slice(0, 60)) {
+    const t = Date.parse(e.date);
+    if (!t || t > now + 5 * 60e3 || now - t > 24 * 36e5 || !/^https:\/\//.test(e.link)) continue;
+    let title = e.title.slice(0, 300), source = name, gr = grade, lab = label;
+    if (name === "GN") {
+      const raw = e.source || (title.includes(" - ") ? title.split(" - ").pop() : "");
+      if (raw && title.endsWith(" - " + raw)) title = title.slice(0, -(raw.length + 3));
+      const base = ALIAS[raw] || raw;
+      if (!base || (open && !TRUSTED.has(base))) continue;
+      source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = base === "UN News" ? "official" : "aggregator";
+    }
+    if (!title || /[؀-ۿ]/.test(title) || NOISE.test(title) || !REGION.test(title + " " + e.desc) || !MATERIAL.test(title + " " + e.desc)) continue;
+    const tag = classify(title, TAGS, "Diplomacy");
+    rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
+      url: e.link, theatre: classify(title, THEATRES, "gulf"), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
+      summary: name === "GN" ? "" : decode(e.desc).slice(0, 300), alsoReportedBy: [], auto: true, edge: true});
+  }
+  return rows;
+}
+
+async function readFeed(feed) {
+  const key = feed[1];
+  const b = wireState.breaker.get(key);
+  if (b && b.until > Date.now()) return {skipped: true};
+  try {
+    const r = await fetch(feed[1], {headers: {"User-Agent": "Mozilla/5.0 (compatible; MENARiskTerminal/1.0)", Accept: "application/rss+xml, application/xml, text/xml"},
+      signal: AbortSignal.timeout(8000)});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const rows = wireItems(feed, parseFeed(await r.text()));
+    wireState.breaker.delete(key);
+    return {rows};
+  } catch (error) {
+    // Rest a failing feed for 5, 10, 20 ... up to 60 minutes.
+    const fails = (b?.fails || 0) + 1;
+    wireState.breaker.set(key, {fails, until: Date.now() + Math.min(5 * 2 ** (fails - 1), 60) * 60e3});
+    return {error: String(error?.message || error)};
+  }
+}
+
+export async function buildWire(feeds = WIRE_FEEDS) {
+  const results = await Promise.all(feeds.map(readFeed));
+  const seen = new Set(), items = [];
+  for (const r of results) for (const x of r.rows || []) {
+    const k = x.url.split("#")[0] + "|" + x.title.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k); items.push(x);
+  }
+  items.sort((a, b) => b.t.localeCompare(a.t));
+  return {generatedAt: new Date().toISOString(), sources: {configured: feeds.length,
+    attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length},
+    count: Math.min(items.length, 250), items: items.slice(0, 250)};
+}
+
+async function wire(ctx) {
+  if (wireState.data && Date.now() - wireState.at < 150e3) return wireState.data;
+  if (!wireState.pending) {
+    wireState.pending = cached("wire-v1", 150, ctx, () => buildWire()).then(data => {
+      wireState.data = data; wireState.at = Date.parse(data.generatedAt) || Date.now(); return data;
+    }).finally(() => { wireState.pending = null; });
+  }
+  return wireState.pending;
 }

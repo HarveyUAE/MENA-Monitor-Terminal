@@ -13,7 +13,7 @@ let upstreamReply = () => new Response("{}");
 globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), init}); return upstreamReply(String(url), init); };
 
 const worker = (await import("./src/index.js")).default;
-const {firmsGeoJson, dispatchRefresh} = await import("./src/index.js");
+const {firmsGeoJson, dispatchRefresh, parseFeed, wireItems, buildWire, WIRE_FEEDS} = await import("./src/index.js");
 const ORIGIN = "https://harveyuae.github.io";
 const pending = [];
 const ctx = {waitUntil: p => { pending.push(p); }};
@@ -24,7 +24,7 @@ const get = (path, e = env) => worker.fetch(new Request("https://w.example" + pa
 test("health reports configured features and sends CORS", async () => {
   const r = await get("/health", {ALLOWED_ORIGIN: ORIGIN, GEMINI_API_KEY: "g"});
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGIN);
-  assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, refresh: false});
+  assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, refresh: false, wire: true});
 });
 
 test("aircraft routes proxy adsb.lol, cap the radius and cache", async () => {
@@ -95,4 +95,57 @@ test("cron dispatches each refresh workflow on main", async () => {
   assert.equal(calls[0].url, "https://api.github.com/repos/o/r/actions/workflows/refresh-headlines.yml/dispatches");
   assert.deepEqual(JSON.parse(calls[0].init.body), {ref: "main"});
   assert.deepEqual(await dispatchRefresh({}), [], "no token, no calls");
+});
+
+const iso = m => new Date(Date.now() - m * 60e3).toUTCString();
+const RSS = (items) => `<?xml version="1.0"?><rss><channel>${items.join("")}</channel></rss>`;
+
+test("wire parses RSS and Atom, keeps material regional items and drops noise", () => {
+  const xml = RSS([
+    `<item><title><![CDATA[Houthis claim missile attack on tanker in Red Sea]]></title><link>https://a.example/1</link><pubDate>${iso(5)}</pubDate><description>&lt;p&gt;Details&lt;/p&gt;</description></item>`,
+    `<item><title>Dubai hosts luxury yacht show</title><link>https://a.example/2</link><pubDate>${iso(5)}</pubDate></item>`,
+    `<item><title>Chicago weather turns cold</title><link>https://a.example/3</link><pubDate>${iso(5)}</pubDate></item>`,
+    `<item><title>DFSA fines DIFC firm over anti-money laundering failures</title><link>https://a.example/4</link><pubDate>${iso(30)}</pubDate></item>`,
+  ]);
+  const rows = wireItems(["Gulf News", "https://x", "regional", "B3"], parseFeed(xml));
+  assert.deepEqual(rows.map(r => r.url), ["https://a.example/1", "https://a.example/4"]);
+  assert.equal(rows[0].tag, "Conflict"); assert.equal(rows[0].theatre, "redsea"); assert.equal(rows[0].summary, "Details");
+  assert.equal(rows[1].tag, "Regulation");
+  const atom = `<feed><entry><title>Iran oil exports fall under sanctions</title><link href="https://b.example/1"/><updated>${new Date(Date.now()-6e4).toISOString()}</updated></entry></feed>`;
+  assert.equal(wireItems(["X", "https://x", "regional", "B3"], parseFeed(atom))[0].url, "https://b.example/1");
+});
+
+test("wire keeps open Google News results only from trusted outlets", () => {
+  const xml = RSS([
+    `<item><title>Israeli strike kills two in Gaza - Reuters</title><link>https://news.google.com/r/1</link><pubDate>${iso(3)}</pubDate><source url="https://reuters.com">Reuters</source></item>`,
+    `<item><title>Israeli strike kills two in Gaza - ABC7 Chicago</title><link>https://news.google.com/r/2</link><pubDate>${iso(3)}</pubDate><source url="https://abc7.com">ABC7 Chicago</source></item>`,
+  ]);
+  const rows = wireItems(["GN", "https://news.google.com/rss/search?q=(Gaza)"], parseFeed(xml));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].source, "Reuters (via Google News)");
+  assert.equal(rows[0].title, "Israeli strike kills two in Gaza");
+  assert.equal(rows[0].grade, "B3");
+});
+
+test("wire route stays under the free plan request cap, rests failing feeds and caches", async () => {
+  assert.ok(WIRE_FEEDS.length <= 45);
+  store.clear(); calls.length = 0;
+  upstreamReply = url => url.includes("bbci") ? new Response("down", {status: 503})
+    : new Response(RSS([`<item><title>Saudi Arabia and Iran hold talks in Riyadh</title><link>https://c.example/${calls.length}</link><pubDate>${iso(2)}</pubDate></item>`]));
+  const first = await buildWire();
+  assert.equal(first.sources.attempted, WIRE_FEEDS.length);
+  assert.equal(first.sources.reachable, WIRE_FEEDS.length - 1);
+  calls.length = 0;
+  const second = await buildWire();
+  assert.equal(second.sources.attempted, WIRE_FEEDS.length - 1, "the failing feed is rested");
+  assert.ok(!calls.some(c => c.url.includes("bbci")));
+  calls.length = 0;
+  const r = await get("/wire");
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.ok(body.items.length > 0 && body.items.every(x => x.edge));
+  await settle();
+  const n = calls.length;
+  await get("/wire");
+  assert.equal(calls.length, n, "second request is served from memory or the edge cache");
 });

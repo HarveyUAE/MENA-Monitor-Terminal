@@ -22,7 +22,7 @@
   // Centres of 250 nm sampling circles that together cover most MENA airspace.
   const HOME = {center:[26, 25], zoom:3.1};
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
-  const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
+  const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Regulation:"#26a69a", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
 
   // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
   const LAYERS = [
