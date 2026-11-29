@@ -145,6 +145,7 @@ html.term .watch-toolbar h1 { font-size: .875rem; letter-spacing: .02em; }
 .monitor-wire .item:last-child { border-bottom: 0; }
 .watch-summary { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .72fr); }
 .watch-summary .ov-changes { margin: 0; }
+.watch-summary #watchWindow { width: 68px; flex: none; padding-inline: 6px; }
 .watch-summary .risk-events { max-height: 15rem; }
 html .sev-strip { margin-bottom: 6px; }
 .sev-strip summary { min-height: 38px; list-style: none; cursor: pointer; justify-content: flex-start; flex-wrap: wrap; }
