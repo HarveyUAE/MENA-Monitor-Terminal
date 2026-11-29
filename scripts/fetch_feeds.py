@@ -2,7 +2,7 @@
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
 Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
-import argparse, gzip, html, json, os, re, sys, urllib.request, zlib
+import argparse, gzip, hashlib, html, json, os, re, sys, urllib.request, zlib
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
@@ -14,9 +14,9 @@ FEED_OUT = os.path.join(ROOT, "data", "feed.json")
 TV_OUT = os.path.join(ROOT, "data", "tv.json")
 UA = "Mozilla/5.0 (compatible; MENARiskTerminal/1.0; +https://github.com)"
 KEEP_HOURS = 72
-MAX_ITEMS = 350
+MAX_ITEMS = 500
 PER_SOURCE = 30
-MAX_GN_C3 = 60
+MAX_GN_C3 = 120
 G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 
 # (source name, url, label, grade)
@@ -62,7 +62,49 @@ FEEDS = [
     ("GN", G + "site:middleeasteye.net+when:1d", "aggregator", None),
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
+    # --- Official and international bodies (primary sources) ---
+    ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
+    ("The Times of Israel", "https://www.timesofisrael.com/feed/", "regional", "B3"),
+    ("GN", G + "(site:home.treasury.gov+OR+site:ofac.treasury.gov)+(Iran+OR+Houthi+OR+Hezbollah+OR+Hamas+OR+IRGC+OR+Syria+OR+Iraq+OR+Yemen+OR+UAE+OR+Lebanon+OR+Sudan)+when:7d", "aggregator", None),
+    ("GN", G + "(site:fatf-gafi.org+OR+site:menafatf.org+OR+site:imf.org)+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None),
+    # --- Gulf regulators, financial crime and sanctions ---
+    ("GN", G + "(DFSA+OR+%22Dubai+Financial+Services+Authority%22+OR+FSRA+OR+ADGM+OR+DIFC+OR+CBUAE+OR+%22Securities+and+Commodities+Authority%22+OR+QFCRA+OR+%22Qatar+Central+Bank%22+OR+%22Central+Bank+of+Bahrain%22+OR+SAMA+OR+%22Capital+Market+Authority%22)+when:3d", "aggregator", None),
+    ("GN", G + "(%22money+laundering%22+OR+AML+OR+%22terrorist+financing%22+OR+%22grey+list%22+OR+FATF+OR+fraud+OR+bribery)+(UAE+OR+Dubai+OR+%22Abu+Dhabi%22+OR+Saudi+OR+Qatar+OR+Bahrain+OR+Kuwait+OR+Oman+OR+Egypt+OR+Lebanon+OR+Iraq)+when:3d", "aggregator", None),
+    ("GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI+OR+%22asset+freeze%22)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+Sudan+OR+UAE+OR+Dubai)+when:1d", "aggregator", None),
+    # --- Shipping, energy, Gulf money ---
+    ("GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22+OR+Suez)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+seized+OR+attack)+when:1d", "aggregator", None),
+    ("GN", G + "(OPEC%2B+OR+%22OPEC+Plus%22+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+%22Gulf+LNG%22)+when:1d", "aggregator", None),
+    ("GN", G + "site:argusmedia.com+(Middle+East+OR+Saudi+OR+Iraq+OR+Iran+OR+UAE+OR+Opec+OR+Qatar)+when:3d", "aggregator", None),
+    ("GN", G + "(PIF+OR+Mubadala+OR+ADIA+OR+ADQ+OR+%22Qatar+Investment+Authority%22+OR+%22Kuwait+Investment+Authority%22+OR+%22sovereign+wealth+fund%22)+(Saudi+OR+UAE+OR+Qatar+OR+Kuwait+OR+Abu+Dhabi)+when:2d", "aggregator", None),
+    ("GN", G + "(Tadawul+OR+%22Dubai+Financial+Market%22+OR+%22Abu+Dhabi+Securities+Exchange%22+OR+%22Gulf+bourses%22+OR+%22Gulf+stocks%22+OR+sukuk+OR+%22Gulf+IPO%22)+when:2d", "aggregator", None),
+    # --- Country depth: national outlets the direct feeds miss ---
+    ("GN", G + "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net+OR+site:saudigazette.com.sa)+when:1d", "aggregator", None),
+    ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
+    ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:iranwire.com+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
+    ("GN", G + "(site:hurriyetdailynews.com+OR+site:libyaherald.com+OR+site:sudantribune.com+OR+site:english.enabbaladi.net+OR+site:moroccoworldnews.com)+when:2d", "aggregator", None),
+    # --- Defence and analysis (slower, deeper) ---
+    ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
+    ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "aggregator", None),
 ]
+# Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
+# from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
+TRUSTED_OUTLETS = {
+    "Reuters", "AP News", "AFP", "Bloomberg", "Financial Times", "The Wall Street Journal", "The New York Times",
+    "The Washington Post", "The Guardian", "BBC", "BBC News", "CNN", "Politico", "Axios", "The Economist",
+    "Al Jazeera English", "Al-Monitor", "Asharq Al-Awsat", "Arab News", "The National", "Gulf News",
+    "Khaleej Times", "Zawya", "Al Arabiya English", "Al Arabiya", "Saudi Gazette", "The Peninsula", "Doha News",
+    "Times of Oman", "Gulf Daily News", "Kuwait Times", "Arab Times", "Jordan Times", "L'Orient Today",
+    "L'Orient-Le Jour", "Rudaw", "Kurdistan24", "Shafaq News", "The New Arab", "Middle East Eye", "Amwaj.media",
+    "Iran International", "IranWire", "Ahram Online", "Daily News Egypt", "Egypt Independent", "Mada Masr",
+    "Hurriyet Daily News", "Daily Sabah", "Anadolu Agency", "Anadolu Ajansı", "Libya Herald", "Libya Observer",
+    "Sudan Tribune", "Radio Dabanga", "Enab Baladi", "Morocco World News", "The Arab Weekly",
+    "The Times of Israel", "Haaretz", "Ynetnews", "The Jerusalem Post", "i24NEWS", "The Defense Post",
+    "Breaking Defense", "Defense News", "Lloyd's List", "TradeWinds", "Splash247", "gCaptain", "S&P Global",
+    "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "Crisis Group", "Middle East Institute",
+    "The Washington Institute", "Atlantic Council", "Carnegie Endowment", "ECFR", "Chatham House", "AGSIW",
+    "U.S. Department of the Treasury", "Treasury", "FATF", "IMF", "UN News", "OCCRP", "ICIJ",
+}
+OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "FATF", "MENAFATF", "IMF", "UN News", "OFAC"}
 # Headline-only Google News index links to Tier-1 outlets inherit B reliability but are credibility-capped at 3 (B3).
 RELIABLE = {
     "Reuters": "B3", "AP News": "B3", "Associated Press": "B3",
@@ -70,6 +112,12 @@ RELIABLE = {
     "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3",
     "The National": "B3", "Al-Monitor": "B3", "MEES": "B3",
     "The Times of Israel": "B3", "Times of Israel": "B3",
+    "Financial Times": "B3", "The Wall Street Journal": "B3", "The New York Times": "B3", "The Guardian": "B3",
+    "The Washington Post": "B3", "AFP": "B3", "Khaleej Times": "B3", "Zawya": "B3", "L'Orient Today": "B3",
+    "Argus Media": "B3", "Lloyd's List": "B3", "Crisis Group": "B3", "Middle East Institute": "B3",
+    "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
+    "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
+    "U.S. Department of the Treasury": "A2", "Treasury": "A2", "FATF": "A2", "IMF": "A2", "UN News": "A2",
 }
 SRC_ALIAS = {
     "Crude Oil Prices Today | OilPrice.com": "OilPrice",
@@ -81,6 +129,18 @@ SRC_ALIAS = {
     "Associated Press": "AP News",
     "Bloomberg.com": "Bloomberg",
     "Fana News -": "Fana News",
+    "Al Arabiya English": "Al Arabiya English", "english.alarabiya.net": "Al Arabiya English",
+    "The Peninsula Qatar": "The Peninsula", "Gulf Daily News Online": "Gulf Daily News", "GDN Online": "Gulf Daily News",
+    "L'Orient Today": "L'Orient Today", "L’Orient Today": "L'Orient Today", "Ahram Online - Ahram Online": "Ahram Online",
+    "Hürriyet Daily News": "Hurriyet Daily News", "Enab Baladi English": "Enab Baladi",
+    "International Crisis Group": "Crisis Group", "Crisis Group | International Crisis Group": "Crisis Group",
+    "The Washington Institute for Near East Policy": "The Washington Institute", "Middle East Institute (MEI)": "Middle East Institute",
+    "Carnegie Endowment for International Peace": "Carnegie Endowment", "European Council on Foreign Relations": "ECFR",
+    "Arab Gulf States Institute in Washington": "AGSIW", "Argus": "Argus Media", "Lloyd's List Intelligence": "Lloyd's List",
+    "Treasury (.gov)": "U.S. Department of the Treasury", "Home (.gov)": "U.S. Department of the Treasury",
+    "fatf-gafi.org": "FATF", "IMF eLibrary": "IMF", "International Monetary Fund": "IMF", "UN News": "UN News",
+    "Reuters.com": "Reuters", "The Guardian US": "The Guardian", "WSJ": "The Wall Street Journal",
+    "Anadolu Ajansı": "Anadolu Agency", "Asharq Al-Awsat - English": "Asharq Al-Awsat",
 }
 STATE = {
     "Tehran Times", "Press TV", "PressTV", "IRNA", "Tasnim News Agency",
@@ -94,11 +154,11 @@ BLOCKED_SRC = re.compile(
     re.I,
 )
 KW = re.compile(
-    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade)\b",
+    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade|DFSA|FSRA|ADGM|DIFC|QFCRA|MENAFATF|Capital Market Authority|Mubadala|ADIA|ADQ|QIA)\b",
     re.I,
 )
 RISK_KW = re.compile(
-    r"\b(strike\w*|attack\w*|missile\w*|drone\w*|killed|killing|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Houthi\w*|Hezbollah|Hamas|RSF|IDF|CENTCOM|UKMTO|UNIFIL|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|cabinet|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|container\w*|Hormuz|Bab el-Mandeb|Red Sea|Suez|\boil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|central bank|econom\w*|GDP|inflation|currency|devaluat\w*|peg|reserves|deficit|debt|CDS|rating\w*|Moody|Fitch|S&P|IMF|World Bank|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|ADQ|QIA|KIA|market\w*|budget|fiscal|deal\w*|billion|million|export\w*|import\w*|trade|security|intelligence|espionage|spy|cyber|arrest\w*|court|crackdown|smuggl\w*|protest\w*|unrest|refugee\w*|aid|famine|hunger|water|dam|GERD)\b",
+    r"\b(strike\w*|attack\w*|missile\w*|drone\w*|killed|killing|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Houthi\w*|Hezbollah|Hamas|RSF|IDF|CENTCOM|UKMTO|UNIFIL|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|cabinet|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|container\w*|Hormuz|Bab el-Mandeb|Red Sea|Suez|\boil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|central bank|econom\w*|GDP|inflation|currency|devaluat\w*|peg|reserves|deficit|debt|CDS|rating\w*|Moody|Fitch|S&P|IMF|World Bank|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|ADQ|QIA|KIA|market\w*|budget|fiscal|deal\w*|billion|million|export\w*|import\w*|trade|security|intelligence|espionage|spy|cyber|arrest\w*|court|crackdown|smuggl\w*|protest\w*|unrest|refugee\w*|aid|famine|hunger|water|dam|GERD|regulat\w*|AML|money laundering|laundering|terrorist financing|FATF|grey list|gray list|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption|asset freeze)\b",
     re.I,
 )
 AR = re.compile(r"[؀-ۿ]")
@@ -129,6 +189,7 @@ TAGS = [
     ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
     ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze)\b"),
+    ("Regulation", r"\b(regulat\w*|AML|anti-money|money laundering|laundering|terrorist financing|FATF|MENAFATF|grey list|gray list|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|DFSA|FSRA|ADGM|DIFC|CBUAE|QFCRA|SAMA|Capital Market Authority|supervis\w*|fraud|bribery|corruption|whistleblow\w*)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
     ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million)\b"),
     ("Diplomacy", r"\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|accord|UN\b|United Nations|coalition|election\w*|parliament|court|ruling)\b"),
@@ -256,22 +317,56 @@ def classify_scored(title, desc, rules, default):
     return best
 
 
+def feed_key(f):
+    return hashlib.sha1(f[1].encode()).hexdigest()[:12]
+
+
+def due(f, health, now):
+    """A feed that keeps failing is rested with exponential backoff (15 min, 30, 60 ... up to 6 h),
+    so one dead source cannot slow every run. It is retried automatically when its rest ends."""
+    h = health.get(feed_key(f)) or {}
+    nxt = to_utc(h.get("next"))
+    return not nxt or nxt <= now
+
+
+def note_health(f, health, now, ok, error=""):
+    k = feed_key(f)
+    h = health.get(k) or {}
+    h["name"] = f[0] if f[0] != "GN" else "Google News: " + re.sub(r"%[0-9A-F]{2}|\+", " ", f[1].split("q=", 1)[-1])[:70].strip()
+    if ok:
+        h.update({"fails": 0, "lastOk": iso(now), "next": None, "error": ""})
+    else:
+        fails = int(h.get("fails") or 0) + 1
+        rest = 0 if fails < 2 else min(15 * 2 ** (fails - 2), 360)
+        h.update({"fails": fails, "error": error[:120], "next": iso(now + timedelta(minutes=rest)) if rest else None})
+    health[k] = h
+
+
 def get(f):
     try:
-        return f, parse(fetch(f[1]))
+        return f, parse(fetch(f[1])), ""
     except Exception as e:
         print("feed failed:", f[0], f[1][:60], repr(e)[:80], file=sys.stderr)
-        return f, None
+        return f, None, repr(e)
 
 
-def collect(now):
+def gn_label(src_base):
+    return ("official" if src_base in OFFICIAL else "state" if src_base in STATE
+            else "partisan" if src_base in PARTISAN else "aggregator")
+
+
+def collect(now, health):
     cut = now - timedelta(hours=KEEP_HOURS)
     items, reachable = [], 0
-    with ThreadPoolExecutor(12) as ex:
-        for (name, url, label, grade), entries in ex.map(get, FEEDS):
+    active = [f for f in FEEDS if due(f, health, now)]
+    with ThreadPoolExecutor(16) as ex:
+        for f, entries, error in ex.map(get, active):
+            name, url, label, grade = f
+            note_health(f, health, now, entries is not None, error)
             if entries is None:
                 continue
             reachable += 1
+            open_query = name == "GN" and "site:" not in url
             for it in entries:
                 d = to_utc(it.get("date"))
                 if not d or d < cut or d > now + timedelta(hours=1):
@@ -284,11 +379,11 @@ def collect(now):
                     if title.endswith(" - " + raw_src):
                         title = title[: -len(raw_src) - 3]
                     src_base = norm_src(raw_src)
-                    if BLOCKED_SRC.search(src_base):
+                    if BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS):
                         continue
                     desc = ""
                     gr = RELIABLE.get(src_base, "C3")
-                    lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else "aggregator"
+                    lab = gn_label(src_base)
                     src = src_base + " (via Google News)"
                 text = title + " " + desc
                 if not title or AR.search(title) or NOISE.search(title) or not KW.search(text):
@@ -314,8 +409,71 @@ def collect(now):
                     "alsoReportedBy": [],
                     "reportingOrigin": reporting_origin(src, it.get("desc") or ""),
                     "auto": True,
+                    **({"gnSite": True} if name == "GN" and not open_query else {}),
                 })
-    return items, reachable
+    return items, reachable, len(active)
+
+
+STOP = set("""a an the and or of to in on for with by at from as is are was were be been has have had will would
+could should may might after before over under into about amid says said say new its it this that than more
+than also not no up out off how why what who when where which while report reports reported""".split())
+
+
+def title_tokens(title):
+    words = re.findall(r"[a-z0-9]+", title.lower().replace("'s ", " "))
+    return frozenset(w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words if len(w) > 2 and w not in STOP)
+
+
+def grade_rank(x):
+    g = x.get("grade") or "C3"
+    return ("ABCDEF".find(g[0]) if g[0] in "ABCDEF" else 9, g[1:] or "9",
+            1 if x.get("source", "").endswith(" (via Google News)") else 0, x["t"])
+
+
+def group_stories(items, window_hours=36):
+    """Group reports of the same event under one story id. The strongest report lists the other outlets
+    under alsoReportedBy. Copies from the same outlet (repeats, or a Google News mirror of an article we
+    already have directly) are dropped; every other outlet's report is kept intact."""
+    gn = " (via Google News)"
+    stories, out = [], []
+    for x in sorted(items, key=grade_rank):
+        toks, t = title_tokens(x["title"]), to_utc(x["t"])
+        base = x["source"].replace(gn, "")
+        story, best = None, 0.0
+        if len(toks) >= 3:
+            for st in stories:
+                if abs((st["t"] - t).total_seconds()) > window_hours * 3600:
+                    continue
+                sim = max((len(toks & m) / len(toks | m) for m in st["toks"] if toks & m), default=0.0)
+                if sim > best:
+                    story, best = st, sim
+        if story and best >= 0.45:
+            lead = story["lead"]
+            lead_base = lead["source"].replace(gn, "")
+            # Only true copies are folded: the same outlet twice, or its Google News mirror. Other outlets'
+            # reports stay as separate articles so the event view can count them as evidence.
+            dup = any(b == base and (len(toks & m) / len(toks | m) >= 0.75 or
+                                     (src.endswith(gn) != x["source"].endswith(gn) and len(toks & m) / len(toks | m) >= 0.5))
+                      for m, b, src in zip(story["toks"], story["bases"], story["sources"]))
+            also = lead.setdefault("alsoReportedBy", [])
+            if base != lead_base and base not in also:
+                also.append(base)
+            if dup:
+                continue
+            x["story"] = lead["story"]
+            x["alsoReportedBy"] = [s for s in x.get("alsoReportedBy", []) if s != base]
+            story["toks"].append(toks); story["bases"].append(base); story["sources"].append(x["source"])
+            out.append(x)
+            continue
+        x["story"] = hashlib.sha1(canonical_url(x.get("url", "")).encode()).hexdigest()[:10]
+        stories.append({"lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
+        out.append(x)
+    sizes = {}
+    for x in out:
+        sizes[x["story"]] = sizes.get(x["story"], 0) + 1
+    for x in out:
+        x["storySize"] = max(sizes[x["story"]], 1 + len(x.get("alsoReportedBy") or []))
+    return sorted(out, key=lambda x: x["t"], reverse=True)
 
 
 def _sanitize_also(lst, lead_base):
@@ -365,6 +523,8 @@ def merge(new, old, now):
         src_base = norm_src(raw_source[: -len(" (via Google News)")] if is_gn else raw_source)
         if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or NOISE.search(title):
             continue
+        if is_gn and not raw.get("gnSite") and src_base not in TRUSTED_OUTLETS:
+            continue
         desc = "" if is_gn else clean_summary(raw.get("summary"), title, 300)
         text = title + " " + desc
         if not KW.search(text) or not RISK_KW.search(text):
@@ -373,7 +533,7 @@ def merge(new, old, now):
         th = classify_scored(title, desc, THEATRES, "gulf")
         if is_gn:
             gr = RELIABLE.get(src_base, "C3")
-            lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else "aggregator"
+            lab = gn_label(src_base)
             src = src_base + " (via Google News)"
         else:
             gr = raw.get("grade") or "C3"
@@ -395,7 +555,7 @@ def merge(new, old, now):
         byurl[url] = x
     # Keep each article intact. The event view can group reports without
     # overwriting publication dates or discarding the original URLs.
-    out = sorted(byurl.values(), key=lambda x: x["t"], reverse=True)
+    out = group_stories(list(byurl.values()))
     capped, per, gn_c3 = [], {}, 0
     for x in out:
         if x.get("source", "").endswith(" (via Google News)") and x.get("grade") == "C3":
@@ -504,22 +664,31 @@ def refresh_headlines():
         previous = {}
     now = datetime.now(timezone.utc)
     old = previous.get("items", [])
-    new, reachable = collect(now)
+    keys = {feed_key(f) for f in FEEDS}
+    health = {k: v for k, v in (previous.get("health") or {}).items() if k in keys}
+    new, reachable, attempted = collect(now, health)
     items = merge(new, old, now) if reachable else old
     checked = iso(datetime.now(timezone.utc))
+    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
-    healthy = reachable * 2 >= len(FEEDS)
+    healthy = attempted and reachable * 2 >= attempted
     feed = {
         "updated": checked if items != old else previous.get("updated"),
         "checkedAt": checked,
         "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
-        "sources": {"reachable": reachable, "configured": len(FEEDS)},
+        "sources": {"reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
+                    "resting": [{"name": n, "until": u} for n, u in resting]},
+        "stories": len({x.get("story") for x in items}),
         "count": len(items),
+        "health": health,
         "items": items,
     }
     with open(FEED_OUT, "w", encoding="utf8") as f:
         json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"feed: {reachable}/{len(FEEDS)} sources reachable, {len(new)} candidates, {len(items)} kept")
+    print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "
+          f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")
+    for n, u in resting:
+        print("  resting:", n, "until", u)
 
 
 def main():

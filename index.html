@@ -996,8 +996,8 @@ const copyText=async t=>{try{await navigator.clipboard.writeText(t);toast("Copie
 let notifyOk=false;
 const PUBLIC=true;
 const SITE=!window.claude;
-const WIRE_POLL=5*60e3,WIRE_DELAY=20*60e3,OVERVIEW_WINDOW=12*36e5;
-let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,liveWireAttempted=false;
+const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,OVERVIEW_WINDOW=12*36e5;
+let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,liveWireAttempted=false,edgeWireAt=0,edgeWireSources=null,edgeWireMissing=false;
 let snapMode=false,isOwnerV=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],regdb=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let disp=store.get("menaDisp","term");
@@ -1322,6 +1322,7 @@ function renderWireStatus(){
   const feedAt=wireChecked(siteFeed),recent=Date.now()-feedAt<=WIRE_DELAY;
   let state="delayed",message;
   if(!SITE){state="current";message="Desk wire"}
+  else if(edgeWireAt&&Date.now()-edgeWireAt<=10*60e3){state="current";message=`Live · ${edgeWireSources?.reachable||0}/${edgeWireSources?.attempted||0} fast feeds ${gulfTime(edgeWireAt)}`+(feedAt?" · full check "+gulfTime(feedAt):"")}
   else if(recent&&!siteWireFailed){state="current";message="Sources checked "+gulfTime(feedAt)}
   else if(liveWireCount){message=`Limited coverage · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds checked · ${gulfTime(liveWireChecked)}`}
   else if(siteWireFailed){state="offline";message=siteFeed||liveWireItems.length?"Wire unavailable · showing the last saved headlines":"Wire unavailable"}
@@ -1577,7 +1578,7 @@ const ro3=new ResizeObserver(()=>{if(score){renderProfile();renderCompare();draw
 function renderAnchors(){const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;$("weightNote").textContent=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":""}
 
 /* ---------- wires ---------- */
-const TAGS=["All","Conflict","Energy","Shipping","Diplomacy","Markets","Sanctions"];let ntag="All",nth="all",nsev=1,nlab="all",nctry="all",ntriage="all",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
+const TAGS=["All","Conflict","Energy","Shipping","Diplomacy","Markets","Sanctions","Regulation"];let ntag="All",nth="all",nsev=1,nlab="all",nctry="all",ntriage="all",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
 const CKW={DZ:["Algeria","Algiers","Algerian","Sonatrach"],MA:["Morocco","Rabat","Moroccan","Western Sahara"],TN:["Tunisia","Tunis","Tunisian"],AE:["UAE","Emirati","Dubai","Abu Dhabi","ADNOC","Fujairah","ADX","DFM","Mubadala","ADIA"],SA:["Saudi","Riyadh","Aramco","PIF","Tadawul","Jeddah","Yanbu","Rabigh","Jazan","Ras Tanura","Maaden"],QA:["Qatar","Doha","QIA","Ras Laffan"],KW:["Kuwait"],OM:["Oman","Muscat","Duqm","Sohar","Khasab"],BH:["Bahrain","Manama"],IR:["Iran","Tehran","IRGC","Khamenei","Araghchi","Isfahan"],IQ:["Iraq","Baghdad","Basra","Kurdistan","Erbil"],EG:["Egypt","Egyptian","Cairo","Suez"],IL:["Israel","Netanyahu","IDF","Gaza"],JO:["Jordan","Amman"],LB:["Lebanon","Lebanese","Hezbollah","Beirut"],TR:["Turkey","Turkiye","Türkiye","Turkish","Erdogan","Ankara"],SY:["Syria","Damascus"],YE:["Yemen","Houthi","Sanaa","Aden"],LY:["Libya","Libyan","Benghazi","Tripoli"],SD:["Sudan","Sudanese","Khartoum","RSF","Darfur","Kordofan"]};
 const CNAME={DZ:"Algeria",MA:"Morocco",TN:"Tunisia",AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",IR:"Iran",IQ:"Iraq",EG:"Egypt",IL:"Israel",JO:"Jordan",LB:"Lebanon",TR:"Turkey",SY:"Syria",YE:"Yemen",LY:"Libya",SD:"Sudan"};
 const inCtry=(x,c)=>{if(c==="all")return true;const txt=(x.title+" "+(x.summary||"")).toLowerCase();return (CKW[c]||[]).some(k=>txt.includes(k.toLowerCase()))};
@@ -2012,7 +2013,10 @@ use("db").then(async db=>{
         sdb._push(await loadSiteSnapshots());
         renderSiteTV();
         renderWireStatus();
-        if(Date.now()-wireChecked(siteFeed)>WIRE_DELAY||siteWireFailed){
+        if(await loadEdgeWire()){
+          sdb._push(siteCollections());
+          renderWireStatus();
+        }else if(Date.now()-wireChecked(siteFeed)>WIRE_DELAY||siteWireFailed){
           await loadPublisherWire();
           sdb._push(siteCollections());
           renderWireStatus();
@@ -2027,7 +2031,7 @@ use("db").then(async db=>{
       });
       return pending;
     };
-    if(Date.now()-wireChecked(siteFeed)>WIRE_DELAY||siteWireFailed)refresh(false);
+    refresh(false);
     setInterval(()=>{if(!document.hidden)refresh(false)},WIRE_POLL);
     const whenVisible=()=>{if(!document.hidden&&Date.now()-lastAttempt>=WIRE_POLL)refresh(false)};
     document.addEventListener("visibilitychange",whenVisible);
@@ -2253,6 +2257,7 @@ function publisherTheatre(title){
 }
 function publisherTag(title){
   if(/\b(sanction\w*|designat\w*|embargo)\b/i.test(title))return "Sanctions";
+  if(/\b(regulat\w*|AML|laundering|terrorist financing|FATF|fined|fines|licen[cs]\w*|DFSA|FSRA|ADGM|DIFC|CBUAE|fraud|bribery)\b/i.test(title))return "Regulation";
   if(/\b(strike\w*|attack\w*|missile\w*|drone\w*|intercept\w*|kill\w*|ceasefire)\b/i.test(title))return "Conflict";
   if(/\b(tanker\w*|ship\w*|vessel\w*|Hormuz|blockade)\b/i.test(title))return "Shipping";
   if(/\b(oil|gas|OPEC|LNG)\b/i.test(title))return "Energy";
@@ -2293,6 +2298,25 @@ async function loadPublisherWire(){
   });
   liveWireItems=[...publisherCache.values()].flat();
   if(liveWireCount)liveWireChecked=Date.now();
+}
+// The edge worker's /wire route reads the fastest feeds directly and is cached for 150 seconds, so the
+// page gets headlines within a few minutes of publication between the 15-minute full checks.
+async function loadEdgeWire(){
+  if(!ASK_WORKER||edgeWireMissing)return false;
+  try{
+    const response=await fetch(ASK_WORKER+"/wire",{credentials:"omit",signal:AbortSignal.timeout(12000)});
+    if(response.status===404){edgeWireMissing=true;return false}
+    if(!response.ok)return false;
+    const data=await response.json();
+    if(!Array.isArray(data?.items)||!data.sources?.reachable)return false;
+    const now=Date.now();
+    liveWireItems=data.items.filter(x=>x&&x.title&&canonicalWireUrl(x.url)&&now-Date.parse(x.t)<LIVE_HISTORY);
+    liveWireCount=data.sources.reachable;
+    liveWireChecked=edgeWireAt=Date.parse(data.generatedAt)||now;
+    edgeWireSources=data.sources;
+    liveWireAttempted=true;
+    return true;
+  }catch{return false}
 }
 const TVW_DEF=["Al Jazeera English","Al Arabiya","Sky News Arabia","Al Jazeera Arabic"];let tvWall=store.get("menaTvWall",TVW_DEF),tvSlots=[false,false,false,false],tvMode=store.get("menaTvMode","hls"),tvSig="",wallPlayers=[];
 const tvEmbedUrl=(n,k)=>{const info=siteTV?.channels?.[n];if(!info)return "";const base=info.video?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(info.video)}`:`https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(info.channel)}`;return `${base}${base.includes("?")?"&":"?"}autoplay=1&mute=${k?1:0}&playsinline=1`};
