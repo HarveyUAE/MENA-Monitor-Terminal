@@ -39,6 +39,42 @@ def _completeness(doc):
     return (sc_n, ctx_n)
 
 
+def _snap_theatres(doc):
+    rows = (doc.get("cols") or {}).get("snapshot") or []
+    if rows and isinstance(rows[0], list) and len(rows[0]) > 1 and isinstance(rows[0][1], dict):
+        th = rows[0][1].get("theatres")
+        return rows[0][1], th if isinstance(th, dict) else {}
+    return {}, {}
+
+
+def stamp_level_changes(cur, cand):
+    """Record each theatre's previous level and when it changed.
+
+    When a candidate moves a theatre to a new level, keep the old level as
+    ``prev`` and the candidate's snapshot time as ``changedAt``. When the level
+    is unchanged, carry the last recorded change forward so the history is not
+    lost on routine refreshes. Returns the number of theatres that moved.
+    """
+    _, old = _snap_theatres(cur)
+    snap, new = _snap_theatres(cand)
+    when = snap.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    moved = 0
+    for tid, t in new.items():
+        if not isinstance(t, dict):
+            continue
+        o = old.get(tid) if isinstance(old.get(tid), dict) else {}
+        try:
+            n, p = int(t.get("level")), int(o.get("level"))
+        except (TypeError, ValueError):
+            continue
+        if n != p:
+            t["prev"], t["changedAt"] = p, when
+            moved += 1
+        elif "prev" not in t and o.get("prev") is not None and o.get("changedAt"):
+            t["prev"], t["changedAt"] = o["prev"], o["changedAt"]
+    return moved
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: sync_desk.py <candidate_desk_json>", file=sys.stderr)
@@ -79,6 +115,9 @@ def main():
     if comp_cand[1] < comp_cur[1] and cur_cols.get("context"):
         cand_cols["context"] = cur_cols["context"]
     cand["cols"] = cand_cols
+    moved = stamp_level_changes(cur, cand)
+    if moved:
+        print(f"Theatre level changes recorded: {moved}.")
 
     json.dump(cand, open(MAIN_PATH, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Synced data/desk.json ({ts_cur.isoformat()} -> {ts_cand.isoformat()}).")
