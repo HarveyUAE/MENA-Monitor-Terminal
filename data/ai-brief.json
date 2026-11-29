@@ -1,127 +1,116 @@
 {
  "version": 2,
- "generatedAt": "2026-11-29T06:00:56Z",
+ "generatedAt": "2026-11-29T12:01:06Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-11-29",
-  "title": "MENA Risk Daily: Hormuz Mine Strikes, Houthi Escalation, and Starlink Claims",
-  "bottomLine": "Maritime transit risks escalated after a tanker struck a naval mine near the Strait of Hormuz while armed boarders briefly seized a cargo vessel off Yemen. Concurrently, cross-border missile exchanges between Saudi Arabia and the Houthis intensified, alongside reports detailing Iranian use of commercial satellite communications for military targeting.",
-  "onePara": "Regional security worsened as Iranian naval authorities reported an oil tanker caught fire from a naval mine east of the Strait of Hormuz, with Tehran maintaining strict preconditions for unblocking maritime traffic. Cross-border combat flared between the Saudi-led coalition and Houthi forces, who launched missile salvos targeting Riyadh and energy infrastructure before facing coalition counterstrikes. In the Gulf of Aden, armed hijackers released a cargo ship and its crew following a brief takeover off the Yemeni coast. Concurrently, reports from The Washington Post and Reuters stated Iran utilized Starlink satellite internet to direct drone operations against US personnel, while Tehran cautioned Iraq against supporting US-aligned crackdowns on illicit cross-border smuggling.",
+  "title": "Pakistani Troops Deploy to Saudi Arabia as Houthis Threaten Red Sea Ports",
+  "bottomLine": "Pakistan has deployed troops to Saudi Arabia to reinforce allied defenses following intercepted Houthi ballistic missile strikes directed at Riyadh. Houthi forces have formally threatened Jeddah and other Saudi Red Sea ports after coalition demands to evacuate Yemen's Ras Isa port, while naval mine strikes and vessel boardings maintain extreme risk across Gulf waterways. A Saudi–Houthi truce remains unlikely (15%), as cross-border military friction expands into multilateral commitments.",
+  "onePara": "Pakistan deployed military contingents to Saudi Arabia under the Mecca defence pact following Houthi ballistic missile attacks targeting Riyadh and energy infrastructure, which the Saudi-led coalition reported intercepting. The escalation widened as the Houthis declared Jeddah and all Saudi Red Sea ports operational targets following coalition actions around Yemen's Ras Isa port. Concurrently, regional maritime security deteriorated further with an oil tanker catching fire from a naval mine east of the Strait of Hormuz and a cargo vessel enduring a brief hijacking in the Gulf of Aden. Tehran remains locked in confrontation with Washington, facing reports that it coordinated attacks on US forces using Starlink while issuing warnings to Iraq over border crackdowns. Under desk tracking, contained attrition remains at a roughly even chance (50%), while a formal Saudi–Houthi truce is unlikely (15%).",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the US and Iran remains a roughly even chance (48%), as Tehran maintains naval closure conditions despite mounting domestic economic and currency pressures.",
-    "conf": "moderate"
-   },
-   {
-    "t": "A declared Saudi–Houthi truce is unlikely (15%) in the near term, given sustained Houthi missile launches against Riyadh and ongoing coalition counter-operations.",
+    "t": "A declared Saudi–Houthi truce is unlikely (15%, low confidence), as Houthi targeting of Riyadh and threats against Red Sea ports trigger retaliatory coalition strikes and external military deployments.",
     "conf": "low"
    },
    {
-    "t": "Commercial shipping across the Strait of Hormuz and the Gulf of Aden is very likely to encounter continued disruptions from naval mines, attempted hijackings, and military friction.",
+    "t": "Maritime disruption across the Red Sea, Gulf of Aden, and Strait of Hormuz is likely to persist (moderate confidence), driven by naval mines, boarding operations, and threats to commercial port facilities.",
     "conf": "moderate"
    },
    {
-    "t": "Iran is likely to maintain coercive diplomatic and border pressure on Iraq to deter enforcement against illicit oil smuggling networks.",
+    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%, moderate confidence), while renewed full-scale war is unlikely (32%, moderate confidence) despite mutual naval skirmishes and electronic warfare developments.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Maritime Security and Gulf of Hormuz",
+    "h": "Saudi-Yemen Escalation and Pakistani Deployment",
     "points": [
      {
-      "t": "Iran's navy stated that an oil tanker caught fire after detonating a naval mine east of the Strait of Hormuz, as Tehran reiterated its conditions to lift its naval blockade.",
+      "t": "Pakistan deployed military forces to Saudi Arabia under the Mecca defence pact to bolster the kingdom's security and territorial integrity following recent attacks [1, 14, 15, 18, 20, 23, 24, 25, 28, 30, 43].",
       "s": [
        0,
        1,
-       2
-      ]
-     },
-     {
-      "t": "Iranian state media reported that a US drone struck a fishing vessel carrying three individuals in the Strait of Hormuz amid the ongoing standoff.",
-      "s": [
+       2,
        3
       ]
      },
      {
-      "t": "Armed individuals who boarded and hijacked a cargo vessel off Balhaf, Yemen, vacated the ship hours later, leaving all crew safe according to maritime authorities.",
+      "t": "Saudi air defenses intercepted ballistic missiles fired by Houthi forces toward Riyadh, the Eastern Region, and southern areas, while the coalition conducted strikes targeting Houthi missile production assets in Yemen [6, 10, 22, 32, 38, 45].",
       "s": [
-       4,
-       5,
-       6,
-       7
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Saudi-Houthi Hostilities",
-    "points": [
-     {
-      "t": "Saudi air defences intercepted Houthi ballistic missiles aimed at Riyadh airport, regional energy infrastructure, and the kingdom's southern region.",
-      "s": [
-       5,
-       8,
-       9,
-       10
-      ]
-     },
-     {
-      "t": "The Saudi-led coalition announced military strikes against Houthi installations, while regional states including Kuwait, Qatar, and the Makkah Alliance condemned the Houthi strikes.",
-      "s": [
+       11,
        12,
        13,
-       14,
-       11
+       14
       ]
-     }
-    ]
-   },
-   {
-    "h": "Regional Military Operations and Smuggling Crackdown",
-    "points": [
+     },
      {
-      "t": "The Washington Post and Reuters reported that Iran utilized SpaceX's Starlink satellite internet to coordinate troop actions and one-way attack drones against US positions.",
+      "t": "Houthi authorities declared Jeddah and all Saudi Red Sea ports targets after the Saudi-led coalition called for the evacuation of Yemen's Ras Isa port and launched strikes against it [1, 2, 11, 14, 15].",
       "s": [
-       15,
-       16,
+       0,
        17,
-       18
+       18,
+       1
       ]
      },
      {
-      "t": "Tehran warned the Iraqi government against acting as a US instrument as Iraqi authorities stepped up interdictions against cross-border fuel and materials smuggling.",
+      "t": "A Saudi-led coalition official claimed the war in Yemen could end immediately if the Houthis agree to negotiate [12].",
       "s": [
-       5,
-       21,
-       22,
-       23
-      ]
-     },
-     {
-      "t": "Tehran pointed to European regional involvement following an alleged Iranian drone strike in Kuwait that killed Italian personnel, while Italy and Kuwait confirmed Iranian drone involvement.",
-      "s": [
-       25
+       19
       ]
      }
     ]
    },
    {
-    "h": "Peripheral MENA Flashpoints",
+    "h": "Maritime Security and Gulf Incidents",
     "points": [
      {
-      "t": "Doctors Without Borders condemned an Israeli airstrike that killed two staff members at a clinic in Gaza City, which the Israeli military stated targeted Hamas operatives.",
+      "t": "Iran's navy reported that an oil tanker caught fire east of the Strait of Hormuz after detonating a naval mine, as Tehran continues to insist on its conditions for reopening the strait [4, 7, 26].",
       "s": [
-       26,
-       27,
-       28,
-       29
+       20,
+       21,
+       22
       ]
      },
      {
-      "t": "Ukrainian President Volodymyr Zelensky stated an attack that sank a Russian warship at a Libyan naval base was executed without partner coordination, sparking friction with Italy.",
+      "t": "Iranian state media reported that an American drone struck a fishing vessel in the Strait of Hormuz, triggering search-and-rescue efforts [29, 33].",
+      "s": [
+       23,
+       24
+      ]
+     },
+     {
+      "t": "A UAE-based cargo ship was briefly seized off Balhaf in the Gulf of Aden by armed men before the boarders vacated the vessel, leaving all crew members unharmed according to the UK Maritime Trade Operations agency [3, 5, 8].",
+      "s": [
+       25,
+       26,
+       27
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Wider Regional Tensions",
+    "points": [
+     {
+      "t": "The Washington Post reported that Iran utilized SpaceX's Starlink satellite internet services to coordinate military operations and drone attacks directed against US forces [27, 31, 36, 37, 40, 42, 44].",
+      "s": [
+       28,
+       29,
+       30,
+       31
+      ]
+     },
+     {
+      "t": "Tehran issued warnings cautioning the Iraqi government against becoming an instrument of US policy as Baghdad cracks down on oil smuggling at unofficial border crossings [6, 41].",
+      "s": [
+       11,
+       35
+      ]
+     },
+     {
+      "t": "Israeli military strikes in Gaza killed two Doctors Without Borders personnel, drawing condemnation from the UN Secretary-General, while Israel claimed targeting Hamas operatives [9, 34, 35, 39].",
       "s": [
        36,
        37,
@@ -134,26 +123,105 @@
   ],
   "implications": {
    "investors": [
-    "Persisting naval mine threats east of Hormuz will keep marine hull insurance premiums elevated for regional crude transit.",
-    "Repeated Houthi missile targeting of Saudi airports and energy infrastructure poses ongoing physical risk to critical Gulf infrastructure assets."
+    "Heightened risk premiums and potential operational disruptions for shipping lanes around both the Strait of Hormuz and the Gulf of Aden.",
+    "Increased insurance and security considerations for logistics infrastructure and commercial shipping calling at Saudi Red Sea ports, particularly Jeddah."
    ],
    "policy": [
-    "Evidence of Starlink utilization in regional asymmetric warfare will intensify regulatory and security scrutiny over civilian satellite internet access in conflict zones.",
-    "Baghdad will face heightened pressure balancing border-smuggling interdiction requirements against retaliatory rhetoric and political leverage from Tehran."
+    "Operationalization of the Mecca Alliance framework, formally drawing Pakistani conventional troops into Saudi territorial defense against Houthi strikes.",
+    "Increased regulatory and security scrutiny regarding the proliferation and dual-use battlefield exploitation of commercial satellite constellations such as Starlink."
    ]
   },
   "watch": [
-   "Saudi-led coalition retaliatory airstrikes on Houthi military targets in Yemen.",
-   "Further naval mine or interdiction incidents around the Strait of Hormuz and Gulf of Oman.",
-   "Diplomatic and regulatory responses concerning commercial satellite internet use by Iranian forces.",
-   "Iraqi security operations against fuel smuggling across the Kurdish and Iranian border zones."
+   "Potential Houthi missile or drone attacks targeting Jeddah or other Saudi commercial ports along the Red Sea.",
+   "Specific deployment locations and operational roles assigned to Pakistani contingents arriving in Saudi Arabia.",
+   "Further naval mine sightings or maritime damage reports east of the Strait of Hormuz.",
+   "Iraqi border enforcement measures and potential friction with Iranian-aligned entities following warnings from Tehran."
   ],
   "questions": [
-   "Will SpaceX or US authorities take steps to restrict satellite communication access used by Iranian forces in West Asia?",
-   "Does the mine strike east of Hormuz signify an expansion of Iranian mining operations beyond the immediate strait?",
-   "Will Iraq curtail its border fuel-smuggling interdictions under pressure from Tehran?"
+   "What specific defensive systems and commands will Pakistani forces operate inside Saudi Arabia?",
+   "Will SpaceX or US regulators take technical steps to disable satellite internet access over conflict zones where Iranian usage is reported?"
   ],
   "sources": [
+   {
+    "t": "BBC News Arabic: \"أنصار الله\" تعلن ميناء جدة وكل الموانئ السعودية هدفاً لها، وباكستان ترسل قوات إلى السعودية",
+    "url": "https://www.bbc.com/arabic/articles/cvze7wxd652lo"
+   },
+   {
+    "t": "France 24: Pakistan sends troops to Saudi Arabia as Yemen's Houthis threaten Red Sea ports",
+    "url": "https://www.france24.com/en/middle-east/20261129-live-pakistan-sends-troops-to-saudi-arabia-as-yemen-s-houthis-threaten-red-sea-ports"
+   },
+   {
+    "t": "Al Jazeera English: Pakistan sends troops to Saudi Arabia to boost defences against Houthis",
+    "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis?traffic_source=rss"
+   },
+   {
+    "t": "Al-Monitor: Pakistan deploys troops in Saudi Arabia, army says",
+    "url": "https://www.al-monitor.com/originals/2026/11/pakistan-deploys-troops-saudi-arabia-army-says"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Pakistan Sends Troops to Saudi Arabia to Bolster Defenses",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQVlnVlhodTUzS0ZneGZYb2d6U203eVdOWlhlakFreWtOdE41NjkyU0ozSzFnM0VPS3M5b3NuQmNEOTJPbWVRanVUVFdMYXhUaDNwSVJpWmxUYmpIWXA1RzBkN3BpeXRjSkFFNE5CRzBETTY1cWRBRTFkMTVkd0h4aUZWTTU1dk1GTnpLWjZTNzY0S2xZcWc?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Pakistan deploys troops in Saudi Arabia, army says",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd3Z0bW5iUVByZVRfSHNfMU9MOEVWX09fU2w3akw1LV9fYWlib1ZGa21ka0pEbXlPcHdpSlFabS0tc1NYVUtoYUdObWRiYUJ3NjRueWpEVEV5SnBzZFNBT0lENzRTWWhrUHVkTVp0S3gyNmpjY3p2bTdMMGh6V0NrZGFNckZzSnpTNkVEQmR3OURaOFBQUTNWSVQ1TEx2QzlvMExJ?oc=5"
+   },
+   {
+    "t": "AP News (via Google News): Pakistan will send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMFBIS1BJX2RQNUdTMTF3c3pzcGhzMHl1VWZ1Z0NXNVdKa2ZnMHlWVXd0bUpoU1VWSFE2UUZoRl84MHRLXzY2ckh5WURmVXhFM1FfV2VlcENXS3ZqZlFhd3FkbFNtOHpSZGNOT05PNW80UzRwUlIzbzdKSWdVa1FUc1BHTmhLb2hiRFJFWDhya05wMVhFLVQxM2tFR0xBUQ?oc=5"
+   },
+   {
+    "t": "Khaleej Times (via Google News): Pakistan army holds send-off for troops deployed to Saudi Arabia under Mecca pact",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLTU4YWNkUVhrZXZ0aWlsbjdESkdBdllHeWJBOV9GUngxUmpVSllSVVpIbGZRREY3TG01b1U2V0kwdTdaR05yUk1mNDR0OE9UcGpLTWxlLUl1NTVlTC1JS01vRWY3TVJicURYZjJTeFNSTWJlc0E4LWh5bU9KeER0dHEwU0c3Qkx3OG1ucnEzYS1lSU9URWZkRnpjNi1iWm4xeHJCXw?oc=5"
+   },
+   {
+    "t": "Arab News: Pakistan deploys troops to Saudi Arabia amid heightened regional security concerns",
+    "url": "https://www.arabnews.com/saudi-arabia/pakistan-deploys-troops-to-saudi-arabia-amid-heightened-regional-security-concerns-3014460"
+   },
+   {
+    "t": "Gulf News: Pakistan holds send-off for troops deploying to Saudi Arabia under Mecca defence pact",
+    "url": "https://gulfnews.com/world/asia/pakistan/pakistan-holds-send-off-for-troops-deploying-to-saudi-arabia-under-defence-pact-1.500764805"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Makkah Alliance Nations Condemn Houthi Attacks, Vow Cooperation",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaHRwNnh1Z2JUcU5MZ05mRHhmX2dBUTVNRngyaFdsM1FBbHE5N3lDa29GUVEwRUpOb1AtWDIzVnViWm1va04wN2s5RG9WTkx6VktTdVJMZzhGbG85S20xYlNUNHd5MVFVY2p3bDNGMkM2Y1BIZ2g5WjhpbTlzTHFIdWZKNllJRmZ4Ri00dXZCeURvVWZtV0ZHZVROMkIzZWtRVUxDZQ?oc=5"
+   },
+   {
+    "t": "France 24 Arabic: اعتراض صواريخ حوثية على السعودية وتحذيرات إيرانية للعراق وسط حصار اقتصادي خانق",
+    "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261128-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE-%D8%AD%D9%88%D8%AB%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%88%D8%B3%D8%B7-%D8%AD%D8%B5%D8%A7%D8%B1-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A-%D8%AE%D8%A7%D9%86%D9%82"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Saudi Arabia Downs Houthi Missiles Headed Towards Riyadh, Eastern Region",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQT3l4OUNDdmlieGNsUTZQckNiNmVLZGRfb2s2MEFjYk9yem1fU2ZPaFp0NW1oNlFTSUdaRnlGYlFadFNFUnJPQVNqRlZiZ0lGd1h5eGppZ3UwTXdZQmUtaUFmNVI4YmlSVjFiTktwWkZJcXBDNXYwRTBGVFZMWTlDejJBTmNvcVlaOEtQX2RfOGdYS2Rod1lMbVAxTE5rd1NOdTl2aGNLMzZuVEhHWnk0TQ?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Saudi-led coalition strikes Houthi targets in Yemen",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/saudi-led-coalition-strikes-houthi-targets-in-yemen?traffic_source=rss"
+   },
+   {
+    "t": "The National: Middle East latest: Saudi Arabia intercepts Houthi missiles and vows military response",
+    "url": "https://www.thenationalnews.com/news/mena/2026/11/29/live-iran-war-houthi-missile-saudi-arabia-al-shuqaiq/"
+   },
+   {
+    "t": "Arab News: Saudi Arabia intercepts missiles as Houthis target Riyadh, energy sites",
+    "url": "https://www.arabnews.com/saudi-arabia/saudi-arabia-intercepts-missiles-as-houthis-target-riyadh-energy-sites-3014443"
+   },
+   {
+    "t": "Reuters (via Google News): Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5"
+   },
+   {
+    "t": "France 24 Arabic: 🔴 مباشر: الحوثيون يهددون باستهداف موانئ سعودية بعد دعوة التحالف إلى إخلاء ميناء يمني",
+    "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261129-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B3%D9%82%D8%B7-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE%D8%A7-%D8%A8%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%88%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%D9%8A%D9%86%D9%83-%D9%81%D9%8A-%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D9%82%D9%88%D8%A7%D8%AA-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9"
+   },
+   {
+    "t": "Reuters (via Google News): Houthis threaten Saudi Red Sea ports as coalition mounts 'military response'",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV21PbzhmclNPajRGeHd3Rk9BekIwOHMzREY2RERTT3V5d0JOZmdsM0NXVzM5YWljUXJvaHFLbG5Eck1hc1RjUUtrVGpWb3Fqei1RTmJ3RlgtR21zZFhaZUJhR01oRVBSVUNCXzZwQkd6MFhnWTRkbXdqNUlWS3ppVjdLQmZTZHFRcF90bDBNaXlHMU5SeTZnUkU4M25aT3RKWE9Wc3RrdlE1anVNUU9fMEFaaElnRWR5NFRLYWJNcG9QeFNRWUR1dDNMMA?oc=5"
+   },
    {
     "t": "Al Jazeera English: Iran war live: Tanker on fire in Hormuz as fighting in Yemen continues",
     "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues?traffic_source=rss"
@@ -163,156 +231,76 @@
     "url": "https://www.aljazeera.net/news/liveblog/2026/11/29/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%b7%d9%87%d8%b1%d8%a7%d9%86-%d8%aa%d8%aa%d9%88%d8%b9%d8%af-%d8%a8%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera Arabic: لغم ينفجر بناقلة نفط وكوماندوز يستعيد سفينتين.. ماذا يحدث في مضيق هرمز؟",
-    "url": "https://www.aljazeera.net/video/2026/11/28/%d9%84%d8%ba%d9%85-%d9%8a%d9%86%d9%81%d8%ac%d8%b1-%d8%a8%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d9%86%d9%81%d8%b7-%d9%88%d9%83%d9%88%d9%85%d8%a7%d9%86%d8%af%d9%88%d8%b2-%d9%8a%d8%b3%d8%aa%d8%b9%d9%8a%d8%af?traffic_source=rss"
+    "t": "Gulf News: UAE residents' updates: US-Iran tensions, Pakistan deploys troops to Saudi Arabia and flight cancellations",
+    "url": "https://gulfnews.com/world/mena/uae-residents-updates-us-iran-tensions-pakistan-deploys-troops-to-saudi-arabia-and-flight-cancellations-1.500764862"
    },
    {
-    "t": "Gulf News: Middle East tensions: Iran warns over Hormuz; Saudi Arabia-Houthi trade strikes; Israel eyes coalition talks",
-    "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697"
+    "t": "Asharq Al-Awsat (via Google News): Iran Says US Drone Struck Fishing Boat in Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNU3hSLU50TkZZZGMtSnd3blVrYkJZQ0NMaHhQUXQxTm9nY0EyQmxqUENIb28zby0xQ3dsWmIzY0Jwd0RUa21CeF81T0hXSHl6RHRieW5MWk50RTVXSmVDNmRhVDV3WWs0ZWQ5YjhQNlA2dDV2ckxtN3RDTGNudllFUDZ1U1BEdzIzRTJoQ3Vtdw?oc=5"
+   },
+   {
+    "t": "Arab News: Iran says US drone struck fishing boat in Hormuz: state media",
+    "url": "https://www.arabnews.com/middle-east/iran-says-us-drone-struck-fishing-boat-in-hormuz-state-media-3014452"
+   },
+   {
+    "t": "The National: UAE-based cargo ship briefly seized by armed men in Gulf of Aden",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/11/29/uae-based-cargo-ship-briefly-seized-by-armed-men-in-gulf-of-aden/"
    },
    {
     "t": "Al Jazeera Arabic: قراصنة يغادرون سفينة شحن بعد اختطافها قبالة سواحل اليمن",
     "url": "https://www.aljazeera.net/news/2026/11/29/%d9%85%d8%b3%d9%84%d8%ad%d9%88%d9%86-%d9%8a%d8%ba%d8%a7%d8%af%d8%b1%d9%88%d9%86-%d8%b3%d9%81%d9%8a%d9%86%d8%a9-%d8%b4%d8%ad%d9%86-%d8%a8%d8%b9%d8%af-%d8%a7%d8%ae%d8%aa%d8%b7%d8%a7%d9%81%d9%87%d8%a7?traffic_source=rss"
    },
    {
-    "t": "France 24 Arabic: اعتراض صواريخ حوثية على السعودية وتحذيرات إيرانية للعراق وسط حصار اقتصادي خانق",
-    "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261128-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE-%D8%AD%D9%88%D8%AB%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%88%D8%B3%D8%B7-%D8%AD%D8%B5%D8%A7%D8%B1-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A-%D8%AE%D8%A7%D9%86%D9%82"
-   },
-   {
     "t": "gCaptain: Armed Individuals Exit Ship Off Yemen With Crew Safe",
     "url": "https://gcaptain.com/armed-individuals-exit-ship-off-yemen-with-crew-safe/"
    },
    {
-    "t": "UKMTO: UKMTO #225 · Hijack · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#bf775019-4101-4a1e-904b-b38eff9cb0d7"
+    "t": "The National: Iran ‘used Starlink’ against US forces",
+    "url": "https://www.thenationalnews.com/news/mena/2026/11/29/iran-used-starlink-against-us-forces/"
    },
    {
-    "t": "Reuters (via Google News): Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5"
-   },
-   {
-    "t": "The National: Middle East latest: Saudi Arabia intercepts Houthi missiles targeting Riyadh and Eastern Province",
-    "url": "https://www.thenationalnews.com/news/mena/2026/11/28/live-iran-war-houthi-missile-saudi-arabia-al-shuqaiq/"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Coalition Destroys Houthi Missiles Launched at Southern Region and Riyadh",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNTUxyS1VvZHl2Qk9LcnAzMTQzUDFaSkpHNzBwc0FuOHRvU2dGX1RuMFlCbnVPMnNnOHVvczFXal9KWkxrcW1ZTTZxX2k0cVdxNkpZbmk0N3gxdFZ2ZUl2RTU4TC1MZU5KZWgwQVhZNjJGNkJySExhZGFzbFVfTnVOY2tPRnp6VWY3NDFGSm9sM19NOTFzbEVrTm9GaExYMXUtMmVaNUxBTmNYT1hxRVpr?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Coalition Intercepts Houthi Missiles, Vows Response to Targeting of Civilians",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRUQxa3Nycml0aUxYVDlBX1FTbGlhSEIwZUN0YnJScXpFWTBWcFBRRU5GN2Rrck15blVYQ1BjOFFZRmpXcW9NS0pkLXVLODJsSWpXNHl3WkdnQUdkdmxpM0ZrUlJBZThkNjhWWW1kTEpOYnhqU3dNd25lYUpJVzJ2aFdXZk9BN3JoUHhNVzFfV0RoYVRWZmp0QTZaaTFuUUoxdGtoRmw2R1I4LTdKc1dV?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Makkah Alliance Nations Condemn Houthi Attacks, Vow Cooperation",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaHRwNnh1Z2JUcU5MZ05mRHhmX2dBUTVNRngyaFdsM1FBbHE5N3lDa29GUVEwRUpOb1AtWDIzVnViWm1va04wN2s5RG9WTkx6VktTdVJMZzhGbG85S20xYlNUNHd5MVFVY2p3bDNGMkM2Y1BIZ2g5WjhpbTlzTHFIdWZKNllJRmZ4Ri00dXZCeURvVWZtV0ZHZVROMkIzZWtRVUxDZQ?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Coalition says it carried out military operation against Houthi facilities",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPazlleGxiQnQ0VXBnRXdlbmZwWmRvNzg0ZGViZ3VKUExzTUJLT1B0Rlg5MVpuR2wySG5vdWVsbnBUaXhmWGU4bmtkdFFUQ2ZLdkNjakRRLVVxeFduYkNfMTFMM1Nyck00aDEtMXhrRzRMT3Q1RFpleE05aVB3MXl1WE8xNktjVlhVS2QwaTlwNFBHQTJJVzlpTWg3V2pYYmFiNlFNMTdaamhiTjg3SDZJeHhsNEJCelEzYXdQMQ?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Kuwait, Qatar Condemn Continued Houthi Attacks Against Saudi Arabia",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOenZFeDB6cXpudWJZM0pjOHZSSEd3SFdTWnRBbkpkdndIdHBRd1hXVS1STzJiajJWb1F0Y0FBZS1EemRIOEpDN0haMU1Vc0hRN2RtSHZVbTgyalVxektTbXhhUWYxMXlnanBNUmt0VGUyRXFZYUJKV3ZHYlRpR0p6cDNBa0xmcHRJNVlYT2M2YmY5LWxzQ0ljcG81UUxxSEl4dHMzSXljbW1nUQ?oc=5"
+    "t": "Asharq Al-Awsat (via Google News): Iran Reportedly Used Starlink in Attacks on US Forces",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3RaZE1ZWGJaQWhVSUlTTkFjNWJMSzl5VHVsRlBxTVJRRWpKOHZGdGNaQ0Y5QkVfRHdUeGJ6SUR0ZDRvbTNBYThBTFltQ0UxZzA1dlFZcnNTTUVBektuYU1JaDNmRGVPSlFaRDFhTkY3Z3RVdl82b3VqcTV3UFU5VHpSdnV5cGZYQ0lCMmcydkFkZw?oc=5"
    },
    {
     "t": "Gulf News: Iran allegedly used Elon Musk's Starlink to coordinate attacks on US forces, report says",
     "url": "https://gulfnews.com/world/americas/iran-allegedly-used-elon-musks-starlink-to-coordinate-attacks-on-us-forces-report-says-1.500764714"
    },
    {
+    "t": "Khaleej Times (via Google News): Iran used Starlink in attacks on US forces, Washington Post reports",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOd3RXRDNvcU1WWXlkR1NQa1lSQjVVWmQtLXFNSmNjRFBvRkoxUG9jLU53cndLUmpPRVRkWlNTZFNWRV9YX21qQWxfUk5JckVuQUJpbU5CMFJVTWlIOUlLSGF6MlBPandnTktENkY3YWxFNkJXMmZpNS1TZEh4YkIwTTNtaExIZEFfTy1Remt0Tm5QcU1hamdZ?oc=5"
+   },
+   {
     "t": "Al-Monitor: Iran used Starlink in attacks on US forces, Washington Post reports",
     "url": "https://www.al-monitor.com/originals/2026/11/iran-used-starlink-attacks-us-forces-washington-post-reports"
    },
    {
-    "t": "Bloomberg: Netanyahu's Offer, WPT: Iran Used Starlink in Attacks Against US",
-    "url": "https://www.bloomberg.com/news/audio/2026-11-29/netanyahu-s-offer-wpt-iran-used-starlink-in-attacks-against-us"
-   },
-   {
-    "t": "Arab News (via Google News): Iran used Starlink in attacks on US forces, Washington Post reports",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNmZpdGtCQU5VMjZ2ajJONHhsREJ6TVVNV050aVJDd0lGV2VKYUxRclNVTl9WV2ZveEZjcDFPSVdJZUc3Sk5VMFZDbk5FYmRjeTZfVm9vVTNGNkdiOTVLREJ6ZlUycHNfZGV2bGFVa3FiMzM4ZDMtT1NBZnFwVDh1OFNsVVRBOFhzelg5aHkxYUUzTTRBTDN3MHpSQkdFYmI4WmJRTEJWUTY?oc=5"
+    "t": "Arab News: Iran used Starlink in attacks on US forces, Washington Post reports",
+    "url": "https://www.arabnews.com/middle-east/iran-used-starlink-in-attacks-on-us-forces-washington-post-reports-3014440"
    },
    {
     "t": "Reuters (via Google News): Iran used Starlink in attacks on US forces, Washington Post reports",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSWhOWHdINlBUX094WDdOdUVpSTF6LXEyUW5aZGt6bUtSMktOUlBzZWZQWjU1RHFLc0llSDlIMlV0WWhseVN1bnExQlROaUtFTndaUTAzenN0cFRTM0tyNW56aC1sTFAtQm5hb0RzZFFlOXBpcjh5dnlrcXQ1cTlOa2pLcklEd0JJX0dSZVlUakRYR1FvRUREUjhLekVtUEZYX3JXZHVvVEJkMWhyeHJZUDhPM1ExVzg2NkZj?oc=5"
    },
    {
-    "t": "Bloomberg: Netanyahu's Offer, WPT: Iran Used Starlink in Attacks Against US",
-    "url": "https://www.bloomberg.com/news/audio/2026-11-28/netanyahu-s-offer-wpt-iran-used-starlink-in-attacks-against-us"
-   },
-   {
     "t": "Al Jazeera English: Iran warns Iraq against becoming Trump’s ‘instrument’ amid border crackdown",
     "url": "https://www.aljazeera.com/news/2026/11/28/iran-warns-iraq-against-becoming-trumps-instrument-amid-border-crackdown?traffic_source=rss"
    },
    {
-    "t": "The Times of Israel (via Google News): Iran warns Iraq not to be ‘tool’ of US blockade efforts amid oil smuggling crackdown",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUnp4OWFOSTNpNzJNR1U1Q29halhyN1YySWxXWG1ienR3NENNZHo2NXNuZDJFMjdiQ3d4ckRoTHAwSlp4WG1GUExLWUVkZDFNMTNWbU5xeEtIVmh2czBkVm9pQ18tTDJzcFh1YmkxLXZsVzdaWGZ4Y0djZ3BNTU1sX0N6bVh3Mll4b2YtRmFEQTFDN3J3UUhKMkhHS0RTemlSOXN5alE0UFJRMjhEM3BEdlFtc9IBuAFBVV95cUxPNkwxUEREQ2tSX3BwRHljTXJGLXNjaG9scjF6bENqUmktZ21FbE80RE9hRlZPRGJxTHRpc0hpeFkzblNTQzlQX0Y4dW1rajdWek5xcXJ2Z0dPWnM3MnBQQ2tiWEpoYTZDNks4SURLcGdNbVRtUU5fQ203YVRTLS03MXJUN3ZvdDRDOE9BZjBBZklxV0x3S1l3RHN4SEs2bkZSU0lNV2ppVlpKY0hLOEdMNVlFRUZxMEg1?oc=5"
+    "t": "The Times of Israel (via Google News): IDF: 3 Hamas operatives killed in Friday strike in south Gaza",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNUlBQ3BrY2UyWEU2Rm9FbE1oamZ2dUFISW45VjJEN3kxZEhHNlpqNHVSWUEyQnVLWV9HT0VENk1qMDM1XzdHNjNQZC1GYXhBVzZIWW1EUloxOEt4Q0JNdVp0V1RNNTJmbVJPaVVMV0hXOU9iUW1DbUd5ZG9vYWVic0Z1RHBVLXVUdUxJS2VQQWJVZEtNR0lhb3ZjelRRLUltMURqTElBZGl3dw?oc=5"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Iraq Tallies Smuggling Losses from Kurdistan Amid Moves to 'Correct Course'",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObnlnYWtBQUVWR3hDcl9UMURJWm9lX1lvNFM0MHgtZnA5dUlPZ2xzeWg1UXBwLXltRWtGaWQ0NFk3dW5jTG5FUzdLaGdjeGxVcUJidmdsM051RUFCb2IxZzA2bkZSN1FEenMzTkk5YU5tclhMM3FSZGh4RXE4cDRyam5VenRUMVRieFBQTzBnUFZPaHZicDNUT0JmNEN5alAzLTM0VGtIc0taSnlhaE1qeA?oc=5"
+    "t": "The Guardian (via Google News): Two Médecins Sans Frontières staff killed by Israeli strike in Gaza, charity says",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRHZLSmsyQzBrQUZfLVNadEM1MGZBbUVwSUFuZ0ZkQUY3c29CSTFERWtKbnpUQkpxOE9JLV93TTNmMXBqZ01mUTVFei16aGtSSnhIMUplUEs4YlpVSHBNVk14blVqWlB4clhleEhfZGU1TW5udktoNWtZMFRvVTdaNEhFR1gzS051WENYQ1MydGkyUllERFp3alJaTnc1djVqV2E5YUhB?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Iraq thwarts attempt to smuggle petroleum products, industrial materials in Diyala",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQd1NYZnlYb09JY2t6SWJjUl8tY1BGWnFoY2tOV0Z3NFlzVHJSQXhEeG8xOEc2MTRPUXhmZl9HeXBqQmoySzJOZmtqQ1d5SDNsWlNNQzZ5ajlrT2tJa2lQcUFhX0JETXJSRGh5Wml1QmFHWlpKdFZsdFZzYlB5RDRSdzdZbXhzTG5uNE1KRGp3OXFQbFZXaFhPTHR5YlhSalNnZV82bVFnTFZWaGtaS0ZQczdSTlBqZC1XWUhpWEdUVGVfbjBD?oc=5"
+    "t": "Arab News: UN chief condemns Israeli killing of two Doctors Without Borders staff",
+    "url": "https://www.arabnews.com/middle-east/un-chief-condemns-israeli-killing-of-two-doctors-without-borders-staff-3014449"
    },
    {
-    "t": "Al Jazeera English: Iran points to Europe’s war role after Italians killed in Kuwait strike",
-    "url": "https://www.aljazeera.com/news/2026/11/28/iran-points-to-europes-war-role-after-italians-killed-in-kuwait-strike?traffic_source=rss"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): MSF Charity Condemns Israeli Drone Strike That Killed Two Staff Outside Gaza Clinic",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTHRRYU1PQlFfRGNtWDh4OHVCNG4tU2kxTlR3T1hQcnVtMExQRVAzYnNhbFBYODFEWTNEdTRVMU1mN3ppVE5LOXBPelRNSHZkXzJ4cG5SNGphWWR1SkxfbFEyM0dGcjB3LU9xWjVhQXFIaHUzeVlfTUNpc2dycjFRcW8xOV9hYlZlQ1pzQmtaQjNsVV83UTlJWUttSW9hZGI1dmlESkFac09pWTlpNExtSWdiSUJYYW1KVFBYLXJXdWJaZw?oc=5"
-   },
-   {
-    "t": "AP News (via Google News): Doctors Without Borders condemns Israeli strike that killed 2 Gaza staff, and other Mideast news",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd19UM1d3dHFXQ1ZyOGUzMFV1UlNHNDlRQTE2cWppTmFfd19UOTlFbWtxZkp6bXpTYTRDdXRXM1dEREhxZXhScER4bUh3MVF2a0xnY0J6QnM5WkpUSm5JaFl0b0s5QkE5OVBTV2dMMFdXU2U2cU1HSU5PeVhaM0QzMm1UZlV4NnpOa3k1RlFRckdmek02R0NDNTRBS0thY3hGUXZackthM2FKZTN4dDlWTjBhLWNaSHk2clkta253MWlUWjQ?oc=5"
-   },
-   {
-    "t": "Al-Monitor (via Google News): MSF charity condemns Israeli drone strike that killed two staff outside Gaza clinic",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZXNhSkZHdjBiZzVETXlmcGZyczc5UXFJeXd5MnJKSWQyOWlyc0pxSl85VEtCVTFZOEJtWHFvazZwRFhFWXJ6a2IwcHpTOFdfMG1PX2Rocy1faEpla2pDbHJtV3NtaTBtQTA3U19UamVHeXlXdmF6Z2R3TU9TbVNoTWw3X3MtUkY1NEwxbGxzMlJtU3JweG9rRkZSbzRZaE5fTWlSLV9veGpMaVYya1hjT1M3TlN2QkMtbHBQaFl1YVQ?oc=5"
-   },
-   {
-    "t": "Reuters (via Google News): MSF charity condemns Israeli drone strike that killed two staff outside Gaza clinic",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSlN6bWNCajEzSzJDU0o3Qk5qQnJiS3Zxb2VaUnFjM05vM0hkZ2E3NnJNeXlVdEVVMkNwdGRXcmRaTGF3bHI4emRsaVhaTHVtV3dmNDJlWUFGY1YzTTFxNlNkaFViN1FYdlo3WVM4SUJlaTZkc1AyVE9MdmZkMDdYeE1wR3RzRXFzeTVvY0lrczh4N1ZGXzM4NWR2MmF6NkRYeDBWNEtMOEswT3BxU2dxYllRcmM?oc=5"
-   },
-   {
-    "t": "France 24: Gaza strike kills two Doctors Without Borders staff Israel links to Hamas",
-    "url": "https://www.france24.com/en/gaza-strike-kills-two-doctors-without-borders-staff-israel-links-to-hamas"
-   },
-   {
-    "t": "AP News (via Google News): Funeral held in Gaza for two security staff from Doctors Without Borders killed in Israeli strike",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUGMzMzhndHVuZnM0RzRGQzh0MGRvdWQwaVQ3cU1zM1oxakZ4X3Zfb0dpRE1oQUw3U2ludWJjSHVoMFdyUFN1UFV5Sl8ybi1BeEFCUXdkcVc2ajBlQ1h3RHhMY3U1ZmQ5TDduQklITjNoZ0dPUW9UN3JyLUhQZXJXVl9KYzZvMlNmMlUxNUI2eVZmS3ZwZGJSYkp6d1FLLTUySmVWdmN2TlRtNWtabURKWi1hTmVkSmp6UkdXaFZlcEJBWHZhSzE5TzBQZzg2OUQ4cDF5SFFZdTlBZC1wblM4NTgxR3pQSWJucnYw?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Doctors Without Borders condemns Israeli strike that killed 2 Gaza staff",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVDl6Skd4OHZGQ3ZCNVlxdndZWDA1WmJEb3pnT291cnlEc182dEhSWXJNWEtLTWxCZHNQd2pnNTZRMDRVQ09iZ3NwMWxmZFRqVXVHQ1Rwdm1QZnJKbXFQY0xOcFVFaXVNdTdLdzFHbW5Zd19DZE9Rbl9IanJuME1Iams1MGk4M3Z6WjhhdU5VN1JIWWtJdEdrd3pUcXFDRkxQTjRuQmhHNlpoNk1qQ0JnMnoxUGZQZ2Fo?oc=5"
-   },
-   {
-    "t": "France 24: Israeli strike on Gaza kills two medics from Doctors Without Borders",
-    "url": "https://www.france24.com/en/middle-east/20261128-israeli-strike-on-gaza-kills-two-medics-from-doctors-without-borders"
-   },
-   {
-    "t": "France 24: Israeli strike kills two Doctors Without Borders staff in Gaza",
-    "url": "https://www.france24.com/en/israeli-strike-kills-two-doctors-without-borders-staff-in-gaza"
-   },
-   {
-    "t": "The National (via Google News): MSF ‘outraged’ over Israel’s killing of two employees in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZGpLalJfYW1fekFzMmVOOHRvU2FSVWlEeVQ1NjExNFZJUkc3RkVpa2J1ODJFc21seHFxMHRMdEdIR09iMjhRVHdBa1piMVBHd01EbFhOaHU3cTF1TjdRRlhzVUNNQ1o2UE5EMFVPd0lZbElUTFZPaU9kOWtNUE1BNG9DTmdjQTZ1ZlZLVmx6WWZHZGN5dnp2c2E4Y3pJUjE4YldoZkdESEpwSks4QWd6MWhB?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Ukraine’s Attack on Russian Ship in Libya Was Not Coordinated with Partners, Zelenskiy Says",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQN1hjRFhQNzVxd2x5UjFpa1puZUg5RWppTHNuYUR1QmpEUFBpNGhqTXVsWHQ0TURsMGNXcFhtblkwSk56Sl8wWXQxNi1SV1JxOG9SLTBTdzMwZjZnRmpodnFRSWV2V1R6emRINUtGbUdQY3FfMkNBNDRoYkVLU0RQSzMxSGhFUU84VFo4SDNoUGd6TGdFNmltdUNudjhQTWdNODdmRmcxbWxIZnhQSUlaS244TVJ2M3FHUFZFbDFTYnZDdHQ2TTdv?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Report: Russian Military Flotilla Bound for Libya Turns Around After Warship Sunk on November 22",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOYUtqT21hZGtqeENqUlo3X2hCWXZDbDNKWVROS2Z0akxUNlNvN2otY1pjVDFhRnBhTUVKNTJDNEF4Q3JrbDNMeEFlaFV4XzI1LWJxUm9tZXNnSk84X0xUTWJOSHAxN1lMWjQ0Mll2OVNQVi1yTXBwNFFhNDNRNXJLVmlVeGRJRFVxWFdYYnZlWVpvNndtRng1WlhINVE2bC1WMl8tSUtvLWE3M3Nnc1BBT0hmaU1hUHpaNUM3cmJMUQ?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Ukraine’s attack on Russian ship in Libya ‘not coordinated with partners,’ Zelensky says",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOHFMbFpmWDAyZmFQMGFfMEt1ZVE5Q0UtTXlTLW5vZldxVU1jeFItSXdsSnd4dkNUaWtLcnB2TXZzV2xPT2tYdWgzNHBZVGpPWWh6Mk9RT1o3ZjRrWi02SVFHNk5ROUdyMkVuVmZMc0dTTmVvQ0xVV0FGYWRCUEttYWJYQ2RZQ1R5RE12dkZlRHE3Y3lvaFRYWlNtMVNwai1NYWx6YVVRWHFpWDJsTDZSX3RYUVdJM0R0S2tLc29aYkE?oc=5"
-   },
-   {
-    "t": "The National: Italy-Ukraine relations grow tense over attack on Russian warship in Libya",
-    "url": "https://www.thenationalnews.com/news/mena/2026/11/28/italy-ukraine-relations-grow-tense-over-attack-on-russian-warship-in-libya/"
+    "t": "The Washington Post (via Google News): Israeli strike on Gaza kills 2 Doctors Without Borders staff, charity says",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTDZoTFA0TEZyRUhzODNLZ3lIeUdSMXRCMXhJRjNRb2pVVER1dENTVDJ1bnlIdjRWa05VV2R2bFFtU0NmNzdhY0wtTEdwbDk0OVdUMkEwaldmWkJsLWd2VjlrelExTjYwMFlGMUZRMTRRLUJWeHVlZ2lveDVrZkQydEo5TXFQa1pmYjZXdkVKajhzNHNnOXlIU3ZRMnU0MmRRNjlUeW55ejJwRHVyNzN0TlRMUm5aVWJmRy1n?oc=5"
    }
   ]
  },
