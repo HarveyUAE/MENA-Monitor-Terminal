@@ -217,6 +217,24 @@ html.term .watch-toolbar h1 { font-size: .875rem; letter-spacing: .02em; }
 .desk-panel .risk-events { max-height: 16rem; }
 .desk-panel #watchWindow { width: 68px; flex: none; padding-inline: 6px; }
 .desk-panel #alertMini .actx { font-size: .8125rem; }
+.desk-panel #ovChanges, .desk-panel #ev7 { max-height: 16rem; overflow: auto; }
+.desk-panel #rankMini { max-height: 10rem; overflow: auto; }
+#ev7 li { grid-template-columns: 40px minmax(0, 1fr); gap: 7px; padding: 6px 9px; font-size: .8125rem; }
+#ev7 .evd { font-size: 1rem; }
+#ev7 .meta { font-size: .6875rem; gap: 3px 6px; }
+#ev7 .meta .mute { display: none; }
+#scMini .scm { margin-bottom: 8px; }
+#scMini .scm:last-child { margin-bottom: 0; }
+#scMini .pbar { height: 1rem; }
+#scMini .plegend { margin-top: 5px; gap: 2px; font-size: .75rem; }
+#scMini .plegend :is(.conf, .wep), #scMini .scenario-review { display: none; }
+#signals .sig { padding: 6px 9px; font-size: .8125rem; }
+#signals .sig > span:last-child, .corridor-list li p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .corridor-assessed { padding: 4px 9px; border-bottom: 1px solid var(--line); }
 .corridor-assessed:empty { display: none; }
 .corridor-list li + li { border-top: 1px solid var(--line); }
