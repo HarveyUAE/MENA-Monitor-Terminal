@@ -93,7 +93,7 @@
   const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null};
   const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
   const available = id => WORKER || LAYERS.find(l => l[0] === id)?.[5] !== "worker";
-  let map, loadingLib, refreshTimer, popup, saveTimer, styleDark;
+  let map, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, styleDark;
 
   function readHash() {
     const parts = location.hash.slice(1).split("/");
@@ -112,14 +112,13 @@
     saveTimer = setTimeout(() => {
       if (!isActive()) return;
       const layers = state.preset || [...state.layers].join(".");
-      const c = map ? map.getCenter() : {lat:HOME.center[1], lng:HOME.center[0]};
-      const z = map ? map.getZoom() : HOME.zoom;
+      const current = state.view || HOME;
+      const c = map ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
+      const z = map ? map.getZoom() : current.zoom;
       history.replaceState(history.state, "", `#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
     }, 250);
   }
-  // The map is also the landing page, so an empty or unknown hash counts as the map.
-  const KNOWN = new Set([...document.querySelectorAll(".view")].map(v => v.dataset.view).concat(["reports", "countries", "country", "sources", "review", "lenses"]));
-  const isActive = () => { const h = location.hash.slice(1).split("/")[0]; return h === "map" || !KNOWN.has(h); };
+  const isActive = () => location.hash.slice(1).split("/")[0] === "map";
 
   // ---------- data ----------
   function riskScores(desk) {
@@ -502,12 +501,34 @@
     view.querySelectorAll("[data-map-window]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapWindow === state.window)));
     view.querySelectorAll("[data-map-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapPreset === state.preset)));
     $("mapLayerCount").textContent = state.layers.size;
-    const total = timed().length;
-    const updated = Object.values(data.loaded).map(Date.parse).filter(Number.isFinite);
-    const failed = Object.keys(data.errors);
-    $("mapStatus").textContent = `${total} events in ${state.window}` +
-      (updated.length ? ` · updated ${timeFmt.format(Math.max(...updated))} Dubai` : "") +
-      (failed.length ? ` · unavailable: ${failed.join(", ")}` : "");
+    $("mapStatus").textContent = eventStatus(timed().length);
+  }
+  function eventStatus(total) {
+    const enabled = [...state.layers];
+    const feeds = [
+      ["wire", "news wire", enabled.some(id => WIRE.includes(id)), 20],
+      ["maritime", "maritime notices", state.layers.has("maritime"), 20],
+      ["quakes", "earthquakes", state.layers.has("quakes"), 20],
+      ["natural", "natural events", state.layers.has("natural"), 20],
+      ["air", "aircraft", enabled.some(id => id.startsWith("aircraft-")), 20],
+      ["outages", "outages", state.layers.has("outages") && WORKER, 60],
+      ["fires", "satellite fires", state.layers.has("fires") && WORKER, 60],
+      ["gps", "GPS coverage", state.layers.has("gps"), 720],
+    ].filter(([, , active]) => active);
+    const limited = feeds.flatMap(([id, label, , maxAge]) => {
+      const updated = Date.parse(data.loaded[id]);
+      const stale = Number.isFinite(updated) && Date.now() - updated > maxAge * 6e4;
+      if (stale || data.errors[id] && Number.isFinite(updated)) return [label + " delayed"];
+      if (data.errors[id] || checked && !Number.isFinite(updated)) return [label + " unavailable"];
+      return [];
+    });
+    const hasEventLayers = enabled.some(id => WIRE.includes(id) || ["maritime","quakes","natural","aircraft-mil","aircraft-emg","outages"].includes(id));
+    if (!hasEventLayers) return "No event-list layers selected";
+    if (!total && (!checked || refreshing)) return "Checking event sources…";
+    const count = total ? `${total} mapped ${total === 1 ? "item" : "items"} · ${state.window} view` :
+      limited.length ? `No mapped items in available coverage · ${state.window} view` :
+        `No mapped items for selected layers · ${state.window} view`;
+    return count + (limited.length ? ` · ${limited.join(", ")}` : "");
   }
   function renderList() {
     // Emergencies first, then the newest reports; military aircraft follow the reports.
@@ -516,10 +537,13 @@
     $("mapList").innerHTML = items.length ? items.map(i => {
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
-      return `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${color}"></i>
-        <span class="mi-title">${esc(i.title)}</span>
-        <span class="mi-meta">${esc(i.source || "")} · ${esc(when)} · ${esc(i.where || "")}</span></button></li>`;
-    }).join("") : `<li class="mute" style="padding:12px">No events for these layers in the last ${esc(state.window)}.</li>`;
+      const label = `<i style="--c:${color}"></i><span class="mi-title">${esc(i.title)}</span>
+        <span class="mi-meta">${esc(i.source || "")} · ${esc(when)} · ${esc(i.where || "")}</span>`;
+      if (map) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
+      const source = i.event ? `#situation/all/7d/${esc(i.event)}` : safeUrl(i.url);
+      return source ? `<li><a class="map-list-source" href="${esc(source)}"${i.event ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
+        `<li><div class="map-list-source">${label}</div></li>`;
+    }).join("") : `<li class="mute" style="padding:12px">${esc(eventStatus(0))}.</li>`;
   }
 
   function setLayers(ids, preset = "") {
@@ -559,38 +583,58 @@
     }
   });
 
-  async function refresh(force) {
-    $("mapRefresh")?.setAttribute("aria-busy", "true");
+  function refresh(force) {
+    if (refreshing) return refreshing;
+    $("mapRefresh").setAttribute("aria-busy", "true");
     data.errors = {};
-    await Promise.all([loadCore(), loadLive(), loadAir(force), loadWorkerLayers()]).catch(() => {});
-    $("mapRefresh")?.removeAttribute("aria-busy");
-    render();
-    if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
+    refreshing = Promise.allSettled([
+      loadCore().then(render), loadLive().then(render), loadAir(force).then(render), loadWorkerLayers().then(render),
+    ]).finally(() => {
+      checked = true;
+      refreshing = null;
+      $("mapRefresh").removeAttribute("aria-busy");
+      render();
+      if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
+    });
+    renderControls();
+    renderList();
+    return refreshing;
   }
 
-  async function enter() {
+  async function initMap() {
+    await loadLibrary();
+    if (!isActive()) return;
+    styleDark = isDark();
+    map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
+      center:state.view?.center || HOME.center, zoom:state.view?.zoom ?? HOME.zoom, minZoom:2.5, maxZoom:12,
+      attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
+    $("mapHome").hidden = false;
+    map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
+    map.on("load", () => { addLayers(); bindEvents(); render(); });
+    new MutationObserver(() => {
+      if (isDark() !== styleDark && map) {
+        styleDark = isDark();
+        map.setStyle(styleDark ? STYLE.dark : STYLE.light);
+        map.once("styledata", () => { addLayers(); render(); });
+      }
+    }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
+  }
+  function enter() {
     readHash();
-    renderControls();
-    if (!map) {
-      try { await loadLibrary(); }
-      catch { $("mapCanvas").innerHTML = '<p class="empty" style="padding:24px">The map library could not load. Check your connection and reload.</p>'; return; }
-      styleDark = isDark();
-      map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
-        center:state.view?.center || HOME.center, zoom:state.view?.zoom ?? HOME.zoom, minZoom:2.5, maxZoom:12,
-        attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
-      map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
-      map.on("load", () => { addLayers(); bindEvents(); render(); });
-      // Keep the basemap in step with the page theme.
-      new MutationObserver(() => {
-        if (isDark() !== styleDark && map) { styleDark = isDark(); map.setStyle(styleDark ? STYLE.dark : STYLE.light); map.once("styledata", () => { addLayers(); render(); }); }
-      }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
-    } else {
+    if (!refreshTimer) {
+      refresh();
+      refreshTimer = setInterval(() => { if (isActive() && !document.hidden) refresh(); }, 5 * 60e3);
+    }
+    if (map) {
       if (state.view) map.jumpTo(state.view);
       map.resize();
+      render();
+    } else if (!initializingMap) {
+      initializingMap = initMap().catch(() => {
+        $("mapHome").hidden = true;
+        $("mapCanvas").innerHTML = '<p class="empty">The basemap is unavailable. You can still open sources from the event list.</p>';
+      }).finally(() => { initializingMap = null; });
     }
-    if (!data.wire.length || !refreshTimer) await refresh();
-    clearInterval(refreshTimer);
-    refreshTimer = setInterval(() => { if (isActive() && !document.hidden) refresh(); }, 5 * 60e3);
   }
   function route() {
     if (isActive()) enter();

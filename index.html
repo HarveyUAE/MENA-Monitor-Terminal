@@ -587,16 +587,39 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     <div class="themeT" role="group" aria-label="Density"><span>Density</span><button data-den="comfy">Comfy</button><button data-den="compact">Compact</button></div>
   </details>
   <div class="install" id="installBox" hidden><button class="btn sm pri" id="installBtn">Install as Mac app</button><p class="note" style="color:#8fa6bc">Adds live TV player windows and desktop alerts.</p></div>
-  <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div><div><span>Data</span><span id="railFresh">—</span></div></div>
+  <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div><div><span>Desk assessment</span><span id="railFresh">—</span></div></div>
 </aside>
 <nav class="mtabs" id="mtabs" aria-label="Desk sections"></nav>
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview" hidden>
-  <div class="vhead monitor-head"><h1 tabindex="-1">MENA Risk Terminal</h1></div>
+  <header class="risk-home">
+    <div class="risk-intro">
+      <p class="risk-label">MENA Risk Terminal</p>
+      <h1 tabindex="-1">What changed for Gulf risk today?</h1>
+      <p>Follow shipping disruptions and sanctions through to their regional impact.</p>
+    </div>
+    <nav class="risk-actions" aria-label="Risk briefing shortcuts">
+      <a href="#situation/hormuz/72h"><b>Check Hormuz</b><span>Notices and transit context</span></a>
+      <a href="#situation/redsea/72h"><b>Check Red Sea &amp; Suez</b><span>Incidents and routing risk</span></a>
+      <a href="#situation/sanctions/7d"><b>Check Gulf sanctions</b><span>Official notices and linked reporting</span></a>
+      <a href="#brief"><b>Brief my team</b><span>Daily outlook and copy for email</span></a>
+    </nav>
+  </header>
+  <section class="risk-focus" aria-labelledby="riskFocusTitle">
+    <div class="risk-focus-head">
+      <div><h2 id="riskFocusTitle">Developments in the past 24 hours</h2><p id="riskCoverage" role="status">Checking source coverage…</p></div>
+      <div class="acts"><button class="btn sm" type="button" id="riskCheck">Check now</button><a class="btn sm" href="#situation/all/72h">Open situation monitor</a></div>
+    </div>
+    <div id="riskEvents" class="risk-events"><p class="empty">Loading developments…</p></div>
+  </section>
+  <section class="card risk-hormuz" aria-labelledby="riskHormuzTitle">
+    <div class="ch"><h2 id="riskHormuzTitle">Hormuz status and traffic</h2><a class="more" href="#map/24h/shipping/26.3,56.3,5.5">Open shipping map</a></div>
+    <div class="pad" id="riskHormuz"><p class="mute">Loading the desk’s corridor assessment…</p></div>
+  </section>
   <div class="monitor-grid">
     <section class="card monitor-wire" aria-labelledby="monitorWireTitle">
-      <div class="ch"><h2 id="monitorWireTitle">Latest developments</h2><a class="more" href="#wires">Open full wire</a></div>
+      <div class="ch"><h2 id="monitorWireTitle">Regional wire highlights</h2><a class="more" href="#wires">Open full wire</a></div>
       <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
       <ul class="list" id="topNews"><li class="empty">Loading headlines…</li></ul>
     </section>
@@ -606,7 +629,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     </section>
   </div>
   <nav class="monitor-links" aria-label="Explore the terminal">
-    <a class="btn pri" href="#situation">Situation monitor</a>
     <button class="btn" id="overviewMapJump" type="button">Risk map</button>
     <a class="btn" href="#markets">Markets</a>
     <a class="btn" href="#alerts">Alerts</a>
@@ -667,7 +689,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   </details>
 </section>
 
-<section class="view mapview" data-view="map">
+<section class="view mapview" data-view="map" hidden>
   <div class="map-bar">
     <h1 tabindex="-1">Live map</h1>
     <div class="map-chips" role="group" aria-label="Time window"><button type="button" data-map-window="1h">1h</button><button type="button" data-map-window="6h">6h</button><button type="button" data-map-window="24h">24h</button><button type="button" data-map-window="48h">48h</button><button type="button" data-map-window="7d">7d</button></div>
@@ -677,7 +699,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   </div>
   <div class="map-shell">
     <aside class="map-layers" aria-label="Map layers"><button class="btn sm" type="button" id="mapLayerToggle">Layers <b id="mapLayerCount"></b></button><div id="mapLayers"></div></aside>
-    <div class="map-stage"><div id="mapCanvas" role="region" aria-label="Interactive map of MENA risk events"></div><button class="btn sm" type="button" id="mapHome">Reset view</button></div>
+    <div class="map-stage"><div id="mapCanvas" role="region" aria-label="Interactive map of MENA risk events"></div><button class="btn sm" type="button" id="mapHome" hidden>Reset view</button></div>
     <aside class="map-feed" aria-label="Events on the map"><h2>Live events</h2><ol id="mapList"></ol></aside>
   </div>
 </section>
@@ -974,17 +996,17 @@ const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))s
 
 /* ---------- navigation ---------- */
 const IC={map:"M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM12 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",situation:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
-const NAV=[["Monitor",[["map","Live map"],["overview","Overview"],["situation","Situation"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
+const NAV=[["Monitor",[["overview","Gulf risk today"],["situation","Situation"],["map","Live map"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
 const ALIAS={reports:"brief",countries:"scorecards",country:"scorecards",sources:"markets",review:"method",lenses:"theatres"};
 const LBL=Object.fromEntries(NAV.flatMap(g=>g[1]));
 const badges={};
 function renderNav(){$("nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[id]}"/></svg>${n}${badges[id]?`<span class="bdg ${id==="alerts"?"al":""}" aria-label="${badges[id]} new">${badges[id]}</span>`:""}</a>`).join("")).join("");
-  $("mtabs").innerHTML=[["map","Map"],["overview","Overview"],["situation","Situation"],["brief","Brief"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
+  $("mtabs").innerHTML=[["overview","Today"],["situation","Situation"],["map","Map"],["brief","Brief"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
   $("sheet").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}<span>${badges[id]?badges[id]+" new":"›"}</span></a>`).join("")).join("");
   markNav()}
 function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelectorAll("#nav a,#mtabs a,#sheet a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
-const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"map"};
+const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"overview"};
 let pendingCountry=null;
 let routedView;
 function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;
@@ -1924,6 +1946,7 @@ $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).f
 
 /* ---------- freshness and data ---------- */
 function renderOverviewChanges(){
+  document.dispatchEvent(new Event("mena:desk-updated"));
   const panel=$("ovChanges"),expanded=panel.querySelector("details")?.open;
   if(!snap){panel.innerHTML='<p class="mute">Desk assessment unavailable.</p>';return}
   const signals=new Map();
