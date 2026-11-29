@@ -14,7 +14,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 The browser checks the full wire and the edge fast feed in parallel every three minutes while visible. A manual check also tries seven existing publisher feeds through the [Hexlet All Origins RSS relay](https://github.com/Hexlet/hexlet-allorigins) when the edge feed is unavailable. Automatic checks use the relay if the last successful full collection is at least nine minutes old or the full check is degraded. The wire labels the coverage and check time, while each story keeps its publisher timestamp.
 
-The **Regional watch** pairs the map with the **Regional wire**. Latest orders deduplicated news by publication time. Priority surfaces material or corroborated stories, and the separate Situation panel keeps the source-linked records for Hormuz, Red Sea and Suez, and Gulf sanctions. Theatre severity expands from a one-line summary. The main navigation and menu link to the full map, country scorecards, alerts, scenarios, markets, analysis and live TV.
+**Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. All workspaces use the same terminal typography, with automatic, light and dark color schemes.
 
 ## Key capabilities
 

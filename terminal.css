@@ -1,5 +1,4 @@
 :root {
-  --desk-mono: "IBM Plex Mono", monospace;
   --terminal-height: 44px;
 }
 html.term {
@@ -21,10 +20,37 @@ html.term {
   --scrollbar-track: var(--bg);
   --scrollbar-thumb: light-dark(#898d85, #555a51);
 }
-html.term .grid { gap: 8px; }
+html.term body { font: .875rem/1.52 var(--desk-mono); }
+html.term .grid { gap: 6px; }
+html.term .vhead {
+  align-items: center;
+  min-height: 42px;
+  margin-bottom: 6px;
+  padding: 7px 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+html.term .vhead h1 { font-size: 1rem; }
+html.term .vhead p { font-size: .8125rem; line-height: 1.45; }
+html.term .vtabs { gap: 4px; margin-bottom: 6px; }
+html.term .ch > :is(h2, h3), .watch-panel-head h2 {
+  font: 600 .8125rem/1.25 var(--desk-mono);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+html.term .ch a.more, .watch-panel-head .more { font-size: .75rem; font-weight: 600; }
+html.term .brief, html.term .reps, html.term .sit-grid, html.term .tvgrid { gap: 6px; }
+html.term .item .t, html.term .watch-event-title, html.term .sit-row-title { font: 600 .875rem/1.36 var(--desk-mono); }
+html.term .item .meta, html.term .watch-event-meta, html.term .sit-meta { font: .75rem/1.35 var(--desk-mono); }
+html.term :is(#bBody, .rbody, .drawer) :is(p, li) { line-height: 1.6; }
+html.term :is(.map-stage, .map-layers, .map-feed) { border-radius: 3px; }
+html.term :is(.map-bar, .map-feed, .map-layers) { font-family: var(--desk-mono); }
+html.term .map-chips button { border-radius: 3px; }
+html.term .map-chips button[aria-pressed="true"] { background: var(--panel2); color: var(--data); border-color: var(--data); }
 html.term .card, html.term .btn { border-radius: 3px; }
 html.term .ch { background: var(--panel2); }
-html.term .ch h2, html.term .ch h3 { color: var(--ink); letter-spacing: .05em; }
+html.term .ch h2, html.term .ch h3 { color: var(--ink); }
 html.term .btn[aria-pressed="true"], html.term .tabs .btn[aria-pressed="true"],
 html.term .filters .btn[aria-pressed="true"], html.term .preset button[aria-pressed="true"] {
   background: color-mix(in srgb, var(--data) 13%, var(--panel));
@@ -122,14 +148,18 @@ html.term .watch-toolbar h1 { font-size: .875rem; letter-spacing: .02em; }
 }
 .watch-grid {
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, calc(var(--watch-map-height) + 62px));
+  grid-template-rows: clamp(360px, 45vh, 455px);
 }
-.watch-grid, .watch-summary { gap: 6px; margin-bottom: 6px; }
+.watch-grid { gap: 6px; margin-bottom: 6px; }
 .watch-map, .monitor-wire { min-height: 0; }
 .watch-map .map-bar { gap: 3px 8px; font-family: var(--desk-mono); }
 .watch-map .map-bar h2, .watch-panel-head h2 { font: 600 .8125rem/1.25 var(--desk-mono); text-transform: uppercase; }
 .watch-map .map-bar .btn { font-family: inherit; }
 .watch-map .map-stage { border-radius: 0 0 2px 2px; }
+@media (min-width: 761px) {
+  .watch-map .mapview { display: flex; flex-direction: column; height: 100%; }
+  .watch-map .map-shell { flex: 1; height: auto; min-height: 0; }
+}
 .monitor-wire { display: flex; flex-direction: column; }
 .monitor-wire .watch-panel-head { min-height: 40px; gap: 5px 8px; flex-wrap: wrap; }
 .wire-modes { display: flex; gap: 3px; margin-inline-start: auto; }
@@ -143,10 +173,74 @@ html.term .watch-toolbar h1 { font-size: .875rem; letter-spacing: .02em; }
 .monitor-wire .item .meta { font: .75rem/1.35 var(--desk-mono); gap: 3px 8px; }
 .monitor-wire .item .meta time { color: var(--data); }
 .monitor-wire .item:last-child { border-bottom: 0; }
-.watch-summary { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .72fr); }
-.watch-summary .ov-changes { margin: 0; }
-.watch-summary #watchWindow { width: 68px; flex: none; padding-inline: 6px; }
-.watch-summary .risk-events { max-height: 15rem; }
+.watch-tape {
+  display: grid;
+  grid-template-columns: 154px minmax(0, 1fr);
+  margin-bottom: 6px;
+}
+.watch-tape .watch-panel-head {
+  align-content: center;
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.watch-tape #watchMarket {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(145px, 1fr));
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.watch-tape li { min-width: 0; }
+.watch-tape li + li { border-left: 1px solid var(--line); }
+.watch-tape .empty { grid-column: 1 / -1; padding: 8px; }
+.watch-tape button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 5px 8px;
+  background: var(--panel);
+  border: 0;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+.watch-tape button:hover, .corridor-list a:hover { background: var(--panel2); }
+.watch-tape button strong { font-size: .9375rem; line-height: 1.18; }
+.watch-tape button strong small { font-size: .75rem; color: var(--mute); }
+.watch-observed { color: var(--mute); font-size: .6875rem; }
+.ovgrid > .desk-panel { order: var(--panel-order, 0); }
+.desk-panel .pad { padding: 8px 10px; }
+.desk-panel .desk-time { color: var(--mute); margin-bottom: 5px; font-size: .75rem; }
+.desk-panel .risk-events { max-height: 16rem; }
+.desk-panel #watchWindow { width: 68px; flex: none; padding-inline: 6px; }
+.desk-panel #alertMini .actx { font-size: .8125rem; }
+.corridor-assessed { padding: 4px 9px; border-bottom: 1px solid var(--line); }
+.corridor-assessed:empty { display: none; }
+.corridor-list li + li { border-top: 1px solid var(--line); }
+.corridor-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 9px;
+  min-height: max(30px, var(--target-size));
+  color: var(--ink);
+  text-decoration: none;
+}
+.corridor-list li p { color: var(--mute); padding: 0 9px 6px; font-size: .75rem; line-height: 1.4; }
+.corridor-status { color: var(--mute); font-size: .75rem; font-weight: 650; }
+.corridor-status[data-status="Open"] { color: var(--good); }
+.corridor-status[data-status="Conditional"] { color: var(--amber); }
+.corridor-status:is([data-status="Restricted"], [data-status="Closed"]) { color: var(--bad); }
+.desk-resources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+.desk-resources .risk-hormuz .pad { padding: 8px 10px; }
+.wire-tools { margin-bottom: 6px; }
+.wire-tools > :not(summary) { margin: 6px; }
+#countryNews { max-height: 24rem; overflow: auto; }
+#layoutBtn[aria-expanded="true"] { color: var(--data); border-color: var(--data); }
 html .sev-strip { margin-bottom: 6px; }
 .sev-strip summary { min-height: 38px; list-style: none; cursor: pointer; justify-content: flex-start; flex-wrap: wrap; }
 .sev-strip summary::-webkit-details-marker { display: none; }
@@ -158,7 +252,6 @@ html .sev-strip { margin-bottom: 6px; }
 @media (max-width: 1060px) {
   .terminal-bar { gap: 0 8px; }
   .terminal-nav a { padding-inline: 7px; }
-  .watch-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   html { --terminal-height: 40px; scroll-padding-top: calc(var(--terminal-height) + 40px + env(safe-area-inset-top, 0px)); }
@@ -168,8 +261,14 @@ html .sev-strip { margin-bottom: 6px; }
   .terminal-actions kbd { display: none; }
   .watch-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .watch-grid .monitor-wire { order: -1; max-height: 19rem; }
-  .watch-summary { grid-template-columns: minmax(0, 1fr); }
-  .watch-summary .risk-events { max-height: 20rem; overflow: auto; }
+  .watch-tape { grid-template-columns: minmax(0, 1fr); }
+  .watch-tape .watch-panel-head { justify-content: space-between; border-right: 0; border-bottom: 1px solid var(--line); }
+  .watch-tape #watchMarket { grid-template-columns: repeat(5, minmax(132px, 1fr)); }
+  .desk-panel .risk-events { max-height: 18rem; overflow: auto; }
   .sev-strip summary { padding-block: 6px; }
   .sev-strip .sev-sum { flex: 1 0 100%; order: 1; }
+}
+
+@media (max-width: 1180px) {
+  .editing [data-lw], .editing [data-lh], .editing .rsz { display: none; }
 }
