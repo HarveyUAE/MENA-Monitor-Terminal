@@ -165,8 +165,8 @@
       element.textContent = text;
     }
     function renderHormuz() {
-      if (!homeActive()) return;
       const panel = byId("riskHormuz");
+      if (!panel) return;
       const expanded = Boolean(panel.querySelector("details")?.open);
       const snapshot = desk();
       const corridor = snapshot?.chokepoints?.hormuz;
