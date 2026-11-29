@@ -6,11 +6,16 @@ One free Cloudflare Worker that does four jobs for the terminal:
 |---|---|---|
 | Runs the headline and situation refreshes every 15 minutes, because GitHub's own scheduler skips many runs | cron | `GITHUB_TOKEN` |
 | Live **Ask the desk** on the public site, answered by Gemini and streamed | `POST /ask` | `GEMINI_API_KEY` |
+| Live headlines between the 15-minute full checks: ~30 fast feeds, filtered like the main wire, cached 150 seconds; failing feeds rest 5 to 60 minutes | `/wire` | nothing |
 | Flight data for the map without the public relay | `/adsb/...` | nothing |
 | Satellite fire detections layer | `/firms` | `FIRMS_MAP_KEY` (optional) |
 | Internet outages layer | `/outages` | `RADAR_TOKEN` (optional) |
 
 Keys live only in the Worker's secrets. The browser never sees them. Each optional route answers `501` until its key is set, and the map hides that layer.
+
+## Automatic deploys
+
+Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The worker's own secrets stay in Cloudflare.
 
 ## Deploy from the Cloudflare dashboard (about 10 minutes)
 
