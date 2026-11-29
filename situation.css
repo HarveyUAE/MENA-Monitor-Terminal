@@ -50,10 +50,9 @@ html.term .watch-toolbar h1,.watch-toolbar h1{font-size:1.1rem;margin-right:4px;
 .watch-scopes,.watch-tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .watch-tools{margin-inline-start:auto}
 .watch-toolbar .btn[aria-pressed="true"]{background:var(--data);color:var(--onData);border-color:var(--data)}
-.watch-grid,.watch-summary,.watch-lower{display:grid;gap:8px;margin-bottom:8px}
+.watch-grid,.watch-summary{display:grid;gap:8px;margin-bottom:8px}
 .watch-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--watch-map-height:clamp(330px,43vh,435px)}
 .watch-summary{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-.watch-lower{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
 .watch-panel-head{min-height:35px;justify-content:space-between;padding:5px 9px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .watch-panel-head h2{font-size:.88rem;line-height:1.15}
 .watch-panel-head a,.map-open-full{font-size:.77rem;font-weight:650;white-space:nowrap}
@@ -85,10 +84,6 @@ html.term .watch-toolbar h1,.watch-toolbar h1{font-size:1.1rem;margin-right:4px;
 .watch-markets button span small{display:block;margin-top:2px;font-size:.68rem;color:var(--mute);font-weight:400}
 .watch-markets strong{font:600 .88rem/1.2 "IBM Plex Mono",monospace;text-align:end}
 .watch-markets strong small{font-size:.7rem;color:var(--mute)}
-.watch-workspaces nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.watch-workspaces nav a{display:flex;flex-direction:column;gap:2px;padding:7px 9px;min-height:max(var(--target-size),46px);border-bottom:1px solid var(--line);text-decoration:none}
-.watch-workspaces nav a:hover{background:var(--panel2)}
-.watch-workspaces nav a span{font-size:.75rem;color:var(--mute)}
 .watch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html.watch-active .main{padding-top:max(10px,env(safe-area-inset-top));padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
 html.watch-active .inner{max-width:1600px}
@@ -106,7 +101,7 @@ html.watch-active .inner{max-width:1600px}
   .watch-toolbar h1{flex:1}
   .watch-toolbar .watch-scopes{order:3;width:100%;margin:0}
   .watch-toolbar .btn{padding-inline:7px;font-size:.76rem}
-  .watch-grid,.watch-summary,.watch-lower{grid-template-columns:minmax(0,1fr)}
+  .watch-grid,.watch-summary{grid-template-columns:minmax(0,1fr)}
   .watch-grid{--watch-map-height:250px}
   .risk-events{max-height:none;overflow:visible}
 }

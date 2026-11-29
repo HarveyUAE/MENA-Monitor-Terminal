@@ -15,7 +15,7 @@ Keys live only in the Worker's secrets. The browser never sees them. Each option
 
 ## Automatic deploys
 
-Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The worker's own secrets stay in Cloudflare.
+Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The workflow checks the deployed commit revision and that the site's origin can access a recent `/wire` result. If either deployment credential is missing, the workflow reports the missing secret. The worker's own secrets stay in Cloudflare.
 
 ## Deploy from the Cloudflare dashboard (about 10 minutes)
 

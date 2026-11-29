@@ -38,9 +38,13 @@ export default {
     try {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          refresh: !!env.GITHUB_TOKEN, wire: true}, cors, 0);
+          refresh: !!env.GITHUB_TOKEN, wire: true, ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
-      if (path === "/wire" && request.method === "GET") return json(await wire(ctx), cors, 60);
+      if (path === "/wire" && request.method === "GET") {
+        const data = await wire(ctx);
+        const available = data.sources.reachable > 0;
+        return json(data, cors, available ? 60 : 0, available ? 200 : 503);
+      }
       if (path.startsWith("/adsb/") && request.method === "GET") return await adsb(path, cors, ctx);
       if (path === "/firms" && request.method === "GET") return await firms(env, cors, ctx);
       if (path === "/outages" && request.method === "GET") return await outages(env, cors, ctx);
@@ -62,13 +66,15 @@ function json(data, cors, maxAge, status = 200) {
 }
 
 // Edge cache keyed on a synthetic URL so different routes never collide.
-async function cached(key, seconds, ctx, produce) {
+async function cached(key, seconds, ctx, produce, shouldCache = () => true) {
   const cache = caches.default;
   const req = new Request("https://mena-cache.internal/" + key);
   const hit = await cache.match(req);
   if (hit) return hit.json();
   const data = await produce();
-  ctx.waitUntil(cache.put(req, new Response(JSON.stringify(data), {headers: {"Cache-Control": `public, max-age=${seconds}`}})));
+  if (shouldCache(data)) {
+    ctx.waitUntil(cache.put(req, new Response(JSON.stringify(data), {headers: {"Cache-Control": `public, max-age=${seconds}`}})));
+  }
   return data;
 }
 
@@ -267,6 +273,10 @@ const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|w
   ["Markets", /\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|PIF|Mubadala|ADIA|QIA|Tadawul|market\w*|budget|deal\w*|billion)\b/gi],
   ["Diplomacy", /\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|UN\b|United Nations|election\w*|parliament|court)\b/gi]];
 
+const WIRE_CACHE_SECONDS = 150;
+const WIRE_CONNECTIONS = 6;
+const WIRE_DEADLINE_MS = 9500;
+const FEED_DEADLINE_MS = 3500;
 const wireState = {at: 0, data: null, pending: null, breaker: new Map()};
 
 function decode(s) {
@@ -319,18 +329,26 @@ export function wireItems(feed, entries, now = Date.now()) {
   return rows;
 }
 
-async function readFeed(feed) {
+async function readFeed(feed, deadline) {
+  if (deadline.aborted) return {skipped: true};
   const key = feed[1];
   const b = wireState.breaker.get(key);
   if (b && b.until > Date.now()) return {skipped: true};
   try {
     const r = await fetch(feed[1], {headers: {"User-Agent": "Mozilla/5.0 (compatible; MENARiskTerminal/1.0)", Accept: "application/rss+xml, application/xml, text/xml"},
-      signal: AbortSignal.timeout(8000)});
+      signal: AbortSignal.any([deadline, AbortSignal.timeout(FEED_DEADLINE_MS)])});
     if (!r.ok) throw new Error("HTTP " + r.status);
-    const rows = wireItems(feed, parseFeed(await r.text()));
+    const xml = await r.text();
+    // A publisher challenge or error page can return 200 and must not count as reachable RSS.
+    const root = xml.trimStart().replace(/^(?:<\?[\s\S]*?\?>\s*|<!--[\s\S]*?-->\s*)*/, "");
+    if (!/^(?:<!doctype\s+(?:rss|feed|rdf:rdf)\b[^>]*>\s*)?<(?:rss|feed|rdf:rdf)(?=[\s>])/i.test(root)) {
+      throw new Error("Not an RSS or Atom feed");
+    }
+    const rows = wireItems(feed, parseFeed(xml));
     wireState.breaker.delete(key);
     return {rows};
   } catch (error) {
+    if (deadline.aborted) return {error: "Wire refresh deadline"};
     // Rest a failing feed for 5, 10, 20 ... up to 60 minutes.
     const fails = (b?.fails || 0) + 1;
     wireState.breaker.set(key, {fails, until: Date.now() + Math.min(5 * 2 ** (fails - 1), 60) * 60e3});
@@ -339,7 +357,16 @@ async function readFeed(feed) {
 }
 
 export async function buildWire(feeds = WIRE_FEEDS) {
-  const results = await Promise.all(feeds.map(readFeed));
+  const deadline = AbortSignal.timeout(WIRE_DEADLINE_MS);
+  const results = new Array(feeds.length);
+  let nextFeed = 0;
+  const readQueue = async () => {
+    while (nextFeed < feeds.length) {
+      const index = nextFeed++;
+      results[index] = await readFeed(feeds[index], deadline);
+    }
+  };
+  await Promise.all(Array.from({length: Math.min(WIRE_CONNECTIONS, feeds.length)}, readQueue));
   const seen = new Set(), items = [];
   for (const r of results) for (const x of r.rows || []) {
     const k = x.url.split("#")[0] + "|" + x.title.toLowerCase();
@@ -353,10 +380,14 @@ export async function buildWire(feeds = WIRE_FEEDS) {
 }
 
 async function wire(ctx) {
-  if (wireState.data && Date.now() - wireState.at < 150e3) return wireState.data;
+  if (wireState.data && Date.now() - wireState.at < WIRE_CACHE_SECONDS * 1000) return wireState.data;
   if (!wireState.pending) {
-    wireState.pending = cached("wire-v1", 150, ctx, () => buildWire()).then(data => {
-      wireState.data = data; wireState.at = Date.parse(data.generatedAt) || Date.now(); return data;
+    wireState.pending = cached("wire-v2", WIRE_CACHE_SECONDS, ctx, () => buildWire(), data => data.sources.reachable > 0).then(data => {
+      if (data.sources.reachable) {
+        wireState.data = data;
+        wireState.at = Date.parse(data.generatedAt) || Date.now();
+      }
+      return data;
     }).finally(() => { wireState.pending = null; });
   }
   return wireState.pending;

@@ -3,7 +3,7 @@ name: Deploy edge worker
 # Deploys worker/ to Cloudflare whenever it changes on main. Needs two repository secrets:
 #   CLOUDFLARE_API_TOKEN  (Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" template)
 #   CLOUDFLARE_ACCOUNT_ID (Cloudflare dashboard → Workers & Pages → Account ID on the right)
-# Without them the job runs the tests and stops, so nothing breaks. Worker secrets (GEMINI_API_KEY,
+# Without them the job reports that deployment was blocked. Worker secrets (GEMINI_API_KEY,
 # GITHUB_TOKEN and the optional keys) stay in Cloudflare and are not touched by a deploy.
 
 on:
@@ -33,22 +33,31 @@ jobs:
       - name: Test the worker
         run: node --test worker/test.mjs
       - name: Check Cloudflare credentials
-        id: creds
         env:
           TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
-          else echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set, so the worker was tested but not deployed."; fi
+          missing=0
+          if [ -z "$TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN must be configured in repository Actions secrets."
+            missing=1
+          fi
+          if [ -z "$ACCOUNT" ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID must be configured in repository Actions secrets."
+            missing=1
+          fi
+          exit "$missing"
       - name: Deploy to Cloudflare
-        if: steps.creds.outputs.ok == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
+          vars: BUILD_REVISION
+        env:
+          BUILD_REVISION: ${{ github.sha }}
       - name: Confirm the live worker
-        if: steps.creds.outputs.ok == 'true'
-        run: |
-          sleep 10
-          curl -fsS https://mena-desk.mena-terminal.workers.dev/health
+        env:
+          WORKER_URL: https://mena-desk.mena-terminal.workers.dev
+          BUILD_REVISION: ${{ github.sha }}
+        run: node worker/verify-deploy.mjs

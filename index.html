@@ -20,12 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an analyst terminal for think-tank and bank risk teams, read daily, defended in committee
-   IDEA an intelligence morning book: navy rail of rooms; every number traceable to a graded source in one click
-   PICTURE the command centre's risk map beside alerts, signals and the scenario bar; rooms for scenarios (multi-asset ranges), scorecards (tinted heatmap, radar, compare), wires and analysis
-   COLOUR navy rail; white / deep navy content; one teal for data; green→red only for risk, tinted not saturated
-   TYPE IBM Plex Sans (UI), Plex Sans Condensed (headings, figures), Source Serif 4 for long reading only
-   LAYOUT 236px rail + content ≤1360 on desktop; 761–1180 two-up cards; phone: top bar with 5 tabs + More sheet, map and live TV near the top */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0a1520);--panel:light-dark(#ffffff,#111f2e);--panel2:light-dark(#f6f8fb,#152639);--line:light-dark(#e1e6ed,#223548);--ink:light-dark(#0e1b29,#e8eef5);--mute:light-dark(#4a5768,#a6b8ca);--data:light-dark(#0a6f7a,#4fc3cf);--onData:light-dark(#ffffff,#06262b);--bad:light-dark(#b42318,#f07167);--good:light-dark(#1f7a4a,#4cc38a);--rail:#0b1928;--rail2:#12263a;--railink:#cfdbe7;--land:light-dark(#e6ebf0,#1a2e42);--landk:light-dark(#cfd8e1,#2a4560);--sea:light-dark(#f8fbfd,#0d1c2b);--new:#4fc3cf;--scrollbar-track:light-dark(#e8edf3,#0e1824);--scrollbar-thumb:light-dark(#768699,#586c82);--target-size:24px}
 :root:has(> head > meta[name="color-scheme"][content="light"]),:root[data-theme=light]{color-scheme:light}
 :root:has(> head > meta[name="color-scheme"][content="dark"]),:root[data-theme=dark]{color-scheme:dark}
@@ -67,7 +61,6 @@ button{font-family:inherit}
 .clock div{display:flex;justify-content:space-between}
 .clock b{color:#fff;font-variant-numeric:tabular-nums;font-weight:600}
 .install{margin:10px 4px 0;font-size:13px}
-.mtabs{display:none}
 .main{min-width:0;padding:calc(20px + env(safe-area-inset-top,0px)) max(2.4vw,16px,env(safe-area-inset-right,0px)) 48px max(2.4vw,16px)}
 .inner{max-width:1360px;margin:0 auto}
 .vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
@@ -365,9 +358,6 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .cmd button{all:unset;display:block;width:100%;box-sizing:border-box;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14.5px}
 .cmd button small{display:block;color:var(--mute);font-size:12.5px}
 .cmd button[aria-selected=true],.cmd button:hover{background:var(--panel2)}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--panel);border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow-y:auto}
-.sheet .grp{color:var(--mute);padding:10px 4px 4px}
-.sheet a{display:flex;justify-content:space-between;padding:11px 6px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
 .fresh{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px}
 .fresh b{color:var(--ink);font-weight:600}.fresh.old{border-color:#e0a21b;background:color-mix(in srgb,#e0a21b 8%,var(--panel))}
 .ticker{--ticker-gap:36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
@@ -384,7 +374,7 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .ticker-nav .ib{justify-content:center;min-width:32px;font-size:20px;line-height:1;border-color:var(--line);color:var(--ink)}
 .ticker-pause svg{width:14px;height:14px}
 .ticker-pause[data-paused=true] .pause-icon,.ticker-pause:not([data-paused=true]) .play-icon{display:none}
-.ticker-count{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);min-width:7ch;text-align:center}
+.ticker-count{font:500 12px var(--desk-mono);color:var(--mute);min-width:7ch;text-align:center}
 @media(max-width:760px),(any-pointer:coarse){.ticker-nav .ib,.overview-tv #overviewPlay{min-inline-size:44px;min-block-size:44px}}
 @media(max-width:600px){.ticker{grid-template-columns:minmax(0,1fr) auto}.ticker-headline{grid-column:1/-1;grid-row:2}.ticker-nav{grid-column:2;grid-row:1}}
 mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
@@ -425,35 +415,34 @@ html.term body{font-size:15px}
 html.term .card{border-radius:6px;border-color:var(--line)}
 html.term .grid{gap:10px}
 html.term .ch{min-block-size:38px;padding:7px 12px;background:linear-gradient(var(--panel2),var(--panel))}
-html.term .ch h2,html.term .ch h3{font:600 12px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
-html.term .ch p,html.term .ch a.more{font-family:"IBM Plex Mono",monospace;font-size:11px}
-html.term .kpi .lab{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
-html.term .num,html.term .alrt .v,html.term .rrow b,html.term .heat td,html.term .meta time,html.term .clock b,html.term .fresh{font-family:"IBM Plex Mono",monospace}
+html.term .ch h2,html.term .ch h3{font:600 12px/1.2 var(--desk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+html.term .ch p,html.term .ch a.more{font-family:var(--desk-mono);font-size:11px}
+html.term .kpi .lab{font:500 10.5px var(--desk-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+html.term .num,html.term .alrt .v,html.term .rrow b,html.term .heat td,html.term .meta time,html.term .clock b,html.term .fresh{font-family:var(--desk-mono)}
 html.term .num{font-weight:600;letter-spacing:-.02em}
 html.term .headline{font:500 clamp(16px,1.4vw,18px)/1.45 "IBM Plex Sans",sans-serif;color:var(--ink)}
-html.term h1{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(20px,1.9vw,24px);letter-spacing:.02em;text-transform:uppercase}
+html.term h1{font-family:var(--desk-mono);font-weight:600;font-size:clamp(20px,1.9vw,24px);letter-spacing:.02em;text-transform:uppercase}
 html.term .vhead{margin-bottom:10px}
-html.term .ticker{border-radius:6px;margin-bottom:8px}html.term .ticker .lbl{background:var(--amber);color:light-dark(#ffffff,#1a1000);font-family:"IBM Plex Mono",monospace}
+html.term .ticker{border-radius:6px;margin-bottom:8px}html.term .ticker .lbl{background:var(--amber);color:light-dark(#ffffff,#1a1000);font-family:var(--desk-mono)}
 html.term .btn{border-radius:5px}html.term .btn[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .preset button[aria-pressed=true]{background:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .nav a[aria-current=page]{background:#121a23;box-shadow:inset 3px 0 0 var(--amber)}
-html.term .mtabs a[aria-current=page]{background:#121a23;color:var(--amber)}
 html.term .item .t{font-weight:500}
 html.term .tape .kpi{border-color:var(--line)}
 html.term .mapcard .ctrl .btn{background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--mute);border-color:var(--line)}html.term .mapcard .ctrl .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
 html.term .tabs .btn[aria-pressed=true],html.term .filters .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
 html.term .fresh{background:transparent;border-color:var(--line);font-size:11.5px}
-html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:"IBM Plex Mono",monospace}
+html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:var(--desk-mono)}
 .topmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:8px;font-size:12px}
 .topmeta .snapban{margin:0;padding:0;border:0;background:none;font-size:11.5px;color:var(--mute)}
 .topmeta .fresh{margin:0;padding:0;border:0;background:none;gap:8px 12px}
 .topmeta .fresh.old{color:light-dark(#7a4f00,#f0c35a)}
 .since{position:relative;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:12.5px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--data) 35%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--data) 6%,var(--panel));margin-bottom:8px}
 .since b{font-weight:700}
-.since .lbl2{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--amber,var(--data))}
+.since .lbl2{font:600 11px var(--desk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber,var(--data))}
 .chipw{position:relative}
 .chipw>button{all:unset;cursor:pointer;font:500 13px "IBM Plex Sans",sans-serif;color:var(--ink);border-bottom:1px dashed var(--mute);padding:2px 0}
-.chipw>button b{font-family:"IBM Plex Mono",monospace;color:var(--data);margin-right:4px}
+.chipw>button b{font-family:var(--desk-mono);color:var(--data);margin-right:4px}
 .chipw .pop2::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 .chipw .pop2{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:45;width:min(420px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:6px}
 .chipw:hover .pop2,.chipw:focus-within .pop2{display:block}
@@ -476,7 +465,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:"I
 .bluf>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bluf>summary::-webkit-details-marker{display:none}
 .bluf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.bluf-grid h4{font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+.bluf-grid h4{font:600 11px var(--desk-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
 .bluf-grid ul{margin:0;padding-left:16px;font-size:13px}.bluf-grid li{margin:3px 0}
 @media(max-width:900px){.bluf-grid{grid-template-columns:minmax(0,1fr)}}
 dialog.kbd{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0;max-width:min(560px,94vw);width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -484,8 +473,8 @@ dialog.kbd::backdrop{background:rgba(6,14,24,.55);backdrop-filter:blur(2px)}
 dialog.kbd .kd-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
 dialog.kbd .kd-b{padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;font-size:13.5px}
 dialog.kbd .kd-r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
-dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:1px 6px}
-.bstress{display:inline-flex;align-items:center;gap:5px;font:600 11.5px "IBM Plex Mono",monospace;padding:1px 7px;border-radius:4px}
+dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:1px 6px}
+.bstress{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--desk-mono);padding:1px 7px;border-radius:4px}
 .bstress.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .bstress.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
 :where([data-density="compact"]) .grid{gap:8px}
@@ -524,7 +513,7 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 .editing [data-pid] .ch{cursor:grab}
 .editing [data-pid].dragover{outline:2px solid var(--amber,var(--data))}
 .pctl{display:none;gap:4px;align-items:center;margin-left:8px}.editing .pctl{display:inline-flex}
-.pctl button{all:unset;cursor:pointer;font:600 11px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:18px}.pctl button:hover{color:var(--ink)}
+.pctl button{all:unset;cursor:pointer;font:600 11px var(--desk-mono);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:18px}.pctl button:hover{color:var(--ink)}
 .rsz{display:none;position:absolute;right:2px;bottom:2px;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--amber,var(--data)) 50%);border-radius:0 0 5px 0;z-index:5}.editing .rsz{display:block}
 @media(max-width:1280px){.tape{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi:nth-child(4n){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 @media(max-width:1180px){.c8,.c7{grid-column:span 12}.c6,.c5,.c4,.c3{grid-column:span 6}.ths,.lens{grid-template-columns:repeat(2,minmax(0,1fr))}.trigs{grid-template-columns:minmax(0,1fr)}.trig{border-right:0;border-bottom:1px solid var(--line)}.mgrid,.tvgrid{grid-template-columns:minmax(0,1fr)}}
@@ -586,15 +575,25 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   .monitor-grid .item .t:hover{color:var(--data)}
 }
 </style>
+<link rel="stylesheet" href="terminal.css">
 </head>
 <body>
 
 <a class="skip" href="#mainc">Skip to content</a>
 <div class="app" id="app">
-<aside class="rail" aria-label="Desk navigation">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#4fc3cf"/><path d="M6 20 L12 11 L16 16 L19 12 L24 20" fill="none" stroke="#0b1928" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>MENA Risk Terminal</b><span>Geopolitical &amp; market risk, Gulf to Maghreb</span></div></div>
-  <div style="display:flex;gap:4px;margin:6px 4px 4px"><button class="search" id="openCmd" aria-label="Search the desk" style="margin:0;flex:1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search<kbd>/</kbd></button><button class="search" id="openKbd" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)" style="margin:0;flex:none;padding:8px 10px"><kbd style="margin:0">?</kbd></button></div>
-  <nav class="nav" id="nav"></nav>
+<header class="terminal-bar">
+  <a class="terminal-brand" href="#overview" aria-label="MENA Monitor watch">
+    <span class="terminal-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>MENA Monitor</span>
+  </a>
+  <nav class="terminal-nav" id="mtabs" aria-label="Primary workspaces"></nav>
+  <div class="terminal-actions">
+    <button class="btn sm" id="openCmd" type="button">Search <kbd>/</kbd></button>
+    <details class="terminal-menu" id="deskMenu">
+      <summary class="btn sm" aria-label="All workspaces and settings">Menu</summary>
+      <aside class="rail" aria-label="All workspaces and settings">
+  <nav class="nav" id="nav" aria-label="All workspaces"></nav>
+  <button class="btn sm" id="openKbd" type="button">Keyboard shortcuts</button>
   <div class="themeT" role="group" aria-label="Desk preset"><span>Desk</span><button data-preset="geo">Geopolitics</button><button data-preset="bank">Bank risk</button></div>
   <details class="dispBox">
     <summary>Display &amp; Density</summary>
@@ -604,33 +603,46 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
   </details>
   <div class="install" id="installBox" hidden><button class="btn sm pri" id="installBtn">Install as Mac app</button><p class="note" style="color:#8fa6bc">Adds live TV player windows and desktop alerts.</p></div>
   <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div><div><span>Desk assessment</span><span id="railFresh">—</span></div></div>
-</aside>
-<nav class="mtabs" id="mtabs" aria-label="Desk sections"></nav>
+      </aside>
+    </details>
+  </div>
+</header>
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview" hidden>
   <header class="watch-toolbar">
-    <h1 tabindex="-1">MENA watch</h1>
-    <nav class="watch-scopes" aria-label="Coverage" id="watchScopes">
+    <h1 tabindex="-1">Regional watch</h1>
+    <nav class="watch-scopes" aria-label="Map and situation coverage" id="watchScopes">
       <button class="btn sm" type="button" data-watch-scope="all" aria-pressed="true">Region</button>
       <button class="btn sm" type="button" data-watch-scope="hormuz" aria-pressed="false">Hormuz</button>
       <button class="btn sm" type="button" data-watch-scope="redsea" aria-pressed="false">Red Sea &amp; Suez</button>
       <button class="btn sm" type="button" data-watch-scope="sanctions" aria-pressed="false">Gulf sanctions</button>
     </nav>
     <div class="acts watch-tools">
-      <button class="btn sm" id="watchSearch" type="button">Search <kbd>/</kbd></button>
-      <a class="btn sm" href="#tv">Live TV</a>
       <button class="btn sm" type="button" id="riskCheck">Refresh</button>
     </div>
   </header>
-  <section class="card sev-strip" aria-labelledby="sevTitle">
-    <div class="watch-panel-head"><h2 id="sevTitle">Theatre severity</h2><a class="more" href="#theatres">All theatres</a></div>
-    <p class="sev-sum" id="sevSum" role="status">Loading theatre levels…</p>
-    <div class="sev-grid" id="sevGrid"></div>
-    <div class="sev-foot"><button class="btn sm" type="button" id="sevMore" aria-expanded="false" hidden></button><a class="note" href="#method">What the levels mean</a></div>
-  </section>
   <div class="watch-grid">
     <section class="card watch-map" aria-label="Regional situation map" id="overviewMapMount"></section>
+    <section class="card monitor-wire" aria-labelledby="monitorWireTitle">
+      <div class="watch-panel-head">
+        <h2 id="monitorWireTitle">Regional wire</h2>
+        <div class="wire-modes" role="group" aria-label="Headline order">
+          <button class="btn sm" type="button" data-watch-wire="latest" aria-pressed="true">Latest</button>
+          <button class="btn sm" type="button" data-watch-wire="priority" aria-pressed="false">Priority</button>
+        </div>
+        <a class="more" href="#wires">Full wire</a>
+      </div>
+      <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
+      <ul class="list" id="topNews" tabindex="0" aria-label="Regional headlines"><li class="empty">Loading headlines…</li></ul>
+    </section>
+  </div>
+  <details class="card sev-strip" aria-labelledby="sevTitle">
+    <summary class="watch-panel-head"><h2 id="sevTitle">Theatre severity</h2><span class="sev-sum" id="sevSum" role="status">Loading theatre levels…</span></summary>
+    <div class="sev-grid" id="sevGrid"></div>
+    <div class="sev-foot"><button class="btn sm" type="button" id="sevMore" aria-expanded="false" hidden></button><a class="more" href="#theatres">All theatres</a><a class="note" href="#method">What the levels mean</a></div>
+  </details>
+  <div class="watch-summary">
     <section class="card watch-developments" aria-labelledby="riskFocusTitle">
       <div class="watch-panel-head"><h2 id="riskFocusTitle">Developments</h2><a class="more" id="watchSituation" href="#situation/all/24h">Situation</a></div>
       <div class="watch-feed-meta">
@@ -640,8 +652,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
       </div>
       <div id="riskEvents" class="risk-events"><p class="empty">Loading developments…</p></div>
     </section>
-  </div>
-  <div class="watch-summary">
     <section class="card ov-changes" aria-labelledby="ovChangesTitle">
       <div class="watch-panel-head"><h2 id="ovChangesTitle">Gulf risk brief</h2><a class="more" href="#brief">Full brief</a></div>
       <div class="pad" id="ovChanges"><p class="mute">Loading latest assessment…</p></div>
@@ -653,24 +663,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
     <section class="card watch-markets" aria-labelledby="watchMarketsTitle">
       <div class="watch-panel-head"><h2 id="watchMarketsTitle">Market indicators</h2><a class="more" href="#markets">Markets</a></div>
       <ul class="list" id="watchMarket"><li class="empty">Loading market indicators…</li></ul>
-    </section>
-  </div>
-  <div class="watch-lower">
-    <section class="card monitor-wire" aria-labelledby="monitorWireTitle">
-      <div class="watch-panel-head"><h2 id="monitorWireTitle">Regional wire highlights</h2><a class="more" href="#wires">Full wire</a></div>
-      <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
-      <ul class="list" id="topNews"><li class="empty">Loading headlines…</li></ul>
-    </section>
-    <section class="card watch-workspaces" aria-labelledby="watchWorkspacesTitle">
-      <div class="watch-panel-head"><h2 id="watchWorkspacesTitle">Workspaces</h2></div>
-      <nav aria-label="Terminal workspaces">
-        <a href="#scorecards"><b>Countries</b><span>Risk scores and comparisons</span></a>
-        <a href="#scenarios"><b>Scenarios</b><span>Probabilities and tripwires</span></a>
-        <a href="#theatres"><b>Theatres</b><span>Regional context and indicators</span></a>
-        <a href="#alerts"><b>Alerts</b><span>Rules and keyword watchlist</span></a>
-        <a href="#ask"><b>Ask the desk</b><span>Source-linked research</span></a>
-        <a href="#tv"><b>Live TV</b><span>Regional and business channels</span></a>
-      </nav>
     </section>
   </div>
   <details class="card monitor-more" id="overviewPanels">
@@ -966,7 +958,6 @@ dialog.kbd kbd{font:600 11.5px "IBM Plex Mono",monospace;border:1px solid var(--
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dh"><span class="mute" id="drKind" style="font-size:13px;font-weight:600">Reader</span><button class="btn sm" id="drX" aria-label="Close panel">Close ✕</button></div><div class="db" id="drB"></div></aside>
 <div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Search the desk"><div class="box"><input id="cmdIn" type="search" placeholder="Search theatres, countries, headlines, research, brief…" aria-label="Search" autocomplete="off"><ul id="cmdRes" role="listbox"></ul></div></div>
-<div class="sheet" id="sheet" hidden role="dialog" aria-label="All sections"></div>
 <dialog class="kbd" id="kbdDlg" closedby="any" aria-labelledby="kbdTitle">
   <div class="kd-h"><h2 id="kbdTitle">Keyboard shortcuts</h2><button class="btn sm" id="kbdClose" type="button">Close ✕</button></div>
   <div class="kd-b">
@@ -1025,8 +1016,9 @@ const copyText=async t=>{try{await navigator.clipboard.writeText(t);toast("Copie
 let notifyOk=false;
 const PUBLIC=true;
 const SITE=!window.claude;
-const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,OVERVIEW_WINDOW=12*36e5;
-let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,liveWireAttempted=false,edgeWireAt=0,edgeWireSources=null,edgeWireMissing=false;
+const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_AFTER=9*60e3,OVERVIEW_WINDOW=12*36e5;
+let watchWireMode="latest";
+let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
 let snapMode=false,isOwnerV=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],regdb=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let disp=store.get("menaDisp","term");
@@ -1054,15 +1046,14 @@ const ALIAS={reports:"brief",countries:"scorecards",country:"scorecards",sources
 const LBL=Object.fromEntries(NAV.flatMap(g=>g[1]));
 const badges={};
 function renderNav(){$("nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[id]}"/></svg>${n}${badges[id]?`<span class="bdg ${id==="alerts"?"al":""}" aria-label="${badges[id]} new">${badges[id]}</span>`:""}</a>`).join("")).join("");
-  $("mtabs").innerHTML=[["overview","Today"],["situation","Situation"],["map","Map"],["brief","Brief"],["alerts","Alerts"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]?'<span class="bdg"></span>':""}</a>`).join("")+`<button id="moreBtn" aria-haspopup="dialog">More${badges.alerts||badges.review?'<span class="bdg"></span>':""}</button>`;
-  $("sheet").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}<span>${badges[id]?badges[id]+" new":"›"}</span></a>`).join("")).join("");
+  $("mtabs").innerHTML=[["overview","Watch"],["map","Map"],["wires","News"],["situation","Situation"],["brief","Brief"],["alerts","Alerts"],["tv","Live TV"]].map(([id,n])=>`<a href="#${id}" data-v="${id}">${n}${badges[id]&&id==="alerts"?'<span class="bdg"></span>':""}</a>`).join("");
   markNav()}
-function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelectorAll("#nav a,#mtabs a,#sheet a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelectorAll("#nav a,#mtabs a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{const h0=location.hash.slice(1).split("/")[0];const h=ALIAS[h0]||h0;return VIEWS.includes(h)?h:"overview"};
 let pendingCountry=null;
 let routedView;
-function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("sheet").hidden=true;
+function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("deskMenu").open=false;
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="overview"){stopOverviewTV();stopTickerCrawl()}else if(tickerStories.length&&!tickerAnimation){paintTicker()}
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
@@ -1070,7 +1061,10 @@ function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(location.hash&&(v!=="situation"||routedView!==v)){window.scrollTo(0,0);document.querySelector(`.view[data-view="${v}"] h1`)?.focus({preventScroll:true})}routedView=v}
 addEventListener("hashchange",route);
-document.addEventListener("click",e=>{if(e.target.closest("#moreBtn")){$("sheet").hidden=!$("sheet").hidden;return}if(!$("sheet").hidden&&!e.target.closest("#sheet"))$("sheet").hidden=true});
+document.addEventListener("click",e=>{
+  const menu=$("deskMenu");
+  if(menu.open&&(!menu.contains(e.target)||e.target.closest("#nav a")))menu.open=false;
+});
 const tick=()=>{const o={hour:"2-digit",minute:"2-digit",hour12:false};try{$("clkG").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"Asia/Dubai"});$("clkU").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"UTC"});[["clkT","Asia/Tehran"],["clkJ","Asia/Jerusalem"],["clkC","Africa/Cairo"]].forEach(([i,z])=>$(i).textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:z}))}catch(e){}};tick();setInterval(tick,30000);
 
 /* ---------- theatres ---------- */
@@ -1175,22 +1169,33 @@ function renderTopNews(){
   if(filter.value!==ovCtry||!filter.options.length)filter.innerHTML=ctryOpts(ovCtry);
   const byCountry=filteredEvents(news.filter(x=>inCtry(x,ovCtry)));
   $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>newsC(c,0)).join(""):'<li class="empty">No headlines match this country.</li>';
-  const events=overviewEvents(wireEvents(),Date.now());
-  const picks=[],theatres=new Map();
-  for(const event of events){
-    const theatre=event.lead.theatre;
-    const count=theatres.get(theatre)||0;
-    if(count>=2)continue;
-    theatres.set(theatre,count+1);
-    picks.push(event);
-    if(picks.length===4)break;
+  const now=Date.now(),groups=wireEvents(),priority=watchWireMode==="priority";
+  const picks=priority?overviewEvents(groups,now):groups.flatMap(({items})=>{
+    const lead=items.find(x=>{
+      const age=now-Date.parse(x.t);
+      return age>=-5*60e3&&age<24*36e5&&!WIRE_ROUNDUP.test(x.title);
+    });
+    return lead?[{lead,published:Date.parse(lead.t)}]:[];
+  }).sort((a,b)=>b.published-a.published);
+  document.querySelectorAll("[data-watch-wire]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.watchWire===watchWireMode)));
+  const html=picks.slice(0,priority?8:16).map(({lead,corroborated})=>{
+    const meta=[lead.source,lead.tag,corroborated?"Multiple outlets":""].filter(Boolean).join(" · ");
+    return `<li class="item"><button class="t" data-cover="n:${news.indexOf(lead)}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</button><div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span></div></li>`;
+  }).join("")||`<li class="empty">${siteFeed||news.length?"No "+(priority?"priority headlines in 12 hours.":"headlines in 24 hours."):"Waiting for headlines."}</li>`;
+  const list=$("topNews");
+  if(list.innerHTML!==html){
+    const current=list.contains(document.activeElement)?document.activeElement.dataset.wireUrl:null;
+    list.innerHTML=html;
+    if(current)list.querySelector(`[data-wire-url="${CSS.escape(current)}"]`)?.focus({preventScroll:true});
   }
-  const html=picks.map(({lead,corroborated})=>{
-    const meta=[lead.source,fmtAgo(new Date(lead.t)),corroborated?"Multiple outlets":""].filter(Boolean).join(" · ");
-    return `<li class="item"><button class="t" data-cover="n:${news.indexOf(lead)}">${esc(lead.title)}</button><div class="meta"><span>${esc(meta)}</span></div></li>`;
-  }).join("")||'<li class="empty">No qualifying developments in the past 12 hours. The full wire has broader coverage.</li>';
-  if($("topNews").innerHTML!==html)$("topNews").innerHTML=html;
 }
+document.querySelector(".wire-modes").addEventListener("click",event=>{
+  const button=event.target.closest("[data-watch-wire]");
+  if(!button||button.dataset.watchWire===watchWireMode)return;
+  watchWireMode=button.dataset.watchWire;
+  $("topNews").scrollTop=0;
+  renderTopNews();
+});
 function renderOvBrief(){const b=briefs[0];const el=$("ovBluf");if(!b){if(el)el.innerHTML="";return}$("ovBriefT").textContent="60-second morning read · "+(b.title||"");$("ovBrief").textContent=b.bottomLine||"";if(!el)return;const kjs=arr(b.keyJudgments).slice(0,3);const w72=arr(b.watch).slice(0,4);const onAl=evalAlerts().filter(a=>a.on);el.innerHTML=`<div><h4>Top judgments</h4><ul>${kjs.map(k=>`<li>${confChip(k.conf)} ${esc(k.t)}</li>`).join("")||'<li class="mute">No key judgments yet.</li>'}</ul></div><div><h4>Watch next 72 hours</h4><ul>${w72.map(x=>`<li>${esc(x)}</li>`).join("")||'<li class="mute">—</li>'}</ul></div><div><h4>Breached alerts (${onAl.length})</h4><ul>${onAl.slice(0,4).map(a=>`<li><b style="color:var(--bad)">${esc(a.label)}</b>: ${esc(a.v)}</li>`).join("")||'<li class="mute">No alerts breached.</li>'}</ul>${onAl.length?'<a href="#alerts" style="font-size:12px">Manage alerts →</a>':""}</div>`}
 function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():null;const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR=prevVisit?research.filter(x=>isNew(x.date+"T23:00:00")):[];const nB=bt?news.filter(x=>!x.auto&&new Date(x.t).getTime()>bt):[];const nb=prevVisit&&briefs[0]&&isNew(briefs[0].date+"T03:00:00");
   const h0=arr(scen?.history);let sc="";if(h0.length>1){const a=h0[h0.length-2].p,b=h0[h0.length-1].p;sc=arr(scen.cases).map(c=>{const d=(b?.[c.id]??0)-(a?.[c.id]??0);return d?`${c.name} ${d>0?"+":""}${d}`:""}).filter(Boolean).join(", ")}
@@ -1366,15 +1371,24 @@ tickerViewport.addEventListener("pointerleave",e=>{
 const gulfTime=t=>t?new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":"time unavailable";
 const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
 function renderWireStatus(){
-  const feedAt=wireChecked(siteFeed),recent=Date.now()-feedAt<=WIRE_DELAY;
+  const now=Date.now(),feedAt=wireChecked(siteFeed),recent=now-feedAt<=WIRE_DELAY;
+  const cover=s=>s?.attempted?`${s.reachable}/${s.attempted} feeds`:"sources";
+  const checked=t=>`checked ${gulfTime(t)}`;
   let state="delayed",message;
   if(!SITE){state="current";message="Desk wire"}
-  else if(edgeWireAt&&Date.now()-edgeWireAt<=10*60e3){state="current";message=`Live · ${edgeWireSources?.reachable||0}/${edgeWireSources?.attempted||0} fast feeds ${gulfTime(edgeWireAt)}`+(feedAt?" · full check "+gulfTime(feedAt):"")}
-  else if(recent&&!siteWireFailed){state="current";message="Sources checked "+gulfTime(feedAt)}
-  else if(liveWireCount){message=`Limited coverage · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds checked · ${gulfTime(liveWireChecked)}`}
-  else if(siteWireFailed){state="offline";message=siteFeed||liveWireItems.length?"Wire unavailable · showing the last saved headlines":"Wire unavailable"}
-  else if(feedAt){message=(liveWireAttempted?"Wire delayed · publisher check unavailable · last full check ":"Wire delayed · last checked ")+gulfTime(feedAt)}
-  else{message=siteChecking?"Checking the wire…":"Waiting for the first source check"}
+  else if(edgeWireAt&&now-edgeWireAt<=7*60e3){
+    state="current";message=`Fast feed · ${cover(edgeWireSources)} · ${checked(edgeWireAt)}`;
+  }else if(liveWireCount&&liveWireChecked>feedAt&&now-liveWireChecked<=7*60e3){
+    state=recent&&!siteWireFailed?"current":"delayed";
+    message=`${recent&&!siteWireFailed?"Publisher check":"Limited coverage"} · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${checked(liveWireChecked)}`;
+  }else if(recent&&!siteWireFailed){
+    state="current";message=`Full wire · ${cover(siteFeed?.sources)} · ${checked(feedAt)}`;
+  }else if(feedAt){
+    message=`Delayed · last full check ${gulfTime(feedAt)}`;
+  }else{
+    state=siteWireFailed?"offline":"delayed";
+    message=siteWireFailed?"Wire unavailable":"Checking feeds…";
+  }
   document.querySelectorAll("[data-wire-status]").forEach(bar=>{
     const btn=bar.querySelector("[data-check-wire]"),label=bar.querySelector("[data-wire-state]");
     btn.hidden=!SITE;
@@ -1810,7 +1824,7 @@ if(kbdDlg){$("openKbd")?.addEventListener("click",openKbd);$("kbdClose")?.addEve
   if(!("closedBy" in HTMLDialogElement.prototype)){kbdDlg.addEventListener("click",e=>{if(e.target!==kbdDlg)return;const r=kbdDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)kbdDlg.close()})}}
 const KEY_VIEWS={"m":"map","1":"overview","2":"alerts","3":"wires","4":"brief","5":"scenarios","6":"ask","7":"theatres","8":"scorecards","9":"markets","0":"tv"};
 function moveWireFocus(dir){const items=[...document.querySelectorAll("#feed>.item")];if(!items.length)return;items.forEach(el=>el.classList.remove("kbd-focus"));kbdWireIdx=Math.max(0,Math.min(items.length-1,(kbdWireIdx<0?0:kbdWireIdx+dir)));const el=items[kbdWireIdx];el.classList.add("kbd-focus");el.scrollIntoView({block:"nearest"});el.querySelector("button.t")?.focus({preventScroll:true})}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(kbdDlg?.open){kbdDlg.close();return}if(!$("cmd").hidden){closeCmd();return}if(!$("drawer").hidden){closeDrawer();return}document.querySelectorAll(".pop").forEach(p=>{if(!p.hidden){p.hidden=true;p.previousElementSibling?.setAttribute("aria-expanded","false");p.previousElementSibling?.focus()}});$("sheet").hidden=true;return}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(kbdDlg?.open){kbdDlg.close();return}if($("deskMenu").open){$("deskMenu").open=false;$("deskMenu").querySelector("summary").focus();return}if(!$("cmd").hidden){closeCmd();return}if(!$("drawer").hidden){closeDrawer();return}document.querySelectorAll(".pop").forEach(p=>{if(!p.hidden){p.hidden=true;p.previousElementSibling?.setAttribute("aria-expanded","false");p.previousElementSibling?.focus()}});$("sheet").hidden=true;return}
   const tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea"||tag==="select"||e.target.isContentEditable)return;
   if(e.key==="/"||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openCmd();return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -1860,7 +1874,7 @@ $("overviewPanels").addEventListener("toggle",()=>{
   if($("overviewPanels").open)drawMap();
   else stopOverviewTV();
 });
-$("watchSearch").addEventListener("click",()=>$("openCmd").click());
+
 const overviewTVError=()=>stopOverviewTV("Stream unavailable. Use the broadcaster link.");
 $("overviewTVJump").addEventListener("click",()=>{
   $("overviewPanels").open=true;
@@ -2057,18 +2071,19 @@ use("db").then(async db=>{
       siteChecking=manual;
       renderWireStatus();
       pending=(async()=>{
+        const fastCheck=loadEdgeWire().then(ok=>{
+          if(ok){sdb._push(siteCollections());renderWireStatus()}
+          return ok;
+        });
         sdb._push(await loadSiteSnapshots());
         renderSiteTV();
         renderWireStatus();
-        if(await loadEdgeWire()){
-          sdb._push(siteCollections());
-          renderWireStatus();
-        }else if(Date.now()-wireChecked(siteFeed)>WIRE_DELAY||siteWireFailed){
+        const fast=await fastCheck;
+        const relayDue=Date.now()-lastPublisherAttempt>=5*60e3&&
+          (Date.now()-wireChecked(siteFeed)>=WIRE_RELAY_AFTER||siteWireFailed);
+        if(!fast&&(siteChecking||relayDue)){
           await loadPublisherWire();
           sdb._push(siteCollections());
-          renderWireStatus();
-        }else{
-          liveWireCount=0;
         }
       })().catch(error=>console.warn("Wire refresh failed",error)).finally(()=>{
         pending=null;
@@ -2291,7 +2306,8 @@ async function loadSiteSnapshots(checkRaw=true){
   if(tv?.channels)siteTV=tv;
   const feeds=[feed,raw].filter(x=>Array.isArray(x?.items)&&wireChecked(x));
   const newest=feeds.sort((a,b)=>wireChecked(b)-wireChecked(a)||Date.parse(b.checkedAt||b.updated)-Date.parse(a.checkedAt||a.updated))[0];
-  siteWireFailed=!newest||(Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources?.reachable===0);
+  const attempted=newest?.sources?.attempted||0;
+  siteWireFailed=!newest||Boolean(attempted&&Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources.reachable*2<attempted);
   if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&JSON.stringify(newest)!==JSON.stringify(siteFeed))siteFeed=newest;
   return siteCollections();
 }
@@ -2334,34 +2350,39 @@ async function getPublisherRows([name,url,label,grade]){
   });
 }
 async function loadPublisherWire(){
+  lastPublisherAttempt=Date.now();
   const results=await Promise.allSettled(PUBLISHER_FEEDS.map(getPublisherRows));
   liveWireCount=0;
-  liveWireAttempted=true;
   results.forEach((result,i)=>{
     if(result.status==="fulfilled"){
       publisherCache.set(i,result.value);
       liveWireCount++;
     }
   });
-  liveWireItems=[...publisherCache.values()].flat();
-  if(liveWireCount)liveWireChecked=Date.now();
+  if(liveWireCount){
+    liveWireItems=[...publisherCache.values()].flat();
+    liveWireChecked=Date.now();
+    edgeWireAt=0;
+  }
 }
 // The edge worker's /wire route reads the fastest feeds directly and is cached for 150 seconds, so the
 // page gets headlines within a few minutes of publication between the 15-minute full checks.
 async function loadEdgeWire(){
-  if(!ASK_WORKER||edgeWireMissing)return false;
+  if(!ASK_WORKER||Date.now()<edgeWireRetryAt)return false;
   try{
     const response=await fetch(ASK_WORKER+"/wire",{credentials:"omit",signal:AbortSignal.timeout(12000)});
-    if(response.status===404){edgeWireMissing=true;return false}
+    if(response.status===404){edgeWireRetryAt=Date.now()+15*60e3;return false}
     if(!response.ok)return false;
     const data=await response.json();
-    if(!Array.isArray(data?.items)||!data.sources?.reachable)return false;
-    const now=Date.now();
-    liveWireItems=data.items.filter(x=>x&&x.title&&canonicalWireUrl(x.url)&&now-Date.parse(x.t)<LIVE_HISTORY);
-    liveWireCount=data.sources.reachable;
-    liveWireChecked=edgeWireAt=Date.parse(data.generatedAt)||now;
+    const now=Date.now(),checked=Date.parse(data?.generatedAt);
+    if(!Array.isArray(data?.items)||!data.sources?.reachable||!checked||now-checked>7*60e3)return false;
+    liveWireItems=data.items.filter(x=>{
+      const age=now-Date.parse(x?.t);
+      return x?.title&&canonicalWireUrl(x.url)&&age>=-5*60e3&&age<LIVE_HISTORY;
+    });
+    liveWireCount=0;
+    edgeWireAt=checked;
     edgeWireSources=data.sources;
-    liveWireAttempted=true;
     return true;
   }catch{return false}
 }

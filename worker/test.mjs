@@ -25,6 +25,8 @@ test("health reports configured features and sends CORS", async () => {
   const r = await get("/health", {ALLOWED_ORIGIN: ORIGIN, GEMINI_API_KEY: "g"});
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, refresh: false, wire: true});
+  const live = await (await get("/health", {...env, BUILD_REVISION: "revision"})).json();
+  assert.equal(live.revision, "revision");
 });
 
 test("aircraft routes proxy adsb.lol, cap the radius and cache", async () => {
@@ -148,4 +150,27 @@ test("wire route stays under the free plan request cap, rests failing feeds and 
   const n = calls.length;
   await get("/wire");
   assert.equal(calls.length, n, "second request is served from memory or the edge cache");
+});
+
+test("wire reports a full publisher outage and does not cache a false success", async () => {
+  const isolated = (await import("./src/index.js?publisher-outage")).default;
+  store.clear();
+  let openConnections = 0;
+  let peakConnections = 0;
+  upstreamReply = async () => {
+    openConnections++;
+    peakConnections = Math.max(peakConnections, openConnections);
+    await new Promise(resolve => setImmediate(resolve));
+    openConnections--;
+    return new Response("<html><body>Publisher challenge</body></html>");
+  };
+  const response = await isolated.fetch(new Request("https://w.example/wire"), env, ctx);
+  const data = await response.json();
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+  assert.equal(data.sources.attempted, WIRE_FEEDS.length);
+  assert.equal(data.sources.reachable, 0);
+  assert.equal(peakConnections, 6);
+  await settle();
+  assert.equal(store.size, 0);
 });

@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import {setTimeout as sleep} from "node:timers/promises";
+
+const {WORKER_URL, BUILD_REVISION} = process.env;
+const SITE_ORIGIN = "https://harveyuae.github.io";
+
+assert.ok(WORKER_URL, "WORKER_URL is required");
+assert.ok(BUILD_REVISION, "BUILD_REVISION is required");
+
+async function get(path) {
+  const result = await fetch(new URL(path, WORKER_URL), {
+    headers: {Origin: SITE_ORIGIN},
+    signal: AbortSignal.timeout(12000),
+  });
+  assert.ok(result.ok, `${path} returned HTTP ${result.status}`);
+  assert.equal(result.headers.get("access-control-allow-origin"), SITE_ORIGIN, `${path} CORS`);
+  return result.json();
+}
+
+async function verify() {
+  const health = await get("/health");
+  assert.equal(health.ok, true, "Worker health");
+  assert.equal(health.revision, BUILD_REVISION, "Live Worker revision");
+  assert.equal(health.wire, true, "Worker advertises the live wire");
+
+  const wire = await get("/wire");
+  const age = Date.now() - Date.parse(wire.generatedAt);
+  assert.ok(age >= -60000 && age <= 300000, "/wire generation timestamp is recent");
+  assert.ok(wire.sources?.reachable > 0, "/wire reached at least one publisher");
+  assert.ok(Array.isArray(wire.items), "/wire contains an items array");
+  assert.equal(wire.count, wire.items.length, "/wire item count matches the items array");
+  console.log(`Verified ${health.revision.slice(0, 12)}: ${wire.sources.reachable}/${wire.sources.configured} sources reachable, ${wire.count} headlines.`);
+}
+
+for (let attempt = 1; attempt <= 5; attempt++) {
+  try {
+    await verify();
+    break;
+  } catch (error) {
+    if (attempt === 5) throw error;
+    console.log(`Worker check ${attempt}/5 failed: ${error.message}`);
+    await sleep(5000);
+  }
+}
