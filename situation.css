@@ -44,12 +44,6 @@
 }
 
 
-.watch-toolbar,.watch-panel-head,.watch-feed-meta{display:flex;align-items:center;gap:6px 10px}
-.watch-toolbar{min-height:46px;flex-wrap:wrap;padding:4px 8px;margin:0 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:5px}
-html.term .watch-toolbar h1,.watch-toolbar h1{font-size:1.1rem;margin-right:4px;white-space:nowrap}
-.watch-scopes,.watch-tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.watch-tools{margin-inline-start:auto}
-.watch-toolbar .btn[aria-pressed="true"]{background:var(--data);color:var(--onData);border-color:var(--data)}
 .watch-grid{display:grid;gap:8px;margin-bottom:8px}
 .watch-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--watch-map-height:clamp(330px,43vh,435px)}
 .watch-panel-head{min-height:35px;justify-content:space-between;padding:5px 9px;border-bottom:1px solid var(--line);background:var(--panel2)}
@@ -83,10 +77,6 @@ html.watch-active .inner{max-width:1600px}
   html.watch-active .rail .brand svg{flex:none;width:22px;height:22px}
 }
 @media(max-width:760px){
-  .watch-toolbar,.watch-toolbar .watch-scopes{gap:5px}
-  .watch-toolbar h1{flex:1}
-  .watch-toolbar .watch-scopes{order:3;width:100%;margin:0}
-  .watch-toolbar .btn{padding-inline:7px;font-size:.76rem}
   .watch-grid{grid-template-columns:minmax(0,1fr)}
   .watch-grid{--watch-map-height:250px}
   .risk-events{max-height:none;overflow:visible}

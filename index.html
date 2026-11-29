@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dn=localStorage.getItem("menaDensity");if(dn==='"compact"'||dn==="compact")document.documentElement.dataset.density="compact";}catch(e){}})()</script>
-<link rel="stylesheet" href="situation.css?v=32992957">
+<link rel="stylesheet" href="situation.css?v=6fddb278">
 <link rel="stylesheet" href="map.css">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <style>
@@ -61,8 +61,6 @@ button{font-family:inherit}
 .install{margin:10px 4px 0;font-size:13px}
 .main{min-width:0;padding:calc(20px + env(safe-area-inset-top,0px)) max(2.4vw,16px,env(safe-area-inset-right,0px)) 48px max(2.4vw,16px)}
 .inner{max-width:1360px;margin:0 auto}
-.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.vhead p{color:var(--mute);margin-top:6px;max-width:80ch}
 .headline{font:500 clamp(17px,1.6vw,20px)/1.45 var(--desk-mono);color:var(--ink);max-width:88ch;margin-top:8px}
 .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center}
@@ -243,7 +241,7 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 .badge{font:700 11.5px var(--desk-mono);border-radius:4px;padding:2px 8px;white-space:nowrap}
 .th .k{font-size:12px;color:var(--mute);font-weight:600}
 .th .now{background:var(--panel2);border-radius:8px;padding:8px 10px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.vtabs{margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .drawer.wide{width:min(880px,100%)}
 .tvwall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 10px}.tvslot{display:flex;flex-direction:column;gap:6px;min-width:0}
 .tvslot iframe,.tvslot video,.tvph{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#05080c}.tvslot video{object-fit:contain;display:block}.tvph{color:#e8eef5;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line)}.tvph:hover{background:#0d1620}.tvmsg{font-size:11.5px;color:var(--mute);min-height:16px}
@@ -417,7 +415,6 @@ html.term .num,html.term .alrt .v,html.term .rrow b,html.term .heat td,html.term
 html.term .num{font-weight:600;letter-spacing:-.02em}
 html.term .headline{font:500 clamp(16px,1.4vw,18px)/1.45 var(--desk-mono);color:var(--ink)}
 html.term h1{font-family:var(--desk-mono);font-weight:600;font-size:clamp(20px,1.9vw,24px);letter-spacing:.02em;text-transform:uppercase}
-html.term .vhead{margin-bottom:10px}
 html.term .ticker{border-radius:6px;margin-bottom:8px}html.term .ticker .lbl{background:var(--amber);color:light-dark(#ffffff,#1a1000);font-family:var(--desk-mono)}
 html.term .btn{border-radius:5px}html.term .btn[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .preset button[aria-pressed=true]{background:var(--amber);color:light-dark(#ffffff,#1a1000)}
@@ -539,7 +536,6 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 .wire-status{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;padding:8px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
 .wire-status[data-state="delayed"],.wire-status[data-state="offline"]{color:light-dark(#795200,#f1c169)}
 .wire-status[data-state="current"]{color:var(--data)}
-.wire-page-status{margin-bottom:12px;border:1px solid var(--line);border-radius:8px}
 .wire-status .btn{font-size:13px}
 .monitor-links{display:flex;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px}
 .monitor-links a,.monitor-links button{display:inline-flex;align-items:center;min-block-size:max(var(--target-size),36px);font-size:14px}
@@ -550,7 +546,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
   .monitor-grid .item .t:hover{color:var(--data)}
 }
 </style>
-<link rel="stylesheet" href="terminal.css?v=6677fbf8">
+<link rel="stylesheet" href="terminal.css?v=3a7cc727">
 </head>
 <body>
 
@@ -584,19 +580,19 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview" hidden>
-  <header class="watch-toolbar">
-    <h1 tabindex="-1">Regional watch</h1>
-    <nav class="watch-scopes" aria-label="Map and situation coverage" id="watchScopes">
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Regional watch</h1></div>
+    <div class="acts workspace-actions">
+      <button class="btn sm" type="button" id="riskCheck">Refresh</button>
+      <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Panels</button>
+      <div class="menu"><button class="btn sm exp" aria-haspopup="menu" aria-expanded="false">Export</button></div>
+    </div>
+    <nav class="watch-scopes workspace-subnav" aria-label="Map and situation coverage" id="watchScopes">
       <button class="btn sm" type="button" data-watch-scope="all" aria-pressed="true">Region</button>
       <button class="btn sm" type="button" data-watch-scope="hormuz" aria-pressed="false">Hormuz</button>
       <button class="btn sm" type="button" data-watch-scope="redsea" aria-pressed="false">Red Sea &amp; Suez</button>
       <button class="btn sm" type="button" data-watch-scope="sanctions" aria-pressed="false">Gulf sanctions</button>
     </nav>
-    <div class="acts watch-tools">
-      <button class="btn sm" type="button" id="riskCheck">Refresh</button>
-      <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Panels</button>
-      <div class="menu"><button class="btn sm exp" aria-haspopup="menu" aria-expanded="false">Export</button></div>
-    </div>
   </header>
   <section class="card watch-tape" aria-labelledby="watchMarketsTitle">
     <div class="watch-panel-head"><h2 id="watchMarketsTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets desk</a></div>
@@ -637,6 +633,20 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
       </div>
       <div id="riskEvents" class="risk-events"><p class="empty">Loading developments…</p></div>
     </section>
+    <section class="card c4 desk-panel watch-tv" id="watchBroadcastCard" data-pid="live-news" data-ptitle="Live TV" aria-labelledby="watchBroadcastTitle">
+      <div class="ch"><h2 id="watchBroadcastTitle">Al Jazeera English</h2><a class="more" href="#tv">TV wall</a></div>
+      <div class="watch-tv-stage">
+        <video id="watchBroadcastVideo" controls playsinline muted preload="none" aria-label="Al Jazeera English live broadcast" hidden></video>
+        <div class="watch-tv-cover" id="watchBroadcastCover">
+          <button class="btn" type="button" id="watchBroadcastPlay">Watch live</button>
+        </div>
+      </div>
+      <div class="watch-tv-footer">
+        <div id="watchBroadcastState" role="status">Live news</div>
+        <button class="btn sm" type="button" id="watchBroadcastStop" hidden>Stop</button>
+        <a href="https://www.aljazeera.com/video/live/" target="_blank" rel="noopener">Broadcaster</a>
+      </div>
+    </section>
     <section class="card c4 desk-panel" data-pid="choke" data-ptitle="Chokepoints">
       <div class="ch"><h2>Chokepoints</h2><a class="more" href="#sources/chokepoints">Transit evidence</a></div>
       <p class="desk-time corridor-assessed" id="watchChokeAsOf"></p>
@@ -653,7 +663,9 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="map" hidden>
-  <div class="vhead"><h1 tabindex="-1">Live map</h1><a class="btn sm" href="#overview">Back to watch</a></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Live map</h1></div><a class="btn sm" href="#overview">Back to watch</a>
+  </header>
   <div id="fullMapMount">
   <div class="mapview" id="mapWorkspace">
   <div class="map-bar">
@@ -674,15 +686,17 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
   </div>
 </section>
 <section class="view situation" data-view="situation" hidden>
-  <div class="vhead"><h1 tabindex="-1">Situation monitor</h1><a class="btn" href="#wires">Full MENA wire</a></div>
-  <div class="sit-toolbar">
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Situation monitor</h1></div><a class="btn" href="#wires">Full MENA wire</a>
+    <div class="sit-toolbar workspace-controls">
     <label for="sitScope">Coverage</label>
-    <select class="btn" id="sitScope"><option value="all">All pilot coverage</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and Suez</option><option value="sanctions">Gulf sanctions</option></select>
+    <select class="btn" id="sitScope"><option value="all">All monitored corridors</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and Suez</option><option value="sanctions">Gulf sanctions</option></select>
     <label for="sitWindow">Window</label>
     <select class="btn" id="sitWindow"><option value="24h">Past 24 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
     <button class="btn sm" id="sitCheck" type="button">Check now</button>
     <span id="sitStatus" role="status">Checking coverage…</span>
   </div>
+  </header>
   <div class="sit-grid">
     <section class="card sit-developments" aria-labelledby="sitNewsTitle">
       <div class="ch"><h2 id="sitNewsTitle">Developments</h2><span id="sitCount" class="mute"></span></div>
@@ -693,7 +707,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
       <div id="sitInsight" class="sit-assessment pad"><p class="mute">Loading assessment…</p></div>
     </section>
     <details class="card sit-map-card" id="sitMapPanel" open>
-      <summary><h2>Regional map</h2></summary>
+      <summary class="ch"><h2>Regional map</h2></summary>
       <div class="sit-map" id="sitMap">
         <canvas id="sitCanvas" aria-hidden="true"></canvas>
         <button type="button" data-sit-map="hormuz" class="sit-pin">Hormuz</button>
@@ -710,7 +724,9 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="alerts" hidden>
-  <div class="vhead"><div><h1 tabindex="-1">Alerts</h1><p>Thresholds checked against every refresh. In the Mac app, a breach also sends a desktop notification.</p></div><div class="acts"><button class="btn" id="alDigest">Copy alert digest</button><span id="notifyBox"></span></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Alerts</h1><p>Thresholds and keyword watchlists.</p></div><div class="acts workspace-actions"><button class="btn" id="alDigest">Copy alert digest</button><span id="notifyBox"></span></div>
+  </header>
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>Rules</h2><p id="alertCount"></p></div><ul class="list" id="alertList"></ul></div>
     <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><p>Saved in this browser</p></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
@@ -719,8 +735,10 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="scenarios" hidden>
-  <div class="tabs vtabs" id="scPick" hidden></div>
-  <div class="vhead"><div><h1 tabindex="-1" id="scTitle">Scenarios</h1><p id="scQ"></p></div><div class="acts"><span class="status" id="scAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1><p id="scQ"></p></div><div class="acts workspace-actions"><span class="status" id="scAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <nav class="workspace-subnav" aria-label="Scenario sets" id="scPick" hidden></nav>
+  </header>
   <div class="grid">
     <div class="card c12" id="scBarCard"><div class="pad"><div class="pbar" id="scBar"></div><div class="plegend" id="scLeg" style="margin-top:8px"></div><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div></div>
     <div class="c12 grid" id="scCases" style="gap:16px"></div>
@@ -739,8 +757,10 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="scorecards" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#scorecards" aria-pressed="true">Risk scores</a><a class="btn sm" href="#countries">Structural matrix</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Countries</h1><p>Risk scores on six dimensions (higher is riskier). Click a country name for its full profile; tick up to four to compare.</p></div><div class="acts"><span class="status" id="scoreAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Countries</h1><p>Compare up to four country risk profiles.</p></div><div class="acts workspace-actions"><span class="status" id="scoreAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <nav class="workspace-subnav" aria-label="Country coverage"><a class="btn sm" href="#scorecards" aria-current="page">Risk scores</a><a class="btn sm" href="#countries">Structural matrix</a></nav>
+  </header>
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>Heatmap</h2><p>Tick to compare · click a name for its profile</p></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"></table><div class="scale"><span>Low</span><i style="background:color-mix(in srgb,#2e8b57 30%,var(--panel))"></i><i style="background:color-mix(in srgb,#8fae3a 32%,var(--panel))"></i><i style="background:color-mix(in srgb,#e0a21b 34%,var(--panel))"></i><i style="background:color-mix(in srgb,#e2661d 34%,var(--panel))"></i><i style="background:#c8312f"></i><span>Severe (8+ shown solid)</span></div></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
@@ -755,8 +775,10 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="markets" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#markets" aria-pressed="true">Markets</a><a class="btn sm" href="#sources">Calendar and drivers</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Markets</h1><p>Equity indices, debt issuance and sovereign credit markers for the risk desk. Every figure is dated and sourced; gaps are shown, not filled.</p></div><span class="status" id="mkAsOf"></span></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Markets</h1><p>Dated energy, FX, equity and sovereign credit indicators.</p></div><span class="status" id="mkAsOf"></span>
+    <nav class="workspace-subnav" aria-label="Market coverage"><a class="btn sm" href="#markets" aria-current="page">Markets</a><a class="btn sm" href="#sources">Calendar and drivers</a></nav>
+  </header>
   <div class="grid">
     <div class="card c12 market-tape"><div class="ch"><h2>Energy, FX and shipping indicators</h2></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="card c7"><div class="ch"><h2>Equity indices</h2><p>Click a row for its chart card</p></div><div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t" id="mkIdx"></table></div><p class="note" style="padding:0 16px 12px" id="mkNote"></p></div>
@@ -769,8 +791,10 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="wires" hidden>
-  <div class="vhead"><div><h1 tabindex="-1">News wire</h1><p>Regional headlines, policy and research.</p></div></div>
-  <div class="wire-status wire-page-status" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">News wire</h1><p>Regional headlines, policy and research.</p></div>
+    <div class="wire-status workspace-controls" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
+  </header>
   <div class="since" id="since" hidden></div>
   <details class="card dcard wire-tools" id="wireTools">
     <summary class="ch"><h2>Headline ticker and desk updates</h2></summary>
@@ -799,10 +823,12 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="brief" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#brief" aria-pressed="true">Daily brief</a><a class="btn sm" href="#reports">Deep dives</a></div>
-  <div class="vhead"><div><h1 tabindex="-1" id="bTitle">Daily brief</h1><p id="bDate"></p></div><div class="acts"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div></div>
-  <div class="brief">
-    <article class="card" style="padding:4px 24px 20px" id="bBody"><p class="empty">Loading the latest brief…</p></article>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p id="bDate"></p></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <nav class="workspace-subnav" aria-label="Brief and reports"><a class="btn sm" href="#brief" aria-current="page">Daily brief</a><a class="btn sm" href="#reports">Deep dives</a></nav>
+  </header>
+  <div class="brief workspace-split">
+    <article class="card workspace-reading" id="bBody"><p class="empty">Loading the latest brief…</p></article>
     <aside class="side">
       <div class="card pad"><h3>Watch in the next 72 hours</h3><ul id="bWatch"><li class="mute">—</li></ul></div>
       <div class="card pad" id="bSrcCard"><h3>Sources</h3><ol id="bSrc"><li class="mute">—</li></ol></div>
@@ -813,28 +839,39 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="reports" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#brief">Daily brief</a><a class="btn sm" href="#reports" aria-pressed="true">Deep dives</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Deep dives</h1><p>Evidence-led reports; every finding tied to a graded source. A new one each Monday.</p></div><div class="acts"><button class="btn" id="rCite">Copy citation</button></div></div>
-  <div class="reps" id="repsBox"><div class="rlist" id="rlist"><p class="empty">Loading reports…</p></div><article class="card rbody" id="rbody"></article></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Deep dives</h1><p>Source-linked research and assessments.</p></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
+    <nav class="workspace-subnav" aria-label="Brief and reports"><a class="btn sm" href="#brief">Daily brief</a><a class="btn sm" href="#reports" aria-current="page">Deep dives</a></nav>
+  </header>
+  <div class="reps workspace-split" id="repsBox">
+    <article class="card rbody workspace-reading" id="rbody"></article>
+    <aside class="card reports-list"><div class="ch"><h2>Reports</h2></div><div class="rlist" id="rlist"><p class="empty">Loading reports…</p></div></aside>
+  </div>
 </section>
 
 <section class="view" data-view="tv" hidden>
-  <div class="vhead"><div><h1 tabindex="-1">Live TV</h1><p id="tvLead">Live news channels for the region.</p></div><div class="acts" id="tvActs"></div></div>
-  <p class="note" id="tvAsOf" style="margin:-6px 0 12px"></p><div id="siteTV" hidden></div><div class="tvtiles" id="tvTiles"></div>
-  <div class="tvgrid">
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Live TV</h1><p id="tvLead">Live news channels for the region.</p></div><div class="acts workspace-actions" id="tvActs"></div>
+  </header>
+  <p class="note workspace-note" id="tvAsOf"></p><div id="siteTV" hidden></div><div class="tvtiles" id="tvTiles"></div>
+  <div class="tvgrid workspace-split">
     <div class="card"><div class="filters" id="tvFil"></div><div class="scroll" tabindex="0" role="region" aria-label="Live TV channels"><table class="t" id="tvTable"></table></div></div>
     <div class="card"><div class="ch"><h2>How playback works</h2></div><div class="pad" id="tvHow" style="font-size:14px"></div></div>
   </div>
 </section>
 
 <section class="view" data-view="review" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#method">Standards</a><a class="btn sm" href="#review" aria-pressed="true">Challenges</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Challenges</h1><p>Challenges raised by reviewers on scenarios, assumptions and scores. The desk answers each one in its next daily assessment.</p></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Challenges</h1><p>Review questions on published assessments and forecasts.</p></div>
+    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method">Standards</a><a class="btn sm" href="#review" aria-current="page">Challenges</a></nav>
+  </header>
   <div class="card"><ul class="list" id="revList"><li class="empty">Loading…</li></ul></div>
 </section>
 
 <section class="view" data-view="theatres" hidden>
-  <div class="vhead"><div><h1 tabindex="-1">Theatres</h1><p>Open any theatre for its actors, competing interpretations, indicators and related reporting.</p></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Theatres</h1><p>Risk levels, market channels and competing assessments.</p></div>
+  </header>
   <div class="ths" id="thGrid"></div>
   <div class="desk-resources">
 <details class="card mapcard dcard" id="theatreMap"><summary class="ch"><h2>Theatre risk map</h2></summary><div class="pad"><button class="ib" data-png="map" title="Download map as PNG">Download map PNG</button></div><div class="ctrl" id="layers" role="group" aria-label="Map layers"></div><div class="mapbox" id="map"><div class="mtip" id="mtip" hidden></div><div class="info" id="mapinfo" hidden></div></div><div class="key"><span><i style="background:#2e8b57"></i>Calm</span><span><i style="background:#8fae3a"></i>Watch</span><span><i style="background:#e0a21b"></i>Elevated</span><span><i style="background:#e2661d"></i>High</span><span><i style="background:#c8312f"></i>Active conflict</span><span>◆ chokepoint</span><span><i style="background:none;border:1.5px dashed #7a4fd1"></i>convergence</span><span id="legRisk">▦ country shading = risk score</span><span>– – lane coloured by status</span></div></details>
@@ -843,16 +880,20 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="countries" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#scorecards">Risk scores</a><a class="btn sm" href="#countries" aria-pressed="true">Structural matrix</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Countries · structural matrix</h1><p>Structural profile of 20 economies, with the desk's risk score and cited fiscal breakevens where published.</p></div><div class="tabs" id="blocs" style="margin:0"></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Countries · structural matrix</h1><p>Energy, FX, sovereign capital and fiscal exposure.</p></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
+    <nav class="workspace-subnav" aria-label="Country coverage"><a class="btn sm" href="#scorecards">Risk scores</a><a class="btn sm" href="#countries" aria-current="page">Structural matrix</a></nav>
+  </header>
   <div class="card scroll" tabindex="0" role="region" aria-label="Structural matrix"><table class="t stack"><thead><tr><th>Country</th><th>Risk</th><th>Energy position</th><th>Currency regime</th><th>State capital</th><th>Fiscal breakeven</th><th>Key exposure</th></tr></thead><tbody id="cty"></tbody></table></div>
   <p class="note"><span class="peg" style="background:var(--data)"></span>Pegged or basket currency &nbsp;<span class="peg" style="background:#e0a21b"></span>Floating or managed, parallel-market risk</p>
 </section>
 
 <section class="view" data-view="sources" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#markets">Markets</a><a class="btn sm" href="#sources" aria-pressed="true">Calendar and drivers</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Market drivers and calendar</h1><p>Chokepoint evidence, scheduled events and market drivers.</p></div></div>
-  <div class="grid" style="margin-top:6px">
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Market drivers and calendar</h1><p>Chokepoint evidence, scheduled events and market drivers.</p></div>
+    <nav class="workspace-subnav" aria-label="Market coverage"><a class="btn sm" href="#markets">Markets</a><a class="btn sm" href="#sources" aria-current="page">Calendar and drivers</a></nav>
+  </header>
+  <div class="grid">
     <div class="card c6" id="srcEvCard"><div class="ch"><h2>Upcoming events (90 days)</h2><a class="more" href="#scenarios">Full calendar →</a></div><ul class="evl" id="srcEv"></ul></div>
     <div class="card c6"><div class="ch"><h2>What moves what</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Market drivers"><table class="t stack"><thead><tr><th>Indicator</th><th>Read it as</th><th>Where</th></tr></thead><tbody>
       <tr><td data-l="Indicator"><b>Brent vs fiscal breakeven</b></td><td data-l="Read it as">Which exporters run deficits</td><td data-l="Where">IMF REO</td></tr>
@@ -874,9 +915,11 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="method" hidden>
-  <div class="tabs vtabs"><a class="btn sm" href="#method" aria-pressed="true">Standards</a><a class="btn sm" href="#review">Challenges</a></div>
-  <div class="vhead"><div><h1 tabindex="-1">Methodology and analytic standards</h1><p>How the desk rates risk, states probability and confidence, grades evidence and invites challenge.</p></div></div>
-  <div class="mgrid">
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Methodology and analytic standards</h1><p>Risk scores, probability, confidence and source grading.</p></div>
+    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Standards</a><a class="btn sm" href="#review">Challenges</a></nav>
+  </header>
+  <div class="mgrid workspace-grid">
     <div class="card" id="lvdefs"><div class="ch"><h2>Theatre levels</h2><p>What each 1–5 level means</p></div><table class="mtable"><thead><tr><th>Level</th><th>Criterion</th></tr></thead><tbody id="lvDefT"></tbody></table><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">
 <li><b>Highest criterion met.</b> One criterion is enough; a theatre takes the highest level whose criterion is met.</li>
 <li><b>Evidence.</b> The criterion must rest on dated reporting with at least one source graded B3 or better, or two independent sources. Partisan or state media alone cannot raise a level.</li>
@@ -908,7 +951,9 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </section>
 
 <section class="view" data-view="ask" hidden>
-  <div class="vhead"><div><h1 tabindex="-1">Ask the desk</h1><p>AI analysis grounded in the desk's current tape, wire, scenarios, scores, brief and deep dive, citing desk items by number. Unreviewed AI analysis: verify before use.</p></div></div>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Ask the desk</h1><p>Unreviewed AI analysis with links to desk sources.</p></div>
+  </header>
   <div class="grid">
     <div class="card ask c8"><div class="presets" id="presets"></div><textarea id="aq" aria-label="Question for the desk">How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?</textarea><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="ago" style="min-height:44px;padding:0 18px">Ask the desk</button><button class="btn" id="aCopy" hidden>Copy</button><button class="btn" id="aSave" hidden>Save as note</button></div><p class="note" id="astate"></p><div class="out" id="aout" hidden></div><div id="aRefs"></div></div>
     <div class="card c4"><div class="ch"><h2>My notes</h2><p>Saved in this browser</p></div><ul class="list" id="notes"><li class="empty">Saved answers appear here.</li></ul></div>
@@ -1028,7 +1073,7 @@ function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.
   if(v==="wires")watchReg();if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(location.hash&&(v!=="situation"||routedView!==v)){
-    const detail=v==="scenarios"&&parts[1]==="calendar"?$("eventCalendar"):v==="sources"&&parts[1]==="chokepoints"?$("chokepointDetails"):null;
+    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="scenarios"&&parts[1]==="calendar"?$("eventCalendar"):v==="sources"&&parts[1]==="chokepoints"?$("chokepointDetails"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     document.querySelector(`.view[data-view="${v}"] h1`)?.focus({preventScroll:true});
@@ -1184,14 +1229,18 @@ function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00
 document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderReg();renderTicker();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
-const LDEF={brief:[4,1],developments:[4,1],choke:[4,1],alerts:[4,1],next7:[4,1],scen:[4,1],rank:[6,1],signals:[6,1],implications:[4,1],impact:[12,1]};
+const LDEF={brief:[4,1],developments:[4,1],"live-news":[4,1],choke:[4,1],alerts:[4,1],next7:[4,1],scen:[4,1],rank:[4,1],signals:[4,1],implications:[4,1],impact:[12,1]};
 const layoutKey=()=>"menaLayout_"+preset;
 let lay=null;
 function getLay(saved,ids){
   const order=preset==="bank"
-    ?["implications","choke","alerts","brief","developments","next7","scen","rank","signals","impact"]
+    ?["implications","choke","live-news","alerts","brief","developments","next7","scen","rank","signals","impact"]
     :Object.keys(LDEF);
   const available=Array.isArray(saved?.order)?saved.order.filter(id=>ids.includes(id)):[];
+  if(available.length&&!available.includes("live-news")){
+    const after=available.indexOf("developments");
+    available.splice(after<0?Math.min(2,available.length):after+1,0,"live-news");
+  }
   return {order:[...new Set([...available,...order])],size:saved?.size||{},
     hidden:arr(saved?.hidden).filter(id=>ids.includes(id))};
 }
@@ -1209,6 +1258,7 @@ function applyLayout(){
     el.style.setProperty("--panel-width",w);
     el.style.setProperty("--panel-height",h);
     el.hidden=lay.hidden.includes(id);
+    if(id==="live-news"&&el.hidden)stopWatchBroadcast();
     el.draggable=editing;
     if(el.querySelector(".pctl"))return;
     const header=el.querySelector(".ch .tools")||el.querySelector(".ch")||el;
@@ -1848,7 +1898,7 @@ function tvLead(c){const x=tvNow?.channels?.[c[0]];return x?.lead?`<div class="t
 function renderTV(){const canPlay=!!desktop?.childProcess;const canClaude=!canPlay&&!!mcp;
   $("tvAsOf").textContent=tvNow?`Leads captured ${tvNow.asOf}. ${tvNow.method||""}`:"";
   const T0=CH.map((c,i)=>[c,i]).filter(([c])=>tvNow?.channels?.[c[0]]);$("tvTiles").innerHTML=T0.map(([c,i])=>`<div class="card tile"><div class="ttop"><b>${esc(c[0])}</b><span class="label">${esc(c[1])}</span></div><p class="lead">${esc(tvNow.channels[c[0]].lead)}</p><div class="acts3">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button><button class="btn sm" data-dock="${i}">Dock beside desk</button>`:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button>`:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch here</button>`:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a><a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a>${safeUrl(tvNow.channels[c[0]].url)?`<button class="btn sm" data-url="${esc(tvNow.channels[c[0]].url)}" data-title="${esc(c[0]+": "+tvNow.channels[c[0]].lead)}">Story</button>`:""}</div></div>`).join("");
-  renderSiteTV();$("tvLead").textContent=SITE?"Watch the region's live news channels here, up to four at once. Uses direct broadcaster streams so it plays in Workspace-restricted networks.":"Live news channels for the region."+(canPlay?" Play any channel in a compact player window beside the desk, or tile up to four as a watch wall.":" Install the desk as a Mac app to play them in player windows beside the desk.");
+  renderSiteTV();$("tvLead").textContent=SITE?"Watch up to four broadcaster streams.":"Live news channels for the region."+(canPlay?" Play any channel in a compact player window beside the desk, or tile up to four as a watch wall.":" Install the desk as a Mac app to play them in player windows beside the desk.");
   $("tvActs").innerHTML=canPlay?`<button class="btn" id="tvDockWall" ${tvSel.length?"":"disabled"}>Dock selected beside desk</button>`+Object.keys(TVP).map(k=>`<button class="btn" data-tvp="${esc(k)}">▶ ${esc(k)}</button>`).join("")+`<button class="btn pri" id="tvWall" ${tvSel.length?"":"disabled"}>Open watch wall (${tvSel.length})</button><button class="btn" id="tvCloseAll">Close players</button>`:"";
   $("tvFil").innerHTML=["All","Arabic","English","Business","Gulf","Levant","Global"].map(l=>`<button class="btn sm" data-tvl="${l}" aria-pressed="${l===tvLang}">${l}</button>`).join("");
   const L=CH.filter(c=>tvLang==="All"||(tvLang==="Business"?/Business|Markets/.test(c[2]+c[3]):["Arabic","English"].includes(tvLang)?c[1]===tvLang:tvLang==="Gulf"?/Gulf|Abu Dhabi|Saudi|Qatar/.test(c[2]+c[3]):tvLang==="Levant"?/Levant|Israel|Iran|Turkey/.test(c[2]+c[3]):/Global|Regional|Security/.test(c[2])));
@@ -2381,13 +2431,73 @@ function playHls(video,url,onFailure,{preferNative=false}={}){
   else load(true).catch(fail);
   return stop;
 }
+const watchBroadcastVideo=$("watchBroadcastVideo");
+const watchBroadcastCover=$("watchBroadcastCover");
+const watchBroadcastPlay=$("watchBroadcastPlay");
+const watchBroadcastStop=$("watchBroadcastStop");
+const watchBroadcastState=$("watchBroadcastState");
+let stopWatchHls=null, watchBroadcastRun=null;
+
+function setWatchBroadcastState(label,state){
+  watchBroadcastState.textContent=label;
+  watchBroadcastState.dataset.state=state;
+}
+
+function stopWatchBroadcast(message="Live news"){
+  if(!watchBroadcastRun)return;
+  clearTimeout(watchBroadcastRun.timer);
+  watchBroadcastRun=null;
+  stopWatchHls?.();
+  stopWatchHls=null;
+  watchBroadcastVideo.hidden=true;
+  watchBroadcastCover.hidden=false;
+  watchBroadcastPlay.disabled=false;
+  watchBroadcastPlay.textContent="Watch live";
+  watchBroadcastStop.hidden=true;
+  setWatchBroadcastState(message,"idle");
+}
+
+async function startWatchBroadcast(){
+  if(watchBroadcastRun)return;
+  const run={timer:null};
+  watchBroadcastRun=run;
+  watchBroadcastPlay.disabled=true;
+  watchBroadcastPlay.textContent="Connecting…";
+  watchBroadcastStop.hidden=false;
+  setWatchBroadcastState("Connecting to live broadcast","loading");
+  run.timer=setTimeout(()=>stopWatchBroadcast("Stream unavailable. Open Broadcaster."),20000);
+  const channel="Al Jazeera English";
+  const src=siteTV?.channels?.[channel]?.hls||(await getSiteJson("data/tv.json"))?.channels?.[channel]?.hls;
+  if(watchBroadcastRun!==run)return;
+  if(!safeUrl(src)){stopWatchBroadcast("Stream unavailable. Open Broadcaster.");return}
+  watchBroadcastVideo.muted=true;
+  watchBroadcastVideo.hidden=false;
+  stopWatchHls=playHls(watchBroadcastVideo,src,()=>stopWatchBroadcast("Stream unavailable. Open Broadcaster."),{preferNative:true});
+}
+
+watchBroadcastPlay.addEventListener("click",startWatchBroadcast);
+watchBroadcastStop.addEventListener("click",()=>{stopWatchBroadcast();watchBroadcastPlay.focus()});
+watchBroadcastVideo.addEventListener("playing",()=>{
+  if(!watchBroadcastRun)return;
+  clearTimeout(watchBroadcastRun.timer);
+  watchBroadcastCover.hidden=true;
+  setWatchBroadcastState("Live","live");
+});
+watchBroadcastVideo.addEventListener("waiting",()=>{
+  if(watchBroadcastRun&&watchBroadcastVideo.currentTime>0)setWatchBroadcastState("Buffering","loading");
+});
+watchBroadcastVideo.addEventListener("pause",()=>{
+  if(watchBroadcastRun&&watchBroadcastVideo.currentTime>0)setWatchBroadcastState("Paused","idle");
+});
+document.addEventListener("mena:view",()=>{if(curView()!=="overview")stopWatchBroadcast()});
+
 function mountHlsPlayers(){
   wallPlayers=[...$("siteTV").querySelectorAll("video[data-hlsslot]")].map(video=>{
     const slot=Number(video.dataset.hlsslot),message=$("tvmsg"+slot);
     return playHls(video,video.dataset.hls,()=>{message.textContent="Stream unavailable. Use the broadcaster link."});
   });
 }
-function siteTVHtml(){const can=n=>tvMode==="hls"?!!siteTV?.channels?.[n]?.hls:!!siteTV?.channels?.[n]?.channel;const avail=CH.filter(c=>can(c[0]));const anyOn=tvSlots.some(Boolean);return `<div class="card" style="margin-bottom:14px"><div class="ch"><h2>Watch wall</h2><div class="tools"><div class="preset" role="group" aria-label="Stream source"><button data-tvm="hls" aria-pressed="${tvMode==="hls"}">Direct stream</button><button data-tvm="yt" aria-pressed="${tvMode==="yt"}">YouTube</button></div>${Object.keys(TVP).map(k=>`<button class="btn sm" data-sitetvp="${esc(k)}">${esc(k)}</button>`).join("")}<button class="btn sm ${anyOn?"":"pri"}" id="tvOnBtn">${anyOn?"■ Stop all":"▶ Start all four"}</button></div></div><div class="tvwall">${tvWall.map((n,k)=>{const meta=CH.find(c=>c[0]===n);const siteUrl=meta?.[5]||"";const chInfo=siteTV?.channels?.[n]||{};const ready=can(n);const player=tvMode==="hls"&&chInfo.hls?`<video data-hlsslot="${k}" data-hls="${esc(chInfo.hls)}" playsinline autoplay ${k?"muted":""} controls aria-label="${esc(n)} live stream"></video>`:`<iframe src="${esc(tvEmbedUrl(n,k))}" title="${esc(n)} live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return `<div class="tvslot"><select class="btn sm" data-slot="${k}" aria-label="Channel for screen ${k+1}">${avail.map(c=>`<option ${c[0]===n?"selected":""}>${esc(c[0])}</option>`).join("")}</select>${tvSlots[k]&&ready?player:`<button class="tvph" data-tvstart="${k}">▶ ${esc(n)}</button>`}<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px"><span class="tvmsg" id="tvmsg${k}"></span>${siteUrl?`<a href="${esc(siteUrl)}" target="_blank" rel="noopener">Broadcaster ↗</a>`:""}</div></div>`}).join("")}</div><p class="note" style="padding:0 14px 12px;margin:0">${tvMode==="hls"?"Direct broadcaster HLS live streams — bypasses YouTube Workspace restrictions. Screen 1 plays with sound; screens 2–4 start muted. Switch to YouTube or use Broadcaster ↗ if a feed pauses.":"Privacy-enhanced YouTube embeds (blocked in some Google Workspace networks; switch back to Direct stream if unavailable)."}</p></div>`}
+function siteTVHtml(){const can=n=>tvMode==="hls"?!!siteTV?.channels?.[n]?.hls:!!siteTV?.channels?.[n]?.channel;const avail=CH.filter(c=>can(c[0]));const anyOn=tvSlots.some(Boolean);return `<div class="card" style="margin-bottom:var(--desk-gap)"><div class="ch"><h2>Watch wall</h2><div class="tools"><div class="preset" role="group" aria-label="Stream source"><button data-tvm="hls" aria-pressed="${tvMode==="hls"}">Direct stream</button><button data-tvm="yt" aria-pressed="${tvMode==="yt"}">YouTube</button></div>${Object.keys(TVP).map(k=>`<button class="btn sm" data-sitetvp="${esc(k)}">${esc(k)}</button>`).join("")}<button class="btn sm ${anyOn?"":"pri"}" id="tvOnBtn">${anyOn?"■ Stop all":"▶ Start all four"}</button></div></div><div class="tvwall">${tvWall.map((n,k)=>{const meta=CH.find(c=>c[0]===n);const siteUrl=meta?.[5]||"";const chInfo=siteTV?.channels?.[n]||{};const ready=can(n);const player=tvMode==="hls"&&chInfo.hls?`<video data-hlsslot="${k}" data-hls="${esc(chInfo.hls)}" playsinline autoplay ${k?"muted":""} controls aria-label="${esc(n)} live stream"></video>`:`<iframe src="${esc(tvEmbedUrl(n,k))}" title="${esc(n)} live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return `<div class="tvslot"><select class="btn sm" data-slot="${k}" aria-label="Channel for screen ${k+1}">${avail.map(c=>`<option ${c[0]===n?"selected":""}>${esc(c[0])}</option>`).join("")}</select>${tvSlots[k]&&ready?player:`<button class="tvph" data-tvstart="${k}">▶ ${esc(n)}</button>`}<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px"><span class="tvmsg" id="tvmsg${k}"></span>${siteUrl?`<a href="${esc(siteUrl)}" target="_blank" rel="noopener">Broadcaster ↗</a>`:""}</div></div>`}).join("")}</div><p class="note" style="padding:0 14px 12px;margin:0">${tvMode==="hls"?"Direct broadcaster HLS live streams — bypasses YouTube Workspace restrictions. Screen 1 plays with sound; screens 2–4 start muted. Switch to YouTube or use Broadcaster ↗ if a feed pauses.":"Privacy-enhanced YouTube embeds (blocked in some Google Workspace networks; switch back to Direct stream if unavailable)."}</p></div>`}
 function renderSiteTV(){if(!SITE||!siteTV)return;const sig=JSON.stringify([tvMode,tvWall,tvSlots,Object.entries(siteTV.channels||{}).map(([k,v])=>[k,v?.hls,v?.channel])]);if(sig===tvSig)return;tvSig=sig;wallPlayers.forEach(stop=>stop());wallPlayers=[];$("siteTV").hidden=false;$("siteTV").innerHTML=siteTVHtml();if(tvMode==="hls"&&tvSlots.some(Boolean))mountHlsPlayers()}
 document.addEventListener("change",e=>{const s=e.target.closest("[data-slot]");if(!s)return;tvWall[+s.dataset.slot]=s.value;store.set("menaTvWall",tvWall);renderSiteTV()});
 document.addEventListener("click",e=>{const tm=e.target.closest("[data-tvm]");if(tm){tvMode=tm.dataset.tvm;store.set("menaTvMode",tvMode);renderSiteTV();return}if(e.target.closest("#tvOnBtn")){const anyOn=tvSlots.some(Boolean);tvSlots=[!anyOn,!anyOn,!anyOn,!anyOn];renderSiteTV();return}const tp=e.target.closest("[data-sitetvp]");if(tp&&TVP[tp.dataset.sitetvp]){tvWall=[...TVP[tp.dataset.sitetvp]].slice(0,4);store.set("menaTvWall",tvWall);tvSlots=[true,true,true,true];renderSiteTV();return}const st=e.target.closest("[data-tvstart]");if(st){tvSlots[+st.dataset.tvstart]=true;renderSiteTV();return}const h=e.target.closest("[data-tvhere]");if(h){const n=CH[+h.dataset.tvhere][0];tvWall=[n,...tvWall.filter(x=>x!==n)].slice(0,4);store.set("menaTvWall",tvWall);tvSlots[0]=true;renderSiteTV();$("siteTV").scrollIntoView({behavior:"smooth",block:"start"})}});
