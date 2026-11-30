@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "checkedAt": "2026-11-30T06:58:01Z",
+  "sources": {
+    "fed": {
+      "status": "ok",
+      "checkedAt": "2026-11-30T06:58:01Z",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    "tcmb": {
+      "status": "ok",
+      "checkedAt": "2026-11-30T06:58:01Z",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
+    },
+    "eia": {
+      "status": "ok",
+      "checkedAt": "2026-11-30T06:58:01Z",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+    },
+    "opec": {
+      "status": "ok",
+      "checkedAt": "2026-11-30T06:58:01Z",
+      "url": "https://www.opec.org/press-releases.html"
+    }
+  },
+  "items": [
+    {
+      "id": "eia-2026-12-02",
+      "date": "2026-12-02",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "regional-doha-forum-2026",
+      "date": "2026-12-05",
+      "endDate": "2026-12-06",
+      "status": "confirmed",
+      "relevance": "high",
+      "theatre": "gulf",
+      "title": "Doha Forum",
+      "source": "Doha Forum",
+      "url": "https://dohaforum.org/about-us/faq",
+      "context": "Main program on diplomacy and international cooperation. Partner events continue on 7 December."
+    },
+    {
+      "id": "regional-adfw-2026",
+      "date": "2026-12-07",
+      "endDate": "2026-12-10",
+      "status": "confirmed",
+      "relevance": "high",
+      "theatre": "gulf",
+      "title": "Abu Dhabi Finance Week",
+      "source": "Abu Dhabi Finance Week",
+      "url": "https://www.adfw.com/event/2026/full-agenda",
+      "context": "Regional capital flows, trade and investment. The organizer lists the main program for 7–10 December."
+    },
+    {
+      "id": "regional-water-conference-2026",
+      "date": "2026-12-08",
+      "endDate": "2026-12-10",
+      "status": "confirmed",
+      "relevance": "medium",
+      "theatre": "gulf",
+      "title": "UN Water Conference, Abu Dhabi",
+      "source": "United Nations",
+      "url": "https://sdgs.un.org/conferences/water2026/about",
+      "context": "Water security, cross-border cooperation and funding for infrastructure."
+    },
+    {
+      "id": "fed-2026-12",
+      "date": "2026-12-09",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#42828",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "eia-2026-12-09",
+      "date": "2026-12-09",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "tcmb-rates-2026-12",
+      "date": "2026-12-10",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "eia-2026-12-16",
+      "date": "2026-12-16",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2026-12-23",
+      "date": "2026-12-23",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2026-12-30",
+      "date": "2026-12-30",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "regional-unifil-mandate-2026",
+      "date": "2026-12-31",
+      "status": "confirmed",
+      "relevance": "high",
+      "theatre": "lebanon",
+      "title": "UNIFIL mandate expires under Resolution 2790",
+      "source": "UNIFIL",
+      "url": "https://unifil.unmissions.org/en/unifil-mandate",
+      "context": "The current Security Council resolution provides for drawdown and withdrawal during 2027."
+    },
+    {
+      "id": "eia-2027-01-06",
+      "date": "2027-01-06",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2027-01-13",
+      "date": "2027-01-13",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "tcmb-rates-2027-01",
+      "date": "2027-01-21",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "eia-2027-01-20",
+      "date": "2027-01-21",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "fed-2027-01",
+      "date": "2027-01-27",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "eia-2027-01-27",
+      "date": "2027-01-27",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "regional-world-governments-summit-2027",
+      "date": "2027-02-01",
+      "endDate": "2027-02-03",
+      "status": "confirmed",
+      "relevance": "medium",
+      "theatre": "gulf",
+      "title": "World Governments Summit, Dubai",
+      "source": "World Governments Summit",
+      "url": "https://www.worldgovernmentssummit.org/events/2027",
+      "context": "A regional policy meeting with sessions on global trade, investment and economic policy."
+    },
+    {
+      "id": "eia-2027-02-03",
+      "date": "2027-02-03",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2027-02-10",
+      "date": "2027-02-10",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "tcmb-inflation-2027-02",
+      "date": "2027-02-11",
+      "title": "Turkey central bank Inflation Report",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "The bank updates its inflation outlook and policy assumptions.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2027-02-17",
+      "date": "2027-02-18",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2027-02-24",
+      "date": "2027-02-24",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "fed-2027-03",
+      "date": "2027-03-17",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2027-03",
+      "date": "2027-03-18",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2027-04",
+      "date": "2027-04-22",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "fed-2027-04",
+      "date": "2027-04-28",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-inflation-2027-05",
+      "date": "2027-05-13",
+      "title": "Turkey central bank Inflation Report",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "The bank updates its inflation outlook and policy assumptions.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "opec-ministerial-43",
+      "date": "2027-06-06",
+      "title": "OPEC+ ministerial meeting",
+      "source": "OPEC",
+      "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+      "theatre": "opec",
+      "context": "Production policy and baselines across participating exporters.",
+      "status": "confirmed",
+      "relevance": "high"
+    },
+    {
+      "id": "fed-2027-06",
+      "date": "2027-06-09",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2027-06",
+      "date": "2027-06-10",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "fed-2027-07",
+      "date": "2027-07-28",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "fed-2027-09",
+      "date": "2027-09-15",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "fed-2027-10",
+      "date": "2027-10-27",
+      "title": "Federal Reserve strategy meeting",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "Monetary policy strategy discussion. The published calendar does not list a rate decision for this meeting.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "fed-2027-11",
+      "date": "2027-11-17",
+      "title": "Federal Reserve rate decision",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#45694",
+      "theatre": "gulf",
+      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
+      "status": "scheduled",
+      "relevance": "high"
+    }
+  ]
+}

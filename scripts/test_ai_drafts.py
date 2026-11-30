@@ -148,3 +148,65 @@ def test_model_list_and_gemini_fallback_configuration():
     assert models.models == ["a/b", "c/d:free"] and models.available and models.gemini_models == ["gemini-x"]
     assert ai_drafts.Models({}).order == ["gemini", "openrouter"]
     assert ai_drafts.Models({"AI_PROVIDERS": "openrouter,gemini"}).order == ["openrouter", "gemini"]
+
+
+def insight_fixture():
+    return {"items": [
+        {"title": "Oman plans to expand LNG capacity to 13 million tonnes",
+         "url": "https://wire.example/oman?utm_source=feed", "source": "Reuters",
+         "tag": "Energy", "grade": "B2", "story": "oman", "publishedAt": "2026-11-28T11:15:00Z"},
+        {"title": "Trading partners review regional energy procurement",
+         "url": "https://wire.example/procurement", "source": "Associated Press",
+         "tag": "Markets", "grade": "B2", "story": "procurement", "publishedAt": "2026-11-28T11:00:00Z"},
+        {"title": "Another report held by the editors", "url": "https://wire.example/held",
+         "source": "Another outlet", "tag": "Markets", "publishedAt": "2026-11-28T11:30:00Z"},
+        {"title": "Old market story", "url": "https://wire.example/old", "source": "Another outlet",
+         "tag": "Markets", "publishedAt": "2026-11-28T01:00:00Z"},
+    ]}
+
+
+def insight_reply():
+    return {"markets": {
+        "headline": "Oman LNG and import demand",
+        "what": {"text": "Reuters reports that Oman plans to raise LNG capacity to 13 million tonnes.", "refs": [1]},
+        "why": {"text": "New supply could change import contracting choices.", "refs": [1, 2]},
+        "watch": {"text": "Look for procurement decisions from trading partners.", "refs": [2]},
+    }}
+
+
+def test_insights_exclude_held_and_stale_sources_and_validate_numbers():
+    sources = ai_drafts.insight_sources(insight_fixture(), {}, NOW, {"https://wire.example/held"})
+    assert [s["url"] for s in sources] == ["https://wire.example/oman", "https://wire.example/procurement"]
+    raw = insight_reply()
+    assert ai_drafts.valid_insights(raw, sources, NOW)["markets"]["why"]["refs"] == [0, 1]
+    raw["markets"]["what"]["text"] = raw["markets"]["what"]["text"].replace("13", "31")
+    assert not ai_drafts.valid_insights(raw, sources, NOW)
+
+
+def test_insights_skip_card_with_invalid_or_missing_references():
+    sources = ai_drafts.insight_sources(insight_fixture(), {}, NOW, set())
+    sources = [row for row in sources if row["url"] != "https://wire.example/held"]
+    raw = insight_reply()
+    raw["markets"]["watch"]["refs"] = []
+    assert not ai_drafts.valid_insights(raw, sources, NOW)
+    raw["markets"]["watch"]["refs"] = [99]
+    assert not ai_drafts.valid_insights(raw, sources, NOW)
+
+
+def test_insight_artifact_preserves_evidence_on_failure_and_uses_short_expiry(tmp_path):
+    path = tmp_path / "ai-insights.json"
+    models = FakeModels([json.dumps(insight_reply()), "not json"])
+    assert ai_drafts.update_insights(path, insight_fixture(), {}, models, NOW, {"https://wire.example/held"}) == "written"
+    text = path.read_text()
+    data = json.loads(text)
+    assert data["expiresAt"] == "2026-11-28T15:00:00Z"
+    assert data["cards"]["markets"]["what"]["refs"] == [0]
+    assert data["sources"][0]["title"].startswith("Oman plans")
+    assert ai_drafts.update_insights(path, {}, {}, models, NOW, set()) == "fresh" and models.calls == 1
+    try:
+        ai_drafts.update_insights(path, insight_fixture(), {}, models, NOW, {"https://wire.example/held"}, force=True)
+    except DraftError:
+        pass
+    else:
+        raise AssertionError("Unusable output should fail validation")
+    assert path.read_text() == text and models.calls == 2

@@ -44,7 +44,7 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({openDrawer, copyText, desk, refreshEditorial, newsItemAllowed}) => {
+  window.startMenaSituation = ({openDrawer, copyText, desk, preferPublishedNews}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
@@ -64,9 +64,7 @@
     const hashFor = (scope, range, id) => "#situation/" + scope + "/" + range + (id ? "/" + id : "");
     const evidenceLink = (title, url) => validUrl(url) ?
       `<a href="${esc(validUrl(url))}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title);
-    // A cluster's summary can depend on any of its reports. Hold the cluster until it can be rebuilt.
-    const eventAllowed = ev => ev.reports.every(newsItemAllowed);
-    const visibleEvents = () => (snapshot?.events || []).filter(eventAllowed);
+    const visibleEvents = () => snapshot?.events || [];
     const filtered = state => visibleEvents().filter(ev => {
       const earliest = Date.now() - windows[state.window] * 36e5;
       const latest = Date.parse(ev.materialReportAt || ev.latestReportAt);
@@ -312,7 +310,6 @@
       }
     }
     function showEvent(event, push) {
-      if (!eventAllowed(event)) return;
       let state = locationState();
       if (push) {
         selected=event.id;
@@ -351,13 +348,15 @@
         const cache = dataRequest("data/situation-assessments.json").then(data=>{
           if (data?.version===1 && data.entries && typeof data.entries==="object") assessments=data.entries;
         }).catch(()=>{});
-        const results=await Promise.allSettled([dataRequest("data/situation.json"),...(validUrl(target)?[dataRequest(target)]:[])]);
+        const publishedOnly=await preferPublishedNews();
+        const results=await Promise.allSettled([dataRequest("data/situation.json"),...(!publishedOnly&&validUrl(target)?[dataRequest(target)]:[])]);
         const candidates=results.flatMap(result=>result.status==="fulfilled" && result.value?.version===1 &&
-          Array.isArray(result.value.events) && result.value.sources ? [result.value] : []);
+          Array.isArray(result.value.events) && result.value.sources && (!publishedOnly || result.value.curatedOnly) ? [result.value] : []);
         candidates.sort((a,b)=>Date.parse(b.checkedAt)-Date.parse(a.checkedAt));
-        await Promise.all([cache,refreshEditorial()]);
+        await cache;
         loadFailed=!candidates.length;
-        if (candidates[0] && (!snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot=candidates[0];
+        if (publishedOnly&&!snapshot?.curatedOnly) snapshot=null;
+        if (candidates[0] && (publishedOnly || !snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot=candidates[0];
       })();
       render();
       try {await loading;} finally {loading=null;render();}
@@ -413,7 +412,6 @@
       showEvent(result,false);
     });
     document.addEventListener("mena:desk-updated",renderHormuz);
-    document.addEventListener("mena:editorial-updated",render);
     $map.addEventListener("click",e=>{
       const marker=e.target.closest("[data-sit-map]");
       if (!marker) return;

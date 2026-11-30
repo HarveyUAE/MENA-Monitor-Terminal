@@ -1,8 +1,13 @@
 name: Open-model drafts
 
-# Drafts Situation assessments and a short brief after each data refresh.
-# Needs the OPENROUTER_API_KEY secret (and optionally GEMINI_API_KEY); skips quietly without them.
+# Drafts dashboard insights, Situation assessments and a short brief after data refresh.
+# Uses the GEMINI_API_KEY secret with optional OPENROUTER_API_KEY fallback.
 on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/ai_drafts.py
+      - .github/workflows/ai-drafts.yml
   workflow_run:
     workflows: ["Refresh situation backup", "Refresh headlines"]
     types: [completed]
@@ -11,6 +16,14 @@ on:
     - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
+      insights_only:
+        description: "Refresh dashboard insights without redrafting events or the brief"
+        type: boolean
+        default: false
+      force_insights:
+        description: "Redraft the dashboard insights even if the last run was recent"
+        type: boolean
+        default: false
       force_brief:
         description: "Redraft the brief even if the last one is recent"
         type: boolean
@@ -42,13 +55,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Draft assessments and brief
-        run: python scripts/ai_drafts.py ${{ inputs.force_brief && '--force-brief' || '' }}
+      - name: Draft insights, event assessments and brief
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/ai_drafts.py ${{ inputs.force_brief && '--force-brief' || '' }} ${{ inputs.force_insights && '--force-insights' || '' }} ${{ inputs.insights_only && '--insights-only' || '' }}
       - name: Publish drafts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in data/situation-assessments.json data/ai-brief.json; do
+          for file in data/situation-assessments.json data/ai-brief.json data/ai-insights.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
           if git diff --cached --quiet; then exit 0; fi

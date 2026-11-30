@@ -1,0 +1,43 @@
+name: Refresh geoeconomic calendar
+
+on:
+  schedule:
+    - cron: "39 0,6,12,18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/refresh_calendar.py
+      - data/calendar-regional.json
+      - .github/workflows/refresh-calendar.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-calendar
+  cancel-in-progress: false
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check published schedules
+        run: python scripts/refresh_calendar.py
+      - name: Publish calendar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/calendar.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh geoeconomic calendar"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 3
+          done
+          exit 1

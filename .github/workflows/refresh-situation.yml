@@ -28,6 +28,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/event_monitor.py
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
       - name: Scan GPS interference
         run: python scripts/gps_scan.py || echo "GPS scan failed; keeping the previous snapshot"
       - name: Publish backup snapshot

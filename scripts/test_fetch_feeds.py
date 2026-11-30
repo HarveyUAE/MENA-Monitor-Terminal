@@ -56,6 +56,7 @@ class GroupStories(unittest.TestCase):
             item("Netanyahu Offers Unity Deal, Iran Used Starlink Against US", "Bloomberg", "https://b.example/2", minutes=50),
         ])
         self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["url"], "https://b.example/1")
 
     def test_related_reports_share_a_story_but_both_stay(self):
         rows = F.group_stories([
@@ -72,6 +73,42 @@ class GroupStories(unittest.TestCase):
             item("OPEC+ agrees to extend output cuts into 2027", "Bloomberg", "https://a.example/6"),
         ])
         self.assertNotEqual(rows[0]["story"], rows[1]["story"])
+
+
+class Freshness(unittest.TestCase):
+    def test_atom_uses_original_publication_and_article_url(self):
+        [row] = F.parse(b'''<feed xmlns="http://www.w3.org/2005/Atom">
+          <entry><title>Iran talks continue</title>
+          <link rel="related" href="https://example.com/other"/>
+          <link rel="alternate" href="https://example.com/article"/>
+          <updated>2026-11-29T08:00:00Z</updated>
+          <published>2026-11-28T12:00:00Z</published></entry>
+        </feed>''')
+        self.assertEqual(row["date"], "2026-11-28T12:00:00Z")
+        self.assertEqual(row["link"], "https://example.com/article")
+
+    def test_xml_error_response_is_not_a_reachable_feed(self):
+        with self.assertRaises(ValueError):
+            F.parse(b"<Error><Code>AccessDenied</Code></Error>")
+
+    def test_new_headlines_are_tracked_without_moving_existing_observations(self):
+        old = item("Iran and Oman reopen regional trade talks", "Reuters", "https://a.example/1",
+                   firstSeenAt="2026-11-29T07:52:00Z")
+        sent_again = item("Iran and Oman reopen regional trade talks", "Reuters", old["url"]+"?utm_source=rss")
+        new = item("Israel and Jordan discuss regional security", "Reuters", "https://a.example/2")
+        future = item("Saudi Arabia sets interest rate", "Reuters", "https://a.example/3", minutes=-6)
+        rows = {F.canonical_url(row["url"]): row for row in F.merge([new, sent_again, future], [old], NOW)}
+        self.assertEqual(rows[old["url"]]["firstSeenAt"], old["firstSeenAt"])
+        self.assertEqual(rows[new["url"]]["firstSeenAt"], F.iso(NOW))
+        self.assertNotIn(future["url"], rows)
+
+    def test_lifestyle_dateline_does_not_create_regional_relevance(self):
+        noise = item("Deputy minister pledges aid for former cricketer", "Gulf News",
+                     "https://gulfnews.com/sport/cricket/1")
+        noise["summary"] = "Dubai: The deputy minister paid for treatment of an Indian sports player."
+        statecraft = item("Saudi sovereign fund invests in global football", "Gulf News",
+                         "https://gulfnews.com/sport/football/1")
+        self.assertEqual([row["url"] for row in F.merge([noise, statecraft], [], NOW)], [statecraft["url"]])
 
 
 class Cooldown(unittest.TestCase):

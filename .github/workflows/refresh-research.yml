@@ -1,0 +1,46 @@
+name: Refresh research publications
+
+on:
+  schedule:
+    - cron: "38 */2 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/refresh_research.py
+      - scripts/test_refresh_research.py
+      - .github/workflows/refresh-research.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the publication adapters
+        run: python -m unittest discover -s scripts -p test_refresh_research.py
+      - name: Collect research publications
+        run: python scripts/refresh_research.py
+      - name: Publish research snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh research publications"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            if ! git diff --quiet --diff-filter=U; then exit 1; fi
+            sleep 2
+          done
+          exit 1

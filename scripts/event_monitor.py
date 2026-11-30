@@ -15,7 +15,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
-from fetch_feeds import canonical_url, clean, clean_summary, fetch, iso, parse, reporting_origin, to_utc
+from fetch_feeds import (
+    canonical_url, clean, clean_summary, fetch, held_news_urls, iso, news_url_allowed,
+    parse, reporting_origin, to_utc,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCOPES = {
@@ -337,7 +340,8 @@ def fetch_source(key, previous):
 def collect_snapshot(snapshot_path, *, now=None, broad=None):
     now = now or datetime.now(timezone.utc)
     previous = load_json(snapshot_path)
-    before = previous.get("events", [])
+    holds = held_news_urls()
+    before = [event for event in previous.get("events", []) if all(news_url_allowed(row, holds) for row in event["reports"])]
     carried = defaultdict(list)
     for event in before:
         for row in event["reports"]:
@@ -359,11 +363,11 @@ def collect_snapshot(snapshot_path, *, now=None, broad=None):
             old = records.get(row["id"], {})
             records[row["id"]] = {**row, "firstSeenAt": old.get("firstSeenAt", iso(now))}
     valid = [row for row in records.values()
-             if now - WINDOW <= to_utc(row["publishedAt"]) <= now + HOUR]
+             if news_url_allowed(row, holds) and now - WINDOW <= to_utc(row["publishedAt"]) <= now + HOUR]
     events = build_events(valid, before, now)
     snapshot = {
-        "version": 1, "checkedAt": iso(now), "sources": source_data, "events": events,
-        "shadow": shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
+        "version": 1, "checkedAt": iso(now), "curatedOnly": bool(holds), "sources": source_data, "events": events,
+        "shadow": {} if holds else shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
     }
     write_json(snapshot_path, snapshot)
     print(f"{sum(x['status'] == 'ok' for x in source_data.values())}/{len(SOURCES)} sources reached, {len(events)} events")

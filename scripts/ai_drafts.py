@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draft Situation assessments and a short brief with open models.
+"""Draft source-linked dashboard insights, Situation assessments and a short brief.
 
 Runs in GitHub Actions. The API keys stay in repository secrets and never reach the browser.
 
@@ -8,9 +8,8 @@ Providers, tried in the order set by AI_PROVIDERS (default "gemini,openrouter"):
   - OpenRouter (OPENROUTER_API_KEY), optional: AI_MODELS, a comma-separated list. The first model
     is the primary; OpenRouter falls through the rest on errors or rate limits.
 
-Every draft is checked before it is written: citations must point at real reports, and text is
-length-limited. The page also re-checks the evidence version, so a draft disappears as soon as
-the evidence behind it changes.
+Citations must point at real reports and text is length-limited. Situation drafts carry an
+evidence version. The dashboard insights have a short expiry.
 """
 import argparse
 import json
@@ -22,6 +21,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS = (
@@ -259,6 +260,185 @@ def update_assessments(situation, store, models, now, limit):
     return {"version": 1, "entries": entries}, written, len(todo), failures
 
 
+# ---------- compact dashboard insights ----------
+
+MARKET_TAGS = {"Energy", "Shipping", "Markets", "Sanctions"}
+MARKET_SCOPES = {"hormuz": "Shipping", "redsea": "Shipping", "sanctions": "Sanctions"}
+INSIGHT_TTL = timedelta(hours=3)
+INSIGHT_INTERVAL = timedelta(minutes=52)
+INSIGHT_MAX_AGE = timedelta(hours=8)
+INSIGHT_FRESH_AGE = timedelta(hours=4)
+INSIGHT_FIELDS = ("what", "why", "watch")
+NUMBERS = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
+
+
+def insight_sources(feed, situation, now, holds):
+    """Take recent material from several topics and reporting origins."""
+    candidates = []
+    for row in feed.get("items", []):
+        if not news_url_allowed(row, holds):
+            continue
+        candidates.append({
+            "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
+            "publishedAt": row.get("publishedAt") or row.get("t"),
+            "origin": row.get("reportingOrigin"), "tag": row.get("tag") or "Regional",
+            "story": row.get("story"), "note": row.get("summary"), "grade": row.get("grade"),
+        })
+    for event in situation.get("events", []):
+        reports = event.get("reports", [])
+        # Withhold a cluster if any of its reports is under review.
+        if any(not news_url_allowed(row, holds) for row in reports):
+            continue
+        for row in reports:
+            candidates.append({
+                "title": row.get("title"), "url": row.get("url"), "publisher": row.get("publisher"),
+                "publishedAt": row.get("publishedAt"), "origin": row.get("origin"),
+                "tag": MARKET_SCOPES.get(event.get("scope"), "Regional"), "story": event.get("id"),
+                "note": row.get("excerpt"), "grade": "A2" if row.get("kind") == "official" else "",
+            })
+
+    eligible = []
+    for row in candidates:
+        published = parse_time(row["publishedAt"])
+        link = moderation_url(row["url"])
+        title, publisher = tidy(row["title"], 360), tidy(row["publisher"], 120)
+        if not link or not title or not publisher or not published:
+            continue
+        if not (now - INSIGHT_MAX_AGE <= published <= now + timedelta(minutes=5)):
+            continue
+        origin = row.get("origin") or publisher.split(" (via ", 1)[0]
+        eligible.append({
+            "url": link, "title": title, "publisher": publisher, "publishedAt": iso(published),
+            "origin": origin, "tag": row["tag"], "story": row.get("story"),
+            "note": re.sub(r"\s+", " ", str(row.get("note") or "")).strip()[:250],
+            "grade": row.get("grade") or "",
+        })
+
+    # Give sourced reporting a modest preference without displacing genuinely newer stories.
+    eligible.sort(key=lambda row: (
+        parse_time(row["publishedAt"]) + timedelta(minutes=20 if row["grade"][:1] in {"A", "B"} else 0),
+        row["publishedAt"],
+    ), reverse=True)
+    selected, urls, stories, titles = [], set(), set(), set()
+    tags, origins = {}, {}
+    for row in eligible:
+        title_key = re.sub(r"[^\w]+", " ", row["title"].casefold()).strip()
+        story = row["story"]
+        tag, origin = row["tag"], row["origin"].casefold()
+        if row["url"] in urls or title_key in titles or story and story in stories:
+            continue
+        if tags.get(tag, 0) >= 6 or origins.get(origin, 0) >= 4:
+            continue
+        urls.add(row["url"])
+        titles.add(title_key)
+        if story:
+            stories.add(story)
+        tags[tag] = tags.get(tag, 0) + 1
+        origins[origin] = origins.get(origin, 0) + 1
+        selected.append(row)
+    # Guarantee room for geoeconomic evidence even on a conflict-heavy news cycle.
+    markets = [row for row in selected if row["tag"] in MARKET_TAGS][:12]
+    other = [row for row in selected if row["tag"] not in MARKET_TAGS][:12]
+    return sorted(markets + other, key=lambda row: row["publishedAt"], reverse=True)
+
+
+def insight_prompt(sources):
+    rows = [{"id": i, **{key: row[key] for key in ("publisher", "publishedAt", "title", "tag", "note")}}
+            for i, row in enumerate(sources, 1)]
+    return (
+        "Prepare two compact, distinct cards for readers of a Middle East and North Africa terminal. "
+        "For 'watch', connect the most consequential recent developments across the region and explain "
+        "a plausible policy, security or economic consequence. For 'markets', identify a clear channel "
+        "from a reported event to energy, shipping, trade, sovereign finance or markets. "
+        "Ground the markets card in rows tagged Energy, Shipping, Markets or Sanctions. "
+        "Use a broad geographic mix when the evidence warrants it. Do not duplicate the watch card. "
+        "If there is insufficient evidence, omit that card.\n"
+        "For each card write a neutral headline (at most 85 characters) and three separate lines "
+        "(each at most 215 characters). 'what' is a reported change, attributed to its source. "
+        "'why' is a plausible implication, written conditionally. 'watch' names the next observable "
+        "release, count, notice, decision or diplomatic step that would test the implication. "
+        "Do not imply the step is scheduled unless sourced. No market calls, numerical forecasts, "
+        "confidence scores or invented levels. Retain uncertainty and distinguish claims from verified facts. "
+        "Cite one or two source ids per line, including for the next indicator. Use at least two reporting "
+        "origins per card. Translate relevant non-English reporting into English.\n"
+        'Return {"watch":{"headline":"...","what":{"text":"...","refs":[1]},"why":{"text":"...","refs":[1,2]},'
+        '"watch":{"text":"...","refs":[2]}},"markets":{...same fields...}}.\n'
+        "Source data (JSON): " + json.dumps(rows, ensure_ascii=False)
+    )
+
+
+def valid_insights(raw, sources, now):
+    cards = {}
+    for key in ("watch", "markets"):
+        card = raw.get(key)
+        if not isinstance(card, dict) or not isinstance(card.get("headline"), str):
+            continue
+        headline = tidy(card["headline"], 100)
+        if not headline:
+            continue
+        lines = {}
+        for field in INSIGHT_FIELDS:
+            line = card.get(field)
+            if not isinstance(line, dict) or not isinstance(line.get("text"), str):
+                break
+            body, refs = tidy(line["text"], 240), line.get("refs")
+            if (not body or not isinstance(refs, list) or not 1 <= len(refs) <= 3
+                    or any(type(ref) is not int or not 1 <= ref <= len(sources) for ref in refs)):
+                break
+            cited_numbers = {n.replace(",", "") for ref in refs for n in
+                             NUMBERS.findall(sources[ref - 1]["title"] + " " + sources[ref - 1]["note"])}
+            if any(n.replace(",", "") not in cited_numbers for n in NUMBERS.findall(body)):
+                break
+            lines[field] = {"text": body, "refs": list(dict.fromkeys(ref - 1 for ref in refs))}
+        if len(lines) != len(INSIGHT_FIELDS):
+            continue
+        cited = [sources[idx] for line in lines.values() for idx in line["refs"]]
+        if len({row["origin"].casefold() for row in cited}) < 2:
+            continue
+        if not any(now - parse_time(sources[idx]["publishedAt"]) <= INSIGHT_FRESH_AGE
+                   for idx in lines["what"]["refs"]):
+            continue
+        if key == "markets" and not any(sources[idx]["tag"] in MARKET_TAGS for idx in lines["what"]["refs"]):
+            continue
+        cited_numbers = {n.replace(",", "") for row in cited for n in NUMBERS.findall(row["title"] + " " + row["note"])}
+        if any(n.replace(",", "") not in cited_numbers for n in NUMBERS.findall(headline)):
+            continue
+        cards[key] = {"headline": headline, **lines}
+    if ("watch" in cards and "markets" in cards and
+            (cards["watch"]["headline"].casefold() == cards["markets"]["headline"].casefold()
+             or cards["watch"]["why"]["text"].casefold() == cards["markets"]["why"]["text"].casefold())):
+        del cards["markets"]
+    return cards
+
+
+def update_insights(path, feed, situation, models, now, holds, force=False):
+    current = load_json(path, {})
+    made = parse_time(current.get("generatedAt"))
+    if not force and current.get("version") == 1 and made and now - made < INSIGHT_INTERVAL:
+        return "fresh"
+    sources = insight_sources(feed, situation, now, holds)
+    if len({row["origin"].casefold() for row in sources}) < 2:
+        return "too few reporting origins"
+    if not any(now - parse_time(row["publishedAt"]) <= INSIGHT_FRESH_AGE for row in sources):
+        return "no recent reports"
+    raw, model = models.complete(insight_prompt(sources), max_tokens=6000)
+    cards = valid_insights(extract_json(raw), sources, now)
+    if not cards:
+        raise DraftError("Dashboard insights failed validation")
+    # Store only sources displayed by the cards. Remap ids when the model cited a subset.
+    used = sorted({ref for card in cards.values() for field in INSIGHT_FIELDS for ref in card[field]["refs"]})
+    lookup = {ref: idx for idx, ref in enumerate(used)}
+    for card in cards.values():
+        for field in INSIGHT_FIELDS:
+            card[field]["refs"] = [lookup[ref] for ref in card[field]["refs"]]
+    write_json(path, {
+        "version": 1, "generatedAt": iso(now), "expiresAt": iso(now + INSIGHT_TTL), "model": model,
+        "cards": cards,
+        "sources": [{key: sources[idx][key] for key in ("url", "title", "publisher", "publishedAt")} for idx in used],
+    })
+    return "written"
+
+
 # ---------- brief ----------
 # The brief uses the same fields as the desk's daily brief, so the Brief page renders it in place.
 CONFIDENCE = {"low", "moderate", "high"}
@@ -413,6 +593,8 @@ def main():
     parser.add_argument("--max-events", type=int, default=int(os.environ.get("AI_MAX_EVENTS", "8")))
     parser.add_argument("--brief-hours", type=float, default=float(os.environ.get("AI_BRIEF_HOURS", "6")))
     parser.add_argument("--force-brief", action="store_true")
+    parser.add_argument("--force-insights", action="store_true")
+    parser.add_argument("--insights-only", action="store_true")
     args = parser.parse_args()
 
     models = Models()
@@ -422,6 +604,15 @@ def main():
     now = now_utc()
     situation = load_json(ROOT / "data" / "situation.json", {})
     feed = load_json(ROOT / "data" / "feed.json", {})
+    try:
+        status = update_insights(ROOT / "data" / "ai-insights.json", feed, situation, models, now,
+                                 held_news_urls(), args.force_insights)
+        print(f"Dashboard insights: {status}")
+    except (DraftError, OSError, ValueError) as error:
+        print(f"Dashboard insights skipped: {error}", file=sys.stderr)
+    if args.insights_only:
+        print(f"Model calls: {models.calls}")
+        return 0
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events)

@@ -12,7 +12,6 @@ from email.utils import parsedate_to_datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_OUT = os.path.join(ROOT, "data", "feed.json")
 TV_OUT = os.path.join(ROOT, "data", "tv.json")
-EDITORIAL_PATH = os.path.join(ROOT, "data", "editorial.json")
 UA = "Mozilla/5.0 (compatible; MENARiskTerminal/1.0; +https://github.com)"
 KEEP_HOURS = 72
 ANALYSIS_HOURS = 336  # think-tank analysis and official notices stay two weeks
@@ -20,6 +19,7 @@ MAX_ITEMS = 500
 MAX_SLOW = 80
 PER_SOURCE = 30
 MAX_GN_C3 = 120
+PUBLICATION_SKEW = timedelta(minutes=5)
 G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 
 # (source name, url, label, grade[, hours to keep for slower topics])
@@ -282,6 +282,8 @@ def tag(e):
 
 def parse(data):
     root = ET.fromstring(data)
+    if tag(root.tag).lower() not in {"rss", "feed", "rdf"}:
+        raise ValueError("Not an RSS or Atom feed")
     out = []
     for it in root.iter():
         t = tag(it.tag)
@@ -292,11 +294,14 @@ def parse(data):
             ct = tag(c.tag)
             if ct == "title":
                 d["title"] = "".join(c.itertext()).strip()
-            elif ct == "link":
-                if c.get("rel") != "self":
-                    d.setdefault("link", (c.text or "").strip() or c.get("href", ""))
-            elif ct in ("pubDate", "date", "published", "updated"):
-                d.setdefault("date", (c.text or "").strip())
+            elif ct == "link" and c.get("rel", "alternate") == "alternate":
+                link = (c.text or "").strip() or c.get("href", "")
+                if link:
+                    d.setdefault("link", link)
+            elif ct in ("pubDate", "published", "date", "updated"):
+                timestamp = (c.text or "").strip()
+                if timestamp:
+                    d[ct] = timestamp
             elif ct in ("description", "summary"):
                 val = "".join(c.itertext()).strip()
                 if val:
@@ -309,6 +314,9 @@ def parse(data):
                 d["src"] = (c.text or "").strip()
         if not d.get("desc") and d.get("content"):
             d["desc"] = d["content"]
+        # In Atom feeds a revision is often listed first. Keep the publisher's
+        # original time whenever it exists so editing does not make an old story new.
+        d["date"] = next((d[key] for key in ("published", "pubDate", "date", "updated") if d.get(key)), "")
         out.append(d)
     return out
 
@@ -432,7 +440,7 @@ def collect(now, health):
             cut = now - timedelta(hours=keep)
             for it in entries:
                 d = to_utc(it.get("date"))
-                if not d or d < cut or d > now + timedelta(hours=1):
+                if not d or d < cut or d > now + PUBLICATION_SKEW:
                     continue
                 title = clean(it.get("title"), 300)
                 desc = clean_summary(it.get("desc"), title, 300)
@@ -452,7 +460,7 @@ def collect(now, health):
                 if not title or AR.search(title) or not editorial_keep(title, src):
                     continue
                 # Think-tank coverage must name the region in its headline.
-                if NOISE.search(title) or not KW.search(title if lab == "analysis" else text):
+                if off_topic(it.get("link", ""), title) or not KW.search(title if lab == "analysis" else text):
                     continue
                 if lab != "analysis" and not RISK_KW.search(text) and not STRATEGIC_ECONOMICS.search(title):
                     continue
@@ -489,10 +497,24 @@ def title_tokens(title):
     return frozenset(w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words if len(w) > 2 and w not in STOP)
 
 
+SPORT_CULTURE_PATH = re.compile(r"/(?:sport|sports|entertainment|celebrity|lifestyle)(?:/|$)", re.I)
+SPORT_CULTURE_RELEVANCE = re.compile(r"\b(?:sovereign|sanction\w*|boycott\w*|invest\w*|ownership|war|geopolit\w*|diplomat\w*)\b", re.I)
+
+
+def off_topic(url, title):
+    try:
+        path = urlsplit(url).path
+    except (TypeError, ValueError):
+        path = ""
+    if SPORT_CULTURE_PATH.search(path):
+        return not (KW.search(title) and SPORT_CULTURE_RELEVANCE.search(title))
+    return bool(NOISE.search(title))
+
+
 def grade_rank(x):
     g = x.get("grade") or "C3"
     return ("ABCDEF".find(g[0]) if g[0] in "ABCDEF" else 9, g[1:] or "9",
-            1 if x.get("source", "").endswith(" (via Google News)") else 0, x["t"])
+            1 if x.get("source", "").endswith(" (via Google News)") else 0)
 
 
 def group_stories(items, window_hours=36):
@@ -501,7 +523,8 @@ def group_stories(items, window_hours=36):
     already have directly) are dropped; every other outlet's report is kept intact."""
     gn = " (via Google News)"
     stories, out = [], []
-    for x in sorted(items, key=grade_rank):
+    newest_first = sorted(items, key=lambda item: item["t"], reverse=True)
+    for x in sorted(newest_first, key=grade_rank):
         toks, t = title_tokens(x["title"]), to_utc(x["t"])
         base = x["source"].replace(gn, "")
         story, best = None, 0.0
@@ -562,12 +585,12 @@ def canonical_url(value):
         return ""
 
 
-def held_news_urls(path=None):
-    with open(path or EDITORIAL_PATH, encoding="utf8") as source:
-        rules = json.load(source)
-    if rules.get("version") != 1 or not isinstance(rules.get("heldUrls"), list):
-        raise ValueError("Invalid news moderation rules")
-    return {key for url in rules["heldUrls"] if (key := moderation_url(url))}
+def held_news_urls():
+    """Read operator-only holds injected by the scheduled workflows."""
+    values = json.loads(os.environ.get("MENA_HELD_NEWS_URLS") or "[]")
+    if not isinstance(values, list) or not all(isinstance(url, str) and moderation_url(url) for url in values):
+        raise ValueError("Invalid MENA_HELD_NEWS_URLS")
+    return {moderation_url(url) for url in values}
 
 
 def moderation_url(url):
@@ -595,18 +618,19 @@ def reporting_origin(source, desc):
 
 def merge(new, old, now):
     byurl = {}
+    seen_urls = {canonical_url(row.get("url")): row for row in old}
     for raw in old + new:
         url = canonical_url(raw.get("url", ""))
         d = to_utc(raw.get("publishedAt") or raw.get("t"))
         hours = ANALYSIS_HOURS if raw.get("label") in ("analysis", "official") else KEEP_HOURS
         cut = now - timedelta(hours=raw.get("keepHours") or hours)
-        if not url or not d or d < cut or d > now + timedelta(hours=1):
+        if not url or not d or d < cut or d > now + PUBLICATION_SKEW:
             continue
         title = clean(raw.get("title"), 300)
         raw_source = raw.get("source", "")
         is_gn = raw_source.endswith(" (via Google News)")
         src_base = norm_src(raw_source[: -len(" (via Google News)")] if is_gn else raw_source)
-        if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or NOISE.search(title):
+        if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or off_topic(url, title):
             continue
         if not editorial_keep(title, src_base):
             continue
@@ -630,6 +654,10 @@ def merge(new, old, now):
             lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else (raw.get("label") or "regional")
             src = src_base
         x = dict(raw)
+        previous = seen_urls.get(url)
+        first_seen = previous.get("firstSeenAt") if previous else iso(now)
+        if first_seen:
+            x["firstSeenAt"] = first_seen
         x.pop("regulator", None)
         x.update({
             "title": title,
@@ -768,6 +796,7 @@ def refresh_headlines():
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
     items = merge(allowed_new, allowed_old, now) if reachable else [
         item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
+        and not off_topic(item.get("url", ""), item.get("title", ""))
     ]
     checked = iso(datetime.now(timezone.utc))
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
@@ -779,6 +808,9 @@ def refresh_headlines():
         "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
         "sources": {"reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
                     "resting": [{"name": n, "until": u} for n, u in resting]},
+        "curatedOnly": bool(holds),
+        "latestPublishedAt": max((x["t"] for x in items if (published := to_utc(x.get("t"))) and published <= now), default=None),
+        "latestFirstSeenAt": max((x["firstSeenAt"] for x in items if x.get("firstSeenAt")), default=None),
         "stories": len({x.get("story") for x in items}),
         "count": len(items),
         "health": health,
