@@ -1,100 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T19:30:56Z",
- "expiresAt": "2026-11-30T22:30:56Z",
+ "generatedAt": "2026-11-30T20:45:52Z",
+ "expiresAt": "2026-11-30T23:45:52Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Talks Reach Impasse Amid Government Formation Deadlines",
+   "headline": "Israeli Coalition Talks Reach Impasse Ahead of Mandate Deadline",
    "what": {
-    "text": "L'Orient Today reports coalition talks between Eisenkot and Netanyahu reached an impasse, while The National reports Eisenkot faces an approaching deadline to form an Israeli government.",
+    "text": "Middle East Eye reported opposition leader Gadi Eisenkot declared unity talks with Likud reached an impasse, as The National reported his coalition deadline nears.",
     "refs": [
      1,
-     2
+     4
     ]
    },
    "why": {
-    "text": "If political deadlock prevents a cabinet agreement, Israeli authorization for international stabilization force deployments in Gaza could encounter administrative delays.",
+    "text": "If party leaders fail to reach an accord, Israeli President Isaac Herzog could consider granting a 14-day mandate extension or shifting government formation efforts.",
     "refs": [
-     2,
      4
     ]
    },
    "watch": {
-    "text": "Announcements on coalition formation ahead of the December 6 deadline or a decision by President Isaac Herzog regarding a 14-day extension will test governing viability.",
+    "text": "Official announcements from President Isaac Herzog on a potential 14-day extension and further coalition statements from Likud and Eisenkot.",
     "refs": [
      1,
-     3
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Dispute Over Iraqi Quotas Tests OPEC Unity Amid Export Price Pressures",
+   "headline": "Iraq Rebuts OPEC Exit Reports Amid Panel Action on Kurdish Crude",
    "what": {
-    "text": "OilPrice cites reports that Iraq is considering quitting OPEC over quota disputes, while Forbes Middle East reports Baghdad denied a rift with Saudi Arabia and reaffirmed membership.",
+    "text": "Al Arabiya and Daily Sabah reported that Iraq denied having any intention or plan to suspend its OPEC membership or withdraw from the group.",
     "refs": [
      0,
-     6
+     3
     ]
    },
    "why": {
-    "text": "If quota disputes fracture compliance among major producers, shifts in Middle East export volumes could alter crude price trajectories following recent monthly declines.",
+    "text": "Continued adherence to OPEC quotas alongside Iraqi panel actions targeting Kurdish regional crude operations could alter domestic output allocations and foreign operator terms.",
     "refs": [
-     5,
-     6
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Official ministry statements from Iraq or formal policy communiques from OPEC regarding output quotas and capacity reviews will indicate the status of group cohesion.",
+    "text": "Official OPEC production updates alongside legal filings by the Iraqi committee against regional authorities and named foreign oil companies.",
     "refs": [
      0,
-     6
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNY3NKRHh3c0J5WVJ0RmdaUjY4TzFUOTBiNjFDMkI3Tl9CVjVDd0d3WXBHbFVwSU9Rb3FYenY4NEVXSDkzellObWJ0UDZ3MF9Ebjk5a3E2WXNNMERGenl1TjBTSms0RlMtdWswRGxLb0RqSFpscTlUcGV3dWh3R0VtOFpMMm1mWWtrSENFcTlCanltam12dDlsSHg4TUE3OW52dHA3Umx0WWxUV2pWUE9z?oc=5",
-   "title": "Iraq Denies Rift With Saudi Arabia, Reaffirms OPEC Membership",
-   "publisher": "Forbes Middle East (via Google News)",
-   "publishedAt": "2026-11-30T18:58:11Z"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNjVRakQxMDB6eXBTN085cURqOW1LX252YmloSkpCcE1aLUNMWTRGY1lONkhEMGpHTEJIem1famp5U1RkXzNET2lKLXY4X2Zmc1luMS16WFBoZWQ2ZUwwMXY0QnVlbTduM2FDZV9Wd2Nhbld4LUFyNWVmNzZJRGlWcmNRVC02Q1U5MnpXY0J5Qk9obWZlaHFFNk5JMHpYa0UwNFdNY2FjdXjSAa4BQVVfeXFMTUhMMkh1eUM3cldJakU1STg4VkRJTjFmLS1Lem5YUFNOMzhjV1RLaGd2RjJaVVhNZENLWEx4TjF2VHdtWWlzdHF0bkZSSTBiNDlkcHZQSm9VUHFVSEk5dEI2U3kzdmZHUGllWGptX0psb1dmVjd4NkhGTXluNGhVSWxiZTBoblpUMjdTYkZOaGNsbmlFbVZXc24xN3haS2NkU213RVpvT00wZmg5LTJB?oc=5",
+   "title": "Iraq denies intention to suspend OPEC membership",
+   "publisher": "Al Arabiya English (via Google News)",
+   "publishedAt": "2026-11-30T20:17:00Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eisenkot-says-unity-talks-netanyahus-party-reached-impasse",
+   "title": "Eisenkot says unity talks with Netanyahu's party reached 'impasse'",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-11-30T19:30:48Z"
+  },
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraqi-Panel-Targets-Kurdish-Government-Oil-Firms-and-Barzanis-Son.html",
+   "title": "Iraqi Panel Targets Kurdish Government, Oil Firms and Barzani's Son",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-11-30T19:30:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQkszZ3VQX2hwUkEtYkRxYnFYNEc1MDlCYldYZWdnY1Z1LTBhX25ISll2NzV4akpBRVFfSDY2LU1xR0lEVHhKWjgwNmdjNE5UYTVpY192Z2k3ckUybm9CUDREa0NaM29fM3I2d2NWdU1YNHVMdXpCdFJ4QWtQb0RpcjZFM0FGVWFKZmM4TFcwaTlScFRvdWfSAZYBQVVfeXFMT0JLM2d1UF9ocFJBLWJEcWJxWDRHNTA5QmJXWGVnZ2NWdS0wYV9uSEpZdjc1eGpKQUVRX0g2Ni1NcUdJRFR4Slo4MDZnYzROVGE1aWNfdmdpN3JFMm5vQlA0RGtDWjNvXzNyNndjVnVNWDR1THV6QnRSeEFrUG9EaXI2RTNBRlVhSmZjOExXMGk5UnBUb3Vn?oc=5",
+   "title": "Iraq denies reports on OPEC withdrawal plans | Daily Sabah",
+   "publisher": "Daily Sabah (via Google News)",
+   "publishedAt": "2026-11-30T19:05:45Z"
   },
   {
    "url": "https://www.thenationalnews.com/news/mena/2026/11/30/key-players-in-eisenkots-push-to-form-new-israeli-government-this-week/",
    "title": "Key players in Eisenkot's push to form new Israeli government this week",
    "publisher": "The National",
    "publishedAt": "2026-11-30T18:39:46Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPMGJEYWw3SzY2VllBN0tSS3pyQ1BhQWlwMXh0SU9vY3ZGY01HajRFOW1tZnFmbFFHM1FLczg0Vkp3ZGY4dlZ4MEo3cEZTY005Q24yYkJJSEJtTFlUbl9uMzR3djVBZm11TlFJOXhvTkZOc1UxZS1vNUlIX3NKSnZDX2JOZlJzX3Rtc3I3TnBScDVRUUVTQ3NBZUlLZ0dYeHRzMVRtMzJlQUdOT3B2TDkyRFBhYVo3eWI0cEswYWZrWHV1aDNndG1PX3F6TzNmTEd2djlQM1R1ajMwb3RFZzJ0b0laTi0?oc=5",
-   "title": "Evening recap: Lebanon arrests former Assad official; Eisenkot-Netanyahu coalition talks at ‘impasse’",
-   "publisher": "L'Orient Today (via Google News)",
-   "publishedAt": "2026-11-30T18:30:39Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/inside-story/2026/11/30/can-eisenkot-break-israels-political-deadlock?traffic_source=rss",
-   "title": "Can Eisenkot break Israel’s political deadlock?",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-11-30T18:30:09Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMXdyNGhsdTBuQkRaQmwzMi1ZdGZub2VUbW1XYk9nd2l0cjdfdmlELUp5a3Z5MEhwNnpIdWw5MGF0bUllNUI5UFBybm9NajNNNlJidGRGNXpMZnIwc1dENzZvenNOdnh1VG8zTHM0S1Mxd0VpSXZaUFhVY2UwOXdiYWdTT1VFVm8?oc=5",
-   "title": "Three countries agree to contribute troops to Gaza International Stabilisation Force",
-   "publisher": "The National (via Google News)",
-   "publishedAt": "2026-11-30T18:27:08Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMGt2dkh6bUQxNjN2cndhZnZLSi1hbW5CbnlHRHJqV2NzVHo3SjJoaWc2TFVqeHVxbXZLaWVhTXBFcm1CUFlaaHlYWEduOVVpeU9FTktXM1dYWUVxV2pSV3V3LV9Zd0NaV0w4dm5FbXlBWjBvaUJTREdBdDFvUXRrb1FNWnl2MHREZERoMURFcVd1UXRVZDRmX3lkQUVXdkdZYnl4Wjd3?oc=5",
-   "title": "Oil Gains but Heads for First Monthly Loss since June on Middle East Exports",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-11-30T18:11:15Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Iraq-Threatens-to-Quit-OPEC-After-Fresh-Dispute-Over-Oil-Production-Quotas.html",
-   "title": "Iraq Threatens to Quit OPEC After Fresh Dispute Over Oil Production Quotas",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-11-30T18:00:00Z"
   }
  ]
 }
