@@ -1,46 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T21:45:57Z",
- "expiresAt": "2026-12-01T00:45:57Z",
+ "generatedAt": "2026-11-30T22:47:29Z",
+ "expiresAt": "2026-12-01T01:47:29Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Saudi Energy Security Efforts Follow Attack on Gas Installation",
+  "watch": {
+   "headline": "Iran-Iraq Strains Mount Over Border Issues and Currency Fall",
    "what": {
-    "text": "Ahram Online cited the Saudi-led coalition reporting a fire at a targeted gas plant, while Asharq Al-Awsat reported domestic industrial efforts to protect facilities and restore the East-West Pipeline.",
+    "text": "Iran International reported rising Iran-Iraq tensions over border closures and US pressure, while Rudaw reported that Iran's falling currency has compounded hardships at the Kurdistan crossing.",
     "refs": [
-     0,
-     1
+     4,
+     2
     ]
    },
    "why": {
-    "text": "If physical attacks continue against energy assets, regional supply networks could face operational adjustments and heightened protection measures across key transit corridors.",
+    "text": "If frontier economic pressures deepen, efforts by Baghdad and Tehran to contain their political dispute could weaken, potentially risking renewed cross-border restrictions or diplomatic disputes.",
+    "refs": [
+     4,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Official border management notices or bilateral communiques from Baghdad and Tehran regarding frontier operations will show whether cross-border disputes escalate further.",
+    "refs": [
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Saudi Arabia and Iraq Rebuff Rumors of OPEC Fracture",
+   "what": {
+    "text": "Middle East Eye reported the Saudi energy minister asserted OPEC is not breaking up, while Rudaw reported Iraq denied claims of an OPEC membership suspension or a rift with Riyadh.",
+    "refs": [
+     0,
+     3
+    ]
+   },
+   "why": {
+    "text": "If unity assertions reassure traders, questions surrounding production discipline and member alignment could diminish, potentially stabilizing sentiment around regional crude supply.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Official updates on East-West Pipeline recovery progress or further coalition notices regarding infrastructure damage will test operational resilience.",
+    "text": "Subsequent OPEC plus ministerial communiques, production policy decisions, or formal quota reviews will indicate whether member consensus on market management endures.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ocHhQTkNhY2lORHFELUNNVU8xZjdSNkpKR29MRGgzaS1Hd25iZktiTkVucUpySHBwcTVxcFlqajM0S2dQNDVJUmQ2NGRfNmtXV05ySDhyNy0?oc=5",
-   "title": "Saudi-led coalition says 'limited fire' at gas plant targeted by Houthis - Region - World",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-11-30T21:00:28Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-energy-minister-says-opec-not-breaking",
+   "title": "Saudi energy minister says 'Opec is not breaking up'",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-11-30T22:21:53Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNR3ZBTk5rZEhIWkVzQldXcEpZT2xteUZTc3FaNXptaVdyUzhudDlMRHlndk9YR1g1Q3FhOGlEc3dSdHV4ZXdSTnJDSTc3eWx3SHVydEhsVVpJZWV1d3NGT0pWUEc3X2ZDbVlpTXY2UTNSSkQ0TVFKeFlyY3NFcEs4XzZqWmp4RURMLWRENm5wb19NSkJlbThWel9iNmlOX2xqc2xaYkNGcXR6X3JONlRBVjVwTFh3YzdIc2hWdTJGMA?oc=5",
-   "title": "Saudi Industries Safeguard Energy Infrastructure, Accelerate East-West Pipeline Recovery",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-11-30T20:01:41Z"
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDkwTDlhRmxQbU5fV3VxeFlnR0NlTEQwWlVLQ204UWNYTFlMQmY3NFB6dmJCLXZ4NFZmVjFFaTB0cFZyaWJWUVRxdUwxaHJtQWM0TmQyUDRuS1duS1FvR0lpbjJscmJtNXNhbUhfTDBwcmRRRFJ6TU1UMXJseHlSWFBqZ0RrNXhGOWlaNFFPQnQtVkt4eG5MalBlV0FiX01lSlB3eE5XUllTbHNkYUdFLQ?oc=5",
+   "title": "Oil Settles Mixed as Traders Assess OPEC+ Decision, Supply Outlook",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-11-30T21:12:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1mNG9hOGh5VzRWakJySDRoLXVrTG5yLU1PaXNFTVEzNFJPTGVDTVZRU253SFRwak5wakducUF1LXg3cXZiSV9HMEhEdUFuaFJKVS1HZ0NiRXlMNEJWMTNxbU9YRm0tUkRpMEE?oc=5",
+   "title": "Iran’s plunging currency compounds hardship for kolbars at Kurdistan border crossing",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2026-11-30T21:07:56Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE55Ync5cUpiOFhSVmNSN0tXYS11aTZubnBocUlnNzEwQ3NWOEQtRE5XQVVWN2JJY3lld1ZqcmVCX0J5U2NYaEg3X3BYSDRlN2Fla1pkanNHYm9IQklFc2tMdTdPRQ?oc=5",
+   "title": "Iraq denies reports of OPEC membership suspension, rift with Riyadh",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2026-11-30T21:03:39Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202611307343",
+   "title": "Iran-Iraq tensions rise as Tehran hardliners invoke Saddam",
+   "publisher": "Iran International",
+   "publishedAt": "2026-11-30T21:01:58Z"
   }
  ]
 }
