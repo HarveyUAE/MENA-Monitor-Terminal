@@ -1,125 +1,113 @@
 {
  "version": 2,
- "generatedAt": "2026-11-30T06:16:36Z",
+ "generatedAt": "2026-11-30T12:16:43Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-11-30",
-  "title": "Hormuz Mine Incidents and Escalating Saudi-Houthi Exchange Threaten Regional Shipping",
-  "bottomLine": "Maritime friction is intensifying as the US reports destroying an Iranian mine-laying vessel while Iran claims commercial tankers struck mines in the Strait of Hormuz. Concurrently, Houthi threats targeting Saudi Red Sea ports and cross-border missile exchanges, coupled with Pakistan deploying troops to the kingdom, signal expanding operational risks around Arabian Peninsula waterways.",
-  "onePara": "US Central Command announced the destruction of an Iranian unmanned mine-laying craft in the Strait of Hormuz, even as Iranian officials reported multiple tankers damaged by naval mines in the waterway. In Yemen, the Saudi-led coalition launched extensive strikes against Houthi military targets following intercepted missile and drone attacks directed toward western Saudi Arabia. Yemen's Houthis expanded threats against Saudi Red Sea ports, prompting Pakistan to deploy troops to support Saudi security. Meanwhile, Israel approved a pilot deployment of a multinational stabilization force into Gaza aimed at disarming Hamas.",
+  "title": "MENA Daily: Hormuz Mining Clashes, Saudi Mobilisation, and US Caution on Iran",
+  "bottomLine": "Maritime friction in the Strait of Hormuz continues to escalate as US forces counter Iranian mine-laying attempts and Tehran threatens regional AI data centres. Meanwhile, Washington is reportedly urging Israel to pause further strikes on Iran, and Pakistan has deployed troops to Saudi Arabia to counter expanding Houthi attacks.",
+  "onePara": "Regional confrontations are intensifying across maritime and proxy theaters despite US efforts to restrain Israeli escalation. US Central Command reported destroying an Iranian unmanned vessel planting mines in the Strait of Hormuz, following Iranian claims that three tankers struck mines and UKMTO reports of multiple attacks. In response to Houthi threats against Red Sea ports and energy facilities, Pakistan has dispatched troops under a defence pact to assist Saudi Arabia. Concurrently, US President Donald Trump has reportedly advised Israel to delay additional strikes against Iran until its government is formed, while Tehran faces severe domestic strain as the rial hits record lows.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains the most likely outcome at 48% (roughly even chance), as naval exchanges persist without active diplomatic breakthroughs.",
+    "t": "An armed stalemate between the US and Iran remains a roughly even chance (48%), while renewed full-scale war is unlikely (32%) in the near term as Washington urges Israeli restraint.",
     "conf": "moderate"
    },
    {
-    "t": "Houthi threats against Red Sea ports are very likely to sustain elevated disruptions for commercial shipping along Saudi Arabia's western littoral.",
+    "t": "Iranian naval forces are likely to continue asymmetric disruption and mining operations in the Strait of Hormuz to maintain leverage despite US naval counter-actions.",
     "conf": "moderate"
    },
    {
-    "t": "A formal Saudi–Houthi truce remains unlikely at 15%, given active cross-border strikes and the coalition's stated resolve to maintain military operations until the Houthis commit to negotiations.",
-    "conf": "low"
+    "t": "A formal Saudi–Houthi truce is unlikely (15%) to materialise soon as Houthis threaten Jeddah and Saudi gas infrastructure, prompting Riyadh to enlist foreign troop deployments.",
+    "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Strait of Hormuz and Gulf Maritime Security",
+    "h": "Persian Gulf and Maritime Security",
     "points": [
      {
-      "t": "US Central Command stated that US forces destroyed an Iranian unmanned surface vessel attempting to lay naval mines in the Strait of Hormuz, maintaining that primary shipping lanes remain clear.",
+      "t": "US Central Command announced the destruction of an unmanned Iranian Revolutionary Guard vessel attempting to lay naval mines in the Strait of Hormuz, asserting main shipping lanes remain clear, according to Al Jazeera Arabic.",
       "s": [
        0,
        1,
-       2,
+       2
+      ]
+     },
+     {
+      "t": "Iranian Foreign Minister Abbas Araghchi stated a 'two-day proposal' to open the Strait of Hormuz is available, while Iranian naval authorities claimed three tankers struck mines due to misleading US assurances, Al Jazeera English reported.",
+      "s": [
        3
       ]
      },
      {
-      "t": "Iranian naval authorities asserted that up to three oil tankers struck mines in and south of the Strait of Hormuz, while Asharq Al-Awsat reported two tankers on fire and online video showed a vessel burning off the coast of Oman.",
+      "t": "UKMTO recorded multiple late-reported attacks inside the Strait of Hormuz, as footage emerged of a vessel burning off the coast of Oman and Jordan mourned a merchant sailor killed in the area, according to UKMTO, Al Jazeera English, and Reuters.",
       "s": [
+       4,
+       5,
        6,
-       0,
-       7,
+       7
+      ]
+     },
+     {
+      "t": "Tehran threatened to target US-linked artificial intelligence data centres being built in the region should hostilities reignite, Gulf News reported.",
+      "s": [
        8
-      ]
-     },
-     {
-      "t": "Iranian Foreign Minister Abbas Araghchi stated that a two-day proposal to open the Strait of Hormuz remains available, while reporting no new developments in indirect negotiations with the US.",
-      "s": [
-       6,
-       1
-      ]
-     },
-     {
-      "t": "Armed men briefly boarded and seized a UAE-based cargo ship roughly 120 km southwest of Yemen in the Gulf of Aden before releasing it.",
-      "s": [
-       9
       ]
      }
     ]
    },
    {
-    "h": "Escalation in the Yemen-Saudi Theater",
+    "h": "Saudi-Yemen Escalation",
     "points": [
      {
-      "t": "Saudi air defenses intercepted three cruise missiles and a drone launched toward the kingdom's western region, while the Saudi-led coalition conducted retaliatory strikes against dozens of Houthi military sites in Yemen.",
+      "t": "Pakistan's military announced the deployment of troops to Saudi Arabia under a bilateral defence pact to bolster defences against Yemen's Houthis, according to the Financial Times and Al Jazeera English.",
       "s": [
-       1,
+       9,
        10,
-       11,
-       12
+       11
       ]
      },
      {
-      "t": "Houthi forces claimed attacks on Saudi gas facilities and threatened to target Jeddah and all Saudi Red Sea ports following coalition demands to evacuate the port of Ras Isa.",
+      "t": "Houthi forces claimed strikes against Saudi gas facilities and military positions, threatening further attacks against Red Sea ports including Jeddah in retaliation for coalition actions, according to gCaptain and The National.",
       "s": [
-       14,
+       12,
+       13
+      ]
+     },
+     {
+      "t": "Yemeni Presidential Leadership Council head Rashad al-Alimi stated that military operations would continue across Marib, Taiz, Saada, and Hodeidah until the Houthis are defeated, Al Jazeera English reported.",
+      "s": [
+       14
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Diplomacy and Strategic Postures",
+    "points": [
+     {
+      "t": "US President Donald Trump advised Israel to hold off on launching fresh military strikes against Iran until its new government is established, according to Axios reporting cited by Bloomberg and Asharq Al-Awsat.",
+      "s": [
        15,
        16,
        17
       ]
      },
      {
-      "t": "Pakistan deployed troops to Saudi Arabia to support the kingdom's security and sovereignty amid mounting regional tensions and Houthi strikes.",
+      "t": "Iranian authorities labelled seized Starlink internet terminals 'lawful spoils' while failing to address reports of military use, as SpaceX denied that Iran utilised the system to attack US forces, according to Reuters, Al-Monitor, and Asharq Al-Awsat.",
       "s": [
-       15,
-       18
+       18,
+       19,
+       20
       ]
      },
      {
-      "t": "Yemeni President Rashad al-Alimi stated that government forces will sustain military operations across Marib, Taiz, Saada, and Hodeidah until the Houthis are defeated.",
+      "t": "Iran's rial fell to a historic low of 3,026,000 per dollar amid sanctions and maritime embargo pressure, while the UK subsidiary of state-owned Bank Sepah collapsed under sanction enforcement, The National and Financial Times reported.",
       "s": [
-       19
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Gaza Stabilization Force and Regional Developments",
-    "points": [
-     {
-      "t": "Israel's cabinet authorized an initial pilot deployment of the US-backed International Stabilization Force into the Gaza Strip with the objective of disarming Hamas.",
-      "s": [
-       20,
        21,
-       22,
-       23
-      ]
-     },
-     {
-      "t": "In Iran, Maj. Gen. Yahya Rahim Safavi was appointed deputy for defense affairs at the Supreme National Security Council amid broader intelligence and security leadership changes.",
-      "s": [
-       26
-      ]
-     },
-     {
-      "t": "SpaceX denied and demanded a retraction of reports alleging that Iran accessed the Starlink satellite network to coordinate strikes on US forces.",
-      "s": [
-       2,
-       27,
-       28
+       22
       ]
      }
     ]
@@ -127,23 +115,23 @@
   ],
   "implications": {
    "investors": [
-    "Maritime insurance premiums and transit risk surcharges are likely to rise sharply for vessels transiting both the Strait of Hormuz and Saudi Red Sea terminals.",
-    "Disruptions to regional logistics and export routes will continue to weigh on operating margins for Gulf industrial and chemical producers reliant on western Saudi ports."
+    "Persian Gulf maritime transit insurance and freight rates will face upward pressure following confirmed mine strikes and vessel burning off Oman.",
+    "Regional tech infrastructure developments face heightened geopolitical risk premiums given Iranian threats against US-linked AI data facilities."
    ],
    "policy": [
-    "Pakistan's troop deployment indicates widening external military involvement to reinforce Saudi critical infrastructure against Houthi aerial threats.",
-    "The arrival of the International Stabilization Force in Gaza marks a sensitive test for international peace enforcement under US-mediated security frameworks."
+    "Riyadh's reliance on Pakistani troop deployments highlights gaps in Saudi air and ground defence against intensified Houthi drone and missile salvos.",
+    "Washington's reported warnings to Israel indicate a near-term US effort to prevent regional escalation while Iranian indirect negotiations remain stalled."
    ]
   },
   "watch": [
-   "Verification of tanker damage claims and mine-clearing operations across the Strait of Hormuz.",
-   "Houthi operational follow-through on threats against commercial shipping into Jeddah and Red Sea ports.",
-   "The rollout schedule and initial composition of the International Stabilization Force entering Gaza.",
-   "Potential US or partner maritime interdictions following the destruction of the Iranian mine-laying vessel."
+   "Commercial shipping diversions and insurance rate hikes following confirmed mine incidents in the Strait of Hormuz.",
+   "Form and deployment scale of Pakistani military contingents arriving in Saudi Arabia.",
+   "Israeli political developments regarding cabinet formation and subsequent targeting decisions toward Tehran.",
+   "Houthi operational follow-through on threats targeting Red Sea infrastructure, particularly the Port of Jeddah."
   ],
   "questions": [
-   "Does the reported mine-laying activity in Hormuz indicate an IRGC shift toward systematic area denial in the strait?",
-   "What specific mandate and deployment areas will Pakistani military personnel assume within Saudi Arabia?"
+   "What specific combat or advisory roles will newly deployed Pakistani armed forces assume inside Saudi territory?",
+   "Will Iraq formally table its threat to suspend OPEC membership at the upcoming producer coordination meetings?"
   ],
   "sources": [
    {
@@ -159,108 +147,84 @@
     "url": "https://www.aljazeera.net/news/liveblog/2026/11/30/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%a7%d9%86%d9%81%d8%ac%d8%a7%d8%b1-%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d9%86%d9%81%d8%b7-%d9%81%d9%8a-%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
    },
    {
-    "t": "Arab News (via Google News): US says it destroyed Iranian sea drone attempting to lay mines in Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNUlYaU5iOFJuQXY1UGF5S2RJdmlYdDJISWsxdzFqMUtvbmU4NHBGZWNqbkRwc3RXVWJUOEdrbGppMWcyUVUxdGpUWkU1cEdWSUNkMkk4dzA4cHdNQ1hEQjVOLVY4ODhtM0ZKa1NVQmJWeDFGRW9QZ2pRTE5wcEY4ODBsMkl3eEJiOUN1dXo4bEhyRVZtVXlNU0xBYS1WdXg1V0l6eDRSWVJKT2MwMEZ1V21tOU9LTjllQ0FacU0yWW9VYXV1WWc?oc=5"
-   },
-   {
-    "t": "Gulf News: Middle East conflict: US strikes Iranian vessel in Hormuz as Yemen peace push and Netanyahu crisis unfold",
-    "url": "https://gulfnews.com/world/gulf/middle-east-conflict-us-strikes-iranian-vessel-in-hormuz-as-yemen-peace-push-and-netanyahu-crisis-unfold-1.500765596"
-   },
-   {
-    "t": "Gulf News: US strikes Iranian sea drone in Strait of Hormuz over alleged mine-laying attempt",
-    "url": "https://gulfnews.com/world/mena/us-strikes-iranian-sea-drone-in-strait-of-hormuz-over-alleged-mine-laying-attempt-1.500765588"
-   },
-   {
     "t": "Al Jazeera English: Iran’s ‘two-day proposal’ to open Strait of Hormuz on table, Araghchi says",
     "url": "https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says?traffic_source=rss"
+   },
+   {
+    "t": "UKMTO: UKMTO #227 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#d0ae7fd0-ca98-44ef-9a32-24bcd6c2ba8b"
+   },
+   {
+    "t": "UKMTO: UKMTO #226 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#0f70593e-b825-4851-a662-4b4949c147ef"
    },
    {
     "t": "Al Jazeera English: Flames rise from burning ship near Strait of Hormuz",
     "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/flames-rise-from-burning-ship-near-strait-of-hormuz?traffic_source=rss"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Iran's Navy Says 2 Tankers Ablaze in Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ19jeDdXaTR0cnJ1N3FpajE3aWxOa2laZkE0RkdOb1JGcTBzd3FCTFY5TS1RNnBMZ0JTMTdPR1BMWk9weGFUdkplYWdEc3VuaEpELThDNm01UXlWUEpVVm5zZWlZeC1ObTh6ekY2TEFtT01HbktySkxXMWt0elpmNFBjRjBTZFMxY0VueGRqVU0?oc=5"
+    "t": "Reuters (via Google News): Jordanians mourn sailor killed in Strait of Hormuz attack",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE45bm9yRmotQmtrN0w1SlFyU3lWcGZycDJvdDA3dll6aDdJS01FZ21tS3ZsdE9mRmJ1TUZmRUJZQzA0YUlHcjdjenVocUc2UmQtcVBaSzNjVndIZ2RJZlphb2M5bmU2QTQ?oc=5"
    },
    {
-    "t": "The National: UAE-based cargo ship briefly seized by armed men in Gulf of Aden",
-    "url": "https://www.thenationalnews.com/news/gulf/2026/11/29/uae-based-cargo-ship-briefly-seized-by-armed-men-in-gulf-of-aden/"
+    "t": "Gulf News: Iran's stark warning to US: AI data centres could be targeted if war resumes",
+    "url": "https://gulfnews.com/world/mena/irans-stark-warning-to-us-ai-data-centres-could-be-targeted-if-war-resumes-1.500765748"
    },
    {
-    "t": "Gulf News: Saudi-led coalition intercepts Houthi missiles, destroys 41 military targets in Yemen",
-    "url": "https://gulfnews.com/world/gulf/saudi/saudi-led-coalition-intercepts-houthi-missiles-destroys-41-military-targets-in-yemen-1.500765582"
+    "t": "Al Jazeera English: Pakistan sends troops to Saudi Arabia to help defend against Houthis",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/11/30/pakistan-sends-troops-to-saudi-arabia-to-help-defend-against-houthis?traffic_source=rss"
    },
    {
-    "t": "France 24: Live: Saudi-led coalition, Houthis trade strikes after evacuation warnings",
-    "url": "https://www.france24.com/en/middle-east/20261130-live-israel-gaza-access-international-stabilisation-force"
+    "t": "Financial Times: Pakistan sends first troops to Saudi Arabia under defence pact",
+    "url": "https://www.ft.com/content/71c53886-fd98-4818-9fea-ca4e912d42ba?syn-25a6b1a6=1"
    },
    {
-    "t": "Arab News (via Google News): Coalition says it struck Houthi targets in Yemen after attempted attacks on civilians",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZkw0Q2RjMFlWY0EzR25abjZrdzl0UEFxelVrSHhYNjMyaG5BQml1ZThVSWpxRUV0WUI1c3U0ZkExZDRRbDBoYjRkUjlIeU0yOWFwMk1MdVhoaTh6cDlmYWVoTDJKcl9JSC1yMkJub2Y2Q2tVQ1hiWnRZYWRpMGhtOUhIOWtBeGl1MnRDbWJFN2N2ZmI3d05FME05SGpscElwaEwwb0lkdnNDM2tjVy1PQXdXWnlRYVpiNGNGRzJTMjFNd2p4UWsxcGdB?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Coalition says it hit 19 Houthi targets in Yemen in response to attempted attacks on civilians",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPaXdUN1FMZDAxVUZoeXNfZjEtakw2WW9iWjlQTHRPMkFKVXI3dHF2ZHJpMFpaajFzcGdkNXR0cXRQR0pGaFNGaGJnTGdvQlBCYzZRZWVqZ1pRNHBtOEpzYnFfRERIZ3p0NXZScTZZWGlhNkpuWTNOU2Q2U0Viajl5YVFpNmtNdjdkVUEyM3doczNGUjZHanBFUXI5SWp3a1F3TkJlM1I1WWdnYWxEd3E4ejFhZ0ozMk83dHZXbHFCWEthM3RBWTMxbm9yWm5fN3o2c25wUjFB?oc=5"
+    "t": "L'Orient Today (via Google News): Pakistan, Turkey to send troops to Saudi Arabia; Lebanon-Bahrain tensions threaten ties with Gulf; Israel approves initial Gaza 'pilot' deployment: Everything you need to know this Monday",
+    "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxPZUxzQTRGSWVkZkFMWWRtd1NjZ1NYbFhidE1SdldnakFKWnQ5YTR3UTlpendoNndkTXdyRlllMnBsT3ROalJvSGR2Z0V4aGdlNTZXQnA1cTRiSlBmRzRZbmJ6VEJ6cUUtQmVMS2RRbUN0SEh2cGNYdldQRHMwbnAzMWVoNDA4WEVSQ2oxckF4dV8xYmgtRHZ0dFRnYk1ZMUlwN05ScFQyM0tKb0hsVDkxX2hTWmo4cjdkSGxUc1RvcllsZVpmWEhXZkRGMXo5QlhFZGRfOGZ6YVBoMklLYjhGRG55Q3BBRm1KeEY3cTV3LUFRRU9GNVlmbjdfMHR0VDRnMENDcjNJMER3bzFESXJjOW9EOFpHalRoS2ktSDhLUUxjN0xiNzktZWQxRQ?oc=5"
    },
    {
     "t": "gCaptain: Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
     "url": "https://gcaptain.com/houthis-threaten-saudi-red-sea-ports-as-coalition-mounts-military-response/"
    },
    {
-    "t": "BBC News Arabic: \"أنصار الله\" تعلن ميناء جدة وكل الموانئ السعودية هدفاً لها، وباكستان ترسل قوات إلى السعودية",
-    "url": "https://www.bbc.com/arabic/articles/cvze7wxd652lo"
-   },
-   {
-    "t": "France 24 Arabic: 🔴 مباشر: الحوثيون يهددون باستهداف موانئ سعودية بعد دعوة التحالف إلى إخلاء ميناء يمني",
-    "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261129-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B3%D9%82%D8%B7-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE%D8%A7-%D8%A8%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%88%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%D9%8A%D9%86%D9%83-%D9%81%D9%8A-%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D9%82%D9%88%D8%A7%D8%AA-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9"
-   },
-   {
     "t": "The National: Middle East latest: Houthis claim attacks on Saudi gas facilities and military sites",
     "url": "https://www.thenationalnews.com/news/mena/2026/11/30/live-iran-war-saudi-riyadh-houthi-missile/"
    },
    {
-    "t": "Bloomberg: Pakistan Deploys Troops to Saudi Arabia as Houthi Attacks Mount",
-    "url": "https://www.bloomberg.com/news/articles/2026-11-30/pakistan-deploys-troops-to-saudi-arabia-as-houthi-attacks-mount"
-   },
-   {
-    "t": "Al Jazeera English: Yemen president to continue military operations ‘until Houthis defeated’",
+    "t": "Al Jazeera English: Yemen leader vows to continue military operations ‘until Houthis defeated’",
     "url": "https://www.aljazeera.com/news/2026/11/30/yemen-president-to-continue-military-operations-until-houthis-defeated?traffic_source=rss"
    },
    {
-    "t": "Al-Monitor: Israel approves 'pilot' deployment of Gaza stabilisation force",
-    "url": "https://www.al-monitor.com/originals/2026/11/israel-approves-pilot-deployment-gaza-stabilisation-force"
+    "t": "Bloomberg: Trump Warns Israel to Hold Off on Fresh Iran Strikes, Axios Says",
+    "url": "https://www.bloomberg.com/news/articles/2026-11-30/trump-warns-israel-to-hold-off-on-fresh-iran-strikes-axios-says"
    },
    {
-    "t": "Al Jazeera English: Israel approves pilot entry of foreign forces into Gaza to disarm Hamas",
-    "url": "https://www.aljazeera.com/news/2026/11/30/israel-approves-pilot-entry-of-foreign-force-in-gaza-for-disarming-hamas?traffic_source=rss"
+    "t": "Asharq Al-Awsat (via Google News): Report: Trump Says Israel Should Not Attack Iran Before New Govt Forms",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaWZIOF9wS1RHMkFLZmZBcklFU2Y1cE5SeGV2ZVYtbWxPaFBSbVZxSjZUcF9YTFJEYXVXa0RJUjc3WDJzUFZIcHNTaHY5b0RYX1JWT1RndzlqdnFoaVF3cHpTWmpNMl9kVWE4S1pNdlpzWTAwZzRsTlBabXB4dmw0RGhKc2JGM3R1U1VwNmtZalFoUURtcGhpMEJuSTF6SDRzbnNBdUV3?oc=5"
    },
    {
-    "t": "The National: Israel to allow pilot of International Stabilisation Force in Gaza",
-    "url": "https://www.thenationalnews.com/news/mena/2026/11/29/israel-to-allow-pilot-of-international-stabilisation-force-in-gaza/"
+    "t": "Arab News (via Google News): Trump says Israel should not attack Iran before new government forms, Axios reports",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWVd1TnNxWGllR2c5Y2ZTd0JxdXVsZHV4Rzc4THNzcWd2SHE2ZFd0WFdnM2Y2Rzh5UFFMV3ZEeXlQOG9lTWRSX1F4Um5LNE4yeFlQQVE1ZUFmakUyMURGX1p6anNfUGhUNGh6RWpHSEJyXzNMczFnWXN5bHV4YUFlcGpwX0xQQXF1dkIxWm1pc0VuMDZONEdGNmRxWkR2Y1hQVVBnSDZ2U3MzN21WZ29mcjFjUjBHV0RNYkFpWHJ3?oc=5"
    },
    {
-    "t": "France 24: Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
-    "url": "https://www.france24.com/en/middle-east/20261129-israel-pilot-deployment-gaza-stabilisation-force-disarming-hamas-ceasefire-civilians"
+    "t": "Al-Monitor: Iran calls seized Starlink gear 'lawful spoils', does not address reported military use",
+    "url": "https://www.al-monitor.com/originals/2026/11/iran-calls-seized-starlink-gear-lawful-spoils-does-not-address-reported-military"
    },
    {
-    "t": "The Times of Israel (via Google News): After weeks of US pressure, Israel to allow international force into Gaza to disarm Hamas",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPd0RFaWV4T0lfTUZhdmR0QmtFeC1FOGNvSkZXdWVyUVQ3eUdneGQyTlhmWkJXbTVnXzhZeFhKRXFKTkdHRGZkUnQxMzdOUU5pcXBvOW5fbktDaE96QUVRVDhUWmxfa1g5MWEzaUFjeEJBcVkycWlaWjZtRzlVMGJDRE5BalRFeDN1cGN2cnZGNF9yQmt6N05aaTAzaVdURUxKcEREYXM2Z2VvdnZKZEVsSTljSEtQY3RWVXFDQloweF9UQlVZczVsN3BLS0dlYUk?oc=5"
+    "t": "Reuters (via Google News): Iran calls seized Starlink gear 'lawful spoils', does not address reported military use",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNMnFsX3MzWEtVQ0VvMFBlRkxoU3F2ZHJETkRERzloM1pKemYzd2htcXlVdTRVeFpGNEo4QzNfblJNaVRBMkZXYnpxY1pLZHUxLWc2SlJZTzVTaUJDa0ZaaDRKYl9GTV9uLUEtRFVDQ0hnUE1yV1pHSUZ5dFU3WlpTRGVUdVhpd3luT2RoUjRQUDVTU3JNSzBvbThVdlhrbVVLajdLRUdubk5VenVHd3lwLWZ5d2I3YzFaQUN0WXEtMFF0T3ZqaDloUW1XdzNWdkl4eEtBWDBB?oc=5"
    },
    {
-    "t": "Bloomberg: Israel to Allow First Foreign Peacekeepers to Deploy in Gaza",
-    "url": "https://www.bloomberg.com/news/articles/2026-11-29/israel-to-allow-first-foreign-peacekeepers-to-operate-in-gaza"
+    "t": "Asharq Al-Awsat (via Google News): SpaceX Says Report Iran Used Starlink to Attack US Forces Is ‘Patently False’",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObVJVNkI4ajgzQzduNFBmY1AzX09zUm1QQ05Vd0ZOLWtuT1E2WVZWX29OZFJGQ2I3WHVxWkVxWnd3d3lNdnlFNG5UTnp5RTdscHhTR09YblQ0QnlDcG9obEtIdlpadHNxT0ZNd1FFVXZHZjBsTW1pOWw4RTBBcnVLT3FZTEZLMWhfZlg0ZjRrTmVyT2ZGbjdqdXZ1RGxQaXdzXzNjX19tN1QweHpoQkJTd3Q1N0RFTUtGb0wwS1ZEZXZZQU5fNFJUOF9CYw?oc=5"
    },
    {
-    "t": "Amwaj.media: Inside story: Safavi appointment, intel ministry shakeup signal security overhaul in Iran",
-    "url": "https://amwaj.media/en/media-monitor/inside-story-safavi-appointment-intel-ministry-shakeup-signal-security-overhaul-in-iran"
+    "t": "Financial Times: UK arm of Iran’s Bank Sepah collapses after being hit by sanctions",
+    "url": "https://www.ft.com/content/2b010518-3995-462e-833e-642a52798292?syn-25a6b1a6=1"
    },
    {
-    "t": "Semafor: Iran accessed Starlink to target US troops: WaPo",
-    "url": "https://www.semafor.com/article/11/29/2026/iran-exploited-starlink-wapo"
-   },
-   {
-    "t": "Al Jazeera English: ‘Patently false’: SpaceX denies claims that Iran used Starlink to attack US",
-    "url": "https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us?traffic_source=rss"
+    "t": "The National: Plunging rial deepens Iran's economic crisis as US blockade and sanctions bite",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/11/30/plunging-rial-deepens-irans-economic-crisis-as-us-blockade-and-sanctions-bite/"
    }
   ]
  },
