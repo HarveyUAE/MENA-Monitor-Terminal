@@ -1,6 +1,10 @@
 (() => {
   "use strict";
   const scopeNames = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions"};
+  const scenarioCoverage = {
+    hormuz:{id:"iran", indicators:/\bhormuz\b|\bbrent\b/i},
+    redsea:{id:"redsea", indicators:/\btransits?\b|\bloadings\b|\bcontainer service\b/i},
+  };
   const scopePositions = {hormuz:[56.3,26.3], redsea:[39.5,19], sanctions:[49.2,31]};
   const windows = {"24h":24, "72h":72, "7d":168};
   const evidenceLabel = {official:"Official record", corroborated:"Multiple identified origins", multiple:"Multiple publications", single:"Single publication"};
@@ -12,6 +16,13 @@
     const time = Date.parse(value);
     if (!Number.isFinite(time)) return "Time unavailable";
     return precision === "day" ? dayFormat.format(time) : dateFormat.format(time) + " Dubai";
+  };
+  const evidenceTime = (value, precision) => {
+    const time = Date.parse(value);
+    if (!Number.isFinite(time)) return "";
+    const iso = new Date(time).toISOString();
+    const datetime = precision === "day" ? iso.slice(0,10) : iso;
+    return `<time datetime="${datetime}">${esc(date(value,precision))}</time>`;
   };
   const validUrl = raw => {
     try {
@@ -76,8 +87,48 @@
     };
     // Drafts written by the open-model workflow carry the model that answered; curated ones do not.
     const methodLabel = a => a?.method!=="ai-assisted" ? "Source brief" : a.model ? "Open-model draft" : "AI-assisted";
-    const preparedText = a => `Prepared ${date(a?.generatedAt)}` +
-      (a?.model ? ` · ${String(a.model).split("/").pop().replace(/:free$/,"")} · unreviewed` : "");
+    const preparedText = a => {
+      if (!a) return "";
+      return [
+        Number.isFinite(Date.parse(a.generatedAt)) ? `Prepared ${date(a.generatedAt)}` : "",
+        a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "",
+        a.method === "ai-assisted" ? "Unreviewed" : "",
+      ].filter(Boolean).join(" · ");
+    };
+    function eventClocks(event) {
+      const material = Date.parse(event.materialReportAt);
+      const leadTime = Date.parse(event.publishedAt);
+      const firstTracked = Date.parse(event.firstSeenAt);
+      const materialReport = event.reports.find(row=>Date.parse(row.publishedAt) === material);
+      const clocks = [
+        [event.clockLabel === "Notice record created" ? "Lead notice created" : "Lead report published",event.publishedAt,event.precision],
+        ["Latest material report",material !== leadTime ? event.materialReportAt : null,materialReport?.precision || "day"],
+        ["First tracked",event.firstSeenAt],
+        ["Evidence updated",Date.parse(event.updatedAt) !== firstTracked ? event.updatedAt : null],
+      ];
+      return clocks.map(([label,value,precision])=>{
+        const time = evidenceTime(value,precision);
+        return time ? `<span><strong>${label}</strong> ${time}</span>` : "";
+      }).filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
+    }
+    function scenarioWatch(scope) {
+      const coverage = scenarioCoverage[scope];
+      const scenario = coverage && window.menaScenarioSnapshot?.()?.[coverage.id];
+      if (!Array.isArray(scenario?.indicators)) return "";
+      const items = scenario.indicators.filter(row=>typeof row?.name === "string" &&
+        coverage.indicators.test(row.name) && typeof row.threshold === "string" && row.threshold.trim() &&
+        validUrl(row.source)).slice(0,3);
+      if (!items.length) return "";
+      const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : "",scenario.review?.status]
+        .filter(Boolean).map(esc).join(" · ");
+      return `<section class="bsec"><h3>What to watch next</h3>
+        ${context ? `<p class="sit-meta">${context}</p>` : ""}
+        <ul class="rel">${items.map(row=>`<li>
+          <strong>${esc(row.name)}</strong>
+          <div>${esc(row.threshold)}</div>
+          <div class="sit-meta">${evidenceLink("Indicator source",row.source)}</div>
+        </li>`).join("")}</ul></section>`;
+    }
     const assessmentText = (ev, full) => {
       const a = insightFor(ev);
       if (!a?.what) return '<p class="mute">Assessment unavailable for this event.</p>';
@@ -266,18 +317,19 @@
       opened=event.id;
       state=locationState();
       const href = new URL(hashFor(state.active ? state.scope : event.scope,state.active ? state.window : $watchWindow.value,event.id),location.href).href;
-      const a=insightFor(event);
+      const a=insightFor(event), prepared=preparedText(a);
       const reports = [...event.reports].sort((l,r)=>Date.parse(r.publishedAt)-Date.parse(l.publishedAt));
       openDrawer("Event evidence", `<div class="sit-meta"><span>${esc(scopeNames[event.scope])}</span>
         <span class="sit-evidence-label">${esc(evidenceLabel[event.status])}</span></div>
         <h2 class="rt" id="drT">${sourceTitle(primary(event) || event)}</h2>
-        <p class="sit-meta">First seen ${esc(date(event.firstSeenAt))} · Evidence changed ${esc(date(event.updatedAt))}</p>
-        <section class="bsec sit-drawer-lead"><h3>${a?.method==="ai-assisted"?esc(methodLabel(a))+" assessment":"Source brief"}</h3>
-          <p class="sit-meta">${esc(preparedText(a))}</p>
+        <p class="sit-meta">${eventClocks(event)}</p>
+        <section class="bsec sit-drawer-lead"><h3>${a ? esc(methodLabel(a)) : "Assessment"}</h3>
+          ${prepared ? `<p class="sit-meta">${esc(prepared)}</p>` : ""}
           <div class="sit-assessment">${assessmentText(event,true)}</div>
         </section>
+        ${scenarioWatch(event.scope)}
         <section class="bsec"><h3>Reporting timeline</h3><ul class="rel sit-event-reports">${reports.map(row=>
-          `<li>${evidenceLink(row.title,row.url)}<div class="sit-meta">${esc(row.publisher)} · ${row.clockLabel==="Notice record created"?"Notice ":""}${esc(date(row.publishedAt,row.precision))}
+          `<li>${evidenceLink(row.title,row.url)}<div class="sit-meta">${esc(row.publisher)} · ${row.clockLabel==="Notice record created"?"Notice created ":"Published "}${evidenceTime(row.publishedAt,row.precision) || "Time unavailable"}
           ${row.kind==="official" ? " · Official record" : row.origin ? " · Origin "+esc(row.origin) : ""}</div>
           ${row.eventAt ? `<p class="note">Incident time reported by UKMTO ${esc(date(row.eventAt))}</p>` : ""}
           ${row.excerpt ? `<p class="note"${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(row.excerpt)}</p>` : ""}</li>`).join("")}</ul></section>
@@ -369,9 +421,10 @@
       const ev=snapshot?.events.find(x=>x.id===button.dataset.sitEvent);
       if (ev) showEvent(ev,true);
     });
-    document.addEventListener("situation:closed",()=>{
+    document.addEventListener("situation:closed",event=>{
       const id=opened;
       opened=null;
+      if (event.detail?.navigating) return;
       const state=locationState();
       if (id && state.id===id) {
         if (history.state?.situationEvent===id) history.back();

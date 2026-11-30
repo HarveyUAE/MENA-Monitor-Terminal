@@ -108,13 +108,29 @@ test("wire parses RSS and Atom, keeps material regional items and drops noise", 
     `<item><title>Dubai hosts luxury yacht show</title><link>https://a.example/2</link><pubDate>${iso(5)}</pubDate></item>`,
     `<item><title>Chicago weather turns cold</title><link>https://a.example/3</link><pubDate>${iso(5)}</pubDate></item>`,
     `<item><title>DFSA fines DIFC firm over anti-money laundering failures</title><link>https://a.example/4</link><pubDate>${iso(30)}</pubDate></item>`,
+    `<item><title>CBUAE fines UAE bank over cross-border payments</title><link>https://a.example/5</link><pubDate>${iso(30)}</pubDate></item>`,
+    `<item><title>UAE eases rules for financial free zones to do business on mainland</title><link>https://a.example/6</link><pubDate>${iso(30)}</pubDate></item>`,
   ]);
   const rows = wireItems(["Gulf News", "https://x", "regional", "B3"], parseFeed(xml));
-  assert.deepEqual(rows.map(r => r.url), ["https://a.example/1", "https://a.example/4"]);
+  assert.deepEqual(rows.map(r => r.url), ["https://a.example/1", "https://a.example/6"]);
   assert.equal(rows[0].tag, "Conflict"); assert.equal(rows[0].theatre, "redsea"); assert.equal(rows[0].summary, "Details");
-  assert.equal(rows[1].tag, "Regulation");
+  assert.equal(rows[1].tag, "Markets");
   const atom = `<feed><entry><title>Iran oil exports fall under sanctions</title><link href="https://b.example/1"/><updated>${new Date(Date.now()-6e4).toISOString()}</updated></entry></feed>`;
   assert.equal(wireItems(["X", "https://x", "regional", "B3"], parseFeed(atom))[0].url, "https://b.example/1");
+});
+
+test("wire preserves and grades official sanctions from open search", () => {
+  const rows = wireItems(["GN", "https://news.google.com/rss/search?q=(Iran+sanctions)"], [
+    {title: "OFAC targets Iranian shadow banking and money laundering network", link: "https://a.example/1",
+      date: iso(5), source: "Office of Foreign Assets Control", desc: ""},
+    {title: "Qatar Financial Centre Regulatory Authority consults on prudential rules", link: "https://a.example/2",
+      date: iso(5), source: "Reuters", desc: ""},
+  ]);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].source, "OFAC (via Google News)");
+  assert.equal(rows[0].label, "official");
+  assert.equal(rows[0].grade, "A1");
+  assert.equal(rows[0].tag, "Sanctions");
 });
 
 test("wire keeps open Google News results only from trusted outlets", () => {

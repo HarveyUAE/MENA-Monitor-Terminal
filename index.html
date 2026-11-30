@@ -242,7 +242,6 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 .th .k{font-size:12px;color:var(--mute);font-weight:600}
 .th .now{background:var(--panel2);border-radius:8px;padding:8px 10px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.drawer.wide{width:min(880px,100%)}
 .tvwall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 10px}.tvslot{display:flex;flex-direction:column;gap:6px;min-width:0}
 .tvslot iframe,.tvslot video,.tvph{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#05080c}.tvslot video{object-fit:contain;display:block}.tvph{color:#e8eef5;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line)}.tvph:hover{background:#0d1620}.tvmsg{font-size:11.5px;color:var(--mute);min-height:16px}
 @media(max-width:700px){.tvwall{grid-template-columns:1fr}}
@@ -302,10 +301,6 @@ input[type=search],input[type=text],input[type=number],textarea,select{font:16px
 .out{white-space:pre-wrap;margin-top:14px;font-size:15px;border-top:1px solid var(--line);padding-top:14px;max-width:90ch}
 .note{font-size:12.5px;color:var(--mute);margin-top:10px}
 .menu{position:relative}
-.pop{position:absolute;right:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.16);padding:6px;z-index:40;min-width:250px}
-.pop button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:500 14px var(--desk-mono);padding:9px 10px;border-radius:6px;cursor:pointer}
-.pop button:hover,.pop button:focus-visible{background:var(--panel2)}
-.pop small{display:block;color:var(--mute);font-size:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:8px;font-size:14px;z-index:90;max-width:calc(100% - 32px)}
 .conf{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--desk-mono);padding:1px 9px 1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap;color:var(--ink);line-height:20px}
 .conf i{display:inline-flex;gap:2px}.conf i b{width:4px;height:10px;border-radius:1px;background:color-mix(in srgb,var(--mute) 25%,transparent)}
@@ -333,27 +328,6 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .actor{padding:12px 0;border-top:1px solid var(--line)}.actor b{display:block;margin-bottom:4px}
 .actor dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:3px 10px;margin:0;font-size:13.5px}.actor dt{color:var(--mute);font-weight:600}.actor dd{margin:0}
 .dis{padding:10px 12px;border-left:3px solid var(--data);background:var(--panel2);border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
-.scrim{position:fixed;inset:0;background:rgba(6,14,24,.45);z-index:70}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--panel);z-index:71;box-shadow:-12px 0 40px rgba(0,0,0,.22);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);padding-right:max(20px,env(safe-area-inset-right,0px))}
-.drawer .db{overflow-y:auto;padding:20px 24px 28px;padding-right:max(24px,env(safe-area-inset-right,0px))}
-.drawer h2.rt{font:600 clamp(21px,2.2vw,25px)/1.3 var(--desk-mono);margin:6px 0 10px}
-.drawer .lead{font:400 17px/1.7 var(--desk-mono)}
-.drawer .why{margin:16px 0;padding:12px 14px;border-left:4px solid var(--data);background:var(--panel2);border-radius:0 8px 8px 0;font-size:15px}
-.drawer h3.sub{font-size:13px;color:var(--mute);margin:18px 0 6px;font-family:var(--desk-mono);font-weight:600}
-.drawer ul.rel{list-style:none;margin:0;padding:0}.drawer ul.rel li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.drawer ul.rel button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}.drawer ul.rel button:hover,.drawer ul.rel button:focus-visible{color:var(--data);text-decoration:underline}
-.drawer .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.drawer textarea{width:100%;min-height:120px;margin-top:8px}
-.cmd{position:fixed;inset:0;z-index:80;background:rgba(6,14,24,.45);display:flex;justify-content:center;padding:calc(10vh + env(safe-area-inset-top,0px)) 16px 16px}
-.cmd .box{width:min(680px,100%);background:var(--panel);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;max-height:72vh;overflow:hidden}
-.cmd input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:17px;background:var(--panel)}
-.cmd input:focus{outline:none}
-.cmd ul{list-style:none;margin:0;padding:6px;overflow-y:auto}
-.cmd li.g{font-size:11.5px;color:var(--mute);font-weight:600;padding:10px 12px 4px}
-.cmd button{all:unset;display:block;width:100%;box-sizing:border-box;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14.5px}
-.cmd button small{display:block;color:var(--mute);font-size:12.5px}
-.cmd button[aria-selected=true],.cmd button:hover{background:var(--panel2)}
 .fresh{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px}
 .fresh b{color:var(--ink);font-weight:600}.fresh.old{border-color:#e0a21b;background:color-mix(in srgb,#e0a21b 8%,var(--panel))}
 .ticker{--ticker-gap:36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
@@ -432,16 +406,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .since{position:relative;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:12.5px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--data) 35%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--data) 6%,var(--panel));margin-bottom:8px}
 .since b{font-weight:700}
 .since .lbl2{font:600 11px var(--desk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber,var(--data))}
-.chipw{position:relative}
-.chipw>button{all:unset;cursor:pointer;font:500 13px var(--desk-mono);color:var(--ink);border-bottom:1px dashed var(--mute);padding:2px 0}
-.chipw>button b{font-family:var(--desk-mono);color:var(--data);margin-right:4px}
-.chipw .pop2::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.chipw .pop2{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:45;width:min(420px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:6px}
-.chipw:hover .pop2,.chipw:focus-within .pop2{display:block}
-.pop2 button{all:unset;display:block;cursor:pointer;padding:7px 8px;border-radius:5px;font-size:13px;line-height:1.35;width:100%;box-sizing:border-box}
-.pop2 button:hover,.pop2 button:focus-visible{background:var(--panel2)}
-.pop2 button small{display:block;color:var(--mute);font-size:11.5px}
-.pop2 .all{color:var(--data);font-weight:600}
 .actx{grid-column:1/-1;font-size:13px;margin-top:6px;padding:8px 10px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent);border-radius:0 6px 6px 0}
 .actx b{font-weight:600}.actx ul{margin:4px 0 0;padding-left:16px}.actx li{margin:2px 0}
 .alrt.on{grid-template-columns:auto minmax(0,1fr) auto}
@@ -460,12 +424,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .bluf-grid h4{font:600 11px var(--desk-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
 .bluf-grid ul{margin:0;padding-left:16px;font-size:13px}.bluf-grid li{margin:3px 0}
 @media(max-width:900px){.bluf-grid{grid-template-columns:minmax(0,1fr)}}
-dialog.kbd{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0;max-width:min(560px,94vw);width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-dialog.kbd::backdrop{background:rgba(6,14,24,.55);backdrop-filter:blur(2px)}
-dialog.kbd .kd-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
-dialog.kbd .kd-b{padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;font-size:13.5px}
-dialog.kbd .kd-r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
-dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:1px 6px}
 .bstress{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--desk-mono);padding:1px 7px;border-radius:4px}
 .bstress.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .bstress.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
@@ -547,6 +505,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 }
 </style>
 <link rel="stylesheet" href="terminal.css?v=9337917f">
+<link rel="stylesheet" href="overlays.css?v=fd573237">
 </head>
 <body>
 
@@ -585,7 +544,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
     <div class="acts workspace-actions">
       <button class="btn sm" type="button" id="riskCheck">Refresh</button>
       <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Panels</button>
-      <div class="menu"><button class="btn sm exp" aria-haspopup="menu" aria-expanded="false">Export</button></div>
+      <div class="menu"><button class="btn sm exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div>
     </div>
     <nav class="watch-scopes workspace-subnav" aria-label="Map and situation coverage" id="watchScopes">
       <button class="btn sm" type="button" data-watch-scope="all" aria-pressed="true">Region</button>
@@ -604,8 +563,8 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
       <div class="watch-panel-head">
         <h2 id="monitorWireTitle">Regional wire</h2>
         <div class="wire-modes" role="group" aria-label="Headline order">
-          <button class="btn sm" type="button" data-watch-wire="latest" aria-pressed="true">Latest</button>
-          <button class="btn sm" type="button" data-watch-wire="priority" aria-pressed="false">Priority</button>
+          <button class="btn sm" type="button" data-watch-wire="priority" aria-pressed="true">Priority</button>
+          <button class="btn sm" type="button" data-watch-wire="latest" aria-pressed="false">Latest</button>
         </div>
         <a class="more" href="#wires">Full wire</a>
       </div>
@@ -736,7 +695,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 
 <section class="view" data-view="scenarios" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1><p id="scQ"></p></div><div class="acts workspace-actions"><span class="status" id="scAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1><p id="scQ"></p></div><div class="acts workspace-actions"><span class="status" id="scAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
     <nav class="workspace-subnav" aria-label="Scenario sets" id="scPick" hidden></nav>
   </header>
   <div class="grid">
@@ -758,7 +717,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 
 <section class="view" data-view="scorecards" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Countries</h1><p>Compare up to four country risk profiles.</p></div><div class="acts workspace-actions"><span class="status" id="scoreAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1">Countries</h1><p>Compare up to four country risk profiles.</p></div><div class="acts workspace-actions"><span class="status" id="scoreAsOf"></span><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
     <nav class="workspace-subnav" aria-label="Country coverage"><a class="btn sm" href="#scorecards" aria-current="page">Risk scores</a><a class="btn sm" href="#countries">Structural matrix</a></nav>
   </header>
   <div class="grid">
@@ -792,7 +751,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 
 <section class="view" data-view="wires" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">News wire</h1><p>Regional headlines, policy and research.</p></div>
+    <div class="workspace-title"><h1 tabindex="-1">News wire</h1><p>Geopolitics, geoeconomics and research.</p></div>
     <div class="wire-status workspace-controls" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
   </header>
   <div class="since" id="since" hidden></div>
@@ -818,13 +777,13 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
     </details>
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>News wire</h2><p id="newsCount"></p></div><div class="filters" id="nfil"></div><ul class="list feed tall" id="feed"><li class="empty">Loading the wire…</li></ul><div class="pad" style="border-top:1px solid var(--line)"><h3 style="font-size:14px;margin-bottom:6px">News velocity, last 7 days <span class="mute" style="font-weight:400;font-size:12px">(click a theatre to filter)</span></h3><div id="vel"></div></div></div>
-    <div class="card c5"><div class="ch"><h2>Research and policy</h2><p id="regState"></p></div><div class="filters" id="rtabs"></div><ul class="list feed tall" id="rfeed"><li class="empty">Loading…</li></ul></div>
+    <div class="card c5"><div class="ch"><h2>Research</h2><p id="researchCount"></p></div><ul class="list feed tall" id="rfeed"><li class="empty">Loading…</li></ul></div>
   </div>
 </section>
 
 <section class="view" data-view="brief" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p id="bDate"></p></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="menu" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p id="bDate"></p></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
     <nav class="workspace-subnav" aria-label="Brief and reports"><a class="btn sm" href="#brief" aria-current="page">Daily brief</a><a class="btn sm" href="#reports">Deep dives</a></nav>
   </header>
   <div class="brief workspace-split">
@@ -902,7 +861,7 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
       <tr><td data-l="Indicator"><b>JKM LNG</b></td><td data-l="Read it as">Qatar's trapped LNG and Asian exposure</td><td data-l="Where">Platts</td></tr>
       <tr><td data-l="Indicator"><b>Sovereign CDS</b></td><td data-l="Read it as">Default risk, contagion</td><td data-l="Where">Bloomberg, AGBI</td></tr>
       <tr><td data-l="Indicator"><b>Parallel FX rates</b></td><td data-l="Read it as">Real currency stress (Iran, Egypt)</td><td data-l="Where">Iran International, Ahram</td></tr>
-      <tr><td data-l="Indicator"><b>US Treasury actions</b></td><td data-l="Read it as">Direction of US economic pressure</td><td data-l="Where">OFAC via Reg Alert</td></tr></tbody></table></div></div>
+      <tr><td data-l="Indicator"><b>US Treasury actions</b></td><td data-l="Read it as">Direction of US economic pressure</td><td data-l="Where">OFAC recent actions</td></tr></tbody></table></div></div>
   </div>
   <div class="desk-resources">
 <div class="card" id="chokepointDetails"><div class="ch"><h2>Chokepoint evidence</h2><p>Status ladder: Open · Conditional · Restricted · Closed (<a href="#method">criteria</a>)</p></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
@@ -966,12 +925,23 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
 </footer>
 </div></main>
 </div>
-<div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dh"><span class="mute" id="drKind" style="font-size:13px;font-weight:600">Reader</span><button class="btn sm" id="drX" aria-label="Close panel">Close ✕</button></div><div class="db" id="drB"></div></aside>
-<div class="cmd" id="cmd" hidden role="dialog" aria-modal="true" aria-label="Search the desk"><div class="box"><input id="cmdIn" type="search" placeholder="Search theatres, countries, headlines, research, brief…" aria-label="Search" autocomplete="off"><ul id="cmdRes" role="listbox"></ul></div></div>
-<dialog class="kbd" id="kbdDlg" closedby="any" aria-labelledby="kbdTitle">
-  <div class="kd-h"><h2 id="kbdTitle">Keyboard shortcuts</h2><button class="btn sm" id="kbdClose" type="button">Close ✕</button></div>
-  <div class="kd-b">
+<dialog class="desk-dialog drawer" id="drawer" hidden aria-labelledby="drTitle">
+  <header class="overlay-head">
+    <div class="overlay-title"><p class="overlay-kind" id="drKind">Reader</p><h2 id="drTitle" tabindex="-1">Reader</h2></div>
+    <div class="overlay-actions"><button class="btn sm" id="drBack" type="button" hidden>Back</button><button class="btn sm" id="drX" type="button" aria-label="Close panel">Close</button></div>
+  </header>
+  <div class="overlay-body db" id="drB"></div>
+</dialog>
+<dialog class="desk-dialog cmd" id="cmd" hidden aria-labelledby="cmdTitle">
+  <header class="overlay-head"><h2 id="cmdTitle">Search the desk</h2><button class="btn sm" id="cmdClose" type="button">Close</button></header>
+  <div class="overlay-body cmd-body">
+    <input id="cmdIn" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cmdRes" aria-label="Search the desk" placeholder="Theatre, country, headline or report" autocomplete="off">
+    <ul id="cmdRes" role="listbox" aria-label="Search results"></ul>
+  </div>
+</dialog>
+<dialog class="desk-dialog kbd" id="kbdDlg" hidden aria-labelledby="kbdTitle">
+  <header class="overlay-head kd-h"><h2 id="kbdTitle">Keyboard shortcuts</h2><button class="btn sm" id="kbdClose" type="button">Close</button></header>
+  <div class="overlay-body kd-b">
     <div>
       <div class="kd-r"><span>Search command bar</span><span><kbd>/</kbd> or <kbd>⌘K</kbd></span></div>
       <div class="kd-r"><span>This shortcuts help</span><kbd>?</kbd></div>
@@ -992,8 +962,15 @@ dialog.kbd kbd{font:600 11.5px var(--desk-mono);border:1px solid var(--line);bac
     </div>
   </div>
 </dialog>
+<dialog class="desk-dialog export-dialog" id="exportDialog" hidden aria-labelledby="exportTitle">
+  <header class="overlay-head"><h2 id="exportTitle">Export weekly pack</h2><button class="btn sm" id="exportClose" type="button">Close</button></header>
+  <div class="overlay-body export-options">
+    <button class="btn" type="button" data-x="pdf"><b>PDF</b><small>Printable report with sources</small></button>
+    <button class="btn" type="button" data-x="pptx"><b>PowerPoint</b><small>Brief, markets, scenarios and scorecards</small></button>
+  </div>
+</dialog>
 
-<script src="situation.js?v=0f20cee0"></script>
+<script src="situation.js?v=1f11e8cb"></script>
 <script src="map-data.js"></script>
 <script src="map.js"></script>
 <script>
@@ -1016,7 +993,7 @@ const fmtD=s=>{const str=String(s??"").trim();if(!str)return "";const m=str.matc
 const fmtP=s=>{s=String(s);if(/^\d{4}-\d{2}$/.test(s))return new Date(s+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"});return fmtD(s)};
 const fmtAgo=t=>{const s=fmtT(t);return /[a-z]{3}/i.test(s)?"on "+s:s+" ago"};
 const isoT=t=>{const d=new Date(t);return isFinite(d)?d.toISOString().replace("T"," ").slice(0,16)+" UTC":""};
-const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;(document.querySelector(".desk-dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),4200)};
 const WEP=[[95,"Almost certain"],[80,"Very likely"],[55,"Likely"],[45,"Roughly even chance"],[20,"Unlikely"],[5,"Very unlikely"],[1,"Almost no chance"]];
 const wep=p=>{const n=Math.max(1,Math.min(99,Number(p)||0));return (WEP.find(w=>n>=w[0])||WEP[6])[1]};
 const confChip=l=>{if(!l)return "";const k=["high","moderate","low"].includes(l)?l:"low";return `<span class="conf ${k}" title="Analytic confidence: ${k}"><i><b></b><b></b><b></b></i>${k[0].toUpperCase()+k.slice(1)} confidence</span>`};
@@ -1028,10 +1005,10 @@ let notifyOk=false;
 const PUBLIC=true;
 const SITE=!window.claude;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_AFTER=9*60e3,OVERVIEW_WINDOW=12*36e5;
-let watchWireMode="latest";
+let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"priority";
 let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
 let snapMode=false,isOwnerV=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
-let snap=null,briefs=[],news=[],reports=[],regdb=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
+let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme");return v==="light"||v==="dark"?v:"light dark"}catch(e){return "light dark"}})();
 const applyScheme=()=>{const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=cscheme;document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cs===cscheme)))};
 let density=store.get("menaDensity","comfy");
@@ -1066,11 +1043,17 @@ const curView=()=>{
 };
 let pendingCountry=null;
 let routedView;
-function route(){if(!$("drawer").hidden)closeDrawer();const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("deskMenu").open=false;
+function route(){
+  const dialog=activeModal();
+  if(dialog?.id==="drawer")closeDrawer({navigating:true});
+  else if(dialog?.id==="cmd")closeCmd();
+  else if(dialog?.id==="kbdDlg")closeKbd();
+  else if(dialog?.id==="exportDialog")closeExport();
+  const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("deskMenu").open=false;
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
-  if(v==="wires")watchReg();if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
+  if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(location.hash&&(v!=="situation"||routedView!==v)){
     const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="scenarios"&&parts[1]==="calendar"?$("eventCalendar"):v==="sources"&&parts[1]==="chokepoints"?$("chokepointDetails"):null;
@@ -1160,7 +1143,7 @@ function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.thea
   store.set("menaSeenLevels",Object.fromEntries(T.map(t=>[t[0],lv(t[0])])))}
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="font-size:12.5px;margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
-function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}" data-wire-url="${esc(x.url)}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
 const MATERIAL_WIRE=/\b(intercept\w*|strike\w*|attack\w*|missile\w*|drone\w*|ceasefire|blockade|sanction\w*|designat\w*|suspend\w*|reopen\w*|clos(?:ed|ure|ing)|disable\w*|seiz\w*|(?:killed|kill)\b|resign\w*|elect\w*|default\w*|downgrade\w*|rate (?:cut|hike)|sukuk|IPO|outage|halt\w*|peace deal|central bank)\b/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -1175,16 +1158,27 @@ function overviewEvents(events,now){
     if(!eligible.length)return [];
     const published=Math.max(...eligible.map(x=>Date.parse(x.t)));
     const lead=pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
-    const primary=eventPrimaryRecords({items:eligible}).length||eligible.some(x=>x.label==="official");
+    const primary=Boolean(eventPrimaryRecords({items:eligible}).length||eligible.some(x=>x.label==="official"));
     const material=eligible.some(x=>MATERIAL_WIRE.test(x.title));
-    const corroborated=new Set(eligible.map(reportingOrigin).filter(Boolean)).size>1;
-    if(!primary&&!material&&!corroborated&&!eligible.some(x=>x.why))return [];
-    return [{...event,lead,published,primary,material,corroborated}];
+    const origins=new Set(eligible.map(reportingOrigin).filter(Boolean)).size;
+    if(!primary&&!material&&origins<2&&!eligible.some(x=>x.why))return [];
+    return [{...event,lead,published,primary,material,origins}];
   }).sort((a,b)=>{
-    const priority=x=>Number(x.primary)*3+Number(x.material)*2+Number(x.corroborated);
+    const priority=x=>Number(x.primary)*3+Number(x.material)*2+Number(x.origins>1);
     const fresh=x=>now-x.published<4*36e5;
     return Number(fresh(b))-Number(fresh(a))||priority(b)-priority(a)||b.published-a.published;
   });
+}
+function diversePriority(groups,now){
+  const selected=[], overflow=[], coverage=new Map();
+  for(const row of overviewEvents(groups,now)){
+    const theatre=row.lead.theatre,count=coverage.get(theatre)||0;
+    if(count>=2){overflow.push(row);continue}
+    selected.push(row);
+    coverage.set(theatre,count+1);
+    if(selected.length===8)return selected;
+  }
+  return selected.concat(overflow).slice(0,8);
 }
 function renderTopNews(){
   const filter=$("ovCtry");
@@ -1192,7 +1186,7 @@ function renderTopNews(){
   const byCountry=filteredEvents(news.filter(x=>inCtry(x,ovCtry)));
   $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>newsC(c,0)).join(""):'<li class="empty">No headlines match this country.</li>';
   const now=Date.now(),groups=wireEvents(),priority=watchWireMode==="priority";
-  const picks=priority?overviewEvents(groups,now):groups.flatMap(({items})=>{
+  const picks=priority?diversePriority(groups,now):groups.flatMap(({items})=>{
     const lead=items.find(x=>{
       const age=now-Date.parse(x.t);
       return age>=-5*60e3&&age<24*36e5&&!WIRE_ROUNDUP.test(x.title);
@@ -1200,8 +1194,9 @@ function renderTopNews(){
     return lead?[{lead,published:Date.parse(lead.t)}]:[];
   }).sort((a,b)=>b.published-a.published);
   document.querySelectorAll("[data-watch-wire]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.watchWire===watchWireMode)));
-  const html=picks.slice(0,priority?8:16).map(({lead,corroborated})=>{
-    const meta=[lead.source,lead.tag,corroborated?"Multiple outlets":""].filter(Boolean).join(" · ");
+  const html=picks.slice(0,priority?8:16).map(({lead,primary,origins})=>{
+    const evidence=primary?"Primary source":origins>1?`${origins} identified reporting origins`:"";
+    const meta=[lead.source,lead.tag,evidence].filter(Boolean).join(" · ");
     return `<li class="item"><button class="t" data-cover="n:${news.indexOf(lead)}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</button><div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span></div></li>`;
   }).join("")||`<li class="empty">${siteFeed||news.length?"No "+(priority?"priority headlines in 12 hours.":"headlines in 24 hours."):"Waiting for headlines."}</li>`;
   const list=$("topNews");
@@ -1215,18 +1210,19 @@ document.querySelector(".wire-modes").addEventListener("click",event=>{
   const button=event.target.closest("[data-watch-wire]");
   if(!button||button.dataset.watchWire===watchWireMode)return;
   watchWireMode=button.dataset.watchWire;
+  store.set("menaWatchWire",watchWireMode);
   $("topNews").scrollTop=0;
   renderTopNews();
 });
 function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():null;const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR=prevVisit?research.filter(x=>isNew(x.date+"T23:00:00")):[];const nB=bt?news.filter(x=>!x.auto&&new Date(x.t).getTime()>bt):[];const nb=prevVisit&&briefs[0]&&isNew(briefs[0].date+"T03:00:00");
   const h0=arr(scen?.history);let sc="";if(h0.length>1){const a=h0[h0.length-2].p,b=h0[h0.length-1].p;sc=arr(scen.cases).map(c=>{const d=(b?.[c.id]??0)-(a?.[c.id]??0);return d?`${c.name} ${d>0?"+":""}${d}`:""}).filter(Boolean).join(", ")}
   badges.wires=nN.length+nR.length||0;badges.brief=nb?1:0;
-  const chip=(key,L,lab,kind)=>{if(!L.length)return "";const top=[...L].sort((a,b)=>(Number(b.weight)||0)-(Number(a.weight)||0)).slice(0,5);return `<span class="chipw"><button data-newlist="${key}" aria-haspopup="true"><b>${L.length}</b>${lab}</button><span class="pop2" role="menu">${top.map(x=>`<button role="menuitem" data-rd="${kind}:${(kind==="n"?news:research).indexOf(x)}">${esc(x.title.length>110?x.title.slice(0,108)+"…":x.title)}<small>${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))}</small></button>`).join("")}<button class="all" data-newlist="${key}">See all ${L.length} →</button></span></span>`};
-  const parts=[chip("news",nN,"headlines","n"),chip("research",nR,"research","t"),chip("brief",nB,"curated since 06:40 brief","n"),nb?'<a href="#brief" style="font-size:13px">New brief</a>':"",sc?`<a href="#scenarios" style="font-size:13px">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
+  const chip=(key,L,lab)=>L.length?`<button class="btn sm" type="button" data-newlist="${key}" aria-haspopup="dialog">${L.length} ${lab}</button>`:"";
+  const parts=[chip("news",nN,"headlines"),chip("research",nR,"research"),chip("brief",nB,"curated since the morning brief"),nb?'<a href="#brief" style="font-size:13px">New brief</a>':"",sc?`<a href="#scenarios" style="font-size:13px">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
   $("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit)):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}<button class="btn sm" id="markCaughtUp" style="margin-left:auto;min-block-size:max(var(--target-size),24px);padding:1px 8px;font-size:11.5px">Mark caught up</button>`:"";renderNav()}
 function renderSinceBrief(){}
 function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():0;const L=kind==="brief"?news.map((x,i)=>[x,i]).filter(([x])=>!x.auto&&new Date(x.t).getTime()>bt):kind==="news"?news.map((x,i)=>[x,i]).filter(([x])=>isNew(x.t)):research.map((x,i)=>[x,i]).filter(([x])=>isNew(x.date+"T23:00:00"));if(kind==="brief")kind="news";openDrawer(kind==="news"?"What\u2019s new":"New research",`<h2 class="rt" id="drT">${L.length} new ${kind==="news"?"headline":"research piece"}${L.length===1?"":"s"}</h2><p class="mute" style="font-size:13.5px">Open any item in the reader.</p><ul class="rel">${L.map(([x,i])=>`<li><button data-rd="${kind==="news"?"n":"t"}:${i}">${esc(x.title)}</button><div class="mute" style="font-size:12.5px">${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))} ${gradeChip(x.grade)}</div></li>`).join("")||"<li>Nothing new.</li>"}</ul><div class="acts2"><a class="btn" href="#wires" data-go="wires">Open the full wire</a></div>`)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderReg();renderTicker();toast("Caught up — baseline updated to now")}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();renderTicker();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
 const LDEF={brief:[4,1],developments:[4,1],"live-news":[4,1],choke:[4,1],alerts:[4,1],next7:[4,1],scen:[4,1],rank:[4,1],signals:[4,1],implications:[4,1],impact:[12,1]};
@@ -1463,8 +1459,8 @@ let ccState=null;
 function openChartCard(id){const k=arr(snap?.kpis).find(x=>x.id===id);if(!k)return;ccState={k,mode:"chart",rebase:"abs"};renderChartCard()}
 function ccSeries(){const k=ccState.k;const P=arr(k.spark).map(p=>Array.isArray(p)?[String(p[0]),Number(p[1])]:null).filter(p=>p&&isFinite(p[1]));const tOf=s=>new Date(s.length===7?s+"-15":s).getTime();const base28=P.find(p=>Math.abs(tOf(p[0])-new Date("2026-02-28").getTime())<=3*864e5);let S=P.map(p=>[p[0],p[1]]);if(ccState.rebase==="pct"&&base28)S=P.map(p=>[p[0],+((p[1]/base28[1]-1)*100).toFixed(2)]);if(ccState.rebase==="idx"&&P.length)S=P.map(p=>[p[0],+(p[1]/P[0][1]*100).toFixed(1)]);return {S,has28:!!base28,tOf}}
 function renderChartCard(){const k=ccState.k;const {S,has28,tOf}=ccSeries();const unit=ccState.rebase==="pct"?"% since 28 Feb":ccState.rebase==="idx"?"index (first = 100)":k.unit;
-  const body=`<p class="mute" style="font-size:12.5px;font-weight:600">Chart card</p><h2 class="rt" id="drT">${esc(k.label)}</h2><p style="font-size:15px"><b class="num" style="font-size:24px">${esc(k.value)}</b> <span class="mute">${esc(k.unit)}</span> · ${esc(k.delta)}</p><div class="cc-tools"><div class="preset" role="group" aria-label="View"><button data-ccm="chart" aria-pressed="${ccState.mode==="chart"}">Chart</button><button data-ccm="table" aria-pressed="${ccState.mode==="table"}">Table</button></div><select class="btn sm" id="ccRebase" aria-label="Rebase"><option value="abs" ${ccState.rebase==="abs"?"selected":""}>Absolute</option><option value="pct" ${has28?"":"disabled"} ${ccState.rebase==="pct"?"selected":""}>% since 28 Feb${has28?"":" (no data at base date)"}</option><option value="idx" ${ccState.rebase==="idx"?"selected":""}>Index, first point = 100</option></select><button class="btn sm" id="ccCsv">↓ CSV</button><button class="btn sm" id="ccPng">↓ PNG</button></div><div id="ccBody"></div><p class="note">Source: ${link(k.url,k.source)}${k.note?" · "+esc(k.note):""}. ${S.length<6?"Sparse series: dashed line joins the dated figures the desk has collected; it is not a continuous price history.":""}</p>`;
-  if($("drawer").hidden)openDrawer("Chart card",body);else $("drB").innerHTML=body;
+  const body=`<h2 class="rt" id="drT">${esc(k.label)}</h2><p style="font-size:15px"><b class="num" style="font-size:24px">${esc(k.value)}</b> <span class="mute">${esc(k.unit)}</span> · ${esc(k.delta)}</p><div class="cc-tools"><div class="preset" role="group" aria-label="View"><button data-ccm="chart" aria-pressed="${ccState.mode==="chart"}">Chart</button><button data-ccm="table" aria-pressed="${ccState.mode==="table"}">Table</button></div><select class="btn sm" id="ccRebase" aria-label="Rebase"><option value="abs" ${ccState.rebase==="abs"?"selected":""}>Absolute</option><option value="pct" ${has28?"":"disabled"} ${ccState.rebase==="pct"?"selected":""}>% since 28 Feb${has28?"":" (no data at base date)"}</option><option value="idx" ${ccState.rebase==="idx"?"selected":""}>Index, first point = 100</option></select><button class="btn sm" id="ccCsv">↓ CSV</button><button class="btn sm" id="ccPng">↓ PNG</button></div><div id="ccBody"></div><p class="note">Source: ${link(k.url,k.source)}${k.note?" · "+esc(k.note):""}. ${S.length<6?"Sparse series: dashed line joins the dated figures the desk has collected; it is not a continuous price history.":""}</p>`;
+  openDrawer("Chart card",body);
   if(ccState.mode==="table"){$("ccBody").innerHTML=`<table class="t"><thead><tr><th>Date</th><th>Value (${esc(unit)})</th><th>Source</th></tr></thead><tbody>${S.map(p=>`<tr><td>${esc(fmtP(p[0]))}</td><td>${esc(p[1])}</td><td>${esc(k.source)}</td></tr>`).join("")}</tbody></table>`;return}
   const el=document.createElement("div");el.className="fig";el.id="ccFig";el.style.height="300px";$("ccBody").appendChild(el);requestAnimationFrame(()=>{const W=el.clientWidth||540,H=300;const sparse=S.length<6;if(S.length<2){el.innerHTML=`<p class="empty">Not enough dated points to chart yet.</p>`;return}const m={l:52,r:16,t:58,b:44};const ts=S.map(p=>tOf(p[0]));let t0=Math.min(...ts),t1=Math.max(...ts);const A=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(k.id)).map(a=>({...a,t:new Date(a.d).getTime()}));const vs=S.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const pd=(hi-lo)*.12||1;lo-=pd;hi+=pd;const x=t=>m.l+(t-t0)/((t1-t0)||1)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);let s="";for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.abs(v)>=1e6?(v/1e6).toFixed(2)+"m":Math.abs(v)>=1000?Math.round(v).toLocaleString("en-GB"):v.toFixed(Math.max(0,Math.min(2,Math.ceil(-Math.log10(((hi-lo)/4)||1))+1)))}</text>`}
     A.filter(a=>a.t>=t0&&a.t<=t1).slice(0,3).forEach((a,i)=>{const right=x(a.t)>W-140;s+=`<line x1="${x(a.t)}" x2="${x(a.t)}" y1="${14+i*14}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3"/><text class="halo2" x="${x(a.t)+(right?-4:4)}" y="${24+i*14}" text-anchor="${right?"end":"start"}" font-size="11" fill="var(--mute)">${esc(a.label)}</text>`});
@@ -1669,7 +1665,7 @@ const ro3=new ResizeObserver(()=>{if(score){renderProfile();renderCompare();draw
 function renderAnchors(){const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;$("weightNote").textContent=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":""}
 
 /* ---------- wires ---------- */
-const TAGS=["All","Conflict","Energy","Shipping","Diplomacy","Markets","Sanctions","Regulation"];let ntag="All",nth="all",nsev=1,nlab="all",nctry="all",ntriage="all",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
+const TAGS=["All","Conflict","Energy","Shipping","Diplomacy","Markets","Sanctions"];let ntag="All",nth="all",nsev=1,nlab="all",nctry="all",ntriage="all",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
 const CKW={DZ:["Algeria","Algiers","Algerian","Sonatrach"],MA:["Morocco","Rabat","Moroccan","Western Sahara"],TN:["Tunisia","Tunis","Tunisian"],AE:["UAE","Emirati","Dubai","Abu Dhabi","ADNOC","Fujairah","ADX","DFM","Mubadala","ADIA"],SA:["Saudi","Riyadh","Aramco","PIF","Tadawul","Jeddah","Yanbu","Rabigh","Jazan","Ras Tanura","Maaden"],QA:["Qatar","Doha","QIA","Ras Laffan"],KW:["Kuwait"],OM:["Oman","Muscat","Duqm","Sohar","Khasab"],BH:["Bahrain","Manama"],IR:["Iran","Tehran","IRGC","Khamenei","Araghchi","Isfahan"],IQ:["Iraq","Baghdad","Basra","Kurdistan","Erbil"],EG:["Egypt","Egyptian","Cairo","Suez"],IL:["Israel","Netanyahu","IDF","Gaza"],JO:["Jordan","Amman"],LB:["Lebanon","Lebanese","Hezbollah","Beirut"],TR:["Turkey","Turkiye","Türkiye","Turkish","Erdogan","Ankara"],SY:["Syria","Damascus"],YE:["Yemen","Houthi","Sanaa","Aden"],LY:["Libya","Libyan","Benghazi","Tripoli"],SD:["Sudan","Sudanese","Khartoum","RSF","Darfur","Kordofan"]};
 const CNAME={DZ:"Algeria",MA:"Morocco",TN:"Tunisia",AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",IR:"Iran",IQ:"Iraq",EG:"Egypt",IL:"Israel",JO:"Jordan",LB:"Lebanon",TR:"Turkey",SY:"Syria",YE:"Yemen",LY:"Libya",SD:"Sudan"};
 const inCtry=(x,c)=>{if(c==="all")return true;const txt=(x.title+" "+(x.summary||"")).toLowerCase();return (CKW[c]||[]).some(k=>txt.includes(k.toLowerCase()))};
@@ -1715,36 +1711,142 @@ $("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;
 $("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews()}if(e.target.id==="nsev"){nsev=+e.target.value;renderNews()}if(e.target.id==="nlab"){nlab=e.target.value;renderNews()}if(e.target.id==="nctry"){nctry=e.target.value;renderNews()}});
 $("vel").addEventListener("click",e=>{const b=e.target.closest("[data-velth]");if(!b)return;nth=nth===b.dataset.velth?"all":b.dataset.velth;renderNews()});
 document.addEventListener("click",e=>{const sv=e.target.closest("[data-save]");if(!sv)return;e.stopPropagation();const x=news[+sv.dataset.save];if(!x)return;const on=toggleSaved(x);toast(on?"Saved headline":"Removed from saved");renderNews()});
-const RT={research:["Think tanks and research",null],ofac:["US sanctions (OFAC)",{regulator:"OFAC"}],regional:["Regional regulators",{jur:"regional"}]};
-let rtab="research",rlive={},runsub=null,mcp=null,rstate="saved",REGROWS=[];
-function csvRow(s){const o=[];let i=0;while(i<s.length){if(s[i]==='"'){let v="";i++;while(i<s.length){if(s[i]==='"'&&s[i+1]==='"'){v+='"';i+=2}else if(s[i]==='"'){i++;break}else v+=s[i++]}o.push(v);if(s[i]===",")i++}else{let j=s.indexOf(",",i);if(j<0)j=s.length;o.push(s.slice(i,j));i=j+1}}return o}
-function parseDocs(p){if(p&&typeof p==="object"&&Array.isArray(p.documents))return p.documents;const lines=(typeof p==="string"?p:"").split("\n");const i=lines.findIndex(l=>/^documents\[\d+\]\{/.test(l));if(i<0)return null;const cols=lines[i].match(/\{([^}]*)\}/)[1].split(",");const rows=[];for(let j=i+1;j<lines.length;j++){const l=lines[j];if(!/^\s+\S/.test(l))break;const r=csvRow(l.trim());rows.push(Object.fromEntries(cols.map((c,k)=>[c,r[k]])))}return rows}
-function renderReg(){$("rtabs").innerHTML=Object.entries(RT).map(([k,v])=>`<button class="btn sm" data-r="${k}" aria-pressed="${k===rtab}">${v[0]}</button>`).join("");
-  if(rtab==="research"){$("regState").textContent=research.length?research.length+" pieces":"";$("rfeed").innerHTML=research.length?research.map((x,i)=>{const t=TM[x.theatre];return `<li class="item${isNew(x.date+"T23:00:00")?" new":""}"><button class="t" data-rd="t:${i}">${esc(x.title)}</button><div class="meta"><time>${esc(fmtD(x.date))}</time><span>${esc(x.org)}</span>${gradeChip(x.grade)}<span class="pill">${esc(x.kind)}</span>${t?`<span class="pill" style="--c:${RC[lv(x.theatre)]}">${esc(t[1])}</span>`:""}</div><p class="s">${esc(x.summary)}</p></li>`}).join(""):`<li class="empty">Research appears after the next refresh.</li>`;return}
-  let rows=rlive[rtab];const live=!!rows;if(!rows)rows=regdb.filter(x=>rtab==="ofac"?x.regulator==="OFAC":x.jur!=="US");REGROWS=rows;
-  $("regState").innerHTML=live?`<span class="dot live"></span>Live from Reg Alert`:rstate==="loading"?`<span class="dot"></span>Connecting…`:`<span class="dot stale"></span>Saved copy`;
-  $("rfeed").innerHTML=rows.length?rows.slice(0,10).map((x,i)=>`<li class="item"><button class="t" data-rd="r:${i}">${esc(x.title)}</button><div class="meta"><time>${esc(fmtD(x.published))}</time><span class="pill">${esc(x.regulator)}</span></div><p class="s">${esc(String(x.summary||"").slice(0,220))}${String(x.summary||"").length>220?"…":""}</p></li>`).join(""):`<li class="empty">No items for this view yet.</li>`}
-function watchReg(){if(!mcp?.watchTool||!RT[rtab][1]||curView()!=="wires")return;runsub?.();rstate="loading";renderReg();const tab=rtab;
-  runsub=mcp.watchTool("Reg Alert","recent_documents",{...RT[tab][1],limit:10,fields:["uid","title","published","regulator","summary","url"]},ev=>{if(ev.type==="data"){const d=parseDocs(ev.result?.payload??ev.result?.content?.[0]?.text);if(d){rlive[tab]=d;rstate="live"}}else{rstate="saved";if(["not_granted","forbidden","server_not_connected"].includes(ev.error?.code))delete rlive[tab]}if(tab===rtab)renderReg()},{refetchInterval:15*60*1000,cache:{staleTime:10*60*1000}})}
-$("rtabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;rtab=b.dataset.r;renderReg();watchReg()});
-use("mcp").then(m=>{mcp=m;watchReg();renderTV()});
+let mcp=null;
+function renderResearch(){
+  $("researchCount").textContent=research.length?`${research.length} pieces`:"";
+  $("rfeed").innerHTML=research.length?research.map((x,i)=>{
+    const theatre=TM[x.theatre];
+    return `<li class="item${isNew(x.date+"T23:00:00")?" new":""}"><button class="t" data-rd="t:${i}" data-wire-url="${esc(x.url||"")}">${esc(x.title)}</button>
+      <div class="meta"><time datetime="${esc(x.date)}">${esc(fmtD(x.date))}</time><span>${esc(x.org)}</span>${gradeChip(x.grade)}
+      ${x.kind?`<span class="pill">${esc(x.kind)}</span>`:""}${theatre?`<span class="pill">${esc(theatre[1])}</span>`:""}</div>
+      ${x.summary?`<p class="s">${esc(x.summary)}</p>`:""}</li>`;
+  }).join(""):'<li class="empty">No research has been published to the desk.</li>';
+}
+use("mcp").then(m=>{mcp=m;renderTV()});
 
 /* ---------- drawer: reader, source, theatre, challenge ---------- */
-let lastFocus=null;
-function openDrawer(kind,html,wide){$("drawer").classList.toggle("wide",!!wide);$("drKind").textContent=kind;$("drB").innerHTML=html;lastFocus=document.activeElement;$("drawer").hidden=false;$("scrim").hidden=false;$("app").inert=true;$("drB").scrollTop=0;$("drX").focus()}
-function closeDrawer(){const situation=$("drKind").textContent==="Event evidence";$("drawer").hidden=true;$("scrim").hidden=true;$("app").inert=false;lastFocus?.focus?.();if(situation)document.dispatchEvent(new Event("situation:closed"))}
+const modalOrigins=new WeakMap();
+const drawerHistory=[];
+const activeModal=()=>document.querySelector(".desk-dialog[open]");
+const activeTitle=()=>document.querySelector(".view:not([hidden]) h1");
+function focusVisible(element,fallback){
+  const target=element?.isConnected&&element.getClientRects().length?element:fallback;
+  target?.focus({preventScroll:true});
+}
+function showDeskDialog(dialog,initial,origin=document.activeElement){
+  if(dialog.open||activeModal())return false;
+  modalOrigins.set(dialog,{element:origin,wireUrl:origin?.dataset?.wireUrl});
+  dialog.hidden=false;
+  dialog.showModal();
+  focusVisible(initial,dialog.querySelector("button"));
+  return true;
+}
+function hideDeskDialog(dialog,{restore=true}={}){
+  if(!dialog.open)return;
+  const origin=modalOrigins.get(dialog);
+  dialog.close();
+  dialog.hidden=true;
+  modalOrigins.delete(dialog);
+  if(restore){
+    const replacement=origin?.wireUrl?document.querySelector(`.view:not([hidden]) [data-wire-url="${CSS.escape(origin.wireUrl)}"]`):null;
+    focusVisible(origin?.element,replacement||activeTitle());
+  }
+}
+function bindDeskDialog(dialog,dismiss){
+  dialog.addEventListener("cancel",event=>{event.preventDefault();dismiss()});
+  const outside=event=>{
+    if(event.target!==dialog)return false;
+    const r=dialog.getBoundingClientRect();
+    return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;
+  };
+  let backdropPress=false;
+  dialog.addEventListener("pointerdown",event=>{backdropPress=outside(event)});
+  dialog.addEventListener("click",event=>{if(backdropPress&&outside(event))dismiss();backdropPress=false});
+  dialog.addEventListener("keydown",event=>{
+    if(event.key!=="Tab")return;
+    const items=[...dialog.querySelectorAll('a[href],button,input,textarea,select,summary,[tabindex]')]
+      .filter(el=>el.tabIndex>=0&&!el.matches(":disabled")&&el.getClientRects().length);
+    const next=event.shiftKey?items.at(-1):items[0];
+    const edge=event.shiftKey?items[0]:items.at(-1);
+    if(edge===document.activeElement||(event.shiftKey&&!items.includes(document.activeElement))){
+      event.preventDefault();
+      (next||dialog.querySelector("h2"))?.focus();
+    }
+  });
+}
+function drawerFrame(kind,html,wide){
+  const template=document.createElement("template");
+  template.innerHTML=html;
+  const heading=template.content.querySelector("#drT");
+  const title=heading?.textContent||kind;
+  const titleNodes=heading?[...heading.childNodes]:[document.createTextNode(kind)];
+  heading?.remove();
+  return {kind,title,titleNodes,wide:!!wide,children:[...template.content.childNodes]};
+}
+function setDrawerFrame(frame){
+  $("drawer").classList.toggle("wide",frame.wide);
+  $("drKind").textContent=frame.kind;
+  $("drTitle").replaceChildren(...frame.titleNodes);
+  $("drBack").hidden=!drawerHistory.length;
+  $("drB").replaceChildren(...frame.children);
+  $("drB").scrollTop=frame.scroll||0;
+}
+function openDrawer(kind,html,wide){
+  const dialog=$("drawer"),body=$("drB"),frame=drawerFrame(kind,html,wide);
+  if(!dialog.open){
+    if(activeModal())return;
+    drawerHistory.length=0;
+    setDrawerFrame(frame);
+    showDeskDialog(dialog,$("drTitle"));
+    body.scrollTop=0;
+    return;
+  }
+  const next=kind!==$("drKind").textContent||frame.title!==$("drTitle").textContent;
+  const oldFocus=document.activeElement;
+  const oldScroll=body.scrollTop;
+  if(next){
+    drawerHistory.push({kind:$("drKind").textContent,titleNodes:[...$("drTitle").childNodes],wide:dialog.classList.contains("wide"),
+      children:[...body.childNodes],focus:oldFocus,scroll:oldScroll});
+    if(drawerHistory.length>12)drawerHistory.shift();
+  }else{
+    frame.scroll=oldScroll;
+  }
+  const action=oldFocus?.closest("[data-ccm],[data-watch],#ccRebase");
+  setDrawerFrame(frame);
+  const replacement=action?.id?$(action.id):action?.dataset.ccm?body.querySelector(`[data-ccm="${CSS.escape(action.dataset.ccm)}"]`):
+    action?.dataset.watch?body.querySelector(`[data-watch="${CSS.escape(action.dataset.watch)}"]`):null;
+  focusVisible(next?null:replacement,$("drTitle"));
+}
+function closeDrawer({navigating=false}={}){
+  const dialog=$("drawer");
+  if(!dialog.open)return;
+  const situation=$("drKind").textContent==="Event evidence"||drawerHistory.some(frame=>frame.kind==="Event evidence");
+  hideDeskDialog(dialog,{restore:!navigating});
+  drawerHistory.length=0;
+  $("drB").replaceChildren();
+  if(situation)document.dispatchEvent(new CustomEvent("situation:closed",{detail:{navigating}}));
+}
+$("drBack").addEventListener("click",()=>{
+  const frame=drawerHistory.pop();
+  if(!frame)return;
+  setDrawerFrame(frame);
+  focusVisible(frame.focus,$("drTitle"));
+});
+bindDeskDialog($("drawer"),closeDrawer);
 function citedIn(url){if(!safeUrl(url))return [];const out=[];briefs.slice(0,1).forEach(b=>{if(arr(b.sources).some(s=>s.url===url))out.push(["Daily brief · "+(b.title||b.date),"brief/"+b.date])});reports.forEach(r=>{if(arr(r.evidence).some(e=>e.url===url))out.push(["Deep dive · "+r.title,"reports/"+r.id])});if(scen)arr(scen.cases).forEach(c=>arr(c.signposts).forEach(s=>{if(s.url===url)out.push([`Signpost · ${c.name}: ${s.text}`,"scenarios"])}));arr(snap?.signals).forEach(s=>{if(s.url===url)out.push(["Signal · "+s.text,"overview"])});arr(snap?.kpis).forEach(k=>{if(k.url===url)out.push(["Market tape · "+k.label,"overview"])});arr(score?.countries).forEach(c=>Object.entries(c.src||{}).forEach(([k,u])=>{if(u===url)out.push([`Score rationale · ${c.name} ${DN[k]||k}`,"scorecards"])}));return out}
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 function openUrl(url,title){if(!safeUrl(url)){toast("No source link for this item");return}const ni=news.findIndex(x=>x.url===url);if(ni>=0)return openReader("n:"+ni);const ri=research.findIndex(x=>x.url===url);if(ri>=0)return openReader("t:"+ri);
   const ev=reports.flatMap(r=>arr(r.evidence)).find(e=>e.url===url);const cites=citedIn(url);
   openDrawer("Source",`<div class="meta" style="font-size:13px"><span>${esc(hostOf(url))}</span>${gradeChip(ev?.grade)}</div><h2 class="rt" id="drT">${esc(title||ev?.source||hostOf(url))}</h2>${ev?`<p class="lead">${esc(ev.claim)}</p>`:""}${cites.length?`<h3 class="sub">Cited in this desk</h3><ul class="rel">${cites.map(c=>`<li><button data-go="${esc(c[1])}">${esc(c[0])}</button></li>`).join("")}</ul>`:""}<div class="acts2"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Open original ↗</a><button class="btn" data-copyurl="${esc(url)}" data-copyt="${esc(title||"")}">Copy citation</button></div><p class="note">The desk stores no full text for this source; open the original to read it.</p>`)}
-function openReader(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+i]:kind==="t"?research[+i]:REGROWS[+i];if(!x)return;if(kind==="n"){markRead(x);if(curView()==="wires")renderNews()}const theatre=TM[x.theatre];const when=x.t?`${fmtT(x.t)} · ${isoT(x.t)}`:fmtD(x.date||x.published||"");const src=x.source||x.org||x.regulator||"";const summary=x.summary||"No summary stored for this item yet; open the original.";
+function openReader(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+i]:research[+i];if(!x)return;if(kind==="n")markRead(x);const theatre=TM[x.theatre];const when=x.t?`${fmtT(x.t)} · ${isoT(x.t)}`:fmtD(x.date||x.published||"");const src=x.source||x.org||"";const summary=x.summary||"No summary stored for this item yet; open the original.";
   const rel=(kind==="n"?news:kind==="t"?research:[]).map((y,j)=>[y,j]).filter(([y,j])=>j!==+i&&theatre&&y.theatre===x.theatre).slice(0,4);const cites=citedIn(x.url);
-  openDrawer(kind==="n"?"News · in-app reader":kind==="t"?"Research · in-app reader":"Policy and statecraft · in-app reader",`<div class="meta" style="font-size:13px"><span>${esc(src)}</span><span>${esc(when)}</span>${gradeChip(x.grade)}${theatre?`<span class="pill" style="--c:${RC[lv(x.theatre)]}">${esc(theatre[1])}</span>`:""}${x.tag?`<span class="pill">${esc(x.tag)}</span>`:""}${x.kind?`<span class="pill">${esc(x.kind)}</span>`:""}</div><h2 class="rt" id="drT">${esc(x.title)}</h2><p class="lead">${esc(summary)}</p>${x.why?`<div class="why"><b>Why it matters:</b> ${esc(x.why)}</div>`:""}
+  openDrawer(kind==="n"?"News":"Research",`<div class="meta" style="font-size:13px"><span>${esc(src)}</span><span>${esc(when)}</span>${gradeChip(x.grade)}${theatre?`<span class="pill" style="--c:${RC[lv(x.theatre)]}">${esc(theatre[1])}</span>`:""}${x.tag?`<span class="pill">${esc(x.tag)}</span>`:""}${x.kind?`<span class="pill">${esc(x.kind)}</span>`:""}</div><h2 class="rt" id="drT">${esc(x.title)}</h2><p class="lead">${esc(summary)}</p>${x.why?`<div class="why"><b>Why it matters:</b> ${esc(x.why)}</div>`:""}
   ${theatre?`<h3 class="sub">Theatre context</h3><p style="font-size:14.5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(x.theatre)} ${esc(lvl(x.theatre).line||theatre[4])}</p><p style="margin-top:6px"><button class="btn sm" data-th="${x.theatre}">Open ${esc(theatre[1])} profile</button></p>`:""}
   ${cites.length?`<h3 class="sub">Cited in this desk</h3><ul class="rel">${cites.map(c=>`<li><button data-go="${esc(c[1])}">${esc(c[0])}</button></li>`).join("")}</ul>`:""}
   ${rel.length?`<h3 class="sub">Related on the wire</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="${kind}:${j}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.source||y.org||"")} · ${esc(y.t?fmtT(y.t):fmtD(y.date||""))}</div></li>`).join("")}</ul>`:""}
-  <div class="acts2">${primaryEvidence(x.url)} ${safeUrl(x.url)?`<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}<button class="btn" data-copyurl="${esc(safeUrl(x.url)||"")}" data-copyt="${esc(src+": "+x.title)}">Copy citation</button>${kind==="n"?`<button class="btn" data-save="${i}">${isSaved(x)?"★ Saved":"☆ Save"}</button>`:""}<button class="btn pri" data-cover="${kind}:${i}">Full coverage</button><button class="btn" data-askabout="${esc(x.title)}" data-asksum="${esc(summary)}">Ask the desk about this</button></div><p class="note">Summary and grade written by the desk from the original; read the source before citing.</p>`)}
+  <div class="acts2">${primaryEvidence(x.url)} ${safeUrl(x.url)?`<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}<button class="btn" data-copyurl="${esc(safeUrl(x.url)||"")}" data-copyt="${esc(src+": "+x.title)}">Copy citation</button>${kind==="n"?`<button class="btn" data-save="${i}">${isSaved(x)?"★ Saved":"☆ Save"}</button>`:""}<button class="btn pri" data-cover="${kind}:${i}">Full coverage</button><button class="btn" data-askabout="${esc(x.title)}" data-asksum="${esc(summary)}">Ask the desk about this</button></div><p class="note">Summary and grade are desk assessments. Cite the original source.</p>`);
+  if(kind==="n"&&curView()==="wires")renderNews();
+}
 const STOP=new Set("the a an and or of to in on for with as at by from after over amid says said its it is are was were be new more than into about us u.s. this that".split(" "));
 const toks=s=>new Set(String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g," ").split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));
 const PRIMARY_RECORDS={
@@ -1779,42 +1881,59 @@ function openWireEvent(x){
   const event=wireEvents().find(c=>c.items.includes(x));
   if(!event)return;
   const origins=[...new Set(event.items.map(reportingOrigin).filter(Boolean))];
+  const records=eventPrimaryRecords(event);
+  const reports=[...event.items].sort((a,b)=>Date.parse(b.t)-Date.parse(a.t));
   const attribution=origins.length?`${origins.length} identified reporting ${origins.length===1?"origin":"origins"} · ${origins.join(", ")}`:"Reporting origin unverified";
   openDrawer("Event coverage",`<h2 class="rt" id="drT">${esc(event.lead.title)}</h2>
     <p class="mute">${event.items.length} ${event.items.length===1?"report":"reports"} · ${esc(attribution)}</p>
     <p class="note">Outlet mentions and unattributed copies do not count toward identified origins. Separate origins alone do not establish independent confirmation.</p>
-    ${eventPrimaryRecords(event).map(([label,url])=>`<p>${evidenceLink(url,label)}</p>`).join("")}
-    <h3 class="sub">Reports</h3><ul class="rel">${event.items.map(y=>{
+    ${records.map(([label,url])=>`<p>${evidenceLink(url,label)}</p>`).join("")}
+    <h3 class="sub">Reports</h3><ul class="rel">${reports.map(y=>{
       const origin=reportingOrigin(y);
-      return `<li><button data-rd="n:${news.indexOf(y)}">${esc(y.title)}</button><div class="meta"><span>${esc(y.source)} · ${esc(fmtT(y.t))}</span>${origin?`<span>Reporting: ${esc(origin)}</span>`:""}${safeUrl(y.url)?`<a href="${esc(y.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}</div></li>`;
-    }).join("")}</ul>`);
+      return `<li><button data-rd="n:${news.indexOf(y)}" data-wire-url="${esc(y.url||"")}">${esc(y.title)}</button><div class="meta"><span>${esc(y.source)} · ${esc(fmtT(y.t))}</span>${origin?`<span>Reporting: ${esc(origin)}</span>`:""}${safeUrl(y.url)?`<a href="${esc(y.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}</div></li>`;
+    }).join("")}</ul><div class="acts2"><button type="button" class="btn" id="copyWireEvidence">Copy evidence note</button></div>`);
+  $("copyWireEvidence").addEventListener("click",()=>{
+    const sources=reports.filter(row=>safeUrl(row.url)).slice(0,8);
+    copyText([event.lead.title,attribution,
+      ...records.map(([label,url])=>`${label} — ${url}`),
+      ...sources.map(row=>`${row.source} · ${isoT(row.t)} · ${row.title} — ${row.url}`)
+    ].join("\n"));
+  });
 }
 function openCoverage(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+i]:research[+i];if(!x)return;if(kind==="n"){openWireEvent(x);return}const A=toks(x.title+" "+(x.summary||""));const pool=news.map((y,j)=>["n",j,y]).concat(research.map((y,j)=>["t",j,y]));const sc=pool.filter(([k,j])=>!(k===kind&&j===+i)).map(([k,j,y])=>{const B=toks(y.title+" "+(y.summary||""));let inter=0;A.forEach(w=>{if(B.has(w))inter++});const jac=inter/(A.size+B.size-inter||1);const near=Math.abs(new Date(y.t||y.date)-new Date(x.t||x.date))<72*3600e3;return [k,j,y,jac+(y.theatre===x.theatre&&near?.08:0),inter]}).filter(r=>r[3]>=.14&&r[4]>=2).sort((a,b)=>b[3]-a[3]).slice(0,14);
   const all=[["self",0,x]].concat(sc).sort((a,b)=>String(b[2].t||b[2].date).localeCompare(a[2].t||a[2].date));const srcs=[...new Set(all.map(r=>r[2].source||r[2].org).concat(arr(x.alsoReportedBy)))];const labs=[...new Set(all.map(r=>r[2].label).filter(Boolean))];const q=[...A].slice(0,6).join(" ");
   openDrawer("Full coverage",`<h2 class="rt" id="drT">${esc(x.title)}</h2><p class="mute" style="font-size:13.5px">${all.length} items in the desk · ${srcs.length} outlets listed${labs.length?" · source types: "+esc(labs.join(", ")):""}</p>${arr(x.alsoReportedBy).length?`<p style="font-size:13.5px;margin-top:6px"><b>Also reported by:</b> ${esc(x.alsoReportedBy.join(", "))}</p>`:""}<h3 class="sub">Timeline</h3><ul class="rel">${all.map(([k,j,y])=>`<li><span class="mute" style="font-size:12px;font-family:var(--desk-mono)">${esc(y.t?fmtT(y.t):fmtD(y.date))}</span> ${k==="self"?`<b>${esc(y.title)}</b> <span class="pill">this story</span>`:`<button data-rd="${k}:${j}">${esc(y.title)}</button>`}<div class="mute" style="font-size:12.5px">${esc(y.source||y.org||"")} ${gradeChip(y.grade)} ${y.label?`<span class="label">${esc(y.label)}</span>`:""}</div></li>`).join("")}</ul>${sc.length?"":'<p class="note">No closely related items in the desk yet.</p>'}<div class="acts2"><a class="btn" href="https://news.google.com/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en" target="_blank" rel="noopener">Google News full coverage ↗</a>${TM[x.theatre]?`<button class="btn" data-th="${x.theatre}">${esc(TM[x.theatre][1])} profile</button>`:""}</div>`)}
-document.addEventListener("click",e=>{const c=e.target.closest("[data-cover]");if(c)openCoverage(c.dataset.cover)});
+function openStoryFrom(trigger,action,open){
+  const key=trigger.dataset[action],url=trigger.dataset.wireUrl;
+  if(!url){open(key);return}
+  const kind=key.split(":")[0];
+  const index=(kind==="n"?news:research).findIndex(item=>item.url===url);
+  if(index>=0)open(kind+":"+index);
+  else openUrl(url,trigger.textContent.trim());
+}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cover]");if(c)openStoryFrom(c,"cover",openCoverage)});
 function openTheatre(id){const t=TM[id];if(!t)return;const s=lvl(id);const c=ctx?.theatres?.[id]||{};const rel=news.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,6);const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
   openDrawer("Theatre profile",`<p class="mute" style="font-size:12.5px;font-weight:600">${esc(t[2])}</p><h2 class="rt" id="drT">${esc(t[1])}</h2><p style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(id)} ${flagPill(id)} ${convPill(id)} ${basisPill(id)} ${chnChips(id)} ${s.basis==="structural"?"":arrowT(s.trend)+` <span class="mute" style="font-size:13px">${cwWord(s.trend)}</span>`}</p>${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead" style="font-size:16px">${esc(t[4])}</p>
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
   ${arr(c.disagree).length?`<h3 class="sub">Where analysts disagree</h3>${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv"><b>Desk view:</b> ${esc(c.deskView)}</div>`:""}`:""}
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:18px">${esc(x)}</li>`).join("")}</ul>
-  ${rel.length?`<h3 class="sub">Latest reporting</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="n:${j}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.source)} · ${esc(fmtT(y.t))}</div></li>`).join("")}</ul>`:""}
+  ${rel.length?`<h3 class="sub">Latest reporting</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="n:${j}" data-wire-url="${esc(y.url||"")}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.source)} · ${esc(fmtT(y.t))}</div></li>`).join("")}</ul>`:""}
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
   <div class="acts2"><button class="btn" data-copylink="theatres/${id}">Copy link</button><button class="btn" data-askabout="${esc(t[1])}" data-asksum="${esc(s.line||t[4])}">Ask the desk about this theatre</button><button class="btn" data-watch="${id}">${watch.includes(id)?"Remove from my watch":"Add to my watch"}</button></div>`)}
 function openChallenge(target,label){const mine=challenges.filter(c=>c.target===target);const canRemote=!!(dbRef&&myId);
   openDrawer("Peer review · challenge",`<h2 class="rt" id="drT">Challenge: ${esc(label)}</h2><p style="font-size:14.5px">State what you think is wrong and why, ideally with a source.${canRemote?" The desk answers in its next daily assessment and in the Review queue.":" Saved locally in your browser's Review queue; you can also submit it as a GitHub Issue."}</p><form id="chForm"><label for="chText" class="mute" style="font-size:13px;font-weight:600">Your challenge</label><textarea id="chText" required maxlength="1500" placeholder="e.g. Escalation is under-weighted: the WSJ reports plans to resume strikes after the midterms…"></textarea><label for="chUrl" class="mute" style="font-size:13px;font-weight:600;display:block;margin-top:8px">Supporting link (optional, https)</label><input id="chUrl" type="text" style="width:100%" placeholder="https://"><div class="acts2"><button class="btn pri" type="submit">${canRemote?"Submit challenge":"Save note locally"}</button><button class="btn" type="button" id="chGh">Open as GitHub Issue ↗</button></div></form>${mine.length?`<h3 class="sub">Existing challenges on this item</h3><ul class="rel">${mine.map(c=>`<li>${esc(c.text)}<div class="mute" style="font-size:12.5px">${esc(fmtD(c.ts))} · ${c.status==="answered"?"Answered":"Open"}</div>${c.response?`<div class="why" style="margin:6px 0 0"><b>Desk:</b> ${esc(c.response)}</div>`:""}</li>`).join("")}</ul>`:""}`);
   $("chGh").addEventListener("click",()=>{const text=$("chText").value.trim();const u=safeUrl($("chUrl").value.trim())||"";const title=`Challenge: ${label}`;const body=`**Target:** \`${target}\` (${label})\n\n${text||"(Enter your challenge rationale)"}${u?"\n\n**Source:** "+u:""}`;window.open(`https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,"_blank","noopener")});
   $("chForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("chText").value.trim();const u=$("chUrl").value.trim();if(!text)return;const item={id:"c"+Date.now().toString(36),target,label,text,url:safeUrl(u)||"",ts:new Date().toISOString(),status:"open"};if(!canRemote){const loc=store.get("menaLocalChallenges",[]);loc.push({...item,local:true});store.set("menaLocalChallenges",loc.slice(-50));challenges=[...challenges,{...item,local:true}];renderReview();if(scen)renderScenarios();if(score)renderScore();toast("Challenge saved in this browser");closeDrawer();return}try{const ref=dbRef.doc("challenges/"+myId);const snapD=await ref.get();const items=arr(snapD.exists?snapD.data().items:[]);items.push(item);await ref.set({items:items.slice(-100)});toast("Challenge submitted");closeDrawer()}catch(err){toast("Could not submit the challenge.")}})}
-document.addEventListener("click",e=>{const r=e.target.closest("[data-rd]");if(r){e.preventDefault();openReader(r.dataset.rd);return}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rd]");if(r){e.preventDefault();openStoryFrom(r,"rd",openReader);return}
   const f=e.target.closest("[data-url]");if(f&&!f.closest(".kpi")){e.preventDefault();openUrl(f.dataset.url,f.dataset.title);return}
   const fn=e.target.closest("[data-src]");if(fn){const b=briefs.find(x=>x.date===selDate)||briefs[0];const s=arr(b?.sources)[+fn.dataset.src];if(s){const primary=PRIMARY_RECORDS[s.url];openUrl(primary?.[1]||s.url,primary?.[0]||s.t)}return}
   const th=e.target.closest("[data-th]");if(th&&!th.closest("#map")){openTheatre(th.dataset.th);return}
   const ch=e.target.closest("[data-chal]");if(ch){openChallenge(ch.dataset.chal,ch.dataset.chlabel);return}
-  const g=e.target.closest("[data-go]");if(g){closeDrawer();location.hash=g.dataset.go;return}
+  const g=e.target.closest("[data-go]");if(g){if(location.hash.slice(1)===g.dataset.go)closeDrawer();else location.hash=g.dataset.go;return}
   const cu=e.target.closest("[data-copyurl]");if(cu){copyText(`${cu.dataset.copyt}. ${cu.dataset.copyurl} (accessed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}). Via MENA Risk Terminal.`);return}
-  const ak=e.target.closest("[data-askabout]");if(ak){$("aq").value=`Analyse this for our desk: "${ak.dataset.askabout}". Context: ${ak.dataset.asksum} What does it change for the scenarios, the country scores and investors?`;closeDrawer();location.hash="ask";setTimeout(()=>$("aq").focus(),50);return}
+  const ak=e.target.closest("[data-askabout]");if(ak){$("aq").value=`Analyse this for our desk: "${ak.dataset.askabout}". Context: ${ak.dataset.asksum} What does it change for the scenarios, the country scores and investors?`;closeDrawer({navigating:true});location.hash="ask";setTimeout(()=>$("aq").focus(),50);return}
   const cl2=e.target.closest("[data-copylink]");if(cl2){copyText(location.href.split("#")[0]+"#"+cl2.dataset.copylink);return}const w=e.target.closest("[data-watch]");if(w){const id=w.dataset.watch;watch=watch.includes(id)?watch.filter(x=>x!==id):[...watch,id];store.set("menaWatch",watch);renderTheatres();openTheatre(id);return}});
-$("drX").addEventListener("click",closeDrawer);$("scrim").addEventListener("click",closeDrawer);
+$("drX").addEventListener("click",()=>closeDrawer());
 
 /* ---------- command bar & keyboard shortcuts ---------- */
 let cmdItems=[],cmdSel=0,cmdCache=[],cmdCacheSig="";
@@ -1839,22 +1958,85 @@ function cmdIndex(){
   S.forEach(([g,L])=>L.forEach(x=>I.push({g:"Sources",t:x[0],s:x[2],run:()=>window.open(x[1],"_blank","noopener")})));
   cmdCache=I;cmdCacheSig=sig;return I
 }
-function openCmd(){$("cmd").hidden=false;$("app").inert=true;$("cmdIn").value="";cmdRender();setTimeout(()=>$("cmdIn").focus(),10)}
-function closeCmd(){$("cmd").hidden=true;$("app").inert=false}
-function cmdRender(){const q=$("cmdIn").value.trim().toLowerCase();const all=cmdIndex();const words=q.split(/\s+/).filter(Boolean);cmdItems=(words.length?all.filter(x=>words.every(w=>(x.t+" "+x.s+" "+x.g).toLowerCase().includes(w))):all.filter(x=>x.g==="Go to")).slice(0,40);cmdSel=0;let lastG="";
-  $("cmdRes").innerHTML=cmdItems.length?cmdItems.map((x,i)=>{const gh=x.g!==lastG?`<li class="g">${esc(x.g)}</li>`:"";lastG=x.g;return gh+`<li><button role="option" data-ci="${i}" aria-selected="${i===cmdSel}">${esc(String(x.t).slice(0,140))}${x.s?`<small>${esc(String(x.s).slice(0,140))}</small>`:""}</button></li>`}).join(""):`<li class="g">No results for "${esc(q)}"</li>`}
-$("cmdIn").addEventListener("input",cmdRender);
-$("cmdIn").addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();cmdSel=Math.max(0,Math.min(cmdItems.length-1,cmdSel+(e.key==="ArrowDown"?1:-1)));document.querySelectorAll("#cmdRes button").forEach((b,i)=>b.setAttribute("aria-selected",i===cmdSel));document.querySelector(`#cmdRes button[data-ci="${cmdSel}"]`)?.scrollIntoView({block:"nearest"})}if(e.key==="Enter"&&cmdItems[cmdSel]){const it=cmdItems[cmdSel];closeCmd();it.run()}});
-$("cmdRes").addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if(!b)return;const it=cmdItems[+b.dataset.ci];closeCmd();it.run()});
-$("cmd").addEventListener("click",e=>{if(e.target===$("cmd"))closeCmd()});
+const cmdDialog=$("cmd"),cmdInput=$("cmdIn");
+function openCmd(){
+  if(activeModal())return;
+  cmdInput.value="";
+  cmdRender();
+  cmdInput.setAttribute("aria-expanded","true");
+  showDeskDialog(cmdDialog,cmdInput);
+}
+function closeCmd(){
+  cmdInput.setAttribute("aria-expanded","false");
+  cmdInput.removeAttribute("aria-activedescendant");
+  hideDeskDialog(cmdDialog);
+}
+function cmdSelection(){
+  const options=[...$("cmdRes").querySelectorAll("[role=option]")];
+  options.forEach((item,i)=>item.setAttribute("aria-selected",String(i===cmdSel)));
+  const selected=options[cmdSel];
+  if(selected)cmdInput.setAttribute("aria-activedescendant",selected.id);
+  else cmdInput.removeAttribute("aria-activedescendant");
+  return selected;
+}
+function cmdRender(){
+  const q=cmdInput.value.trim().toLowerCase(),all=cmdIndex(),words=q.split(/\s+/).filter(Boolean);
+  cmdItems=(words.length?all.filter(x=>words.every(w=>(x.t+" "+x.s+" "+x.g).toLowerCase().includes(w))):all.filter(x=>x.g==="Go to")).slice(0,40);
+  cmdSel=0;
+  let lastGroup="";
+  $("cmdRes").innerHTML=cmdItems.length?cmdItems.map((x,i)=>{
+    const group=x.g!==lastGroup?`<li class="g" role="presentation">${esc(x.g)}</li>`:"";
+    lastGroup=x.g;
+    return group+`<li role="presentation"><button type="button" role="option" tabindex="-1" id="cmdOption-${i}" data-ci="${i}">${esc(String(x.t).slice(0,140))}${x.s?`<small>${esc(String(x.s).slice(0,140))}</small>`:""}</button></li>`;
+  }).join(""):`<li class="g" role="presentation">No results for "${esc(q)}"</li>`;
+  cmdSelection();
+}
+function runCommand(i){
+  const item=cmdItems[i];
+  if(!item)return;
+  closeCmd();
+  item.run();
+}
+cmdInput.addEventListener("input",cmdRender);
+cmdInput.addEventListener("keydown",event=>{
+  if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+    event.preventDefault();
+    cmdSel=Math.max(0,Math.min(cmdItems.length-1,cmdSel+(event.key==="ArrowDown"?1:-1)));
+    cmdSelection()?.scrollIntoView({block:"nearest"});
+  }
+  if(event.key==="Enter"&&cmdItems[cmdSel]){
+    event.preventDefault();
+    runCommand(cmdSel);
+  }
+});
+$("cmdRes").addEventListener("click",event=>{
+  const result=event.target.closest("[data-ci]");
+  if(result)runCommand(Number(result.dataset.ci));
+});
 $("openCmd").addEventListener("click",openCmd);
+$("cmdClose").addEventListener("click",closeCmd);
+bindDeskDialog(cmdDialog,closeCmd);
 const kbdDlg=$("kbdDlg");
-function openKbd(){if(!kbdDlg)return;if(kbdDlg.open)kbdDlg.close();else kbdDlg.showModal()}
-if(kbdDlg){$("openKbd")?.addEventListener("click",openKbd);$("kbdClose")?.addEventListener("click",()=>kbdDlg.close());
-  if(!("closedBy" in HTMLDialogElement.prototype)){kbdDlg.addEventListener("click",e=>{if(e.target!==kbdDlg)return;const r=kbdDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)kbdDlg.close()})}}
+function openKbd(){
+  if(activeModal())return;
+  const menu=$("deskMenu");
+  const origin=menu.open?menu.querySelector("summary"):document.activeElement;
+  menu.open=false;
+  showDeskDialog(kbdDlg,$("kbdClose"),origin);
+}
+const closeKbd=()=>hideDeskDialog(kbdDlg);
+$("openKbd").addEventListener("click",openKbd);
+$("kbdClose").addEventListener("click",closeKbd);
+bindDeskDialog(kbdDlg,closeKbd);
 const KEY_VIEWS={"m":"map","1":"overview","2":"alerts","3":"wires","4":"brief","5":"scenarios","6":"ask","7":"theatres","8":"scorecards","9":"markets","0":"tv"};
 function moveWireFocus(dir){const items=[...document.querySelectorAll("#feed>.item")];if(!items.length)return;items.forEach(el=>el.classList.remove("kbd-focus"));kbdWireIdx=Math.max(0,Math.min(items.length-1,(kbdWireIdx<0?0:kbdWireIdx+dir)));const el=items[kbdWireIdx];el.classList.add("kbd-focus");el.scrollIntoView({block:"nearest"});el.querySelector("button.t")?.focus({preventScroll:true})}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(kbdDlg?.open){kbdDlg.close();return}if($("deskMenu").open){$("deskMenu").open=false;$("deskMenu").querySelector("summary").focus();return}if(!$("cmd").hidden){closeCmd();return}if(!$("drawer").hidden){closeDrawer();return}document.querySelectorAll(".pop").forEach(p=>{if(!p.hidden){p.hidden=true;p.previousElementSibling?.setAttribute("aria-expanded","false");p.previousElementSibling?.focus()}});$("sheet").hidden=true;return}
+document.addEventListener("keydown",e=>{
+  if(e.defaultPrevented||activeModal())return;
+  if(e.key==="Escape"&&$("deskMenu").open){
+    $("deskMenu").open=false;
+    $("deskMenu").querySelector("summary").focus();
+    return;
+  }
   const tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea"||tag==="select"||e.target.isContentEditable)return;
   if(e.key==="/"||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openCmd();return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -1935,7 +2117,7 @@ const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www
 ["Think tanks: regional and specialist",[["Washington Institute","https://www.washingtoninstitute.org","Iran, militias"],["Atlantic Council","https://www.atlanticcouncil.org/programs/middle-east-programs/","Rafik Hariri Center"],["Middle East Institute","https://www.mei.edu","Broad coverage"],["Arab Gulf States Institute","https://agsi.org","Gulf economics"],["Critical Threats / ISW","https://www.criticalthreats.org","Daily Iran updates (hawkish)"],["FDD","https://www.fdd.org","Daily brief (hawkish)"],["The Soufan Center","https://thesoufancenter.org","IntelBrief"],["INSS","https://www.inss.org.il","Israeli strategic view"],["Bourse & Bazaar Foundation","https://www.bourseandbazaar.org","Iran's economy"],["Sanaa Center","https://sanaacenter.org","Yemen"],["Rift Valley Institute","https://riftvalley.net","Sudan and the Horn"],["EDAM","https://edam.org.tr/en","Turkey"],["Emirates Policy Center","https://epc.ae","UAE analysis"],["Middle East Council on Global Affairs","https://mecouncil.org","Doha research"]]],
 ["Geoeconomics, energy and shipping",[["Oxford Institute for Energy Studies","https://www.oxfordenergy.org","Oil and gas"],["Columbia CGEP","https://www.energypolicy.columbia.edu","Energy geopolitics"],["KAPSARC","https://www.kapsarc.org","Saudi energy research"],["PIIE","https://www.piie.com","Trade, sanctions, finance"],["IMF Regional Outlook","https://www.imf.org/en/Publications/REO/MECA","Growth, breakevens"],["World Bank MENA","https://www.worldbank.org/en/region/mena","Economic updates"],["IEA Oil Market Report","https://www.iea.org/topics/oil-market-report","Balances"],["S&P Global Commodity Insights","https://www.spglobal.com/energy/en/","Platts prices, shipping"],["Lloyd's List Intelligence","https://www.lloydslistintelligence.com","Hormuz briefs"],["Kpler","https://www.kpler.com","Cargo flows"],["TankerTrackers","https://tankertrackers.com","Iranian exports"],["Windward","https://windward.ai","Maritime risk"],["Global SWF","https://globalswf.com","Sovereign funds"]]],
 ["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
-["US economic statecraft",[["Reg Alert","https://regalert.today","Regulators incl. OFAC (feeds Wires)"],["OFAC recent actions","https://ofac.treasury.gov/recent-actions","US designations"],["FinCEN","https://www.fincen.gov/news-room","Financial-system measures"],["BIS export controls","https://www.bis.gov","Technology controls"]]]];
+["US economic statecraft",[["OFAC recent actions","https://ofac.treasury.gov/recent-actions","US designations"],["BIS export controls","https://www.bis.gov","Technology controls"]]]];
 let reg=null;function renderFeeds(){if(!reg){$("feedCard").hidden=true;return}$("feedCard").hidden=false;const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${ok.length} working · ${S0.length-ok.length} blocked or empty`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Live</span>':`<span class="pill absent">${esc(s.status||"—")}</span>`}</td><td class="mute" style="font-size:12.5px">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
 function renderS(){const t=$("sq").value.trim().toLowerCase();let n=0;$("srcs").innerHTML=S.map(g=>{const L=g[1].filter(x=>!t||(g[0]+" "+x[0]+" "+x[2]).toLowerCase().includes(t));n+=L.length;return L.length?`<div class="card sg"><h3>${g[0]}</h3><ul>${L.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a><span>${x[2]}</span></li>`).join("")}</ul></div>`:""}).join("")||`<p class="empty">No sources match.</p>`;$("sqCount").textContent=n+" sources"}
 $("sq").addEventListener("input",renderS);
@@ -1977,8 +2159,24 @@ function loadJs(src){
 const plain=s=>String(s??"").replace(/[–—−]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"");
 const hex=h=>{const x=String(h).replace("#","");return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};
 const solidHeat=v=>RC[sev(v)];
-document.querySelectorAll(".exp").forEach(b=>{const pop=document.createElement("div");pop.className="pop";pop.hidden=true;pop.setAttribute("role","menu");pop.innerHTML=`<button role="menuitem" data-x="pptx">Weekly pack · PowerPoint<small>Bottom line, tape, scenarios, ranges, scorecards, deep dive</small></button><button role="menuitem" data-x="pdf">Weekly pack · PDF<small>Printable report with sources</small></button>`;b.parentElement.appendChild(pop);b.addEventListener("click",e=>{e.stopPropagation();document.querySelectorAll(".pop").forEach(p=>{if(p!==pop)p.hidden=true});pop.hidden=!pop.hidden;b.setAttribute("aria-expanded",String(!pop.hidden));if(!pop.hidden)pop.querySelector("button").focus()});pop.addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(!x)return;pop.hidden=true;b.setAttribute("aria-expanded","false");exportPack(x.dataset.x)})});
-document.addEventListener("click",e=>{if(!e.target.closest(".menu"))document.querySelectorAll(".pop").forEach(p=>{p.hidden=true;p.previousElementSibling?.setAttribute("aria-expanded","false")})});
+const exportDialog=$("exportDialog");
+function closeExport(){
+  modalOrigins.get(exportDialog)?.element?.setAttribute("aria-expanded","false");
+  hideDeskDialog(exportDialog);
+}
+document.querySelectorAll(".exp").forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(showDeskDialog(exportDialog,exportDialog.querySelector("[data-x]"),button))button.setAttribute("aria-expanded","true");
+  });
+});
+$("exportClose").addEventListener("click",closeExport);
+exportDialog.addEventListener("click",event=>{
+  const option=event.target.closest("[data-x]");
+  if(!option)return;
+  closeExport();
+  exportPack(option.dataset.x);
+});
+bindDeskDialog(exportDialog,closeExport);
 const dateTag=()=>new Date().toISOString().slice(0,10);
 async function saveFile(name,blob){if(!downloads){toast("Downloads aren't available in this view.");return}try{await downloads.save({filename:name,data:blob})}catch(err){if(!["cancelled","dismissed"].includes(err?.code))toast("Download not completed")}}
 async function exportPack(kind){toast("Building the "+(kind==="pdf"?"PDF":"deck")+"…");try{const blob=kind==="pdf"?await buildPdf():await buildPptx();await saveFile(`MENA-Risk-Terminal-weekly-pack-${dateTag()}.${kind}`,blob)}catch(err){toast("Could not build the file.")}}
@@ -2035,7 +2233,7 @@ function renderOverviewChanges(){
 
 function renderFresh(state){const f=$("fresh");if(state==="nodb"){f.innerHTML=`<span class="dot"></span>Desk data unavailable in this view`;$("railFresh").textContent="offline";return}if(state==="slow"&&!snap){f.innerHTML=`<span class="dot stale"></span>Desk data can't be reached yet`;return}if(!snap){renderOverviewChanges();return}const up=snap.updated?new Date(snap.updated):null,age=up?(Date.now()-up)/36e5:99;f.innerHTML=`<span class="dot ${age<8?"live":"stale"}"></span><span title="${esc(up?isoT(up):"")}">Desk assessment <b>${esc(isoT(snap.updated)||snap.asOf||"time unavailable")}</b>${age>=30?" · may be out of date":""}</span>`;$("railFresh").textContent=up?fmtAgo(up):"—";renderOverviewChanges()}
 function renderSnap(){renderFreshBar();renderChoke();renderSignals();renderSevStrip();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)renderRanges()}
-applyPreset();renderKw();renderNav();route();renderLayers();renderSevStrip();renderTheatres();renderC();renderS();renderTape();renderNews();renderReg();renderTV();renderReview();
+applyPreset();renderKw();renderNav();route();renderLayers();renderSevStrip();renderTheatres();renderC();renderS();renderTape();renderNews();renderResearch();renderTV();renderReview();
 const browserDownloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
 use("downloads").then(d=>{downloads=d||browserDownloads});
 use("desktop").then(async d=>{desktop=d;if(d?.permissions?.state){try{const ps=await d.permissions.state();notifyOk=ps.notifications==="granted";if(ps["full-access"]==="granted")findBrowser().then(renderTV)}catch(e){}}if(!d?.childProcess&&d?.install){try{if((await d.install.state())==="available")$("installBox").hidden=false}catch(e){}}renderTV();renderAlerts()});
@@ -2096,10 +2294,9 @@ use("db").then(async db=>{
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?s.data():null;renderSnap()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();renderSinceBrief()},()=>{});
-  db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{news=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderNews();renderSince();renderTicker();renderKw();renderFreshBar();renderSinceBrief();if(briefs.length)renderBrief()},()=>{});
+  db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{news=q.docs.flatMap(d=>retainNews(d.data()));renderNews();renderSince();renderTicker();renderKw();renderFreshBar();renderSinceBrief();if(briefs.length)renderBrief()},()=>{});
   db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReports()},()=>{});
-  db.collection("regwire").orderBy("published","desc").limit(40).onSnapshot(q=>{regdb=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReg()},()=>{});
-  db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReg();renderSince();renderFreshBar()},()=>{});
+  db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderSince();renderFreshBar()},()=>{});
   db.collection("scenarios").onSnapshot(q=>{scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";renderScenarios();renderLedger();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
   db.collection("profiles").onSnapshot(q=>{profiles={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)profiles[x.id]=x});renderBreakevens();renderC()},()=>{});
   db.doc("scorecards/latest").onSnapshot(s=>{score=s.exists?s.data():null;renderScore();renderAlerts();renderBreakevens();if(pendingCountry&&score){const pc=pendingCountry;pendingCountry=null;selC=pc;renderScore();setTimeout(()=>openCountry(pc),0)}},()=>{});
@@ -2185,7 +2382,7 @@ function newsC(c,ws){
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
   const tags=theatres.length>1?`<span class="mute">${esc(theatres.join(" · "))}</span>`:"";
-  const related=c.items.length>1?`<button class="relb" data-cover="n:${news.indexOf(c.lead)}">${c.items.length} reports · Event coverage</button>`:"";
+  const related=c.items.length>1?`<button class="relb" data-cover="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url||"")}">${c.items.length} reports · Event coverage</button>`:"";
   return card.replace(/<\/div><\/li>$/,`${tags}${records}${related}</div></li>`);
 }
 function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b==="iran"?1:0);if(!ids.length)return `<p class="mute">No scenario set yet.</p>`;const S0=scenSel;const out=ids.slice(0,2).map(id=>{scenSel=id;return withScen(()=>{const s=scen;if(!s)return "";const {cs}=normCases();return `<div class="scm"><a class="scmh" href="#scenarios" data-scs="${esc(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a><div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${esc(c.prob)}% <span class="wep">${wep(c.prob)}</span></b></div>`).join("")}</div><span class="scenario-review mute">Human review · ${esc(s.review?.status||"Status unavailable")}</span></div>`})}).join("");scenSel=S0;return out}
@@ -2236,6 +2433,27 @@ const PUBLISHER_FEEDS=[
 ];
 const PUBLISHER_PROXY="https://allorigins.hexlet.app/raw?cacheMaxAge=300&url=";
 const WIRE_REGIONAL=/\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Sudan\w*|Khartoum|Gaza|Israel\w*|Palestin\w*|West Bank|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Libya\w*|Turkey|Turkish|Saudi\w*|Riyadh|Kuwait\w*|Qatar\w*|Oman\w*|Bahrain\w*|Emirat\w*|UAE|Dubai|Abu Dhabi|Egypt\w*|Cairo|Red Sea|Suez|Gulf|GCC|Tunisi\w*|Algeri\w*|Morocc\w*|Jordan\w*|OPEC|MENA|Middle East)\b/i;
+// Apply the collector's editorial policy to retained snapshots and browser fallback rows.
+const FINANCIAL_SUPERVISOR = /\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b/i;
+const SUPERVISORY_ACTION = /\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement|licen[cs]\w*|authori[sz]\w*|consult\w*|rulebook|guidance|sandbox|supervis\w*|prudential|compliance|warning|audit\w*|sanction\w*|revok\w*|suspend\w*)\b/i;
+const ROUTINE_COMPLIANCE = /\b(?:AML|CFT|KYC|anti[- ]money laundering|money laundering|terrorist financing|know your customer|FATF|MENAFATF|financial crime|compliance (?:officers?|failures?|requirements?|updates?)|capital requirements?|jurisdiction clause|investment fraud|Ponzi scheme\w*)\b/i;
+const DISCIPLINARY_ACTION = /\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement action|revok\w*|suspend\w*)\b/i;
+const ECONOMIC_STATECRAFT = /\b(?:OFAC|OFSI|(?:US|U\.S\.|UK|U\.K\.|UN|EU)\s+(?:economic\s+)?sanctions|export controls?|asset freez\w*|shadow (?:fleet|banking)|sanctions evasion)\b/i;
+const STRATEGIC_ECONOMICS = /\b(?:capital (?:controls?|flows?)|cross[- ]border (?:capital|payments?|settlement|investment|trade)|foreign (?:direct investment|ownership|investment access)|market access|trade agreement|interest rates?|(?:policy|benchmark|key) rates?|free zones?.{0,85}(?:mainland|onshore)|(?:DIFC|ADGM|financial firms).{0,85}(?:operate|business|settle).{0,45}(?:mainland|onshore|dirham))\b/i;
+
+function editorialKeep(title, source) {
+  const supervisorySource = FINANCIAL_SUPERVISOR.test(source);
+  const supervisoryTitle = FINANCIAL_SUPERVISOR.test(title) || /\b(?:ADGM|DIFC)\b/i.test(title);
+  if ((supervisorySource || supervisoryTitle) && DISCIPLINARY_ACTION.test(title)) return false;
+  if (ECONOMIC_STATECRAFT.test(title)) return true;
+  if (ROUTINE_COMPLIANCE.test(title) || ROUTINE_COMPLIANCE.test(source)) return false;
+  if (STRATEGIC_ECONOMICS.test(title)) return true;
+  return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
+}
+function retainNews(item){
+  if(!item?.title||!editorialKeep(item.title,item.source||item.org||""))return [];
+  return [item.tag==="Regulation"?{...item,tag:publisherTag(item.title)}:item];
+}
 const LIVE_HISTORY=24*36e5;
 const publisherCache=new Map();
 let lastSiteNews=[];
@@ -2269,7 +2487,7 @@ function siteCollections(){
   const D=siteDesk||window.__DESK||{cols:{}},cols={...(D.cols||{})},merged=new Map();
   const add=(id,x)=>{
     const url=canonicalWireUrl(x?.url);
-    if(url&&x.title&&!merged.has(url))merged.set(url,[id,x]);
+    if(url&&x.title&&!merged.has(url)&&editorialKeep(x.title,x.source||""))merged.set(url,[id,x]);
   };
   for(const [id,x] of cols.news||[])add(id,x);
   for(const x of siteFeed?.items||[])add(x.url,x);
@@ -2305,12 +2523,11 @@ function publisherTheatre(title){
   return lookup[country]||(/\b(OPEC|Brent)\b/i.test(title)?"opec":"gulf");
 }
 function publisherTag(title){
-  if(/\b(sanction\w*|designat\w*|embargo)\b/i.test(title))return "Sanctions";
-  if(/\b(regulat\w*|AML|laundering|terrorist financing|FATF|fined|fines|licen[cs]\w*|DFSA|FSRA|ADGM|DIFC|CBUAE|fraud|bribery)\b/i.test(title))return "Regulation";
+  if(/\b(sanction\w*|embargo|export controls?|asset freez\w*|OFAC|OFSI|shadow (?:fleet|banking))\b/i.test(title))return "Sanctions";
   if(/\b(strike\w*|attack\w*|missile\w*|drone\w*|intercept\w*|kill\w*|ceasefire)\b/i.test(title))return "Conflict";
   if(/\b(tanker\w*|ship\w*|vessel\w*|Hormuz|blockade)\b/i.test(title))return "Shipping";
   if(/\b(oil|gas|OPEC|LNG)\b/i.test(title))return "Energy";
-  if(/\b(bank\w*|sukuk|IPO|rate (?:cut|hike)|default|downgrade)\b/i.test(title))return "Markets";
+  if(STRATEGIC_ECONOMICS.test(title)||/\b(bank\w*|sukuk|IPO|rate (?:cut|hike)|default|downgrade)\b/i.test(title))return "Markets";
   return "Diplomacy";
 }
 async function getPublisherRows([name,url,label,grade]){
@@ -2619,6 +2836,7 @@ let notes=store.get("menaNotes",[]);function renderNotes(){$("notes").innerHTML=
 $("aSave").addEventListener("click",()=>{if(!lastAns)return;notes=[...notes,lastAns].slice(-30);store.set("menaNotes",notes);renderNotes();toast("Saved to My notes")});
 $("notes").addEventListener("click",e=>{const d=e.target.closest("[data-delnote]");if(d){notes.splice(+d.dataset.delnote,1);store.set("menaNotes",notes);renderNotes();return}const n=e.target.closest("[data-note]");if(n){const x=notes[+n.dataset.note];$("aq").value=x.q;$("aout").hidden=false;$("aout").textContent=x.a;lastAns=x;$("aCopy").hidden=false}});
 renderNotes();
+window.menaScenarioSnapshot=()=>scenSets;
 window.startMenaSituation?.({openDrawer,copyText,desk:()=>snap});
 }
 </script>

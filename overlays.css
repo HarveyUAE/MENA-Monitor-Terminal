@@ -1,0 +1,445 @@
+:root {
+  --overlay-inset: clamp(12px, 2.5vw, 20px);
+  --overlay-radius: 3px;
+  --overlay-shadow: 0 12px 32px #0004;
+  --overlay-backdrop: rgb(11 16 13 / 52%);
+}
+
+html:has(.desk-dialog[open]) {
+  overflow: hidden;
+}
+
+.desk-dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: min(42rem, calc(100% - 2 * var(--overlay-inset)));
+  max-inline-size: none;
+  max-block-size: 88vh;
+  max-block-size: min(88dvh, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 2 * var(--overlay-inset)));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--overlay-radius);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--overlay-shadow);
+  font: .875rem/1.55 var(--desk-mono);
+}
+
+.desk-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.desk-dialog::backdrop {
+  background: var(--overlay-backdrop);
+}
+
+.desk-dialog.drawer {
+  inset: 0 0 0 auto;
+  inline-size: min(42rem, 100%);
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  border-block: 0;
+  border-inline-end: 0;
+  border-radius: var(--overlay-radius) 0 0 var(--overlay-radius);
+}
+
+.desk-dialog.drawer.wide {
+  inline-size: min(52rem, 100%);
+}
+
+.desk-dialog > .overlay-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-block-size: 44px;
+  padding: 6px var(--overlay-inset);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel2);
+}
+
+.desk-dialog.drawer > .overlay-head {
+  padding-block-start: max(6px, env(safe-area-inset-top, 0px));
+  padding-inline-end: max(var(--overlay-inset), env(safe-area-inset-right, 0px));
+}
+
+.overlay-head h2 {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--ink);
+  font: 650 .875rem/1.35 var(--desk-mono);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.overlay-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.overlay-title #drKind {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--mute);
+  font: 650 .6875rem/1.35 var(--desk-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.overlay-head .overlay-title #drTitle {
+  margin: 0;
+  font: 650 clamp(1.0625rem, 1rem + .4vw, 1.3125rem)/1.25 var(--desk-mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.overlay-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.overlay-head button {
+  flex: 0 0 auto;
+}
+
+.desk-dialog :is(.overlay-head, .acts2) .btn {
+  min-block-size: max(28px, var(--target-size));
+  min-inline-size: 0;
+  padding: 4px 8px;
+  border-radius: var(--overlay-radius);
+  font: 600 .8125rem/1.35 var(--desk-mono);
+}
+
+.overlay-head .btn {
+  white-space: nowrap;
+}
+
+.desk-dialog > .overlay-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding: 12px var(--overlay-inset) 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+}
+
+.desk-dialog.drawer > .overlay-body {
+  padding-inline-end: max(var(--overlay-inset), env(safe-area-inset-right, 0px));
+  padding-block-end: max(16px, env(safe-area-inset-bottom, 0px));
+}
+
+.desk-dialog :is(.rt, .ttl) {
+  margin: 4px 0 10px;
+  font: 650 clamp(1.125rem, 1rem + .45vw, 1.375rem)/1.3 var(--desk-mono);
+  overflow-wrap: anywhere;
+}
+
+.desk-dialog .lead {
+  font: 400 .9375rem/1.6 var(--desk-mono);
+}
+
+.desk-dialog .why {
+  margin: 10px 0;
+  padding: 8px 10px;
+  border-inline-start: 2px solid var(--data);
+  background: var(--panel2);
+  font-size: .875rem;
+}
+
+.desk-dialog :is(h3.sub, .bsec > h3) {
+  margin: 12px 0 5px;
+  color: var(--ink);
+  font: 650 .8125rem/1.35 var(--desk-mono);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+.desk-dialog .meta, .desk-dialog .sit-meta {
+  row-gap: 3px;
+}
+
+.desk-dialog .rel {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-dialog .rel li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.desk-dialog .rel button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 .875rem/1.4 var(--desk-mono);
+  text-align: start;
+  cursor: pointer;
+}
+
+.desk-dialog .rel button:is(:hover, :focus-visible) {
+  color: var(--data);
+  text-decoration: underline;
+}
+
+.desk-dialog .acts2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.desk-dialog .acts2 > :is(a, button) {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.desk-dialog .scroll, .desk-dialog #ccBody {
+  max-inline-size: 100%;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.desk-dialog textarea {
+  inline-size: 100%;
+  min-block-size: 100px;
+  margin-top: 5px;
+  resize: vertical;
+}
+
+.desk-dialog.cmd > .overlay-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block-end: 8px;
+  overflow: hidden;
+}
+
+.desk-dialog.cmd #cmdIn {
+  flex: 0 0 auto;
+  inline-size: 100%;
+  min-block-size: max(38px, var(--target-size));
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--overlay-radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: 400 1rem/1.35 var(--desk-mono);
+}
+
+.desk-dialog.cmd #cmdIn::placeholder {
+  color: var(--mute);
+}
+
+#cmdRes {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+#cmdRes .g {
+  padding: 7px 8px 3px;
+  color: var(--mute);
+  font: 650 .75rem/1.35 var(--desk-mono);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+#cmdRes [role="option"] {
+  display: block;
+  inline-size: 100%;
+  min-block-size: max(34px, var(--target-size));
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--overlay-radius);
+  background: transparent;
+  color: var(--ink);
+  font: 500 .875rem/1.35 var(--desk-mono);
+  text-align: start;
+  cursor: pointer;
+}
+
+#cmdRes [role="option"][aria-selected="true"] {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--data) 10%, var(--panel));
+}
+
+#cmdRes [role="option"]:hover {
+  background: var(--panel2);
+}
+
+#cmdRes small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--mute);
+  font-size: .75rem;
+}
+
+.desk-dialog.kbd .kd-b {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.desk-dialog.kbd .kd-r {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.desk-dialog.kbd .kd-r > :last-child {
+  flex-shrink: 0;
+}
+
+.desk-dialog kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--overlay-radius);
+  background: var(--panel2);
+  font: 600 .75rem/1.35 var(--desk-mono);
+}
+
+.desk-dialog.export-dialog {
+  inline-size: min(31rem, calc(100% - 2 * var(--overlay-inset)));
+}
+
+.export-options {
+  display: grid;
+  gap: 4px;
+}
+
+.export-options button {
+  inline-size: 100%;
+  min-block-size: max(40px, var(--target-size));
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--overlay-radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 .875rem/1.35 var(--desk-mono);
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.export-options button:is(:hover, :focus-visible) {
+  background: var(--panel2);
+}
+
+.export-options small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--mute);
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.desk-dialog :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--data);
+  outline-offset: -2px;
+}
+
+:is(.terminal-menu .rail, .mtip, .mapbox .info, .mp-popup .maplibregl-popup-content) {
+  border-radius: var(--overlay-radius);
+  box-shadow: var(--overlay-shadow);
+}
+
+.toast {
+  border-radius: var(--overlay-radius);
+}
+
+.desk-dialog > .toast {
+  position: absolute;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+
+.mp-popup .maplibregl-popup-content, .mapbox .info {
+  font: .8125rem/1.45 var(--desk-mono);
+}
+
+.mp-popup .maplibregl-popup-close-button {
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .desk-dialog.drawer, .desk-dialog.drawer.wide {
+    inline-size: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .desk-dialog.drawer > :is(.overlay-head, .overlay-body) {
+    padding-inline-start: max(var(--overlay-inset), env(safe-area-inset-left, 0px));
+  }
+
+  .overlay-head .btn {
+    min-block-size: max(34px, var(--target-size));
+  }
+}
+
+@media (max-width: 540px) {
+  .desk-dialog.drawer > .overlay-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+  }
+
+  .desk-dialog.drawer .overlay-title {
+    display: contents;
+  }
+
+  .desk-dialog.drawer #drKind {
+    margin: 0;
+    grid-row: 1;
+  }
+
+  .desk-dialog.drawer #drTitle {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-bottom: 4px;
+  }
+
+  .desk-dialog.drawer .overlay-actions {
+    justify-self: end;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .desk-dialog.kbd .kd-b {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+@media (pointer: coarse) {
+  .desk-dialog .rel button {
+    min-block-size: 44px;
+  }
+}

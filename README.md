@@ -16,6 +16,8 @@ The browser checks the full wire and the edge fast feed in parallel every three 
 
 **Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. The Al Jazeera English panel plays the direct HLS broadcaster feed from the TV configuration and stops when you leave Watch. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. Each workspace uses the same header, action controls and panel spacing, with automatic, light and dark color schemes.
 
+The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
+
 ## Key capabilities
 
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.

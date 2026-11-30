@@ -15,16 +15,13 @@ TV_OUT = os.path.join(ROOT, "data", "tv.json")
 UA = "Mozilla/5.0 (compatible; MENARiskTerminal/1.0; +https://github.com)"
 KEEP_HOURS = 72
 ANALYSIS_HOURS = 336  # think-tank analysis and official notices stay two weeks
-REGULATOR_HOURS = 720  # Gulf regulators post rarely; their notices stay 30 days
-# Every item from these feeds is relevant, so the regional and materiality filters are skipped.
-REGULATORS = {"DFSA"}
 MAX_ITEMS = 500
 MAX_SLOW = 80
 PER_SOURCE = 30
 MAX_GN_C3 = 120
 G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 
-# (source name, url, label, grade[, hours to keep: slow topics such as regulators keep items longer])
+# (source name, url, label, grade[, hours to keep for slower topics])
 FEEDS = [
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
@@ -69,7 +66,6 @@ FEEDS = [
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
     # --- Official and international bodies (primary sources) ---
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
-    ("DFSA", "https://www.dfsa.ae/rss", "official", "A1"),
     ("OFSI", "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom", "official", "A1"),
     ("Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"),
     ("Gulf Times", "https://www.gulf-times.com/rssFeed/2", "regional", "C3"),
@@ -79,11 +75,10 @@ FEEDS = [
     ("CSIS", "https://www.csis.org/rss.xml", "analysis", "B3"),
     ("The Cairo Review", "https://www.thecairoreview.com/feed/", "analysis", "B3"),
     ("GN", G + "(site:home.treasury.gov+OR+site:ofac.treasury.gov)+(Iran+OR+Houthi+OR+Hezbollah+OR+Hamas+OR+IRGC+OR+Syria+OR+Iraq+OR+Yemen+OR+UAE+OR+Lebanon+OR+Sudan)+when:7d", "aggregator", None, 168),
-    ("GN", G + "(site:fatf-gafi.org+OR+site:menafatf.org+OR+site:imf.org)+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None, 336),
-    # --- Gulf regulators, financial crime and sanctions ---
-    ("GN", G + "(DFSA+OR+%22Dubai+Financial+Services+Authority%22+OR+FSRA+OR+ADGM+OR+DIFC+OR+CBUAE+OR+%22Securities+and+Commodities+Authority%22+OR+QFCRA+OR+%22Qatar+Central+Bank%22+OR+%22Central+Bank+of+Bahrain%22+OR+SAMA+OR+%22Capital+Market+Authority%22)+when:3d", "aggregator", None, 336),
-    ("GN", G + "(%22money+laundering%22+OR+AML+OR+%22terrorist+financing%22+OR+%22grey+list%22+OR+FATF+OR+fraud+OR+bribery)+(UAE+OR+Dubai+OR+%22Abu+Dhabi%22+OR+Saudi+OR+Qatar+OR+Bahrain+OR+Kuwait+OR+Oman+OR+Egypt+OR+Lebanon+OR+Iraq)+when:3d", "aggregator", None, 168),
+    ("GN", G + "site:imf.org+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None, 336),
+    # --- Economic statecraft, trade and cross-border capital ---
     ("GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI+OR+%22asset+freeze%22)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+Sudan+OR+UAE+OR+Dubai)+when:1d", "aggregator", None),
+    ("GN", G + "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:2d", "aggregator", None),
     # --- Shipping, energy, Gulf money ---
     ("GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22+OR+Suez)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+seized+OR+attack)+when:1d", "aggregator", None),
     ("GN", G + "(OPEC%2B+OR+%22OPEC+Plus%22+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+%22Gulf+LNG%22)+when:1d", "aggregator", None),
@@ -115,25 +110,20 @@ TRUSTED_OUTLETS = {
     "Breaking Defense", "Defense News", "Lloyd's List", "TradeWinds", "Splash247", "gCaptain", "S&P Global",
     "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "Crisis Group", "Middle East Institute",
     "The Washington Institute", "Atlantic Council", "Carnegie Endowment", "ECFR", "Chatham House", "AGSIW",
-    "U.S. Department of the Treasury", "Treasury", "OFAC", "FATF", "IMF", "UN News", "OCCRP", "ICIJ",
+    "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "IMF", "UN News", "OCCRP", "ICIJ",
     "U.S. Department of State", "U.S. Central Command",
 }
-# Specialist outlets accepted from the open regulator, financial-crime, energy and Gulf-money searches:
-# regulators and official agencies, law-firm regulatory alerts and trade press.
+# Relevant official outlets and specialist trade press for open searches.
 TRUSTED_OUTLETS |= {
-    "ADGM", "DFSA", "WAM", "Emirates News Agency", "Saudi Press Agency", "QNA", "Gulf Today", "Gulf Business",
-    "Forbes Middle East", "Sharjah24", "Khaleej Times", "EnterpriseAM", "Asharq Business", "Al Tamimi & Company",
-    "Clyde & Co", "Simmons & Simmons", "Gibson Dunn", "Baker Botts", "Norton Rose Fulbright", "Global Regulation Tomorrow",
-    "Latham & Watkins", "A&O Shearman", "Clifford Chance", "Herbert Smith Freehills", "DLA Piper", "Hogan Lovells",
-    "Freshfields", "Linklaters", "Pinsent Masons", "Baker McKenzie", "Dentons", "Lexology", "Mondaq", "Law360",
-    "AML Intelligence", "TheBanker.com", "The Banker", "Finextra", "Global Investigations Review", "Compliance Week",
-    "ACAMS", "moneylaundering.com", "Regulation Tomorrow", "Investing.com", "MarketScreener", "Energy Intelligence",
+    "WAM", "Emirates News Agency", "Saudi Press Agency", "QNA", "Gulf Today", "Gulf Business",
+    "Forbes Middle East", "Sharjah24", "EnterpriseAM", "Asharq Business",
+    "TheBanker.com", "The Banker", "Investing.com", "Energy Intelligence",
     "Upstream", "Rigzone", "Offshore Energy", "Seatrade Maritime News", "Safety4Sea", "Windward", "Ambrey",
     "Middle East Economic Digest", "MEED", "Fitch Ratings", "Moody's", "S&P Global Ratings", "DW", "DW.com",
-    "QNA", "Oman Observer", "Naharnet", "Global Trade Review", "Upstream Online", "Legal 500", "Wolters Kluwer",
+    "Oman Observer", "Naharnet", "Global Trade Review", "Upstream Online",
     "Gulf Times", "Arab News", "Al Bawaba", "Iraqi News Agency", "Kurdistan24", "Shafaq News", "Egypt Today",
 }
-OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "FATF", "MENAFATF", "IMF", "UN News", "OFAC", "ADGM", "DFSA",
+OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
             "U.S. Department of State", "U.S. Central Command"}
 # Headline-only Google News index links to Tier-1 outlets inherit B reliability but are credibility-capped at 3 (B3).
 RELIABLE = {
@@ -147,7 +137,7 @@ RELIABLE = {
     "Argus Media": "B3", "Lloyd's List": "B3", "Crisis Group": "B3", "Middle East Institute": "B3",
     "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
     "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
-    "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "FATF": "A1", "IMF": "A2", "UN News": "A2",
+    "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "IMF": "A2", "UN News": "A2",
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
 SRC_ALIAS = {
@@ -172,7 +162,8 @@ SRC_ALIAS = {
     "fatf-gafi.org": "FATF", "IMF eLibrary": "IMF", "International Monetary Fund": "IMF", "UN News": "UN News",
     "Reuters.com": "Reuters", "The Guardian US": "The Guardian", "WSJ": "The Wall Street Journal",
     "Anadolu Ajansı": "Anadolu Agency", "Asharq Al-Awsat - English": "Asharq Al-Awsat",
-    "Office of Foreign Assets Control": "OFAC", "International Monetary Fund": "IMF", "Welcome to the United Nations": "UN News",
+    "Office of Foreign Assets Control": "OFAC", "Office of Financial Sanctions Implementation": "OFSI",
+    "International Monetary Fund": "IMF", "Welcome to the United Nations": "UN News",
     "Qatar news agency": "QNA", "Qatar News Agency": "QNA", "Global Trade Review (GTR)": "Global Trade Review",
     "The Legal 500": "Legal 500", "www.wam.ae": "WAM", "Emirates News Agency - WAM": "WAM", "AFP.com": "AFP", "DW.com": "DW", "MEED": "Middle East Economic Digest",
     "The Banker": "TheBanker.com", "Gulf Business Magazine": "Gulf Business", "Forbes Middle East English": "Forbes Middle East",
@@ -188,8 +179,43 @@ BLOCKED_SRC = re.compile(
     r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun|livetube\.tv|debuglies\.com|Cineuropa|Kursiv Media|WGAL|ABC27)\b|巴士的報|联合早报",
     re.I,
 )
+FINANCIAL_SUPERVISOR = re.compile(
+    r"\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b", re.I,
+)
+SUPERVISORY_ACTION = re.compile(
+    r"\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement|licen[cs]\w*|authori[sz]\w*|consult\w*|rulebook|guidance|sandbox|supervis\w*|prudential|compliance|warning|audit\w*|sanction\w*|revok\w*|suspend\w*)\b", re.I,
+)
+ROUTINE_COMPLIANCE = re.compile(
+    r"\b(?:AML|CFT|KYC|anti[- ]money laundering|money laundering|terrorist financing|know your customer|FATF|MENAFATF|financial crime|compliance (?:officers?|failures?|requirements?|updates?)|capital requirements?|jurisdiction clause|investment fraud|Ponzi scheme\w*)\b", re.I,
+)
+DISCIPLINARY_ACTION = re.compile(
+    r"\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement action|revok\w*|suspend\w*)\b", re.I,
+)
+ECONOMIC_STATECRAFT = re.compile(
+    r"\b(?:OFAC|OFSI|(?:US|U\.S\.|UK|U\.K\.|UN|EU)\s+(?:economic\s+)?sanctions|export controls?|asset freez\w*|shadow (?:fleet|banking)|sanctions evasion)\b", re.I,
+)
+STRATEGIC_ECONOMICS = re.compile(
+    r"\b(?:capital (?:controls?|flows?)|cross[- ]border (?:capital|payments?|settlement|investment|trade)|foreign (?:direct investment|ownership|investment access)|market access|trade agreement|interest rates?|(?:policy|benchmark|key) rates?|free zones?.{0,85}(?:mainland|onshore)|(?:DIFC|ADGM|financial firms).{0,85}(?:operate|business|settle).{0,45}(?:mainland|onshore|dirham))\b", re.I,
+)
+
+
+def editorial_keep(title, source=""):
+    """Keep strategic statecraft and economic changes when a regulator is also named."""
+    supervisory_source = FINANCIAL_SUPERVISOR.search(source)
+    supervisory_title = FINANCIAL_SUPERVISOR.search(title) or re.search(r"\b(?:ADGM|DIFC)\b", title, re.I)
+    if (supervisory_source or supervisory_title) and DISCIPLINARY_ACTION.search(title):
+        return False
+    if ECONOMIC_STATECRAFT.search(title):
+        return True
+    if ROUTINE_COMPLIANCE.search(title) or ROUTINE_COMPLIANCE.search(source):
+        return False
+    if STRATEGIC_ECONOMICS.search(title):
+        return True
+    return not (supervisory_source or (supervisory_title and SUPERVISORY_ACTION.search(title)))
+
+
 KW = re.compile(
-    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel|Gaza|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade|DFSA|FSRA|ADGM|DIFC|QFCRA|MENAFATF|Capital Market Authority|Mubadala|ADIA|ADQ|QIA)\b",
+    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel\w*|Gaza|Palestin\w*|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade|DFSA|FSRA|ADGM|DIFC|QFCRA|MENAFATF|Capital Market Authority|Mubadala|ADIA|ADQ|QIA)\b",
     re.I,
 )
 RISK_KW = re.compile(
@@ -224,9 +250,8 @@ TAGS = [
     ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
     ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
-    ("Regulation", r"\b(regulator\w*|regulatory|AML|anti-money|money laundering|laundering|terrorist financing|FATF|MENAFATF|grey list|gray list|compliance|enforcement action|penalt\w*|fined|fines|licen[cs]e (?:revoked|suspended|withdrawn)|revok\w* .{0,20}licen[cs]e|DFSA|FSRA|ADGM|DIFC|CBUAE|QFCRA|SAMA|Capital Market Authority|Securities and Commodities Authority|fraud|bribery|corruption|whistleblow\w*)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
-    ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million)\b"),
+    ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?)\b"),
     ("Diplomacy", r"\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|accord|UN\b|United Nations|coalition|election\w*|parliament|court|ruling)\b"),
 ]
 
@@ -402,8 +427,7 @@ def collect(now, health):
                 continue
             reachable += 1
             open_query = name == "GN" and "site:" not in url
-            regulator = name in REGULATORS
-            keep = keep or (REGULATOR_HOURS if regulator else ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
+            keep = keep or (ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
             cut = now - timedelta(hours=keep)
             for it in entries:
                 d = to_utc(it.get("date"))
@@ -424,16 +448,14 @@ def collect(now, health):
                     lab = "analysis" if label == "analysis" else gn_label(src_base)
                     src = src_base + " (via Google News)"
                 text = title + " " + desc
-                if not title or AR.search(title):
+                if not title or AR.search(title) or not editorial_keep(title, src):
                     continue
-                if not regulator:
-                    # Analysis must name the region in its headline: think-tank feeds cover the whole world.
-                    if NOISE.search(title) or not KW.search(title if lab == "analysis" else text):
-                        continue
-                    # Analysis is kept for its region alone; news must also be material.
-                    if lab != "analysis" and not RISK_KW.search(text):
-                        continue
-                tg = "Regulation" if regulator else classify_scored(title, desc, TAGS, "Diplomacy")
+                # Think-tank coverage must name the region in its headline.
+                if NOISE.search(title) or not KW.search(title if lab == "analysis" else text):
+                    continue
+                if lab != "analysis" and not RISK_KW.search(text) and not STRATEGIC_ECONOMICS.search(title):
+                    continue
+                tg = classify_scored(title, desc, TAGS, "Diplomacy")
                 th = classify_scored(title, desc, THEATRES, "gulf")
                 items.append({
                     "t": iso(d),
@@ -451,7 +473,6 @@ def collect(now, health):
                     "reportingOrigin": reporting_origin(src, it.get("desc") or ""),
                     "auto": True,
                     **({"gnSite": True} if name == "GN" and not open_query else {}),
-                    **({"regulator": True} if regulator else {}),
                     **({"keepHours": keep} if keep != KEEP_HOURS else {}),
                 })
     return items, reachable, len(active)
@@ -557,25 +578,28 @@ def merge(new, old, now):
     for raw in old + new:
         url = canonical_url(raw.get("url", ""))
         d = to_utc(raw.get("publishedAt") or raw.get("t"))
-        regulator = bool(raw.get("regulator"))
-        cut = now - timedelta(hours=raw.get("keepHours") or (REGULATOR_HOURS if regulator else
-                              ANALYSIS_HOURS if raw.get("label") in ("analysis", "official") else KEEP_HOURS))
+        hours = ANALYSIS_HOURS if raw.get("label") in ("analysis", "official") else KEEP_HOURS
+        cut = now - timedelta(hours=raw.get("keepHours") or hours)
         if not url or not d or d < cut or d > now + timedelta(hours=1):
             continue
         title = clean(raw.get("title"), 300)
         raw_source = raw.get("source", "")
         is_gn = raw_source.endswith(" (via Google News)")
         src_base = norm_src(raw_source[: -len(" (via Google News)")] if is_gn else raw_source)
-        if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or (NOISE.search(title) and not regulator):
+        if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or NOISE.search(title):
+            continue
+        if not editorial_keep(title, src_base):
             continue
         if is_gn and not raw.get("gnSite") and src_base not in TRUSTED_OUTLETS:
             continue
         desc = "" if is_gn else clean_summary(raw.get("summary"), title, 300)
         text = title + " " + desc
         analysis = raw.get("label") == "analysis"
-        if not regulator and (not KW.search(title if analysis else text) or (not analysis and not RISK_KW.search(text))):
+        if not KW.search(title if analysis else text) or (
+            not analysis and not RISK_KW.search(text) and not STRATEGIC_ECONOMICS.search(title)
+        ):
             continue
-        tg = "Regulation" if regulator else classify_scored(title, desc, TAGS, "Diplomacy")
+        tg = classify_scored(title, desc, TAGS, "Diplomacy")
         th = classify_scored(title, desc, THEATRES, "gulf")
         if is_gn:
             gr = RELIABLE.get(src_base, "C3")
@@ -586,6 +610,7 @@ def merge(new, old, now):
             lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else (raw.get("label") or "regional")
             src = src_base
         x = dict(raw)
+        x.pop("regulator", None)
         x.update({
             "title": title,
             "t": iso(d),
@@ -602,9 +627,9 @@ def merge(new, old, now):
     # Keep each article intact. The event view can group reports without
     # overwriting publication dates or discarding the original URLs.
     out = group_stories(list(byurl.values()))
-    # Slower material (analysis, official notices, regulators) has its own allowance so a busy news day
+    # Slower material (analysis and official notices) has its own allowance so a busy news day
     # cannot push it out of the file.
-    is_slow = lambda x: x.get("regulator") or x.get("keepHours") or x.get("label") in ("analysis", "official")
+    is_slow = lambda x: x.get("keepHours") or x.get("label") in ("analysis", "official")
     slow = [x for x in out if is_slow(x)][:MAX_SLOW]
     out = [x for x in out if not is_slow(x)]
     capped, per, gn_c3 = [], {}, 0
@@ -718,7 +743,9 @@ def refresh_headlines():
     keys = {feed_key(f) for f in FEEDS}
     health = {k: v for k, v in (previous.get("health") or {}).items() if k in keys}
     new, reachable, attempted = collect(now, health)
-    items = merge(new, old, now) if reachable else old
+    items = merge(new, old, now) if reachable else [
+        item for item in old if editorial_keep(item.get("title", ""), item.get("source", ""))
+    ]
     checked = iso(datetime.now(timezone.utc))
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.

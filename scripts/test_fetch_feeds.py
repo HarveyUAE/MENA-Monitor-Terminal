@@ -3,6 +3,7 @@ import os
 import sys
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_feeds as F  # noqa: E402
@@ -88,9 +89,42 @@ class OutletFilter(unittest.TestCase):
         ], NOW)
         self.assertEqual([x["source"] for x in kept], ["Reuters (via Google News)"])
 
-    def test_regulation_tag(self):
-        self.assertEqual(F.classify_scored("DFSA fines DIFC firm for anti-money laundering failures", "", F.TAGS, "Diplomacy"),
-                         "Regulation")
+    def test_routine_supervision_is_removed_from_retained_headlines(self):
+        rows = [
+            item("DFSA fines a Dubai broker over cross-border payments", "DFSA", "https://a.example/1", regulator=True),
+            item("Sharjah Court upholds DIFC Courts jurisdiction clause", "Clyde & Co", "https://a.example/2"),
+            item("FATF President commends UAE compliance roundtable", "Gulf News", "https://a.example/3"),
+            item("Saudi Capital Market Authority launches licensing consultation", "Arab News", "https://a.example/4"),
+            item("Saudi regulator approves licensing rules", "SAMA", "https://a.example/5"),
+        ]
+        self.assertEqual(F.merge([], rows, NOW), [])
+
+    def test_statecraft_and_structural_economic_changes_remain(self):
+        rows = [
+            item("UAE eases rules for financial free zones to do business on mainland", "The National", "https://a.example/1"),
+            item("Saudi Central Bank holds policy rates steady", "Saudi Central Bank", "https://a.example/2"),
+            item("OFAC targets Iranian shadow banking and money laundering network", "OFAC", "https://a.example/3"),
+            item("Morocco signs trade agreement with Gulf partners", "Reuters", "https://a.example/4"),
+            item("Israeli far-right minister hails first death penalty sought against Palestinian", "France 24", "https://a.example/5"),
+        ]
+        self.assertEqual({x["url"]: x["tag"] for x in F.merge(rows, [], NOW)}, {
+            "https://a.example/1": "Markets",
+            "https://a.example/2": "Markets",
+            "https://a.example/3": "Sanctions",
+            "https://a.example/4": "Markets",
+            "https://a.example/5": "Diplomacy",
+        })
+
+    def test_collector_applies_the_gate_to_publishers(self):
+        feed = ("The National", "https://feed.example/rss", "regional", "B3")
+        rows = [
+            {"title": "CBUAE fines UAE bank for compliance failures", "link": "https://a.example/1", "date": F.iso(NOW)},
+            {"title": "Saudi Arabia lifts foreign ownership restrictions", "link": "https://a.example/2", "date": F.iso(NOW)},
+        ]
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, rows, "")):
+            kept, reachable, attempted = F.collect(NOW, {})
+        self.assertEqual([x["url"] for x in kept], ["https://a.example/2"])
+        self.assertEqual((reachable, attempted), (1, 1))
 
 
 if __name__ == "__main__":
