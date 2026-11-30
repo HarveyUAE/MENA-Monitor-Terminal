@@ -1,34 +1,38 @@
 {
  "version": 2,
- "generatedAt": "2026-11-29T18:02:32Z",
+ "generatedAt": "2026-11-30T00:16:27Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-11-29",
-  "title": "Houthis Threaten Saudi Ports as Pakistan Deploys Troops; Hormuz Tankers Ablaze",
-  "bottomLine": "Regional security risks escalated across key maritime chokepoints after Yemen's Houthis threatened Saudi Red Sea ports and tankers caught fire near the Strait of Hormuz. Pakistan announced troop deployments to reinforce Saudi defenses under the Mecca pact following coalition interceptions of Houthi missiles. Concurrently, OPEC and allied producers warned that regional warfare is degrading their capacity to stabilize oil markets.",
-  "onePara": "Cross-border and maritime confrontation widened over the weekend as Houthi forces threatened strikes on Saudi Arabia's Red Sea ports, including Jeddah, following coalition demands to evacuate Yemen's Ras Isa port. In response to mounting aerial attacks, Pakistan's military confirmed it is deploying troops to bolster Saudi Arabia's defenses. In the Gulf, Iran's navy reported tankers ablaze near the Strait of Hormuz due to a naval mine, while Tehran reiterated terms for opening the waterway. Concurrently, OPEC allies cautioned that regional conflict undermines market stabilization mechanisms, while Israeli strikes continued in southern Lebanon and Gaza.",
+  "date": "2026-11-30",
+  "title": "Houthis Threaten Saudi Ports; Israel Approves Gaza Force Pilot",
+  "bottomLine": "Houthi threats against Saudi ports and claimed attacks on Jeddah have triggered Pakistani troop deployments to Saudi Arabia and retaliatory coalition airstrikes. Meanwhile, maritime security remains strained near the Strait of Hormuz amid tanker fires, and Israel approved a pilot international deployment into Gaza.",
+  "onePara": "Regional military tensions expanded over the last 24 hours as Yemen's Houthis threatened Saudi Red Sea ports, claimed a strike against Jeddah, and fired missiles towards Riyadh, prompting Pakistan to deploy troops to bolster Saudi defenses [2, 4, 15, 26, 27]. In response, the Saudi-led coalition conducted 19 strikes against Houthi targets while stating the conflict could end if the group comes to the negotiating table [18, 22]. In regional waterways, maritime risk escalated with reports of tanker fires in the Strait of Hormuz and the brief seizure of a UAE-based vessel in the Gulf of Aden [1, 3, 6, 9]. Concurrently, Israel's cabinet approved an initial pilot deployment of the International Stabilisation Force into Gaza to disarm Hamas, even as Israeli strikes in Gaza and southern Lebanon continued [10, 12, 32, 39].",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between regional belligerents remains roughly even chance (48%), as reciprocal strikes continue without decisive strategic breakthroughs.",
+    "t": "A declared Saudi–Houthi truce is unlikely (15%), as Houthi threats against Saudi Red Sea ports and missile launches toward Riyadh conflict with coalition requirements for talks [2, 4, 15, 20, 27].",
     "conf": "moderate"
    },
    {
-    "t": "A formal Saudi–Houthi truce is unlikely (15%) in the near term, given ongoing Houthi threats against Saudi commercial hubs and coalition airstrikes targeting missile infrastructure.",
+    "t": "Heightened attacks across the Red Sea and Gulf of Oman are likely to maintain an armed stalemate (48%) and sustain risks of a Red Sea export crisis (35%) [1, 2, 6, 9].",
     "conf": "moderate"
    },
    {
-    "t": "Renewed full-scale war is unlikely (32%), though low-intensity attrition and maritime interdictions are very likely to persist across the Red Sea and Strait of Hormuz corridors.",
+    "t": "The deployment of Pakistani forces to Saudi Arabia is very likely aimed at reinforcing defensive infrastructure against incoming missile and drone attacks rather than offensive operations in Yemen [4, 26, 44].",
     "conf": "moderate"
+   },
+   {
+    "t": "The International Stabilisation Force pilot in Gaza is unlikely to achieve rapid disarmament of Hamas without encountering significant operational friction on the ground [10, 12, 14].",
+    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Red Sea and Persian Gulf Maritime Tensions",
+    "h": "Saudi–Yemen Escalation and Pakistani Deployment",
     "points": [
      {
-      "t": "Yemen's Houthis threatened to strike Saudi Arabia's Red Sea ports, including Jeddah, following coalition demands to evacuate the port of Ras Isa and coalition strikes on Houthi missile production facilities.",
+      "t": "Yemen's Houthis declared Jeddah and all Saudi Red Sea ports operational targets following coalition demands to evacuate the port of Ras Isa, later claiming an attack against Jeddah port, while Saudi Arabia reported intercepting Houthi missiles aimed at Riyadh and the Eastern Region [2, 4, 15, 27].",
       "s": [
        0,
        1,
@@ -37,70 +41,77 @@
       ]
      },
      {
-      "t": "Iran's navy reported that oil tankers caught fire east of the Strait of Hormuz after hitting a naval mine, as Tehran maintained conditions regarding the passage and claimed a US drone hit a fishing boat.",
+      "t": "Pakistan's military announced it is dispatching troops to Saudi Arabia to reinforce the kingdom's defenses and sovereignty in response to Houthi attacks [4, 26, 44].",
       "s": [
-       5,
-       6,
-       7,
-       8
+       1,
+       4,
+       5
       ]
      },
      {
-      "t": "A UAE-based cargo ship was briefly boarded and seized by armed men off Yemen's coast in the Gulf of Aden before the perpetrators abandoned the vessel, leaving the crew unharmed according to UK maritime authorities.",
+      "t": "The Saudi-led coalition stated it struck 19 Houthi targets in Yemen following attempted attacks on civilians, though coalition officials maintained the war could conclude quickly if the Houthis accept peace proposals [18, 20, 22, 40].",
+      "s": [
+       6,
+       7,
+       8,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Maritime Disruptions and Iran Tensions",
+    "points": [
+     {
+      "t": "Iranian naval sources and regional media reported that two tankers were ablaze near the Strait of Hormuz, while an armed group briefly boarded and seized a UAE-based cargo ship off Yemen in the Gulf of Aden [1, 3, 6, 9].",
       "s": [
        10,
        11,
-       12
+       12,
+       13
+      ]
+     },
+     {
+      "t": "Asharq Al-Awsat cited Iranian claims that a US drone hit a fishing boat in the Strait of Hormuz, amidst sustained friction over Tehran's stated threats regarding the waterway [1, 23].",
+      "s": [
+       10,
+       14
+      ]
+     },
+     {
+      "t": "Semafor and Al Jazeera English reported that SpaceX dismissed as 'patently false' a Washington Post report alleging Iran accessed Starlink satellite services to target US forces [8, 13, 28, 38].",
+      "s": [
+       15,
+       16,
+       17,
+       18
       ]
      }
     ]
    },
    {
-    "h": "Regional Alignments and Security Deployments",
+    "h": "Gaza Stabilization and Regional Clashes",
     "points": [
      {
-      "t": "Pakistan's military announced the deployment of troops to Saudi Arabia under the Mecca Alliance for Defence to bolster the kingdom's defenses against persistent Houthi strikes.",
+      "t": "Israel's cabinet authorized a pilot entry of the multinational International Stabilisation Force into the Gaza Strip with the explicit objective of disarming Hamas following US diplomatic pressure [10, 12, 14, 17].",
       "s": [
-       1,
-       13,
-       14,
-       15
-      ]
-     },
-     {
-      "t": "A Saudi-led coalition official stated the conflict in Yemen could conclude quickly if the Houthis negotiate, following coalition interceptions of missiles aimed at Riyadh and southern Saudi Arabia.",
-      "s": [
-       12,
+       19,
+       20,
        21,
        22
       ]
-     }
-    ]
-   },
-   {
-    "h": "Energy Governance and Levant Flashpoints",
-    "points": [
+     },
      {
-      "t": "The Wall Street Journal reported that OPEC and its allies stated ongoing war is weakening their ability to stabilize global oil markets.",
+      "t": "The United Nations and Médecins Sans Frontières reported that an Israeli strike on a Gaza City clinic killed two MSF staff members, prompting international demands for accountability [39, 41].",
       "s": [
-       23
+       23,
+       24
       ]
      },
      {
-      "t": "In Gaza, UN and MSF officials reported two MSF staff members were killed in an Israeli strike on a clinic, while the Israeli military confirmed strikes killing Hamas operatives.",
+      "t": "In southern Lebanon, Israeli strikes hit targets and left two dead in Nabatieh ahead of planned talks, according to Arab News [32].",
       "s": [
-       24,
-       25,
-       26
-      ]
-     },
-     {
-      "t": "Jordan's Court of Cassation upheld death sentences for three men convicted in connection with an October attack on a church in Karak that killed up to ten people.",
-      "s": [
-       27,
-       28,
-       29,
-       30
+       25
       ]
      }
     ]
@@ -108,25 +119,25 @@
   ],
   "implications": {
    "investors": [
-    "Simultaneous threats in the Red Sea and Strait of Hormuz elevate maritime war-risk premiums and prolong supply route volatility.",
-    "OPEC's reported constraints on market management suggest potential delays in production adjustments amid physical transit hazards."
+    "Commercial shipping lines face rising maritime insurance premiums and transit delays across both the Red Sea and the Strait of Hormuz [1, 2, 6, 9].",
+    "Supply chain risks for Saudi import and export terminals may escalate if Houthi targeting of Jeddah and Red Sea ports causes operational halts [2, 4, 15]."
    ],
    "policy": [
-    "Pakistan's deployment of defensive forces to Saudi Arabia formalizes external security backing for the kingdom under the Mecca pact.",
-    "Houthi targeting threats against critical Saudi ports complicate Saudi-led coalition signaling aimed at bringing the group to the negotiating table."
+    "Pakistan's direct troop deployment complicates regional diplomatic alignments and commits Islamabad directly to Gulf air defense arrangements [4, 26, 44].",
+    "Participating states in the International Stabilisation Force must balance disarmament mandates against high operating risks inside Gaza [10, 12, 17]."
    ]
   },
   "watch": [
-   "Houthi targeting attempts directed at Jeddah and other Saudi Red Sea port installations.",
-   "Further navigation disruptions, mine incidents, or vessel fires near the Strait of Hormuz.",
-   "The operational timeline and footprint of arriving Pakistani military contingents in Saudi Arabia.",
-   "Official statements from OPEC+ members addressing market stabilization and conflict impacts.",
-   "Cross-border strike activity and ceasefire developments along the southern Lebanon border."
+   "Commercial vessel traffic updates and damage assessments at Saudi Arabia's Jeddah port [2, 15].",
+   "Arrival timeline and operational boundaries of Pakistani military personnel deployed to Saudi Arabia [4, 26, 44].",
+   "Initial deployments and contributing nations participating in the Gaza International Stabilisation Force pilot [10, 12, 17].",
+   "Further vessel incidents or traffic disruptions around the Strait of Hormuz and Gulf of Aden [1, 3, 6, 9].",
+   "Cross-border strike intensity between the Saudi-led coalition and Houthi forces in Yemen [11, 18, 27]."
   ],
   "questions": [
-   "What specific defensive tasks and operational sectors will Pakistani forces manage inside Saudi Arabia?",
-   "Will additional maritime mine encounters in the Strait of Hormuz prompt multinational naval escort adjustments?",
-   "How does the coalition's evacuation call for Ras Isa port alter commercial shipping access to Yemen?"
+   "What specific defensive posture and rules of engagement will Pakistani forces adopt inside Saudi Arabia?",
+   "Which international contingents will compose the vanguard pilot force entering Gaza under the Israeli cabinet's authorization?",
+   "Will Houthi forces follow up their threats against Saudi Red Sea ports with coordinated maritime drone or cruise missile strikes?"
   ],
   "sources": [
    {
@@ -138,28 +149,48 @@
     "url": "https://www.bbc.com/arabic/articles/cvze7wxd652lo"
    },
    {
-    "t": "France 24 Arabic: 🔴 مباشر: الحوثيون يهددون باستهداف موانئ سعودية بعد دعوة التحالف إلى إخلاء ميناء يمني",
-    "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261129-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B3%D9%82%D8%B7-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE%D8%A7-%D8%A8%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%88%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D8%AA-%D8%B3%D8%AA%D8%A7%D8%B1%D9%84%D9%8A%D9%86%D9%83-%D9%81%D9%8A-%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D9%82%D9%88%D8%A7%D8%AA-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9"
-   },
-   {
-    "t": "Reuters (via Google News): Houthis threaten Saudi Red Sea ports as coalition mounts 'military response'",
+    "t": "Reuters (via Google News): Yemen's Houthis say they attacked Saudi Arabia's Jeddah port",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5"
    },
    {
-    "t": "Al Jazeera English: Saudi-led coalition strikes Houthi targets in Yemen",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/saudi-led-coalition-strikes-houthi-targets-in-yemen?traffic_source=rss"
+    "t": "Asharq Al-Awsat (via Google News): Saudi Arabia Downs Houthi Missiles Headed Towards Riyadh, Eastern Region",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQT3l4OUNDdmlieGNsUTZQckNiNmVLZGRfb2s2MEFjYk9yem1fU2ZPaFp0NW1oNlFTSUdaRnlGYlFadFNFUnJPQVNqRlZiZ0lGd1h5eGppZ3UwTXdZQmUtaUFmNVI4YmlSVjFiTktwWkZJcXBDNXYwRTBGVFZMWTlDejJBTmNvcVlaOEtQX2RfOGdYS2Rod1lMbVAxTE5rd1NOdTl2aGNLMzZuVEhHWnk0TQ?oc=5"
+   },
+   {
+    "t": "France 24: Pakistan will send troops to Saudi Arabia to strengthen defenses",
+    "url": "https://www.france24.com/en/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses"
+   },
+   {
+    "t": "France 24: Pakistan sends troops to Saudi Arabia as Yemen's Houthis threaten Red Sea ports",
+    "url": "https://www.france24.com/en/middle-east/20261129-live-pakistan-sends-troops-to-saudi-arabia-as-yemen-s-houthis-threaten-red-sea-ports"
+   },
+   {
+    "t": "Arab News (via Google News): Coalition says it hit 19 Houthi targets in Yemen in response to attempted attacks on civilians",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPaXdUN1FMZDAxVUZoeXNfZjEtakw2WW9iWjlQTHRPMkFKVXI3dHF2ZHJpMFpaajFzcGdkNXR0cXRQR0pGaFNGaGJnTGdvQlBCYzZRZWVqZ1pRNHBtOEpzYnFfRERIZ3p0NXZScTZZWGlhNkpuWTNOU2Q2U0Viajl5YVFpNmtNdjdkVUEyM3doczNGUjZHanBFUXI5SWp3a1F3TkJlM1I1WWdnYWxEd3E4ejFhZ0ozMk83dHZXbHFCWEthM3RBWTMxbm9yWm5fN3o2c25wUjFB?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Saudi official says Yemen war could end if Houthis agree to peace plan",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sdU9YUFpYemtSMUtFNEl2Z3p1Tm1zRm5vNzVIVDZ0U05rbDlLSmZVTDNWOUxtNW1vb2FCSkNYQmlHcHlKSi1DSkRxSjFxU2hOcDUwMkpvQUFVRnpINjFHUGhjc2QtX2s?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV21PbzhmclNPajRGeHd3Rk9BekIwOHMzREY2RERTT3V5d0JOZmdsM0NXVzM5YWljUXJvaHFLbG5Eck1hc1RjUUtrVGpWb3Fqei1RTmJ3RlgtR21zZFhaZUJhR01oRVBSVUNCXzZwQkd6MFhnWTRkbXdqNUlWS3ppVjdLQmZTZHFRcF90bDBNaXlHMU5SeTZnUkU4M25aT3RKWE9Wc3RrdlE1anVNUU9fMEFaaElnRWR5NFRLYWJNcG9QeFNRWUR1dDNMMA?oc=5"
+   },
+   {
+    "t": "Khaleej Times (via Google News): Yemen war can end 'tomorrow' if Houthis come to the table: Saudi-led coalition",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdDNxVFN6MnpmNnFyZlR5NXQtZHpISWVMVTF4OUpRUk1xY09DVzZkTHhIQUxGY3AyVlNPZm9DUDAzX2JLMHlpa0JIYm5IME5OTXp1M0UtRmJsT2RXWW5XNFZHb0R5Q0d1NVRwUVFobHUycXptZlJTTFJNVFFmOW1seEh0TVlSTmtjSzUzUlk3c28tZ0tlV3lEUFJfUUNraldKay1FSW5hVDFwNUhhbEMxRg?oc=5"
+   },
+   {
+    "t": "Al Jazeera Arabic: إيران مباشر.. انفجار ناقلة نفط في هرمز وطهران تتمسك بخطة اليومين",
+    "url": "https://www.aljazeera.net/news/liveblog/2026/11/30/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%a7%d9%86%d9%81%d8%ac%d8%a7%d8%b1-%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d9%86%d9%81%d8%b7-%d9%81%d9%8a-%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
    },
    {
     "t": "Al Jazeera English: Flames rise from burning ship near Strait of Hormuz",
     "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/flames-rise-from-burning-ship-near-strait-of-hormuz?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera English: Iran war live: Tanker on fire in Hormuz as fighting in Yemen continues",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues?traffic_source=rss"
-   },
-   {
-    "t": "Al Jazeera Arabic: إيران مباشر.. طهران تتوعد باستهداف مصادر الهجمات وتتمسك بشروطها لإعادة فتح مضيق هرمز",
-    "url": "https://www.aljazeera.net/news/liveblog/2026/11/29/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%b7%d9%87%d8%b1%d8%a7%d9%86-%d8%aa%d8%aa%d9%88%d8%b9%d8%af-%d8%a8%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81?traffic_source=rss"
+    "t": "The National: UAE-based cargo ship briefly seized by armed men in Gulf of Aden",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/11/29/uae-based-cargo-ship-briefly-seized-by-armed-men-in-gulf-of-aden/"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): Iran's Navy Says 2 Tankers Ablaze in Strait of Hormuz",
@@ -170,92 +201,48 @@
     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNU3hSLU50TkZZZGMtSnd3blVrYkJZQ0NMaHhQUXQxTm9nY0EyQmxqUENIb28zby0xQ3dsWmIzY0Jwd0RUa21CeF81T0hXSHl6RHRieW5MWk50RTVXSmVDNmRhVDV3WWs0ZWQ5YjhQNlA2dDV2ckxtN3RDTGNudllFUDZ1U1BEdzIzRTJoQ3Vtdw?oc=5"
    },
    {
-    "t": "The National: UAE-based cargo ship briefly seized by armed men in Gulf of Aden",
-    "url": "https://www.thenationalnews.com/news/gulf/2026/11/29/uae-based-cargo-ship-briefly-seized-by-armed-men-in-gulf-of-aden/"
+    "t": "Semafor: Iran accessed Starlink to target US troops: WaPo",
+    "url": "https://www.semafor.com/article/11/29/2026/iran-exploited-starlink-wapo"
    },
    {
-    "t": "Al Jazeera Arabic: قراصنة يغادرون سفينة شحن بعد اختطافها قبالة سواحل اليمن",
-    "url": "https://www.aljazeera.net/news/2026/11/29/%d9%85%d8%b3%d9%84%d8%ad%d9%88%d9%86-%d9%8a%d8%ba%d8%a7%d8%af%d8%b1%d9%88%d9%86-%d8%b3%d9%81%d9%8a%d9%86%d8%a9-%d8%b4%d8%ad%d9%86-%d8%a8%d8%b9%d8%af-%d8%a7%d8%ae%d8%aa%d8%b7%d8%a7%d9%81%d9%87%d8%a7?traffic_source=rss"
+    "t": "Al Jazeera English: ‘Patently false’: SpaceX denies claims that Iran used Starlink to attack US",
+    "url": "https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us?traffic_source=rss"
    },
    {
-    "t": "France 24 Arabic: اعتراض صواريخ حوثية على السعودية وتحذيرات إيرانية للعراق وسط حصار اقتصادي خانق",
-    "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261128-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE-%D8%AD%D9%88%D8%AB%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%88%D8%B3%D8%B7-%D8%AD%D8%B5%D8%A7%D8%B1-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A-%D8%AE%D8%A7%D9%86%D9%82"
+    "t": "Asharq Al-Awsat (via Google News): Iran Reportedly Used Starlink in Attacks on US Forces",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3RaZE1ZWGJaQWhVSUlTTkFjNWJMSzl5VHVsRlBxTVJRRWpKOHZGdGNaQ0Y5QkVfRHdUeGJ6SUR0ZDRvbTNBYThBTFltQ0UxZzA1dlFZcnNTTUVBektuYU1JaDNmRGVPSlFaRDFhTkY3Z3RVdl82b3VqcTV3UFU5VHpSdnV5cGZYQ0lCMmcydkFkZw?oc=5"
    },
    {
-    "t": "France 24: Pakistan will send troops to Saudi Arabia to strengthen defenses",
-    "url": "https://www.france24.com/en/pakistan-will-send-troops-to-saudi-arabia-to-strengthen-defenses"
+    "t": "Al Jazeera English: Did Iran use Musk’s Starlink in attacks against US forces?",
+    "url": "https://www.aljazeera.com/news/2026/11/29/did-iran-use-musks-starlink-in-attacks-against-us-forces?traffic_source=rss"
    },
    {
-    "t": "Gulf News: Middle East war: 5 things UAE residents need to know today (Nov 29, 2026)",
-    "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-nov-29-2026-1.500765207"
+    "t": "The National: Israel to allow pilot of International Stabilisation Force in Gaza",
+    "url": "https://www.thenationalnews.com/news/mena/2026/11/29/israel-to-allow-pilot-of-international-stabilisation-force-in-gaza/"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Pakistan Sends Troops to Saudi Arabia to Bolster Defenses",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQVlnVlhodTUzS0ZneGZYb2d6U203eVdOWlhlakFreWtOdE41NjkyU0ozSzFnM0VPS3M5b3NuQmNEOTJPbWVRanVUVFdMYXhUaDNwSVJpWmxUYmpIWXA1RzBkN3BpeXRjSkFFNE5CRzBETTY1cWRBRTFkMTVkd0h4aUZWTTU1dk1GTnpLWjZTNzY0S2xZcWc?oc=5"
+    "t": "France 24: Israel authorises pilot deployment of Gaza stabilisation force to ‘disarm Hamas’",
+    "url": "https://www.france24.com/en/middle-east/20261129-israel-pilot-deployment-gaza-stabilisation-force-disarming-hamas-ceasefire-civilians"
    },
    {
-    "t": "AP News (via Google News): Pakistan will send troops to Saudi Arabia to strengthen defenses after Houthi attacks",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMFBIS1BJX2RQNUdTMTF3c3pzcGhzMHl1VWZ1Z0NXNVdKa2ZnMHlWVXd0bUpoU1VWSFE2UUZoRl84MHRLXzY2ckh5WURmVXhFM1FfV2VlcENXS3ZqZlFhd3FkbFNtOHpSZGNOT05PNW80UzRwUlIzbzdKSWdVa1FUc1BHTmhLb2hiRFJFWDhya05wMVhFLVQxM2tFR0xBUQ?oc=5"
+    "t": "The Times of Israel (via Google News): After weeks of US pressure, Israel to allow international force into Gaza to disarm Hamas",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPd0RFaWV4T0lfTUZhdmR0QmtFeC1FOGNvSkZXdWVyUVQ3eUdneGQyTlhmWkJXbTVnXzhZeFhKRXFKTkdHRGZkUnQxMzdOUU5pcXBvOW5fbktDaE96QUVRVDhUWmxfa1g5MWEzaUFjeEJBcVkycWlaWjZtRzlVMGJDRE5BalRFeDN1cGN2cnZGNF9yQmt6N05aaTAzaVdURUxKcEREYXM2Z2VvdnZKZEVsSTljSEtQY3RWVXFDQloweF9UQlVZczVsN3BLS0dlYUk?oc=5"
    },
    {
-    "t": "France 24: Pakistan sends troops to Saudi Arabia as Yemen's Houthis threaten Red Sea ports",
-    "url": "https://www.france24.com/en/middle-east/20261129-live-pakistan-sends-troops-to-saudi-arabia-as-yemen-s-houthis-threaten-red-sea-ports"
+    "t": "Bloomberg: Israel to Allow First Foreign Peacekeepers to Deploy in Gaza",
+    "url": "https://www.bloomberg.com/news/articles/2026-11-29/israel-to-allow-first-foreign-peacekeepers-to-operate-in-gaza"
    },
    {
-    "t": "Al-Monitor: Pakistan deploys troops in Saudi Arabia, army says",
-    "url": "https://www.al-monitor.com/originals/2026/11/pakistan-deploys-troops-saudi-arabia-army-says"
-   },
-   {
-    "t": "Reuters (via Google News): Pakistan deploys troops in Saudi Arabia, army says",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd3Z0bW5iUVByZVRfSHNfMU9MOEVWX09fU2w3akw1LV9fYWlib1ZGa21ka0pEbXlPcHdpSlFabS0tc1NYVUtoYUdObWRiYUJ3NjRueWpEVEV5SnBzZFNBT0lENzRTWWhrUHVkTVp0S3gyNmpjY3p2bTdMMGh6V0NrZGFNckZzSnpTNkVEQmR3OURaOFBQUTNWSVQ1TEx2QzlvMExJ?oc=5"
-   },
-   {
-    "t": "Khaleej Times (via Google News): Pakistan army holds send-off for troops deployed to Saudi Arabia under Mecca pact",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLTU4YWNkUVhrZXZ0aWlsbjdESkdBdllHeWJBOV9GUngxUmpVSllSVVpIbGZRREY3TG01b1U2V0kwdTdaR05yUk1mNDR0OE9UcGpLTWxlLUl1NTVlTC1JS01vRWY3TVJicURYZjJTeFNSTWJlc0E4LWh5bU9KeER0dHEwU0c3Qkx3OG1ucnEzYS1lSU9URWZkRnpjNi1iWm4xeHJCXw?oc=5"
-   },
-   {
-    "t": "Khaleej Times (via Google News): Yemen war can end 'tomorrow' if Houthis come to the table: Saudi-led coalition",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdDNxVFN6MnpmNnFyZlR5NXQtZHpISWVMVTF4OUpRUk1xY09DVzZkTHhIQUxGY3AyVlNPZm9DUDAzX2JLMHlpa0JIYm5IME5OTXp1M0UtRmJsT2RXWW5XNFZHb0R5Q0d1NVRwUVFobHUycXptZlJTTFJNVFFmOW1seEh0TVlSTmtjSzUzUlk3c28tZ0tlV3lEUFJfUUNraldKay1FSW5hVDFwNUhhbEMxRg?oc=5"
-   },
-   {
-    "t": "Reuters (via Google News): Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV21PbzhmclNPajRGeHd3Rk9BekIwOHMzREY2RERTT3V5d0JOZmdsM0NXVzM5YWljUXJvaHFLbG5Eck1hc1RjUUtrVGpWb3Fqei1RTmJ3RlgtR21zZFhaZUJhR01oRVBSVUNCXzZwQkd6MFhnWTRkbXdqNUlWS3ppVjdLQmZTZHFRcF90bDBNaXlHMU5SeTZnUkU4M25aT3RKWE9Wc3RrdlE1anVNUU9fMEFaaElnRWR5NFRLYWJNcG9QeFNRWUR1dDNMMA?oc=5"
-   },
-   {
-    "t": "The Wall Street Journal (via Google News): OPEC, Allies Say War Weakens Ability to Stabilize Markets",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYS04NnhqaEJacTVIVlA4Y21VRElPTm0xcDJUajZiaFNqTl9QQ3NhblpTMThRN3BnUW5FdXdZNjJpS2dTWjU2RnZRZV9LMVp1ZW16cVVyRzhqZGw2WXBRTTFUX0t5dWJWVU1na0FGTUptN3ZONGtEamhTcEpIdDdNdlE5bHUzWE1mS0pWQVh4Uk9jbVNsb3VYNEFqT1U1OE1aLVV4em5NVzg?oc=5"
-   },
-   {
-    "t": "UN News (via Google News): UN relief chief ‘outraged’ by killing of two MSF workers in Gaza clinic strike",
-    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9YV1R5MEJFMEYyQy01M29URHpveUNOTFg5NWZxRTRDd0pWTWZtR0E2VWV4UDBNYzFiRldwXy15MEdfLTVvaWs4VFpIRjNBRDkxQUZLd3Zidw?oc=5"
+    "t": "UN News: UN relief chief ‘outraged’ by killing of two MSF workers in Gaza clinic strike",
+    "url": "https://news.un.org/feed/view/en/story/2026/11/1168896"
    },
    {
     "t": "France 24: Two staff killed in Israeli attacks in Gaza: MSF demands accountability",
     "url": "https://www.france24.com/en/two-staff-killed-in-israeli-attacks-in-gaza-msf-demands-accountability"
    },
    {
-    "t": "The Times of Israel (via Google News): IDF: 3 Hamas operatives killed in Friday strike in south Gaza",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNUlBQ3BrY2UyWEU2Rm9FbE1oamZ2dUFISW45VjJEN3kxZEhHNlpqNHVSWUEyQnVLWV9HT0VENk1qMDM1XzdHNjNQZC1GYXhBVzZIWW1EUloxOEt4Q0JNdVp0V1RNNTJmbVJPaVVMV0hXOU9iUW1DbUd5ZG9vYWVic0Z1RHBVLXVUdUxJS2VQQWJVZEtNR0lhb3ZjelRRLUltMURqTElBZGl3dw?oc=5"
-   },
-   {
-    "t": "Reuters (via Google News): Jordan's Court of Cassation upholds death sentences for perpetrators of deadly church attack",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMlR4dWVndlhrR3o0OVZzQ0VsVlhZZjB0RXQydC16Ym1fMTU5bnZBUVByQ1dsVzA2WVN4dHB2NkpFaHIzb3pydEM3NU9nZmR3Ql9wMWRhVDdFUGE5cTRBU3NpakZHa0R2dDFFdE9yNF9fM1psaGppWGloMm9rSnRhalZqazlzTUR4dVhLLVFvcjU1ams1ZjhzWDI0MUwwa05seDE5djVBcWg3SzVyZ3U1emZjTG1jelBkQmxaZnhRbHN3SzI0VU44?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Jordan's Court of Cassation upholds death sentences for perpetrators of deadly church attack",
-    "url": "https://www.al-monitor.com/originals/2026/11/jordans-court-cassation-upholds-death-sentences-perpetrators-deadly-church-attack"
-   },
-   {
-    "t": "The National: Jordan court upholds death sentences for three men over deadly church attack",
-    "url": "https://www.thenationalnews.com/news/mena/2026/11/29/jordan-court-upholds-death-sentences-for-three-men-over-deadly-church-attack/"
-   },
-   {
-    "t": "Arab News (via Google News): Jordan church attack death toll rises to 10",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdXNCUWhpb05KeFdsT05ra1JnVGZTY05Jdk01d3R0dXZLQ282b1RiejhDRTBFeTc4cm1QVUx2eVBCaTdJem1QM0U0eVFTSjF0Q2dDYWZfV0tHZngzWWhobUh3dkdsVVN2bVhOdWEwYjNSblhtdVZGT01QdHdhWUdnSmUyaGpTMWJoTWhZQTd2SE12UQ?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Jordan upholds death sentences in Karak church attack; toll climbs to 10",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVm40OHhfY0hBekpwcTR5cGd2cGtTRHlTSXJmZnRlZEpWeHlldV8tNHR0a25CUzUwR2xZUEtZZmNpcEhSZUdoUVFDMWprZTZJM2ZYdUhhck9nam1MX1dUdkNQLWxwVUhrUm85enY4SDI5WERIMnhHeldObXFuSDBaZDRIZ1U5d3ZZZ1AxcHk2RExkdjlla3d0SzQwNUFldWhWMzFfWkxCMnFObVJxVTluczVWSU9raWs?oc=5"
+    "t": "Arab News (via Google News): Israeli strikes hit south Lebanon ahead of talks, 2 bodies recovered in Nabatieh",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcmJmOWpwTjUwZVh3cGZWS0xDN3Bua3plcWpXODg3ZmlmNzdPT3E5QzNfVVZZSkVEYzhtMkZMV0h1cHBOMm01NXF6QWdsZ2Q5Y3JOY1lWRTRPOWNiSXVRNlFPMW5nX0dINTl4MUtLYzhaN3Z1UnZoWlJjQ3F3bTdla1J5TDdZZkRXbzZhRHVmbnhWR19MeG00RnFMbE01MVRQOEx6OWVmRWdlUllWa2JaTGVNS05sbkp1emdjVzhUSEs3UQ?oc=5"
    }
   ]
  },
