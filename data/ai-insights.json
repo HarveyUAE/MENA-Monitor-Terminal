@@ -1,87 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T22:47:29Z",
- "expiresAt": "2026-12-01T01:47:29Z",
+ "generatedAt": "2026-11-30T23:45:58Z",
+ "expiresAt": "2026-12-01T02:45:58Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Iran-Iraq Strains Mount Over Border Issues and Currency Fall",
+   "headline": "Gaza transition talks advance amid foreign troop proposal",
    "what": {
-    "text": "Iran International reported rising Iran-Iraq tensions over border closures and US pressure, while Rudaw reported that Iran's falling currency has compounded hardships at the Kurdistan crossing.",
+    "text": "Ynetnews reported Israel cleared the way for foreign troops as Trump met Board of Peace officials, while The Jerusalem Post reported the White House remains committed to Hamas disarmament.",
     "refs": [
-     4,
+     0,
      2
     ]
    },
    "why": {
-    "text": "If frontier economic pressures deepen, efforts by Baghdad and Tehran to contain their political dispute could weaken, potentially risking renewed cross-border restrictions or diplomatic disputes.",
+    "text": "If foreign troop deployments proceed contingent on disarmament, security arrangements could face pushback unless conflicting battlefield objectives are resolved (Ynetnews, The Jerusalem Post).",
     "refs": [
-     4,
+     0,
      2
     ]
    },
    "watch": {
-    "text": "Official border management notices or bilateral communiques from Baghdad and Tehran regarding frontier operations will show whether cross-border disputes escalate further.",
+    "text": "Responses from Israel and Hamas to the Board of Peace envoy's call to halt airstrikes and hospital use will test the viability of foreign deployment plans (The Times of Israel, Ynetnews).",
     "refs": [
-     4
+     1,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Saudi Arabia and Iraq Rebuff Rumors of OPEC Fracture",
+   "headline": "OPEC+ baseline deferral and Middle East exports test oil balance",
    "what": {
-    "text": "Middle East Eye reported the Saudi energy minister asserted OPEC is not breaking up, while Rudaw reported Iraq denied claims of an OPEC membership suspension or a rift with Riyadh.",
+    "text": "Bloomberg reported oil steadied after its first monthly drop since June on recovering Middle East exports, while Energy Intelligence reported OPEC+ deferred a baseline decision as Iraq sought a higher quota.",
     "refs": [
-     0,
-     3
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If unity assertions reassure traders, questions surrounding production discipline and member alignment could diminish, potentially stabilizing sentiment around regional crude supply.",
+    "text": "If recovering Middle East exports persist amid unresolved baselines, markets could face supply glut risks while expanding vessel capacity constrains tanker earnings (Bloomberg, Hellenic Shipping News).",
     "refs": [
-     0,
-     1
+     3,
+     5
     ]
    },
    "watch": {
-    "text": "Subsequent OPEC plus ministerial communiques, production policy decisions, or formal quota reviews will indicate whether member consensus on market management endures.",
+    "text": "Subsequent OPEC+ deliberations over baseline quotas and reported tanker earnings will indicate whether regional supply expansion persists (Energy Intelligence, Hellenic Shipping News).",
     "refs": [
-     0,
-     1
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-energy-minister-says-opec-not-breaking",
-   "title": "Saudi energy minister says 'Opec is not breaking up'",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-11-30T22:21:53Z"
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XSE8wRnZlcmtteVRsa1BsbFFxZFMxbHJYXzNLeDFlb2FZMFVWSnJoR2ZsVG5MaWhYclpPLTZzamYzVy1Ca3JvcUhSaWVqc25QR3lSMmt3?oc=5",
+   "title": "Trump meets Board of Peace officials as Israel clears way for foreign troops in Gaza",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-11-30T23:39:51Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDkwTDlhRmxQbU5fV3VxeFlnR0NlTEQwWlVLQ204UWNYTFlMQmY3NFB6dmJCLXZ4NFZmVjFFaTB0cFZyaWJWUVRxdUwxaHJtQWM0TmQyUDRuS1duS1FvR0lpbjJscmJtNXNhbUhfTDBwcmRRRFJ6TU1UMXJseHlSWFBqZ0RrNXhGOWlaNFFPQnQtVkt4eG5MalBlV0FiX01lSlB3eE5XUllTbHNkYUdFLQ?oc=5",
-   "title": "Oil Settles Mixed as Traders Assess OPEC+ Decision, Supply Outlook",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-11-30T21:12:00Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPajFhLVMzZjJIaVB3R1c1Wk4wTU9RWi11ZXVBUVpBY1FnYTBSX3A0NEY0dHFCODV0RlpCSGswXzhUZVJsSkdPN09XWnRKSU5Fb2owSDhQYURqNnBDM0NBdk1yOG91ZXF5OWZNTE05by15Qkdxek1NX0hiQ1JKbXY1QnU0OHFaV2lFQ0RFNTc4ZjBKNzRjZU5qQnIzTzNHOFhTdUdEbXdTZTR0cHZGOC1nMTlyb0pHeU1IblZ4UtIBwgFBVV95cUxOOFlpaS1kNzFDeTRGcUJnUmpFYTRIbmhPNTBvdm9idHhmbk1haXdsczRsLWVsRWp6RlQ4ZzlaVl9XTDZsVFZhaHktdWg0UGgyczRkOGtEeXpIaVB0MlZ2ZjVUYzFlVW50RXdjZlV3TUdYVUFMMDdPZW5CZDNvenc5bFI5V0tvbmhTYTJrcVpXb3p6YlNiU3VaaVFpMzF0MXdGZlRYU0p2ckRkNTRCay0zTmwwTXZRdVFqSGpCc3haNjZjZw?oc=5",
+   "title": "Top Board of Peace envoy: Israel must stop Gaza airstrikes, Hamas must stop using hospitals",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-11-30T23:33:12Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1mNG9hOGh5VzRWakJySDRoLXVrTG5yLU1PaXNFTVEzNFJPTGVDTVZRU253SFRwak5wakducUF1LXg3cXZiSV9HMEhEdUFuaFJKVS1HZ0NiRXlMNEJWMTNxbU9YRm0tUkRpMEE?oc=5",
-   "title": "Iran’s plunging currency compounds hardship for kolbars at Kurdistan border crossing",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-11-30T21:07:56Z"
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1kUktVblBtLWhsUEljTUI4eE5rck5BQ1NtX3E5T3huZjFlWHA3LTdrbmlKWWtOMVdqdS1ZNC0ybTItZUx5SGtRSEt3UFVPNTJYdmptVl9va25ZUWxP?oc=5",
+   "title": "Trump briefed on Gaza plan, remains committed to Hamas disarmament, White House says",
+   "publisher": "The Jerusalem Post (via Google News)",
+   "publishedAt": "2026-11-30T23:26:49Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE55Ync5cUpiOFhSVmNSN0tXYS11aTZubnBocUlnNzEwQ3NWOEQtRE5XQVVWN2JJY3lld1ZqcmVCX0J5U2NYaEg3X3BYSDRlN2Fla1pkanNHYm9IQklFc2tMdTdPRQ?oc=5",
-   "title": "Iraq denies reports of OPEC membership suspension, rift with Riyadh",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-11-30T21:03:39Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-11-30/latest-oil-market-news-and-analysis-for-dec-1",
+   "title": "Latest Oil Market News and Analysis for Dec. 1",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-11-30T23:01:29Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202611307343",
-   "title": "Iran-Iraq tensions rise as Tehran hardliners invoke Saddam",
-   "publisher": "Iran International",
-   "publishedAt": "2026-11-30T21:01:58Z"
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JQlJvM1ZxZUpxVUp1UVg5QncyUDg0T0VjN2g0UjN0dEY3LXFOeVNjWWFXVlhkVXZkVElZdjZHeXRZYkEwMTVCV3huWHdvYndQZ291STVYd1FlU2NSWm9lSGQzTFRKTTJ5YWVjUEx3YmQxZw?oc=5",
+   "title": "Opec-Plus Defers Baseline Decision as Iraq Pushes for Higher Quota",
+   "publisher": "Energy Intelligence (via Google News)",
+   "publishedAt": "2026-11-30T22:34:10Z"
+  },
+  {
+   "url": "https://www.hellenicshippingnews.com/strong-crude-tanker-rates-meet-a-growing-shipyard-orderbook/",
+   "title": "Strong crude tanker rates meet a growing shipyard orderbook",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-11-30T22:00:59Z"
   }
  ]
 }
