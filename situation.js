@@ -44,7 +44,7 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({openDrawer, copyText, desk}) => {
+  window.startMenaSituation = ({openDrawer, copyText, desk, refreshEditorial, newsItemAllowed, reportNewsLink}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
@@ -64,7 +64,10 @@
     const hashFor = (scope, range, id) => "#situation/" + scope + "/" + range + (id ? "/" + id : "");
     const evidenceLink = (title, url) => validUrl(url) ?
       `<a href="${esc(validUrl(url))}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title);
-    const filtered = state => (snapshot?.events || []).filter(ev => {
+    // A cluster's summary can depend on any of its reports. Hold the cluster until it can be rebuilt.
+    const eventAllowed = ev => ev.reports.every(newsItemAllowed);
+    const visibleEvents = () => (snapshot?.events || []).filter(eventAllowed);
+    const filtered = state => visibleEvents().filter(ev => {
       const earliest = Date.now() - windows[state.window] * 36e5;
       const latest = Date.parse(ev.materialReportAt || ev.latestReportAt);
       return (state.scope === "all" || ev.scope === state.scope) &&
@@ -86,13 +89,13 @@
       return ev.insight;
     };
     // Drafts written by the open-model workflow carry the model that answered; curated ones do not.
-    const methodLabel = a => a?.method!=="ai-assisted" ? "Source brief" : a.model ? "Open-model draft" : "AI-assisted";
+    const methodLabel = a => a?.method!=="ai-assisted" ? "Source brief" : "AI-assisted analysis";
     const preparedText = a => {
       if (!a) return "";
       return [
         Number.isFinite(Date.parse(a.generatedAt)) ? `Prepared ${date(a.generatedAt)}` : "",
         a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "",
-        a.method === "ai-assisted" ? "Unreviewed" : "",
+        a.method === "ai-assisted" ? "Human review pending" : "",
       ].filter(Boolean).join(" · ");
     };
     function eventClocks(event) {
@@ -119,7 +122,7 @@
         coverage.indicators.test(row.name) && typeof row.threshold === "string" && row.threshold.trim() &&
         validUrl(row.source)).slice(0,3);
       if (!items.length) return "";
-      const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : "",scenario.review?.status]
+      const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : "",scenario.review?.status?.replace("Awaiting human peer review","Human review pending")]
         .filter(Boolean).map(esc).join(" · ");
       return `<section class="bsec"><h3>What to watch next</h3>
         ${context ? `<p class="sit-meta">${context}</p>` : ""}
@@ -303,12 +306,13 @@
         String(button.dataset.sitMap === (state.scope === "all" ? current?.scope : state.scope))));
       if (state.id && !opened && snapshot) {
         if (current?.id === state.id) showEvent(current,false);
-        else if (!snapshot.events.some(ev=>ev.id===state.id)) {
+        else if (!visibleEvents().some(ev=>ev.id===state.id)) {
           rendering(byId("sitInsight"), '<p class="mute">This event is outside the retained history. Select another development to continue.</p>');
         }
       }
     }
     function showEvent(event, push) {
+      if (!eventAllowed(event)) return;
       let state = locationState();
       if (push) {
         selected=event.id;
@@ -334,6 +338,7 @@
           ${row.eventAt ? `<p class="note">Incident time reported by UKMTO ${esc(date(row.eventAt))}</p>` : ""}
           ${row.excerpt ? `<p class="note"${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(row.excerpt)}</p>` : ""}</li>`).join("")}</ul></section>
         <div class="acts2"><button class="btn" id="sitCopyLink" type="button">Copy event link</button>
+        ${reportNewsLink(primary(event)?.title || event.title,href)}
         <a class="btn" href="${event.scope==="sanctions"?"#wires":"#theatres/"+event.scope}">${event.scope==="sanctions"?"Open wires":"Open theatre context"}</a></div>`,true);
       byId("sitCopyLink").addEventListener("click",()=>copyText(href));
       if (push) {
@@ -351,7 +356,7 @@
         const candidates=results.flatMap(result=>result.status==="fulfilled" && result.value?.version===1 &&
           Array.isArray(result.value.events) && result.value.sources ? [result.value] : []);
         candidates.sort((a,b)=>Date.parse(b.checkedAt)-Date.parse(a.checkedAt));
-        await cache;
+        await Promise.all([cache,refreshEditorial()]);
         loadFailed=!candidates.length;
         if (candidates[0] && (!snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot=candidates[0];
       })();
@@ -403,12 +408,13 @@
     byId("riskEvents").addEventListener("click",event=>{
       const link = event.target.closest("[data-watch-event]");
       if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      const result = snapshot?.events.find(row=>row.id===link.dataset.watchEvent);
+      const result = visibleEvents().find(row=>row.id===link.dataset.watchEvent);
       if (!result) return;
       event.preventDefault();
       showEvent(result,false);
     });
     document.addEventListener("mena:desk-updated",renderHormuz);
+    document.addEventListener("mena:editorial-updated",render);
     $map.addEventListener("click",e=>{
       const marker=e.target.closest("[data-sit-map]");
       if (!marker) return;
@@ -418,7 +424,7 @@
     document.addEventListener("click",e=>{
       const button=e.target.closest("[data-sit-event]");
       if (!button) return;
-      const ev=snapshot?.events.find(x=>x.id===button.dataset.sitEvent);
+      const ev=visibleEvents().find(x=>x.id===button.dataset.sitEvent);
       if (ev) showEvent(ev,true);
     });
     document.addEventListener("situation:closed",event=>{

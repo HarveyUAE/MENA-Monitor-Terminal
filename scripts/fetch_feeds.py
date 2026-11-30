@@ -12,6 +12,7 @@ from email.utils import parsedate_to_datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_OUT = os.path.join(ROOT, "data", "feed.json")
 TV_OUT = os.path.join(ROOT, "data", "tv.json")
+EDITORIAL_PATH = os.path.join(ROOT, "data", "editorial.json")
 UA = "Mozilla/5.0 (compatible; MENARiskTerminal/1.0; +https://github.com)"
 KEEP_HOURS = 72
 ANALYSIS_HOURS = 336  # think-tank analysis and official notices stay two weeks
@@ -561,6 +562,25 @@ def canonical_url(value):
         return ""
 
 
+def held_news_urls(path=None):
+    with open(path or EDITORIAL_PATH, encoding="utf8") as source:
+        rules = json.load(source)
+    if rules.get("version") != 1 or not isinstance(rules.get("heldUrls"), list):
+        raise ValueError("Invalid news moderation rules")
+    return {key for url in rules["heldUrls"] if (key := moderation_url(url))}
+
+
+def moderation_url(url):
+    key = canonical_url(url)
+    fragment = urlsplit(url).fragment if key else ""
+    return key + "#" + fragment if fragment else key
+
+
+def news_url_allowed(item, holds):
+    key = moderation_url(item.get("url"))
+    return key not in holds and key.split("#", 1)[0] not in holds
+
+
 def reporting_origin(source, desc):
     name = source.replace(" (via Google News)", "")
     if name in {"AP News", "Associated Press"}:
@@ -742,9 +762,12 @@ def refresh_headlines():
     old = previous.get("items", [])
     keys = {feed_key(f) for f in FEEDS}
     health = {k: v for k, v in (previous.get("health") or {}).items() if k in keys}
+    holds = held_news_urls()
     new, reachable, attempted = collect(now, health)
-    items = merge(new, old, now) if reachable else [
-        item for item in old if editorial_keep(item.get("title", ""), item.get("source", ""))
+    allowed_old = [item for item in old if news_url_allowed(item, holds)]
+    allowed_new = [item for item in new if news_url_allowed(item, holds)]
+    items = merge(allowed_new, allowed_old, now) if reachable else [
+        item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
     ]
     checked = iso(datetime.now(timezone.utc))
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))

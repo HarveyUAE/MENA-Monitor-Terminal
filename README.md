@@ -91,3 +91,14 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
 
 Every draft is checked before it is written. Each brief point and assessment line must cite a real source, or it is dropped. A percentage is allowed only if it matches a desk scenario probability, so the model cannot invent one. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
+
+## News reports and corrections
+
+Readers can start a public GitHub issue from the **News standards and corrections** page or from a news or event detail panel. GitHub requires sign-in. Issue reports remain outside the terminal until a maintainer reviews them.
+
+1. Triage the report against the original publication, its publication time and any subsequent correction. For serious attribution or factual concerns, hold the item while investigating. Remove spam and personal information from public issues using the repository's moderation controls.
+2. To hold or withdraw an item, add the exact HTTPS source URL to `heldUrls` in `data/editorial.json`. Include direct links and known aggregator aliases separately. Tracking parameters beginning with `utm_` or `at_` are ignored. A URL fragment can identify a specific notice. A URL without a fragment matches every notice at that URL.
+3. The holding list applies to the public News and Watch coverage, the Research feed, and clusters in Situation that contain a held report. The GitHub headline refresh drops held URLs from the published feed. For affected analysis, review and update the source assessment or brief separately. Remove the URL from the list when it is appropriate for current source coverage to reappear.
+4. Record material public corrections or withdrawals in `corrections`, with `date` (YYYY-MM-DD), `title`, `note` and an optional public HTTPS `source`. Describe what changed without republishing harmful or sensitive material. Update the issue with the outcome when appropriate.
+
+The terminal refreshes the rules throughout a visit and reuses the most recent valid rules in the browser if a check fails. The list controls what MENA Monitor displays. It does not remove the publisher's original, Git history, or other cached copies.

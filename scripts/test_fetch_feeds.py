@@ -17,6 +17,18 @@ def item(title, source, url, grade="B3", minutes=10, **extra):
             "label": "regional", "summary": "", "alsoReportedBy": [], **extra}
 
 
+class Moderation(unittest.TestCase):
+    def test_held_article_matches_tracking_variants_and_not_other_articles(self):
+        holds = {F.moderation_url("https://wire.example/article?utm_source=rss&id=2")}
+        self.assertFalse(F.news_url_allowed({"url": "https://wire.example/article?id=2#section"}, holds))
+        self.assertTrue(F.news_url_allowed({"url": "https://wire.example/article?id=3"}, holds))
+
+    def test_hold_can_target_one_notice_on_a_shared_page(self):
+        holds = {F.moderation_url("https://notices.example/reports#notice-1")}
+        self.assertFalse(F.news_url_allowed({"url": "https://notices.example/reports#notice-1"}, holds))
+        self.assertTrue(F.news_url_allowed({"url": "https://notices.example/reports#notice-2"}, holds))
+
+
 class GroupStories(unittest.TestCase):
     def test_google_news_mirror_folds_into_direct_report(self):
         rows = F.group_stories([
