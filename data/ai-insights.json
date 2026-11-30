@@ -1,88 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T11:16:44Z",
- "expiresAt": "2026-11-30T14:16:44Z",
+ "generatedAt": "2026-11-30T12:15:49Z",
+ "expiresAt": "2026-11-30T15:15:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza Stabilization Plan and Disarmament Pledges",
+   "headline": "Israeli Government Talks Delay Potential Strikes on Iran",
    "what": {
-    "text": "The Times of Israel reported President Herzog welcomed approval of a Gaza stabilization force, while AP News reported Hamas urged a ceasefire and repeated a commitment to disarm.",
+    "text": "Asharq Al-Awsat reported Donald Trump advised Israel against attacking Iran before a new government forms, while Bloomberg reported Gadi Eisenkot is working to assemble a ruling coalition.",
     "refs": [
-     0,
+     2,
      4
     ]
    },
    "why": {
-    "text": "If an international stabilization force deploys, securing Hamas's compliance on disarmament could determine whether a durable ceasefire takes hold or armed clashes resume.",
+    "text": "If coalition talks remain unresolved, any new Israeli military action against Iran could be postponed, potentially tempering immediate regional escalation risks.",
     "refs": [
-     0,
+     2,
      4
     ]
    },
    "watch": {
-    "text": "Diplomatic notices on the force's mandate and formal verification steps regarding disarmament commitments will indicate whether stabilization proceeds.",
+    "text": "Official announcements on Israeli coalition negotiations or cabinet formation decisions will indicate whether military action against Iran remains paused.",
     "refs": [
-     0,
-     4
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Attacks and Maritime Fuel Procurement",
+   "headline": "Strait of Hormuz Strikes Threaten Tanker Routes and Oil Policy",
    "what": {
-    "text": "UKMTO reported attacks on shipping in the Strait of Hormuz, while Hellenic Shipping News reported Hapag-Lloyd is shifting bunker procurement to the Americas due to Middle East conflict.",
+    "text": "Oman Observer reported a tanker and tug were hit by projectiles in the Strait of Hormuz, while The New Arab reported OPEC+ ended talks without setting 2027 targets, citing energy security.",
     "refs": [
-     1,
-     2
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If strikes in Hormuz deter transit, container lines and tankers could face escalating security costs and extended voyages, prompting broader realignments in global bunker supply.",
+    "text": "If maritime strikes in the strait continue, commercial shipping costs could increase and energy transport risks could disrupt future OPEC+ supply deliberations.",
     "refs": [
-     2,
+     0,
      3
     ]
    },
    "watch": {
-    "text": "Subsequent UKMTO incident advisories in the Strait of Hormuz and carrier disclosures regarding fleet routing and fuel contracting will test the extent of shipping disruption.",
+    "text": "Maritime transit advisories in the Strait of Hormuz and future OPEC+ statements on crude targets will clarify the extent of shipping and supply disruptions.",
     "refs": [
-     1,
-     2
+     0,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONlllNnVhZUFNaVB3eUY4MGFpY0E5b2ppa0p3V0FObEwzdWFIcUtEYmY2X1RLQ2NrUjdZZHM5Rko3RzZ6MU5DZVVteHVvWlhyeVJ1Q1d5c0FkbjYxZmNia3dkOWV2bVdTSENVdVZjR18tS2FGNVhRZ3ZtNGFzSVYzWS1IMHNvMi1JRmtNakZSQlJlaml1SWVUamlFU3ctUXZiZTVDNGRlVFktVEFWWERqbkZINWtOcmIzYXNSWUJmRWxfR1AyRUxSZVhtTkNaaFlnVTJiSTBIODVwd1lKaUE?oc=5",
-   "title": "Herzog hails approval of Gaza stabilization force, urges international support for Hamas disarmament",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-11-30T11:11:12Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS1VfbXctNW12MnEzWjUyZFYyekZYMGNVcW5CWkQ2V1k2WEtEWE9TMWMzYklnTlNLQTR5SFBCZEUyNHluSklabjZNdkN4TFFJaG1BZEEyay1oazM4ajhBNHpKMVdXenlLRHhXMzBjUHllY0JCa21rdWljUW1ha2dva0RNcEpGdTJJeHQzZXVxNkdCMzE3MWt4eUFwbVBPeldmdkF5bHI4bkFWR3NWMEc2SlJlN25OQdIBWkFVX3lxTE1LN3ZYVnczeDFQcmlrV1NTQUhTQ1RjTU1QX3ZaT2p5dnEzeXJhZUZxUnhzN1ZBb210amFuaGlld2JIVlpwbEQ3bVRacDdRTHhINC1OTm8tSWI5Zw?oc=5",
+   "title": "Tanker, tug struck by unidentified projectiles in Strait of Hormuz",
+   "publisher": "Oman Observer (via Google News)",
+   "publishedAt": "2026-11-30T12:11:52Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#d0ae7fd0-ca98-44ef-9a32-24bcd6c2ba8b",
-   "title": "UKMTO #227 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-11-30T11:04:03Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/hapag-lloyd-eyes-more-term-bunker-buys-as-conflict-reshapes-procurement/",
-   "title": "Hapag-Lloyd eyes more term bunker buys as conflict reshapes procurement",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-11-30T11:00:53Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/11/30/is-iran-carrying-out-double-tap-attacks-on-ships-passing-through-hormuz?traffic_source=rss",
-   "title": "Is Iran carrying out double-tap attacks on ships passing through Hormuz?",
+   "url": "https://www.aljazeera.com/news/2026/11/30/how-israels-rotating-pm-plan-might-work-as-netanyahu-courts-eisenkot?traffic_source=rss",
+   "title": "How Israel’s rotating PM plan might work, as Netanyahu courts Eisenkot",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-11-30T10:53:11Z"
+   "publishedAt": "2026-11-30T12:00:36Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSW1rVlVLVFJ1VVMzazRoYTJxdWVzbVdHT21veUtSZ2NqZHlVODdGeVpyRTdWeTE1eV9tMXFUNGFYYTRrWUJHQUk2M2EzdTQ5Y0NDaXhRamM4MkxBSk8tNnlGR0tTSDFJeHRXRlMzNGQwYmhGNEROZFlPYW5pYmY3SGJYM00tTS02TkhJODhoSGJIdFNldVAzSHktckF0MnlRcXZwRkVCb0Z4NWs4RGxXaWJpWXhLdWk5Zk45M0Q5dXgtRG8?oc=5",
-   "title": "Hamas urges real ceasefire in Gaza and repeats commitment to disarm, and other Mideast news",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-11-30T09:57:00Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-11-30/eisenkot-seeking-to-clear-final-hurdle-in-israeli-power-struggle",
+   "title": "Eisenkot Seeking to Clear Final Hurdle in Israeli Power Struggle",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-11-30T11:56:02Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/opec-members-end-meeting-without-disclosing-2027-targets",
+   "title": "OPEC+ members end meeting without disclosing 2027 targets",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-11-30T11:45:15Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaWZIOF9wS1RHMkFLZmZBcklFU2Y1cE5SeGV2ZVYtbWxPaFBSbVZxSjZUcF9YTFJEYXVXa0RJUjc3WDJzUFZIcHNTaHY5b0RYX1JWT1RndzlqdnFoaVF3cHpTWmpNMl9kVWE4S1pNdlpzWTAwZzRsTlBabXB4dmw0RGhKc2JGM3R1U1VwNmtZalFoUURtcGhpMEJuSTF6SDRzbnNBdUV3?oc=5",
+   "title": "Report: Trump Says Israel Should Not Attack Iran Before New Govt Forms",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-11-30T11:16:41Z"
   }
  ]
 }
