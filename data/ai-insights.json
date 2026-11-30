@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T08:15:56Z",
- "expiresAt": "2026-11-30T11:15:56Z",
+ "generatedAt": "2026-11-30T09:15:50Z",
+ "expiresAt": "2026-11-30T12:15:50Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Unity Talks Stall Amid Gaza Ceasefire Diplomacy",
+   "headline": "US Strike on Iranian Vessel in Hormuz Amid Escalating Warnings",
    "what": {
-    "text": "Bloomberg reported unity government talks between Benjamin Netanyahu and Gadi Eisenkot halted, while Anadolu Agency reported Hamas said an international force in Gaza must not replace ceasefire obligations.",
+    "text": "Seatrade Maritime News reported US forces struck an Iranian uncrewed vessel laying mines in Hormuz, while Gulf News reported Iranian warnings to the US as maritime tensions deepen.",
     "refs": [
-     2,
-     0
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If Israeli leadership remains divided over policy, reaching consensus on diplomatic steps or coordinated post-conflict governance arrangements in Gaza could become more difficult.",
+    "text": "If armed engagements in Hormuz escalate, commercial passage through Persian Gulf waterways could face severe transit interruptions and heightened regional military risks.",
     "refs": [
-     2,
-     0
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "Subsequent statements by Israeli coalition figures or updates from ceasefire mediators would test whether domestic political divisions stall negotiations.",
+    "text": "Subsequent military command communiques and official statements from Tehran or Washington addressing maritime movements in the strait.",
     "refs": [
-     2,
-     0
+     3,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Mine Incidents and US Counterstrike Threaten Shipping",
+   "headline": "Iraq OPEC Quota Talks and Global Crude Market Supply Outlook",
    "what": {
-    "text": "Splash247 reported Iran claimed four tankers struck mines in Hormuz, while Seatrade Maritime News reported US forces struck an Iranian uncrewed vessel laying mines.",
+    "text": "Khaleej Times reported Iraq is in talks with OPEC to raise its oil quota to 5.9 million bpd, while The Wall Street Journal reported oil prices rose as traders assess an OPEC+ decision.",
     "refs": [
-     3,
+     0,
      1
     ]
    },
    "why": {
-    "text": "If shipping lanes face recurrent mine risks, freight operations and regional crude flows could be disrupted even as Arab News noted oil tracking monthly export losses.",
+    "text": "If OPEC grants Iraq a higher production limit, elevated export flows could weigh on regional crude balances and influence future price trajectories tracked by global traders.",
     "refs": [
-     3,
-     4
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Upcoming maritime security advisories in the Strait of Hormuz or official vessel damage assessments would test the severity of navigational hazards.",
+    "text": "Forthcoming OPEC announcements regarding member production quotas and formal resolutions on Iraq's request.",
     "refs": [
-     3,
+     0,
      1
     ]
    }
@@ -55,34 +55,28 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPM3F3bU9hcU1hM3NaT3dvY3hEWWo4YWNzb0o3dXlhUGJnbzAtTlpIazZWUC1uUG5rQlI4Tmo5bjk4U0d5RVFRcWhDdlRpWXNZam9yTlE0RHJJaWlCak9kOTAwT0M0a2tMNG52ZDlZaXJUYjc2LUdKZGlfWmxyVjlGYkhoRVpiTktfUFFNM0w3SG9VRXUydGxtWmZxTXhvejNVRUtfUFA0WlpCNWFHVTg4OVFIMTJoYUVZSHZMZHpNVExYUngzSEw5LW5USTkyZTg2LVE?oc=5",
-   "title": "Hamas says international force deployment to Gaza must not overshadow ceasefire obligations",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-11-30T08:08:32Z"
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONW5ZUFBOVnNOSTBUS0tTY3FYZ21FQXQ0WlRxRWNhTVZkRjE0OTZPdkk5UlhmTjlOQVktcFlCZ1VJdzJHQnVUSS0wdWlLMTVrTWU5REVuaS05clJnWHdOVUMySXhKZi0zRW5yN2V6T3pFaVRsX2NTalBwY1FJbi1VRFFFTUpJRkxVU2pVdnNtZnRYdXFsUFZXc0Rra1BFY1k?oc=5",
+   "title": "Iraq in talks with Opec to raise oil quota to 5.9 million bpd",
+   "publisher": "Khaleej Times (via Google News)",
+   "publishedAt": "2026-11-30T08:51:41Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDkwTDlhRmxQbU5fV3VxeFlnR0NlTEQwWlVLQ204UWNYTFlMQmY3NFB6dmJCLXZ4NFZmVjFFaTB0cFZyaWJWUVRxdUwxaHJtQWM0TmQyUDRuS1duS1FvR0lpbjJscmJtNXNhbUhfTDBwcmRRRFJ6TU1UMXJseHlSWFBqZ0RrNXhGOWlaNFFPQnQtVkt4eG5MalBlV0FiX01lSlB3eE5XUllTbHNkYUdFLQ?oc=5",
+   "title": "Oil Prices Rise as Traders Assess OPEC+ Decision, Supply Outlook",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-11-30T08:41:00Z"
+  },
+  {
+   "url": "https://gulfnews.com/uae/uae-residents-update-petrol-prices-fall-iran-warns-us-hormuz-crisis-deepens-1.500765880",
+   "title": "UAE residents' update: Petrol prices fall; Iran warns US, Hormuz crisis deepens",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-11-30T08:09:25Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOakFPTzlXb1gxS1k0ZVlrRW9BRWxnWlh3WDNON2E5SHplem1oUmVGVllpYlFjd2dZNUVTS2huQ3gtbFl5OWl1VlN1aHJFaVUwT05XVm5SQXBSbFUtMU9IT0dmaHRQaThCSDE0N2RscWFvYVZuTzVSTU1DSDRhWVVWeU9fU1lwcHVsWm9DR2NuTTJEWEgzaGJHYzdlSVlZLS0tYUVOUFIyalNDZw?oc=5",
    "title": "US forces strike Iranian uncrewed vessel laying mines in Hormuz",
    "publisher": "Seatrade Maritime News (via Google News)",
    "publishedAt": "2026-11-30T08:05:52Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/videos/2026-11-30/israel-unity-government-talks-break-down-video",
-   "title": "Israel Unity Government Talks Break Down",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-11-30T07:22:24Z"
-  },
-  {
-   "url": "https://splash247.com/iran-claims-fresh-tanker-strikes/",
-   "title": "Iran claims fresh tanker strikes",
-   "publisher": "Splash247",
-   "publishedAt": "2026-11-30T07:14:09Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVk9YV0ZGLVNzQjVYRjYydnJLNTA1VFZZTzJLM3h2UmwtTWFLQlZyaHBvVHh2cldPc29SdU9rN25XR1NCQlB1dlRERXNLSHZUelJvQkVsUlNwUDgwMkMxS21MRWpMZk9rVEJoQnhXRTU0dUdoOThfY3VFWkVvR09WVXJBMk1Sa0ZhQ2Z4Yjl6a1JwVTNRX1FCNkxIVVdDMGh4SHlJOF9n?oc=5",
-   "title": "Oil heads for first monthly loss in five on Middle East exports",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-11-30T06:55:09Z"
   }
  ]
 }
