@@ -44,7 +44,7 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({openDrawer, copyText, desk, refreshEditorial, newsItemAllowed, reportNewsLink}) => {
+  window.startMenaSituation = ({openDrawer, copyText, desk, refreshEditorial, newsItemAllowed}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
@@ -338,7 +338,6 @@
           ${row.eventAt ? `<p class="note">Incident time reported by UKMTO ${esc(date(row.eventAt))}</p>` : ""}
           ${row.excerpt ? `<p class="note"${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(row.excerpt)}</p>` : ""}</li>`).join("")}</ul></section>
         <div class="acts2"><button class="btn" id="sitCopyLink" type="button">Copy event link</button>
-        ${reportNewsLink(primary(event)?.title || event.title,href)}
         <a class="btn" href="${event.scope==="sanctions"?"#wires":"#theatres/"+event.scope}">${event.scope==="sanctions"?"Open wires":"Open theatre context"}</a></div>`,true);
       byId("sitCopyLink").addEventListener("click",()=>copyText(href));
       if (push) {

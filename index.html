@@ -752,7 +752,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="wires" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">News wire</h1><p>Geopolitics, geoeconomics and research.</p></div>
-    <div class="wire-status workspace-controls" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button><a class="btn sm" href="#editorial">News standards</a></div>
+    <div class="wire-status workspace-controls" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
   </header>
   <div class="since" id="since" hidden></div>
   <details class="card dcard wire-tools" id="wireTools">
@@ -876,7 +876,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="method" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Methodology and analytic standards</h1><p>Risk scores, probability, confidence and source grading.</p></div>
-    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Methodology</a><a class="btn sm" href="#editorial">News standards</a><a class="btn sm" href="#review">Feedback notes</a></nav>
+    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Methodology</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav>
   </header>
   <div class="mgrid workspace-grid">
     <div class="card" id="lvdefs"><div class="ch"><h2>Theatre levels</h2><p>What each 1–5 level means</p></div><table class="mtable"><thead><tr><th>Level</th><th>Criterion</th></tr></thead><tbody id="lvDefT"></tbody></table><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">
@@ -899,41 +899,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
       <tr><td><b>Assessments</b></td><td>Briefs, scenario probabilities and country scores carry their own assessment dates. Some analysis is AI-assisted. Where human review is pending, the material is provisional.</td></tr>
       <tr><td><b>Trends</b></td><td>Arrows compare with the previous available assessment.</td></tr>
-      <tr><td><b>Feedback</b></td><td><a href="#editorial">Report an error or review published corrections</a>.</td></tr>
       <tr><td><b>Calibration</b></td><td>Probability history is kept so outcomes can be scored later (Brier score) once scenarios resolve.</td></tr>
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr></tbody></table></div>
   </div>
   <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>News feed availability</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="News feed availability" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
-</section>
-
-<section class="view" data-view="editorial" hidden>
-  <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">News standards and corrections</h1><p>How MENA Monitor selects stories, attributes reporting and handles errors.</p></div>
-    <nav class="workspace-subnav" aria-label="About MENA Monitor"><a class="btn sm" href="#method">Methodology</a><a class="btn sm" href="#editorial" aria-current="page">News standards</a></nav>
-  </header>
-  <div class="grid">
-    <section class="card c7">
-      <div class="ch"><h2>How coverage works</h2></div>
-      <div class="pad">
-        <p><strong>Selection.</strong> Automated feeds look for reporting on regional security, diplomacy, trade, sanctions, energy, shipping and financial markets. The filters screen for relevance and group related stories.</p>
-        <p><strong>Attribution.</strong> Headlines link to their publishers. Multiple outlets can carry the same underlying report. Official records show what an institution published. Claims, particularly in conflict coverage, may still be disputed.</p>
-        <p><strong>Analysis.</strong> Event summaries and briefs may be AI-assisted and published before human review. Review labels, timestamps and source links help you check the evidence.</p>
-      </div>
-    </section>
-    <section class="card c5">
-      <div class="ch"><h2>Report an issue</h2></div>
-      <div class="pad">
-        <p>Flag incorrect or misleading information, duplicate or irrelevant coverage, broken links, or an inappropriate excerpt. Include the affected item, what needs to change and a public source where available.</p>
-        <p class="note">Reports use public GitHub issues and require a GitHub account. Omit names of private individuals, contact details and confidential information.</p>
-        <div class="acts2" id="editorialReport"></div>
-      </div>
-    </section>
-    <section class="card c12">
-      <div class="ch"><h2>Corrections log</h2></div>
-      <p class="note pad">Confirmed material corrections and withdrawals appear here. The original publisher controls its article.</p>
-      <ul class="list" id="editorialLog"><li class="empty">Loading corrections…</li></ul>
-    </section>
-  </div>
 </section>
 
 <section class="view" data-view="ask" hidden>
@@ -948,7 +917,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <footer class="note" style="margin:28px 0 12px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px">
   <span><b>MENA Risk Terminal</b> · 20 countries · 16 theatres · ICD 203 &amp; Admiralty-graded public sources · Not credit ratings or investment advice.</span>
-  <span><a href="#method">Methodology</a> · <a href="#editorial">News standards &amp; corrections</a> · <a href="#scorecards">Country scores</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" target="_blank" rel="noopener">GitHub source ↗</a></span>
+  <span><a href="#method">Methodology</a> · <a href="#scorecards">Country scores</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=Site%20feedback" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
 </footer>
 </div></main>
 </div>
@@ -997,7 +966,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="situation.js?v=4e613180"></script>
+<script src="situation.js?v=e6ddaf21"></script>
 <script src="map-data.js"></script>
 <script src="map.js"></script>
 <script>
@@ -1031,6 +1000,7 @@ const copyText=async t=>{try{await navigator.clipboard.writeText(t);toast("Copie
 let notifyOk=false;
 const PUBLIC=true;
 const SITE=!window.claude;
+if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_AFTER=9*60e3,OVERVIEW_WINDOW=12*36e5;
 let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"priority";
 let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
@@ -1054,7 +1024,7 @@ const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))s
 
 /* ---------- navigation ---------- */
 const IC={map:"M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM12 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",situation:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",overview:"M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",alerts:"M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0",scenarios:"M4 19V5M4 19h16M7 15l4-5 3 3 5-7",scorecards:"M4 4h16v16H4zM4 10h16M10 4v16",wires:"M4 6h16M4 11h16M4 16h10",brief:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",reports:"M5 4h10l4 4v12H5zM9 9h3M9 13h6M9 17h6",ask:"M4 5h16v11H9l-5 4z",tv:"M3 6h18v12H3zM9 21h6",review:"M5 4h14v12H8l-3 3zM9 9h6M9 12h4",theatres:"M12 3l9 16H3z",countries:"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",sources:"M5 4h14v16H5zM9 8h6M9 12h6",method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4",markets:"M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7"};
-const NAV=[["Monitor",[["overview","MENA watch"],["situation","Situation"],["map","Live map"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"],["editorial","News standards"]]]];
+const NAV=[["Monitor",[["overview","MENA watch"],["situation","Situation"],["map","Live map"],["alerts","Alerts"],["wires","Wires"]]],["Analysis",[["brief","Daily brief"],["scenarios","Scenarios"],["ask","Ask"]]],["Coverage",[["theatres","Theatres"],["scorecards","Countries"],["markets","Markets"]]],["Watch",[["tv","Live TV"]]],["About",[["method","Methodology"]]]];
 const ALIAS={reports:"brief",countries:"scorecards",country:"scorecards",sources:"markets",review:"method",lenses:"theatres"};
 const LBL=Object.fromEntries(NAV.flatMap(g=>g[1]));
 const badges={};
@@ -1065,6 +1035,7 @@ function markNav(){const v0=curView();const v=ALIAS[v0]||v0;document.querySelect
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{
   const route=location.hash.slice(1).split("/")[0];
+  if(route==="review"&&SITE)return "method";
   if(VIEWS.includes(route))return route;
   return ALIAS[route]||"overview";
 };
@@ -1617,7 +1588,7 @@ const caseN=c=>CC[c.color]||3;const caseC=c=>RC[caseN(c)];const caseI=c=>RI[case
 const hasHist=()=>arr(scen?.history).length>1;
 const normCases=()=>{const cs=arr(scen?.cases);const sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;return {cs,sum}};
 const pbar=()=>{const {cs,sum}=normCases();return cs.map(c=>{const w=(Number(c.prob)||0)/sum*100;return `<div style="width:${w}%;background:${caseC(c)};color:${caseI(c)}" title="${esc(c.name)} ${esc(c.prob)}%">${w>=12?esc(c.prob)+"%":""}</div>`}).join("")};
-function chalBtn(target,label){return `<button class="ib hov" data-chal="${esc(target)}" data-chlabel="${esc(label)}" title="Challenge this">⚑ Challenge${chCount(target)}</button>`}
+function chalBtn(target,label){if(SITE)return "";return `<button class="ib hov" data-chal="${esc(target)}" data-chlabel="${esc(label)}" title="Challenge this">⚑ Challenge${chCount(target)}</button>`}
 function chCount(target){const n=challenges.filter(c=>c.target===target).length;return n?` (${n})`:""}
 function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">No scenario set yet.</p>`;return}
   const {cs,sum}=normCases();
@@ -1871,7 +1842,7 @@ function openReader(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+
   ${theatre?`<h3 class="sub">Theatre context</h3><p style="font-size:14.5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(x.theatre)} ${esc(lvl(x.theatre).line||theatre[4])}</p><p style="margin-top:6px"><button class="btn sm" data-th="${x.theatre}">Open ${esc(theatre[1])} profile</button></p>`:""}
   ${cites.length?`<h3 class="sub">Cited in MENA Monitor</h3><ul class="rel">${cites.map(c=>`<li><button data-go="${esc(c[1])}">${esc(c[0])}</button></li>`).join("")}</ul>`:""}
   ${rel.length?`<h3 class="sub">Related on the wire</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="${kind}:${j}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.source||y.org||"")} · ${esc(y.t?fmtT(y.t):fmtD(y.date||""))}</div></li>`).join("")}</ul>`:""}
-  <div class="acts2">${primaryEvidence(x.url)} ${safeUrl(x.url)?`<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}<button class="btn" data-copyurl="${esc(safeUrl(x.url)||"")}" data-copyt="${esc(src+": "+x.title)}">Copy citation</button>${kind==="n"?`<button class="btn" data-save="${i}">${isSaved(x)?"★ Saved":"☆ Save"}</button>`:""}<button class="btn pri" data-cover="${kind}:${i}">Full coverage</button><button class="btn" data-askabout="${esc(x.title)}" data-asksum="${esc(summary)}">Ask about this item</button>${reportNewsLink(x.title,x.url)}</div><p class="note">Source grades indicate evidence quality. Cite the original publisher.</p>`);
+  <div class="acts2">${primaryEvidence(x.url)} ${safeUrl(x.url)?`<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}<button class="btn" data-copyurl="${esc(safeUrl(x.url)||"")}" data-copyt="${esc(src+": "+x.title)}">Copy citation</button>${kind==="n"?`<button class="btn" data-save="${i}">${isSaved(x)?"★ Saved":"☆ Save"}</button>`:""}<button class="btn pri" data-cover="${kind}:${i}">Full coverage</button><button class="btn" data-askabout="${esc(x.title)}" data-asksum="${esc(summary)}">Ask about this item</button></div><p class="note">Source grades indicate evidence quality. Cite the original publisher.</p>`);
   if(kind==="n"&&curView()==="wires")renderNews();
 }
 const STOP=new Set("the a an and or of to in on for with as at by from after over amid says said its it is are was were be new more than into about us u.s. this that".split(" "));
@@ -1918,7 +1889,7 @@ function openWireEvent(x){
     <h3 class="sub">Reports</h3><ul class="rel">${reports.map(y=>{
       const origin=reportingOrigin(y);
       return `<li><button data-rd="n:${news.indexOf(y)}" data-wire-url="${esc(y.url||"")}">${esc(y.title)}</button><div class="meta"><span>${esc(y.source)} · ${esc(fmtT(y.t))}</span>${origin?`<span>Reporting: ${esc(origin)}</span>`:""}${safeUrl(y.url)?`<a href="${esc(y.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}</div></li>`;
-    }).join("")}</ul><div class="acts2"><button type="button" class="btn" id="copyWireEvidence">Copy evidence note</button>${reportNewsLink(event.lead.title,event.lead.url)}</div>`);
+    }).join("")}</ul><div class="acts2"><button type="button" class="btn" id="copyWireEvidence">Copy evidence note</button></div>`);
   $("copyWireEvidence").addEventListener("click",()=>{
     const sources=reports.filter(row=>safeUrl(row.url)).slice(0,8);
     copyText([event.lead.title,attribution,
@@ -2484,14 +2455,6 @@ function retainNews(item){
 function publicReviewStatus(status){
   return status==="Awaiting human peer review"?"Human review pending":status;
 }
-const EDITORIAL_ISSUES="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new";
-function reportNewsLink(title="",url=""){
-  const text=title ? `Content report: ${title.slice(0,140)}` : "Content report";
-  const body=[url&&safeUrl(url)?`Affected item: ${url}`:"Affected item: [paste a MENA Monitor or publisher link]",
-    "Issue: [describe what needs to change]","Supporting public source: [link, if available]"].join("\n\n");
-  const query=new URLSearchParams({title:text,body});
-  return `<a class="btn" href="${esc(EDITORIAL_ISSUES+"?"+query)}" target="_blank" rel="noopener noreferrer" aria-label="Report an issue on public GitHub">Report an issue ↗</a>`;
-}
 function moderationKey(url){
   const normalized=canonicalWireUrl(url);
   if(!normalized)return "";
@@ -2499,21 +2462,12 @@ function moderationKey(url){
   return normalized+new URL(url).hash;
 }
 let editorialRules=store.get("menaEditorialV1",null),editorialCheck;
-const publicRules=rules=>rules?.version===1&&Array.isArray(rules.heldUrls)&&Array.isArray(rules.corrections);
+const publicRules=rules=>rules?.version===1&&Array.isArray(rules.heldUrls);
 if(!publicRules(editorialRules))editorialRules=null;
 let heldUrls=new Set(arr(editorialRules?.heldUrls).map(moderationKey).filter(Boolean));
 function newsItemAllowed(item){
   const key=moderationKey(item?.url);
   return !heldUrls.has(key)&&!heldUrls.has(key.split("#",1)[0]);
-}
-$("editorialReport").innerHTML=reportNewsLink();
-function renderCorrections(){
-  const rows=arr(editorialRules?.corrections).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x?.date)&&x.title&&x.note)
-    .sort((a,b)=>b.date.localeCompare(a.date));
-  $("editorialLog").innerHTML=rows.length?rows.map(x=>`<li class="item">
-    <strong>${esc(x.title)}</strong><div class="meta"><time datetime="${esc(x.date)}">${esc(fmtD(x.date))}</time></div>
-    <p>${esc(x.note)}</p>${safeUrl(x.source)?evidenceLink(x.source,"Supporting source"):""}</li>`).join(""):
-    `<li class="empty">${editorialRules?"No corrections have been published.":"The corrections log is temporarily unavailable."}</li>`;
 }
 function refreshEditorial(){
   if(editorialCheck)return editorialCheck;
@@ -2524,7 +2478,6 @@ function refreshEditorial(){
       store.set("menaEditorialV1",rules);
       document.dispatchEvent(new Event("mena:editorial-updated"));
     }
-    renderCorrections();
   }).finally(()=>{editorialCheck=null});
   return editorialCheck;
 }
@@ -2913,7 +2866,7 @@ $("notes").addEventListener("click",e=>{const d=e.target.closest("[data-delnote]
 renderNotes();
 window.menaScenarioSnapshot=()=>scenSets;
 refreshEditorial();
-window.startMenaSituation?.({openDrawer,copyText,desk:()=>snap,refreshEditorial,newsItemAllowed,reportNewsLink});
+window.startMenaSituation?.({openDrawer,copyText,desk:()=>snap,refreshEditorial,newsItemAllowed});
 }
 </script>
 
