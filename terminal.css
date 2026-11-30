@@ -434,3 +434,58 @@ html .sev-strip { margin-bottom: 6px; }
 @media (max-width: 1180px) {
   .editing [data-lw], .editing [data-lh], .editing .rsz { display: none; }
 }
+
+/* Shared sizes for reading surfaces, controls and source metadata. */
+html.term {
+  --desk-text: .8125rem;
+  --desk-meta: .75rem;
+  --desk-heading: .9375rem;
+}
+html.term body { font-size: var(--desk-text); line-height: 1.48; }
+html.term :is(button, input, select, textarea) { font-family: var(--desk-mono); }
+html.term :is(.item .t, .watch-event-title, .sit-row-title, .ticker-story) {
+  font: 600 var(--desk-text)/1.4 var(--desk-mono);
+}
+html.term .view :is(.meta, .note, .muted, .ch > p) { font-size: var(--desk-meta); }
+html.term .workspace-reading :is(.bl, .bsec > p, .bsec > ul, .kf li) {
+  font: 400 var(--desk-text)/1.55 var(--desk-mono);
+}
+html.term .workspace-reading .bl { margin-block: 9px; padding-inline-start: 9px; }
+html.term .workspace-reading .ttl { font: 650 var(--desk-heading)/1.4 var(--desk-mono); }
+html.term .analysis-signal .analysis-signal-title { font-size: var(--desk-text); }
+html.term .view .empty { padding: 9px var(--desk-inset); font-size: var(--desk-text); }
+html.term .view > :is(.grid, .workspace-grid) { align-items: start; }
+html.term .view .workspace-reading { min-width: 0; }
+html.term .terminal-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  padding: 7px 0 3px;
+  border-top: 1px solid var(--line);
+  font: var(--desk-meta)/1.45 var(--desk-mono);
+}
+html.term :is(summary.ch, summary.watch-panel-head) { list-style: none; font: 600 var(--desk-meta)/1.35 var(--desk-mono); }
+html.term :is(summary.ch, summary.watch-panel-head)::-webkit-details-marker { display: none; }
+html.term details.dcard > summary.ch::after { content: '+'; margin-inline-start: auto; color: var(--data); }
+html.term details.dcard[open] > summary.ch::after { content: '−'; }
+html.term .view :is(.watch-panel-head, .ch) { min-height: 33px; }
+html.term .view :is(.watch-panel-head, .ch) h2 { font-size: var(--desk-text); }
+html.term .monitor-wire .item { padding-block: 6px; }
+
+@media (min-width: 761px) {
+  /* Retain existing layout controls. Compact the default rows around their actual content. */
+  html.term .ovgrid[data-packed]:not(.editing) {
+    grid-auto-rows: 2px;
+    grid-auto-flow: dense;
+    row-gap: 0;
+  }
+  html.term .ovgrid[data-packed]:not(.editing) > .desk-panel {
+    align-self: start;
+    grid-row: span var(--pack-rows);
+  }
+  html.term .view[data-view="wires"] #rfeed { max-block-size: 20rem; }
+}
+html.term #mapFallback text { font-family: var(--desk-mono); }

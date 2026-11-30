@@ -44,7 +44,7 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({openDrawer, copyText, desk, preferPublishedNews}) => {
+  window.startMenaSituation = ({openDrawer, copyText, desk, preferPublishedNews, addStoryContext}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
@@ -93,7 +93,6 @@
       return [
         Number.isFinite(Date.parse(a.generatedAt)) ? `Prepared ${date(a.generatedAt)}` : "",
         a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "",
-        a.method === "ai-assisted" ? "Human review pending" : "",
       ].filter(Boolean).join(" · ");
     };
     function eventClocks(event) {
@@ -120,7 +119,7 @@
         coverage.indicators.test(row.name) && typeof row.threshold === "string" && row.threshold.trim() &&
         validUrl(row.source)).slice(0,3);
       if (!items.length) return "";
-      const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : "",scenario.review?.status?.replace("Awaiting human peer review","Human review pending")]
+      const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : ""]
         .filter(Boolean).map(esc).join(" · ");
       return `<section class="bsec"><h3>What to watch next</h3>
         ${context ? `<p class="sit-meta">${context}</p>` : ""}
@@ -176,7 +175,7 @@
         });
       });
       if (geo) {
-        ctx.font = "600 12px system-ui,sans-serif";
+        ctx.font = "600 11px " + getComputedStyle(canvas).fontFamily;
         ctx.textAlign = "center";
         ctx.fillStyle = outline;
         const labels = [["Egypt",30,27],["Saudi Arabia",45,22],["Iran",54,33],["Oman",58,20],["Yemen",48,15]];
@@ -336,6 +335,7 @@
           ${row.excerpt ? `<p class="note"${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(row.excerpt)}</p>` : ""}</li>`).join("")}</ul></section>
         <div class="acts2"><button class="btn" id="sitCopyLink" type="button">Copy event link</button>
         <a class="btn" href="${event.scope==="sanctions"?"#wires":"#theatres/"+event.scope}">${event.scope==="sanctions"?"Open wires":"Open theatre context"}</a></div>`,true);
+      if(a?.method!=="ai-assisted")addStoryContext([primary(event),...reports]);
       byId("sitCopyLink").addEventListener("click",()=>copyText(href));
       if (push) {
         $list.querySelectorAll("[aria-current]").forEach(button => button.setAttribute("aria-current",String(button.dataset.sitEvent===event.id)));

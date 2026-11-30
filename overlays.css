@@ -443,3 +443,39 @@ html:has(.desk-dialog[open]) {
     min-block-size: 44px;
   }
 }
+
+/* Drawers share the same reading hierarchy as the terminal tabs. */
+html.term .desk-dialog { font: var(--desk-text)/1.48 var(--desk-mono); }
+html.term .overlay-head .overlay-title #drTitle {
+  font: 650 var(--desk-heading)/1.35 var(--desk-mono);
+}
+html.term .desk-dialog .overlay-body { padding-block-start: 9px; }
+html.term .desk-dialog .overlay-body :is(.lead, .why, .bsec > p, .bsec > ul, .bsec > .sit-assessment) {
+  font: var(--desk-text)/1.5 var(--desk-mono);
+}
+html.term .desk-dialog .overlay-body :is(.meta, .note, .sit-meta, .rel .mute) {
+  font: var(--desk-meta)/1.4 var(--desk-mono);
+}
+html.term .desk-dialog .overlay-body .rel :is(button, a) {
+  font: 600 var(--desk-text)/1.4 var(--desk-mono);
+}
+html.term .desk-dialog .overlay-body h3 { font-size: var(--desk-text); }
+html.term .desk-dialog .overlay-body :is(.sub, .bsec > h3) { margin-block: 8px 4px; }
+html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
+
+.story-context {
+  display: grid;
+  gap: 5px;
+  margin-block: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--data);
+  background: var(--panel2);
+}
+.story-context header { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+.story-context header h3 { flex: 1; }
+.story-context header .btn { min-block-size: max(26px, var(--target-size)); }
+.story-context p { margin: 0; }
+.story-context [role="status"]:empty { display: none; }
+.story-context-output { display: grid; gap: 4px; }
+.story-context-output a { white-space: nowrap; }
