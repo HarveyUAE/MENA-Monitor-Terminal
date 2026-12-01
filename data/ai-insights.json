@@ -1,92 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T06:00:46Z",
- "expiresAt": "2026-12-01T09:00:46Z",
+ "generatedAt": "2026-12-01T07:01:00Z",
+ "expiresAt": "2026-12-01T10:01:00Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza Truce Under Pressure After Reported Fire and Disarmament Demands",
+   "headline": "Israeli Coalition Shifts as Trump Reaches Out to Eisenkot",
    "what": {
-    "text": "The Times of Israel reported the IDF said troops came under fire in Gaza, while Middle East Eye reported US envoy Jared Kushner called on Hamas to disarm and fulfill commitments.",
+    "text": "Al-Monitor and Middle East Eye reported US President Trump held a call with coalition hopeful Gadi Eisenkot after unity talks broke down, leaving Benjamin Netanyahu fighting for political survival.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "why": {
-    "text": "Recurrent clashes and contested disarmament terms could undermine the ceasefire if both sides fail to maintain their agreed commitments, per reports.",
+    "text": "If Eisenkot successfully forms a government, it could conclude Netanyahu's tenure, potentially shifting Israel's domestic policy agenda and coordination with Washington.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Briefings by the peace envoy to US congressional leaders on Gaza progress will test political support for the process amid planned probes, per The Times of Israel.",
+    "text": "Next formal announcements regarding coalition agreements or parliamentary steps regarding judicial reforms.",
     "refs": [
-     2
+     3,
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Gulf Producers Expand Oil Storage Ties and Launch Upstream Bids",
+   "headline": "Hormuz Tanker Incidents Lift Oil Despite Long-Term Surplus Risk",
    "what": {
-    "text": "Reuters reported Japan and Kuwait will expand joint crude oil stockpiling, while Zawya reported OPEC+ reaffirmed market stability and is eyeing 2027 output decisions.",
+    "text": "OilPrice reported crude climbed as Iran intensified tanker attacks in the Strait of Hormuz, while Bloomberg cited a Rystad warning that a major 2027 surplus could drag prices lower and prompt OPEC+ cuts.",
     "refs": [
-     5,
+     2,
      4
     ]
    },
    "why": {
-    "text": "Closer reserve ties and long-term output planning could provide supply security buffers for major Asian buyers if energy market disruptions arise, reports indicate.",
+    "text": "If maritime disruptions in Hormuz escalate, shipping risks and crude prices could rise near-term, though projected supply surpluses could limit sustained upward momentum.",
     "refs": [
-     5,
+     2,
      4
     ]
    },
    "watch": {
-    "text": "Adnoc's contest for four EPC contracts at a major oilfield expansion will signal regional upstream capital spending, according to Upstream Online.",
+    "text": "Next official announcements on OPEC+ output policy and reported changes in Strait of Hormuz transit security.",
     "refs": [
-     3
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVHowVHY1Znc5OTlQczc1LUVVcEVidW51XzY0SW1SVHlmMC1pOEItc054TmZsQ191M0thLVBLWG5PZExGMklmcnpLSWhZM1hxN3gwaWk0V1BoTG54RzFnRWpEYTMyTFV5Mk9NQldySEVkYjZMeG5nR0lSa3QwQ3NoTXZOdVRjNGtYUmZaeTdJdjdVc3dQT2xOaWxPcjYwSi1aMHlQWXlxQ18zd0kxYnB2UHNubzV0cE5DbmJCUjB3QQ?oc=5",
-   "title": "IDF says troops came under fire in Gaza yesterday: ‘Violation of the ceasefire’",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-01T05:42:39Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-envoy-kushner-calls-hamas-disarm",
-   "title": "US envoy Kushner calls on Hamas to disarm",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-holds-first-official-phone-call-israels-eisenkot",
+   "title": "Trump holds first official phone call with Israel's Eisenkot",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-01T05:26:44Z"
+   "publishedAt": "2026-12-01T06:54:57Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPM2UwMjZwRGwwWmt6Z3l6RjA0UVl4aXdtU1M1NlEyS09XUVozd1paOXV4MDdKQzlQY3hDMFN5RU1hbjhYWlJTRkRFRnZ5RDhkY2sxc3V1X0VBM19oNnBEWVdZZUZWX2lGSWNnRlZrMmRTZS1OaHVFQWdtemczVEdjb2loRThIenNDMWxEdUh3ZVFZNTdYVi1ORVlTNzU3bW9QYy1IZE9Md2Y0NVVSbHZHY011WWJKeTFvTFJnMGlYUXRwcHdTTmxla0Y2MGZzcTZCWTdJWjBhN21mUGtFX3l4d2JR?oc=5",
-   "title": "Board of Peace envoy to brief congressional leaders on Gaza progress as Democrats set to probe Kushner",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-01T04:31:12Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-speaks-trump-coalition-talks-gain-steam",
+   "title": "Israel's Eisenkot speaks with Trump as coalition talks gain steam",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-01T06:46:37Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQLWFIZHNEVy1XNWNRUHpCVU1hTFFvZ0pIaWdOWWZsTldBaGtsWno2V1dJOThXTTdJRmtlMUZtZTFncXBNN0hfcnZNNmxSSnVMZmRBSVFoWlBWTHJXQzc1SDE5LVJtTjFoRUFscUNLamdWdHpQc2hPYzVieHRmS28zQlkxMFlPVi15ejJ2M2tTMWdia05QZjhaUUNnT2VUM0d0a0hnYzhSdjhZSHJNUVNvMm9WR1JaRXJycWo3UTRpWF9wVU9fbkZIZFktZkYxZVlUWDJ0OVlIbmFsR1pW?oc=5",
-   "title": "Adnoc launches contest for four EPC contracts at major oilfield expansion",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-01T03:22:26Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-01/global-oil-market-risks-big-big-surplus-in-2027-rystad-warns",
+   "title": "Global Oil Market Risks ‘Big, Big Surplus’ in 2027, Rystad Warns",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-01T06:33:10Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaEJZd0x0blBaV3p6NEU1dVVPeFVXcVhpdUtyWVRJcnlLTWxKODhoRnV1TmxFdENjeXlJV2c2QkZUZWJnV3ZOZHM4RUJwRFN0eGdoY3ZpYkxEVVh5eURaN0dyRzRhMW5DMURDTkp4akcwRGVIdGhhbHZ3bExJNzdKNllseVN4cFlBbmNJYUpRU2h0SzJlVWJOZm1aaUFiZ2xzQ2JHYmE0NDdJcTVH?oc=5",
-   "title": "Opec+ reaffirms market stability, eyes 2027 output decisions",
-   "publisher": "Zawya (via Google News)",
-   "publishedAt": "2026-12-01T03:08:00Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/israels-netanyahu-calls-rally-unity-talks-break-down",
+   "title": "Israel's Netanyahu calls for rally as unity talks break down",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-01T06:30:45Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORTNvMnNycWdYRjVwVVNiSGV6YkxxeGRYV1A2bHkyMVBmX1MybzlaNk9MSEt6VE5wTkZGclZHMUdtNW83NzhGR0ZSLVNLZGliaW5SQXVpS2JueTFidGhtdTJaNGpIZUxkU2FHSVdCV2JfUGRMNTVMTDNTWUJoc012VGNKSDNGa2EyeExxSzRmRDlCQnpfZGFjTzgwd1ZPdjdF?oc=5",
-   "title": "Japan, Kuwait to expand joint crude oil stockpiling",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-01T02:14:00Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Climb-as-Iran-Intensifies-Attacks-on-Tankers.html",
+   "title": "Oil Prices Climb as Iran Intensifies Attacks on Tankers",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-01T06:00:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNU1BqTEFndWdJVnZwc05BaHdUSWhCT1JwUllLa2YydWhDMVY4emMtMTlTMnd1STdraVdOM2pIb0ZRd19VYzBmVHRvbU5jeDNnVTV1ZjktSjNjS1BlUVg5Vk40VGZYakFISVBtRlU3MXRiVlZJWmdkQTQxVGg3NUFjSzdoMjQzTXNpX2NxVVRwMNIBlwFBVV95cUxNVVJueGxqX2lUZmZXYXJGWE5FUzlhS1lVcmRMRGpqbUh3NVYySjZkQmpRbjktWnVTemJyWENoVW1SM0Ryak04cVZVVHowcU05Q3VfcDBraEFPTGhua1pYLWJhYTJFZGhZMUtnZnAwZWhrMmVYR2E2S2dYV3phS19Gb1NTTjNLeGY0RS05RmpaVUhMXzNnNHFr?oc=5",
+   "title": "Israel parliament passes key step to overturn Netanyahu's judicial reform",
+   "publisher": "Khaleej Times (via Google News)",
+   "publishedAt": "2026-12-01T05:35:34Z"
   }
  ]
 }
