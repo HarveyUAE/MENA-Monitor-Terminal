@@ -1,76 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30T23:45:58Z",
- "expiresAt": "2026-12-01T02:45:58Z",
+ "generatedAt": "2026-12-01T01:01:35Z",
+ "expiresAt": "2026-12-01T04:01:35Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza transition talks advance amid foreign troop proposal",
+   "headline": "Houthi Strike in Saudi Arabia and Iranian Blockade Warning Raise Gulf Risks",
    "what": {
-    "text": "Ynetnews reported Israel cleared the way for foreign troops as Trump met Board of Peace officials, while The Jerusalem Post reported the White House remains committed to Hamas disarmament.",
+    "text": "Al Jazeera reports Houthis claimed a drone strike hitting a Saudi gas facility, while Middle East Eye reports Iran's national security council stated Tehran is preparing to break a US naval blockade.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "If foreign troop deployments proceed contingent on disarmament, security arrangements could face pushback unless conflicting battlefield objectives are resolved (Ynetnews, The Jerusalem Post).",
+    "text": "If cross-border strikes on energy sites recur while Iran challenges US naval enforcement, regional energy installations and shipping corridors could experience renewed security disruption.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "watch": {
-    "text": "Responses from Israel and Hamas to the Board of Peace envoy's call to halt airstrikes and hospital use will test the viability of foreign deployment plans (The Times of Israel, Ynetnews).",
+    "text": "Official Saudi statements regarding facility damage and Iranian announcements detailing maritime steps to confront the US blockade will clarify whether escalation materializes.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "OPEC+ baseline deferral and Middle East exports test oil balance",
+   "headline": "Oil Steadies as Middle East Export Rebound Meets OPEC+ Baseline Delay",
    "what": {
-    "text": "Bloomberg reported oil steadied after its first monthly drop since June on recovering Middle East exports, while Energy Intelligence reported OPEC+ deferred a baseline decision as Iraq sought a higher quota.",
+    "text": "Bloomberg reports oil steadied following its first monthly drop since June as Middle East exports rose, while Energy Intelligence reports OPEC+ deferred a baseline decision amid Iraqi quota demands.",
     "refs": [
      3,
      4
     ]
    },
    "why": {
-    "text": "If recovering Middle East exports persist amid unresolved baselines, markets could face supply glut risks while expanding vessel capacity constrains tanker earnings (Bloomberg, Hellenic Shipping News).",
+    "text": "If recovering Middle East crude flows outpace demand while OPEC+ disputes baselines, markets could face a supply glut, potentially softening tanker earnings that Hellenic Shipping News reported at highs.",
     "refs": [
      3,
      5
     ]
    },
    "watch": {
-    "text": "Subsequent OPEC+ deliberations over baseline quotas and reported tanker earnings will indicate whether regional supply expansion persists (Energy Intelligence, Hellenic Shipping News).",
+    "text": "Subsequent OPEC+ determinations on baseline allocations and official Iraqi statements regarding OPEC participation will indicate whether crude supplies remain constrained.",
     "refs": [
-     4,
-     5
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XSE8wRnZlcmtteVRsa1BsbFFxZFMxbHJYXzNLeDFlb2FZMFVWSnJoR2ZsVG5MaWhYclpPLTZzamYzVy1Ca3JvcUhSaWVqc25QR3lSMmt3?oc=5",
-   "title": "Trump meets Board of Peace officials as Israel clears way for foreign troops in Gaza",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2026-11-30T23:39:51Z"
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack?traffic_source=rss",
+   "title": "Iran war live: Gas facility hit in Saudi Arabia, Houthis claim attack",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-01T00:00:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPajFhLVMzZjJIaVB3R1c1Wk4wTU9RWi11ZXVBUVpBY1FnYTBSX3A0NEY0dHFCODV0RlpCSGswXzhUZVJsSkdPN09XWnRKSU5Fb2owSDhQYURqNnBDM0NBdk1yOG91ZXF5OWZNTE05by15Qkdxek1NX0hiQ1JKbXY1QnU0OHFaV2lFQ0RFNTc4ZjBKNzRjZU5qQnIzTzNHOFhTdUdEbXdTZTR0cHZGOC1nMTlyb0pHeU1IblZ4UtIBwgFBVV95cUxOOFlpaS1kNzFDeTRGcUJnUmpFYTRIbmhPNTBvdm9idHhmbk1haXdsczRsLWVsRWp6RlQ4ZzlaVl9XTDZsVFZhaHktdWg0UGgyczRkOGtEeXpIaVB0MlZ2ZjVUYzFlVW50RXdjZlV3TUdYVUFMMDdPZW5CZDNvenc5bFI5V0tvbmhTYTJrcVpXb3p6YlNiU3VaaVFpMzF0MXdGZlRYU0p2ckRkNTRCay0zTmwwTXZRdVFqSGpCc3haNjZjZw?oc=5",
-   "title": "Top Board of Peace envoy: Israel must stop Gaza airstrikes, Hamas must stop using hospitals",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-11-30T23:33:12Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-prepared-break-us-blockade-says-top-security-official",
+   "title": "Iran prepared to ‘break US blockade’, says top security official",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-11-30T23:44:50Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1kUktVblBtLWhsUEljTUI4eE5rck5BQ1NtX3E5T3huZjFlWHA3LTdrbmlKWWtOMVdqdS1ZNC0ybTItZUx5SGtRSEt3UFVPNTJYdmptVl9va25ZUWxP?oc=5",
-   "title": "Trump briefed on Gaza plan, remains committed to Hamas disarmament, White House says",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-11-30T23:26:49Z"
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUTM1aFdnS3VUSk9pZGFlczNnbm9vM3hRTnJaTWF4R0pETlo4R1FuVUJhZjA3dFZhd1Y1UVliRzQ5ZnN6U3JLTXJXTFYtNmlfQXFkb2FmR05xckJfSEJWX0JJaFlFcFB6cjZmLTQ5S3BMT0dfMmFnYzN6VHA0OWJpclNsTnIzZERCbDNuZWtRTmp6TWFaR2ZpZ0xJcXd0YlRYa1VMRjdSOFhoMDVaSWdQVTFBOVdDSDRrS1VRb3E1RXIweTQ?oc=5",
+   "title": "EXCLUSIVE: Iraq denies intention to suspend OPEC membership, dispute with Saudi Arabia",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-11-30T23:06:40Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-11-30/latest-oil-market-news-and-analysis-for-dec-1",
