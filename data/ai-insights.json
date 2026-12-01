@@ -1,82 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T17:02:10Z",
- "expiresAt": "2026-12-01T20:02:10Z",
+ "generatedAt": "2026-12-01T18:00:58Z",
+ "expiresAt": "2026-12-01T21:00:58Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Qatari US-Iran Diplomacy Confronts Escalating Gulf Tensions",
+   "headline": "Israeli Opposition Leaders Form Coalition to Oust Netanyahu",
    "what": {
-    "text": "Middle East Eye reports Qatar is attempting to revive US-Iran talks, while Reuters reports an Iranian Revolutionary Guards official said Iran will soon carry out plans to counter a US blockade.",
+    "text": "Reuters and Al Jazeera reported that Eisenkot and Bennett struck coalition deals to oust Prime Minister Netanyahu, aiming to present a new government quickly to the Knesset.",
     "refs": [
-     1,
-     3
+     5,
+     6
     ]
    },
    "why": {
-    "text": "If Iranian forces initiate maritime actions to oppose the blockade, rising Gulf security frictions could disrupt diplomatic momentum and complicate Doha's mediation between Tehran and Washington.",
+    "text": "If approved, a government transition could alter Israel's approach to ongoing hostilities with Hezbollah and negotiations surrounding the conflict with Iran.",
     "refs": [
-     1,
-     3
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Diplomatic statements from Washington or Tehran addressing Qatari mediation, or public notices concerning Iranian counter-blockade maritime operations.",
+    "text": "Knesset scheduling notices and parliamentary confidence votes will confirm whether the new coalition secures the majority needed to take office.",
     "refs": [
-     1,
-     3
+     5,
+     6
     ]
    }
   },
   "markets": {
-   "headline": "Crude Benchmarks React to Gulf Shipping Attacks and Infrastructure Risks",
+   "headline": "Hormuz Shipping Incidents and Blacklist Risks Lift Crude Prices",
    "what": {
-    "text": "The National reported Brent crude rose near 5% after attacks on shipping in Hormuz, while OilPrice reported Brent slipped to $95 as traders focused on Houthi threats to Saudi energy infrastructure.",
+    "text": "Anadolu Agency reported oil prices jumped nearly 5% on Hormuz tanker incidents, while Lloyd's List reported widening enforcement threats from an Iranian maritime blacklist.",
     "refs": [
-     0,
-     2
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If maritime attacks in Hormuz persist or Houthi strikes hit Saudi facilities, heightened regional supply risks could inject sustained volatility into international crude markets.",
+    "text": "If transit threats escalate in the Strait of Hormuz, maritime shipping risks and crude supply disruptions could widen, as Iran warns against blocking its oil exports.",
     "refs": [
-     0,
-     2
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Maritime security incident alerts in the Strait of Hormuz, or official statements regarding damage to Saudi energy infrastructure.",
+    "text": "Maritime security advisories and reported tanker incidents in the Strait of Hormuz will show whether navigation risks and enforcement actions spread.",
     "refs": [
-     0,
-     2
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/01/oil-up-nearly-5-on-supply-concerns-amid-rising-regional-tension/",
-   "title": "Oil up nearly 5% on supply concerns amid rising regional tension",
-   "publisher": "The National",
-   "publishedAt": "2026-12-01T16:33:42Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/qatar-says-its-working-revive-us-iran-mou",
-   "title": "Qatar says it is working to revive US-Iran MoU",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-israel-attack-iran-clear-miscalculation-un-chief-says",
+   "title": "US-Israel attack on Iran a ‘clear miscalculation’, UN chief says",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-01T16:29:16Z"
+   "publishedAt": "2026-12-01T17:59:00Z"
   },
   {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Markets-Have-Become-Dangerously-Comfortable-With-Tanker-Attacks.html",
-   "title": "Oil Markets Have Become Dangerously Comfortable With Tanker Attacks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-01T16:15:00Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/if-we-dont-export-oil-no-one-else-can-irans-chief-negotiator-says",
+   "title": "'If we don’t export oil, no ⁠one ​else can,' Iran's chief negotiator says",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-01T17:49:44Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPODMtbVRRUjladG5fU0Eyc1J0VG9QX2haOTRZSkhDRzZUaFVqUV9BQ1pCXy1ESW9YOVVJck5Na0xaRWxOcDFzZUdrOTBEby1fT3poVVZPcjhwbTY0bHQ4b1UzVHUwT3Y3N21ZV3dCSUEzbjVTSmFoM3RScnVWUS02UDFUUkFiX2RmdlpXM1RaNGN4TXNKNGpMQnF4aGZJSU4yZmlYVjU5UXZWU3RFYnJBMFdJc0Y0SzhQdl9vY3oyQ2hQcmhrbHNyQmd3?oc=5",
-   "title": "Iran will soon carry out plans to counter US blockade, Guards' navy official says",
+   "url": "https://www.bbc.co.uk/news/articles/cqj6l9z18rn5o",
+   "title": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-01T17:47:29Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdXB4aGxhMldMZWwweXdKU3gtYlVTMWZFTVpGczhrNFdtbzkwV2lsQ1NGcU41R0hsUWo5T21LdnlMYU5tSXE2T3pzeVowSWt5U1VXZzdua1NJM1ctc1pld1RacHd6LWl2THJRNWRhN1dEV1p3c085ekptOGtoUUtrQWNSMHhzTjE3YTlOcFFDYzNhUXVCbHZ5SG1xY3VzTnkzOHZUcmQ5eGVZUE84LUZETVA0UEhVbDhSUl9jY2NrZ01hcnNpOGc?oc=5",
+   "title": "Iran’s Hormuz blacklist exposes political fault lines as enforcement threat widens",
+   "publisher": "Lloyd's List (via Google News)",
+   "publishedAt": "2026-12-01T17:37:38Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZ3o3SjVRX3h2RDV0ME1DbFM4N2FBSkZnTVFZaG5wcXFIS0M2Y0tJZTlfVFBEa2l1V283RnQtamhNS1ZjTVVSTVo1WTJoOHRHaHpjRXc0cjJrRndnRUJlSDI4S0RoT1hsOERPSnJGdDhaQzV5eVZiQnpaRnFIZUFhb05tM3d5N0I5d0t5Y0lLU2huR212VlJDam5tdEdpZ09fSzdxZENBeUJKNThsZjBv?oc=5",
+   "title": "Oil prices jump nearly 5% as Hormuz tanker incidents fuel supply fears",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-01T17:13:18Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObUQ3QkVoZ1lRa2FEOVV5MHBkaUJaWGZYUFB5TkVqdVA4VUNQQ2lJZzBtckFGSklFeUVmbFpFdGc5TnBFaGk4YXhyeF9SX0tFdE83azBQUjQzYlFfdkZ5LWNCOHkyU01FdUlxTHZaTzZ0WFZlVVFvLVNzZldnWkJJZkNSMml1cU9yNnN2aFliOWxEQS1GVnExWmVBaUJPbDNIdmt4ZVFELVBuWS1LcjdqeEQ4VTlYU1pYRHZMNA?oc=5",
+   "title": "Israel's Eisenkot closer to ousting Netanyahu after striking coalition deals",
    "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-01T15:55:47Z"
+   "publishedAt": "2026-12-01T16:58:08Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/israel-coalition-talks-live-eisenkot-bennett-unite-to-oust-netanyahu?traffic_source=rss",
+   "title": "Israel coalition talks live: Eisenkot, Bennett unite to oust Netanyahu",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-01T16:54:09Z"
   }
  ]
 }
