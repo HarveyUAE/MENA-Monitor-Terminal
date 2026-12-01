@@ -1,82 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T12:30:52Z",
- "expiresAt": "2026-12-01T15:30:52Z",
+ "generatedAt": "2026-12-01T13:30:46Z",
+ "expiresAt": "2026-12-01T16:30:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Settler Attacks on West Bank Churches Trigger Regional Friction",
+   "headline": "Iran Threatens Operational Moves to Break US Hormuz Blockade",
    "what": {
-    "text": "The Financial Times and Khaleej Times reported settler attacks on West Bank churches, prompting UAE demands for Israeli accountability and US calls to punish those responsible.",
+    "text": "The New Arab and Al-Monitor reported Iranian military officials are preparing imminent operations to break a US blockade, including potential targeting of US military and civilian assets.",
     "refs": [
-     0,
-     1
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If settler violence continues without accountability, diplomatic relations between Israel and Arab partners such as the UAE could suffer renewed strain, potentially chilling regional cooperation.",
+    "text": "If Iranian forces strike US assets or commercial vessels, the escalation could trigger armed engagement and severely disrupt maritime traffic through the Strait of Hormuz.",
     "refs": [
-     0,
-     1
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Formal announcements by Israeli authorities regarding investigations or punishment of those responsible would show whether international pressure leads to domestic enforcement.",
+    "text": "Official operational notices or incident reports released by the US military or Iran's Revolutionary Guards regarding Hormuz naval activities.",
     "refs": [
-     0,
-     1
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Mine Strikes Disrupt Regional Tanker Shipping",
+   "headline": "European LNG Inflows Rise as Buyers Seek Supply Outside Gulf",
    "what": {
-    "text": "Asharq Al-Awsat and The Jerusalem Post reported Iranian statements that three tankers hit naval mines and sank near the Strait of Hormuz, with the IRGC declaring it will counter a US blockade.",
+    "text": "OilPrice reported European gas prices fell as arbitrage drew non-Hormuz spot LNG, while Bloomberg reported global buyers are accelerating LNG expansion by seeking alternatives to Middle East supply.",
     "refs": [
-     2,
-     3
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If shipping routes near Hormuz face persistent mine hazards or military action, maritime insurance premiums and tanker transit security for Gulf energy trade could be materially disrupted.",
+    "text": "If buyers perceive persistent Middle East delivery risks, procurement could conditionally shift toward non-Gulf exporters, potentially altering regional trade routes and spot price dynamics.",
     "refs": [
-     2,
-     3
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Subsequent security notices from regional maritime authorities or further operational actions announced by Iran's IRGC would clarify the degree of disruption to Gulf shipping channels.",
+    "text": "Subsequent European TTF and Asian spot LNG price spread data, along with announcements of new long-term supply contracts outside the Middle East.",
     "refs": [
-     2,
-     3
+     0,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.ft.com/content/13660d15-7de0-4e40-8333-3722a2799839?syn-25a6b1a6=1",
-   "title": "Jewish settlers attack three churches in West Bank",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-01T12:27:35Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/TTF-Falls-to-91-as-Spot-LNG-Arbitrage-Favors-Europe-Over-Asia.html",
+   "title": "TTF Falls to $91 as Spot LNG Arbitrage Favors Europe Over Asia",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-01T13:30:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUDRzcjJ0RjdValhLd1RhaUJSdS1yQVAxa1VlZjFOUUNUV0taU24wcnZNVHFvNmZTMmc2RXhNUDh3QUpyalFEbVZNODVsNmttZnFhZl9CQlNla1NaNGJVR3J2VWJHSHJjcTZ0S1d4TnpScEU2S1c3ZWt0bE1Cdms3ZVk0MlRtTE04dE5VSzJieG3SAZgBQVVfeXFMTzhmLVMxN0tZUUw2aE1wTmhQRldpbjBtOXVlcDFlWTd3cEU3Z2c5ZGF0Mm1UVUhsRUFTVGVEajNHOWRNZDFDUUF6QVFxTHVwdkJUTjQ3YkJoTlZpbFJkbThhRWFMNXdCRlUzVGlYazdXM3U2dndCNll4M09pTXdwcHQxV3FZWXVhODJDSU5nak5xeUVUOWNxbng?oc=5",
-   "title": "UAE demands Israel takes 'full responsibility' for settler attacks on West Bank churches",
-   "publisher": "Khaleej Times (via Google News)",
-   "publishedAt": "2026-12-01T12:16:32Z"
+   "url": "https://www.newarab.com/analysis/irans-hormuz-missiles-focus-tehran-vows-break-blockade",
+   "title": "Iran's Hormuz missiles in focus as Tehran vows to break blockade",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-01T13:15:35Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNX3JOeHdIVS04cnpaRFp3T0MxeGJQWVg5eElhTExyUmp2b2NIWFNDNXdlYjVUcnM1c011d2VBR1cwaE1UVTJ4RHVVb1M1XzVzU1JKTlhpMFhtSDZKa0ttQ3hIcDB6MXVfa1hGNy0xV3V6MHZsU2Z1Smg5RzFvNUxnT3ExT2NuX2puYk1YQU1SMFlfR2NXOGpEZHRZRTNHTDFS?oc=5",
-   "title": "Iran Says Three Tankers Hit Naval Mines Near Strait of Hormuz",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-01T12:06:22Z"
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-01/lng-growth-quickens-as-buyers-look-beyond-middle-east",
+   "title": "LNG Growth Quickens as Buyers Look Beyond Middle East",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-01T12:51:53Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mLVJzaXBxcTVwYm9kUVNkd3NVc1dxUzQtRXEzdXpEN2FfcnVBZlpfeUhwTFFNMHNhSGN0Y2NqWjN4REFNYXNaVVp2N1B6VDJlU1N4bmVMbG1yZnlqVWdjTmdHTkw2TnU0clE?oc=5",
-   "title": "Three oil tankers sink in Hormuz as Iran's IRGC says it will counter US blockade",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-01T11:59:50Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-will-soon-carry-out-plans-counter-us-blockade-guards-navy-official-says",
+   "title": "Iran will soon carry out plans to counter US blockade, Guards' navy official says",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-01T12:46:29Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-has-drawn-military-and-non-military-options-counter-us",
+   "title": "Iran says it has drawn up military and non-military options to counter US blockade",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-01T12:41:46Z"
   }
  ]
 }
