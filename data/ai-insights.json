@@ -1,53 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T05:01:35Z",
- "expiresAt": "2026-12-01T08:01:35Z",
+ "generatedAt": "2026-12-01T06:00:46Z",
+ "expiresAt": "2026-12-01T09:00:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Deliberations on Iran Strikes Face Political and US Resistance",
+   "headline": "Gaza Truce Under Pressure After Reported Fire and Disarmament Demands",
    "what": {
-    "text": "Benjamin Netanyahu sought backing for Iran strikes this week, but faces resistance from Donald Trump and stalled unity talks with Gadi Eisenkot, Iran International and Gulf News report.",
+    "text": "The Times of Israel reported the IDF said troops came under fire in Gaza, while Middle East Eye reported US envoy Jared Kushner called on Hamas to disarm and fulfill commitments.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If unity negotiations remain unresolved and US opposition continues, Israeli strike plans could be postponed, potentially altering the strategic window Netanyahu warned could narrow.",
+    "text": "Recurrent clashes and contested disarmament terms could undermine the ceasefire if both sides fail to maintain their agreed commitments, per reports.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Announcements on Israeli coalition negotiations or public policy shifts from Washington would indicate whether political consensus for military action is materialising.",
+    "text": "Briefings by the peace envoy to US congressional leaders on Gaza progress will test political support for the process amid planned probes, per The Times of Israel.",
     "refs": [
-     0,
-     1
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Middle East Disruptions and Blockade Threats Lift Crude Markets",
+   "headline": "Gulf Producers Expand Oil Storage Ties and Launch Upstream Bids",
    "what": {
-    "text": "Reuters reports oil edged higher as Mideast disruptions countered supply glut concerns, while Middle East Eye reports Iran is preparing to break a US naval blockade.",
+    "text": "Reuters reported Japan and Kuwait will expand joint crude oil stockpiling, while Zawya reported OPEC+ reaffirmed market stability and is eyeing 2027 output decisions.",
     "refs": [
-     2,
-     3
+     5,
+     4
     ]
    },
    "why": {
-    "text": "If Iranian attempts to confront the US blockade lead to naval confrontations, maritime trade friction could increase, potentially tightening risk premiums on regional energy supplies.",
+    "text": "Closer reserve ties and long-term output planning could provide supply security buffers for major Asian buyers if energy market disruptions arise, reports indicate.",
     "refs": [
-     2,
-     3
+     5,
+     4
     ]
    },
    "watch": {
-    "text": "Official naval advisories, reported shipping incidents in Gulf waters, or announcements of supply interruptions would show if disruption concerns are materialising.",
+    "text": "Adnoc's contest for four EPC contracts at a major oilfield expansion will signal regional upstream capital spending, according to Upstream Online.",
     "refs": [
-     2,
      3
     ]
    }
@@ -55,28 +53,40 @@
  },
  "sources": [
   {
-   "url": "https://www.iranintl.com/en/202612016142",
-   "title": "Netanyahu struggles to secure backing for renewed Iran strikes",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-01T04:46:34Z"
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVHowVHY1Znc5OTlQczc1LUVVcEVidW51XzY0SW1SVHlmMC1pOEItc054TmZsQ191M0thLVBLWG5PZExGMklmcnpLSWhZM1hxN3gwaWk0V1BoTG54RzFnRWpEYTMyTFV5Mk9NQldySEVkYjZMeG5nR0lSa3QwQ3NoTXZOdVRjNGtYUmZaeTdJdjdVc3dQT2xOaWxPcjYwSi1aMHlQWXlxQ18zd0kxYnB2UHNubzV0cE5DbmJCUjB3QQ?oc=5",
+   "title": "IDF says troops came under fire in Gaza yesterday: ‘Violation of the ceasefire’",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-01T05:42:39Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/netanyahu-asked-rival-eisenkot-to-back-iran-strike-this-week-1.500766924",
-   "title": "Netanyahu asked rival Eisenkot to back Iran strike this week",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-01T03:58:27Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1pjbVE1Uk82SDN1by1Iamp2U0JmR0lXb0lDRkpuQnVjSzljeVlhNF9mYVZFSFFaOEI4Q0NlWDRyM0xBVVc5eGtVblA0bkhndUk5YThtZHdTSTcyMW1oTVQ0WXhyTWU1RG9nd0REd3diQmxTcFhDOGs0Y1hMVVRRUDNSQjIxSlhXWEZ0QkFoUEQzN3dRS2N1eHY4cVN0Z1VEaU1yeDNZNlhfZjFQcmhnbG1Pd0UyT28?oc=5",
-   "title": "Oil edges higher as Mideast disruptions counter supply glut concern",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-01T01:45:00Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-prepared-break-us-blockade-says-top-security-official",
-   "title": "Iran prepared to ‘break US blockade’, says top security official",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-envoy-kushner-calls-hamas-disarm",
+   "title": "US envoy Kushner calls on Hamas to disarm",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-11-30T23:44:50Z"
+   "publishedAt": "2026-12-01T05:26:44Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPM2UwMjZwRGwwWmt6Z3l6RjA0UVl4aXdtU1M1NlEyS09XUVozd1paOXV4MDdKQzlQY3hDMFN5RU1hbjhYWlJTRkRFRnZ5RDhkY2sxc3V1X0VBM19oNnBEWVdZZUZWX2lGSWNnRlZrMmRTZS1OaHVFQWdtemczVEdjb2loRThIenNDMWxEdUh3ZVFZNTdYVi1ORVlTNzU3bW9QYy1IZE9Md2Y0NVVSbHZHY011WWJKeTFvTFJnMGlYUXRwcHdTTmxla0Y2MGZzcTZCWTdJWjBhN21mUGtFX3l4d2JR?oc=5",
+   "title": "Board of Peace envoy to brief congressional leaders on Gaza progress as Democrats set to probe Kushner",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-01T04:31:12Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQLWFIZHNEVy1XNWNRUHpCVU1hTFFvZ0pIaWdOWWZsTldBaGtsWno2V1dJOThXTTdJRmtlMUZtZTFncXBNN0hfcnZNNmxSSnVMZmRBSVFoWlBWTHJXQzc1SDE5LVJtTjFoRUFscUNLamdWdHpQc2hPYzVieHRmS28zQlkxMFlPVi15ejJ2M2tTMWdia05QZjhaUUNnT2VUM0d0a0hnYzhSdjhZSHJNUVNvMm9WR1JaRXJycWo3UTRpWF9wVU9fbkZIZFktZkYxZVlUWDJ0OVlIbmFsR1pW?oc=5",
+   "title": "Adnoc launches contest for four EPC contracts at major oilfield expansion",
+   "publisher": "Upstream Online (via Google News)",
+   "publishedAt": "2026-12-01T03:22:26Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaEJZd0x0blBaV3p6NEU1dVVPeFVXcVhpdUtyWVRJcnlLTWxKODhoRnV1TmxFdENjeXlJV2c2QkZUZWJnV3ZOZHM4RUJwRFN0eGdoY3ZpYkxEVVh5eURaN0dyRzRhMW5DMURDTkp4akcwRGVIdGhhbHZ3bExJNzdKNllseVN4cFlBbmNJYUpRU2h0SzJlVWJOZm1aaUFiZ2xzQ2JHYmE0NDdJcTVH?oc=5",
+   "title": "Opec+ reaffirms market stability, eyes 2027 output decisions",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-01T03:08:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORTNvMnNycWdYRjVwVVNiSGV6YkxxeGRYV1A2bHkyMVBmX1MybzlaNk9MSEt6VE5wTkZGclZHMUdtNW83NzhGR0ZSLVNLZGliaW5SQXVpS2JueTFidGhtdTJaNGpIZUxkU2FHSVdCV2JfUGRMNTVMTDNTWUJoc012VGNKSDNGa2EyeExxSzRmRDlCQnpfZGFjTzgwd1ZPdjdF?oc=5",
+   "title": "Japan, Kuwait to expand joint crude oil stockpiling",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-01T02:14:00Z"
   }
  ]
 }
