@@ -1,94 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T07:01:00Z",
- "expiresAt": "2026-12-01T10:01:00Z",
+ "generatedAt": "2026-12-01T08:01:56Z",
+ "expiresAt": "2026-12-01T11:01:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Shifts as Trump Reaches Out to Eisenkot",
+   "headline": "Tanker Mine Strikes and Blockade Threat Heighten Gulf Transit Risks",
    "what": {
-    "text": "Al-Monitor and Middle East Eye reported US President Trump held a call with coalition hopeful Gadi Eisenkot after unity talks broke down, leaving Benjamin Netanyahu fighting for political survival.",
+    "text": "The IRGC Navy said two tankers hit mines off Oman's Musandam, while Iranian officials said Iran plans to counter a US naval blockade soon, according to Middle East Eye and The New Arab.",
+    "refs": [
+     1,
+     2
+    ]
+   },
+   "why": {
+    "text": "If Iranian counter-blockade actions expand or mine incidents recur near Khasab Port, regional commercial shipping routes could face increased disruption and naval friction.",
+    "refs": [
+     1,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Public notices or statements from Iranian authorities or US naval forces detailing subsequent maritime operations would test potential escalation.",
+    "refs": [
+     1,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Gulf Producers Expand Crude Oil Storage Partnerships With Japan",
+   "what": {
+    "text": "Kuwait and the UAE agreed to expand strategic crude storage in Japan, with Kuwait raising stockpiles to 4 million barrels, according to Asharq Al-Awsat and Gulf News.",
     "refs": [
      0,
      3
     ]
    },
    "why": {
-    "text": "If Eisenkot successfully forms a government, it could conclude Netanyahu's tenure, potentially shifting Israel's domestic policy agenda and coordination with Washington.",
+    "text": "If additional crude reserves are established in Japan, Gulf exporters could fortify bilateral trade ties while shielding energy deliveries from Middle Eastern supply disruptions.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "watch": {
-    "text": "Next formal announcements regarding coalition agreements or parliamentary steps regarding judicial reforms.",
+    "text": "Official notices from Japanese or Gulf energy authorities regarding the operational deployment and final capacity allocations for the storage facilities.",
     "refs": [
-     3,
-     5
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz Tanker Incidents Lift Oil Despite Long-Term Surplus Risk",
-   "what": {
-    "text": "OilPrice reported crude climbed as Iran intensified tanker attacks in the Strait of Hormuz, while Bloomberg cited a Rystad warning that a major 2027 surplus could drag prices lower and prompt OPEC+ cuts.",
-    "refs": [
-     2,
-     4
-    ]
-   },
-   "why": {
-    "text": "If maritime disruptions in Hormuz escalate, shipping risks and crude prices could rise near-term, though projected supply surpluses could limit sustained upward momentum.",
-    "refs": [
-     2,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Next official announcements on OPEC+ output policy and reported changes in Strait of Hormuz transit security.",
-    "refs": [
-     2,
-     4
+     0,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-holds-first-official-phone-call-israels-eisenkot",
-   "title": "Trump holds first official phone call with Israel's Eisenkot",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaFNybHYxUHlIMXNxTHZSd3FabVpKQXF6RXRjSWEyWFJqN0JFWjVGbGNjWk1QYV9QYVNQd2dlakhoUUg0Slo1RVIzMUwwY2U2cVN3cjg3MFRuRHhBZXNZbEQ1aUxSU2M3SjZUaU5XSUY0NHY0NFNtalI2akFnaHo0R2tMdUNOVHhDclFVQlNGTGd2RHRVc3paYmVweXNWR1V0Sm5OTHlvMm1VUFZWeUE?oc=5",
+   "title": "Kuwait, Japan to Expand Joint Crude Oil Stockpiling to 4 Million Barrels",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-01T07:53:46Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/iran-says-counter-us-naval-blockade-soon",
+   "title": "Iran says to counter US naval blockade 'soon'",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-01T07:47:40Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-navy-says-two-tankers-hit-naval-mines-coast-omans-musandam",
+   "title": "IRGC Navy says two tankers hit naval mines off the coast of Oman's Musandam",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-01T06:54:57Z"
+   "publishedAt": "2026-12-01T07:36:07Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-speaks-trump-coalition-talks-gain-steam",
-   "title": "Israel's Eisenkot speaks with Trump as coalition talks gain steam",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-01T06:46:37Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/global-oil-market-risks-big-big-surplus-in-2027-rystad-warns",
-   "title": "Global Oil Market Risks ‘Big, Big Surplus’ in 2027, Rystad Warns",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-01T06:33:10Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/israels-netanyahu-calls-rally-unity-talks-break-down",
-   "title": "Israel's Netanyahu calls for rally as unity talks break down",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-01T06:30:45Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Climb-as-Iran-Intensifies-Attacks-on-Tankers.html",
-   "title": "Oil Prices Climb as Iran Intensifies Attacks on Tankers",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-01T06:00:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNU1BqTEFndWdJVnZwc05BaHdUSWhCT1JwUllLa2YydWhDMVY4emMtMTlTMnd1STdraVdOM2pIb0ZRd19VYzBmVHRvbU5jeDNnVTV1ZjktSjNjS1BlUVg5Vk40VGZYakFISVBtRlU3MXRiVlZJWmdkQTQxVGg3NUFjSzdoMjQzTXNpX2NxVVRwMNIBlwFBVV95cUxNVVJueGxqX2lUZmZXYXJGWE5FUzlhS1lVcmRMRGpqbUh3NVYySjZkQmpRbjktWnVTemJyWENoVW1SM0Ryak04cVZVVHowcU05Q3VfcDBraEFPTGhua1pYLWJhYTJFZGhZMUtnZnAwZWhrMmVYR2E2S2dYV3phS19Gb1NTTjNLeGY0RS05RmpaVUhMXzNnNHFr?oc=5",
-   "title": "Israel parliament passes key step to overturn Netanyahu's judicial reform",
-   "publisher": "Khaleej Times (via Google News)",
-   "publishedAt": "2026-12-01T05:35:34Z"
+   "url": "https://gulfnews.com/business/markets/uae-and-japan-deepen-energy-ties-with-adnoc-oil-storage-deals-1.500767137",
+   "title": "UAE and Japan deepen energy ties with ADNOC oil storage deals",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-01T07:11:54Z"
   }
  ]
 }
