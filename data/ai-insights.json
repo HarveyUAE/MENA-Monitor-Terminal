@@ -1,70 +1,74 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T19:18:31Z",
- "expiresAt": "2026-12-01T22:18:31Z",
+ "generatedAt": "2026-12-01T20:17:00Z",
+ "expiresAt": "2026-12-01T23:17:00Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Faces Unrest Over Hezbollah Explosives Referral",
+   "headline": "Deadly Beirut protests follow Hezbollah court referral",
    "what": {
-    "text": "Lebanon's government referred a Hezbollah explosives smuggling case to the Judicial Council, sparking street clashes and blocked roads in Beirut, Middle East Eye and AP News report.",
+    "text": "Reuters and Middle East Eye report Hezbollah supporters blocked roads in Beirut and a soldier died after the government referred an explosives smuggling case to court.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If street demonstrations and clashes over weapons votes widen, civil stability and government cohesion could face heightened strain, reporting by AP News and Al Jazeera indicates.",
-    "refs": [
-     0,
-     3
-    ]
-   },
-   "watch": {
-    "text": "Upcoming proceedings by Lebanon's Judicial Council and parliament votes on weapons will indicate the depth of domestic confrontation, AP News and Middle East Eye report.",
+    "text": "If protests escalate following the soldier's death, cabinet friction could intensify and test domestic stability, based on reporting by Al Arabiya and Middle East Eye.",
     "refs": [
      0,
      1
+    ]
+   },
+   "watch": {
+    "text": "Court proceedings concerning the 13 accused smugglers or further road blockades in Beirut will signal whether unrest persists, per Reuters and Middle East Eye.",
+    "refs": [
+     0,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Iranian Threats to Gulf Infrastructure Pressure Energy Routes",
+   "headline": "Iranian Gulf threats raise risks for regional crude transit",
    "what": {
-    "text": "Tehran has threatened Persian Gulf pipelines, terminals, and tankers while expanding a Hormuz blacklist under a US blockade, OilPrice and Lloyd's List report.",
+    "text": "OilPrice reports Iran has threatened to attack tankers, export terminals, and pipelines across the Persian Gulf if the US continues blocking Iranian crude shipments.",
     "refs": [
-     2,
-     6
+     3
     ]
    },
    "why": {
-    "text": "If maritime traffic or Gulf infrastructure is attacked, crude transit beyond Hormuz could encounter operational disruptions, conditional on threats cited by OilPrice and Middle East Eye.",
+    "text": "If Washington maintains its refusal to seek a diplomatic deal as reported by Middle East Eye, sustained export enforcement could risk retaliatory disruptions to Gulf energy flows.",
     "refs": [
-     2,
+     3,
      4
     ]
    },
    "watch": {
-    "text": "Next steps in US naval blockade enforcement and Iranian Hormuz blacklist measures will show shipping risk levels, according to Lloyd's List and The National.",
+    "text": "Announcements of US measures against Iranian tankers or reported moves against Gulf terminals will test the likelihood of transit disruptions, per OilPrice.",
     "refs": [
-     5,
-     6
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNS3gyTVZSYmNydmtHRkd5VzB6ZEEwS3JqVmtMd1JGaGdEemxEQ0p0NjNDMndhelNUcFF1ZkxfTTdGaURodElZd2JTZzFHNDFuRGMxQ2F6MUc5ZEtKMXpRWG5Oc05DZFpZejRqemFtdmFMSzNKQVB6bmZ5YjN0VjNFYTlvdVpvQy0yODFLQ3hxQ3d2YUpBeUQtU2pBTUxudnVIa2FkalRRbDFQUUJSbzlFTnptRHNmZU52Z1FXQnJ0Q1J5dGtGbkNreW9acjY2X0Zk?oc=5",
-   "title": "Hezbollah supporters block roads, clash with security forces over weapons vote",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-01T18:51:00Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-army-says-soldier-died-beirut-protests",
+   "title": "Lebanese army says soldier died in Beirut protests",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-01T19:41:06Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hezbollah-supporters-block-roads-after-government-refers-explosives-top",
-   "title": "Hezbollah supporters block roads after government refers explosives to top judicial body",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-01T18:36:25Z"
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmdVVVhOUmk1N04yRnNlLU9zaTFQZm4wTHczY1BfVjVBNXZyRDhvRWh2VTRMVW11NU5naVVObXNMaEk3QnNkSUNHTl9ZS3pLNmdzMDlrX1ZzT3VjTjZSMjdmRWE4MnZGMXpBR0x0elJoU0Y1TXFSRGFGcXFYQkRaR0pTOGkxM3k0S0pPcm14TlYxWTY3Z2pfVXBrdUJFWUVOVUhBWXFoU3JSWXlCOVFzNmRxb1J6TGV1b09TelVBeWJ1QjVGZ3VZSkRZRWVMT2JNTnk00gHYAUFVX3lxTFBVdWdydnBYbldsYkNwVEFZaE9NSUUyVTBPWThRUklxa1o0Z0tvM0tDWng1VHB2RXpObUlfTWxfR0RpV2w0T3RTdTJoRFVPOGZyUnhpQ0NkajdPU1hWYkwyM2NGWHh0Nk9EQkxRZmxFZXJzRkhjWVZOb2QzWXU5LXhqYU9wU2JJeEJhN3lGZlNHd1N2RHI5Sy1kWlJWQ2RpZUoxbEJNa29DbUxoS2c5eDVRZUhEZUM2bk1TVHFyX1hYSWdzQi1fZkQ1UkhXdExfaE14Y1lBclBmZQ?oc=5",
+   "title": "Lebanon PM condemns ‘criminal act’ after soldier killed during Hezbollah protests",
+   "publisher": "Al Arabiya English (via Google News)",
+   "publishedAt": "2026-12-01T19:26:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQakRQOEFsblM4YWNFMlFEUmptMXl0WUpTOTZFSlhybUdGbGg4Xy1ZTVlnT3VjN3VsY0NHb3cxRnpOTDZVTlBraHQ4OWl6Y0JtT0hETHFwRE1XeDM2b1hlUWZ0SFR4SjNBZjN1MjdLa0ZXeXBCNnp1NDd3d092X1RWNFhoZ3hmUHQ1VzdFdm15Z0RUdVFscGpzQjNKNmk0cWFxN25Gei1ReTRwMmRFQXl4MEdOTjRnNXNmVWVoRjdBdHJtSndndk5wak9LVQ?oc=5",
+   "title": "Roads blocked in Beirut protest as government refers Hezbollah explosives case to court",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-01T19:06:55Z"
   },
   {
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Threatens-Oil-Pipelines-and-Export-Terminals-Across-the-Gulf.html",
@@ -73,28 +77,10 @@
    "publishedAt": "2026-12-01T18:30:00Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/1/protests-erupt-as-lebanon-refers-hezbollah-case-to-judicial-council?traffic_source=rss",
-   "title": "Protests erupt as Lebanon refers Hezbollah case to Judicial Council",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-01T18:20:59Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/if-we-dont-export-oil-no-one-else-can-irans-chief-negotiator-says",
-   "title": "'If we don’t export oil, no ⁠one ​else can,' Iran's chief negotiator says",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-says-us-not-looking-deal-iran",
+   "title": "Trump says US ‘not looking’ for a deal with Iran",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-01T17:49:44Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/business/economy/2026/12/01/report-casts-doubt-on-us-economic-pressure-forcing-iranian-concessions/",
-   "title": "Report casts doubt on US economic pressure forcing Iranian concessions",
-   "publisher": "The National",
-   "publishedAt": "2026-12-01T17:46:14Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdXB4aGxhMldMZWwweXdKU3gtYlVTMWZFTVpGczhrNFdtbzkwV2lsQ1NGcU41R0hsUWo5T21LdnlMYU5tSXE2T3pzeVowSWt5U1VXZzdua1NJM1ctc1pld1RacHd6LWl2THJRNWRhN1dEV1p3c085ekptOGtoUUtrQWNSMHhzTjE3YTlOcFFDYzNhUXVCbHZ5SG1xY3VzTnkzOHZUcmQ5eGVZUE84LUZETVA0UEhVbDhSUl9jY2NrZ01hcnNpOGc?oc=5",
-   "title": "Iran’s Hormuz blacklist exposes political fault lines as enforcement threat widens",
-   "publisher": "Lloyd's List (via Google News)",
-   "publishedAt": "2026-12-01T17:37:38Z"
+   "publishedAt": "2026-12-01T18:27:23Z"
   }
  ]
 }
