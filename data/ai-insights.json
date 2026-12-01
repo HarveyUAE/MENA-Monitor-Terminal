@@ -1,70 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T01:01:35Z",
- "expiresAt": "2026-12-01T04:01:35Z",
+ "generatedAt": "2026-12-01T02:00:56Z",
+ "expiresAt": "2026-12-01T05:00:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Houthi Strike in Saudi Arabia and Iranian Blockade Warning Raise Gulf Risks",
+   "headline": "Gaza Stabilisation Plan Advances Amid Board of Peace Consultations",
    "what": {
-    "text": "Al Jazeera reports Houthis claimed a drone strike hitting a Saudi gas facility, while Middle East Eye reports Iran's national security council stated Tehran is preparing to break a US naval blockade.",
+    "text": "The New Arab reports Israel approved a pilot Gaza stabilisation force with Moroccan and Ugandan troops, while The Jerusalem Post notes the White House said Donald Trump was briefed on the Gaza plan.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "why": {
-    "text": "If cross-border strikes on energy sites recur while Iran challenges US naval enforcement, regional energy installations and shipping corridors could experience renewed security disruption.",
+    "text": "The deployment may test peacekeeping viability, though regional stability could falter if airstrikes persist and Hamas disarmament remains unresolved, according to The Times of Israel and The New Arab.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Official Saudi statements regarding facility damage and Iranian announcements detailing maritime steps to confront the US blockade will clarify whether escalation materializes.",
+    "text": "Outcomes from Trump's convened Board of Peace meetings and envoy talks will indicate whether stabilisation plans proceed, according to The New York Times and The New Arab.",
     "refs": [
      0,
-     1
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Oil Steadies as Middle East Export Rebound Meets OPEC+ Baseline Delay",
+   "headline": "OPEC+ Defers Baseline Decisions Amid Quota Debates and Glut Risks",
    "what": {
-    "text": "Bloomberg reports oil steadied following its first monthly drop since June as Middle East exports rose, while Energy Intelligence reports OPEC+ deferred a baseline decision amid Iraqi quota demands.",
+    "text": "Energy Intelligence reports OPEC+ deferred its baseline decision as Iraq sought a higher quota, while Middle East Eye reports Saudi Arabia's energy minister insisted the group is not breaking up.",
     "refs": [
-     3,
-     4
+     6,
+     7
     ]
    },
    "why": {
-    "text": "If recovering Middle East crude flows outpace demand while OPEC+ disputes baselines, markets could face a supply glut, potentially softening tanker earnings that Hellenic Shipping News reported at highs.",
+    "text": "Persistent quota disagreements could strain group cohesion, while recovering Middle East exports could exacerbate global oil supply glut risks, according to Bloomberg and Energy Intelligence.",
     "refs": [
-     3,
-     5
+     5,
+     6
     ]
    },
    "watch": {
-    "text": "Subsequent OPEC+ determinations on baseline allocations and official Iraqi statements regarding OPEC participation will indicate whether crude supplies remain constrained.",
+    "text": "Official OPEC+ baseline decisions and any further statements from Iraq on its membership intentions will test bloc unity, following denials reported by Reuters and Energy Intelligence.",
     "refs": [
-     2,
-     4
+     4,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack?traffic_source=rss",
-   "title": "Iran war live: Gas facility hit in Saudi Arabia, Houthis claim attack",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-01T00:00:00Z"
+   "url": "https://www.newarab.com/news/gaza-peace-board-eyes-next-steps-trump-meet-officials",
+   "title": "Gaza peace board eyes next steps as Trump to meet officials",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-11-30T23:41:20Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-prepared-break-us-blockade-says-top-security-official",
-   "title": "Iran prepared to ‘break US blockade’, says top security official",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-11-30T23:44:50Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPajFhLVMzZjJIaVB3R1c1Wk4wTU9RWi11ZXVBUVpBY1FnYTBSX3A0NEY0dHFCODV0RlpCSGswXzhUZVJsSkdPN09XWnRKSU5Fb2owSDhQYURqNnBDM0NBdk1yOG91ZXF5OWZNTE05by15Qkdxek1NX0hiQ1JKbXY1QnU0OHFaV2lFQ0RFNTc4ZjBKNzRjZU5qQnIzTzNHOFhTdUdEbXdTZTR0cHZGOC1nMTlyb0pHeU1IblZ4UtIBwgFBVV95cUxOOFlpaS1kNzFDeTRGcUJnUmpFYTRIbmhPNTBvdm9idHhmbk1haXdsczRsLWVsRWp6RlQ4ZzlaVl9XTDZsVFZhaHktdWg0UGgyczRkOGtEeXpIaVB0MlZ2ZjVUYzFlVW50RXdjZlV3TUdYVUFMMDdPZW5CZDNvenc5bFI5V0tvbmhTYTJrcVpXb3p6YlNiU3VaaVFpMzF0MXdGZlRYU0p2ckRkNTRCay0zTmwwTXZRdVFqSGpCc3haNjZjZw?oc=5",
+   "title": "Top Board of Peace envoy: Israel must stop Gaza airstrikes, Hamas must stop using hospitals",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-11-30T23:34:46Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSi16SENJQUdwNDc5UGJlUktoTmpuZkF2TlROU1pxbFd2Q3UyWGk4T0ViNU0tMDFHM3lVamY0OUlxaGM4Z0NZSUtVRVZUUUZxbUlSZHVEbklfd0tVY2JGUnktYTNzZ2lXQ2tDX29EOXpyRThQVmVheXRUWEhaSENEY0M3dlotOEs5dGc?oc=5",
+   "title": "Held Back on Gaza Deal, Trump Convenes Board of Peace",
+   "publisher": "The New York Times (via Google News)",
+   "publishedAt": "2026-11-30T23:28:16Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1kUktVblBtLWhsUEljTUI4eE5rck5BQ1NtX3E5T3huZjFlWHA3LTdrbmlKWWtOMVdqdS1ZNC0ybTItZUx5SGtRSEt3UFVPNTJYdmptVl9va25ZUWxP?oc=5",
+   "title": "Trump briefed on Gaza plan, remains committed to Hamas disarmament, White House says",
+   "publisher": "The Jerusalem Post (via Google News)",
+   "publishedAt": "2026-11-30T23:26:49Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUTM1aFdnS3VUSk9pZGFlczNnbm9vM3hRTnJaTWF4R0pETlo4R1FuVUJhZjA3dFZhd1Y1UVliRzQ5ZnN6U3JLTXJXTFYtNmlfQXFkb2FmR05xckJfSEJWX0JJaFlFcFB6cjZmLTQ5S3BMT0dfMmFnYzN6VHA0OWJpclNsTnIzZERCbDNuZWtRTmp6TWFaR2ZpZ0xJcXd0YlRYa1VMRjdSOFhoMDVaSWdQVTFBOVdDSDRrS1VRb3E1RXIweTQ?oc=5",
@@ -85,10 +97,10 @@
    "publishedAt": "2026-11-30T22:34:10Z"
   },
   {
-   "url": "https://www.hellenicshippingnews.com/strong-crude-tanker-rates-meet-a-growing-shipyard-orderbook/",
-   "title": "Strong crude tanker rates meet a growing shipyard orderbook",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-11-30T22:00:59Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-energy-minister-says-opec-not-breaking",
+   "title": "Saudi energy minister says 'Opec is not breaking up'",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-11-30T22:21:53Z"
   }
  ]
 }
