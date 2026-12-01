@@ -1,94 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T03:00:47Z",
- "expiresAt": "2026-12-01T06:00:47Z",
+ "generatedAt": "2026-12-01T04:00:42Z",
+ "expiresAt": "2026-12-01T07:00:42Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Strait of Hormuz Tensions Rise Amid Iran Blockade Dispute",
+   "headline": "Israel strike proposal and Iranian blockade warning heighten regional risks",
    "what": {
-    "text": "The Wall Street Journal reports Iran is attacking tugboats keeping Hormuz open, while Al Jazeera reports Iran's navy commander said Tehran will soon take new actions at sea to counter a US naval blockade.",
+    "text": "Gulf News reported Netanyahu sought backing for a strike on Iran, while Middle East Eye reported an Iranian official said Tehran is preparing to break a crippling US naval blockade.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If attacks on maritime support vessels spread, commercial navigation through the strait could face disruption, potentially prompting international naval interventions or altered shipping transit protocols.",
+    "text": "If Israeli military action is launched or Iran challenges naval enforcement, regional conflict could escalate into wider maritime and cross-border confrontations.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Further statements from Iranian military officials or operational notices from maritime security authorities would clarify whether new naval steps or vessel escort measures are deployed.",
+    "text": "Official updates on Israeli coalition talks regarding military action or verified Iranian measures responding to the naval blockade.",
     "refs": [
-     1,
-     2
-    ]
-   }
-  },
-  "markets": {
-   "headline": "OPEC+ Defers Output Baseline as Iraq Quota Talks Continue",
-   "what": {
-    "text": "Energy Intelligence reports OPEC+ deferred a baseline decision as Iraq pushes for a higher quota, while Reuters reports Iraq denied intending to suspend its OPEC membership or having a dispute with Saudi Arabia.",
-    "refs": [
-     3,
-     5
-    ]
-   },
-   "why": {
-    "text": "If unresolved baseline terms hinder output consensus, crude supply coordination could weaken as Bloomberg notes recovering Middle East exports have already raised the possibility of a global supply glut.",
-    "refs": [
-     4,
-     5
-    ]
-   },
-   "watch": {
-    "text": "Subsequent official communiqués from OPEC+ or statements from Iraq's oil ministry would show whether member states reach an agreement on production baselines and national quotas.",
-    "refs": [
-     3,
-     5
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNnVuQmRZaUdMV0RCMndwVDc2R2RIQmRmeTBXVjBFWGJyem1sUVFyQXNRZDhiSDFxVTk2QUx3YTZhQ04weEE0Z213QUFfUXVWZG9GTVhyX1doeGppLVBmdnlsdUUwS0lmNTQ2S2JEVUpHODAzVFViNEE4b2VwQVhMWlZ6cmFpM1VwbktQb0d4emV3bmxnczFaQUFnY3lEeExReVB3VWp5MnhId2h0Wmpv?oc=5",
-   "title": "Iran Is Now Attacking the Fleet of Tugboats Keeping Hormuz Open",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-01T01:00:00Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack?traffic_source=rss",
-   "title": "Iran war live: Iran vows new naval steps to counter US blockade ‘soon’",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-01T00:00:00Z"
+   "url": "https://gulfnews.com/world/mena/netanyahu-asked-rival-eisenkot-to-back-iran-strike-this-week-1.500766924",
+   "title": "Netanyahu asked rival Eisenkot to back Iran strike this week",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-01T03:58:27Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-prepared-break-us-blockade-says-top-security-official",
    "title": "Iran prepared to ‘break US blockade’, says top security official",
    "publisher": "Middle East Eye",
    "publishedAt": "2026-11-30T23:44:50Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUTM1aFdnS3VUSk9pZGFlczNnbm9vM3hRTnJaTWF4R0pETlo4R1FuVUJhZjA3dFZhd1Y1UVliRzQ5ZnN6U3JLTXJXTFYtNmlfQXFkb2FmR05xckJfSEJWX0JJaFlFcFB6cjZmLTQ5S3BMT0dfMmFnYzN6VHA0OWJpclNsTnIzZERCbDNuZWtRTmp6TWFaR2ZpZ0xJcXd0YlRYa1VMRjdSOFhoMDVaSWdQVTFBOVdDSDRrS1VRb3E1RXIweTQ?oc=5",
-   "title": "EXCLUSIVE: Iraq denies intention to suspend OPEC membership, dispute with Saudi Arabia",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-11-30T23:06:40Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-11-30/latest-oil-market-news-and-analysis-for-dec-1",
-   "title": "Latest Oil Market News and Analysis for Dec. 1",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-11-30T23:01:29Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JQlJvM1ZxZUpxVUp1UVg5QncyUDg0T0VjN2g0UjN0dEY3LXFOeVNjWWFXVlhkVXZkVElZdjZHeXRZYkEwMTVCV3huWHdvYndQZ291STVYd1FlU2NSWm9lSGQzTFRKTTJ5YWVjUEx3YmQxZw?oc=5",
-   "title": "Opec-Plus Defers Baseline Decision as Iraq Pushes for Higher Quota",
-   "publisher": "Energy Intelligence (via Google News)",
-   "publishedAt": "2026-11-30T22:34:10Z"
   }
  ]
 }
