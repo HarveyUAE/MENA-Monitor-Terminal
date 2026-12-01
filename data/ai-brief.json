@@ -1,63 +1,79 @@
 {
  "version": 2,
- "generatedAt": "2026-12-01T06:45:55Z",
+ "generatedAt": "2026-12-01T12:46:14Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-01",
-  "title": "MENA Daily: Hormuz Tanker Hits, Houthi Strike on Saudi Gas Plant, Gaza Force",
-  "bottomLine": "An armed US–Iran stalemate remains the desk's baseline at a roughly even chance (48%), despite expanding maritime disruption in the Strait of Hormuz and fresh cross-border strikes against Saudi energy assets. Tehran is expanding strikes to support vessels and conditioning transit on lifting the US naval blockade, while Houthi attacks confirm that a Saudi-Houthi truce remains very unlikely (15%).",
-  "onePara": "Maritime risk in the Strait of Hormuz continues to intensify as reports indicate an oil tanker was struck off Oman, Iranian forces target tugboats, and the US military intervened against an Iranian mine-laying unmanned surface vessel. In Saudi Arabia, a Houthi drone strike sparked a fire at a civilian gas plant in Khamis Mushait while air defenses intercepted cruise missiles aimed at Riyadh. Meanwhile, sanctions and naval blockade pressures have driven Iran's currency to record lows and forced the closure of Bank Sepah's UK arm. On regional diplomacy, Morocco, Kosovo, and Albania agreed to commit troops to an international stabilization force in Gaza following US briefings.",
+  "title": "Hormuz Mine Tensions and Cross-Border Yemen Strikes Fuel Regional Risks",
+  "bottomLine": "Maritime friction in the Strait of Hormuz continues to push oil prices higher as Iran challenges US naval actions, while IRGC claims and mine incidents persist off Oman. Across the Saudi-Yemeni frontier, deadly Houthi strikes highlight sustained regional attrition despite intermittent political overtures.",
+  "onePara": "Disruptions in the Strait of Hormuz escalated as Iran's IRGC claimed three tankers hit mines off Oman and oil prices jumped roughly two dollars, coinciding with US forces destroying an Iranian mine-laying unmanned vessel. Concurrently, Houthi missile and drone operations killed 60 Yemeni soldiers across the Saudi border and targeted Saudi sites including a gas station in Khamis Mushait. In the West Bank, settler attacks on churches sparked widespread condemnation from the United States, Saudi Arabia, and the UAE, while a UN inquiry accused Israel of war crimes in Lebanon, which Israeli officials rejected.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%), while renewed full-scale war is unlikely (32%).",
+    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%), as continued mine-laying and blockade-countering actions keep maritime transit through the Strait of Hormuz volatile.",
     "conf": "moderate"
    },
    {
-    "t": "Tehran is likely to continue asymmetric maritime operations, including double-tap attacks and targeting auxiliary craft like tugboats, despite US counter-mine efforts.",
+    "t": "A declared Saudi–Houthi truce remains unlikely (15%), as lethal cross-border missile strikes and drone attacks targeting Saudi infrastructure underscore ongoing regional friction.",
     "conf": "moderate"
    },
    {
-    "t": "A declared Saudi–Houthi truce remains very unlikely (15%) in the near term as cross-border strikes on Saudi energy facilities persist.",
-    "conf": "low"
-   },
-   {
-    "t": "Negotiated de-escalation over the Strait of Hormuz is unlikely (20%) given the lack of US engagement with Tehran's conditional 48-hour reopening proposal.",
-    "conf": "low"
+    "t": "Settler attacks against churches in the West Bank are very likely to heighten diplomatic condemnation from Arab partners including the UAE and Saudi Arabia, testing normalization ties.",
+    "conf": "high"
    }
   ],
   "sections": [
    {
-    "h": "Strait of Hormuz and Maritime Security",
+    "h": "Strait of Hormuz and Energy Disruptions",
     "points": [
      {
-      "t": "UKMTO received a report of an oil tanker struck by an unknown object six miles north of Khasab, Oman, amid multiple incident notices and reported explosions near Chabahar and Jask.",
+      "t": "Al Jazeera reported that crude oil prices rose around two dollars per barrel following attacks on vessels in the Strait of Hormuz that countered signals of improving crude supply.",
       "s": [
-       0,
+       0
+      ]
+     },
+     {
+      "t": "UKMTO and Al Jazeera reported a tanker was struck by an unknown object north of Khasab, Oman, while Iran's IRGC claimed three tankers hit naval mines in the area.",
+      "s": [
        1,
-       2,
-       3
+       2
       ]
      },
      {
-      "t": "US forces destroyed an Iranian unmanned surface vessel attempting to lay naval mines in the Strait of Hormuz, contradicting US assertions that shipping lanes are secure and cleared.",
+      "t": "gCaptain reported US forces destroyed an Iranian unmanned surface vessel attempting to lay naval mines, as conflicting official narratives continue over transit security and mine clearance in the strait.",
       "s": [
+       3,
        4,
-       5,
-       6
+       5
       ]
      },
      {
-      "t": "Iran is reportedly targeting the fleet of tugboats operating in the strait and deploying double-tap attacks to deter commercial transits, while its navy commander warned of forthcoming actions to counter the US naval blockade.",
+      "t": "Reuters cited an IRGC navy official stating Iran will soon execute plans to counter the US blockade, while Al Jazeera noted Tehran proposed a conditional plan to reopen the passage within 48 hours.",
       "s": [
-       7,
-       8,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Yemen and Gulf Security",
+    "points": [
+     {
+      "t": "Al-Monitor reported that a Houthi missile strike killed 60 Yemeni soldiers across the Saudi border in one of the deadliest incidents in weeks.",
+      "s": [
+       8
+      ]
+     },
+     {
+      "t": "Asharq Al-Awsat reported that coalition air defenses intercepted cruise missiles targeting Riyadh, while a drone attack struck a gas station in Khamis Mushait.",
+      "s": [
        9
       ]
      },
      {
-      "t": "Al Jazeera reported an Iranian 'two-day plan' outlining seven conditions to reopen the strait within 48 hours in exchange for ending the US naval blockade, though Washington has not responded.",
+      "t": "The National reported that Emirates Global Aluminium restored its first potline at the Al Taweelah smelter in Abu Dhabi, bringing complex restoration to 75 percent following past Iranian-linked damage.",
       "s": [
        10
       ]
@@ -65,10 +81,10 @@
     ]
    },
    {
-    "h": "Saudi-Houthi Conflict and Energy Targets",
+    "h": "Levant and Regional Diplomacy",
     "points": [
      {
-      "t": "A Houthi drone attack ignited a fire at a civilian gas plant in Khamis Mushait, southern Saudi Arabia, with the Saudi-led coalition reporting no casualties.",
+      "t": "Financial Times, AP News, and Al-Monitor reported Jewish settlers attacked and torched West Bank churches and a monastery, drawing condemnation from the US ambassador, Saudi Arabia, and the UAE.",
       "s": [
        11,
        12,
@@ -77,63 +93,18 @@
       ]
      },
      {
-      "t": "Coalition air defenses intercepted cruise missiles fired toward Riyadh as Yemeni military sources reported conducting over 700 strikes against Houthi positions.",
+      "t": "A UN investigation stated Israel committed war crimes and forcible transfer in Lebanon, drawing a sharp rejection from Israel, according to Reuters and The Times of Israel.",
       "s": [
        16,
-       17
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Iranian Economic and Sanctions Pressure",
-    "points": [
-     {
-      "t": "Iran's rial dropped to a record low of 3,026,000 per dollar, having lost half its value over eight months under the pressure of sanctions and the US naval blockade.",
-      "s": [
+       17,
        18
       ]
      },
      {
-      "t": "The Bank of England intervened after declaring Bank Sepah International failing or likely to fail, leading to the collapse and closure of the Iranian state lender's UK subsidiary.",
+      "t": "Bloomberg reported Turkey's defense minister stated Ankara is ready to relinquish Russian S-400 systems to secure F-35 jet deliveries, while Reuters reported the UAE is negotiating an $800 million BrahMos missile purchase from India.",
       "s": [
        19,
        20
-      ]
-     },
-     {
-      "t": "Turkey suspended several Iranian airline operations amid sanctions on a ground-handling provider, cutting off an important transit route for Iranian travelers.",
-      "s": [
-       21
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Regional Security and Gaza Diplomacy",
-    "points": [
-     {
-      "t": "Morocco, Kosovo, and Albania agreed to deploy personnel to a Gaza International Stabilisation Force following Israel's approval of an initial pilot.",
-      "s": [
-       22,
-       23,
-       24
-      ]
-     },
-     {
-      "t": "The Israeli military reported its forces came under fire in Gaza, characterizing the incident as a ceasefire violation, while authorities in Gaza reported three deaths from Israeli strikes.",
-      "s": [
-       25,
-       26
-      ]
-     },
-     {
-      "t": "Lebanese authorities arrested Bassam al-Hassan, a former senior military adviser to ousted Syrian President Bashar al-Assad, over involvement in 2013 chemical weapons attacks.",
-      "s": [
-       27,
-       28,
-       29,
-       30
       ]
      }
     ]
@@ -141,40 +112,35 @@
   ],
   "implications": {
    "investors": [
-    "Heightened tanker war risks and targeted strikes against tugboats in the Strait of Hormuz will keep marine war-risk premiums elevated and threaten transit continuity.",
-    "Houthi strikes demonstrating reach against inland Saudi gas infrastructure create persistent physical disruption risks for regional energy producers."
+    "Heightened tanker incidents and mine-laying reports off Oman will likely maintain elevated maritime war-risk insurance premiums in the Persian Gulf.",
+    "Cross-border attacks targeting fuel stations in southern Saudi Arabia present renewed localized operational hazards for Gulf energy infrastructure."
    ],
    "policy": [
-    "Washington faces pressure to balance its naval blockade with escort and mine-clearing commitments as commercial vessels face repeated stand-off hits.",
-    "The deployment of foreign personnel from Morocco, Kosovo, and Albania to Gaza creates an operational test for international stabilization efforts amid fragile ceasefire conditions."
+    "Washington faces pressure to balance its naval escort and counter-mine operations against the risk of direct naval skirmishes with IRGC forces.",
+    "Escalating settler attacks on Christian heritage sites will complicate US and regional efforts to maintain stability across the West Bank."
    ]
   },
   "watch": [
-   "Retaliatory moves signaled by Iranian Navy Commander Shahram Irani against the US maritime blockade.",
-   "US administration response to Iran's conditional 48-hour plan to reopen the Strait of Hormuz.",
-   "Follow-up Houthi drone and missile activity targeting Saudi energy infrastructure and urban centers.",
-   "Implementation timeline and deployment logistics for the Gaza International Stabilisation Force contributors."
+   "Retaliatory moves or public responses by the US to Iran's conditional 48-hour plan to reopen the Strait of Hormuz.",
+   "Further cross-border drone or ballistic missile launches by Houthis targeting Saudi civilian or energy installations.",
+   "Official Israeli government actions or prosecutions regarding settler attacks against churches in the West Bank."
   ],
   "questions": [
-   "Will Iranian strikes on tugboats succeed in halting commercial traffic through Hormuz despite US escort and counter-mine efforts?",
-   "Will Saudi Arabia retaliate directly against Houthi targets following drone and cruise missile strikes on Khamis Mushait and Riyadh?"
+   "Will IRGC naval forces deploy additional unmanned surface vessels to disrupt commercial traffic despite active US interdiction?",
+   "How will Saudi air defense posture adjust to cruise missile and drone salvos targeting inland infrastructure such as Riyadh and Khamis Mushait?"
   ],
   "sources": [
+   {
+    "t": "Al Jazeera Arabic: النفط يرتفع متأثرا بهجمات مضيق هرمز",
+    "url": "https://www.aljazeera.net/ebusiness/2026/12/1/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%8a%d8%b1%d8%aa%d9%81%d8%b9-%d9%85%d8%aa%d8%a3%d8%ab%d8%b1%d8%a7-%d8%a8%d9%87%d8%ac%d9%85%d8%a7%d8%aa-%d9%85%d8%b6%d9%8a%d9%82-%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
+   },
    {
     "t": "Al Jazeera Arabic: إيران مباشر.. إصابة ناقلة بهرمز وانفجارات في مدينتي تشابهار وجاسك",
     "url": "https://www.aljazeera.net/news/liveblog/2026/12/1/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%a5%d8%b5%d8%a7%d8%a8%d8%a9-%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d8%a8%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
    },
    {
-    "t": "UKMTO: UKMTO #228 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#c1f50426-b47f-4911-b094-407d1be282d4"
-   },
-   {
-    "t": "UKMTO: UKMTO #227 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#d0ae7fd0-ca98-44ef-9a32-24bcd6c2ba8b"
-   },
-   {
-    "t": "UKMTO: UKMTO #226 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#0f70593e-b825-4851-a662-4b4949c147ef"
+    "t": "The National: Middle East latest: Iran's IRGC says three oil tankers hit naval mines off Oman",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/01/live-iran-war-oman-tankers/"
    },
    {
     "t": "Al Jazeera Arabic: بين الروايتين الإيرانية والبريطانية.. ما حقيقة الألغام بمضيق هرمز؟",
@@ -189,100 +155,64 @@
     "url": "https://www.aljazeera.net/news/2026/11/30/%d8%a8%d9%8a%d9%86-%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d8%b7%d9%87%d8%b1%d8%a7%d9%86-%d9%88%d8%a8%d9%8a%d8%a7%d9%86%d8%a7%d8%aa-%d9%84%d9%86%d8%af%d9%86-%d9%85%d8%a7-%d8%ad%d9%82%d9%8a%d9%82%d8%a9?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera English: Is Iran carrying out double-tap attacks on ships passing through Hormuz?",
-    "url": "https://www.aljazeera.com/news/2026/11/30/is-iran-carrying-out-double-tap-attacks-on-ships-passing-through-hormuz?traffic_source=rss"
-   },
-   {
-    "t": "The Wall Street Journal (via Google News): Iran Is Now Attacking the Fleet of Tugboats Keeping Hormuz Open",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNnVuQmRZaUdMV0RCMndwVDc2R2RIQmRmeTBXVjBFWGJyem1sUVFyQXNRZDhiSDFxVTk2QUx3YTZhQ04weEE0Z213QUFfUXVWZG9GTVhyX1doeGppLVBmdnlsdUUwS0lmNTQ2S2JEVUpHODAzVFViNEE4b2VwQVhMWlZ6cmFpM1VwbktQb0d4emV3bmxnczFaQUFnY3lEeExReVB3VWp5MnhId2h0Wmpv?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Iran war live: Iran vows new naval steps to counter US blockade ‘soon’",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack?traffic_source=rss"
-   },
-   {
     "t": "Al Jazeera Arabic: خطة اليومين.. سبعة شروط إيرانية لفتح مضيق هرمز",
     "url": "https://www.aljazeera.net/politics/2026/11/30/%d8%ae%d8%b7%d8%a9-%d8%a7%d9%84%d9%8a%d9%88%d9%85%d9%8a%d9%86-%d8%b3%d8%a8%d8%b9%d8%a9-%d8%b4%d8%b1%d9%88%d8%b7-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86%d9%8a%d8%a9-%d9%84%d9%81%d8%aa%d8%ad?traffic_source=rss"
    },
    {
-    "t": "Arab News (via Google News): Houthi drone attack sparks fire at Saudi gas plant",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRGc0UHEwSjZfVEVTa1N1Y3J5NG1LcmZJOXkyWmo3XzlfRjZFUmxHdm9EQS1vd1paUjhTcU9LQ2xSMWpwMlFXUHJ1TmhoTVh0ZnRVSE1hS1FENjBydmNSOEZmcXFQNFowa1NDMXZCTkdjRWZlRTVXeENxQ0FGbUNqZTJNZnFZWUtYM3F0OFExdDRsUGtVRzZidlpzakU?oc=5"
+    "t": "Reuters (via Google News): Iran will soon carry out plans to counter US blockade, Guards' navy official says",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPODMtbVRRUjladG5fU0Eyc1J0VG9QX2haOTRZSkhDRzZUaFVqUV9BQ1pCXy1ESW9YOVVJck5Na0xaRWxOcDFzZUdrOTBEby1fT3poVVZPcjhwbTY0bHQ4b1UzVHUwT3Y3N21ZV3dCSUEzbjVTSmFoM3RScnVWUS02UDFUUkFiX2RmdlpXM1RaNGN4TXNKNGpMQnF4aGZJSU4yZmlYVjU5UXZWU3RFYnJBMFdJc0Y0SzhQdl9vY3oyQ2hQcmhrbHNyQmd3?oc=5"
    },
    {
-    "t": "Al Jazeera English: Houthis attack Saudi gas station as fighting in Yemen displaces 370,000",
-    "url": "https://www.aljazeera.com/news/2026/12/1/houthis-attack-saudi-gas-station-as-fighting-in-yemen-displaces-370000?traffic_source=rss"
-   },
-   {
-    "t": "Gulf News: Middle East conflict: Saudi Arabia reports Houthi drone attack on gas plant as oil prices edge higher",
-    "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-arabia-reports-houthi-drone-attack-on-gas-plant-as-oil-prices-edge-higher-1.500766886"
-   },
-   {
-    "t": "Gulf News: Houthi drone targets Saudi gas plant as coalition strikes Yemen",
-    "url": "https://gulfnews.com/world/gulf/saudi/houthi-drone-targets-saudi-gas-plant-as-coalition-strikes-yemen-1.500766857"
-   },
-   {
-    "t": "Reuters (via Google News): Saudi-led coalition says Yemen's Houthis attacked gas facility",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZlc2Nk9kWklEYjBmdk1udVYtVFJyRjhZaGg2cnN6Q2VVdWhIaVZyWEdNbjhaeVZPZzhCaDQxdHpmdHFENDA2NlRvX0hQVkY3QWhvRTBrOXNncVlmRnFuUlROVzRsS3J1RklzSEltMG9fZm04cnFfUlJPbG4wamluWmFnYXFBYWlTSFVfUmtiTTBYNEFvdjE0bXdVY0szVWN2QjJubFFQckVuZmljOFdHQmk5TkdVdw?oc=5"
+    "t": "Al-Monitor: Houthi strike kills 60 Yemeni soldiers across Saudi border: Yemeni military sources to AFP",
+    "url": "https://www.al-monitor.com/originals/2026/12/houthi-strike-kills-60-yemeni-soldiers-across-saudi-border-yemeni-military"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): Coalition: Defenses Down Cruise Missiles Fired at Riyadh, Khamis Mushait Gas Station Targeted in Drone Attack",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcUxWMm5OcU9YMjdTNHNWR3REV05hUkJCNlFyTU9tV3FjaHVWX1U4eUlHdm9Vb3NYRWdGN0JMWUdnOVhtbkQtcFE1U3d6RjRGZ1dGRWx0ZmdUM1dxUm1hYkhQa0FDZUNsNWppWld0NS0zSUF5aS02YjJZMDRzajUzbFF4SGFPazdaY2oxUW1rMm1LaXE1QVN6N0lTOU5sYWdobE5JaEd1eUZlSkxvMVJiQVVhalpmWkItVTUw?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Yemeni military says it carried out 705 strikes on Houthi positions",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNODR0dXBMNW4yZWhBUmhEaGpSaVZSeGZhbThwcGxpblZxQ3F6VUZ4VnpVQVRjZFZEMXdJSUllOW9ZTUxDMHo1cHgtSU00bU1JelRacEJwVUVCSnFDNXFqZGJiVF9McTNJQnFaaDFuTDNMUlp0OUtjcFN6Y1ZLalNqR0xOY3o4RFcya0VKelVvNzladGtXejZNVklQRWlHVS1XMWVaWk1STkYwU3RpZy1zU3VR?oc=5"
+    "t": "The National: EGA restarts first Al Taweelah potline as smelter restoration reaches 75%",
+    "url": "https://www.thenationalnews.com/business/economy/2026/12/01/ega-restarts-first-al-taweelah-potline-as-smelter-restoration-reaches-75/"
    },
    {
-    "t": "The National: Plunging rial deepens Iran's economic crisis as US blockade and sanctions bite",
-    "url": "https://www.thenationalnews.com/news/gulf/2026/11/30/plunging-rial-deepens-irans-economic-crisis-as-us-blockade-and-sanctions-bite/"
+    "t": "Financial Times: Jewish settlers attack three churches in West Bank",
+    "url": "https://www.ft.com/content/13660d15-7de0-4e40-8333-3722a2799839?syn-25a6b1a6=1"
    },
    {
-    "t": "The National: Iran's Bank Sepah closes UK arm after sanctions pressure",
-    "url": "https://www.thenationalnews.com/news/uk/2026/11/30/irans-bank-sepah-closes-uk-arm-after-sanctions-pressure/"
+    "t": "Khaleej Times (via Google News): UAE demands Israel takes 'full responsibility' for settler attacks on West Bank churches",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUDRzcjJ0RjdValhLd1RhaUJSdS1yQVAxa1VlZjFOUUNUV0taU24wcnZNVHFvNmZTMmc2RXhNUDh3QUpyalFEbVZNODVsNmttZnFhZl9CQlNla1NaNGJVR3J2VWJHSHJjcTZ0S1d4TnpScEU2S1c3ZWt0bE1Cdms3ZVk0MlRtTE04dE5VSzJieG3SAZgBQVVfeXFMTzhmLVMxN0tZUUw2aE1wTmhQRldpbjBtOXVlcDFlWTd3cEU3Z2c5ZGF0Mm1UVUhsRUFTVGVEajNHOWRNZDFDUUF6QVFxTHVwdkJUTjQ3YkJoTlZpbFJkbThhRWFMNXdCRlUzVGlYazdXM3U2dndCNll4M09pTXdwcHQxV3FZWXVhODJDSU5nak5xeUVUOWNxbng?oc=5"
    },
    {
-    "t": "Financial Times: UK arm of Iran’s Bank Sepah collapses after being hit by sanctions",
-    "url": "https://www.ft.com/content/2b010518-3995-462e-833e-642a52798292?syn-25a6b1a6=1"
+    "t": "AP News (via Google News): 2 Catholic churches attacked in the West Bank as Israeli settler violence surges",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHl6SXVzOGFSOWhPQmNfNHVLZlpTcE4wOHZVR1VyTmNVODFvaF91eDVncG5FZ3lWd0xNaGpaS1Y2aHlJSzh6aFhMZ1ZkSU5RNnVxUUZaSlJiVjJUVG1CcG4zcVNTN0xNNDUxaDFRT1ZuX25JOEhURDladlBqVWRrU1JjcW5vV2pvUmhwcEdSbEFoaFlVNFI4TEZ6ejVmU1JCNGc?oc=5"
    },
    {
-    "t": "Al-Monitor: Iran says Turkey bars some airlines as US sanctions bite: What to know",
-    "url": "https://www.al-monitor.com/originals/2026/11/iran-says-turkey-bars-some-airlines-us-sanctions-bite-what-know"
+    "t": "Arab News (via Google News): Saudi Arabia condemns Israeli settler attacks on churches in West Bank",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPck9KeWJ4cS1iZmVWR09FYW12S1NSRm1RNklaTFVtemVEcWhxdWpGXzRjcnZCbDB5dzNTS1hhQjNyWmpMaHdCUGZmclY2NjBtOE5uRFd1UVFrNThfSzJKNHhfREI5N1NNMFlPdVB6c0xMaVNYQm1UUXN4THZJTjNWZDdrNEhfWUxlMUpaTHM1c0ZuUVZxRFJFb1F5S1FlbV9FQXRsRmRZb1lwMGQ0VE5MS1R1LTEwUQ?oc=5"
    },
    {
-    "t": "The National (via Google News): Morocco, Kosovo and Albania agree to contribute troops to Gaza International Stabilisation Force",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMXdyNGhsdTBuQkRaQmwzMi1ZdGZub2VUbW1XYk9nd2l0cjdfdmlELUp5a3Z5MEhwNnpIdWw5MGF0bUllNUI5UFBybm9NajNNNlJidGRGNXpMZnIwc1dENzZvenNOdnh1VG8zTHM0S1Mxd0VpSXZaUFhVY2UwOXdiYWdTT1VFVm8?oc=5"
+    "t": "Al-Monitor: Israeli settlers attack Catholic churches, Orthodox monastery in West Bank",
+    "url": "https://www.al-monitor.com/originals/2026/12/israeli-settlers-attack-catholic-churches-orthodox-monastery-west-bank"
    },
    {
-    "t": "France 24: Board of Peace officials brief Trump as Israel approves deployment of foreign peacekeepers to Gaza",
-    "url": "https://www.france24.com/en/middle-east/20261130-board-of-peace-officials-brief-trump-as-israel-approves-international-stabilisation-force-in-gaza"
+    "t": "Reuters (via Google News): Israel committed war crimes of murder and forcible transfer in Lebanon, UN investigation says",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORDVTWEpXWU04ZzBIb1B5YmNhZUY4YUxBaU52N1Y4VVB0Rm8xb1R3TG81SjRLM3JoNXVXX2JiSzAzWmpEcE5sSm1Wdko0cFdibTVpdEU5LTFjM1Rvbk5jZ3lfZTlYeF9zWG4tR1hfOFAtQ0FLd09JNHlvb29TTlVEREZVa1YyTE5rS2JSaGRTMHNmaDBONEExcVlMWEJQTGxheGlrXzVqT0FyWnZQbExjX3A1UldrdWROX3Vvb1FHcXcxUDMxTm9UMDFvaw?oc=5"
    },
    {
-    "t": "Al-Monitor: Board of Peace briefs Trump as Israel yields on international troops in Gaza",
-    "url": "https://www.al-monitor.com/originals/2026/11/board-peace-briefs-trump-israel-yields-international-troops-gaza"
+    "t": "The Times of Israel (via Google News): Israel rejects report on possible war crimes in Lebanon as ‘UN slop’ that encourages terror",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQY0ZOb0FDOVZNRGRaU19pSms4Y255elk5LTQtUUlLYTdUT3ZwY21UM0ZhNnlSUUZJVGRNNzlhUExoYmR5R2V5aHZ1a1BDU2pZLXVTaFRQVXJDbEFmOV9WUkRqd2VFQUdtN1l1dkgybEZ0aFJjdGNVODFXNmpWM2Myd0pJaHdNTVhpS2trT3BrMGJpUTFVRWdLakpuUzNJdXljbVNxWm5hTkwtWENmandZZmF3bml5ODI5N2xGcFFyaTd2WWNfWEtBenhELS11b19R?oc=5"
    },
    {
-    "t": "The Times of Israel (via Google News): IDF says troops came under fire in Gaza yesterday: ‘Violation of the ceasefire’",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVHowVHY1Znc5OTlQczc1LUVVcEVidW51XzY0SW1SVHlmMC1pOEItc054TmZsQ191M0thLVBLWG5PZExGMklmcnpLSWhZM1hxN3gwaWk0V1BoTG54RzFnRWpEYTMyTFV5Mk9NQldySEVkYjZMeG5nR0lSa3QwQ3NoTXZOdVRjNGtYUmZaeTdJdjdVc3dQT2xOaWxPcjYwSi1aMHlQWXlxQ18zd0kxYnB2UHNubzV0cE5DbmJCUjB3QQ?oc=5"
+    "t": "Al-Monitor: Israel committed war crimes of murder and forcible transfer in Lebanon, UN investigation says",
+    "url": "https://www.al-monitor.com/originals/2026/12/israel-committed-war-crimes-murder-and-forcible-transfer-lebanon-un-investigation"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Gaza Authorities Say Israeli Strikes Kill Three Including Girl",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRTlZS2owbHNMaWRZd3RsbnhrMm02OUdFczE2eDFmOENQVG5wUkpXbnQxR3RrbzRUVnhKZ1Rkb2dSQUNjOXpzaXdWMFlGV1VHQ3Z4T0VRMXJFeDIzTm80WXZPbC03Y3hzdnI0SW1VYkRxWjhWRFFKdm5zVEdpeTdhNV80bERET1FjY09DTXhSdEV0SUVrZlpwY3ZFVjlMQjZReDNBeUx6NzdEMUVI?oc=5"
+    "t": "Bloomberg: Turkey Says It’s Ready to Give Up Russian Missiles for F-35 Jets",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-01/turkey-says-it-s-ready-to-give-up-russian-missiles-for-f-35-jets"
    },
    {
-    "t": "AP News (via Google News): Lebanon arrests former Assad aide over 2013 chemical attack that killed hundreds",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPN0xhR0pVTmxWZlkxaEViNWFuUXFlbDBpVDh1c2ozcXNUeTNES1pGVWpEM1NIUWlFMXBkbFZ2OEYwb3lCeDc5U3c4ZWozczlTWkgycWwwU1g4WE82ZG94Mm5qMm8tdHpMbTMydnRQMDZyY1RRTE5pM211TnhYTjUyV1Z0ZnZmOEFWeWthRjY5Z2VTTU1NRTNaaE9fY2Y1MmlJb2FfNUctWkNxcmpYMGxLUG13clFUbGVyQlluRGJLNFI4b2ZUN0RqYzlIWjhMcDA?oc=5"
-   },
-   {
-    "t": "The New York Times (via Google News): Lebanon Arrests Former Syrian General Accused of Chemical Weapons Attacks",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQk5GVVBSbWxUbkZyN2lHbHlDUzNaaHBHLTNqaEZBbXI1b1J2cFNnajBOYlNIdzY0cDY4Rkdsb3NIS0hEY3FPT3lzd0Z4QXlDVnJxbXRhSHlUM3REQWg3U1ZhT3FxWWh3UFM2Q1ZLVUswa0RNN21OQWM4dE5mYWFITTZQT2V3Zl9kemY0X2VjcncxNzB2OC1OVEl4TFk?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Assad adviser wanted over 2013 chemical attacks arrested in Beirut, sources say",
-    "url": "https://www.al-monitor.com/originals/2026/11/assad-adviser-wanted-over-2013-chemical-attacks-arrested-beirut-sources-say"
-   },
-   {
-    "t": "BBC News: Lebanon arrests Syrian ex-general wanted in connection with chemical weapons attacks",
-    "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss"
+    "t": "Reuters (via Google News): EXCLUSIVE: UAE in advanced talks to buy $800 million BrahMos missile system from India",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdmdiUmpQQzdwS2h3WHhiekJwRUJ6c3RxanQ2ZkxGTVpuRTdJVzBNMDJkRnNIdHZfZU1Eb3l6ajlsQXZ0RW5lcWYyaWFSZXQ0bkdVbmYteEVNRDRkZ1VFMkN2alRRRUMyWm5XQUpQWEZ3WjlTQ3ZiQU9NV3dMbnpDWFR2WTdrbXFqeEVJd1A4UmZQQlgwaDhHYjR0WXFueVVRbWtUQ05Ia013ZDJOSmxJUg?oc=5"
    }
   ]
  },
