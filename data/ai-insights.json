@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T14:30:49Z",
- "expiresAt": "2026-12-01T17:30:49Z",
+ "generatedAt": "2026-12-01T15:46:05Z",
+ "expiresAt": "2026-12-01T18:46:05Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza Peacekeeper Deployment Strained by Hostilities",
+   "headline": "Eisenkot Advances Israeli Coalition Negotiations",
    "what": {
-    "text": "Al-Monitor reported Israeli strikes killed four Palestinians in Gaza despite approval for foreign peacekeepers, while Al Jazeera examined local Palestinian views on the stabilisation force.",
+    "text": "Middle East Eye and The National report Gadi Eisenkot reached coalition deals, including with Naftali Bennett's party, though three bloc parties rule out governing with Palestinian parties.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "If strikes and local skepticism persist, foreign troop deployment could face elevated security risks or operational delays, potentially complicating Gaza stabilisation plans.",
+    "text": "If Eisenkot secures majority backing without Palestinian parties, he could unseat Netanyahu and alter executive leadership, as Middle East Eye and Reuters indicate.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Official notices from prospective troop-contributing nations or Israeli and regional authorities detailing deployment timetables and mandate terms will clarify implementation.",
+    "text": "Decisions by potential coalition partners and formal agreements needed to seat a new government, Middle East Eye and The National indicate.",
     "refs": [
      1,
      2
@@ -29,54 +29,60 @@
    }
   },
   "markets": {
-   "headline": "Asian Buyers Deepen Gulf Energy Offtake and Storage Ties",
+   "headline": "Iraq Production Goals Prompt Dispute Over OPEC Capacity",
    "what": {
-    "text": "The National reported QatarEnergy signed a 10-year deal to deliver 0.4 mtpa of LNG to an Indian firm, while Energy Intelligence reported Japan agreed a Kuwait storage pact as Inpex widened Adnoc offtake.",
+    "text": "Bloomberg reports Iraq signaled to oil majors it seeks an output boost, while Al-Monitor reports Baghdad denied plans to suspend OPEC participation amid a capacity review dispute.",
     "refs": [
-     0,
-     3
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If Asian importers continue securing long-term Middle Eastern supply and storage arrangements, regional producers could lock in baseline export demand despite broader market shifts.",
+    "text": "If Baghdad raises production amid ongoing disagreements over capacity reviews, group compliance and crude supply management could come under pressure, Bloomberg and Al-Monitor indicate.",
     "refs": [
-     0,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent corporate filings, offtake notices, or bilateral commercial announcements regarding Asian crude storage and LNG delivery volumes will test the depth of these agreements.",
+    "text": "Subsequent OPEC capacity evaluations and Iraqi oil ministry communiques clarifying output targets, as Bloomberg and Al-Monitor report.",
     "refs": [
-     0,
-     3
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE44amZKcldmZGktVVkxZTkyc2JRdEZyLUZGSUhKSE1XdGFvaVlWNGZqaXU1M0l5SFFab2xxbS14MmRaQWlRTl9LZTVTNkJnQ0UxN2hvY2VQYWlHX0dUcEV5TzhFdTVCQmZpcHIzbkNYNDFWZw?oc=5",
-   "title": "Japan Strikes Kuwait Crude Storage Deal as Inpex Expands Adnoc Offtake",
-   "publisher": "Energy Intelligence (via Google News)",
-   "publishedAt": "2026-12-01T13:47:31Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObUQ3QkVoZ1lRa2FEOVV5MHBkaUJaWGZYUFB5TkVqdVA4VUNQQ2lJZzBtckFGSklFeUVmbFpFdGc5TnBFaGk4YXhyeF9SX0tFdE83azBQUjQzYlFfdkZ5LWNCOHkyU01FdUlxTHZaTzZ0WFZlVVFvLVNzZldnWkJJZkNSMml1cU9yNnN2aFliOWxEQS1GVnExWmVBaUJPbDNIdmt4ZVFELVBuWS1LcjdqeEQ4VTlYU1pYRHZMNA?oc=5",
+   "title": "Israel's Eisenkot closer to ousting Netanyahu after striking coalition deals",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-01T15:28:24Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/israeli-fire-kills-four-gaza-despite-deal-send-foreign-peacekeepers",
-   "title": "Israeli fire kills four in Gaza despite deal to send in foreign peacekeepers",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-01T13:47:00Z"
+   "url": "https://www.middleeasteye.net/news/israeli-elections-israels-opposition-moves-form-government-and-agree-divide-cabinet-posts",
+   "title": "Israel’s opposition moves to form government and agrees to divide cabinet posts",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-01T15:19:18Z"
   },
   {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/1/what-palestinians-in-gaza-say-about-the-stabilisation-force?traffic_source=rss",
-   "title": "What Palestinians in Gaza say about the ‘stabilisation’ force",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-01T13:42:27Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/01/qatarenergy-signs-long-term-lng-supply-deal-with-india-in-expansion-push/",
-   "title": "QatarEnergy signs long-term LNG supply deal with India in expansion push",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/01/eisenkot-edges-closer-to-new-israeli-government/",
+   "title": "Eisenkot edges closer to new Israeli government",
    "publisher": "The National",
-   "publishedAt": "2026-12-01T13:28:03Z"
+   "publishedAt": "2026-12-01T15:01:30Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQajE3dGlnRlJfYWcxd3YxcjdEc2NPWHJpM2FKdHloSWQ3YmVWanR2ak1qaFJCS18yZWl1dzd3VmxoQmJKb2Y3cUVXY1h6RDhwNld3YnpjOURPVklSdVpwNHZWVFRhNHVDZmlXZjZadHYyWk5Sc2tvSGJYX2hiVkE1bE1selB1WjU5SVV6M3BQVWQ4a2Q3R1JwejBqbUdENGhWNWYyczNnVGx6T1BWQWdLdndNSDA?oc=5",
+   "title": "Iraq Signals to Oil Majors It Wants Output Boost Amid OPEC Spat",
+   "publisher": "Bloomberg (via Google News)",
+   "publishedAt": "2026-12-01T14:37:46Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZWpjby1rMl85aVdIci1UWDZ1TXRaQVA4TXVOQ3JSYTRhR3VtOHdSSXpCSFdpX3NHdVpOTWE1WHExNk1xckRMRGdFQnZ1S1ZEMUNoek9xRGQ0VExNQjB2UXpIUXBzRjNLME11Y0VOWXJxMmNsOTZMUGpPSkV6bnkzMS1aczFqYW1Nd21tNVRJQUkyaFUyOGtwTUlOTnFDVlQydzI1U2tUaE1HajA?oc=5",
+   "title": "Iraq denies OPEC suspension plans amid capacity review dispute",
+   "publisher": "Al-Monitor (via Google News)",
+   "publishedAt": "2026-12-01T14:36:37Z"
   }
  ]
 }
