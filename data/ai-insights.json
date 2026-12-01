@@ -1,94 +1,45 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T09:01:06Z",
- "expiresAt": "2026-12-01T12:01:06Z",
+ "generatedAt": "2026-12-01T10:31:47Z",
+ "expiresAt": "2026-12-01T13:31:47Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "watch": {
-   "headline": "Israeli Coalition Talks and US Outreach Amid Regional Iran Tensions",
-   "what": {
-    "text": "Bloomberg and Al Jazeera report Gadi Eisenkot is seeking to form an Israeli government before a deadline after talks with Benjamin Netanyahu broke down, having spoken with Donald Trump regarding Iran.",
-    "refs": [
-     2,
-     3
-    ]
-   },
-   "why": {
-    "text": "If Eisenkot manages to assemble a coalition, Israel's diplomatic posture and joint policy coordination with the United States regarding Iran could see adjustments depending on the new cabinet's makeup.",
-    "refs": [
-     3,
-     5
-    ]
-   },
-   "watch": {
-    "text": "An official coalition agreement or expiration of the coalition-building deadline in Israel, alongside any formal diplomatic readouts from Washington or Jerusalem.",
-    "refs": [
-     2,
-     5
-    ]
-   }
-  },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Mine Incident Threatens Regional Seaborne Crude",
+   "headline": "Projected Crude Surplus Stirs Speculation Over OPEC+ Supply Cuts",
    "what": {
-    "text": "Anadolu Agency reports the IRGC claimed two tankers hit mines near the Strait of Hormuz, while OilPrice reports rebounding Middle Eastern crude shipments drove Asia's seaborne imports to record highs.",
+    "text": "Rystad Energy warned a large oil surplus could lead OPEC+ to cut supply, while Saudi Arabia's energy minister affirmed OPEC is not breaking up, per OilPrice and Asharq Al-Awsat.",
     "refs": [
      0,
-     4
+     1
     ]
    },
    "why": {
-    "text": "If maritime security around the Strait of Hormuz deteriorates, heightened insurance premiums and shipping transit risks could disrupt Middle Eastern crude flows destined for Asian markets.",
+    "text": "Expanding crude production from the Middle East and the Americas amid reduced demand could force the producer group to restrict collective output, according to OilPrice.",
     "refs": [
-     0,
-     4
+     0
     ]
    },
    "watch": {
-    "text": "Official maritime navigation advisories, independent vessel damage assessments near Hormuz, or OPEC member policy statements following extended output reviews reported by The Wall Street Journal.",
+    "text": "A formal OPEC+ policy decision on collective crude output adjustments to address market surplus projections, as monitored by OilPrice and Asharq Al-Awsat.",
     "refs": [
-     1,
-     4
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Asias-Crude-Oil-Imports-Hit-Record-High-as-Middle-Eastern-Shipments-Rebound.html",
-   "title": "Asia’s Crude Oil Imports Hit Record High as Middle Eastern Shipments Rebound",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Rystad-Warns-of-Massive-5-Million-Bpd-Oil-Glut-in-2027.html",
+   "title": "Rystad Warns of Massive 5 Million Bpd Oil Glut in 2027",
    "publisher": "OilPrice",
-   "publishedAt": "2026-12-01T08:45:00Z"
+   "publishedAt": "2026-12-01T10:00:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYS04NnhqaEJacTVIVlA4Y21VRElPTm0xcDJUajZiaFNqTl9QQ3NhblpTMThRN3BnUW5FdXdZNjJpS2dTWjU2RnZRZV9LMVp1ZW16cVVyRzhqZGw2WXBRTTFUX0t5dWJWVU1na0FGTUptN3ZONGtEamhTcEpIdDdNdlE5bHUzWE1mS0pWQVh4Uk9jbVNsb3VYNEFqT1U1OE1aLVV4em5NVzg?oc=5",
-   "title": "OPEC, Allies Extend Oil Output Review to 2027 Amid Disputes, War Uncertainty",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-01T08:02:22Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-01/eisenkot-races-to-form-government-before-deadline-video",
-   "title": "Eisenkot Races to Form Government Before Deadline",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-01T08:00:53Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/1/israels-eisenkot-speaks-with-trump-amid-push-to-form-government?traffic_source=rss",
-   "title": "Israel’s Eisenkot speaks with Trump amid push to form government",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-01T07:49:53Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdGpiXzVkY0tfcmx5YVFvckZjTmkxbmZuQnM1akd1UTBSNzY5LXlsN2Z3R2dQT1FNam9YS0dpcHZvWi1QUnFaV1dZUUdqaGh6SS1ZZFJGNFBCTVFzQkU2MmFYQUQ1MjNacnRhUTNGaTdCcXJrakNWbW5uR1NpMmRha0Z2V0JlcWVkaDlYaF9SdmFrelBuN1Q2Tm1PbWxnNWVjSUVWVVp0YTgwbGs4LUt5bUFuX0xfdWVoTkJmTUxkUElKcmxqdjJjTHNqVEpvOVF2a25TaQ?oc=5",
-   "title": "Iran’s Revolutionary Guard says 2 oil tankers hit sea mines, caught fire near Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-01T07:45:11Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/israel-eisenkot-has-first-call-with-trump-as-deadline-to-unseat-netanyahu-nears",
-   "title": "Israel Eisenkot Has First Call With Trump as Deadline to Unseat Netanyahu Nears",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-01T07:32:45Z"
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdW1oa3pVVUdWcFg0VjhsSWViZ2lBbFlUdWJQTGV3OGU0bXZGd2RPYlpnWkNIWTFjYXlWZFcxVkVDWG9hdEN2ZHVhclJsUFJYNHAyVW1sVktNYmhFSDNsX0JNbVhRTzJQNThBRXNoQ25JcGZMeEZtUWVOV2RHR2hjdEt4WlV4b3VCdmVr?oc=5",
+   "title": "Saudi Energy Minister: OPEC Is Not Breaking Up",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-01T09:31:35Z"
   }
  ]
 }
