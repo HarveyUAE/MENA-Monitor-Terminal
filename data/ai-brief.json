@@ -1,34 +1,38 @@
 {
  "version": 2,
- "generatedAt": "2026-11-30T18:16:55Z",
+ "generatedAt": "2026-12-01T00:31:06Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-11-30",
-  "title": "MENA Daily: Hormuz Mining Confrontation and Gaza Force Approval",
-  "bottomLine": "US forces intercepted an Iranian mine-laying vessel in the Strait of Hormuz amid mounting commercial shipping attacks and severe economic strain on Tehran. Concurrently, US President Donald Trump has urged Israel to pause potential strikes on Iran while Israel approved the initial deployment of foreign peacekeepers to Gaza.",
-  "onePara": "Tensions in the Strait of Hormuz escalated as US Central Command reported destroying an unmanned Iranian vessel attempting to lay naval mines, while Tehran claimed multiple tankers had struck mines and proposed a two-day opening of the waterway. Concurrently, US President Donald Trump urged Israel to hold off on attacking Iran until a new government is formed. Economic pressure on Iran deepened as its currency hit record lows and Bank Sepah's UK arm collapsed under sanctions. In Gaza, Israel cleared an international stabilization force including Moroccan and Ugandan troops, even as Israeli airstrikes and cross-border skirmishes in southern Lebanon persisted.",
+  "date": "2026-12-01",
+  "title": "Hormuz Mining Clashes and Gaza Peacekeeping Pilot Shape Gulf and Levant Theatres",
+  "bottomLine": "Maritime confrontations in the Strait of Hormuz continue as US forces intercept an Iranian mine-laying vessel while Tehran floats a conditional reopening plan and reports new tanker casualties. In the Levant, diplomatic momentum builds around a Gaza stabilisation force as Israel accepts an initial pilot, even as cross-border strikes persist in Gaza and southern Lebanon.",
+  "onePara": "Regional confrontation remains defined by escalation risks around the Strait of Hormuz, where US CENTCOM reported destroying an Iranian unmanned vessel attempting to lay naval mines, directly contesting Tehran's narrative of mine-damaged tankers and a conditional 48-hour reopening offer. Economic pressure on Iran intensified as the rial hit record lows and sanctions prompted the closure of Bank Sepah's UK arm and airline transit disruptions in Turkey. Concurrently, Yemen's Houthis claimed a drone strike on a private gas facility in southern Saudi Arabia, demonstrating their sustained cross-border reach. In the Levant, international efforts advanced with Board of Peace briefings to US President Donald Trump regarding foreign peacekeeper deployments to Gaza from Morocco and Uganda, even as Israeli strikes inflicted fatal casualties in Gaza and breached the Lebanese ceasefire.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains the most likely regional outcome (48%, roughly even chance), as US forces directly counter Iranian mine-laying in the Strait of Hormuz while Washington presses Israel to defer major strikes.",
+    "t": "An armed US–Iran stalemate remains the most likely trajectory through February 2027 (48%, roughly even chance), as tactical mine-warfare friction persists alongside economic blockade pressures.",
     "conf": "moderate"
    },
    {
-    "t": "A renewed full-scale war between Israel, the US, and Iran remains unlikely (32%), supported by US diplomatic pressure on Israel's caretaker leadership to delay direct attacks.",
+    "t": "Renewed full-scale war is unlikely (32%), though continued maritime attacks and drone strikes keep escalation risks elevated.",
     "conf": "moderate"
    },
    {
-    "t": "A Saudi–Houthi truce is unlikely (15%) in the near term despite ceasefire discussions, as the parties continue mutual strikes and Pakistan prepares to deploy defensive troops to Saudi Arabia.",
+    "t": "A declared Saudi–Houthi truce remains unlikely (15%), as Houthi strikes targeting Saudi energy infrastructure continue beyond the Red Sea perimeter.",
     "conf": "low"
+   },
+   {
+    "t": "Iran's proposed 'two-day plan' to reopen the Strait of Hormuz is very unlikely to secure Washington's agreement without extensive concessions regarding Tehran's maritime campaign.",
+    "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Persian Gulf and Maritime Security",
+    "h": "Strait of Hormuz and Maritime Operations",
     "points": [
      {
-      "t": "US forces destroyed an Iranian unmanned surface vessel attempting to lay naval mines in the Strait of Hormuz on Sunday, according to gCaptain and Al Jazeera Arabic.",
+      "t": "US CENTCOM and maritime outlets reported the destruction of an Iranian unmanned surface vessel attempting to lay naval mines in the Strait of Hormuz, with US officials maintaining that primary shipping lanes are cleared.",
       "s": [
        0,
        1,
@@ -36,101 +40,105 @@
       ]
      },
      {
-      "t": "Iran's navy claimed three oil tankers struck mines in the Strait of Hormuz, while Iranian Foreign Minister Araghchi stated that a 'two-day proposal' to open the strait remains on the table despite no progress in indirect US talks, Al Jazeera English reported.",
+      "t": "Iranian Foreign Minister Abbas Araghchi cited a 'two-day proposal' with seven conditions to open the strait in exchange for lifting the US naval blockade, while Iranian naval statements claimed three tankers hit mines due to misleading US assurances.",
       "s": [
        3,
-       4
+       4,
+       2
       ]
      },
      {
-      "t": "UKMTO issued warnings for three separate time-late attack incidents in the Strait of Hormuz dated 27 and 28 November.",
+      "t": "UKMTO recorded multiple incident warnings in the Strait of Hormuz, including a tanker struck by an unknown object north of Khasab, Oman, amidst reports of explosions in Chabahar and Jask.",
       "s": [
        5,
        6,
-       7
+       7,
+       8
       ]
      }
     ]
    },
    {
-    "h": "Iran Sanctions and Economic Pressures",
+    "h": "Regional Security and Energy Infrastructure",
     "points": [
      {
-      "t": "Iran's rial dropped to a record low of 3,026,000 to the dollar as US sanctions and naval blockades constrain crude exports, The National reported.",
+      "t": "Yemen's Houthis claimed responsibility for a drone attack that struck a private gas facility in southern Saudi Arabia, highlighting ongoing threats to Gulf energy infrastructure.",
       "s": [
-       8
-      ]
-     },
-     {
-      "t": "The UK arm of state-owned Bank Sepah collapsed after the Bank of England intervened, declaring the sanctions-hit lender was failing or likely to fail, according to the Financial Times and The National.",
-      "s": [
-       9,
        10
       ]
      },
      {
-      "t": "Al-Monitor reported that Turkey barred several Iranian airlines as a US-sanctioned Turkish ground handling firm prepares to shut down operations.",
+      "t": "The UAE's EDGE Group unveiled the Shaheen drone interceptor amid escalating regional drone warfare.",
       "s": [
        11
+      ]
+     },
+     {
+      "t": "Global markets continue to absorb energy shocks, with US gasoline demand declining and Taiwan voting to reverse its nuclear phaseout due to fuel cost pressures linked to the conflict.",
+      "s": [
+       12,
+       13
       ]
      }
     ]
    },
    {
-    "h": "Levant and Regional Conflicts",
+    "h": "Iran Economic Pressures and Sanctions",
     "points": [
      {
-      "t": "US President Donald Trump stated Israel should hold off on launching strikes against Iran until a new Israeli government is formed, according to The National and Asharq Al-Awsat.",
+      "t": "The Iranian rial plunged to a historic low of 3,026,000 to the US dollar, having lost half its value over eight months under the naval blockade and sanctions regime.",
       "s": [
-       12,
-       13,
        14
       ]
      },
      {
-      "t": "Israel approved the entry of an International Stabilization Force into Gaza comprising troops from Morocco and Uganda to disarm Hamas, Bloomberg and Al Jazeera English reported.",
+      "t": "The Bank of England declared the UK arm of Iran's Bank Sepah to be failing or likely to fail, leading to its closure following heavy sanctions pressure.",
       "s": [
        15,
-       16,
-       17,
-       18
+       16
       ]
      },
      {
-      "t": "Israeli strikes killed three people in Gaza, including a young girl, according to regional media, while Lebanese media reported Israeli strikes in southern Lebanon and drone flights over Beirut.",
+      "t": "Iranian officials stated that Turkish authorities have barred select Iranian carriers following the impending shutdown of a US-sanctioned Turkish ground handling firm.",
       "s": [
-       19,
-       20,
-       21,
-       22
-      ]
-     },
-     {
-      "t": "Lebanese authorities arrested Bassam al-Hassan, a former senior military adviser to Bashar al-Assad, pursuant to a French warrant over the 2013 Ghouta chemical attack, according to Lebanese and international reports.",
-      "s": [
-       24,
-       25,
-       26,
-       27
+       17
       ]
      }
     ]
    },
    {
-    "h": "Yemen and Red Sea Front",
+    "h": "Levant Conflicts and Stabilisation Efforts",
     "points": [
      {
-      "t": "Pakistan announced it will deploy troops to Saudi Arabia to defend Saudi territory as Riyadh contends with continued Houthi attacks, according to Breaking Defense and Al Jazeera English.",
+      "t": "Board of Peace officials briefed US President Donald Trump on Gaza stabilisation plans after Israel approved an initial pilot deploying international troops, with Uganda and Morocco agreeing to contribute forces.",
       "s": [
+       18,
+       19,
+       20,
+       21
+      ]
+     },
+     {
+      "t": "Palestinian officials reported Israeli strikes killed three people, including a young girl and a teenager, in southern Gaza.",
+      "s": [
+       23,
+       24,
+       25
+      ]
+     },
+     {
+      "t": "Lebanese authorities arrested Bassam al-Hassan, a former senior adviser to ousted Syrian President Bashar al-Assad, on an Interpol-circulated French warrant over the 2013 Ghouta chemical weapons attacks.",
+      "s": [
+       26,
+       27,
        28,
        29
       ]
      },
      {
-      "t": "The Yemeni military reported conducting 705 strikes on Houthi positions, as analysts expressed skepticism over a durable ceasefire, Arab News and Al Jazeera English reported.",
+      "t": "Lebanese media reported Israeli airstrikes in southern Lebanon and surveillance drone flights over Beirut in breaches of the ceasefire.",
       "s": [
-       30,
-       31
+       32
       ]
      }
     ]
@@ -138,25 +146,30 @@
   ],
   "implications": {
    "investors": [
-    "Persisting naval mining attempts and drone activity in the Strait of Hormuz maintain elevated war-risk premiums for regional commercial shipping and crude tankers.",
-    "Accelerated currency depreciation and banking insolvencies in Iran highlight mounting operational and secondary sanctions risks for regional transit hubs and financial intermediaries."
+    "Persisting mine warfare and projectile strikes in the Strait of Hormuz will keep marine war-risk insurance premiums elevated for Gulf-transiting crude and product tankers.",
+    "Iran's banking collapses and currency depreciation signal severe supply-chain paralysis and rising non-payment risks across Iranian trading entities."
    ],
    "policy": [
-    "Trump's guidance urging Israel to delay Iran strikes until a coalition forms provides a temporary diplomatic window, though unilateral maritime incidents risk triggering unplanned escalation.",
-    "Deploying Moroccan and Ugandan peacekeepers to Gaza faces operational friction given ongoing Israeli strikes and disagreements over the mandate to disarm Hamas."
+    "Washington faces pressure to evaluate Iran's 48-hour conditional reopening proposal against military intelligence showing active Iranian mine-laying attempts.",
+    "The deployment of Moroccan and Ugandan troops under the Gaza stabilisation pilot requires delicate coordination to avoid friction with ongoing Israeli kinetic operations."
    ]
   },
   "watch": [
-   "Commercial shipping incident reports from UKMTO in the Strait of Hormuz following Iranian mine-laying activity.",
-   "Formulation and deployment timetable for the International Stabilization Force contingents entering Gaza.",
-   "Israeli political negotiations regarding government formation and prime ministerial decision-making on Iran.",
-   "Deployment specifics and rules of engagement for Pakistani armed forces arriving in Saudi Arabia."
+   "US response to Iranian Foreign Minister Araghchi's 'two-day proposal' for lifting the naval blockade.",
+   "Operational details and deployment timelines for the Gaza International Stabilisation Force pilot.",
+   "Further Houthi drone or missile launches against Saudi civilian and energy infrastructure.",
+   "Legal extradition proceedings in Beirut regarding arrested Syrian general Bassam al-Hassan."
   ],
   "questions": [
-   "What specific mandate and security guarantees will the UN Security Council establish for Moroccan and Ugandan forces entering Gaza?",
-   "Will CENTCOM's interdiction of Iranian mine layers prompt Tehran to shift to surface-to-ship missiles or asymmetric swarm tactics in the Strait of Hormuz?"
+   "Will Israel maintain its ceasefire in Lebanon amidst reported aerial breaches and strikes in the south?",
+   "Does the deployment of Moroccan and Ugandan forces into Gaza include an agreed rules-of-engagement mandate with the IDF?",
+   "How will the shutdown of sanctioned Turkish aviation ground services affect Iranian transit routes to Europe?"
   ],
   "sources": [
+   {
+    "t": "Al Jazeera Arabic: بين الروايتين الإيرانية والبريطانية.. ما حقيقة الألغام بمضيق هرمز؟",
+    "url": "https://www.aljazeera.net/video/2026/11/30/%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%b1%d9%88%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%a5%d9%8a%d8%b1%d8%a7%d9%86%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d9%85%d8%a7?traffic_source=rss"
+   },
    {
     "t": "gCaptain: U.S. Strike Reveals Iran Is Still Trying to Mine Strait of Hormuz",
     "url": "https://gcaptain.com/u-s-strike-reveals-iran-is-still-trying-to-mine-strait-of-hormuz/"
@@ -166,16 +179,16 @@
     "url": "https://www.aljazeera.net/news/2026/11/30/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%88%d8%aa%d8%b7%d9%88%d8%b1%d8%a7%d8%aa-%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
    },
    {
-    "t": "Maritime Executive: U.S. Strikes Unmanned Vessel Laying Mines in the Strait of Hormuz",
-    "url": "https://maritime-executive.com/article/u-s-strikes-unmanned-vessel-laying-mines-in-the-strait-of-hormuz"
+    "t": "Al Jazeera Arabic: خطة اليومين.. سبعة شروط إيرانية لفتح مضيق هرمز",
+    "url": "https://www.aljazeera.net/politics/2026/11/30/%d8%ae%d8%b7%d8%a9-%d8%a7%d9%84%d9%8a%d9%88%d9%85%d9%8a%d9%86-%d8%b3%d8%a8%d8%b9%d8%a9-%d8%b4%d8%b1%d9%88%d8%b7-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86%d9%8a%d8%a9-%d9%84%d9%81%d8%aa%d8%ad?traffic_source=rss"
    },
    {
     "t": "Al Jazeera English: Iran’s ‘two-day proposal’ to open Strait of Hormuz on table, Araghchi says",
     "url": "https://www.aljazeera.com/news/2026/11/30/irans-two-day-proposal-to-open-strait-of-hormuz-on-table-araghchi-says?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera English: Iran war live: US claims to destroy Iranian mine-laying vessel in Hormuz",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/11/30/iran-war-live-tehran-says-no-progress-in-us-talks-yemens-ras-isa-hit?traffic_source=rss"
+    "t": "Al Jazeera Arabic: إيران مباشر.. إصابة ناقلة بهرمز وانفجارات في مدينتي تشابهار وجاسك",
+    "url": "https://www.aljazeera.net/news/liveblog/2026/12/1/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%a5%d8%b5%d8%a7%d8%a8%d8%a9-%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d8%a8%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
    },
    {
     "t": "UKMTO: UKMTO #228 · Attack · Strait of Hormuz",
@@ -188,6 +201,26 @@
    {
     "t": "UKMTO: UKMTO #226 · Attack · Strait of Hormuz",
     "url": "https://www.ukmto.org/recent-incidents#0f70593e-b825-4851-a662-4b4949c147ef"
+   },
+   {
+    "t": "Al Jazeera English: Is Iran carrying out double-tap attacks on ships passing through Hormuz?",
+    "url": "https://www.aljazeera.com/news/2026/11/30/is-iran-carrying-out-double-tap-attacks-on-ships-passing-through-hormuz?traffic_source=rss"
+   },
+   {
+    "t": "Al Jazeera English: Iran war live: Gas facility hit in Saudi Arabia, Houthis claim attack",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/1/iran-war-live-gas-facility-hit-in-saudi-arabia-houthis-claim-attack?traffic_source=rss"
+   },
+   {
+    "t": "Breaking Defense (via Google News): UAE’s EDGE Group unveils Shaheen drone interceptor",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPT3BsMkk4cjJSNi1tdU0teVFjdUNqUmF0eDAzb2ZjSktsb1VYNmJYQmszTk5DSkswTGFtSDl0dWhqSGZhc05KeHJrZjZRaHE2b2s3MVJaZ0M5TjRHX1NjRlhBRXBRSTFFZDBKY2RnejhNYldCZTJZajdaVktRQU9QSHRhandOcnNZZUMxdFpEdw?oc=5"
+   },
+   {
+    "t": "Semafor: Taiwan votes to reverse nuclear phaseout",
+    "url": "https://www.semafor.com/article/11/30/2026/taiwan-votes-to-reverse-nuclear-phaseout"
+   },
+   {
+    "t": "Bloomberg: US Gasoline Demand Dipped During Peak Driving Season, EIA Says",
+    "url": "https://www.bloomberg.com/news/articles/2026-11-30/us-gasoline-demand-dipped-during-peak-driving-season-eia-says"
    },
    {
     "t": "The National: Plunging rial deepens Iran's economic crisis as US blockade and sanctions bite",
@@ -206,52 +239,48 @@
     "url": "https://www.al-monitor.com/originals/2026/11/iran-says-turkey-bars-some-airlines-us-sanctions-bite-what-know"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Report: Trump Says Israel Should Not Attack Iran Before New Govt Forms",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaWZIOF9wS1RHMkFLZmZBcklFU2Y1cE5SeGV2ZVYtbWxPaFBSbVZxSjZUcF9YTFJEYXVXa0RJUjc3WDJzUFZIcHNTaHY5b0RYX1JWT1RndzlqdnFoaVF3cHpTWmpNMl9kVWE4S1pNdlpzWTAwZzRsTlBabXB4dmw0RGhKc2JGM3R1U1VwNmtZalFoUURtcGhpMEJuSTF6SDRzbnNBdUV3?oc=5"
+    "t": "France 24: Board of Peace officials brief Trump as Israel approves deployment of foreign peacekeepers to Gaza",
+    "url": "https://www.france24.com/en/middle-east/20261130-board-of-peace-officials-brief-trump-as-israel-approves-international-stabilisation-force-in-gaza"
    },
    {
-    "t": "Gulf News: Why Trump wants Israel to hold off on Iran strikes — and what it means for Netanyahu",
-    "url": "https://gulfnews.com/world/mena/why-trump-wants-israel-to-hold-off-on-iran-strikes-and-what-it-means-for-netanyahu-1.500766601"
+    "t": "Al-Monitor: Board of Peace briefs Trump as Israel yields on international troops in Gaza",
+    "url": "https://www.al-monitor.com/originals/2026/11/board-peace-briefs-trump-israel-yields-international-troops-gaza"
    },
    {
-    "t": "The National: Trump urges Israel to hold off on Iran strikes until government formed",
-    "url": "https://www.thenationalnews.com/news/us/2026/11/30/trump-netanyahu-iran-strikes/"
+    "t": "AP News (via Google News): Troops from Uganda, Morocco would be part of stabilization effort in Gaza, and other Mideast news",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSW1rVlVLVFJ1VVMzazRoYTJxdWVzbVdHT21veUtSZ2NqZHlVODdGeVpyRTdWeTE1eV9tMXFUNGFYYTRrWUJHQUk2M2EzdTQ5Y0NDaXhRamM4MkxBSk8tNnlGR0tTSDFJeHRXRlMzNGQwYmhGNEROZFlPYW5pYmY3SGJYM00tTS02TkhJODhoSGJIdFNldVAzSHktckF0MnlRcXZwRkVCb0Z4NWs4RGxXaWJpWXhLdWk5Zk45M0Q5dXgtRG8?oc=5"
    },
    {
-    "t": "Al Jazeera English: Jerusalem Daily: Israel approves foreign force in Gaza to ‘disarm Hamas’",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/11/30/jerusalem-daily-israel-approves-foreign-force-in-gaza-to-disarm?traffic_source=rss"
+    "t": "The National (via Google News): Three countries agree to contribute troops to Gaza International Stabilisation Force",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMXdyNGhsdTBuQkRaQmwzMi1ZdGZub2VUbW1XYk9nd2l0cjdfdmlELUp5a3Z5MEhwNnpIdWw5MGF0bUllNUI5UFBybm9NajNNNlJidGRGNXpMZnIwc1dENzZvenNOdnh1VG8zTHM0S1Mxd0VpSXZaUFhVY2UwOXdiYWdTT1VFVm8?oc=5"
    },
    {
-    "t": "UN News (via Google News): Security Council LIVE: First foreign troops cleared for Gaza as peace plan hangs in the balance",
-    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8wR0NJLWI2N2tOT2RSdnVQdFFzWHdaMi04UTRGZUVnYk9pUXZNbGl5YUExclMyTGlkeTZaV243R3llMjlXU0Vvd0d0b3VvM3ZZX21EVFhYaw?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Israel clears ‘stabilisation’ force to enter Gaza: What happens next?",
-    "url": "https://www.aljazeera.com/news/2026/11/30/israel-clears-stabilisation-force-to-enter-gaza-what-happens-next?traffic_source=rss"
-   },
-   {
-    "t": "Bloomberg: Israel Says Uganda and Morocco to Deploy Peacekeepers to Gaza",
-    "url": "https://www.bloomberg.com/news/articles/2026-11-30/israel-says-uganda-and-morocco-to-deploy-peacekeepers-to-gaza"
-   },
-   {
-    "t": "The Times of Israel (via Google News): Reports: Girl and woman killed, 17 wounded in strike in southern Gaza",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRm43VnAzWFI0RVBLdXVyLTFYaHFfWjIxZ01aYml6bEVZNTBBelhhMlRONmpXdGhEN1FOZ3RkQXJBZFoyRldCTm41Rmp0OGNDeXFTV2NPdVh0aERhYWVvVnI1TGp5djNCWExuU2pxVVZpbDVnQzlUTGhGVnZyT09VdWF1LUFXRU11QlhsZjVZNGZsZVNQY2JlU29qaW8waElEUHRGRWYwQjVFQ1JfUXp3Z1JQZw?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Israeli strikes hit southern Lebanon as drones fly over Beirut in latest breach of ceasefire: Lebanese media",
-    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQNy1zY2paNjRQeTBHLWIxOVZ1SXo5QndHZkx3eGJiZmladmdMRTFXNlluclNFd1I4TUJEVWh0SFpfSjhvQklhN3ItZ0tvZE0xdkpJNjcwdC1obWRxRWdZSi1zMC1vZWVsLVZaU2ZlS1FHTHdFVDBzQ3JwWmFkdHQ3TllOWmt4amQyMko4a2N0V1RGY2J1U3A5T25ZbmhmSE11TWVBRXVBc05JM1A3TEx1REUtWVFwWTctaC1oQjlOa0hpSzdDcVdFQjd6RnZNQkJMUE9KRlRUX09ITlg2N2p4bzJBTld0bEk?oc=5"
-   },
-   {
-    "t": "L'Orient Today (via Google News): Israeli strikes kill 3 in Gaza, including 3-year-old girl",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWTNGLVhINU5UTEpRTUVSTHdIbFh2T1BCUzN2TV9BNlRxQmNMcGtiWVloVnFGRlFaQ2tiSjFKdmFGcFFMM3BpM3ByV2VoV0Y4WnI4Wk94V282VjJocldkTnFkYlR0Y1dXcVZsMjZEUTV5T3V4ZWZvOTJWZ3JUbEItel9fQ1VLakNPbjAycnhlMUJNcVRTMVZvVVF4bl8?oc=5"
+    "t": "Khaleej Times (via Google News): Trump to meet Board of Peace officials on Gaza plan as Israeli attacks continue",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRzlDb3dZOV9OcHlSZFBGLVA2ejRIN1R4WGRNbmdwQlp2YXp4Ync0M3dJWTFOT1VUaEJ4MS0yY1NYVnQ1Wld6ZG9MWVZtXzdxSld2YVpqcHd5clo3ampSNW51VlhKdVlvaEJMczNxbHh1dWhsdVJVdUloTVkxdTVha2E1Nzc1bzRtdWNWcHpiTG9qUdIBmgFBVV95cUxONFlIRHNhTnM3c2doRVFVWG1MaWoycXptMWRDV2ZoazM1M3JJZG9HOTk5WjM2NEdPTEVPUnlrMVp0N2djS2Y5eFhTYWRhWDBrZkhRSWhyQks3UFRzSkFfSXlvV2JyX0UwTmRJdE9tVnBNN1hNR1pvTktiVm5rMll2TzUyMWFESDBIaFBybUxoZ01ESlRzTXNETE9R?oc=5"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): Gaza Authorities Say Israeli Strikes Kill Three Including Girl",
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRTlZS2owbHNMaWRZd3RsbnhrMm02OUdFczE2eDFmOENQVG5wUkpXbnQxR3RrbzRUVnhKZ1Rkb2dSQUNjOXpzaXdWMFlGV1VHQ3Z4T0VRMXJFeDIzTm80WXZPbC03Y3hzdnI0SW1VYkRxWjhWRFFKdm5zVEdpeTdhNV80bERET1FjY09DTXhSdEV0SUVrZlpwY3ZFVjlMQjZReDNBeUx6NzdEMUVI?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Gaza authorities say Israeli strikes kill three including girl",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM2wtVVhleVBQdVFwWjNHZTNyZ0FRVDR1dm9aZU9zM3VmS0l4eHVUSG9EdHpOalZqblZwaTBfUVZ4Y2FTRWRkRlNwRkhMNklmYlRYZVprU0UyMlRiUlZWTUt6akRvbmxmb1FSRUlCcV9lajJBanZTXzM1eHFseWR3QzdLVEY3SHU0N282TUc4UldmLXNhRFE1NHFtNE1XRldsa2RlSW1lUGJHR3c?oc=5"
+    "t": "Al-Monitor: Gaza authorities say Israeli strikes kill three including girl",
+    "url": "https://www.al-monitor.com/originals/2026/11/gaza-authorities-say-israeli-strikes-kill-three-including-girl"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Reports: Girl and woman killed, 17 wounded in strike in southern Gaza",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRm43VnAzWFI0RVBLdXVyLTFYaHFfWjIxZ01aYml6bEVZNTBBelhhMlRONmpXdGhEN1FOZ3RkQXJBZFoyRldCTm41Rmp0OGNDeXFTV2NPdVh0aERhYWVvVnI1TGp5djNCWExuU2pxVVZpbDVnQzlUTGhGVnZyT09VdWF1LUFXRU11QlhsZjVZNGZsZVNQY2JlU29qaW8waElEUHRGRWYwQjVFQ1JfUXp3Z1JQZw?oc=5"
+   },
+   {
+    "t": "The New York Times (via Google News): Lebanon Arrests Former Syrian General Accused of Chemical Weapons Attacks",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQk5GVVBSbWxUbkZyN2lHbHlDUzNaaHBHLTNqaEZBbXI1b1J2cFNnajBOYlNIdzY0cDY4Rkdsb3NIS0hEY3FPT3lzd0Z4QXlDVnJxbXRhSHlUM3REQWg3U1ZhT3FxWWh3UFM2Q1ZLVUswa0RNN21OQWM4dE5mYWFITTZQT2V3Zl9kemY0X2VjcncxNzB2OC1OVEl4TFk?oc=5"
+   },
+   {
+    "t": "Al-Monitor: Assad adviser wanted over 2013 chemical attacks arrested in Beirut, sources say",
+    "url": "https://www.al-monitor.com/originals/2026/11/assad-adviser-wanted-over-2013-chemical-attacks-arrested-beirut-sources-say"
+   },
+   {
+    "t": "BBC News: Lebanon arrests Syrian ex-general wanted in connection with chemical weapons attacks",
+    "url": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss"
    },
    {
     "t": "The Times of Israel (via Google News): Lebanon arrests Assad-era Syrian general wanted by France over 2013 chemical attack",
@@ -266,24 +295,8 @@
     "url": "https://www.thenationalnews.com/news/mena/2026/11/30/lebanon-arrests-former-assad-adviser-wanted-over-2013-chemical-attacks/"
    },
    {
-    "t": "AP News (via Google News): Lebanon arrests former Assad aide over 2013 chemical attack that killed hundreds",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPN0xhR0pVTmxWZlkxaEViNWFuUXFlbDBpVDh1c2ozcXNUeTNES1pGVWpEM1NIUWlFMXBkbFZ2OEYwb3lCeDc5U3c4ZWozczlTWkgycWwwU1g4WE82ZG94Mm5qMm8tdHpMbTMydnRQMDZyY1RRTE5pM211TnhYTjUyV1Z0ZnZmOEFWeWthRjY5Z2VTTU1NRTNaaE9fY2Y1MmlJb2FfNUctWkNxcmpYMGxLUG13clFUbGVyQlluRGJLNFI4b2ZUN0RqYzlIWjhMcDA?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Will Pakistan’s troops be drawn into Saudi Arabia’s conflict in Yemen?",
-    "url": "https://www.aljazeera.com/news-analysis/2026/11/30/will-pakistans-troops-be-drawn-into-saudi-arabias-conflict-in-yemen?traffic_source=rss"
-   },
-   {
-    "t": "Breaking Defense (via Google News): Pakistan to send troops to Saudi Arabia as Riyadh fends of Houthi attacks",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNW5Kd2pfcGlUdWJNRlNNdU01cS1lSnpCOHNJOEc5NlhBMHV1Mm5vMmJGOHE2cDdrOWJKOVRWVU5BcVViZGx6OUxON1NzYWc0c3VRMGs3cGlvRGNYYUw5ZDBDc1laU05qNnVWRkJIeEZKQW9wZDItWHNWX0ZpejBOcmdMdDgzTEMzaDhfbl9ia0F6Ukl0dG5sNDFwdGQxTTVBYVlBTzlrOVBreVpkZ3dj?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Are Yemen’s warring parties any closer to peace as they trade attacks?",
-    "url": "https://www.aljazeera.com/news/2026/11/30/yemen-warring-parties-closer-peace-trade-strikes?traffic_source=rss"
-   },
-   {
-    "t": "Arab News (via Google News): Yemeni military says it carried out 705 strikes on Houthi positions",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNODR0dXBMNW4yZWhBUmhEaGpSaVZSeGZhbThwcGxpblZxQ3F6VUZ4VnpVQVRjZFZEMXdJSUllOW9ZTUxDMHo1cHgtSU00bU1JelRacEJwVUVCSnFDNXFqZGJiVF9McTNJQnFaaDFuTDNMUlp0OUtjcFN6Y1ZLalNqR0xOY3o4RFcya0VKelVvNzladGtXejZNVklQRWlHVS1XMWVaWk1STkYwU3RpZy1zU3VR?oc=5"
+    "t": "Arab News (via Google News): Israeli strikes hit southern Lebanon as drones fly over Beirut in latest breach of ceasefire: Lebanese media",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQNy1zY2paNjRQeTBHLWIxOVZ1SXo5QndHZkx3eGJiZmladmdMRTFXNlluclNFd1I4TUJEVWh0SFpfSjhvQklhN3ItZ0tvZE0xdkpJNjcwdC1obWRxRWdZSi1zMC1vZWVsLVZaU2ZlS1FHTHdFVDBzQ3JwWmFkdHQ3TllOWmt4amQyMko4a2N0V1RGY2J1U3A5T25ZbmhmSE11TWVBRXVBc05JM1A3TEx1REUtWVFwWTctaC1oQjlOa0hpSzdDcVdFQjd6RnZNQkJMUE9KRlRUX09ITlg2N2p4bzJBTld0bEk?oc=5"
    }
   ]
  },
