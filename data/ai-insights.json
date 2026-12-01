@@ -1,45 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T10:31:47Z",
- "expiresAt": "2026-12-01T13:31:47Z",
+ "generatedAt": "2026-12-01T11:31:14Z",
+ "expiresAt": "2026-12-01T14:31:14Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Projected Crude Surplus Stirs Speculation Over OPEC+ Supply Cuts",
+  "watch": {
+   "headline": "Regional escalation risks rise amid naval mine reports and cross-border strikes",
    "what": {
-    "text": "Rystad Energy warned a large oil surplus could lead OPEC+ to cut supply, while Saudi Arabia's energy minister affirmed OPEC is not breaking up, per OilPrice and Asharq Al-Awsat.",
+    "text": "The IRGC stated tankers hit mines off Oman, Asharq Al-Awsat cited explosions near Hormuz, and Middle East Eye reported a Houthi missile strike killed 60 Yemeni troops in Saudi Arabia.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "Expanding crude production from the Middle East and the Americas amid reduced demand could force the producer group to restrict collective output, according to OilPrice.",
-    "refs": [
-     0
-    ]
-   },
-   "watch": {
-    "text": "A formal OPEC+ policy decision on collective crude output adjustments to address market surplus projections, as monitored by OilPrice and Asharq Al-Awsat.",
+    "text": "If verified, naval mining near Oman alongside cross-border missile attacks into Saudi Arabia could prompt military retaliation and increase security risks along Gulf maritime and frontier corridors.",
     "refs": [
      0,
      1
+    ]
+   },
+   "watch": {
+    "text": "Official assessments or damage verifications from regional maritime authorities and coalition statements addressing the border strike will test whether retaliatory operations follow.",
+    "refs": [
+     0,
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Maritime security threats and supply deals test tanker and energy flows",
+   "what": {
+    "text": "Asharq Al-Awsat reported two tankers exploded near Hormuz, while The Peninsula reported QatarEnergy signed a 10-year LNG supply agreement with India's Gujarat Energy Limited.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "Reported mine incidents could heighten maritime insurance premiums and disrupt Gulf crude transit, even as long-term LNG supply contracts continue to anchor Asian export commitments.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent vessel tracking updates, commercial shipping security advisories near the Strait of Hormuz, and formal operational notices from QatarEnergy will clarify transit disruption.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Rystad-Warns-of-Massive-5-Million-Bpd-Oil-Glut-in-2027.html",
-   "title": "Rystad Warns of Massive 5 Million Bpd Oil Glut in 2027",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-01T10:00:00Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/01/live-iran-war-oman-tankers/",
+   "title": "Middle East latest: Iran's IRGC says three oil tankers hit naval mines off Oman",
+   "publisher": "The National",
+   "publishedAt": "2026-12-01T11:24:14Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdW1oa3pVVUdWcFg0VjhsSWViZ2lBbFlUdWJQTGV3OGU0bXZGd2RPYlpnWkNIWTFjYXlWZFcxVkVDWG9hdEN2ZHVhclJsUFJYNHAyVW1sVktNYmhFSDNsX0JNbVhRTzJQNThBRXNoQ25JcGZMeEZtUWVOV2RHR2hjdEt4WlV4b3VCdmVr?oc=5",
-   "title": "Saudi Energy Minister: OPEC Is Not Breaking Up",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthi-missile-attack-kills-60-yemeni-soldiers-saudi-arabia",
+   "title": "Houthi missile attack kills 60 Yemeni soldiers in Saudi Arabia",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-01T11:16:38Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQb09UdlZrdkRIdGdpd01nSGRoZ1JPOGtFaG0teE9Sc0RzMDgtT1poMHVjNTZSc1Z4NnBWV0FtZW50eml0cnBrckRLWkV2NU1XSmFMV2FONU9WdW11V1ZST1dRSEhrdlRIRHM1TGd3V3oxYkp6NlZncnV5dXB0VWNTbldUOE1HZlRUdWpfOTF2WWRxZ05ZXzhQZ2xqVXhSTGxKMTNOLTJqVGxKM25GR0FobVlMR1VXUGdGZ1M4TTdhSnU1ZGdXRjdPaE13?oc=5",
+   "title": "QatarEnergy signs 10-year LNG supply agreement with India’s Gujarat Energy Limited",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-01T10:46:56Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZm10ZTBsbXdhMGhOM2VuYjN2RWhuMHpMWUYyT2p5UkJJZVg5VU5jd05mXzRwUFB4UnlWd1pJNFk2X3JZem1GT25ld2JfdkxLOGpzS0MwQU9FNm51dWUzdXd0bGd6bDhMbC1YOFZpOF9yd1V0VHZfdmkyendaZHRZdWh3eENMUHJOTGN2eFo3aGctSnc3NTktX3d2YkFiR0VGS2NXMlhxeUJQcjJCRi1MYUlOU2xJRlk?oc=5",
+   "title": "Iran Says Two Tankers Exploded After Hitting Naval Mines Near Strait of Hormuz",
    "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-01T09:31:35Z"
+   "publishedAt": "2026-12-01T10:16:16Z"
   }
  ]
 }
