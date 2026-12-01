@@ -1,40 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-01T04:00:42Z",
- "expiresAt": "2026-12-01T07:00:42Z",
+ "generatedAt": "2026-12-01T05:01:35Z",
+ "expiresAt": "2026-12-01T08:01:35Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel strike proposal and Iranian blockade warning heighten regional risks",
+   "headline": "Israeli Deliberations on Iran Strikes Face Political and US Resistance",
    "what": {
-    "text": "Gulf News reported Netanyahu sought backing for a strike on Iran, while Middle East Eye reported an Iranian official said Tehran is preparing to break a crippling US naval blockade.",
+    "text": "Benjamin Netanyahu sought backing for Iran strikes this week, but faces resistance from Donald Trump and stalled unity talks with Gadi Eisenkot, Iran International and Gulf News report.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If Israeli military action is launched or Iran challenges naval enforcement, regional conflict could escalate into wider maritime and cross-border confrontations.",
+    "text": "If unity negotiations remain unresolved and US opposition continues, Israeli strike plans could be postponed, potentially altering the strategic window Netanyahu warned could narrow.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Official updates on Israeli coalition talks regarding military action or verified Iranian measures responding to the naval blockade.",
+    "text": "Announcements on Israeli coalition negotiations or public policy shifts from Washington would indicate whether political consensus for military action is materialising.",
     "refs": [
      0,
      1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Middle East Disruptions and Blockade Threats Lift Crude Markets",
+   "what": {
+    "text": "Reuters reports oil edged higher as Mideast disruptions countered supply glut concerns, while Middle East Eye reports Iran is preparing to break a US naval blockade.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "If Iranian attempts to confront the US blockade lead to naval confrontations, maritime trade friction could increase, potentially tightening risk premiums on regional energy supplies.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Official naval advisories, reported shipping incidents in Gulf waters, or announcements of supply interruptions would show if disruption concerns are materialising.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.iranintl.com/en/202612016142",
+   "title": "Netanyahu struggles to secure backing for renewed Iran strikes",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-01T04:46:34Z"
+  },
+  {
    "url": "https://gulfnews.com/world/mena/netanyahu-asked-rival-eisenkot-to-back-iran-strike-this-week-1.500766924",
    "title": "Netanyahu asked rival Eisenkot to back Iran strike this week",
    "publisher": "Gulf News",
    "publishedAt": "2026-12-01T03:58:27Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1pjbVE1Uk82SDN1by1Iamp2U0JmR0lXb0lDRkpuQnVjSzljeVlhNF9mYVZFSFFaOEI4Q0NlWDRyM0xBVVc5eGtVblA0bkhndUk5YThtZHdTSTcyMW1oTVQ0WXhyTWU1RG9nd0REd3diQmxTcFhDOGs0Y1hMVVRRUDNSQjIxSlhXWEZ0QkFoUEQzN3dRS2N1eHY4cVN0Z1VEaU1yeDNZNlhfZjFQcmhnbG1Pd0UyT28?oc=5",
+   "title": "Oil edges higher as Mideast disruptions counter supply glut concern",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-01T01:45:00Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-prepared-break-us-blockade-says-top-security-official",
