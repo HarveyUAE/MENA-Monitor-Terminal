@@ -289,10 +289,21 @@
       else for (const sq of ["7500", "7600", "7700"]) jobs.push(["emg", "sqk/" + sq]);
     }
     const results = [];
+    const kinds = {};
     for (const [kind, path] of jobs) {
-      try { results.push({status:"fulfilled", value:{kind, d:await viaRelay(path)}}); }
-      catch (reason) { results.push({status:"rejected", reason}); }
+      const k = kinds[kind] || (kinds[kind] = {jobs:0, ok:0, partial:false, staleMs:0});
+      k.jobs++;
+      try {
+        const d = await viaRelay(path);
+        k.ok++;
+        if (d?.partial === true) k.partial = true;
+        if (d?.stale === true) { const at = Date.parse(d.fetchedAt); k.staleMs = Math.max(k.staleMs, Number.isFinite(at) ? Date.now() - at : 60e3); }
+        results.push({status:"fulfilled", value:{kind, d}});
+      } catch (reason) { results.push({status:"rejected", reason}); }
     }
+    // Each aircraft layer reports its own outcome, so a failed squawk feed is not hidden behind a working military feed.
+    for (const k of Object.values(kinds)) if (k.ok && k.ok < k.jobs) k.partial = true;
+    data.airKinds = kinds;
     const planes = new Map();
     let ok = 0, staleMs = 0;
     for (const r of results) {
@@ -729,6 +740,12 @@
       return {text:data.scoresAsOf ? `risk scores ${shortDate(data.scoresAsOf)}${old ? " · scores dated" : ""}` : "", warn:old};
     }
     if (data.errors[key] && !pending.has(key)) return {text:fresh ? "delayed · " + ageShort(Date.now() - loaded) : "unavailable", warn:true};
+    if (key === "air" && !pending.has(key)) {
+      const k = data.airKinds?.[id === "aircraft-emg" ? "emg" : "mil"];
+      if (k && !k.ok) return {text:"unavailable · feed failed", warn:true};
+      if (k?.staleMs) return {text:`delayed · positions ${ageShort(k.staleMs)} old`, warn:true};
+      if (k?.partial) return {text:"partial · some data unavailable", warn:true};
+    }
     if (key === "air" && data.airStaleMs) return {text:`delayed · positions ${ageShort(data.airStaleMs)} old`, warn:true};
     if (!EVENT_LAYERS.has(id) && id !== "gps") return {text:"", warn:false};
     if (!fresh) return {text:pending.has(key) || !checked ? "loading…" : "", warn:false};
@@ -795,6 +812,13 @@
     const limited = feeds.flatMap(([id, label, , maxAge]) => {
       const updated = Date.parse(data.loaded[id]);
       const stale = Number.isFinite(updated) && Date.now() - updated > maxAge * 6e4;
+      if (id === "air" && !pending.has(id)) {
+        const names = {mil:"military aircraft", emg:"emergency squawks"};
+        const bad = Object.entries(data.airKinds || {}).filter(([, k]) => !k.ok).map(([kind]) => names[kind] + " unavailable");
+        if (bad.length) return bad;
+        const part = Object.entries(data.airKinds || {}).filter(([, k]) => k.partial).map(([kind]) => names[kind] + " partial");
+        if (part.length) return part;
+      }
       if (id === "air" && data.airStaleMs) return [`aircraft delayed (positions ${ageShort(data.airStaleMs)} old)`];
       if (stale || data.errors[id] && Number.isFinite(updated)) return [label + " delayed"];
       if (pending.has(id)) return [];
