@@ -10,11 +10,11 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 |---|---|---|---|
 | Headlines | ~40 public news feeds (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Desk analysis | Daily brief, scenarios & probabilities, 20/20 country scores & profiles, 16/16 theatre contexts, chokepoint status ladder, Gulf markets, fiscal breakevens | Every 2 hours in Gulf business hours (07:00–19:00), every 6 hours overnight | Research runs sync `data/desk.json` via [`scripts/sync_desk.py`](scripts/sync_desk.py) without clobbering newer enrichment |
-| Live TV | 13 regional and business broadcasters | Live | Direct HLS (`.m3u8`) streams by default (works in restricted Workspace networks), with optional privacy-enhanced YouTube fallback and broadcaster direct links |
+| Live TV | 13 regional and business broadcasters | Live | Privacy-enhanced YouTube embeds, muted until you press play, with ownership/funding labels. Direct broadcaster streams are opt-in for four channels only; some channels are link-out only |
 
 The browser checks the full wire and the edge fast feed in parallel every three minutes while visible. A manual check also tries seven existing publisher feeds through the [Hexlet All Origins RSS relay](https://github.com/Hexlet/hexlet-allorigins) when the edge feed is unavailable. Automatic checks use the relay if the last successful full collection is at least nine minutes old or the full check is degraded. The wire labels the coverage and check time, while each story keeps its publisher timestamp.
 
-**Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. The Al Jazeera English panel plays the direct HLS broadcaster feed from the TV configuration and stops when you leave Watch. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. Each workspace uses the same header, action controls and panel spacing, with automatic, light and dark color schemes.
+**Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. The Live TV panel plays the scope-matched channel muted on request and stops when you leave the view. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. Each workspace uses the same header, action controls and panel spacing, with automatic, light and dark color schemes.
 
 The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
@@ -43,14 +43,14 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.
 - **20-country risk scorecards & deep links**: All 20 MENA economies scored across 6 weighted dimensions (political, security, macro, FX, energy, credit) with radar charts, country comparisons, PDF one-pagers, and shareable `#country/<ISO2>` URLs.
 - **16-theatre context**: Actors, redlines, leverage, dated analyst disagreements, and desk views across Hormuz, Iran, Red Sea, Levant, Gulf markets, Iraq, Lebanon, Sudan, Syria, OPEC+, Turkey, Horn of Africa, Libya, Eastern Med gas, Nile/GERD, and Maghreb.
-- **Workspace-safe Live TV wall**: 4-slot multi-viewer running direct CORS-enabled broadcaster HLS streams (`hls.js` / native Safari) plus YouTube toggle and direct broadcaster website links.
+- **Live TV wall**: official YouTube embeds (youtube-nocookie, muted by default) with funding labels, scope-aware channel choice, and opt-in direct streams for four channels.
 
 ## Files
 
 - `index.html` — single-file zero-build dashboard
 - `data/feed.json` — automated headlines (rolling 72-hour window)
 - `data/desk.json` — structured desk assessment, scorecards, scenarios, theatre contexts, profiles, and markets
-- `data/tv.json` — broadcaster HLS stream URLs and YouTube live IDs
+- `data/tv.json` — YouTube live IDs, embeddability, funding labels and opt-in direct streams (written by `scripts/refresh_tv.py`)
 - `mena-geo.json` — map geometry
 - `map.js`, `map-data.js`, `map.css` — the live map and its curated reference layers
 - `data/layers/cables.geojson` — undersea cables clipped to the region

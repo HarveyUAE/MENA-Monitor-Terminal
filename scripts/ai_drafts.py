@@ -199,14 +199,91 @@ def tidy(value, limit=MAX_TEXT):
 
 # ---------- Situation assessments ----------
 
-def assessment_prompt(event):
+# Which desk scenario set and exposure key an event scope maps to. Sanctions records link to the Iran set
+# only when they name Iran; the browser applies the same rule (implications.js).
+IMPLICATION_SCOPES = {"hormuz": ("iran", "hormuz"), "redsea": ("redsea", "redsea"), "sanctions": ("iran", None)}
+IRAN_WORDS = re.compile(r"\b(?:iran|iranian|irgc|hormuz|tehran)\b", re.I)
+
+
+def implication_context(desk, event, now):
+    """Real desk items the model may pick from: indicator names, exposed countries and upcoming key dates."""
+    mapping = IMPLICATION_SCOPES.get(event.get("scope"))
+    cols = desk.get("cols", {}) if isinstance(desk, dict) else {}
+    if not mapping:
+        return None
+    scenario_id, exposure_key = mapping
+    text = " ".join([event.get("title", "")] + [r.get("title", "") for r in event.get("reports", [])])
+    if event.get("scope") == "sanctions" and not IRAN_WORDS.search(text):
+        return None
+    sets = {key: value for key, value in (cols.get("scenarios") or []) if isinstance(value, dict)}
+    scenario = sets.get(scenario_id)
+    if not scenario:
+        return None
+    today = now.date().isoformat()
+    indicators = [i["name"] for i in scenario.get("indicators", []) if isinstance(i, dict) and i.get("name")]
+    dates = [{"date": d["date"], "label": d["label"]} for d in scenario.get("keyDates", [])
+             if isinstance(d, dict) and d.get("date", "") >= today and d.get("label")][:4]
+    countries = []
+    if exposure_key:
+        for iso, profile in cols.get("profiles") or []:
+            level = str((profile.get("exposure") or {}).get(exposure_key, "")).split(" ", 1)[0].lower()
+            if level == "high":
+                countries.append(iso)
+    return {"scenario": scenario_id, "indicators": indicators, "dates": dates, "countries": countries[:12],
+            "asOf": scenario.get("asOf", "")}
+
+
+def valid_implications(raw, event, context):
+    """Accept the model's optional picks only when each resolves to a real desk item and the note is cited."""
+    if not context or not isinstance(raw, dict):
+        return None
+    note = raw.get("note")
+    if not isinstance(note, dict):
+        return None
+    available = {row["id"] for row in event["reports"]}
+    text = tidy(note.get("text"), 300)
+    refs = [r for r in dict.fromkeys(map(str, note.get("refs") if isinstance(note.get("refs"), list) else [])) if r in available]
+    if not text or not refs:
+        return None
+    cited = " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in event["reports"] if r["id"] in refs)
+    if unknown_percentages(text, {int(n) for n in re.findall(r"(\d{1,3})\s?%", cited)}):
+        return None
+
+    def pick(value, items):
+        return items[value - 1] if type(value) is int and 1 <= value <= len(items) else None
+
+    indicator = pick(raw.get("indicator"), context["indicators"])
+    trigger = pick(raw.get("trigger"), context["dates"])
+    countries = [c for c in dict.fromkeys(raw.get("countries") if isinstance(raw.get("countries"), list) else [])
+                 if c in context["countries"]][:6]
+    result = {"scenario": context["scenario"], "deskAsOf": context["asOf"], "countries": countries,
+              "note": {"text": text, "refs": refs}}
+    if indicator:
+        result["indicator"] = indicator
+    if trigger:
+        result["trigger"] = trigger
+    return result
+
+
+def assessment_prompt(event, context=None):
     reports = [{
         "id": row["id"], "publisher": row["publisher"], "kind": row["kind"],
         "time": row["publishedAt"], "title": row["title"], "excerpt": row.get("excerpt", ""),
     } for row in event["reports"][:12]]
+    options = ""
+    if context:
+        options = (
+            "\nOptional: link the event to the desk's scenario set. Choose only from these numbered lists; "
+            "use null or [] if nothing fits.\n"
+            f"Indicators: {json.dumps(dict(enumerate(context['indicators'], 1)), ensure_ascii=False)}\n"
+            f"Upcoming dates: {json.dumps(dict(enumerate(context['dates'], 1)), ensure_ascii=False)}\n"
+            f"Exposed countries (ISO): {json.dumps(context['countries'])}\n"
+            'Add "implications":{"indicator":1,"trigger":1,"countries":["KW"],"note":{"text":"one sentence on '
+            'why this event bears on the chosen indicator, citing report ids","refs":["id"]}}. '
+            "Do not add figures or percentages that are not in the reports.\n")
     return (
         f"Event scope: {event['scope']}. Status: {event['status']}.\n"
-        f"Reports (JSON):\n{json.dumps(reports, ensure_ascii=False)}\n\n"
+        f"Reports (JSON):\n{json.dumps(reports, ensure_ascii=False)}\n{options}\n"
         "Write three short lines, each at most two sentences and under 350 characters:\n"
         "- what: what the reports say happened, attributed to the publisher.\n"
         "- why: why it could matter for shipping, energy, markets or sanctions screening. "
@@ -237,7 +314,7 @@ def valid_assessment(raw, event):
     return result
 
 
-def update_assessments(situation, store, models, now, limit):
+def update_assessments(situation, store, models, now, limit, desk=None):
     entries = store.get("entries", {}) if store.get("version") == 1 else {}
     events = {event["id"]: event for event in situation.get("events", [])}
     # Drop drafts for events that have left the retained window.
@@ -247,10 +324,16 @@ def update_assessments(situation, store, models, now, limit):
     written, failures = 0, []
     for event in todo[:limit]:
         try:
-            text, model = models.complete(assessment_prompt(event), max_tokens=4000)
-            draft = valid_assessment(extract_json(text), event)
+            context = implication_context(desk, event, now)
+            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000)
+            parsed = extract_json(text)
+            draft = valid_assessment(parsed, event)
             if not draft:
                 raise DraftError("Draft failed validation")
+            # Optional block: a bad one is dropped without losing the assessment.
+            implications = valid_implications(parsed.get("implications"), event, context)
+            if implications:
+                draft["implications"] = implications
         except DraftError as error:
             failures.append(f"{event['id']}: {error}")
             continue
@@ -615,7 +698,8 @@ def main():
         return 0
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
-        situation, load_json(store_path, {}), models, now, args.max_events)
+        situation, load_json(store_path, {}), models, now, args.max_events,
+        desk=load_json(ROOT / "data" / "desk.json", {}))
     write_json(store_path, store)
     print(f"Assessments: {written} written, {pending} needed, {len(store['entries'])} kept")
     for failure in failures:

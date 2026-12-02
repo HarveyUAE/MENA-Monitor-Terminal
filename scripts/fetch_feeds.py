@@ -2,7 +2,7 @@
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
 Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
-import argparse, gzip, hashlib, html, json, os, re, sys, urllib.request, zlib
+import argparse, gzip, hashlib, html, json, math, os, re, sys, urllib.request, zlib
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
@@ -714,87 +714,315 @@ def merge(new, old, now):
     return sorted(capped[:MAX_ITEMS] + slow, key=lambda x: x["t"], reverse=True)
 
 
-DIRECT_HLS = {
-    "Al Jazeera English": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-    "Al Jazeera Arabic": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
-    "Al Arabiya": "https://shls-live-enc.edgenextcdn.net/out/v1/f5f319206ed740f9a831f2097c2ead23/index.m3u8",
-    "Sky News Arabia": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
-    "Asharq News": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8",
-    "i24NEWS English": "https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8",
-    "BBC News Arabic": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.m3u8",
-    "France 24 English": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
-    "DW News": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
-    "TRT World": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
-    "Bloomberg TV": "https://www.bloomberg.com/media-manifest/streams/eu.m3u8",
-    "Sky News": "https://linear901-oo-hls0-prd-gtm.delivery.skycdp.com/17501/sde-fast-skynews/master.m3u8",
-    "CNBC Arabia": "https://cnbc-live.akamaized.net/cnbc/master.m3u8",
-}
+# ---------------------------------------------------------------------------------------------------------------
+# Wire intelligence: country and entity tagging, severity, source type, event clustering (additive, optional fields).
+# ---------------------------------------------------------------------------------------------------------------
+GAZETTEER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gazetteer.json")
+MAX_EVENTS = 60
+MAX_COUNTRIES = 6
+MAX_ENTITIES = 8
+_GAZ_CACHE = {}
 
 
-def refresh_tv(now):
+class Gazetteer:
+    """Compiled lookup over scripts/gazetteer.json. Short all-caps terms (UAE, IRGC, US) match case-sensitively,
+    every other term is case-insensitive. A term maps to a country (ISO2) or to an entity (which can imply countries)."""
+
+    def __init__(self, data):
+        self.countries = {cc: v.get("name", cc) for cc, v in (data.get("countries") or {}).items()}
+        self.entities = {e["name"]: e for e in (data.get("entities") or [])}
+        ci, cs = {}, {}
+
+        def add(term, kind, key):
+            term = (term or "").strip()
+            if not term:
+                return
+            exact = term.isupper() and len(term) <= 4 or term in {"US", "U.S.", "U.K.", "UK"}
+            table = cs if exact else ci
+            table.setdefault(term if exact else term.casefold(), (kind, key))
+
+        for name, ent in self.entities.items():
+            for t in [name] + list(ent.get("aliases") or []):
+                add(t, "e", name)
+        for cc, v in (data.get("countries") or {}).items():
+            for t in v.get("terms") or []:
+                add(t, "c", cc)
+            add(v.get("name"), "c", cc)
+        self.ci, self.cs = ci, cs
+        self.ci_rx = self._compile(ci.keys(), flags=re.I, plural=True)
+        self.cs_rx = self._compile(cs.keys(), flags=0, plural=False)
+
+    @staticmethod
+    def _compile(terms, flags, plural):
+        terms = sorted({t for t in terms if t}, key=lambda t: (-len(t), t))
+        if not terms:
+            return None
+        parts = []
+        for t in terms:
+            p = re.escape(t).replace(r"\ ", r"\s+")
+            if plural and len(t) >= 5 and t[-1].isalpha() and t[-1].lower() != "s":
+                p += "s?"
+            parts.append(p)
+        return re.compile(r"(?<![\w])(?:" + "|".join(parts) + r")(?![\w])", flags)
+
+    def scan(self, text):
+        """Return [(position, kind, key)] for every gazetteer hit in text, in reading order."""
+        hits = []
+        if not text:
+            return hits
+        if self.ci_rx:
+            for m in self.ci_rx.finditer(text):
+                k = m.group(0).casefold()
+                k = re.sub(r"\s+", " ", k)
+                hit = self.ci.get(k) or (self.ci.get(k[:-1]) if k.endswith("s") else None)
+                if hit:
+                    hits.append((m.start(), hit[0], hit[1]))
+        if self.cs_rx:
+            for m in self.cs_rx.finditer(text):
+                hit = self.cs.get(m.group(0))
+                if hit:
+                    hits.append((m.start(), hit[0], hit[1]))
+        hits.sort()
+        return hits
+
+
+def load_gazetteer(path=None):
+    """Load the gazetteer once. A missing or corrupt file degrades to no tagging, never to a failed run."""
+    path = path or GAZETTEER_PATH
+    if path in _GAZ_CACHE:
+        return _GAZ_CACHE[path]
     try:
-        tv = json.load(open(TV_OUT))
-    except Exception:
-        tv = {"channels": {}}
-    handles = {
-        "Al Jazeera English": "aljazeeraenglish",
-        "Al Jazeera Arabic": "aljazeera",
-        "Al Arabiya": "AlArabiya",
-        "Sky News Arabia": "skynewsarabia",
-        "Asharq News": "asharqnews",
-        "i24NEWS English": "i24NEWS_EN",
-        "BBC News Arabic": "BBCNewsArabic",
-        "France 24 English": "France24_en",
-        "DW News": "dwnews",
-        "TRT World": "trtworld",
-        "Bloomberg TV": "markets",
-        "Sky News": "SkyNews",
-        "CNBC Arabia": "CNBCArabia",
-    }
-    prev_ch = tv.get("channels", {})
-    last = tv.get("updated")
-    all_present = all(name in prev_ch for name in handles)
-    all_hls = all(prev_ch.get(name, {}).get("hls") == DIRECT_HLS.get(name) for name in handles)
-    if last and to_utc(last) and (now - to_utc(last)) < timedelta(hours=2) and all_present and all_hls:
-        return False
-    ch = dict(prev_ch)
-    for name, h in handles.items():
-        hls_url = DIRECT_HLS.get(name)
-        existing = ch.get(name, {})
+        with open(path, encoding="utf8") as f:
+            g = Gazetteer(json.load(f))
+    except (OSError, ValueError, KeyError, TypeError, re.error) as e:
+        print("gazetteer unavailable:", repr(e)[:100], file=sys.stderr)
+        g = None
+    _GAZ_CACHE[path] = g
+    return g
+
+
+def tag_geo(title, summary="", gaz=None):
+    """Countries (ISO2) and entities named in a headline and summary. Title mentions rank first."""
+    gaz = gaz or load_gazetteer()
+    if gaz is None:
+        return [], []
+    score, order = {}, 0
+    ents = {}
+    for text, w in ((title or "", 0), (summary or "", 1)):
+        for pos, kind, key in gaz.scan(text):
+            order += 1
+            if kind == "c":
+                score.setdefault(key, (w, order))
+            else:
+                ents.setdefault(key, (w, order))
+                for cc in gaz.entities[key].get("countries") or []:
+                    score.setdefault(cc, (w, order))
+    countries = [k for k, _ in sorted(score.items(), key=lambda kv: kv[1])][:MAX_COUNTRIES]
+    entities = [k for k, _ in sorted(ents.items(), key=lambda kv: kv[1])][:MAX_ENTITIES]
+    return countries, entities
+
+
+# Severity 1-5 from a rule table over the headline (and the summary only for casualty counts).
+#  5 mass-casualty or regime-level event, 4 strike on shipping or energy or infrastructure, 3 kinetic action,
+#  casualties, sanctions action or closure, 2 diplomacy and market news, 1 routine.
+KINETIC = r"(?:strike[sd]?|struck|attack(?:s|ed|ing)?|missiles?|drones?|bomb(?:s|ed|ing)?|shell(?:s|ed|ing)|raid(?:s|ed)?|airstrikes?|rockets?|intercept(?:s|ed)?|ambush|clash(?:es|ed)?|explosions?|blasts?|torpedo\w*|hit)"
+TARGET = r"(?:tankers?|vessels?|ships?|freighters?|refiner(?:y|ies)|ports?|terminals?|pipelines?|airports?|bases?|embass(?:y|ies)|oil|LNG|gas|facilit(?:y|ies)|plants?|fields?|infrastructure|power station|desalination|hospitals?|convoys?|oilfields?|rig)"
+SEVERITY_RULES = [
+    (5, re.compile(r"\b(?:declares? war|declaration of war|nuclear (?:strike|weapon|test|detonat\w*)|mass[- ]casualt\w*|massacre|full[- ]scale (?:war|invasion|offensive)|invasion|coup|assassinat\w*|ceasefire (?:collapse[sd]?|breaks? down|shatter\w*)|collapse of (?:the )?(?:ceasefire|truce)|(?:strait of )?hormuz (?:closed|closure|shut)|closes? (?:the )?strait|shut(?:s|ting)? (?:the )?strait)\b", re.I)),
+    (4, re.compile(r"\b" + KINETIC + r"\b.{0,70}\b" + TARGET + r"\b|\b" + TARGET + r"\b.{0,60}\b(?:struck|hit|attacked|targeted|ablaze|on fire|sunk|sinks?|explod\w*)\b|\b(?:naval )?mines?\b|\b(?:seiz(?:es|ed|ure)|hijack\w*|boarded|detained) (?:a |an |the )?(?:\w+ ){0,2}(?:tankers?|vessels?|ships?)|\b(?:closure|closes|closed|shut|shuts|halts?|halted|suspends?|suspended)\b.{0,40}\b(?:airspace|strait|canal|port|ports|terminal|pipeline|border|crossing|embassy)\b|\b(?:ceasefire|truce) (?:violat\w*|broken|breach\w*)|\bblockad\w+|\bstate of emergency\b|\bmartial law\b|\bsovereign default\b|\bdefaults? on\b|\bdevalu\w+|\bUKMTO\b.{0,60}\b(?:incident|reports?|advis\w+)\b|\bexecut(?:es|ed|ion)\b|\bdowned? (?:a |an )?(?:drone|aircraft|jet|plane|helicopter)\b|\bnuclear (?:site|facilit\w+|enrichment|programme|program)\b.{0,40}\b(?:strike|attack|hit)\b", re.I)),
+    (3, re.compile(r"\b" + KINETIC + r"\b|\b(?:killed|kills|dead|death toll|casualt\w*|wounded|injured|hostages?|abduct\w*|kidnap\w*|massacr\w*)\b|\b(?:sanctions?|sanctioned|designat(?:es|ed|ion|ions)|blacklist\w*|asset freeze|OFAC|OFSI)\b|\b(?:closed|closes|closure|shut|shuts|halted|halts|suspended|suspends|suspension|embargo|ban(?:s|ned)?)\b|\b(?:arrests?|arrested|detain\w*|crackdown|protests?|protesters|unrest|riots?|strikes? (?:by|of) workers)\b|\b(?:cuts?|raises?|hikes?|holds?|slashes?) (?:key |benchmark |policy )?(?:interest )?rates?\b|\b(?:downgrad\w+|upgrad\w+|credit rating)\b|\b(?:escalat\w+|threatens?|warns? of|retaliat\w*|incursion|offensive|evacuat\w+|mobili[sz]\w+)\b", re.I)),
+    (2, re.compile(r"\b(?:talks|ceasefire|truce|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|agreement|deal|accord|treaty|visit|meets?|meeting|election\w*|parliament|budget|oil prices?|crude|Brent|OPEC\+?|IMF|sukuk|IPO|stocks?|bonds?|GDP|inflation|investment|trade|tariffs?|exports?|imports?|output|production|quota|loan|funding|aid)\b", re.I)),
+]
+CASUALTY_COUNT = re.compile(r"\b(?:killed|kills?|dead|dies|deaths?|martyred|slain)\s+(?:at least |over |more than |nearly |about |around |some )?(\d[\d,]*)\b|\b(\d[\d,]*)\s+(?:\w+\s+){0,2}(?:killed|dead|dying|martyred|slain)\b|\btoll\b\W+(?:\w+\s+){0,3}?(\d[\d,]*)", re.I)
+ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
+
+
+def casualty_count(text):
+    best = 0
+    for m in CASUALTY_COUNT.finditer(text or ""):
+        raw = m.group(1) or m.group(2) or m.group(3) or ""
         try:
-            try:
-                s = fetch(f"https://www.youtube.com/@{h}/live", 20).decode("utf8", "replace")
-            except Exception:
-                s = fetch(f"https://www.youtube.com/@{h}", 20).decode("utf8", "replace")
-            m = (
-                re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', s)
-                or re.search(r'"channelId":"(UC[\w-]{22})"', s)
-                or re.search(r'"externalId":"(UC[\w-]{22})"', s)
-                or re.search(r'<meta itemprop="identifier" content="(UC[\w-]{22})"', s)
-            )
-            vid = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', s)
-            is_live = bool(re.search(r'"isLive":true', s))
-            if m:
-                entry = {"channel": m.group(1), "handle": h}
-                if vid and is_live:
-                    entry["video"] = vid.group(1)
-                if hls_url:
-                    entry["hls"] = hls_url
-                ch[name] = entry
-            elif hls_url and existing:
-                entry = dict(existing)
-                entry["hls"] = hls_url
-                ch[name] = entry
-        except Exception as e:
-            print("tv lookup failed:", name, repr(e)[:80], file=sys.stderr)
-            if hls_url and existing:
-                entry = dict(existing)
-                entry["hls"] = hls_url
-                ch[name] = entry
-    if ch == prev_ch and os.path.exists(TV_OUT):
-        return False
-    json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "channels": ch}, open(TV_OUT, "w"), indent=1)
-    return True
+            best = max(best, int(raw.replace(",", "")))
+        except ValueError:
+            pass
+    return best
+
+
+def severity_of(title, summary="", theatre="", label="", gr=""):
+    """Rule-table severity 1-5. The headline sets the level; commentary and think-tank pieces are capped at 2."""
+    text = title or ""
+    level = 1
+    for lv, rx in SEVERITY_RULES:
+        if rx.search(text):
+            level = lv
+            break
+    n = casualty_count(text) or casualty_count(summary)
+    if n >= 50:
+        level = max(level, 5)
+    elif n >= 10:
+        level = max(level, 4)
+    elif n >= 1:
+        level = max(level, 3)
+    if label == "analysis" or ANALYSIS_TITLE.search(text):
+        level = min(level, 2)
+    return max(1, min(5, level))
+
+
+WIRE_AGENCIES = {"Reuters", "AP News", "Associated Press", "AFP", "Bloomberg", "Dow Jones"}
+
+
+def source_type(item):
+    """wire, official, regional, partisan, analysis, aggregator, or global (large international outlets)."""
+    src = norm_src((item.get("source") or "").replace(" (via Google News)", ""))
+    label = item.get("label") or ""
+    if label == "official" or src in OFFICIAL:
+        return "official"
+    if label in ("partisan", "state") or src in PARTISAN or src in STATE:
+        return "partisan"
+    if label == "analysis":
+        return "analysis"
+    if src in WIRE_AGENCIES or item.get("reportingOrigin") in WIRE_AGENCIES:
+        return "wire"
+    if (item.get("source") or "").endswith(" (via Google News)") or label == "aggregator":
+        return "aggregator"
+    if label == "global":
+        return "global"
+    return "regional"
+
+
+GENERIC_TOKENS = frozenset("""iran iranian israel israeli saudi gulf middle east yemen syria lebanon iraq egypt sudan libya turkey
+oil gas war says said""".split())
+
+
+def _idf_table(items):
+    df = {}
+    for x in items:
+        for tkn in x["_toks"]:
+            df[tkn] = df.get(tkn, 0) + 1
+    n = max(len(items), 1)
+    return {tkn: math.log(1 + n / c) for tkn, c in df.items()}
+
+
+def cluster_events(items, window_hours=30):
+    """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
+    same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country."""
+    for x in items:
+        x["_toks"] = title_tokens(x.get("title", ""))
+        x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
+    idf = _idf_table(items)
+    clusters, by_story = [], {}
+    for x in sorted(items, key=grade_rank):
+        sid = x.get("story")
+        cl = by_story.get(sid) if sid else None
+        if cl is None and len(x["_toks"]) >= 3:
+            best, best_sim = None, 0.0
+            for c in clusters:
+                if not (x["_toks"] & c["toks"]):
+                    continue
+                if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
+                    continue
+                for m in c["members"]:
+                    if abs((m["_ts"] - x["_ts"]).total_seconds()) > window_hours * 3600:
+                        continue
+                    shared = x["_toks"] & m["_toks"]
+                    if len(shared) < 2:
+                        continue
+                    union = x["_toks"] | m["_toks"]
+                    sim = sum(idf.get(t, 1.0) for t in shared) / max(sum(idf.get(t, 1.0) for t in union), 1e-9)
+                    distinctive = [t for t in shared if t not in GENERIC_TOKENS]
+                    if sim > best_sim and sim >= 0.3 and len(distinctive) >= 2:
+                        best, best_sim = c, sim
+            cl = best
+        if cl is None:
+            cl = {"members": [], "toks": set(), "theatre": x.get("theatre"), "countries": set()}
+            clusters.append(cl)
+        cl["members"].append(x)
+        cl["toks"] |= x["_toks"]
+        cl["countries"] |= set(x.get("countries") or [])
+        if sid:
+            by_story[sid] = cl
+    for c in clusters:
+        first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
+        key = hashlib.sha1(canonical_url(first.get("url", "")).encode()).hexdigest()[:10]
+        for m in c["members"]:
+            m["eventKey"] = key
+    return clusters
+
+
+def grade_mix(members):
+    counts = {}
+    for m in members:
+        g = m.get("grade") or "C3"
+        counts[g] = counts.get(g, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def build_events(clusters, now, limit=MAX_EVENTS):
+    """Top clusters by rank = severity x source diversity x recency x best grade."""
+    gn = " (via Google News)"
+    events = []
+    for c in clusters:
+        members = sorted(c["members"], key=lambda m: m["_ts"])
+        lead = min(members, key=lambda m: (grade_rank(m), m["_ts"]))
+        sources = []
+        for m in sorted(members, key=grade_rank):
+            s = (m.get("source") or "").replace(gn, "")
+            if s and s not in sources:
+                sources.append(s)
+        sev = max(int(m.get("severity") or 1) for m in members)
+        last = members[-1]["_ts"]
+        age_h = max((now - last).total_seconds() / 3600, 0)
+        best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
+        grade_factor = {0: 1.2, 1: 1.0}.get(best, 0.85)
+        score = sev * (1 + 0.5 * math.log2(len(sources) or 1)) * (0.5 ** (age_h / 24)) * grade_factor
+        tally = lambda f: [k for k, _ in sorted(
+            ((k, sum(1 for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v == k))
+             for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
+            key=lambda kv: (-kv[1], kv[0]))]
+        countries = tally("countries")[:MAX_COUNTRIES]
+        entities = tally("entities")[:MAX_ENTITIES]
+        theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
+        tag_ = (tally("tag") or [lead.get("tag") or ""])[0]
+        mix = grade_mix(members)
+        events.append({
+            "key": members[0]["eventKey"],
+            "title": lead.get("title", ""),
+            "theatre": theatre,
+            "tag": tag_,
+            "countries": countries,
+            "entities": entities,
+            "severity": sev,
+            "first": members[0]["t"],
+            "last": members[-1]["t"],
+            "size": len(members),
+            "grades": mix,
+            "gradeMix": " · ".join(f"{n}×{g}" for g, n in mix.items()),
+            "sources": sources[:12],
+            "items": [m["url"] for m in members][:20],
+            "timeline": [{"t": m["t"], "source": m.get("source", "").replace(gn, ""), "grade": m.get("grade") or "C3",
+                          "title": m.get("title", ""), "url": m.get("url", "")} for m in members][:6],
+            "score": round(score, 3),
+        })
+    events.sort(key=lambda e: (-e["score"], e["first"]))
+    return events[:limit]
+
+
+def enrich(items, now, gaz=None):
+    """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
+    Every field is optional for readers, and nothing already on an item is removed."""
+    gaz = gaz or load_gazetteer()
+    for x in items:
+        title, summary = x.get("title", ""), x.get("summary", "")
+        countries, entities = tag_geo(title, summary, gaz)
+        x["countries"], x["entities"] = countries, entities
+        x["sourceType"] = source_type(x)
+        x["severity"] = severity_of(title, summary, x.get("theatre", ""), x.get("label", ""), x.get("grade", ""))
+    clusters = cluster_events(items)
+    events = build_events(clusters, now)
+    for x in items:
+        x.pop("_toks", None)
+        x.pop("_ts", None)
+    return events
 
 
 def iso(now):
@@ -819,6 +1047,14 @@ def refresh_headlines():
         item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
         and not off_topic(item.get("url", ""), item.get("title", ""))
     ]
+    try:
+        events = enrich(items, now)
+    except Exception as e:  # tagging is additive: never fail the wire because of it
+        print("enrich failed:", repr(e)[:120], file=sys.stderr)
+        events = previous.get("events") or []
+        for x in items:
+            x.pop("_toks", None)
+            x.pop("_ts", None)
     checked = iso(datetime.now(timezone.utc))
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
@@ -835,6 +1071,7 @@ def refresh_headlines():
         "stories": len({x.get("story") for x in items}),
         "count": len(items),
         "health": health,
+        "events": events,
         "items": items,
     }
     with open(FEED_OUT, "w", encoding="utf8") as f:
@@ -847,14 +1084,9 @@ def refresh_headlines():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--headlines-only", action="store_true")
-    mode.add_argument("--tv-only", action="store_true")
-    args = parser.parse_args()
-    if not args.tv_only:
-        refresh_headlines()
-    if not args.headlines_only:
-        print("tv refreshed" if refresh_tv(datetime.now(timezone.utc)) else "tv unchanged")
+    parser.add_argument("--headlines-only", action="store_true", help="kept for workflow compatibility; TV metadata now comes from scripts/refresh_tv.py")
+    parser.parse_args()
+    refresh_headlines()
 
 
 if __name__ == "__main__":

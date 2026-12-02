@@ -156,3 +156,8 @@
 .mp-leaves i{grid-row:span 2;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--c)}
 .mp-leaves small{color:var(--mute);font-size:11px}
 .mp-popup .maplibregl-popup-close-button{min-width:28px;min-height:28px}
+
+/* Watchlist highlight (menaWatchlist.v1) */
+#mapFallback .fallback-land.watched{stroke:#ffb000;stroke-width:2.2}
+.ml-watch{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);margin:0 0 8px}
+.ml-watch i{width:12px;height:10px;border:2px solid #ffb000;border-radius:2px;flex:none}

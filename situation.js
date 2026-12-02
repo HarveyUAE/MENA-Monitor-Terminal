@@ -1,10 +1,21 @@
 (() => {
   "use strict";
   const scopeNames = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions"};
+  // Every indicator of the matching scenario set is listed (not a keyword subset); implications.js
+  // does the per-event matching. Sanctions records link to the Iran set only when they name Iran.
   const scenarioCoverage = {
-    hormuz:{id:"iran", indicators:/\bhormuz\b|\bbrent\b/i},
-    redsea:{id:"redsea", indicators:/\btransits?\b|\bloadings\b|\bcontainer service\b/i},
+    hormuz:{id:"iran", indicators:/./},
+    redsea:{id:"redsea", indicators:/./},
+    sanctions:{id:"iran", indicators:/./, when:/\b(?:iran|iranian|irgc|hormuz|tehran)\b/i},
   };
+  const ensureImplications = () => {
+    if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
+    const tag = document.createElement("script");
+    tag.src = "implications.js?v=20261202d";
+    tag.onerror = () => tag.remove();
+    document.head.append(tag);
+  };
+  const voiceText = text => window.MenaImplications?.voice ? window.MenaImplications.voice(text) : String(text ?? "");
   const scopePositions = {hormuz:[56.3,26.3], redsea:[39.5,19], sanctions:[49.2,31]};
   const windows = {"24h":24, "72h":72, "7d":168};
   const evidenceLabel = {official:"Official record", corroborated:"Multiple identified origins", multiple:"Multiple publications", single:"Single publication"};
@@ -88,7 +99,8 @@
       return ev.insight;
     };
     // Drafts written by the open-model workflow carry the model that answered; curated ones do not.
-    const methodLabel = a => a?.method!=="ai-assisted" ? "Source brief" : "AI-assisted analysis";
+    // Everything here is machine-made; say so rather than leaving the reader to infer a human desk.
+    const methodLabel = a => a?.method!=="ai-assisted" ? "Automated source brief" : "Automated · AI-assisted analysis";
     const preparedText = a => {
       if (!a) return "";
       return [
@@ -112,20 +124,22 @@
         return time ? `<span><strong>${label}</strong> ${time}</span>` : "";
       }).filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
     }
-    function scenarioWatch(scope) {
+    function scenarioWatch(event) {
+      const scope = event.scope;
       const coverage = scenarioCoverage[scope];
-      const scenario = coverage && window.menaScenarioSnapshot?.()?.[coverage.id];
+      const eventText = [event.title,...event.reports.map(row=>row.title)].join(" ");
+      const scenario = coverage && (!coverage.when || coverage.when.test(eventText)) && window.menaScenarioSnapshot?.()?.[coverage.id];
       if (!Array.isArray(scenario?.indicators)) return "";
       const items = scenario.indicators.filter(row=>typeof row?.name === "string" &&
         coverage.indicators.test(row.name) && typeof row.threshold === "string" && row.threshold.trim() &&
-        validUrl(row.source)).slice(0,3);
+        validUrl(row.source)).sort((a,b)=>({red:0,amber:1,green:2}[a.status]??3)-({red:0,amber:1,green:2}[b.status]??3)).slice(0,8);
       if (!items.length) return "";
-      const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : ""]
-        .filter(Boolean).map(esc).join(" · ");
+      const chip = window.MenaImplications?.chip ? window.MenaImplications.chip(scenario.asOf) : "";
+      const context = [esc(voiceText(scenario.title)),scenario.asOf && !chip ? "Assessed "+esc(scenario.asOf) : "",chip].filter(Boolean).join(" · ");
       return `<section class="bsec event-block"><h2>Scenario indicators</h2>
         ${context ? `<p class="sit-meta">${context}</p>` : ""}
         <ul class="rel">${items.map(row=>`<li>
-          <strong>${esc(row.name)}</strong>
+          <strong>${esc(row.name)}</strong>${row.status ? ` <span class="impl-dot" data-status="${esc(row.status)}" title="Indicator status: ${esc(row.status)}"></span>` : ""}
           <div>${esc(row.threshold)}</div>
           <div class="sit-meta">${evidenceLink("Indicator source",row.source)}</div>
         </li>`).join("")}</ul></section>`;
@@ -228,14 +242,14 @@
       const assessed = snapshot?.updated || snapshot?.asOf;
       const overdue = Date.now() - Date.parse(assessed) > 7 * 36e5;
       rendering(panel, corridor ? `
-        <p><strong>Desk status · ${esc(corridor.ladder || corridor.status || "Unavailable")}</strong> · Assessed ${esc(date(assessed, assessed?.length === 10 ? "day" : undefined))}${overdue ? " · assessment overdue" : ""}</p>
+        <p><strong>Automated status · ${esc(corridor.ladder || corridor.status || "Unavailable")}</strong> · Assessed ${esc(date(assessed, assessed?.length === 10 ? "day" : undefined))}${overdue ? " · assessment overdue" : ""}</p>
         ${corridor.figure ? `<p>${esc(corridor.figure)}</p>` : ""}
         <details${expanded?" open":""}><summary>Transit observations and sources</summary>
         ${latest ? `<p>Latest status on record · ${esc(date(latest.d, "day"))} · ${esc(latest.level)}. ${esc(latest.why || "")} ${latest.url ? evidenceLink("Source", latest.url) : ""}</p>` : ""}
         <p class="risk-transit-note">Observation periods and vessel classes differ. A like-for-like daily change is unavailable.</p>
         ${transits.length ? `<ul class="sit-sources">${transits.slice(0,3).map(row => `<li>${evidenceLink(row.source,row.url)} · ${esc(row.value)} ${esc(row.unit)} · ${esc(row.scope)}</li>`).join("")}</ul>` : '<p class="mute">Dated transit observations unavailable.</p>'}
         </details>
-        <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The desk’s corridor assessment is unavailable.</p>');
+        <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The automated corridor assessment is unavailable.</p>');
     }
     function renderHome() {
       if (!homeActive()) return;
@@ -310,8 +324,13 @@
       const a=current && insightFor(current);
       byId("sitInsightAge").textContent = a ? methodLabel(a) : "";
       rendering(byId("sitInsight"), current ? `<div class="sit-meta" style="margin:0 0 .55rem">${esc(preparedText(a))}</div>
-        ${assessmentText(current,false)}<a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
+        ${assessmentText(current,false)}<div class="impl-slot" data-impl-event="${esc(current.id)}"></div><a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
         '<p class="mute">Select a development to see its evidence and implications.</p>');
+      const slot = current && byId("sitInsight").querySelector("[data-impl-event]");
+      if (slot && !slot._implInput) {
+        ensureImplications();
+        window.MenaImplications?.fill(slot, implInput(current), {compact:true});
+      }
       rendering(byId("sitCoverage"), relevant.length ? `<ul class="sit-sources">${relevant.map(info=>
         `<li>${evidenceLink(info.name,info.url)} · ${esc(sourceLabels[info.status])}
         <div class="sit-meta">${info.lastSuccessAt ? "Last success "+esc(date(info.lastSuccessAt)) : "No successful check yet"}</div></li>`).join("")}</ul>` :
@@ -319,6 +338,14 @@
       $map.querySelectorAll("[data-sit-map]").forEach(button=>button.setAttribute("aria-pressed",
         String(button.dataset.sitMap === (state.scope === "all" ? current?.scope : state.scope))));
       if (state.id) location.replace(window.MenaBriefings.situationHref(state.id));
+    }
+    function implInput(event) {
+      return {
+        kind:"situation", scope:event.scope, title:event.title,
+        text:event.reports.map(row=>[row.title,row.excerpt].filter(Boolean).join(". ")).join(" ").slice(0,4000),
+        reports:Object.fromEntries(event.reports.map(row=>[row.id,{publisher:row.publisher,url:row.url}])),
+        assessment:insightFor(event),
+      };
     }
     function describe(event) {
       const a=insightFor(event), prepared=preparedText(a);
@@ -328,7 +355,8 @@
         analysis:`<h2>${esc(a ? methodLabel(a) : "Risk assessment")}</h2>
           ${prepared ? `<p class="event-meta">${esc(prepared)}</p>` : ""}
           <div class="sit-assessment">${assessmentText(event,true)}</div>`,
-        context:scenarioWatch(event.scope),
+        context:scenarioWatch(event),
+        implInput:implInput(event),
       };
     }
     async function refresh() {
@@ -400,6 +428,7 @@
       filterWatch(true);
     });
     document.addEventListener("mena:desk-updated",renderHormuz);
+    document.addEventListener("mena:implications-ready",()=>{if (locationState().active) render();});
     $map.addEventListener("click",e=>{
       const marker=e.target.closest("[data-sit-map]");
       if (!marker) return;

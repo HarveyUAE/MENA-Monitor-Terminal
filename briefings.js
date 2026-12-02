@@ -26,6 +26,15 @@
   const energyScopes = new Set(["hormuz","redsea","iran","opec","eastmed"]);
   const isOilStory = row => /\b(?:opec|brent|wti|crude oil|oil prices?|oil exports?)\b/i.test(row.title || "");
 
+  // implications.js is normally loaded by index.html; load it here too so the page works without that tag.
+  const ensureImplications = () => {
+    if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
+    const tag = document.createElement("script");
+    tag.src = "implications.js?v=20261202d";
+    tag.onerror = () => tag.remove();
+    document.head.append(tag);
+  };
+
   window.MenaBriefings = {wireHref,situationHref,start};
   function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
@@ -92,6 +101,9 @@
         title:lead.title, language:/[\u0600-\u06ff]/.test(lead.title)?"ar":"en",
         scope:theatreName(lead.theatre) || lead.tag || "Regional news", publishedAt:lead.t,
         archived:archive, sources, official, topic:lead.theatre, leadUrl:lead.url,
+        impl:{kind:"wire", theatre:lead.theatre, title:lead.title,
+          text:group.items.map(row=>[row.title,row.summary].filter(Boolean).join(". ")).join(" ").slice(0,4000),
+          countries:[...new Set(group.items.flatMap(row=>Array.isArray(row.countries)?row.countries:[]))]},
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         analysis:`<h2>What happened</h2>
@@ -103,7 +115,8 @@
     function situationModel(event, archived) {
       const info = situation.describe(event);
       return {...info, archived, topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
-        publishedAt:event.publishedAt, sources:event.reports, official:event.reports.filter(row=>row.kind==="official")};
+        publishedAt:event.publishedAt, sources:event.reports, official:event.reports.filter(row=>row.kind==="official"),
+        impl:info.implInput};
     }
     function renderTimeline(sources) {
       const sorted = [...sources].sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
@@ -141,6 +154,34 @@
       return related.length?`<section class="event-block"><h2>Related deep dives</h2><ul class="rel event-list">
         ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"";
     }
+    // index.html reserves #eventImplications between the header and the article; make one if it is absent.
+    function implicationsSlot() {
+      let slot = document.getElementById("eventImplications");
+      if (!slot) {
+        slot = document.createElement("div");
+        slot.id = "eventImplications";
+        body.before(slot);
+      }
+      return slot;
+    }
+    function resetImplications() {
+      const slot = document.getElementById("eventImplications");
+      if (!slot) return;
+      slot.innerHTML = "";
+      slot.hidden = true;
+      slot.className = "";
+      delete slot._implModel; delete slot._implInput; delete slot.dataset.implFilled;
+    }
+    function fillImplications(model) {
+      const slot = implicationsSlot();
+      slot.className = "card event-paper impl-wrap";
+      slot.hidden = !model.impl;
+      if (!model.impl) return;
+      slot._implModel = model;
+      if (!slot.dataset.implFilled) slot.innerHTML = '<p class="mute" role="status">Linking to scenarios, countries and markets…</p>';
+      ensureImplications();
+      if (window.MenaImplications) window.MenaImplications.fill(slot, model.impl);
+    }
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
       rendered={model,hash};
@@ -161,6 +202,7 @@
         ${model.context || ""}<div id="eventRelated">${renderRelated(model)}</div>
         <div class="event-block event-actions"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div>
       </article>`;
+      fillImplications(model);
       if (model.leadUrl) {
         const lead = model.sources.find(row=>row.url===model.leadUrl);
         addStoryContext([lead,...model.official,...model.sources],body.querySelector(".event-lead"));
@@ -219,6 +261,7 @@
       activeRoute=hash;
       const revision=++generation;
       rendered=null;
+      resetImplications();
       title.textContent="Full coverage";
       title.dir="auto";
       title.lang="en";
@@ -276,6 +319,10 @@
       if (rendered?.hash===location.hash && related) related.innerHTML=renderRelated(rendered.model);
     });
     document.addEventListener("mena:view",()=>enter());
+    document.addEventListener("mena:implications-ready",()=>{
+      const slot = document.getElementById("eventImplications");
+      if (slot?._implModel && !slot.dataset.implFilled) fillImplications(slot._implModel);
+    });
     enter();
   }
 })();

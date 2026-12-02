@@ -30,6 +30,134 @@
     } catch { return blank(); }
   }
 
+  /* ---------- Watchlist core (menaWatchlist.v1) ----------
+     Shape: {countries:[ISO2], theatres:[id], chokepoints:[id], keywords:[str], sectors:[str]}.
+     On first read it migrates menaWatch (theatres) and menaKw (keywords); both are left in place. */
+  const WL_KEY="menaWatchlist.v1";
+  const WL_GROUPS=["countries","theatres","chokepoints","keywords","sectors"];
+  const WL_LABEL={countries:"Country",theatres:"Theatre",chokepoints:"Chokepoint",keywords:"Keyword",sectors:"Sector"};
+  const COUNTRY_NAMES={AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",IR:"Iran",IQ:"Iraq",EG:"Egypt",IL:"Israel",JO:"Jordan",LB:"Lebanon",TR:"Turkey",SY:"Syria",YE:"Yemen",LY:"Libya",SD:"Sudan",DZ:"Algeria",MA:"Morocco",TN:"Tunisia"};
+  const COUNTRY_TERMS={AE:["UAE","United Arab Emirates","Emirati","Dubai","Abu Dhabi","Fujairah"],SA:["Saudi","Riyadh","Jeddah","Yanbu"],QA:["Qatar","Qatari","Doha"],KW:["Kuwait","Kuwaiti"],OM:["Oman","Omani","Muscat"],BH:["Bahrain","Bahraini","Manama"],IR:["Iran","Iranian","Tehran","IRGC"],IQ:["Iraq","Iraqi","Baghdad","Basra","Kurdistan"],EG:["Egypt","Egyptian","Cairo"],IL:["Israel","Israeli","Tel Aviv","Jerusalem"],JO:["Jordan","Jordanian","Amman"],LB:["Lebanon","Lebanese","Beirut","Hezbollah"],TR:["Turkey","Türkiye","Turkiye","Turkish","Ankara"],SY:["Syria","Syrian","Damascus"],YE:["Yemen","Yemeni","Houthi","Houthis","Sanaa","Aden"],LY:["Libya","Libyan","Tripoli"],SD:["Sudan","Sudanese","Khartoum"],DZ:["Algeria","Algerian","Algiers"],MA:["Morocco","Moroccan","Rabat"],TN:["Tunisia","Tunisian","Tunis"]};
+  const THEATRE_NAMES={hormuz:"Strait of Hormuz",iran:"Iran war and nuclear file",redsea:"Red Sea and the Houthis",levant:"Israel and Gaza",lebanon:"Lebanon and Hezbollah",sudan:"Sudan war",syria:"Syria's transition",opec:"OPEC+ and oil policy",iraq:"Iraq",turkey:"Turkey",horn:"Horn of Africa",gulf:"Gulf economies and markets",libya:"Libya",eastmed:"Eastern Mediterranean gas",nile:"Nile and GERD",maghreb:"Morocco, Algeria, Western Sahara"};
+  const CHOKE_NAMES={hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
+  const CHOKE_TERMS={hormuz:["Hormuz"],babelmandeb:["Bab el-Mandeb","Bab al-Mandab","Bab el Mandeb","Mandeb"],suez:["Suez"]};
+  const SECTORS=["Banks","Deals","FX","Sovereigns"];
+  const wlBlank=()=>({countries:[],theatres:[],chokepoints:[],keywords:[],sectors:[]});
+  const wlValid={
+    countries:v=>Object.hasOwn(COUNTRY_NAMES,v), theatres:v=>Object.hasOwn(THEATRE_NAMES,v),
+    chokepoints:v=>Object.hasOwn(CHOKE_NAMES,v), sectors:v=>SECTORS.includes(v),
+    keywords:v=>typeof v==="string" && v.trim().length>0 && v.length<=60,
+  };
+  const wlClean=raw=>{
+    const out=wlBlank();
+    for (const g of WL_GROUPS) {
+      const list=Array.isArray(raw?.[g]) ? raw[g] : [];
+      for (const v of list) if (typeof v==="string" && wlValid[g](g==="keywords"?v.trim():v) && !out[g].some(x=>x.toLowerCase()===v.toLowerCase())) out[g].push(g==="keywords"?v.trim():v);
+    }
+    out.keywords=out.keywords.slice(0,30);
+    return out;
+  };
+  const lsRead=key=>{ try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  let wlState=null, wlMem=null, wlVersion=0;
+  function wlLoad() {
+    let stored=lsRead(WL_KEY);
+    if (stored && typeof stored==="object") return wlClean(stored);
+    const legacyTheatres=lsRead("menaWatch"), legacyKw=lsRead("menaKw");
+    if (!Array.isArray(legacyTheatres) && !Array.isArray(legacyKw)) return wlMem ? wlClean(wlMem) : wlBlank();
+    const migrated=wlClean({theatres:legacyTheatres,keywords:legacyKw});
+    try { localStorage.setItem(WL_KEY,JSON.stringify(migrated)); } catch {}
+    return migrated;
+  }
+  const wlGet=()=>{ if (!wlState) wlState=wlLoad(); return wlState; };
+  function wlCommit(next) {
+    wlState=wlClean(next);
+    wlMem=wlState;
+    wlVersion++;
+    try { localStorage.setItem(WL_KEY,JSON.stringify(wlState)); } catch {}
+    document.dispatchEvent(new CustomEvent("mena:watchlist",{detail:wlState}));
+    return wlState;
+  }
+  const wlSame=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
+  function wlAdd(group,value) {
+    if (!WL_GROUPS.includes(group)) return false;
+    const v=group==="keywords" ? String(value??"").trim() : String(value??"").trim();
+    const norm=group==="countries" ? v.toUpperCase() : group==="sectors" ? SECTORS.find(s=>wlSame(s,v)) : group==="keywords" ? v : v.toLowerCase();
+    if (!norm || !wlValid[group](norm)) return false;
+    const cur=wlGet();
+    if (cur[group].some(x=>wlSame(x,norm))) return false;
+    wlCommit({...cur,[group]:[...cur[group],norm]});
+    return true;
+  }
+  function wlRemove(group,value) {
+    if (!WL_GROUPS.includes(group)) return false;
+    const cur=wlGet();
+    if (!cur[group].some(x=>wlSame(x,value))) return false;
+    wlCommit({...cur,[group]:cur[group].filter(x=>!wlSame(x,value))});
+    return true;
+  }
+  const wlHas=(group,value)=>wlGet()[group]?.some(x=>wlSame(x,value)) ?? false;
+  const wlLabel=(group,value)=>group==="countries"?COUNTRY_NAMES[value]||value : group==="theatres"?THEATRE_NAMES[value]||value :
+    group==="chokepoints"?CHOKE_NAMES[value]||value : value;
+  const wlCount=()=>{ const w=wlGet(); return WL_GROUPS.reduce((n,g)=>n+w[g].length,0); };
+  /* Free text -> {group,value}. Order: country (code or name), theatre, chokepoint, sector, keyword. */
+  function wlParse(text,forceGroup) {
+    const t=String(text??"").trim();
+    if (!t) return null;
+    const low=t.toLowerCase();
+    const find=(names,fn)=>Object.keys(names).find(id=>fn(id,names[id]));
+    const tests={
+      countries:()=>{ const id=find(COUNTRY_NAMES,(k,n)=>k.toLowerCase()===low||n.toLowerCase()===low) ||
+        find(COUNTRY_TERMS,(k,terms)=>terms.some(x=>x.toLowerCase()===low)); return id?{group:"countries",value:id}:null; },
+      theatres:()=>{ const id=find(THEATRE_NAMES,(k,n)=>k===low||n.toLowerCase()===low); return id?{group:"theatres",value:id}:null; },
+      chokepoints:()=>{ const id=find(CHOKE_NAMES,(k,n)=>k===low||n.toLowerCase()===low) ||
+        find(CHOKE_TERMS,(k,terms)=>terms.some(x=>x.toLowerCase()===low)); return id?{group:"chokepoints",value:id}:null; },
+      sectors:()=>{ const s=SECTORS.find(x=>x.toLowerCase()===low); return s?{group:"sectors",value:s}:null; },
+      keywords:()=>wlValid.keywords(t)?{group:"keywords",value:t}:null,
+    };
+    if (forceGroup) return tests[forceGroup]?.() || (forceGroup==="keywords"?null:null);
+    return tests.countries() || tests.theatres() || tests.chokepoints() || tests.sectors() || tests.keywords();
+  }
+  const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const wordRe=terms=>new RegExp("(?<![\\p{L}\\p{N}])(?:"+terms.map(reEsc).join("|")+")(?![\\p{L}\\p{N}])","iu");
+  let matchCache={v:-1,rules:[]};
+  function matchRules() {
+    if (matchCache.v===wlVersion && matchCache.s===wlState) return matchCache.rules;
+    const w=wlGet(), rules=[];
+    for (const c of w.countries) rules.push({group:"countries",value:c,label:COUNTRY_NAMES[c],re:wordRe(COUNTRY_TERMS[c]||[COUNTRY_NAMES[c]])});
+    for (const c of w.chokepoints) rules.push({group:"chokepoints",value:c,label:CHOKE_NAMES[c],re:wordRe(CHOKE_TERMS[c]||[CHOKE_NAMES[c]])});
+    for (const k of w.keywords) rules.push({group:"keywords",value:k,label:k,re:wordRe([k])});
+    matchCache={v:wlVersion,s:wlState,rules};
+    return rules;
+  }
+  /* meta may carry {theatre, countries:[ISO2]} (feed items); text is searched for countries, chokepoints and keywords. */
+  function wlMatch(text,meta={}) {
+    const w=wlGet(), hits=[], t=String(text??"");
+    if (meta.theatre && w.theatres.includes(meta.theatre)) hits.push({group:"theatres",value:meta.theatre,label:THEATRE_NAMES[meta.theatre]||meta.theatre});
+    const iso=Array.isArray(meta.countries) ? meta.countries : [];
+    for (const rule of matchRules()) {
+      if (rule.group==="countries" && iso.includes(rule.value) || t && rule.re.test(t)) hits.push({group:rule.group,value:rule.value,label:rule.label});
+    }
+    return hits;
+  }
+  window.MenaWatchlist={
+    groups:WL_GROUPS, labels:WL_LABEL, names:{countries:COUNTRY_NAMES,theatres:THEATRE_NAMES,chokepoints:CHOKE_NAMES,sectors:SECTORS},
+    get:()=>structuredClone(wlGet()), has:wlHas, add:wlAdd, remove:wlRemove, parse:wlParse, match:wlMatch,
+    label:wlLabel, count:wlCount, isEmpty:()=>wlCount()===0,
+    toggle(group,value){ return wlHas(group,value) ? (wlRemove(group,value),false) : wlAdd(group,value); },
+  };
+  window.addEventListener("storage",event=>{
+    if (event.key!==WL_KEY && event.key!==null) return;
+    wlState=null; wlVersion++;
+    document.dispatchEvent(new CustomEvent("mena:watchlist",{detail:wlGet()}));
+  });
+  function ensureCss() {
+    if (document.querySelector('link[href^="changes.css"]')) return;
+    const link=document.createElement("link");
+    link.rel="stylesheet"; link.href="changes.css?v=1";
+    link.onerror=()=>link.remove();
+    document.head.append(link);
+  }
+
   window.startMenaFollowing = ({esc,situation,toast})=>{
     const view=document.getElementById("followingView");
     const main=document.getElementById("followingContent");
@@ -47,6 +175,72 @@
     const active=()=>location.hash.split("/")[0]==="#following";
     const savedTab=()=>location.hash.split("/")[1]==="saved";
     const own=(obj,key)=>Object.hasOwn(obj,key);
+    ensureCss();
+
+    /* ---- Watchlist manager (countries, theatres, chokepoints, keywords) ---- */
+    const manager=document.createElement("section");
+    manager.id="watchlistManager";
+    manager.className="card wl-manager";
+    manager.setAttribute("aria-labelledby","wlTitle");
+    manager.innerHTML=`<header class="wl-head"><h2 id="wlTitle">My watchlist</h2>
+        <p class="wl-note">Countries, theatres, chokepoints and keywords you follow. Saved on this browser. Hits show on Today and are highlighted in the wire.</p></header>
+      <div class="wl-body"><div id="wlChips" class="wl-chips"></div>
+        <form class="wl-form" id="wlForm" autocomplete="off">
+          <label class="wl-label" for="wlInput">Add to watchlist</label>
+          <div class="wl-row">
+            <input id="wlInput" class="wl-input" type="text" list="wlOptions" maxlength="60" placeholder="Kuwait, KW, Hormuz, OFAC…" enterkeyhint="done">
+            <select id="wlGroup" class="wl-select" aria-label="Type">
+              <option value="">Auto-detect</option><option value="countries">Country</option><option value="theatres">Theatre</option>
+              <option value="chokepoints">Chokepoint</option><option value="keywords">Keyword</option><option value="sectors">Sector</option>
+            </select>
+            <button class="btn sm pri" type="submit">Add</button>
+          </div>
+          <datalist id="wlOptions"></datalist>
+        </form>
+        <p id="wlMsg" class="wl-msg" role="status" aria-live="polite"></p></div>`;
+    main.before(manager);
+    const wlOptions=manager.querySelector("#wlOptions");
+    const names=window.MenaWatchlist.names;
+    wlOptions.innerHTML=[...Object.values(names.countries).map(n=>[n,"Country"]),...Object.values(names.theatres).map(n=>[n,"Theatre"]),
+      ...Object.values(names.chokepoints).map(n=>[n,"Chokepoint"]),...names.sectors.map(n=>[n,"Sector"])]
+      .map(([n,t])=>`<option value="${esc(n)}" label="${t}"></option>`).join("");
+    function renderManager() {
+      manager.hidden=!active() || savedTab();
+      if (manager.hidden) return;
+      const w=window.MenaWatchlist.get();
+      const chips=window.MenaWatchlist.groups.filter(g=>w[g].length).map(g=>`<div class="wl-group"><span class="wl-group-name">${window.MenaWatchlist.labels[g]}</span>
+        <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><span>${esc(window.MenaWatchlist.label(g,v))}</span><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
+      const html=chips || '<p class="wl-empty">Nothing on your watchlist yet. Add a country, theatre, chokepoint or keyword to see matching developments on Today.</p>';
+      const box=manager.querySelector("#wlChips");
+      if (box.innerHTML!==html) box.innerHTML=html;
+    }
+    const wlMsg=text=>{ manager.querySelector("#wlMsg").textContent=text; };
+    manager.addEventListener("submit",event=>{
+      event.preventDefault();
+      const input=manager.querySelector("#wlInput"), group=manager.querySelector("#wlGroup").value;
+      const text=input.value.trim();
+      if (!text) { wlMsg("Enter a country, theatre, chokepoint or keyword."); return; }
+      const W=window.MenaWatchlist;
+      const hits=group ? [W.parse(text,group)] : [W.parse(text)];
+      if (!group) {
+        const theatre=W.parse(text,"theatres"), choke=W.parse(text,"chokepoints");
+        if (theatre && choke) hits.splice(0,1,theatre,choke);
+      }
+      const targets=hits.filter(Boolean);
+      if (!targets.length) { wlMsg(`Could not add "${text}" as a ${W.labels[group].toLowerCase()}.`); return; }
+      const added=targets.filter(t=>W.add(t.group,t.value));
+      if (added.length) { input.value=""; wlMsg("Added "+added.map(t=>`${W.label(t.group,t.value)} (${W.labels[t.group].toLowerCase()})`).join(" and ")+"."); }
+      else wlMsg(`${text} is already on your watchlist.`);
+      input.focus();
+    });
+    manager.addEventListener("click",event=>{
+      const button=event.target.closest("[data-wl-remove]");
+      if (!button) return;
+      const [group,...rest]=button.dataset.wlRemove.split("|"), value=rest.join("|");
+      if (window.MenaWatchlist.remove(group,value)) wlMsg(`Removed ${window.MenaWatchlist.label(group,value)}.`);
+      manager.querySelector("#wlInput").focus();
+    });
+    document.addEventListener("mena:watchlist",renderManager);
 
     function save(change) {
       if (storageAvailable) state=storedState();
@@ -126,6 +320,7 @@
       countBadge.textContent=changed ? String(changed) : "";
       if(changed) watchLink?.setAttribute("aria-label",`Following, ${changed} ${changed===1?"update":"updates"}`);
       else watchLink?.removeAttribute("aria-label");
+      renderManager();
       if (!active()) return;
       refresh.hidden=savedTab();
       refresh.disabled=refreshing;

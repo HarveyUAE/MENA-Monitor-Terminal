@@ -479,3 +479,29 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 .story-context [role="status"]:empty { display: none; }
 .story-context-output { display: grid; gap: 4px; }
 .story-context-output a { white-space: nowrap; }
+
+/* ---------- Provenance chips, popover, reviewer note, command help (package A) ---------- */
+.prov { display: inline-flex; align-items: center; gap: 4px; min-block-size: 0 !important; height: 20px; padding: 0 6px; margin: 0; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); color: var(--mute); font: 600 .6875rem/1 var(--font-reading); letter-spacing: .01em; white-space: nowrap; cursor: pointer; vertical-align: middle; }
+.prov:hover { border-color: var(--data); color: var(--ink); }
+.prov-official { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.prov-reviewed { color: var(--data); border-color: var(--data); }
+.prov[data-stale="aging"] { color: var(--mute); }
+.prov[data-stale="dated"] { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.prov-flag { font-style: normal; font-weight: 700; text-transform: uppercase; font-size: .625rem; letter-spacing: .05em; }
+.prov-flag::before { content: "· "; }
+.prov-slot { display: inline-flex; align-items: center; gap: 4px; margin-inline: 6px 0; }
+.ch .prov-slot { margin-inline-end: auto; }
+.workspace-title .prov-slot { display: flex; margin: 4px 0 0; }
+.prov-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0; font-size: .75rem; color: var(--mute); }
+.prov-pop { position: fixed; z-index: 100; max-width: min(340px, calc(100vw - 16px)); padding: 8px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--data); border-radius: 4px; box-shadow: 0 8px 24px #0004; font: .75rem/1.45 var(--font-reading); }
+.prov-pop p { margin: 0 0 4px; }
+.prov-pop p:last-child { margin: 0; }
+[data-desk][data-stale="dated"] { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--amber) 70%, transparent); }
+.review-note { margin: 12px 0 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 4px; background: var(--panel2); }
+.review-note h4 { margin: 0 0 3px; font: 600 .6875rem/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.review-note p { margin: 0; font-size: .8125rem; }
+.review-note.has-note { border-style: solid; border-color: var(--data); }
+.review-note small { color: var(--mute); }
+.kd-g { margin: 10px 0 2px; font: 600 .6875rem/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: .06em; color: var(--amber); }
+.kd-g:first-child { margin-top: 0; }
+.kd-r code { font: 600 .75rem var(--font-data); padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); margin-inline-start: 3px; }

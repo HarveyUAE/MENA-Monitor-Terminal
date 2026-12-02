@@ -1,0 +1,717 @@
+/* MENA Monitor change engine.
+   Diffs the current desk, situation records, alert rules and wire against the stored baseline (menaSeen.v1)
+   and renders a ranked "since you last looked" log into #todayChanges and watchlist hits into #todayWatchlist.
+   Contracts: reads menaSeen.v1 / menaWatchlist.v1 / menaLastVisit, writes menaSeen.v1 and menaLastVisit on
+   "Mark all reviewed", emits mena:changes {count, items}. Every mount is optional; the module no-ops without it. */
+(() => {
+  "use strict";
+
+  const SEEN_KEY = "menaSeen.v1";
+  const VISIT_KEY = "menaLastVisit";
+  const USER_ALERTS_KEY = "menaUserAlerts";
+  const DIMS = ["political", "security", "macro", "fx", "energy", "credit"];
+  const LADDER = ["open", "conditional", "restricted", "closed"];
+  const REFRESH_MS = 5 * 60 * 1000;
+  const COLLAPSED_ROWS = 12;
+
+  const arr = v => (Array.isArray(v) ? v : []);
+  const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const ts = v => {
+    if (typeof v === "number") return v;
+    const m = String(v ?? "").trim().match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/);
+    if (m && MON.includes(m[2].toLowerCase())) return Date.UTC(+m[3], MON.indexOf(m[2].toLowerCase()), +m[1]);
+    return Date.parse(v) || 0;
+  };
+  const lsGet = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const lsSet = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
+  const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const clockFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+  const dayText = v => (ts(v) ? dayFmt.format(ts(v)) : "");
+  const clockText = v => (ts(v) ? clockFmt.format(ts(v)) + " Dubai" : "");
+  const isoDay = v => { const t = ts(v); return t ? new Date(t).toISOString().slice(0, 10) : ""; };
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+  const round1 = n => Math.round(n * 10) / 10;
+  const fmtN = n => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+  const ago = at => {
+    const m = Math.round((Date.now() - ts(at)) / 60000);
+    if (!ts(at) || m < 0) return "";
+    if (m < 60) return Math.max(1, m) + "m ago";
+    if (m < 48 * 60) return Math.round(m / 60) + "h ago";
+    return Math.round(m / 1440) + "d ago";
+  };
+
+  /* ---------- data access ---------- */
+  const loadJson = (path, maxAgeMs) => {
+    try {
+      const p = typeof window.menaSiteJson === "function" ? window.menaSiteJson(path, { maxAgeMs })
+        : fetch(path, { cache: "no-store" }).then(r => (r.ok ? r.json() : null));
+      return Promise.resolve(p).catch(() => null);
+    } catch { return Promise.resolve(null); }
+  };
+  const deskRows = (desk, name) => arr(obj(desk?.cols)[name]);
+  const deskRow = (desk, name, id) => deskRows(desk, name).find(r => r?.[0] === id)?.[1];
+
+  /* ---------- provenance ---------- */
+  function chip(kind, asOf) {
+    const iso = isoDay(asOf) || "";
+    const label = kind === "official" ? "Official record" : "Automated" + (iso ? " · " + dayText(iso) : "");
+    try {
+      const html = window.MenaProv?.chip?.({ kind, asOf: iso || asOf });
+      if (typeof html === "string" && html.trim()) return html;
+    } catch { /* fall through to plain text */ }
+    return `<span class="chg-prov" data-prov-chip="${kind}">${esc(label)}</span>`;
+  }
+  const plainProv = (kind, asOf) => (kind === "official" ? "Official record" : "Automated" + (isoDay(asOf) ? " · " + dayText(asOf) : ""));
+
+  /* ---------- current state ---------- */
+  const numOf = s => {
+    if (s == null) return null;
+    const raw = String(s).trim().replace(/[−—]/g, "-").replace(/,/g, "");
+    if (!raw) return null;
+    const parts = raw.split(/(?<=\d)[–-]/);
+    const m = parts[parts.length - 1].match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);
+    if (!m) return null;
+    let x = parseFloat(m[0]);
+    if (!Number.isFinite(x)) return null;
+    const suf = (m[1] || "").toLowerCase();
+    if (suf === "bn" || suf === "b") x *= 1e9; else if (suf === "m") x *= 1e6; else if (suf === "k") x *= 1e3;
+    return x;
+  };
+
+  function overallScore(country, scoreCard) {
+    const weights = obj(scoreCard?.weights);
+    const dims = arr(scoreCard?.dims).length ? scoreCard.dims : DIMS;
+    let s = 0, w = 0;
+    if (Object.keys(weights).length) {
+      for (const d of dims) { const ww = Number(weights[d]) || 0; s += (Number(country[d]) || 0) * ww; w += ww; }
+      return w ? s / w : 0;
+    }
+    return dims.reduce((a, d) => a + (Number(country[d]) || 0), 0) / (dims.length || 1);
+  }
+
+  function buildCurrent(desk, situation, feed) {
+    const cur = { scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [], meta: {}, desk: !!desk };
+    cur.meta.deskAsOf = desk?.asOf || "";
+    for (const [id, set] of deskRows(desk, "scenarios")) {
+      const cases = {};
+      const names = {};
+      for (const c of arr(set?.cases)) { const p = num(c.prob); if (p != null) { cases[c.id] = p; names[c.id] = c.name || c.id; } }
+      cur.scen[id] = cases;
+      cur.meta["scen:" + id] = { title: set?.title || id, asOf: set?.asOf || "", names, history: arr(set?.history) };
+    }
+    const sc = deskRow(desk, "scorecards", "latest");
+    if (sc) {
+      cur.meta.scores = { asOf: sc.asOf || "", history: arr(sc.history), dims: arr(sc.dims).length ? sc.dims : DIMS };
+      for (const c of arr(sc.countries)) {
+        const row = { o: round1(overallScore(c, sc)) };
+        for (const d of cur.meta.scores.dims) { const v = num(c[d]); if (v != null) row[d] = v; }
+        cur.scores[c.id] = row;
+        cur.meta["country:" + c.id] = c.name || c.id;
+      }
+    }
+    const snap = deskRow(desk, "snapshot", "latest");
+    cur.meta.snapAsOf = snap?.asOf || snap?.updated || "";
+    for (const [id, t] of Object.entries(obj(snap?.theatres))) {
+      const level = num(t.level);
+      if (level != null) cur.theatres[id] = { level, trend: t.trend || "", prev: num(t.prev), changedAt: t.changedAt || "" };
+    }
+    for (const [id, c] of Object.entries(obj(snap?.chokepoints))) {
+      cur.choke[id] = { ladder: String(c.ladder || "").toLowerCase(), status: String(c.status || "").toLowerCase(), since: c.since || "", figure: c.figure || "" };
+    }
+    cur.regwire = arr(deskRows(desk, "regwire")).map(([id, r]) => ({ id, ...obj(r) }));
+    cur.meta.regAsOf = desk?.asOf || "";
+    cur.records = arr(situation?.events).filter(e => e?.status === "official" && e.id)
+      .map(e => ({ id: e.id, title: e.title || "", scope: e.scope || "", at: e.firstSeenAt || e.updatedAt || e.publishedAt || "", origins: arr(e.origins) }));
+    const upcoming = deskRow(desk, "events", "upcoming");
+    cur.meta.calAsOf = upcoming?.asOf || "";
+    cur.cal = arr(upcoming?.items).map(i => ({ key: (i.date || "") + "|" + (i.title || ""), ...i }));
+    cur.alerts = evalAlerts(desk, snap, cur, feed).filter(a => a.on);
+    cur.meta.alertsAsOf = desk?.asOf || "";
+    return cur;
+  }
+
+  /* Alert rules: shared desk rules plus this browser's local rules. Mirrors the metric grammar used by the Alerts view. */
+  function evalAlerts(desk, snap, cur, feed) {
+    const cfg = deskRow(desk, "alerts", "config");
+    let local = lsGet(USER_ALERTS_KEY);
+    local = arr(local).map(r => ({ ...r, local: true }));
+    const rules = [...arr(cfg?.rules).map(r => ({ ...r, local: false })), ...local];
+    const cmp = (v, op, x) => (op === ">" ? v > x : op === ">=" ? v >= x : op === "<" ? v < x : v <= x);
+    const metric = id => {
+      const p = String(id).split(":");
+      if (p[0] === "kpi") { const k = arr(snap?.kpis).find(x => x.id === p[1]); return k ? numOf(k.value) : null; }
+      if (p[0] === "scen") {
+        for (const setId of ["iran", ...Object.keys(cur.scen)]) { if (cur.scen[setId]?.[p[1]] != null) return cur.scen[setId][p[1]]; }
+        return null;
+      }
+      if (p[0] === "score") {
+        const row = cur.scores[p[1]];
+        if (!row) return null;
+        const v = p[2] === "overall" ? row.o : row[p[2]];
+        return v == null ? null : Number(v);
+      }
+      if (p[0] === "theatre" && p[1] === "count5") return Object.values(cur.theatres).filter(t => t.level >= 5).length;
+      if (p[0] === "choke") { const c = cur.choke[p[1]]; const i = LADDER.indexOf(c?.ladder); return i < 0 ? null : i + 1; }
+      if (p[0] === "kw") {
+        const k = p.slice(1).join(":").toLowerCase(), t0 = Date.now() - 864e5;
+        return arr(feed?.items).filter(x => ts(x.t) > t0 && (String(x.title || "") + " " + String(x.summary || "")).toLowerCase().includes(k)).length;
+      }
+      return null;
+    };
+    return rules.filter(r => r?.id && r.metric).map(r => {
+      const v = metric(r.metric), x = Number(r.value);
+      return { id: String(r.id), label: r.label || r.id, metric: r.metric, v, on: v != null && Number.isFinite(x) && cmp(v, r.op, x), local: r.local, meaning: r.meaning || "" };
+    });
+  }
+
+  /* ---------- baseline snapshot ---------- */
+  function snapshotOf(cur, at) {
+    const scen = {};
+    for (const [id, cases] of Object.entries(cur.scen)) scen[id] = { ...cases };
+    return {
+      at,
+      scen,
+      scores: Object.fromEntries(Object.entries(cur.scores).map(([id, r]) => [id, { ...r }])),
+      theatres: Object.fromEntries(Object.entries(cur.theatres).map(([id, t]) => [id, { level: t.level, trend: t.trend }])),
+      choke: Object.fromEntries(Object.entries(cur.choke).map(([id, c]) => [id, c.ladder || c.status])),
+      regwire: cur.regwire.map(r => r.id),
+      records: cur.records.map(r => r.id),
+      alerts: cur.alerts.map(a => a.id),
+      cal: cur.cal.map(c => c.key),
+    };
+  }
+
+  function readSeen() {
+    const v = lsGet(SEEN_KEY);
+    return v && typeof v === "object" && ts(v.at) ? v : null;
+  }
+
+  /* ---------- diff ---------- */
+  const CASE_WORD = { esc: "Escalation", base: "Base case", settle: "Settlement" };
+  const SCOPE_THEATRE = { hormuz: "hormuz", redsea: "redsea", sanctions: "iran" };
+  const SCOPE_CHOKE = { hormuz: "hormuz", redsea: "babelmandeb" };
+
+  function diff(cur, seen) {
+    const items = [];
+    const derived = !seen;
+    const visit = ts(lsGet(VISIT_KEY)) || Date.now() - 12 * 3600e3;
+    const cutoff = derived ? visit : ts(seen.at);
+    let baselineDay = "";
+    const note = d => { if (d && (!baselineDay || d < baselineDay)) baselineDay = d; };
+    const add = item => items.push({ at: "", href: "", before: "", after: "", dir: "neutral", ...item });
+
+    /* scenario odds */
+    for (const [setId, cases] of Object.entries(cur.scen)) {
+      const meta = cur.meta["scen:" + setId] || {};
+      let base = null;
+      if (seen) base = obj(obj(seen.scen)[setId]);
+      else {
+        const hist = arr(meta.history).slice().sort((a, b) => String(a.d).localeCompare(String(b.d)));
+        const prior = hist.slice().reverse().find(h => Object.keys(cases).some(id => num(obj(h.p)[id]) != null && num(obj(h.p)[id]) !== cases[id]));
+        if (prior) { base = obj(prior.p); note(prior.d); }
+      }
+      if (!base) continue;
+      for (const [id, now] of Object.entries(cases)) {
+        const before = num(base[id]);
+        if (before == null || before === now) continue;
+        const delta = now - before, abs = Math.abs(delta);
+        const worse = /^esc/.test(id) ? delta > 0 : /^settle/.test(id) ? delta < 0 : null;
+        const setName = (meta.title || setId).replace(/:.*$/, "");
+        add({
+          type: "scen", key: `scen:${setId}:${id}`, severity: abs >= 5 ? 4 : abs >= 2 ? 3 : 2,
+          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})`, label: meta.names?.[id] || id, before: String(before), after: now + "%",
+          dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
+          prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
+        });
+      }
+    }
+
+    /* country scores */
+    for (const [id, row] of Object.entries(cur.scores)) {
+      const name = cur.meta["country:" + id] || id;
+      const prior = seen ? obj(obj(seen.scores)[id]) : null;
+      let base = prior;
+      if (!seen) {
+        const hist = arr(cur.meta.scores?.history).slice().sort((a, b) => String(a.d).localeCompare(String(b.d)));
+        const last = hist[hist.length - 1];
+        base = last && obj(last.o)[id] != null ? { o: Number(obj(last.o)[id]) } : null;
+        if (base && base.o !== row.o) note(last.d);
+      }
+      if (!base) continue;
+      const asOf = cur.meta.scores?.asOf;
+      const emit = (dim, label) => {
+        const before = num(base[dim]), now = num(row[dim]);
+        if (before == null || now == null || before === now) return;
+        const delta = now - before, abs = Math.abs(delta);
+        if (dim === "o" ? abs < 0.3 : abs < 1) return;
+        add({
+          type: "score", key: `score:${id}:${dim}`, severity: dim === "o" ? (abs >= 1 ? 4 : 3) : abs >= 2 ? 4 : 3,
+          title: `${name} ${label}`, label: `${name} ${label}`, before: fmtN(before), after: fmtN(now), dir: delta > 0 ? "worse" : "better",
+          href: "#scorecards", at: ts(asOf) || cur.meta.deskAsOf, prov: { kind: "automated", asOf }, country: id,
+        });
+      };
+      emit("o", "overall");
+      for (const d of cur.meta.scores?.dims || DIMS) emit(d, d);
+    }
+
+    /* theatre levels */
+    for (const [id, t] of Object.entries(cur.theatres)) {
+      let before = null;
+      if (seen) before = num(obj(obj(seen.theatres)[id]).level);
+      else if (t.prev != null && t.prev !== t.level && ts(t.changedAt) >= cutoff) { before = t.prev; note(isoDay(t.changedAt)); }
+      if (before == null || before === t.level) continue;
+      const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
+      add({
+        type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
+        title: `${name} risk level`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
+        href: "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
+      });
+    }
+
+    /* chokepoint ladder */
+    for (const [id, c] of Object.entries(cur.choke)) {
+      let before = null;
+      if (seen) {
+        const s = String(obj(seen.choke)[id] ?? "").toLowerCase();
+        if (s && s !== c.ladder && s !== c.status) before = s;
+      } else if (ts(c.since) >= cutoff && ts(c.since) > 0) before = "earlier";
+      if (before == null) continue;
+      const name = window.MenaWatchlist?.names?.chokepoints?.[id] || id;
+      const bi = LADDER.indexOf(before), ci = LADDER.indexOf(c.ladder);
+      const worse = bi >= 0 && ci >= 0 ? ci > bi : null;
+      const word = s => (s ? s[0].toUpperCase() + s.slice(1) : "");
+      add({
+        type: "choke", key: `choke:${id}`, severity: worse === false ? 2 : ci >= 2 ? 5 : 4,
+        title: `${name} status`, label: name, before: before === "earlier" ? "" : word(before), after: word(c.ladder || c.status),
+        dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#sources/chokepoints",
+        at: ts(c.since) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, choke: id,
+      });
+    }
+
+    /* primary records (UKMTO, OFAC and other official notices) */
+    const seenRecords = seen ? new Set(arr(seen.records)) : null;
+    for (const r of cur.records) {
+      const fresh = seenRecords ? !seenRecords.has(r.id) : ts(r.at) > cutoff;
+      if (!fresh) continue;
+      const hard = /attack|strike|hit|seiz|explos|mine|incident|collision|fire|boarded/i.test(r.title);
+      add({
+        type: "record", key: "record:" + r.id, severity: hard ? 4 : 3, title: r.title, label: r.title,
+        href: "#event/situation/" + r.id, at: r.at, prov: { kind: "official" }, scope: r.scope, origin: r.origins[0] || "",
+      });
+    }
+
+    /* regulatory wire */
+    const seenReg = seen ? new Set(arr(seen.regwire)) : null;
+    for (const r of cur.regwire) {
+      const fresh = seenReg ? !seenReg.has(r.id) : ts(r.published) + 864e5 > cutoff;
+      if (!fresh) continue;
+      add({
+        type: "reg", key: "reg:" + r.id, severity: /OFAC|UN|EU|HMT/i.test(r.regulator || "") ? 3 : 2,
+        title: `${r.regulator || r.jur || "Regulator"}: ${r.title || "New publication"}`, label: r.title || "", href: r.url || "#brief", external: !!r.url,
+        at: r.published, prov: { kind: "automated", asOf: cur.meta.regAsOf }, jur: r.jur || "", url: r.url || "",
+      });
+    }
+
+    /* alert breaches and dated additions only have a baseline once menaSeen.v1 exists */
+    if (seen) {
+      const seenAlerts = new Set(arr(seen.alerts));
+      for (const a of cur.alerts) {
+        if (seenAlerts.has(a.id)) continue;
+        add({
+          type: "alert", key: "alert:" + a.id, severity: 4, title: a.label, label: a.label, before: "OK", after: "Breached" + (a.v != null ? " · now " + fmtN(round1(a.v)) : ""),
+          dir: "worse", href: "#alerts", at: Date.now(), prov: { kind: a.local ? "local" : "automated", asOf: cur.meta.alertsAsOf },
+        });
+      }
+      if (Array.isArray(seen.cal)) {
+        const seenCal = new Set(seen.cal);
+        for (const c of cur.cal) {
+          if (seenCal.has(c.key)) continue;
+          add({
+            type: "cal", key: "cal:" + c.key, severity: c.relevance === "high" ? 3 : 2, title: `New date ${dayText(c.date)}: ${c.title}`, label: c.title,
+            href: c.url || "#scenarios/calendar", external: !!c.url, at: ts(c.date), prov: { kind: "automated", asOf: cur.meta.calAsOf }, url: c.url || "",
+          });
+        }
+      }
+    }
+
+    /* watchlist boost */
+    for (const item of items) item.watch = watchHit(item);
+    const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, reg: 6, cal: 7 };
+    const nowMs = Date.now();
+    items.sort((a, b) => b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs));
+    return { items, derived, cutoff, baselineDay };
+  }
+
+  function watchHit(item) {
+    const W = window.MenaWatchlist;
+    if (!W || W.isEmpty()) return false;
+    const has = (g, v) => W.has(g, v);
+    if (item.theatre && has("theatres", item.theatre)) return true;
+    if (item.choke && has("chokepoints", item.choke)) return true;
+    if (item.country && has("countries", item.country)) return true;
+    if (item.scope && (has("theatres", SCOPE_THEATRE[item.scope] || "") || has("chokepoints", SCOPE_CHOKE[item.scope] || ""))) return true;
+    if (item.jur && has("countries", item.jur)) return true;
+    return W.match(item.label || item.title || "", {}).length > 0;
+  }
+
+  /* ---------- state ---------- */
+  const S = { cur: null, diff: null, feed: null, expanded: false, seen: null, loaded: false, announce: "" };
+  let lastCount = -1;
+  const painted = new WeakMap();
+
+  async function load() {
+    const [desk, situation, feed] = await Promise.all([
+      loadJson("data/desk.json", 15000), loadJson("data/situation.json", 30000), loadJson("data/feed.json", 30000),
+    ]);
+    S.feed = feed;
+    S.seen = readSeen();
+    if (!desk?.cols) {
+      S.cur = null; S.diff = null; S.loaded = true;
+    } else {
+      S.cur = buildCurrent(desk, situation, feed);
+      S.diff = diff(S.cur, S.seen);
+      S.cur.meta.situationLoaded = !!situation;
+    }
+    S.loaded = true;
+    emit();
+    render();
+  }
+
+  function emit() {
+    const items = (S.diff?.items || []).map(i => ({
+      type: i.type, severity: i.severity, title: i.title, before: i.before, after: i.after, at: i.at, href: i.href, prov: i.prov || null,
+    }));
+    if (items.length === lastCount && S.emitted === JSON.stringify(items.map(i => i.title + i.after))) return;
+    lastCount = items.length;
+    S.emitted = JSON.stringify(items.map(i => i.title + i.after));
+    document.dispatchEvent(new CustomEvent("mena:changes", { detail: { count: items.length, items } }));
+  }
+
+  function markReviewed() {
+    if (!S.cur) return false;
+    const at = Date.now();
+    const snap = snapshotOf(S.cur, at);
+    lsSet(SEEN_KEY, snap);
+    lsSet(VISIT_KEY, at);
+    S.seen = snap;
+    S.diff = diff(S.cur, snap);
+    S.announce = "All changes marked reviewed. Baseline is now " + clockText(at) + ".";
+    emit();
+    render();
+    return true;
+  }
+
+  /* ---------- change log render ---------- */
+  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Theatre", choke: "Chokepoint", record: "Record", reg: "Regwire", alert: "Alert", cal: "Date" };
+  const DIR_WORD = { worse: "risk up", better: "risk down", neutral: "" };
+  const ARROW = { worse: "▲", better: "▼", neutral: "→" };
+
+  function provHtml(item) {
+    const p = item.prov;
+    if (!p) return "";
+    if (p.kind === "official") return `<span class="chg-prov chg-prov-official" data-prov-chip="official">Official record</span>`;
+    if (p.kind === "local") return `<span class="chg-prov chg-prov-local">Your rule</span>`;
+    return chip("automated", p.asOf);
+  }
+
+  function rowHtml(item) {
+    const hasVals = item.before !== "" || item.after !== "";
+    const change = hasVals
+      ? `<span class="chg-delta" data-dir="${item.dir}"><span class="chg-vals">${item.before !== "" ? `${esc(item.before)}<span aria-hidden="true">→</span><span class="sr">to</span>` : ""}${esc(item.after)}</span>${item.dir !== "neutral" ? `<span class="chg-arrow" aria-hidden="true">${ARROW[item.dir]}</span><span class="sr">${DIR_WORD[item.dir]}</span>` : ""}</span>`
+      : "";
+    const prov = item.prov?.kind === "official" ? "official" : item.prov?.kind === "local" ? "local" : "automated";
+    const link = item.external ? ` target="_blank" rel="noopener noreferrer"` : "";
+    const when = item.at ? ago(item.at) : "";
+    return `<li class="chg-row" data-type="${item.type}" data-key="${esc(item.key)}" data-sev="${item.severity}" data-prov="${prov}"${item.watch ? ' data-watch="1"' : ""}>
+      <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}</span>
+      <span class="chg-type">${TYPE_LABEL[item.type] || item.type}</span>
+      <a class="chg-title" href="${esc(item.href || "#")}"${link}>${esc(item.title)}</a>
+      ${change}
+      <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
+    </li>`;
+  }
+
+  function baselineText(d) {
+    if (!d) return "";
+    if (!d.derived) return "since your last review, " + clockText(S.seen.at);
+    return d.baselineDay ? `since the previous automated run (${dayText(d.baselineDay)})` : "since your last visit, " + clockText(d.cutoff);
+  }
+
+  function renderChanges() {
+    const mount = document.getElementById("todayChanges");
+    if (!mount) return false;
+    const focused = mount.contains(document.activeElement) ? document.activeElement.getAttribute("data-chg-action") : null;
+    let html;
+    if (!S.loaded) {
+      html = headerHtml(null) + '<p class="chg-empty">Loading changes…</p>';
+    } else if (!S.cur) {
+      html = headerHtml(null) + '<p class="chg-empty">The change log is unavailable because the desk data did not load. It will retry automatically.</p>';
+    } else {
+      const d = S.diff, items = d.items, shown = S.expanded ? items : items.slice(0, COLLAPSED_ROWS);
+      const baseline = baselineText(d);
+      let body;
+      if (!items.length) {
+        body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
+      } else {
+        body = `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>${items.length > COLLAPSED_ROWS
+          ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
+      }
+      const note = d.derived ? `<p class="chg-note">No review baseline stored yet. Showing changes ${esc(baseline)}. Mark all reviewed to set your own baseline.</p>`
+        : `<p class="chg-note">Changes ${esc(baseline)}.</p>`;
+      const gaps = S.cur.meta.situationLoaded ? "" : '<p class="chg-note chg-warn">Primary records (UKMTO, OFAC) did not load, so they are not in this comparison.</p>';
+      html = headerHtml(items.length) + note + gaps + body;
+    }
+    html += `<p class="sr" role="status" aria-live="polite" id="chgLive">${esc(S.announce)}</p>`;
+    if (painted.get(mount) === html) return true;
+    painted.set(mount, html);
+    mount.innerHTML = html;
+    mount.classList.add("chg-panel");
+    mount.setAttribute("data-changes-count", S.diff ? String(S.diff.items.length) : "");
+    if (focused) mount.querySelector(`[data-chg-action="${focused}"]`)?.focus({ preventScroll: true });
+    return true;
+  }
+
+  function headerHtml(count) {
+    const disabled = count ? "" : " disabled";
+    const outer = !!document.getElementById("todayChangesTitle");
+    const countEl = document.getElementById("todayChangesCount");
+    if (countEl) countEl.textContent = count == null ? "" : String(count);
+    return `<header class="chg-head${outer ? " chg-toolbar" : ""}">${outer ? "" : '<h2 class="chg-h">Changes since you last looked</h2>'}
+      ${count != null && !outer ? `<span class="chg-count" aria-label="${count} changes">${count}</span>` : ""}
+      <span class="chg-actions">
+        <button type="button" class="btn sm" data-chg-action="digest-copy"${S.cur ? "" : " disabled"}>Copy digest</button>
+        <button type="button" class="btn sm" data-chg-action="digest-print"${S.cur ? "" : " disabled"}>Print</button>
+        <button type="button" class="btn sm pri" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
+      </span></header>`;
+  }
+
+  /* ---------- watchlist hits ---------- */
+  function watchlistHits() {
+    const W = window.MenaWatchlist;
+    const out = { wire: [], reg: [], moves: [], alerts: [] };
+    if (!W || W.isEmpty()) return out;
+    const horizon = Date.now() - 72 * 3600e3;
+    for (const x of arr(S.feed?.items)) {
+      if (ts(x.t || x.publishedAt) < horizon) continue;
+      const hits = W.match(String(x.title || "") + " " + String(x.summary || ""), { theatre: x.theatre, countries: x.countries });
+      if (hits.length) out.wire.push({ x, hits });
+    }
+    out.wire.sort((a, b) => ts(b.x.t) - ts(a.x.t));
+    for (const r of S.cur?.regwire || []) {
+      const hits = W.match(`${r.regulator || ""} ${r.title || ""} ${r.summary || ""}`, { countries: r.jur ? [r.jur] : [] });
+      if (hits.length) out.reg.push({ r, hits });
+    }
+    out.moves = (S.diff?.items || []).filter(i => i.watch && i.type !== "reg" && i.type !== "record");
+    out.alerts = S.cur?.alerts || [];
+    return out;
+  }
+
+  const wireHref = url => { try { return window.MenaBriefings?.wireHref?.(url) || url; } catch { return url; } };
+
+  function renderWatchlist() {
+    const mount = document.getElementById("todayWatchlist");
+    if (!mount) return false;
+    const W = window.MenaWatchlist;
+    const outerWatch = !!document.getElementById("todayWatchTitle");
+    let html;
+    if (!W) {
+      html = '<p class="chg-empty">Watchlist is unavailable.</p>';
+    } else if (W.isEmpty()) {
+      html = `${outerWatch ? "" : '<header class="chg-head"><h2 class="chg-h">My watchlist</h2><span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>'}
+        <p class="chg-empty">Your watchlist is empty. Add countries, theatres, chokepoints or keywords to see matching developments here.</p>${alertBlock(S.cur?.alerts || [])}`;
+    } else {
+      const g = W.get(), hits = watchlistHits();
+      const chips = W.groups.flatMap(k => g[k].map(v => `<li class="wl-chip wl-chip-sm" data-wl-type="${k}">${esc(W.label(k, v))}</li>`)).join("");
+      const total = hits.wire.length + hits.reg.length + hits.moves.length;
+      const rows = [];
+      for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
+        ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);
+      for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(r.url || "#brief")}"${r.url ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
+      for (const { x, hits: h } of hits.wire.slice(0, 8)) rows.push(`<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
+        <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t))}</span>${x.grade ? `<span class="chg-grade">${esc(x.grade)}</span>` : ""}</span></li>`);
+      html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
+        <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
+        <ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>
+        ${!S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${hits.wire.length > 8 ? `<p class="chg-note">${hits.wire.length - 8} more wire matches in the last 72h. <a href="#wires">Open the wire</a>.</p>` : ""}` :
+          '<p class="chg-empty">No wire items, records or moves match your watchlist in the last 72 hours.</p>'}
+        ${alertBlock(hits.alerts)}`;
+    }
+    if (painted.get(mount) === html) return true;
+    painted.set(mount, html);
+    mount.innerHTML = html;
+    mount.classList.add("chg-panel");
+    return true;
+  }
+
+  function alertBlock(alerts) {
+    if (!S.cur) return "";
+    if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#alerts">Manage alerts</a></p>`;
+    return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#alerts">${esc(a.label)}</a>
+      <span class="chg-delta" data-dir="worse">${a.v != null ? "now " + esc(fmtN(round1(a.v))) : "Breached"}</span><span class="chg-meta">${a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
+  }
+
+  /* ---------- digest ---------- */
+  const siteUrl = href => (/^https?:/.test(href) ? href : location.href.split("#")[0] + (href.startsWith("#") ? href : "#" + href));
+
+  function digestModel() {
+    const d = S.diff, cur = S.cur;
+    const now = Date.now();
+    const lines = { changes: [], events: [], next: [], watch: [] };
+    for (const i of d.items) {
+      const tag = i.prov?.kind === "official" ? " (Official record)" : i.prov?.kind === "local" ? "" : ` (${plainProv("automated", i.prov?.asOf)})`;
+      const vals = i.before !== "" || i.after !== "" ? ` ${i.before !== "" ? i.before + "→" : ""}${i.after}` : "";
+      lines.changes.push({ text: `[S${i.severity}] ${i.title}${vals}${tag}`, url: siteUrl(i.url || i.href) });
+    }
+    const sinceCut = d.cutoff;
+    const serverEvents = arr(S.feed?.events).slice(0, 5);
+    if (serverEvents.length) {
+      for (const e of serverEvents) lines.events.push({ text: `${e.title}${e.sources?.length ? ` (${arr(e.sources).slice(0, 3).join(", ")})` : ""}`, url: arr(e.items)[0] || "" });
+    } else {
+      const gradeRank = g => ({ A: 3, B: 2, C: 1 })[String(g || "C")[0]] || 0;
+      const pool = arr(S.feed?.items).filter(x => ts(x.t) > Math.max(sinceCut, now - 72 * 3600e3));
+      pool.sort((a, b) => (Number(b.weight) || 1) - (Number(a.weight) || 1) || gradeRank(b.grade) - gradeRank(a.grade) || ts(b.t) - ts(a.t));
+      for (const x of pool.slice(0, 5)) lines.events.push({ text: `${x.title} (${x.source || "source"}${x.grade ? ", " + x.grade : ""})`, url: x.url || "" });
+    }
+    const horizon = now + 7 * 864e5;
+    for (const c of cur.cal.filter(c => ts(c.date) + 864e5 > now && ts(c.date) <= horizon)) {
+      lines.next.push({ text: `${dayText(c.date)}: ${c.title} (${plainProv("automated", cur.meta.calAsOf)})`, url: c.url || "" });
+    }
+    const hits = watchlistHits();
+    for (const i of hits.moves) lines.watch.push({ text: `${i.title}${i.before !== "" || i.after !== "" ? " " + (i.before !== "" ? i.before + "→" : "") + i.after : ""} (${plainProv("automated", i.prov?.asOf)})`, url: siteUrl(i.href) });
+    for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: r.url || "" });
+    for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: x.url || "" });
+    for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });
+    const title = `MENA Monitor digest, ${baselineText(d)}`;
+    return { title, generated: clockText(now), lines };
+  }
+
+  function digestText() {
+    const m = digestModel();
+    const block = (head, rows, empty) => [head, ...(rows.length ? rows.map(r => `- ${r.text}${r.url ? "\n  " + r.url : ""}`) : [`- ${empty}`]), ""];
+    return [
+      m.title, "Generated " + m.generated + ". Desk-derived lines are marked Automated with the date of the underlying run.", "",
+      ...block("CHANGES", m.lines.changes, "No material change."),
+      ...block("TOP 5 EVENTS", m.lines.events, "No events in the period."),
+      ...block("NEXT 7 DAYS", m.lines.next, "No dated items in the next 7 days."),
+      ...block("MY WATCHLIST", m.lines.watch, window.MenaWatchlist?.isEmpty?.() ? "Watchlist is empty." : "No hits."),
+    ].join("\n");
+  }
+
+  function digestHtml() {
+    const m = digestModel();
+    const sec = (head, rows, empty) => `<h2>${esc(head)}</h2>${rows.length ? `<ul>${rows.map(r => `<li>${esc(r.text)}${r.url ? `<br><a href="${esc(r.url)}">${esc(r.url)}</a>` : ""}</li>`).join("")}</ul>` : `<p>${esc(empty)}</p>`}`;
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MENA Monitor digest</title>
+      <style>body{font:13px/1.45 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:18px}h2{font-size:13px;letter-spacing:.06em;margin:18px 0 6px;border-bottom:1px solid #999}ul{padding-left:18px}li{margin:4px 0}a{color:#111;word-break:break-all;font-size:11px}p{margin:4px 0}</style></head>
+      <body><h1>${esc(m.title)}</h1><p>Generated ${esc(m.generated)}. Desk-derived lines are marked Automated with the date of the underlying run.</p>
+      ${sec("Changes", m.lines.changes, "No material change.")}${sec("Top 5 events", m.lines.events, "No events in the period.")}${sec("Next 7 days", m.lines.next, "No dated items in the next 7 days.")}${sec("My watchlist", m.lines.watch, "No hits or watchlist is empty.")}</body></html>`;
+  }
+
+  async function copyDigest() {
+    const text = digestText();
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function printDigest() {
+    const frame = document.createElement("iframe");
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    frame.srcdoc = digestHtml();
+    frame.onload = () => {
+      try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch { /* ignore */ }
+      setTimeout(() => frame.remove(), 2000);
+    };
+    document.body.append(frame);
+  }
+
+  /* ---------- wiring ---------- */
+  function render() {
+    const a = renderChanges(), b = renderWatchlist();
+    if (!a || !b) scheduleMountRetry();
+    scanHighlights();
+  }
+
+  let retries = 0;
+  function scheduleMountRetry() {
+    if (retries++ > 20) return;
+    setTimeout(() => { if (!document.getElementById("todayChanges") && !document.getElementById("todayWatchlist")) { scheduleMountRetry(); return; } render(); }, 500);
+  }
+
+  document.addEventListener("click", async event => {
+    const button = event.target.closest("[data-chg-action]");
+    if (!button) return;
+    const action = button.dataset.chgAction;
+    if (action === "reviewed") markReviewed();
+    else if (action === "more") { S.expanded = !S.expanded; renderChanges(); }
+    else if (action === "digest-copy" && S.cur) {
+      const ok = await copyDigest();
+      S.announce = ok ? "Digest copied to the clipboard." : "Could not copy the digest. Use Print instead.";
+      const live = document.getElementById("chgLive"); if (live) live.textContent = S.announce;
+      const prev = button.textContent; button.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(() => { if (button.isConnected) button.textContent = prev; }, 1800);
+    } else if (action === "digest-print" && S.cur) printDigest();
+  });
+
+  /* Watchlist highlights: tag wire and event rows whose text matches the watchlist. Styling lives in changes.css. */
+  const SCAN_ROOTS = ["feed", "topNews", "todayEvents"];
+  let scanQueued = false;
+  function scanHighlights() {
+    if (scanQueued) return;
+    scanQueued = true;
+    requestAnimationFrame(() => {
+      scanQueued = false;
+      const W = window.MenaWatchlist;
+      for (const id of SCAN_ROOTS) {
+        const root = document.getElementById(id);
+        if (!root) continue;
+        for (const row of root.querySelectorAll(":scope > li, :scope > * > li, :scope tbody > tr")) {
+          const hits = W && !W.isEmpty() ? W.match(row.textContent || "", {}) : [];
+          if (hits.length) {
+            row.setAttribute("data-watch-hit", [...new Set(hits.map(h => h.label))].join(", "));
+          } else if (row.hasAttribute("data-watch-hit")) row.removeAttribute("data-watch-hit");
+        }
+      }
+    });
+  }
+  const observer = new MutationObserver(scanHighlights);
+  function observeRoots() {
+    for (const id of SCAN_ROOTS) { const el = document.getElementById(id); if (el && !el.dataset.chgObserved) { el.dataset.chgObserved = "1"; observer.observe(el, { childList: true }); } }
+  }
+
+  let timer = 0;
+  const refresh = () => { clearTimeout(timer); timer = setTimeout(() => { observeRoots(); load(); }, 250); };
+  const rerender = () => { if (S.cur) { S.diff = diff(S.cur, S.seen); emit(); } render(); };
+
+  function start() {
+    if (!document.querySelector('link[href^="changes.css"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet"; link.href = "changes.css?v=1"; link.onerror = () => link.remove();
+      document.head.append(link);
+    }
+    for (const name of ["mena:desk-updated", "mena:situation-updated", "mena:feed-updated"]) document.addEventListener(name, refresh);
+    document.addEventListener("mena:watchlist", rerender);
+    document.addEventListener("mena:view", () => { observeRoots(); render(); });
+    window.addEventListener("storage", event => { if (event.key === SEEN_KEY || event.key === USER_ALERTS_KEY || event.key === null) refresh(); });
+    setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+    observeRoots();
+    render();
+    load();
+  }
+
+  window.MenaChanges = {
+    items: () => structuredClone(S.diff?.items || []), count: () => S.diff?.items.length || 0,
+    markReviewed, refresh: load, digestText, isReady: () => S.loaded,
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();

@@ -1,0 +1,518 @@
+/* Live TV (package E): official YouTube embeds, muted by default, with ownership labels.
+ *
+ * Mounts (all optional; the module no-ops without them):
+ *   #watchBroadcastCard  the Watch card (scope-aware single player + lead story + headlines)
+ *   #tvWallMount         the four-slot wall and channel directory on the Live TV view
+ *                        (created inside [data-view="tv"] if the shell has not provided it)
+ * Data: data/tv.json (built by scripts/refresh_tv.py), data/feed.json, data/desk.json (optional desk.tv).
+ * Storage: menaTv.v1 {mode:"youtube"|"direct", slots:[name x4], autoScope:true}; migrates menaTvMode/menaTvWall.
+ * Events in: mena:scope / mena:watch-filter {scope}, mena:view, mena:feed-updated, mena:desk-updated.
+ * Never loads YouTube until the viewer presses play. Direct HLS is opt-in and allowlisted in tv.json.
+ */
+(() => {
+  "use strict";
+  if (window.MenaTV) return;
+
+  const SLOT_LABEL = { "regional-en": "Regional (English)", "gulf-ar": "Gulf (Arabic)", markets: "Markets", intl: "International" };
+  const SLOT_ORDER = ["regional-en", "gulf-ar", "markets", "intl"];
+  const DEFAULT_SLOTS = ["Al Jazeera English", "Al Arabiya", "Bloomberg TV", "France 24 English"];
+  const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+  const STORE_KEY = "menaTv.v1";
+  const STALE_MS = 12 * 36e5; // stream check older than this is shown as "dated"
+
+  // Scope -> preferred channels (first usable wins) and the wire headlines that go with it.
+  const SCOPES = {
+    all: { label: "Region", channels: ["Al Jazeera English", "TRT World", "France 24 English"], theatres: null },
+    hormuz: { label: "Hormuz", channels: ["Al Jazeera English", "France 24 English"], theatres: ["hormuz", "iran", "gulf"], re: /hormuz|persian gulf|tanker|iran/i },
+    redsea: { label: "Red Sea & Suez", channels: ["Al Hadath", "Al Jazeera Arabic", "Al Jazeera English"], theatres: ["redsea"], re: /red sea|houthi|suez|bab el|aden|yemen/i },
+    sanctions: { label: "Gulf sanctions", channels: ["Bloomberg TV", "Asharq News", "Al Jazeera English"], theatres: null, tag: "Sanctions", re: /sanction|ofac|treasury|designat/i },
+    levant: { label: "Levant", channels: ["Al Jazeera English", "i24NEWS English"], theatres: ["levant", "lebanon", "syria"], re: /lebanon|syria|gaza|israel|hezbollah/i },
+  };
+
+  const SELF = document.currentScript;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => { try { const p = new URL(u, location.href); return /^https?:$/.test(p.protocol); } catch (e) { return false; } };
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  };
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const two = (n) => String(n).padStart(2, "0");
+  const fmtChecked = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())} UTC`; };
+  const age = (iso) => {
+    const m = (Date.now() - Date.parse(iso)) / 6e4;
+    if (!isFinite(m) || m < 0) return "";
+    return m < 60 ? `${Math.max(1, Math.round(m))}m` : m < 2880 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`;
+  };
+  const shown = (el) => !!el && el.isConnected && el.getClientRects().length > 0;
+
+  const st = {
+    tv: null, feed: null, desk: null,
+    scope: "all",
+    mode: "youtube", slots: DEFAULT_SLOTS.slice(), auto: true,
+    cardName: null, cardPlaying: false, cardStop: null, cardNote: "",
+    wallPlaying: [false, false, false, false], wallStops: [null, null, null, null], wallNotes: ["", "", "", ""],
+    loadedAt: 0,
+  };
+
+  /* ---------- state ---------- */
+  function loadPrefs() {
+    const saved = store.get(STORE_KEY, null);
+    if (saved && typeof saved === "object") {
+      if (saved.mode === "direct" || saved.mode === "youtube") st.mode = saved.mode;
+      if (Array.isArray(saved.slots)) st.slots = DEFAULT_SLOTS.map((d, i) => (typeof saved.slots[i] === "string" ? saved.slots[i] : d));
+      if (typeof saved.autoScope === "boolean") st.auto = saved.autoScope;
+      return;
+    }
+    // Migrate the legacy keys once. An explicit "hls" choice becomes the opt-in direct mode.
+    const oldMode = store.get("menaTvMode", null), oldWall = store.get("menaTvWall", null);
+    if (oldMode === "hls") st.mode = "direct";
+    if (Array.isArray(oldWall)) st.slots = DEFAULT_SLOTS.map((d, i) => (typeof oldWall[i] === "string" ? oldWall[i] : d));
+    if (oldMode || oldWall) savePrefs();
+  }
+  const savePrefs = () => store.set(STORE_KEY, { mode: st.mode, slots: st.slots, autoScope: st.auto });
+
+  const channels = () => st.tv?.channels || {};
+  const info = (n) => channels()[n] || null;
+  const canEmbed = (n) => { const c = info(n); return !!(c && c.embeddable === true && c.video); };
+  const canHls = (n) => { const c = info(n); return !!(c && c.hls && safeUrl(c.hls)); };
+  const ytLive = (n) => { const c = info(n); return c?.handle ? `https://www.youtube.com/@${encodeURIComponent(c.handle)}/live` : ""; };
+  const names = () => Object.keys(channels());
+  const playable = () => names().filter(canEmbed);
+
+  function pickForScope(scope) {
+    const s = SCOPES[scope] || SCOPES.all;
+    const ok = s.channels.find(canEmbed);
+    if (ok) return ok;
+    return playable()[0] || s.channels[0];
+  }
+
+  /* ---------- players ---------- */
+  function ytSrc(c) {
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.video)}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+  }
+  function mountYouTube(box, name, c) {
+    const f = document.createElement("iframe");
+    f.src = ytSrc(c);
+    f.title = `${name} live (YouTube, muted)`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox");
+    f.setAttribute("loading", "lazy");
+    f.dataset.tvFrame = name;
+    box.replaceChildren(f);
+    return () => { f.src = "about:blank"; f.remove(); };
+  }
+  let hlsLoading = null;
+  function loadHlsJs() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    hlsLoading = hlsLoading || new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = HLS_JS; s.async = true; s.crossOrigin = "anonymous";
+      s.onload = () => res(window.Hls || null);
+      s.onerror = () => res(null);
+      document.head.appendChild(s);
+    });
+    return hlsLoading;
+  }
+  function mountHls(box, name, c, onFail) {
+    const v = document.createElement("video");
+    v.muted = true; v.controls = true; v.playsInline = true; v.autoplay = true;
+    v.setAttribute("aria-label", `${name} live (direct stream, muted)`);
+    v.dataset.tvVideo = name;
+    box.replaceChildren(v);
+    let player = null, dead = false, timer = setTimeout(() => fail(), 20000);
+    const fail = () => { if (dead) return; stop(); onFail(); };
+    const stop = () => {
+      dead = true; clearTimeout(timer);
+      try { player?.destroy(); } catch (e) { /* already gone */ }
+      try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) { /* ignore */ }
+      v.remove();
+    };
+    v.addEventListener("playing", () => clearTimeout(timer));
+    v.addEventListener("error", fail);
+    if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = c.hls; v.play().catch(() => {});
+    } else {
+      loadHlsJs().then((Hls) => {
+        if (dead) return;
+        if (!Hls || !Hls.isSupported()) return fail();
+        player = new Hls({ lowLatencyMode: true, capLevelToPlayerSize: true });
+        player.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
+        player.loadSource(c.hls);
+        player.attachMedia(v);
+        v.play().catch(() => {});
+      });
+    }
+    return stop;
+  }
+
+  /* Render a stage: cover with a play button, a running player, or a link-out card. */
+  function linkButtons(name) {
+    const c = info(name) || {};
+    const a = [];
+    if (safeUrl(c.site)) a.push(`<a class="btn sm" href="${esc(c.site)}" target="_blank" rel="noopener noreferrer">Broadcaster site</a>`);
+    const y = ytLive(name);
+    if (y) a.push(`<a class="btn sm" href="${esc(y)}" target="_blank" rel="noopener noreferrer">YouTube</a>`);
+    return a.join("");
+  }
+  function stageCover(box, name, note, playAttr) {
+    const c = info(name);
+    if (!c) { box.innerHTML = `<div class="tv-cover"><p class="tv-cover-msg">Channel list not available.</p></div>`; return; }
+    if (!canEmbed(name)) {
+      const why = c.linkOnly ? "Link-out only" : c.embeddable === false ? "Embedding is disabled by the broadcaster" : "No verified live embed right now";
+      box.innerHTML = `<div class="tv-cover" data-tv-linkout><b>${esc(name)}</b><p class="tv-cover-msg">${esc(why)}. Open it on the broadcaster.</p><div class="tv-links">${linkButtons(name)}</div></div>`;
+      return;
+    }
+    const mode = st.mode === "direct" && canHls(name) ? "direct stream" : "YouTube";
+    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button class="btn tv-play" type="button" ${playAttr}>Play muted</button><p class="tv-cover-msg">${esc(note || `Starts muted. ${mode === "YouTube" ? "YouTube loads only when you press play." : "Direct stream from the broadcaster."}`)}</p></div>`;
+  }
+  function startStage(box, name, onFail) {
+    const c = info(name);
+    if (!c || !canEmbed(name)) return null;
+    if (st.mode === "direct" && canHls(name)) {
+      return mountHls(box, name, c, () => { onFail("Direct stream failed. Showing the YouTube embed."); });
+    }
+    return mountYouTube(box, name, c);
+  }
+
+  /* ---------- shared bits ---------- */
+  function ownership(name) {
+    const c = info(name) || {};
+    const f = c.funding || "Ownership not recorded";
+    const warn = /qatar|state|partisan|aligned/i.test(f) ? " tv-own-flag" : "";
+    return `<span class="tv-own${warn}" data-tv-funding title="${esc(c.perspective || "")}">${esc(f)}</span>`;
+  }
+  function checkedChip(name) {
+    const c = info(name);
+    if (!c || !c.checkedAt) return "";
+    const old = Date.now() - Date.parse(c.checkedAt) > STALE_MS || c.stale;
+    return `<span class="tv-checked${old ? " dated" : ""}" data-tv-checked title="${esc(fmtChecked(c.checkedAt))}">${old ? "Dated: checked " : "Checked "}${esc(age(c.checkedAt))} ago</span>`;
+  }
+  function modeToggle() {
+    return `<div class="tv-modes" role="group" aria-label="Playback source"><button class="btn sm" type="button" data-tv-mode="youtube" aria-pressed="${st.mode === "youtube"}">YouTube embed</button><button class="btn sm" type="button" data-tv-mode="direct" aria-pressed="${st.mode === "direct"}" title="Opt-in. Only France 24, DW and Al Jazeera offer direct streams.">Direct stream (opt-in)</button></div>`;
+  }
+  function chanOptions(sel) {
+    const by = {};
+    names().forEach((n) => { const s = info(n).slot || "intl"; (by[s] = by[s] || []).push(n); });
+    return SLOT_ORDER.filter((s) => by[s]).map((s) => `<optgroup label="${esc(SLOT_LABEL[s])}">${by[s].map((n) => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${esc(n)}${canEmbed(n) ? "" : " (link-out)"}</option>`).join("")}</optgroup>`).join("");
+  }
+
+  /* ---------- Watch card ---------- */
+  function ensureCard() {
+    const card = $("watchBroadcastCard");
+    if (!card) return null;
+    if (card.dataset.tvReady) return card;
+    card.dataset.tvReady = "1";
+    card.classList.add("tv-card");
+    card.removeAttribute("aria-labelledby");
+    card.innerHTML = `
+      <div class="ch"><h2 id="tvCardTitle">Live TV</h2><span class="tv-scope" id="tvCardScope"></span><a class="more" href="#tv">TV wall</a></div>
+      <div class="tv-body">
+        <div class="tv-stage" id="tvCardStage"></div>
+        <div class="tv-meta" id="tvCardMeta"></div>
+        <div class="tv-lead" id="tvCardLead"></div>
+        <div class="tv-heads" id="tvCardHeads"></div>
+      </div>`;
+    card.setAttribute("aria-labelledby", "tvCardTitle");
+    return card;
+  }
+  function stopCard() { try { st.cardStop?.(); } catch (e) { /* ignore */ } st.cardStop = null; st.cardPlaying = false; }
+  function renderCardStage() {
+    const box = $("tvCardStage");
+    if (!box) return;
+    stopCard();
+    stageCover(box, st.cardName, st.cardNote, "data-tv-cardplay");
+  }
+  function playCard() {
+    const box = $("tvCardStage");
+    if (!box || !st.cardName) return;
+    stopCard();
+    const stop = startStage(box, st.cardName, (msg) => { st.mode = "youtube"; st.cardNote = msg; renderCardStage(); renderCardMeta(); });
+    if (stop) { st.cardStop = stop; st.cardPlaying = true; }
+  }
+  function altsFor(name) {
+    const slot = info(name)?.slot;
+    const sc = SCOPES[st.scope] || SCOPES.all;
+    const pool = [...new Set([...sc.channels, ...names().filter((n) => info(n).slot === slot)])].filter((n) => info(n));
+    return pool.filter((n) => n !== name).slice(0, 4);
+  }
+  function renderCardMeta() {
+    const m = $("tvCardMeta");
+    if (!m) return;
+    const n = st.cardName;
+    const c = info(n);
+    $("tvCardScope").textContent = (SCOPES[st.scope] || SCOPES.all).label;
+    $("tvCardTitle").textContent = n ? `Live TV: ${n}` : "Live TV";
+    if (!c) { m.innerHTML = `<p class="empty">Live TV channel data is not available right now.</p>`; return; }
+    const alts = altsFor(n);
+    m.innerHTML = `
+      <div class="tv-row">${ownership(n)}${checkedChip(n)}${c.liveTitle && canEmbed(n) ? `<span class="tv-title" title="${esc(c.liveTitle)}">${esc(c.liveTitle)}</span>` : ""}</div>
+      <p class="tv-persp">${esc(c.perspective || "")}</p>
+      <div class="tv-row tv-controls">
+        <label class="tv-sel"><span class="tv-sr">Channel</span><select class="btn sm" id="tvCardSel" aria-label="Channel">${chanOptions(n)}</select></label>
+        ${alts.length ? `<span class="tv-alts"><span class="tv-lab">Compare perspective:</span>${alts.map((a) => `<button class="btn sm" type="button" data-tv-pick="${esc(a)}" title="${esc(info(a).funding || "")}">${esc(a)}</button>`).join("")}</span>` : ""}
+      </div>
+      <div class="tv-row tv-controls">${modeToggle()}<label class="tv-auto"><input type="checkbox" id="tvAuto"${st.auto ? " checked" : ""}> Follow scope</label><span class="tv-links">${linkButtons(n)}</span></div>`;
+  }
+  function itemsForScope() {
+    const items = Array.isArray(st.feed?.items) ? st.feed.items : [];
+    const sc = SCOPES[st.scope] || SCOPES.all;
+    const hit = items.filter((x) => {
+      if (!sc.theatres && !sc.re && !sc.tag) return true;
+      return (sc.theatres && sc.theatres.includes(x.theatre)) || (sc.tag && x.tag === sc.tag) || (sc.re && sc.re.test(x.title || ""));
+    });
+    return hit.sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, 3);
+  }
+  function renderCardHeads() {
+    const h = $("tvCardHeads");
+    if (!h) return;
+    const sc = SCOPES[st.scope] || SCOPES.all;
+    if (!st.feed) { h.innerHTML = `<h3 class="tv-h">Latest ${esc(sc.label)} headlines</h3><p class="empty">Wire headlines are not available.</p>`; return; }
+    const rows = itemsForScope();
+    h.innerHTML = `<h3 class="tv-h">Latest ${esc(sc.label)} headlines</h3>` + (rows.length
+      ? `<ul class="tv-hl">${rows.map((x) => `<li><a href="${esc(safeUrl(x.url) ? x.url : "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))}${x.grade ? ` · ${esc(x.grade)}` : ""} · ${esc(age(x.t))}</span></li>`).join("")}</ul>`
+      : `<p class="empty">No ${esc(sc.label)} headlines in the current wire.</p>`);
+  }
+  function renderCardLead() {
+    const el = $("tvCardLead");
+    if (!el) return;
+    const n = st.cardName;
+    const d = st.desk?.tv;
+    const lead = d?.channels?.[n];
+    if (!lead || !lead.lead) {
+      el.innerHTML = `<h3 class="tv-h">Now leading</h3><p class="empty">No automated lead-story note for this channel.</p>`;
+      return;
+    }
+    const asOf = d.asOf || st.desk.asOf || "";
+    const chip = window.MenaProv?.chip ? window.MenaProv.chip({ kind: "automated", asOf, pipeline: "desk routine" })
+      : `<span data-prov="automated">Automated${asOf ? " · " + esc(String(asOf).slice(0, 10)) : ""}</span>`;
+    const t = safeUrl(lead.url) ? `<a href="${esc(lead.url)}" target="_blank" rel="noopener noreferrer">${esc(lead.lead)}</a>` : esc(lead.lead);
+    el.innerHTML = `<h3 class="tv-h">Now leading ${chip}</h3><p>${t}</p>`;
+  }
+  function setCardChannel(name, { manual = false } = {}) {
+    if (!name) return;
+    if (manual) { st.auto = false; savePrefs(); }
+    const changed = name !== st.cardName;
+    st.cardName = name;
+    if (changed) { st.cardNote = ""; renderCardStage(); }
+    renderCardMeta(); renderCardLead(); renderCardHeads();
+  }
+  function applyScope(scope, { force = false } = {}) {
+    st.scope = SCOPES[scope] ? scope : "all";
+    if (st.auto || force || !st.cardName) setCardChannel(pickForScope(st.scope));
+    else { renderCardMeta(); renderCardHeads(); }
+    renderWallScopeNote();
+    document.dispatchEvent(new CustomEvent("mena:tv", { detail: { scope: st.scope, channel: st.cardName } }));
+  }
+
+  /* ---------- Wall + directory ---------- */
+  function ensureWall() {
+    let m = $("tvWallMount");
+    if (!m) {
+      const view = document.querySelector('[data-view="tv"]');
+      if (!view) return null;
+      m = document.createElement("div");
+      m.id = "tvWallMount";
+      const anchor = view.querySelector(".workspace-head, header");
+      anchor ? anchor.insertAdjacentElement("afterend", m) : view.prepend(m);
+    }
+    if (m.dataset.tvReady) return m;
+    m.dataset.tvReady = "1";
+    m.classList.add("tv-wall-mount");
+    document.documentElement.classList.add("tv-modern");
+    m.innerHTML = `
+      <section class="card tv-wall-card" aria-labelledby="tvWallTitle">
+        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span></div>
+        <div class="tv-wall-bar" id="tvWallBar"></div>
+        <div class="tv-wall" id="tvWallGrid"></div>
+        <p class="note tv-note" id="tvWallNote"></p>
+      </section>
+      <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
+        <div class="ch"><h2 id="tvDirTitle">Channel directory</h2><span class="tv-count" id="tvDirCount"></span></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Live TV channel directory"><table class="t tv-dir" id="tvDir"></table></div>
+      </section>`;
+    return m;
+  }
+  function stopSlot(i) { try { st.wallStops[i]?.(); } catch (e) { /* ignore */ } st.wallStops[i] = null; st.wallPlaying[i] = false; }
+  function stopWall() { for (let i = 0; i < 4; i++) stopSlot(i); }
+  function renderWallBar() {
+    const b = $("tvWallBar");
+    if (!b) return;
+    b.innerHTML = `${modeToggle()}<button class="btn sm" type="button" id="tvPlayAll">Play all (muted)</button><button class="btn sm" type="button" id="tvStopAll">Stop all</button><button class="btn sm" type="button" id="tvResetSlots">Reset to default four</button>`;
+  }
+  function renderWallScopeNote() {
+    const s = $("tvWallScope");
+    if (s) s.textContent = `Scope: ${(SCOPES[st.scope] || SCOPES.all).label}`;
+  }
+  function renderSlotStage(i) {
+    const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
+    if (!box) return;
+    stopSlot(i);
+    stageCover(box, st.slots[i], st.wallNotes[i], `data-tv-slotplay="${i}"`);
+  }
+  function playSlot(i) {
+    const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
+    if (!box) return;
+    stopSlot(i);
+    const stop = startStage(box, st.slots[i], (msg) => { st.mode = "youtube"; st.wallNotes[i] = msg; renderSlotStage(i); });
+    if (stop) { st.wallStops[i] = stop; st.wallPlaying[i] = true; }
+  }
+  function renderWall() {
+    const w = $("tvWallGrid");
+    if (!w) return;
+    stopWall();
+    renderWallBar(); renderWallScopeNote();
+    w.innerHTML = st.slots.map((n, i) => {
+      const c = info(n);
+      return `<div class="tv-slot" data-tv-slot="${i}">
+        <div class="tv-slot-head"><label><span class="tv-sr">Slot ${i + 1} channel</span><select class="btn sm" data-tv-slotsel="${i}" aria-label="Slot ${i + 1} channel">${chanOptions(n)}</select></label></div>
+        <div class="tv-stage" data-tv-slotstage="${i}"></div>
+        <div class="tv-slot-foot">${c ? ownership(n) + checkedChip(n) : ""}</div>
+      </div>`;
+    }).join("");
+    st.slots.forEach((_, i) => renderSlotStage(i));
+    $("tvWallNote").textContent = `Embeds use the official YouTube player (youtube-nocookie.com) and start muted, only after you press play. Direct streams are opt-in and available only for ${names().filter(canHls).join(", ") || "no channels right now"}. Stream status checked ${st.tv?.updated ? fmtChecked(st.tv.updated) : "n/a"}.`;
+    renderDirectory();
+  }
+  function renderDirectory() {
+    const t = $("tvDir");
+    if (!t) return;
+    const all = names().sort((a, b) => SLOT_ORDER.indexOf(info(a).slot) - SLOT_ORDER.indexOf(info(b).slot));
+    $("tvDirCount").textContent = all.length ? `${all.length} channels` : "";
+    t.innerHTML = `<thead><tr><th scope="col">Channel</th><th scope="col">Language</th><th scope="col">Ownership / funding</th><th scope="col">Stream</th><th scope="col"></th></tr></thead><tbody>${all.map((n) => {
+      const c = info(n);
+      const status = canEmbed(n) ? `Embeddable${c.live ? ", live" : ""}${canHls(n) ? ", direct stream available" : ""}` : c.linkOnly ? "Link-out only" : c.embeddable === false ? "Embedding disabled" : "No live embed verified";
+      return `<tr><th scope="row">${esc(n)}<div class="tv-slotname">${esc(SLOT_LABEL[c.slot] || "")}</div></th><td>${esc(c.lang || "")}</td><td>${ownership(n)}<div class="tv-persp">${esc(c.perspective || "")}</div></td><td>${esc(status)}<div>${checkedChip(n)}</div></td><td class="tv-act">${canEmbed(n) ? `<button class="btn sm" type="button" data-tv-wallpick="${esc(n)}">Add to wall</button>` : ""}${linkButtons(n)}</td></tr>`;
+    }).join("")}</tbody>`;
+  }
+
+  /* ---------- data ---------- */
+  async function getJson(path, maxAgeMs) {
+    try {
+      if (window.menaSiteJson) { const v = await window.menaSiteJson(path, { maxAgeMs }); if (v) return v; }
+    } catch (e) { /* fall through */ }
+    try { const r = await fetch(path, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  }
+  async function loadTv() {
+    const tv = await getJson("data/tv.json", 3e5);
+    if (tv?.channels) { st.tv = tv; st.loadedAt = Date.now(); }
+    return !!st.tv;
+  }
+  async function loadSide() {
+    const [feed, desk] = await Promise.all([getJson("data/feed.json", 6e4), getJson("data/desk.json", 6e4)]);
+    if (feed) st.feed = feed;
+    if (desk) st.desk = desk;
+  }
+
+  /* ---------- lifecycle ---------- */
+  function sync() {
+    const card = $("watchBroadcastCard");
+    if (card?.dataset.tvReady && !shown(card) && st.cardPlaying) { stopCard(); renderCardStage(); }
+    const wall = $("tvWallMount");
+    if (wall?.dataset.tvReady && !shown(wall) && st.wallPlaying.some(Boolean)) { st.slots.forEach((_, i) => { if (st.wallPlaying[i]) renderSlotStage(i); }); }
+    if (shown(card) || shown(wall)) {
+      if (Date.now() - st.loadedAt > 6e5) refresh();
+    }
+  }
+  async function refresh() {
+    await loadTv();
+    renderAll();
+    loadSide().then(() => { renderCardLead(); renderCardHeads(); });
+  }
+  function renderAll() {
+    if (ensureCard()) {
+      if (!st.cardName || !info(st.cardName)) st.cardName = pickForScope(st.scope);
+      if (!st.cardPlaying) renderCardStage();
+      renderCardMeta(); renderCardLead(); renderCardHeads();
+    }
+    if (ensureWall() && !st.wallPlaying.some(Boolean)) renderWall();
+  }
+
+  function onClick(e) {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const scopeBtn = t.closest("[data-watch-scope]");
+    if (scopeBtn) { setTimeout(() => applyScope(scopeBtn.dataset.watchScope), 0); return; }
+    if (t.closest("[data-tv-cardplay]")) { playCard(); return; }
+    const sp = t.closest("[data-tv-slotplay]");
+    if (sp) { playSlot(+sp.dataset.tvSlotplay); return; }
+    const pick = t.closest("[data-tv-pick]");
+    if (pick) { setCardChannel(pick.dataset.tvPick, { manual: true }); return; }
+    const mode = t.closest("[data-tv-mode]");
+    if (mode) {
+      st.mode = mode.dataset.tvMode; savePrefs();
+      const wasCard = st.cardPlaying;
+      renderCardMeta(); renderCardStage(); if (wasCard) playCard();
+      if (ensureWall() && $("tvWallGrid")) renderWall();
+      return;
+    }
+    if (t.closest("#tvPlayAll")) { st.slots.forEach((_, i) => playSlot(i)); return; }
+    if (t.closest("#tvStopAll")) { st.slots.forEach((_, i) => renderSlotStage(i)); return; }
+    if (t.closest("#tvResetSlots")) { st.slots = DEFAULT_SLOTS.slice(); savePrefs(); renderWall(); return; }
+    const wp = t.closest("[data-tv-wallpick]");
+    if (wp) {
+      const i = st.wallPlaying.findIndex((p) => !p);
+      const slot = i < 0 ? 0 : i;
+      st.slots[slot] = wp.dataset.tvWallpick; savePrefs(); renderWall();
+      document.getElementById("tvWallGrid")?.scrollIntoView({ block: "nearest" });
+    }
+  }
+  function onChange(e) {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.id === "tvCardSel") { setCardChannel(t.value, { manual: true }); return; }
+    if (t.id === "tvAuto") { st.auto = t.checked; savePrefs(); if (st.auto) applyScope(st.scope, { force: true }); return; }
+    if (t.matches("[data-tv-slotsel]")) {
+      const i = +t.dataset.tvSlotsel;
+      st.slots[i] = t.value; st.wallNotes[i] = ""; savePrefs(); renderSlotStage(i);
+      const foot = document.querySelector(`[data-tv-slot="${i}"] .tv-slot-foot`);
+      if (foot) foot.innerHTML = info(t.value) ? ownership(t.value) + checkedChip(t.value) : "";
+    }
+  }
+
+  function injectCss() {
+    if (document.querySelector('link[href*="tv.css"]')) return;
+    const me = SELF || [...document.scripts].find((s) => /tv\.js/.test(s.src));
+    const base = me?.src ? me.src.replace(/tv\.js.*$/, "") : "";
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = `${base}tv.css`;
+    document.head.appendChild(l);
+  }
+
+  function init() {
+    injectCss();
+    loadPrefs();
+    const pressed = document.querySelector("[data-watch-scope][aria-pressed='true']");
+    if (pressed) st.scope = SCOPES[pressed.dataset.watchScope] ? pressed.dataset.watchScope : "all";
+    document.addEventListener("click", onClick);
+    document.addEventListener("change", onChange);
+    const onScope = (e) => { const s = e.detail?.scope; if (s) applyScope(s); };
+    document.addEventListener("mena:scope", onScope);
+    document.addEventListener("mena:watch-filter", onScope);
+    document.addEventListener("mena:view", () => setTimeout(sync, 0));
+    window.addEventListener("hashchange", () => setTimeout(sync, 0));
+    document.addEventListener("mena:feed-updated", (e) => {
+      if (Array.isArray(e.detail?.items)) st.feed = Object.assign({}, st.feed, { items: e.detail.items });
+      renderCardHeads();
+    });
+    document.addEventListener("mena:desk-updated", () => { loadSide().then(() => renderCardLead()); });
+    window.addEventListener("pagehide", () => { stopCard(); stopWall(); });
+    refresh();
+  }
+
+  window.MenaTV = {
+    version: 1,
+    state: () => ({ scope: st.scope, channel: st.cardName, mode: st.mode, slots: st.slots.slice(), auto: st.auto, playing: st.cardPlaying }),
+    setScope: (s) => applyScope(s, { force: true }),
+    select: (n) => setCardChannel(n, { manual: true }),
+    channels: () => JSON.parse(JSON.stringify(channels())),
+    stopAll: () => { stopCard(); stopWall(); },
+    refresh,
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
