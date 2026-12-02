@@ -197,7 +197,8 @@ test("wire reports a full publisher outage and does not cache a false success", 
   assert.equal(data.sources.reachable, 0);
   assert.equal(data.sources.failures.length, WIRE_FEEDS.length);
   assert.ok(data.sources.failures.every(failure => failure.reason === "Invalid RSS or Atom response"));
-  assert.ok(data.sources.failures.some(failure => failure.source.startsWith("Google News: site:reuters.com")));
+  assert.ok(data.sources.failures.some(failure => failure.displayName === "Reuters via Google News"));
+  assert.ok(data.sources.failures.some(failure => failure.displayName === "AP News via Google News"));
   assert.equal(peakConnections, 6);
   await settle();
   assert.equal(store.size, 0);
@@ -254,11 +255,13 @@ test("wire uses the scheduled full feed when Google News times out on a cold cac
   assert.equal(result.sources.reachable, 1);
   assert.equal(result.sources.cached, 0);
   assert.equal(result.sources.fullWireBackup, 1);
+  assert.equal(result.sources.fullWireBackupAt, lastSuccessfulCheck);
   assert.equal(result.sources.failures[0].reason, "Feed timed out");
   assert.deepEqual(result.items, [report]);
 
   lastSuccessfulCheck = new Date(Date.now() - 31 * 60e3).toISOString();
   const stale = await collect(feeds, ctx);
   assert.equal(stale.sources.fullWireBackup, 0);
+  assert.equal(stale.sources.fullWireBackupAt, undefined);
   assert.equal(stale.items.length, 0);
 });
