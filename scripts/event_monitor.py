@@ -17,7 +17,7 @@ from urllib.parse import urljoin
 
 from fetch_feeds import (
     canonical_url, clean, clean_summary, fetch, held_news_urls, iso, news_url_allowed,
-    parse, reporting_origin, to_utc,
+    parse, reader_safe_title, reporting_origin, to_utc,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,9 +37,8 @@ SOURCES = {
     "aj": ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", ("hormuz", "redsea", "sanctions"), False),
     "national": ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", ("hormuz", "redsea", "sanctions"), False),
     "gcap": ("gCaptain", "https://gcaptain.com/feed/", ("hormuz", "redsea"), False),
-    "bbc-ar": ("BBC News Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml", ("hormuz", "redsea", "sanctions"), False),
-    "f24-ar": ("France 24 Arabic", "https://www.france24.com/ar/rss", ("hormuz", "redsea", "sanctions"), False),
-    "aj-ar": ("Al Jazeera Arabic", "https://www.aljazeera.net/aljazeerarss/ar/arabic", ("hormuz", "redsea", "sanctions"), False),
+    "bbc": ("BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", ("hormuz", "redsea", "sanctions"), False),
+    "f24": ("France 24", "https://www.france24.com/en/middle-east/rss", ("hormuz", "redsea", "sanctions"), False),
 }
 HORMUZ = re.compile(r"\b(?:Hormuz|Khasab|Musandam|Fujairah|Jask|Bandar Abbas|Persian Gulf|Arabian Gulf|Gulf of Oman)\b|هرمز|خصب|الفجيرة", re.I)
 REDSEA = re.compile(r"\b(?:Red Sea|Gulf of Aden|Bab el.Mandeb|Bab al.Mandab|Suez|Balhaf|Houthi\w*|Yemen\w*)\b|البحر الأحمر|باب المندب|خليج عدن|السويس|الحوثي", re.I)
@@ -51,7 +50,6 @@ ROUNDUP = re.compile(
     r"|\bnews round[ -]?up\b|[،؛].{0,35}\bوالسعودية تعلن",
     re.I,
 )
-ARABIC = re.compile(r"[\u0600-\u06ff]")
 HOUR = timedelta(hours=1)
 WINDOW = timedelta(days=7)
 CLUSTER_WINDOW = timedelta(hours=36)
@@ -117,7 +115,7 @@ def article(source, title, url, published, summary="", topic=None, precision="mi
     publisher, _, _, official = SOURCES[source]
     normalized = canonical_url(url)
     scope = topic or classify(title, summary, official)
-    if not scope or not normalized or not to_utc(published) or not title:
+    if not scope or not normalized or not to_utc(published) or not reader_safe_title(title):
         return None
     return {
         "id": changed_key(normalized),
@@ -129,7 +127,7 @@ def article(source, title, url, published, summary="", topic=None, precision="mi
         "scope": scope,
         "publishedAt": published,
         "precision": precision,
-        "language": "ar" if ARABIC.search(title) else "en",
+        "language": "en",
         "kind": "official" if official else "report",
         "excerpt": clean_summary(summary, title, 250),
         "recordId": record,

@@ -12,6 +12,18 @@ FOREIGN_AFFAIRS, CFR, MEI, DOHA, CHATHAM, RUSI, CARNEGIE, *_ = PUBLISHERS
 
 
 class ResearchPublications(unittest.TestCase):
+    def test_verified_english_rss_publisher_keeps_its_first_party_link(self):
+        publisher = next(p for p in PUBLISHERS if p.name == "World Politics Review")
+        payload = b"""<rss><channel><item>
+        <title>Washington Needs a New Map of the Middle East</title>
+        <link>https://www.worldpoliticsreview.com/west-asia-new-map-middle-east/?utm_source=rss</link>
+        <pubDate>Sun, 29 Nov 2026 13:05:00 +0000</pubDate>
+        </item></channel></rss>"""
+        state, rows = collect_publisher(publisher, [], {}, NOW, lambda _url: payload)
+        self.assertEqual(state["status"], "checked")
+        self.assertEqual(rows[0]["org"], "World Politics Review")
+        self.assertEqual(rows[0]["url"], "https://www.worldpoliticsreview.com/west-asia-new-map-middle-east/")
+
     def test_foreign_affairs_filters_the_global_feed_and_preserves_first_party_link(self):
         payload = b"""<rss><channel>
         <item><title>The Iran Deal &amp; Oil</title>

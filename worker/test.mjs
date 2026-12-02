@@ -133,6 +133,14 @@ test("wire preserves and grades official sanctions from open search", () => {
   assert.equal(rows[0].tag, "Sanctions");
 });
 
+test("wire never presents an untranslated non-English-script headline", () => {
+  const rows = wireItems(["BBC News", "https://x", "regional", "B2"], [
+    {title: "مضيق هرمز يشهد توترا جديدا", link: "https://a.example/arabic", date: iso(5), desc: ""},
+    {title: "New tension reported in the Strait of Hormuz", link: "https://a.example/english", date: iso(5), desc: ""},
+  ]);
+  assert.deepEqual(rows.map(row => row.url), ["https://a.example/english"]);
+});
+
 test("wire keeps open Google News results only from trusted outlets", () => {
   const xml = RSS([
     `<item><title>Israeli strike kills two in Gaza - Reuters</title><link>https://news.google.com/r/1</link><pubDate>${iso(3)}</pubDate><source url="https://reuters.com">Reuters</source></item>`,

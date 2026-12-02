@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="term">
+<html lang="en" class="term" data-density="compact">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://harveyuae.github.io/MENA-Monitor-Terminal/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dn=localStorage.getItem("menaDensity");if(dn==='"compact"'||dn==="compact")document.documentElement.dataset.density="compact";}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <link rel="stylesheet" href="situation.css?v=6fddb278">
 <link rel="stylesheet" href="map.css?v=reading">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
@@ -435,7 +435,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .bstress{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--font-reading);padding:1px 7px;border-radius:4px}
 .bstress.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .bstress.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
-:where([data-density="compact"]) .grid{gap:8px}
+:where([data-density="compact"]) .grid{gap:6px}
 :where([data-density="compact"]) .ch{min-block-size:34px;padding:5px 10px}
 :where([data-density="compact"]) .pad{padding:9px 12px}
 :where([data-density="compact"]) .kpi{padding:8px 10px}
@@ -517,7 +517,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="stylesheet" href="terminal.css?v=reading">
 <link rel="stylesheet" href="overlays.css?v=reading">
-<link rel="stylesheet" href="reading.css?v=following">
+<link rel="stylesheet" href="reading.css?v=markets">
 </head>
 <body>
 
@@ -540,7 +540,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <details class="dispBox">
     <summary>Display &amp; Density</summary>
     <div class="themeT" role="group" aria-label="Color scheme"><span>Scheme</span><button data-cs="light dark">Auto</button><button data-cs="light">Light</button><button data-cs="dark">Dark</button></div>
-    <div class="themeT" role="group" aria-label="Density"><span>Density</span><button data-den="comfy">Comfy</button><button data-den="compact">Compact</button></div>
+    <div class="themeT" role="group" aria-label="Density"><span>Density</span><button data-den="comfy">Comfortable</button><button data-den="compact">Compact</button></div>
   </details>
   <div class="install" id="installBox" hidden><button class="btn sm pri" id="installBtn">Install as Mac app</button><p class="note" style="color:#8fa6bc">Adds live TV player windows and desktop alerts.</p></div>
   <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div><div><span>Analysis updated</span><span id="railFresh">—</span></div></div>
@@ -620,12 +620,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </div>
     </section>
     <section class="card c4 desk-panel" data-pid="choke" data-ptitle="Chokepoints">
-      <div class="ch"><h2>Chokepoints</h2><a class="more" href="#sources/chokepoints">Transit evidence</a></div>
+      <div class="ch"><h2>Chokepoints</h2><a class="more" href="#markets/chokepoints">Transit evidence</a></div>
       <p class="desk-time corridor-assessed" id="watchChokeAsOf"></p>
       <ul class="list corridor-list" id="watchChokes"><li class="empty">Loading passage assessments…</li></ul>
     </section>
     <section class="card c4 desk-panel" data-ptitle="Triggered alerts" data-pid="alerts"><div class="ch"><h2>Triggered alerts</h2><a class="more" href="#alerts">All rules</a></div><ul class="list" id="alertMini"><li class="empty">Loading…</li></ul></section>
-    <section class="card c4 desk-panel" data-ptitle="Next 7 days" data-pid="next7"><div class="ch"><h2>Next 7 days</h2><a class="more" href="#sources/calendar">Calendar</a></div><ul class="evl" id="ev7"></ul></section>
+    <section class="card c4 desk-panel" data-ptitle="Next 7 days" data-pid="next7"><div class="ch"><h2>Next 7 days</h2><a class="more" href="#markets/calendar">Calendar</a></div><ul class="evl" id="ev7"></ul></section>
     <section class="card c4 desk-panel" data-ptitle="Scenarios" data-pid="scen"><div class="ch"><h2>Scenarios</h2><a class="more" href="#scenarios">All scenarios</a></div><div class="pad" id="scMini"><p class="mute">Loading…</p></div></section>
     <section class="card c4 desk-panel" data-ptitle="Country risk" data-pid="rank"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scorecards</a></div><div class="pad"><div id="rankMini"></div><p class="note">Weighted overall, 1 low to 10 severe</p></div></section>
     <section class="card c4 desk-panel" data-ptitle="Signals" data-pid="signals"><div class="ch"><h2>Signals</h2><p id="sigAsOf"></p></div><ul class="list" id="signals"><li class="empty">—</li></ul></section>
@@ -758,28 +758,48 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="markets" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Markets</h1><p>Dated energy, FX, equity and sovereign credit indicators.</p></div><span class="status" id="mkAsOf"></span>
+    <div class="workspace-title"><h1 tabindex="-1">Markets</h1></div><span class="status" id="mkAsOf"></span>
   </header>
   <div class="grid">
-    <div class="card c12 market-tape"><div class="ch"><h2>Energy, FX and shipping indicators</h2><a class="more" href="#commodities">Commodity price history</a></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
-    <div class="card c7"><div class="ch"><h2>Equity indices</h2><p>Click a row for its chart card</p></div><div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t" id="mkIdx"></table></div><p class="note" style="padding:0 16px 12px" id="mkNote"></p></div>
+    <div class="card c12 market-tape"><div class="ch"><h2>Energy, FX and shipping indicators</h2><div class="tools"><a class="more" href="#markets/commodities">Commodities</a><a class="more" href="#markets/calendar">Calendar</a></div></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
+    <section class="card c6 market-panel" aria-labelledby="marketEquitiesTitle">
+      <div class="ch"><h2 id="marketEquitiesTitle">Equity indices</h2></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"></table></div>
+    </section>
+    <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
+      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead>
+        <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
+      </div>
+      <p class="note market-basis">Daily: latest observation by 27 Feb 2026 (within 14 days). Monthly: Jan 2026 average.</p>
+      <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
+    </section>
+    <div class="card c12" id="eventCalendar">
+      <div class="ch"><h2>Event calendar</h2><div class="tools">
+        <select class="btn sm" id="evRange" aria-label="Calendar period"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">12 months</option></select>
+        <button class="btn sm" id="evIcs" type="button">Download .ics</button><button class="btn sm" id="evCopy" type="button">Copy list</button>
+      </div></div>
+      <p class="note pad" id="evStatus" role="status"></p>
+      <ul class="evl" id="evAll"></ul>
+    </div>
     <section class="card c12" id="marketInsights" aria-labelledby="marketInsightsTitle" hidden>
       <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
       <div class="pad" id="marketInsightBody"></div>
     </section>
-    <div class="card c5"><div class="ch"><h2>Since the war began</h2><div class="tools"><p style="margin-right:8px">% change since 27 Feb 2026</p><button class="ib" data-png="mkWar" title="Download as PNG">↓ PNG</button></div></div><div class="fig" id="mkWar" style="height:280px"></div></div>
-    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub">Dated fiscal projections and an observed Brent reference price.</p></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div><p class="note pad">Fiscal breakevens are annual projections. The spot-price comparison shows a price gap. Fiscal outcomes also depend on export volumes, realized prices, non-oil revenues and spending.</p></div>
+    <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div><p class="note pad">Fiscal breakevens are annual projections. The spot-price comparison shows a price gap. Fiscal outcomes also depend on export volumes, realized prices, non-oil revenues and spending.</p></div>
     <div class="card c12"><div class="ch"><h2>Debt issuance tracker</h2><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="t" id="mkIss"></table></div></div>
-    <div class="card c7"><div class="ch"><h2>Sovereign credit markers</h2><p>CDS and rating actions</p></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
+    <div class="card c7"><div class="ch"><h2>Sovereign credit</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
     <div class="card c5"><div class="ch"><h2>Aggregates and context</h2></div><ul class="list" id="mkAgg"></ul></div>
+    </div></details>
+    <details class="card c12 market-detail" id="marketChokepoints"><summary>Chokepoint evidence</summary><div class="desk-resources"><div class="card" id="chokepointDetails"><div class="ch"><h2>Port and route status</h2><p> Open · Conditional · Restricted · Closed (<a href="#method">criteria</a>)</p></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
+<section class="card risk-hormuz" aria-labelledby="riskHormuzTitle">
+      <div class="watch-panel-head"><h2 id="riskHormuzTitle">Hormuz</h2><a class="more" href="#map/24h/shipping/26.3,56.3,5.5">Shipping map</a></div>
+      <div class="pad" id="riskHormuz"><p class="mute">Loading corridor assessment…</p></div>
+    </section>
   </div>
-</section>
-
-<section class="view commodities" data-view="commodities" hidden>
-  <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Commodities</h1><p>Published benchmark prices and historic observations.</p></div>
-  </header>
-  <div id="commodityBody"><p class="empty" role="status">Loading benchmark history…</p></div>
+    </details>
+  </div>
 </section>
 
 <section class="view event-brief" data-view="event" hidden>
@@ -906,38 +926,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <p class="note"><span class="peg" style="background:var(--data)"></span>Pegged or basket currency &nbsp;<span class="peg" style="background:#e0a21b"></span>Floating or managed, parallel-market risk</p>
 </section>
 
-<section class="view" data-view="sources" hidden>
-  <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Market drivers and calendar</h1><p>Chokepoint evidence, scheduled events and market drivers.</p></div>
-  </header>
-  <div class="grid">
-    <div class="card c7" id="eventCalendar">
-      <div class="ch"><h2>Event calendar</h2><div class="tools">
-        <select class="btn sm" id="evRange" aria-label="Calendar period"><option value="90">90 days</option><option value="365">12 months</option></select>
-        <button class="btn sm" id="evIcs" type="button">Download .ics</button><button class="btn sm" id="evCopy" type="button">Copy list</button>
-      </div></div>
-      <p class="note pad" id="evStatus" role="status"></p>
-      <ul class="evl" id="evAll"></ul>
-    </div>
-    <div class="card c5"><div class="ch"><h2>What moves what</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Market drivers"><table class="t stack"><thead><tr><th>Indicator</th><th>Read it as</th><th>Where</th></tr></thead><tbody>
-      <tr><td data-l="Indicator"><b>Brent vs fiscal breakeven</b></td><td data-l="Read it as">Which exporters run deficits</td><td data-l="Where">IMF REO</td></tr>
-      <tr><td data-l="Indicator"><b>Hormuz transits (same method)</b></td><td data-l="Read it as">Physical supply risk</td><td data-l="Where">Lloyd's List, Vortexa, PortWatch</td></tr>
-      <tr><td data-l="Indicator"><b>War-risk premium</b></td><td data-l="Read it as">Market price of danger at sea</td><td data-l="Where">Marsh, S&amp;P Global</td></tr>
-      <tr><td data-l="Indicator"><b>JKM LNG</b></td><td data-l="Read it as">Qatar's trapped LNG and Asian exposure</td><td data-l="Where">Platts</td></tr>
-      <tr><td data-l="Indicator"><b>Sovereign CDS</b></td><td data-l="Read it as">Default risk, contagion</td><td data-l="Where">Bloomberg, AGBI</td></tr>
-      <tr><td data-l="Indicator"><b>Parallel FX rates</b></td><td data-l="Read it as">Real currency stress (Iran, Egypt)</td><td data-l="Where">Iran International, Ahram</td></tr>
-      <tr><td data-l="Indicator"><b>US Treasury actions</b></td><td data-l="Read it as">Direction of US economic pressure</td><td data-l="Where">OFAC recent actions</td></tr></tbody></table></div></div>
-  </div>
-  <div class="desk-resources">
-<div class="card" id="chokepointDetails"><div class="ch"><h2>Chokepoint evidence</h2><p>Status ladder: Open · Conditional · Restricted · Closed (<a href="#method">criteria</a>)</p></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
-<section class="card risk-hormuz" aria-labelledby="riskHormuzTitle">
-      <div class="watch-panel-head"><h2 id="riskHormuzTitle">Hormuz</h2><a class="more" href="#map/24h/shipping/26.3,56.3,5.5">Shipping map</a></div>
-      <div class="pad" id="riskHormuz"><p class="mute">Loading corridor assessment…</p></div>
-    </section>
-  </div>
-  <div class="card" style="margin-top:16px"><div class="ch"><h2>Source directory</h2><div class="tools"><span class="mute" id="sqCount" style="font-size:12.5px;margin-right:8px"></span><input id="sq" type="search" placeholder="Filter 70+ wires, think tanks, data trackers…" aria-label="Filter sources" style="padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:13px"></div></div><div class="pad"><div class="srcs" id="srcs"></div></div></div>
-</section>
-
 <section class="view" data-view="method" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Methodology and analytic standards</h1><p>Risk scores, probability, confidence and source grading.</p></div>
@@ -968,6 +956,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr></tbody></table></div>
   </div>
   <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>News feed availability</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="News feed availability" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
+  <details class="card market-detail" id="marketSourceDirectory"><summary>Source directory</summary>
+  <div class="card" ><div class="ch"><div class="tools"><span class="mute" id="sqCount" style="font-size:12.5px;margin-right:8px"></span><input id="sq" type="search" placeholder="Filter sources" aria-label="Filter sources" style="padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:13px"></div></div><div class="pad"><div class="srcs" id="srcs"></div></div></div>
+  </details>
 </section>
 
 <section class="view" data-view="ask" hidden>
@@ -1031,12 +1022,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="briefings.js?v=following"></script>
-<script src="following.js"></script>
-<script src="commodities.js?v=benchmark-coverage"></script>
-<script src="situation.js?v=following"></script>
+<script src="english-coverage.js"></script>
+<script src="briefings.js?v=markets"></script>
+<script src="following.js?v=english"></script>
+<script src="market-chart.js"></script>
+<script src="commodities.js?v=markets"></script>
+<script src="situation.js?v=english"></script>
 <script src="map-data.js"></script>
-<script src="map.js?v=briefings"></script>
+<script src="map.js?v=english"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1083,7 +1076,7 @@ let snapMode=false,isOwnerV=false,profiles={},scenSets={},scenSel=store.get("men
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme");return v==="light"||v==="dark"?v:"light dark"}catch(e){return "light dark"}})();
 const applyScheme=()=>{const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=cscheme;document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cs===cscheme)))};
-let density=store.get("menaDensity","comfy");
+let density=store.get("menaDensity","compact");
 const applyDensity=()=>{if(density==="compact")document.documentElement.dataset.density="compact";else delete document.documentElement.dataset.density;document.querySelectorAll("[data-den]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.den===density)))};
 applyScheme();applyDensity();
 addEventListener("storage",e=>{if(e.key==="color-scheme"){cscheme=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark";applyScheme();drawMap();if(scen)renderScenarios();if(score)renderScore()}});
@@ -1105,7 +1098,7 @@ const WORKSPACES=[
     ["situation","Events"],["map","Map"],["theatres","Theatres"],
     ["scorecards","Countries"],["countries","Country data"],["alerts","Alerts"]
   ]},
-  {home:"markets",label:"Markets",sections:[["markets","Indicators"],["commodities","Commodities"],["sources","Calendar & drivers"]]},
+  {home:"markets",label:"Markets"},
   {home:"brief",label:"Analysis",sections:[
     ["brief","Daily brief"],["reports","Deep dives"],["scenarios","Scenarios"],["ask","Ask AI"]
   ]}
@@ -1164,7 +1157,7 @@ function markNav(){
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{
   const [route,section]=location.hash.slice(1).split("/");
-  if(route==="scenarios"&&section==="calendar")return "sources";
+  if(route==="commodities"||route==="sources"||route==="scenarios"&&section==="calendar")return "markets";
   if(route==="review"&&SITE)return "method";
   if(VIEWS.includes(route))return route;
   return ALIAS[route]||"overview";
@@ -1185,7 +1178,11 @@ function route(){
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(location.hash&&(v!=="situation"||routedView!==v)){
-    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="sources"&&parts[1]==="calendar"?$("eventCalendar"):v==="sources"&&parts[1]==="chokepoints"?$("chokepointDetails"):v==="markets"&&parts[1]==="breakevens"?$("mkBreakevenCard"):null;
+    const target=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]):"";
+    if(target==="breakevens")$("marketFinance").open=true;
+    if(target==="chokepoints")$("marketChokepoints").open=true;
+    const targets={commodities:"marketCommodities",calendar:"eventCalendar",chokepoints:"chokepointDetails",breakevens:"mkBreakevenCard"};
+    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):targets[target]?$(targets[target]):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     document.querySelector(`.view[data-view="${v}"] h1`)?.focus({preventScroll:true});
@@ -1260,7 +1257,7 @@ function renderWatchMarkets(kpis){
     <small class="watch-observed">${esc(marketTiming(x))}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
 }
 
-function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);if(preset==='bank')k=[...k].sort((a,b)=>(BANKORD.indexOf(a.id)+99)%99-(BANKORD.indexOf(b.id)+99)%99);$('soWhat').innerHTML=arr(snap?.soWhat).slice(1,4).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><span class="delta" title="${esc(x.delta)}"><i style="background:${x.tone==="bad"?"var(--bad)":x.tone==="good"?"var(--good)":"var(--mute)"}" aria-hidden="true"></i>${esc(x.delta)}</span>${sparkSvg(x.spark,x.tone,x.id)}<span class="src">${link(x.url,x.source)}${/stale/i.test(x.note||"")?'<span class="stale">STALE</span>':""}</span><small class="mute" style="font-size:11px">${esc(marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
+function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);if(preset==='bank')k=[...k].sort((a,b)=>(BANKORD.indexOf(a.id)+99)%99-(BANKORD.indexOf(b.id)+99)%99);$('soWhat').innerHTML=arr(snap?.soWhat).slice(1,4).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><small class="mute" style="font-size:11px">${esc(marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
 /* ---------- landing severity strip ---------- */
 const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
@@ -1722,22 +1719,21 @@ function renderLedger(){const s=scen;if(!s)return;const R0=s.resolution;$("resCr
 function renderRH(b){const rh=arr(b?.redHerrings),ur=arr(b?.underRadar);$("rhCard").hidden=!(rh.length||ur.length);$("rhWeek").textContent=b?.rhWeek?"Week of "+fmtD(b.rhWeek):"";const li=x=>`<li><b>${esc(x.risk)}</b>${esc(x.why)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(x.risk)}">[src]</button>`:""}</li>`;$("rhList").innerHTML=rh.map(li).join("");$("urList").innerHTML=ur.map(li).join("")}
 let att=null;const attDays=()=>arr(att?.days).length;const attCount=id=>{const d=arr(att?.days).slice(-1)[0];return d?.counts?.[id]??0};
 
-/* ---------- chart card ---------- */
-let ccState=null;
-function openChartCard(id){const k=arr(snap?.kpis).find(x=>x.id===id);if(!k)return;ccState={k,mode:"chart",rebase:"abs"};renderChartCard()}
-function ccSeries(){const k=ccState.k;const P=arr(k.spark).map(p=>Array.isArray(p)?[String(p[0]),Number(p[1])]:null).filter(p=>p&&isFinite(p[1]));const tOf=s=>new Date(s.length===7?s+"-15":s).getTime();const base28=P.find(p=>Math.abs(tOf(p[0])-new Date("2026-02-28").getTime())<=3*864e5);let S=P.map(p=>[p[0],p[1]]);if(ccState.rebase==="pct"&&base28)S=P.map(p=>[p[0],+((p[1]/base28[1]-1)*100).toFixed(2)]);if(ccState.rebase==="idx"&&P.length)S=P.map(p=>[p[0],+(p[1]/P[0][1]*100).toFixed(1)]);return {S,has28:!!base28,tOf}}
-function renderChartCard(){const k=ccState.k;const {S,has28,tOf}=ccSeries();const unit=ccState.rebase==="pct"?"% since 28 Feb":ccState.rebase==="idx"?"index (first = 100)":k.unit;
-  const body=`<h2 class="rt" id="drT">${esc(k.label)}</h2><p style="font-size:15px"><b class="num" style="font-size:24px">${esc(k.value)}</b> <span class="mute">${esc(k.unit)}</span> · ${esc(k.delta)}</p><div class="cc-tools"><div class="preset" role="group" aria-label="View"><button data-ccm="chart" aria-pressed="${ccState.mode==="chart"}">Chart</button><button data-ccm="table" aria-pressed="${ccState.mode==="table"}">Table</button></div><select class="btn sm" id="ccRebase" aria-label="Rebase"><option value="abs" ${ccState.rebase==="abs"?"selected":""}>Absolute</option><option value="pct" ${has28?"":"disabled"} ${ccState.rebase==="pct"?"selected":""}>% since 28 Feb${has28?"":" (no data at base date)"}</option><option value="idx" ${ccState.rebase==="idx"?"selected":""}>Index, first point = 100</option></select><button class="btn sm" id="ccCsv">↓ CSV</button><button class="btn sm" id="ccPng">↓ PNG</button></div><div id="ccBody"></div><p class="note">Source: ${link(k.url,k.source)}${k.note?" · "+esc(k.note):""}. ${S.length<6?"Sparse series: dashed line joins the published observations collected here; it is not a continuous price history.":""}</p>`;
-  openDrawer("Chart card",body);
-  if(ccState.mode==="table"){$("ccBody").innerHTML=`<table class="t"><thead><tr><th>Date</th><th>Value (${esc(unit)})</th><th>Source</th></tr></thead><tbody>${S.map(p=>`<tr><td>${esc(fmtP(p[0]))}</td><td>${esc(p[1])}</td><td>${esc(k.source)}</td></tr>`).join("")}</tbody></table>`;return}
-  const el=document.createElement("div");el.className="fig";el.id="ccFig";el.style.height="300px";$("ccBody").appendChild(el);requestAnimationFrame(()=>{const W=el.clientWidth||540,H=300;const sparse=S.length<6;if(S.length<2){el.innerHTML=`<p class="empty">Not enough dated points to chart yet.</p>`;return}const m={l:52,r:16,t:58,b:44};const ts=S.map(p=>tOf(p[0]));let t0=Math.min(...ts),t1=Math.max(...ts);const A=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(k.id)).map(a=>({...a,t:new Date(a.d).getTime()}));const vs=S.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const pd=(hi-lo)*.12||1;lo-=pd;hi+=pd;const x=t=>m.l+(t-t0)/((t1-t0)||1)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);let s="";for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.abs(v)>=1e6?(v/1e6).toFixed(2)+"m":Math.abs(v)>=1000?Math.round(v).toLocaleString("en-GB"):v.toFixed(Math.max(0,Math.min(2,Math.ceil(-Math.log10(((hi-lo)/4)||1))+1)))}</text>`}
-    A.filter(a=>a.t>=t0&&a.t<=t1).slice(0,3).forEach((a,i)=>{const right=x(a.t)>W-140;s+=`<line x1="${x(a.t)}" x2="${x(a.t)}" y1="${14+i*14}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3"/><text class="halo2" x="${x(a.t)+(right?-4:4)}" y="${24+i*14}" text-anchor="${right?"end":"start"}" font-size="11" fill="var(--mute)">${esc(a.label)}</text>`});
-    s+=`<path d="${S.map((p,i)=>(i?"L":"M")+x(ts[i]).toFixed(1)+" "+y(p[1]).toFixed(1)).join("")}" fill="none" stroke="var(--data)" stroke-width="${sparse?1.5:2.5}" ${sparse?'stroke-dasharray="4 4"':""}/>`+S.map((p,i)=>`<circle cx="${x(ts[i])}" cy="${y(p[1])}" r="3.5" fill="var(--data)"><title>${esc(p[0])}: ${esc(p[1])}</title></circle>`).join("");
-    s+=`<text x="${m.l}" y="${H-8}" font-size="11" fill="var(--mute)">${esc(fmtP(S[0][0]))}</text><text x="${W-m.r}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--mute)">${esc(fmtP(S[S.length-1][0]))}</text><text x="${m.l}" y="${H-24}" font-size="11" fill="var(--mute)" font-weight="600">${esc(unit)}</text>`;
-    el.innerHTML=`<svg role="img" aria-label="${esc(k.label)} chart" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`})}
-document.addEventListener("click",e=>{const kp=e.target.closest(".kpi[data-kpi], #watchMarket [data-kpi]");if(kp&&!e.target.closest("a")){openChartCard(kp.dataset.kpi);return}const m=e.target.closest("[data-ccm]");if(m&&ccState){ccState.mode=m.dataset.ccm;renderChartCard();return}if(e.target.closest("#ccCsv")&&ccState){const {S}=ccSeries();saveFile(`MENA-Risk-Terminal-${ccState.k.id}-${dateTag()}.csv`,new Blob(["date,value,source\n"+S.map(p=>`${p[0]},${p[1]},"${String(ccState.k.source).replace(/"/g,"'")}"`).join("\n")],{type:"text/csv"}));return}if(e.target.closest("#ccPng")&&ccState){if(ccState.mode!=="chart"){ccState.mode="chart";renderChartCard();setTimeout(()=>chartPng($("ccBody"),ccState.k.label,"Source: "+ccState.k.source),120)}else chartPng($("ccBody"),ccState.k.label,"Source: "+ccState.k.source);return}});
-document.addEventListener("change",e=>{if(e.target.id==="ccRebase"&&ccState){ccState.rebase=e.target.value;renderChartCard()}});
-document.addEventListener("keydown",e=>{const kp=e.target.closest?.(".kpi[data-kpi]");if(kp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openChartCard(kp.dataset.kpi)}});
+/* ---------- Market charts ---------- */
+function openChartCard(id){
+  if(id==="brent")return commodities.open("brent");
+  const row=arr(snap?.kpis).find(item=>item.id===id);
+  if(!row)return;
+  marketChart.open([{name:row.label,unit:row.unit,points:row.spark,sparse:true,source:row.source,url:row.url,note:[row.delta,row.note].filter(Boolean).join(" · ")}]);
+}
+document.addEventListener("click",event=>{
+  const tile=event.target.closest(".kpi[data-kpi], #watchMarket [data-kpi]");
+  if(tile&&!event.target.closest("a"))openChartCard(tile.dataset.kpi);
+});
+document.addEventListener("keydown",event=>{
+  const tile=event.target.closest?.(".kpi[data-kpi]");
+  if(tile&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openChartCard(tile.dataset.kpi);}
+});
 
 /* ---------- Gulf markets ---------- */
 const EXPORTERS_LIST=[["BH","Bahrain"],["DZ","Algeria"],["SA","Saudi Arabia"],["AE","UAE"],["QA","Qatar"],["KW","Kuwait"],["OM","Oman"],["IQ","Iraq"],["IR","Iran"],["LY","Libya"]];
@@ -1766,17 +1762,32 @@ function renderBreakevens(){
 }
 let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span style="color:${Number(v)<0?"var(--bad)":"var(--good)"};font-family:var(--font-data)">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
 const num=v=>v==null?'<span class="mute">—</span>':`<span style="font-family:var(--font-data)">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
-function idxRows(L,compact){return L.map(x=>`<tr class="mkrow" data-mk="${esc(x.id)}" style="cursor:pointer"><td><b>${esc(x.name)}</b>${compact?"":`<div class="mute" style="font-size:12px">${esc(x.exchange||"")}</div>`}</td><td>${num(x.value)}${x.date?`<div class="mute" style="font-size:11.5px">${esc(fmtD(x.date))}</div>`:""}</td><td>${pct(x.chg1d)}</td><td>${pct(x.chgSinceWar)}</td>${compact?"":`<td>${pct(x.ytd)}</td>`}<td style="width:110px">${sparkSvg(x.spark,Number(x.chgSinceWar)<0?"bad":"good","")}</td>${compact?"":`<td>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(x.name)}" title="${esc(x.source||"")}">${esc(String(x.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(x.source||"").slice(0,26))} ${gradeChip(x.grade)}</td>`}</tr>`).join("")}
-function renderMarkets(){const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);$("mkAsOf").textContent=mk?.asOf?"Equities and credit snapshot · "+mk.asOf:"";$("mkNote").textContent=mk?.note||"";
-  $("mkIdx").innerHTML=I.length?`<thead><tr><th>Index</th><th>Last</th><th>1 day</th><th>Since war</th><th>YTD</th><th>Trend</th><th>Source</th></tr></thead><tbody>${idxRows(I)}</tbody>`:`<tbody><tr><td class="empty">Index data appears after the next refresh.</td></tr></tbody>`;
+function equitySeries(row){
+  const points=window.MenaMarketChart.observations([...arr(row.spark),[row.date,row.value]]);
+  return {name:row.name,unit:"Points",points,sparse:true,source:row.source,url:row.url,note:row.exchange};
+}
+function renderMarkets(){
+  const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);
+  $("mkAsOf").textContent=mk?.asOf?"Equities · "+mk.asOf:"";
+  $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody>`+
+    (I.length?I.map(row=>{
+      const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
+      const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
+      return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button></th>
+        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}</small>`:""}</td>
+        <td class="num">${pct(move)}${base?`<small>${esc(fmtP(base[0]))}</small>`:""}</td></tr>`;
+    }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
   $("mkIss").innerHTML=S.length?`<thead><tr><th>Date</th><th>Issuer</th><th>Type</th><th>Size</th><th>Pricing</th><th>Tenor</th><th>Cover</th><th>Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td style="white-space:nowrap">${esc(fmtD(d.date))}</td><td><b>${esc(d.issuer)}</b> <span class="pill">${esc(d.country||"")}</span></td><td>${esc(d.type)}</td><td style="white-space:nowrap">${num(d.size)} ${esc(d.currency||"")}${Number(d.size)<100000?"m":""}</td><td>${esc(d.pricing||"—")}</td><td>${esc(d.tenor||"—")}</td><td>${esc(d.cover||"—")}</td><td>${safeUrl(d.url)?`<button class="fn" data-url="${esc(d.url)}" data-title="${esc(d.issuer)}" title="${esc(d.source||"")}">${esc(String(d.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(d.source||"").slice(0,26))} ${gradeChip(d.grade)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No issuance logged yet.</td></tr></tbody>`;
   $("mkCredit").innerHTML=Cr.length?`<thead><tr><th>Country</th><th>Marker</th><th>Value</th><th>Date</th><th>Source</th></tr></thead><tbody>${Cr.map(c=>`<tr><td><b>${esc(c.country)}</b></td><td>${esc(c.metric)}</td><td>${esc(c.value)}</td><td style="white-space:nowrap">${esc(c.date?fmtD(c.date):"—")}</td><td>${safeUrl(c.url)?`<button class="fn" data-url="${esc(c.url)}" data-title="${esc(c.country+" "+c.metric)}" title="${esc(c.source||"")}">${esc(String(c.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(c.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent CDS or rating actions logged.</td></tr></tbody>`;
   $("mkAgg").innerHTML=A.length?A.map(a=>`<li class="alrt"><span class="pill">→</span><span>${esc(a.t)}</span>${safeUrl(a.url)?`<button class="fn" data-url="${esc(a.url)}" data-title="Aggregate">[src]</button>`:"<span></span>"}</li>`).join(""):`<li class="empty">No aggregates logged.</li>`;
-  renderBreakevens();drawMkWar()}
-function drawMkWar(){const el=$("mkWar");const W=el.clientWidth,H=el.clientHeight;if(!W)return;const I=arr(mk?.indices).filter(x=>x.chgSinceWar!=null&&isFinite(Number(x.chgSinceWar))).sort((a,b)=>b.chgSinceWar-a.chgSinceWar);if(!I.length){el.innerHTML=`<p class="empty">No since-war figures reported yet.</p>`;return}const m={l:96,r:56,t:12,b:20};const mx=Math.max(5,...I.map(x=>Math.abs(x.chgSinceWar)));const x0=m.l+(W-m.l-m.r)/2,sc=(W-m.l-m.r)/2/mx;const rh=Math.min(30,(H-m.t-m.b)/I.length);let s=`<line x1="${x0}" x2="${x0}" y1="${m.t-4}" y2="${H-m.b}" stroke="var(--mute)"/>`;I.forEach((x,i)=>{const y=m.t+i*rh+rh/2,v=Number(x.chgSinceWar),w=Math.abs(v)*sc;s+=`<text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${esc(x.name)}</text><rect x="${v<0?x0-w:x0}" y="${y-rh*.32}" width="${Math.max(1,w)}" height="${rh*.64}" rx="2" fill="${v<0?"var(--bad)":"var(--good)"}"/><text class="halo2" x="${v<0?x0-w-4:x0+w+4}" y="${y+4}" text-anchor="${v<0?"end":"start"}" font-size="11.5" fill="var(--ink)">${v>0?"+":""}${v.toFixed(1)}%</text>`});el.innerHTML=`<svg role="img" aria-label="Index change since the war began" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
-const ro4=new ResizeObserver(()=>{if(mk)drawMkWar()});ro4.observe($("mkWar"));
-document.addEventListener("click",e=>{const r=e.target.closest("tr.mkrow");if(r&&!e.target.closest("button")){const x=arr(mk?.indices).find(i=>i.id===r.dataset.mk);if(x){ccState={k:{id:"idx-"+x.id,label:x.name+" ("+(x.exchange||"")+")",value:x.value??"—",unit:"",delta:[x.chg1d!=null?"1d "+(x.chg1d>0?"+":"")+x.chg1d+"%":"",x.chgSinceWar!=null?"since war "+(x.chgSinceWar>0?"+":"")+x.chgSinceWar+"%":""].filter(Boolean).join(" · "),spark:x.spark,source:x.source,url:x.url,note:x.date?"as of "+fmtD(x.date):""},mode:"chart",rebase:"abs"};renderChartCard()}}});
+  renderBreakevens();
+}
+$("mkIdx").addEventListener("click",event=>{
+  const target=event.target.closest("[data-equity-chart]");
+  const row=target&&arr(mk?.indices).find(item=>item.id===target.dataset.equityChart);
+  if(row)marketChart.open([equitySeries(row)]);
+});
 
 /* ---------- keyword watchlist ---------- */
 let kw=store.get("menaKw",[]);
@@ -2107,10 +2118,9 @@ function openDrawer(kind,html,wide){
   }else{
     frame.scroll=oldScroll;
   }
-  const action=oldFocus?.closest("[data-ccm],[data-watch],#ccRebase");
+  const action=oldFocus?.closest("[data-watch]");
   setDrawerFrame(frame);
-  const replacement=action?.id?$(action.id):action?.dataset.ccm?body.querySelector(`[data-ccm="${CSS.escape(action.dataset.ccm)}"]`):
-    action?.dataset.watch?body.querySelector(`[data-watch="${CSS.escape(action.dataset.watch)}"]`):null;
+  const replacement=action?.id?$(action.id):action?.dataset.watch?body.querySelector(`[data-watch="${CSS.escape(action.dataset.watch)}"]`):null;
   focusVisible(next?null:replacement,$("drTitle"));
 }
 function closeDrawer({navigating=false}={}){
@@ -2521,7 +2531,7 @@ async function chartPng0(el,title,sourceLine,asOf){let svgs=[...el.querySelector
   if(s0tmp){s0tmp.remove();s0tmp=null}
   g.fillStyle=resolveCol("var(--mute)");g.font="11px system-ui, sans-serif";g.fillText((sourceLine||"Source: MENA Monitor, regional assessment based on cited public sources")+" · accessed "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · MENA Risk Terminal",pad,H-16);
   const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!downloads){toast("Downloads aren't available in this view");return}try{await downloads.save({filename:`MENA-Risk-Terminal-${title.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${new Date().toISOString().slice(0,10)}.png`,data:blob})}catch(e){if(!["cancelled","dismissed"].includes(e?.code))toast("Download not completed")}}
-const PNG={mkWar:[()=>$("mkWar"),"Gulf indices since the war began","Index levels as reported by cited sources; % change since 27 Feb 2026"],map:[()=>$("map"),"MENA risk map","Theatre levels and chokepoint status: MENA Monitor analysis"],ranges:[()=>$("ranges"),"Market ranges by scenario","Scenario estimate for end-Feb 2027; dashed line = current level"],scHist:[()=>$("scHistBox"),"Scenario probabilities over time","MENA Monitor analysis log"],radar:[()=>$("radar"),"Country risk profile","MENA Monitor scorecards; dashed = average"],cmpRadar:[()=>$("cmpRadar"),"Country risk comparison","MENA Monitor scorecards"],scoreHist:[()=>$("scoreHistBox"),"Overall country risk over time","MENA Monitor scorecards"]};
+const PNG={map:[()=>$("map"),"MENA risk map","Theatre levels and chokepoint status: MENA Monitor analysis"],ranges:[()=>$("ranges"),"Market ranges by scenario","Scenario estimate for end-Feb 2027; dashed line = current level"],scHist:[()=>$("scHistBox"),"Scenario probabilities over time","MENA Monitor analysis log"],radar:[()=>$("radar"),"Country risk profile","MENA Monitor scorecards; dashed = average"],cmpRadar:[()=>$("cmpRadar"),"Country risk comparison","MENA Monitor scorecards"],scoreHist:[()=>$("scoreHistBox"),"Overall country risk over time","MENA Monitor scorecards"]};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-png]");if(!b)return;const p=PNG[b.dataset.png];if(!p)return;let title=p[1];if(b.dataset.png==="radar")title+=": "+$("profT").textContent;chartPng(p[0](),title,p[2]).catch(()=>toast("Could not export the chart"))});
 
 let s0tmp=null;
@@ -2882,7 +2892,8 @@ function editorialKeep(title, source) {
   return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
 }
 function retainNews(item){
-  if(!item?.title||!editorialKeep(item.title,item.source||item.org||""))return [];
+  if(!window.MenaEnglish.text(item?.title)||!item.title||!editorialKeep(item.title,item.source||item.org||""))return [];
+  if(item.summary&&!window.MenaEnglish.text(item.summary))item={...item,summary:""};
   return [item.tag==="Regulation"?{...item,tag:publisherTag(item.title)}:item];
 }
 function publicReviewStatus(status){
@@ -2928,7 +2939,9 @@ function withAiBrief(D,ai){
   const b=ai?.version===2&&ai.brief,made=Date.parse(ai?.generatedAt);
   if(!D?.cols||!b?.date||!b.bottomLine||!Array.isArray(b.sections)||!Number.isFinite(made)||Date.now()-made>48*3600e3)return D;
   const rows=(D.cols.briefs||[]).filter(([id])=>id!==b.date);
-  return {...D,cols:{...D.cols,briefs:[[b.date,{...b,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
+  const sources=arr(b.sources).map(row=>window.MenaEnglish.text(row.t)?row:
+    {...row,t:window.MenaEnglish.text(String(row.t).split(":")[0])?String(row.t).split(":")[0]:"Source"});
+  return {...D,cols:{...D.cols,briefs:[[b.date,{...b,sources,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
 }
 function siteCollections(){
   const D=siteDesk||window.__DESK||{cols:{}},cols={...(D.cols||{})},merged=new Map();
@@ -3322,12 +3335,13 @@ if(SITE){
   setInterval(checkCalendar,15*60e3);
   document.addEventListener("visibilitychange",checkCalendar);
   document.addEventListener("mena:view",()=>{
-    if(["overview","sources"].includes(curView()))checkCalendar();
+    if(["overview","markets"].includes(curView()))checkCalendar();
   });
 }
 window.menaScenarioSnapshot=()=>scenSets;
 const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews});
-const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,saveFile,chartPng});
+const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
+const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,chart:marketChart});
 getSiteJson("data/fiscal-breakevens.json").then(data=>{
   if(data?.version===1 && data.unit==="USD/bbl" && Number.isInteger(data.year) &&
     /^\d{4}-\d{2}$/.test(data.vintage) && safeUrl(data.sourceUrl) && data.estimates) fiscalData=data;

@@ -229,6 +229,15 @@ export const WIRE_FEEDS = [
   ["Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"],
   ["Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"],
   ["UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"],
+  // Verified English, publisher-operated analysis feeds.  Keep these aligned with
+  // scripts/fetch_feeds.py so the live wire does not lose the scheduled wire's coverage.
+  ["ECFR", "https://ecfr.eu/feed/", "analysis", "B3"],
+  ["Stimson Center", "https://www.stimson.org/feed/", "analysis", "B3"],
+  ["World Politics Review", "https://www.worldpoliticsreview.com/feed/", "analysis", "B3"],
+  ["Geopolitical Monitor", "https://www.geopoliticalmonitor.com/feed/", "analysis", "C3"],
+  ["Responsible Statecraft", "https://responsiblestatecraft.org/feeds/feed.rss", "analysis", "C3"],
+  ["War on the Rocks", "https://warontherocks.com/feed/", "analysis", "C3"],
+  ["The Diplomat", "https://thediplomat.com/feed/", "analysis", "C3"],
   ...[
     ["Reuters", "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+UAE+OR+Qatar+OR+Israel+OR+Iraq+OR+Lebanon)+when:6h"],
     ["AP News", "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Saudi+OR+UAE+OR+Israel+OR+Gaza+OR+Lebanon)+when:6h"],
@@ -251,11 +260,14 @@ const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloom
   "Libya Herald", "Sudan Tribune", "Radio Dabanga", "Enab Baladi", "The Arab Weekly", "The Times of Israel", "Times of Israel",
   "Haaretz", "Ynetnews", "The Jerusalem Post", "The Defense Post", "Breaking Defense", "Lloyd's List", "TradeWinds", "Splash247",
   "gCaptain", "S&P Global", "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "UN News",
+  "ECFR", "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
   "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI"]);
 const OFFICIAL_WIRE = new Set(["UN News", "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI"]);
 const RELIABLE = {"Reuters": "B3", "AP News": "B3", "Associated Press": "B3", "Bloomberg": "B3", "Financial Times": "B3",
   "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3", "The National": "B3", "Al-Monitor": "B3",
   "Khaleej Times": "B3", "Zawya": "B3", "The Times of Israel": "B3", "The Guardian": "B3", "The Washington Post": "B3",
+  "ECFR": "B3", "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
+  "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
   "UN News": "A2", "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1"};
 const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq Al-Awsat", "Times of Israel": "The Times of Israel",
   "Al Jazeera": "Al Jazeera English", "Bloomberg.com": "Bloomberg", "Treasury (.gov)": "U.S. Department of the Treasury",
@@ -264,6 +276,8 @@ const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq
 const REGION = /\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Saudi\w*|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|Gulf|GCC|Egypt\w*|Cairo|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Baghdad|Kurd\w*|Turkey|Turkish|Libya\w*|Sudan\w*|Jordan\w*|OPEC|Brent|LNG|PIF|Tadawul|sukuk|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Djibouti|Middle East|Mideast|CENTCOM|UKMTO|DFSA|FSRA|ADGM|DIFC|CBUAE|SAMA|QFCRA|Mubadala|ADIA|ADQ|QIA)\b/i;
 const MATERIAL = /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Hamas|RSF|IDF|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|Hormuz|Suez|oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|market\w*|budget|deal\w*|billion|export\w*|trade|security|intelligence|spy|cyber|arrest\w*|court|smuggl\w*|protest\w*|refugee\w*|aid|famine|regulat\w*|AML|laundering|terrorist financing|FATF|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption)\b/i;
 const NOISE = /boat show|air ?show|award|festival|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|luxury|villa|restaurant|Black Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|lottery|yacht/i;
+// No generated translations: the terminal only presents English-source headlines.
+const NON_ENGLISH_SCRIPT = /[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]/;
 // Match the editorial gate in scripts/fetch_feeds.py for fast-feed candidates.
 const FINANCIAL_SUPERVISOR = /\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b/i;
 const SUPERVISORY_ACTION = /\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement|licen[cs]\w*|authori[sz]\w*|consult\w*|rulebook|guidance|sandbox|supervis\w*|prudential|compliance|warning|audit\w*|sanction\w*|revok\w*|suspend\w*)\b/i;
@@ -347,7 +361,7 @@ export function wireItems(feed, entries, now = Date.now()) {
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
     const text = title + " " + e.desc;
-    if (!title || /[؀-ۿ]/.test(title) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
+    if (!title || NON_ENGLISH_SCRIPT.test(title) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
       || (!MATERIAL.test(text) && !STRATEGIC_ECONOMICS.test(title))) continue;
     const tag = classify(title, TAGS, "Diplomacy");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",

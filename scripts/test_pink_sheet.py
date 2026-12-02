@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from zipfile import ZipFile
 
-from pink_sheet import monthly_prices
+from pink_sheet import BENCHMARKS, monthly_prices
 
 
 def workbook(unit="($/mmbtu)"):
@@ -16,10 +16,14 @@ def workbook(unit="($/mmbtu)"):
     with ZipFile(body, "w") as book:
         book.writestr("xl/workbook.xml", '<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Monthly Prices" r:id="rId2"/></sheets></workbook>')
         book.writestr("xl/_rels/workbook.xml.rels", '<Relationships><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>')
+        extras={key: f"Z{chr(65+i)}" for i,key in enumerate(BENCHMARKS)
+                if key not in {"wheat","ttf","japan-lng"}}
+        headings={col:BENCHMARKS[key][1] for key,col in extras.items()}
+        units={col:BENCHMARKS[key][2] for key,col in extras.items()}
         sheet = [
             row(4, {"A":"Updated on November 03, 2026"}),
-            row(5, {"C":"Wheat, US HRW", "F":"Natural gas, Europe", "H":"Liquefied natural gas, Japan"}),
-            row(6, {"C":"($/mt)", "F":unit, "H":"($/mmbtu)"}),
+            row(5, {"C":"Wheat, US HRW", "F":"Natural gas, Europe", "H":"Liquefied natural gas, Japan", **headings}),
+            row(6, {"C":"($/mt)", "F":unit, "H":"($/mmbtu)", **units}),
             row(7, {"A":"2026M09", "C":"310", "F":"…", "H":"16.26"}),
             row(8, {"A":"2026M10", "C":"317", "F":"28.5", "H":"16.59"}),
             row(9, {"A":"2026M12", "C":"400", "F":"35", "H":"20"}),
