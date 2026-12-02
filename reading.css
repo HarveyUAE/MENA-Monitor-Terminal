@@ -74,3 +74,68 @@ html.term .event-brief .workspace-title h1 {
 }
 
 .fiscal-country { font-size: .95rem; font-weight: 650; color: var(--ink); vertical-align: baseline; }
+
+.following-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.following-nav, .following-filter, .following-topic-actions, .event-follow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.event-brief .workspace-controls { flex-wrap: wrap; }
+.event-follow-actions:empty { display: none; }
+.following-nav { margin-block: 10px 14px; }
+.following-filter { margin-bottom: 12px; }
+.following-nav .btn[aria-current="page"], .following-filter .btn[aria-pressed="true"] {
+  color: var(--onData);
+  background: var(--data);
+  border-color: var(--data);
+}
+.following-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr); gap: 14px; align-items: start; }
+.following-layout:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.following-stream:has(> .empty:only-child) { order: 1; }
+.following-topic + .following-topic { margin-top: 12px; }
+.following-topic-head, .following-saved-row {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.following-topic-head, .following-topic-actions { padding: 10px 14px; }
+.following-topic-head { border-bottom: 1px solid var(--line); }
+.following-topic-head h2, .following-saved h2, .following-discover h2 { font-size: 1.1rem; }
+.following-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin: 4px 0 0;
+  color: var(--mute);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.following-meta[data-level="limited"] { color: var(--amber); }
+.following-review { margin: 8px 14px 0; color: var(--mute); font-size: .86rem; }
+.following-events { list-style: none; padding: 0; margin: 8px 0; }
+.following-events li { padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.following-discover .following-events li, .following-saved .following-events li { padding-inline: 0; }
+.following-events a { color: var(--ink); font-size: 1rem; font-weight: 650; text-underline-offset: .18em; }
+.following-events a:hover, .following-events a:focus-visible { color: var(--data); }
+.following-update { color: var(--data); font-weight: 650; }
+.following-count { margin-inline-start: .4rem; color: var(--data); font: 650 .78rem var(--font-data); }
+.following-material { font-size: .85rem; color: var(--mute); margin: 6px 0 0; }
+.following-material span { display: block; color: var(--ink); }
+.follow-button[aria-pressed="true"], [data-follow-save][aria-pressed="true"] {
+  background: var(--panel2);
+  border-color: var(--data);
+  color: var(--data);
+}
+@media (max-width: 760px) {
+  .following-layout { grid-template-columns: minmax(0, 1fr); }
+}
