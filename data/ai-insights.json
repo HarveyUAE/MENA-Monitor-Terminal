@@ -1,80 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T20:15:59Z",
- "expiresAt": "2026-12-02T23:15:59Z",
+ "generatedAt": "2026-12-02T21:15:59Z",
+ "expiresAt": "2026-12-03T00:15:59Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Saudi Coalition Intercepts Houthi Missile as Riyadh Appeals to UN",
+   "headline": "US Moves on Iran War Limits as Iraq and Iran Confer",
    "what": {
-    "text": "Middle East Eye reported the Saudi coalition destroyed a Houthi cruise missile aimed at western Saudi Arabia, while Arab News reported Riyadh vowed a firm response and asked the UN to designate the group as terrorists.",
+    "text": "Bloomberg reported US lawmakers pressed for restrictions on military action against Iran, while Arab News reported Iraq's prime minister and Iran's president discussed stability.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If cross-border strikes persist, Saudi military retaliation or heightened regional security measures could escalate the conflict between the coalition and Houthi forces.",
+    "text": "If legislative limits are passed or bilateral talks progress, risks of direct US-Iran military conflict could conditionally be constrained.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Deliberations or any formal decision by the UN Security Council regarding the requested terrorist designation of the Houthi militia.",
+    "text": "The outcome of US congressional shutdown negotiations and subsequent statements from the Iraqi prime minister or Iranian president will test these efforts.",
     "refs": [
+     0,
      1
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Incidents Threaten Gulf Maritime Transit",
+   "headline": "US Moves to Sanction Pakistani Bank Branches in UAE",
    "what": {
-    "text": "Asharq Al-Awsat reported Iran's Guards said two tankers hit sea mines in the Strait of Hormuz, while The New Arab reported tankers continue to be struck in the Gulf as US-Iran talks face uncertainty.",
+    "text": "Reuters and Middle East Eye reported the US Treasury moved to block UAE branches of Pakistan's United Bank Limited due to transactions linked to Iran.",
     "refs": [
      2,
      3
     ]
    },
    "why": {
-    "text": "If naval mine explosions and strikes on tankers persist along the Hormuz corridor, commercial maritime traffic and regional crude shipping could face disruptions and elevated transit risk.",
+    "text": "If enacted, the sanctions could disrupt banking access for hundreds of thousands of Pakistanis working in the UAE, according to Middle East Eye.",
     "refs": [
-     2,
-     3
+     2
     ]
    },
    "watch": {
-    "text": "Further incident reports from Gulf shipping channels or diplomatic announcements clarifying the status of US-Iran negotiations.",
+    "text": "Future regulatory notices from the US Treasury or formal responses from UAE and Pakistani authorities will indicate the extent of the bank's operational cutoff.",
     "refs": [
-     2
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-houthi-missile-targeting-western",
-   "title": "Saudi-led coalition says it intercepted Houthi missile targeting western Saudi Arabia",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-02T19:30:19Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/shutdown-talks-pick-up-as-democrats-press-to-limit-iran-war",
+   "title": "Shutdown Talks Pick Up as Democrats Press to Limit Iran War",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-02T21:07:49Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObkRuM3NwT0pBaDJUeUpsTHhyNVBFOFRuNEdHbHgtZ25mQy1fdE9qdWFnSTlHbTZqM0hrb1VLeF9zOVNJSzdUZENvamRZclN6QU4zcjE1a0RfdVViYUF1Qks4dVdYT3c1MDd5TVN3TWdoRWRsT19aQVVOVk5abTlLMDdKdmtscUgyUUdocGpXU043Z2cxQmZ4R19UTEMyb29SYnZXQlFwVDR3QzZ4SjZzV1BSYTEtRU1wa2RWRXZuV2stdEE3M3NMVF9SWkpXcGg2TFNEYXExT0gxWmowdC02Tg?oc=5",
-   "title": "Saudi Arabia vows firm response to Houthi attacks, urges UN Security Council to label militia ‘terrorist’",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNN1NTZzB6WWh3d0p4a0xhTkI1cUl1Q2JVUW9lSnR3MDczYzBoMWVTMzdoY3NtRUZoQkcyVUFycUR6SlUxSVk4d09FWGFHOVhycHp0akJJckJXTG9vYzJyN1lRdmxzT0JNZlpLVElPb3R2YTZROG5qaE1WNE5WVzJPYVhxRld4T19rQ3VEeDVNUDJvR1NhaVg5QUxxVTgySC1jMmpmODNRSmlQODh6VTlYZWhMRjZqbXVrUWlueEhPeUxXUk44V1hDQTZyaXY?oc=5",
+   "title": "Iraqi prime minister, Iranian president discuss efforts to bolster stability, office says",
    "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-02T19:23:24Z"
+   "publishedAt": "2026-12-02T20:55:03Z"
   },
   {
-   "url": "https://www.newarab.com/news/tankers-attacked-gulf-us-iran-talks-uncertain",
-   "title": "Tankers attacked in Gulf as US-Iran talks uncertain",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-02T18:22:28Z"
+   "url": "https://www.middleeasteye.net/news/us-moves-sanction-one-pakistans-largest-banks-uae-citing-ties-iran",
+   "title": "US moves to sanction one of Pakistan's largest banks in UAE, citing ties to Iran",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-02T20:44:04Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMUxqNkVkd2ZPZlRQam1ZbEc1am45SWFHSDNJeGFDQU5qQVJlQmpsZTI2Mjh0YkNjUTB4ZklmZEY1NlJxeWJJSHNzcHVOcnVqTDE3M3gwWTVpVjhTZGx0QnJTN1MxSmN3WHBXUDdBRHphWlJEMzFocDJCeGJSZjY1ek0ybW9Bak9fTlRJcWc5enE4VFBYVkpDWW1faDVEWkR2dzNpLTNXZzVEV09VbjUw?oc=5",
-   "title": "Iran’s Guards Say Two Oil Tankers Hit Sea Mines in Strait of Hormuz",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-02T17:54:28Z"
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNDdOTm9uWFpiSS1hMjlhRW52LXZiLTB2SUZrcFByaks3SFNtcFNRdDZJb1RDWVJIWldCSFlQdUlnN1FEVjFDVWRkdV9wVUM3VVRyR2tPaDBlMkc1V3pkVWN0WFctQ2NYV3hYNDNURklzOTQ0RWFwSkE2TDhIUDhUQlJJTU1BT0xhUGxzdDR3dkxPN3ZETHE2b0dJZnZUQlczLWxEcWVuZ2tlQXRyYi1aUkNfbVI0MGszclE?oc=5",
+   "title": "EXCLUSIVE: US Treasury moves to block UAE branches of Pakistan's United Bank Limited over Iran transactions",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-02T20:41:06Z"
   }
  ]
 }
