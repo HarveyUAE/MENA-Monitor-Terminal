@@ -1,0 +1,275 @@
+(() => {
+  "use strict";
+
+  const canonicalUrl = value => {
+    try {
+      const url = new URL(value);
+      if (url.protocol!=="https:" || url.username || url.password) return "";
+      for (const key of [...url.searchParams.keys()]) {
+        if (/^(utm_|at_)/i.test(key)) url.searchParams.delete(key);
+      }
+      url.hash="";
+      return url.href;
+    } catch { return ""; }
+  };
+  const situationHref = id => /^[a-f0-9]{20}$/.test(id) ? "#event/situation/" + id : "";
+  const wireHref = value => {
+    const url = canonicalUrl(value);
+    return url && url.length<=2000 ? "#event/wire/" + encodeURIComponent(url) : "";
+  };
+  const dateLabel = new Intl.DateTimeFormat("en-GB", {
+    day:"numeric", month:"short", year:"numeric", timeZone:"UTC"
+  });
+  const UTC = new Intl.DateTimeFormat("en-GB", {
+    day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"UTC"
+  });
+  const energyScopes = new Set(["hormuz","redsea","iran","opec","eastmed"]);
+  const isOilStory = row => /\b(?:opec|brent|wti|crude oil|oil prices?|oil exports?)\b/i.test(row.title || "");
+
+  window.MenaBriefings = {wireHref,situationHref,start};
+  function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews,
+    primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
+    loadFastWire, theatreName, addStoryContext}) {
+    const title = document.getElementById("eventBriefTitle");
+    const body = document.getElementById("eventBriefBody");
+    const scope = document.getElementById("eventBriefScope");
+    const back = document.getElementById("eventBriefBack");
+    const copyLink = document.getElementById("eventBriefCopy");
+    let activeRoute = "", rendered, generation = 0;
+    const cache = new Map();
+    const getArchive = path => {
+      const prior = cache.get(path);
+      if (prior && Date.now()-prior.at<3*60e3) return prior.data;
+      const data = getJson("data/"+path+"-archive.json",true);
+      cache.set(path,{at:Date.now(),data});
+      return data;
+    };
+    const safeUrl = raw => {
+      try {
+        const url = new URL(raw);
+        return url.protocol==="https:" && !url.username && !url.password ? url.href : "";
+      } catch { return ""; }
+    };
+    const time = (value, precision) => {
+      const stamp = Date.parse(value);
+      if (!Number.isFinite(stamp)) return "";
+      return precision==="day" ? dateLabel.format(stamp) : UTC.format(stamp) + " UTC";
+    };
+    const timeTag = row => {
+      const label = time(row.publishedAt,row.precision);
+      return label ? `<time datetime="${esc(row.publishedAt)}">${esc(label)}</time>` : "";
+    };
+    const articleTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':''}>${esc(row.title)}</span>`;
+    const link = (row,label) => {
+      const url = safeUrl(row.url);
+      return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
+    };
+    const origin = row => row.origin || (row.kind==="official" ? row.publisher : "");
+    const originCount = rows => new Set(rows.map(origin).filter(Boolean)).size;
+    function readRoute() {
+      const [view, kind, raw] = location.hash.slice(1).split("/");
+      if (view!=="event") return null;
+      if (kind==="situation" && situationHref(raw)) return {kind,id:raw};
+      if (kind==="wire" && raw?.length<=6000) {
+        try {
+          const url = canonicalUrl(decodeURIComponent(raw));
+          if (url && wireHref(url)) return {kind,url};
+        } catch {}
+      }
+      return {};
+    }
+    function wireModel(group, archive=false) {
+      const lead = group.lead;
+      const sources = group.items.map(row=>({
+        title:row.title, url:row.url, publisher:row.source, publishedAt:row.t,
+        summary:row.summary,
+        origin:reportingOrigin(row), kind:row.label==="official"?"official":"report",
+        language:/[\u0600-\u06ff]/.test(row.title)?"ar":"en"
+      }));
+      const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
+      const official = [...new Map([...known,...sources.filter(row=>row.kind==="official")].map(row=>[row.url,row])).values()];
+      return {
+        title:lead.title, language:/[\u0600-\u06ff]/.test(lead.title)?"ar":"en",
+        scope:theatreName(lead.theatre) || lead.tag || "Regional news", publishedAt:lead.t,
+        archived:archive, sources, official, topic:lead.theatre, leadUrl:lead.url,
+        energy:energyScopes.has(lead.theatre) || isOilStory(lead),
+        analysis:`<h2>What happened</h2>
+          <p>${esc(lead.source || "The lead source")} reported:</p>
+          <p${/[\u0600-\u06ff]/.test(lead.title)?' lang="ar" dir="rtl"':''}>${esc(lead.summary || lead.title)}</p>
+          ${official.length?'':'<p class="note">The available coverage includes publisher reporting. A primary record has yet to be linked.</p>'}`,
+      };
+    }
+    function situationModel(event, archived) {
+      const info = situation.describe(event);
+      return {...info, archived, topic:event.scope, energy:energyScopes.has(event.scope),
+        publishedAt:event.publishedAt, sources:event.reports, official:event.reports.filter(row=>row.kind==="official")};
+    }
+    function renderTimeline(sources) {
+      const sorted = [...sources].sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
+      return sorted.map(row=>`<li>${link(row,articleTitle(row))}
+        <div class="event-meta">${esc(row.publisher || "")}${row.publisher?" · ":""}${row.clockLabel==="Notice record created"?"Notice created ":""}${timeTag(row)}
+        ${row.kind==="official"?" · Official record":row.origin?` · Reporting origin ${esc(row.origin)}`:""}
+        ${row.eventAt?` · Incident time ${esc(time(row.eventAt))}`:""}</div></li>`).join("");
+    }
+    function renderSources(model) {
+      const origins = originCount(model.sources);
+      const unknown = model.sources.filter(row=>!origin(row)).length;
+      const count = model.sources.length;
+      const byOrigin = new Map();
+      for (const row of model.sources) {
+        const key=origin(row);
+        if (key && row.publisher && row.kind!=="official") {
+          if (!byOrigin.has(key)) byOrigin.set(key,new Set());
+          byOrigin.get(key).add(row.publisher);
+        }
+      }
+      const syndicated = [...byOrigin].filter(([,outlets])=>outlets.size>1);
+      return `<section class="event-block"><h2>Sources and evidence</h2>
+        <p class="event-meta">${count} ${count===1?"record":"records"} · ${origins ? origins+" identified reporting "+(origins===1?"origin":"origins") : "Reporting origin unverified"}
+          ${origins && unknown ? ` · ${unknown} with origin unverified` : ""}</p>
+        ${model.official.length?`<h3>Primary records</h3><ul class="rel event-list">${model.official.map(row=>
+          `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(row.publisher)} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
+        ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
+          ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
+          </ul></details>`:""}
+        <h3>Reporting timeline</h3><ol class="rel event-list">${renderTimeline(model.sources)}</ol>
+      </section>`;
+    }
+    function renderRelated(model) {
+      const related = findReports(model);
+      return related.length?`<section class="event-block"><h2>Related deep dives</h2><ul class="rel event-list">
+        ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"";
+    }
+    async function paint(model, hash, revision) {
+      if (revision!==generation || hash!==location.hash) return;
+      rendered={model,hash};
+      title.textContent=model.title;
+      title.dir=model.language==="ar"?"rtl":"auto";
+      title.lang=model.language || "en";
+      scope.textContent=model.scope;
+      const pilot=hash.startsWith("#event/situation/");
+      back.href=pilot ? "#situation/"+model.topic+"/7d" : "#wires";
+      back.textContent=pilot ? "Situation" : "News";
+      copyLink.hidden=false;
+      body.innerHTML=`<article class="card event-paper">
+        <div class="event-clocks event-meta">${model.clocks || esc(time(model.publishedAt))}${model.archived?" · Archived coverage":""}</div>
+        <section class="event-block event-lead">${model.analysis}</section>
+        ${renderSources(model)}
+        ${model.energy?'<section class="event-block"><h2>Market context</h2><div id="eventMarketData">Loading spot prices…</div></section>':""}
+        ${model.context || ""}<div id="eventRelated">${renderRelated(model)}</div>
+        <div class="event-block event-actions"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div>
+      </article>`;
+      if (model.leadUrl) {
+        const lead = model.sources.find(row=>row.url===model.leadUrl);
+        addStoryContext([lead,...model.official,...model.sources],body.querySelector(".event-lead"));
+      }
+      if (model.energy && model.publishedAt) {
+        const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash);
+        if (revision===generation && hash===location.hash) document.getElementById("eventMarketData").innerHTML=market;
+      }
+    }
+    async function getWire(groupUrl, curatedOnly) {
+      const group = curatedOnly ? null : wireGroup(groupUrl);
+      if (group) return {group};
+      const feed = await readWire();
+      const current = [...(curatedOnly ? [] : liveNews()),...(feed?.items || [])];
+      const find = rows=>rows.find(row=>canonicalUrl(row.url)===groupUrl);
+      let reference = find(current), archived = false;
+      if (!reference) {
+        const archive=await getArchive("wire");
+        const available=archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.items) ? archive.items : [];
+        reference=find(available);
+        if (reference) {
+          current.unshift(...available);
+          archived=true;
+        } else if (!curatedOnly) {
+          current.push(...await loadFastWire());
+          reference=find(current);
+        }
+      }
+      if (!reference) return {};
+      const published = Date.parse(reference.t);
+      const rows = new Map();
+      for (const item of current) {
+        const key=canonicalUrl(item.url);
+        if (key && Math.abs(Date.parse(item.t)-published)<72*3600e3) {
+          const [accepted]=retainNews(item);
+          if (accepted) rows.set(key,accepted);
+        }
+      }
+      if (!rows.has(groupUrl)) return {};
+      const candidate = clusterNews([...rows.values()].sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)))
+        .find(event=>event.items.some(row=>canonicalUrl(row.url)===groupUrl));
+      return {group:candidate, archived};
+    }
+    function archivedPilot(archive, curatedOnly) {
+      return archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.events) ? archive.events : [];
+    }
+    async function enter({force=false}={}) {
+      const route=readRoute(), hash=location.hash;
+      if (!route || hash===activeRoute && !force) {
+        if (!route) activeRoute="";
+        return;
+      }
+      activeRoute=hash;
+      const revision=++generation;
+      rendered=null;
+      title.textContent="Full coverage";
+      title.dir="auto";
+      title.lang="en";
+      scope.textContent="";
+      copyLink.hidden=true;
+      back.href=route.kind==="situation" ? "#situation" : "#wires";
+      back.textContent=route.kind==="situation" ? "Situation" : "News";
+      body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';
+      if (route.kind) {
+        const [curatedOnly] = await Promise.all([preferPublishedNews(),situation.load()]);
+        if (revision!==generation || hash!==location.hash) return;
+        if (route.kind==="situation") {
+          const event=situation.byId(route.id,curatedOnly);
+          if (event) return paint(situationModel(event,false),hash,revision);
+          const archive=archivedPilot(await getArchive("situation"),curatedOnly);
+          const match=archive.find(item=>item.id===route.id);
+          if (match) return paint(situationModel(match,true),hash,revision);
+        } else {
+          const {group, archived}=await getWire(route.url,curatedOnly);
+          if (revision!==generation || hash!==location.hash) return;
+          const urls=group?.items.map(row=>row.url) || [route.url];
+          const match=situation.byUrls(urls,curatedOnly);
+          if (match) return location.replace(situationHref(match.id));
+          if (archived) {
+            const archive=archivedPilot(await getArchive("situation"),curatedOnly);
+            if (revision!==generation || hash!==location.hash) return;
+            const keys=new Set(urls.map(canonicalUrl));
+            const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
+            if (older) return location.replace(situationHref(older.id));
+          }
+          if (group) return paint(wireModel(group,archived),hash,revision);
+        }
+      }
+      if (revision===generation && hash===location.hash) {
+        body.innerHTML='<p class="empty" role="status">This event could not be found in the available coverage. <button type="button" class="btn sm" id="eventBriefRetry">Retry</button></p>';
+      }
+    }
+    copyLink.addEventListener("click",()=>copyText(location.href));
+    body.addEventListener("click",event=>{
+      if (event.target.closest("#eventBriefRetry")) {
+        cache.clear();
+        enter({force:true});
+      }
+      if (event.target.closest("#copyBriefEvidence") && rendered) {
+        const {model,hash}=rendered;
+        const rows=[...model.official,...model.sources];
+        const unique=[...new Map(rows.filter(row=>safeUrl(row.url)).map(row=>[row.url,row])).values()];
+        copyText([model.title,new URL(hash,location.href).href,
+          ...unique.map(row=>[row.publisher,time(row.publishedAt,row.precision),row.title,row.url].filter(Boolean).join(" · "))].join("\n"));
+      }
+    });
+    document.addEventListener("mena:reports",()=>{
+      const related=document.getElementById("eventRelated");
+      if (rendered?.hash===location.hash && related) related.innerHTML=renderRelated(rendered.model);
+    });
+    document.addEventListener("mena:view",()=>enter());
+    enter();
+  }
+})();

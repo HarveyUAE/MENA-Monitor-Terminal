@@ -18,6 +18,14 @@ The browser checks the full wire and the edge fast feed in parallel every three 
 
 The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
+## Full coverage and commodity prices
+
+Open **Full coverage** from a News card or reader, or open a development from Watch, Situation or the map. The page puts primary records before the reporting timeline and distinguishes syndicated reporting from additional reporting origins. If a News report matches a Situation record, both links open the same evidence page. Situation briefings also show the current evidence-matched analysis, linked scenarios and relevant market context. A copyable evidence note includes the source URLs and reporting dates.
+
+The scheduled collectors retain seven days of published wire metadata and 30 days of Situation events for shared links. These rolling archives honor the same source holds as the active feeds. Existing Situation deep links redirect to the new briefing pages.
+
+**Markets → Commodities** shows separate Brent and WTI daily spot histories sourced from the U.S. Energy Information Administration via FRED. Compare the benchmarks, switch between charts and tables, and export the selected observations. Energy-related briefings link to an event-centered range and distinguish price observations before and after the reporting date. Missing observations remain unfilled. Each series shows its own observation date and last successful check. The schedule refreshes twice daily and retains the last valid series if the provider is unavailable.
+
 ## Key capabilities
 
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.
@@ -75,7 +83,7 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 
 ## Edge worker (optional)
 
-[`worker/`](worker/) is a free Cloudflare Worker that runs the refreshes every 15 minutes (GitHub's scheduler skips many runs), answers **Ask the desk** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
+[`worker/`](worker/) is a free Cloudflare Worker that runs the refreshes every 15 minutes (GitHub's scheduler skips many runs), answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
 
 ## AI drafts (Gemini first)
 
