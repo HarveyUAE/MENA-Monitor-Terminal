@@ -213,8 +213,8 @@ export async function dispatchRefresh(env) {
 const G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=";
 export const WIRE_FEEDS = [
   ["BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"],
-  ["Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"],
-  ["Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"],
+  ["Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2", "Bloomberg Politics"],
+  ["Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2", "Bloomberg Markets"],
   ["France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"],
   ["Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"],
   ["Al-Monitor", "https://www.al-monitor.com/rss", "regional", "B3"],
@@ -229,17 +229,19 @@ export const WIRE_FEEDS = [
   ["Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"],
   ["Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"],
   ["UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"],
-  ["GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+UAE+OR+Qatar+OR+Israel+OR+Iraq+OR+Lebanon)+when:6h"],
-  ["GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Saudi+OR+UAE+OR+Israel+OR+Gaza+OR+Lebanon)+when:6h"],
-  ["GN", G + "(site:english.aawsat.com+OR+site:arabnews.com)+when:6h"],
-  ["GN", G + "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net)+when:6h"],
-  ["GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+UAE+OR+Dubai)+when:6h"],
-  ["GN", G + "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:1d"],
-  ["GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+attack)+when:6h"],
-  ["GN", G + "(OPEC%2B+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+Brent)+when:6h"],
-  ["GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza+OR+%22West+Bank%22)+when:3h"],
-  ["GN", G + "(Sudan+OR+Libya+OR+Iraq+OR+Yemen)+(attack+OR+killed+OR+talks+OR+ceasefire+OR+oil)+when:6h"],
-  ["GN", G + "(Tadawul+OR+%22Gulf+stocks%22+OR+sukuk+OR+PIF+OR+Mubadala+OR+ADIA+OR+%22Qatar+Investment+Authority%22)+when:1d"],
+  ...[
+    ["Reuters", "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+UAE+OR+Qatar+OR+Israel+OR+Iraq+OR+Lebanon)+when:6h"],
+    ["AP News", "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Saudi+OR+UAE+OR+Israel+OR+Gaza+OR+Lebanon)+when:6h"],
+    ["Asharq Al-Awsat and Arab News", "(site:english.aawsat.com+OR+site:arabnews.com)+when:6h"],
+    ["Khaleej Times, Zawya and Al Arabiya", "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net)+when:6h"],
+    ["Sanctions", "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+UAE+OR+Dubai)+when:6h"],
+    ["Trade and investment", "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:1d"],
+    ["Shipping", "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+attack)+when:6h"],
+    ["Energy", "(OPEC%2B+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+Brent)+when:6h"],
+    ["Levant", "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza+OR+%22West+Bank%22)+when:3h"],
+    ["Sudan, Libya, Iraq and Yemen", "(Sudan+OR+Libya+OR+Iraq+OR+Yemen)+(attack+OR+killed+OR+talks+OR+ceasefire+OR+oil)+when:6h"],
+    ["Gulf markets", "(Tadawul+OR+%22Gulf+stocks%22+OR+sukuk+OR+PIF+OR+Mubadala+OR+ADIA+OR+%22Qatar+Investment+Authority%22)+when:1d"],
+  ].map(([topic, query]) => ["GN", G + query, "aggregator", null, `${topic} via Google News`]),
 ];
 const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloomberg", "Financial Times", "The Wall Street Journal",
   "The New York Times", "The Washington Post", "The Guardian", "BBC", "BBC News", "CNN", "Politico", "Axios", "Al Jazeera English",
@@ -422,12 +424,12 @@ async function fullWireGoogleHeadlines(now = Date.now()) {
     const response = await fetch(FULL_WIRE_URL, {signal: AbortSignal.timeout(1500)});
     if (!response.ok) {
       await response.body?.cancel();
-      return [];
+      return null;
     }
     const feed = await response.json();
     const age = now - Date.parse(feed.lastSuccessfulCheck);
-    if (!(age >= -60e3 && age <= 30 * 60e3) || !Array.isArray(feed.items)) return [];
-    return feed.items.filter(item => {
+    if (!(age >= -60e3 && age <= 30 * 60e3) || !Array.isArray(feed.items)) return null;
+    const rows = feed.items.filter(item => {
       const match = item.source?.match(/^(.+) \(via Google News\)$/);
       const base = match && (ALIAS[match[1]] || match[1]);
       const publishedAge = now - Date.parse(item.publishedAt || item.t);
@@ -435,8 +437,9 @@ async function fullWireGoogleHeadlines(now = Date.now()) {
         publishedAge >= -5 * 60e3 && publishedAge <= 24 * 36e5 &&
         /^https:\/\/news\.google\.com\//.test(item.url);
     }).slice(0, 60);
+    return rows.length ? {rows, collectedAt: feed.lastSuccessfulCheck} : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -454,9 +457,9 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
   if (ctx) await reuseGoogleFeeds(feeds, results, ctx);
   const missingGoogle = ctx && results.some((r, i) => feeds[i][0] === "GN" && r.failure) &&
     !results.some((r, i) => feeds[i][0] === "GN" && (r.rows?.length || r.cachedAt));
-  const backup = missingGoogle ? await fullWireGoogleHeadlines() : [];
+  const backup = missingGoogle ? await fullWireGoogleHeadlines() : null;
   const seen = new Set(), items = [];
-  for (const rows of [...results.map(r => r.rows || r.cachedRows || []), backup]) for (const x of rows) {
+  for (const rows of [...results.map(r => r.rows || r.cachedRows || []), backup?.rows || []]) for (const x of rows) {
     const k = x.url.split("#")[0] + "|" + x.title.toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k); items.push(x);
@@ -464,21 +467,23 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
   items.sort((a, b) => b.t.localeCompare(a.t));
   const failures = results.flatMap((result, index) => {
     if (!result.failure) return [];
-    const [name, url] = feeds[index];
+    const [name, url, , , displayName] = feeds[index];
     const source = name === "GN" ? `Google News: ${new URL(url).searchParams.get("q")}` : name;
-    return [{source, url, reason: result.failure, attempted: !result.skipped,
+    return [{source, url, ...(displayName && {displayName}),
+      reason: result.failure, attempted: !result.skipped,
       ...(result.retryAt && {retryAt: result.retryAt}), ...(result.cachedAt && {cachedAt: result.cachedAt})}];
   });
   return {generatedAt: new Date().toISOString(), sources: {configured: feeds.length,
     attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length,
-    cached: results.filter(r => r.cachedAt).length, fullWireBackup: backup.length, failures},
+    cached: results.filter(r => r.cachedAt).length, fullWireBackup: backup?.rows.length || 0,
+    ...(backup && {fullWireBackupAt: backup.collectedAt}), failures},
     count: Math.min(items.length, 250), items: items.slice(0, 250)};
 }
 
 async function wire(ctx) {
   if (wireState.data && Date.now() - wireState.at < WIRE_CACHE_SECONDS * 1000) return wireState.data;
   if (!wireState.pending) {
-    wireState.pending = cached("wire-v6", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
+    wireState.pending = cached("wire-v7", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
       if (data.sources.reachable) {
         wireState.data = data;
         wireState.at = Date.parse(data.generatedAt) || Date.now();

@@ -503,6 +503,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .wire-status[data-state="delayed"],.wire-status[data-state="offline"]{color:light-dark(#795200,#f1c169)}
 .wire-status[data-state="current"]{color:var(--data)}
 .wire-status .btn{font-size:13px}
+.wire-details{flex-basis:100%;color:var(--ink);font-size:13px}
+.wire-details summary{cursor:pointer;min-height:var(--target-size);align-content:center;width:fit-content}
+.wire-details ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:6px 24px;margin:6px 0;padding-inline-start:20px;line-height:1.45;overflow-wrap:anywhere}
 .monitor-links{display:flex;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px}
 .monitor-links a,.monitor-links button{display:inline-flex;align-items:center;min-block-size:max(var(--target-size),36px);font-size:14px}
 @media(max-width:760px){
@@ -761,7 +764,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="wires" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">News wire</h1><p>Geopolitics, geoeconomics and research.</p></div>
-    <div class="wire-status workspace-controls" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
+    <div class="wire-status workspace-controls" data-wire-status>
+      <span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button>
+      <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
+    </div>
   </header>
   <div class="since" id="since" hidden></div>
   <details class="card dcard wire-tools" id="wireTools">
@@ -1027,7 +1033,7 @@ if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
 let watchWireMode=store.get("menaWatchWire","latest")==="priority"?"priority":"latest";
-let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
+let siteDesk=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
 let snapMode=false,isOwnerV=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme");return v==="light"||v==="dark"?v:"light dark"}catch(e){return "light dark"}})();
@@ -1502,6 +1508,7 @@ const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
 function renderWireStatus(){
   const now=Date.now(),feedAt=wireChecked(siteFeed),recent=now-feedAt<=WIRE_DELAY;
   const supplemental=!siteFeed?.curatedOnly;
+  const edgeCurrent=supplemental&&edgeWireAt&&now-edgeWireAt<=7*60e3;
   const latest=news.reduce((most,x)=>{
     const t=Date.parse(x.publishedAt||x.t);
     return t<=now?Math.max(t,most):most;
@@ -1511,10 +1518,13 @@ function renderWireStatus(){
   const checked=t=>`checked ${elapsed(t)}`;
   let state="delayed",message;
   if(!SITE){state="current";message="Desk wire"}
-  else if(supplemental&&edgeWireAt&&now-edgeWireAt<=7*60e3){
+  else if(edgeCurrent){
     const cachedFeeds=edgeWireSources?.cached;
     const backup=edgeWireSources?.fullWireBackup;
-    state="current";message=`Fast feed · ${cover(edgeWireSources)}${cachedFeeds?` · ${cachedFeeds} cached`:""}${backup?" · full-feed backup":""} · ${checked(edgeWireAt)}`;
+    const backupAt=Date.parse(edgeWireSources?.fullWireBackupAt);
+    state="current";message=`Fast feed · ${cover(edgeWireSources)}${cachedFeeds?` · ${cachedFeeds} cached`:""}`;
+    if(backup)message+=` · Full-feed backup${backupAt?` collected ${gulfTime(backupAt)}`:""}`;
+    message+=` · ${checked(edgeWireAt)}`;
   }else if(supplemental&&liveWireCount&&liveWireChecked>feedAt&&now-liveWireChecked<=7*60e3){
     state=recent&&!siteWireFailed?"current":"delayed";
     message=`${recent&&!siteWireFailed?"Publisher check":"Limited coverage"} · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${checked(liveWireChecked)}`;
@@ -1536,6 +1546,22 @@ function renderWireStatus(){
     label.title=[feedAt&&`Full feed checked ${gulfTime(feedAt)}`, latest&&`Latest item published ${gulfTime(latest)}`].filter(Boolean).join(" · ");
     if(label.textContent!==message)label.textContent=message;
   });
+  const details=$("wireFeedDetails");
+  const edgeDetailsCurrent=supplemental&&edgeWireChecked&&now-edgeWireChecked<=7*60e3;
+  const failures=edgeDetailsCurrent&&Array.isArray(edgeWireSources?.failures)?edgeWireSources.failures:[];
+  details.hidden=!failures.length;
+  if(failures.length){
+    const allTimedOut=failures.every(failure=>failure.reason==="Feed timed out");
+    const feeds=failures.length===1?"feed":"feeds";
+    details.querySelector("summary").textContent=`${failures.length} ${feeds} ${allTimedOut?"timed out":"unavailable"}`;
+  }
+  details.querySelector("ul").replaceChildren(...failures.map(failure=>{
+    const item=document.createElement("li");
+    const cachedAt=Date.parse(failure.cachedAt);
+    item.textContent=[failure.displayName||failure.source,failure.reason,
+      cachedAt&&`Cached copy collected ${gulfTime(cachedAt)}`].filter(Boolean).join(" · ");
+    return item;
+  }));
 }
 function renderFreshBar(){
   renderWireStatus();
@@ -2617,6 +2643,7 @@ use("db").then(async db=>{
       if(siteFeed?.curatedOnly||!manual&&(!watchesWire()||Date.now()-lastFastAttempt<WIRE_POLL))return;
       lastFastAttempt=Date.now();
       if(await loadEdgeWire()){pushWire();return}
+      renderWireStatus();
       // Respect the shared relay cache and skip relay calls just after a full fetch.
       const relayDue=Date.now()-lastPublisherAttempt>=WIRE_RELAY_POLL&&
         (Date.now()-wireChecked(siteFeed)>=WIRE_POLL||siteWireFailed);
@@ -2988,17 +3015,20 @@ async function loadEdgeWire(){
   try{
     const response=await fetch(ASK_WORKER+"/wire",{credentials:"omit",signal:AbortSignal.timeout(12000)});
     if(response.status===404){edgeWireRetryAt=Date.now()+15*60e3;return false}
-    if(!response.ok){edgeWireRetryAt=Date.now()+WIRE_RELAY_POLL;return false}
+    if(!response.ok&&response.status!==503){edgeWireRetryAt=Date.now()+WIRE_RELAY_POLL;return false}
     const data=await response.json();
     const now=Date.now(),checked=Date.parse(data?.generatedAt);
-    if(!Array.isArray(data?.items)||!data.sources?.reachable||!checked||now-checked>7*60e3)return false;
+    if(!data?.sources||!checked||now-checked>7*60e3)return false;
+    edgeWireChecked=checked;
+    edgeWireSources=data.sources;
+    if(!response.ok){edgeWireAt=0;edgeWireRetryAt=now+WIRE_RELAY_POLL;return false}
+    if(!Array.isArray(data.items)||!data.sources.reachable)return false;
     liveWireItems=data.items.filter(x=>{
       const age=now-Date.parse(x?.t);
       return x?.title&&canonicalWireUrl(x.url)&&age>=-5*60e3&&age<LIVE_HISTORY;
     });
     liveWireCount=0;
     edgeWireAt=checked;
-    edgeWireSources=data.sources;
     return true;
   }catch{
     edgeWireRetryAt=Date.now()+WIRE_RELAY_POLL;
