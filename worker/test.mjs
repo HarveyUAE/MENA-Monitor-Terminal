@@ -13,7 +13,7 @@ let upstreamReply = () => new Response("{}");
 globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), init}); return upstreamReply(String(url), init); };
 
 const worker = (await import("./src/index.js")).default;
-const {firmsGeoJson, dispatchRefresh, parseFeed, wireItems, buildWire, WIRE_FEEDS} = await import("./src/index.js");
+const {firmsGeoJson, dispatchRefresh, parseFeed, wireItems, buildWire, WIRE_FEEDS, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 const ORIGIN = "https://harveyuae.github.io";
 const pending = [];
 const ctx = {waitUntil: p => { pending.push(p); }};
@@ -24,7 +24,7 @@ const get = (path, e = env) => worker.fetch(new Request("https://w.example" + pa
 test("health reports configured features and sends CORS", async () => {
   const r = await get("/health", {ALLOWED_ORIGIN: ORIGIN, GEMINI_API_KEY: "g"});
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGIN);
-  assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, refresh: false, wire: true});
+  assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, adsb: true, adsbLastGoodAgeS: null, refresh: false, wire: true});
   const live = await (await get("/health", {...env, BUILD_REVISION: "revision"})).json();
   assert.equal(live.revision, "revision");
 });
@@ -272,4 +272,49 @@ test("wire uses the scheduled full feed when Google News times out on a cold cac
   assert.equal(stale.sources.fullWireBackup, 0);
   assert.equal(stale.sources.fullWireBackupAt, undefined);
   assert.equal(stale.items.length, 0);
+});
+
+test("adsb serves the last good copy as stale on upstream 429 and rests the target", async () => {
+  store.clear(); calls.length = 0; adsbRestReset();
+  upstreamReply = () => new Response(JSON.stringify({ac: [{hex: "abc"}]}));
+  assert.equal((await get("/adsb/mil")).status, 200);
+  await settle();
+  store.delete("https://mena-cache.internal/adsb/mil"); // fresh copy expired, good copy remains
+  upstreamReply = () => new Response("slow down", {status: 429});
+  const r = await get("/adsb/mil");
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.stale, true);
+  assert.ok(body.fetchedAt);
+  assert.deepEqual(body.ac, [{hex: "abc"}]);
+  const before = calls.length;
+  const again = await (await get("/adsb/mil")).json();
+  assert.equal(again.stale, true);
+  assert.equal(calls.length, before, "breaker: no upstream call while resting");
+  const health = await (await get("/health")).json();
+  assert.equal(health.adsb, true);
+  assert.equal(typeof health.adsbLastGoodAgeS, "number");
+});
+
+test("adsb without a good copy still reports an upstream error", async () => {
+  store.clear(); adsbRestReset();
+  upstreamReply = () => new Response("no", {status: 429});
+  assert.equal((await get("/adsb/sqk/7700")).status, 502);
+});
+
+test("localhost may read GET routes but not /ask", async () => {
+  const dev = "http://localhost:8765";
+  const r = await worker.fetch(new Request("https://w.example/health", {headers: {Origin: dev}}), env, ctx);
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"), dev);
+  const other = await worker.fetch(new Request("https://w.example/health", {headers: {Origin: "https://evil.example"}}), env, ctx);
+  assert.equal(other.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+  const ip = await worker.fetch(new Request("https://w.example/health", {headers: {Origin: "http://127.0.0.1:3000"}}), env, ctx);
+  assert.equal(ip.headers.get("Access-Control-Allow-Origin"), "http://127.0.0.1:3000");
+  const ask = await worker.fetch(new Request("https://w.example/ask", {method: "POST", headers: {Origin: dev},
+    body: JSON.stringify({prompt: "You are a senior MENA geopolitics analyst. Q"})}), env, ctx);
+  assert.equal(ask.status, 403);
+  assert.equal(ask.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+  const pre = await worker.fetch(new Request("https://w.example/ask", {method: "OPTIONS",
+    headers: {Origin: dev, "Access-Control-Request-Method": "POST"}}), env, ctx);
+  assert.equal(pre.headers.get("Access-Control-Allow-Origin"), ORIGIN);
 });

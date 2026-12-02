@@ -421,7 +421,7 @@ html .sev-strip { margin-bottom: 6px; }
   .terminal-nav a { flex: 1 0 auto; justify-content: center; min-inline-size: var(--target-size); padding-inline: 4px; font-size: .75rem; }
   .terminal-actions kbd { display: none; }
   .watch-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-  .watch-grid .monitor-wire { order: -1; max-height: 19rem; }
+  .watch-grid .monitor-wire { max-height: 19rem; }
   .watch-tape { grid-template-columns: minmax(0, 1fr); }
   .watch-tape .watch-panel-head { justify-content: space-between; border-right: 0; border-bottom: 1px solid var(--line); }
   .watch-tape #watchMarket { grid-template-columns: repeat(5, minmax(132px, 1fr)); }
@@ -471,6 +471,7 @@ html.term :is(summary.ch, summary.watch-panel-head)::-webkit-details-marker { di
 html.term details.dcard > summary.ch::after { content: '+'; margin-inline-start: auto; color: var(--data); }
 html.term details.dcard[open] > summary.ch::after { content: '−'; }
 html.term .view :is(.watch-panel-head, .ch) { min-height: 33px; }
+html.term .view .monitor-wire .watch-panel-head { min-height: 40px; }
 html.term .view :is(.watch-panel-head, .ch) h2 { font-size: var(--desk-text); }
 html.term .monitor-wire .item { padding-block: 6px; }
 
@@ -488,3 +489,8 @@ html.term .monitor-wire .item { padding-block: 6px; }
   html.term .view[data-view="wires"] #rfeed { max-block-size: 20rem; }
 }
 html.term #mapFallback text { font-family: var(--font-reading); }
+
+/* Touch targets are 44px tall; keep the wire header tall enough to contain them. */
+@media (pointer: coarse), (max-width: 760px) {
+  html.term .view .monitor-wire .watch-panel-head { min-height: 54px; }
+}

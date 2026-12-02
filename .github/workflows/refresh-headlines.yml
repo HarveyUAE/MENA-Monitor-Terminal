@@ -46,8 +46,11 @@ jobs:
           git add data/feed.json data/desk.json data/wire-archive.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"
-          git pull --rebase --autostash
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
       - name: Refresh TV metadata
         continue-on-error: true
         timeout-minutes: 3
@@ -56,5 +59,8 @@ jobs:
           git add data/tv.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh TV metadata"
-          git pull --rebase --autostash
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

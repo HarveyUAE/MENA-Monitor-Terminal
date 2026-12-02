@@ -14,8 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
-<link rel="stylesheet" href="situation.css?v=6fddb278">
-<link rel="stylesheet" href="map.css?v=reading">
+<link rel="stylesheet" href="situation.css?v=20261202b">
+<link rel="stylesheet" href="map.css?v=20261202b">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <style>
 .analysis-signal{display:grid;gap:5px;font-size:13px;line-height:1.4}
@@ -465,7 +465,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 @media(max-width:1280px){.tape{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi:nth-child(4n){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 @media(max-width:1180px){.c8,.c7{grid-column:span 12}.c6,.c5,.c4,.c3{grid-column:span 6}.ths,.lens{grid-template-columns:repeat(2,minmax(0,1fr))}.trigs{grid-template-columns:minmax(0,1fr)}.trig{border-right:0;border-bottom:1px solid var(--line)}.mgrid,.tvgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mtabs{display:flex;position:sticky;top:0;z-index:30;background:var(--rail);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));gap:2px;align-items:center}.mtabs a,.mtabs button{flex:1;text-align:center;color:var(--railink);text-decoration:none;font:600 12px var(--font-reading);padding:8px 4px;border-radius:7px;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative;min-block-size:var(--target-size)}.mtabs a[aria-current=page]{background:#173452;color:#fff}.mtabs .bdg{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#4fc3cf}.brief,.reps{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto}.rcard{min-width:250px}}
-@media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
+@media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.mapcard .mapbox{aspect-ratio:auto;height:280px;min-height:0;width:100%}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
 /* Overview opens with the wire and the dated desk read. */
 .sev-strip{margin:0 0 14px}
@@ -515,7 +515,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   .monitor-grid .item .t:hover{color:var(--data)}
 }
 </style>
-<link rel="stylesheet" href="terminal.css?v=reading">
+<link rel="stylesheet" href="terminal.css?v=20261202b">
 <link rel="stylesheet" href="overlays.css?v=reading">
 <link rel="stylesheet" href="reading.css?v=markets">
 </head>
@@ -1025,14 +1025,24 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="english-coverage.js"></script>
 <script src="briefings.js?v=markets"></script>
 <script src="following.js?v=english"></script>
-<script src="market-chart.js"></script>
-<script src="commodities.js?v=markets"></script>
-<script src="situation.js?v=english"></script>
+<script src="market-chart.js?v=20261202b"></script>
+<script src="commodities.js?v=20261202b"></script>
+<script src="situation.js?v=20261202b"></script>
 <script src="map-data.js"></script>
-<script src="map.js?v=english"></script>
+<script src="map.js?v=20261202b"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
+/* Shared JSON loader: one in-flight/recent request per path (map.js and others reuse it). */
+(()=>{const cache=new Map();
+window.menaSiteJson=(path,{maxAgeMs=60000}={})=>{
+  const hit=cache.get(path);
+  if(hit&&Date.now()-hit.t<maxAgeMs)return hit.p;
+  const p=getSiteJson(path,path.startsWith("data/"));
+  const entry={t:Date.now(),p};cache.set(path,entry);
+  p.then(v=>{if(v==null&&cache.get(path)===entry)cache.delete(path)});
+  return p;
+};})();
 const analysisLanguage=value=>String(value??"")
   .replace(/\bdesk assessment\b/gi, phrase=>phrase[0]==="D"?"Risk assessment":"risk assessment")
   .replace(/\bdesk judgment\b/gi, phrase=>phrase[0]==="D"?"Analytical judgment":"analytical judgment")
@@ -1248,13 +1258,19 @@ function marketTiming(x){
   const dates=arr(x.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}(?:-\d{2})?$/.test(d)).sort();
   return dates.length?"Last chart point "+(dates.at(-1).length===7?dates.at(-1):fmtD(dates.at(-1))):"Observation date unavailable";
 }
+function deskMark(x){
+  const dates=arr(x?.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  const value=parseFloat(String(x?.value).replace(/,/g,""));
+  const date=x?.observedAt||x?.quoteDate||x?.asOf||x?.date||dates.at(-1);
+  return Number.isFinite(value)&&date?{date:String(date).slice(0,10),value,label:"Desk mark",source:x.source||"Desk snapshot",url:x.url}:null;
+}
 function renderWatchMarkets(kpis){
   const el=$("watchMarket");
   const keys=["brent","jkm","hormuz","egp","irr"];
   const rows=keys.map(id=>kpis.find(x=>x.id===id)).filter(Boolean);
   el.innerHTML=rows.length?rows.map(x=>`<li><button type="button" data-kpi="${esc(x.id)}" title="${esc(x.label+" · "+x.source)}">
     <span>${esc(KSHORT[x.id])}</span><strong>${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
-    <small class="watch-observed">${esc(marketTiming(x))}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
+    <small class="watch-observed">${esc(x.id==="brent"?marketTiming(x).replace(/^Last chart point /,"Desk mark · ").replace(/^Observed /,"Desk mark · "):marketTiming(x))}${x.id==="brent"&&x.source?" · "+esc(x.source):""}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
 }
 
 function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);if(preset==='bank')k=[...k].sort((a,b)=>(BANKORD.indexOf(a.id)+99)%99-(BANKORD.indexOf(b.id)+99)%99);$('soWhat').innerHTML=arr(snap?.soWhat).slice(1,4).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><small class="mute" style="font-size:11px">${esc(marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
@@ -1721,7 +1737,10 @@ let att=null;const attDays=()=>arr(att?.days).length;const attCount=id=>{const d
 
 /* ---------- Market charts ---------- */
 function openChartCard(id){
-  if(id==="brent")return commodities.open("brent");
+  if(id==="brent"){
+    const mark=deskMark(arr(snap?.kpis).find(item=>item.id==="brent"));
+    return mark?commodities.open("brent",{mark}):commodities.open("brent");
+  }
   const row=arr(snap?.kpis).find(item=>item.id===id);
   if(!row)return;
   marketChart.open([{name:row.label,unit:row.unit,points:row.spark,sparse:true,source:row.source,url:row.url,note:[row.delta,row.note].filter(Boolean).join(" · ")}]);
@@ -1800,7 +1819,14 @@ function renderKw(){$("kwList").innerHTML=kw.length?kw.map((k,i)=>`<li class="al
 const MENA=new Set(["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Oman","Bahrain","Iran","Iraq","Egypt","Libya","Algeria","Morocco","Tunisia","Israel","Palestine","Jordan","Lebanon","Syria","Yemen","Sudan","W. Sahara"]);
 let geo=null,layers=Object.assign({theatres:true,chokepoints:true,labels:true,risk:true,lanes:true},store.get("menaLayers",{})),selT=null,geoPaths={key:"",d:""};
 const mapEl=$("map");const svgHost=document.createElement("div");mapEl.prepend(svgHost);
-fetch("mena-geo.json").then(r=>r.ok?r.json():null).then(g=>{geo=g;drawMap()}).catch(()=>{});
+let geoLoading=false;
+function loadTheatreGeo(){
+  if(geo||geoLoading||curView()!=="theatres")return;
+  geoLoading=true;
+  window.menaSiteJson("mena-geo.json",{maxAgeMs:36e5}).then(g=>{geo=g;drawMap()}).catch(()=>{}).finally(()=>{geoLoading=false});
+}
+document.addEventListener("mena:view",loadTheatreGeo);
+loadTheatreGeo();
 const merc=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*180/Math.PI;
 function drawMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;if($("legRisk"))$("legRisk").hidden=!layers.risk;
   const L0=W<600?-2:-17,L1=W<600?62:63,B0=W<600?8:9,B1=W<600?41:42;const k=Math.min(W/(L1-L0),H/(merc(B1)-merc(B0)));const ox=(W-(L1-L0)*k)/2,oy=(H-(merc(B1)-merc(B0))*k)/2;
@@ -2904,7 +2930,7 @@ let publishedWireCheck,publishedWireAt=0;
 function readPublishedWire(){
   if(!publishedWireCheck||Date.now()-publishedWireAt>15e3){
     publishedWireAt=Date.now();
-    publishedWireCheck=getSiteJson("data/feed.json",true);
+    publishedWireCheck=window.menaSiteJson("data/feed.json",{maxAgeMs:15e3});
   }
   return publishedWireCheck;
 }
@@ -2968,7 +2994,7 @@ function siteCollections(){
   return {asOf:D.asOf,cols};
 }
 async function loadSiteSnapshots(checkRaw=true,withContext=true){
-  const context=path=>withContext?getSiteJson(path,true):null;
+  const context=path=>withContext?(path==="data/desk.json"?window.menaSiteJson(path,{maxAgeMs:15e3}):getSiteJson(path,true)):null;
   const [desk,feed,tv,aiBrief,publications,insights]=await Promise.all([
     context("data/desk.json"),readPublishedWire(),context("data/tv.json"),context("data/ai-brief.json"),
     context("data/research.json"),context("data/ai-insights.json")

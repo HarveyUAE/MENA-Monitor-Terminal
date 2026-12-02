@@ -55,10 +55,10 @@
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(tbody.innerHTML!==html)tbody.innerHTML=html;
     }
-    function show(id,day,back) {
+    function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
       const series=keys.map(key=>rows.find(row=>row.id===key)).filter(Boolean);
-      if(series.length) chart.open(series,{range:day&&series.every(row=>!row.monthly)?"event":"war",day,back});
+      if(series.length) chart.open(series,{range:day&&series.every(row=>!row.monthly)?"event":"war",day,back,mark});
     }
     async function enter() {
       const hash=location.hash;
@@ -84,7 +84,7 @@
     document.addEventListener("mena:view",enter);
     enter();
     return {
-      async open(id) {await load();show(id);},
+      async open(id,opts) {await load();show(id,undefined,undefined,opts?.mark);},
       async latest(id) {
         await load();
         const row=rows.find(series=>series.id===id),point=row?.points.at(-1);

@@ -31,7 +31,7 @@
     const moneyLabel=(day,monthly)=>formatDate(monthly?day.slice(0,7):day);
     let current=null;
 
-    function open(series,{range="war",day,back}={}) {
+    function open(series,{range="war",day,back,mark}={}) {
       const list=series.map(row=>({...row,points:observations(row.points)}));
       if (!list.length) return;
       const stamps=list.flatMap(row=>row.points.map(([date])=>dates(date)));
@@ -41,7 +41,10 @@
       const eventDay=dates(day);
       const allowed=Number.isFinite(eventDay)&&list.every(row=>!row.monthly)?[...ranges,["event","Event"]]:ranges;
       const comparison=list.length>1;
-      current={list,title,latest,earliest,eventDay,back,allowed,range:allowed.some(([id])=>id===range)?range:"war",
+      const markTs=mark?dates(mark.date):NaN;
+      const validMark=mark&&Number.isFinite(markTs)&&Number.isFinite(Number(mark.value))&&list.length===1&&!list[0].monthly?
+        {...mark,value:Number(mark.value),ts:markTs}:null;
+      current={list,title,latest,earliest,eventDay,back,allowed,mark:validMark,range:allowed.some(([id])=>id===range)?range:"war",
         view:"chart", scale:comparison && !list.every(row=>row.unit===list[0].unit)?"indexed":"value"};
       const chartMarkup=`<h2 id="drT" class="rt">${esc(title)}</h2>
         <div class="market-chart-controls">
@@ -57,7 +60,7 @@
           <div><label for="marketChartEnd">To</label><input id="marketChartEnd" type="date" value="${iso(latest)}"></div>
         </div>
         <div id="marketChartBody"></div><p class="note" id="marketChartBasis"></p>
-        <ul class="market-chart-sources">${list.map(row=>`<li>${esc(row.name)} · ${row.url?.startsWith("https://")?`<a href="${esc(row.url)}" target="_blank" rel="noopener">${esc(row.source||"Source")}</a>`:esc(row.source||"Source unavailable")}${row.note?" · "+esc(row.note):""}</li>`).join("")}</ul>
+        <ul class="market-chart-sources">${list.map(row=>`<li>${esc(row.name)} · ${row.url?.startsWith("https://")?`<a href="${esc(row.url)}" target="_blank" rel="noopener">${esc(row.source||"Source")}</a>`:esc(row.source||"Source unavailable")}${row.note?" · "+esc(row.note):""}</li>`).join("")}${validMark?`<li>${esc(validMark.label||"Marked value")} · ${esc(price(validMark.value))} · ${esc(formatDate(validMark.date))}${validMark.source?" · "+esc(validMark.source):""}</li>`:""}</ul>
         ${/^#event\/(situation|wire)\//.test(back||"")?`<a class="btn sm" href="${esc(back)}">Back to coverage</a>`:""}`;
       openDrawer("Market chart",chartMarkup,true);
       paint();
@@ -68,50 +71,133 @@
       const from=range==="war"?dates(PREWAR):range==="all"?earliest:range==="event"?eventDay-10*DAY:
         range==="custom"?dates(document.getElementById("marketChartStart").value):latest-Number(range)*DAY;
       const to=range==="event"?eventDay+7*DAY:range==="custom"?dates(document.getElementById("marketChartEnd").value):latest;
+      const mark=current.mark;
+      const markShown=mark&&scale==="value"&&mark.ts>=from&&(range==="event"||range==="custom"?mark.ts<=to:true)?mark:null;
       return list.map(row=>{
         const prewar=range==="war"?baseline(row):null;
         const points=row.points.filter(([date])=>dates(date)>=(prewar?dates(prewar[0]):from) && dates(date)<=to);
         const base=prewar || (range==="war"?null:points[0]);
         const transformed=scale==="value"?points:base && base[1]>0 ? points.map(([day,value])=>
           [day,scale==="change"?(value/base[1]-1)*100:value/base[1]*100]):[];
-        return {...row,base,shown:transformed};
+        return {...row,base,shown:transformed,mark:markShown};
       });
     }
 
+    function niceStep(span,count) {
+      const raw=span/count, mag=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/mag;
+      return (f<=1?1:f<=2?2:f<=5?5:10)*mag;
+    }
+    let hover=null;
+
     function lineChart(series,unit) {
+      hover=null;
       const all=series.flatMap(row=>row.shown);
       if (!all.length) return '<p class="empty">No observations in this range or no valid baseline.</p>';
+      const marked=series.find(row=>row.mark)?.mark||null;
       const ts=all.map(([day])=>dates(day)), values=all.map(([,value])=>value);
+      if (marked) {ts.push(marked.ts);values.push(marked.value)}
       const eventRange=current.range==="event";
       const start=eventRange?current.eventDay-10*DAY:Math.min(...ts);
       const end=eventRange?current.eventDay+7*DAY:Math.max(...ts);
       const low=Math.min(...values), high=Math.max(...values);
       const margin=(high-low)*.12 || Math.max(Math.abs(high)*.05,1);
+      const bottom=low-margin, top=high+margin;
       const width=Math.max(300,Math.min(620,document.getElementById("marketChartBody").clientWidth)), height=235;
       const left=59,right=width-20;
       const x=t=>left+(right-left)*(t-start)/(end-start||DAY);
-      const y=v=>16+(high+margin-v)/(high-low+2*margin)*175;
-      const grid=Array.from({length:5},(_,i)=>{
-        const tick=low-margin+(high-low+2*margin)*i/4, at=y(tick);
-        return `<line x1="${left}" x2="${right}" y1="${at}" y2="${at}" stroke="var(--line)"/><text x="${left-6}" y="${at+4}" text-anchor="end">${esc(price(tick))}</text>`;
-      }).join("");
+      const y=v=>16+(top-v)/(top-bottom)*175;
+      const step=niceStep(top-bottom,4);
+      const decimals=Math.min(4,Math.max(0,-Math.floor(Math.log10(step)+1e-9)));
+      const tickFmt=new Intl.NumberFormat("en-GB",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+      const grid=[];
+      for (let tick=Math.ceil(bottom/step-1e-9)*step;tick<=top+1e-9;tick+=step) {
+        const at=y(tick);
+        grid.push(`<line x1="${left}" x2="${right}" y1="${at}" y2="${at}" stroke="var(--line)"/><text x="${left-6}" y="${at+4}" text-anchor="end">${esc(tickFmt.format(Math.abs(tick)<step*1e-6?0:tick))}</text>`);
+      }
+      const tracks=[];
       const paths=series.map((row,i)=>{
         if(!row.shown.length)return "";
         const dots=row.shown.map(([day,value])=>[x(dates(day)),y(value)]);
         const points=dots.map(([px,py])=>px.toFixed(1)+","+py.toFixed(1)).join(" ");
         const annotations=row.shown.length>90?[row.shown.length-1]:row.shown.map((_,n)=>n);
+        tracks.push({name:row.name,color:colors[i],monthly:row.monthly,pts:row.shown.map(([day,value],n)=>({t:dates(day),day,value,px:dots[n][0],py:dots[n][1]}))});
         return `<polyline points="${points}" fill="none" stroke="${colors[i]}" stroke-width="2.4"${row.sparse?' stroke-dasharray="4 4"':""}/>
           ${annotations.map(n=>`<circle cx="${dots[n][0]}" cy="${dots[n][1]}" r="3" fill="${colors[i]}"><title>${esc(moneyLabel(row.shown[n][0],row.monthly))} · ${esc(price(row.shown[n][1]))}</title></circle>`).join("")}`;
       }).join("");
+      let markSvg="";
+      if (marked) {
+        const mx=x(marked.ts), my=y(marked.value), lastRow=series.find(row=>row.mark).shown.at(-1);
+        const lx=x(dates(lastRow[0])), ly=y(lastRow[1]);
+        const mcolor=colors[1];
+        markSvg=`<line x1="${lx}" y1="${ly}" x2="${mx}" y2="${my}" stroke="${mcolor}" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="${mx}" cy="${my}" r="4.5" fill="var(--panel,#000)" stroke="${mcolor}" stroke-width="2"><title>${esc((marked.label||"Mark")+" · "+moneyLabel(marked.date,false)+" · "+price(marked.value))}</title></circle>`;
+        tracks.push({name:marked.label||"Mark",color:mcolor,pts:[{t:marked.ts,day:marked.date,value:marked.value,px:mx,py:my}]});
+      }
       const event=current.eventDay;
       const marker=Number.isFinite(event)&&event>=start&&event<=end?
         `<line x1="${x(event)}" x2="${x(event)}" y1="10" y2="191" stroke="var(--mute)" stroke-dasharray="4 4"><title>Event date</title></line>`:"";
       const monthly=series.every(row=>row.monthly);
-      return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(current.title+" history, "+unit)}" xmlns="http://www.w3.org/2000/svg">
-        <g fill="var(--mute)" font-family="monospace" font-size="12">${grid}${paths}${marker}
+      hover={tracks,start,end,left,right,width,height,x,monthly,
+        stamps:[...new Set(tracks.flatMap(track=>track.pts.map(pt=>pt.t)))].sort((a,b)=>a-b),idx:-1};
+      return `<svg viewBox="0 0 ${width} ${height}" role="img" tabindex="0" aria-label="${esc(current.title+" history, "+unit+". Use left and right arrow keys to read values.")}" xmlns="http://www.w3.org/2000/svg" style="touch-action:pan-y;outline-offset:2px">
+        <g fill="var(--mute)" font-family="monospace" font-size="12">${grid.join("")}${paths}${markSvg}${marker}
           <text x="${left}" y="212">${esc(moneyLabel(iso(start),monthly))}</text>
           ${end>start?`<text x="${right}" y="212" text-anchor="end">${esc(moneyLabel(iso(end),monthly))}</text>`:""}
-          <text x="${left}" y="230">${esc(unit)}</text></g></svg>`;
+          <text x="${left}" y="230">${esc(unit)}</text></g>
+        <g class="mc-cross" data-export-hide pointer-events="none" visibility="hidden"></g></svg>
+        <span class="mc-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></span>`;
+    }
+
+    function bindHover() {
+      const body=document.getElementById("marketChartBody");
+      const svg=body&&body.querySelector("svg[tabindex]");
+      if (!svg||!hover) return;
+      const state=hover, cross=svg.querySelector(".mc-cross"), live=body.querySelector(".mc-live");
+      const nearest=(track,t)=>{
+        let best=track.pts[0];
+        for (const pt of track.pts) if (Math.abs(pt.t-t)<Math.abs(best.t-t)) best=pt;
+        return best;
+      };
+      const hide=()=>{cross.setAttribute("visibility","hidden");if(live)live.textContent=""};
+      function show(t) {
+        const picks=state.tracks.map(track=>({track,pt:nearest(track,t)}));
+        const anchor=picks.reduce((a,b)=>Math.abs(a.pt.t-t)<=Math.abs(b.pt.t-t)?a:b).pt;
+        const lines=[moneyLabel(anchor.day,state.monthly),...picks.map(({track,pt})=>
+          `${picks.length>1?track.name+" ":""}${price(pt.value)}${pt.t!==anchor.t?" ("+moneyLabel(pt.day,track.monthly)+")":""}`)];
+        const w=Math.max(...lines.map(line=>line.length))*7.4+14, h=lines.length*15+8;
+        const ax=anchor.px;
+        const bx=ax>state.left+(state.right-state.left)*.55?ax-w-10:ax+10;
+        const by=Math.max(4,Math.min(picks[0].pt.py-h/2,185-h));
+        cross.innerHTML=`<line x1="${ax}" x2="${ax}" y1="10" y2="191" stroke="var(--mute)" stroke-width="1"/>
+          ${picks.map(({track,pt})=>`<circle cx="${pt.px}" cy="${pt.py}" r="4.5" fill="${track.color}" stroke="var(--panel,#000)" stroke-width="1.5"/>`).join("")}
+          <rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="4" fill="var(--panel,#111)" stroke="var(--line)" opacity=".96"/>
+          ${lines.map((line,i)=>`<text x="${bx+7}" y="${by+15+i*15}" font-family="monospace" font-size="12" fill="${i?picks[i-1].track.color:"var(--ink,#fff)"}">${esc(line)}</text>`).join("")}`;
+        cross.setAttribute("visibility","visible");
+        if (live) live.textContent=lines.join(", ");
+      }
+      const pointerTime=event=>{
+        const box=svg.getBoundingClientRect();
+        if (!box.width) return null;
+        const px=(event.clientX-box.left)*state.width/box.width;
+        const frac=Math.max(0,Math.min(1,(px-state.left)/(state.right-state.left)));
+        return state.start+frac*(state.end-state.start||DAY);
+      };
+      const move=event=>{const t=pointerTime(event);if(t!==null){show(t);state.idx=-1}};
+      svg.addEventListener("pointermove",move);
+      svg.addEventListener("pointerdown",move);
+      svg.addEventListener("pointerleave",event=>{if(event.pointerType!=="touch"&&document.activeElement!==svg)hide()});
+      svg.addEventListener("blur",hide);
+      svg.addEventListener("keydown",event=>{
+        const keys={ArrowLeft:-1,ArrowRight:1,Home:"first",End:"last"};
+        if (!(event.key in keys)||!state.stamps.length) return;
+        event.preventDefault();
+        const last=state.stamps.length-1;
+        if (state.idx<0) state.idx=event.key==="ArrowLeft"||event.key==="End"?last:0;
+        else if (keys[event.key]==="first") state.idx=0;
+        else if (keys[event.key]==="last") state.idx=last;
+        else state.idx=Math.max(0,Math.min(last,state.idx+keys[event.key]));
+        show(state.stamps[state.idx]);
+      });
     }
 
     function table(series,unit) {
@@ -135,7 +221,11 @@
       const basis=current.range==="war"||scale!=="value"?series.map(row=>row.base?
         `${row.name}: ${moneyLabel(row.base[0],row.monthly)}`:`${row.name}: baseline unavailable`).join(" · "):"";
       body.innerHTML=legend+(current.view==="chart"?lineChart(series,unit):table(series,unit));
-      document.getElementById("marketChartBasis").textContent=(basis?"Baseline · "+basis+". ":"")+
+      if (current.view==="chart") bindHover();
+      const lastObs=series.flatMap(row=>row.shown.map(([day])=>dates(day))).reduce((a,b)=>Math.max(a,b),-Infinity);
+      const lastNote=Number.isFinite(lastObs)?"Last observation "+formatDate(iso(lastObs))+". ":"";
+      const markNote=series.some(row=>row.mark)?"Dashed point: "+(current.mark.label||"marked value")+" ("+formatDate(current.mark.date)+(current.mark.source?", "+current.mark.source:"")+"), not part of the published series. ":"";
+      document.getElementById("marketChartBasis").textContent=lastNote+markNote+(basis?"Baseline · "+basis+". ":"")+
         (series.some(row=>row.sparse)?"Dashed lines connect selected observations.":"");
     }
 
@@ -163,6 +253,7 @@
         document.getElementById("marketChartView").value="chart";
         paint();
       }
+      document.querySelectorAll("#marketChartBody .mc-cross").forEach(g=>g.setAttribute("visibility","hidden"));
       const last=rows.flatMap(row=>row.shown.slice(-1)).sort(([a],[b])=>dates(b)-dates(a))[0];
       chartPng(document.getElementById("marketChartBody"),title,"Source: "+[...new Set(rows.map(row=>row.source))].join(" / "),
         last?formatDate(last[0]):"").catch(()=>toast("Could not export the chart"));

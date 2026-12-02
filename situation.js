@@ -263,6 +263,22 @@
           <time>${esc(date(ev.publishedAt,ev.precision))}</time></span></a></li>`;
       }).join("")}</ul>` : `<p class="empty">${snapshot ? health.limited ? "No matching developments in the available coverage." : "No developments found in the selected window." : loadFailed ? "Developments could not be loaded." : "Loading developments…"}</p>`);
     }
+    const watchHash = () => {
+      const [view, scope] = location.hash.slice(1).split("/");
+      return view === "overview" && Object.hasOwn(scopeNames,scope) ? scope : "all";
+    };
+    function setWatchScope(scope) {
+      watchScope = scope;
+      $watchScopes.querySelectorAll("[data-watch-scope]").forEach(control=>control.setAttribute("aria-pressed",String(control.dataset.watchScope===scope)));
+      if (scope === "sanctions") $watchWindow.value = "7d";
+    }
+    function syncScopeFromHash() {
+      if (location.hash.split("/")[0] !== "#overview" || location.hash.split("/")[1] === "live-tv") return false;
+      const scope = watchHash();
+      if (scope === watchScope) return false;
+      setWatchScope(scope);
+      return true;
+    }
     function filterWatch(recenter) {
       renderHome();
       document.dispatchEvent(new CustomEvent("mena:watch-filter",{detail:{scope:watchScope,window:$watchWindow.value,recenter}}));
@@ -345,6 +361,7 @@
       render();
     }
     function enter() {
+      const scopeChanged = syncScopeFromHash();
       const situationActive = locationState().active;
       if (!situationActive && !homeActive() && !followingActive()) {
         clearInterval(nextLoad);
@@ -355,9 +372,10 @@
         $mapPanel.dataset.initialized="true";
         if (matchMedia("(max-width:760px)").matches) $mapPanel.open=false;
       }
-      if (situationActive && !geo) dataRequest("mena-geo.json").then(data => {geo=data;drawMap();}).catch(()=>{});
+      if (situationActive && !geo) (window.menaSiteJson?.("mena-geo.json",{maxAgeMs:36e5}) ?? dataRequest("mena-geo.json")).then(data => {geo=data;drawMap();}).catch(()=>{});
       render();
       renderHormuz();
+      if (scopeChanged) filterWatch(true);
       if (!snapshot || Date.now()-lastAttempt>300000) refresh();
       if (!nextLoad) nextLoad=setInterval(()=>{if (!document.hidden) refresh();},300000);
     }
@@ -376,9 +394,9 @@
     $watchScopes.addEventListener("click",event=>{
       const button = event.target.closest("[data-watch-scope]");
       if (!button || button.dataset.watchScope === watchScope) return;
-      watchScope = button.dataset.watchScope;
-      $watchScopes.querySelectorAll("button").forEach(control=>control.setAttribute("aria-pressed",String(control===button)));
-      if (watchScope === "sanctions") $watchWindow.value = "7d";
+      setWatchScope(button.dataset.watchScope);
+      if (location.hash.split("/")[0] === "#overview" || !location.hash)
+        history.replaceState(null,"",watchScope === "all" ? "#overview" : "#overview/" + watchScope);
       filterWatch(true);
     });
     document.addEventListener("mena:desk-updated",renderHormuz);
@@ -397,6 +415,8 @@
       if (!document.hidden && (locationState().active || homeActive() || followingActive()) && Date.now()-lastAttempt>=300000) refresh();
     });
     enter();
+    // map.js loads after this file; replay a restored scope once its listener exists.
+    if (watchScope !== "all") document.addEventListener("DOMContentLoaded",()=>filterWatch(true),{once:true});
     return {
       load:()=>!snapshot || Date.now()-lastAttempt>300000 ? refresh() : loading || Promise.resolve(),
       byId:(id,curatedOnly)=>!curatedOnly || snapshot?.curatedOnly ?

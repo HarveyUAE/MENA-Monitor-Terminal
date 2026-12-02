@@ -17,6 +17,12 @@
 
 const MENA = ["AE","SA","QA","KW","OM","BH","EG","IQ","JO","IR","IL","PS","TR","LB","SD","YE","SY","LY","TN","DZ","MA"];
 const FIRMS_BOX = "-18,12,63,42"; // west,south,east,north
+const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const ADSB_GOOD_TTL = 1200; // seconds a last good aircraft copy is kept
+const ADSB_REST_MS = 60000; // after an upstream 429 a target rests this long
+const adsbRest = new Map(); // target -> epoch ms until which upstream is not called (per isolate)
+export const resetAdsbBreaker = () => adsbRest.clear();
+const ADSB_PROBES = ["mil", "sqk/7500", "sqk/7600", "sqk/7700"];
 const ASK_PREAMBLE = "You are a senior MENA geopolitics";
 const ASK_MAX_CHARS = 60000;
 const ASK_PER_MINUTE = 5;
@@ -25,8 +31,12 @@ const ASK_PER_DAY = 60;
 export default {
   async fetch(request, env, ctx) {
     const origin = env.ALLOWED_ORIGIN || "https://harveyuae.github.io";
+    // Development convenience: GET routes also answer localhost pages. /ask and everything else stay locked.
+    const reqOrigin = request.headers.get("Origin") || "";
+    const devGet = DEV_ORIGIN.test(reqOrigin) && (request.method === "GET" ||
+      (request.method === "OPTIONS" && request.headers.get("Access-Control-Request-Method") === "GET"));
     const cors = {
-      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Origin": devGet ? reqOrigin : origin,
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400",
@@ -38,7 +48,7 @@ export default {
     try {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          refresh: !!env.GITHUB_TOKEN, wire: true, ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
+          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, wire: true, ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
       if (path === "/wire" && request.method === "GET") {
         const data = await wire(ctx);
@@ -80,7 +90,7 @@ async function cached(key, seconds, ctx, produce, shouldCache = () => true) {
 
 async function upstream(url, init = {}) {
   const r = await fetch(url, {...init, headers: {"User-Agent": "mena-risk-terminal-worker/1.0", ...(init.headers || {})}});
-  if (!r.ok) throw new Error(`${new URL(url).host} ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(`${new URL(url).host} ${r.status}`), {status: r.status});
   return r;
 }
 
@@ -95,8 +105,44 @@ async function adsb(path, cors, ctx) {
     if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return json({error: "bad point"}, cors, 0, 400);
     target = `point/${lat}/${lon}/${nm}`; ttl = 60;
   } else return json({error: "not found"}, cors, 0, 404);
-  const data = await cached("adsb/" + target, ttl, ctx, async () => (await upstream("https://api.adsb.lol/v2/" + target)).json());
-  return json(data, cors, ttl);
+  const fresh = await cacheGet("adsb/" + target);
+  if (fresh) return json(fresh, cors, ttl);
+  const good = await cacheGet("adsbgood/" + target);
+  const stale = () => json({...good.data, stale: true, fetchedAt: good.fetchedAt}, cors, 0);
+  if ((adsbRest.get(target) || 0) > Date.now()) {
+    if (good) return stale();
+    return json({error: "upstream resting", detail: "adsb.lol rate limited"}, cors, 0, 502);
+  }
+  try {
+    const data = await (await upstream("https://api.adsb.lol/v2/" + target)).json();
+    ctx.waitUntil(cachePut("adsb/" + target, data, ttl));
+    ctx.waitUntil(cachePut("adsbgood/" + target, {fetchedAt: new Date().toISOString(), data}, ADSB_GOOD_TTL));
+    return json(data, cors, ttl);
+  } catch (error) {
+    if (error?.status === 429) adsbRest.set(target, Date.now() + ADSB_REST_MS);
+    if (good) return stale();
+    throw error;
+  }
+}
+
+async function cacheGet(key) {
+  const hit = await caches.default.match(new Request("https://mena-cache.internal/" + key));
+  return hit ? hit.json() : null;
+}
+function cachePut(key, data, seconds) {
+  return caches.default.put(new Request("https://mena-cache.internal/" + key),
+    new Response(JSON.stringify(data), {headers: {"Cache-Control": `public, max-age=${seconds}`}}));
+}
+
+// Age in seconds of the newest last-good aircraft copy, or null when none is held.
+async function adsbLastGoodAgeS() {
+  let best = null;
+  for (const t of ADSB_PROBES) {
+    const good = await cacheGet("adsbgood/" + t).catch(() => null);
+    const age = good?.fetchedAt ? Math.max(0, Math.round((Date.now() - Date.parse(good.fetchedAt)) / 1000)) : null;
+    if (age !== null && (best === null || age < best)) best = age;
+  }
+  return best;
 }
 
 // ---------- NASA FIRMS ----------
