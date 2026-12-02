@@ -1,64 +1,70 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T05:16:56Z",
- "expiresAt": "2026-12-02T08:16:56Z",
+ "generatedAt": "2026-12-02T06:16:06Z",
+ "expiresAt": "2026-12-02T09:16:06Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Baghdad-Erbil Talks Advance as US Backs Anti-Smuggling Clampdown",
+   "headline": "Gulf Defense Alignment Deepens Amid Missile and Drone Interceptions",
    "what": {
-    "text": "Iraqi and Kurdish leaders agreed on three of four issues, forming a committee on disputes, while US President Trump backed Baghdad's anti-smuggling push as Iranian oil continues flowing through Iraq.",
+    "text": "The National reports Saudi Arabia and Qatar signed a defence pact, while Asharq Al-Awsat reports a coalition intercepted two cruise missiles fired at Riyadh and 11 drones launched at the Eastern Region.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If Baghdad enforces tighter controls over illicit flows, it could curb Iranian revenue transit while improving federal-regional coordination over disputed internal administration and revenues.",
+    "text": "Persistent aerial attacks could accelerate regional military coordination and prompt closer Gulf security integration against cross-border threats.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Subsequent announcements from the joint Erbil-Baghdad follow-up committee and Iraqi enforcement actions regarding oil transit channels.",
+    "text": "Official announcements detailing joint Saudi-Qatari security mechanisms or further coalition interception reports will test defensive readiness.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Shipping Attacks Lift Oil Prices and Prompt Shorter Tanker Deals",
+   "headline": "Iran Export Threats and Blockade Heighten Energy and Tanker Risks",
    "what": {
-    "text": "Oil prices gained following shipping attacks in the Strait of Hormuz, while Mitsui OSK's CEO reported clients are shifting to shorter one- to three-year tanker contracts due to high freight rates.",
+    "text": "Al Jazeera reports Iran threatened Gulf oil exports over a US blockade, while Khaleej Times reports Iran's economy is set to shrink 9% as oil exports near zero.",
     "refs": [
-     0,
-     1
+     4,
+     5
     ]
    },
    "why": {
-    "text": "Persistent maritime security threats in Gulf chokepoints could sustain elevated charter costs and keep charterers unwilling to commit to long-term commitments amid volatile freight pricing.",
+    "text": "Disruptions to Gulf flows could heighten pressure on tanker markets, where Bloomberg reports high freight rates are already pushing clients into shorter-term deals.",
     "refs": [
-     0,
-     1
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Further reported security incidents in the Strait of Hormuz and tanker chartering duration updates from major shipping operators.",
+    "text": "Notices on US blockade enforcement alongside AP News reports on fragile Mideast oil flows will test the risk of regional shipping disruptions.",
     "refs": [
-     0,
-     1
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd01aRzF3akt1RHEzZ0lTQlNNMEcxLWZZOFk4NmQ2QVNKUkk4dS0tV09oRS03REUtWUtaT19sY2d4SlJhX0hLXzBKd1dkMTh0T2xpblVPZy05VGU0OW1CZ004VS1HNTh3aUpldzhidlktQUJmdjhBWEJ1RzVNWEVtYURFZHdGTk5ncnFvQVdoUlliY0JhUV9sdjRMUkdKS1pWU2g0LWoyU1Q?oc=5",
-   "title": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
-   "publisher": "Zawya (via Google News)",
-   "publishedAt": "2026-12-02T05:01:39Z"
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/02/qatar-and-saudi-arabia-sign-defence-co-operation-agreement/",
+   "title": "Qatar and Saudi Arabia sign defence co-operation agreement",
+   "publisher": "The National",
+   "publishedAt": "2026-12-02T05:35:51Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMVhqTUpxZ1dDWE5yUk5yTEdTcmpPV05vNE5pbTZjTFl2MjFzbnRsUGg5S1A0SGhXN0hsdEdUa0Y0b2Y5a19JdmpxN0lNUzd2eDI5aVpFUGRNTUNlb0hCaDNqUXl3bUhpTW4yQklKVmRQSXZXMy1NRFZYT1RNVXA2cWVZWUgtT2VsU1hhUXZSTnU0enBZaWl4bW4xNGlxbk1EUVc5eHZXTlJaYTY0T2xwbG9jZHROVmRoODNjQkYzRm9sQUE?oc=5",
+   "title": "Coalition Intercepts 2 Cruise Missiles Fired at Riyadh, 11 Drones Launched at Eastern Region",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-02T05:31:19Z"
   },
   {
    "url": "https://www.bloomberg.com/news/videos/2026-12-02/mitsui-osk-ceo-sees-shift-to-shorter-tanker-deals-video",
@@ -67,16 +73,22 @@
    "publishedAt": "2026-12-02T05:01:07Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/02/iraqi-and-kurdish-leaders-reach-agreement-on-three-out-of-four-issues-during-crucial-baghdad-talks/",
-   "title": "Iraqi and Kurdish leaders reach agreement on 'three out of four' issues during crucial Baghdad talks",
-   "publisher": "The National",
-   "publishedAt": "2026-12-02T04:56:50Z"
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSVE5aHFaa3FOOXlnNDg5U1ZYVmxtR09PZVlqOTM5OUxiMnFUOS1ucWk2a3RWWHdvY3lFMDJhRXFVclpZU3Z4aGM5MnRGSUFuOVlkQzdLT2oxYjZTU2VNZjM0aXA4NEc3ZHhZdjJkVTZEZ2poUG9xY3p0MnN6WHB3Q2FhV3JmNk5LNEJlc0pidlNhaV80NUYwTFVZUXBKNjlIa1k4?oc=5",
+   "title": "Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-02T05:01:00Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612029068",
-   "title": "Trump backs Baghdad’s oil smuggling crackdown, Iran continues oil exports to Iraq",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-02T04:48:58Z"
+   "url": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal?traffic_source=rss",
+   "title": "Iran threatens Gulf oil exports as Trump says he’s not looking for a deal",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-02T04:44:15Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNU1Q1aUl6dVBsWU5nYUZPZ3lBNmJOQV9yeFlZS3V1S3ZMbkk2VHVnVzVXa2FiT0daSlBhWFhkdjRnWlIzTDVJWWd4ZkRWUmxheGtQQnBKR2Rhb2FHNmpBbGM3X1hGcjBmY0RJcThjLVpRa2p5ZllmMUgzd0FrMUNNdTVVdlNFd1ExR050d3E1VkxCS1F3clRjX1RpZnF0OGN5YU9abHMtOG5UVEJIX3hhQUZkNW45dktqRkdrZXpITdIBxwFBVV95cUxNQi1Xb3NVckl0azlWc01rWllxYTdkWGlOVVlBVjFFN2xiVndKaEpwQ2NqelRaZVp0TklrM2FkLThrZGZud1dnZnBZWDU5THRfel9ab3R3eGw0cWJBSFBYVEpDX0IxVHctcjB5MnpEdVBOc3ItMGNkVi03cmxiNGxzWEdvUE5yZXBydmJSa1h6cjg3bUEyT1RFOVViNjhpWkphMnJ0VWVGcVlXOVZBUkI4Ym16TzVBT0tMaUstb3JHR0dXYUdRdnQ4?oc=5",
+   "title": "Iran economy to shrink 9% in 2026-27 as oil exports fall to near zero due to blockade",
+   "publisher": "Khaleej Times (via Google News)",
+   "publishedAt": "2026-12-02T04:16:56Z"
   }
  ]
 }
