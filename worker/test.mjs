@@ -236,3 +236,29 @@ test("wire reuses recent Google News results during a timeout with accurate cove
   assert.equal(expired.sources.cached, 0);
   assert.equal(expired.items.length, 0);
 });
+
+test("wire uses the scheduled full feed when Google News times out on a cold cache", async () => {
+  const {buildWire: collect} = await import("./src/index.js?google-cold-cache");
+  const feeds = [WIRE_FEEDS[0], WIRE_FEEDS.find(([name]) => name === "GN")];
+  store.clear();
+  const report = {title: "Saudi Arabia and Iran hold talks in Riyadh", source: "Reuters (via Google News)",
+    url: "https://news.google.com/r/123", t: new Date(Date.now() - 60e3).toISOString()};
+  let lastSuccessfulCheck = new Date().toISOString();
+  upstreamReply = url => {
+    if (url.startsWith("https://news.google.com/")) throw new DOMException("deadline", "TimeoutError");
+    if (url.includes("/data/feed.json")) return Response.json({lastSuccessfulCheck,
+      items: [report, {...report, source: "Untrusted outlet (via Google News)"}]});
+    return new Response(RSS([]));
+  };
+  const result = await collect(feeds, ctx);
+  assert.equal(result.sources.reachable, 1);
+  assert.equal(result.sources.cached, 0);
+  assert.equal(result.sources.fullWireBackup, 1);
+  assert.equal(result.sources.failures[0].reason, "Feed timed out");
+  assert.deepEqual(result.items, [report]);
+
+  lastSuccessfulCheck = new Date(Date.now() - 31 * 60e3).toISOString();
+  const stale = await collect(feeds, ctx);
+  assert.equal(stale.sources.fullWireBackup, 0);
+  assert.equal(stale.items.length, 0);
+});
