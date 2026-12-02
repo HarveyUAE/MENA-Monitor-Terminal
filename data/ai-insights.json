@@ -1,29 +1,30 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T00:16:56Z",
- "expiresAt": "2026-12-02T03:16:56Z",
+ "generatedAt": "2026-12-02T01:15:54Z",
+ "expiresAt": "2026-12-02T04:15:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "markets": {
-   "headline": "Gulf Tanker Risks and Choke-Point Disruptions Rattle Energy",
+   "headline": "Persian Gulf Tanker Attacks Disrupt Maritime Transit and Energy Flows",
    "what": {
-    "text": "Bloomberg reported oil steadied as Persian Gulf tanker attacks raised risks, while OilPrice noted Strait of Hormuz supply disruptions drove spot price pressures.",
+    "text": "Bloomberg reports Gulf tanker attacks prompted crude's largest rise in two months, while Middle East Eye reports Iran claimed at least 30 vessels struck mines in the Strait of Hormuz in November.",
     "refs": [
      2,
-     0
+     3
     ]
    },
    "why": {
-    "text": "If attacks on vessels in key Gulf choke points continue, spot energy prices could face further upward pressure as supply deliveries remain constrained.",
+    "text": "If maritime strikes continue to disrupt Gulf waterways, global energy importers could face extended cargo delivery delays and elevated spot market volatility for crude and LNG.",
     "refs": [
-     2,
-     0
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Allied talks in Paris on Friday to weigh further shadow fleet boardings, reported by Iran International, will show whether maritime enforcement intensifies.",
+    "text": "Western allies' scheduled talks in Paris on Friday regarding shadow fleet boardings and verified maritime incident tallies in the Strait of Hormuz will test transit security.",
     "refs": [
-     1
+     1,
+     3
     ]
    }
   }
@@ -46,6 +47,12 @@
    "title": "Latest Oil Market News and Analysis for Dec. 2",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-01T23:03:09Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/mines-or-missiles-whats-behind-dozens-vessels-being-hit-strait-hormuz",
+   "title": "Mines or missiles?: What’s behind dozens of vessels being hit in the Strait of Hormuz",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-01T22:05:21Z"
   }
  ]
 }
