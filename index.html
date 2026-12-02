@@ -1512,7 +1512,8 @@ function renderWireStatus(){
   let state="delayed",message;
   if(!SITE){state="current";message="Desk wire"}
   else if(supplemental&&edgeWireAt&&now-edgeWireAt<=7*60e3){
-    state="current";message=`Fast feed · ${cover(edgeWireSources)} · ${checked(edgeWireAt)}`;
+    const cachedFeeds=edgeWireSources?.cached;
+    state="current";message=`Fast feed · ${cover(edgeWireSources)}${cachedFeeds?` · ${cachedFeeds} cached`:""} · ${checked(edgeWireAt)}`;
   }else if(supplemental&&liveWireCount&&liveWireChecked>feedAt&&now-liveWireChecked<=7*60e3){
     state=recent&&!siteWireFailed?"current":"delayed";
     message=`${recent&&!siteWireFailed?"Publisher check":"Limited coverage"} · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${checked(liveWireChecked)}`;
@@ -2984,7 +2985,7 @@ async function loadPublisherWire(){
 async function loadEdgeWire(){
   if(!ASK_WORKER||Date.now()<edgeWireRetryAt)return false;
   try{
-    const response=await fetch(ASK_WORKER+"/wire",{credentials:"omit",signal:AbortSignal.timeout(5000)});
+    const response=await fetch(ASK_WORKER+"/wire",{credentials:"omit",signal:AbortSignal.timeout(12000)});
     if(response.status===404){edgeWireRetryAt=Date.now()+15*60e3;return false}
     if(!response.ok){edgeWireRetryAt=Date.now()+WIRE_RELAY_POLL;return false}
     const data=await response.json();

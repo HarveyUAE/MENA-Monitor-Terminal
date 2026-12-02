@@ -295,6 +295,8 @@ const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|w
   ["Diplomacy", /\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|UN\b|United Nations|election\w*|parliament|court)\b/gi]];
 
 const WIRE_CACHE_SECONDS = 150;
+const GOOGLE_CACHE_SECONDS = 900;
+const GOOGLE_CACHE_URL = "https://mena-cache.internal/wire-google-last-good";
 const WIRE_CONNECTIONS = 6;
 const WIRE_DEADLINE_MS = 9500;
 const FEED_DEADLINE_MS = 3500;
@@ -387,7 +389,34 @@ async function readFeed(feed, deadline) {
   }
 }
 
-export async function buildWire(feeds = WIRE_FEEDS) {
+async function reuseGoogleFeeds(feeds, results, ctx) {
+  const google = results.flatMap((result, index) => feeds[index][0] === "GN" ? [[feeds[index][1], result]] : []);
+  if (!google.length) return;
+  const key = new Request(GOOGLE_CACHE_URL);
+  const cached = google.some(([, result]) => !result.rows) ? await caches.default.match(key) : undefined;
+  const previous = cached ? await cached.json() : {};
+  const now = Date.now();
+  const snapshot = {};
+  for (const [url, result] of google) {
+    if (result.rows) {
+      snapshot[url] = {at: now, rows: result.rows};
+      continue;
+    }
+    const saved = previous[url];
+    if (saved && now - saved.at < GOOGLE_CACHE_SECONDS * 1000) {
+      snapshot[url] = saved;
+      result.cachedRows = saved.rows.filter(item => now - Date.parse(item.publishedAt) <= 24 * 36e5);
+      if (result.cachedRows.length) result.cachedAt = new Date(saved.at).toISOString();
+    }
+  }
+  if (google.some(([, result]) => result.rows)) {
+    ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(snapshot), {
+      headers: {"Cache-Control": `public, max-age=${GOOGLE_CACHE_SECONDS}`},
+    })));
+  }
+}
+
+export async function buildWire(feeds = WIRE_FEEDS, ctx) {
   const deadline = AbortSignal.timeout(WIRE_DEADLINE_MS);
   const results = new Array(feeds.length);
   let nextFeed = 0;
@@ -398,8 +427,9 @@ export async function buildWire(feeds = WIRE_FEEDS) {
     }
   };
   await Promise.all(Array.from({length: Math.min(WIRE_CONNECTIONS, feeds.length)}, readQueue));
+  if (ctx) await reuseGoogleFeeds(feeds, results, ctx);
   const seen = new Set(), items = [];
-  for (const r of results) for (const x of r.rows || []) {
+  for (const r of results) for (const x of r.rows || r.cachedRows || []) {
     const k = x.url.split("#")[0] + "|" + x.title.toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k); items.push(x);
@@ -410,17 +440,18 @@ export async function buildWire(feeds = WIRE_FEEDS) {
     const [name, url] = feeds[index];
     const source = name === "GN" ? `Google News: ${new URL(url).searchParams.get("q")}` : name;
     return [{source, url, reason: result.failure, attempted: !result.skipped,
-      ...(result.retryAt && {retryAt: result.retryAt})}];
+      ...(result.retryAt && {retryAt: result.retryAt}), ...(result.cachedAt && {cachedAt: result.cachedAt})}];
   });
   return {generatedAt: new Date().toISOString(), sources: {configured: feeds.length,
-    attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length, failures},
+    attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length,
+    cached: results.filter(r => r.cachedAt).length, failures},
     count: Math.min(items.length, 250), items: items.slice(0, 250)};
 }
 
 async function wire(ctx) {
   if (wireState.data && Date.now() - wireState.at < WIRE_CACHE_SECONDS * 1000) return wireState.data;
   if (!wireState.pending) {
-    wireState.pending = cached("wire-v4", WIRE_CACHE_SECONDS, ctx, () => buildWire(), data => data.sources.reachable > 0).then(data => {
+    wireState.pending = cached("wire-v5", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
       if (data.sources.reachable) {
         wireState.data = data;
         wireState.at = Date.parse(data.generatedAt) || Date.now();
