@@ -517,7 +517,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="stylesheet" href="terminal.css?v=reading">
 <link rel="stylesheet" href="overlays.css?v=reading">
-<link rel="stylesheet" href="reading.css?v=benchmark-coverage">
+<link rel="stylesheet" href="reading.css?v=following">
 </head>
 <body>
 
@@ -548,6 +548,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </details>
   </div>
 </header>
+<div class="following-announcement" id="followingNotice" role="status"></div>
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview" hidden>
@@ -656,6 +657,18 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
   </div>
 </section>
+<section class="view" data-view="following" id="followingView" hidden>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Following</h1><p>Topics and saved briefings are kept in this browser.</p></div>
+    <button class="btn sm" id="followingRefresh" type="button">Refresh</button>
+  </header>
+  <nav class="following-nav" aria-label="Following sections">
+    <a class="btn sm" id="followingTopicsTab" href="#following">Topics</a>
+    <a class="btn sm" id="followingSavedTab" href="#following/saved">Saved briefings</a>
+  </nav>
+  <div id="followingContent"></div>
+</section>
+
 <section class="view situation" data-view="situation" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Situation monitor</h1></div><a class="btn" href="#wires">Full MENA wire</a>
@@ -777,6 +790,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <h1 id="eventBriefTitle" tabindex="-1" dir="auto">Full coverage</h1>
     </div>
     <div class="workspace-controls">
+      <div id="eventFollowActions" class="event-follow-actions"></div>
       <button class="btn sm" id="eventBriefCopy" type="button" hidden>Copy event link</button>
     </div>
   </header>
@@ -1017,9 +1031,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="briefings.js?v=benchmark-coverage"></script>
+<script src="briefings.js?v=following"></script>
+<script src="following.js"></script>
 <script src="commodities.js?v=benchmark-coverage"></script>
-<script src="situation.js?v=briefings"></script>
+<script src="situation.js?v=following"></script>
 <script src="map-data.js"></script>
 <script src="map.js?v=briefings"></script>
 <script>
@@ -1084,7 +1099,7 @@ const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))s
 
 /* ---------- navigation ---------- */
 const WORKSPACES=[
-  {home:"overview",label:"Watch"},
+  {home:"overview",label:"Watch",sections:[["overview","Regional watch"],["following","Following"]]},
   {home:"wires",label:"News"},
   {home:"situation",label:"Situation",sections:[
     ["situation","Events"],["map","Map"],["theatres","Theatres"],
@@ -1165,6 +1180,7 @@ function route(){
   const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("deskMenu").open=false;
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
+  if(v==="wires" && parts[1]==="saved") {resetNewsFilters();ntriage="saved";renderNews()}
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
@@ -1934,6 +1950,10 @@ function syncNewsFilters(){initNewsFilters();const box=$("nfil");if(!box)return;
   if($("nctry"))$("nctry").value=nctry;if($("nlab"))$("nlab").value=nlab;if($("nth"))$("nth").value=nth;
   const dirty=ntag!=="All"||nth!=="all"||nsev!==1||nlab!=="all"||nctry!=="all"||ntriage!=="all"||nhideAgg||nPrimaryOnly||nq.trim().length>0;
   if($("nReset"))$("nReset").hidden=!dirty}
+function resetNewsFilters(){
+  ntag="All";nth="all";nsev=1;nlab="all";nctry="all";ntriage="all";nhideAgg=false;nPrimaryOnly=false;nq="";
+  if($("nq"))$("nq").value="";
+}
 function renderNews(){syncNewsFilters();const q=nq.trim().toLowerCase();
   const L=news.filter(x=>{
     if(ntriage==="tier1"&&!/^[AB]/.test(String(x.grade||"")))return false;
@@ -1954,10 +1974,15 @@ function renderNews(){syncNewsFilters();const q=nq.trim().toLowerCase();
   $("vel").innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button class="vrow" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}"><span>${esc(TM[id]?.[1]||id)}</span><div><div class="vbar" style="width:${(c/mx*100).toFixed(0)}%;background:${RC[lv(id)]}"></div></div><b>${c}</b></button>`).join("")||`<p class="mute" style="font-size:13px">No items in the last 7 days.</p>`;renderTopNews()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
 $("nfil").addEventListener("click",e=>{
-  const tr=e.target.closest("[data-triage]");if(tr){ntriage=tr.dataset.triage;renderNews();return}
+  const tr=e.target.closest("[data-triage]");if(tr){ntriage=tr.dataset.triage;
+    if(location.hash==="#wires/saved" && ntriage!=="saved")history.replaceState(null,"","#wires");
+    renderNews();return;
+  }
   if(e.target.closest("#nHideAgg")){nhideAgg=!nhideAgg;renderNews();return}
   if(e.target.closest("#nPrimaryOnly")){nPrimaryOnly=!nPrimaryOnly;renderNews();return}
-  if(e.target.closest("#nReset")){ntag="All";nth="all";nsev=1;nlab="all";nctry="all";ntriage="all";nhideAgg=false;nPrimaryOnly=false;nq="";if($("nq"))$("nq").value="";renderNews();return}
+  if(e.target.closest("#nReset")){resetNewsFilters();
+    if(location.hash==="#wires/saved")history.replaceState(null,"","#wires");
+    renderNews();return}
   const b=e.target.closest("[data-tag]");if(b){ntag=b.dataset.tag;renderNews()}
 });
 $("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews()}});
@@ -3315,8 +3340,9 @@ const refreshFiscalBrent=()=>commodities.latest("brent").then(observation=>{
 });
 refreshFiscalBrent();
 document.addEventListener("mena:view",()=>{if(curView()==="markets")refreshFiscalBrent()});
+const following=window.startMenaFollowing({esc,situation,toast});
 window.MenaBriefings.start({
-  esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
+  onEvent:following.onEvent,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,addStoryContext,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],

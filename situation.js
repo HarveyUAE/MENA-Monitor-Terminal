@@ -49,6 +49,7 @@
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
     let watchScope = "all";
+    const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
     const target = document.querySelector('meta[name="situation-endpoint"]')?.content;
     let snapshot, geo, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected;
@@ -332,7 +333,11 @@
         if (candidates[0] && (publishedOnly || !snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot=candidates[0];
       })();
       render();
-      try {await loading;} finally {loading=null;render();}
+      try {await loading;} finally {
+        loading=null;
+        render();
+        document.dispatchEvent(new Event("mena:situation-updated"));
+      }
     }
     function filterChanged() {
       selected=null;
@@ -341,7 +346,7 @@
     }
     function enter() {
       const situationActive = locationState().active;
-      if (!situationActive && !homeActive()) {
+      if (!situationActive && !homeActive() && !followingActive()) {
         clearInterval(nextLoad);
         nextLoad=null;
         return;
@@ -389,7 +394,7 @@
     });
     addEventListener("hashchange",enter);
     document.addEventListener("visibilitychange",()=>{
-      if (!document.hidden && (locationState().active || homeActive()) && Date.now()-lastAttempt>=300000) refresh();
+      if (!document.hidden && (locationState().active || homeActive() || followingActive()) && Date.now()-lastAttempt>=300000) refresh();
     });
     enter();
     return {
@@ -401,7 +406,25 @@
         const keys=new Set(urls.map(validUrl).filter(Boolean));
         return visibleEvents().find(event=>event.reports.some(row=>keys.has(validUrl(row.url))));
       },
-      describe,
+      describe, refresh,
+      following:scope=>{
+        const health=coverage(scope);
+        return {
+          coverage:health.text, limited:health.limited, failed:loadFailed, checkedAt:snapshot?.checkedAt,
+          events:filtered({scope,window:"7d"}).map(event=>{
+            const lead=primary(event);
+            const material=event.reports.find(row=>row.publishedAt===event.materialReportAt);
+            return {
+              id:event.id, title:event.title, language:lead?.language, publisher:lead?.publisher,
+              evidence:evidenceLabel[event.status] || "Reporting",
+              timeLabel:event.clockLabel==="Notice record created"?"Notice created":"Published",
+              time:date(event.publishedAt,event.precision),
+              firstSeenAt:event.firstSeenAt, updatedAt:event.updatedAt, materialReportAt:event.materialReportAt,
+              material:material && {title:material.title,publisher:material.publisher,language:material.language},
+            };
+          }),
+        };
+      },
     };
   };
 })();

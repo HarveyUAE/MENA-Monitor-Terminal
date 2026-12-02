@@ -29,7 +29,7 @@
   window.MenaBriefings = {wireHref,situationHref,start};
   function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
-    loadFastWire, theatreName, addStoryContext}) {
+    loadFastWire, theatreName, addStoryContext, onEvent}) {
     const title = document.getElementById("eventBriefTitle");
     const body = document.getElementById("eventBriefBody");
     const scope = document.getElementById("eventBriefScope");
@@ -152,6 +152,7 @@
       back.href=pilot ? "#situation/"+model.topic+"/7d" : "#wires";
       back.textContent=pilot ? "Situation" : "News";
       copyLink.hidden=false;
+      onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       body.innerHTML=`<article class="card event-paper">
         <div class="event-clocks event-meta">${model.clocks || esc(time(model.publishedAt))}${model.archived?" · Archived coverage":""}</div>
         <section class="event-block event-lead">${model.analysis}</section>
@@ -209,7 +210,10 @@
     async function enter({force=false}={}) {
       const route=readRoute(), hash=location.hash;
       if (!route || hash===activeRoute && !force) {
-        if (!route) activeRoute="";
+        if (!route) {
+          activeRoute="";
+          onEvent(null);
+        }
         return;
       }
       activeRoute=hash;
@@ -220,6 +224,7 @@
       title.lang="en";
       scope.textContent="";
       copyLink.hidden=true;
+      onEvent(null);
       back.href=route.kind==="situation" ? "#situation" : "#wires";
       back.textContent=route.kind==="situation" ? "Situation" : "News";
       body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';

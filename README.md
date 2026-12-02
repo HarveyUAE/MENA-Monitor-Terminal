@@ -18,6 +18,12 @@ The browser checks the full wire and the edge fast feed in parallel every three 
 
 The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
+## Following
+
+Open **Watch → Following** to follow the Strait of Hormuz, the Red Sea and Suez, or Gulf sanctions. Each topic shows its source coverage and the last seven days of developments. **Mark all reviewed** marks activity through the displayed source check. The next visit opens on **Since last review**, where new events and material changes to existing events appear. The **Latest** filter restores the seven-day list.
+
+Use **Save briefing** on a Full coverage page to return to it under **Following → Saved briefings**. Saved entries and topic review times stay in the current browser. Links follow the underlying event archive windows. The separate News bookmark filter remains available from Saved briefings.
+
 ## Full coverage and commodity prices
 
 Open **Full coverage** from a News card or reader, or open a development from Watch, Situation or the map. The page puts primary records before the reporting timeline and distinguishes syndicated reporting from additional reporting origins. If a News report matches a Situation record, both links open the same evidence page. Situation briefings also show the current evidence-matched analysis, linked scenarios and relevant market context. A copyable evidence note includes the source URLs and reporting dates.
