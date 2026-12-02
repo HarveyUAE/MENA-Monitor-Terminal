@@ -1,88 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T11:46:44Z",
- "expiresAt": "2026-12-02T14:46:44Z",
+ "generatedAt": "2026-12-02T12:45:54Z",
+ "expiresAt": "2026-12-02T15:45:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese Judicial Move Stirs Tensions Amid Regional Pressure",
+   "headline": "US Military Restraint on Iran Amid Strikes on Yemen's Houthis",
    "what": {
-    "text": "Beirut referred an explosives case to the Judicial Council amid US and Saudi pressure, sparking protests where a soldier was killed, per Al Jazeera and The New Arab.",
+    "text": "Asharq Al-Awsat reports a coalition struck Houthis in four Yemeni governorates, while Iran International reports US Secretary of State Rubio said Washington sees no current need for military action against Iran.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If Lebanon's government maintains a hardened stance against Hezbollah, domestic civil and security friction could worsen across the country, Asharq Al-Awsat and The New Arab report.",
+    "text": "If the US prioritizes economic pressure over direct conflict with Tehran, military engagement may remain concentrated against regional proxies, potentially keeping regional flashpoints volatile.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "watch": {
-    "text": "Judicial Council proceedings or government statements on the explosives case will test whether state measures proceed despite unrest, according to Al Jazeera and Asharq Al-Awsat.",
+    "text": "Operational updates from coalition forces or communiques from Houthi authorities reporting ongoing strikes or countermeasures.",
     "refs": [
-     0,
-     2
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Persian Gulf Tanker Incidents and US Sanctions Pressure Oil Flows",
+   "headline": "US Sanctions Push Follows Iran's Bypass of Maritime Blockade",
    "what": {
-    "text": "Brent crude settled 4.8% higher amid reports of Gulf tanker attacks, while the US Treasury stated Iran has loaded no oil since August, per Hellenic Shipping News and Iran International.",
+    "text": "OilPrice reports Iran is bypassing a Gulf of Oman tanker blockade via trucks and ship swaps, while Al-Monitor reports the US Treasury is planning further actions against evasion networks.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If reported mine strikes and maritime blockades continue in Gulf waters, crude shipment security costs and tanker transit delays may rise conditionally, Hellenic Shipping News reports.",
+    "text": "If new US measures target overland routes and ship swaps, regional fuel-transfer operations and petrochemical distribution channels could face increased disruption and legal scrutiny.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent Gulf shipping incident reports and US Treasury enforcement notices will test the severity of regional maritime supply disruptions, per Hellenic Shipping News and Iran International.",
+    "text": "Notices of further sanctions or enforcement designations released by the US Department of the Treasury.",
     "refs": [
-     3,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRUtqUnJneGdwRmFORE8xQ0xjWGgxZG5zQVlINWwwQy1jV3JIamN3RVNUNzdTaWZzMGZidDBRR0dSTU51cHJzYzRhcDdaaFhWTmVRM3dpUXNTaHFwbUNrRTlNbnNZY01xVDZMVGdXc3NmbWMwUG8yRmRpc2VzaExzRmZpam54RURZSmJITF9Ub0dTM29kbk5Eb2c3dGRlNWVHYkpkLTg0MVpNdFFrR0JBT0R5VDhtenN6NmJB0gHAAUFVX3lxTE5VQlhPNXVEX1BtanJiOHRpLTdMTllWeFJFOHR4VkdhX010d0ZCMU9ubEhGeF9ORzhqUGh5Z3M5MGxYSmFibnNxT2ZxbVJseE42d1p0MzVXZjE3T3pKWUYxTXNlR0JBak9EcUV0YTNwNmhrTGJ6TnRkSnlUTTVvUTlKRVVJVnNsSEw2OHQwQ3Y2Z1hXM0I0aHVJajdWTmFYX0JIUmlxUnQ5RVJZeEo5ME1RdG1GSDZQMlZuVXY0RlN6ZQ?oc=5",
-   "title": "Pressure on Hezbollah as Beirut refers explosives case to Judicial Council",
-   "publisher": "Al Jazeera English (via Google News)",
-   "publishedAt": "2026-12-02T11:32:04Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/us-saudi-push-against-hezbollah-threatens-tear-lebanon-apart",
-   "title": "US, Saudi push against Hezbollah threatens to tear Lebanon apart",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-02T11:20:41Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSW1OM1Y4VkFObVduOE9SZUdvcU9wakdDeEF3NXcwWmJ5bzdEZmtzR1hiRm84dnc3MUZUd3dTZVczZFRoY1ZzOXlvTFNkYUNQOWtHODdyRV81Smd4ME5MWF9sYmpfUUVlb1VFNTVqc29kT0R0RHN0ZTdJVDF4bGNTcVh3M1VEREVtVGsxNzVyOGpwNWFFdEI4c1VNR1owVVVUc1V0U1RCWERIOTA?oc=5",
-   "title": "Lebanon Govt Hardens Stance on Hezbollah Despite Street Protests",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUHNuazAtQTM2a05BZjZEUFN0LUxQRXRvRlZ0MjNmeklnd2gwZ05EQXN0VzVDTWJFaFNoNVZfdDBJMk5RMkxGU2hKTXA5dXJqTVRaYy1PT3lXUkJhSUxLVGJlSFdTbHk3ay1GaF90XzFhbHVUWHpjWGtBLXlPc0ZLQmNVOS1aWlFBdHk4cTVua1J3eEl0VlZTdGJyZTc2djRBTjZ5RTNESHNFMExkRERzWWZoMXBFamM?oc=5",
+   "title": "Coalition Repels Houthi Attacks and Strikes Them in 4 Yemeni Governorates",
    "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-02T11:15:00Z"
+   "publishedAt": "2026-12-02T12:33:45Z"
   },
   {
-   "url": "https://www.hellenicshippingnews.com/the-commodities-feed-oil-market-rallies-amid-persian-gulf-attacks/",
-   "title": "The Commodities Feed: Oil market rallies amid Persian Gulf attacks",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-02T11:00:35Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Is-Beating-the-US-Blockade-With-Trucks-LPG-and-Ship-Swaps.html",
+   "title": "Iran Is Beating the U.S. Blockade With Trucks, LPG and Ship Swaps",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-02T12:30:00Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612026707",
-   "title": "Iran has not loaded a barrel of oil since August, US Treasury says",
+   "url": "https://www.iranintl.com/en/202612024545",
+   "title": "US will let Iran's economy do the work for now, Rubio says",
    "publisher": "Iran International",
-   "publishedAt": "2026-12-02T10:49:59Z"
+   "publishedAt": "2026-12-02T12:14:24Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/us-treasury-says-its-moves-isolate-irans-economy-are-working",
+   "title": "US Treasury says its moves to isolate Iran's economy are working",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-02T11:46:40Z"
   }
  ]
 }
