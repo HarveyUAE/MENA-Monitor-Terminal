@@ -1,134 +1,124 @@
 {
  "version": 2,
- "generatedAt": "2026-12-02T00:46:38Z",
+ "generatedAt": "2026-12-02T07:00:54Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-02",
-  "title": "Hormuz Attacks Lift Oil; Beirut Clashes Follow Hezbollah Explosives Referral",
-  "bottomLine": "Escalating maritime and cross-border strikes continue to exert upward pressure on energy markets, while Lebanese domestic stability faces sharp strain following a soldier's death during pro-Hezbollah protests. Gulf states are simultaneously reinforcing bilateral defense coordination as Iranian and Houthi military actions persist across multiple fronts.",
-  "onePara": "Crude prices rose roughly two dollars per barrel following fresh attacks on shipping in the Strait of Hormuz, compounding regional security risks as Iran's Islamic Revolutionary Guard Corps Navy threatened imminent steps to counter a US blockade. In Lebanon, cabinet action referring a Hezbollah-linked explosives smuggling case to the judiciary triggered widespread riots and the death of a soldier in Beirut. Concurrently, intense combat erupted across Yemen alongside Houthi missile and drone strikes targeting southern Saudi Arabia and Riyadh. In response to mounting regional tensions, Saudi Arabia and Qatar concluded a bilateral defense coordination pact, while US lawmakers moved to restrict funding for the conflict with Iran.",
+  "title": "Hormuz Shipping Attacks and Houthi Strikes Drive Escalation Across MENA",
+  "bottomLine": "Crude prices rose following shipping attacks in the Strait of Hormuz as Iran prepared countermeasures against the US blockade. Concurrently, Gulf monarchies are formalizing collective defense mechanisms while facing sustained cross-border drone and missile salvos from Yemen. In Lebanon, cabinet moves against Hezbollah arms smuggling ignited deadly street clashes in Beirut.",
+  "onePara": "Fresh attacks on shipping in the Strait of Hormuz have pushed oil prices higher, accompanied by threats from Iranian naval officials to counter the US blockade. Gulf states are responding by deepening military integration, with the GCC establishing a forward command center in Kuwait and Saudi Arabia concluding a bilateral defense pact with Qatar. Regional defense networks remain under severe strain after Saudi forces intercepted Houthi cruise missiles and drones targeting Riyadh, Jazan, and the Eastern Region. In Beirut, the Lebanese cabinet's decision to prosecute a Hezbollah-linked explosives case sparked violent protests that left a soldier dead. Meanwhile, settler arson attacks on Christian holy sites across the West Bank triggered Vatican condemnation as Israeli strikes in Gaza persisted despite discussions on foreign peacekeepers.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate remains at a roughly even chance (48%), as Iranian threats to challenge the US blockade and active Gulf maritime targeting offset diplomatic off-ramps.",
+    "t": "An armed US–Iran stalemate remains the most likely baseline (48%), but repeated Strait of Hormuz shipping disruptions and Iranian vows to challenge the US blockade keep risks of contained attrition (50%) high.",
     "conf": "moderate"
    },
    {
-    "t": "A Saudi–Houthi truce is unlikely (15%), as renewed Houthi missile strikes near the Saudi border and cross-border attacks on Saudi infrastructure indicate expanding hostilities.",
-    "conf": "low"
+    "t": "Gulf Cooperation Council states are very likely to accelerate operational coordination and shared air defenses following successful missile interceptions over Riyadh and past drone penetrations in Kuwait.",
+    "conf": "high"
    },
    {
-    "t": "Beirut street unrest is likely to persist or escalate following the death of a Lebanese soldier and the government's referral of the Hezbollah-linked explosives case to the Judicial Council.",
+    "t": "A Saudi–Houthi truce is unlikely (15%) in the near term as Yemeni coalition forces launch broad counter-strikes across multiple governorates while Houthi forces maintain deep-strike campaigns inside Saudi Arabia.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Maritime and Energy Disruptions",
+    "h": "Gulf Security and Energy Shipping",
     "points": [
      {
-      "t": "Al Jazeera Arabic reported oil prices increased by roughly two dollars per barrel on Tuesday as attacks on vessels in the Strait of Hormuz outweighed indications of improving crude supply.",
+      "t": "Arab News, Zawya, and Reuters reported that crude oil prices rose following attacks on commercial shipping transit through the Strait of Hormuz.",
       "s": [
-       0
-      ]
-     },
-     {
-      "t": "An IRGC Navy official stated that Iran will soon execute plans to confront a US blockade, Asharq Al-Awsat and Reuters reported.",
-      "s": [
+       0,
        1,
        2
       ]
      },
      {
-      "t": "AP News and Arab News reported that a sanctioned Russian cargo vessel sank off Egypt's coast after coming under attack.",
+      "t": "Asharq Al-Awsat reported that Iran's Islamic Revolutionary Guard Corps Navy warned it will soon implement plans to challenge the US blockade.",
       "s": [
-       3,
-       4
+       3
       ]
      },
      {
-      "t": "Emirates Global Aluminium restored 75 percent of smelter operations following an Iranian attack, according to Arab News.",
+      "t": "Asharq Al-Awsat and The National reported that coalition air defenses intercepted two cruise missiles fired at Riyadh, eleven drones launched at the Eastern Region, and a ballistic missile aimed at Jazan.",
       "s": [
+       4,
        5
       ]
-     }
-    ]
-   },
-   {
-    "h": "Lebanese Domestic Flashpoints",
-    "points": [
+     },
      {
-      "t": "Al-Monitor and Reuters reported that the Lebanese cabinet referred 13 individuals accused of smuggling explosives for Hezbollah to the country's highest court, the Judicial Council.",
+      "t": "Amwaj.media and Al Jazeera reported that the GCC agreed to stand up a forward command center in Kuwait, while Saudi Arabia and Qatar signed a bilateral defense coordination agreement amid the wider Iran conflict.",
       "s": [
        6,
-       7,
+       7
+      ]
+     },
+     {
+      "t": "Arab News noted that Emirates Global Aluminium has restored 75 percent of smelter operations following a prior Iranian attack.",
+      "s": [
        8
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Lebanon Civil-Military Friction",
+    "points": [
      {
-      "t": "Hezbollah supporters rioted, blocked major roads across Beirut, and clashed with security forces, resulting in a Lebanese soldier being run over and killed, according to AP News and Al Jazeera English.",
+      "t": "L'Orient Today, Al-Monitor, and other outlets reported that the Lebanese cabinet referred a seized Hezbollah explosives shipment to the Judicial Council, sparking major unrest and road blockades in Beirut.",
       "s": [
        9,
-       6,
        10,
-       11
-      ]
-     },
-     {
-      "t": "The Times of Israel reported that Lebanon's prime minister condemned the soldier's death as a criminal act amid escalating political tension.",
-      "s": [
+       11,
        12
       ]
-     }
-    ]
-   },
-   {
-    "h": "Yemen and Regional Cross-Border Warfare",
-    "points": [
+     },
      {
-      "t": "France 24 reported that a Houthi missile attack killed at least 60 Yemeni soldiers and wounded over 150 near the Saudi Arabian border.",
+      "t": "Al Jazeera and AP News reported that a Lebanese soldier was killed after being struck by a vehicle during clashes between army units and pro-Hezbollah demonstrators.",
       "s": [
-       13
+       9,
+       13,
+       14,
+       15
       ]
      },
      {
-      "t": "Coalition air defenses intercepted cruise missiles launched at Riyadh, while a drone attack hit a fuel station in Khamis Mushait, Asharq Al-Awsat reported.",
+      "t": "The Washington Post and Asharq Al-Awsat noted that a United Nations inquiry concluded there are reasonable grounds to believe Israel committed war crimes in Lebanon.",
       "s": [
-       14
-      ]
-     },
-     {
-      "t": "Yemeni government forces launched counterattacks on Houthi-held areas amid 576 strikes reported against militia positions, according to Al Jazeera English and Arab News.",
-      "s": [
-       15,
-       16
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Regional Diplomacy and Legislative Moves",
-    "points": [
-     {
-      "t": "Al Jazeera English reported that Saudi Arabia and Qatar signed a defense pact to boost joint coordination amid regional escalation.",
-      "s": [
+       16,
        17
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Levant and Regional Flashpoints",
+    "points": [
      {
-      "t": "Senate Democrats drafted legislative language for the continuing resolution aimed at blocking funding for the US-Israel war against Iran, according to Bloomberg and Breaking Defense.",
+      "t": "Al-Monitor and AP News reported that the Vatican condemned arson attacks by Israeli extremist settlers targeting two churches and a monastery in the West Bank.",
       "s": [
        18,
-       19
+       19,
+       20,
+       21
       ]
      },
      {
-      "t": "US President Donald Trump stated that Turkey has agreed to discard its Russian missile defense systems to clear the way for F-35 fighter jet acquisitions, Al-Monitor and Reuters reported.",
+      "t": "Asharq Al-Awsat and The National reported that Israeli fire killed five in Gaza, even as a Palestinian committee prepared relief operations following an agreement to permit foreign peacekeepers.",
       "s": [
-       20,
-       21,
-       22
+       24,
+       25,
+       26
+      ]
+     },
+     {
+      "t": "AP News and Arab News reported that a sanctioned Russian cargo vessel sank off Egypt's coast after being attacked, while the Financial Times highlighted covert Ukrainian operations targeting Russian assets in Libya.",
+      "s": [
+       27,
+       28,
+       29
       ]
      }
     ]
@@ -136,37 +126,138 @@
   ],
   "implications": {
    "investors": [
-    "Strait of Hormuz disruptions and strikes on maritime traffic off Egypt will likely sustain elevated shipping insurance costs and crude volatility.",
-    "Industrial operations in the Gulf remain exposed to direct infrastructure targeting despite partial recovery milestones like Emirates Global Aluminium's restart."
+    "Heightened maritime risk premiums in the Strait of Hormuz will keep near-term crude and product tanker freight rates volatile.",
+    "Downstream and industrial operators in the Arabian Gulf face continued physical security hazards, highlighted by restored but vulnerable infrastructure."
    ],
    "policy": [
-    "The Lebanese government faces acute civil and security instability as judicial actions on Hezbollah arms shipments trigger direct confrontation on the streets.",
-    "Saudi Arabia and Qatar are prioritizing unified Gulf defense coordination in response to persistent cross-border drone and missile strikes."
+    "GCC defense planners are expediting combined command-and-control frameworks to compensate for gaps in intercepting low-altitude drones and cruise missiles.",
+    "The Lebanese government's legal measures against Hezbollah arms transfers risk triggering prolonged civil unrest and destabilizing the Lebanese Armed Forces."
    ]
   },
   "watch": [
-   "Implementation of declared IRGC Navy countermeasures against the US blockade in Gulf waters.",
-   "Potential escalation of pro-Hezbollah protests and road blockades in Beirut following the Judicial Council referral.",
-   "US Senate deliberations regarding funding restrictions on Iran War operations in upcoming budget legislation.",
-   "Further Houthi missile launches against Saudi military and critical infrastructure targets.",
-   "Developments regarding Turkey's reported agreement to divest its Russian S-400 systems."
+   "Retaliatory moves by Iran's Revolutionary Guard Corps Navy against commercial traffic or US naval forces near Hormuz.",
+   "Protest escalation and military deployment across Beirut following the Lebanese soldier's death.",
+   "Follow-up Houthi long-range strikes against targets in Riyadh and the Eastern Province.",
+   "Legislative progress in the US Senate regarding proposals to restrict funding for operations against Iran.",
+   "Deployment timelines for proposed foreign peacekeepers entering the Gaza Strip."
   ],
   "questions": [
-   "Will Hezbollah deploy armed or sustained street pressure to force the Lebanese cabinet to withdraw the Judicial Council referral?",
-   "What specific operational forms will the IRGC Navy's planned countermeasures against the US blockade take?"
+   "What specific measures will the IRGC Navy employ to counter the US blockade in the Gulf?",
+   "Will Lebanese political factions maintain judicial prosecution of Hezbollah despite street violence?",
+   "How quickly will the newly established GCC forward command center in Kuwait become operationally integrated?"
   ],
   "sources": [
    {
-    "t": "Al Jazeera Arabic: النفط يرتفع متأثرا بهجمات مضيق هرمز",
-    "url": "https://www.aljazeera.net/ebusiness/2026/12/1/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%8a%d8%b1%d8%aa%d9%81%d8%b9-%d9%85%d8%aa%d8%a3%d8%ab%d8%b1%d8%a7-%d8%a8%d9%87%d8%ac%d9%85%d8%a7%d8%aa-%d9%85%d8%b6%d9%8a%d9%82-%d9%87%d8%b1%d9%85%d8%b2?traffic_source=rss"
+    "t": "Arab News (via Google News): Oil prices extend gains on shipping attacks in Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVGtwT01DR05tUEl3OHNJNlFUNFhyM0JiMjJkMWYzMVdWSl9kdkt1enFJaUNJMEtHV1ZoaHZNajViYTZxMnNvRlhHZDN1aUJwVnJnaWtxdjhxOTdZRTNUU3d0QkowV2pZcnBDZERQeTJUclktWk56ZllGSm9ZVVVQSGF0cFh3WkJFUHczcklabUNHUnllOGF3N3FycFBKcEE1bm91VFF3?oc=5"
+   },
+   {
+    "t": "Zawya (via Google News): Oil prices extend gains on shipping attacks in Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd01aRzF3akt1RHEzZ0lTQlNNMEcxLWZZOFk4NmQ2QVNKUkk4dS0tV09oRS03REUtWUtaT19sY2d4SlJhX0hLXzBKd1dkMTh0T2xpblVPZy05VGU0OW1CZ004VS1HNTh3aUpldzhidlktQUJmdjhBWEJ1RzVNWEVtYURFZHdGTk5ncnFvQVdoUlliY0JhUV9sdjRMUkdKS1pWU2g0LWoyU1Q?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Oil prices extend gains on shipping attacks in Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcEVoM21IS29VaHgzLVJ1Z1VtWUdrOE5RcnVCN21JMkw3bUxESmwtdVZzYzNuYnladW1icDZjQlhCVWVSQjdSYndoNkQ3RUxYX0tCOGZnZnAwSWRHN1NabF9tQXNfTnluNWFPXzVfdnk5STlKcW5VcEQzRHE1WmNHT1F5NUVMZ2pPa3djcEhtcEZ1Z0k3QV9CaGZCeDg2NHd4dURQRlpHQXBsZw?oc=5"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): Iran Will Soon Carry Out Plans to Counter US Blockade, Guards’ Navy Official Says",
     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNy1KNlJLYkI1SWJxY3k2MGlQWkVrR3dxWjQ4UkxEM3pBSWxNQTY1SDJlNGRiX0ZWdFhDZHdNTHJiYVg5bHhQSktjMkRfMjljcFU2am5jVlQxc05nQ2dWOVRhREZNckJldG1EN204bzdFeWZ0cks2dGFuUFdCa19TUElSMXRqVW9Jelg2eXF1UEdxcUctd0ZmR1lGdEY5dU5TOWtfMHdab0FiTUZPQnE4U3FZMkYyZ1lobGdWcVhUVUZFbDZK?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Iran will soon carry out plans to counter US blockade, Guards' navy official says",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPODMtbVRRUjladG5fU0Eyc1J0VG9QX2haOTRZSkhDRzZUaFVqUV9BQ1pCXy1ESW9YOVVJck5Na0xaRWxOcDFzZUdrOTBEby1fT3poVVZPcjhwbTY0bHQ4b1UzVHUwT3Y3N21ZV3dCSUEzbjVTSmFoM3RScnVWUS02UDFUUkFiX2RmdlpXM1RaNGN4TXNKNGpMQnF4aGZJSU4yZmlYVjU5UXZWU3RFYnJBMFdJc0Y0SzhQdl9vY3oyQ2hQcmhrbHNyQmd3?oc=5"
+    "t": "The National: Middle East latest: Saudi air defences intercept Houthi ballistic missile targeting Jazan region",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/02/live-iran-war-saudi-arabia-houthis/"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Coalition Intercepts 2 Cruise Missiles Fired at Riyadh, 11 Drones Launched at Eastern Region",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMVhqTUpxZ1dDWE5yUk5yTEdTcmpPV05vNE5pbTZjTFl2MjFzbnRsUGg5S1A0SGhXN0hsdEdUa0Y0b2Y5a19JdmpxN0lNUzd2eDI5aVpFUGRNTUNlb0hCaDNqUXl3bUhpTW4yQklKVmRQSXZXMy1NRFZYT1RNVXA2cWVZWUgtT2VsU1hhUXZSTnU0enBZaWl4bW4xNGlxbk1EUVc5eHZXTlJaYTY0T2xwbG9jZHROVmRoODNjQkYzRm9sQUE?oc=5"
+   },
+   {
+    "t": "Amwaj.media: GCC pushes toward ownership of collective defense",
+    "url": "https://amwaj.media/en/article/gcc-pushes-toward-ownership-of-collective-defense"
+   },
+   {
+    "t": "Al Jazeera English: Iran war live: Saudi Arabia, Qatar sign defence pact for joint coordination",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/2/iran-war-live-saudi-arabia-qatar-sign-defence-pact-for-joint-coordination?traffic_source=rss"
+   },
+   {
+    "t": "Arab News (via Google News): Emirates Global Aluminium restores 75% of smelter operations after Iranian attack",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNV3Q4aGJNUjBGWXdmSGJLVi16TnBKcWk5U0RDcXF2M3dDU24yXzdYVFVDNDFHSEE1UktxUEtJQ0w3a3B1NWg0enY0Z0M0cmZCMnAwU2tjRXFRQ1kxbndRdmduU0t4amREWjM4MkszRUR3ZXIxY1hVRE1VM0xrelI1YjR1LVRzZHZ5ZmF2MlRiTEU4WjI5RmJtSG9sZUM1NmVoVEx5cFdXMkM2c2VXeFlMcldNLXVZd2NweWY1MWdzUUM3OXc?oc=5"
+   },
+   {
+    "t": "L'Orient Today (via Google News): Cabinet refers Hezbollah explosives smuggling case to Judicial Council; supporters clash with army; soldier killed after car struck him during protests: Everything you need to know this Wednesday",
+    "url": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxNOTFfWkFTS1dpQXJROE15djl6ckQ4UVltUTB5TUZhUTh4b1N5QW9HdmpSUExka1JmNGotS0k3REdGS2lXODUtRXhrOFN5bU43MWxqTzlFZ0hZSmMwWXRxcGJfSUp1LVFnSjdENTNoZTVmT3Z4YjJkQTlfSHlVTndJUG1LY0d1eWxEOUplZUI2X0ZnWWs0cWw2elVwNFVRYWR1aFdzWm9pUGpBSjV4YnVxZkZJcWxoQVU5eWx0anBqVUc5QW9BeGxKOTAwNVNjNG95STBVcnR5eXd0cjctMGsta3NDeHhOSHdFSHdfUFhReTZsNFJFa1NYTXdWdERvbUR3VVIxeWtGckZ6Y0taclBtMVpfTUdPNjlGLWFOeVNobFcxWVhIaDU4QWM5OWZaMEdCZWdHRnBTdFl5WjN0anZNak42OVFPNTMtaUNnRTRZb0w4cWp0c2p1YVhHZGVLa1RxQVdR?oc=5"
+   },
+   {
+    "t": "Khaleej Times (via Google News): Lebanon govt hardens stance on Hezbollah; soldier killed in street protests",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcUdLZDRNVmxteXFjSnlFYUljamdibDdnNE1DV3pQMGpBdWg5RjJIME1Cc190RzNkVDhSRDhBdnF4OXh5Tm1EWWVMYkNJSkVucDd6N1FRWmhORzBwN2d5U3l3V2k0T3hvd3F6dDZ0QlhfTzJiRVlYX1lXb1UwUnM1S01La0RWNG5ncHM1QTV6cnZKN3AwOXfSAZ4BQVVfeXFMTmducVBiYzNwYkNPdHdvQlBXbmNsWWloVWN4N1lTQms3a19QTnR6OG5rVngyNnhCS2d6T0hOaGRSZ1B4cnZtR0NjX19aZEVUNFlDaGhEM0d6amhzV1pYTWZLVjJoeUJQMDlPR09XZktoaUFQbnA0aVE1dG5McS0xNi1XNDBDbG10dlQ0eDhnX0lQMW5yUTNVaGFmQkhlalE?oc=5"
+   },
+   {
+    "t": "Al-Monitor: Lebanon: Soldier killed as Hezbollah supporters riot, block roads in Beirut",
+    "url": "https://www.al-monitor.com/originals/2026/12/lebanon-soldier-killed-hezbollah-supporters-riot-block-roads-beirut"
+   },
+   {
+    "t": "AP News (via Google News): Hezbollah supporters block roads, clash with security forces over weapons vote",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNS3gyTVZSYmNydmtHRkd5VzB6ZEEwS3JqVmtMd1JGaGdEemxEQ0p0NjNDMndhelNUcFF1ZkxfTTdGaURodElZd2JTZzFHNDFuRGMxQ2F6MUc5ZEtKMXpRWG5Oc05DZFpZejRqemFtdmFMSzNKQVB6bmZ5YjN0VjNFYTlvdVpvQy0yODFLQ3hxQ3d2YUpBeUQtU2pBTUxudnVIa2FkalRRbDFQUUJSbzlFTnptRHNmZU52Z1FXQnJ0Q1J5dGtGbkNreW9acjY2X0Zk?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Lebanese soldier killed during Hezbollah protests",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/2/lebanese-soldier-killed-during-hezbollah-protests?traffic_source=rss"
+   },
+   {
+    "t": "AP News (via Google News): Soldier killed during Hezbollah supporters' protests as Lebanon Cabinet decides on weapons case",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ2pkQ2FkbXJlY1o4VW1mTVNpT2ZZU0JhN3NWM2U3NllmeTlZMS14SlZtdWFKYVhPbTVjZzBnSlUwTnNtTnlrVzVzN1l0R0pIb0luOFA0bWcyZnNyNXVtczl5dXgycXdXRl9hQnRQZFhxRmlsOE9ES3RIMTI2ZDBLcUpFYk53dnVzQW1VUDB0dC1iVEdXeFBScWFMNjZxNE9xTnBRY1plR04zMWZ0Y0E?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Lebanese soldier killed during pro-Hezbollah rally in Beirut",
+    "url": "https://www.aljazeera.com/news/2026/12/1/protests-erupt-as-lebanon-refers-hezbollah-case-to-judicial-council?traffic_source=rss"
+   },
+   {
+    "t": "The Washington Post (via Google News): U.N. cites ‘reasonable grounds to believe’ Israel committed war crimes in Lebanon",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNM0RDOUk0NEdxOGdZcFNZS1ctTlFhM1JiOUlnQW5MN2tSVTVYSjNRXzNVcTBTVDNnRFVMaWtDZlpiNVc3NDE2N3ZMLVBEcy1maEw4TGpsTDFQMEt1N0hvQTl2MXVDNXhtdG9VWk5jOGF1bTFVU0pWX0h4bXlKQ1RfNHI4akgwZWozZ05iemZGb2JYanRTQUhTeXR5YmFPQUJBeVRJQmRQTU5sTHBNZ0lSNG5WcjE5MXZzb2ZRYw?oc=5"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Israel Committed War Crimes of Murder and Forcible Transfer in Lebanon, UN Investigation Says",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRFNJSEhjUDBGelo4VThfUENsRHppTE05NFdkaWVQSElwbkJFSnZJZHlYU08wajlxR014WFdMVm9mb3cwMDJtRnFpX1FvWnZveklucWlmYnRGSFcwdjNrNDBDVzJ6ZUc1c0JYR0VZeHR5VkVjYk43OXBkTjhZQVlPVnBRUXJVblJoa25xTmRZNjliNlBCVlp5OVE1TDBIS0tRWW8zUDYtaWJ6aXlzcG42a1dGMA?oc=5"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Israeli Settler Attacks on West Bank Churches Spark Outcry",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0hlTkg0OFZzUlhqQnA1cFZKTEx4MXhPeE5wazBpSF82d2ZmN0k1dXZBcU9RMlQ1YUppdk9fNEdpaHdhWDl0czhvRHgyRzF4YWxmY2VhX1hBX0R6SGRwcU13bnVULTVkbTBrbHE1WEFIcDJubGVPZmlFWkQwOEdIWVZyXzVYLUliaTJCaGVyR1lUQ3BFY0t5MkJEcDA1MENHT2VR?oc=5"
+   },
+   {
+    "t": "Al-Monitor: Vatican condemns Israeli settler attacks on West Bank churches",
+    "url": "https://www.al-monitor.com/originals/2026/12/vatican-condemns-israeli-settler-attacks-west-bank-churches"
+   },
+   {
+    "t": "Reuters (via Google News): Vatican condemns Israeli settler attacks on West Bank churches",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMFIzaVJLUVhLYi1hTmhla0tOeXJ3YldVU254OF9ZLU43MVN1bmJTcDB6NU5yZGJjZnRaU0REMWRXRzZPeFN2SUxFWTVTMDVMaDQ5enpiWjg5QllGV2xKenBuVnE3VjBKNDQ5TXRWQzFyaGVJZGZiZjdkWGEydlBTcm13NHMtV25zT0hSenZCTkhIZjNzOWpFWk1jTy0tZGJOV1hB?oc=5"
+   },
+   {
+    "t": "BBC News: Inside a West Bank church set on fire by Israeli extremists",
+    "url": "https://www.bbc.co.uk/news/videos/cx62pljm88y2o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "t": "Al Jazeera English: Pastor’s defiant message after Israeli settlers attack his church",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/1/pastors-defiant-message-after-israeli-settlers-attack-his-church?traffic_source=rss"
+   },
+   {
+    "t": "AP News (via Google News): 2 churches and a monastery attacked in the West Bank as Israeli settler violence surges",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQOHl6SXVzOGFSOWhPQmNfNHVLZlpTcE4wOHZVR1VyTmNVODFvaF91eDVncG5FZ3lWd0xNaGpaS1Y2aHlJSzh6aFhMZ1ZkSU5RNnVxUUZaSlJiVjJUVG1CcG4zcVNTN0xNNDUxaDFRT1ZuX25JOEhURDladlBqVWRrU1JjcW5vV2pvUmhwcEdSbEFoaFlVNFI4TEZ6ejVmU1JCNGc?oc=5"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Israeli Fire Kills Five in Gaza Despite Deal to Send in Foreign Peacekeepers",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcHBvcDJyVk1KZEVqUl83c2xaTHpJcTFfOUp1NnpmLUdUdW5UdGpfcmJPMGZ2UkN0TXpjaHJVTXNJS3NDRUU3c2dicHdpV1IyNXp5NFA5Z002ZmFUME93Z1J2VWhRai0wejdqTFhUTzMtTFZpLWNjQnV4c0NSN2RESFE5b1J1U2pyNFIwRElNWnNrcUlHX1hDYXF5MUgzZXhkVGtWWjB1VGlFVUxfUWZGWmUxZw?oc=5"
+   },
+   {
+    "t": "The National: Gaza's shadow government draws up plans for emergency relief",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/02/gazas-shadow-government-draws-up-plans-for-emergency-relief/"
+   },
+   {
+    "t": "Al Jazeera English: Israeli attacks kill four in Gaza as UK urges entry of more aid",
+    "url": "https://www.aljazeera.com/news/2026/12/1/israeli-attacks-kill-five-in-gaza-as-uk-urges-entry-of-more-aid?traffic_source=rss"
+   },
+   {
+    "t": "Financial Times: Ukraine’s shadow war in the Mediterranean",
+    "url": "https://www.ft.com/content/e1856f52-c546-4e3a-b7d9-59169351ee94?syn-25a6b1a6=1"
    },
    {
     "t": "AP News (via Google News): Sanctioned Russian cargo ship said to have sunk off the coast of Egypt after coming under attack",
@@ -175,78 +266,6 @@
    {
     "t": "Arab News (via Google News): Sanctioned Russian cargo ship said to have sunk off the coast of Egypt after coming under attack",
     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQakNwbWZtdHFaZ2hsbzdSelExcl9lWXk0WEk0QWxZUDI5WFZxLXE4alA0V0pwWm9HUHpvMGxvWl90Um5laDNlZjFxZG5qb0NJLW05TkdEWF9Ld3NzRml3TEhQT3NZbDBFX0lqN0hDWE1MeVRzQU1BdEZReUtuUlBLRVVnd3E1M0VGVzRtbzVaUmh0M1lYTDhSUW8wT0VYR2NOUHgxSHRkWnF2VWFsSDI0QWJaWGM2cTMxVk01NXVJREhnQ2FRU3REd1BOaWFBS202?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Emirates Global Aluminium restores 75% of smelter operations after Iranian attack",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNV3Q4aGJNUjBGWXdmSGJLVi16TnBKcWk5U0RDcXF2M3dDU24yXzdYVFVDNDFHSEE1UktxUEtJQ0w3a3B1NWg0enY0Z0M0cmZCMnAwU2tjRXFRQ1kxbndRdmduU0t4amREWjM4MkszRUR3ZXIxY1hVRE1VM0xrelI1YjR1LVRzZHZ5ZmF2MlRiTEU4WjI5RmJtSG9sZUM1NmVoVEx5cFdXMkM2c2VXeFlMcldNLXVZd2NweWY1MWdzUUM3OXc?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Lebanon: Soldier killed as Hezbollah supporters riot, block roads in Beirut",
-    "url": "https://www.al-monitor.com/originals/2026/12/lebanon-soldier-killed-hezbollah-supporters-riot-block-roads-beirut"
-   },
-   {
-    "t": "Al-Monitor: Hezbollah supporters block Beirut roads as Lebanese cabinet discusses explosives smuggling case",
-    "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-block-beirut-roads-lebanese-cabinet-discusses-explosives"
-   },
-   {
-    "t": "Al-Monitor: Lebanese government refers explosives smuggling case to judicial council, state news agency says",
-    "url": "https://www.al-monitor.com/originals/2026/12/lebanese-government-refers-explosives-smuggling-case-judicial-council-state-news"
-   },
-   {
-    "t": "AP News (via Google News): Soldier killed during Hezbollah supporters' protests as Lebanon Cabinet decides on weapons case",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ2pkQ2FkbXJlY1o4VW1mTVNpT2ZZU0JhN3NWM2U3NllmeTlZMS14SlZtdWFKYVhPbTVjZzBnSlUwTnNtTnlrVzVzN1l0R0pIb0luOFA0bWcyZnNyNXVtczl5dXgycXdXRl9hQnRQZFhxRmlsOE9ES3RIMTI2ZDBLcUpFYk53dnVzQW1VUDB0dC1iVEdXeFBScWFMNjZxNE9xTnBRY1plR04zMWZ0Y0E?oc=5"
-   },
-   {
-    "t": "AP News (via Google News): Hezbollah supporters block roads, clash with security forces over weapons vote",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNS3gyTVZSYmNydmtHRkd5VzB6ZEEwS3JqVmtMd1JGaGdEemxEQ0p0NjNDMndhelNUcFF1ZkxfTTdGaURodElZd2JTZzFHNDFuRGMxQ2F6MUc5ZEtKMXpRWG5Oc05DZFpZejRqemFtdmFMSzNKQVB6bmZ5YjN0VjNFYTlvdVpvQy0yODFLQ3hxQ3d2YUpBeUQtU2pBTUxudnVIa2FkalRRbDFQUUJSbzlFTnptRHNmZU52Z1FXQnJ0Q1J5dGtGbkNreW9acjY2X0Zk?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Lebanese soldier killed during pro-Hezbollah rally in Beirut",
-    "url": "https://www.aljazeera.com/news/2026/12/1/protests-erupt-as-lebanon-refers-hezbollah-case-to-judicial-council?traffic_source=rss"
-   },
-   {
-    "t": "The Times of Israel (via Google News): Lebanon PM condemns ‘criminal act’ after soldier killed during Hezbollah protests",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYm54ZXpfOXFVOVVzZWdrTXA2ZG1TYk9pNzlFR3pLWW1lX0tMdGYzUm1DOUFnVWtScVIybEhwcTI1YTI3amM2MWRuX1RPcmlUbmFxbWM1cGRMSnpuTnpFSjFyWFlIdGpnRVJzX1lrV2VWaDFYRWtERVdRS09aempfWUEtTjB4cmR3R3FnZDd2QzR5ZnB6ekZqUkxFZ2FJdmktenlBMm5mSFA0bHkyWm56V1lWTndtQzdEdHRKZEJXSEFsdDA?oc=5"
-   },
-   {
-    "t": "France 24: Houthi rebels kill 60 Yemeni soldiers in missile attack near Saudi border",
-    "url": "https://www.france24.com/en/middle-east/20261201-houthi-rebels-kill-60-yemeni-soldiers-in-missile-attack-near-saudi-border"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Coalition: Defenses Down Cruise Missiles Fired at Riyadh, Khamis Mushait Gas Station Targeted in Drone Attack",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcUxWMm5OcU9YMjdTNHNWR3REV05hUkJCNlFyTU9tV3FjaHVWX1U4eUlHdm9Vb3NYRWdGN0JMWUdnOVhtbkQtcFE1U3d6RjRGZ1dGRWx0ZmdUM1dxUm1hYkhQa0FDZUNsNWppWld0NS0zSUF5aS02YjJZMDRzajUzbFF4SGFPazdaY2oxUW1rMm1LaXE1QVN6N0lTOU5sYWdobE5JaEd1eUZlSkxvMVJiQVVhalpmWkItVTUw?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Yemeni government forces attack Houthi-held territory as battles spread",
-    "url": "https://www.aljazeera.com/news/2026/12/1/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread?traffic_source=rss"
-   },
-   {
-    "t": "Arab News (via Google News): Yemeni army reports 576 strikes on Houthi targets, accuses militia of attacking civilians",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVm1FNDJnMENnaDBKNjVzblhLVDlWU2lUVmNwb1Z6bk9ZSmx6MF9UU0Q0SFc1ZkhhdlhhQmlUd1I4NUV5a3NfZzVfNkhrTUFybmdLUGRPVzZxX3QzaE5SYS1zMS1PZ3YxTGN5eXgycjBhemNDTkx3S3RMM0Vtal9VcHNjSlRaRVJqcGxIQkE2NDZnMjBEV2pJU3RyM1dtaVVmdFc5ZUlXQW9obk9WWnJRQ05Pd24tSTVkdmtJNjJqN2N5V3NRX3ZLMGlsNWoxZw?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Iran war live: Saudi Arabia, Qatar sign defence pact for joint coordination",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/2/iran-war-live-saudi-arabia-qatar-sign-defence-pact-for-joint-coordination?traffic_source=rss"
-   },
-   {
-    "t": "Breaking Defense (via Google News): Senate Democrats propose adding Iran War funding restrictions to CR",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMjVRR2pqVklUdGJnU0Rwam5yTlNhbHZMSzZ0cVVZN3BueWVuS01DWTFIWG45Zk41akQ1TFNqTTh1Z1dtclZVWWpVY0hTSS1HY3k4TUROemx3cFQ3X1Z4d2J1RmhvTFJQSTM1SlNrYXB3YkF4dXdtR20wbkFENG82WWlmZTNLYlNVSjkwWVpoZUxxMENiTUNtQUxEQWRCNEt0bmZMWk9Vbw?oc=5"
-   },
-   {
-    "t": "Bloomberg: Senate Democrats Draft Proposal to Block Iran War Funding",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-01/senate-democrats-draft-proposal-to-block-iran-war-funding"
-   },
-   {
-    "t": "Al-Monitor: Trump says Turkey has agreed to get rid of Russian missile defense systems",
-    "url": "https://www.al-monitor.com/originals/2026/12/trump-says-turkey-has-agreed-get-rid-russian-missile-defense-systems"
-   },
-   {
-    "t": "Al-Monitor: Trump says Turkey agreed to get rid of Russian S-400 defenses",
-    "url": "https://www.al-monitor.com/originals/2026/12/trump-says-turkey-agreed-get-rid-russian-s-400-defenses"
-   },
-   {
-    "t": "Reuters (via Google News): Trump says Turkey has agreed to get rid of Russian missile defense systems",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRjNKOUVXQ0RjMEZWS25JUDFzTVFNTlltVHp1TWJIclNJd3F4MEFZeHBtdVlkT2lsZTNEd2JBYUNnaHh4UWVpSkY5a0J2akp3d0hlT0NMNW1IZHhVRldkc1dadXZvd1YyN1dPOGZsd2FsbkkzLVk3S0Rpd2xHOFJWMlJXLVE3X0dkT1Mtd0lKVFF4WEdrR3YwRFZaZHBBV2pzSUppazdYdUJELW4zRDNRRi0xVGNYT0VOUUgtLWp3SQ?oc=5"
    }
   ]
  },
