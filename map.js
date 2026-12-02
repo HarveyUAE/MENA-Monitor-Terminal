@@ -80,6 +80,7 @@
     return document.documentElement.getAttribute("data-theme") !== "light";
   };
   const getJson = async (url, ms = 12000) => {
+    if (url.startsWith("data/") || url==="mena-geo.json") return window.MenaTerminalFlow.json(url,true);
     const r = await fetch(url, {cache:"no-cache", credentials:"omit", signal:AbortSignal.timeout(ms)});
     if (!r.ok) throw Error(url + " " + r.status);
     return r.json();
@@ -157,7 +158,7 @@
       const current = state.view || HOME;
       const c = mapReady ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
       const z = mapReady ? map.getZoom() : current.zoom;
-      history.replaceState(history.state, "", `#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
+      window.MenaTerminalFlow.replaceCurrent(`#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
     }, 250);
   }
   const fullMapActive = () => location.hash.slice(1).split("/")[0] === "map";

@@ -156,3 +156,5 @@ html.term .event-brief .workspace-title h1 {
 @media (max-width: 760px) {
   .following-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+:is(#feed, #rfeed, #topNews, #sitList) { overflow-anchor: none; }

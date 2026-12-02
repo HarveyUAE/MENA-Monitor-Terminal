@@ -1,0 +1,172 @@
+(() => {
+  "use strict";
+
+  const routeLabels = {overview:"Watch",wires:"News",situation:"Situation",following:"Following",
+    map:"Map",theatres:"Theatres",scorecards:"Countries",countries:"Country data",brief:"Daily brief",reports:"Deep dives"};
+  const rowSelector="[data-news-key]";
+  const focusTargets=["[data-save]","[data-rd]","a[href]","button"];
+  const listIds=["feed","rfeed","topNews","sitList"];
+  const keyedRow=(list,key)=>[...list.querySelectorAll(rowSelector)].find(row=>row.dataset.newsKey===key);
+  const routeView=()=>document.querySelector(".view:not([hidden])");
+  const positions=new Map();
+  const markup=new WeakMap();
+  const pendingJson=new Map(), jsonBodies=new Map();
+  const session=Date.now().toString(36);
+  let sequence=0, current=null;
+  if ("scrollRestoration" in history) history.scrollRestoration="manual";
+
+  function focusKey(element,view) {
+    if(!element || !view?.contains(element))return null;
+    const row=element.closest(rowSelector);
+    if(row) {
+      const list=row.closest("ul,[id='sitList']");
+      const action=focusTargets.find(selector=>element.matches(selector));
+      if(list?.id && action) {
+        return {list:list.id,key:row.dataset.newsKey,action,href:element.getAttribute("href")};
+      }
+    }
+    if(element.id)return {id:element.id};
+    const href=element.getAttribute("href");
+    return href?{href}:null;
+  }
+
+  function findFocus(key,view) {
+    if(!key || !view)return null;
+    if(key.id) {
+      const node=document.getElementById(key.id);
+      return view.contains(node)?node:null;
+    }
+    if(key.key) {
+      const list=document.getElementById(key.list);
+      const row=list&&keyedRow(list,key.key);
+      return row&&[...(row.matches(key.action)?[row]:[]),...row.querySelectorAll(key.action)]
+        .find(node=>!key.href || node.getAttribute("href")===key.href);
+    }
+    return [...view.querySelectorAll("a[href]")].find(node=>node.getAttribute("href")===key.href);
+  }
+
+  function listPosition(list, preferredRow) {
+    const top=list.scrollTop, rect=list.getBoundingClientRect();
+    const header=document.querySelector(".terminal-bar")?.getBoundingClientRect().bottom || 0;
+    const pageAnchor=!top && list.scrollHeight<=list.clientHeight+1 &&
+      rect.top<header && rect.bottom>header && window.scrollY>0;
+    if(top<=0 && !pageAnchor)return {top};
+    const edge=pageAnchor?header:rect.top;
+    const bottom=pageAnchor?window.innerHeight:edge+list.clientHeight;
+    const preferred=preferredRow && list.contains(preferredRow) &&
+      preferredRow.getBoundingClientRect().bottom>edge && preferredRow.getBoundingClientRect().top<bottom;
+    const row=preferred ? preferredRow :
+      [...list.children].find(child=>child.dataset.newsKey && child.getBoundingClientRect().bottom>edge);
+    return {top,pageAnchor,key:row?.dataset.newsKey,
+      offset:row?row.getBoundingClientRect().top-(pageAnchor?0:rect.top):0};
+  }
+
+  function restoreList(list,saved) {
+    list.scrollTop=saved.top;
+    const row=saved.key&&keyedRow(list,saved.key);
+    if(!row)return;
+    if(saved.pageAnchor)window.scrollBy(0,row.getBoundingClientRect().top-saved.offset);
+    else list.scrollTop+=row.getBoundingClientRect().top-list.getBoundingClientRect().top-saved.offset;
+  }
+
+  function updateList(list,html,{reset=false}={}) {
+    const same=markup.get(list)===html;
+    if(same) {
+      if(reset)list.scrollTop=0;
+      return;
+    }
+    const active=document.activeElement;
+    const hash=location.hash;
+    const restoreFocus=list.contains(active);
+    const state=reset?{top:0}:listPosition(list,restoreFocus?active.closest(rowSelector):null);
+    const view=routeView(), focus=focusKey(active,view);
+    list.innerHTML=html;
+    markup.set(list,html);
+    restoreList(list,state);
+    if(restoreFocus) {
+      const target=findFocus(focus,view) || list;
+      if(target===list && !list.hasAttribute("tabindex"))list.tabIndex=-1;
+      target.focus({preventScroll:true});
+    }
+    if(state.key) {
+      const scroll=state.pageAnchor?window.scrollY:list.scrollTop;
+      requestAnimationFrame(()=>{
+        if(location.hash!==hash || markup.get(list)!==html ||
+          Math.abs((state.pageAnchor?window.scrollY:list.scrollTop)-scroll)>1)return;
+        restoreList(list,state);
+      });
+    }
+  }
+
+  function enter(hash,viewName,origin=document.activeElement) {
+    const oldView=routeView();
+    if(current && current.hash!==hash) {
+      const lists=listIds.map(id=>document.getElementById(id)).filter(list=>oldView?.contains(list));
+      positions.set(current.key,{y:window.scrollY,focus:focusKey(origin,oldView),
+        lists:lists.map(list=>[list.id,listPosition(list)])});
+      if(positions.size>50)positions.delete(positions.keys().next().value);
+    }
+    const previous=current;
+    const saved=history.state?.menaRoute;
+    if(saved?.hash===hash && typeof saved.key==="string" && saved.key.startsWith(session+"-")) {
+      current=saved;
+    } else {
+      let back=null;
+      if(viewName==="event" && previous) {
+        if(previous.view==="event")back=previous.back;
+        else if(Object.hasOwn(routeLabels,previous.view))back={hash:previous.hash||"#overview",label:routeLabels[previous.view]};
+      }
+      if(viewName==="markets" && hash.startsWith("#markets/chart/") && previous?.view==="event") {
+        back={hash:previous.hash,label:"Coverage"};
+      }
+      current={hash,view:viewName,key:session+"-"+(++sequence),back};
+      history.replaceState({...history.state,menaRoute:current},"");
+    }
+    return positions.get(current.key);
+  }
+
+  function restore(position,view) {
+    if(!position)return false;
+    window.scrollTo(0,position.y);
+    for(const [id,state] of position.lists) {
+      const list=document.getElementById(id);
+      if(list && view?.contains(list))restoreList(list,state);
+    }
+    const target=findFocus(position.focus,view);
+    (target?.getClientRects().length?target:view?.querySelector("h1"))?.focus({preventScroll:true});
+    return true;
+  }
+
+  function coverageReturn(){return current?.view==="event"?current.back:null}
+  function isChartReturn(href){return current?.view==="markets" && current.back?.label==="Coverage" && current.back.hash===href}
+  function replaceCurrent(hash){
+    if(current)current={...current,hash};
+    history.replaceState({...history.state,menaRoute:current},"",hash);
+  }
+  function replaceCoverage(hash){
+    if(!current||current.view!=="event")return location.replace(hash);
+    replaceCurrent(hash);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
+
+  function json(url,revalidate=false) {
+    if(pendingJson.has(url))return pendingJson.get(url);
+    const pending=(async()=>{
+      try {
+        const response=await fetch(url,{cache:revalidate?"no-cache":"default",signal:AbortSignal.timeout(8000)});
+        if(!response.ok)return null;
+        const raw=await response.text();
+        const cached=jsonBodies.get(url);
+        if(cached?.raw===raw)return cached.value;
+        const value=JSON.parse(raw);
+        if(!jsonBodies.has(url)&&jsonBodies.size>=24)jsonBodies.delete(jsonBodies.keys().next().value);
+        jsonBodies.set(url,{raw,value});
+        return value;
+      } catch {return null}
+    })().finally(()=>pendingJson.delete(url));
+    pendingJson.set(url,pending);
+    return pending;
+  }
+
+  window.MenaTerminalFlow={enter,restore,coverageReturn,isChartReturn,replaceCurrent,replaceCoverage,updateList,json};
+})();

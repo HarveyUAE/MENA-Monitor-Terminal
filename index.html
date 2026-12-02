@@ -517,7 +517,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="stylesheet" href="terminal.css?v=20261202b">
 <link rel="stylesheet" href="overlays.css?v=reading">
-<link rel="stylesheet" href="reading.css?v=markets">
+<link rel="stylesheet" href="reading.css?v=flow">
 </head>
 <body>
 
@@ -1022,17 +1022,20 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
+<script src="terminal-flow.js"></script>
 <script src="english-coverage.js"></script>
-<script src="briefings.js?v=markets"></script>
+<script src="briefings.js?v=flow"></script>
 <script src="following.js?v=english"></script>
-<script src="market-chart.js?v=20261202c"></script>
+<script src="market-chart.js?v=reading-flow"></script>
 <script src="commodities.js?v=20261202b"></script>
-<script src="situation.js?v=20261202b"></script>
+<script src="situation.js?v=reading-flow"></script>
 <script src="map-data.js"></script>
-<script src="map.js?v=20261202d"></script>
+<script src="map.js?v=reading-flow"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
+const terminalFlow=window.MenaTerminalFlow;
+const getSiteJson=terminalFlow.json;
 /* Shared JSON loader: one in-flight/recent request per path (map.js and others reuse it). */
 (()=>{const cache=new Map();
 window.menaSiteJson=(path,{maxAgeMs=60000}={})=>{
@@ -1176,18 +1179,21 @@ let pendingCountry=null;
 let routedView;
 function route(){
   const dialog=activeModal();
+  const v=curView();
+  const position=terminalFlow.enter(location.hash,v,modalOrigins.get(dialog)?.element || document.activeElement);
   if(dialog?.id==="drawer")closeDrawer({navigating:true});
   else if(dialog?.id==="cmd")closeCmd();
   else if(dialog?.id==="kbdDlg")closeKbd();
   else if(dialog?.id==="exportDialog")closeExport();
-  const parts=location.hash.slice(1).split("/");const v=curView();document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("deskMenu").open=false;
+  const parts=location.hash.slice(1).split("/");document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav();$("deskMenu").open=false;
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
-  if(v==="wires" && parts[1]==="saved") {resetNewsFilters();ntriage="saved";renderNews()}
+  if(v==="wires" && parts[1]==="saved") {if(!position)resetNewsFilters();ntriage="saved";renderNews({reset:!position})}
   if(v==="brief"&&parts[1]){selDate=parts[1];renderBrief()}if(v==="reports"&&parts[1]){selRep=parts[1];renderReports()}
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
-  if(location.hash&&(v!=="situation"||routedView!==v)){
+  const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
+  if(!restored && location.hash&&(v!=="situation"||routedView!==v)){
     const target=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]):"";
     if(target==="breakevens")$("marketFinance").open=true;
     if(target==="chokepoints")$("marketChokepoints").open=true;
@@ -1200,6 +1206,10 @@ function route(){
   routedView=v
 }
 addEventListener("hashchange",route);
+document.querySelector('a[href="#mainc"]')?.addEventListener("click",event=>{
+  event.preventDefault();
+  $("mainc").focus();
+});
 $("deskMenu").addEventListener("keydown",event=>{
   const menu=event.currentTarget;
   if(event.key!=="Escape"||!menu.open)return;
@@ -1292,7 +1302,7 @@ function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.thea
   store.set("menaSeenLevels",Object.fromEntries(T.map(t=>[t[0],lv(t[0])])))}
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="font-size:12.5px;margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
-function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}" data-wire-url="${esc(x.url)}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<a class="wire-coverage" href="${esc(coverage)}">Full coverage</a>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);return `<li data-news-key="${esc(itemKey(x))}" class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}" data-wire-url="${esc(x.url)}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<a class="wire-coverage" href="${esc(coverage)}">Full coverage</a>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
 const MATERIAL_WIRE=/\b(intercept\w*|strike\w*|attack\w*|missile\w*|drone\w*|ceasefire|blockade|sanction\w*|designat\w*|suspend\w*|reopen\w*|clos(?:ed|ure|ing)|disable\w*|seiz\w*|(?:killed|kill)\b|resign\w*|elect\w*|default\w*|downgrade\w*|rate (?:cut|hike)|sukuk|IPO|outage|halt\w*|peace deal|central bank)\b/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -1346,14 +1356,9 @@ function renderTopNews(){
   const html=picks.slice(0,priority?8:16).map(({lead,primary,origins})=>{
     const evidence=primary?"Primary source":origins>1?`${origins} identified reporting origins`:"";
     const meta=[lead.source,lead.tag,evidence].filter(Boolean).join(" · ");
-    return `<li class="item"><a class="t" href="${esc(window.MenaBriefings.wireHref(lead.url)||"#wires")}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</a><div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span></div></li>`;
+    return `<li class="item" data-news-key="${esc(itemKey(lead))}"><a class="t" href="${esc(window.MenaBriefings.wireHref(lead.url)||"#wires")}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</a><div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span></div></li>`;
   }).join("")||`<li class="empty">${siteFeed||news.length?"No "+(priority?"priority headlines in 12 hours.":"headlines in 24 hours."):"Waiting for headlines."}</li>`;
-  const list=$("topNews");
-  if(list.innerHTML!==html){
-    const current=list.contains(document.activeElement)?document.activeElement.dataset.wireUrl:null;
-    list.innerHTML=html;
-    if(current)list.querySelector(`[data-wire-url="${CSS.escape(current)}"]`)?.focus({preventScroll:true});
-  }
+  terminalFlow.updateList($("topNews"),html);
 }
 document.querySelector(".wire-modes").addEventListener("click",event=>{
   const button=event.target.closest("[data-watch-wire]");
@@ -1991,7 +1996,7 @@ function resetNewsFilters(){
   ntag="All";nth="all";nsev=1;nlab="all";nctry="all";ntriage="all";nhideAgg=false;nPrimaryOnly=false;nq="";
   if($("nq"))$("nq").value="";
 }
-function renderNews(){syncNewsFilters();const q=nq.trim().toLowerCase();
+function renderNews({reset=false}={}){syncNewsFilters();const q=nq.trim().toLowerCase();
   const L=news.filter(x=>{
     if(ntriage==="tier1"&&!/^[AB]/.test(String(x.grade||"")))return false;
     if(ntriage==="unread"&&isRead(x))return false;
@@ -2006,28 +2011,28 @@ function renderNews(){syncNewsFilters();const q=nq.trim().toLowerCase();
     return true});
   const cl=filteredEvents(L).filter(c=>!nPrimaryOnly||eventPrimaryRecords(c).length);kbdWireIdx=-1;
   $("newsCount").textContent=news.length?`${cl.length} events · ${cl.reduce((total,c)=>total+c.matchCount,0)} matching reports`:"";
-  $("feed").innerHTML=cl.length?cl.map(c=>newsC(c)).join(""):`<li class="empty">${news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":"No items match the current filters."):"The wire fills at the next refresh."}</li>`;
+  terminalFlow.updateList($("feed"),cl.length?cl.map(c=>newsC(c)).join(""):`<li class="empty">${news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":"No items match the current filters."):"The wire fills at the next refresh."}</li>`,{reset});
   const wk=Date.now()-7*864e5,cnt={};news.forEach(x=>{if(new Date(x.t)>wk)cnt[x.theatre]=(cnt[x.theatre]||0)+1});const mx=Math.max(1,...Object.values(cnt));
   $("vel").innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button class="vrow" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}"><span>${esc(TM[id]?.[1]||id)}</span><div><div class="vbar" style="width:${(c/mx*100).toFixed(0)}%;background:${RC[lv(id)]}"></div></div><b>${c}</b></button>`).join("")||`<p class="mute" style="font-size:13px">No items in the last 7 days.</p>`;renderTopNews()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
 $("nfil").addEventListener("click",e=>{
   const tr=e.target.closest("[data-triage]");if(tr){ntriage=tr.dataset.triage;
-    if(location.hash==="#wires/saved" && ntriage!=="saved")history.replaceState(null,"","#wires");
-    renderNews();return;
+    if(location.hash==="#wires/saved" && ntriage!=="saved")terminalFlow.replaceCurrent("#wires");
+    renderNews({reset:true});return;
   }
-  if(e.target.closest("#nHideAgg")){nhideAgg=!nhideAgg;renderNews();return}
-  if(e.target.closest("#nPrimaryOnly")){nPrimaryOnly=!nPrimaryOnly;renderNews();return}
+  if(e.target.closest("#nHideAgg")){nhideAgg=!nhideAgg;renderNews({reset:true});return}
+  if(e.target.closest("#nPrimaryOnly")){nPrimaryOnly=!nPrimaryOnly;renderNews({reset:true});return}
   if(e.target.closest("#nReset")){resetNewsFilters();
-    if(location.hash==="#wires/saved")history.replaceState(null,"","#wires");
-    renderNews();return}
-  const b=e.target.closest("[data-tag]");if(b){ntag=b.dataset.tag;renderNews()}
+    if(location.hash==="#wires/saved")terminalFlow.replaceCurrent("#wires");
+    renderNews({reset:true});return}
+  const b=e.target.closest("[data-tag]");if(b){ntag=b.dataset.tag;renderNews({reset:true})}
 });
-$("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews()}});
-$("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews()}if(e.target.id==="nsev"){nsev=+e.target.value;renderNews()}if(e.target.id==="nlab"){nlab=e.target.value;renderNews()}if(e.target.id==="nctry"){nctry=e.target.value;renderNews()}});
-$("vel").addEventListener("click",e=>{const b=e.target.closest("[data-velth]");if(!b)return;nth=nth===b.dataset.velth?"all":b.dataset.velth;renderNews()});
+$("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews({reset:true})}});
+$("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews({reset:true})}if(e.target.id==="nsev"){nsev=+e.target.value;renderNews({reset:true})}if(e.target.id==="nlab"){nlab=e.target.value;renderNews({reset:true})}if(e.target.id==="nctry"){nctry=e.target.value;renderNews({reset:true})}});
+$("vel").addEventListener("click",e=>{const b=e.target.closest("[data-velth]");if(!b)return;nth=nth===b.dataset.velth?"all":b.dataset.velth;renderNews({reset:true})});
 document.addEventListener("click",e=>{const sv=e.target.closest("[data-save]");if(!sv)return;e.stopPropagation();const x=news[+sv.dataset.save];if(!x)return;const on=toggleSaved(x);toast(on?"Saved headline":"Removed from saved");renderNews()});
 let mcp=null;
-function renderResearch(){
+function renderResearch({reset=false}={}){
   const select=$("researchPublisher"),picked=select.value;
   const institutions=[...new Set(research.map(item=>item.org).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const signature=institutions.join("|");
@@ -2041,12 +2046,12 @@ function renderResearch(){
   const checked=Date.parse(siteResearch?.checkedAt);
   const age=Date.now()-checked;
   $("researchChecked").textContent=checked?`${age>40*36e5?"Last checked":"Checked"} ${gulfTime(checked)}`:"";
-  $("rfeed").innerHTML=entries.length?entries.map(([x,i])=>{
+  terminalFlow.updateList($("rfeed"),entries.length?entries.map(([x,i])=>{
     const theatre=TM[x.theatre],topics=arr(x.topics).filter(t=>typeof t==="string").slice(0,2);
-    return `<li class="item"><button class="t" data-rd="t:${i}" data-wire-url="${esc(x.url||"")}">${esc(x.title)}</button>
+    return `<li data-news-key="${esc(itemKey(x))}" class="item"><button class="t" data-rd="t:${i}" data-wire-url="${esc(x.url||"")}">${esc(x.title)}</button>
       <div class="meta">${x.date?`<time datetime="${esc(x.date)}">${esc(fmtD(x.date))}</time>`:""}<span>${esc(x.org)}</span>${gradeChip(x.grade)}
       ${theatre?`<span class="pill">${esc(theatre[1])}</span>`:""}${topics.map(topic=>`<span class="pill">${esc(topic)}</span>`).join("")}</div></li>`;
-  }).join(""):'<li class="empty">No publications available for this selection.</li>';
+  }).join(""):'<li class="empty">No matching publications.</li>',{reset});
   const sources=arr(siteResearch?.sources).filter(x=>x.name&&safeUrl(x.url));
   const list=$("researchSources");
   const sourceMarkup=sources.map(x=>`<li class="item"><a class="t" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} ↗</a>
@@ -2054,7 +2059,7 @@ function renderResearch(){
   if(list.innerHTML!==sourceMarkup)list.innerHTML=sourceMarkup;
   $("researchDirectory").hidden=!sources.length;
 }
-$("researchPublisher").addEventListener("change",renderResearch);
+$("researchPublisher").addEventListener("change",()=>renderResearch({reset:true}));
 use("mcp").then(m=>{mcp=m;renderTV()});
 
 /* ---------- drawer: reader, source, theatre, challenge ---------- */
@@ -2152,9 +2157,12 @@ function openDrawer(kind,html,wide){
 function closeDrawer({navigating=false}={}){
   const dialog=$("drawer");
   if(!dialog.open)return;
-  hideDeskDialog(dialog,{restore:!navigating});
+  const chartBack=$("drB").querySelector("[data-chart-coverage-return]")?.getAttribute("href");
+  const returnToEvent=!navigating && terminalFlow.isChartReturn(chartBack);
+  hideDeskDialog(dialog,{restore:!navigating && !returnToEvent});
   drawerHistory.length=0;
   $("drB").replaceChildren();
+  if(returnToEvent)history.back();
 }
 $("drBack").addEventListener("click",()=>{
   const frame=drawerHistory.pop();
@@ -2163,6 +2171,13 @@ $("drBack").addEventListener("click",()=>{
   focusVisible(frame.focus,$("drTitle"));
 });
 bindDeskDialog($("drawer"),closeDrawer);
+$("drawer").addEventListener("click",event=>{
+  const link=event.target.closest("[data-chart-coverage-return]");
+  if(!link||!terminalFlow.isChartReturn(link.getAttribute("href"))||event.button!==0 ||
+    event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+  event.preventDefault();
+  closeDrawer();
+});
 const storyContextCache=new Map();
 const storyContextPending=new Map();
 const storyContextFields=[["what","What changed"],["why","Why it matters"],["watch","What to watch"]];
@@ -2697,12 +2712,12 @@ use("desktop").then(async d=>{desktop=d;if(d?.permissions?.state){try{const ps=a
 use("user").then(async u=>{if(!u)return;try{myId=await u.id();canEdit=!!(await u.canEdit());isOwnerV=!!(await u.isOwner())}catch(e){}renderAlerts();renderFreshBar()});
 use("db").then(async db=>{
   if(!db&&SITE){
-    const initial=await loadSiteSnapshots(false);
+    const initial=await loadSiteSnapshots(false,true,true);
     const sdb=deskDb(initial);
     db=sdb;
     snapMode=true;
     $("snapBan").hidden=false;
-    let lastAttempt=0,lastContextAttempt=Date.now(),lastFastAttempt=0,pending=null;
+    let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null;
     const watchesWire=()=>["overview","wires","situation"].includes(curView());
     const pushWire=()=>{sdb._push(siteCollections());renderWireStatus()};
     const refreshFast=async manual=>{
@@ -2926,13 +2941,8 @@ function publicReviewStatus(status){
   return status==="Awaiting human peer review"?"Assessment":status;
 }
 // Share the published-wire request between the headline and situation workspaces.
-let publishedWireCheck,publishedWireAt=0;
 function readPublishedWire(){
-  if(!publishedWireCheck||Date.now()-publishedWireAt>15e3){
-    publishedWireAt=Date.now();
-    publishedWireCheck=window.menaSiteJson("data/feed.json",{maxAgeMs:15e3});
-  }
-  return publishedWireCheck;
+  return window.menaSiteJson("data/feed.json",{maxAgeMs:15e3});
 }
 async function preferPublishedNews(){
   const feed=await readPublishedWire();
@@ -2941,13 +2951,6 @@ async function preferPublishedNews(){
 const LIVE_HISTORY=24*36e5;
 const publisherCache=new Map();
 let lastSiteNews=[];
-async function getSiteJson(url,bust=false){
-  try{
-    const request=bust?url+"?v="+Date.now():url;
-    const response=await fetch(request,{cache:bust?"no-store":"default",signal:AbortSignal.timeout(8000)});
-    return response.ok?await response.json():null;
-  }catch{return null}
-}
 function canonicalWireUrl(value){
   if(!safeUrl(value))return "";
   try{
@@ -2993,11 +2996,12 @@ function siteCollections(){
   cols.research=lastSiteResearch;
   return {asOf:D.asOf,cols};
 }
-async function loadSiteSnapshots(checkRaw=true,withContext=true){
+async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=false){
   const context=path=>withContext?(path==="data/desk.json"?window.menaSiteJson(path,{maxAgeMs:15e3}):getSiteJson(path,true)):null;
+  const optional=path=>essentialsOnly?null:context(path);
   const [desk,feed,tv,aiBrief,publications,insights]=await Promise.all([
-    context("data/desk.json"),readPublishedWire(),context("data/tv.json"),context("data/ai-brief.json"),
-    context("data/research.json"),context("data/ai-insights.json")
+    context("data/desk.json"),readPublishedWire(),optional("data/tv.json"),optional("data/ai-brief.json"),
+    optional("data/research.json"),optional("data/ai-insights.json")
   ]);
   // GitHub Pages can lag behind main. Consult the dated raw artifact when the published wire is aging.
   const raw=checkRaw&&location.hostname==="harveyuae.github.io"&&
@@ -3079,7 +3083,12 @@ async function loadPublisherWire(){
 }
 // The edge worker's /wire route reads the fastest feeds directly and is cached for 150 seconds, so the
 // page gets headlines within a few minutes of publication between the 15-minute full checks.
-async function loadEdgeWire(){
+let pendingEdgeWire=null;
+function loadEdgeWire(){
+  if(!pendingEdgeWire)pendingEdgeWire=fetchEdgeWire().finally(()=>{pendingEdgeWire=null});
+  return pendingEdgeWire;
+}
+async function fetchEdgeWire(){
   if(!ASK_WORKER||Date.now()<edgeWireRetryAt)return false;
   try{
     const response=await fetch(ASK_WORKER+"/wire",{credentials:"omit",signal:AbortSignal.timeout(12000)});
@@ -3365,7 +3374,7 @@ if(SITE){
   });
 }
 window.menaScenarioSnapshot=()=>scenSets;
-const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews});
+const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews,getSiteJson});
 const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
 const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,chart:marketChart});
 getSiteJson("data/fiscal-breakevens.json").then(data=>{
@@ -3382,7 +3391,7 @@ refreshFiscalBrent();
 document.addEventListener("mena:view",()=>{if(curView()==="markets")refreshFiscalBrent()});
 const following=window.startMenaFollowing({esc,situation,toast});
 window.MenaBriefings.start({
-  onEvent:following.onEvent,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
+  onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,addStoryContext,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],

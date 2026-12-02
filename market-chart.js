@@ -61,7 +61,7 @@
         </div>
         <div id="marketChartBody"></div><p class="note" id="marketChartBasis"></p>
         <ul class="market-chart-sources">${list.map(row=>`<li>${esc(row.name)} · ${row.url?.startsWith("https://")?`<a href="${esc(row.url)}" target="_blank" rel="noopener">${esc(row.source||"Source")}</a>`:esc(row.source||"Source unavailable")}${row.note?" · "+esc(row.note):""}</li>`).join("")}${validMark?`<li>${esc(validMark.label||"Marked value")} · ${esc(price(validMark.value))} · ${esc(formatDate(validMark.date))}${validMark.source?" · "+esc(validMark.source):""}</li>`:""}</ul>
-        ${/^#event\/(situation|wire)\//.test(back||"")?`<a class="btn sm" href="${esc(back)}">Back to coverage</a>`:""}`;
+        ${/^#event\/(situation|wire)\//.test(back||"")?`<a class="btn sm" href="${esc(back)}" data-chart-coverage-return>Back to coverage</a>`:""}`;
       openDrawer("Market chart",chartMarkup,true);
       paint();
     }
