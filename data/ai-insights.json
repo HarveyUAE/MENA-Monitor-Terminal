@@ -1,82 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T14:31:44Z",
- "expiresAt": "2026-12-02T17:31:44Z",
+ "generatedAt": "2026-12-02T15:30:49Z",
+ "expiresAt": "2026-12-02T18:30:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US Defense Inquiry in Kuwait Followed by Restrained Gulf Stance",
+   "headline": "Regional Re-engagement and Trade Talks with Syria",
    "what": {
-    "text": "AP News reports an inquiry found an Iranian drone killing six troops in Kuwait evaded US defenses, while Arab News reports Marco Rubio stated Washington sees no current need for military action against Iran.",
+    "text": "Anadolu Agency reported Türkiye, Jordan, and Syria held talks in Damascus to revive regional trade routes, while Al-Monitor reported Syria reopened its embassy in Türkiye after 14 years.",
     "refs": [
-     2,
-     1
+     1,
+     3
     ]
    },
    "why": {
-    "text": "Vulnerabilities in base defense systems could leave regional personnel exposed if hostilities resume, though sustained US policy restraint could avert broader conflict escalation, per AP News and Arab News.",
+    "text": "Renewed diplomatic ties and transit discussions could pave the way for restored trade corridors and closer coordination between Damascus and Ankara regarding Syrian refugees.",
     "refs": [
-     2,
-     1
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Future US defense posture announcements regarding Kuwait deployments and diplomatic statements from Washington will test whether retaliation policy shifts, according to AP News and Arab News.",
+    "text": "Official decisions on reopening regional trade routes between Türkiye, Jordan, and Syria, or subsequent coordination announcements between Damascus and Ankara.",
     "refs": [
-     2,
-     1
+     1,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Incident Risks Compounding Global Spot LNG Strains",
+   "headline": "Hormuz Shipping Incident and Gulf Oil Storage Deals",
    "what": {
-    "text": "Gulf News and The Times of Israel report an LNG tanker was hit by a projectile in the Strait of Hormuz, while OilPrice reports high LNG spot prices are already driving power sector coal substitution in Japan.",
+    "text": "The Times of Israel reported an LNG tanker was said to be hit by a projectile in the Strait of Hormuz, while OilPrice reported Gulf exporters seek overseas crude storage deals to offset flow disruptions.",
     "refs": [
-     3,
+     2,
      0
     ]
    },
    "why": {
-    "text": "Escalating security hazards in the Strait of Hormuz could raise marine freight risks and curtail maritime gas flows, which could intensify global spot LNG tightness, according to Gulf News and OilPrice.",
+    "text": "If attacks on maritime routes intensify, regional producers such as Aramco and ADNOC may seek to accelerate storage arrangements closer to key demand centers.",
     "refs": [
-     3,
-     0
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Subsequent shipping safety notices for the Strait of Hormuz and upcoming regional gas export reports will indicate whether maritime deliveries or fuel costs are affected, per Gulf News and OilPrice.",
+    "text": "Subsequent notices of maritime security incidents in the Strait of Hormuz, or announcements of crude storage agreements concluded by Aramco or ADNOC.",
     "refs": [
-     3,
-     0
+     0,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Japan-Boosts-Coal-Power-Output-Due-to-High-LNG-Prices.html",
-   "title": "Japan Boosts Coal Power Output Due to High LNG Prices",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-War-Spurs-Gulf-Exporters-to-Expand-Overseas-Oil-Storage.html",
+   "title": "Iran War Spurs Gulf Exporters to Expand Overseas Oil Storage",
    "publisher": "OilPrice",
-   "publishedAt": "2026-12-02T14:30:00Z"
+   "publishedAt": "2026-12-02T15:30:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYkFhRFo0akhnUl9ES09lTVJNcVFkWlczSnVQUWxPWXFwUFUxZWpiRXBaR1VIZ3h6aEJJd2NRb0syMUZrYjlTWUtlR2MyVDZHZ3dlb1AyT0lYcElTSVRTMEk2V2pGYnJ4TlZMckowRnRYTWktRk1xWGhYOW9JNTZXOTFSdlpRYy11NXcwN1VLTGx4M2MySzZNbFVmd1Z6Njc1REk0UTdDdkRzNlR0U3B6SThDNGVjaVI1SXJXYXAxZk5DS3c?oc=5",
-   "title": "Rubio: US will protect troops in Gulf but no need for action against Iran for now",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-02T14:26:32Z"
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNR2x5TERGTldLTjJxeWs1WjFCb2E3NDRsNHJGQ09fYkotM3RWWnZzVHJ0azUxZE1QcjQwb1VrT1NWUzFzWFdKdjB2NldJckNtN0ktNTJ1bUV0dDZVVU04YUdHZ3lwRFNDZUgtcXNtUGxONmt2Zm4wcmxVYjRLRURiVUo3U0E0V2NxWHYwNHFjb0NFNGtFdERXcG0zNlRZZ2VOeUJ2ZFNtcmtRUW8tQnhKVGJqaGpCU3c?oc=5",
+   "title": "Türkiye, Jordan, Syria hold talks in Damascus to revive regional trade routes",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-02T14:47:45Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSmxRQmVpdjJLWFhnTmJZNzR1ekZJT2E2ZGRMaEhaUVNSbmFNdXZhYTFOT09TSzZ6OVpRNk5TNElxTHZCQlpMVVVSOEJyMzRPMTVnZE5GQTRwUWU1bGVfYWQwSUdkNUtWTTltLUVxS3Ztd3BtM3NjdzJYSjMxTWRhT2Z2SFJUb2t6SmFGM0lWcFBCbk40eDR0Z2lvMG1TakM5eUZmaHpyckVqYmFE?oc=5",
-   "title": "Iranian drone that killed 6 soldiers in Kuwait evaded US defenses, Army inquiry says",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-02T14:14:00Z"
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeDlVWnFaR1U5M3ZqOTcwV0p5XzA3VkI1NGpCeVpWaEdlOFAxSW84T0g0VV9EVmNBRDdYQkozQVZ4RTBMbVNwZ2pfQUhEcFNhakdZOWwxX3NnS1pzeWNRQmExRnJXcXlGbkVtQzZrMEJSbXFrLTljN1ZBby1lMkxaYlg0d2E3bWdMZUlraks4Snc2M0pjOTM4aGhTY1ktWHIz?oc=5",
+   "title": "LNG tanker said hit by projectile in Strait of Hormuz",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-02T14:37:12Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/middle-east-war-maritime-security-concerns-rise-as-lng-tanker-hit-in-hormuz-1.500769118",
-   "title": "Middle East war: Maritime security concerns rise as LNG tanker hit in Hormuz",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-02T13:26:30Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/syria-reopens-turkey-embassy-after-14-years-what-know",
+   "title": "Syria reopens Turkey embassy after 14 years: What to know",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-02T14:05:00Z"
   }
  ]
 }
