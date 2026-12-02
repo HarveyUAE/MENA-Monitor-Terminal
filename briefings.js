@@ -29,7 +29,7 @@
   window.MenaBriefings = {wireHref,situationHref,start};
   function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
-    loadFastWire, theatreName, addStoryContext, onEvent}) {
+    loadFastWire, theatreName, addStoryContext, onEvent, terminalFlow}) {
     const title = document.getElementById("eventBriefTitle");
     const body = document.getElementById("eventBriefBody");
     const scope = document.getElementById("eventBriefScope");
@@ -149,8 +149,9 @@
       title.lang=model.language || "en";
       scope.textContent=model.scope;
       const pilot=hash.startsWith("#event/situation/");
-      back.href=pilot ? "#situation/"+model.topic+"/7d" : "#wires";
-      back.textContent=pilot ? "Situation" : "News";
+      const origin=terminalFlow.coverageReturn();
+      back.href=origin?.hash || (pilot ? "#situation/"+model.topic+"/7d" : "#wires");
+      back.textContent=origin ? "Back to "+origin.label : pilot ? "Situation" : "News";
       copyLink.hidden=false;
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       body.innerHTML=`<article class="card event-paper">
@@ -225,11 +226,14 @@
       scope.textContent="";
       copyLink.hidden=true;
       onEvent(null);
-      back.href=route.kind==="situation" ? "#situation" : "#wires";
-      back.textContent=route.kind==="situation" ? "Situation" : "News";
+      const origin=terminalFlow.coverageReturn();
+      back.href=origin?.hash || (route.kind==="situation" ? "#situation" : "#wires");
+      back.textContent=origin ? "Back to "+origin.label : route.kind==="situation" ? "Situation" : "News";
       body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';
       if (route.kind) {
-        const [curatedOnly] = await Promise.all([preferPublishedNews(),situation.load()]);
+        const situationReady=situation.load();
+        const curatedOnly=await preferPublishedNews();
+        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly):null,situationReady]);
         if (revision!==generation || hash!==location.hash) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
@@ -238,17 +242,17 @@
           const match=archive.find(item=>item.id===route.id);
           if (match) return paint(situationModel(match,true),hash,revision);
         } else {
-          const {group, archived}=await getWire(route.url,curatedOnly);
+          const {group, archived}=wire;
           if (revision!==generation || hash!==location.hash) return;
           const urls=group?.items.map(row=>row.url) || [route.url];
           const match=situation.byUrls(urls,curatedOnly);
-          if (match) return location.replace(situationHref(match.id));
+          if (match) return terminalFlow.replaceCoverage(situationHref(match.id));
           if (archived) {
             const archive=archivedPilot(await getArchive("situation"),curatedOnly);
             if (revision!==generation || hash!==location.hash) return;
             const keys=new Set(urls.map(canonicalUrl));
             const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
-            if (older) return location.replace(situationHref(older.id));
+            if (older) return terminalFlow.replaceCoverage(situationHref(older.id));
           }
           if (group) return paint(wireModel(group,archived),hash,revision);
         }
@@ -257,6 +261,11 @@
         body.innerHTML='<p class="empty" role="status">This event could not be found in the available coverage. <button type="button" class="btn sm" id="eventBriefRetry">Retry</button></p>';
       }
     }
+    back.addEventListener("click",event=>{
+      if(!terminalFlow.coverageReturn() || event.button!==0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)return;
+      event.preventDefault();
+      history.back();
+    });
     copyLink.addEventListener("click",()=>copyText(location.href));
     body.addEventListener("click",event=>{
       if (event.target.closest("#eventBriefRetry")) {
