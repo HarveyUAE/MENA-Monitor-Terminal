@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - scripts/refresh_commodities.py
+      - scripts/pink_sheet.py
       - .github/workflows/refresh-commodities.yml
   workflow_dispatch:
 

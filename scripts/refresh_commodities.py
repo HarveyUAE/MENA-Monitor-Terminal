@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish USD spot histories using EIA series distributed by FRED."""
+"""Publish EIA daily spot and World Bank monthly benchmark histories."""
 import csv
 import io
 import math
@@ -8,6 +8,9 @@ from datetime import date, datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
 from fetch_feeds import fetch, iso
+from pink_sheet import BENCHMARKS as MONTHLY, LINK as PINK_LINK, PAGE as PINK_PAGE, monthly_prices
+from xml.etree.ElementTree import ParseError
+from zipfile import BadZipFile
 
 OUTPUT = ROOT / "data/commodities.json"
 BENCHMARKS = {
@@ -46,7 +49,7 @@ def collect(key, previous, now):
     download = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
     info = {
         "id": key, "title": title, "type": "Spot", "frequency": "Daily", "unit": "USD/bbl",
-        "source": "U.S. Energy Information Administration via FRED", "sourceUrl": source_url,
+        "source": "U.S. Energy Information Administration via FRED", "sourceLabel": "EIA via FRED", "sourceUrl": source_url,
         "seriesUrl": f"https://fred.stlouisfed.org/series/{series}", "checkedAt": iso(now),
     }
     prior = previous.get("observations", [])
@@ -63,11 +66,45 @@ def collect(key, previous, now):
                 "lastSuccessAt": previous.get("lastSuccessAt"), "observations": prior}
 
 
+def collect_monthly(previous, now):
+    checked = iso(now)
+    release, observed, url = None, {}, None
+    try:
+        page = fetch(PINK_PAGE, timeout=20).decode("utf-8")
+        link = PINK_LINK.search(page)
+        if not link:
+            raise ValueError("Current Pink Sheet workbook link missing")
+        url = link.group()
+        start = (now.date() - timedelta(days=3 * 366)).replace(day=1)
+        release, observed = monthly_prices(fetch(url, timeout=20), start, now.date())
+    except (OSError, RuntimeError, ValueError, ParseError, BadZipFile, KeyError, IndexError, TypeError) as error:
+        print(f"Pink Sheet: {type(error).__name__}: {error}")
+    rows = []
+    for key, (title, _, _, unit) in MONTHLY.items():
+        prior = previous.get(key, {})
+        series = observed.get(key, [])
+        old = prior.get("observations", [])
+        accepted = len(series) >= 30 and (not old or series[-1][0] >= old[-1][0]) and (
+            not prior.get("released") or release >= prior["released"])
+        rows.append({
+            "id": key, "title": title, "type": "Monthly average", "frequency": "Monthly", "unit": unit,
+            "source": "World Bank Commodity Price Data (The Pink Sheet)", "sourceLabel": "World Bank Pink Sheet",
+            "sourceUrl": PINK_PAGE, "seriesUrl": (url if accepted else prior.get("seriesUrl")) or PINK_PAGE,
+            "checkedAt": checked, "released": release if accepted else prior.get("released"),
+            "lastSuccessAt": checked if accepted else prior.get("lastSuccessAt"),
+            "status": "ok" if accepted else "retained" if old else "unavailable",
+            "observations": series if accepted else old,
+        })
+    return rows
+
+
 def main():
     previous = {row["id"]: row for row in load_json(OUTPUT).get("series", [])}
     now = datetime.now(timezone.utc)
-    with ThreadPoolExecutor(max_workers=len(BENCHMARKS)) as pool:
+    with ThreadPoolExecutor(max_workers=len(BENCHMARKS)+1) as pool:
+        monthly = pool.submit(collect_monthly, previous, now)
         rows = list(pool.map(lambda key: collect(key, previous.get(key, {}), now), BENCHMARKS))
+        rows.extend(monthly.result())
     write_json(OUTPUT, {"version": 1, "series": rows})
     print(" | ".join(f"{row['id']}: {row['status']} ({len(row['observations'])} observations)" for row in rows))
 

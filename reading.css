@@ -45,7 +45,7 @@ html.term .event-brief .workspace-title h1 {
 .event-paper [dir="rtl"] { unicode-bidi: isolate; }
 .event-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.price-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--desk-gap); }
+.price-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--desk-gap); }
 .price-card .pad, .price-panel .pad { padding: clamp(12px,2vw,20px); }
 .price-card h2 a { color: var(--ink); }
 .price-value { font-size: .82rem; color: var(--mute); margin: 7px 0; }
@@ -72,3 +72,5 @@ html.term .event-brief .workspace-title h1 {
   .price-summary { grid-template-columns: 1fr; }
   .event-brief .workspace-controls { width: 100%; }
 }
+
+.fiscal-country { font-size: .95rem; font-weight: 650; color: var(--ink); vertical-align: baseline; }

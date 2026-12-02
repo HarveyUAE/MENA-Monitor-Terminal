@@ -92,7 +92,8 @@
         title:lead.title, language:/[\u0600-\u06ff]/.test(lead.title)?"ar":"en",
         scope:theatreName(lead.theatre) || lead.tag || "Regional news", publishedAt:lead.t,
         archived:archive, sources, official, topic:lead.theatre, leadUrl:lead.url,
-        energy:energyScopes.has(lead.theatre) || isOilStory(lead),
+        market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
+          energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         analysis:`<h2>What happened</h2>
           <p>${esc(lead.source || "The lead source")} reported:</p>
           <p${/[\u0600-\u06ff]/.test(lead.title)?' lang="ar" dir="rtl"':''}>${esc(lead.summary || lead.title)}</p>
@@ -101,7 +102,7 @@
     }
     function situationModel(event, archived) {
       const info = situation.describe(event);
-      return {...info, archived, topic:event.scope, energy:energyScopes.has(event.scope),
+      return {...info, archived, topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources:event.reports, official:event.reports.filter(row=>row.kind==="official")};
     }
     function renderTimeline(sources) {
@@ -155,7 +156,7 @@
         <div class="event-clocks event-meta">${model.clocks || esc(time(model.publishedAt))}${model.archived?" · Archived coverage":""}</div>
         <section class="event-block event-lead">${model.analysis}</section>
         ${renderSources(model)}
-        ${model.energy?'<section class="event-block"><h2>Market context</h2><div id="eventMarketData">Loading spot prices…</div></section>':""}
+        ${model.market?'<section class="event-block"><h2>Market context</h2><div id="eventMarketData">Loading benchmark data…</div></section>':""}
         ${model.context || ""}<div id="eventRelated">${renderRelated(model)}</div>
         <div class="event-block event-actions"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div>
       </article>`;
@@ -163,8 +164,8 @@
         const lead = model.sources.find(row=>row.url===model.leadUrl);
         addStoryContext([lead,...model.official,...model.sources],body.querySelector(".event-lead"));
       }
-      if (model.energy && model.publishedAt) {
-        const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash);
+      if (model.market && model.publishedAt) {
+        const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash,model.market);
         if (revision===generation && hash===location.hash) document.getElementById("eventMarketData").innerHTML=market;
       }
     }
