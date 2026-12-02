@@ -1513,7 +1513,8 @@ function renderWireStatus(){
   if(!SITE){state="current";message="Desk wire"}
   else if(supplemental&&edgeWireAt&&now-edgeWireAt<=7*60e3){
     const cachedFeeds=edgeWireSources?.cached;
-    state="current";message=`Fast feed · ${cover(edgeWireSources)}${cachedFeeds?` · ${cachedFeeds} cached`:""} · ${checked(edgeWireAt)}`;
+    const backup=edgeWireSources?.fullWireBackup;
+    state="current";message=`Fast feed · ${cover(edgeWireSources)}${cachedFeeds?` · ${cachedFeeds} cached`:""}${backup?" · full-feed backup":""} · ${checked(edgeWireAt)}`;
   }else if(supplemental&&liveWireCount&&liveWireChecked>feedAt&&now-liveWireChecked<=7*60e3){
     state=recent&&!siteWireFailed?"current":"delayed";
     message=`${recent&&!siteWireFailed?"Publisher check":"Limited coverage"} · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${checked(liveWireChecked)}`;
