@@ -1,81 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T21:15:59Z",
- "expiresAt": "2026-12-03T00:15:59Z",
+ "generatedAt": "2026-12-02T22:46:54Z",
+ "expiresAt": "2026-12-03T01:46:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "watch": {
-   "headline": "US Moves on Iran War Limits as Iraq and Iran Confer",
-   "what": {
-    "text": "Bloomberg reported US lawmakers pressed for restrictions on military action against Iran, while Arab News reported Iraq's prime minister and Iran's president discussed stability.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "why": {
-    "text": "If legislative limits are passed or bilateral talks progress, risks of direct US-Iran military conflict could conditionally be constrained.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "The outcome of US congressional shutdown negotiations and subsequent statements from the Iraqi prime minister or Iranian president will test these efforts.",
-    "refs": [
-     0,
-     1
-    ]
-   }
-  },
   "markets": {
-   "headline": "US Moves to Sanction Pakistani Bank Branches in UAE",
+   "headline": "Gulf tanker strike coincides with Middle East container rate hikes",
    "what": {
-    "text": "Reuters and Middle East Eye reported the US Treasury moved to block UAE branches of Pakistan's United Bank Limited due to transactions linked to Iran.",
+    "text": "gCaptain reported an LNG carrier was hit exiting the Strait of Hormuz, while Hellenic Shipping News reported Hapag-Lloyd will raise Middle East to North America container rates by $1,400.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If enacted, the sanctions could disrupt banking access for hundreds of thousands of Pakistanis working in the UAE, according to Middle East Eye.",
+    "text": "Repeated strikes on tankers could drive up maritime insurance premiums and prompt shipping lines to levy higher war risk surcharges and fuel adjustments on Middle East routes.",
     "refs": [
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Future regulatory notices from the US Treasury or formal responses from UAE and Pakistani authorities will indicate the extent of the bank's operational cutoff.",
+    "text": "The scheduled 1 January start of Hapag-Lloyd's rate hike and adjusted fuel surcharge formula, alongside any fresh transit notices in Hormuz.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-02/shutdown-talks-pick-up-as-democrats-press-to-limit-iran-war",
-   "title": "Shutdown Talks Pick Up as Democrats Press to Limit Iran War",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-02T21:07:49Z"
+   "url": "https://www.hellenicshippingnews.com/hapag-lloyd-announces-rate-hike-from-india-middle-east-to-north-america/",
+   "title": "Hapag-Lloyd announces rate hike from India, Middle East to North America",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-02T22:00:33Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNN1NTZzB6WWh3d0p4a0xhTkI1cUl1Q2JVUW9lSnR3MDczYzBoMWVTMzdoY3NtRUZoQkcyVUFycUR6SlUxSVk4d09FWGFHOVhycHp0akJJckJXTG9vYzJyN1lRdmxzT0JNZlpLVElPb3R2YTZROG5qaE1WNE5WVzJPYVhxRld4T19rQ3VEeDVNUDJvR1NhaVg5QUxxVTgySC1jMmpmODNRSmlQODh6VTlYZWhMRjZqbXVrUWlueEhPeUxXUk44V1hDQTZyaXY?oc=5",
-   "title": "Iraqi prime minister, Iranian president discuss efforts to bolster stability, office says",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-02T20:55:03Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/news/us-moves-sanction-one-pakistans-largest-banks-uae-citing-ties-iran",
-   "title": "US moves to sanction one of Pakistan's largest banks in UAE, citing ties to Iran",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-02T20:44:04Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNDdOTm9uWFpiSS1hMjlhRW52LXZiLTB2SUZrcFByaks3SFNtcFNRdDZJb1RDWVJIWldCSFlQdUlnN1FEVjFDVWRkdV9wVUM3VVRyR2tPaDBlMkc1V3pkVWN0WFctQ2NYV3hYNDNURklzOTQ0RWFwSkE2TDhIUDhUQlJJTU1BT0xhUGxzdDR3dkxPN3ZETHE2b0dJZnZUQlczLWxEcWVuZ2tlQXRyYi1aUkNfbVI0MGszclE?oc=5",
-   "title": "EXCLUSIVE: US Treasury moves to block UAE branches of Pakistan's United Bank Limited over Iran transactions",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-02T20:41:06Z"
+   "url": "https://gcaptain.com/lng-carrier-struck-by-projectile-in-strait-of-hormuz/",
+   "title": "LNG Carrier Struck by Projectile in Strait of Hormuz",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-02T21:15:21Z"
   }
  ]
 }
