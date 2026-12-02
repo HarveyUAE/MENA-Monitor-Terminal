@@ -1,53 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T19:12:00Z",
- "expiresAt": "2026-12-02T22:12:00Z",
+ "generatedAt": "2026-12-02T20:15:59Z",
+ "expiresAt": "2026-12-02T23:15:59Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "UAE Exit from Sudan Peace Group Weakens Mediation",
+   "headline": "Saudi Coalition Intercepts Houthi Missile as Riyadh Appeals to UN",
    "what": {
-    "text": "Reuters reported that the UAE withdrew from a Sudan peace group, while Middle East Eye reported that the US-formed mediation group is unraveling amid ongoing conflict.",
+    "text": "Middle East Eye reported the Saudi coalition destroyed a Houthi cruise missile aimed at western Saudi Arabia, while Arab News reported Riyadh vowed a firm response and asked the UN to designate the group as terrorists.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "why": {
-    "text": "The collapse of the multilateral mechanism could weaken diplomatic efforts to broker a ceasefire, potentially intensifying regional humanitarian and security fallout.",
+    "text": "If cross-border strikes persist, Saudi military retaliation or heightened regional security measures could escalate the conflict between the coalition and Houthi forces.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "watch": {
-    "text": "Official diplomatic notices or statements from remaining Quad members regarding alternative mediation frameworks will indicate whether peace talks can resume.",
+    "text": "Deliberations or any formal decision by the UN Security Council regarding the requested terrorist designation of the Houthi militia.",
     "refs": [
-     0,
-     3
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Attacks Threaten Gulf Energy Shipments",
+   "headline": "Strait of Hormuz Tanker Incidents Threaten Gulf Maritime Transit",
    "what": {
-    "text": "The New Arab reported tankers were attacked in the Strait of Hormuz, while Hellenic Shipping News reported Iranian oil continues to move past a US naval blockade amid debate over war funds.",
+    "text": "Asharq Al-Awsat reported Iran's Guards said two tankers hit sea mines in the Strait of Hormuz, while The New Arab reported tankers continue to be struck in the Gulf as US-Iran talks face uncertainty.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "Continued maritime strikes and enforcement frictions could heighten shipping disruption risks and elevate freight rates for vessels navigating the Gulf passage.",
+    "text": "If naval mine explosions and strikes on tankers persist along the Hormuz corridor, commercial maritime traffic and regional crude shipping could face disruptions and elevated transit risk.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Legislative votes on proposed US military funding curbs and maritime security alerts in the Strait of Hormuz will test whether transit risks escalate.",
+    "text": "Further incident reports from Gulf shipping channels or diplomatic announcements clarifying the status of US-Iran negotiations.",
     "refs": [
-     1,
      2
     ]
    }
@@ -55,10 +53,16 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbERra1JLME1zWTJQZ0xKRHZQTG9aWTZYOE9zUDR1SmExR053Z0EzeUJqSXRCU1JSdnUxNHdrQmpYRFFLcnoxQmJxN2F5V05PZEdFRGNKMzR6bDVXYVl1X3hWSG44cUtFYWpSN0ZDYzRsWmJweDdGSFRtYWx3WkJlUTVScV9ZS2lDblg0bm9LeS1tQWhoX3NPTlZ6azdOVjBvRmNHRQ?oc=5",
-   "title": "UAE pulls out of Sudan peace group as efforts to end war falter",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-02T18:50:50Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-houthi-missile-targeting-western",
+   "title": "Saudi-led coalition says it intercepted Houthi missile targeting western Saudi Arabia",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-02T19:30:19Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObkRuM3NwT0pBaDJUeUpsTHhyNVBFOFRuNEdHbHgtZ25mQy1fdE9qdWFnSTlHbTZqM0hrb1VLeF9zOVNJSzdUZENvamRZclN6QU4zcjE1a0RfdVViYUF1Qks4dVdYT3c1MDd5TVN3TWdoRWRsT19aQVVOVk5abTlLMDdKdmtscUgyUUdocGpXU043Z2cxQmZ4R19UTEMyb29SYnZXQlFwVDR3QzZ4SjZzV1BSYTEtRU1wa2RWRXZuV2stdEE3M3NMVF9SWkpXcGg2TFNEYXExT0gxWmowdC02Tg?oc=5",
+   "title": "Saudi Arabia vows firm response to Houthi attacks, urges UN Security Council to label militia ‘terrorist’",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-02T19:23:24Z"
   },
   {
    "url": "https://www.newarab.com/news/tankers-attacked-gulf-us-iran-talks-uncertain",
@@ -67,16 +71,10 @@
    "publishedAt": "2026-12-02T18:22:28Z"
   },
   {
-   "url": "https://www.hellenicshippingnews.com/senate-democrats-move-to-curb-iran-war-funds-as-oil-slips-past-u-s-blockade/",
-   "title": "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-02T18:00:41Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/news/rubio-sidesteps-criticism-uae-rsf-ties-us-formed-sudan-mediation-group-unravels",
-   "title": "Rubio sidesteps criticism of UAE-RSF ties as US-formed Sudan mediation group unravels",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-02T17:39:10Z"
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMUxqNkVkd2ZPZlRQam1ZbEc1am45SWFHSDNJeGFDQU5qQVJlQmpsZTI2Mjh0YkNjUTB4ZklmZEY1NlJxeWJJSHNzcHVOcnVqTDE3M3gwWTVpVjhTZGx0QnJTN1MxSmN3WHBXUDdBRHphWlJEMzFocDJCeGJSZjY1ek0ybW9Bak9fTlRJcWc5enE4VFBYVkpDWW1faDVEWkR2dzNpLTNXZzVEV09VbjUw?oc=5",
+   "title": "Iran’s Guards Say Two Oil Tankers Hit Sea Mines in Strait of Hormuz",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-02T17:54:28Z"
   }
  ]
 }
