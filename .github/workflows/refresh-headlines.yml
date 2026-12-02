@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - scripts/fetch_feeds.py
+      - scripts/archive_briefings.py
       - .github/workflows/refresh-headlines.yml
   workflow_dispatch:
 
@@ -29,7 +30,9 @@ jobs:
       - name: Collect headlines
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
-        run: python scripts/fetch_feeds.py --headlines-only
+        run: |
+          python scripts/fetch_feeds.py --headlines-only
+          python scripts/archive_briefings.py wire
       - name: Pick up the latest desk analysis
         run: |
           if git fetch --depth 1 origin claude/desk-data 2>/dev/null; then
@@ -40,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json data/desk.json
+          git add data/feed.json data/desk.json data/wire-archive.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"
           git pull --rebase --autostash

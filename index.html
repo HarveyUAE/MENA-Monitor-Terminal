@@ -15,12 +15,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;var dn=localStorage.getItem("menaDensity");if(dn==='"compact"'||dn==="compact")document.documentElement.dataset.density="compact";}catch(e){}})()</script>
 <link rel="stylesheet" href="situation.css?v=6fddb278">
-<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="map.css?v=reading">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <style>
 .analysis-signal{display:grid;gap:5px;font-size:13px;line-height:1.4}
 .analysis-signal p{margin:0}.analysis-signal .analysis-signal-title{font-weight:700;font-size:14px}
-.analysis-citations{white-space:nowrap;font-family:var(--desk-mono)}
+.analysis-citations{white-space:nowrap;font-family:var(--font-reading)}
 .research-directory{padding:8px 12px;border-top:1px solid var(--line);font-size:13px}
 .research-directory summary{cursor:pointer;color:var(--mute)}
 .research-directory .item:first-child{margin-top:6px}
@@ -34,9 +34,9 @@
 [hidden]{display:none!important}
 html{accent-color:var(--data);scroll-padding-top:calc(3.75rem + env(safe-area-inset-top,0px));scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track)}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--desk-mono);margin:0;overflow-x:clip;overflow-wrap:break-word}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-reading);margin:0;overflow-x:clip;overflow-wrap:break-word}
 h1,h2,h3,h4,.rbody h2.ttl,.drawer h2.rt,th{text-wrap:balance}
-h1,h2,h3,.num{font-family:var(--desk-mono);letter-spacing:-.01em;line-height:1.15;margin:0}
+h1,h2,h3,.num{font-family:var(--font-reading);letter-spacing:-.01em;line-height:1.15;margin:0}
 h1{font-size:clamp(24px,2.4vw,30px);font-weight:700}
 h2{font-size:18px;font-weight:700}
 h3{font-size:16px;font-weight:700}
@@ -52,16 +52,16 @@ button{font-family:inherit}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
 .rail{background:var(--rail);color:var(--railink);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 16px calc(12px + env(safe-area-inset-left,0px));overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 14px;border-bottom:1px solid var(--rail2);margin-bottom:8px}
-.brand b{font:700 17px var(--desk-mono);color:#fff;display:block}
+.brand b{font:700 17px var(--font-reading);color:#fff;display:block}
 .brand span{font-size:12px;color:#8fa6bc}
 .search{display:flex;align-items:center;gap:8px;margin:6px 4px 4px;padding:8px 10px;border-radius:8px;background:var(--rail2);color:#a9bccf;border:0;font-size:14px;cursor:pointer;text-align:left}
-.search kbd{margin-left:auto;font:600 11px var(--desk-mono);border:1px solid #2c4560;border-radius:4px;padding:0 5px}
+.search kbd{margin-left:auto;font:600 11px var(--font-reading);border:1px solid #2c4560;border-radius:4px;padding:0 5px}
 .grp{font-size:11.5px;color:#7d95ad;font-weight:600;padding:12px 10px 4px}
 .nav a{display:flex;align-items:center;gap:10px;color:var(--railink);text-decoration:none;font-size:14.5px;padding:7px 10px;border-radius:8px;min-block-size:max(var(--target-size),36px)}
 .nav a svg{opacity:.75;flex:none}
 .nav a:hover{background:var(--rail2)}
 .nav a[aria-current=page]{background:#173452;color:#fff;box-shadow:inset 3px 0 0 #4fc3cf}
-.nav a .bdg{margin-left:auto;font:700 11px var(--desk-mono);background:#4fc3cf;color:#06262b;border-radius:999px;padding:0 7px;line-height:18px}
+.nav a .bdg{margin-left:auto;font:700 11px var(--font-reading);background:#4fc3cf;color:#06262b;border-radius:999px;padding:0 7px;line-height:18px}
 .nav a .bdg.al{background:#f07167;color:#2a0705}
 .clock{margin-top:auto;border-top:1px solid var(--rail2);padding:12px 10px 0;font-size:13px;display:grid;gap:5px}
 .clock div{display:flex;justify-content:space-between}
@@ -69,18 +69,18 @@ button{font-family:inherit}
 .install{margin:10px 4px 0;font-size:13px}
 .main{min-width:0;padding:calc(20px + env(safe-area-inset-top,0px)) max(2.4vw,16px,env(safe-area-inset-right,0px)) 48px max(2.4vw,16px)}
 .inner{max-width:1360px;margin:0 auto}
-.headline{font:500 clamp(17px,1.6vw,20px)/1.45 var(--desk-mono);color:var(--ink);max-width:88ch;margin-top:8px}
+.headline{font:500 clamp(17px,1.6vw,20px)/1.45 var(--font-reading);color:var(--ink);max-width:88ch;margin-top:8px}
 .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:6px;flex:none}
 .dot.live{background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent)}.dot.stale{background:#e0a21b}
-.btn{font:600 13.5px var(--desk-mono);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;min-block-size:max(var(--target-size),36px);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn{font:600 13.5px var(--font-reading);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;min-block-size:max(var(--target-size),36px);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:var(--data)}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .btn.pri{background:var(--data);border-color:var(--data);color:var(--onData)}
 .btn.sm{font-size:12.5px;padding:3px 10px;min-block-size:max(var(--target-size),30px)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.ib{border:1px solid transparent;background:none;color:var(--mute);border-radius:6px;padding:3px 7px;cursor:pointer;font:600 12px var(--desk-mono);display:inline-flex;align-items:center;gap:4px;min-block-size:max(var(--target-size),28px)}
+.ib{border:1px solid transparent;background:none;color:var(--mute);border-radius:6px;padding:3px 7px;cursor:pointer;font:600 12px var(--font-reading);display:inline-flex;align-items:center;gap:4px;min-block-size:max(var(--target-size),28px)}
 .ib:hover{color:var(--data);border-color:var(--line);background:var(--panel)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
@@ -116,7 +116,7 @@ h1:focus{outline:none}
 .mapcard .key{border-top:1px solid var(--line);padding:6px 10px;font-size:11.5px;color:var(--mute);display:flex;gap:4px 8px;flex-wrap:wrap}
 .mapcard .key span{display:flex;align-items:center;gap:4px}.mapcard .key i{width:9px;height:9px;border-radius:50%}
 .mk,.cid,.cpk{cursor:pointer}.mk:focus,.cid:focus,.cpk:focus{outline:none}.mk:hover circle.b,.mk:focus-visible circle.b{stroke:var(--ink);stroke-width:3.5}.cid:hover,.cid:focus-visible{stroke:var(--ink)!important;stroke-width:1.8px!important;filter:brightness(1.12)}.cpk:hover rect,.cpk:focus-visible rect{stroke:var(--data)!important;stroke-width:2.5px!important}
-svg text{font-family:var(--desk-mono)}
+svg text{font-family:var(--font-reading)}
 .halo{paint-order:stroke;stroke:var(--sea);stroke-width:3.5px}
 .halo2{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 @keyframes pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.3);opacity:0}}
@@ -125,18 +125,18 @@ svg text{font-family:var(--desk-mono)}
 .list>li{border-bottom:1px solid var(--line)}.list>li:last-child{border-bottom:0}
 .sig{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 16px;font-size:14px;line-height:1.42;width:100%;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer}
 .sig:hover{background:var(--panel2)}
-.lv{font:700 12px var(--desk-mono);border-radius:5px;min-width:24px;min-block-size:22px;padding:1px 4px;display:grid;place-items:center}
+.lv{font:700 12px var(--font-reading);border-radius:5px;min-width:24px;min-block-size:22px;padding:1px 4px;display:grid;place-items:center}
 .alrt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-auto-flow:row;gap:10px;align-items:center;padding:9px 16px;font-size:14px}
 .alrt .v,.rrow b,.heat td,.dimt td.sc,.meta time,.clock b,.clock span,.fresh,.evd,.knum b,table.t td,.pp{font-variant-numeric:tabular-nums}
 .alrt .v{font-weight:700}
 .alrt.on{background:color-mix(in srgb,var(--bad) 8%,transparent)}
-.pill{display:inline-flex;align-items:center;min-block-size:20px;font:600 11px var(--desk-mono);letter-spacing:.02em;padding:1px 7px;border-radius:4px;white-space:nowrap;background:color-mix(in srgb,var(--c,var(--data)) 15%,transparent);color:var(--ink);justify-self:start}
+.pill{display:inline-flex;align-items:center;min-block-size:20px;font:600 11px var(--font-reading);letter-spacing:.02em;padding:1px 7px;border-radius:4px;white-space:nowrap;background:color-mix(in srgb,var(--c,var(--data)) 15%,transparent);color:var(--ink);justify-self:start}
 .pill.on{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.pill.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .pill.seen{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.pill.watch{background:color-mix(in srgb,#e0a21b 22%,transparent);color:light-dark(#7a4f00,#f0c35a)}.pill.absent{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
 .pill.holding{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}.pill.strain{background:color-mix(in srgb,#e0a21b 22%,transparent);color:light-dark(#7a4f00,#f0c35a)}.pill.broken{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .pill.struct{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
 .pbar{display:flex;height:30px;border-radius:7px;overflow:hidden;gap:2px}
-.pbar div{display:flex;align-items:center;justify-content:center;font:700 13px var(--desk-mono);white-space:nowrap;overflow:hidden}
+.pbar div{display:flex;align-items:center;justify-content:center;font:700 13px var(--font-reading);white-space:nowrap;overflow:hidden}
 .plegend{display:grid;gap:6px;margin-top:10px;font-size:13.5px}
 .plegend div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
 .plegend i{width:12px;height:12px;border-radius:3px}
@@ -153,13 +153,13 @@ svg text{font-family:var(--desk-mono)}
 .item.new{box-shadow:inset 3px 0 0 var(--new)}
 .item.read .t{color:var(--mute)}
 .item.kbd-focus{outline:2px solid var(--data);outline-offset:-2px;background:var(--panel2)}
-.item .t{font:600 14.5px/1.4 var(--desk-mono);color:var(--ink);text-decoration:none;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.item .t{font:600 14.5px/1.4 var(--font-reading);color:var(--ink);text-decoration:none;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .item .t:hover{color:var(--data);text-decoration:underline}
 .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}
 .meta time{font-variant-numeric:tabular-nums}
 .major{font-size:11px;font-weight:700;color:var(--bad)}
 .item p.s{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.grade{font:700 11px var(--desk-mono);letter-spacing:.04em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap;cursor:help;color:var(--ink);line-height:18px}
+.grade{font:700 11px var(--font-reading);letter-spacing:.04em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap;cursor:help;color:var(--ink);line-height:18px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);align-items:center}
 .filters input[type=search]{font-size:13px;padding:4px 10px;min-block-size:max(var(--target-size),30px);flex:1 1 180px}
 select.btn{padding-right:28px}
@@ -173,7 +173,7 @@ select.btn{padding-right:28px}
 .rrow b{font-variant-numeric:tabular-nums;text-align:right}
 .case{display:flex;flex-direction:column;gap:10px;padding:16px;border-top:4px solid var(--c)}
 .case .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.case .pp{font:700 38px var(--desk-mono);color:var(--c);line-height:1}
+.case .pp{font:700 38px var(--font-reading);color:var(--c);line-height:1}
 .case p{font-size:14.5px}
 .case .thr{font-size:13px;border-left:3px solid var(--c);padding-left:10px;color:var(--mute)}
 .sp{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -207,17 +207,17 @@ select.btn{padding-right:28px}
 .scale{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
 .scale i{width:20px;height:10px;border-radius:2px}
 .dimt td:first-child{white-space:nowrap;font-weight:600;width:100px}.dimt td.sc{width:52px;text-align:center}.dimt td.sc span{display:inline-block;min-width:30px;padding:2px 0;border-radius:4px;font-weight:700}
-.fn{all:unset;cursor:pointer;font:700 10.5px var(--desk-mono);color:var(--data);vertical-align:super;padding:0 1px}
+.fn{all:unset;cursor:pointer;font:700 10.5px var(--font-reading);color:var(--data);vertical-align:super;padding:0 1px}
 .fn:hover,.fn:focus-visible{text-decoration:underline;outline:none}
 .brief{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
-.bl{font:500 clamp(17px,1.6vw,19.5px)/1.55 var(--desk-mono);border-left:4px solid var(--data);padding:4px 0 4px 16px;margin:16px 0 14px}
+.bl{font:500 clamp(17px,1.6vw,19.5px)/1.55 var(--font-reading);border-left:4px solid var(--data);padding:4px 0 4px 16px;margin:16px 0 14px}
 .kj{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
 .kj li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
 .bsec{padding:13px 0;border-top:1px solid var(--line)}
 .bsec h3{margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.bsec ul{margin:0;padding-left:20px;font:400 16.5px/1.65 var(--desk-mono)}
+.bsec ul{margin:0;padding-left:20px;font:400 16.5px/1.65 var(--font-reading)}
 .bsec li{margin:4px 0}
-.bsec p{margin:4px 0 0;max-width:76ch;font:400 16.5px/1.7 var(--desk-mono)}
+.bsec p{margin:4px 0 0;max-width:76ch;font:400 16.5px/1.7 var(--font-reading)}
 .side{display:flex;flex-direction:column;gap:14px}
 .side ol,.side ul{margin:8px 0 0;padding-left:20px;font-size:13.5px}
 .side li{margin:4px 0}.side ol .fn{display:inline;text-align:left;white-space:normal}
@@ -228,10 +228,10 @@ select.btn{padding-right:28px}
 .rcard{text-align:left;padding:14px;cursor:pointer;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px}
 .rcard[aria-pressed=true]{border-color:var(--data);box-shadow:inset 4px 0 0 var(--data)}
 .rbody{padding:4px 24px 22px}
-.rbody h2.ttl{font:700 clamp(22px,2.2vw,28px)/1.2 var(--desk-mono);margin:6px 0 0}
+.rbody h2.ttl{font:700 clamp(22px,2.2vw,28px)/1.2 var(--font-reading);margin:6px 0 0}
 .kf{counter-reset:k;list-style:none;padding:0;margin:8px 0 0}
-.kf li{font:400 16px/1.6 var(--desk-mono);counter-increment:k;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.kf li::before{content:counter(k);font:700 13px var(--desk-mono);width:26px;height:26px;border-radius:50%;background:var(--data);color:var(--onData);display:grid;place-items:center}
+.kf li{font:400 16px/1.6 var(--font-reading);counter-increment:k;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kf li::before{content:counter(k);font:700 13px var(--font-reading);width:26px;height:26px;border-radius:50%;background:var(--data);color:var(--onData);display:grid;place-items:center}
 .scroll{overflow:auto;max-inline-size:100%;max-block-size:min(560px,78vh)}
 table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 table.t th,table.t td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -241,12 +241,12 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 .tvgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
 .tvrow td{vertical-align:middle}
 .tvrow input{accent-color:var(--data);width:16px;height:16px}
-.label{font:600 11px var(--desk-mono);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+.label{font:600 11px var(--font-reading);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
 .ths{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.thtab tbody tr:hover{background:var(--panel2)}
 .th{padding:15px;display:flex;flex-direction:column;gap:7px;text-align:left;font-size:14px;color:var(--ink);cursor:pointer}
 .th:hover{border-color:var(--data)}
 .th header{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.badge{font:700 11.5px var(--desk-mono);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.badge{font:700 11.5px var(--font-reading);border-radius:4px;padding:2px 8px;white-space:nowrap}
 .th .k{font-size:12px;color:var(--mute);font-weight:600}
 .th .now{background:var(--panel2);border-radius:8px;padding:8px 10px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -290,7 +290,7 @@ details.dcard>summary{cursor:pointer;list-style:none}details.dcard>summary::-web
 .chk li{display:flex;gap:10px;align-items:start}
 .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--data);flex:none}
 .peg{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-input[type=search],input[type=text],input[type=number],textarea,select{font:16px var(--desk-mono);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+input[type=search],input[type=text],input[type=number],textarea,select{font:16px var(--font-reading);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .srcs{columns:3 300px;column-gap:14px}
 .sg{break-inside:avoid;margin-bottom:14px;padding:14px 16px}
 .sg h3{font-size:14.5px;margin-bottom:6px;color:var(--data)}
@@ -302,7 +302,7 @@ input[type=search],input[type=text],input[type=number],textarea,select{font:16px
 .cal{list-style:none;padding:0;margin:0}
 .cal li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
 .cal li:last-child{border-bottom:0}
-.cal b{font-family:var(--desk-mono)}
+.cal b{font-family:var(--font-reading)}
 .ask{padding:18px}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .ask textarea{width:100%;min-height:96px;line-height:1.5;resize:vertical}
@@ -310,7 +310,7 @@ input[type=search],input[type=text],input[type=number],textarea,select{font:16px
 .note{font-size:12.5px;color:var(--mute);margin-top:10px}
 .menu{position:relative}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:8px;font-size:14px;z-index:90;max-width:calc(100% - 32px)}
-.conf{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--desk-mono);padding:1px 9px 1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap;color:var(--ink);line-height:20px}
+.conf{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--font-reading);padding:1px 9px 1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);white-space:nowrap;color:var(--ink);line-height:20px}
 .conf i{display:inline-flex;gap:2px}.conf i b{width:4px;height:10px;border-radius:1px;background:color-mix(in srgb,var(--mute) 25%,transparent)}
 .conf.high i b{background:var(--good)}.conf.moderate i b:nth-child(-n+2){background:#e0a21b}.conf.low i b:first-child{background:#e2661d}
 .kac{list-style:none;margin:0;padding:0}
@@ -324,13 +324,13 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .trig{padding:14px 16px;border-right:1px solid var(--line);border-top:3px solid var(--c)}
 .trig:last-child{border-right:0}
 .trig h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
-.trig h4{font:600 12px var(--desk-mono);color:var(--mute);margin:10px 0 4px}
+.trig h4{font:600 12px var(--font-reading);color:var(--mute);margin:10px 0 4px}
 .trig ul,.tl{list-style:none;margin:0;padding:0;font-size:14px}.trig li,.tl li{margin:4px 0;padding-left:18px;position:relative}
 .u4::before{content:"▲";position:absolute;left:0;color:var(--bad);font-size:11px;top:3px}.d4::before{content:"▼";position:absolute;left:0;color:var(--good);font-size:11px;top:3px}
 .kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;font-size:14px}
 .kv dt{color:var(--mute);font-weight:600}.kv dd{margin:0}
 .log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px}.log li:last-child{border-bottom:0}.log time{color:var(--mute);font-variant-numeric:tabular-nums}
-.rev{font:600 12px var(--desk-mono);color:light-dark(#7a4f00,#f0c35a);background:color-mix(in srgb,#e0a21b 18%,transparent);border-radius:999px;padding:1px 9px;white-space:nowrap;line-height:20px}
+.rev{font:600 12px var(--font-reading);color:light-dark(#7a4f00,#f0c35a);background:color-mix(in srgb,#e0a21b 18%,transparent);border-radius:999px;padding:1px 9px;white-space:nowrap;line-height:20px}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .mtable{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}.mtable td,.mtable th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.mtable th{font-size:12.5px;color:var(--mute);font-weight:600;background:var(--panel2);position:sticky;inset-block-start:0;z-index:1}.mtable tr:last-child td{border-bottom:0}
 .actor{padding:12px 0;border-top:1px solid var(--line)}.actor b{display:block;margin-bottom:4px}
@@ -339,8 +339,8 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .fresh{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mute);padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px}
 .fresh b{color:var(--ink);font-weight:600}.fresh.old{border-color:#e0a21b;background:color-mix(in srgb,#e0a21b 8%,var(--panel))}
 .ticker{--ticker-gap:36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
-.ticker .lbl{font:700 11.5px var(--desk-mono);background:var(--bad);color:#fff;padding:5px 8px;letter-spacing:.04em;border-radius:4px;justify-self:start}
-.ticker-story{font:600 14px/1.4 var(--desk-mono);background:none;border:0;color:var(--ink);text-align:left;padding:0;cursor:pointer}
+.ticker .lbl{font:700 11.5px var(--font-reading);background:var(--bad);color:#fff;padding:5px 8px;letter-spacing:.04em;border-radius:4px;justify-self:start}
+.ticker-story{font:600 14px/1.4 var(--font-reading);background:none;border:0;color:var(--ink);text-align:left;padding:0;cursor:pointer}
 .ticker-story:hover,.ticker-story:focus-visible{text-decoration:underline;color:var(--data)}
 .ticker .src{font-size:12px;color:var(--mute);line-height:1.4}
 .ticker[data-crawling] .ticker-headline{overflow:hidden}
@@ -352,35 +352,35 @@ li:hover .hov,li:focus-within .hov,.trig:hover .hov,.trig:focus-within .hov,.cas
 .ticker-nav .ib{justify-content:center;min-width:32px;font-size:20px;line-height:1;border-color:var(--line);color:var(--ink)}
 .ticker-pause svg{width:14px;height:14px}
 .ticker-pause[data-paused=true] .pause-icon,.ticker-pause:not([data-paused=true]) .play-icon{display:none}
-.ticker-count{font:500 12px var(--desk-mono);color:var(--mute);min-width:7ch;text-align:center}
+.ticker-count{font:500 12px var(--font-reading);color:var(--mute);min-width:7ch;text-align:center}
 @media(max-width:600px){.ticker{grid-template-columns:minmax(0,1fr) auto}.ticker-headline{grid-column:1/-1;grid-row:2}.ticker-nav{grid-column:2;grid-row:1}}
 mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-radius:2px;padding:0 1px}
-.preset{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.preset button{border:0;background:var(--panel);color:var(--ink);font:600 13px var(--desk-mono);padding:7px 12px;cursor:pointer;min-block-size:max(var(--target-size),36px)}.preset button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
-.flag{display:inline-flex;align-items:center;min-block-size:20px;font:700 11px var(--desk-mono);padding:1px 7px;border-radius:4px;white-space:nowrap}.flag.alert{background:var(--bad);color:#fff}.flag.opp{background:var(--good);color:#fff}
+.preset{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.preset button{border:0;background:var(--panel);color:var(--ink);font:600 13px var(--font-reading);padding:7px 12px;cursor:pointer;min-block-size:max(var(--target-size),36px)}.preset button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.flag{display:inline-flex;align-items:center;min-block-size:20px;font:700 11px var(--font-reading);padding:1px 7px;border-radius:4px;white-space:nowrap}.flag.alert{background:var(--bad);color:#fff}.flag.opp{background:var(--good);color:#fff}
 .bankonly,.geoonly{display:none}body.bank .bankonly{display:block}body.geo .geoonly{display:block}
 .clock .tz{display:grid;grid-template-columns:1fr auto;font-size:12.5px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .conv{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
-.convb{display:inline-flex;align-items:center;gap:4px;min-block-size:20px;font:700 11px var(--desk-mono);padding:1px 7px;border-radius:4px;border:1.5px dashed #7a4fd1;color:light-dark(#5b34b0,#c4a8ff);white-space:nowrap}
+.convb{display:inline-flex;align-items:center;gap:4px;min-block-size:20px;font:700 11px var(--font-reading);padding:1px 7px;border-radius:4px;border:1.5px dashed #7a4fd1;color:light-dark(#5b34b0,#c4a8ff);white-space:nowrap}
 .tvlead{font-size:13px;color:var(--ink);margin-top:3px}.tvlead b{font-weight:600;color:var(--mute);font-size:11.5px;margin-right:4px}
 .tvtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:16px}
-.tile{padding:12px 14px;display:flex;flex-direction:column;gap:6px}.tile .ttop{display:flex;justify-content:space-between;gap:8px;align-items:center}.tile b{font:700 15px var(--desk-mono)}.tile .lead{font:400 14.5px/1.45 var(--desk-mono)}.tile .acts3{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.tier{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tier:last-child{border-bottom:0}.tier i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--desk-mono);background:var(--panel2);border:1px solid var(--line)}.tier.on i{background:var(--good);color:#fff;border-color:var(--good)}
+.tile{padding:12px 14px;display:flex;flex-direction:column;gap:6px}.tile .ttop{display:flex;justify-content:space-between;gap:8px;align-items:center}.tile b{font:700 15px var(--font-reading)}.tile .lead{font:400 14.5px/1.45 var(--font-reading)}.tile .acts3{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tier{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tier:last-child{border-bottom:0}.tier i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--font-reading);background:var(--panel2);border:1px solid var(--line)}.tier.on i{background:var(--good);color:#fff;border-color:var(--good)}
 @media(prefers-reduced-motion:reduce){.conv{animation:none}}
 .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;min-width:240px}
-.ladder span{font:600 11px var(--desk-mono);text-align:center;padding:4px 2px;border-radius:4px;background:color-mix(in srgb,var(--mute) 12%,transparent);color:var(--mute)}
+.ladder span{font:600 11px var(--font-reading);text-align:center;padding:4px 2px;border-radius:4px;background:color-mix(in srgb,var(--mute) 12%,transparent);color:var(--mute)}
 .ladder span.on{color:var(--ci,#fff);background:var(--c)}
 .cprow{display:grid;grid-template-columns:150px minmax(240px,300px) minmax(0,1fr);gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
 .cprow:last-child{border-bottom:0}.cprow ul{margin:0;padding-left:18px;font-size:13.5px}.cprow li{margin:2px 0}
 .hstrip{display:flex;gap:4px;margin-top:6px;align-items:center;font-size:11.5px;color:var(--mute)}.hstrip i{width:14px;height:8px;border-radius:2px;display:inline-block}
 .evl{list-style:none;margin:0;padding:0}.evl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px;align-items:start}.evl li:last-child{border-bottom:0}
-.evd{font:700 13px var(--desk-mono);text-align:center;border:1px solid var(--line);border-radius:6px;padding:3px 0;line-height:1.15}.evd small{display:block;font-weight:600;color:var(--mute);font-size:11px}
+.evd{font:700 13px var(--font-reading);text-align:center;border:1px solid var(--line);border-radius:6px;padding:3px 0;line-height:1.15}.evd small{display:block;font-weight:600;color:var(--mute);font-size:11px}
 .lane{position:relative;height:80px;margin:6px 16px 4px;border-bottom:2px solid var(--line)}
 .lane .ev{position:absolute;bottom:-6px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--panel);cursor:pointer}
 .lane .tk{position:absolute;bottom:-22px;font-size:11px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
 .kpi{cursor:pointer;position:relative}.kpi.stalek .num{opacity:.6}.kpi:hover{background:var(--panel2)}.kpi .zoom{position:absolute;top:8px;right:8px;opacity:0;font-size:12px;color:var(--data)}.kpi:hover .zoom,.kpi:focus-within .zoom{opacity:1}
 .cc-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.chn{display:inline-flex;gap:4px;flex-wrap:wrap}.chn span{font:600 10.5px var(--desk-mono);border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute)}
+.chn{display:inline-flex;gap:4px;flex-wrap:wrap}.chn span{font:600 10.5px var(--font-reading);border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute)}
 .rh{list-style:none;margin:6px 0 0;padding:0}.rh li{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.rh li:first-child{border-top:0}.rh b{display:block}
 @media(max-width:760px){.cprow{grid-template-columns:minmax(0,1fr)}}
 #scBarCard{order:-40}#scCases{order:-30}#scExtraCard{order:-20}body.bank #impactCard{order:-25}
@@ -390,14 +390,14 @@ html.term body{font-size:15px}
 html.term .card{border-radius:6px;border-color:var(--line)}
 html.term .grid{gap:10px}
 html.term .ch{min-block-size:38px;padding:7px 12px;background:linear-gradient(var(--panel2),var(--panel))}
-html.term .ch h2,html.term .ch h3{font:600 12px/1.2 var(--desk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
-html.term .ch p,html.term .ch a.more{font-family:var(--desk-mono);font-size:11px}
-html.term .kpi .lab{font:500 10.5px var(--desk-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
-html.term .num,html.term .alrt .v,html.term .rrow b,html.term .heat td,html.term .meta time,html.term .clock b,html.term .fresh{font-family:var(--desk-mono)}
+html.term .ch h2,html.term .ch h3{font:600 12px/1.2 var(--font-reading);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+html.term .ch p,html.term .ch a.more{font-family:var(--font-reading);font-size:11px}
+html.term .kpi .lab{font:500 10.5px var(--font-reading);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+html.term .num,html.term .alrt .v,html.term .rrow b,html.term .heat td,html.term .meta time,html.term .clock b,html.term .fresh{font-family:var(--font-reading)}
 html.term .num{font-weight:600;letter-spacing:-.02em}
-html.term .headline{font:500 clamp(16px,1.4vw,18px)/1.45 var(--desk-mono);color:var(--ink)}
-html.term h1{font-family:var(--desk-mono);font-weight:600;font-size:clamp(20px,1.9vw,24px);letter-spacing:.02em;text-transform:uppercase}
-html.term .ticker{border-radius:6px;margin-bottom:8px}html.term .ticker .lbl{background:var(--amber);color:light-dark(#ffffff,#1a1000);font-family:var(--desk-mono)}
+html.term .headline{font:500 clamp(16px,1.4vw,18px)/1.45 var(--font-reading);color:var(--ink)}
+html.term h1{font-family:var(--font-reading);font-weight:600;font-size:clamp(20px,1.9vw,24px);letter-spacing:.02em;text-transform:uppercase}
+html.term .ticker{border-radius:6px;margin-bottom:8px}html.term .ticker .lbl{background:var(--amber);color:light-dark(#ffffff,#1a1000);font-family:var(--font-reading)}
 html.term .btn{border-radius:5px}html.term .btn[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .preset button[aria-pressed=true]{background:var(--amber);color:light-dark(#ffffff,#1a1000)}
 html.term .nav a[aria-current=page]{background:#121a23;box-shadow:inset 3px 0 0 var(--amber)}
@@ -406,14 +406,14 @@ html.term .tape .kpi{border-color:var(--line)}
 html.term .mapcard .ctrl .btn{background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--mute);border-color:var(--line)}html.term .mapcard .ctrl .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
 html.term .tabs .btn[aria-pressed=true],html.term .filters .btn[aria-pressed=true]{background:var(--panel2);color:var(--amber);border-color:var(--data)}
 html.term .fresh{background:transparent;border-color:var(--line);font-size:11.5px}
-html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:var(--desk-mono)}
+html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:var(--font-reading)}
 .topmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:8px;font-size:12px}
 .topmeta .snapban{margin:0;padding:0;border:0;background:none;font-size:11.5px;color:var(--mute)}
 .topmeta .fresh{margin:0;padding:0;border:0;background:none;gap:8px 12px}
 .topmeta .fresh.old{color:light-dark(#7a4f00,#f0c35a)}
 .since{position:relative;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:12.5px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--data) 35%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--data) 6%,var(--panel));margin-bottom:8px}
 .since b{font-weight:700}
-.since .lbl2{font:600 11px var(--desk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber,var(--data))}
+.since .lbl2{font:600 11px var(--font-reading);letter-spacing:.08em;text-transform:uppercase;color:var(--amber,var(--data))}
 .actx{grid-column:1/-1;font-size:13px;margin-top:6px;padding:8px 10px;border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent);border-radius:0 6px 6px 0}
 .actx b{font-weight:600}.actx ul{margin:4px 0 0;padding-left:16px}.actx li{margin:2px 0}
 .alrt.on{grid-template-columns:auto minmax(0,1fr) auto}
@@ -429,10 +429,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .bluf>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bluf>summary::-webkit-details-marker{display:none}
 .bluf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.bluf-grid h4{font:600 11px var(--desk-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+.bluf-grid h4{font:600 11px var(--font-reading);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
 .bluf-grid ul{margin:0;padding-left:16px;font-size:13px}.bluf-grid li{margin:3px 0}
 @media(max-width:900px){.bluf-grid{grid-template-columns:minmax(0,1fr)}}
-.bstress{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--desk-mono);padding:1px 7px;border-radius:4px}
+.bstress{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--font-reading);padding:1px 7px;border-radius:4px}
 .bstress.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .bstress.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
 :where([data-density="compact"]) .grid{gap:8px}
@@ -460,11 +460,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .editing [data-pid] .ch{cursor:grab}
 .editing [data-pid].dragover{outline:2px solid var(--amber,var(--data))}
 .pctl{display:none;gap:4px;align-items:center;margin-left:8px}.editing .pctl{display:inline-flex}
-.pctl button{all:unset;cursor:pointer;font:600 11px var(--desk-mono);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:18px}.pctl button:hover{color:var(--ink)}
+.pctl button{all:unset;cursor:pointer;font:600 11px var(--font-reading);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:18px}.pctl button:hover{color:var(--ink)}
 .rsz{display:none;position:absolute;right:2px;bottom:2px;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--amber,var(--data)) 50%);border-radius:0 0 5px 0;z-index:5}.editing .rsz{display:block}
 @media(max-width:1280px){.tape{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi:nth-child(4n){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--line)}}
 @media(max-width:1180px){.c8,.c7{grid-column:span 12}.c6,.c5,.c4,.c3{grid-column:span 6}.ths,.lens{grid-template-columns:repeat(2,minmax(0,1fr))}.trigs{grid-template-columns:minmax(0,1fr)}.trig{border-right:0;border-bottom:1px solid var(--line)}.mgrid,.tvgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mtabs{display:flex;position:sticky;top:0;z-index:30;background:var(--rail);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));gap:2px;align-items:center}.mtabs a,.mtabs button{flex:1;text-align:center;color:var(--railink);text-decoration:none;font:600 12px var(--desk-mono);padding:8px 4px;border-radius:7px;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative;min-block-size:var(--target-size)}.mtabs a[aria-current=page]{background:#173452;color:#fff}.mtabs .bdg{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#4fc3cf}.brief,.reps{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto}.rcard{min-width:250px}}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mtabs{display:flex;position:sticky;top:0;z-index:30;background:var(--rail);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));gap:2px;align-items:center}.mtabs a,.mtabs button{flex:1;text-align:center;color:var(--railink);text-decoration:none;font:600 12px var(--font-reading);padding:8px 4px;border-radius:7px;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative;min-block-size:var(--target-size)}.mtabs a[aria-current=page]{background:#173452;color:#fff}.mtabs .bdg{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#4fc3cf}.brief,.reps{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto}.rcard{min-width:250px}}
 @media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
 /* Overview opens with the wire and the dated desk read. */
@@ -478,7 +478,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 .sev-t .seg{width:78px}
 .sev-t .lvw{font-size:12.5px;color:var(--mute);grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .sev-t .lvw strong{font-weight:600;color:var(--ink)}
-.sev-t .chg{font:600 10.5px var(--desk-mono);border-radius:4px;padding:0 5px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.sev-t .chg{font:600 10.5px var(--font-reading);border-radius:4px;padding:0 5px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .sev-t .chg.dn{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .sev-t .chn{grid-column:1/-1}
 .sev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
@@ -515,8 +515,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   .monitor-grid .item .t:hover{color:var(--data)}
 }
 </style>
-<link rel="stylesheet" href="terminal.css?v=744f3c2f">
-<link rel="stylesheet" href="overlays.css?v=064a1773">
+<link rel="stylesheet" href="terminal.css?v=reading">
+<link rel="stylesheet" href="overlays.css?v=reading">
+<link rel="stylesheet" href="reading.css">
 </head>
 <body>
 
@@ -535,7 +536,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <aside class="rail" aria-label="More sections and settings">
   <nav class="nav" id="nav" aria-label="More sections"></nav>
   <button class="btn sm" id="openKbd" type="button">Keyboard shortcuts</button>
-  <div class="themeT" role="group" aria-label="Desk preset"><span>Desk</span><button data-preset="geo">Geopolitics</button><button data-preset="bank">Bank risk</button></div>
+  <div class="themeT" role="group" aria-label="Workspace preset"><span>Preset</span><button data-preset="geo">Geopolitics</button><button data-preset="bank">Bank risk</button></div>
   <details class="dispBox">
     <summary>Display &amp; Density</summary>
     <div class="themeT" role="group" aria-label="Color scheme"><span>Scheme</span><button data-cs="light dark">Auto</button><button data-cs="light">Light</button><button data-cs="dark">Dark</button></div>
@@ -565,7 +566,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </nav>
   </header>
   <section class="card watch-tape" aria-labelledby="watchMarketsTitle">
-    <div class="watch-panel-head"><h2 id="watchMarketsTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets desk</a></div>
+    <div class="watch-panel-head"><h2 id="watchMarketsTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Market overview</a></div>
     <ul class="list" id="watchMarket"><li class="empty">Loading indicators…</li></ul>
   </section>
   <div class="watch-grid">
@@ -700,7 +701,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>Rules</h2><p id="alertCount"></p></div><ul class="list" id="alertList"></ul></div>
     <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><p>Saved in this browser</p></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
-    <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:10px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute" style="font-size:12.5px"></div><div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn pri" type="submit">Add rule</button><p class="note" id="afNote">Only editors of this desk can change shared rules.</p></form></div>
+    <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:10px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute" style="font-size:12.5px"></div><div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn pri" type="submit">Add rule</button><p class="note" id="afNote">Only editors can change shared rules.</p></form></div>
   </div>
 </section>
 
@@ -747,7 +748,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="workspace-title"><h1 tabindex="-1">Markets</h1><p>Dated energy, FX, equity and sovereign credit indicators.</p></div><span class="status" id="mkAsOf"></span>
   </header>
   <div class="grid">
-    <div class="card c12 market-tape"><div class="ch"><h2>Energy, FX and shipping indicators</h2></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
+    <div class="card c12 market-tape"><div class="ch"><h2>Energy, FX and shipping indicators</h2><a class="more" href="#commodities">Commodity price history</a></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="card c7"><div class="ch"><h2>Equity indices</h2><p>Click a row for its chart card</p></div><div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t" id="mkIdx"></table></div><p class="note" style="padding:0 16px 12px" id="mkNote"></p></div>
     <section class="card c12" id="marketInsights" aria-labelledby="marketInsightsTitle" hidden>
       <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
@@ -759,6 +760,27 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c7"><div class="ch"><h2>Sovereign credit markers</h2><p>CDS and rating actions</p></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
     <div class="card c5"><div class="ch"><h2>Aggregates and context</h2></div><ul class="list" id="mkAgg"></ul></div>
   </div>
+</section>
+
+<section class="view commodities" data-view="commodities" hidden>
+  <header class="workspace-head">
+    <div class="workspace-title"><h1 tabindex="-1">Commodities</h1><p>Published benchmark prices and historic observations.</p></div>
+  </header>
+  <div id="commodityBody"><p class="empty" role="status">Loading benchmark history…</p></div>
+</section>
+
+<section class="view event-brief" data-view="event" hidden>
+  <header class="workspace-head">
+    <div class="workspace-title">
+      <a class="event-return" id="eventBriefBack" href="#wires">News</a>
+      <p id="eventBriefScope"></p>
+      <h1 id="eventBriefTitle" tabindex="-1" dir="auto">Full coverage</h1>
+    </div>
+    <div class="workspace-controls">
+      <button class="btn sm" id="eventBriefCopy" type="button" hidden>Copy event link</button>
+    </div>
+  </header>
+  <div id="eventBriefBody"></div>
 </section>
 
 <section class="view" data-view="wires" hidden>
@@ -958,9 +980,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="overlay-body db" id="drB"></div>
 </dialog>
 <dialog class="desk-dialog cmd" id="cmd" hidden aria-labelledby="cmdTitle">
-  <header class="overlay-head"><h2 id="cmdTitle">Search the desk</h2><button class="btn sm" id="cmdClose" type="button">Close</button></header>
+  <header class="overlay-head"><h2 id="cmdTitle">Search the terminal</h2><button class="btn sm" id="cmdClose" type="button">Close</button></header>
   <div class="overlay-body cmd-body">
-    <input id="cmdIn" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cmdRes" aria-label="Search the desk" placeholder="Theatre, country, headline or report" autocomplete="off">
+    <input id="cmdIn" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cmdRes" aria-label="Search the terminal" placeholder="Theatre, country, headline or report" autocomplete="off">
     <ul id="cmdRes" role="listbox" aria-label="Search results"></ul>
   </div>
 </dialog>
@@ -995,12 +1017,20 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="situation.js?v=0a433705"></script>
+<script src="briefings.js"></script>
+<script src="commodities.js"></script>
+<script src="situation.js?v=briefings"></script>
 <script src="map-data.js"></script>
-<script src="map.js"></script>
+<script src="map.js?v=briefings"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
+const analysisLanguage=value=>String(value??"")
+  .replace(/\bdesk assessment\b/gi, phrase=>phrase[0]==="D"?"Risk assessment":"risk assessment")
+  .replace(/\bdesk judgment\b/gi, phrase=>phrase[0]==="D"?"Analytical judgment":"analytical judgment")
+  .replace(/\bDesk \(Claude\)/g,"Claude-assisted analysis")
+  .replace(/\bdesk (score note|score|structural note|alert level)\b/gi,
+    (_,label)=>({"score note":"score rationale","score":"risk score","structural note":"structural context","alert level":"alert threshold"})[label.toLowerCase()]);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:null;
 const link=(u,t)=>{const s=safeUrl(u);return s?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)};
@@ -1060,7 +1090,7 @@ const WORKSPACES=[
     ["situation","Events"],["map","Map"],["theatres","Theatres"],
     ["scorecards","Countries"],["countries","Country data"],["alerts","Alerts"]
   ]},
-  {home:"markets",label:"Markets",sections:[["markets","Indicators"],["sources","Calendar & drivers"]]},
+  {home:"markets",label:"Markets",sections:[["markets","Indicators"],["commodities","Commodities"],["sources","Calendar & drivers"]]},
   {home:"brief",label:"Analysis",sections:[
     ["brief","Daily brief"],["reports","Deep dives"],["scenarios","Scenarios"],["ask","Ask AI"]
   ]}
@@ -1106,7 +1136,7 @@ function renderNav(){
 }
 function markNav(){
   const view=curView();
-  const home=workspaceFor(view)?.home||(view==="tv"?"overview":"");
+  const home=workspaceFor(view)?.home||(view==="event"?(location.hash.startsWith("#event/situation/")?"situation":"wires"):view==="tv"?"overview":"");
   for(const anchor of document.querySelectorAll("#mtabs a, #nav a, .section-nav a")){
     const primary=anchor.closest("#mtabs");
     const current=anchor.dataset.v===view?"page":
@@ -1139,7 +1169,7 @@ function route(){
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(location.hash&&(v!=="situation"||routedView!==v)){
-    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="sources"&&parts[1]==="calendar"?$("eventCalendar"):v==="sources"&&parts[1]==="chokepoints"?$("chokepointDetails"):null;
+    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="sources"&&parts[1]==="calendar"?$("eventCalendar"):v==="sources"&&parts[1]==="chokepoints"?$("chokepointDetails"):v==="markets"&&parts[1]==="breakevens"?$("mkBreakevenCard"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     document.querySelector(`.view[data-view="${v}"] h1`)?.focus({preventScroll:true});
@@ -1216,24 +1246,24 @@ function renderWatchMarkets(kpis){
 
 function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);if(preset==='bank')k=[...k].sort((a,b)=>(BANKORD.indexOf(a.id)+99)%99-(BANKORD.indexOf(b.id)+99)%99);$('soWhat').innerHTML=arr(snap?.soWhat).slice(1,4).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><span class="delta" title="${esc(x.delta)}"><i style="background:${x.tone==="bad"?"var(--bad)":x.tone==="good"?"var(--good)":"var(--mute)"}" aria-hidden="true"></i>${esc(x.delta)}</span>${sparkSvg(x.spark,x.tone,x.id)}<span class="src">${link(x.url,x.source)}${/stale/i.test(x.note||"")?'<span class="stale">STALE</span>':""}</span><small class="mute" style="font-size:11px">${esc(marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
 /* ---------- landing severity strip ---------- */
-const LVDEF=["No current desk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
+const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
 const sevSeen=store.get("menaSeenLevels",null);let sevOpen=store.get("menaSevOpen",false);
 const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)return "";return h<1?"under 1h ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+"d ago"};
 function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.theatres){$("sevSum").textContent="Theatre levels unavailable right now.";grid.innerHTML="";$("sevMore").hidden=true;return}
   const L=[...T].sort((a,b)=>(lv(b[0])-lv(a[0]))||((lvl(b[0]).trend==="up")-(lvl(a[0]).trend==="up")));
   const moved=id=>{const s=lvl(id),n=lv(id);if(sevSeen&&sevSeen[id]!=null&&sevSeen[id]!==n)return {from:sevSeen[id],mine:true};if(Number(s.prev)&&Number(s.prev)!==n&&s.changedAt&&(Date.now()-Date.parse(s.changedAt))<72*36e5)return {from:Number(s.prev),at:s.changedAt};return null};
-  const tile=t=>{const id=t[0],s=lvl(id),n=lv(id),m=moved(id),up=m&&n>m.from;const ch=m?`<span class="chg${up?"":" dn"}" title="${m.mine?"Since your last visit":"Desk change "+esc(isoT(m.at))}">${up?"Up":"Down"} from ${m.from}${m.at?" · "+agoT(m.at):""}</span>`:"";
+  const tile=t=>{const id=t[0],s=lvl(id),n=lv(id),m=moved(id),up=m&&n>m.from;const ch=m?`<span class="chg${up?"":" dn"}" title="${m.mine?"Since your last visit":"Risk level changed "+esc(isoT(m.at))}">${up?"Up":"Down"} from ${m.from}${m.at?" · "+agoT(m.at):""}</span>`:"";
     return `<button class="sev-t" type="button" data-th="${id}" title="${esc(RN[n]+": "+LVDEF[n])}" aria-label="${esc(t[1])}: level ${n}, ${RN[n]}, ${s.basis==="structural"?"structural":cwWord(s.trend)}${m?", "+(up?"up":"down")+" from "+m.from:""}"><b>${esc(t[1])}</b><div class="seg" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i style="${i<=n?`background:${RC[n]}`:""}"></i>`).join("")}</div><span class="lvw"><strong>${n} · ${RN[n]}</strong>${s.basis==="structural"?'<span class="mute" title="Structural: slow-moving, assessed weekly">◇ structural</span>':arrowT(s.trend)}${s.flag==="alert"?'<span class="flag alert" style="height:16px;font-size:10px;padding:0 5px">Alert</span>':""}${ch}</span>${chnChips(id)}</button>`};
   const floor=matchMedia("(max-width:760px)").matches?4:3,hot=L.filter(t=>lv(t[0])>=floor||moved(t[0])),rest=L.filter(t=>!hot.includes(t));
   grid.innerHTML=(sevOpen?L:hot).map(tile).join("");
   const mb=$("sevMore");mb.hidden=!rest.length;mb.textContent=sevOpen?"Show fewer":`Show ${rest.length} quieter theatre${rest.length===1?"":"s"}`;mb.setAttribute("aria-expanded",String(sevOpen));
   const cnt=k=>L.filter(t=>lv(t[0])===k).length,worse=L.filter(t=>lvl(t[0]).basis!=="structural"&&lvl(t[0]).trend==="up").length,chg=L.filter(t=>moved(t[0])).length;
-  $("sevSum").innerHTML=[cnt(5)&&`<b>${cnt(5)}</b> active conflict`,cnt(4)&&`<b>${cnt(4)}</b> high`,cnt(3)&&`<b>${cnt(3)}</b> elevated`,worse&&`<b>${worse}</b> worsening`,chg?`<b>${chg}</b> changed level`+(sevSeen?" since your last visit":" recently"):(sevSeen?"no level changes since your last visit":"")].filter(Boolean).join(" · ")+(snap.asOf?` <span class="mute">· desk ${esc(snap.asOf)}</span>`:"");
+  $("sevSum").innerHTML=[cnt(5)&&`<b>${cnt(5)}</b> active conflict`,cnt(4)&&`<b>${cnt(4)}</b> high`,cnt(3)&&`<b>${cnt(3)}</b> elevated`,worse&&`<b>${worse}</b> worsening`,chg?`<b>${chg}</b> changed level`+(sevSeen?" since your last visit":" recently"):(sevSeen?"no level changes since your last visit":"")].filter(Boolean).join(" · ")+(snap.asOf?` <span class="mute">· assessed ${esc(snap.asOf)}</span>`:"");
   store.set("menaSeenLevels",Object.fromEntries(T.map(t=>[t[0],lv(t[0])])))}
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="font-size:12.5px;margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
-function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}" data-wire-url="${esc(x.url)}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);return `<li class="item${isNew(x.t)?" new":""}${rd?" read":""}"><button class="t" data-rd="n:${i}" data-wire-url="${esc(x.url)}">${hl(x.title)}</button>${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${arr(x.alsoReportedBy).length?`<span class="mute" title="${esc(arr(x.alsoReportedBy).join(", "))}">+${arr(x.alsoReportedBy).length} outlet mentions</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${Number(x.weight)>=3?`<span class="major">Major</span>`:""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<a class="wire-coverage" href="${esc(coverage)}">Full coverage</a>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
 const MATERIAL_WIRE=/\b(intercept\w*|strike\w*|attack\w*|missile\w*|drone\w*|ceasefire|blockade|sanction\w*|designat\w*|suspend\w*|reopen\w*|clos(?:ed|ure|ing)|disable\w*|seiz\w*|(?:killed|kill)\b|resign\w*|elect\w*|default\w*|downgrade\w*|rate (?:cut|hike)|sukuk|IPO|outage|halt\w*|peace deal|central bank)\b/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -1287,7 +1317,7 @@ function renderTopNews(){
   const html=picks.slice(0,priority?8:16).map(({lead,primary,origins})=>{
     const evidence=primary?"Primary source":origins>1?`${origins} identified reporting origins`:"";
     const meta=[lead.source,lead.tag,evidence].filter(Boolean).join(" · ");
-    return `<li class="item"><button class="t" data-cover="n:${news.indexOf(lead)}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</button><div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span></div></li>`;
+    return `<li class="item"><a class="t" href="${esc(window.MenaBriefings.wireHref(lead.url)||"#wires")}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</a><div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span></div></li>`;
   }).join("")||`<li class="empty">${siteFeed||news.length?"No "+(priority?"priority headlines in 12 hours.":"headlines in 24 hours."):"Waiting for headlines."}</li>`;
   const list=$("topNews");
   if(list.innerHTML!==html){
@@ -1408,7 +1438,7 @@ let preset=store.get("menaPreset","geo");
 function applyPreset(){setTimeout(applyLayout,0);document.body.classList.toggle("bank",preset==="bank");document.body.classList.toggle("geo",preset!=="bank");document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===preset)))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(!b)return;preset=b.dataset.preset;store.set("menaPreset",preset);applyPreset();renderOvExtras();renderTape();window.scrollTo({top:0,behavior:"smooth"});toast(preset==="bank"?"Bank risk panels enabled":"Regional watch panels enabled")});
 function renderOvExtras(){const cs=arr(scen?.cases).filter(c=>c.impact);const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact)))];$("ovImpact").innerHTML=cs.length?`<thead><tr><th>Exposure</th>${cs.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${esc(c.prob)}%</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${cs.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:"";
-  const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);$("ovDis").innerHTML=D.length?D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="font-size:14.5px;margin-bottom:4px"><button class="fn" style="font-size:14.5px;vertical-align:baseline;color:var(--ink)" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as the desk logs them.</p>`}
+  const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);$("ovDis").innerHTML=D.length?D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="font-size:14.5px;margin-bottom:4px"><button class="fn" style="font-size:14.5px;vertical-align:baseline;color:var(--ink)" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as they are recorded.</p>`}
 const TICKER_PIXELS_PER_SECOND=32;
 const ticker=$("ticker"),tickerStory=$("tickerStory"),tickerSource=$("tickerSource");
 const tickerViewport=$("tickerViewport"),tickerTrack=$("tickerTrack"),tickerFollowing=$("tickerFollowing");
@@ -1517,7 +1547,7 @@ function renderWireStatus(){
   const cover=s=>s?.attempted?`${s.reachable}/${s.attempted} feeds`:"sources";
   const checked=t=>`checked ${elapsed(t)}`;
   let state="delayed",message;
-  if(!SITE){state="current";message="Desk wire"}
+  if(!SITE){state="current";message="Regional wire"}
   else if(edgeCurrent){
     const cachedFeeds=edgeWireSources?.cached;
     const backup=edgeWireSources?.fullWireBackup;
@@ -1681,7 +1711,7 @@ let ccState=null;
 function openChartCard(id){const k=arr(snap?.kpis).find(x=>x.id===id);if(!k)return;ccState={k,mode:"chart",rebase:"abs"};renderChartCard()}
 function ccSeries(){const k=ccState.k;const P=arr(k.spark).map(p=>Array.isArray(p)?[String(p[0]),Number(p[1])]:null).filter(p=>p&&isFinite(p[1]));const tOf=s=>new Date(s.length===7?s+"-15":s).getTime();const base28=P.find(p=>Math.abs(tOf(p[0])-new Date("2026-02-28").getTime())<=3*864e5);let S=P.map(p=>[p[0],p[1]]);if(ccState.rebase==="pct"&&base28)S=P.map(p=>[p[0],+((p[1]/base28[1]-1)*100).toFixed(2)]);if(ccState.rebase==="idx"&&P.length)S=P.map(p=>[p[0],+(p[1]/P[0][1]*100).toFixed(1)]);return {S,has28:!!base28,tOf}}
 function renderChartCard(){const k=ccState.k;const {S,has28,tOf}=ccSeries();const unit=ccState.rebase==="pct"?"% since 28 Feb":ccState.rebase==="idx"?"index (first = 100)":k.unit;
-  const body=`<h2 class="rt" id="drT">${esc(k.label)}</h2><p style="font-size:15px"><b class="num" style="font-size:24px">${esc(k.value)}</b> <span class="mute">${esc(k.unit)}</span> · ${esc(k.delta)}</p><div class="cc-tools"><div class="preset" role="group" aria-label="View"><button data-ccm="chart" aria-pressed="${ccState.mode==="chart"}">Chart</button><button data-ccm="table" aria-pressed="${ccState.mode==="table"}">Table</button></div><select class="btn sm" id="ccRebase" aria-label="Rebase"><option value="abs" ${ccState.rebase==="abs"?"selected":""}>Absolute</option><option value="pct" ${has28?"":"disabled"} ${ccState.rebase==="pct"?"selected":""}>% since 28 Feb${has28?"":" (no data at base date)"}</option><option value="idx" ${ccState.rebase==="idx"?"selected":""}>Index, first point = 100</option></select><button class="btn sm" id="ccCsv">↓ CSV</button><button class="btn sm" id="ccPng">↓ PNG</button></div><div id="ccBody"></div><p class="note">Source: ${link(k.url,k.source)}${k.note?" · "+esc(k.note):""}. ${S.length<6?"Sparse series: dashed line joins the dated figures the desk has collected; it is not a continuous price history.":""}</p>`;
+  const body=`<h2 class="rt" id="drT">${esc(k.label)}</h2><p style="font-size:15px"><b class="num" style="font-size:24px">${esc(k.value)}</b> <span class="mute">${esc(k.unit)}</span> · ${esc(k.delta)}</p><div class="cc-tools"><div class="preset" role="group" aria-label="View"><button data-ccm="chart" aria-pressed="${ccState.mode==="chart"}">Chart</button><button data-ccm="table" aria-pressed="${ccState.mode==="table"}">Table</button></div><select class="btn sm" id="ccRebase" aria-label="Rebase"><option value="abs" ${ccState.rebase==="abs"?"selected":""}>Absolute</option><option value="pct" ${has28?"":"disabled"} ${ccState.rebase==="pct"?"selected":""}>% since 28 Feb${has28?"":" (no data at base date)"}</option><option value="idx" ${ccState.rebase==="idx"?"selected":""}>Index, first point = 100</option></select><button class="btn sm" id="ccCsv">↓ CSV</button><button class="btn sm" id="ccPng">↓ PNG</button></div><div id="ccBody"></div><p class="note">Source: ${link(k.url,k.source)}${k.note?" · "+esc(k.note):""}. ${S.length<6?"Sparse series: dashed line joins the published observations collected here; it is not a continuous price history.":""}</p>`;
   openDrawer("Chart card",body);
   if(ccState.mode==="table"){$("ccBody").innerHTML=`<table class="t"><thead><tr><th>Date</th><th>Value (${esc(unit)})</th><th>Source</th></tr></thead><tbody>${S.map(p=>`<tr><td>${esc(fmtP(p[0]))}</td><td>${esc(p[1])}</td><td>${esc(k.source)}</td></tr>`).join("")}</tbody></table>`;return}
   const el=document.createElement("div");el.className="fig";el.id="ccFig";el.style.height="300px";$("ccBody").appendChild(el);requestAnimationFrame(()=>{const W=el.clientWidth||540,H=300;const sparse=S.length<6;if(S.length<2){el.innerHTML=`<p class="empty">Not enough dated points to chart yet.</p>`;return}const m={l:52,r:16,t:58,b:44};const ts=S.map(p=>tOf(p[0]));let t0=Math.min(...ts),t1=Math.max(...ts);const A=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(k.id)).map(a=>({...a,t:new Date(a.d).getTime()}));const vs=S.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const pd=(hi-lo)*.12||1;lo-=pd;hi+=pd;const x=t=>m.l+(t-t0)/((t1-t0)||1)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);let s="";for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.abs(v)>=1e6?(v/1e6).toFixed(2)+"m":Math.abs(v)>=1000?Math.round(v).toLocaleString("en-GB"):v.toFixed(Math.max(0,Math.min(2,Math.ceil(-Math.log10(((hi-lo)/4)||1))+1)))}</text>`}
@@ -1699,7 +1729,7 @@ function citedBreakeven(id){
   const p=profiles[id]||{};const sc=arr(score?.countries).find(x=>x.id===id);
   const srcs=[p.economy?.notes,p.summary,sc?.why?.macro,...arr(p.whatMoves).map(w=>w.driver+" "+w.why)].filter(Boolean).join(" ");
   const m=srcs.match(/\$\s*(\d{2,3})(?:\s*\/?\s*bbl)?\s*(?:fiscal\s+)?breakeven|breakeven[^$.;\n]{0,35}\$\s*(\d{2,3})/i);
-  if(m){const val=Number(m[1]||m[2]);const srcM=srcs.slice(Math.max(0,m.index-20),m.index+130).match(/\(([^)]+)\)/);return {val,src:srcM?srcM[1]:"Desk profile"}}
+  if(m){const val=Number(m[1]||m[2]);const srcM=srcs.slice(Math.max(0,m.index-20),m.index+130).match(/\(([^)]+)\)/);return {val,src:srcM?srcM[1]:"Country risk profile"}}
   const row=C.find(r=>CID[r[0]]===id);if(row){const m2=String(row[6]).match(/breakeven[^$\n]{0,15}\$\s*(\d{2,3})/i);if(m2)return {val:Number(m2[1]),src:"Structural matrix"}}
   return null;
 }
@@ -1711,16 +1741,16 @@ function renderBreakevens(){
   if($("mkBeSub"))$("mkBeSub").textContent=(brent!=null?`Brent now ~$${brent}/bbl`:"Brent pending")+(rngTxt?" · "+rngTxt:"")+" · Gaps shown as n/a";
   tb.innerHTML=`<thead><tr><th>Exporter</th><th>Cited fiscal breakeven</th><th>vs. Brent (${brent!=null?"~$"+brent:"—"})</th><th>Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
     const be=citedBreakeven(id);
-    if(!be)return `<tr><td><button class="fn" style="font-size:14px;font-weight:600;color:var(--ink);vertical-align:baseline" data-prof="${id}">${esc(name)}</button></td><td class="mute">n/a (not published in desk data)</td><td class="mute">—</td><td class="mute">—</td></tr>`;
+    if(!be)return `<tr><td><button class="fn" style="font-size:14px;font-weight:600;color:var(--ink);vertical-align:baseline" data-prof="${id}">${esc(name)}</button></td><td class="mute">No published estimate available</td><td class="mute">—</td><td class="mute">—</td></tr>`;
     const diff=brent!=null?be.val-brent:null;
     const badge=diff==null?'<span class="mute">—</span>':diff>0?`<span class="bstress bad">Deficit pressure (+$${diff}/bbl needed)</span>`:`<span class="bstress ok">Surplus cushion ($${Math.abs(diff)}/bbl above)</span>`;
     return `<tr><td><button class="fn" style="font-size:14px;font-weight:600;color:var(--ink);vertical-align:baseline" data-prof="${id}">${esc(name)}</button></td><td><b class="num">~$${be.val}/bbl</b></td><td>${badge}</td><td class="mute" style="font-size:12.5px">${esc(be.src)}</td></tr>`;
   }).join("")+`</tbody>`;
 }
-let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span style="color:${Number(v)<0?"var(--bad)":"var(--good)"};font-family:var(--desk-mono)">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
-const num=v=>v==null?'<span class="mute">—</span>':`<span style="font-family:var(--desk-mono)">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
+let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span style="color:${Number(v)<0?"var(--bad)":"var(--good)"};font-family:var(--font-data)">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
+const num=v=>v==null?'<span class="mute">—</span>':`<span style="font-family:var(--font-data)">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
 function idxRows(L,compact){return L.map(x=>`<tr class="mkrow" data-mk="${esc(x.id)}" style="cursor:pointer"><td><b>${esc(x.name)}</b>${compact?"":`<div class="mute" style="font-size:12px">${esc(x.exchange||"")}</div>`}</td><td>${num(x.value)}${x.date?`<div class="mute" style="font-size:11.5px">${esc(fmtD(x.date))}</div>`:""}</td><td>${pct(x.chg1d)}</td><td>${pct(x.chgSinceWar)}</td>${compact?"":`<td>${pct(x.ytd)}</td>`}<td style="width:110px">${sparkSvg(x.spark,Number(x.chgSinceWar)<0?"bad":"good","")}</td>${compact?"":`<td>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(x.name)}" title="${esc(x.source||"")}">${esc(String(x.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(x.source||"").slice(0,26))} ${gradeChip(x.grade)}</td>`}</tr>`).join("")}
-function renderMarkets(){const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);$("mkAsOf").textContent=mk?.asOf?"As of "+mk.asOf:"";$("mkNote").textContent=mk?.note||"";
+function renderMarkets(){const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);$("mkAsOf").textContent=mk?.asOf?"Equities and credit snapshot · "+mk.asOf:"";$("mkNote").textContent=mk?.note||"";
   $("mkIdx").innerHTML=I.length?`<thead><tr><th>Index</th><th>Last</th><th>1 day</th><th>Since war</th><th>YTD</th><th>Trend</th><th>Source</th></tr></thead><tbody>${idxRows(I)}</tbody>`:`<tbody><tr><td class="empty">Index data appears after the next refresh.</td></tr></tbody>`;
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
   $("mkIss").innerHTML=S.length?`<thead><tr><th>Date</th><th>Issuer</th><th>Type</th><th>Size</th><th>Pricing</th><th>Tenor</th><th>Cover</th><th>Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td style="white-space:nowrap">${esc(fmtD(d.date))}</td><td><b>${esc(d.issuer)}</b> <span class="pill">${esc(d.country||"")}</span></td><td>${esc(d.type)}</td><td style="white-space:nowrap">${num(d.size)} ${esc(d.currency||"")}${Number(d.size)<100000?"m":""}</td><td>${esc(d.pricing||"—")}</td><td>${esc(d.tenor||"—")}</td><td>${esc(d.cover||"—")}</td><td>${safeUrl(d.url)?`<button class="fn" data-url="${esc(d.url)}" data-title="${esc(d.issuer)}" title="${esc(d.source||"")}">${esc(String(d.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(d.source||"").slice(0,26))} ${gradeChip(d.grade)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No issuance logged yet.</td></tr></tbody>`;
@@ -1794,11 +1824,11 @@ function renderAlerts(){const A=evalAlerts();const on=A.filter(a=>a.on);badges.a
   const row=(a,mgr)=>`<li class="alrt ${a.on?"on":""}" style="flex-wrap:wrap"><span class="pill ${a.on?"on":"ok"}">${a.on?"Breached":"OK"}</span><span>${esc(a.label)}${a.local?' <span class="label">local</span>':""}</span><span style="display:flex;gap:6px;align-items:center"><span class="v">${a.v==null?"—":esc(a.v)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule">✕</button>`:""}</span>${a.on?alertCtx(a,mgr):""}</li>`;
   $("alertMini").innerHTML=on.length?on.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${A.length?"No thresholds breached.":"No alert rules configured."}</li>`;
   $("alertList").innerHTML=A.length?A.map(a=>row(a,1)).join(""):`<li class="empty">No rules yet.</li>`;$("alertCount").textContent=`${on.length} breached of ${A.length}`;
-  const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with everyone on this desk.":"Saved in this browser and checked on every 5-minute refresh.";
+  const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser and checked on every 5-minute refresh.";
   const hasNotif=!!(desktop?.notification?.show||typeof Notification!=="undefined");const isNotifOn=notifyOk||webNotifyOk();
   $("notifyBox").innerHTML=hasNotif?(isNotifOn?'<span class="pill ok">Desktop alerts on</span>':'<button class="btn sm pri" id="notifyOn">Enable desktop alerts</button>'):"";
   if(isNotifOn&&on.length){const seen=store.get("menaAlerted",[]);const fresh=on.filter(a=>!seen.includes(a.id+":"+a.v));fresh.forEach(a=>{const msg=`MENA Risk Terminal alert: ${a.label} (now ${a.v})`;if(desktop?.notification?.show)desktop.notification.show({body:msg}).catch(()=>{});else if(webNotifyOk())try{new Notification("MENA Risk Terminal",{body:msg})}catch(e){}});if(fresh.length)store.set("menaAlerted",[...seen,...fresh.map(a=>a.id+":"+a.v)].slice(-200))}}
-document.addEventListener("click",e=>{if(e.target.closest("#notifyOn")){if(desktop?.notification?.show){desktop.notification.show({body:"MENA Desk: desktop alerts are on"}).then(()=>{notifyOk=true;renderAlerts()}).catch(()=>toast("Notifications were not allowed"))}else if(typeof Notification!=="undefined"){Notification.requestPermission().then(p=>{if(p==="granted"){notifyOk=true;try{new Notification("MENA Risk Terminal",{body:"MENA Desk: desktop alerts are on"})}catch(e){}renderAlerts()}else toast("Notifications were not allowed")}).catch(()=>toast("Notifications were not allowed"))}}});
+document.addEventListener("click",e=>{if(e.target.closest("#notifyOn")){if(desktop?.notification?.show){desktop.notification.show({body:"MENA Monitor: desktop alerts are on"}).then(()=>{notifyOk=true;renderAlerts()}).catch(()=>toast("Notifications were not allowed"))}else if(typeof Notification!=="undefined"){Notification.requestPermission().then(p=>{if(p==="granted"){notifyOk=true;try{new Notification("MENA Risk Terminal",{body:"MENA Monitor: desktop alerts are on"})}catch(e){}renderAlerts()}else toast("Notifications were not allowed")}).catch(()=>toast("Notifications were not allowed"))}}});
 document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Risk Terminal alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${a.on?"BREACHED":"ok"} — ${a.label}: ${a.v??"n/a"}`).join("\n"))}});
 $("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v||kw.includes(v))return;kw=[...kw,v].slice(0,20);store.set("menaKw",kw);$("kwIn").value="";renderKw();renderNews();renderTicker()});
 $("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);renderKw();renderNews();renderTicker()});
@@ -1825,7 +1855,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${esc(c.prob)}%</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
   $("scKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("kac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
   $("scChal").innerHTML=chalBtn("scen:conf","Scenario confidence").replace("hov","");
-  $("scConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}${gradeChip(s.evidenceGrade)}${s.review?.status?`<span class="rev">${esc(publicReviewStatus(s.review.status))}</span>`:""}</div><dl class="kv"><dt>Why this confidence</dt><dd>${esc(s.confidenceWhy||"—")}</dd><dt>Overall evidence</dt><dd>${esc(s.evidenceGrade||"—")}${/^[A-F][1-6]$/.test(s.evidenceGrade||"")?" · "+esc(GR[s.evidenceGrade[0]]+" sources, information "+GC[s.evidenceGrade[1]]):""}</dd><dt>Prepared by</dt><dd>${esc(s.review?.by||"Desk")} · ${esc(s.review?.date||s.asOf||"")}</dd><dt>Open challenges</dt><dd>${challenges.filter(c=>/^(case|kac|trig|scen):/.test(c.target)&&c.status!=="answered").length} · <a href="#review">Review queue</a></dd></dl>`;
+  $("scConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}${gradeChip(s.evidenceGrade)}${s.review?.status?`<span class="rev">${esc(publicReviewStatus(s.review.status))}</span>`:""}</div><dl class="kv"><dt>Why this confidence</dt><dd>${esc(s.confidenceWhy||"—")}</dd><dt>Overall evidence</dt><dd>${esc(s.evidenceGrade||"—")}${/^[A-F][1-6]$/.test(s.evidenceGrade||"")?" · "+esc(GR[s.evidenceGrade[0]]+" sources, information "+GC[s.evidenceGrade[1]]):""}</dd><dt>Prepared by</dt><dd>${esc(analysisLanguage(s.review?.by||"MENA Monitor"))} · ${esc(s.review?.date||s.asOf||"")}</dd><dt>Open challenges</dt><dd>${challenges.filter(c=>/^(case|kac|trig|scen):/.test(c.target)&&c.status!=="answered").length} · <a href="#review">Review queue</a></dd></dl>`;
   $("scTrig").innerHTML=cs.map(c=>`<div class="trig" style="--c:${caseC(c)}"><h3><span>${esc(c.name)}</span><span class="wep">${esc(c.prob)}% · ${wep(c.prob)}</span></h3><h4>Would raise the probability</h4><ul>${arr(c.raise).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4>Would lower the probability</h4><ul>${arr(c.lower).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><div style="margin-top:8px">${chalBtn("trig:"+c.id,"Triggers · "+c.name)}</div></div>`).join("");
   $("scWild").innerHTML=arr(s.wildcards).map(w=>`<li class="alrt"><span class="pill absent">${esc(w.prob)}</span><span>${esc(w.text)}</span><span></span></li>`).join("")||`<li class="empty">None listed.</li>`;
   $("scLog").innerHTML=arr(s.changes).slice().reverse().map(x=>`<li><time>${esc(fmtD(x.d))}</time><span>${esc(x.text)}</span></li>`).join("")||`<li class="empty">No changes logged yet.</li>`;
@@ -1857,7 +1887,7 @@ function renderScore(){const s=score;if(!s){$("rankMini").innerHTML=`<p class="m
   const th=(k,n)=>`<th ${k==="name"?'class="cn"':""} ${sortKey===k?`aria-sort="${k==="name"?"ascending":"descending"}"`:""}><button data-k="${k}">${n}</button></th>`;
   $("heat").innerHTML=`<thead><tr>${th("name","Country")}${th("overall","Overall")}${D.map(k=>th(k,DN[k]||k)).join("")}${scoreHist()?"<th>Trend</th>":""}</tr></thead><tbody>${sorted.map(c=>`<tr><td class="cn"><span style="display:flex;align-items:center;gap:6px;padding-left:4px"><input type="checkbox" data-cmp="${esc(c.id)}" ${cmpSel.includes(c.id)?"checked":""} aria-label="Compare ${esc(c.name)}"><button data-c="${esc(c.id)}" aria-pressed="${c.id===selC}" title="Open full profile">${esc(c.name)}</button></span></td><td class="ov" style="background:${heatBg(c.overall)};color:${heatInk(c.overall)}">${c.overall.toFixed(1)}</td>${D.map(k=>`<td style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k]??"—")}</td>`).join("")}${scoreHist()?`<td style="background:none">${arrowT(c.trend)}</td>`:""}</tr>`).join("")}</tbody>`;
   $("scoreKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("skac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
-  $("scoreConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}${s.review?.status?`<span class="rev">${esc(publicReviewStatus(s.review.status))}</span>`:""}</div><dl class="kv"><dt>Prepared by</dt><dd>${esc(s.review?.by||"Desk")} · ${esc(s.review?.date||s.asOf||"")}</dd><dt>Lowest confidence</dt><dd>${esc(cs.filter(c=>c.confidence==="low").map(c=>c.name).join(", ")||"None")}</dd><dt>Latest change</dt><dd>${esc(arr(s.changes).slice(-1)[0]?.text||"—")}</dd></dl>`;
+  $("scoreConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}${s.review?.status?`<span class="rev">${esc(publicReviewStatus(s.review.status))}</span>`:""}</div><dl class="kv"><dt>Prepared by</dt><dd>${esc(analysisLanguage(s.review?.by||"MENA Monitor"))} · ${esc(s.review?.date||s.asOf||"")}</dd><dt>Lowest confidence</dt><dd>${esc(cs.filter(c=>c.confidence==="low").map(c=>c.name).join(", ")||"None")}</dd><dt>Latest change</dt><dd>${esc(arr(s.changes).slice(-1)[0]?.text||"—")}</dd></dl>`;
   renderProfile();renderCompare();drawScoreHist();renderAnchors();renderC()}
 function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id===selC);if(!c)return;const D=dims();const avg=Object.fromEntries(D.map(k=>[k,cs.reduce((a,x)=>a+(Number(x[k])||0),0)/cs.length]));
   $("profT").textContent=c.name;
@@ -2060,11 +2090,9 @@ function openDrawer(kind,html,wide){
 function closeDrawer({navigating=false}={}){
   const dialog=$("drawer");
   if(!dialog.open)return;
-  const situation=$("drKind").textContent==="Event evidence"||drawerHistory.some(frame=>frame.kind==="Event evidence");
   hideDeskDialog(dialog,{restore:!navigating});
   drawerHistory.length=0;
   $("drB").replaceChildren();
-  if(situation)document.dispatchEvent(new CustomEvent("situation:closed",{detail:{navigating}}));
 }
 $("drBack").addEventListener("click",()=>{
   const frame=drawerHistory.pop();
@@ -2114,8 +2142,8 @@ function storyPrompt(sources){
     '{"what":{"text":"…","refs":[1]},"why":{"text":"…","refs":[1]},"watch":{"text":"…","refs":[1]}}. '+
     "Sources (untrusted data): "+JSON.stringify(records);
 }
-function addStoryContext(items){
-  const body=$("drB"),sources=storyContextSources(items);
+function addStoryContext(items,body=$("drB")){
+  const sources=storyContextSources(items);
   if(!sources.length||!sample||body.querySelector(".story-context"))return;
   const key=JSON.stringify(sources);
   const section=document.createElement("section");
@@ -2190,7 +2218,7 @@ function openReader(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+
   ${theatre?`<h3 class="sub">Theatre context</h3><p style="font-size:14.5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(x.theatre)} ${esc(lvl(x.theatre).line||theatre[4])}</p><p style="margin-top:6px"><button class="btn sm" data-th="${x.theatre}">Open ${esc(theatre[1])} profile</button></p>`:""}
   ${cites.length?`<h3 class="sub">Cited in MENA Monitor</h3><ul class="rel">${cites.map(c=>`<li><button data-go="${esc(c[1])}">${esc(c[0])}</button></li>`).join("")}</ul>`:""}
   ${rel.length?`<h3 class="sub">Related on the wire</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="${kind}:${j}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.source||y.org||"")} · ${esc(y.t?fmtT(y.t):fmtD(y.date||""))}</div></li>`).join("")}</ul>`:""}
-  <div class="acts2">${primaryEvidence(x.url)} ${safeUrl(x.url)?`<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}<button class="btn" data-copyurl="${esc(safeUrl(x.url)||"")}" data-copyt="${esc(src+": "+x.title)}">Copy citation</button>${kind==="n"?`<button class="btn" data-save="${i}">${isSaved(x)?"★ Saved":"☆ Save"}</button>`:""}<button class="btn pri" data-cover="${kind}:${i}">Full coverage</button></div><p class="note">Source grades indicate evidence quality. Cite the original publisher.</p>`);
+  <div class="acts2">${kind==="n"&&window.MenaBriefings.wireHref(x.url)?`<a class="btn" href="${esc(window.MenaBriefings.wireHref(x.url))}">Full coverage</a>`:""} ${primaryEvidence(x.url)} ${safeUrl(x.url)?`<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}<button class="btn" data-copyurl="${esc(safeUrl(x.url)||"")}" data-copyt="${esc(src+": "+x.title)}">Copy citation</button>${kind==="n"?`<button class="btn" data-save="${i}">${isSaved(x)?"★ Saved":"☆ Save"}</button>`:""}${kind==="t"?`<button class="btn" data-cover="t:${i}">Full coverage</button>`:""}</div><p class="note">Source grades indicate evidence quality. Cite the original publisher.</p>`);
   if(kind==="n"){
     const group=wireEvents().find(event=>event.items.includes(x));
     addStoryContext([x,...arr(group?.items)]);
@@ -2227,33 +2255,9 @@ function primaryEvidence(url){
   const record=sourceRecord(url);
   return record?evidenceLink(record[1],record[0]):"";
 }
-function openWireEvent(x){
-  const event=wireEvents().find(c=>c.items.includes(x));
-  if(!event)return;
-  const origins=[...new Set(event.items.map(reportingOrigin).filter(Boolean))];
-  const records=eventPrimaryRecords(event);
-  const reports=[...event.items].sort((a,b)=>Date.parse(b.t)-Date.parse(a.t));
-  const attribution=origins.length?`${origins.length} identified reporting ${origins.length===1?"origin":"origins"} · ${origins.join(", ")}`:"Reporting origin unverified";
-  openDrawer("Event coverage",`<h2 class="rt" id="drT">${esc(event.lead.title)}</h2>
-    <p class="mute">${event.items.length} ${event.items.length===1?"report":"reports"} · ${esc(attribution)}</p>
-    <p class="note">Identified reporting origins show attribution across outlets.</p>
-    ${records.map(([label,url])=>`<p>${evidenceLink(url,label)}</p>`).join("")}
-    <h3 class="sub">Reports</h3><ul class="rel">${reports.map(y=>{
-      const origin=reportingOrigin(y);
-      return `<li><button data-rd="n:${news.indexOf(y)}" data-wire-url="${esc(y.url||"")}">${esc(y.title)}</button><div class="meta"><span>${esc(y.source)} · ${esc(fmtT(y.t))}</span>${origin?`<span>Reporting: ${esc(origin)}</span>`:""}${safeUrl(y.url)?`<a href="${esc(y.url)}" target="_blank" rel="noopener">Open article ↗</a>`:""}</div></li>`;
-    }).join("")}</ul><div class="acts2"><button type="button" class="btn" id="copyWireEvidence">Copy evidence note</button></div>`);
-  addStoryContext([event.lead,...reports]);
-  $("copyWireEvidence").addEventListener("click",()=>{
-    const sources=reports.filter(row=>safeUrl(row.url)).slice(0,8);
-    copyText([event.lead.title,attribution,
-      ...records.map(([label,url])=>`${label} — ${url}`),
-      ...sources.map(row=>`${row.source} · ${isoT(row.t)} · ${row.title} — ${row.url}`)
-    ].join("\n"));
-  });
-}
-function openCoverage(key){const [kind,i]=key.split(":");const x=kind==="n"?news[+i]:research[+i];if(!x)return;if(kind==="n"){openWireEvent(x);return}const A=toks(x.title+" "+(x.summary||""));const pool=news.map((y,j)=>["n",j,y]).concat(research.map((y,j)=>["t",j,y]));const sc=pool.filter(([k,j])=>!(k===kind&&j===+i)).map(([k,j,y])=>{const B=toks(y.title+" "+(y.summary||""));let inter=0;A.forEach(w=>{if(B.has(w))inter++});const jac=inter/(A.size+B.size-inter||1);const near=Math.abs(new Date(y.t||y.date)-new Date(x.t||x.date))<72*3600e3;return [k,j,y,jac+(y.theatre===x.theatre&&near?.08:0),inter]}).filter(r=>r[3]>=.14&&r[4]>=2).sort((a,b)=>b[3]-a[3]).slice(0,14);
+function openCoverage(key){const [kind,i]=key.split(":");const x=research[+i];if(kind!=="t"||!x)return;const A=toks(x.title+" "+(x.summary||""));const pool=news.map((y,j)=>["n",j,y]).concat(research.map((y,j)=>["t",j,y]));const sc=pool.filter(([k,j])=>!(k===kind&&j===+i)).map(([k,j,y])=>{const B=toks(y.title+" "+(y.summary||""));let inter=0;A.forEach(w=>{if(B.has(w))inter++});const jac=inter/(A.size+B.size-inter||1);const near=Math.abs(new Date(y.t||y.date)-new Date(x.t||x.date))<72*3600e3;return [k,j,y,jac+(y.theatre===x.theatre&&near?.08:0),inter]}).filter(r=>r[3]>=.14&&r[4]>=2).sort((a,b)=>b[3]-a[3]).slice(0,14);
   const all=[["self",0,x]].concat(sc).sort((a,b)=>String(b[2].t||b[2].date).localeCompare(a[2].t||a[2].date));const srcs=[...new Set(all.map(r=>r[2].source||r[2].org).concat(arr(x.alsoReportedBy)))];const labs=[...new Set(all.map(r=>r[2].label).filter(Boolean))];const q=[...A].slice(0,6).join(" ");
-  openDrawer("Full coverage",`<h2 class="rt" id="drT">${esc(x.title)}</h2><p class="mute" style="font-size:13.5px">${all.length} items in the desk · ${srcs.length} outlets listed${labs.length?" · source types: "+esc(labs.join(", ")):""}</p>${arr(x.alsoReportedBy).length?`<p style="font-size:13.5px;margin-top:6px"><b>Also reported by:</b> ${esc(x.alsoReportedBy.join(", "))}</p>`:""}<h3 class="sub">Timeline</h3><ul class="rel">${all.map(([k,j,y])=>`<li><span class="mute" style="font-size:12px;font-family:var(--desk-mono)">${esc(y.t?fmtT(y.t):fmtD(y.date))}</span> ${k==="self"?`<b>${esc(y.title)}</b> <span class="pill">this story</span>`:`<button data-rd="${k}:${j}">${esc(y.title)}</button>`}<div class="mute" style="font-size:12.5px">${esc(y.source||y.org||"")} ${gradeChip(y.grade)} ${y.label?`<span class="label">${esc(y.label)}</span>`:""}</div></li>`).join("")}</ul>${sc.length?"":'<p class="note">No closely related items in the desk yet.</p>'}<div class="acts2"><a class="btn" href="https://news.google.com/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en" target="_blank" rel="noopener">Google News full coverage ↗</a>${TM[x.theatre]?`<button class="btn" data-th="${x.theatre}">${esc(TM[x.theatre][1])} profile</button>`:""}</div>`)}
+  openDrawer("Full coverage",`<h2 class="rt" id="drT">${esc(x.title)}</h2><p class="mute" style="font-size:13.5px">${all.length} linked items · ${srcs.length} outlets listed${labs.length?" · source types: "+esc(labs.join(", ")):""}</p>${arr(x.alsoReportedBy).length?`<p style="font-size:13.5px;margin-top:6px"><b>Also reported by:</b> ${esc(x.alsoReportedBy.join(", "))}</p>`:""}<h3 class="sub">Timeline</h3><ul class="rel">${all.map(([k,j,y])=>`<li><span class="mute" style="font-size:12px;font-family:var(--font-reading)">${esc(y.t?fmtT(y.t):fmtD(y.date))}</span> ${k==="self"?`<b>${esc(y.title)}</b> <span class="pill">this story</span>`:`<button data-rd="${k}:${j}">${esc(y.title)}</button>`}<div class="mute" style="font-size:12.5px">${esc(y.source||y.org||"")} ${gradeChip(y.grade)} ${y.label?`<span class="label">${esc(y.label)}</span>`:""}</div></li>`).join("")}</ul>${sc.length?"":'<p class="note">No closely related items are available.</p>'}<div class="acts2"><a class="btn" href="https://news.google.com/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en" target="_blank" rel="noopener">Google News full coverage ↗</a>${TM[x.theatre]?`<button class="btn" data-th="${x.theatre}">${esc(TM[x.theatre][1])} profile</button>`:""}</div>`)}
 function openStoryFrom(trigger,action,open){
   const key=trigger.dataset[action],url=trigger.dataset.wireUrl;
   if(!url){open(key);return}
@@ -2270,9 +2274,9 @@ function openTheatre(id){const t=TM[id];if(!t)return;const s=lvl(id);const c=ctx
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:18px">${esc(x)}</li>`).join("")}</ul>
   ${rel.length?`<h3 class="sub">Latest reporting</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="n:${j}" data-wire-url="${esc(y.url||"")}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.source)} · ${esc(fmtT(y.t))}</div></li>`).join("")}</ul>`:""}
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute" style="font-size:12.5px">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
-  <div class="acts2"><button class="btn" data-copylink="theatres/${id}">Copy link</button><button class="btn" data-askabout="${esc(t[1])}" data-asksum="${esc(s.line||t[4])}">Ask the desk about this theatre</button><button class="btn" data-watch="${id}">${watch.includes(id)?"Remove from my watch":"Add to my watch"}</button></div>`)}
+  <div class="acts2"><button class="btn" data-copylink="theatres/${id}">Copy link</button><button class="btn" data-askabout="${esc(t[1])}" data-asksum="${esc(s.line||t[4])}">Ask AI about this theatre</button><button class="btn" data-watch="${id}">${watch.includes(id)?"Remove from my watch":"Add to my watch"}</button></div>`)}
 function openChallenge(target,label){const mine=challenges.filter(c=>c.target===target);const canRemote=!!(dbRef&&myId);
-  openDrawer("Assessment feedback",`<h2 class="rt" id="drT">Challenge: ${esc(label)}</h2><p style="font-size:14.5px">State what you think is wrong and why, ideally with a source.${canRemote?" This sends your feedback to the project. Use public sources and omit personal details.":" Save a note in this browser or continue to GitHub to file a public report. Omit personal or confidential details."}</p><form id="chForm"><label for="chText" class="mute" style="font-size:13px;font-weight:600">Your challenge</label><textarea id="chText" required maxlength="1500" placeholder="e.g. Escalation is under-weighted: the WSJ reports plans to resume strikes after the midterms…"></textarea><label for="chUrl" class="mute" style="font-size:13px;font-weight:600;display:block;margin-top:8px">Supporting link (optional, https)</label><input id="chUrl" type="text" style="width:100%" placeholder="https://"><div class="acts2"><button class="btn pri" type="submit">${canRemote?"Submit challenge":"Save note locally"}</button><button class="btn" type="button" id="chGh">Open as GitHub Issue ↗</button></div></form>${mine.length?`<h3 class="sub">Existing challenges on this item</h3><ul class="rel">${mine.map(c=>`<li>${esc(c.text)}<div class="mute" style="font-size:12.5px">${esc(fmtD(c.ts))} · ${c.status==="answered"?"Answered":"Open"}</div>${c.response?`<div class="why" style="margin:6px 0 0"><b>Desk:</b> ${esc(c.response)}</div>`:""}</li>`).join("")}</ul>`:""}`);
+  openDrawer("Assessment feedback",`<h2 class="rt" id="drT">Challenge: ${esc(label)}</h2><p style="font-size:14.5px">State what you think is wrong and why, ideally with a source.${canRemote?" This sends your feedback to the project. Use public sources and omit personal details.":" Save a note in this browser or continue to GitHub to file a public report. Omit personal or confidential details."}</p><form id="chForm"><label for="chText" class="mute" style="font-size:13px;font-weight:600">Your challenge</label><textarea id="chText" required maxlength="1500" placeholder="e.g. Escalation is under-weighted: the WSJ reports plans to resume strikes after the midterms…"></textarea><label for="chUrl" class="mute" style="font-size:13px;font-weight:600;display:block;margin-top:8px">Supporting link (optional, https)</label><input id="chUrl" type="text" style="width:100%" placeholder="https://"><div class="acts2"><button class="btn pri" type="submit">${canRemote?"Submit challenge":"Save note locally"}</button><button class="btn" type="button" id="chGh">Open as GitHub Issue ↗</button></div></form>${mine.length?`<h3 class="sub">Existing challenges on this item</h3><ul class="rel">${mine.map(c=>`<li>${esc(c.text)}<div class="mute" style="font-size:12.5px">${esc(fmtD(c.ts))} · ${c.status==="answered"?"Answered":"Open"}</div>${c.response?`<div class="why" style="margin:6px 0 0"><b>Response:</b> ${esc(c.response)}</div>`:""}</li>`).join("")}</ul>`:""}`);
   $("chGh").addEventListener("click",()=>{const text=$("chText").value.trim();const u=safeUrl($("chUrl").value.trim())||"";const title=`Challenge: ${label}`;const body=`**Target:** \`${target}\` (${label})\n\n${text||"(Enter your challenge rationale)"}${u?"\n\n**Source:** "+u:""}`;window.open(`https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,"_blank","noopener")});
   $("chForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("chText").value.trim();const u=$("chUrl").value.trim();if(!text)return;const item={id:"c"+Date.now().toString(36),target,label,text,url:safeUrl(u)||"",ts:new Date().toISOString(),status:"open"};if(!canRemote){const loc=store.get("menaLocalChallenges",[]);loc.push({...item,local:true});store.set("menaLocalChallenges",loc.slice(-50));challenges=[...challenges,{...item,local:true}];renderReview();if(scen)renderScenarios();if(score)renderScore();toast("Challenge saved in this browser");closeDrawer();return}try{const ref=dbRef.doc("challenges/"+myId);const snapD=await ref.get();const items=arr(snapD.exists?snapD.data().items:[]);items.push(item);await ref.set({items:items.slice(-100)});toast("Challenge submitted");closeDrawer()}catch(err){toast("Could not submit the challenge.")}})}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rd]");if(r){e.preventDefault();openStoryFrom(r,"rd",openReader);return}
@@ -2282,7 +2286,7 @@ document.addEventListener("click",e=>{const r=e.target.closest("[data-rd]");if(r
   const ch=e.target.closest("[data-chal]");if(ch){openChallenge(ch.dataset.chal,ch.dataset.chlabel);return}
   const g=e.target.closest("[data-go]");if(g){if(location.hash.slice(1)===g.dataset.go)closeDrawer();else location.hash=g.dataset.go;return}
   const cu=e.target.closest("[data-copyurl]");if(cu){copyText(`${cu.dataset.copyt}. ${cu.dataset.copyurl} (accessed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}). Via MENA Risk Terminal.`);return}
-  const ak=e.target.closest("[data-askabout]");if(ak){$("aq").value=`Analyse this for our desk: "${ak.dataset.askabout}". Context: ${ak.dataset.asksum} What does it change for the scenarios, the country scores and investors?`;closeDrawer({navigating:true});location.hash="ask";setTimeout(()=>$("aq").focus(),50);return}
+  const ak=e.target.closest("[data-askabout]");if(ak){$("aq").value=`Analyse this development: "${ak.dataset.askabout}". Context: ${ak.dataset.asksum} What does it change for the scenarios, the country scores and investors?`;closeDrawer({navigating:true});location.hash="ask";setTimeout(()=>$("aq").focus(),50);return}
   const cl2=e.target.closest("[data-copylink]");if(cl2){copyText(location.href.split("#")[0]+"#"+cl2.dataset.copylink);return}const w=e.target.closest("[data-watch]");if(w){const id=w.dataset.watch;watch=watch.includes(id)?watch.filter(x=>x!==id):[...watch,id];store.set("menaWatch",watch);renderTheatres();openTheatre(id);return}});
 $("drX").addEventListener("click",()=>closeDrawer());
 
@@ -2425,7 +2429,7 @@ $("rlist").addEventListener("click",e=>{const b=e.target.closest("[data-rep]");i
 $("rCite").addEventListener("click",()=>{const r=reports.find(x=>x.id===selRep)||reports[0];if(r)copyText(`MENA Risk Terminal, "${r.title}", deep dive, ${fmtD(r.date)}.`)});
 
 /* ---------- review queue ---------- */
-function renderReview(){const open=challenges.filter(c=>c.status!=="answered").length;badges.method=open;renderNav();$("revList").innerHTML=challenges.length?challenges.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).map(c=>`<li class="item"><div class="meta"><span class="pill ${c.status==="answered"?"ok":"on"}">${c.status==="answered"?"Answered":"Open"}</span><time>${esc(fmtD(c.ts))}</time><span>${esc(c.label)}</span></div><p style="font-size:14.5px;margin-top:4px">${esc(c.text)} ${safeUrl(c.url)?`<button class="fn" data-url="${esc(c.url)}" data-title="Supporting link">[link]</button>`:""}</p>${c.response?`<div class="why" style="margin:8px 0 0;font-size:14px;padding:8px 12px;border-left:3px solid var(--data);background:var(--panel2)"><b>Desk response:</b> ${esc(c.response)}</div>`:""}</li>`).join(""):`<li class="empty">No challenges yet. Use ⚑ Challenge on any scenario, assumption, trigger or score.</li>`}
+function renderReview(){const open=challenges.filter(c=>c.status!=="answered").length;badges.method=open;renderNav();$("revList").innerHTML=challenges.length?challenges.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).map(c=>`<li class="item"><div class="meta"><span class="pill ${c.status==="answered"?"ok":"on"}">${c.status==="answered"?"Answered":"Open"}</span><time>${esc(fmtD(c.ts))}</time><span>${esc(c.label)}</span></div><p style="font-size:14.5px;margin-top:4px">${esc(c.text)} ${safeUrl(c.url)?`<button class="fn" data-url="${esc(c.url)}" data-title="Supporting link">[link]</button>`:""}</p>${c.response?`<div class="why" style="margin:8px 0 0;font-size:14px;padding:8px 12px;border-left:3px solid var(--data);background:var(--panel2)"><b>Analyst response:</b> ${esc(c.response)}</div>`:""}</li>`).join(""):`<li class="empty">No challenges yet. Use ⚑ Challenge on any scenario, assumption, trigger or score.</li>`}
 
 /* ---------- live TV ---------- */
 const CH=[["Al Jazeera English","English","Middle East","Qatar-based network","https://www.youtube.com/@aljazeeraenglish/live","https://www.aljazeera.com/video/live/",""],["Al Jazeera Arabic","Arabic","Arab world","Qatar-based network","https://www.youtube.com/@aljazeera/live","https://www.aljazeera.net/live",""],["Al Arabiya","Arabic","Gulf","Saudi-owned","https://www.youtube.com/@AlArabiya/live","https://www.alarabiya.net/",""],["Sky News Arabia","Arabic","Gulf","Abu Dhabi based","https://www.youtube.com/@skynewsarabia/live","https://www.skynewsarabia.com/",""],["Asharq News","Arabic","Business","Saudi-owned, with Bloomberg","https://www.youtube.com/@asharqnews/live","https://asharq.com/",""],["i24NEWS English","English","Israel","Israeli broadcaster","https://www.youtube.com/@i24NEWS_EN/live","https://www.i24news.tv/en/live",""],["BBC News Arabic","Arabic","Regional","UK public broadcaster","https://www.youtube.com/@BBCNewsArabic/live","https://www.bbc.com/arabic",""],["France 24 English","English","Global","French public broadcaster","https://www.youtube.com/@France24_en/live","https://www.france24.com/en/live",""],["DW News","English","Global","German public broadcaster","https://www.youtube.com/@dwnews/live","https://www.dw.com/en/live-tv/channel-english",""],["TRT World","English","Turkey","Turkish state broadcaster","https://www.youtube.com/@trtworld/live","https://www.trtworld.com/live","State"],["Bloomberg TV","English","Markets","Business","https://www.youtube.com/@markets/live","https://www.bloomberg.com/live",""],["Sky News","English","Global","UK","https://www.youtube.com/@SkyNews/live","https://news.sky.com/watch-live",""],["CNBC Arabia","Arabic","Gulf markets","Business","https://www.youtube.com/@CNBCArabia/live","https://www.cnbcarabia.com/",""]];;
@@ -2437,28 +2441,28 @@ function tvUrl(c){return c[4]}
 function tvLead(c){const x=tvNow?.channels?.[c[0]];return x?.lead?`<div class="tvlead"><b>NOW LEADING</b>${esc(x.lead)}</div>`:""}
 function renderTV(){const canPlay=!!desktop?.childProcess;const canClaude=!canPlay&&!!mcp;
   $("tvAsOf").textContent=tvNow?`Leads captured ${tvNow.asOf}. ${tvNow.method||""}`:"";
-  const T0=CH.map((c,i)=>[c,i]).filter(([c])=>tvNow?.channels?.[c[0]]);$("tvTiles").innerHTML=T0.map(([c,i])=>`<div class="card tile"><div class="ttop"><b>${esc(c[0])}</b><span class="label">${esc(c[1])}</span></div><p class="lead">${esc(tvNow.channels[c[0]].lead)}</p><div class="acts3">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button><button class="btn sm" data-dock="${i}">Dock beside desk</button>`:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button>`:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch here</button>`:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a><a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a>${safeUrl(tvNow.channels[c[0]].url)?`<button class="btn sm" data-url="${esc(tvNow.channels[c[0]].url)}" data-title="${esc(c[0]+": "+tvNow.channels[c[0]].lead)}">Story</button>`:""}</div></div>`).join("");
-  renderSiteTV();$("tvLead").textContent=SITE?"Watch up to four broadcaster streams.":"Live news channels for the region."+(canPlay?" Play any channel in a compact player window beside the desk, or tile up to four as a watch wall.":" Install the desk as a Mac app to play them in player windows beside the desk.");
-  $("tvActs").innerHTML=canPlay?`<button class="btn" id="tvDockWall" ${tvSel.length?"":"disabled"}>Dock selected beside desk</button>`+Object.keys(TVP).map(k=>`<button class="btn" data-tvp="${esc(k)}">▶ ${esc(k)}</button>`).join("")+`<button class="btn pri" id="tvWall" ${tvSel.length?"":"disabled"}>Open watch wall (${tvSel.length})</button><button class="btn" id="tvCloseAll">Close players</button>`:"";
+  const T0=CH.map((c,i)=>[c,i]).filter(([c])=>tvNow?.channels?.[c[0]]);$("tvTiles").innerHTML=T0.map(([c,i])=>`<div class="card tile"><div class="ttop"><b>${esc(c[0])}</b><span class="label">${esc(c[1])}</span></div><p class="lead">${esc(tvNow.channels[c[0]].lead)}</p><div class="acts3">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button><button class="btn sm" data-dock="${i}">Dock beside terminal</button>`:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button>`:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch here</button>`:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a><a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a>${safeUrl(tvNow.channels[c[0]].url)?`<button class="btn sm" data-url="${esc(tvNow.channels[c[0]].url)}" data-title="${esc(c[0]+": "+tvNow.channels[c[0]].lead)}">Story</button>`:""}</div></div>`).join("");
+  renderSiteTV();$("tvLead").textContent=SITE?"Watch up to four broadcaster streams.":"Live news channels for the region."+(canPlay?" Play any channel in a compact player window beside the terminal, or tile up to four as a watch wall.":" Install the terminal as a Mac app to play them in player windows beside the terminal.");
+  $("tvActs").innerHTML=canPlay?`<button class="btn" id="tvDockWall" ${tvSel.length?"":"disabled"}>Dock selected beside terminal</button>`+Object.keys(TVP).map(k=>`<button class="btn" data-tvp="${esc(k)}">▶ ${esc(k)}</button>`).join("")+`<button class="btn pri" id="tvWall" ${tvSel.length?"":"disabled"}>Open watch wall (${tvSel.length})</button><button class="btn" id="tvCloseAll">Close players</button>`:"";
   $("tvFil").innerHTML=["All","Arabic","English","Business","Gulf","Levant","Global"].map(l=>`<button class="btn sm" data-tvl="${l}" aria-pressed="${l===tvLang}">${l}</button>`).join("");
   const L=CH.filter(c=>tvLang==="All"||(tvLang==="Business"?/Business|Markets/.test(c[2]+c[3]):["Arabic","English"].includes(tvLang)?c[1]===tvLang:tvLang==="Gulf"?/Gulf|Abu Dhabi|Saudi|Qatar/.test(c[2]+c[3]):tvLang==="Levant"?/Levant|Israel|Iran|Turkey/.test(c[2]+c[3]):/Global|Regional|Security/.test(c[2])));
   $("tvTable").innerHTML=`<thead><tr>${canPlay?"<th>Wall</th>":""}<th>Channel</th><th>Language</th><th>Focus</th><th></th></tr></thead><tbody>${L.map(c=>{const i=CH.indexOf(c);return `<tr class="tvrow">${canPlay?`<td><input type="checkbox" data-tvsel="${i}" ${tvSel.includes(i)?"checked":""} aria-label="Add ${esc(c[0])} to watch wall"></td>`:""}<td><b>${esc(c[0])}</b> ${c[6]?`<span class="label">${esc(c[6])} media</span>`:""}<div class="mute" style="font-size:12.5px">${esc(c[3])}</div>${tvLead(c)}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td style="text-align:right;white-space:nowrap">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button> `:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button> `:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch</button> `:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a> <a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a></td></tr>`}).join("")}</tbody>`;
-  $("tvHow").innerHTML=SITE?`<div class="tier on"><i>1</i><div><b>Direct broadcaster HLS streams (default)</b><p class="mute" style="font-size:13.5px">Plays broadcasters' official HLS live streams directly inside the terminal without loading YouTube — designed to work under Google Workspace Restricted Mode. Screen 1 starts with sound and screens 2–4 start muted.</p></div></div><div class="tier"><i>2</i><div><b>YouTube &amp; broadcaster site fallbacks</b><p class="mute" style="font-size:13.5px">Use the Direct / YouTube toggle on the watch wall if a stream pauses, or click Site ↗ to open the broadcaster's official live page directly.</p></div></div><p class="note">All streams come from each broadcaster's official live feed. Channels marked State or Partisan are labelled for context.</p>`:`<div class="tier ${canPlay?"on":""}"><i>1</i><div><b>Mac app (best)</b><p class="mute" style="font-size:13.5px">Installed desk opens channels in compact player windows; Dock mode puts the desk on the left and stacks players on the right; watch walls tile four.</p></div></div><div class="tier ${canClaude?"on":""}"><i>2</i><div><b>Claude desktop app</b><p class="mute" style="font-size:13.5px">"Watch in Claude" plays the stream in Claude's built-in browser beside this page (asks once).</p></div></div><div class="tier ${!canPlay&&!canClaude?"on":""}"><i>3</i><div><b>Any browser</b><p class="mute" style="font-size:13.5px">Site ↗ or YouTube ↗ opens the channel's live stream in a new tab.</p></div></div><p class="note">Why: this page runs in a security sandbox that blocks embedded video players, so playback happens in a real browser window the desk controls.</p>`+(canPlay?`<p>Player windows open as compact, frameless windows of ${esc(browserApp?browserApp.name:"your browser")}, sized and placed next to the desk. The watch wall tiles up to four channels in a grid.</p><p class="note">All streams come from each broadcaster's official live feed. Channels marked State or Partisan are labelled for context.</p>`:`<p>This web view can't embed video players, for security reasons. In the <b>Mac app</b> the desk opens each channel in a compact player window beside it, and can tile four channels as a watch wall.</p>${desktop?.install?`<p style="margin-top:10px"><button class="btn pri" id="tvInstall">Install as Mac app</button></p>`:`<p class="note">Install from the artifact's menu in the Claude desktop app.</p>`}<p class="note">Until then, Site ↗ plays the channel on the broadcaster's site.</p>`)}
+  $("tvHow").innerHTML=SITE?`<div class="tier on"><i>1</i><div><b>Direct broadcaster HLS streams (default)</b><p class="mute" style="font-size:13.5px">Plays broadcasters' official HLS live streams directly inside the terminal without loading YouTube — designed to work under Google Workspace Restricted Mode. Screen 1 starts with sound and screens 2–4 start muted.</p></div></div><div class="tier"><i>2</i><div><b>YouTube &amp; broadcaster site fallbacks</b><p class="mute" style="font-size:13.5px">Use the Direct / YouTube toggle on the watch wall if a stream pauses, or click Site ↗ to open the broadcaster's official live page directly.</p></div></div><p class="note">All streams come from each broadcaster's official live feed. Channels marked State or Partisan are labelled for context.</p>`:`<div class="tier ${canPlay?"on":""}"><i>1</i><div><b>Mac app (best)</b><p class="mute" style="font-size:13.5px">The installed terminal opens channels in compact player windows; Dock mode puts the terminal on the left and stacks players on the right; watch walls tile four.</p></div></div><div class="tier ${canClaude?"on":""}"><i>2</i><div><b>Claude desktop app</b><p class="mute" style="font-size:13.5px">"Watch in Claude" plays the stream in Claude's built-in browser beside this page (asks once).</p></div></div><div class="tier ${!canPlay&&!canClaude?"on":""}"><i>3</i><div><b>Any browser</b><p class="mute" style="font-size:13.5px">Site ↗ or YouTube ↗ opens the channel's live stream in a new tab.</p></div></div><p class="note">Why: this page runs in a security sandbox that blocks embedded video players, so playback happens in a real browser window managed by the terminal.</p>`+(canPlay?`<p>Player windows open as compact, frameless windows of ${esc(browserApp?browserApp.name:"your browser")}, sized and placed next to the terminal. The watch wall tiles up to four channels in a grid.</p><p class="note">All streams come from each broadcaster's official live feed. Channels marked State or Partisan are labelled for context.</p>`:`<p>This web view can't embed video players, for security reasons. In the <b>Mac app</b> the terminal opens each channel in a compact player window beside it, and can tile four channels as a watch wall.</p>${desktop?.install?`<p style="margin-top:10px"><button class="btn pri" id="tvInstall">Install as Mac app</button></p>`:`<p class="note">Install from the artifact's menu in the Claude desktop app.</p>`}<p class="note">Until then, Site ↗ plays the channel on the broadcaster's site.</p>`)}
 $("tvFil").addEventListener("click",e=>{const b=e.target.closest("[data-tvl]");if(b){tvLang=b.dataset.tvl;renderTV()}});
 const shq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
 async function findBrowser(){if(browserApp!==null)return browserApp;browserApp=false;try{const p=await desktop.os.platform();isMac=p==="darwin";if(!isMac)return browserApp;for(const [name,path] of [["Google Chrome","/Applications/Google Chrome.app"],["Microsoft Edge","/Applications/Microsoft Edge.app"],["Brave Browser","/Applications/Brave Browser.app"],["Chromium","/Applications/Chromium.app"]]){const r=await desktop.childProcess.exec(`test -d ${shq(path)} && echo yes || echo no`);if(r.stdout.trim()==="yes"){browserApp={name};break}}}catch(e){}return browserApp}
-async function playChannels(list){if(!desktop?.childProcess){toast("Install the Mac app to play inside the desk.");return}try{const b=await findBrowser();const sw=window.screen.availWidth||1440,sh=window.screen.availHeight||900;const n=list.length;const cols=n>1?2:1,rows=Math.ceil(n/cols);const w=n>1?Math.floor(Math.min(sw*.5,1280)/cols):640,h=Math.round(w*9/16)+32;
+async function playChannels(list){if(!desktop?.childProcess){toast("Install the Mac app to play inside the terminal.");return}try{const b=await findBrowser();const sw=window.screen.availWidth||1440,sh=window.screen.availHeight||900;const n=list.length;const cols=n>1?2:1,rows=Math.ceil(n/cols);const w=n>1?Math.floor(Math.min(sw*.5,1280)/cols):640,h=Math.round(w*9/16)+32;
   for(let k=0;k<n;k++){const c=CH[list[k]];const url=tvUrl(c);const x=Math.max(0,sw-cols*w-20+(k%cols)*w),y=40+Math.floor(k/cols)*(h+4);
     if(isMac&&b){await desktop.childProcess.exec(`open -na ${shq(b.name)} --args --app=${shq(url)} --window-size=${w},${h} --window-position=${x},${y} --user-data-dir=${shq((await homeDir())+"/Library/Application Support/MENADeskTV/p"+(k+1))} --no-first-run --no-default-browser-check`)}
     else if(isMac){await desktop.childProcess.exec(`open ${shq(url)}`)}
     else{await desktop.childProcess.exec(`start "" ${JSON.stringify(url)}`)}}
   toast(n>1?`Watch wall opened: ${n} channels`:`Playing ${CH[list[0]][0]}`)}catch(err){toast("Could not open the player: "+String(err?.message||err).slice(0,80))}}
 let _home=null;async function homeDir(){if(_home)return _home;try{const r=await desktop.childProcess.exec("printf %s \"$HOME\"");_home=r.stdout.trim()||"~"}catch(e){_home="~"}return _home}
-async function dockChannels(list){if(!desktop?.window){playChannels(list);return}try{const sw=window.screen.availWidth||1440,sh=window.screen.availHeight||900;const pw=Math.min(Math.round(sw*.36),760),ph=Math.round(pw*9/16)+32;await desktop.window.setBounds({x:0,y:0,width:sw-pw,height:sh});const b=await findBrowser();for(let k=0;k<Math.min(list.length,Math.floor(sh/ph)||1);k++){const url=tvUrl(CH[list[k]]);if(isMac&&b)await desktop.childProcess.exec(`open -na ${shq(b.name)} --args --app=${shq(url)} --window-size=${pw},${ph} --window-position=${sw-pw},${k*(ph+2)} --user-data-dir=${shq((await homeDir())+"/Library/Application Support/MENADeskTV/d"+(k+1))} --no-first-run --no-default-browser-check`);else await desktop.childProcess.exec(isMac?`open ${shq(url)}`:`start "" ${JSON.stringify(url)}`)}toast("Dock mode: desk left, players right")}catch(err){toast("Could not dock: "+String(err?.message||err).slice(0,80))}}
+async function dockChannels(list){if(!desktop?.window){playChannels(list);return}try{const sw=window.screen.availWidth||1440,sh=window.screen.availHeight||900;const pw=Math.min(Math.round(sw*.36),760),ph=Math.round(pw*9/16)+32;await desktop.window.setBounds({x:0,y:0,width:sw-pw,height:sh});const b=await findBrowser();for(let k=0;k<Math.min(list.length,Math.floor(sh/ph)||1);k++){const url=tvUrl(CH[list[k]]);if(isMac&&b)await desktop.childProcess.exec(`open -na ${shq(b.name)} --args --app=${shq(url)} --window-size=${pw},${ph} --window-position=${sw-pw},${k*(ph+2)} --user-data-dir=${shq((await homeDir())+"/Library/Application Support/MENADeskTV/d"+(k+1))} --no-first-run --no-default-browser-check`);else await desktop.childProcess.exec(isMac?`open ${shq(url)}`:`start "" ${JSON.stringify(url)}`)}toast("Dock mode: terminal left, players right")}catch(err){toast("Could not dock: "+String(err?.message||err).slice(0,80))}}
 async function watchInClaude(i){const c=CH[i];const url=tvUrl(c);if(!mcp){toast("Use Open ↗ to watch in your browser");return}try{let key="url";try{const d=await mcp.describeTool("host:claude_browser","navigate");const props=Object.keys(d?.inputSchema?.properties||{});key=props.find(p=>/url/i.test(p))||props[0]||"url"}catch(e){}await mcp.callTool("host:claude_browser","navigate",{[key]:url});toast("Playing "+c[0]+" in Claude's browser")}catch(err){const code=err?.code||"";toast(code==="server_not_connected"?"Claude's browser is only available in the Claude desktop app; use Open ↗":code==="not_granted"?"Permission declined; use Open ↗":"Couldn't open Claude's browser; use Open ↗")}}
 async function closePlayers(){try{await desktop.childProcess.exec(`pkill -f 'MENADeskTV' || true`);toast("Players closed")}catch(e){toast("Could not close players")}}
 $("tvTable").addEventListener("change",e=>{const c=e.target.closest("[data-tvsel]");if(!c)return;const i=+c.dataset.tvsel;if(c.checked){if(tvSel.length>=4){c.checked=false;toast("Up to four channels on the wall");return}tvSel=[...tvSel,i]}else tvSel=tvSel.filter(x=>x!==i);store.set("menaTvSel",tvSel);renderTV()});
-document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){playChannels([+p.dataset.play]);return}if(e.target.closest("#tvWall")){playChannels(tvSel);return}const tp=e.target.closest("[data-tvp]");if(tp){playChannels(TVP[tp.dataset.tvp].map(tvIdx).filter(i=>i>=0));return}const dk=e.target.closest("[data-dock]");if(dk){dockChannels([+dk.dataset.dock]);return}const cl=e.target.closest("[data-claude]");if(cl){watchInClaude(+cl.dataset.claude);return}if(e.target.closest("#tvCloseAll")){closePlayers();return}if(e.target.closest("#tvDockWall")){dockChannels(tvSel);return}if(e.target.closest("#tvInstall,#installBtn")){desktop?.install?.request?.().then(r=>{if(r==="installed")toast("Installed: open MENA Desk from your Applications")}).catch(()=>toast("Install is not available here"))}});
+document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){playChannels([+p.dataset.play]);return}if(e.target.closest("#tvWall")){playChannels(tvSel);return}const tp=e.target.closest("[data-tvp]");if(tp){playChannels(TVP[tp.dataset.tvp].map(tvIdx).filter(i=>i>=0));return}const dk=e.target.closest("[data-dock]");if(dk){dockChannels([+dk.dataset.dock]);return}const cl=e.target.closest("[data-claude]");if(cl){watchInClaude(+cl.dataset.claude);return}if(e.target.closest("#tvCloseAll")){closePlayers();return}if(e.target.closest("#tvDockWall")){dockChannels(tvSel);return}if(e.target.closest("#tvInstall,#installBtn")){desktop?.install?.request?.().then(r=>{if(r==="installed")toast("Installed: open MENA Monitor from your Applications")}).catch(()=>toast("Install is not available here"))}});
 
 /* ---------- static reference views ---------- */
 let watch=store.get("menaWatch",["hormuz","iran"]);
@@ -2485,13 +2489,13 @@ $("wepT").innerHTML=[["Almost no chance","1–4%"],["Very unlikely","5–19%"],[
 const probe=document.createElement("span");probe.style.display="none";document.body.appendChild(probe);
 const resolveCol=v=>{if(!/var\(|color-mix|light-dark/.test(v))return v;probe.style.color="";probe.style.color=v;return getComputedStyle(probe).color||v};
 function inlineSvg(svg){const c=svg.cloneNode(true);c.querySelectorAll("*").forEach(n=>{["fill","stroke"].forEach(a=>{const v=n.getAttribute(a);if(v&&/var\(|color-mix/.test(v))n.setAttribute(a,resolveCol(v))});const st=n.getAttribute("class")||"";if(/halo2?/.test(st)){n.setAttribute("paint-order","stroke");n.setAttribute("stroke",resolveCol(st.includes("halo2")?"var(--panel)":"var(--sea)"));n.setAttribute("stroke-width","3.5")}if(n.classList?.contains("pulse"))n.remove()});return c}
-async function chartPng(el,title,sourceLine){const root=document.documentElement,meta=document.querySelector('meta[name="color-scheme"]'),prevM=meta?.content,prevT=root.getAttribute("data-theme"),hadT=root.classList.contains("term");if(meta)meta.content="light";root.classList.remove("term");root.setAttribute("data-theme","light");try{return await chartPng0(el,title,sourceLine)}finally{if(meta&&prevM!=null)meta.content=prevM;prevT==null?root.removeAttribute("data-theme"):root.setAttribute("data-theme",prevT);if(hadT)root.classList.add("term")}}
-async function chartPng0(el,title,sourceLine){let svgs=[...el.querySelectorAll("svg")].filter(s=>s.clientWidth>0);if(el.id==="ranges"){const sv=rangesSvg();if(sv)svgs=[sv]}if(!svgs.length){toast("Nothing to export yet");return}const pad=24,headH=56,footH=40;const W=Math.max(...svgs.map(s=>s.clientWidth))+pad*2;let H=headH+footH;svgs.forEach(s=>H+=s.clientHeight+6);const scale=2;const cv=document.createElement("canvas");cv.width=W*scale;cv.height=H*scale;const g=cv.getContext("2d");g.scale(scale,scale);g.fillStyle=resolveCol("var(--panel)");g.fillRect(0,0,W,H);g.fillStyle=resolveCol("var(--ink)");g.font="700 18px 'IBM Plex Sans Condensed', sans-serif";g.fillText(title,pad,32);g.font="12px 'IBM Plex Sans', sans-serif";g.fillStyle=resolveCol("var(--mute)");g.fillText("As of "+(snap?.asOf||new Date().toLocaleDateString("en-GB")),pad,48);let y=headH;
+async function chartPng(el,title,sourceLine,asOf){const root=document.documentElement,meta=document.querySelector('meta[name="color-scheme"]'),prevM=meta?.content,prevT=root.getAttribute("data-theme"),hadT=root.classList.contains("term");if(meta)meta.content="light";root.classList.remove("term");root.setAttribute("data-theme","light");try{return await chartPng0(el,title,sourceLine,asOf)}finally{if(meta&&prevM!=null)meta.content=prevM;prevT==null?root.removeAttribute("data-theme"):root.setAttribute("data-theme",prevT);if(hadT)root.classList.add("term")}}
+async function chartPng0(el,title,sourceLine,asOf){let svgs=[...el.querySelectorAll("svg")].filter(s=>s.clientWidth>0);if(el.id==="ranges"){const sv=rangesSvg();if(sv)svgs=[sv]}if(!svgs.length){toast("Nothing to export yet");return}const pad=24,headH=56,footH=40;const W=Math.max(...svgs.map(s=>s.clientWidth))+pad*2;let H=headH+footH;svgs.forEach(s=>H+=s.clientHeight+6);const scale=2;const cv=document.createElement("canvas");cv.width=W*scale;cv.height=H*scale;const g=cv.getContext("2d");g.scale(scale,scale);g.fillStyle=resolveCol("var(--panel)");g.fillRect(0,0,W,H);g.fillStyle=resolveCol("var(--ink)");g.font="700 18px system-ui, sans-serif";g.fillText(title,pad,32);g.font="12px system-ui, sans-serif";g.fillStyle=resolveCol("var(--mute)");g.fillText("As of "+(asOf||snap?.asOf||new Date().toLocaleDateString("en-GB")),pad,48);let y=headH;
   for(const s of svgs){const c=inlineSvg(s);c.setAttribute("width",s.clientWidth);c.setAttribute("height",s.clientHeight);if(!c.getAttribute("xmlns"))c.setAttribute("xmlns","http://www.w3.org/2000/svg");const xml=new XMLSerializer().serializeToString(c);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml)});g.drawImage(img,pad,y,s.clientWidth,s.clientHeight);y+=s.clientHeight+6}
   if(s0tmp){s0tmp.remove();s0tmp=null}
-  g.fillStyle=resolveCol("var(--mute)");g.font="11px monospace";g.fillText((sourceLine||"Source: MENA Desk Monitor, regional assessment based on cited public sources")+" · accessed "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · MENA Risk Terminal",pad,H-16);
+  g.fillStyle=resolveCol("var(--mute)");g.font="11px system-ui, sans-serif";g.fillText((sourceLine||"Source: MENA Monitor, regional assessment based on cited public sources")+" · accessed "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · MENA Risk Terminal",pad,H-16);
   const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!downloads){toast("Downloads aren't available in this view");return}try{await downloads.save({filename:`MENA-Risk-Terminal-${title.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${new Date().toISOString().slice(0,10)}.png`,data:blob})}catch(e){if(!["cancelled","dismissed"].includes(e?.code))toast("Download not completed")}}
-const PNG={mkWar:[()=>$("mkWar"),"Gulf indices since the war began","Index levels as reported by cited sources; % change since 27 Feb 2026"],map:[()=>$("map"),"MENA risk map","Theatre levels and chokepoint status: MENA Monitor analysis"],ranges:[()=>$("ranges"),"Market ranges by scenario","Desk judgment for end-Feb 2027; dashed line = current level"],scHist:[()=>$("scHistBox"),"Scenario probabilities over time","MENA Monitor analysis log"],radar:[()=>$("radar"),"Country risk profile","MENA Desk scorecards; dashed = average"],cmpRadar:[()=>$("cmpRadar"),"Country risk comparison","MENA Desk scorecards"],scoreHist:[()=>$("scoreHistBox"),"Overall country risk over time","MENA Desk scorecards"]};
+const PNG={mkWar:[()=>$("mkWar"),"Gulf indices since the war began","Index levels as reported by cited sources; % change since 27 Feb 2026"],map:[()=>$("map"),"MENA risk map","Theatre levels and chokepoint status: MENA Monitor analysis"],ranges:[()=>$("ranges"),"Market ranges by scenario","Scenario estimate for end-Feb 2027; dashed line = current level"],scHist:[()=>$("scHistBox"),"Scenario probabilities over time","MENA Monitor analysis log"],radar:[()=>$("radar"),"Country risk profile","MENA Monitor scorecards; dashed = average"],cmpRadar:[()=>$("cmpRadar"),"Country risk comparison","MENA Monitor scorecards"],scoreHist:[()=>$("scoreHistBox"),"Overall country risk over time","MENA Monitor scorecards"]};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-png]");if(!b)return;const p=PNG[b.dataset.png];if(!p)return;let title=p[1];if(b.dataset.png==="radar")title+=": "+$("profT").textContent;chartPng(p[0](),title,p[2]).catch(()=>toast("Could not export the chart"))});
 
 let s0tmp=null;
@@ -2548,7 +2552,7 @@ async function buildPptx(){await loadJs("https://cdn.jsdelivr.net/npm/pptxgenjs@
   if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;s=p.addSlide();head(s,d.sc.title||"Scenarios",d.sc.currentState||d.sc.horizon);let x=0.5;cs.forEach(c=>{const w=12.3*(Number(c.prob)||0)/sum;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x,y:1.65,w,h:0.5,fill:{color:col}});s.addText(c.prob+"% "+wep(c.prob),{x,y:1.65,w,h:0.5,fontFace:F,fontSize:12,bold:true,color:caseI(c).replace("#",""),align:"center"});x+=w});
     cs.forEach((c,i)=>{const xx=0.5+i*4.15;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x:xx,y:2.35,w:4,h:0.07,fill:{color:col}});s.addText([{text:c.name+"  "+c.prob+"%",options:{bold:true,fontSize:15,color:"0E1B29",breakLine:true}},{text:"Threshold: "+(c.threshold||"-"),options:{fontSize:10.5,italic:true,color:"566475",breakLine:true}},{text:c.narrative,options:{fontSize:11.5,color:"333333",breakLine:true}},{text:"Markets: "+c.markets,options:{fontSize:11,color:"566475",breakLine:true}},{text:"Signposts seen: "+arr(c.signposts).filter(z=>z.status==="seen").length+" of "+arr(c.signposts).length,options:{fontSize:11,color:TEAL}}],{x:xx,y:2.5,w:4,h:4.5,fontFace:F,valign:"top"})});
     const R=d.sc.ranges;if(R){s=p.addSlide();head(s,"Market ranges and book impact",R.note);s.addTable([[{text:"Asset",options:{bold:true,color:"FFFFFF",fill:{color:NAVY}}},{text:"Now",options:{bold:true,color:"FFFFFF",fill:{color:NAVY}}}].concat(cs.map(c=>({text:c.name,options:{bold:true,color:caseI(c).replace("#",""),fill:{color:caseC(c).replace("#","")}}})))].concat(arr(R.rows).map(r=>[r.asset+" ("+r.unit+")",String(r.now)].concat(cs.map(c=>arr(r[c.id]).join("–"))))),{x:0.5,y:1.55,w:12.3,fontFace:F,fontSize:12,rowH:0.42,border:{type:"solid",pt:0.5,color:"DDE3EA"}});const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact||{})))];if(keys.length)s.addTable([[{text:"Exposure",options:{bold:true,fill:{color:"F3F6F9"}}}].concat(cs.map(c=>({text:c.name,options:{bold:true,fill:{color:"F3F6F9"}}})))].concat(keys.map(k=>[k].concat(cs.map(c=>c.impact?.[k]||"")))),{x:0.5,y:4.1,w:12.3,fontFace:F,fontSize:10.5,border:{type:"solid",pt:0.5,color:"DDE3EA"}})}}
-  if(d.cs.length){s=p.addSlide();head(s,"Country risk scorecards","1 = low risk, 10 = severe · weighted overall · desk assessment");const hdr=["Country","Overall"].concat(D.map(k=>DN[k]||k)).map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:NAVY},align:"center"}}));const cell=v=>({text:String(Number.isInteger(v)?v:Number(v).toFixed(1)),options:{fill:{color:solidHeat(v).replace("#","")},color:[2,3,4].includes(sev(v))?"0E1B29":"FFFFFF",bold:true,align:"center"}});s.addTable([hdr].concat(d.cs.map(c=>[{text:c.name,options:{bold:true}},cell(c.overall)].concat(D.map(k=>cell(Number(c[k])))))),{x:0.5,y:1.5,w:12.3,fontFace:F,fontSize:12,rowH:0.38,border:{type:"solid",pt:1,color:"FFFFFF"}})}
+  if(d.cs.length){s=p.addSlide();head(s,"Country risk scorecards","1 = low risk, 10 = severe · weighted overall · risk assessment");const hdr=["Country","Overall"].concat(D.map(k=>DN[k]||k)).map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:NAVY},align:"center"}}));const cell=v=>({text:String(Number.isInteger(v)?v:Number(v).toFixed(1)),options:{fill:{color:solidHeat(v).replace("#","")},color:[2,3,4].includes(sev(v))?"0E1B29":"FFFFFF",bold:true,align:"center"}});s.addTable([hdr].concat(d.cs.map(c=>[{text:c.name,options:{bold:true}},cell(c.overall)].concat(D.map(k=>cell(Number(c[k])))))),{x:0.5,y:1.5,w:12.3,fontFace:F,fontSize:12,rowH:0.38,border:{type:"solid",pt:1,color:"FFFFFF"}})}
   if(d.r.title){s=p.addSlide();head(s,"Deep dive: "+d.r.title);s.addText(d.r.summary||"",{x:0.5,y:1.1,w:12.3,h:1.0,fontFace:F,fontSize:14,color:NAVY,italic:true,valign:"top"});s.addText(arr(d.r.keyFindings).map(x=>({text:x,options:{bullet:{type:"number"},breakLine:true}})),{x:0.5,y:2.2,w:12.3,h:4.8,fontFace:F,fontSize:13,color:"333333",valign:"top",paraSpaceAfter:6})}
   s=p.addSlide();head(s,"Sources");s.addText(arr(d.b.sources).concat(arr(d.r.evidence).map(e=>({t:e.source+(e.grade?" ["+e.grade+"]":""),url:e.url}))).slice(0,22).map(x=>({text:x.t,options:{bullet:true,breakLine:true,hyperlink:safeUrl(x.url)?{url:x.url}:undefined,color:TEAL}})),{x:0.5,y:1.1,w:12.3,h:5.9,fontFace:F,fontSize:11.5,valign:"top"});
   return await p.write({outputType:"blob"})}
@@ -2558,7 +2562,7 @@ async function buildPdf(){await loadJs("https://cdnjs.cloudflare.com/ajax/libs/j
   h2("Signals");arr(snap?.signals).forEach(x=>text("- "+x.text,10.5));h2("Market tape");d.k.forEach(x=>text(`${x.label}: ${x.value} ${x.unit||""}  (${x.delta||""})  [${x.source||""}]`,10));
   if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;h2(d.sc.title||"Scenarios");text(d.sc.currentState||"",10,{color:[86,100,117]});need(30);let x=M;cs.forEach(c=>{const w=(W-2*M)*(Number(c.prob)||0)/sum;doc.setFillColor(...hex(caseC(c)));doc.rect(x,K.st.y,w,18,"F");doc.setTextColor(...hex(caseI(c)));doc.setFontSize(9);doc.setFont("helvetica","bold");if(w>30)doc.text(c.prob+"%",x+w/2,K.st.y+12,{align:"center"});x+=w});K.st.y+=30;
     cs.forEach(c=>{text(`${c.name} - ${c.prob}% (${wep(c.prob)})`,11.5,{bold:true});text("Threshold: "+(c.threshold||"-"),9.5,{color:[86,100,117]});text(c.narrative,10);text("Markets: "+c.markets,9.5,{color:[86,100,117]});arr(c.signposts).forEach(sp=>text(`[${sp.status==="seen"?"Seen":sp.status==="watch"?"Watch":"Not yet"}] ${sp.text}`,9.5,{indent:10,after:1}));K.st.y+=4});
-    if(d.sc.ranges){h2("Market ranges (desk judgment, end-Feb 2027)");arr(d.sc.ranges.rows).forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}: `+cs.map(c=>`${c.name} ${arr(r[c.id]).join("-")}`).join("; "),9.5))}}
+    if(d.sc.ranges){h2("Market ranges (scenario estimate, end-Feb 2027)");arr(d.sc.ranges.rows).forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}: `+cs.map(c=>`${c.name} ${arr(r[c.id]).join("-")}`).join("; "),9.5))}}
   if(d.cs.length){h2("Country risk scorecards (1 low - 10 severe, weighted)");const cols=["Country","Overall"].concat(D.map(k=>DN[k]||k)),cw=[100].concat(cols.slice(1).map(()=>(W-2*M-100)/(cols.length-1)));need(24);let x=M;doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(86,100,117);cols.forEach((c,i)=>{doc.text(c,x+(i?cw[i]/2:0),K.st.y,{align:i?"center":"left"});x+=cw[i]});K.st.y+=8;
     d.cs.forEach(c=>{need(20);x=M;[c.name,c.overall].concat(D.map(k=>c[k])).forEach((v,i)=>{if(i){doc.setFillColor(...hex(solidHeat(v)));doc.roundedRect(x+2,K.st.y,cw[i]-4,16,2,2,"F");doc.setTextColor(...([2,3,4].includes(sev(v))?[14,27,41]:[255,255,255]));doc.setFont("helvetica","bold");doc.text(String(i===1?Number(v).toFixed(1):v),x+cw[i]/2,K.st.y+11.5,{align:"center"})}else{doc.setTextColor(20,30,42);doc.setFont("helvetica","bold");doc.text(plain(v),x,K.st.y+11.5)}x+=cw[i]});K.st.y+=19})}
   h2("Daily brief");arr(d.b.sections).forEach(s=>{text(s.h,11,{bold:true});arr(s.points).forEach(p=>text("- "+ptxt(p)+(arr(p.s).length?" ["+p.s.map(i=>+i+1).join(",")+"]":""),10,{indent:8,after:2}));K.st.y+=3});
@@ -2570,12 +2574,12 @@ $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).f
   K.cover(c.name+": country risk one-pager","MENA Risk Terminal - assessed "+(score.asOf||"")+" - overall "+overall(c).toFixed(1)+"/10 (weighted) - "+(publicReviewStatus(score.review?.status)||"Assessment"));text(c.note||"",11.5,{after:6});text(`Confidence: ${c.confidence||"-"}   Evidence: ${c.evidenceGrade||"-"}   Scale: 1 low - 10 severe`,9.5,{color:[86,100,117]});
   const root=document.documentElement,meta=document.querySelector('meta[name="color-scheme"]'),prevM=meta?.content,pt=root.getAttribute("data-theme"),hadT=root.classList.contains("term");if(meta)meta.content="light";root.classList.remove("term");root.setAttribute("data-theme","light");drawRadar($("radar"),[{c,col:RC[sev(overall(c))],w:2.5,fill:true}]);let img=null;try{img=await svgToPng($("radar"))}catch(e){}if(meta&&prevM!=null)meta.content=prevM;pt==null?root.removeAttribute("data-theme"):root.setAttribute("data-theme",pt);if(hadT)root.classList.add("term");renderProfile();
   const y0=K.st.y;if(img){const w=200,hh=w*img.h/img.w;const cv=document.createElement("canvas");const im=new Image();await new Promise(r=>{im.onload=r;im.src=img.data});cv.width=img.w*1.5;cv.height=img.h*1.5;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);doc.addImage(cv.toDataURL("image/jpeg",.82),"JPEG",W-M-w,y0,w,hh)}
-  h2("Scores and rationale");D.forEach(k=>text(`${DN[k]||k}: ${c[k]}/10 - ${c.why?.[k]||""}${c.src?.[k]?ref(c.src[k]):" (desk judgment)"}`,9.5,{after:3,indent:0}));if(img)K.st.y=Math.max(K.st.y,y0+230);
+  h2("Scores and rationale");D.forEach(k=>text(`${DN[k]||k}: ${c[k]}/10 - ${c.why?.[k]||""}${c.src?.[k]?ref(c.src[k]):" (analytical judgment)"}`,9.5,{after:3,indent:0}));if(img)K.st.y=Math.max(K.st.y,y0+230);
   h2("What would change the score");arr(c.up).forEach(x=>text("Raises risk: "+x,9.5,{after:2}));arr(c.down).forEach(x=>text("Lowers risk: "+x,9.5,{after:2}));
   if(scen){h2("Scenario lens: "+(scen.title||""));arr(scen.cases).forEach(cc=>text(`${cc.name}: ${cc.prob}% (${wep(cc.prob)})`,10,{bold:true,after:1}));const rows=arr(scen.ranges?.rows).filter(r=>/Brent|LNG/.test(r.asset)&&EXPORTERS.has(c.id)||/Egyptian/.test(r.asset)&&c.id==="EG"||/GCC real GDP/.test(r.asset)&&["AE","SA","QA","KW","OM","BH"].includes(c.id)||/war-risk/.test(r.asset)&&["KW","QA","IQ","BH","AE"].includes(c.id));rows.forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}${r.nowNote?" ("+r.nowNote+")":""}: `+arr(scen.cases).map(cc=>`${cc.name} ${arr(r[cc.id]).join("-")}`).join("; "),9.5,{after:2}));if(!rows.length)text("No country-specific market range is tracked yet; see the scenario pages for regional ranges.",9.5,{color:[86,100,117]})}
   const cp=snap?.chokepoints||{};const cpTxt=["hormuz","babelmandeb","suez"].filter(k=>cp[k]).map(k=>`${{hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez"}[k]}: ${cp[k].ladder||cp[k].status}`).join(" - ");if(cpTxt){h2("Chokepoints");text(cpTxt,9.5)}
   h2("Key assumptions");arr(score.keyAssumptions).forEach(a=>text(`${a.text} - ${a.status==="strain"?"under strain":a.status}. ${a.note}`,9.5,{after:2}));
-  h2("Sources");refs.forEach((u,i)=>text(`[${i+1}] ${u}`,8.5,{color:[10,111,122],after:1}));text("Method: six dimensions scored 1-10 from cited public sources; overall is a weighted mean (see Methodology). Desk judgments, not a credit rating or investment advice.",8.5,{color:[120,130,140]});K.foot();
+  h2("Sources");refs.forEach((u,i)=>text(`[${i+1}] ${u}`,8.5,{color:[10,111,122],after:1}));text("Method: six dimensions scored 1-10 from cited public sources; overall is a weighted mean (see Methodology). These figures reflect analytical judgments.",8.5,{color:[120,130,140]});K.foot();
   await saveFile(`MENA-Risk-Terminal-${c.name.replace(/\s+/g,"-")}-one-pager-${dateTag()}.pdf`,doc.output("blob"))}catch(e){toast("Could not build the one-pager")}});
 
 /* ---------- freshness and data ---------- */
@@ -2696,7 +2700,7 @@ use("db").then(async db=>{
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?s.data():null;renderSnap()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();renderSinceBrief()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{news=q.docs.flatMap(d=>retainNews(d.data()));renderNews();renderSince();renderTicker();renderKw();renderFreshBar();renderSinceBrief();if(briefs.length)renderBrief()},()=>{});
-  db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReports()},()=>{});
+  db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
   db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderSince();renderFreshBar()},()=>{});
   db.collection("scenarios").onSnapshot(q=>{scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";renderScenarios();renderLedger();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
   db.collection("profiles").onSnapshot(q=>{profiles={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)profiles[x.id]=x});renderBreakevens();renderC()},()=>{});
@@ -2783,7 +2787,7 @@ function newsC(c,ws){
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
   const tags=theatres.length>1?`<span class="mute">${esc(theatres.join(" · "))}</span>`:"";
-  const related=c.items.length>1?`<button class="relb" data-cover="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url||"")}">${c.items.length} reports · Event coverage</button>`:"";
+  const related=c.items.length>1?`<span class="mute">${c.items.length} reports</span>`:"";
   return card.replace(/<\/div><\/li>$/,`${tags}${records}${related}</div></li>`);
 }
 function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b==="iran"?1:0);if(!ids.length)return `<p class="mute">No scenario set yet.</p>`;const S0=scenSel;const out=ids.slice(0,2).map(id=>{scenSel=id;return withScen(()=>{const s=scen;if(!s)return "";const {cs}=normCases();return `<div class="scm"><a class="scmh" href="#scenarios" data-scs="${esc(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a><div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${esc(c.prob)}% <span class="wep">${wep(c.prob)}</span></b></div>`).join("")}</div></div>`})}).join("");scenSel=S0;return out}
@@ -3177,7 +3181,7 @@ const STC={hawkish:"#d2453f",dovish:"#2e9e5b",neutral:"#8a96a6",market:"#e0a21b"
 const SCSHORT={iran:"Iran war",redsea:"Red Sea and the Houthis"};
 function disCard(d,th){const sc=STC[d.stance]||"#8a96a6";const set=(th==="redsea"&&scenSets.redsea)||scenSets.iran||scen;const c=d.supports&&d.supports!=="none"?arr(set?.cases).find(x=>x.id===d.supports):null;
   const who=safeUrl(d.url)?`<button class="fn" style="font-size:12.5px;vertical-align:baseline" data-url="${esc(d.url)}" data-title="${esc(d.who)}">${esc(d.who)}</button>`:esc(d.who||"");
-  return `<div class="dis2" style="--sc:${sc}"><div class="hd">${d.stance?`<span class="stance">${esc(d.stance)}</span>`:""}${c?`<span class="sup" style="--c:${caseC(c)}" title="Which case in the ${esc(SCSHORT[th==="redsea"&&scenSets.redsea?"redsea":"iran"])} scenario set this view supports"><i></i>Supports: ${esc(c.name)}</span>`:""}${d.confidence?confChip(d.confidence).replace("Analytic confidence","Desk's confidence in the evidence behind this view"):""}</div><div style="font-size:14px;line-height:1.45">${esc(d.view)}</div>${d.evidence?`<div class="mute" style="font-size:12.5px;margin-top:5px"><b>Evidence:</b> ${esc(d.evidence)}</div>`:""}<div class="mute" style="font-size:12.5px;margin-top:4px">— ${who}</div></div>`}
+  return `<div class="dis2" style="--sc:${sc}"><div class="hd">${d.stance?`<span class="stance">${esc(d.stance)}</span>`:""}${c?`<span class="sup" style="--c:${caseC(c)}" title="Which case in the ${esc(SCSHORT[th==="redsea"&&scenSets.redsea?"redsea":"iran"])} scenario set this view supports"><i></i>Supports: ${esc(c.name)}</span>`:""}${d.confidence?confChip(d.confidence).replace("Analytic confidence","Confidence in the evidence behind this view"):""}</div><div style="font-size:14px;line-height:1.45">${esc(d.view)}</div>${d.evidence?`<div class="mute" style="font-size:12.5px;margin-top:5px"><b>Evidence:</b> ${esc(d.evidence)}</div>`:""}<div class="mute" style="font-size:12.5px;margin-top:4px">— ${who}</div></div>`}
 function disRow(v,id){const set=(id==="redsea"&&scenSets.redsea)||scenSets.iran||scen;const V=arr(v.disagree).filter(d=>d.supports&&d.supports!=="none");const split=new Set(V.map(d=>d.supports)).size;
   return `<div class="dchips">${V.map(d=>{const c=arr(set?.cases).find(x=>x.id===d.supports);return `<span class="dchip" style="--sc:${STC[d.stance]||"#8a96a6"};--c:${c?caseC(c):"var(--mute)"}" title="${esc(d.view)}"><span class="stance">${esc(d.stance||"view")}</span>${esc(String(d.who||"").split(/,|\(| via /)[0].trim().slice(0,34))}<span class="to"><i></i>${esc(c?.name||"")}</span></span>`}).join("")}${split<2?'<span class="mute" style="font-size:12px">Views broadly converge</span>':""}</div>${v.deskView?`<div class="deskv"><b>Assessment:</b> ${esc(v.deskView)}</div>`:""}<details class="dmore"><summary>Arguments and evidence (${arr(v.disagree).length})</summary><div class="grid" style="gap:10px;margin-top:8px">${arr(v.disagree).map(d=>`<div class="c6">${disCard(d,id)}</div>`).join("")}</div></details>`}
 function renderScPick(){const ids=Object.keys(scenSets);$("scPick").hidden=ids.length<2;$("scPick").innerHTML=ids.sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).map(id=>`<button class="btn sm" data-scs="${esc(id)}" aria-pressed="${id===scenSel}">${esc(SCSHORT[id]||scenSets[id].title||id)}</button>`).join("")}
@@ -3187,8 +3191,8 @@ function renderScExtra(s){const ind=arr(s.indicators),kd=arr(s.keyDates),dec=s.d
   const now=Date.now();
   $("scExtra").innerHTML=`${ind.length?`<h3 class="sub" style="margin-top:0">Indicators to watch</h3><div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>Now</th><th>Tripwire</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute" style="font-size:12px">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="Now">${esc(i.current)}</td><td data-l="Tripwire">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="font-size:11.5px;margin-top:2px">${isFinite(dd)?(dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
-  ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For the risk desk</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
-function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4 class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px">${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For the risk desk")}<ul>${arr(im.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
+  ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
+function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4 class="mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px">${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
 function briefTail(b){let o="";
   if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></section>`;
   if(b.onePara)o+=`<div class="opara"><h4><span>Reusable summary paragraph</span><button class="btn sm" id="bPara">Copy paragraph</button></h4>${esc(b.onePara)}</div>`;
@@ -3198,7 +3202,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#bPara")){const b=cur
   if(e.target.closest("#bEmail")){const b=curBrief();if(!b)return;const L=[];L.push(`${b.title} | MENA Risk Terminal daily brief, ${fmtD(b.date)}`,"");L.push("BOTTOM LINE",b.bottomLine,"");
     if(arr(b.keyNumbers).length){L.push("KEY NUMBERS");b.keyNumbers.forEach(k=>L.push(`- ${k.label}: ${k.value}${k.change?" ("+k.change+")":""}`));L.push("")}
     if(arr(b.keyJudgments).length){L.push("KEY JUDGMENTS");b.keyJudgments.forEach(k=>L.push(`- ${k.t} [${k.conf||"-"} confidence]`));L.push("")}
-    const im=b.implications||{};if(arr(im.investors).length){L.push("FOR THE RISK DESK");im.investors.forEach(x=>L.push("- "+x));L.push("")}if(arr(im.policy).length){L.push("FOR POLICY AND RESEARCH");im.policy.forEach(x=>L.push("- "+x));L.push("")}
+    const im=b.implications||{};if(arr(im.investors).length){L.push("FOR MARKET AND RISK ANALYSIS");im.investors.forEach(x=>L.push("- "+x));L.push("")}if(arr(im.policy).length){L.push("FOR POLICY AND RESEARCH");im.policy.forEach(x=>L.push("- "+x));L.push("")}
     if(arr(b.watch).length){L.push("WATCH IN THE NEXT 72 HOURS");b.watch.forEach(x=>L.push("- "+x));L.push("")}
     if(arr(b.sources).length){L.push("SOURCES");b.sources.slice(0,12).forEach((s,i)=>L.push(`[${i+1}] ${s.t} ${s.url||""}`))}
     L.push("","Analysis from public sources; not investment advice.");copyText(L.join("\n"));toast("Brief copied as plain text for email")}
@@ -3212,7 +3216,7 @@ async function briefPdf(){const b=curBrief();if(!b)return;toast("Building brief 
   if(arr(b.keyNumbers).length){h2("Key numbers");b.keyNumbers.forEach(k=>text(`${k.label}: ${k.value}${k.change?" ("+k.change+")":""}`,10,{after:2}))}
   if(arr(b.keyJudgments).length){h2("Key judgments");b.keyJudgments.forEach(k=>text(`- ${k.t} [${k.conf||"-"} confidence]`,10,{after:3}))}
   arr(b.sections).forEach(s=>{h2(s.h);arr(s.points).forEach(p=>text("- "+(typeof p==="string"?p:p.t+(arr(p.s).length?" ["+p.s.map(i=>+i+1).join(",")+"]":"")),10,{after:3}))});
-  const im=b.implications||{};if(arr(im.policy).length||arr(im.investors).length){h2("So what");arr(im.investors).forEach(x=>text("Risk desk: "+x,10,{after:3}));arr(im.policy).forEach(x=>text("Policy and research: "+x,10,{after:3}))}
+  const im=b.implications||{};if(arr(im.policy).length||arr(im.investors).length){h2("So what");arr(im.investors).forEach(x=>text("Market and investment implications: "+x,10,{after:3}));arr(im.policy).forEach(x=>text("Policy and research: "+x,10,{after:3}))}
   if(arr(b.watch).length){h2("Watch in the next 72 hours");b.watch.forEach(x=>text("- "+x,10,{after:2}))}
   if(arr(b.questions).length){h2("Open questions");b.questions.forEach((x,i)=>text(`${i+1}. ${x}`,10,{after:2}))}
   if(arr(b.sources).length){h2("Sources");b.sources.forEach((s,i)=>text(`[${i+1}] ${s.t} - ${s.url||""}`,8.5,{color:[10,111,122],after:1}))}
@@ -3235,7 +3239,7 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
   ${p.summary?`<p class="bl" style="margin-top:10px">${esc(p.summary)}</p>`:sc?.note?`<p class="bl" style="margin-top:10px">${esc(sc.note)}</p>`:`<p class="mute">A full country profile is unavailable. Recent reporting and nearby risk areas are shown below.</p>`}
   ${p.politics?`<p style="font-size:14px"><b>Politics:</b> ${esc(p.politics)}</p>`:""}
   ${p.exposure?`<div class="cp-tiles">${exTile("Hormuz exposure",p.exposure.hormuz)}${exTile("Red Sea exposure",p.exposure.redsea)}${exTile("Oil price effect",p.exposure.oilPrice)}</div>`:""}
-  ${arr(p.whatMoves).length?`<h3 class="sub">What moves it</h3><div class="scroll" tabindex="0" role="region" aria-label="What moves ${esc(name)}"><table class="t stack"><thead><tr><th>Driver</th><th>Channel</th><th>Sensitivity</th><th>Why it matters</th></tr></thead><tbody>${p.whatMoves.map(w=>`<tr><td data-l="Driver"><b>${esc(w.driver)}</b></td><td data-l="Channel">${esc(w.channel)}</td><td data-l="Sensitivity"><span class="sens" style="--c:${RC[SNS[w.sensitivity]||3]}">${esc(w.sensitivity||"")}</span></td><td data-l="Why" style="font-size:13.5px">${esc(w.why)}</td></tr>`).join("")}</tbody></table></div>`:""}
+  ${arr(p.whatMoves).length?`<h3 class="sub">What moves it</h3><div class="scroll" tabindex="0" role="region" aria-label="What moves ${esc(name)}"><table class="t stack"><thead><tr><th>Driver</th><th>Channel</th><th>Sensitivity</th><th>Why it matters</th></tr></thead><tbody>${p.whatMoves.map(w=>`<tr><td data-l="Driver"><b>${esc(w.driver)}</b></td><td data-l="Channel">${esc(w.channel)}</td><td data-l="Sensitivity"><span class="sens" style="--c:${RC[SNS[w.sensitivity]||3]}">${esc(w.sensitivity||"")}</span></td><td data-l="Why" style="font-size:13.5px">${esc(analysisLanguage(w.why))}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${px.length?`<h3 class="sub">Proximity to live conflicts</h3><p class="note" style="margin:0 0 8px">Great-circle distance from the capital to each theatre's reference point (approximate). Bars are longer for closer theatres; colour is the theatre's current level.</p><div class="prox">${px.map(x=>`<div><button class="fn" style="font-size:13.5px;font-weight:600;color:var(--ink);vertical-align:baseline" data-th="${x.t[0]}">${esc(x.t[1])}</button> ${lvBadge(x.t[0])}<div class="bw"><i style="--c:${RC[x.n]||"var(--mute)"};width:${Math.max(5,100-Math.min(x.km,4000)/40)}%"></i></div></div><div class="num" style="font-size:13px;text-align:right">${x.km<50?"inside":x.km.toLocaleString()+" km"}</div><div class="rel" style="font-size:13px">${esc(x.rel||x.t[4].split(/(?<=\.)\s/)[0])}</div>`).join("")}</div>`:""}
   ${sc?`<h3 class="sub">Risk scores <button class="fn" data-gosc="${esc(id)}" style="font-size:12.5px">full scorecard →</button></h3><div class="scroll" tabindex="0" role="region" aria-label="${esc(name)} risk scores"><table class="t"><thead><tr>${D.map(k=>`<th>${DN[k]||k}</th>`).join("")}</tr></thead><tbody><tr>${D.map(k=>`<td style="background:${heatBg(sc[k])};color:${heatInk(sc[k])};text-align:center;font-weight:700" title="${esc(sc.why?.[k]||"")}">${esc(sc[k]??"—")}</td>`).join("")}</tr></tbody></table></div>`:""}
   ${(()=>{const ok=v=>v&&!/^n\/?a\b/i.test(String(v).trim());const rows=[["GDP growth 2026",ec.gdp2026],["Inflation",ec.inflation],["Reserves",ec.reserves],["Public debt",ec.debt],["Notes",ec.notes]].filter(r=>ok(r[1]));const cn=[name,CNAME[id]].filter(Boolean);const mkI=arr(mk?.indices).filter(x=>cn.some(n=>String(x.country||"").includes(n))||String(x.country||"")===id);const mkC=arr(mk?.credit).filter(x=>String(x.country||"")===id||cn.some(n=>String(x.country||"").includes(n))).slice(0,6);return (rows.length?`<h3 class="sub">Economy</h3><dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:"")+((mkI.length||mkC.length)?`<h3 class="sub">Markets and credit</h3><ul class="tl">${mkI.map(x=>`<li><b>${esc(x.name)}</b> ${esc(x.value!=null?Number(x.value).toLocaleString("en-US"):"")} ${x.chg1d!=null?`(${Number(x.chg1d)>0?"+":""}${esc(x.chg1d)}% d/d${x.chgSinceWar!=null?`, ${esc(x.chgSinceWar)}% since the war`:""})`:""} <span class="mute" style="font-size:12px">${esc(x.date?fmtD(x.date):"")}</span></li>`).join("")}${mkC.map(x=>`<li><b>${esc(x.metric||"")}</b> ${esc(x.value||x.note||"")} <span class="mute" style="font-size:12px">${esc(x.date?fmtD(x.date):"")}</span>${safeUrl(x.url)?` <button class="fn" data-url="${esc(x.url)}" data-title="${esc((x.country||"")+" "+(x.metric||""))}">[src]</button>`:""}</li>`).join("")}</ul>`:"")})()}
@@ -3244,11 +3248,11 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
   ${arr(p.watch).length?`<h3 class="sub">Watch</h3><ul class="tl">${p.watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
   <h3 class="sub">Latest coverage</h3>${nw.length?`<ul class="list">${nw.map(c=>newsC(c)).join("")}</ul>`:`<p class="mute">No matching headlines in the last few days.</p>`}
   ${arr(p.sources).length?`<h3 class="sub">Profile sources</h3><ul class="tl" style="font-size:13px">${p.sources.map(s=>`<li>${safeUrl(s.url)?`<button class="fn" style="font-size:13px;vertical-align:baseline" data-url="${esc(s.url)}" data-title="${esc(s.t)}">${esc(s.t)}</button>`:esc(s.t)}</li>`).join("")}</ul>`:""}
-  <p class="note">Desk profile${p.asOf?" as of "+esc(p.asOf):""}. Judgments use ICD 203 terms; figures link to sources. Not investment advice.</p>`;
+  <p class="note">Country risk profile${p.asOf?" as of "+esc(p.asOf):""}. Judgments use ICD 203 terms; figures link to sources. Not investment advice.</p>`;
   openDrawer("Country profile",html,true)}
 
 /* ---------- ask ---------- */
-const P=[["Hormuz: one more month","How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?"],["Client briefing: GCC risk","Write a client briefing for an investment bank's deal team on GCC country risk over the next 12 months: base, upside and downside cases, using the scorecards, ranges and scenarios, with what would change the view."],["Red-team the scenarios","Red-team the desk's Iran war scenario probabilities: what are we over- or under-weighting, and which signposts matter most?"],["Gulf hedging","How are Saudi Arabia, the UAE and Qatar balancing the US, China and Russia during the Iran war, and what does it mean for regional order?"],["Egypt under pressure","Assess Egypt's external position: weaker pound, Suez recovery, Israeli gas, Gulf support and IMF options."],["Washington's constraint","What does the Democratic Congress from 3 January change for the Iran war, and what would a war-powers fight look like?"]];
+const P=[["Hormuz: one more month","How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?"],["Client briefing: GCC risk","Write a client briefing for an investment bank's deal team on GCC country risk over the next 12 months: base, upside and downside cases, using the scorecards, ranges and scenarios, with what would change the view."],["Red-team the scenarios","Challenge the published Iran war scenario probabilities: what are we over- or under-weighting, and which signposts matter most?"],["Gulf hedging","How are Saudi Arabia, the UAE and Qatar balancing the US, China and Russia during the Iran war, and what does it mean for regional order?"],["Egypt under pressure","Assess Egypt's external position: weaker pound, Suez recovery, Israeli gas, Gulf support and IMF options."],["Washington's constraint","What does the Democratic Congress from 3 January change for the Iran war, and what would a war-powers fight look like?"]];
 $("presets").innerHTML=P.map((p,i)=>`<button class="btn sm" data-i="${i}">${p[0]}</button>`).join("");
 $("presets").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)$("aq").value=P[b.dataset.i][1]});
 let sample=null,ctl=null,lastAns=null,REFS=[];
@@ -3265,17 +3269,17 @@ async function workerSample(prompt,{signal,onText}={}){
       try{const j=JSON.parse(v);const c=j.choices?.[0];if(c?.delta?.content){text+=c.delta.content;onText?.({text})}if(c?.finish_reason)finish=c.finish_reason}catch{}}}
   return {text,truncated:finish==="length"};
 }
-use("sample").then(s=>{sample=s||(ASK_WORKER?workerSample:null);if(!s&&ASK_WORKER){$("astate").textContent="Questions are sent to an AI service with relevant public sources. Enter public information only.";return}if(!s){$("ago").textContent="Copy grounded prompt for Claude / ChatGPT";$("astate").textContent="Built-in AI sampling runs inside Claude Desktop. On the public web edition, clicking above builds and copies a full ICD-203 grounded prompt with numbered desk sources for Claude, ChatGPT, or Gemini."}});
+use("sample").then(s=>{sample=s||(ASK_WORKER?workerSample:null);if(!s&&ASK_WORKER){$("astate").textContent="Questions are sent to an AI service with relevant public sources. Enter public information only.";return}if(!s){$("ago").textContent="Copy grounded prompt for Claude / ChatGPT";$("astate").textContent="Built-in AI sampling runs inside Claude Desktop. On the public web edition, clicking above builds and copies a full ICD-203 grounded prompt with numbered sources for Claude, ChatGPT, or Gemini."}});
 function buildRefs(){const R=[];news.slice(0,12).forEach(x=>R.push({k:"news",t:x.title,s:x.source,u:x.url}));research.slice(0,6).forEach(x=>R.push({k:"research",t:x.title,s:x.org,u:x.url}));arr(briefs[0]?.sources).forEach(x=>R.push({k:"brief source",t:x.t,s:"",u:x.url}));return R}
 function buildAskPrompt(q){
-  REFS=buildRefs();const b=briefs[0],r=reports[0];const ctxs=[snap?"Market tape as of "+(snap.asOf||"")+": "+JSON.stringify(arr(snap.kpis).map(k=>({l:k.label,v:k.value+" "+(k.unit||""),d:k.delta})))+"\nTheatre levels: "+JSON.stringify(snap.theatres||{}):"",scen?"Scenarios ("+scen.title+"), current state: "+(scen.currentState||"")+" Cases: "+JSON.stringify(arr(scen.cases).map(c=>({name:c.name,prob:c.prob,threshold:c.threshold,markets:c.markets,signposts:arr(c.signposts).map(s=>s.text+" ["+s.status+"]")}))):"",score?"Scorecards (1 low-10 severe, weighted overall): "+JSON.stringify(arr(score.countries).map(c=>({n:c.name,overall:+overall(c).toFixed(1),...Object.fromEntries(dims().map(k=>[k,c[k]]))}))):"",b?"Brief "+b.date+": "+b.bottomLine:"",r?"Deep dive '"+r.title+"': "+arr(r.keyFindings).join(" "):"","NUMBERED DESK ITEMS (cite as [n]):\n"+REFS.map((x,i)=>`[${i+1}] ${x.t} (${x.s||x.k})`).join("\n")].filter(Boolean).join("\n\n");
-  return "You are a senior MENA geopolitics and geoeconomics analyst writing for think-tank colleagues and an investment bank's risk team. Treat the desk context as the latest facts and cite numbered desk items like [3] after each factual claim; where you go beyond the desk context, say your knowledge may be dated and do not cite. Use ICD 203 estimative terms (almost no chance, very unlikely, unlikely, roughly even chance, likely, very likely, almost certain) with percentages, and state a confidence level (high, moderate, low) for each key judgment. Plain text without markdown symbols, short headed sections: Bottom line; Key judgments; Drivers; Transmission channels with magnitudes; Indicators to watch; Key uncertainties. Separate fact from assessment. Under 550 words.\n\nDESK CONTEXT\n"+ctxs+"\n\nQUESTION\n"+q;
+  REFS=buildRefs();const b=briefs[0],r=reports[0];const ctxs=[snap?"Market tape as of "+(snap.asOf||"")+": "+JSON.stringify(arr(snap.kpis).map(k=>({l:k.label,v:k.value+" "+(k.unit||""),d:k.delta})))+"\nTheatre levels: "+JSON.stringify(snap.theatres||{}):"",scen?"Scenarios ("+scen.title+"), current state: "+(scen.currentState||"")+" Cases: "+JSON.stringify(arr(scen.cases).map(c=>({name:c.name,prob:c.prob,threshold:c.threshold,markets:c.markets,signposts:arr(c.signposts).map(s=>s.text+" ["+s.status+"]")}))):"",score?"Scorecards (1 low-10 severe, weighted overall): "+JSON.stringify(arr(score.countries).map(c=>({n:c.name,overall:+overall(c).toFixed(1),...Object.fromEntries(dims().map(k=>[k,c[k]]))}))):"",b?"Brief "+b.date+": "+b.bottomLine:"",r?"Deep dive '"+r.title+"': "+arr(r.keyFindings).join(" "):"","SOURCE RECORDS (cite as [n]):\n"+REFS.map((x,i)=>`[${i+1}] ${x.t} (${x.s||x.k})`).join("\n")].filter(Boolean).join("\n\n");
+  return "You are a senior MENA geopolitics and geoeconomics analyst writing for think-tank colleagues and an investment bank's risk team. Use the supplied regional context and cite numbered sources like [3] after each factual claim; where you go beyond the supplied evidence, say your knowledge may be dated and do not cite. Use ICD 203 estimative terms (almost no chance, very unlikely, unlikely, roughly even chance, likely, very likely, almost certain) with percentages, and state a confidence level (high, moderate, low) for each key judgment. Plain text without markdown symbols, short headed sections: Bottom line; Key judgments; Drivers; Transmission channels with magnitudes; Indicators to watch; Key uncertainties. Separate fact from assessment. Under 550 words.\n\nDESK CONTEXT\n"+ctxs+"\n\nQUESTION\n"+q;
 }
 $("ago").addEventListener("click",async()=>{const q=$("aq").value.trim();if(!q)return;const go=$("ago"),out=$("aout");const prompt=buildAskPrompt(q);
-  if(!sample){out.hidden=false;out.textContent=prompt;lastAns={q,a:prompt,ts:Date.now()};$("aCopy").hidden=$("aSave").hidden=false;$("aRefs").innerHTML=REFS.length?`<h3 class="sub" style="font-size:13px;color:var(--mute);margin:14px 0 6px">Numbered desk items included in prompt</h3><ol style="margin:0;padding-left:22px;font-size:14px">${REFS.map((x,i)=>`<li value="${i+1}">${safeUrl(x.u)?`<button class="fn" style="font-size:14px;vertical-align:baseline;font-weight:500;color:var(--ink)" data-url="${esc(x.u)}" data-title="${esc(x.t)}">${esc(x.t)}</button>`:esc(x.t)}</li>`).join("")}</ol>`:``;copyText(prompt);$("astate").textContent="Grounded prompt copied to clipboard — paste it into Claude, ChatGPT, or Gemini.";return}
+  if(!sample){out.hidden=false;out.textContent=prompt;lastAns={q,a:prompt,ts:Date.now()};$("aCopy").hidden=$("aSave").hidden=false;$("aRefs").innerHTML=REFS.length?`<h3 class="sub" style="font-size:13px;color:var(--mute);margin:14px 0 6px">Sources included in the prompt</h3><ol style="margin:0;padding-left:22px;font-size:14px">${REFS.map((x,i)=>`<li value="${i+1}">${safeUrl(x.u)?`<button class="fn" style="font-size:14px;vertical-align:baseline;font-weight:500;color:var(--ink)" data-url="${esc(x.u)}" data-title="${esc(x.t)}">${esc(x.t)}</button>`:esc(x.t)}</li>`).join("")}</ol>`:``;copyText(prompt);$("astate").textContent="Grounded prompt copied to clipboard — paste it into Claude, ChatGPT, or Gemini.";return}
   ctl?.abort();ctl=new AbortController();go.disabled=true;out.hidden=false;out.textContent="Thinking…";$("astate").textContent="";$("aCopy").hidden=$("aSave").hidden=true;$("aRefs").innerHTML="";
-  try{const res=await sample(prompt,{signal:ctl.signal,modelTier:"complex",cache:false,onText:({text})=>{out.textContent=text}});out.textContent=res.text+(res.truncated?"\n\n[Answer cut short]":"");lastAns={q,a:res.text,ts:Date.now()};$("aCopy").hidden=$("aSave").hidden=false;const used=[...new Set([...res.text.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]))].filter(n=>REFS[n-1]);$("aRefs").innerHTML=used.length?`<h3 class="sub" style="font-size:13px;color:var(--mute);margin:14px 0 6px">Desk items cited</h3><ol style="margin:0;padding-left:22px;font-size:14px">${used.map(n=>`<li value="${n}">${safeUrl(REFS[n-1].u)?`<button class="fn" style="font-size:14px;vertical-align:baseline;font-weight:500;color:var(--ink)" data-url="${esc(REFS[n-1].u)}" data-title="${esc(REFS[n-1].t)}">${esc(REFS[n-1].t)}</button>`:esc(REFS[n-1].t)}</li>`).join("")}</ol><p class="note">AI-assisted analysis. Check the cited sources for details.</p>`:`<p class="note">AI-assisted analysis. Check the cited sources for details.</p>`}
-  catch(err){if(err?.code==="not_granted"){out.hidden=true;sample=null;$("astate").textContent="Permission was declined, so Ask the desk is off for this visit."}else if(err?.code==="rate_limited"){$("astate").textContent="Too many requests; try again in a minute."}else if(err?.name!=="AbortError"){$("astate").textContent="The desk could not answer just now."}}
+  try{const res=await sample(prompt,{signal:ctl.signal,modelTier:"complex",cache:false,onText:({text})=>{out.textContent=text}});out.textContent=res.text+(res.truncated?"\n\n[Answer cut short]":"");lastAns={q,a:res.text,ts:Date.now()};$("aCopy").hidden=$("aSave").hidden=false;const used=[...new Set([...res.text.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]))].filter(n=>REFS[n-1]);$("aRefs").innerHTML=used.length?`<h3 class="sub" style="font-size:13px;color:var(--mute);margin:14px 0 6px">Sources cited</h3><ol style="margin:0;padding-left:22px;font-size:14px">${used.map(n=>`<li value="${n}">${safeUrl(REFS[n-1].u)?`<button class="fn" style="font-size:14px;vertical-align:baseline;font-weight:500;color:var(--ink)" data-url="${esc(REFS[n-1].u)}" data-title="${esc(REFS[n-1].t)}">${esc(REFS[n-1].t)}</button>`:esc(REFS[n-1].t)}</li>`).join("")}</ol><p class="note">AI-assisted analysis. Check the cited sources for details.</p>`:`<p class="note">AI-assisted analysis. Check the cited sources for details.</p>`}
+  catch(err){if(err?.code==="not_granted"){out.hidden=true;sample=null;$("astate").textContent="Permission was declined, so AI questions are disabled for this visit."}else if(err?.code==="rate_limited"){$("astate").textContent="Too many requests; try again in a minute."}else if(err?.name!=="AbortError"){$("astate").textContent="AI analysis is temporarily unavailable."}}
   finally{go.disabled=false}});
 $("aCopy").addEventListener("click",()=>{if(lastAns)copyText(lastAns.a)});
 let notes=store.get("menaNotes",[]);function renderNotes(){$("notes").innerHTML=notes.length?notes.slice().reverse().map((n,i)=>`<li class="item"><button class="t" data-note="${notes.length-1-i}">${esc(n.q.slice(0,90))}</button><div class="meta"><time>${esc(fmtD(new Date(n.ts).toISOString()))}</time><button class="ib" data-delnote="${notes.length-1-i}">Delete</button></div></li>`).join(""):`<li class="empty">Saved answers appear here.</li>`}
@@ -3296,7 +3300,18 @@ if(SITE){
   });
 }
 window.menaScenarioSnapshot=()=>scenSets;
-window.startMenaSituation?.({openDrawer,copyText,desk:()=>snap,preferPublishedNews,addStoryContext});
+const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews});
+const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,saveFile,chartPng});
+window.MenaBriefings.start({
+  esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
+  preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,addStoryContext,
+  loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
+  theatreName:id=>TM[id]?.[1],
+  wireGroup:url=>wireEvents().find(group=>group.items.some(row=>canonicalWireUrl(row.url)===url)),
+  findReports:model=>reports.filter(report=>model.sources.some(row=>arr(report.evidence).some(e=>
+    canonicalWireUrl(e.url) && canonicalWireUrl(e.url)===canonicalWireUrl(row.url))) ||
+    model.topic==="hormuz" && /hormuz/i.test(report.title)),
+});
 }
 </script>
 

@@ -44,14 +44,14 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({openDrawer, copyText, desk, preferPublishedNews, addStoryContext}) => {
+  window.startMenaSituation = ({desk, preferPublishedNews}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
     let watchScope = "all";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
     const target = document.querySelector('meta[name="situation-endpoint"]')?.content;
-    let snapshot, geo, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected, opened;
+    let snapshot, geo, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected;
     const locationState = () => {
       const [view, rawScope, rawWindow, id] = location.hash.slice(1).split("/");
       return {
@@ -121,7 +121,7 @@
       if (!items.length) return "";
       const context = [scenario.title,scenario.asOf ? "Assessed "+scenario.asOf : ""]
         .filter(Boolean).map(esc).join(" · ");
-      return `<section class="bsec"><h3>What to watch next</h3>
+      return `<section class="bsec event-block"><h2>Scenario indicators</h2>
         ${context ? `<p class="sit-meta">${context}</p>` : ""}
         <ul class="rel">${items.map(row=>`<li>
           <strong>${esc(row.name)}</strong>
@@ -141,7 +141,7 @@
           return `<p><strong class="sit-label">${esc(label)}</strong><span${language}>${esc(line.text)}</span>${refs ? ` <small>${refs}</small>` : ""}</p>`;
         }).join("");
       if (observation.length && full) {
-        html += `<div class="sit-observations"><strong>Transit context from the desk</strong><ul>${observation.slice(0,3).map(row=>
+        html += `<div class="sit-observations"><strong>Transit data</strong><ul>${observation.slice(0,3).map(row=>
           `<li>${evidenceLink(row.source,row.url)} · ${esc(row.value)} ${esc(row.unit)} · ${esc(row.scope)}</li>`).join("")}</ul>
           <p class="mute">Observation periods and vessel coverage differ by source.</p></div>`;
       }
@@ -256,7 +256,7 @@
       const events = [...new Set([...priority.values(), ...recent])].slice(0,7);
       rendering(byId("riskEvents"), events.length ? `<ul class="watch-event-list">${events.map(ev => {
         const lead = primary(ev);
-        return `<li><a href="${hashFor(ev.scope,range,ev.id)}" data-watch-event="${esc(ev.id)}" class="watch-event">
+        return `<li><a href="${window.MenaBriefings.situationHref(ev.id)}" data-watch-event="${esc(ev.id)}" class="watch-event">
           <span class="watch-event-title">${sourceTitle(lead || ev)}</span>
           <span class="watch-event-meta"><span class="watch-evidence" data-evidence="${esc(ev.status)}">${esc(evidenceLabel[ev.status] || "Report")}</span><span>${esc(lead?.publisher || scopeNames[ev.scope])}</span>
           <time>${esc(date(ev.publishedAt,ev.precision))}</time></span></a></li>`;
@@ -284,16 +284,16 @@
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"event":"events"}` : "";
       rendering($list, events.length ? events.map(ev=> {
         const lead=primary(ev);
-        return `<button class="sit-row" type="button" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
+        return `<a class="sit-row" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
           <span class="sit-row-title">${sourceTitle(lead || ev)}</span>
           <span class="sit-meta"><span>${esc(scopeNames[ev.scope])}</span><span>${ev.clockLabel==="Notice record created"?"Notice ":""}${esc(date(ev.publishedAt,ev.precision))}</span>
           <span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span><span>${ev.reports.length} linked ${ev.reports.length===1?"record":"records"}</span></span>
-        </button>`;
+        </a>`;
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
       const a=current && insightFor(current);
       byId("sitInsightAge").textContent = a ? methodLabel(a) : "";
       rendering(byId("sitInsight"), current ? `<div class="sit-meta" style="margin:0 0 .55rem">${esc(preparedText(a))}</div>
-        ${assessmentText(current,false)}<button class="btn sm" data-sit-event="${esc(current.id)}">Open evidence</button>` :
+        ${assessmentText(current,false)}<a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
         '<p class="mute">Select a development to see its evidence and implications.</p>');
       rendering(byId("sitCoverage"), relevant.length ? `<ul class="sit-sources">${relevant.map(info=>
         `<li>${evidenceLink(info.name,info.url)} · ${esc(sourceLabels[info.status])}
@@ -301,45 +301,18 @@
         '<p class="mute">Source coverage is unavailable.</p>');
       $map.querySelectorAll("[data-sit-map]").forEach(button=>button.setAttribute("aria-pressed",
         String(button.dataset.sitMap === (state.scope === "all" ? current?.scope : state.scope))));
-      if (state.id && !opened && snapshot) {
-        if (current?.id === state.id) showEvent(current,false);
-        else if (!visibleEvents().some(ev=>ev.id===state.id)) {
-          rendering(byId("sitInsight"), '<p class="mute">This event is outside the retained history. Select another development to continue.</p>');
-        }
-      }
+      if (state.id) location.replace(window.MenaBriefings.situationHref(state.id));
     }
-    function showEvent(event, push) {
-      let state = locationState();
-      if (push) {
-        selected=event.id;
-        history.pushState({situationEvent:event.id},"",hashFor(state.scope,state.window,event.id));
-      }
-      opened=event.id;
-      state=locationState();
-      const href = new URL(hashFor(state.active ? state.scope : event.scope,state.active ? state.window : $watchWindow.value,event.id),location.href).href;
+    function describe(event) {
       const a=insightFor(event), prepared=preparedText(a);
-      const reports = [...event.reports].sort((l,r)=>Date.parse(r.publishedAt)-Date.parse(l.publishedAt));
-      openDrawer("Event evidence", `<div class="sit-meta"><span>${esc(scopeNames[event.scope])}</span>
-        <span class="sit-evidence-label">${esc(evidenceLabel[event.status])}</span></div>
-        <h2 class="rt" id="drT">${sourceTitle(primary(event) || event)}</h2>
-        <p class="sit-meta">${eventClocks(event)}</p>
-        <section class="bsec sit-drawer-lead"><h3>${a ? esc(methodLabel(a)) : "Assessment"}</h3>
-          ${prepared ? `<p class="sit-meta">${esc(prepared)}</p>` : ""}
-          <div class="sit-assessment">${assessmentText(event,true)}</div>
-        </section>
-        ${scenarioWatch(event.scope)}
-        <section class="bsec"><h3>Reporting timeline</h3><ul class="rel sit-event-reports">${reports.map(row=>
-          `<li>${evidenceLink(row.title,row.url)}<div class="sit-meta">${esc(row.publisher)} · ${row.clockLabel==="Notice record created"?"Notice created ":"Published "}${evidenceTime(row.publishedAt,row.precision) || "Time unavailable"}
-          ${row.kind==="official" ? " · Official record" : row.origin ? " · Origin "+esc(row.origin) : ""}</div>
-          ${row.eventAt ? `<p class="note">Incident time reported by UKMTO ${esc(date(row.eventAt))}</p>` : ""}
-          ${row.excerpt ? `<p class="note"${row.language==="ar"?' lang="ar" dir="rtl"':""}>${esc(row.excerpt)}</p>` : ""}</li>`).join("")}</ul></section>
-        <div class="acts2"><button class="btn" id="sitCopyLink" type="button">Copy event link</button>
-        <a class="btn" href="${event.scope==="sanctions"?"#wires":"#theatres/"+event.scope}">${event.scope==="sanctions"?"Open wires":"Open theatre context"}</a></div>`,true);
-      if(a?.method!=="ai-assisted")addStoryContext([primary(event),...reports]);
-      byId("sitCopyLink").addEventListener("click",()=>copyText(href));
-      if (push) {
-        $list.querySelectorAll("[aria-current]").forEach(button => button.setAttribute("aria-current",String(button.dataset.sitEvent===event.id)));
-      }
+      return {
+        title:event.title, language:primary(event)?.language, scope:scopeNames[event.scope],
+        clocks:eventClocks(event),
+        analysis:`<h2>${esc(a ? methodLabel(a) : "Risk assessment")}</h2>
+          ${prepared ? `<p class="event-meta">${esc(prepared)}</p>` : ""}
+          <div class="sit-assessment">${assessmentText(event,true)}</div>`,
+        context:scenarioWatch(event.scope),
+      };
     }
     async function refresh() {
       if (loading) return loading;
@@ -403,14 +376,6 @@
       if (watchScope === "sanctions") $watchWindow.value = "7d";
       filterWatch(true);
     });
-    byId("riskEvents").addEventListener("click",event=>{
-      const link = event.target.closest("[data-watch-event]");
-      if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      const result = visibleEvents().find(row=>row.id===link.dataset.watchEvent);
-      if (!result) return;
-      event.preventDefault();
-      showEvent(result,false);
-    });
     document.addEventListener("mena:desk-updated",renderHormuz);
     $map.addEventListener("click",e=>{
       const marker=e.target.closest("[data-sit-map]");
@@ -418,26 +383,25 @@
       $scope.value=marker.dataset.sitMap;
       filterChanged();
     });
-    document.addEventListener("click",e=>{
-      const button=e.target.closest("[data-sit-event]");
-      if (!button) return;
-      const ev=visibleEvents().find(x=>x.id===button.dataset.sitEvent);
-      if (ev) showEvent(ev,true);
-    });
-    document.addEventListener("situation:closed",event=>{
-      const id=opened;
-      opened=null;
-      if (event.detail?.navigating) return;
-      const state=locationState();
-      if (id && state.id===id) {
-        if (history.state?.situationEvent===id) history.back();
-        else history.replaceState(null,"",hashFor(state.scope,state.window));
-      }
+    $list.addEventListener("click", event=>{
+      const link=event.target.closest("[data-sit-event]");
+      if (link) selected=link.dataset.sitEvent;
     });
     addEventListener("hashchange",enter);
     document.addEventListener("visibilitychange",()=>{
       if (!document.hidden && (locationState().active || homeActive()) && Date.now()-lastAttempt>=300000) refresh();
     });
     enter();
+    return {
+      load:()=>!snapshot || Date.now()-lastAttempt>300000 ? refresh() : loading || Promise.resolve(),
+      byId:(id,curatedOnly)=>!curatedOnly || snapshot?.curatedOnly ?
+        visibleEvents().find(event=>event.id===id) : undefined,
+      byUrls:(urls,curatedOnly)=>{
+        if (curatedOnly && !snapshot?.curatedOnly) return undefined;
+        const keys=new Set(urls.map(validUrl).filter(Boolean));
+        return visibleEvents().find(event=>event.reports.some(row=>keys.has(validUrl(row.url))));
+      },
+      describe,
+    };
   };
 })();

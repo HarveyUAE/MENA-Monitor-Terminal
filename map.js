@@ -57,6 +57,8 @@
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username ? u.href : ""; } catch { return ""; } };
+  const coverageHref = item => item.event ? window.MenaBriefings.situationHref(item.event) :
+    item.layer?.startsWith("w-") ? window.MenaBriefings.wireHref(item.url) : "";
   const timeFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
   const $ = id => document.getElementById(id);
@@ -462,7 +464,7 @@
         <div class="mp-meta">${esc(item.source || "")} · ${esc(timeFmt.format(item.time))} Dubai · ${esc(ago(item.time))}</div>
         <div class="mp-meta">${item.approx ? "Approximate position: " : "Located from: "}${esc(item.where)}</div>
         <div class="mp-acts">${url ? `<a class="btn sm pri" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
-        ${item.event ? `<a class="btn sm" href="#situation/all/7d/${esc(item.event)}">Evidence</a>` : ""}</div>`;
+        ${coverageHref(item) ? `<a class="btn sm" href="${esc(coverageHref(item))}">Full coverage</a>` : ""}</div>`;
     }
     const kind = {chokepoints:"Chokepoint", energy:"Energy terminal", bases:"Military base", nuclear:"Nuclear site", pipelines:"Pipeline", cables:"Undersea cable"}[layer] || "";
     return `<div class="mp-tag">${esc(kind)}</div><b>${esc(p.title || p.name)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ""}
@@ -537,10 +539,10 @@
     const recent = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time).slice(0,45);
     const marks = recent.reverse().map(item=>{
       const [x,y] = project(item.pt);
-      const url = item.event ? "#situation/all/7d/"+item.event : safeUrl(item.url);
+      const coverage = coverageHref(item), url = coverage || safeUrl(item.url);
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
-      return url ? `<a href="${esc(url)}"${item.event?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
+      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid slice"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Regional map · up to 45 recent items · approximate locations</p>`;
     $("mapHome").hidden = false;
@@ -629,8 +631,8 @@
       const label = `<i style="--c:${color}"></i><span class="mi-title">${esc(i.title)}</span>
         <span class="mi-meta">${esc(i.source || "")} · ${esc(when)} · ${esc(i.where || "")}</span>`;
       if (mapReady) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
-      const source = i.event ? `#situation/all/7d/${esc(i.event)}` : safeUrl(i.url);
-      return source ? `<li><a class="map-list-source" href="${esc(source)}"${i.event ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
+      const coverage = coverageHref(i), source = coverage || safeUrl(i.url);
+      return source ? `<li><a class="map-list-source" href="${esc(source)}"${coverage ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
         `<li><div class="map-list-source">${label}</div></li>`;
     }).join("") : `<li class="mute" style="padding:12px">${esc(eventStatus(0))}.</li>`;
   }
