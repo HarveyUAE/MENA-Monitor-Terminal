@@ -1,45 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T03:15:49Z",
- "expiresAt": "2026-12-02T06:15:49Z",
+ "generatedAt": "2026-12-02T04:15:53Z",
+ "expiresAt": "2026-12-02T07:15:53Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "GCC Steps Up Joint Defence as Saudi Arabia and Qatar Ink Pact",
+   "headline": "Gulf States Deepen Security Ties Amid Renewed Yemen Strikes",
    "what": {
-    "text": "Al Jazeera reports Saudi Arabia and Qatar signed a defence agreement, while Amwaj.media reports the GCC agreed to establish a forward command center in Kuwait.",
+    "text": "Al Jazeera reported Qatar and Saudi Arabia signed a defence pact, while Gulf News reported strikes on Sanaa and Hodeida as US leadership ruled out an Iran deal.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "why": {
-    "text": "If bilateral and bloc-wide defense integration advances, GCC members could coordinate military responses more closely amid regional war uncertainties.",
+    "text": "Closer bilateral defense coordination could stiffen Gulf deterrence if renewed strikes on Houthi infrastructure provoke cross-border security retaliation.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Decisions by GCC leadership regarding the staffing and activation of the Kuwait command center will show the extent of practical coordination.",
+    "text": "Official updates on implementation of the Qatari-Saudi defence agreement and further damage or casualty reports from Hodeida and Sanaa.",
     "refs": [
-     1
+     1,
+     2
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-government-forces-say-19-attacks-launched-houthi-positions-taiz",
+   "title": "Yemeni government forces say 19 attacks launched on Houthi positions in Taiz, Lahij",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-02T03:24:02Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/middle-east-conflict-trump-rules-out-iran-deal-saudi-arabia-qatar-deepen-defence-ties-1.500768384",
+   "title": "Middle East conflict: Trump rules out Iran deal; Saudi Arabia, Qatar deepen defence ties",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-02T03:09:14Z"
+  },
+  {
    "url": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement?traffic_source=rss",
    "title": "Saudi Arabia, Qatar sign defence cooperation agreement",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-02T02:52:13Z"
-  },
-  {
-   "url": "https://amwaj.media/en/article/gcc-pushes-toward-ownership-of-collective-defense",
-   "title": "GCC pushes toward ownership of collective defense",
-   "publisher": "Amwaj.media",
-   "publishedAt": "2026-12-02T01:54:07Z"
   }
  ]
 }
