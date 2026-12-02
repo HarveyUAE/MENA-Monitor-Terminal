@@ -1,80 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T12:45:54Z",
- "expiresAt": "2026-12-02T15:45:54Z",
+ "generatedAt": "2026-12-02T13:39:27Z",
+ "expiresAt": "2026-12-02T16:39:27Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US Military Restraint on Iran Amid Strikes on Yemen's Houthis",
+   "headline": "Diplomatic push targets Lebanon-Israel border tensions",
    "what": {
-    "text": "Asharq Al-Awsat reports a coalition struck Houthis in four Yemeni governorates, while Iran International reports US Secretary of State Rubio said Washington sees no current need for military action against Iran.",
+    "text": "Egypt's foreign minister urged a full Israeli withdrawal from Lebanon, per Ahram Online, while the UN human rights chief called on states to curb violations by Israel and Hezbollah, reported Arab News.",
     "refs": [
-     0,
-     2
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If the US prioritizes economic pressure over direct conflict with Tehran, military engagement may remain concentrated against regional proxies, potentially keeping regional flashpoints volatile.",
+    "text": "If regional and UN diplomatic pressure mounts, it could open avenues to de-escalate cross-border exchanges between Israel and Hezbollah.",
     "refs": [
-     0,
-     2
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Operational updates from coalition forces or communiques from Houthi authorities reporting ongoing strikes or countermeasures.",
+    "text": "Upcoming statements or joint communiqués from Lebanon ceasefire talks and UN human rights reviews.",
     "refs": [
-     0
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "US Sanctions Push Follows Iran's Bypass of Maritime Blockade",
+   "headline": "Hormuz LNG tanker strike sustains maritime risk premium",
    "what": {
-    "text": "OilPrice reports Iran is bypassing a Gulf of Oman tanker blockade via trucks and ship swaps, while Al-Monitor reports the US Treasury is planning further actions against evasion networks.",
+    "text": "UKMTO verified an outbound LNG tanker was struck by a projectile in the Strait of Hormuz, while Vitol warned of a durable risk premium on LNG trade, according to OilPrice.",
     "refs": [
      1,
-     3
+     2
     ]
    },
    "why": {
-    "text": "If new US measures target overland routes and ship swaps, regional fuel-transfer operations and petrochemical distribution channels could face increased disruption and legal scrutiny.",
+    "text": "If security incidents persist in Hormuz, shipping disruptions could prolong elevated insurance costs and risk premiums for global LNG deliveries.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Notices of further sanctions or enforcement designations released by the US Department of the Treasury.",
+    "text": "Further maritime security advisories from UKMTO and future assessments of Hormuz tanker traffic flows.",
     "refs": [
-     3
+     1,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUHNuazAtQTM2a05BZjZEUFN0LUxQRXRvRlZ0MjNmeklnd2gwZ05EQXN0VzVDTWJFaFNoNVZfdDBJMk5RMkxGU2hKTXA5dXJqTVRaYy1PT3lXUkJhSUxLVGJlSFdTbHk3ay1GaF90XzFhbHVUWHpjWGtBLXlPc0ZLQmNVOS1aWlFBdHk4cTVua1J3eEl0VlZTdGJyZTc2djRBTjZ5RTNESHNFMExkRERzWWZoMXBFamM?oc=5",
-   "title": "Coalition Repels Houthi Attacks and Strikes Them in 4 Yemeni Governorates",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-02T12:33:45Z"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcml4d0VfeVNNd2V2NXI0dGk4MlIxdG93YUJVWmdMaGNkanpsZVJ2bUhUWHZmM1JRWmpVQWdpM29GRmx5dWFsdi0xb256UWhOTmZvNEFsS20tbkI1dHFzcXdtaUtodE1McUhHRlhlU2JKSERUa3BEamo3Vktoa0k2RkpISmFMWXB4Vk5uS2hQM1dxWHlENzlwaVAtM01VTXNUS3dCMTdzR2hZdm8?oc=5",
+   "title": "LNG tanker hit by projectile in Strait of Hormuz, UKMTO says",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-02T13:33:59Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Is-Beating-the-US-Blockade-With-Trucks-LPG-and-Ship-Swaps.html",
-   "title": "Iran Is Beating the U.S. Blockade With Trucks, LPG and Ship Swaps",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Vitol-Says-Hormuz-Crisis-Has-Left-a-Lasting-Risk-Premium-on-LNG.html",
+   "title": "Vitol Says Hormuz Crisis Has Left a Lasting Risk Premium on LNG",
    "publisher": "OilPrice",
-   "publishedAt": "2026-12-02T12:30:00Z"
+   "publishedAt": "2026-12-02T13:30:00Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612024545",
-   "title": "US will let Iran's economy do the work for now, Rubio says",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-02T12:14:24Z"
+   "url": "https://www.ukmto.org/recent-incidents#8691109d-7385-4cce-8b5e-6c0595755e1c",
+   "title": "UKMTO #229 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-02T13:12:22Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/us-treasury-says-its-moves-isolate-irans-economy-are-working",
-   "title": "US Treasury says its moves to isolate Iran's economy are working",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-02T11:46:40Z"
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPM3poVk5HNldWMEJGMUQ4YmVUcGdScDEwUXV2SnJkNHJxUEJJcUUwcWJSVDFRRDRDSFZKTXA0VmdkX200SFp2blJ2dEN2ZVVjaHlzVXZoU0lJQ3dFNmdwUFVsdFl3TllNWEp6YXViV1FBRGcta3BVOE01Zy0wYTBGS0s2REtpTGtnajhVcGFuUC12c2ppOVY2QzNZSGhTZWlPMnlMRnFCeWs2Mzc3bG9oN3ZFT1BpNml3QVZsNHpFMTloR1RqNHR5ZDNld3c?oc=5",
+   "title": "Egypt FM urges full Israeli withdrawal from Lebanese territories in talks on calming Lebanon tensions",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-02T12:50:16Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVGNnTXNqOUlvS28zNWN5TEVlNi02REFBSzNTZUhBRnNMTHBDXzlLb01tRkZ3TlEyYndwNzVULTRncm9rT1o0WlV3aEs0SER6eWg5elJ0YVgyNWU1SFRfQlZaSmVpTkx1ZmF2cDZFVjN4T2JOWG81VzVZSEx4cTRKcXZtTmxyR0JCYXJBTjViNWlfc0FJTEhwZlZaUk1pa0E5c3pSakNxQk5OM1RhdUptdURpak5FOG9WWG44TXN2S0ZJamlNXzAzVg?oc=5",
+   "title": "UN human rights chief tells states to act to curb violations by Israel and Hezbollah",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-02T11:58:00Z"
   }
  ]
 }
