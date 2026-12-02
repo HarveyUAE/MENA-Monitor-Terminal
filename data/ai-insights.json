@@ -1,52 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T04:15:53Z",
- "expiresAt": "2026-12-02T07:15:53Z",
+ "generatedAt": "2026-12-02T05:16:56Z",
+ "expiresAt": "2026-12-02T08:16:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf States Deepen Security Ties Amid Renewed Yemen Strikes",
+   "headline": "Baghdad-Erbil Talks Advance as US Backs Anti-Smuggling Clampdown",
    "what": {
-    "text": "Al Jazeera reported Qatar and Saudi Arabia signed a defence pact, while Gulf News reported strikes on Sanaa and Hodeida as US leadership ruled out an Iran deal.",
+    "text": "Iraqi and Kurdish leaders agreed on three of four issues, forming a committee on disputes, while US President Trump backed Baghdad's anti-smuggling push as Iranian oil continues flowing through Iraq.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "Closer bilateral defense coordination could stiffen Gulf deterrence if renewed strikes on Houthi infrastructure provoke cross-border security retaliation.",
+    "text": "If Baghdad enforces tighter controls over illicit flows, it could curb Iranian revenue transit while improving federal-regional coordination over disputed internal administration and revenues.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent announcements from the joint Erbil-Baghdad follow-up committee and Iraqi enforcement actions regarding oil transit channels.",
+    "refs": [
+     2,
+     3
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz Shipping Attacks Lift Oil Prices and Prompt Shorter Tanker Deals",
+   "what": {
+    "text": "Oil prices gained following shipping attacks in the Strait of Hormuz, while Mitsui OSK's CEO reported clients are shifting to shorter one- to three-year tanker contracts due to high freight rates.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "why": {
+    "text": "Persistent maritime security threats in Gulf chokepoints could sustain elevated charter costs and keep charterers unwilling to commit to long-term commitments amid volatile freight pricing.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Official updates on implementation of the Qatari-Saudi defence agreement and further damage or casualty reports from Hodeida and Sanaa.",
+    "text": "Further reported security incidents in the Strait of Hormuz and tanker chartering duration updates from major shipping operators.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-government-forces-say-19-attacks-launched-houthi-positions-taiz",
-   "title": "Yemeni government forces say 19 attacks launched on Houthi positions in Taiz, Lahij",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-02T03:24:02Z"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd01aRzF3akt1RHEzZ0lTQlNNMEcxLWZZOFk4NmQ2QVNKUkk4dS0tV09oRS03REUtWUtaT19sY2d4SlJhX0hLXzBKd1dkMTh0T2xpblVPZy05VGU0OW1CZ004VS1HNTh3aUpldzhidlktQUJmdjhBWEJ1RzVNWEVtYURFZHdGTk5ncnFvQVdoUlliY0JhUV9sdjRMUkdKS1pWU2g0LWoyU1Q?oc=5",
+   "title": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-02T05:01:39Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/middle-east-conflict-trump-rules-out-iran-deal-saudi-arabia-qatar-deepen-defence-ties-1.500768384",
-   "title": "Middle East conflict: Trump rules out Iran deal; Saudi Arabia, Qatar deepen defence ties",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-02T03:09:14Z"
+   "url": "https://www.bloomberg.com/news/videos/2026-12-02/mitsui-osk-ceo-sees-shift-to-shorter-tanker-deals-video",
+   "title": "Mitsui OSK CEO Sees Shift to Shorter Tanker Deals",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-02T05:01:07Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement?traffic_source=rss",
-   "title": "Saudi Arabia, Qatar sign defence cooperation agreement",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-02T02:52:13Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/02/iraqi-and-kurdish-leaders-reach-agreement-on-three-out-of-four-issues-during-crucial-baghdad-talks/",
+   "title": "Iraqi and Kurdish leaders reach agreement on 'three out of four' issues during crucial Baghdad talks",
+   "publisher": "The National",
+   "publishedAt": "2026-12-02T04:56:50Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612029068",
+   "title": "Trump backs Baghdad’s oil smuggling crackdown, Iran continues oil exports to Iraq",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-02T04:48:58Z"
   }
  ]
 }
