@@ -202,3 +202,37 @@ test("wire reports a full publisher outage and does not cache a false success", 
   await settle();
   assert.equal(store.size, 0);
 });
+
+test("wire reuses recent Google News results during a timeout with accurate coverage", async t => {
+  const {buildWire: collect} = await import("./src/index.js?google-fallback");
+  const feeds = [WIRE_FEEDS[0], WIRE_FEEDS.find(([name]) => name === "GN")];
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  store.clear();
+  let googleAvailable = true;
+  upstreamReply = url => {
+    if (!url.includes("news.google.com")) return new Response(RSS([]));
+    if (!googleAvailable) throw new DOMException("deadline", "TimeoutError");
+    return new Response(RSS([`<item><title>Saudi Arabia and Iran hold talks in Riyadh - Reuters</title><link>https://news.google.com/r/123</link><pubDate>${iso(2)}</pubDate><source>Reuters</source></item>`]));
+  };
+  const healthy = await collect(feeds, ctx);
+  await settle();
+  assert.equal(healthy.sources.reachable, 2);
+  assert.equal(healthy.sources.cached, 0);
+  assert.equal(healthy.items.length, 1);
+  const cachedAt = new Date(now).toISOString();
+
+  googleAvailable = false;
+  now += 3 * 60e3;
+  const degraded = await collect(feeds, ctx);
+  assert.equal(degraded.sources.reachable, 1);
+  assert.equal(degraded.sources.cached, 1);
+  assert.equal(degraded.sources.failures[0].reason, "Feed timed out");
+  assert.equal(degraded.sources.failures[0].cachedAt, cachedAt);
+  assert.deepEqual(degraded.items, healthy.items);
+
+  now += 13 * 60e3;
+  const expired = await collect(feeds, ctx);
+  assert.equal(expired.sources.cached, 0);
+  assert.equal(expired.items.length, 0);
+});
