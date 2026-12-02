@@ -517,7 +517,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="stylesheet" href="terminal.css?v=reading">
 <link rel="stylesheet" href="overlays.css?v=reading">
-<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="reading.css?v=benchmark-coverage">
 </head>
 <body>
 
@@ -755,7 +755,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="pad" id="marketInsightBody"></div>
     </section>
     <div class="card c5"><div class="ch"><h2>Since the war began</h2><div class="tools"><p style="margin-right:8px">% change since 27 Feb 2026</p><button class="ib" data-png="mkWar" title="Download as PNG">↓ PNG</button></div></div><div class="fig" id="mkWar" style="height:280px"></div></div>
-    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Brent vs. fiscal breakeven stress</h2><p id="mkBeSub">Published fiscal breakevens and the latest Brent observation</p></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div></div>
+    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub">Dated fiscal projections and an observed Brent reference price.</p></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div><p class="note pad">Fiscal breakevens are annual projections. The spot-price comparison shows a price gap. Fiscal outcomes also depend on export volumes, realized prices, non-oil revenues and spending.</p></div>
     <div class="card c12"><div class="ch"><h2>Debt issuance tracker</h2><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="t" id="mkIss"></table></div></div>
     <div class="card c7"><div class="ch"><h2>Sovereign credit markers</h2><p>CDS and rating actions</p></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
     <div class="card c5"><div class="ch"><h2>Aggregates and context</h2></div><ul class="list" id="mkAgg"></ul></div>
@@ -1017,8 +1017,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="briefings.js"></script>
-<script src="commodities.js"></script>
+<script src="briefings.js?v=benchmark-coverage"></script>
+<script src="commodities.js?v=benchmark-coverage"></script>
 <script src="situation.js?v=briefings"></script>
 <script src="map-data.js"></script>
 <script src="map.js?v=briefings"></script>
@@ -1725,27 +1725,28 @@ document.addEventListener("keydown",e=>{const kp=e.target.closest?.(".kpi[data-k
 
 /* ---------- Gulf markets ---------- */
 const EXPORTERS_LIST=[["BH","Bahrain"],["DZ","Algeria"],["SA","Saudi Arabia"],["AE","UAE"],["QA","Qatar"],["KW","Kuwait"],["OM","Oman"],["IQ","Iraq"],["IR","Iran"],["LY","Libya"]];
+let fiscalData=null, fiscalBrent=null;
 function citedBreakeven(id){
-  const p=profiles[id]||{};const sc=arr(score?.countries).find(x=>x.id===id);
-  const srcs=[p.economy?.notes,p.summary,sc?.why?.macro,...arr(p.whatMoves).map(w=>w.driver+" "+w.why)].filter(Boolean).join(" ");
-  const m=srcs.match(/\$\s*(\d{2,3})(?:\s*\/?\s*bbl)?\s*(?:fiscal\s+)?breakeven|breakeven[^$.;\n]{0,35}\$\s*(\d{2,3})/i);
-  if(m){const val=Number(m[1]||m[2]);const srcM=srcs.slice(Math.max(0,m.index-20),m.index+130).match(/\(([^)]+)\)/);return {val,src:srcM?srcM[1]:"Country risk profile"}}
-  const row=C.find(r=>CID[r[0]]===id);if(row){const m2=String(row[6]).match(/breakeven[^$\n]{0,15}\$\s*(\d{2,3})/i);if(m2)return {val:Number(m2[1]),src:"Structural matrix"}}
-  return null;
+  const val=fiscalData?.estimates?.[id];
+  if(!Number.isFinite(val))return null;
+  const {source,sourceUrl,vintage,year}=fiscalData;
+  return {val,src:source,sourceUrl,vintage,year};
 }
 function renderBreakevens(){
-  const tb=$("mkBreakeven");if(!tb)return;
-  const bk=arr(snap?.kpis).find(k=>k.id==="brent");const brent=bk?numOf(bk.value):null;
-  const rRow=arr(scen?.ranges?.rows).find(r=>/Brent/i.test(r.asset||""));
-  const rngTxt=rRow?arr(scen?.cases).map(c=>`${esc(c.name.split(" ")[0])}: $${esc(arr(rRow[c.id]).join("–"))}`).join(" · "):"";
-  if($("mkBeSub"))$("mkBeSub").textContent=(brent!=null?`Brent now ~$${brent}/bbl`:"Brent pending")+(rngTxt?" · "+rngTxt:"")+" · Gaps shown as n/a";
-  tb.innerHTML=`<thead><tr><th>Exporter</th><th>Cited fiscal breakeven</th><th>vs. Brent (${brent!=null?"~$"+brent:"—"})</th><th>Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
+  const table=$("mkBreakeven"),brent=fiscalBrent?.point?.[1];
+  const vintage=fiscalData?fmtP(fiscalData.vintage):"";
+  const spot=Number.isFinite(brent)?`Brent spot reference $${brent.toFixed(2)}/bbl · ${fmtD(fiscalBrent.point[0])}${fiscalBrent.status==="Latest published observation"?"":" · "+fiscalBrent.status}`:"Brent spot reference unavailable";
+  $("mkBeSub").textContent=(fiscalData?`${fiscalData.year} IMF projections · ${vintage} vintage · `:"")+spot;
+  table.innerHTML=`<thead><tr><th scope="col">Exporter</th><th scope="col">Projected fiscal breakeven</th>
+    <th scope="col">Brent spot vs. breakeven</th><th scope="col">Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
+    const country=`<button class="fn fiscal-country" data-prof="${id}">${esc(name)}</button>`;
     const be=citedBreakeven(id);
-    if(!be)return `<tr><td><button class="fn" style="font-size:14px;font-weight:600;color:var(--ink);vertical-align:baseline" data-prof="${id}">${esc(name)}</button></td><td class="mute">No published estimate available</td><td class="mute">—</td><td class="mute">—</td></tr>`;
-    const diff=brent!=null?be.val-brent:null;
-    const badge=diff==null?'<span class="mute">—</span>':diff>0?`<span class="bstress bad">Deficit pressure (+$${diff}/bbl needed)</span>`:`<span class="bstress ok">Surplus cushion ($${Math.abs(diff)}/bbl above)</span>`;
-    return `<tr><td><button class="fn" style="font-size:14px;font-weight:600;color:var(--ink);vertical-align:baseline" data-prof="${id}">${esc(name)}</button></td><td><b class="num">~$${be.val}/bbl</b></td><td>${badge}</td><td class="mute" style="font-size:12.5px">${esc(be.src)}</td></tr>`;
-  }).join("")+`</tbody>`;
+    if(!be)return `<tr><td>${country}</td><td class="mute">Estimate unavailable</td><td>—</td><td>—</td></tr>`;
+    const diff=Number.isFinite(brent)?brent-be.val:null;
+    const gap=diff===null?"—":Math.abs(diff)<.05?"At breakeven":`$${Math.abs(diff).toFixed(1)}/bbl ${diff<0?"below":"above"}`;
+    return `<tr><td>${country}</td><td><b class="num">$${be.val.toFixed(1)}/bbl</b></td><td class="num">${esc(gap)}</td>
+      <td>${link(be.sourceUrl,be.src)} · ${esc(vintage)}</td></tr>`;
+  }).join("")+"</tbody>";
 }
 let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span style="color:${Number(v)<0?"var(--bad)":"var(--good)"};font-family:var(--font-data)">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
 const num=v=>v==null?'<span class="mute">—</span>':`<span style="font-family:var(--font-data)">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
@@ -2470,7 +2471,7 @@ function renderTheatres(){const L=[...T].sort((a,b)=>(watch.includes(b[0])-watch
 const C=[["UAE","GCC","Oil and gas exporter","AED pegged to USD (3.6725)",1,"ADIA, Mubadala, ADQ, ICD","Fujairah outlet eases Hormuz exposure; trade hub","https://www.centralbank.ae"],["Saudi Arabia","GCC","Largest crude exporter","SAR pegged to USD (3.75)",1,"PIF","Exports rerouted to Red Sea; Houthi strikes","https://www.sama.gov.sa"],["Qatar","GCC","Major LNG exporter","QAR pegged to USD (3.64)",1,"QIA","LNG trapped behind Hormuz; lead mediator","https://www.qcb.gov.qa"],["Kuwait","GCC","Oil exporter","KWD pegged to a basket",1,"KIA","Fully Hormuz-dependent","https://www.cbk.gov.kw"],["Oman","GCC","Oil and gas exporter","OMR pegged to USD",1,"Oman Investment Authority","Ports outside Hormuz; growing","https://cbo.gov.om"],["Bahrain","GCC","Small oil producer","BHD pegged to USD",1,"Mumtalakat","High debt; breakeven ~$161","https://www.cbb.gov.bh"],["Iran","Gulf","Oil and gas, sanctioned","Multiple rates; parallel discount",0,"NDFI","War, US blockade, austerity","https://www.cbi.ir"],["Iraq","Gulf","Oil exporter","IQD managed peg",0,"None major","Basra exports via Hormuz","https://cbi.iq"],["Egypt","North Africa","Net energy importer","EGP floating since Mar 2024",0,"TSFE","Pound past 56/$; Suez recovering","https://www.cbe.org.eg"],["Libya","North Africa","Oil exporter","LYD pegged (SDR-linked)",1,"LIA","Split governments; windfall","https://cbl.gov.ly"],["Algeria","North Africa","Gas exporter to Europe","DZD managed; parallel gap",0,"None major","European gas demand; Sahel","https://www.bank-of-algeria.dz"],["Morocco","North Africa","Energy importer","MAD basket peg, band",1,"Ithmar Capital","Import bill; phosphates","https://www.bkam.ma"],["Tunisia","North Africa","Energy importer","TND managed float",0,"None major","Debt without IMF deal","https://www.bct.gov.tn"],["Israel","Levant","Gas exporter","ILS free float",0,"None major","Multi-front war; gas shut-ins","https://www.boi.org.il"],["Jordan","Levant","Energy importer","JOD pegged to USD (0.709)",1,"None major","IMF programme; spillover","https://www.cbj.gov.jo"],["Lebanon","Levant","Energy importer","LBP after 2019 collapse",0,"None","War damage, banking crisis","https://www.bdl.gov.lb"],["Turkey","Levant","Energy importer; transit hub","TRY managed float; high inflation",0,"TWF","Mediator role; lira & reserves under pressure","https://www.tcmb.gov.tr"],["Syria","Levant","Energy importer","SYP; sanctions easing",0,"None","Transition, reconstruction","https://cb.gov.sy"],["Yemen","Gulf","Exports halted","Split currency",0,"None","Houthi–Saudi hostilities","https://cby-ye.com"],["Sudan","Horn","Gold, oil transit","SDG collapsing",0,"None","SAF–RSF war; Red Sea ports","https://cbos.gov.sd"]];
 const CID={"UAE":"AE","Saudi Arabia":"SA","Qatar":"QA","Kuwait":"KW","Oman":"OM","Bahrain":"BH","Iran":"IR","Iraq":"IQ","Egypt":"EG","Israel":"IL","Jordan":"JO","Lebanon":"LB","Turkey":"TR","Syria":"SY","Yemen":"YE","Libya":"LY","Sudan":"SD","Algeria":"DZ","Morocco":"MA","Tunisia":"TN"};
 let bloc="All";const blocs=["All","GCC","Gulf","Levant","North Africa","Horn"];
-function renderC(){$("blocs").innerHTML=blocs.map(b=>`<button class="btn sm" data-b="${b}" aria-pressed="${b===bloc}">${b}</button>`).join("");const bk=arr(snap?.kpis).find(k=>k.id==="brent");const brent=bk?numOf(bk.value):null;$("cty").innerHTML=C.filter(c=>bloc==="All"||c[1]===bloc).map(c=>{const id=CID[c[0]]||"";const sc=arr(score?.countries).find(x=>x.id===id);const o=sc?overall(sc):null;const be=id?citedBreakeven(id):null;const beCell=be?(brent!=null&&be.val>brent?`<span class="bstress bad" title="${esc(be.src)}">~$${be.val} (+$${be.val-brent})</span>`:`<span class="num" title="${esc(be.src)}">~$${be.val}/bbl</span>`):(/importer|halted|transit/i.test(c[2])?'<span class="mute">importer / n/a</span>':'<span class="mute">n/a</span>');return `<tr><td data-l="Country"><button class="fn" style="font-size:14.5px;font-weight:700;color:var(--ink);vertical-align:baseline" data-prof="${id}">${c[0]}</button> <span class="pill">${c[1]}</span><div><a href="${c[7]}" target="_blank" rel="noopener" style="font-weight:500;font-size:12.5px">Central bank ↗</a></div></td><td data-l="Risk">${sc?`<button class="btn sm" data-goc="${sc.id}" style="background:${heatBg(o)};color:${heatInk(o)};border:0">${o.toFixed(1)} · view</button>`:'<span class="mute">—</span>'}</td><td data-l="Energy">${c[2]}</td><td data-l="Currency"><span class="peg" style="background:${c[4]?"var(--data)":"#e0a21b"}"></span>${c[3]}</td><td data-l="State capital">${c[5]}</td><td data-l="Breakeven">${beCell}</td><td data-l="Exposure">${c[6]}</td></tr>`}).join("")}
+function renderC(){$("blocs").innerHTML=blocs.map(b=>`<button class="btn sm" data-b="${b}" aria-pressed="${b===bloc}">${b}</button>`).join("");$("cty").innerHTML=C.filter(c=>bloc==="All"||c[1]===bloc).map(c=>{const id=CID[c[0]]||"";const sc=arr(score?.countries).find(x=>x.id===id);const o=sc?overall(sc):null;const be=id?citedBreakeven(id):null;const beCell=be?link(be.sourceUrl,`$${be.val.toFixed(1)}/bbl · ${be.year}`):(/importer|halted|transit/i.test(c[2])?'<span class="mute">importer / n/a</span>':'<span class="mute">n/a</span>');return `<tr><td data-l="Country"><button class="fn" style="font-size:14.5px;font-weight:700;color:var(--ink);vertical-align:baseline" data-prof="${id}">${c[0]}</button> <span class="pill">${c[1]}</span><div><a href="${c[7]}" target="_blank" rel="noopener" style="font-weight:500;font-size:12.5px">Central bank ↗</a></div></td><td data-l="Risk">${sc?`<button class="btn sm" data-goc="${sc.id}" style="background:${heatBg(o)};color:${heatInk(o)};border:0">${o.toFixed(1)} · view</button>`:'<span class="mute">—</span>'}</td><td data-l="Energy">${c[2]}</td><td data-l="Currency"><span class="peg" style="background:${c[4]?"var(--data)":"#e0a21b"}"></span>${c[3]}</td><td data-l="State capital">${c[5]}</td><td data-l="Breakeven">${beCell}</td><td data-l="Exposure">${c[6]}</td></tr>`}).join("")}
 $("blocs").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;bloc=b.dataset.b;renderC()});
 $("cty").addEventListener("click",e=>{const b=e.target.closest("[data-goc]");if(b){openCountry(b.dataset.goc);return}const p=e.target.closest("[data-prof]");if(p)openCountry(p.dataset.prof)});
 const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www.reuters.com/world/middle-east/","Fastest reliable wire"],["Bloomberg Middle East","https://www.bloomberg.com/middleeast","Markets, deals, Gulf policy"],["Financial Times","https://www.ft.com/middle-east-north-africa","Analysis and Gulf finance"],["The Economist","https://www.economist.com/middle-east-and-africa","Weekly analysis"],["AP Middle East","https://apnews.com/hub/middle-east","Wire"],["Wall Street Journal","https://www.wsj.com/world/middle-east","US policy angle"],["BBC Middle East","https://www.bbc.com/news/world/middle_east","Broad coverage"]]],
@@ -3234,8 +3235,8 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
   const men=[];Object.entries(scenSets).forEach(([sid,set])=>arr(set.cases).forEach(c=>{const txt=[c.narrative,c.markets,...Object.values(c.impact||{})].filter(Boolean).join(" ");const sent=txt.split(/(?<=\.)\s+/).find(s=>kwsL.some(k=>s.toLowerCase().includes(k)));if(sent)men.push({set:SCSHORT[sid]||set.title,c,sent})}));
   const nw=clusterNews(news.filter(x=>{const txt=(x.title+" "+(x.summary||"")).toLowerCase();return kwsL.some(k=>txt.includes(k))})).slice(0,7);
   const D=dims();const o=sc?overall(sc):null;
-  const ec=p.economy||{};const be=citedBreakeven(id);const bk=arr(snap?.kpis).find(k=>k.id==="brent");const brent=bk?numOf(bk.value):null;
-  const html=`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h2 class="ttl" id="drT" style="margin:0">${esc(name)}</h2>${o!=null?`<span class="pill" style="background:${heatBg(o)};color:${heatInk(o)};border:0">Risk ${o.toFixed(1)}/10</span>`:""}${sc?confChip(sc.confidence):""}${be?`<span class="bstress ${brent!=null&&be.val>brent?"bad":"ok"}" title="${esc(be.src)}">Breakeven ~$${be.val}/bbl</span>`:""}<button class="btn sm" data-copylink="country/${esc(id)}" style="margin-left:auto" title="Copy direct link to ${esc(name)} profile">Copy link</button>${mainEx&&mainEx.v>=3?`<span class="mute" style="font-size:13px">Main exposure: <b>${esc(mainEx.n)}</b> (${esc(String(mainEx.s).split(/\s[—–-]\s/)[0])})</span>`:px[0]?`<span class="mute" style="font-size:13px">Closest live theatre: <b>${esc(px[0].t[1])}</b>, about ${px[0].km.toLocaleString()} km</span>`:""}</div>
+  const ec=p.economy||{};const be=citedBreakeven(id);
+  const html=`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h2 class="ttl" id="drT" style="margin:0">${esc(name)}</h2>${o!=null?`<span class="pill" style="background:${heatBg(o)};color:${heatInk(o)};border:0">Risk ${o.toFixed(1)}/10</span>`:""}${sc?confChip(sc.confidence):""}${be?`<span class="pill">${link(be.sourceUrl,`Fiscal breakeven $${be.val.toFixed(1)}/bbl · ${be.year}`)}</span>`:""}</div>
   ${p.summary?`<p class="bl" style="margin-top:10px">${esc(p.summary)}</p>`:sc?.note?`<p class="bl" style="margin-top:10px">${esc(sc.note)}</p>`:`<p class="mute">A full country profile is unavailable. Recent reporting and nearby risk areas are shown below.</p>`}
   ${p.politics?`<p style="font-size:14px"><b>Politics:</b> ${esc(p.politics)}</p>`:""}
   ${p.exposure?`<div class="cp-tiles">${exTile("Hormuz exposure",p.exposure.hormuz)}${exTile("Red Sea exposure",p.exposure.redsea)}${exTile("Oil price effect",p.exposure.oilPrice)}</div>`:""}
@@ -3302,6 +3303,18 @@ if(SITE){
 window.menaScenarioSnapshot=()=>scenSets;
 const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews});
 const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,saveFile,chartPng});
+getSiteJson("data/fiscal-breakevens.json").then(data=>{
+  if(data?.version===1 && data.unit==="USD/bbl" && Number.isInteger(data.year) &&
+    /^\d{4}-\d{2}$/.test(data.vintage) && safeUrl(data.sourceUrl) && data.estimates) fiscalData=data;
+  renderBreakevens();
+  renderC();
+});
+const refreshFiscalBrent=()=>commodities.latest("brent").then(observation=>{
+  fiscalBrent=observation;
+  renderBreakevens();
+});
+refreshFiscalBrent();
+document.addEventListener("mena:view",()=>{if(curView()==="markets")refreshFiscalBrent()});
 window.MenaBriefings.start({
   esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,addStoryContext,
