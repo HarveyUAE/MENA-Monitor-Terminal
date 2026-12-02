@@ -18,11 +18,12 @@
 const MENA = ["AE","SA","QA","KW","OM","BH","EG","IQ","JO","IR","IL","PS","TR","LB","SD","YE","SY","LY","TN","DZ","MA"];
 const FIRMS_BOX = "-18,12,63,42"; // west,south,east,north
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const ADSB_GOOD_TTL = 1200; // seconds a last good aircraft copy is kept
+const ADSB_GOOD_TTL = 7200; // seconds a last good aircraft copy is kept (the map shows its age)
+const ADSB_TTL = {mil: 180, emg: 600, point: 300}; // seconds a fresh copy is served without calling adsb.lol (500 requests/day per address)
 const ADSB_REST_MS = 60000; // after an upstream 429 a target rests this long
 const adsbRest = new Map(); // target -> epoch ms until which upstream is not called (per isolate)
 export const resetAdsbBreaker = () => adsbRest.clear();
-const ADSB_PROBES = ["mil", "sqk/7500", "sqk/7600", "sqk/7700"];
+const ADSB_PROBES = ["mil", "emg", "sqk/7500", "sqk/7600", "sqk/7700"];
 const ASK_PREAMBLE = "You are a senior MENA geopolitics";
 const ASK_MAX_CHARS = 60000;
 const ASK_PER_MINUTE = 5;
@@ -96,14 +97,15 @@ async function upstream(url, init = {}) {
 
 // ---------- aircraft ----------
 async function adsb(path, cors, ctx) {
-  let target, ttl = 30;
+  let target, ttl = ADSB_TTL.point;
   let m;
-  if (path === "/adsb/mil") target = "mil";
-  else if ((m = path.match(/^\/adsb\/sqk\/(7500|7600|7700)$/))) target = "sqk/" + m[1];
+  if (path === "/adsb/mil") { target = "mil"; ttl = ADSB_TTL.mil; }
+  else if (path === "/adsb/emg") { target = "emg"; ttl = ADSB_TTL.emg; }
+  else if ((m = path.match(/^\/adsb\/sqk\/(7500|7600|7700)$/))) { target = "sqk/" + m[1]; ttl = ADSB_TTL.emg; }
   else if ((m = path.match(/^\/adsb\/point\/(-?\d{1,2}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)\/(\d{1,3})$/))) {
     const [lat, lon, nm] = [Number(m[1]), Number(m[2]), Math.min(250, Number(m[3]))];
     if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return json({error: "bad point"}, cors, 0, 400);
-    target = `point/${lat}/${lon}/${nm}`; ttl = 60;
+    target = `point/${lat}/${lon}/${nm}`;
   } else return json({error: "not found"}, cors, 0, 404);
   const fresh = await cacheGet("adsb/" + target);
   if (fresh) return json(fresh, cors, ttl);
@@ -114,7 +116,7 @@ async function adsb(path, cors, ctx) {
     return json({error: "upstream resting", detail: "adsb.lol rate limited"}, cors, 0, 502);
   }
   try {
-    const data = await (await upstream("https://api.adsb.lol/v2/" + target)).json();
+    const data = target === "emg" ? await adsbEmergencies() : await (await upstream("https://api.adsb.lol/v2/" + target)).json();
     ctx.waitUntil(cachePut("adsb/" + target, data, ttl));
     ctx.waitUntil(cachePut("adsbgood/" + target, {fetchedAt: new Date().toISOString(), data}, ADSB_GOOD_TTL));
     return json(data, cors, ttl);
@@ -123,6 +125,19 @@ async function adsb(path, cors, ctx) {
     if (good) return stale();
     throw error;
   }
+}
+
+// One combined emergency feed: the three squawk codes are fetched one after another and merged, so the
+// browser makes a single call and the worker can cache the whole set. Partial results are kept; all three failing throws.
+async function adsbEmergencies() {
+  const ac = [];
+  let ok = 0, failure = null;
+  for (const code of ["7500", "7600", "7700"]) {
+    try { ac.push(...((await (await upstream("https://api.adsb.lol/v2/sqk/" + code)).json()).ac || [])); ok++; }
+    catch (error) { failure = failure || error; if (error?.status === 429) break; }
+  }
+  if (!ok) throw failure;
+  return {ac, partial: ok < 3};
 }
 
 async function cacheGet(key) {

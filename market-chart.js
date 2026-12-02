@@ -83,9 +83,21 @@
       });
     }
 
+    // Nearest 1/2/5 step to span/count, so a 20-unit step is not skipped straight to 50.
     function niceStep(span,count) {
       const raw=span/count, mag=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/mag;
-      return (f<=1?1:f<=2?2:f<=5?5:10)*mag;
+      return (f<1.42?1:f<3.17?2:f<7.08?5:10)*mag;
+    }
+    // Always give the axis at least three labelled gridlines.
+    function axisStep(bottom,top) {
+      let step=niceStep(top-bottom,5);
+      const count=s=>Math.floor(top/s+1e-9)-Math.ceil(bottom/s-1e-9)+1;
+      for (let n=0;n<4&&count(step)<3;n++) {
+        const mag=Math.pow(10,Math.floor(Math.log10(step))), f=Math.round(step/mag);
+        step=f===5?2*mag:f===2?mag:mag/2*(f===1?1:1);
+        if (f===1) step=mag/2;
+      }
+      return step;
     }
     let hover=null;
 
@@ -106,7 +118,7 @@
       const left=59,right=width-20;
       const x=t=>left+(right-left)*(t-start)/(end-start||DAY);
       const y=v=>16+(top-v)/(top-bottom)*175;
-      const step=niceStep(top-bottom,4);
+      const step=axisStep(bottom,top);
       const decimals=Math.min(4,Math.max(0,-Math.floor(Math.log10(step)+1e-9)));
       const tickFmt=new Intl.NumberFormat("en-GB",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
       const grid=[];

@@ -283,7 +283,11 @@
     // Military runs first; the three squawk routes follow one after another so the worker/relay is not hit in bursts (429s).
     const jobs = [];
     if (state.layers.has("aircraft-mil")) jobs.push(["mil", "mil"]);
-    if (state.layers.has("aircraft-emg")) for (const sq of ["7500", "7600", "7700"]) jobs.push(["emg", "sqk/" + sq]);
+    // The worker merges the three squawk codes into one cached call; the public relay has no such route.
+    if (state.layers.has("aircraft-emg")) {
+      if (WORKER) jobs.push(["emg", "emg"]);
+      else for (const sq of ["7500", "7600", "7700"]) jobs.push(["emg", "sqk/" + sq]);
+    }
     const results = [];
     for (const [kind, path] of jobs) {
       try { results.push({status:"fulfilled", value:{kind, d:await viaRelay(path)}}); }

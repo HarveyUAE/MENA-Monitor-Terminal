@@ -36,7 +36,7 @@ Or, with Node installed: `cd worker && npx wrangler deploy`, then `npx wrangler 
 ## Limits and safeguards
 
 - `/ask` accepts only the page's own grounded prompt (it must start with the desk preamble, at most 60,000 characters), from the site's origin, at most 5 questions a minute and 60 a day per visitor. Answers are capped at 6,000 tokens.
-- Aircraft routes keep a last good copy for 20 minutes. If adsb.lol fails or rate-limits (429), the worker serves that copy with `stale: true` and `fetchedAt`, and rests that target for 60 seconds after a 429. `/health` reports `adsb` and `adsbLastGoodAgeS` (null when no copy is held) next to `firms` and `outages`.
+- Aircraft routes keep a last good copy for 2 hours. adsb.lol allows about 500 requests a day per address, so fresh copies are cached for 3 minutes (`mil`), 10 minutes (`emg`, the three emergency squawks merged into one call) and 5 minutes (`point`). If adsb.lol fails or rate-limits (429), the worker serves that copy with `stale: true` and `fetchedAt`, and rests that target for 60 seconds after a 429. `/health` reports `adsb` and `adsbLastGoodAgeS` (null when no copy is held) next to `firms` and `outages`.
 - GET routes also accept `http://localhost:*` and `http://127.0.0.1:*` origins for local development; `/ask` stays locked to `ALLOWED_ORIGIN`.
 - Aircraft responses are cached at the edge for 30–60 seconds, fires for 30 minutes and outages for 15 minutes, which keeps usage well inside the free plan (100,000 requests a day).
 - The origin check stops casual use from other websites but is not a security boundary; the rate limit and the prompt check are what keep the Gemini key from being used as a general chatbot.
