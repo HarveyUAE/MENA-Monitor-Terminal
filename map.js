@@ -150,6 +150,7 @@
     ]);
     if (feed.status === "fulfilled" && feed.value?.items) {
       data.wire = feed.value.items.flatMap(x => {
+        if(!window.MenaEnglish.text(x.title))return [];
         const t = Date.parse(x.publishedAt || x.t);
         const loc = Number.isFinite(t) && locate(`${x.title} ${x.summary || ""}`, x.theatre);
         if (!loc || !TAG_COLORS[x.tag]) return [];
@@ -159,7 +160,7 @@
       data.loaded.wire = feed.value.lastSuccessfulCheck || feed.value.checkedAt;
     } else data.errors.wire = true;
     if (situation.status === "fulfilled" && situation.value?.events) {
-      data.maritime = situation.value.events.flatMap(ev => {
+      data.maritime = situation.value.events.flatMap(window.MenaEnglish.event).flatMap(ev => {
         const lead = ev.reports.find(r => r.id === ev.leadId) || ev.reports[0];
         const place = ev.title.split("·").pop();
         const loc = locate(place, "") || locate(ev.title, ev.scope === "sanctions" ? "gulf" : ev.scope);

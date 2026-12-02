@@ -75,6 +75,15 @@ FEEDS = [
     ("Crisis Group", "https://www.crisisgroup.org/rss.xml", "analysis", "B2"),
     ("CSIS", "https://www.csis.org/rss.xml", "analysis", "B3"),
     ("The Cairo Review", "https://www.thecairoreview.com/feed/", "analysis", "B3"),
+    # Verified, publisher-operated English RSS feeds for policy, political economy
+    # and geopolitical analysis. They are labelled analysis rather than reporting.
+    ("ECFR", "https://ecfr.eu/feed/", "analysis", "B3"),
+    ("Stimson Center", "https://www.stimson.org/feed/", "analysis", "B3"),
+    ("World Politics Review", "https://www.worldpoliticsreview.com/feed/", "analysis", "B3"),
+    ("Geopolitical Monitor", "https://www.geopoliticalmonitor.com/feed/", "analysis", "C3"),
+    ("Responsible Statecraft", "https://responsiblestatecraft.org/feeds/feed.rss", "analysis", "C3"),
+    ("War on the Rocks", "https://warontherocks.com/feed/", "analysis", "C3"),
+    ("The Diplomat", "https://thediplomat.com/feed/", "analysis", "C3"),
     ("GN", G + "(site:home.treasury.gov+OR+site:ofac.treasury.gov)+(Iran+OR+Houthi+OR+Hezbollah+OR+Hamas+OR+IRGC+OR+Syria+OR+Iraq+OR+Yemen+OR+UAE+OR+Lebanon+OR+Sudan)+when:7d", "aggregator", None, 168),
     ("GN", G + "site:imf.org+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None, 336),
     # --- Economic statecraft, trade and cross-border capital ---
@@ -111,6 +120,7 @@ TRUSTED_OUTLETS = {
     "Breaking Defense", "Defense News", "Lloyd's List", "TradeWinds", "Splash247", "gCaptain", "S&P Global",
     "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "Crisis Group", "Middle East Institute",
     "The Washington Institute", "Atlantic Council", "Carnegie Endowment", "ECFR", "Chatham House", "AGSIW",
+    "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
     "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "IMF", "UN News", "OCCRP", "ICIJ",
     "U.S. Department of State", "U.S. Central Command",
 }
@@ -138,6 +148,8 @@ RELIABLE = {
     "Argus Media": "B3", "Lloyd's List": "B3", "Crisis Group": "B3", "Middle East Institute": "B3",
     "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
     "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
+    "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
+    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
     "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "IMF": "A2", "UN News": "A2",
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
@@ -215,6 +227,11 @@ def editorial_keep(title, source=""):
     return not (supervisory_source or (supervisory_title and SUPERVISORY_ACTION.search(title)))
 
 
+def reader_safe_title(title):
+    """Whether a headline is safe to present verbatim to an English reader."""
+    return bool(title and not NON_ENGLISH_SCRIPT.search(title))
+
+
 KW = re.compile(
     r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel\w*|Gaza|Palestin\w*|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade|DFSA|FSRA|ADGM|DIFC|QFCRA|MENAFATF|Capital Market Authority|Mubadala|ADIA|ADQ|QIA)\b",
     re.I,
@@ -223,7 +240,11 @@ RISK_KW = re.compile(
     r"\b(strike\w*|attack\w*|missile\w*|drone\w*|killed|killing|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Houthi\w*|Hezbollah|Hamas|RSF|IDF|CENTCOM|UKMTO|UNIFIL|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|cabinet|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|container\w*|Hormuz|Bab el-Mandeb|Red Sea|Suez|\boil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|central bank|econom\w*|GDP|inflation|currency|devaluat\w*|peg|reserves|deficit|debt|CDS|rating\w*|Moody|Fitch|S&P|IMF|World Bank|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|ADQ|QIA|KIA|market\w*|budget|fiscal|deal\w*|billion|million|export\w*|import\w*|trade|security|intelligence|espionage|spy|cyber|arrest\w*|court|crackdown|smuggl\w*|protest\w*|unrest|refugee\w*|aid|famine|hunger|water|dam|GERD|regulat\w*|AML|money laundering|laundering|terrorist financing|FATF|grey list|gray list|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption|asset freeze)\b",
     re.I,
 )
-AR = re.compile(r"[؀-ۿ]")
+# The terminal is English reader-facing. We do not machine-translate a headline:
+# a translation can introduce an untraceable claim. Direct feeds are selected from
+# English publishers; this guard rejects non-Latin-script titles that leak through
+# an aggregator or a changed publisher feed.
+NON_ENGLISH_SCRIPT = re.compile(r"[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]")
 NOISE = re.compile(
     r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|theatre review|movie review|film review|^Review:|Sherlock Holmes|mahjong|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|yacht|SailGP|sailing|regatta|Pro League|Premier League|Champions League|\bstriker\b|goalkeeper|f-bomb|entertainer|visits .{0,40}(show|exhibition|stand|pavilion)",
     re.I,
@@ -457,7 +478,7 @@ def collect(now, health):
                     lab = "analysis" if label == "analysis" else gn_label(src_base)
                     src = src_base + " (via Google News)"
                 text = title + " " + desc
-                if not title or AR.search(title) or not editorial_keep(title, src):
+                if not reader_safe_title(title) or not editorial_keep(title, src):
                     continue
                 # Think-tank coverage must name the region in its headline.
                 if off_topic(it.get("link", ""), title) or not KW.search(title if lab == "analysis" else text):
@@ -630,7 +651,7 @@ def merge(new, old, now):
         raw_source = raw.get("source", "")
         is_gn = raw_source.endswith(" (via Google News)")
         src_base = norm_src(raw_source[: -len(" (via Google News)")] if is_gn else raw_source)
-        if not title or AR.search(title) or BLOCKED_SRC.search(src_base) or off_topic(url, title):
+        if not reader_safe_title(title) or BLOCKED_SRC.search(src_base) or off_topic(url, title):
             continue
         if not editorial_keep(title, src_base):
             continue

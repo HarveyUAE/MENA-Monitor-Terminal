@@ -24,7 +24,8 @@
       if (value?.version!==1) return blank();
       const enrolled=Object.entries(value.topics || {}).filter(([id,checked])=>isTopic(id) && validTime(checked));
       const saved=Array.isArray(value.saved) ? value.saved.filter(row=>eventLink.test(row?.href) &&
-        typeof row.title==="string" && typeof row.scope==="string" && validTime(row.savedAt)).slice(0,100) : [];
+        typeof row.title==="string" && typeof row.scope==="string" && validTime(row.savedAt)).slice(0,100)
+        .map(row=>window.MenaEnglish.text(row.title)?row:{...row,title:"Saved briefing",language:"en"}) : [];
       return {topics:Object.fromEntries(enrolled),saved};
     } catch { return blank(); }
   }

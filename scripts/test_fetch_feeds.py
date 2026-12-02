@@ -131,6 +131,11 @@ class Cooldown(unittest.TestCase):
 
 
 class OutletFilter(unittest.TestCase):
+    def test_non_english_script_headlines_are_not_retained_or_translated(self):
+        rows = [item("طهران تعلن عن محادثات جديدة", "Example", "https://example.test/1")]
+        self.assertEqual(F.merge(rows, [], NOW), [])
+        self.assertFalse(F.reader_safe_title(rows[0]["title"]))
+
     def test_untrusted_open_search_items_are_dropped_on_merge(self):
         kept = F.merge([], [
             item("Israeli strike kills two in Gaza, officials say", "ABC7 Chicago (via Google News)", "https://abc7.example/1"),

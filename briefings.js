@@ -205,7 +205,7 @@
       return {group:candidate, archived};
     }
     function archivedPilot(archive, curatedOnly) {
-      return archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.events) ? archive.events : [];
+      return archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.events) ? archive.events.flatMap(window.MenaEnglish.event) : [];
     }
     async function enter({force=false}={}) {
       const route=readRoute(), hash=location.hash;

@@ -330,7 +330,7 @@
         await cache;
         loadFailed=!candidates.length;
         if (publishedOnly&&!snapshot?.curatedOnly) snapshot=null;
-        if (candidates[0] && (publishedOnly || !snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot=candidates[0];
+        if (candidates[0] && (publishedOnly || !snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot={...candidates[0],events:candidates[0].events.flatMap(window.MenaEnglish.event)};
       })();
       render();
       try {await loading;} finally {

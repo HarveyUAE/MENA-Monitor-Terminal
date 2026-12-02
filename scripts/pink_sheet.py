@@ -10,9 +10,27 @@ from zipfile import ZipFile
 PAGE = "https://www.worldbank.org/en/research/commodity-markets"
 LINK = re.compile(r'https://thedocs\.worldbank\.org/en/doc/[a-zA-Z0-9-]+/related/CMO-Historical-Data-Monthly\.xlsx')
 BENCHMARKS = {
-    "ttf": ("Dutch TTF gas", "Natural gas, Europe", "($/mmbtu)", "USD/MMBtu"),
+    "dubai-crude": ("Dubai crude", "Crude oil, Dubai", "($/bbl)", "USD/bbl"),
+    "ttf": ("Dutch TTF", "Natural gas, Europe", "($/mmbtu)", "USD/MMBtu"),
     "japan-lng": ("Japan LNG imports", "Liquefied natural gas, Japan", "($/mmbtu)", "USD/MMBtu"),
-    "wheat": ("US hard red winter wheat", "Wheat, US HRW", "($/mt)", "USD/metric ton"),
+    "henry-hub": ("Henry Hub gas", "Natural gas, US", "($/mmbtu)", "USD/MMBtu"),
+    "thermal-coal": ("Australian thermal coal", "Coal, Australian", "($/mt)", "USD/metric ton"),
+    "wheat": ("US HRW wheat", "Wheat, US HRW", "($/mt)", "USD/metric ton"),
+    "maize": ("Maize", "Maize", "($/mt)", "USD/metric ton"),
+    "rice": ("Thai 5% rice", "Rice, Thai 5%", "($/mt)", "USD/metric ton"),
+    "soybeans": ("Soybeans", "Soybeans", "($/mt)", "USD/metric ton"),
+    "palm-oil": ("Palm oil", "Palm oil", "($/mt)", "USD/metric ton"),
+    "sugar": ("World sugar", "Sugar, world", "($/kg)", "USD/kg"),
+    "coffee": ("Arabica coffee", "Coffee, Arabica", "($/kg)", "USD/kg"),
+    "cocoa": ("Cocoa", "Cocoa", "($/kg)", "USD/kg"),
+    "gold": ("Gold", "Gold", "($/troy oz)", "USD/troy oz"),
+    "silver": ("Silver", "Silver", "($/troy oz)", "USD/troy oz"),
+    "copper": ("Copper", "Copper", "($/mt)", "USD/metric ton"),
+    "aluminium": ("Aluminium", "Aluminum", "($/mt)", "USD/metric ton"),
+    "iron-ore": ("Iron ore", "Iron ore, cfr spot", "($/dmtu)", "USD/dmtu"),
+    "nickel": ("Nickel", "Nickel", "($/mt)", "USD/metric ton"),
+    "urea": ("Urea", "Urea", "($/mt)", "USD/metric ton"),
+    "phosphate": ("Phosphate rock", "Phosphate rock", "($/mt)", "USD/metric ton"),
 }
 
 

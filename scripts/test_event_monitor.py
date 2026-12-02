@@ -39,13 +39,10 @@ class EventMonitorTests(unittest.TestCase):
         self.assertEqual(row["precision"],"day")
         self.assertEqual(row["kind"],"official")
 
-    def test_arabic_titles_preserve_language_and_original_text(self):
+    def test_non_english_titles_are_not_ingested_without_a_verified_translation(self):
         title = "ماذا يحدث لسفن الشحن في مضيق هرمز؟"
         rss = f'<rss version="2.0"><channel><item><title>{title}</title><link>https://www.bbc.com/arabic/test</link><pubDate>Sat, 28 Nov 2026 08:30:00 GMT</pubDate></item></channel></rss>'
-        [row] = rss_rows("bbc-ar", rss.encode())
-        self.assertEqual(row["title"],title)
-        self.assertEqual(row["language"],"ar")
-        self.assertEqual(row["scope"],"hormuz")
+        self.assertEqual(rss_rows("bbc", rss.encode()), [])
 
     def test_failed_check_retains_source_records(self):
         ofac = ofac_rows('<a href="/recent-actions/20261126">Iran-related Designations</a>')

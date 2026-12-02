@@ -45,31 +45,48 @@ html.term .event-brief .workspace-title h1 {
 .event-paper [dir="rtl"] { unicode-bidi: isolate; }
 .event-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.price-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--desk-gap); }
-.price-card .pad, .price-panel .pad { padding: clamp(12px,2vw,20px); }
-.price-card h2 a { color: var(--ink); }
-.price-value { font-size: .82rem; color: var(--mute); margin: 7px 0; }
-.price-value strong { font-size: clamp(1.4rem,1.1rem + 1vw,1.85rem); color: var(--ink); }
-.price-meta { font-size: .85rem; color: var(--mute); margin: 3px 0; }
-.price-negative { color: var(--bad); }
-.price-positive { color: var(--good); }
-.price-panel { margin-block: var(--desk-gap); }
-.price-controls, .price-options { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.price-controls { margin: .75rem 0; gap: 7px 20px; }
-.price-options .btn:is([aria-pressed="true"],[aria-current="page"]) {
-  background: var(--data); color: var(--onData); border-color: var(--data);
+[data-view="markets"] .grid { align-items: start; }
+[data-view="markets"] .market-tape .tape {
+  grid-template-columns: none; grid-auto-flow: column;
+  grid-auto-columns: minmax(7.3rem, 1fr); overflow-x: auto; overscroll-behavior-x: contain;
 }
+[data-view="markets"] .market-tape .kpi { border-bottom: 0; border-inline-end: 1px solid var(--line); }
+.market-panel .scroll { max-height: 21rem; }
+.market-rows { min-width: 0; }
+.market-rows :is(th, td) { padding: 5px 8px; }
+.market-rows thead th { position: sticky; top: 0; background: var(--panel2); z-index: 1; }
+.market-rows th[scope="row"] { text-align: start; }
+.market-rows tbody td { white-space: nowrap; }
+.market-rows small { display: block; color: var(--mute); font: .75rem var(--font-reading); }
+.market-name {
+  background: none; border: 0; color: var(--ink); padding: 0;
+  text-align: start; font-weight: 650; cursor: pointer;
+}
+.market-name:hover, .market-name:focus-visible { color: var(--data); text-decoration: underline; }
+.market-rows [data-direction="up"] { color: var(--good); }
+.market-rows [data-direction="down"] { color: var(--bad); }
+.market-basis { padding-inline: 9px; margin-block: 5px; }
+.market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 9px 8px; }
+.market-detail > summary { cursor: pointer; font-weight: 650; padding: 9px; }
+.market-detail[open] > summary { border-bottom: 1px solid var(--line); }
+.market-detail > .grid, .market-detail > .desk-resources { margin: 6px; }
+#eventCalendar .evl { max-height: 20rem; overflow: auto; }
+#eventCalendar #evStatus { margin: 0; padding-block: 5px; }
+.market-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-bottom: 8px; }
+.market-chart-controls > div { display: grid; gap: 2px; }
+.market-chart-controls label { font-size: .8rem; color: var(--mute); }
+.market-chart-controls input { font-size: .85rem; padding: 2px; }
+.market-chart-sources { padding-inline-start: 1.1rem; color: var(--mute); font-size: .8rem; }
+#marketChartBody svg { display: block; width: 100%; }
+#marketChartBody svg text { font-family: var(--font-data); }
+.market-chart-table { max-height: 19rem; }
 .price-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; color: var(--mute); }
 .price-legend i { display: inline-block; inline-size: .8rem; block-size: .23rem; margin-inline-end: .35rem; vertical-align: middle; background: var(--price-color); }
-#commodityChart svg { display: block; width: 100%; max-width: 960px; }
-#commodityChart svg text { font: 11px var(--font-data); fill: var(--mute); }
-#commodityChart .scroll { max-height: 420px; overflow: auto; }
 .price-context-list { list-style: none; padding: 0 !important; }
 .price-context-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .price-context-list a { font-weight: 650; }
 
 @media (max-width: 520px) {
-  .price-summary { grid-template-columns: 1fr; }
   .event-brief .workspace-controls { width: 100%; }
 }
 
