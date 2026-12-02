@@ -353,29 +353,37 @@ export function wireItems(feed, entries, now = Date.now()) {
 }
 
 async function readFeed(feed, deadline) {
-  if (deadline.aborted) return {skipped: true};
+  if (deadline.aborted) return {skipped: true, failure: "Refresh deadline"};
   const key = feed[1];
   const b = wireState.breaker.get(key);
-  if (b && b.until > Date.now()) return {skipped: true};
+  if (b && b.until > Date.now()) return {skipped: true, failure: b.failure, retryAt: new Date(b.until).toISOString()};
+  let failure;
   try {
     const r = await fetch(feed[1], {headers: {"User-Agent": "Mozilla/5.0 (compatible; MENARiskTerminal/1.0)", Accept: "application/rss+xml, application/xml, text/xml"},
       signal: AbortSignal.any([deadline, AbortSignal.timeout(FEED_DEADLINE_MS)])});
-    if (!r.ok) throw new Error("HTTP " + r.status);
+    if (!r.ok) {
+      failure = "HTTP " + r.status;
+      await r.body?.cancel();
+      throw new Error(failure);
+    }
     const xml = await r.text();
     // A publisher challenge or error page can return 200 and must not count as reachable RSS.
     const root = xml.trimStart().replace(/^(?:<\?[\s\S]*?\?>\s*|<!--[\s\S]*?-->\s*)*/, "");
     if (!/^(?:<!doctype\s+(?:rss|feed|rdf:rdf)\b[^>]*>\s*)?<(?:rss|feed|rdf:rdf)(?=[\s>])/i.test(root)) {
-      throw new Error("Not an RSS or Atom feed");
+      failure = "Invalid RSS or Atom response";
+      throw new Error(failure);
     }
     const rows = wireItems(feed, parseFeed(xml));
     wireState.breaker.delete(key);
     return {rows};
   } catch (error) {
-    if (deadline.aborted) return {error: "Wire refresh deadline"};
+    if (deadline.aborted) return {failure: failure || "Refresh deadline"};
+    failure ||= error?.name === "TimeoutError" ? "Feed timed out" : "Feed request failed";
     // Rest a failing feed for 5, 10, 20 ... up to 60 minutes.
     const fails = (b?.fails || 0) + 1;
-    wireState.breaker.set(key, {fails, until: Date.now() + Math.min(5 * 2 ** (fails - 1), 60) * 60e3});
-    return {error: String(error?.message || error)};
+    const until = Date.now() + Math.min(5 * 2 ** (fails - 1), 60) * 60e3;
+    wireState.breaker.set(key, {fails, until, failure});
+    return {failure, retryAt: new Date(until).toISOString()};
   }
 }
 
@@ -397,15 +405,22 @@ export async function buildWire(feeds = WIRE_FEEDS) {
     seen.add(k); items.push(x);
   }
   items.sort((a, b) => b.t.localeCompare(a.t));
+  const failures = results.flatMap((result, index) => {
+    if (!result.failure) return [];
+    const [name, url] = feeds[index];
+    const source = name === "GN" ? `Google News: ${new URL(url).searchParams.get("q")}` : name;
+    return [{source, url, reason: result.failure, attempted: !result.skipped,
+      ...(result.retryAt && {retryAt: result.retryAt})}];
+  });
   return {generatedAt: new Date().toISOString(), sources: {configured: feeds.length,
-    attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length},
+    attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length, failures},
     count: Math.min(items.length, 250), items: items.slice(0, 250)};
 }
 
 async function wire(ctx) {
   if (wireState.data && Date.now() - wireState.at < WIRE_CACHE_SECONDS * 1000) return wireState.data;
   if (!wireState.pending) {
-    wireState.pending = cached("wire-v3", WIRE_CACHE_SECONDS, ctx, () => buildWire(), data => data.sources.reachable > 0).then(data => {
+    wireState.pending = cached("wire-v4", WIRE_CACHE_SECONDS, ctx, () => buildWire(), data => data.sources.reachable > 0).then(data => {
       if (data.sources.reachable) {
         wireState.data = data;
         wireState.at = Date.parse(data.generatedAt) || Date.now();

@@ -148,14 +148,23 @@ test("wire keeps open Google News results only from trusted outlets", () => {
 test("wire route stays under the free plan request cap, rests failing feeds and caches", async () => {
   assert.ok(WIRE_FEEDS.length <= 45);
   store.clear(); calls.length = 0;
-  upstreamReply = url => url.includes("bbci") ? new Response("down", {status: 503})
+  let failedBodyCancelled = false;
+  upstreamReply = url => url.includes("bbci") ? new Response(new ReadableStream({
+    cancel() { failedBodyCancelled = true; },
+  }), {status: 503})
     : new Response(RSS([`<item><title>Saudi Arabia and Iran hold talks in Riyadh</title><link>https://c.example/${calls.length}</link><pubDate>${iso(2)}</pubDate></item>`]));
   const first = await buildWire();
   assert.equal(first.sources.attempted, WIRE_FEEDS.length);
   assert.equal(first.sources.reachable, WIRE_FEEDS.length - 1);
+  assert.ok(failedBodyCancelled);
+  const [failure] = first.sources.failures;
+  assert.deepEqual(failure, {source: "BBC News", url: WIRE_FEEDS[0][1], reason: "HTTP 503",
+    attempted: true, retryAt: failure.retryAt});
+  assert.ok(Date.parse(failure.retryAt) > Date.now());
   calls.length = 0;
   const second = await buildWire();
   assert.equal(second.sources.attempted, WIRE_FEEDS.length - 1, "the failing feed is rested");
+  assert.deepEqual(second.sources.failures, [{...failure, attempted: false}]);
   assert.ok(!calls.some(c => c.url.includes("bbci")));
   calls.length = 0;
   const r = await get("/wire");
@@ -186,6 +195,9 @@ test("wire reports a full publisher outage and does not cache a false success", 
   assert.equal(response.headers.get("Cache-Control"), "no-store");
   assert.equal(data.sources.attempted, WIRE_FEEDS.length);
   assert.equal(data.sources.reachable, 0);
+  assert.equal(data.sources.failures.length, WIRE_FEEDS.length);
+  assert.ok(data.sources.failures.every(failure => failure.reason === "Invalid RSS or Atom response"));
+  assert.ok(data.sources.failures.some(failure => failure.source.startsWith("Google News: site:reuters.com")));
   assert.equal(peakConnections, 6);
   await settle();
   assert.equal(store.size, 0);
