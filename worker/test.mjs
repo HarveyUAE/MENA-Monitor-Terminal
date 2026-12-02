@@ -318,3 +318,20 @@ test("localhost may read GET routes but not /ask", async () => {
     headers: {Origin: dev, "Access-Control-Request-Method": "POST"}}), env, ctx);
   assert.equal(pre.headers.get("Access-Control-Allow-Origin"), ORIGIN);
 });
+
+test("adsb /emg merges the three squawk codes into one cached response", async () => {
+  store.clear(); calls.length = 0; adsbRestReset();
+  upstreamReply = () => new Response(JSON.stringify({ac: [{hex: "abc"}]}));
+  const r = await get("/adsb/emg");
+  assert.equal(r.status, 200);
+  const urls = calls.map(c => c.url).filter(u => u.includes("api.adsb.lol"));
+  assert.deepEqual(urls, ["7500", "7600", "7700"].map(c => "https://api.adsb.lol/v2/sqk/" + c));
+  const body = await r.json();
+  assert.ok(Array.isArray(body.ac));
+  assert.equal(body.partial, false);
+  await settle();
+  const n = calls.length;
+  await get("/adsb/emg");
+  assert.equal(calls.length, n, "second call served from cache");
+  assert.match(r.headers.get("cache-control") || "", /max-age=600/);
+});
