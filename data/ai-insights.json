@@ -1,88 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T13:39:27Z",
- "expiresAt": "2026-12-02T16:39:27Z",
+ "generatedAt": "2026-12-02T14:31:44Z",
+ "expiresAt": "2026-12-02T17:31:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Diplomatic push targets Lebanon-Israel border tensions",
+   "headline": "US Defense Inquiry in Kuwait Followed by Restrained Gulf Stance",
    "what": {
-    "text": "Egypt's foreign minister urged a full Israeli withdrawal from Lebanon, per Ahram Online, while the UN human rights chief called on states to curb violations by Israel and Hezbollah, reported Arab News.",
+    "text": "AP News reports an inquiry found an Iranian drone killing six troops in Kuwait evaded US defenses, while Arab News reports Marco Rubio stated Washington sees no current need for military action against Iran.",
     "refs": [
-     3,
-     4
+     2,
+     1
     ]
    },
    "why": {
-    "text": "If regional and UN diplomatic pressure mounts, it could open avenues to de-escalate cross-border exchanges between Israel and Hezbollah.",
+    "text": "Vulnerabilities in base defense systems could leave regional personnel exposed if hostilities resume, though sustained US policy restraint could avert broader conflict escalation, per AP News and Arab News.",
     "refs": [
-     3,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Upcoming statements or joint communiqués from Lebanon ceasefire talks and UN human rights reviews.",
-    "refs": [
-     3,
-     4
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz LNG tanker strike sustains maritime risk premium",
-   "what": {
-    "text": "UKMTO verified an outbound LNG tanker was struck by a projectile in the Strait of Hormuz, while Vitol warned of a durable risk premium on LNG trade, according to OilPrice.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If security incidents persist in Hormuz, shipping disruptions could prolong elevated insurance costs and risk premiums for global LNG deliveries.",
-    "refs": [
-     0,
+     2,
      1
     ]
    },
    "watch": {
-    "text": "Further maritime security advisories from UKMTO and future assessments of Hormuz tanker traffic flows.",
+    "text": "Future US defense posture announcements regarding Kuwait deployments and diplomatic statements from Washington will test whether retaliation policy shifts, according to AP News and Arab News.",
     "refs": [
-     1,
-     2
+     2,
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz Tanker Incident Risks Compounding Global Spot LNG Strains",
+   "what": {
+    "text": "Gulf News and The Times of Israel report an LNG tanker was hit by a projectile in the Strait of Hormuz, while OilPrice reports high LNG spot prices are already driving power sector coal substitution in Japan.",
+    "refs": [
+     3,
+     0
+    ]
+   },
+   "why": {
+    "text": "Escalating security hazards in the Strait of Hormuz could raise marine freight risks and curtail maritime gas flows, which could intensify global spot LNG tightness, according to Gulf News and OilPrice.",
+    "refs": [
+     3,
+     0
+    ]
+   },
+   "watch": {
+    "text": "Subsequent shipping safety notices for the Strait of Hormuz and upcoming regional gas export reports will indicate whether maritime deliveries or fuel costs are affected, per Gulf News and OilPrice.",
+    "refs": [
+     3,
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcml4d0VfeVNNd2V2NXI0dGk4MlIxdG93YUJVWmdMaGNkanpsZVJ2bUhUWHZmM1JRWmpVQWdpM29GRmx5dWFsdi0xb256UWhOTmZvNEFsS20tbkI1dHFzcXdtaUtodE1McUhHRlhlU2JKSERUa3BEamo3Vktoa0k2RkpISmFMWXB4Vk5uS2hQM1dxWHlENzlwaVAtM01VTXNUS3dCMTdzR2hZdm8?oc=5",
-   "title": "LNG tanker hit by projectile in Strait of Hormuz, UKMTO says",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-02T13:33:59Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Vitol-Says-Hormuz-Crisis-Has-Left-a-Lasting-Risk-Premium-on-LNG.html",
-   "title": "Vitol Says Hormuz Crisis Has Left a Lasting Risk Premium on LNG",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Japan-Boosts-Coal-Power-Output-Due-to-High-LNG-Prices.html",
+   "title": "Japan Boosts Coal Power Output Due to High LNG Prices",
    "publisher": "OilPrice",
-   "publishedAt": "2026-12-02T13:30:00Z"
+   "publishedAt": "2026-12-02T14:30:00Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#8691109d-7385-4cce-8b5e-6c0595755e1c",
-   "title": "UKMTO #229 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-02T13:12:22Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPM3poVk5HNldWMEJGMUQ4YmVUcGdScDEwUXV2SnJkNHJxUEJJcUUwcWJSVDFRRDRDSFZKTXA0VmdkX200SFp2blJ2dEN2ZVVjaHlzVXZoU0lJQ3dFNmdwUFVsdFl3TllNWEp6YXViV1FBRGcta3BVOE01Zy0wYTBGS0s2REtpTGtnajhVcGFuUC12c2ppOVY2QzNZSGhTZWlPMnlMRnFCeWs2Mzc3bG9oN3ZFT1BpNml3QVZsNHpFMTloR1RqNHR5ZDNld3c?oc=5",
-   "title": "Egypt FM urges full Israeli withdrawal from Lebanese territories in talks on calming Lebanon tensions",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-02T12:50:16Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVGNnTXNqOUlvS28zNWN5TEVlNi02REFBSzNTZUhBRnNMTHBDXzlLb01tRkZ3TlEyYndwNzVULTRncm9rT1o0WlV3aEs0SER6eWg5elJ0YVgyNWU1SFRfQlZaSmVpTkx1ZmF2cDZFVjN4T2JOWG81VzVZSEx4cTRKcXZtTmxyR0JCYXJBTjViNWlfc0FJTEhwZlZaUk1pa0E5c3pSakNxQk5OM1RhdUptdURpak5FOG9WWG44TXN2S0ZJamlNXzAzVg?oc=5",
-   "title": "UN human rights chief tells states to act to curb violations by Israel and Hezbollah",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYkFhRFo0akhnUl9ES09lTVJNcVFkWlczSnVQUWxPWXFwUFUxZWpiRXBaR1VIZ3h6aEJJd2NRb0syMUZrYjlTWUtlR2MyVDZHZ3dlb1AyT0lYcElTSVRTMEk2V2pGYnJ4TlZMckowRnRYTWktRk1xWGhYOW9JNTZXOTFSdlpRYy11NXcwN1VLTGx4M2MySzZNbFVmd1Z6Njc1REk0UTdDdkRzNlR0U3B6SThDNGVjaVI1SXJXYXAxZk5DS3c?oc=5",
+   "title": "Rubio: US will protect troops in Gulf but no need for action against Iran for now",
    "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-02T11:58:00Z"
+   "publishedAt": "2026-12-02T14:26:32Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSmxRQmVpdjJLWFhnTmJZNzR1ekZJT2E2ZGRMaEhaUVNSbmFNdXZhYTFOT09TSzZ6OVpRNk5TNElxTHZCQlpMVVVSOEJyMzRPMTVnZE5GQTRwUWU1bGVfYWQwSUdkNUtWTTltLUVxS3Ztd3BtM3NjdzJYSjMxTWRhT2Z2SFJUb2t6SmFGM0lWcFBCbk40eDR0Z2lvMG1TakM5eUZmaHpyckVqYmFE?oc=5",
+   "title": "Iranian drone that killed 6 soldiers in Kuwait evaded US defenses, Army inquiry says",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-02T14:14:00Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/middle-east-war-maritime-security-concerns-rise-as-lng-tanker-hit-in-hormuz-1.500769118",
+   "title": "Middle East war: Maritime security concerns rise as LNG tanker hit in Hormuz",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-02T13:26:30Z"
   }
  ]
 }
