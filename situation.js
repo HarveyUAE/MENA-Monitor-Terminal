@@ -55,7 +55,7 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({desk, preferPublishedNews}) => {
+  window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
@@ -313,9 +313,9 @@
       const current = events.find(ev=>ev.id===(state.id || selected)) || events[0];
       selected = current?.id;
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"event":"events"}` : "";
-      rendering($list, events.length ? events.map(ev=> {
+      window.MenaTerminalFlow.updateList($list, events.length ? events.map(ev=> {
         const lead=primary(ev);
-        return `<a class="sit-row" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
+        return `<a class="sit-row" data-news-key="${esc(ev.id)}" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
           <span class="sit-row-title">${sourceTitle(lead || ev)}</span>
           <span class="sit-meta"><span>${esc(scopeNames[ev.scope])}</span><span>${ev.clockLabel==="Notice record created"?"Notice ":""}${esc(date(ev.publishedAt,ev.precision))}</span>
           <span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span><span>${ev.reports.length} linked ${ev.reports.length===1?"record":"records"}</span></span>
@@ -363,11 +363,12 @@
       if (loading) return loading;
       lastAttempt=Date.now();
       loading=(async()=>{
-        const cache = dataRequest("data/situation-assessments.json").then(data=>{
+        const cache = getSiteJson("data/situation-assessments.json",true).then(data=>{
           if (data?.version===1 && data.entries && typeof data.entries==="object") assessments=data.entries;
         }).catch(()=>{});
+        const local=getSiteJson("data/situation.json",true);
         const publishedOnly=await preferPublishedNews();
-        const results=await Promise.allSettled([dataRequest("data/situation.json"),...(!publishedOnly&&validUrl(target)?[dataRequest(target)]:[])]);
+        const results=await Promise.allSettled([local,...(!publishedOnly&&validUrl(target)?[dataRequest(target)]:[])]);
         const candidates=results.flatMap(result=>result.status==="fulfilled" && result.value?.version===1 &&
           Array.isArray(result.value.events) && result.value.sources && (!publishedOnly || result.value.curatedOnly) ? [result.value] : []);
         candidates.sort((a,b)=>Date.parse(b.checkedAt)-Date.parse(a.checkedAt));
@@ -385,7 +386,7 @@
     }
     function filterChanged() {
       selected=null;
-      history.replaceState(null,"",hashFor($scope.value,$window.value));
+      window.MenaTerminalFlow.replaceCurrent(hashFor($scope.value,$window.value));
       render();
     }
     function enter() {

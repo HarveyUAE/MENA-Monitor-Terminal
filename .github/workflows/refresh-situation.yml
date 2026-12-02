@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-headlines
+  group: refresh-situation
   cancel-in-progress: false
 
 jobs:
@@ -42,8 +42,4 @@ jobs:
           git add data/situation.json data/situation-archive.json data/layers/gps.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh situation backup"
-          for attempt in 1 2 3; do
-            git pull --rebase --autostash && git push && exit 0
-            sleep $((attempt * 5))
-          done
-          exit 1
+          bash scripts/publish_snapshot.sh

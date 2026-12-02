@@ -1,82 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T15:30:49Z",
- "expiresAt": "2026-12-02T18:30:49Z",
+ "generatedAt": "2026-12-02T21:15:59Z",
+ "expiresAt": "2026-12-03T00:15:59Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Re-engagement and Trade Talks with Syria",
+   "headline": "US Moves on Iran War Limits as Iraq and Iran Confer",
    "what": {
-    "text": "Anadolu Agency reported Türkiye, Jordan, and Syria held talks in Damascus to revive regional trade routes, while Al-Monitor reported Syria reopened its embassy in Türkiye after 14 years.",
+    "text": "Bloomberg reported US lawmakers pressed for restrictions on military action against Iran, while Arab News reported Iraq's prime minister and Iran's president discussed stability.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "Renewed diplomatic ties and transit discussions could pave the way for restored trade corridors and closer coordination between Damascus and Ankara regarding Syrian refugees.",
+    "text": "If legislative limits are passed or bilateral talks progress, risks of direct US-Iran military conflict could conditionally be constrained.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Official decisions on reopening regional trade routes between Türkiye, Jordan, and Syria, or subsequent coordination announcements between Damascus and Ankara.",
+    "text": "The outcome of US congressional shutdown negotiations and subsequent statements from the Iraqi prime minister or Iranian president will test these efforts.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Shipping Incident and Gulf Oil Storage Deals",
+   "headline": "US Moves to Sanction Pakistani Bank Branches in UAE",
    "what": {
-    "text": "The Times of Israel reported an LNG tanker was said to be hit by a projectile in the Strait of Hormuz, while OilPrice reported Gulf exporters seek overseas crude storage deals to offset flow disruptions.",
+    "text": "Reuters and Middle East Eye reported the US Treasury moved to block UAE branches of Pakistan's United Bank Limited due to transactions linked to Iran.",
     "refs": [
      2,
-     0
+     3
     ]
    },
    "why": {
-    "text": "If attacks on maritime routes intensify, regional producers such as Aramco and ADNOC may seek to accelerate storage arrangements closer to key demand centers.",
+    "text": "If enacted, the sanctions could disrupt banking access for hundreds of thousands of Pakistanis working in the UAE, according to Middle East Eye.",
     "refs": [
-     0,
      2
     ]
    },
    "watch": {
-    "text": "Subsequent notices of maritime security incidents in the Strait of Hormuz, or announcements of crude storage agreements concluded by Aramco or ADNOC.",
+    "text": "Future regulatory notices from the US Treasury or formal responses from UAE and Pakistani authorities will indicate the extent of the bank's operational cutoff.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-War-Spurs-Gulf-Exporters-to-Expand-Overseas-Oil-Storage.html",
-   "title": "Iran War Spurs Gulf Exporters to Expand Overseas Oil Storage",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-02T15:30:00Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/shutdown-talks-pick-up-as-democrats-press-to-limit-iran-war",
+   "title": "Shutdown Talks Pick Up as Democrats Press to Limit Iran War",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-02T21:07:49Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNR2x5TERGTldLTjJxeWs1WjFCb2E3NDRsNHJGQ09fYkotM3RWWnZzVHJ0azUxZE1QcjQwb1VrT1NWUzFzWFdKdjB2NldJckNtN0ktNTJ1bUV0dDZVVU04YUdHZ3lwRFNDZUgtcXNtUGxONmt2Zm4wcmxVYjRLRURiVUo3U0E0V2NxWHYwNHFjb0NFNGtFdERXcG0zNlRZZ2VOeUJ2ZFNtcmtRUW8tQnhKVGJqaGpCU3c?oc=5",
-   "title": "Türkiye, Jordan, Syria hold talks in Damascus to revive regional trade routes",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-02T14:47:45Z"
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNN1NTZzB6WWh3d0p4a0xhTkI1cUl1Q2JVUW9lSnR3MDczYzBoMWVTMzdoY3NtRUZoQkcyVUFycUR6SlUxSVk4d09FWGFHOVhycHp0akJJckJXTG9vYzJyN1lRdmxzT0JNZlpLVElPb3R2YTZROG5qaE1WNE5WVzJPYVhxRld4T19rQ3VEeDVNUDJvR1NhaVg5QUxxVTgySC1jMmpmODNRSmlQODh6VTlYZWhMRjZqbXVrUWlueEhPeUxXUk44V1hDQTZyaXY?oc=5",
+   "title": "Iraqi prime minister, Iranian president discuss efforts to bolster stability, office says",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-02T20:55:03Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeDlVWnFaR1U5M3ZqOTcwV0p5XzA3VkI1NGpCeVpWaEdlOFAxSW84T0g0VV9EVmNBRDdYQkozQVZ4RTBMbVNwZ2pfQUhEcFNhakdZOWwxX3NnS1pzeWNRQmExRnJXcXlGbkVtQzZrMEJSbXFrLTljN1ZBby1lMkxaYlg0d2E3bWdMZUlraks4Snc2M0pjOTM4aGhTY1ktWHIz?oc=5",
-   "title": "LNG tanker said hit by projectile in Strait of Hormuz",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-02T14:37:12Z"
+   "url": "https://www.middleeasteye.net/news/us-moves-sanction-one-pakistans-largest-banks-uae-citing-ties-iran",
+   "title": "US moves to sanction one of Pakistan's largest banks in UAE, citing ties to Iran",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-02T20:44:04Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/syria-reopens-turkey-embassy-after-14-years-what-know",
-   "title": "Syria reopens Turkey embassy after 14 years: What to know",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-02T14:05:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNDdOTm9uWFpiSS1hMjlhRW52LXZiLTB2SUZrcFByaks3SFNtcFNRdDZJb1RDWVJIWldCSFlQdUlnN1FEVjFDVWRkdV9wVUM3VVRyR2tPaDBlMkc1V3pkVWN0WFctQ2NYV3hYNDNURklzOTQ0RWFwSkE2TDhIUDhUQlJJTU1BT0xhUGxzdDR3dkxPN3ZETHE2b0dJZnZUQlczLWxEcWVuZ2tlQXRyYi1aUkNfbVI0MGszclE?oc=5",
+   "title": "EXCLUSIVE: US Treasury moves to block UAE branches of Pakistan's United Bank Limited over Iran transactions",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-02T20:41:06Z"
   }
  ]
 }

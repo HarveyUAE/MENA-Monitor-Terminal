@@ -20,6 +20,8 @@ The wire focuses on geopolitical developments and material changes to trade, ene
 
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
 
+Full coverage opens with a return link to the workspace that led to it. Back navigation restores the reading position and keyboard focus. Charts opened from an event return to the briefing when dismissed. The wire can render while secondary research, analysis and TV snapshots load. Headline, Situation and commodity refresh jobs run in independent queues and retry competing snapshot pushes.
+
 ## Following
 
 Open **Watch → Following** to follow the Strait of Hormuz, the Red Sea and Suez, or Gulf sanctions. Each topic shows its source coverage and the last seven days of developments. **Mark all reviewed** marks activity through the displayed source check. The next visit opens on **Since last review**, where new events and material changes to existing events appear. The **Latest** filter restores the seven-day list.

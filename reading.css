@@ -239,3 +239,4 @@ html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-o
   html.term[data-density="compact"] [data-view="wires"] .workspace-head .workspace-controls { order: 3; flex: 1 1 360px; }
 }
 html.term[data-skin="terminal"] :is(.btn[aria-pressed="true"], .filters .btn[aria-pressed="true"], .watch-scopes .btn[aria-pressed="true"]) { background: var(--amber); border-color: var(--amber); color: #1a1000; }
+:is(#feed, #rfeed, #topNews, #sitList) { overflow-anchor: none; }
