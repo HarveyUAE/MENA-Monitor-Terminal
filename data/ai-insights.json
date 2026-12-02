@@ -1,69 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T08:15:42Z",
- "expiresAt": "2026-12-02T11:15:42Z",
+ "generatedAt": "2026-12-02T09:30:46Z",
+ "expiresAt": "2026-12-02T12:30:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza Multinational Force Faces Diplomatic Hurdles Over Mandate",
+   "headline": "Israel-Iran Strike Fears and Reported Russian Missile Assistance",
    "what": {
-    "text": "Cairo stated a stabilization force must oversee Israeli withdrawal from Gaza, while Indonesia awaits clarity after Israel approved a limited mission, report Ahram Online and Al-Monitor.",
+    "text": "Iran International, citing the WSJ, reports Russian experts are aiding Iran's missile program, while Gulf News reports Israeli war preparations have stoked fears of an Iranian strike.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "Disagreements over mission mandates could delay deployments if prospective contributors condition participation on monitoring Israeli withdrawal rather than disarming Hamas alone.",
+    "text": "Heightened strike alerts and expanding missile capabilities could prompt preemptive military moves or trigger fresh diplomatic and security countermeasures from regional and Western states.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Further diplomatic clarifications from Israel's caretaker cabinet or decisions from prospective contributing states will indicate whether agreement on the mission can be reached, per Al-Monitor.",
+    "text": "Official statements or military posture shifts announced by Israeli authorities or Western governments addressing the reported Iranian missile developments.",
     "refs": [
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Mine Reports Trigger Oil Supply Concerns",
+   "headline": "Strait of Hormuz Tanker Mine Incidents and Oil Supply Concerns",
    "what": {
-    "text": "Iran's IRGC said two tankers caught fire after hitting sea mines in the Strait of Hormuz, while oil prices rose on supply concerns, report Asharq Al-Awsat and Anadolu Agency.",
+    "text": "Al-Monitor reports an oil tanker caught fire after hitting a mine in the Strait of Hormuz, and The Jerusalem Post reports two tankers exploded after striking a mine.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "Heightened waterway risks could encourage Gulf state-run energy companies to store more oil closer to consumer markets as a safeguard against potential interruptions, based on reporting by Bloomberg.",
+    "text": "Anadolu Agency reports oil prices rose on supply fears; continued waterway hazards could prompt higher shipping risk premiums or strain regional workaround routes mentioned by Daily Sabah.",
     "refs": [
-     2,
-     4
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Further crude price responses to Hormuz shipping conditions and decisions by Gulf producers regarding consumer-side storage will test the impact of the incidents, per Anadolu Agency and Bloomberg.",
+    "text": "Further navigation alerts by maritime authorities and volume reports tracking Middle East crude flows through Hormuz passage workarounds cited by AP News.",
     "refs": [
      2,
-     4
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMUxqNkVkd2ZPZlRQam1ZbEc1am45SWFHSDNJeGFDQU5qQVJlQmpsZTI2Mjh0YkNjUTB4ZklmZEY1NlJxeWJJSHNzcHVOcnVqTDE3M3gwWTVpVjhTZGx0QnJTN1MxSmN3WHBXUDdBRHphWlJEMzFocDJCeGJSZjY1ek0ybW9Bak9fTlRJcWc5enE4VFBYVkpDWW1faDVEWkR2dzNpLTNXZzVEV09VbjUw?oc=5",
-   "title": "Iran’s Guards Say Two Oil Tankers Hit Sea Mines in Strait of Hormuz",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-02T07:56:28Z"
+   "url": "https://www.iranintl.com/en/202612024006",
+   "title": "Russia helping Iran toward missiles that could reach US and Europe - WSJ",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-02T09:18:37Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQczdiQk5EVVVySkxvRkg5QS0ya242eEgtSzgtOHhwOEs5Yk0weEhiWG13ZEFHWl9kcXJEN0J4Wl9MMWs1SUFVajhrNGFNTmptU0ZuNmhyODc2RGY1WmloN2U4RXYtc1RvMW9LTHJDMW1UMzRmS1A2TXV6Qlk0aWRTLUhYZlRuQWFwZVhYeEZMa3R0aUlITUhMbkxreTV1aVZrZkdNNWRhNlFGYUZPVXdsLW1jSmIxazV3NXFxUHJmb2daZw?oc=5",
-   "title": "Cairo says Stabilization force must oversee Israeli withdrawal from Gaza, not just disarm Hamas - Politics - Egypt",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-02T07:46:36Z"
+   "url": "https://gulfnews.com/world/mena/could-israel-s-preparations-for-war-trigger-a-pre-emptive-iranian-strike-1.500768756",
+   "title": "Israel was ‘a step away’ from attacking Iran: Could Tehran now strike first?",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-02T09:14:30Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-says-tanker-catches-fire-after-hitting-sea-mine-strait-hormuz",
+   "title": "Iran says tanker catches fire after hitting sea mine in Strait of Hormuz",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-02T08:46:33Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5TbHhicFBjRHlRRnJaVDg0WmRHS2wwd2VBcjBwSjAtR3BDZzRBUzVIaDFCbDlzYnJGNUFsWVhMTUxWWUphSHJVR29UVm9nQ2xxSEwtVDcyZjQtdkVYZWRtcFJOT0loZUVZdHc?oc=5",
+   "title": "Fifteen missing as cargo ship sinks in port, two oil tankers explode after striking mine in Hormuz",
+   "publisher": "The Jerusalem Post (via Google News)",
+   "publishedAt": "2026-12-02T08:31:58Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQY1RTQ3NCM082VENtU0NkNDFNTUJUWU5oN0MxRXlZRG42OTNBcXZJNkZTdUNLWUxBR3Uxa1gzQ05pUXBDclJ2X3F5Qmpaem1IS1YwOUZaaGx0cTdZclYyZXBMMXRVd1k5bzB1SHVqVFJ0MTE0NTRqejlwMVVSdmd2Y1FLLVhEUEFKNGt2SkdNQ245WVBEQ2tQQzZBUWVoelhXaUdfTUtR0gGrAUFVX3lxTFBKWngtdkxBYldIcXRzVWpRMmYxSTZ2eGNjX3ljcWRJRWctWkpTb1JLSmVYTUFUSEEtcElrWDNtQjltVmxqNkpxTlBZczZ1SDJTS1FRQ090cWxMRVgxTE5iZ0gzQnhIbWFCckN5VEZVMFItVUFxS1Fvb2x2bFpqMHlkc1FPbXZpNHpudzJ2b2RRU0lVOUNCZllrUmk2Y2VBdXNaNWs3ekV4OG5Hcw?oc=5",
+   "title": "Hormuz workarounds keep Mideast oil flowing, but risks mount | Daily Sabah",
+   "publisher": "Daily Sabah (via Google News)",
+   "publishedAt": "2026-12-02T08:22:00Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUzVWTE5fb04wTW5zY09TNzhZcjlDWVhIaGRfbXJLcmc5RVJldV94SDRjOUxmYnY1SnFsdDZxazB0T1VubUUwT3NDY3QwMm5LLXJDVC0wLW02RjRjWVVlNEs1b3o5eEtVdUR1SFZuT1pkeXJUcUlBQ3RmdmtSd052WmM4dDhfV1NYeHVwdEpQVXp4QWFIUjhYNkRfUdIBowFBVV95cUxOM3h5S09ocmswR1czRU9CY2NzdTAyakF1cHJfaHZ5WVF2SGVHWkQ2ODg4LWdBVTZpSFcxUUVvME5XOXRrVTZhREpkVU13WjI0WDkwM0JsRzJYbjBiRXYtLS1QRGRrLTFZUFZ0bmtBZkdTN1Vtb0V0YzlpdlJMeWYwYUJuaENMMlA0ZTdjMlV5ODdWRHhTcGNJeG5TNWFTQTN2cmFB?oc=5",
@@ -72,16 +91,10 @@
    "publishedAt": "2026-12-02T07:30:16Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/indonesia-awaits-clarity-after-israel-approves-limited-gaza-force-mission",
-   "title": "Indonesia awaits clarity after Israel approves limited Gaza force mission, minister says",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-02T06:46:29Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-02/mideast-looks-to-oil-storage-near-consumers-energy-aspects-says",
-   "title": "Mideast Looks to Oil Storage Near Consumers, Energy Aspects Says",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-02T06:15:22Z"
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSVE5aHFaa3FOOXlnNDg5U1ZYVmxtR09PZVlqOTM5OUxiMnFUOS1ucWk2a3RWWHdvY3lFMDJhRXFVclpZU3Z4aGM5MnRGSUFuOVlkQzdLT2oxYjZTU2VNZjM0aXA4NEc3ZHhZdjJkVTZEZ2poUG9xY3p0MnN6WHB3Q2FhV3JmNk5LNEJlc0pidlNhaV80NUYwTFVZUXBKNjlIa1k4?oc=5",
+   "title": "Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-02T07:19:00Z"
   }
  ]
 }
