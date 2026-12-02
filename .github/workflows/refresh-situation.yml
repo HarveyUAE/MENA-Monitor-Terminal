@@ -42,5 +42,8 @@ jobs:
           git add data/situation.json data/situation-archive.json data/layers/gps.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh situation backup"
-          git pull --rebase --autostash
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

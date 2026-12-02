@@ -20,7 +20,16 @@
     IR:"Iran", IL:"Israel", PS:"Palestine", TR:"Turkey", LB:"Lebanon", SD:"Sudan", YE:"Yemen", SY:"Syria", LY:"Libya", TN:"Tunisia", DZ:"Algeria", MA:"Morocco"};
   const ADSB = "https://api.adsb.lol/v2/";
   // Centres of 250 nm sampling circles that together cover most MENA airspace.
+  // HOME is only the centre/zoom used to draw the static SVG fallback; the live map always fits MENA_BOUNDS.
   const HOME = {center:[26, 25], zoom:3.1};
+  const MENA_BOUNDS = [[-17.5, 12], [63.5, 42]];
+  // Region quick-jumps: [key, label, bounds].
+  const REGIONS = [
+    ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
+    ["redsea", "Red Sea and Bab el-Mandeb", [[32, 11], [45, 30.5]]], ["levant", "Levant", [[33, 29.3], [42, 37.5]]],
+    ["iran", "Iran", [[43, 24], [64, 40]]], ["iraq", "Iraq", [[38, 28], [50, 38]]], ["nile", "Nile and Sudan", [[22, 8], [38.5, 32]]],
+    ["maghreb", "Maghreb", [[-14, 26], [15, 38]]], ["horn", "Horn of Africa", [[34, -1], [53, 18]]],
+  ];
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Regulation:"#26a69a", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
 
@@ -28,7 +37,8 @@
   const LAYERS = [
     ["risk", "Intelligence", "Country risk score", "#e57373", "fill"],
     ["maritime", "Intelligence", "Maritime incidents", "#00e5ff", "point"],
-    ...Object.entries(TAG_COLORS).map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", tag, color, "wire"]),
+    // Regulation is excluded from the wire feed (see README), so it gets no layer of its own.
+    ...Object.entries(TAG_COLORS).filter(([tag]) => tag !== "Regulation").map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", tag, color, "wire"]),
     ["outages", "Infrastructure", "Internet outages (Cloudflare Radar)", "#7c4dff", "point", "worker"],
     ["chokepoints", "Infrastructure", "Chokepoints", "#fdd835", "point"],
     ["energy", "Infrastructure", "Energy terminals", "#ff9800", "point"],
@@ -39,11 +49,14 @@
     ["aircraft-mil", "Air", "Military aircraft (live)", "#b39ddb", "point"],
     ["aircraft-emg", "Air", "Emergency squawks (live)", "#ff1744", "point"],
     ["gps", "Air", "GPS interference (6 h)", "#ffea00", "fill"],
-    ["quakes", "Natural", "Earthquakes M4.5+", "#f06292", "point"],
-    ["natural", "Natural", "Fires, storms & dust (NASA)", "#ff8a65", "point"],
+    ["quakes", "Natural", "Earthquakes M4.5+ (7 d)", "#f06292", "point"],
+    ["natural", "Natural", "Fires, storms & dust (NASA, 7 d)", "#ff8a65", "point"],
     ["fires", "Natural", "Satellite fire detections (NASA FIRMS, 24 h)", "#ff3d00", "point", "worker"],
   ];
   const WIRE = LAYERS.filter(l => l[4] === "wire").map(l => l[0]);
+  // Natural-hazard feeds are weekly, so the 1h..72h time window does not apply to them.
+  const NATURAL = new Set(["quakes", "natural"]);
+  const DAY7 = 168 * 3600e3;
   const PRESETS = {
     default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "aircraft-emg", "outages", "quakes"],
     conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear", "outages", "fires"],
@@ -92,18 +105,45 @@
   };
 
   // ---------- state ----------
-  const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null};
+  const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
+  // Which worker features are configured, from WORKER/health (null until known; null/failed hides the worker layers).
+  let features = null, healthPromise = null;
+  let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false, restoredLayers = false;
+  const STORE_KEY = "menaWatchMap";
   const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
-  const available = id => WORKER || LAYERS.find(l => l[0] === id)?.[5] !== "worker";
+  const available = id => {
+    if (LAYERS.find(l => l[0] === id)?.[5] !== "worker") return true;
+    return !!(WORKER && features && features[id === "fires" ? "firms" : id] === true);
+  };
+  const presetIds = k => PRESETS[k].filter(available);
+  state.layers = new Set(presetIds("default"));
+  const pruneLayers = () => { for (const id of [...state.layers]) if (!available(id)) state.layers.delete(id); };
   let map, mapReady = false, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, styleDark;
+  let popupOpener = null, popupSuppressReturn = false, resizeObs, moveTimer;
+  // Worker /health is fetched once per session; it says which keyed layers (FIRMS, Cloudflare Radar) are configured.
+  function ensureHealth() {
+    if (!WORKER) return Promise.resolve(null);
+    healthPromise ||= fetch(WORKER + "/health", {credentials:"omit", signal:AbortSignal.timeout(8000)})
+      .then(r => r.ok ? r.json() : Promise.reject(Error("health " + r.status)))
+      .then(h => ({firms:h?.firms === true, outages:h?.outages === true, adsb:h?.adsb !== false}))
+      .catch(() => ({firms:false, outages:false, adsb:true}))
+      .then(f => { features = f; if (state.preset && PRESETS[state.preset]) state.layers = new Set(presetIds(state.preset)); else pruneLayers(); return f; });
+    return healthPromise;
+  }
+  // Same-origin JSON: the shared loader (index.html) de-duplicates downloads; fall back to a direct fetch.
+  const siteJson = async path => {
+    try { const r = await window.menaSiteJson?.(path, {maxAgeMs:60e3}); if (r != null) return r; } catch {}
+    return getJson(path);
+  };
 
   function readHash() {
     const parts = location.hash.slice(1).split("/");
     if (parts[0] !== "map") return false;
     if (WINDOWS[parts[1]]) state.window = parts[1];
+    state.view = null;
     if (parts[2]) {
-      if (PRESETS[parts[2]]) { state.preset = parts[2]; state.layers = new Set(PRESETS[parts[2]]); }
-      else { const ids = parts[2].split(".").filter(id => LAYERS.some(l => l[0] === id)); if (ids.length) { state.layers = new Set(ids); state.preset = ""; } }
+      if (PRESETS[parts[2]]) { state.preset = parts[2]; state.layers = new Set(presetIds(parts[2])); }
+      else { const ids = parts[2].split(".").filter(id => LAYERS.some(l => l[0] === id)); if (ids.length) { state.layers = new Set(ids.filter(available)); state.preset = ""; } }
     }
     const v = (parts[3] || "").split(",").map(Number);
     if (v.length === 3 && v.every(Number.isFinite)) state.view = {center:[v[1], v[0]], zoom:v[2]};
@@ -124,10 +164,10 @@
   const compact = () => view.parentElement?.id === "overviewMapMount";
   const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
   const scopeViews = {
-    all: {...HOME,preset:"default"},
-    hormuz: {center:[56.3,26.3],zoom:5.5,preset:"shipping"},
-    redsea: {center:[39.5,19],zoom:4.6,preset:"shipping"},
-    sanctions: {center:[48,26],zoom:4.2,preset:"conflict"},
+    all: {...HOME,bounds:MENA_BOUNDS,preset:"default"},
+    hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
+    redsea: {center:[39.5,19],zoom:4.6,bounds:[[32,11],[45,30.5]],preset:"shipping"},
+    sanctions: {center:[48,26],zoom:4.2,bounds:[[34,12],[63,40]],preset:"conflict"},
   };
   let watchScope = "all";
   let watchWindow = "24h";
@@ -139,14 +179,15 @@
     const out = {};
     for (const c of sc?.countries || []) {
       const score = Object.entries(w).reduce((sum, [dim, weight]) => sum + (Number(c[dim]) || 0) * weight, 0);
-      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score:Math.round(score * 10) / 10, id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade};
+      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score:Math.round(score * 10) / 10, id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade,
+        political:c.political, security:c.security, macro:c.macro, fx:c.fx, energy:c.energy, credit:c.credit, asOf:sc?.asOf || ""};
     }
     return out;
   }
   async function loadCore() {
     const [feed, situation, desk, geo, cables] = await Promise.allSettled([
-      getJson("data/feed.json"), getJson("data/situation.json"), getJson("data/desk.json"),
-      data.risk ? null : getJson("mena-geo.json"), data.cables ? null : getJson("data/layers/cables.geojson"),
+      siteJson("data/feed.json"), siteJson("data/situation.json"), siteJson("data/desk.json"),
+      data.risk ? null : siteJson("mena-geo.json"), data.cables ? null : siteJson("data/layers/cables.geojson"),
     ]);
     if (feed.status === "fulfilled" && feed.value?.items) {
       data.wire = feed.value.items.flatMap(x => {
@@ -172,7 +213,7 @@
       });
       data.loaded.maritime = situation.value.checkedAt;
     } else data.errors.maritime = true;
-    if (desk.status === "fulfilled") data.scores = riskScores(desk.value);
+    if (desk.status === "fulfilled") { data.scores = riskScores(desk.value); data.deskAsOf = desk.value?.asOf || ""; data.scoresAsOf = desk.value?.cols?.scorecards?.[0]?.[1]?.asOf || ""; data.loaded.risk = desk.value?.asOf; }
     if (geo.status === "fulfilled" && geo.value) data.geo = geo.value;
     if (cables.status === "fulfilled" && cables.value) data.cables = cables.value;
     if (data.geo && data.scores) {
@@ -215,7 +256,7 @@
   const inBox = a => Number.isFinite(a.lat) && Number.isFinite(a.lon) && a.lon >= BOX.w && a.lon <= BOX.e && a.lat >= BOX.s && a.lat <= BOX.n;
   // A plain GET: cache options add a Cache-Control header, which triggers a preflight the relay refuses.
   const viaRelay = async path => {
-    const r = await fetch(WORKER ? `${WORKER}/adsb/${path}` : RELAY + encodeURIComponent(ADSB + path), {credentials:"omit", signal:AbortSignal.timeout(15000)});
+    const r = await fetch(WORKER ? `${WORKER}/adsb/${path}` : RELAY + encodeURIComponent(ADSB + path), {credentials:"omit", signal:AbortSignal.timeout(10000)});
     if (!r.ok) throw Error("relay " + r.status);
     return r.json();
   };
@@ -233,19 +274,27 @@
     if (!airOn() || (!force && Date.now() - data.airAt < 4 * 60e3)) return;
     data.airAt = Date.now();
     // Aircraft and the GPS scan run side by side; each redraws the map as soon as it lands.
-    await Promise.all([loadAircraft().then(render), loadGps().then(render)]);
+    airLoading = true;
+    try { await Promise.all([loadAircraft().then(render), loadGps().then(render)]); }
+    finally { airLoading = false; render(); }
   }
   async function loadAircraft() {
     const now = Date.now();
+    // Military runs first; the three squawk routes follow one after another so the worker/relay is not hit in bursts (429s).
     const jobs = [];
-    if (state.layers.has("aircraft-mil")) jobs.push(viaRelay("mil").then(d => ({kind:"mil", d})));
-    if (state.layers.has("aircraft-emg")) for (const sq of ["7500", "7600", "7700"]) jobs.push(viaRelay("sqk/" + sq).then(d => ({kind:"emg", d})));
-    const results = await Promise.allSettled(jobs);
+    if (state.layers.has("aircraft-mil")) jobs.push(["mil", "mil"]);
+    if (state.layers.has("aircraft-emg")) for (const sq of ["7500", "7600", "7700"]) jobs.push(["emg", "sqk/" + sq]);
+    const results = [];
+    for (const [kind, path] of jobs) {
+      try { results.push({status:"fulfilled", value:{kind, d:await viaRelay(path)}}); }
+      catch (reason) { results.push({status:"rejected", reason}); }
+    }
     const planes = new Map();
-    let ok = 0;
+    let ok = 0, staleMs = 0;
     for (const r of results) {
       if (r.status !== "fulfilled") continue;
       ok++;
+      if (r.value.d?.stale === true) { const at = Date.parse(r.value.d.fetchedAt); staleMs = Math.max(staleMs, Number.isFinite(at) ? Date.now() - at : 60e3); }
       for (const a of r.value.d?.ac || []) {
         if (!inBox(a)) continue;
         const layer = r.value.kind === "emg" ? "aircraft-emg" : "aircraft-mil";
@@ -254,21 +303,25 @@
       }
     }
     if (jobs.length) {
-      if (ok) { data.aircraft = [...planes.values()]; data.loaded.air = new Date(now).toISOString(); delete data.errors.air; } else data.errors.air = true;
+      if (ok) {
+        data.aircraft = [...planes.values()]; data.loaded.air = new Date(now).toISOString(); delete data.errors.air;
+        data.airStaleMs = staleMs || 0;
+      } else data.errors.air = true;
     } else data.aircraft = [];
   }
   // Fires and outages need keys, so they come only from the edge worker.
   async function loadWorkerLayers() {
     if (!WORKER) return;
+    await ensureHealth();
     const [f, o] = await Promise.allSettled([
-      state.layers.has("fires") ? getJson(WORKER + "/firms", 20000) : null,
-      state.layers.has("outages") ? getJson(WORKER + "/outages", 20000) : null,
+      state.layers.has("fires") && available("fires") ? getJson(WORKER + "/firms", 20000) : null,
+      state.layers.has("outages") && available("outages") ? getJson(WORKER + "/outages", 20000) : null,
     ]);
-    if (state.layers.has("fires")) {
+    if (state.layers.has("fires") && available("fires")) {
       if (f.status === "fulfilled" && f.value?.features) { data.fires = f.value; data.loaded.fires = f.value.generatedAt; delete data.errors.fires; }
       else data.errors.fires = true;
     }
-    if (state.layers.has("outages")) {
+    if (state.layers.has("outages") && available("outages")) {
       if (o.status === "fulfilled" && Array.isArray(o.value?.items)) {
         data.outages = o.value.items.flatMap((x, i) => {
           const name = ISO_NAME[x.country], place = D.places.find(p => p[0] === name), t = Date.parse(x.start);
@@ -288,7 +341,7 @@
   async function loadGps() {
     if (!state.layers.has("gps")) return;
     try {
-      const g = await getJson("data/layers/gps.json");
+      const g = await siteJson("data/layers/gps.json");
       const made = Date.parse(g?.generatedAt);
       if (g?.version !== 1 || !Number.isFinite(made) || Date.now() - made > 12 * 3600e3) { data.gps = null; data.errors.gps = true; return; }
       data.gps = {type:"FeatureCollection", features:g.features || []};
@@ -300,9 +353,9 @@
   }
 
   // ---------- features ----------
-  const inWindow = item => Date.now() - item.time <= WINDOWS[state.window] * 3600e3;
+  const inWindow = item => Date.now() - item.time <= (NATURAL.has(item.layer) ? DAY7 : WINDOWS[state.window] * 3600e3);
   const point = (item, extra = {}) => ({type:"Feature", geometry:{type:"Point", coordinates:item.pt},
-    properties:{id:item.id, title:item.title, color:extra.color || "#fff", layer:item.layer, ...extra}});
+    properties:{id:item.id, title:item.title, color:extra.color || "#fff", layer:item.layer, tag:item.tag, ...extra}});
   const staticPoints = (rows, layer, color) => ({type:"FeatureCollection", features:rows.map(([name, lon, lat, note, link]) => ({
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
   // Aircraft are current positions, so the time window does not apply to them.
@@ -375,18 +428,24 @@
       "circle-stroke-color":"#f06292", "circle-stroke-width":1.5}});
     add("natural", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"natural", type:"circle", source:"natural", paint:{"circle-radius":5, "circle-color":"#ff8a65", "circle-stroke-color":"#bf360c", "circle-stroke-width":1}});
-    add("wire", {type:"geojson", data:{type:"FeatureCollection", features:[]}, cluster:true, clusterRadius:38, clusterMaxZoom:7});
+    // Clusters count each tag so the bubble can take the colour of its dominant tag.
+    const wireTags = Object.keys(TAG_COLORS).filter(t => t !== "Regulation");
+    const clusterProperties = Object.fromEntries(wireTags.map(t => ["n_" + t, ["+", ["case", ["==", ["get", "tag"], t], 1, 0]]]));
+    const dominant = wireTags.reduce((expr, t) => [...expr, ["all", ...wireTags.filter(o => o !== t).map(o => [">=", ["get", "n_" + t], ["get", "n_" + o]])], TAG_COLORS[t]], ["case"]).concat(["#ef5350"]);
+    add("wire", {type:"geojson", data:{type:"FeatureCollection", features:[]}, cluster:true, clusterRadius:38, clusterMaxZoom:7, clusterProperties});
     map.addLayer({id:"wire-clusters", type:"circle", source:"wire", filter:["has", "point_count"], paint:{
-      "circle-color":"rgba(239,83,80,0.22)", "circle-stroke-color":"#ef5350", "circle-stroke-width":1.5,
+      "circle-color":dominant, "circle-opacity":0.55, "circle-stroke-color":dominant, "circle-stroke-width":1.5,
       "circle-radius":["step", ["get", "point_count"], 13, 10, 17, 30, 22, 80, 28]}});
     map.addLayer({id:"wire-count", type:"symbol", source:"wire", filter:["has", "point_count"], layout:{
       "text-field":["get", "point_count_abbreviated"], "text-font":["Open Sans Bold"], "text-size":12, "text-allow-overlap":true},
-      paint:{"text-color":isDark() ? "#ffffff" : "#5d0000"}});
+      paint:{"text-color":"#ffffff", "text-halo-color":"rgba(0,0,0,0.65)", "text-halo-width":1.2}});
     map.addLayer({id:"wire", type:"circle", source:"wire", filter:["!", ["has", "point_count"]], paint:{
       "circle-radius":5, "circle-color":["get", "color"], "circle-stroke-color":"#000", "circle-stroke-width":0.6, "circle-opacity":0.95}});
     add("maritime", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"maritime-halo", type:"circle", source:"maritime", paint:{"circle-radius":13, "circle-color":"rgba(0,229,255,0.12)", "circle-stroke-color":"rgba(0,229,255,0.5)", "circle-stroke-width":1}});
     map.addLayer({id:"maritime", type:"circle", source:"maritime", paint:{"circle-radius":6, "circle-color":["get", "color"], "circle-stroke-color":"#003b44", "circle-stroke-width":1.5}});
+    add("highlight", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+    map.addLayer({id:"highlight", type:"circle", source:"highlight", paint:{"circle-radius":13, "circle-color":"rgba(255,255,255,0.12)", "circle-stroke-color":"#ffffff", "circle-stroke-width":2.5}});
     if (!map.hasImage("plane")) map.addImage("plane", planeIcon(), {sdf:true});
     add("aircraft", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"aircraft", type:"symbol", source:"aircraft", layout:{
@@ -416,22 +475,44 @@
     map.on("click", e => {
       const hits = map.queryRenderedFeatures(e.point, {layers:CLICKABLE.filter(id => map.getLayer(id))});
       const cluster = map.queryRenderedFeatures(e.point, {layers:["wire-clusters"]})[0];
-      if (cluster && !hits.some(h => h.layer.id !== "risk-fill")) {
-        map.getSource("wire").getClusterExpansionZoom(cluster.properties.cluster_id).then(z => map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3}));
-        return;
-      }
+      if (cluster && !hits.some(h => h.layer.id !== "risk-fill")) { openCluster(cluster); return; }
       const f = hits.find(h => !["risk-fill", "gps"].includes(h.layer.id)) || hits[0];
       if (f) showPopup(f, e.lngLat);
     });
     map.on("moveend", saveHash);
+    // A drag or wheel zoom by the user stops automatic re-fitting when the container resizes.
+    for (const ev of ["dragstart", "zoomstart", "rotatestart", "pitchstart"]) map.on(ev, e => { if (e.originalEvent) userMoved = true; });
+  }
+  // Clusters: zoom in while that still separates the stories, otherwise list the stories in a popup.
+  async function openCluster(cluster) {
+    const src = map.getSource("wire"), id = cluster.properties.cluster_id;
+    let z = Infinity;
+    try { z = await src.getClusterExpansionZoom(id); } catch {}
+    if (map.getZoom() < 6 && z <= 7) { map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3}); return; }
+    let leaves = [];
+    try { leaves = await src.getClusterLeaves(id, 10, 0); } catch {}
+    const items = leaves.map(l => itemById(l.properties.id)).filter(Boolean).sort((a, b) => b.time - a.time);
+    const total = cluster.properties.point_count;
+    const html = `<div class="mp-tag">${esc(total)} wire stories here</div><ul class="mp-leaves">${items.map(i =>
+      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></button></li>`).join("")}</ul>
+      ${total > items.length ? `<div class="mp-meta">Showing ${items.length} of ${total}. Zoom in or use the list for the rest.</div>` : ""}`;
+    openPopup(cluster.geometry.coordinates, html, `${total} wire stories`, {focus:false});
   }
 
   const itemById = id => allItems().find(i => i.id === id);
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
     if (layer === "risk-fill") {
-      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
-        <p>${esc(p.note)}</p><a class="btn sm" href="#country/${esc(p.id)}">Open country scorecard</a>`;
+      const dims = [["political", "Political"], ["security", "Security"], ["macro", "Macro"], ["fx", "FX"], ["energy", "Energy"], ["credit", "Credit"]];
+      const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
+        `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
+      const n = countryWire(p.geoName || p.name);
+      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}${p.grade ? " · evidence " + esc(p.grade) : ""}</div>
+        ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
+        <p>${esc(p.note)}</p>
+        <div class="mp-meta">Desk scorecard as of ${esc(p.asOf || data.deskAsOf || "n/a")}${n == null ? "" : ` · ${n} wire ${n === 1 ? "story" : "stories"} in this window`}</div>
+        <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
+        <a class="btn sm" href="#country/${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards">Scorecard</a></div>`;
     }
     if (layer === "gps") {
       return `<div class="mp-tag" style="--c:${p.level === "high" ? "#ff1744" : "#ffd600"}">GPS interference · ${p.level === "high" ? "high" : "medium"}</div>
@@ -472,11 +553,50 @@
       ${p.link ? `<a class="btn sm" href="#theatres/${esc(p.link)}">Open theatre context</a>` : ""}
       <div class="mp-meta">${layer === "cables" ? "Source: TeleGeography Submarine Cable Map (CC BY-NC-SA)" : "Approximate location from public sources"}</div>`;
   }
-  function showPopup(f, at) {
-    popup?.remove();
-    popup = new maplibregl.Popup({maxWidth:"320px", className:"mp-popup", focusAfterOpen:false})
-      .setLngLat(f.geometry.type === "Point" ? f.geometry.coordinates : at).setHTML(popupHtml(f)).addTo(map);
+  // Colour of a 1..10 dimension score on the same ramp as the map.
+  const riskColor = v => v >= 8 ? "#e53935" : v >= 6 ? "#fb8c00" : v >= 4 ? "#c0ca33" : "#2e7d32";
+  const inRing = (pt, ring) => { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) inside = !inside; } return inside; };
+  const inCountry = (pt, feature) => feature.geometry.coordinates.some(poly => inRing(pt, poly[0]) && !poly.slice(1).some(h => inRing(pt, h)));
+  function countryWire(name) {
+    const f = data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
+    if (!f) return null;
+    return data.wire.filter(i => state.layers.has(i.layer) && inWindow(i) && inCountry(i.pt, f)).length;
   }
+  const countryFeature = name => data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
+  const geoBounds = name => {
+    const c = data.geo?.find(x => x.n === name);
+    if (!c) return null;
+    let w = 180, s2 = 90, e = -180, n = -90;
+    for (const poly of c.p) for (const ring of poly) for (const [x, y] of ring) { w = Math.min(w, x); e = Math.max(e, x); s2 = Math.min(s2, y); n = Math.max(n, y); }
+    return w <= e ? [[w, s2], [e, n]] : null;
+  };
+  // Popups open with keyboard focus when they come from the list, search or a keyboard; the opener gets focus back on close.
+  function openPopup(lngLat, html, label, {focus = false, opener = null} = {}) {
+    if (popup) { popupSuppressReturn = true; popup.remove(); popupSuppressReturn = false; }
+    popupOpener = opener || (focus ? document.activeElement : null);
+    const p = popup = new maplibregl.Popup({maxWidth:"320px", className:"mp-popup", focusAfterOpen:focus}).setLngLat(lngLat).setHTML(html).addTo(map);
+    const el = p.getElement();
+    el?.setAttribute("role", "dialog");
+    el?.setAttribute("aria-label", label || "Map details");
+    p.on("close", () => {
+      if (popup !== p) return;
+      popup = null;
+      const back = popupOpener; popupOpener = null;
+      if (popupSuppressReturn || !back) return;
+      const target = back.dataset?.mapItem ? document.querySelector(`[data-map-item="${CSS.escape(back.dataset.mapItem)}"]`) || back : back;
+      if (target?.isConnected) target.focus({preventScroll:true});
+    });
+    return p;
+  }
+  function showPopup(f, at, opts = {}) {
+    const label = f.layer.id === "risk-fill" ? f.properties.name : f.properties.title || f.properties.name || itemById(f.properties.id)?.title;
+    return openPopup(f.geometry.type === "Point" ? f.geometry.coordinates : at, popupHtml(f), label, opts);
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && popup && !e.defaultPrevented) { e.preventDefault(); popup.remove(); }
+  });
 
   function fallbackMap() {
     const fallback = $("mapFallback");
@@ -574,59 +694,125 @@
     c.gps = data.gps?.features?.length || 0;
     return c;
   }
-  function renderControls() {
-    const c = counts();
+  // The layer list is built once per set of available layers and then updated in place, so keyboard focus survives toggles.
+  let controlsSig = "";
+  const LOADED_KEY = id => id.startsWith("w-") ? "wire" : id.startsWith("aircraft-") ? "air" : id;
+  const ageShort = ms => { const m = Math.max(0, Math.round(ms / 6e4)); return m < 60 ? m + "m" : m < 2880 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
+  const shortDate = str => { const t = Date.parse(str); return Number.isFinite(t) ? new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"Asia/Dubai"}).format(t) : String(str || "").replace(/\s+\d{4}$/, ""); };
+  const EVENT_LAYERS = new Set([...WIRE, "maritime", "quakes", "natural", "aircraft-mil", "aircraft-emg", "outages"]);
+  function buildControls() {
+    const ids = LAYERS.filter(l => available(l[0])).map(l => l[0]);
+    const sig = ids.join(",");
+    if (sig === controlsSig && $("mapLayers").firstElementChild) return;
+    controlsSig = sig;
     const groups = [...new Set(LAYERS.map(l => l[1]))];
-    $("mapLayers").innerHTML = groups.map(g => `<fieldset><legend>${esc(g)}</legend>${LAYERS.filter(l => l[1] === g && available(l[0])).map(([id,, label, color]) =>
-      `<label class="ml-row"><input type="checkbox" data-map-layer="${id}" ${state.layers.has(id) ? "checked" : ""}>
-        <i style="--c:${color}"></i><span>${esc(label)}</span><small>${c[id] ?? 0}</small></label>`).join("")}</fieldset>`).join("") +
+    $("mapLayers").innerHTML = groups.map(g => {
+      const rows = LAYERS.filter(l => l[1] === g && available(l[0]));
+      return rows.length ? `<fieldset><legend>${esc(g)}</legend>${rows.map(([id,, label, color]) =>
+        `<label class="ml-row"><input type="checkbox" data-map-layer="${id}">
+        <i style="--c:${color}"></i><span class="ml-text"><span>${esc(label)}</span><em class="ml-age" data-ml-age="${id}"></em></span><small data-ml-count="${id}">0</small></label>`).join("")}</fieldset>` : "";
+    }).join("") +
       `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
        <div class="ml-legend ml-gps"><span>GPS interference (share of aircraft with degraded accuracy)</span><i style="--c:#ffea00"></i><small>2–10%</small><i style="--c:#ff1744"></i><small>over 10%</small></div>
-       <p class="ml-note">Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open.${data.gpsCoverage ? ` GPS layer: ${esc(data.gpsAircraft)} aircraft observations, ${esc(data.gpsCoverage)}.` : ""}</p>`;
+       <p class="ml-note" id="mapNote"></p>`;
+  }
+  const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  function layerStatus(id, n, week) {
+    const key = LOADED_KEY(id), loaded = Date.parse(data.loaded[key]);
+    const fresh = Number.isFinite(loaded);
+    if (id === "risk") {
+      const old = Number.isFinite(Date.parse(data.deskAsOf)) && Date.now() - Date.parse(data.deskAsOf) > 36 * 3600e3;
+      return {text:data.scoresAsOf ? `risk scores ${shortDate(data.scoresAsOf)}${old ? " · scores dated" : ""}` : "", warn:old};
+    }
+    if (data.errors[key] && !pending.has(key)) return {text:fresh ? "delayed · " + ageShort(Date.now() - loaded) : "unavailable", warn:true};
+    if (key === "air" && data.airStaleMs) return {text:`delayed · positions ${ageShort(data.airStaleMs)} old`, warn:true};
+    if (!EVENT_LAYERS.has(id) && id !== "gps") return {text:"", warn:false};
+    if (!fresh) return {text:pending.has(key) || !checked ? "loading…" : "", warn:false};
+    const label = {wire:"wire", maritime:"notices", quakes:"USGS", natural:"NASA", air:"ADS-B", gps:"GPS", outages:"Radar", fires:"FIRMS"}[key] || key;
+    if (!n && NATURAL.has(id)) return {text:`quiet in 7 d · ${label} ${ageShort(Date.now() - loaded)}`, warn:false};
+    if (!n && week) return {text:`none in ${state.window} (${week} in 7 d)`, warn:false};
+    if (!n && !NATURAL.has(id) && id !== "gps" && !id.startsWith("aircraft-")) return {text:`none in ${state.window} · ${label} ${ageShort(Date.now() - loaded)}`, warn:false};
+    return {text:`${label} ${ageShort(Date.now() - loaded)}`, warn:Date.now() - loaded > (key === "gps" ? 720 : 90) * 6e4};
+  }
+  function renderControls() {
+    buildControls();
+    const c = counts();
+    const week = {};
+    for (const i of [...data.wire, ...data.maritime]) if (Date.now() - i.time <= DAY7) week[i.layer] = (week[i.layer] || 0) + 1;
+    for (const box of $("mapLayers").querySelectorAll("[data-map-layer]")) {
+      const id = box.dataset.mapLayer;
+      if (box.checked !== state.layers.has(id)) box.checked = state.layers.has(id);
+      setText($("mapLayers").querySelector(`[data-ml-count="${id}"]`), String(c[id] ?? 0));
+      const st = layerStatus(id, c[id] || 0, week[id] || 0), age = $("mapLayers").querySelector(`[data-ml-age="${id}"]`);
+      setText(age, st.text);
+      age?.classList.toggle("ml-warn", !!st.warn);
+    }
+    setText($("mapNote"), `Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open. Earthquakes and natural events show the last 7 days whatever the time window.${data.gpsCoverage ? ` GPS layer: ${data.gpsAircraft} aircraft observations, ${data.gpsCoverage}.` : ""}`);
     view.querySelectorAll("[data-map-window]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapWindow === state.window)));
     view.querySelectorAll("[data-map-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapPreset === state.preset)));
-    $("mapLayerCount").textContent = state.layers.size;
-    $("mapStatus").textContent = eventStatus(timed().length);
-    if (compact()) {
-      const c = mapReady ? map.getCenter() : null;
-      const current = state.view || HOME;
-      const [lon,lat] = c ? [c.lng,c.lat] : current.center;
-      const zoom = mapReady ? map.getZoom() : current.zoom;
-      $("watchOpenMap").href = `#map/${state.window}/${state.preset || [...state.layers].join(".")}/${lat.toFixed(2)},${lon.toFixed(2)},${zoom.toFixed(1)}`;
-    }
+    const ws = $("mapWindowSel"), ps = $("mapPresetSel");
+    if (ws && ws.value !== state.window) ws.value = state.window;
+    if (ps && ps.value !== (state.preset || "custom")) ps.value = state.preset || "custom";
+    $("mapInView")?.setAttribute("aria-pressed", String(state.inView));
+    setText($("mapLayerCount"), String([...state.layers].filter(available).length));
+    updateStatus();
+    renderLegend();
+    updateOpenHref();
   }
-  function eventStatus(total) {
-    const enabled = [...state.layers];
+  function updateStatus() { setText($("mapStatus"), eventStatus(visibleItems().length)); }
+  function updateOpenHref() {
+    if (!compact()) return;
+    const c = mapReady ? map.getCenter() : null;
+    const current = state.view || HOME;
+    const [lon, lat] = c ? [c.lng, c.lat] : current.center;
+    const zoom = mapReady ? map.getZoom() : current.zoom;
+    $("watchOpenMap").href = `#map/${state.window}/${state.preset || [...state.layers].join(".")}/${lat.toFixed(2)},${lon.toFixed(2)},${zoom.toFixed(1)}`;
+  }
+  // Items inside the current map view, used by the "In view" toggle and the landing map's status.
+  const inViewOnly = () => state.inView || compact();
+  function visibleItems() {
+    const all = timed();
+    if (!inViewOnly() || !mapReady) return all;
+    const b = map.getBounds();
+    return all.filter(i => b.contains(i.pt));
+  }
+  function eventStatus(shown) {
+    const enabled = [...state.layers].filter(available);
     const feeds = [
       ["wire", "news wire", enabled.some(id => WIRE.includes(id)), 20],
       ["maritime", "maritime notices", state.layers.has("maritime"), 20],
       ["quakes", "earthquakes", state.layers.has("quakes"), 20],
       ["natural", "natural events", state.layers.has("natural"), 20],
       ["air", "aircraft", enabled.some(id => id.startsWith("aircraft-")), 20],
-      ["outages", "outages", state.layers.has("outages") && WORKER, 60],
-      ["fires", "satellite fires", state.layers.has("fires") && WORKER, 60],
+      ["outages", "outages", enabled.includes("outages"), 60],
+      ["fires", "satellite fires", enabled.includes("fires"), 60],
       ["gps", "GPS coverage", state.layers.has("gps"), 720],
     ].filter(([, , active]) => active);
     const limited = feeds.flatMap(([id, label, , maxAge]) => {
       const updated = Date.parse(data.loaded[id]);
       const stale = Number.isFinite(updated) && Date.now() - updated > maxAge * 6e4;
+      if (id === "air" && data.airStaleMs) return [`aircraft delayed (positions ${ageShort(data.airStaleMs)} old)`];
       if (stale || data.errors[id] && Number.isFinite(updated)) return [label + " delayed"];
+      if (pending.has(id)) return [];
       if (data.errors[id] || checked && !Number.isFinite(updated)) return [label + " unavailable"];
       return [];
     });
-    const hasEventLayers = enabled.some(id => WIRE.includes(id) || ["maritime","quakes","natural","aircraft-mil","aircraft-emg","outages"].includes(id));
+    const hasEventLayers = enabled.some(id => EVENT_LAYERS.has(id));
     if (!hasEventLayers) return "No event-list layers selected";
+    const total = timed().length;
     if (!total && (!checked || refreshing)) return "Checking event sources…";
-    const count = total ? `${total} mapped ${total === 1 ? "item" : "items"} · ${state.window} view` :
-      limited.length ? `No mapped items in available coverage · ${state.window} view` :
-        `No mapped items for selected layers · ${state.window} view`;
+    let count;
+    if (!total) count = limited.length ? `No mapped items in available coverage · ${state.window} view` : `No mapped items for selected layers · ${state.window} view`;
+    else if (inViewOnly() && mapReady) count = `${shown} in view · ${total} total · ${state.window} view`;
+    else count = `${total} mapped ${total === 1 ? "item" : "items"} · ${state.window} view`;
     return count + (limited.length ? ` · ${limited.join(", ")}` : "");
   }
+  let listHtml = "";
   function renderList() {
     // Emergencies first, then the newest reports; military aircraft follow the reports.
     const rank = i => i.layer === "aircraft-emg" ? 2 : i.layer === "aircraft-mil" ? 0 : 1;
-    const items = timed().sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
-    $("mapList").innerHTML = items.length ? items.map(i => {
+    const items = visibleItems().sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
+    const html = items.length ? items.map(i => {
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
       const label = `<i style="--c:${color}"></i><span class="mi-title">${esc(i.title)}</span>
@@ -636,78 +822,252 @@
       return source ? `<li><a class="map-list-source" href="${esc(source)}"${coverage ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
         `<li><div class="map-list-source">${label}</div></li>`;
     }).join("") : `<li class="mute" style="padding:12px">${esc(eventStatus(0))}.</li>`;
+    if (html === listHtml) return;
+    // Keep focus on the same row when the list is rebuilt under a keyboard user.
+    const focused = document.activeElement?.closest?.("#mapList") ? document.activeElement.dataset?.mapItem : null;
+    listHtml = html;
+    $("mapList").innerHTML = html;
+    if (focused) $("mapList").querySelector(`[data-map-item="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
   }
 
-  function setLayers(ids, preset = "") {
+  // ---------- legend ----------
+  let legendSig = "";
+  function renderLegend() {
+    const body = $("mapLegendBody");
+    if (!body) return;
+    const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
+    const sig = active.map(l => l[0]).join(",");
+    if (sig === legendSig) return;
+    legendSig = sig;
+    const rows = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label)}</li>`).join("");
+    body.innerHTML = `${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${active.length ? "" : "<p>No layers selected.</p>"}`;
+  }
+
+  function saveLayers() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({layers:[...state.layers], window:state.window})); } catch {}
+  }
+  function savedLayers() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      const ids = Array.isArray(s?.layers) ? s.layers.filter(id => LAYERS.some(l => l[0] === id) && available(id)) : [];
+      return ids.length ? ids : null;
+    } catch { return null; }
+  }
+  const matchPreset = set => Object.keys(PRESETS).find(k => { const ids = presetIds(k); return ids.length === set.size && ids.every(id => set.has(id)); }) || "";
+  function setLayers(ids, preset = "", remember = true) {
     const airBefore = ["aircraft-mil", "aircraft-emg", "gps"].filter(id => state.layers.has(id));
-    state.layers = new Set(ids); state.preset = preset;
+    state.layers = new Set(ids.filter(available)); state.preset = preset;
+    if (remember && compact()) saveLayers();
     render(); saveHash();
     // Fetch live air data when an air layer is newly switched on.
     if (["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id) && !airBefore.includes(id))) loadAir(true).then(render);
     if (WORKER && ((state.layers.has("fires") && !data.fires) || (state.layers.has("outages") && !data.loaded.outages))) loadWorkerLayers().then(render);
   }
+  function resetView(animate = true) {
+    userMoved = false; state.view = null;
+    fitTarget = compact() ? (scopeViews[watchScope] || scopeViews.all).bounds : MENA_BOUNDS;
+    if (mapReady) fitTo(fitTarget, {animate}); else fallbackMap();
+    saveHash();
+  }
   view.addEventListener("change", e => {
     const box = e.target.closest("[data-map-layer]");
-    if (!box) return;
-    const next = new Set(state.layers);
-    box.checked ? next.add(box.dataset.mapLayer) : next.delete(box.dataset.mapLayer);
-    const preset = Object.keys(PRESETS).find(k => PRESETS[k].length === next.size && PRESETS[k].every(id => next.has(id))) || "";
-    setLayers([...next], preset);
+    if (box) {
+      const next = new Set(state.layers);
+      box.checked ? next.add(box.dataset.mapLayer) : next.delete(box.dataset.mapLayer);
+      setLayers([...next], matchPreset(next));
+      return;
+    }
+    if (e.target.id === "mapWindowSel") { state.window = e.target.value; if (compact()) saveLayers(); render(); saveHash(); }
+    else if (e.target.id === "mapPresetSel" && PRESETS[e.target.value]) setLayers(presetIds(e.target.value), e.target.value);
+    else if (e.target.id === "mapRegion") {
+      const r = REGIONS.find(x => x[0] === e.target.value);
+      if (r && mapReady) { userMoved = true; fitTo(r[2]); }
+      e.target.value = "";
+    }
   });
+  function openItem(item, opener, focus = true) {
+    if (!map || !item) return;
+    const target = item.approx ? 4.6 : 6.5;
+    const duration = 900;
+    map.flyTo({center:item.pt, zoom:Math.max(map.getZoom(), target), duration});
+    afterMove(() => {
+      const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
+      showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""}, geometry:{type:"Point", coordinates:item.pt}}, null, {focus, opener});
+    }, duration);
+  }
+  // Runs fn once the camera stops; a timer covers moves that fire no moveend (already there).
+  function afterMove(fn, duration = 900) {
+    let done = false;
+    const run = () => { if (done) return; done = true; fn(); };
+    map.once("moveend", run);
+    setTimeout(run, duration + 500);
+  }
   view.addEventListener("click", e => {
     const w = e.target.closest("[data-map-window]");
     if (w) { state.window = w.dataset.mapWindow; render(); saveHash(); return; }
     const p = e.target.closest("[data-map-preset]");
-    if (p) { setLayers(PRESETS[p.dataset.mapPreset], p.dataset.mapPreset); return; }
+    if (p) { setLayers(presetIds(p.dataset.mapPreset), p.dataset.mapPreset); return; }
     if (e.target.closest("#mapLayerToggle")) {
       $("mapLayerToggle").setAttribute("aria-expanded",String(view.classList.toggle("ml-open")));
       return;
     }
-    if (e.target.closest("#mapHome")) {
-      state.view = compact()?scopeViews[watchScope]:HOME;
-      if (mapReady) map.flyTo({...state.view,duration:800}); else fallbackMap();
-      saveHash();
+    if (e.target.closest("#mapHome")) { resetView(); return; }
+    if (e.target.closest("#mapRefresh")) { refresh(true); return; }
+    if (e.target.closest("#mapInView")) {
+      state.inView = !state.inView; render(); return;
+    }
+    if (e.target.closest("#mapLegendToggle")) {
+      const open = $("mapLegendBody").hidden;
+      $("mapLegendBody").hidden = !open;
+      $("mapLegendToggle").setAttribute("aria-expanded", String(open));
       return;
     }
-    if (e.target.closest("#mapRefresh")) { refresh(true); return; }
-    const it = e.target.closest("[data-map-item]");
-    if (it && map) {
-      const item = itemById(it.dataset.mapItem);
-      if (!item) return;
-      map.flyTo({center:item.pt, zoom:Math.max(map.getZoom(), 5.5), duration:900});
-      map.once("moveend", () => {
-        const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
-        showPopup({layer:{id:layer}, properties:{id:item.id, color:TAG_COLORS[item.tag] || ""}, geometry:{type:"Point", coordinates:item.pt}});
-      });
-      if (matchMedia("(max-width: 900px)").matches) view.querySelector(".map-stage")?.scrollIntoView({behavior:"smooth"});
+    const zc = e.target.closest("[data-map-zoom-country]");
+    if (zc && map) {
+      const b = geoBounds(zc.dataset.mapZoomCountry);
+      if (b) { userMoved = true; fitTo(b, {maxZoom:7}); }
+      return;
     }
+    const it = e.target.closest("[data-map-item]");
+    if (it && map) openItem(itemById(it.dataset.mapItem), it);
   });
+  // Hovering or focusing a list row rings its marker on the map.
+  function highlight(id) {
+    const src = map?.getSource?.("highlight");
+    if (!src) return;
+    const item = id && itemById(id);
+    src.setData({type:"FeatureCollection", features:item ? [{type:"Feature", geometry:{type:"Point", coordinates:item.pt}, properties:{}}] : []});
+  }
+  const rowId = e => e.target.closest?.("[data-map-item]")?.dataset.mapItem;
+  view.addEventListener("mouseover", e => { const id = rowId(e); if (id && e.target.closest("#mapList")) highlight(id); });
+  view.addEventListener("focusin", e => { const id = rowId(e); if (id && e.target.closest("#mapList")) highlight(id); });
+  view.addEventListener("mouseout", e => { if (e.target.closest?.("#mapList")) highlight(null); });
+  view.addEventListener("focusout", e => { if (e.target.closest?.("#mapList")) highlight(null); });
 
   function refresh(force) {
     if (refreshing) return refreshing;
     $("mapRefresh").setAttribute("aria-busy", "true");
     data.errors = {};
-    refreshing = Promise.allSettled([
-      loadCore().then(render), loadLive().then(render), loadAir(force).then(render), loadWorkerLayers().then(render),
-    ]).finally(() => {
+    // Only the wire and hazard feeds hold the Refresh button; aircraft and the worker layers load in the background.
+    refreshing = Promise.allSettled([loadCore().then(render), loadLive().then(render)]).finally(() => {
       checked = true;
       refreshing = null;
       $("mapRefresh").removeAttribute("aria-busy");
       render();
       if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
     });
+    track("air", loadAir(force));
+    track("outages", WORKER ? loadWorkerLayers() : null);
     renderControls();
     if (!compact()) renderList();
     return refreshing;
   }
+  // Marks a background feed as loading so the status does not call it unavailable before it answers.
+  const pending = new Set();
+  function track(key, promise) {
+    if (!promise) return;
+    pending.add(key); if (key === "outages") pending.add("fires");
+    Promise.resolve(promise).catch(() => {}).finally(() => { pending.delete(key); if (key === "outages") pending.delete("fires"); render(); });
+  }
 
+  // ---------- fitting ----------
+  const fitPadding = () => {
+    const el = map.getContainer(), small = el.clientWidth < 520 || el.clientHeight < 340;
+    const pad = small ? 8 : 24;
+    return {top:pad, bottom:pad, left:pad, right:pad};
+  };
+  function fitTo(bounds, {animate = true, maxZoom = 9} = {}) {
+    if (!map) return;
+    map.resize();
+    map.fitBounds(bounds, {padding:fitPadding(), duration:animate ? 700 : 0, maxZoom});
+  }
+
+  // ---------- injected controls ----------
+  function injectControls() {
+    if ($("mapSearch")) return;
+    const bar = view.querySelector(".map-bar"), stage = view.querySelector(".map-stage");
+    const refreshBtn = $("mapRefresh");
+    const sel = (id, label, opts) => `<select id="${id}" class="map-sel" aria-label="${label}">${opts}</select>`;
+    refreshBtn.insertAdjacentHTML("beforebegin",
+      sel("mapWindowSel", "Time window", Object.keys(WINDOWS).map(w => `<option value="${w}">${w === "7d" ? "7 d" : w.replace("h", " h")}</option>`).join("")) +
+      sel("mapPresetSel", "Layer preset", Object.entries(PRESET_LABELS).map(([k, l]) => `<option value="${k}">${l}</option>`).join("") + `<option value="custom" hidden>Custom</option>`) +
+      sel("mapRegion", "Jump to region", `<option value="">Jump to…</option>` + REGIONS.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")) +
+      `<button class="btn sm" type="button" id="mapInView" aria-pressed="false" title="List only the events inside the current map view">In view</button>`);
+    stage.insertAdjacentHTML("beforeend",
+      `<div class="map-search"><input id="mapSearch" type="search" role="combobox" aria-expanded="false" aria-controls="mapSearchList" aria-autocomplete="list" aria-label="Search the map: places, countries, aircraft, headlines" placeholder="Search map" autocomplete="off" spellcheck="false">
+        <ul id="mapSearchList" role="listbox" aria-label="Map search results" hidden></ul></div>
+       <div class="map-legend"><button class="btn sm" type="button" id="mapLegendToggle" aria-expanded="false" aria-controls="mapLegendBody">Legend</button><div id="mapLegendBody" hidden></div></div>`);
+    initSearch();
+  }
+
+  // ---------- search ----------
+  const fold = v => String(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function searchResults(q) {
+    q = fold(q.trim());
+    if (q.length < 2) return [];
+    const out = [];
+    D.places.forEach(([name, lon, lat, ...aliases], i) => {
+      const terms = [name, ...aliases].map(fold);
+      const rank = terms[0] === q ? 0 : terms[0].startsWith(q) ? 1 : terms.some(t => t.startsWith(q)) ? 2 : terms[0].includes(q) ? 3 : terms.some(t => t.includes(q)) ? 4 : 9;
+      if (rank < 9) out.push({kind:i >= firstCountry ? "Country" : "Place", name, pt:[lon, lat], rank, group:0});
+    });
+    out.sort((a, b) => a.rank - b.rank || (a.kind === "Country" ? -1 : 1));
+    const res = out.slice(0, 5);
+    for (const a of data.aircraft.filter(a => state.layers.has(a.layer) && fold(`${a.title} ${a.reg} ${a.hex}`).includes(q)).slice(0, 2)) res.push({kind:"Aircraft", name:a.title, item:a, pt:a.pt});
+    for (const i of timed().filter(i => !i.live && fold(i.title).includes(q)).sort((a, b) => b.time - a.time).slice(0, 4)) res.push({kind:i.layer === "maritime" ? "Incident" : "Headline", name:i.title, item:i, pt:i.pt});
+    return res;
+  }
+  function initSearch() {
+    const input = $("mapSearch"), list = $("mapSearchList");
+    let results = [], active = -1;
+    const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
+    const paint = () => {
+      list.innerHTML = results.map((r, i) => `<li role="option" id="mapSearchOpt${i}" data-i="${i}" aria-selected="${i === active}"><small>${esc(r.kind)}</small><span>${esc(r.name)}</span></li>`).join("") || `<li class="none" role="presentation">No match on the map</li>`;
+      list.hidden = false; input.setAttribute("aria-expanded", "true");
+      if (active >= 0) input.setAttribute("aria-activedescendant", "mapSearchOpt" + active); else input.removeAttribute("aria-activedescendant");
+    };
+    const pick = r => {
+      close(); input.value = "";
+      if (!r || !map || !mapReady) return;
+      userMoved = true;
+      if (r.kind === "Country") {
+        const geoName = r.name === "UAE" ? "United Arab Emirates" : r.name;
+        const b = geoBounds(geoName);
+        if (b) fitTo(b, {maxZoom:7}); else map.flyTo({center:r.pt, zoom:5, duration:900});
+        const f = countryFeature(geoName);
+        if (f) afterMove(() => showPopup({layer:{id:"risk-fill"}, properties:f.properties, geometry:{type:"Polygon"}}, b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] : r.pt, {focus:true, opener:input}), 800);
+      } else if (r.item) openItem(r.item, input);
+      else map.flyTo({center:r.pt, zoom:Math.max(map.getZoom(), 7), duration:900});
+    };
+    input.addEventListener("input", () => { results = searchResults(input.value); active = -1; input.value.trim().length < 2 ? close() : paint(); });
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (list.hidden) { results = searchResults(input.value); if (!results.length) return; }
+        e.preventDefault();
+        active = results.length ? (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length : -1;
+        paint();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (list.hidden) results = searchResults(input.value);
+        pick(results[Math.max(active, 0)]);
+      } else if (e.key === "Escape") {
+        if (!list.hidden || input.value) { e.preventDefault(); close(); input.value = ""; }
+      }
+    });
+    list.addEventListener("mousedown", e => { const li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); pick(results[Number(li.dataset.i)]); } });
+    input.addEventListener("blur", () => setTimeout(close, 120));
+  }
+
+  // ---------- map ----------
   async function initMap() {
     await loadLibrary();
     if (!isActive()) return;
     styleDark = isDark();
+    const opts = state.view ? {center:state.view.center, zoom:state.view.zoom} : {bounds:fitTarget, fitBoundsOptions:{padding:8, maxZoom:9}};
+    if (state.view) userMoved = true;
     map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
-      center:state.view?.center || HOME.center, zoom:state.view?.zoom ?? HOME.zoom, minZoom:2.5, maxZoom:12,
-      cooperativeGestures:true,
+      ...opts, minZoom:1.5, maxZoom:12,
+      cooperativeGestures:compact(),
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
     $("mapHome").hidden = false;
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
@@ -717,9 +1077,28 @@
       mapReady = true;
       $("mapFallback").hidden = true;
       $("mapCanvas").classList.add("map-ready");
+      collapseAttribution();
+      if (!state.view) fitTo(fitTarget, {animate:false});
       render();
     });
-    map.on("moveend",()=>{if (compact()) renderControls();});
+    // The compact attribution control opens by default on small screens and covers the map; keep only its (i) button.
+    map.once("idle", collapseAttribution);
+    map.on("moveend", () => {
+      updateOpenHref();
+      clearTimeout(moveTimer);
+      moveTimer = setTimeout(() => { if (inViewOnly()) { updateStatus(); if (!compact()) renderList(); } }, 150);
+    });
+    // Re-fit when the container changes size (rotation, layout change) as long as the user has not moved the map.
+    if (window.ResizeObserver) {
+      let first = true;
+      resizeObs = new ResizeObserver(() => {
+        if (first) { first = false; return; }
+        if (!mapReady) return;
+        map.resize();
+        if (!userMoved && !state.view) fitTo(fitTarget, {animate:false});
+      });
+      resizeObs.observe(view.querySelector(".map-stage"));
+    }
     new MutationObserver(() => {
       if (isDark() !== styleDark && map) {
         styleDark = isDark();
@@ -728,6 +1107,12 @@
       }
     }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
   }
+  function collapseAttribution() {
+    const a = $("mapCanvas").querySelector(".maplibregl-ctrl-attrib");
+    if (!a) return;
+    a.classList.remove("maplibregl-compact-show");
+    a.removeAttribute("open");
+  }
   function enter() {
     if (fullMapActive()) readHash();
     if (!refreshTimer) {
@@ -735,8 +1120,9 @@
       refreshTimer = setInterval(() => { if (isActive() && !document.hidden) refresh(); }, 5 * 60e3);
     }
     if (map) {
-      if (state.view) map.jumpTo(state.view);
       map.resize();
+      if (state.view) { userMoved = true; map.jumpTo(state.view); }
+      else if (!userMoved && mapReady) fitTo(fitTarget, {animate:false});
       render();
     } else if (!initializingMap) {
       initializingMap = initMap().catch(() => {
@@ -748,9 +1134,13 @@
     const target = scopeViews[watchScope] || scopeViews.all;
     state.window = watchWindow;
     if (recenter) {
-      state.view = {center:target.center,zoom:target.zoom};
-      setLayers(PRESETS[target.preset],target.preset);
-      map?.jumpTo(state.view);
+      state.view = null; userMoved = false; fitTarget = target.bounds;
+      // On the first visit with the default scope, keep the layers the user chose last time.
+      const saved = !restoredLayers && watchScope === "all" ? savedLayers() : null;
+      restoredLayers = true;
+      if (saved) setLayers(saved, matchPreset(new Set(saved)), false);
+      else setLayers(presetIds(target.preset), target.preset, false);
+      if (mapReady) fitTo(fitTarget, {animate:false});
     } else render();
   }
   function route() {
@@ -762,14 +1152,19 @@
       popup?.remove();
       return;
     }
+    injectControls();
     if (view.parentElement !== next) {
       next.append(view);
       view.classList.remove("ml-open");
       $("mapLayerToggle").setAttribute("aria-expanded","false");
       popup?.remove();
+      listHtml = "";
+      state.view = null; userMoved = false;
       if (compact()) applyWatchFilter(true);
-      else state.view = null;
+      else fitTarget = MENA_BOUNDS;
     }
+    // Plain scrolling is only gated behind Ctrl on the compact card, where the page must stay scrollable.
+    try { map?.cooperativeGestures?.[compact() ? "enable" : "disable"](); } catch {}
     enter();
   }
   // Commands for the Ctrl+K palette: presets, layers, time windows, places and live aircraft.
@@ -783,16 +1178,45 @@
   }
   window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
   window.menaMapCommands = () => [
-    ...Object.entries(PRESET_LABELS).map(([k, label]) => ({g:"Map", t:`Map preset: ${label}`, s:`${PRESETS[k].length} layers`,
-      run:() => onMap(() => setLayers(PRESETS[k], k), `/${state.window}/${k}`)})),
+    ...Object.entries(PRESET_LABELS).map(([k, label]) => ({g:"Map", t:`Map preset: ${label}`, s:`${presetIds(k).length} layers`,
+      run:() => onMap(() => setLayers(presetIds(k), k), `/${state.window}/${k}`)})),
     ...LAYERS.filter(l => available(l[0])).map(([id,, label]) => ({g:"Map", t:`${state.layers.has(id) ? "Hide" : "Show"} layer: ${label}`, s:"Live map layer",
       run:() => onMap(() => { const n = new Set(state.layers); n.has(id) ? n.delete(id) : n.add(id); setLayers([...n]); })})),
     ...Object.keys(WINDOWS).map(w => ({g:"Map", t:`Map window: last ${w}`, s:"Show events from this period",
       run:() => onMap(() => { state.window = w; render(); saveHash(); })})),
+    ...REGIONS.map(([k, label, b]) => ({g:"Map", t:`Map region: ${label}`, s:"Fit the map to this region",
+      run:() => onMap(() => { userMoved = true; fitTo(b); })})),
     ...D.places.map(([name, lon, lat], i) => ({g:"Fly to", t:name, s:i >= firstCountry ? "Country on the live map" : "Place on the live map",
       run:() => flyTo([lon, lat], i >= firstCountry ? 5 : 7)})),
     ...data.aircraft.map(a => ({g:"Live aircraft", t:a.title, s:`${a.where}${a.reg ? " · " + a.reg : ""}`, run:() => flyTo(a.pt, 7)})),
   ];
+  // For tests and tooling: is every [lon, lat] inside the visible canvas?
+  window.menaMapDebug = {
+    inView:pts => {
+      if (!mapReady) return false;
+      const el = map.getCanvas(), w = el.clientWidth, h = el.clientHeight;
+      return pts.every(pt => { const p = map.project(pt); return p.x >= 0 && p.y >= 0 && p.x <= w && p.y <= h; });
+    },
+    zoom:() => mapReady ? map.getZoom() : null,
+    center:() => { if (!mapReady) return null; const c = map.getCenter(); return [c.lng, c.lat]; },
+  };
+
+  // Keyboard: R reset, L layers, F full map (from the landing card), / search. Esc closes a popup (handled above).
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
+    if (e.key === "/" && fullMapActive() && !typing && $("mapSearch")) {
+      e.preventDefault(); e.stopImmediatePropagation(); $("mapSearch").focus(); return;
+    }
+    if (typing || !view.contains(e.target) || !e.target.closest?.("#mapCanvas")) return;
+    const k = e.key.toLowerCase();
+    if (k === "r") { e.preventDefault(); resetView(); }
+    else if (k === "l") {
+      e.preventDefault();
+      const toggle = $("mapLayerToggle");
+      if (toggle.offsetParent) toggle.click(); else view.querySelector("[data-map-layer]")?.focus();
+    } else if (k === "f" && compact()) { e.preventDefault(); location.hash = $("watchOpenMap").getAttribute("href").slice(1); }
+  }, true);
 
   document.addEventListener("mena:view",route);
   document.addEventListener("mena:watch-filter",event=>{

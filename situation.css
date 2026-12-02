@@ -46,7 +46,7 @@
 
 .watch-grid{display:grid;gap:8px;margin-bottom:8px}
 .watch-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--watch-map-height:clamp(330px,43vh,435px)}
-.watch-panel-head{min-height:35px;justify-content:space-between;padding:5px 9px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.watch-panel-head{display:flex;align-items:center;gap:6px 8px;min-height:35px;justify-content:space-between;padding:5px 9px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .watch-panel-head h2{font-size:.88rem;line-height:1.15}
 .watch-panel-head a,.map-open-full{font-size:.77rem;font-weight:650;white-space:nowrap}
 .watch-feed-meta{padding:4px 9px;min-height:36px;border-bottom:1px solid var(--line)}
@@ -78,6 +78,6 @@ html.watch-active .inner{max-width:1600px}
 }
 @media(max-width:760px){
   .watch-grid{grid-template-columns:minmax(0,1fr)}
-  .watch-grid{--watch-map-height:250px}
+  .watch-grid{--watch-map-height:clamp(300px,55svh,420px)}
   .risk-events{max-height:none;overflow:visible}
 }

@@ -94,8 +94,8 @@ def features(scans):
     return out
 
 
-def main():
-    now = datetime.now(timezone.utc)
+def main(now=None):
+    now = now or datetime.now(timezone.utc)
     try:
         previous = json.loads(OUT.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
@@ -103,11 +103,10 @@ def main():
     reached, aircraft, cells = scan()
     scans = [s for s in previous.get("scans", [])
              if now - datetime.fromisoformat(s["at"].replace("Z", "+00:00")) <= WINDOW]
-    if reached:
-        scans.append({"at": iso(now), "aircraft": aircraft, "cells": {k: list(v) for k, v in cells.items()}})
-    if not scans:
-        print("No areas reached and no recent scans; leaving the file unchanged.")
+    if not reached:
+        print("No areas reached; leaving the file unchanged.")
         return 0
+    scans.append({"at": iso(now), "aircraft": aircraft, "cells": {k: list(v) for k, v in cells.items()}})
     data = {"version": 1, "generatedAt": scans[-1]["at"], "windowHours": WINDOW.total_seconds() / 3600,
             "scans": scans, "areas": f"{reached}/{len(POINTS)}",
             "aircraft": sum(s["aircraft"] for s in scans),
