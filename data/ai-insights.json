@@ -1,100 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T09:30:46Z",
- "expiresAt": "2026-12-02T12:30:46Z",
+ "generatedAt": "2026-12-02T10:30:51Z",
+ "expiresAt": "2026-12-02T13:30:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel-Iran Strike Fears and Reported Russian Missile Assistance",
+   "headline": "UAE withdraws from Quad peace talks on Sudan civil war",
    "what": {
-    "text": "Iran International, citing the WSJ, reports Russian experts are aiding Iran's missile program, while Gulf News reports Israeli war preparations have stoked fears of an Iranian strike.",
+    "text": "Bloomberg and Reuters report the UAE has withdrawn from the US-led Quad group alongside Saudi Arabia and Egypt, which had been seeking a ceasefire to end Sudan's civil war.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "why": {
-    "text": "Heightened strike alerts and expanding missile capabilities could prompt preemptive military moves or trigger fresh diplomatic and security countermeasures from regional and Western states.",
+    "text": "If the Quad mediation splinters, multilateral leverage over Sudan's conflict could diminish, potentially stalling regional ceasefire efforts and straining diplomatic ties with Washington.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Official statements or military posture shifts announced by Israeli authorities or Western governments addressing the reported Iranian missile developments.",
+    "text": "Subsequent statements or notices from the US, Saudi Arabia, or Egypt on continuing Quad operations or pursuing alternative diplomatic formats will clarify the forum's viability.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Mine Incidents and Oil Supply Concerns",
+   "headline": "Arabian Sea and Hormuz incidents heighten regional shipping risks",
    "what": {
-    "text": "Al-Monitor reports an oil tanker caught fire after hitting a mine in the Strait of Hormuz, and The Jerusalem Post reports two tankers exploded after striking a mine.",
+    "text": "Bloomberg reports EU forces boarded a suspected Russian tanker in the Arabian Sea, while The New Arab reports an oil tanker caught fire after hitting a mine in Hormuz amid Iranian transit warnings.",
     "refs": [
-     2,
+     0,
      3
     ]
    },
    "why": {
-    "text": "Anadolu Agency reports oil prices rose on supply fears; continued waterway hazards could prompt higher shipping risk premiums or strain regional workaround routes mentioned by Daily Sabah.",
+    "text": "If naval boardings and mine incidents multiply, commercial operators could face elevated transit security risks, altered shipping routes, or cargo disruptions across Gulf waterways.",
     "refs": [
-     4,
-     5
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Further navigation alerts by maritime authorities and volume reports tracking Middle East crude flows through Hormuz passage workarounds cited by AP News.",
+    "text": "Future maritime advisories, transit route notices, or naval reports concerning passage through Hormuz and the Arabian Sea will show whether shipping security deteriorates further.",
     "refs": [
-     2,
-     6
+     0,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.iranintl.com/en/202612024006",
-   "title": "Russia helping Iran toward missiles that could reach US and Europe - WSJ",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-02T09:18:37Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/eu-forces-boarded-russian-shadow-fleet-oil-tanker-in-arabian-sea",
+   "title": "EU Forces Boarded Russian Shadow Fleet Oil Tanker in Arabian Sea",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-02T09:59:17Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/could-israel-s-preparations-for-war-trigger-a-pre-emptive-iranian-strike-1.500768756",
-   "title": "Israel was ‘a step away’ from attacking Iran: Could Tehran now strike first?",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-02T09:14:30Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/uae-pulls-out-of-sudan-peace-group-over-difference-in-approach",
+   "title": "UAE Pulls Out Of Sudan Peace Group Over Difference in Approach",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-02T09:43:05Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/iran-says-tanker-catches-fire-after-hitting-sea-mine-strait-hormuz",
-   "title": "Iran says tanker catches fire after hitting sea mine in Strait of Hormuz",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-02T08:46:33Z"
+   "url": "https://www.newarab.com/news/uae-says-withdrawing-sudan-quad-group-immediately",
+   "title": "UAE says withdrawing from Sudan Quad group 'immediately'",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-02T09:36:46Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5TbHhicFBjRHlRRnJaVDg0WmRHS2wwd2VBcjBwSjAtR3BDZzRBUzVIaDFCbDlzYnJGNUFsWVhMTUxWWUphSHJVR29UVm9nQ2xxSEwtVDcyZjQtdkVYZWRtcFJOT0loZUVZdHc?oc=5",
-   "title": "Fifteen missing as cargo ship sinks in port, two oil tankers explode after striking mine in Hormuz",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-02T08:31:58Z"
+   "url": "https://www.newarab.com/news/iran-says-tanker-catches-fire-after-hitting-sea-mine-hormuz",
+   "title": "Iran says tanker catches fire after hitting sea mine in Hormuz",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-02T09:15:32Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQY1RTQ3NCM082VENtU0NkNDFNTUJUWU5oN0MxRXlZRG42OTNBcXZJNkZTdUNLWUxBR3Uxa1gzQ05pUXBDclJ2X3F5Qmpaem1IS1YwOUZaaGx0cTdZclYyZXBMMXRVd1k5bzB1SHVqVFJ0MTE0NTRqejlwMVVSdmd2Y1FLLVhEUEFKNGt2SkdNQ245WVBEQ2tQQzZBUWVoelhXaUdfTUtR0gGrAUFVX3lxTFBKWngtdkxBYldIcXRzVWpRMmYxSTZ2eGNjX3ljcWRJRWctWkpTb1JLSmVYTUFUSEEtcElrWDNtQjltVmxqNkpxTlBZczZ1SDJTS1FRQ090cWxMRVgxTE5iZ0gzQnhIbWFCckN5VEZVMFItVUFxS1Fvb2x2bFpqMHlkc1FPbXZpNHpudzJ2b2RRU0lVOUNCZllrUmk2Y2VBdXNaNWs3ekV4OG5Hcw?oc=5",
-   "title": "Hormuz workarounds keep Mideast oil flowing, but risks mount | Daily Sabah",
-   "publisher": "Daily Sabah (via Google News)",
-   "publishedAt": "2026-12-02T08:22:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUzVWTE5fb04wTW5zY09TNzhZcjlDWVhIaGRfbXJLcmc5RVJldV94SDRjOUxmYnY1SnFsdDZxazB0T1VubUUwT3NDY3QwMm5LLXJDVC0wLW02RjRjWVVlNEs1b3o5eEtVdUR1SFZuT1pkeXJUcUlBQ3RmdmtSd052WmM4dDhfV1NYeHVwdEpQVXp4QWFIUjhYNkRfUdIBowFBVV95cUxOM3h5S09ocmswR1czRU9CY2NzdTAyakF1cHJfaHZ5WVF2SGVHWkQ2ODg4LWdBVTZpSFcxUUVvME5XOXRrVTZhREpkVU13WjI0WDkwM0JsRzJYbjBiRXYtLS1QRGRrLTFZUFZ0bmtBZkdTN1Vtb0V0YzlpdlJMeWYwYUJuaENMMlA0ZTdjMlV5ODdWRHhTcGNJeG5TNWFTQTN2cmFB?oc=5",
-   "title": "Oil prices rise amid Strait of Hormuz supply concerns",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-02T07:30:16Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSVE5aHFaa3FOOXlnNDg5U1ZYVmxtR09PZVlqOTM5OUxiMnFUOS1ucWk2a3RWWHdvY3lFMDJhRXFVclpZU3Z4aGM5MnRGSUFuOVlkQzdLT2oxYjZTU2VNZjM0aXA4NEc3ZHhZdjJkVTZEZ2poUG9xY3p0MnN6WHB3Q2FhV3JmNk5LNEJlc0pidlNhaV80NUYwTFVZUXBKNjlIa1k4?oc=5",
-   "title": "Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-02T07:19:00Z"
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbERra1JLME1zWTJQZ0xKRHZQTG9aWTZYOE9zUDR1SmExR053Z0EzeUJqSXRCU1JSdnUxNHdrQmpYRFFLcnoxQmJxN2F5V05PZEdFRGNKMzR6bDVXYVl1X3hWSG44cUtFYWpSN0ZDYzRsWmJweDdGSFRtYWx3WkJlUTVScV9ZS2lDblg0bm9LeS1tQWhoX3NPTlZ6azdOVjBvRmNHRQ?oc=5",
+   "title": "UAE withdraws from Quad grouping set up to end war in Sudan",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-02T09:15:07Z"
   }
  ]
 }
