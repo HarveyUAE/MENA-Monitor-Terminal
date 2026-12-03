@@ -8,6 +8,7 @@ on:
     paths:
       - scripts/fetch_feeds.py
       - scripts/archive_briefings.py
+      - scripts/sync_desk.py
       - .github/workflows/refresh-headlines.yml
   workflow_dispatch:
 
