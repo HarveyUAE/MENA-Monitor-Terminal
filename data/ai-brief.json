@@ -1,133 +1,136 @@
 {
  "version": 2,
- "generatedAt": "2026-12-02T19:05:31Z",
+ "generatedAt": "2026-12-03T01:15:56Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-02",
-  "title": "Hormuz Tanker Attacks Escalate; US Opens Syria Aid as Gulf Tensions Mount",
-  "bottomLine": "Maritime security in the Strait of Hormuz deteriorated sharply after an LNG tanker was struck by a projectile and Iranian forces reported multiple mine detonations, keeping upward pressure on energy markets. Meanwhile, the United States signaled a major policy shift by clearing Syria for US military aid, while playing down immediate retaliatory action against Iran.",
-  "onePara": "Fresh attacks on commercial shipping in the Strait of Hormuz—including a projectile strike on an LNG carrier and conflicting Iranian reports of sea mine explosions—have sustained an oil price rally after Gulf export volumes dipped in November. Although a US Army investigation revealed an Iranian drone evaded defenses to kill six soldiers in Kuwait, US statements indicated no immediate appetite for direct military action against Tehran. In parallel, Washington authorized Syria to receive US military assistance, Lebanon witnessed street unrest over moves to disarm Hezbollah, and the UAE walked away from US-led Sudan peace talks.",
+  "date": "2026-12-03",
+  "title": "Hormuz Shipping Under Fire as Iran Threatens Regional Energy Infrastructure",
+  "bottomLine": "Maritime security in the Strait of Hormuz deteriorated further following mine strikes and a projectile hitting an outbound LNG carrier, while Tehran warned it will destroy regional energy hubs if attacked. Meanwhile, Washington moved to clear military aid to Syria as domestic political battles intensify over US war powers.",
+  "onePara": "Commercial maritime transit through the Strait of Hormuz faced mounting disruption following a projectile strike on an LNG carrier and Iranian reports of tankers striking naval mines. Senior Iranian officials warned of strikes against regional energy hubs if Iranian infrastructure is targeted, even as Gulf oil exports declined and global crude prices rallied. In Lebanon, street clashes between Hezbollah supporters and security forces entered a second day amid tensions over smuggling prosecutions and disarmament. Concurrently, the United States cleared military assistance for Syria, while the UAE withdrew from a US-led Sudan peace mechanism.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains the desk's baseline scenario at a roughly even chance (48%), supported by US statements indicating no immediate military action against Iran despite acknowledged defense penetrations in Kuwait.",
+    "t": "An armed US–Iran stalemate remains the most likely trajectory (48%), with renewed full-scale war unlikely (32%) as US political talks attempt to restrict further escalation.",
     "conf": "moderate"
    },
    {
-    "t": "Renewed full-scale war remains unlikely (32%), as key regional actors and Western authorities focus on deterrence, missile defense testing, and measured economic adjustments.",
+    "t": "A formal Saudi–Houthi truce is unlikely (15%) in the near term as Riyadh vows firm responses to continued strikes and appeals for UN terrorist designations.",
     "conf": "moderate"
    },
    {
-    "t": "Persistent maritime incidents in the Strait of Hormuz are very likely to sustain elevated tanker risk premiums and prolong pressure on Gulf oil exports.",
-    "conf": "high"
-   },
-   {
-    "t": "Regional conflict de-escalation is unlikely in the near term given rising cross-border attacks in Yemen, street-level pushback to disarming Hezbollah in Lebanon, and stalled peace mediation in Sudan.",
+    "t": "Contained attrition in regional waters is likely (50%), with persistent projectile and mine attacks continuing to disrupt commercial shipping lanes.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Strait of Hormuz and Energy Disruptions",
+    "h": "Shipping and energy",
     "points": [
      {
-      "t": "UKMTO and regional media reported an LNG tanker was struck by an unknown projectile while transiting outbound through the Strait of Hormuz, with crew members confirmed safe.",
+      "t": "An outbound LNG carrier was struck by an unidentified projectile in the Strait of Hormuz, according to UKMTO and gCaptain reports.",
       "s": [
        0,
-       1,
-       2
+       1
       ]
      },
      {
-      "t": "Iranian official accounts gave conflicting explanations, with the regular navy claiming a tanker caught fire after hitting a sea mine in a prohibited area, while the IRGC claimed two tankers caught fire from mines.",
+      "t": "Iranian naval and IRGC statements claimed tankers caught fire after hitting sea mines in prohibited zones in the eastern Strait of Hormuz.",
       "s": [
-       3,
-       4
+       2,
+       3
       ]
      },
      {
-      "t": "Attacks on shipping kept crude prices rising as November Gulf oil exports edged down amid near-record levels of maritime incidents.",
+      "t": "Tehran threatened to destroy regional energy hubs if its own facilities are targeted, while Reuters noted November Gulf oil exports edged down amid elevated vessel strikes.",
       "s": [
+       4,
        5,
        6
       ]
      },
      {
-      "t": "In northern Iraq, the Khor Mor natural gas field is scheduled to restart production within days after being offline for more than three weeks following a drone attack.",
+      "t": "Oil prices extended gains on Gulf supply fears, while US oil majors Exxon and Chevron held back capital spending to focus on debt and shareholder returns.",
       "s": [
-       7
+       7,
+       8
+      ]
+     },
+     {
+      "t": "Iraq's Khor Mor gas field is expected to restart within days following a recent attack, according to Bloomberg.",
+      "s": [
+       9
       ]
      }
     ]
    },
    {
-    "h": "Regional Military and Security Developments",
+    "h": "Regional conflict and security",
     "points": [
      {
-      "t": "A US Army inquiry concluded that an Iranian drone that killed six soldiers in Kuwait had successfully evaded US air defenses.",
-      "s": [
-       8,
-       9
-      ]
-     },
-     {
-      "t": "US official Marco Rubio stated that Washington will defend forces in the Gulf but sees no current need for military strikes against Iran, even as the US Treasury published new Iran-related sanctions designations.",
+      "t": "Hezbollah supporters clashed with Lebanese security forces and blocked roads in Beirut for a second day over the prosecution of 13 alleged smugglers, amid broader tensions over disarming the group.",
       "s": [
        10,
-       11
-      ]
-     },
-     {
-      "t": "Israel's defense ministry announced successful tests of its Arrow-4 interceptor, accelerating deployment based on operational lessons from the Iran conflict.",
-      "s": [
+       11,
        12,
        13
       ]
      },
      {
-      "t": "Russia accused Ukraine of staging maritime drone strikes against Russian naval vessels off Libya from the coast of NATO member Albania, sinking one warship and damaging another.",
+      "t": "Saudi Arabia pledged a firm response to Houthi attacks and urged the UN Security Council to designate the militia as a terrorist group as the UN envoy warned Yemen faces a downward spiral.",
       "s": [
        14,
-       15,
-       16
+       15
+      ]
+     },
+     {
+      "t": "Russia accused NATO member Albania of facilitating Ukrainian drone strikes that damaged and sank Russian vessels off the coast of Libya.",
+      "s": [
+       16,
+       17
+      ]
+     },
+     {
+      "t": "Israeli authorities carried out demolitions of six unauthorized settler outposts in the West Bank following international condemnation of attacks on Christian churches.",
+      "s": [
+       18,
+       19,
+       20,
+       21
       ]
      }
     ]
    },
    {
-    "h": "Diplomatic Shifts and Internal Flashpoints",
+    "h": "Diplomacy and governance",
     "points": [
      {
-      "t": "US President Donald Trump determined Syria is eligible to receive US military assistance, marking a major step toward normalizing bilateral ties.",
-      "s": [
-       17,
-       18,
-       19,
-       20
-      ]
-     },
-     {
-      "t": "Supporters of Hezbollah staged demonstrations in Beirut as Lebanese government efforts to disarm the group triggered public street tensions.",
-      "s": [
-       21,
-       22
-      ]
-     },
-     {
-      "t": "The UAE withdrew from the US-led Sudan peace group, citing a lack of international consensus as the civil war grinds on.",
+      "t": "The Trump administration cleared Syria to receive US military assistance, marking a major step toward normalizing relations following the fall of Bashar al-Assad.",
       "s": [
        23,
-       24
+       24,
+       25,
+       26
       ]
      },
      {
-      "t": "Israeli forces dismantled six unauthorized settler outposts in the West Bank following international outcry, including sharp condemnation from Pope Leo XIV over attacks on Christian sites.",
+      "t": "The UAE withdrew from the US-led Sudan peace group, citing a lack of consensus as fighting continues and the UN warns of acute famine risks across Sudan, South Sudan, and Somalia.",
       "s": [
-       25,
-       26,
        27,
-       28
+       28,
+       29
+      ]
+     },
+     {
+      "t": "Lebanon extradited Syrian General Bassam al-Hassan to France over his alleged complicity in the August 2013 chemical weapons attacks.",
+      "s": [
+       30
+      ]
+     },
+     {
+      "t": "US congressional negotiations over a government shutdown intensified as Democrats sought legislative limits on military actions against Iran.",
+      "s": [
+       31
       ]
      }
     ]
@@ -135,38 +138,32 @@
   ],
   "implications": {
    "investors": [
-    "Heightened projectile and mine threats in the Strait of Hormuz will maintain elevated war-risk insurance premiums for crude and LNG liftings.",
-    "The planned resumption of Iraq's Khor Mor field will relieve severe gas feed constraints in the Kurdistan region."
+    "Heightened tanker war risk in the Strait of Hormuz will sustain elevated maritime insurance premiums and support crude price volatility.",
+    "US upstream majors remain committed to capital discipline and shareholder payouts over production growth despite elevated oil prices."
    ],
    "policy": [
-    "Washington's clearance of military assistance to Damascus represents an opening to re-engage Syria and peel it away from Iranian influence.",
-    "Lebanese internal security forces face severe destabilization risks if official pushes to disarm Hezbollah continue to trigger urban unrest."
+    "The clearing of US military assistance to post-Assad Syria signals a significant shift in Washington's Levant policy aimed at stabilizing Damascus.",
+    "The UAE's departure from the US-led Sudan peace platform weakens multilateral leverage to resolve Sudan's worsening humanitarian crisis."
    ]
   },
   "watch": [
-   "Further claims or physical verification regarding sea mine deployment in the Strait of Hormuz.",
-   "Official US congressional and regional reaction to the White House determination authorizing military assistance to Syria.",
-   "Operational restart timeline and output levels at Iraq's Khor Mor gas facility.",
-   "Beirut street demonstrations and potential clashes over Lebanese state moves against Hezbollah weapons.",
-   "Diplomatic fallout from the UAE's formal exit from the Sudan peace mechanism."
+   "Further retaliatory strikes or mine deployment by Iranian forces targeting Strait of Hormuz commercial traffic.",
+   "Outcome of US congressional shutdown negotiations regarding war powers restrictions on military operations against Iran.",
+   "Security dynamics in Beirut following consecutive nights of clashes involving Hezbollah supporters.",
+   "Restart operations and supply resumption at Iraq's Khor Mor gas field."
   ],
   "questions": [
-   "Did the incident in the eastern Strait of Hormuz involve naval mines laid deliberately by Iranian forces or an unguided loitering projectile?",
-   "What specific categories of US military assistance will be authorized for Damascus under the new presidential determination?",
-   "How does the Lebanese cabinet plan to enforce Hezbollah disarmament without triggering wider armed street conflict in Beirut?"
+   "Will maritime insurers suspend coverage for vessels transiting the Strait of Hormuz following mine strikes and projectile damage?",
+   "What specific conditions will govern the initial delivery of US military assistance to Syria?"
   ],
   "sources": [
    {
+    "t": "gCaptain: LNG Carrier Struck by Projectile in Strait of Hormuz",
+    "url": "https://gcaptain.com/lng-carrier-struck-by-projectile-in-strait-of-hormuz/"
+   },
+   {
     "t": "UKMTO: UKMTO #229 · Attack · Strait of Hormuz",
     "url": "https://www.ukmto.org/recent-incidents#8691109d-7385-4cce-8b5e-6c0595755e1c"
-   },
-   {
-    "t": "Gulf News: Middle East war: 9 things UAE residents need to know tonight, December 2",
-    "url": "https://gulfnews.com/uae/middle-east-war-9-things-uae-residents-need-to-know-tonight-december-2-1.500769170"
-   },
-   {
-    "t": "Gulf News: Two Indians among crew safe after projectile attack on tanker in Strait of Hormuz: Indian minister",
-    "url": "https://gulfnews.com/world/mena/two-indians-among-crew-safe-after-projectile-attack-on-tanker-in-strait-of-hormuz-indian-minister-1.500769112"
    },
    {
     "t": "Al-Monitor: Iran says tanker catches fire after hitting sea mine in Strait of Hormuz",
@@ -177,40 +174,52 @@
     "url": "https://www.thenationalnews.com/news/mena/2026/12/02/live-iran-war-saudi-arabia-houthis/"
    },
    {
+    "t": "Al Jazeera English: Iran war live: Tehran threatens to hit regional energy hubs if attacked",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked?traffic_source=rss"
+   },
+   {
+    "t": "Reuters (via Google News): Iran threatens to destroy regional energy infrastructure if its own facilities are attacked",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNeUswaU10bzFLcVFiUXB4MEtidi1ZOWs0Wk03c0xvYVIzd3V1U1NLMEVvQVpDcUlXYzAwUmkweDQzSy1JX24xLWpBUG00LVE5OWZMWE5HaG5NVzZVQ3pYRDZWYlRFTWV1eEtkQThldGNEWnktOTRxYUZ6WE1iWDJXakVMZWpxaGFsRGthNWxNWjh6aXRPN1lxNHVxSy15MERJZVR6czZmSjRkZHVucmZORWJBaEJuLXhMUlNETjJyV281ZXh2YURmRC1uY1V6QQ?oc=5"
+   },
+   {
     "t": "Reuters (via Google News): Gulf oil exports edge down in November as ship attacks stay near record high",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY1ZCTnhCbGRFOGljUWhYSXFtOHA1cXY0X2Q5QkNuVmJlamtJcmJ5UG5xZlVxTjdzTUFSWWQwNjdOMUxxWm92VDFNQ0dCa0h0dGU2LUhuQzhfbWt4OFNvX0ExcGc5WGxybDhMM1hNVGNxX2hVM1R0Tnl3RWIyUDVLX09YN3RGa1I0MllkaVJ0R3lvazMyb1lUN3k5VTRGSVVXU0g5SFUteTYwUlR0eUtBMXpvMXliaDB5VWRzejJnZw?oc=5"
+   },
+   {
+    "t": "Financial Times: Exxon and Chevron hold back on capital spending despite Iran war windfall",
+    "url": "https://www.ft.com/content/73bd2124-1ac6-4db8-9c84-5ae95a10d6de?syn-25a6b1a6=1"
    },
    {
     "t": "Khaleej Times (via Google News): Oil extends rally as mounting attacks on Gulf shipping raise supply concerns",
     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcFZCS09MdTZ0UGkwY2JJVUZoZzJtNU1DTldPdElpTHREQWdocW5IYk5pT1B5ME15X2xRRXNNUUNhZmMtek1sQlU3VGNKYl9COXNDU3NoX1hqOTBhZk9pMnluNDJNV3lYRGpHWGIxT1habFhRSHFRdkw2Ui0wWmdVZlhJNEo2eHdaY3lHdU5aa2VYcklBLUxfTzlhNWhQRWF4QjhFUjN6NWVHeHkzMW12OGZsNmU4ZG8xZW0tOXpB0gHGAUFVX3lxTE1RTTEzVmVNLTJZVm04MWtjWjVWVENQZk1lNnhJcjhNYXlVa09nTkdFRzlEajBpU1lnVUMzQ3ZuN190RC1Wa2ppMmMyaFpweElpWmxRelN1MVMzZlJfb2pfeC1LTGJMak1Kc3F6UFVaQmxEeW5MMXF0eFhodU50LThLTktLSzJ1bnhhM0RhUHVTRW1kbk5iS0oxRFJOOThtTXZRdXBUTElEWUpkd1NvcVViV0VfVGZIdmU5eVAxY0ljQ2QzM0o5QQ?oc=5"
    },
    {
-    "t": "Bloomberg: Iraq’s Khor Mor Gas Field Seen Restarting in Days After Attack",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-02/iraq-s-khor-mor-gas-field-seen-restarting-in-days-after-attack"
+    "t": "Bloomberg (via Google News): Iraq’s Khor Mor Gas Field Seen Restarting in Days After Attack",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNT0h2ejVSSnFOQWJoRjg4bHY4ak9iNkhRdWRKblVqZWpUYnB6Vl9zZjY4VF81ZVE0c0pfMDVwc2MwZlM3LXhqVE5XN1FjVGsweGg2eU51T1NhTVZEdk1WNGhLOXY0eXN5aDdSWEgxYTJVUHl2SUNVdE5fQW5mVmZ0M2J2dmF2dFFVZ3JFZVhaNmNNMFJBSk5DQkV2RkNTcVV3RUYwZjlGVXRBbVd0bEQ1ZUQ1VQ?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Iranian drone that killed 6 soldiers in Kuwait evaded US defenses, Army inquiry says",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOWRMU21LVC1uTGNvQTE2MDV0WXVYQXZfVWtVTFp5WDdSd1BsZWNFN2FCWm1MSkVqc0lIM0VSNG82VTFORUxNY0xCeHRmWjdfSG1BaThhNmxzX2tzSURzOUZMUkFrUmRlZ2R5b2pibHljX2xoeWJsYjdSYXlCblJKRE1FRFpBckhuaWxkZjloaTJTUm4zYzA4N2JMdGVVVFoweVhESDhCckRDdmxtUDJtNDR4S3IyWTFIS1BhNFl4QQ?oc=5"
+    "t": "AP News (via Google News): Clashes between Hezbollah supporters and Lebanon security forces erupt for second day in Beirut",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcl96azBTZ3ZoSXNZQnNkNGxuRzQ0dk85QmxNYW5uTTBJbVJwVnk3eXZnME0zeFVDZ3ladjROeDVKd0lhTWxWc19GQUxJU1RaNUFIM012SzVhOHdBMUYwSW9oajBlYW94TWY4TmVJSGdaaUlSSW5xN0Y1a0pldDJ0QUdVbU1iWVNZZVBYZV9MX0l3MFVfWFE0bEVkVTBvb3RJVlliVmc5SFctQ3oxVEZDVVJ0ckU4bXgwVnZpMVNuc2VqODVTaXBCRlRxZEkxbm1xaW5oZFBJc0xPQ3BPVS1zcHNRR24xeF9J?oc=5"
    },
    {
-    "t": "AP News (via Google News): Iranian drone that killed 6 soldiers in Kuwait evaded US defenses, Army inquiry says",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSmxRQmVpdjJLWFhnTmJZNzR1ekZJT2E2ZGRMaEhaUVNSbmFNdXZhYTFOT09TSzZ6OVpRNk5TNElxTHZCQlpMVVVSOEJyMzRPMTVnZE5GQTRwUWU1bGVfYWQwSUdkNUtWTTltLUVxS3Ztd3BtM3NjdzJYSjMxTWRhT2Z2SFJUb2t6SmFGM0lWcFBCbk40eDR0Z2lvMG1TakM5eUZmaHpyckVqYmFE?oc=5"
+    "t": "Al-Monitor: Hezbollah supporters protest in Beirut for second evening",
+    "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-protest-beirut-second-evening"
    },
    {
-    "t": "OFAC: Iran-related Designation",
-    "url": "https://ofac.treasury.gov/recent-actions/20261202"
+    "t": "Arab News (via Google News): Hezbollah supporters block roads, clash with soldiers in Beirut for second day",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNDF2YTF4SzRjVWpWaF9oaWE5N0FnUDhjZnVXRGdoaFBXX0RwUnBhNl9VVlRrdDgyU2xmbjQ4LTdmc2k2VkFqckhpV1FaUFlPNDFfdThEeXRDQnhyN1JXdHFsOVNoT2Nic2xkMzVkdnducWFJOWYyQ3R3anpEcU8yMm0tcE1mSklaSUU3WHJTWXBpMzU0Rzh3R0VDbTBYb1poZ0RDS3RiUjhKTnRlcnN3U2FoS3dQY2hjS0NkTXB3NA?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Rubio: US will protect troops in Gulf but no need for action against Iran for now",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYkFhRFo0akhnUl9ES09lTVJNcVFkWlczSnVQUWxPWXFwUFUxZWpiRXBaR1VIZ3h6aEJJd2NRb0syMUZrYjlTWUtlR2MyVDZHZ3dlb1AyT0lYcElTSVRTMEk2V2pGYnJ4TlZMckowRnRYTWktRk1xWGhYOW9JNTZXOTFSdlpRYy11NXcwN1VLTGx4M2MySzZNbFVmd1Z6Njc1REk0UTdDdkRzNlR0U3B6SThDNGVjaVI1SXJXYXAxZk5DS3c?oc=5"
+    "t": "The New York Times (via Google News): Lebanon’s Push to Disarm Hezbollah Spills Into Beirut’s Streets",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZXNNenJpbXVIdmpWYm1sYWVKV0RsZkJuS1EzRWhyZXdGRWcxVGJyS05nanh3ZXA5X1JzSkh2OUdJcVZKSUtEZXIxRlM1Y2gzQ3FlQUFpeGx3RjJaR2M5dXFBaklNbnR3QXRrZlg3LXpDeF9wWFJzUUEwa0NTRjZ0ajhxVi1RMEt6SmRJdjNBQnNRTTRD?oc=5"
    },
    {
-    "t": "Gulf News: Lessons from the Iran war: How Arrow 4 will strengthen Israel’s missile shield",
-    "url": "https://gulfnews.com/world/mena/lessons-from-the-iran-war-how-arrow-4-will-strengthen-israel-s-missile-shield-1.500768941"
+    "t": "Arab News (via Google News): Saudi Arabia vows firm response to Houthi attacks, urges UN Security Council to label militia ‘terrorist’",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObkRuM3NwT0pBaDJUeUpsTHhyNVBFOFRuNEdHbHgtZ25mQy1fdE9qdWFnSTlHbTZqM0hrb1VLeF9zOVNJSzdUZENvamRZclN6QU4zcjE1a0RfdVViYUF1Qks4dVdYT3c1MDd5TVN3TWdoRWRsT19aQVVOVk5abTlLMDdKdmtscUgyUUdocGpXU043Z2cxQmZ4R19UTEMyb29SYnZXQlFwVDR3QzZ4SjZzV1BSYTEtRU1wa2RWRXZuV2stdEE3M3NMVF9SWkpXcGg2TFNEYXExT0gxWmowdC02Tg?oc=5"
    },
    {
-    "t": "Al-Monitor: Israel says tests of new Arrow-4 missile defence system a success",
-    "url": "https://www.al-monitor.com/originals/2026/12/israel-says-tests-new-arrow-4-missile-defence-system-success"
+    "t": "Arab News (via Google News): Yemen in ‘dangerous downward spiral’ as war spreads and attacks on Saudi Arabia rise, UN envoy warns",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaVFKTHFOVDFUazBBd2EwQzg5YU5qZ2lpSmNmQ2FmZWlFOUtFU2VCekxidEhKaVJja2FEcWJ0RDRkTU55a0N5UVEtZjZXeXA4NkdITWdlakhLbzgxMmxTalZtdXRxS2I3aTM4SmZ6dG40YkdaVVNLcHp6eHFaMGd4bmpXM3NrU3AzU19fczBPaEJQMnZaM1piVWhsUENBRkdwVG90UTkzVkJwa2pmdlpDc1Jfd3duNUZTeEhZUGhYU2hQWmg5SHdCNzg2Mm5lbm0tbHFpT2puVkN1QQ?oc=5"
    },
    {
     "t": "Financial Times: Russia accuses Nato member Albania of aiding Ukraine’s warship attack",
@@ -221,40 +230,16 @@
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNME9SSzY4TVZ5NG8tcTl2SmVTazdNRVdvR3dhNEVrNEFJQzEzeW9uYVMxV0VFLXk1YkNlTGkxSVRfbHVJcGVjel94UFBXVGtiaG9MVEtrU1A3YVZpVEgwR0VGUDRXc2lHNXZoZVg5SDFTRFZINzRFNWMzYW8zdVUydENSZzdfcXo1NGtPQzFwMW5WZzlSQTVGc3BzeGZTdk11Q3dnbEFhand4SXJOaGFnYVVKa2ZRUC1GSFZyMnV3UQ?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Russia says Ukraine used Albanian coast for attacks on Russian vessels off Libya",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZ0RBZ044WTdWbHpZN2ZBNTQybDBNMGdKXzRTYTNwYmlnRUJhZklPSTFYSUpjcVFYTkNCS09Lb21MOGJOcHdrUlJ0cGJOUXFrYkViVDk3RkdUcDgwaGxMMkpUTktsN2ZPaHFiUktLZjk4emFiU1Q0U1h2aWFxam94YjdpaktrdDU5UGZ3RFZSam85ZEg1bUpUNG9Wd2xJeENyZ1FDNFc0VEFibEI4V1VWVV9tWW1lZUJZTFY4?oc=5"
+    "t": "Asharq Al-Awsat (via Google News): Israeli Troops Demolish Six Settler Outposts in Rare West Bank Crackdown",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWm9MZzN0ZjMzWlVpSmJDSGVKX1pBTFI2c2lBUFc2OE5BM2x5MUkxYW5sZnRWOE9fd1BQWndZb2o4TWhtQWhzeVVoZXNTZ2V4eFNRQ2RrQV83aTBwZGEyZFVpbUFIX1RUc2lOckJuWngxcmFwQUtNUFZCc1A4MTQzUWxfVXhZQm80QkhMVmhfT3BUb0lYNTlhbDR3cHYxVWpyS3hUSGFmZE5DX1RSQUY5S0k2a193QQ?oc=5"
    },
    {
-    "t": "The National (via Google News): Trump paves way for Syria to receive US military assistance",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWloxNlZObkN3bldzQkZreG9ycG9GVERINGF5U1VHODRoMHlZaXZzeExZQWtTSEM5aVoyZDRDNmU0Nmx2c2pXc1l5UGVkRml3eERNdDQ0ZUtZNG9kVVJySmlOM1FNRW9rMjZnOGVTLUxBdXJTck1pOWRrendiLXA0VU9iVVRfYWlDQ3o2QllSVzYyN2sxT3hPNU9Dazk4RDB5Y0F6OU5yOUtEWEdXMUtEcw?oc=5"
+    "t": "Al Jazeera English: King Charles speaks out against Israeli settler attacks on churches",
+    "url": "https://www.aljazeera.com/news/2026/12/2/king-charles-speaks-out-against-israeli-settler-attacks-on-churches?traffic_source=rss"
    },
    {
-    "t": "Al-Monitor: Trump clears Syria to receive US military assistance in latest step towards normalising ties",
-    "url": "https://www.al-monitor.com/originals/2026/12/trump-clears-syria-receive-us-military-assistance-latest-step-towards-normalising"
-   },
-   {
-    "t": "Reuters (via Google News): Trump clears Syria to receive US military assistance in latest step towards normalising ties",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOenkxb3FYTU9Ddk1lVWdVWjhDVEpIRjhSb2drbmEwZEJOaUVUN2FSN09nbnhhYk13TGRBR0tzNl95bS0yS1JuZzVLYUh0NEFYZEZIUWZnS3JRNm1sN2JRb3BmbHFDSGc5WlFVZzhvSTFoV1dmMXFOR0xWM1A2aVFfZVUyTllqSzFWa01fbzRkeFF2UmxJdnd0VkJGS2hlekFEclNDdk9ucWVDbEcwTjdQbmlXZVFsa2phbXdRVy0tcG0?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Trump Clears Syria to Receive US Military Assistance in Latest Step Towards Normalizing Ties",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRkZjbEhETGUzZ3JRN2pNZVEzb3ZHYkxHV1RRcktUT2NlazNjaXZ1OXJpdG16LWtiY1FCd21TY2NSZHlISWZmd0NQZzBGbGNxVzJKTms4cW5ndHJBNVdQSWl4RUhfNkpremg3eUF2T190N1pfSlgybFNjZllUMXhLY3duTFhVOTVURHJBMGYyZUY1TW5PbjZoM3ZrYm40d2pUdEtTMk1SQ2FZZU0wSzRmWUczaVBLUQ?oc=5"
-   },
-   {
-    "t": "The New York Times (via Google News): Lebanon’s Push to Disarm Hezbollah Spills Into Beirut’s Streets",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZXNNenJpbXVIdmpWYm1sYWVKV0RsZkJuS1EzRWhyZXdGRWcxVGJyS05nanh3ZXA5X1JzSkh2OUdJcVZKSUtEZXIxRlM1Y2gzQ3FlQUFpeGx3RjJaR2M5dXFBaklNbnR3QXRrZlg3LXpDeF9wWFJzUUEwa0NTRjZ0ajhxVi1RMEt6SmRJdjNBQnNRTTRD?oc=5"
-   },
-   {
-    "t": "The New York Times (via Google News): Video: Hezbollah Supporters Protest Lebanon’s Efforts to Disarm Group",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZC1TNTE1WkNKaUlRVktta2xlU1VvMXdxaGE5RFBvS1dvWjNFSl9tM25uaG9XX042RW1vS3RBMldnWXZHLUJ0NFZvNjZmUXlVSzg0c0cwMVJid1paM3NuQmVZX29mSGpTbDRpdjVLenhsR0M2cjRJZ01hTDlZdkk5Sl9ZWmZQMHJtQ1FpN3lHdzZOem13Ukt2OVd6WUNLTUVENnk5V1Z0UQ?oc=5"
-   },
-   {
-    "t": "Reuters (via Google News): UAE pulls out of Sudan peace group as efforts to end war falter",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbERra1JLME1zWTJQZ0xKRHZQTG9aWTZYOE9zUDR1SmExR053Z0EzeUJqSXRCU1JSdnUxNHdrQmpYRFFLcnoxQmJxN2F5V05PZEdFRGNKMzR6bDVXYVl1X3hWSG44cUtFYWpSN0ZDYzRsWmJweDdGSFRtYWx3WkJlUTVScV9ZS2lDblg0bm9LeS1tQWhoX3NPTlZ6azdOVjBvRmNHRQ?oc=5"
-   },
-   {
-    "t": "AP News (via Google News): United Arab Emirates quits US-led Sudan peace group, citing lack of consensus as war grinds on",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMWk5dlFxYy1iZnNDRmxFZlF2N2ZkMWFTLU03V3BXT3pMZ0JDdzRqVzVQYXRVNUk5bnJoU3A2SDExeUdROU5PRXpFWlgwUVdONnVBYmRLVENBdjFHbURUQy1DdTlTMm9VVDg5VGJhZXdkRmtNV2diblhDZWRKTHJBREhPejdGZnZtWHBPSjQyMVNmYTF2OGhfVmxJVUk4UQ?oc=5"
+    "t": "Al Jazeera English: Israeli authorities demolish settler outposts after church attacks",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/2/israeli-authorities-demolish-settler-outposts-after-church-attacks?traffic_source=rss"
    },
    {
     "t": "AP News (via Google News): Pope Leo XIV condemns Israeli settlers' attacks on West Bank churches, and other Mideast news",
@@ -265,16 +250,40 @@
     "url": "https://www.aljazeera.com/video/inside-story/2026/12/2/will-condemnation-of-israeli-settler-attacks-change-anything-2?traffic_source=rss"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Israeli Troops Demolish Six Settler Outposts in Rare West Bank Crackdown",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWm9MZzN0ZjMzWlVpSmJDSGVKX1pBTFI2c2lBUFc2OE5BM2x5MUkxYW5sZnRWOE9fd1BQWndZb2o4TWhtQWhzeVVoZXNTZ2V4eFNRQ2RrQV83aTBwZGEyZFVpbUFIX1RUc2lOckJuWngxcmFwQUtNUFZCc1A4MTQzUWxfVXhZQm80QkhMVmhfT3BUb0lYNTlhbDR3cHYxVWpyS3hUSGFmZE5DX1RSQUY5S0k2a193QQ?oc=5"
+    "t": "Reuters (via Google News): Trump clears Syria to receive US military assistance in latest step towards normalising ties",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOenkxb3FYTU9Ddk1lVWdVWjhDVEpIRjhSb2drbmEwZEJOaUVUN2FSN09nbnhhYk13TGRBR0tzNl95bS0yS1JuZzVLYUh0NEFYZEZIUWZnS3JRNm1sN2JRb3BmbHFDSGc5WlFVZzhvSTFoV1dmMXFOR0xWM1A2aVFfZVUyTllqSzFWa01fbzRkeFF2UmxJdnd0VkJGS2hlekFEclNDdk9ucWVDbEcwTjdQbmlXZVFsa2phbXdRVy0tcG0?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Pope Leo XIV denounces settlers’ attacks on Palestinian churches as ‘racist’",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTlltVUVaSU15eFVFcmZxeXpuQmFoeTNkLWRvNEJCNHZma0x6Tzhma1RycTFhVktFRTFLYkZXRTQ3QXhPdGlNamtsMDc1Smh5WEV3SVJDNGVkQjhPVjBDU1BDV1N4QVBvelpfaUFFMkswWmk2TXNzMG9tbmNUMUZTaHk4S0FzblZyNlJjME5tQUEzQ0VOMi1nSFlEOGkwWExvTVV3cXNJMnFOZ1BRS2hhQ0thUUc1MTZ6cHc?oc=5"
+    "t": "The National (via Google News): Trump paves way for Syria to receive US military assistance",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWloxNlZObkN3bldzQkZreG9ycG9GVERINGF5U1VHODRoMHlZaXZzeExZQWtTSEM5aVoyZDRDNmU0Nmx2c2pXc1l5UGVkRml3eERNdDQ0ZUtZNG9kVVJySmlOM1FNRW9rMjZnOGVTLUxBdXJTck1pOWRrendiLXA0VU9iVVRfYWlDQ3o2QllSVzYyN2sxT3hPNU9Dazk4RDB5Y0F6OU5yOUtEWEdXMUtEcw?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Israel dismantles 6 West Bank settler outposts after wave of attacks",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOWVxR3YtRzJndHpfM2ZWN0d6UjVubS1WV3MxN05qc01Kb3FRbXJPTngwVldET1FOYzdHUjBkYTlQbTFQNHJ3eE40TkNZZ2dXT0lkV2F1UDh0Rk5qQy1XNmxjTmcwSXk4b24zY1VTV0VNbkVoM1N6aUtFRjJVR2htX3FIU3Y1aGFfQVF0VDFHSmxEM2VuY2pWZUtpUVZYRjhpbFR5a0ktdzRxd3pmY3NJMmVBTQ?oc=5"
+    "t": "Al Jazeera English: Trump administration clears Syria to receive military assistance",
+    "url": "https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance?traffic_source=rss"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Trump clears Syria to receive US military aid in latest step toward normalization",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU3gtTTNZdFdBMHFxTnR0Qk5kNGNjQ0dsMkVMbUdYMkdsYjdRV0ZCVXVDMHhvUmZLcmswM0VjaGZWU3FzY3VJMmo5czh2ZHI3M1JKREN6N2N6aVptTDZLMV9JbWRRb2pWV01TclZpbnBXbHpYcVpTTHF3bWFicGw4c2FqV2xnV21Yc1NsajVWQ01UX1U2N0dCbVZuUzJXNjhZTjI3MlBqcVRTc3pJdGoyUmFYbDJEMTTSAbcBQVVfeXFMT1N4LU0zWXRXQTBxcU50dEJOZDRjY0NHbDJFTG1HWDJHbGI3UVdGQlV1QzB4b1JmS3JrMDNFY2hmVlNxc2N1STJqOXM4dmRyNzNSSkRDejdjemlabUw2SzFfSW1kUW9qVldNU3JWaW5wV2x6WHFaU0xxd21hYnBsOHNhaldsZ1dtWHNTbGo1VkNNVF9VNjdHQm1WblMyVzY4WU4yNzJQanFUU3N6SXRqMlJhWGwyRDE0?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Famine warnings ‘flashing red’ in Somalia, South Sudan and Sudan, UN says",
+    "url": "https://www.aljazeera.com/news/2026/12/3/famine-signs-flashing-red-in-somalia-south-sudan-and-sudan-un-says?traffic_source=rss"
+   },
+   {
+    "t": "Reuters (via Google News): UAE pulls out of Sudan peace group as efforts to end war falter",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbERra1JLME1zWTJQZ0xKRHZQTG9aWTZYOE9zUDR1SmExR053Z0EzeUJqSXRCU1JSdnUxNHdrQmpYRFFLcnoxQmJxN2F5V05PZEdFRGNKMzR6bDVXYVl1X3hWSG44cUtFYWpSN0ZDYzRsWmJweDdGSFRtYWx3WkJlUTVScV9ZS2lDblg0bm9LeS1tQWhoX3NPTlZ6azdOVjBvRmNHRQ?oc=5"
+   },
+   {
+    "t": "AP News (via Google News): United Arab Emirates quits US-led Sudan peace group, citing lack of consensus as war grinds on",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMWk5dlFxYy1iZnNDRmxFZlF2N2ZkMWFTLU03V3BXT3pMZ0JDdzRqVzVQYXRVNUk5bnJoU3A2SDExeUdROU5PRXpFWlgwUVdONnVBYmRLVENBdjFHbURUQy1DdTlTMm9VVDg5VGJhZXdkRmtNV2diblhDZWRKTHJBREhPejdGZnZtWHBPSjQyMVNmYTF2OGhfVmxJVUk4UQ?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Lebanon extradites Syrian general to France over 2013 chemical attacks",
+    "url": "https://www.aljazeera.com/news/2026/12/2/lebanon-extradites-syrian-general-to-france-over-2013-chemical-attacks?traffic_source=rss"
+   },
+   {
+    "t": "Bloomberg: Shutdown Talks Pick Up as Democrats Press to Limit Iran War",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-02/shutdown-talks-pick-up-as-democrats-press-to-limit-iran-war"
    }
   ]
  },
