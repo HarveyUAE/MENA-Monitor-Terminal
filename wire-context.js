@@ -31,9 +31,9 @@
     SD: ["Sudan", "Sudanese", "Khartoum", "RSF", "Darfur", "Kordofan"]
   };
   const escape = word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const matchers = Object.entries(aliases).map(([id, terms]) => [
-    id, new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "iu")
-  ]);
+  const termPattern = terms => terms.length ?
+    new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "iu") : null;
+  const matchers = Object.entries(aliases).map(([id, terms]) => [id, termPattern(terms)]);
   const cache = new WeakMap();
   function countries(report) {
     if (!cache.has(report)) {
@@ -48,5 +48,5 @@
   const isStrongSource = report => /^[AB]/.test(report.grade || "") &&
     !["state", "partisan"].includes(report.label);
 
-  window.MenaWireContext = {countryNames, countries, isMaterial, isStrongSource};
+  window.MenaWireContext = {countryNames, countries, termPattern, isMaterial, isStrongSource};
 })();

@@ -82,10 +82,7 @@
   const timeFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
   const $ = id => document.getElementById(id);
-  const isDark = () => {
-    // A dark basemap reads best for a monitoring wall; use the light one only when the page is set to light.
-    return document.documentElement.getAttribute("data-theme") !== "light";
-  };
+  const isDark = () => document.querySelector('meta[name="color-scheme"]')?.content !== "light";
   const getJson = async (url, ms = 12000) => {
     if (url.startsWith("data/") || url==="mena-geo.json") return window.MenaTerminalFlow.json(url,true);
     const r = await fetch(url, {cache:"no-cache", credentials:"omit", signal:AbortSignal.timeout(ms)});
@@ -149,26 +146,35 @@
   function readHash() {
     const parts = location.hash.slice(1).split("/");
     if (parts[0] !== "map") return false;
-    if (WINDOWS[parts[1]]) state.window = parts[1];
+    state.window = Object.hasOwn(WINDOWS, parts[1]) ? parts[1] : "24h";
     state.view = null;
-    if (parts[2]) {
-      if (PRESETS[parts[2]]) { state.preset = parts[2]; state.layers = new Set(presetIds(parts[2])); }
-      else { const ids = parts[2].split(".").filter(id => LAYERS.some(l => l[0] === id)); if (ids.length) { state.layers = new Set(ids.filter(available)); state.preset = ""; } }
+    const layerSpec = parts[2];
+    const ids = (layerSpec || "").split(".").filter(id => LAYERS.some(layer => layer[0] === id));
+    if (layerSpec === "none" || ids.length) {
+      state.preset = "";
+      state.layers = new Set(ids.filter(available));
+    } else {
+      state.preset = Object.hasOwn(PRESETS, layerSpec) ? layerSpec : "default";
+      state.layers = new Set(presetIds(state.preset));
     }
     const v = (parts[3] || "").split(",").map(Number);
     if (v.length === 3 && v.every(Number.isFinite)) state.view = {center:[v[1], v[0]], zoom:v[2]};
     return true;
   }
+  function mapHash() {
+    const layers = state.preset || [...state.layers].join(".") || "none";
+    const current = state.view || HOME;
+    const {lat, lng} = mapReady ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
+    const zoom = mapReady ? map.getZoom() : current.zoom;
+    return `#map/${state.window}/${layers}/${lat.toFixed(2)},${lng.toFixed(2)},${zoom.toFixed(1)}`;
+  }
+  function writeHash() {
+    clearTimeout(saveTimer);
+    if (fullMapActive()) window.MenaTerminalFlow.replaceCurrent(mapHash());
+  }
   function saveHash() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      if (!fullMapActive()) return;
-      const layers = state.preset || [...state.layers].join(".");
-      const current = state.view || HOME;
-      const c = mapReady ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
-      const z = mapReady ? map.getZoom() : current.zoom;
-      window.MenaTerminalFlow.replaceCurrent(`#map/${state.window}/${layers}/${c.lat.toFixed(2)},${c.lng.toFixed(2)},${z.toFixed(1)}`);
-    }, 250);
+    if (fullMapActive()) saveTimer = setTimeout(writeHash, 250);
   }
   const fullMapActive = () => location.hash.slice(1).split("/")[0] === "map";
   const compact = () => view.parentElement?.id === "overviewMapMount";
@@ -689,8 +695,16 @@
     return p;
   }
   function showPopup(f, at, opts = {}) {
-    const label = COUNTRY_LAYERS.includes(f.layer.id) ? f.properties.name : f.properties.title || f.properties.name || itemById(f.properties.id)?.title;
-    return openPopup(f.geometry.type === "Point" ? f.geometry.coordinates : at, popupHtml(f), label, opts);
+    const item = itemById(f.properties.id);
+    const label = COUNTRY_LAYERS.includes(f.layer.id) ? f.properties.name : f.properties.title || f.properties.name || item?.title;
+    const shown = openPopup(f.geometry.type === "Point" ? f.geometry.coordinates : at, popupHtml(f), label, opts);
+    if (item) shown.getElement().addEventListener("click", event => {
+      if (!fullMapActive() || !event.target.closest('a[href^="#event/"]') ||
+          event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      writeHash();
+      returnToItem = {id:item.id, key:history.state?.menaRoute?.key, scroll:view.querySelector(".map-feed").scrollTop};
+    });
+    return shown;
   }
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && popup && !e.defaultPrevented) { e.preventDefault(); popup.remove(); }
@@ -886,11 +900,7 @@
   }
   function updateOpenHref() {
     if (!compact()) return;
-    const c = mapReady ? map.getCenter() : null;
-    const current = state.view || HOME;
-    const [lon, lat] = c ? [c.lng, c.lat] : current.center;
-    const zoom = mapReady ? map.getZoom() : current.zoom;
-    $("watchOpenMap").href = `#map/${state.window}/${state.preset || [...state.layers].join(".")}/${lat.toFixed(2)},${lon.toFixed(2)},${zoom.toFixed(1)}`;
+    $("watchOpenMap").href = mapHash();
   }
   // Items inside the current map view, used by the "In view" toggle and the landing map's status.
   const inViewOnly = () => state.inView || compact();
@@ -984,8 +994,7 @@
   function savedLayers() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      const ids = Array.isArray(s?.layers) ? s.layers.filter(id => LAYERS.some(l => l[0] === id) && available(id)) : [];
-      return ids.length ? ids : null;
+      return Array.isArray(s?.layers) ? s.layers.filter(id => LAYERS.some(l => l[0] === id) && available(id)) : null;
     } catch { return null; }
   }
   const matchPreset = set => Object.keys(PRESETS).find(k => { const ids = presetIds(k); return ids.length === set.size && ids.every(id => set.has(id)); }) || "";
@@ -1030,14 +1039,8 @@
   function showItem(item, opener, focus) {
     if (!isActive()) return;
     const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
-    const shown = showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""},
+    showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""},
       geometry:{type:"Point", coordinates:item.pt}}, null, {focus, opener});
-    shown.getElement().addEventListener("click", event => {
-      if (fullMapActive() && event.target.closest('a[href^="#event/"]') &&
-          event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
-        returnToItem = {id:item.id, hash:location.hash, scroll:view.querySelector(".map-feed").scrollTop};
-      }
-    });
   }
   // Runs fn once the camera stops; a timer covers moves that fire no moveend (already there).
   function afterMove(fn, duration = 900) {
@@ -1258,17 +1261,22 @@
       });
       resizeObs.observe(view.querySelector(".map-stage"));
     }
-    new MutationObserver(() => {
-      if (isDark() !== styleDark && map) {
-        styleDark = isDark();
-        map.setStyle(styleDark ? STYLE.dark : STYLE.light);
-        map.once("styledata", () => {
-          if (!map.getLayer("risk-fill")) addLayers();
-          render();
-        });
-      }
-    }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
+    map.on("style.load", () => {
+      addLayers();
+      render();
+    });
+    syncMapTheme();
   }
+  async function syncMapTheme() {
+    const dark = isDark(), activeMap = map;
+    if (!mapReady || styleDark === dark) return;
+    // Keep the current basemap visible if the new style cannot be downloaded.
+    const style = await getJson(dark ? STYLE.dark : STYLE.light, 8000).catch(() => null);
+    if (!style?.layers || activeMap !== map || isDark() !== dark || styleDark === dark) return;
+    styleDark = dark;
+    activeMap.setStyle(style, {diff:false});
+  }
+  document.addEventListener("mena:scheme", syncMapTheme);
   function collapseAttribution() {
     const a = $("mapCanvas").querySelector(".maplibregl-ctrl-attrib");
     if (!a) return;
@@ -1336,7 +1344,7 @@
     if (returnToItem && fullMapActive()) {
       const saved = returnToItem;
       returnToItem = null;
-      if (saved.hash === location.hash) requestAnimationFrame(() => {
+      if (saved.key === history.state?.menaRoute?.key) requestAnimationFrame(() => {
         if (!fullMapActive() || !mapReady) return;
         const item = itemById(saved.id);
         if (!item) return;
@@ -1353,7 +1361,7 @@
     if (!hashTail) setTimeout(action, 400);
   }
   function flyTo(pt, zoom) {
-    onMap(() => map.flyTo({center:pt, zoom, duration:durationFor(700)}), `/${state.window}/${state.preset || [...state.layers].join(".")}/${pt[1]},${pt[0]},${zoom}`);
+    onMap(() => map.flyTo({center:pt, zoom, duration:durationFor(700)}), `/${state.window}/${state.preset || [...state.layers].join(".") || "none"}/${pt[1]},${pt[0]},${zoom}`);
   }
   window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
   window.menaMapCommands = () => [
