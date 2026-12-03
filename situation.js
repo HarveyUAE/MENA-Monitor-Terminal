@@ -397,7 +397,7 @@
       if (!button || button.dataset.watchScope === watchScope) return;
       setWatchScope(button.dataset.watchScope);
       if (location.hash.split("/")[0] === "#overview" || !location.hash)
-        history.replaceState(null,"",watchScope === "all" ? "#overview" : "#overview/" + watchScope);
+        window.MenaTerminalFlow.replaceCurrent(watchScope === "all" ? "#overview" : "#overview/" + watchScope);
       filterWatch(true);
     });
     document.addEventListener("mena:desk-updated",renderHormuz);

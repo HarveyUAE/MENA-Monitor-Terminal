@@ -253,6 +253,9 @@ def build_events(articles, previous, now):
         prior = next((event for row in rows if (event := prior_by_article.get(row["id"]))
                       and event["scope"] == scope and event["id"] not in used), None)
         eid = prior["id"] if prior else changed_key(scope, rows[-1]["id"])
+        if eid in used:
+            # A newly split group can contain the original ID's anchor article.
+            eid = changed_key(scope, "split", [row["id"] for row in rows])
         used.add(eid)
         lead = max(rows, key=report_score)
         origins = sorted({row["origin"] for row in rows if row["origin"]})
