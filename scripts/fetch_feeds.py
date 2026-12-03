@@ -39,7 +39,7 @@ FEEDS = [
     ("Amwaj.media", "https://amwaj.media/rss", "regional", "B3"),
     ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
     ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
-    ("Sudan Tribune", "https://sudantribune.com/feed", "regional", "B3"),
+    ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
     ("The Africa Report", "https://www.theafricareport.com/feed/", "regional", "B3"),
     ("MEED", "https://www.meed.com/countries/algeria/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/north-africa/morocco/rss/feed", "business", "B3", 168),
@@ -103,7 +103,7 @@ FEEDS = [
     ("GN", G + "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net+OR+site:saudigazette.com.sa)+when:1d", "aggregator", None),
     ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
     ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:iranwire.com+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
-    ("GN", G + "(site:hurriyetdailynews.com+OR+site:libyaherald.com+OR+site:sudantribune.com+OR+site:english.enabbaladi.net+OR+site:moroccoworldnews.com)+when:2d", "aggregator", None),
+    ("GN", G + "(site:hurriyetdailynews.com+OR+site:libyaherald.com+OR+site:english.enabbaladi.net+OR+site:moroccoworldnews.com)+when:2d", "aggregator", None),
     # --- Defence and analysis (slower, deeper) ---
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
     ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "analysis", None),
