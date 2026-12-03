@@ -8,10 +8,12 @@ const titles = [
   "Morocco and Jordan sign wheat import agreement",
   "Jordan cabinet approves electricity tariff changes",
   "Morning recap",
+  "Türkiye, Syria and Jordan sign Ottoman-era rail deal",
+  "Omani officials discuss tariffs in Muscat",
 ];
 const items = titles.map((title, index) => ({
   title, t:new Date(+now-60000-index*1000).toISOString(), url:`https://example.test/report-${index}`,
-  source:["BBC News", "Reuters", "The National", "Example"][index], grade:"B2",
+  source:["BBC News", "Reuters", "The National", "Example", "BBC News", "Reuters"][index], grade:"B2",
   tag:"Markets", theatre:"maghreb", label:"regional",
   summary:"Morocco and Jordan officials agreed on wheat import terms and discussed the impact of tariffs.",
 }));
@@ -44,8 +46,12 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.getByRole("link",{name:"Back to News"}).click();
     await page.waitForURL("**/#wires");
+    await page.locator("#nctry").selectOption("OM");
+    assert.deepEqual(await page.locator("#feed .t").allTextContents(), [
+      "Omani officials discuss tariffs in Muscat",
+    ]);
     assert.deepEqual(errors,[]);
-    console.log(`${width}px: reader, fonts, related reports, save, and coverage return passed.`);
+    console.log(`${width}px: reader, fonts, related reports, save, coverage return, and country attribution passed.`);
     await page.close();
   }
 } finally {

@@ -306,10 +306,27 @@ html .inner, html.watch-active .inner { max-width: 1720px; }
 .monitor-wire #topNews { min-height: 0; flex: auto; overflow: auto; overscroll-behavior: contain; }
 .monitor-wire #topNews:focus-visible { outline-offset: -2px; }
 .monitor-wire .item { padding: 8px 9px; }
-.monitor-wire .item .t { font: 600 .875rem/1.36 var(--font-reading); display: inline-block; }
-.monitor-wire .item .meta { font: .75rem/1.35 var(--font-reading); gap: 3px 8px; }
+.monitor-wire .item .t { font: 650 var(--desk-text)/1.4 var(--font-reading); display: inline-block; }
+.monitor-wire .item .meta { font: var(--desk-meta)/1.4 var(--font-reading); gap: 3px 8px; }
 .monitor-wire .item .meta time { color: var(--data); }
 .monitor-wire .item:last-child { border-bottom: 0; }
+.wire-jurisdiction {
+  color: var(--data);
+  font-size: var(--desk-meta);
+  font-weight: 650;
+  margin-block-end: .15rem;
+}
+.wire-context {
+  color: var(--mute);
+  font-size: var(--desk-text);
+  line-height: 1.45;
+  margin: .2rem 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.monitor-wire .meta a { font-weight: 650; }
 .watch-tape {
   display: grid;
   grid-template-columns: 154px minmax(0, 1fr);
@@ -436,11 +453,11 @@ html .sev-strip { margin-bottom: 6px; }
 
 /* Shared sizes for reading surfaces, controls and source metadata. */
 html.term {
-  --desk-text: .8125rem;
-  --desk-meta: .75rem;
-  --desk-heading: .9375rem;
+  --desk-text: .9375rem;
+  --desk-meta: .8125rem;
+  --desk-heading: 1rem;
 }
-html.term body { font-size: var(--desk-text); line-height: 1.48; }
+html.term body { font-size: 1rem; line-height: 1.5; }
 html.term :is(button, input, select, textarea) { font-family: var(--font-reading); }
 html.term :is(.item .t, .watch-event-title, .sit-row-title, .ticker-story) {
   font: 600 var(--desk-text)/1.4 var(--font-reading);
@@ -473,7 +490,7 @@ html.term details.dcard[open] > summary.ch::after { content: '−'; }
 html.term .view :is(.watch-panel-head, .ch) { min-height: 33px; }
 html.term .view .monitor-wire .watch-panel-head { min-height: 40px; }
 html.term .view :is(.watch-panel-head, .ch) h2 { font-size: var(--desk-text); }
-html.term .monitor-wire .item { padding-block: 6px; }
+html.term .monitor-wire .item { padding-block: 9px; }
 
 @media (min-width: 761px) {
   /* Retain existing layout controls. Compact the default rows around their actual content. */
@@ -494,3 +511,6 @@ html.term #mapFallback text { font-family: var(--font-reading); }
 @media (pointer: coarse), (max-width: 760px) {
   html.term .view .monitor-wire .watch-panel-head { min-height: 54px; }
 }
+
+.pctl [data-lmove] { min-height: var(--target-size, 24px); padding-inline: .4rem; }
+.pctl [data-lmove][aria-disabled="true"] { opacity: .45; cursor: default; }

@@ -21,7 +21,7 @@ The browser checks the full wire and the edge fast feed in parallel every three 
 
 **Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. The Al Jazeera English panel plays the direct HLS broadcaster feed from the TV configuration and stops when you leave Watch. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. Each workspace uses the same header, action controls and panel spacing, with automatic, light and dark color schemes.
 
-The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
+The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Watch opens on Priority, which favors stronger sourcing and a mix of theatres. It shows jurisdiction mentions, source context where available, and links to primary records. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
 The wire collects directly from The Africa Report and MEED’s Algeria and Morocco feeds, with a publisher-specific Google News feed for Sudan Tribune. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
@@ -91,7 +91,7 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 
 ## Live map
 
-Open **Live map** (`#map`, or press **M**). Open it for a full interactive map of the region: dark basemap, layer panel, presets (Overview, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. Press **Ctrl+K** (or **/**) for map commands: presets, layers, time windows, fly to any of about 120 places, or find a live aircraft. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
+Open **Live map** (`#map`, or press **M**). Open it for a full interactive map of the region: dark basemap, layer panel, presets (Developments, Country risk, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. Press **Ctrl+K** (or **/**) for map commands: presets, layers, time windows, fly to any of about 120 places, or find a live aircraft. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
 
 | Layer | Source | Refresh |
 |---|---|---|
@@ -105,6 +105,8 @@ Open **Live map** (`#map`, or press **M**). Open it for a full interactive map o
 | Fires, storms and dust | NASA EONET | Live |
 | Chokepoints, energy terminals, pipelines, military bases, nuclear sites | Curated public locations in `map-data.js` (approximate; pipeline routes simplified) | Static |
 | Undersea cables | TeleGeography Submarine Cable Map (CC BY-NC-SA 3.0), clipped by `scripts/build_layers.py` | Rebuild occasionally |
+
+Developments maps grouped stories selected from the published wire, alongside maritime notices. Blue outlines and the list flag jurisdictions mentioned in material developments in the last six hours. Country risk uses the dated desk assessment. Country and News filters share the same boundary-aware mention matching. The map can show a static overview with source links if the interactive view is unavailable.
 
 The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStreetMap contributors, © CARTO), loaded only when the map is opened.
 

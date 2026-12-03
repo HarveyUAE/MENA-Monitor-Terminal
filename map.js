@@ -3,6 +3,9 @@
   // Live MENA map: one interactive map with toggleable layers, presets, a time window and a
   // synced event list. Map state lives in the URL (#map/<window>/<layers>/<lat>,<lon>,<zoom>).
   const D = window.MENA_MAP_DATA;
+  const {countries, countryNames, isMaterial, isStrongSource} = window.MenaWireContext;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const durationFor = ms => reducedMotion.matches ? 0 : ms;
   const view = document.getElementById("mapWorkspace");
   if (!D || !view) return;
 
@@ -57,8 +60,12 @@
   // Natural-hazard feeds are weekly, so the 1h..72h time window does not apply to them.
   const NATURAL = new Set(["quakes", "natural"]);
   const DAY7 = 168 * 3600e3;
+  const HIGHLIGHT_WINDOW = 6 * 3600e3;
+  const DEVELOPMENT_LIMIT = 36;
+  const HIGHLIGHT_COLOR = "#38bdf8";
   const PRESETS = {
-    default: ["risk", "maritime", ...WIRE, "chokepoints", "energy", "aircraft-emg", "outages", "quakes"],
+    default: ["maritime", ...WIRE, "chokepoints"],
+    risk: ["risk", "chokepoints"],
     conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear", "outages", "fires"],
     shipping: ["maritime", "w-shipping", "chokepoints", "energy", "pipelines", "cables", "gps"],
     energy: ["w-energy", "w-markets", "energy", "pipelines", "chokepoints", "fires"],
@@ -66,7 +73,7 @@
     all: LAYERS.map(l => l[0]),
     minimal: ["risk", "maritime", "chokepoints"],
   };
-  const PRESET_LABELS = {default:"Overview", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
+  const PRESET_LABELS = {default:"Developments", risk:"Country risk", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username ? u.href : ""; } catch { return ""; } };
@@ -121,6 +128,8 @@
   const pruneLayers = () => { for (const id of [...state.layers]) if (!available(id)) state.layers.delete(id); };
   let map, mapReady = false, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, styleDark;
   let popupOpener = null, popupSuppressReturn = false, resizeObs, moveTimer;
+  let mapUnavailable = false, returnToItem = null;
+  let shownHighlights = new Map();
   // Worker /health is fetched once per session; it says which keyed layers (FIRMS, Cloudflare Radar) are configured.
   function ensureHealth() {
     if (!WORKER) return Promise.resolve(null);
@@ -183,20 +192,45 @@
     }
     return out;
   }
+  function groupWire(reports) {
+    const groups = new Map();
+    for (const report of reports) {
+      if (!window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
+      const time = Date.parse(report.publishedAt || report.t);
+      if (!Number.isFinite(time)) continue;
+      const key = report.story || report.url;
+      const group = groups.get(key) || [];
+      group.push({report, time});
+      groups.set(key, group);
+    }
+    return [...groups].flatMap(([key, group]) => {
+      const sortRank = report => report.label === "official" ? 2 : Number(isStrongSource(report));
+      const ordered = group.sort((a, b) => sortRank(b.report) - sortRank(a.report) || b.time - a.time);
+      const materialTimes = group.filter(({report}) => report.label === "official" ||
+        isStrongSource(report) && (report.why || isMaterial(report))).map(row => row.time);
+      for (const {report, time} of ordered) {
+        const loc = locate(`${report.title} ${report.summary || ""}`, report.theatre);
+        if (!loc) continue;
+        return [{
+          id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
+          source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
+          publishedAt:time, tag:report.tag, grade:report.grade,
+          where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
+          reports:group.length, theatre:report.theatre, materialAt:Math.max(0, ...materialTimes),
+          firstMaterialAt:Math.min(...materialTimes),
+          countries:[...new Set(group.flatMap(({report:row}) => countries(row)))],
+        }];
+      }
+      return [];
+    });
+  }
   async function loadCore() {
     const [feed, situation, desk, geo, cables] = await Promise.allSettled([
       siteJson("data/feed.json"), siteJson("data/situation.json"), siteJson("data/desk.json"),
       data.risk ? null : siteJson("mena-geo.json"), data.cables ? null : siteJson("data/layers/cables.geojson"),
     ]);
     if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
-      data.wire = feed.value.items.flatMap(x => {
-        if(!window.MenaEnglish.text(x.title))return [];
-        const t = Date.parse(x.publishedAt || x.t);
-        const loc = Number.isFinite(t) && locate(`${x.title} ${x.summary || ""}`, x.theatre);
-        if (!loc || !TAG_COLORS[x.tag]) return [];
-        return [{id:"w" + hash(x.url), layer:"w-" + x.tag.toLowerCase(), title:x.title, source:x.source, url:x.url, time:t,
-                 tag:x.tag, grade:x.grade, label:x.label, where:loc.where, approx:loc.approx, pt:jitter(loc.pt, x.url, loc.approx ? 0.6 : 0.15)}];
-      });
+      data.wire = groupWire(feed.value.items);
       data.loaded.wire = feed.value.lastSuccessfulCheck || feed.value.checkedAt;
     } else data.errors.wire = true;
     if (situation.status === "fulfilled" && Array.isArray(situation.value?.events)) {
@@ -208,7 +242,9 @@
         if (!loc || !Number.isFinite(t) || ev.scope === "sanctions") return [];
         return [{id:"m" + ev.id, layer:"maritime", title:ev.title, source:lead?.publisher, url:lead?.url, time:t,
                  tag:ev.status === "official" ? "Official record" : "Report", where:loc.where, approx:true,
-                 status:ev.status, count:ev.reports.length, pt:jitter(loc.pt, ev.id, 0.35), event:ev.id}];
+                 status:ev.status, reports:ev.reports.length, pt:jitter(loc.pt, ev.id, 0.35), event:ev.id,
+                 countries:[...new Set(ev.reports.flatMap(countries))],
+                 materialAt:ev.status === "official" ? Date.parse(ev.materialReportAt || ev.publishedAt) : 0}];
       });
       data.loaded.maritime = situation.value.checkedAt;
     } else data.errors.maritime = true;
@@ -375,17 +411,46 @@
   }
 
   // ---------- features ----------
-  const inWindow = item => Date.now() - item.time <= (NATURAL.has(item.layer) ? DAY7 : WINDOWS[state.window] * 3600e3);
+  const inWindow = item => {
+    const age = Date.now() - item.time;
+    return age >= -5 * 60e3 && age <= (NATURAL.has(item.layer) ? DAY7 : WINDOWS[state.window] * 3600e3);
+  };
   const point = (item, extra = {}) => ({type:"Feature", geometry:{type:"Point", coordinates:item.pt},
     properties:{id:item.id, title:item.title, color:extra.color || "#fff", layer:item.layer, tag:item.tag, ...extra}});
   const staticPoints = (rows, layer, color) => ({type:"FeatureCollection", features:rows.map(([name, lon, lat, note, link]) => ({
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
   // Aircraft are current positions, so the time window does not apply to them.
   const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
-  const timed = () => allItems().filter(i => state.layers.has(i.layer) && (i.live || inWindow(i)));
+  function visibleWire() {
+    const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i));
+    if (state.preset !== "default") return eligible;
+    const picked = [], byTheatre = new Map();
+    for (const item of eligible.filter(i => i.materialAt && inWindow({time:i.materialAt})).sort((a, b) => b.materialAt - a.materialAt)) {
+      const count = byTheatre.get(item.theatre) || 0;
+      if (count >= 6) continue;
+      byTheatre.set(item.theatre, count + 1);
+      picked.push(item);
+      if (picked.length === DEVELOPMENT_LIMIT) break;
+    }
+    return picked;
+  }
+  const timed = () => [...visibleWire(), ...allItems().filter(i => !i.layer.startsWith("w-") &&
+    state.layers.has(i.layer) && (i.live || inWindow(i)))];
+  function isHighlight(item) {
+    const age = Date.now() - (item.firstMaterialAt ?? item.materialAt);
+    return age >= 0 && age <= HIGHLIGHT_WINDOW;
+  }
+  function highlightCounts() {
+    const counts = new Map();
+    if (state.preset !== "default") return counts;
+    for (const item of timed().filter(isHighlight)) {
+      for (const country of item.countries) counts.set(country, (counts.get(country) || 0) + 1);
+    }
+    return counts;
+  }
 
   function sources() {
-    const wire = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i));
+    const wire = visibleWire();
     const colorOf = id => LAYERS.find(l => l[0] === id)?.[3];
     return {
       wire:{type:"FeatureCollection", features:wire.map(i => point(i, {color:TAG_COLORS[i.tag]}))},
@@ -404,15 +469,31 @@
   function loadLibrary() {
     if (window.maplibregl) return Promise.resolve();
     if (loadingLib) return loadingLib;
-    loadingLib = new Promise((resolve, reject) => {
+    if (!document.querySelector('link[data-map-library]')) {
       const css = document.createElement("link");
-      css.rel = "stylesheet"; css.href = LIB + "maplibre-gl.min.css";
-      document.head.appendChild(css);
-      const s = document.createElement("script");
-      s.src = LIB + "maplibre-gl.min.js"; s.async = true;
-      s.onload = resolve; s.onerror = () => { loadingLib = null; reject(Error("Map library unavailable")); };
-      document.head.appendChild(s);
-    });
+      css.rel = "stylesheet";
+      css.href = LIB + "maplibre-gl.min.css";
+      css.dataset.mapLibrary = "";
+      document.head.append(css);
+    }
+    loadingLib = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const fail = () => {
+        clearTimeout(timeout);
+        script.remove();
+        reject(Error("Map library unavailable"));
+      };
+      const timeout = setTimeout(fail, 10000);
+      script.src = LIB + "maplibre-gl.min.js";
+      script.async = true;
+      script.onerror = fail;
+      script.onload = () => {
+        clearTimeout(timeout);
+        if (window.maplibregl) resolve();
+        else fail();
+      };
+      document.head.append(script);
+    }).finally(() => { loadingLib = null; });
     return loadingLib;
   }
 
@@ -423,6 +504,8 @@
       "fill-color":["interpolate", ["linear"], ["get", "score"], 2, "#2e7d32", 4, "#c0ca33", 6, "#fb8c00", 8, "#e53935", 10, "#8e0000"],
       "fill-opacity":0.34}});
     map.addLayer({id:"risk-line", type:"line", source:"risk", paint:{"line-color":"#ffffff", "line-opacity":0.18, "line-width":0.6}});
+    map.addLayer({id:"country-new", type:"line", source:"risk", filter:[">", ["coalesce", ["get", "highlights"], 0], 0],
+      paint:{"line-color":HIGHLIGHT_COLOR, "line-width":1.6, "line-opacity":0.8}});
     add("cables", {type:"geojson", data:data.cables || {type:"FeatureCollection", features:[]}});
     map.addLayer({id:"cables", type:"line", source:"cables", paint:{"line-color":"#4dd0e1", "line-opacity":0.45, "line-width":1}});
     add("pipelines", {type:"geojson", data:{type:"FeatureCollection", features:D.pipelines.map(([name, note, coords]) => ({
@@ -488,7 +571,8 @@
     return {width:size, height:size, data:img.data};
   }
 
-  const CLICKABLE = ["aircraft", "maritime", "outages", "wire", "quakes", "natural", "fires", "chokepoints", "energy", "bases", "nuclear", "gps", "pipelines", "cables", "risk-fill"];
+  const COUNTRY_LAYERS = ["risk-fill", "country-new"];
+  const CLICKABLE = ["aircraft", "maritime", "outages", "wire", "quakes", "natural", "fires", "chokepoints", "energy", "bases", "nuclear", "gps", "pipelines", "cables", "country-new", "risk-fill"];
   function bindEvents() {
     for (const id of CLICKABLE) {
       map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
@@ -497,8 +581,8 @@
     map.on("click", e => {
       const hits = map.queryRenderedFeatures(e.point, {layers:CLICKABLE.filter(id => map.getLayer(id))});
       const cluster = map.queryRenderedFeatures(e.point, {layers:["wire-clusters"]})[0];
-      if (cluster && !hits.some(h => h.layer.id !== "risk-fill")) { openCluster(cluster); return; }
-      const f = hits.find(h => !["risk-fill", "gps"].includes(h.layer.id)) || hits[0];
+      if (cluster && !hits.some(h => !COUNTRY_LAYERS.includes(h.layer.id))) { openCluster(cluster); return; }
+      const f = hits.find(h => !COUNTRY_LAYERS.includes(h.layer.id) && h.layer.id !== "gps") || hits[0];
       if (f) showPopup(f, e.lngLat);
     });
     map.on("moveend", saveHash);
@@ -510,7 +594,7 @@
     const src = map.getSource("wire"), id = cluster.properties.cluster_id;
     let z = Infinity;
     try { z = await src.getClusterExpansionZoom(id); } catch {}
-    if (map.getZoom() < 6 && z <= 7) { map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3}); return; }
+    if (map.getZoom() < 6 && z <= 7) { map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3, duration:durationFor(420)}); return; }
     let leaves = [];
     try { leaves = await src.getClusterLeaves(id, 10, 0); } catch {}
     const items = leaves.map(l => itemById(l.properties.id)).filter(Boolean).sort((a, b) => b.time - a.time);
@@ -524,15 +608,15 @@
   const itemById = id => allItems().find(i => i.id === id);
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
-    if (layer === "risk-fill") {
+    if (COUNTRY_LAYERS.includes(layer)) {
       const dims = [["political", "Political"], ["security", "Security"], ["macro", "Macro"], ["fx", "FX"], ["energy", "Energy"], ["credit", "Credit"]];
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
-      const n = countryWire(p.geoName || p.name);
+      const n = countryWire(p.id);
       return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}${p.grade ? " · evidence " + esc(p.grade) : ""}</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
-        <div class="mp-meta">Risk score assessed ${esc(p.asOf || "date unavailable")}${n == null ? "" : ` · ${n} wire ${n === 1 ? "story" : "stories"} in this window`}</div>
+        <div class="mp-meta">Risk score assessed ${esc(p.asOf || "date unavailable")} · ${n} grouped wire ${n === 1 ? "story" : "stories"} mentioning this jurisdiction</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
         <a class="btn sm" href="#country/${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards">Scorecard</a></div>`;
     }
@@ -565,8 +649,8 @@
       const url = safeUrl(item.url);
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}${item.grade ? " · " + esc(item.grade) : ""}</div>
         <b>${esc(item.title)}</b>
-        <div class="mp-meta">${esc(item.source || "")} · ${esc(timeFmt.format(item.time))} Dubai · ${esc(ago(item.time))}</div>
-        <div class="mp-meta">${item.approx ? "Approximate position: " : "Located from: "}${esc(item.where)}</div>
+        <div class="mp-meta">${esc(item.source || "")} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
+        <div class="mp-meta">${item.approx ? "Approximate position: " : "Located from: "}${esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${url ? `<a class="btn sm pri" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
         ${coverageHref(item) ? `<a class="btn sm" href="${esc(coverageHref(item))}">Full coverage</a>` : ""}</div>`;
     }
@@ -577,15 +661,7 @@
   }
   // Colour of a 1..10 dimension score on the same ramp as the map.
   const riskColor = v => v >= 8 ? "#e53935" : v >= 6 ? "#fb8c00" : v >= 4 ? "#c0ca33" : "#2e7d32";
-  const inRing = (pt, ring) => { let inside = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) inside = !inside; } return inside; };
-  const inCountry = (pt, feature) => feature.geometry.coordinates.some(poly => inRing(pt, poly[0]) && !poly.slice(1).some(h => inRing(pt, h)));
-  function countryWire(name) {
-    const f = data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
-    if (!f) return null;
-    return data.wire.filter(i => state.layers.has(i.layer) && inWindow(i) && inCountry(i.pt, f)).length;
-  }
+  const countryWire = id => data.wire.filter(item => inWindow(item) && item.countries.includes(id)).length;
   const countryFeature = name => data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
   const geoBounds = name => {
     const c = data.geo?.find(x => x.n === name);
@@ -613,7 +689,7 @@
     return p;
   }
   function showPopup(f, at, opts = {}) {
-    const label = f.layer.id === "risk-fill" ? f.properties.name : f.properties.title || f.properties.name || itemById(f.properties.id)?.title;
+    const label = COUNTRY_LAYERS.includes(f.layer.id) ? f.properties.name : f.properties.title || f.properties.name || itemById(f.properties.id)?.title;
     return openPopup(f.geometry.type === "Point" ? f.geometry.coordinates : at, popupHtml(f), label, opts);
   }
   document.addEventListener("keydown", e => {
@@ -638,7 +714,7 @@
       const score = data.scores?.[country.n];
       const risk = score && state.layers.has("risk") ? Math.min(4,Math.floor(score.score/2)) : -1;
       const path = country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join("");
-      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score+"/10" : ""}</title></path>`;
+      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score+"/10" : ""}</title></path>`;
       return score ? `<a href="#country/${esc(score.id)}" aria-label="${esc(country.n)} risk profile">${shape}</a>` : shape;
     }).join("");
     const grid = [];
@@ -687,18 +763,21 @@
       const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid slice"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Regional map · up to 45 recent items · approximate locations</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid slice"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Static map · up to 45 items · approximate locations</p>`;
     $("mapHome").hidden = false;
   }
 
   function render() {
+    shownHighlights = highlightCounts();
     renderControls();
     if (!compact()) renderList();
     if (!mapReady) fallbackMap();
     if (!map || !map.getSource("wire")) return;
     const s = sources();
     for (const [id, fc] of Object.entries(s)) map.getSource(id)?.setData(fc);
-    if (data.risk) map.getSource("risk")?.setData(data.risk);
+    if (data.risk) map.getSource("risk")?.setData({...data.risk, features:data.risk.features.map(feature => ({
+      ...feature, properties:{...feature.properties, highlights:shownHighlights.get(feature.properties.id) || 0},
+    }))});
     if (data.cables) map.getSource("cables")?.setData(data.cables);
     const vis = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
     vis(["risk-fill", "risk-line"], state.layers.has("risk"));
@@ -787,10 +866,24 @@
     $("mapInView")?.setAttribute("aria-pressed", String(state.inView));
     setText($("mapLayerCount"), String([...state.layers].filter(available).length));
     updateStatus();
+    renderHighlightLinks();
     renderLegend();
     updateOpenHref();
   }
-  function updateStatus() { setText($("mapStatus"), eventStatus(visibleItems().length)); }
+  function updateStatus() {
+    const status = state.preset === "risk" ? `Country risk · ${layerStatus("risk").text}` : eventStatus(visibleItems().length);
+    setText($("mapStatus"), mapUnavailable ? `Static map · ${status}` : status);
+    $("mapRetry").hidden = !mapUnavailable;
+    $("mapRetry").disabled = !!initializingMap;
+  }
+  function renderHighlightLinks() {
+    const box = $("mapHighlights");
+    const links = [...shownHighlights].sort((a, b) => b[1] - a[1] || countryNames[a[0]].localeCompare(countryNames[b[0]]));
+    const html = links.length ? `<span>New in the last 6 hours</span>${links.map(([id, count]) =>
+      `<a href="#country/${id}">${esc(countryNames[id])} <span>${count}</span></a>`).join("")}` : "";
+    if (box.innerHTML !== html) box.innerHTML = html;
+    box.hidden = !html;
+  }
   function updateOpenHref() {
     if (!compact()) return;
     const c = mapReady ? map.getCenter() : null;
@@ -836,25 +929,29 @@
       return [];
     });
     const hasEventLayers = enabled.some(id => EVENT_LAYERS.has(id));
-    if (!hasEventLayers) return "No event-list layers selected";
+    if (!hasEventLayers) return state.preset === "risk" ? "Choose a country on the map or search for one." : "No event-list layers selected";
     const total = timed().length;
     if (!total && (!checked || refreshing)) return "Checking event sources…";
     let count;
     if (!total) count = limited.length ? `No mapped items in available coverage · ${state.window} view` : `No mapped items for selected layers · ${state.window} view`;
-    else if (inViewOnly() && mapReady) count = `${shown} in view · ${total} total · ${state.window} view`;
+    else if (inViewOnly() && mapReady) count = `${shown} in view · ${total} ${state.preset === "default" ? "developments" : "total"} · ${state.window} view`;
     else count = `${total} mapped ${total === 1 ? "item" : "items"} · ${state.window} view`;
+    if (state.preset === "default") count = count.replace("mapped item", "mapped development");
     return count + (limited.length ? ` · ${limited.join(", ")}` : "");
   }
   let listHtml = "";
   function renderList() {
-    // Emergencies first, then the newest reports; military aircraft follow the reports.
-    const rank = i => i.layer === "aircraft-emg" ? 2 : i.layer === "aircraft-mil" ? 0 : 1;
+    // Official records and emergency notices lead; other developments are chronological.
+    const rank = i => i.status === "official" || i.layer === "aircraft-emg" ? 2 : i.layer === "aircraft-mil" ? 0 : 1;
     const items = visibleItems().sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
     const html = items.length ? items.map(i => {
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
-      const label = `<i style="--c:${color}"></i><span class="mi-title">${esc(i.title)}</span>
-        <span class="mi-meta">${esc(i.source || "")} · ${esc(when)} · ${esc(i.where || "")}</span>`;
+      const isNew = state.preset === "default" && isHighlight(i);
+      const meta = [i.source, when, i.approx && i.where ? "Approximate · " + i.where : i.where,
+        i.reports > 1 ? `${i.reports} reports` : ""].filter(Boolean).join(" · ");
+      const label = `<i style="--c:${color}"></i><span class="mi-title">${isNew ? '<span class="map-new">New</span> ' : ""}${esc(i.title)}</span>
+        <span class="mi-meta">${esc(meta)}</span>`;
       if (mapReady) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
       const coverage = coverageHref(i), source = coverage || safeUrl(i.url);
       return source ? `<li><a class="map-list-source" href="${esc(source)}"${coverage ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
@@ -874,11 +971,11 @@
     const body = $("mapLegendBody");
     if (!body) return;
     const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
-    const sig = active.map(l => l[0]).join(",");
+    const sig = active.map(l => l[0]).join(",") + "|" + data.scoresAsOf;
     if (sig === legendSig) return;
     legendSig = sig;
     const rows = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label)}</li>`).join("");
-    body.innerHTML = `${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${active.length ? "" : "<p>No layers selected.</p>"}`;
+    body.innerHTML = `${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)${data.scoresAsOf ? " · assessed " + esc(shortDate(data.scoresAsOf)) : ""}</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
   }
 
   function saveLayers() {
@@ -926,19 +1023,33 @@
   function openItem(item, opener, focus = true) {
     if (!map || !item) return;
     const target = item.approx ? 4.6 : 6.5;
-    const duration = 900;
+    const duration = durationFor(700);
     map.flyTo({center:item.pt, zoom:Math.max(map.getZoom(), target), duration});
-    afterMove(() => {
-      const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
-      showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""}, geometry:{type:"Point", coordinates:item.pt}}, null, {focus, opener});
-    }, duration);
+    afterMove(() => showItem(item, opener, focus), duration);
+  }
+  function showItem(item, opener, focus) {
+    if (!isActive()) return;
+    const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
+    const shown = showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""},
+      geometry:{type:"Point", coordinates:item.pt}}, null, {focus, opener});
+    shown.getElement().addEventListener("click", event => {
+      if (fullMapActive() && event.target.closest('a[href^="#event/"]') &&
+          event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+        returnToItem = {id:item.id, hash:location.hash, scroll:view.querySelector(".map-feed").scrollTop};
+      }
+    });
   }
   // Runs fn once the camera stops; a timer covers moves that fire no moveend (already there).
   function afterMove(fn, duration = 900) {
-    let done = false;
-    const run = () => { if (done) return; done = true; fn(); };
-    map.once("moveend", run);
-    setTimeout(run, duration + 500);
+    if (!duration || !map.isMoving()) { fn(); return; }
+    const activeMap = map;
+    const run = () => {
+      clearTimeout(timer);
+      activeMap.off("moveend", run);
+      if (map === activeMap) fn();
+    };
+    const timer = setTimeout(run, duration + 250);
+    activeMap.once("moveend", run);
   }
   view.addEventListener("click", e => {
     const w = e.target.closest("[data-map-window]");
@@ -951,6 +1062,7 @@
     }
     if (e.target.closest("#mapHome")) { resetView(); return; }
     if (e.target.closest("#mapRefresh")) { refresh(true); return; }
+    if (e.target.closest("#mapRetry")) { enter(); return; }
     if (e.target.closest("#mapInView")) {
       state.inView = !state.inView; render(); return;
     }
@@ -1017,7 +1129,7 @@
   function fitTo(bounds, {animate = true, maxZoom = 9} = {}) {
     if (!map) return;
     map.resize();
-    map.fitBounds(bounds, {padding:fitPadding(), duration:animate ? 700 : 0, maxZoom});
+    map.fitBounds(bounds, {padding:fitPadding(), duration:animate ? durationFor(650) : 0, maxZoom});
   }
 
   // ---------- injected controls ----------
@@ -1035,6 +1147,8 @@
       `<div class="map-search"><input id="mapSearch" type="search" role="combobox" aria-expanded="false" aria-controls="mapSearchList" aria-autocomplete="list" aria-label="Search the map: places, countries, aircraft, headlines" placeholder="Search map" autocomplete="off" spellcheck="false">
         <ul id="mapSearchList" role="listbox" aria-label="Map search results" hidden></ul></div>
        <div class="map-legend"><button class="btn sm" type="button" id="mapLegendToggle" aria-expanded="false" aria-controls="mapLegendBody">Legend</button><div id="mapLegendBody" hidden></div></div>`);
+    view.querySelector(".map-feed h2").insertAdjacentHTML("afterend",
+      '<nav id="mapHighlights" class="map-highlights" aria-label="Jurisdictions with new developments" hidden></nav>');
     initSearch();
   }
 
@@ -1071,11 +1185,11 @@
       if (r.kind === "Country") {
         const geoName = r.name === "UAE" ? "United Arab Emirates" : r.name;
         const b = geoBounds(geoName);
-        if (b) fitTo(b, {maxZoom:7}); else map.flyTo({center:r.pt, zoom:5, duration:900});
+        if (b) fitTo(b, {maxZoom:7}); else map.flyTo({center:r.pt, zoom:5, duration:durationFor(700)});
         const f = countryFeature(geoName);
-        if (f) afterMove(() => showPopup({layer:{id:"risk-fill"}, properties:f.properties, geometry:{type:"Polygon"}}, b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] : r.pt, {focus:true, opener:input}), 800);
+        if (f) afterMove(() => showPopup({layer:{id:"risk-fill"}, properties:f.properties, geometry:{type:"Polygon"}}, b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] : r.pt, {focus:true, opener:input}), durationFor(700));
       } else if (r.item) openItem(r.item, input);
-      else map.flyTo({center:r.pt, zoom:Math.max(map.getZoom(), 7), duration:900});
+      else map.flyTo({center:r.pt, zoom:Math.max(map.getZoom(), 7), duration:durationFor(700)});
     };
     input.addEventListener("input", () => { results = searchResults(input.value); active = -1; input.value.trim().length < 2 ? close() : paint(); });
     input.addEventListener("keydown", e => {
@@ -1109,16 +1223,23 @@
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
     $("mapHome").hidden = false;
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
-    map.on("load", () => {
-      addLayers();
-      bindEvents();
-      mapReady = true;
-      $("mapFallback").hidden = true;
-      $("mapCanvas").classList.add("map-ready");
-      collapseAttribution();
-      if (!state.view) fitTo(fitTarget, {animate:false});
-      render();
+    await new Promise((resolve, reject) => {
+      const activeMap = map;
+      const timeout = setTimeout(() => reject(Error("Map style unavailable")), 12000);
+      activeMap.once("load", () => {
+        clearTimeout(timeout);
+        resolve();
+      });
     });
+    addLayers();
+    bindEvents();
+    mapReady = true;
+    mapUnavailable = false;
+    $("mapFallback").hidden = true;
+    $("mapCanvas").classList.add("map-ready");
+    collapseAttribution();
+    if (!state.view) fitTo(fitTarget, {animate:false});
+    render();
     // The compact attribution control opens by default on small screens and covers the map; keep only its (i) button.
     map.once("idle", collapseAttribution);
     map.on("moveend", () => {
@@ -1141,7 +1262,10 @@
       if (isDark() !== styleDark && map) {
         styleDark = isDark();
         map.setStyle(styleDark ? STYLE.dark : STYLE.light);
-        map.once("styledata", () => { addLayers(); render(); });
+        map.once("styledata", () => {
+          if (!map.getLayer("risk-fill")) addLayers();
+          render();
+        });
       }
     }).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "class"]});
   }
@@ -1164,8 +1288,13 @@
       render();
     } else if (!initializingMap) {
       initializingMap = initMap().catch(() => {
-        fallbackMap();
-      }).finally(() => { initializingMap = null; });
+        map?.remove();
+        map = null;
+        mapReady = false;
+        mapUnavailable = true;
+        $("mapCanvas").classList.remove("map-ready");
+      }).finally(() => { initializingMap = null; if (isActive()) render(); });
+      updateStatus();
     }
   }
   function applyWatchFilter(recenter) {
@@ -1204,6 +1333,18 @@
     // Plain scrolling is only gated behind Ctrl on the compact card, where the page must stay scrollable.
     try { map?.cooperativeGestures?.[compact() ? "enable" : "disable"](); } catch {}
     enter();
+    if (returnToItem && fullMapActive()) {
+      const saved = returnToItem;
+      returnToItem = null;
+      if (saved.hash === location.hash) requestAnimationFrame(() => {
+        if (!fullMapActive() || !mapReady) return;
+        const item = itemById(saved.id);
+        if (!item) return;
+        const opener = $("mapList").querySelector(`[data-map-item="${CSS.escape(saved.id)}"]`);
+        view.querySelector(".map-feed").scrollTop = saved.scroll;
+        showItem(item, opener, true);
+      });
+    }
   }
   // Commands for the Ctrl+K palette: presets, layers, time windows, places and live aircraft.
   function onMap(action, hashTail) {
@@ -1212,7 +1353,7 @@
     if (!hashTail) setTimeout(action, 400);
   }
   function flyTo(pt, zoom) {
-    onMap(() => map.flyTo({center:pt, zoom, duration:900}), `/${state.window}/${state.preset || [...state.layers].join(".")}/${pt[1]},${pt[0]},${zoom}`);
+    onMap(() => map.flyTo({center:pt, zoom, duration:durationFor(700)}), `/${state.window}/${state.preset || [...state.layers].join(".")}/${pt[1]},${pt[0]},${zoom}`);
   }
   window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
   window.menaMapCommands = () => [
