@@ -1,60 +1,71 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T12:01:24Z",
- "expiresAt": "2026-12-03T15:01:24Z",
+ "generatedAt": "2026-12-03T13:00:50Z",
+ "expiresAt": "2026-12-03T16:00:50Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Hormuz confrontation expands as Gulf states and Pakistan face regional escalation",
+   "headline": "Syria Reopens Ankara Embassy as Turkey and Jordan Sign Rail Accord",
    "what": {
-    "text": "Iran warned Gulf states against joining a US naval blockade, while Pakistan hinted at military action against Yemen's Houthis as Pakistani troops arrived in Saudi Arabia, per IranWire and The New Arab.",
+    "text": "The National reports Syria reopened its Ankara embassy after 15 years, while Daily Sabah reports Turkey, Syria, and Jordan signed an agreement to restore an Ottoman-era rail network.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If Gulf partners assist US naval operations or Pakistani forces engage the Houthis, regional security pacts could broaden the confrontation across both the Persian Gulf and Red Sea corridors.",
+    "text": "If diplomatic normalization holds, regional rail links could re-establish Levant transit trade, though lingering cross-border insecurity could delay physical implementation.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Official deployment statements from Islamabad or response actions from Gulf governments following Tehran's maritime warning.",
+    "text": "Project financing announcements, technical rail assessments, or further bilateral communiques from Turkish, Syrian, or Jordanian authorities.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz fighting and tanker incidents unsettle crude flows despite US escorts",
+   "headline": "US-Iran Hormuz Clashes and Blockade Warnings Pressure Gulf Energy Routes",
    "what": {
-    "text": "Oil prices traded mixed and Brent pared gains amid US-Iran clashes in Hormuz, while Iran's Revolutionary Guards reported a tanker struck a sea mine, according to Bloomberg, Hellenic Shipping News, and Reuters.",
+    "text": "Bloomberg reports oil fell as traders assessed intensifying US-Iran clashes in Hormuz, while IranWire reports Tehran warned Gulf states against joining a US naval blockade.",
     "refs": [
-     0,
      2,
-     5
+     3
     ]
    },
    "why": {
-    "text": "Though substantial crude flows continue via pipelines and US naval escorts, additional mine incidents could elevate maritime freight risk premiums and trigger physical disruptions along Persian Gulf transit lanes.",
+    "text": "If maritime hostilities expand, disruptions to Strait of Hormuz tanker passage could trigger spikes in war-risk insurance premiums and crude price volatility.",
     "refs": [
      2,
-     4
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent maritime security advisories or vessel casualty assessments issued by regional naval forces and shipping monitors in the Strait of Hormuz.",
+    "text": "Maritime security advisories from Gulf monitoring centers or official statements by Gulf governments on US blockade enforcement.",
     "refs": [
      2,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVDk3M1VrUnZYa3NHZlkxNTItRE1Xa1IyUGZfeXJWbFQ0SGlOd0xlMGJtV1RZS2RVRjM2ZWhCdGZsZWwxN3JPaG04WWF5WER0Y2NaSWpwSk9pa21GRkhiNHhxVUdtTU5MdjIzSU5ibjF5aFgzV2hreTg2RFdNemRjWUJGdWJiUF8tbTZXZ0tyejJvZUV1dlo5ZXBaUW42WU5XOF9DVDBkZGJPOEEzYkVz?oc=5",
+   "title": "Türkiye, Syria, Jordan sign deal to restore Ottoman-era rail network",
+   "publisher": "Daily Sabah (via Google News)",
+   "publishedAt": "2026-12-03T12:34:05Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/03/syria-reopens-ankara-embassy-after-nearly-15-years/",
+   "title": "Syria reopens Ankara embassy after nearly 15 years",
+   "publisher": "The National",
+   "publishedAt": "2026-12-03T12:01:36Z"
+  },
   {
    "url": "https://www.bloomberg.com/news/videos/2026-12-03/oil-falls-as-traders-assess-us-iran-fighting-over-hormuz-video",
    "title": "Oil Falls as Traders Assess US-Iran Fighting Over Hormuz",
@@ -62,34 +73,10 @@
    "publishedAt": "2026-12-03T11:37:38Z"
   },
   {
-   "url": "https://www.newarab.com/news/pakistan-hints-joining-saudis-war-against-yemens-houthis",
-   "title": "Pakistan hints at joining Saudi's war against Yemen's Houthis",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-03T11:33:14Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdG9KVUw3aTllT1dpMmo3N0V4bHZxdTN3S3lZREVKLWJlb2I3MjJQU1NWa1FBU3ZaWGhyYllkWTlsd2RfZGloQnozLURiOWtIZmkzTkRackZmeE5YdUVJQnRHeC1rQVZIVWtRQzU2LVdmbzJsVlYyNjI3NnZFa2ljVVFIWlpTdkNydUROakMtSUxyN2t1QU9LUmwtZGJsUTZxX0hpLVktdGRrdl9kUXFKNzRVX2ZobUJjSWc?oc=5",
-   "title": "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-03T11:18:05Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdEVsYVRnUXp6V1BsQkFxN3JpZXl0aUM3cEF0ckRGNEFILUhROTJ2UDVQYy1mZlJxZDVfRGxvb1hiV24yNUQtUFlXYmhUZWRrUGR0a01hRDI0RUFlN3lGVE9LRDlrRS1PaDJRcVJsLV9HMlpuNjl1Y3R3Q3FHZ3IyVVV2ei1uVEpRSGxObGs4UldQSTdxaXFOT2ZhRHNRb2FJYU5XQjRn?oc=5",
    "title": "Tehran Warns Persian Gulf States Against Joining US Naval Blockade",
    "publisher": "IranWire (via Google News)",
    "publishedAt": "2026-12-03T11:10:40Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/oil-is-still-flowing-from-the-mideast-but-the-situation-is-fragile-and-vulnerable-to-escalation/",
-   "title": "Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-03T11:00:37Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/oil-trades-mixed-as-hormuz-clashes-sustain-supply-concerns-brent-pares-gains/",
-   "title": "Oil trades mixed as Hormuz clashes sustain supply concerns, Brent pares gains",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-03T11:00:31Z"
   }
  ]
 }
