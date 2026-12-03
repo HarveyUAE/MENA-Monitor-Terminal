@@ -236,6 +236,20 @@ def snapshot_of(desk):
         return {}
 
 
+def read_reply(text, keys):
+    """Accept the theatres with or without the wrapper, and describe the reply if neither fits."""
+    try:
+        data = extract_json(text)
+    except DraftError:
+        data = {}
+    reply = data.get("theatres", data)
+    if isinstance(reply, dict) and any(key in reply for key in keys):
+        return reply
+    flat = re.sub(r"\s+", " ", text).replace("::", ": :")
+    raise DraftError(f"Reply had no theatre assessments ({len(text)} characters; starts: {flat[:200]!r}; "
+                     f"ends: {flat[-200:]!r})")
+
+
 def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=frozenset()):
     data_dir = Path(data_dir)
     path = data_dir / "theatre-levels.json"
@@ -269,10 +283,8 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     proposals, used = {}, []
     for start in range(0, len(THEATRE_IDS), BATCH):
         keys = THEATRE_IDS[start:start + BATCH]
-        text, model = models.complete(build_prompt(evidence, published, prior, keys), max_tokens=12000)
-        reply = extract_json(text).get("theatres")
-        if not isinstance(reply, dict) or not any(key in reply for key in keys):
-            raise DraftError("Reply had no theatre assessments")
+        text, model = models.complete(build_prompt(evidence, published, prior, keys), max_tokens=24000)
+        reply = read_reply(text, keys)
         proposals.update({key: reply[key] for key in keys if key in reply})
         used.append(model)
     model = ", ".join(dict.fromkeys(used))
