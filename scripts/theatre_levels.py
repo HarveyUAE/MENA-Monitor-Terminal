@@ -44,6 +44,8 @@ EVIDENCE_WINDOW = timedelta(days=7)
 PER_THEATRE = 14
 MIN_INTERVAL = timedelta(hours=5, minutes=30)
 HISTORY_LIMIT = 300
+BATCH = 8  # theatres per model call, to keep each reply within the time limit
+MODEL_TIMEOUT = 200
 HISTORY_WINDOW = timedelta(days=120)
 WEAK_LABELS = {"partisan", "state"}
 CHANNELS = {"energy", "shipping", "trade", "capital", "security"}
@@ -201,10 +203,10 @@ def optional_fields(proposal, rows_by_id):
     return out
 
 
-def build_prompt(evidence, published, prior):
+def build_prompt(evidence, published, prior, keys=THEATRE_IDS):
     table = "\n".join(f"{n}. {text}" for n, text in enumerate(CRITERIA, 1))
     blocks = []
-    for key in THEATRE_IDS:
+    for key in keys:
         rows = [{k: row[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")}
                 for row in evidence[key]]
         body = json.dumps(rows, ensure_ascii=False) if rows else 'No reports this week: reply {"level": null}.'
@@ -263,10 +265,17 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
         prior[key] = {"level": level if seeded else None, "since": iso(stamp),
                       "lastMet": {str(n): iso(stamp) for n in range(1, level + 1)} if seeded else {}}
 
-    text, model = models.complete(build_prompt(evidence, published, prior), max_tokens=16000)
-    proposals = extract_json(text).get("theatres")
-    if not isinstance(proposals, dict) or not any(key in proposals for key in THEATRE_IDS):
-        raise DraftError("Reply had no theatre assessments")
+    # All or nothing: a failed batch keeps the previous result rather than letting its theatres decay.
+    proposals, used = {}, []
+    for start in range(0, len(THEATRE_IDS), BATCH):
+        keys = THEATRE_IDS[start:start + BATCH]
+        text, model = models.complete(build_prompt(evidence, published, prior, keys), max_tokens=12000)
+        reply = extract_json(text).get("theatres")
+        if not isinstance(reply, dict) or not any(key in reply for key in keys):
+            raise DraftError("Reply had no theatre assessments")
+        proposals.update({key: reply[key] for key in keys if key in reply})
+        used.append(model)
+    model = ", ".join(dict.fromkeys(used))
 
     theatres, history = {}, list(current.get("history", []))
     summary = {"agree": 0, "higher": 0, "lower": 0}
@@ -304,6 +313,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     models = Models()
+    models.timeout = MODEL_TIMEOUT
     if not models.available:
         print("No GEMINI_API_KEY or OPENROUTER_API_KEY set; skipping the shadow level check.")
         return 0

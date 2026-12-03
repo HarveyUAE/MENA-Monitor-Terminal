@@ -120,7 +120,7 @@ def test_gemini_is_tried_first_then_openrouter(monkeypatch):
     models = ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"})
     assert models.complete("hi", 100) == ("{}", "deepseek/deepseek-v4.1-flash")
     assert [u.split("/")[2] for u, _ in seen] == ["generativelanguage.googleapis.com"] * 2 + ["openrouter.ai"]
-    assert [m for _, m in seen[:2]] == ["gemini-flash-latest", "gemini-2.5-flash"]
+    assert [m for _, m in seen[:2]] == ["gemini-flash-latest", "gemini-3.5-flash-lite"]
 
 
 def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
@@ -131,8 +131,8 @@ def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
-    assert models.complete("a", 10) == ("ok", "google/gemini-2.5-flash")
-    assert models.gemini_models[0] == "gemini-2.5-flash"
+    assert models.complete("a", 10) == ("ok", "google/gemini-3.5-flash-lite")
+    assert models.gemini_models[0] == "gemini-3.5-flash-lite"
 
 
 def test_no_keys_skips_quietly(monkeypatch, capsys):
