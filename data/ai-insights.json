@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T06:46:51Z",
- "expiresAt": "2026-12-03T09:46:51Z",
+ "generatedAt": "2026-12-03T08:00:57Z",
+ "expiresAt": "2026-12-03T11:00:57Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Security Concerns Mount After Houthi Missile Strike on Riyadh",
+   "headline": "Hormuz Clashes and Iranian Regional Infrastructure Threats",
    "what": {
-    "text": "Gulf News reported US security warnings across the Middle East, while Asharq Al-Awsat reported four people were injured in Riyadh by intercepted Houthi missile debris.",
+    "text": "Kurdistan24 cited reports of escalating Hormuz clashes, while Middle East Eye reported Iran's military chief threatened the destruction of regional infrastructure and oil terminals.",
     "refs": [
-     2,
-     3
+     3,
+     0
     ]
    },
    "why": {
-    "text": "If cross-border strikes against Saudi targets continue, regional states and Western partners could accelerate coordinated air-defense postures or pursue diplomatic measures.",
+    "text": "If clashes in the strait intensify, threats against energy installations could materialize, potentially disrupting Gulf maritime navigation and damaging critical regional oil facilities.",
     "refs": [
-     0,
-     3
+     3,
+     0
     ]
    },
    "watch": {
-    "text": "A United Nations Security Council decision or statement responding to Saudi Arabia's request for action against Houthi strikes will indicate diplomatic momentum.",
+    "text": "Official statements from regional military commands and verified incident notices regarding shipping in the Strait of Hormuz will test whether hostilities spread.",
     "refs": [
+     3,
      0
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Risks Prompt Shippers to Adopt Double Transfers",
+   "headline": "US Sanctions Action Targets UBL UAE Branches Over Iran",
    "what": {
-    "text": "The Financial Times reported oil shippers are using double transfers to bypass Iranian threats, while OilPrice noted tanker attacks in Hormuz have revived supply concerns.",
+    "text": "Bloomberg reported the US Treasury proposed cutting off UBL's UAE branches from dollar services, while Middle East Eye reported UBL launched an inquiry into the allegations.",
     "refs": [
      1,
-     4
+     2
     ]
    },
    "why": {
-    "text": "If maritime threats in the Strait of Hormuz persist, extended transfer maneuvers and elevated risk could raise operational costs and introduce delays for Gulf oil exports.",
+    "text": "If correspondent banking ties are severed, the targeted lender's cross-border transactions could be disrupted, potentially increasing compliance risks for institutions handling regional trade.",
     "refs": [
      1,
-     4
+     2
     ]
    },
    "watch": {
-    "text": "Notices of further tanker incidents or changes in transfer activity in the Strait of Hormuz will test whether logistics face lasting disruption.",
+    "text": "Official notices from the US Treasury and findings published from UBL's internal probe will demonstrate whether the proposed correspondent banking ban takes effect.",
     "refs": [
      1,
-     4
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYVNlVllOVHVTQkgtclpVUkY5RDhYVFpUX0I2eVpRa3gyTDFITExNQXRfakVaT0MwaWZWNlo1SzR2eWZwYU44eURBSlNqLTVIVWYyZFV5OGw3ODRDQ2hwSVFlS2pqdGNYQXJLRlRzLXdFVWFiLVpZZlVET18zbUJkZVZCcnkzVlRGWGo1Rmt2V3VfM3AwMFA0WHZEUXNkRy1nMEw0MDVJbDNkQWszX211d0RUUGtVaWN6RXREZDBNcE1wQQ?oc=5",
-   "title": "Saudi Arabia Condemns Continued Houthi Attacks on Its Territory, Calls for Concrete Security Council Action",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-03T06:13:45Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/morning-recap-175",
+   "title": "Morning recap",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-03T07:51:07Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Lower-Despite-Mounting-Middle-East-Supply-Risks.html",
-   "title": "Oil Prices Edge Lower Despite Mounting Middle East Supply Risks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-03T05:50:00Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-03/us-targets-top-pakistani-bank-s-uae-branches-over-iran-violation",
+   "title": "US Targets Top Pakistani Bank’s UAE Branches Over Iran Violation",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-03T07:27:46Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNFJDY2NSRDU0TDhjdHJsdEI1VFRVbTlIdjZ4ZTk1dWhMQnVZLVNIMzhDc1BrckVqUWY4VUxVWVlCQVdMY05VbFNYSktIYzVLWEdrZmRpUTJhUnVIRVFfWVI5ZjE1MHNpLUhSN1ZPYmlDMXVrRGM1S2RKQUs5UXNUVzJJY0xUWWFMSDMwUXBUNG5HbVRzb0N5TEI2Q1V1LWJzNWR3cWg0bUY4dVptVkVWRk1QOEM2VHhVeGhDWE4xTlhvRWJQ?oc=5",
-   "title": "Saudi Civil Defense: Four Injured at Riyadh Office Tower by Debris from Intercepted Houthi Missile",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-03T05:49:10Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistans-ubl-launches-probe-after-us-targets-uae-branches-over-iran",
+   "title": "Pakistan's UBL launches probe after US targets UAE branches over Iran sanctions evasion",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-03T07:04:34Z"
   },
   {
-   "url": "https://gulfnews.com/world/gulf/kuwait/us-urges-citizens-in-kuwait-middle-east-to-exercise-heightened-vigilance-amid-security-threats-1.500769634",
-   "title": "US urges citizens in Kuwait, Middle East to exercise heightened vigilance amid security threats",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-03T05:08:46Z"
-  },
-  {
-   "url": "https://www.ft.com/content/cf799476-1678-4af3-a8a5-6c8cedb4cf0a?syn-25a6b1a6=1",
-   "title": "Shipowners resort to double oil transfers to evade Iranian threats",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-03T05:00:05Z"
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPa1BqVUV5RHRJYXM0WWpTVzdWQ1E0RHh0WkRlSEprbS1pNzctN0NpZDQtN2sxZkpGdEtyZ1NCSHRfMDBwUThqZW5iWkhRSUR1QUlmXzNLMTA4N1BRTlIyTUJqMXlFcEN5NDhnN25oc1F1LUNTSGEzT1RZdFVpTEVna2c2S1ZaeEhE?oc=5",
+   "title": "Hormuz Fighting Escalates, NYT Reports",
+   "publisher": "Kurdistan24 (via Google News)",
+   "publishedAt": "2026-12-03T06:18:50Z"
   }
  ]
 }
