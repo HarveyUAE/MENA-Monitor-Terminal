@@ -92,6 +92,19 @@ def test_brief_maps_refs_renumbers_sources_and_drops_unsupported_points():
     assert [k["t"] for k in brief["keyJudgments"]] == ["A convoy is likely."]
 
 
+def test_brief_keeps_only_cited_and_grounded_gulf_points():
+    sources = [{"title": f"{i}0 tankers wait", "url": f"https://x/{i}", "publisher": "P", "note": ""}
+               for i in range(1, 4)]
+    raw = {"bottomLine": "Risk rose.", "sections": [{"h": "H", "points": [{"t": t, "s": [1]} for t in "ABC"]}],
+           "gulf": [{"channel": "shipping", "t": "The 20 tankers could raise costs.", "s": [2]},
+                    {"channel": "energy", "t": "Output could fall by 55.", "s": [2]},
+                    {"channel": "energy", "t": "No source.", "s": []},
+                    {"channel": "weather", "t": "Wrong channel.", "s": [1]}]}
+    brief = valid_brief(raw, sources)
+    assert brief["gulf"] == [{"channel": "shipping", "t": "The 20 tankers could raise costs.", "s": [1]}]
+    assert [x["url"] for x in brief["sources"]] == ["https://x/1", "https://x/2"]
+
+
 def test_brief_with_invented_probability_in_bottom_line_is_rejected():
     sources = [{"title": "T", "url": "https://x/1", "publisher": "P"}]
     raw = {"bottomLine": "War is 90% likely.", "sections": [{"h": "H", "points": [{"t": t, "s": [1]} for t in "ABC"]}]}

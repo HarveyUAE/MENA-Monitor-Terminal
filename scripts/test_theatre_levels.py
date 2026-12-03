@@ -46,20 +46,20 @@ class DecideTests(unittest.TestCase):
         self.assertIn("criterion 4 met", result["reasons"])
 
     def test_evidence_rule(self):
-        self.assertEqual(self.decide(prior(3), claim(5), [row(1, "C3")])["level"], 1)
+        self.assertEqual(self.decide(prior(3), claim(5), [row(1, "C3")])["level"], None)
         two = [row(1, "C3", origin="A"), row(2, "C3", origin="B")]
         self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), two)["level"], 5)
         partisan = [row(1, "C3", "partisan", "A"), row(2, "C3", "state", "B")]
-        self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), partisan)["level"], 1)
+        self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), partisan)["level"], None)
         # A report belonging to another theatre is not in rows_by_id and cannot support a claim.
-        self.assertEqual(self.decide(prior(3), claim(5, (99,)), [row(1)])["level"], 1)
+        self.assertEqual(self.decide(prior(3), claim(5, (99,)), [row(1)])["level"], None)
 
     def test_fourteen_day_hold(self):
         held = self.decide(prior(5, met_days=10), claim(3), [row(1)])
         self.assertEqual(held["level"], 5)
         self.assertTrue(held["reasons"][0].startswith("held at 5"))
         self.assertEqual(self.decide(prior(5, met_days=15), claim(3), [row(1)])["level"], 3)
-        self.assertEqual(self.decide(prior(5, met_days=15), None, [])["level"], 1)
+        self.assertEqual(self.decide(prior(5, met_days=15), None, [])["level"], None)
 
     def test_floor_and_since(self):
         result = self.decide(prior(4), claim(2), [row(1)], floor=4)
@@ -143,8 +143,8 @@ class RunTests(unittest.TestCase):
         out = json.loads((self.dir / "theatre-levels.json").read_text())
         self.assertEqual(set(out["theatres"]), set(tl.THEATRE_IDS))
         self.assertEqual(out["theatres"]["iraq"]["level"], 4)
-        self.assertEqual(out["summary"], {"agree": 14, "higher": 2, "lower": 0})  # iraq claim, hormuz floor
-        self.assertEqual({h["theatre"] for h in out["history"]}, {"iraq", "hormuz"})
+        self.assertEqual(out["summary"], {"agree": 0, "higher": 2, "lower": 0, "unassessed": 14})  # iraq claim, hormuz floor
+        self.assertEqual(out["history"], [])  # a first rating is not a change
         self.assertEqual((self.dir / "desk.json").read_bytes(), desk)
 
     def test_fresh_force_and_failure(self):
@@ -180,6 +180,13 @@ class ReplyTests(unittest.TestCase):
             self.assertEqual(tl.read_reply(text, ("iraq",))["iraq"]["level"], 3)
         with self.assertRaisesRegex(DraftError, "characters; starts"):
             tl.read_reply('{"theatres": {"iraq": {"level": 3', ("iraq",))
+
+
+class IndependenceTests(unittest.TestCase):
+    def test_prompt_carries_no_prior_levels(self):
+        prompt = tl.build_prompt({key: [] for key in tl.THEATRE_IDS})
+        self.assertNotIn("published level", prompt)
+        self.assertNotIn("previous automated", prompt)
 
 
 class DriftTests(unittest.TestCase):

@@ -46,6 +46,8 @@ MIN_INTERVAL = timedelta(hours=5, minutes=30)
 HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200
+# Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
+METHOD = 2
 HISTORY_WINDOW = timedelta(days=120)
 WEAK_LABELS = {"partisan", "state"}
 CHANNELS = {"energy", "shipping", "trade", "capital", "security"}
@@ -165,7 +167,7 @@ def decide(prior, proposal, rows_by_id, floor, now):
         when = parse_time(stamp)
         if when and now - when < HOLD:
             held = max(held, int(step))
-    new = max(claim or 0, held, floor, 1)
+    new = max(claim or 0, held, floor) or None  # None: nothing to rate it on, which is not "calm"
     old = prior.get("level")
     if claim and new == claim:
         reasons.insert(0, f"criterion {claim} met")
@@ -203,22 +205,20 @@ def optional_fields(proposal, rows_by_id):
     return out
 
 
-def build_prompt(evidence, published, prior, keys=THEATRE_IDS):
+def build_prompt(evidence, keys=THEATRE_IDS):
     table = "\n".join(f"{n}. {text}" for n, text in enumerate(CRITERIA, 1))
     blocks = []
     for key in keys:
         rows = [{k: row[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")}
                 for row in evidence[key]]
         body = json.dumps(rows, ensure_ascii=False) if rows else 'No reports this week: reply {"level": null}.'
-        name = (published.get(key) or {}).get("name") or key
-        blocks.append(f"## {key} ({name}); published level {(published.get(key) or {}).get('level')}; "
-                      f"previous automated level {(prior.get(key) or {}).get('level')}\n{body}")
+        blocks.append(f"## {key}\n{body}")
     return (
         "Rate each theatre from 1 to 5 against these criteria, using only its numbered reports.\n"
         f"{table}\n"
         "Rules: take the highest level whose criterion is met by the reports you cite. A criterion needs "
         "at least one source graded B3 or better, or two independent sources; partisan or state media "
-        "alone cannot raise a level. The published level is context, not evidence.\n"
+        "alone cannot raise a level.\n"
         "For each theatre give: level; criterion (one sentence on how the cited reports meet it); refs "
         "(report ids from that theatre only); trend (up, down or flat); flag (alert, opp or null); line "
         "(at most 280 characters, what is happening now, attributed); gulf (channel: energy, shipping, "
@@ -254,7 +254,7 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     data_dir = Path(data_dir)
     path = data_dir / "theatre-levels.json"
     current = load_json(path, {})
-    current = current if current.get("version") == 1 else {}
+    current = current if current.get("version") == 1 and current.get("method") == METHOD else {}
     made = parse_time(current.get("generatedAt"))
     if not force and made and now - made < MIN_INTERVAL:
         return "fresh"
@@ -267,30 +267,23 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     if not any(evidence.values()):
         return "no recent reports"
 
+    # The check is independent: neither the published level nor an earlier automated one is shown to
+    # the model, and the hold builds only from this check's own history.
     stored = current.get("theatres", {})
-    stamp = parse_time(snapshot.get("updated")) or now
-    prior = {}
-    for key in THEATRE_IDS:
-        if key in stored:
-            prior[key] = stored[key]
-            continue
-        level = (published.get(key) or {}).get("level")
-        seeded = type(level) is int and 1 <= level <= 5
-        prior[key] = {"level": level if seeded else None, "since": iso(stamp),
-                      "lastMet": {str(n): iso(stamp) for n in range(1, level + 1)} if seeded else {}}
+    prior = {key: stored.get(key, {"level": None, "since": None, "lastMet": {}}) for key in THEATRE_IDS}
 
     # All or nothing: a failed batch keeps the previous result rather than letting its theatres decay.
     proposals, used = {}, []
     for start in range(0, len(THEATRE_IDS), BATCH):
         keys = THEATRE_IDS[start:start + BATCH]
-        text, model = models.complete(build_prompt(evidence, published, prior, keys), max_tokens=24000)
+        text, model = models.complete(build_prompt(evidence, keys), max_tokens=24000)
         reply = read_reply(text, keys)
         proposals.update({key: reply[key] for key in keys if key in reply})
         used.append(model)
     model = ", ".join(dict.fromkeys(used))
 
     theatres, history = {}, list(current.get("history", []))
-    summary = {"agree": 0, "higher": 0, "lower": 0}
+    summary = {"agree": 0, "higher": 0, "lower": 0, "unassessed": 0}
     for key in THEATRE_IDS:
         rows_by_id = {row["id"]: row for row in evidence[key]}
         floor = chokepoint_floor(key, snapshot)
@@ -300,17 +293,19 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
                           for row in result["refs"][:5]]
         theatres[key] = {**result, **optional_fields(proposals.get(key), rows_by_id),
                          "published": level, "floor": floor}
-        if prior[key].get("level") and prior[key]["level"] != result["level"]:
+        if prior[key].get("level") and result["level"] and prior[key]["level"] != result["level"]:
             history.insert(0, {"theatre": key, "from": prior[key]["level"], "to": result["level"],
                                "at": iso(now), "reasons": result["reasons"]})
-        if type(level) is int:
+        if result["level"] is None:
+            summary["unassessed"] += 1
+        elif type(level) is int:
             kind = "agree" if result["level"] == level else "higher" if result["level"] > level else "lower"
             summary[kind] += 1
             if kind != "agree":
                 print(f"::notice::{key}: automated {result['level']} vs published {level}")
     history = [row for row in history
                if (parse_time(row.get("at")) or now) >= now - HISTORY_WINDOW][:HISTORY_LIMIT]
-    output = {"version": 1, "mode": "shadow", "generatedAt": iso(now), "model": model,
+    output = {"version": 1, "method": METHOD, "mode": "shadow", "generatedAt": iso(now), "model": model,
               "summary": summary, "theatres": theatres, "history": history}
     if dry_run:
         print(json.dumps(output, ensure_ascii=False, indent=1))

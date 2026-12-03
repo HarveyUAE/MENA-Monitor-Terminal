@@ -444,6 +444,7 @@ def update_insights(path, feed, situation, models, now, holds, force=False):
 # ---------- brief ----------
 # The brief uses the same fields as the desk's daily brief, so the Brief page renders it in place.
 CONFIDENCE = {"low", "moderate", "high"}
+GULF_CHANNELS = {"energy", "shipping", "capital", "security"}
 DUBAI = timezone(timedelta(hours=4))
 
 
@@ -501,12 +502,15 @@ def brief_prompt(sources, scenarios, judgments):
         "'Diplomacy and conflict', 'Markets'. Each has 2 to 5 points of one or two sentences, and each "
         "point lists the numbers of the headlines that support it in s.\n"
         "- implications: up to 3 points each for investors and policy.\n"
+        "- gulf: 2 to 4 points on what this means for the Gulf states, each with channel (energy, shipping, "
+        "capital or security), t (at most two sentences, written conditionally with could or may) and s "
+        "(headline numbers). Use no numbers that are not in the cited headlines.\n"
         "- watch: up to 6 things to watch in the next 72 hours.\n"
         "- questions: up to 3 open questions the desk should answer.\n"
         "Group reports of the same development. Skip items that are not about the Middle East or North Africa.\n"
         'Reply as {"title":"...","bottomLine":"...","onePara":"...","keyJudgments":[{"t":"...","conf":"moderate"}],'
         '"sections":[{"h":"...","points":[{"t":"...","s":[1,2]}]}],"implications":{"investors":["..."],'
-        '"policy":["..."]},"watch":["..."],"questions":["..."]}'
+        '"policy":["..."]},"gulf":[{"channel":"energy","t":"...","s":[1]}],"watch":["..."],"questions":["..."]}'
     )
 
 
@@ -546,6 +550,24 @@ def valid_brief(raw, sources, allowed_probs=()):
             sections.append({"h": tidy(section.get("h"), 80), "points": points[:5]})
     if sum(len(s["points"]) for s in sections) < 3:
         return None
+    # Optional: a weak Gulf point is dropped without rejecting the brief.
+    gulf = []
+    for point in raw.get("gulf", []) if isinstance(raw.get("gulf"), list) else []:
+        if not isinstance(point, dict) or point.get("channel") not in GULF_CHANNELS:
+            continue
+        text, refs = tidy(point.get("t")), point.get("s", [])
+        refs = [int(r) for r in refs if str(r).isdigit()] if isinstance(refs, list) else []
+        refs = [r for r in dict.fromkeys(refs) if 1 <= r <= len(sources)][:4]
+        if not text or not refs or unknown_percentages(text, allowed):
+            continue
+        known = {n.replace(",", "") for r in refs for n in
+                 NUMBERS.findall(f"{sources[r - 1]['title']} {sources[r - 1].get('note', '')}")}
+        if any(n.replace(",", "") not in known for n in NUMBERS.findall(text)):
+            continue
+        for r in refs:
+            if r not in cited:
+                cited.append(r)
+        gulf.append({"channel": point["channel"], "t": text, "s": [cited.index(r) for r in refs]})
     judgments = []
     for item in raw.get("keyJudgments", []) if isinstance(raw.get("keyJudgments"), list) else []:
         if isinstance(item, dict):
@@ -560,6 +582,7 @@ def valid_brief(raw, sources, allowed_probs=()):
         "onePara": "" if unknown_percentages(one, allowed) else one,
         "keyJudgments": judgments[:5],
         "sections": sections[:4],
+        "gulf": gulf[:4],
         "implications": {"investors": text_list(implications.get("investors"), 3),
                          "policy": text_list(implications.get("policy"), 3)},
         "watch": text_list(raw.get("watch"), 6, 200),
