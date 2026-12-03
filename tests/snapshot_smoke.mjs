@@ -1,0 +1,79 @@
+// Reproduce stale-snapshot and route regressions with deterministic responses.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright";
+
+const base = new URL(process.argv[2] || "http://localhost:8765/");
+const fixture = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
+const desk = fixture("desk");
+const brief = fixture("ai-brief");
+const scenarios = Object.fromEntries(desk.cols.scenarios);
+const midnight = Date.parse(brief.brief.date + "T00:00:00Z");
+const firstTime = new Date(Math.max(midnight, Date.parse(brief.generatedAt)) + 1e3);
+const nextTime = new Date(firstTime.getTime() + 24 * 36e5);
+const original = {...brief, generatedAt:firstTime.toISOString(), brief:{...brief.brief, title:"First briefing fixture"}};
+const next = {...brief, generatedAt:nextTime.toISOString(), brief:{...brief.brief,
+  date:new Date(midnight + 24 * 36e5).toISOString().slice(0, 10), title:"Latest briefing fixture"}};
+function poll(page, path, status) {
+  return page.waitForResponse(response => response.url().endsWith(`/data/${path}.json`) && response.status() === status);
+}
+
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
+try {
+  const page = await browser.newPage({viewport:{width:1440,height:900}, ignoreHTTPSErrors:true});
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.clock.install({time:firstTime});
+  await page.route(url => url.origin !== base.origin, route => route.abort());
+  let deskDown = false, draftDown = false, draft = original;
+  await page.route("**/data/desk.json", route => deskDown ? route.fulfill({status:503}) : route.fulfill({json:desk}));
+  await page.route("**/data/ai-brief.json", route => draftDown ? route.fulfill({status:503}) : route.fulfill({json:draft}));
+
+  await page.goto(new URL("#scenarios", base).href);
+  await page.locator("#ledger th").nth(1).waitFor({state:"attached"});
+  assert.equal(await page.locator("#ledger th").nth(1).textContent(), scenarios.iran.cases[0].name);
+  await page.locator("#scPick [data-scs=redsea]").click();
+  assert.equal(await page.locator("#ledger th").nth(1).textContent(), scenarios.redsea.cases[0].name);
+  assert.match(await page.locator("#resCrit").textContent(), /Resolution criteria/);
+
+  await page.evaluate(() => { location.hash = "brief"; });
+  await page.getByRole("heading",{name:original.brief.title,exact:true}).waitFor();
+  const archived = page.locator("#bArch a").nth(1);
+  await archived.click();
+  await page.waitForFunction(() => location.hash.startsWith("#brief/"));
+  assert.notEqual(await page.locator("#bTitle").textContent(), original.brief.title);
+  await page.evaluate(() => { location.hash = "brief"; });
+  await page.getByRole("heading",{name:original.brief.title,exact:true}).waitFor();
+
+  draftDown = true;
+  await Promise.all([poll(page,"ai-brief",503),page.clock.fastForward(16 * 60e3)]);
+  await page.waitForTimeout(250);
+  assert.equal(await page.locator("#bTitle").textContent(), original.brief.title);
+
+  draftDown = false;
+  draft = next;
+  await page.clock.setFixedTime(nextTime);
+  await Promise.all([poll(page,"ai-brief",200),page.clock.fastForward(16 * 60e3)]);
+  await page.getByRole("heading",{name:next.brief.title,exact:true}).waitFor();
+
+  await page.evaluate(() => { location.hash = "map"; });
+  const count = page.locator("[data-ml-count=risk]");
+  const status = page.locator("[data-ml-age=risk]");
+  await page.waitForFunction(() => Number(document.querySelector("[data-ml-count=risk]")?.textContent) > 0);
+  const expectedCount = await count.textContent();
+  assert.match(await status.textContent(), /assessed/);
+  deskDown = true;
+  await page.clock.setFixedTime(new Date(nextTime.getTime() + 5 * 60e3));
+  await Promise.all([poll(page,"desk",503),page.locator("#mapRefresh").click()]);
+  await page.waitForFunction(() => document.querySelector("[data-ml-age=risk]")?.textContent.includes("last published"));
+  assert.equal(await count.textContent(), expectedCount);
+
+  deskDown = false;
+  await Promise.all([poll(page,"desk",200),page.locator("#mapRefresh").click()]);
+  await page.waitForFunction(() => !document.querySelector("[data-ml-age=risk]")?.textContent.includes("last published"));
+  assert.equal(await count.textContent(), expectedCount);
+  assert.deepEqual(errors, []);
+  console.log("Scenario ledger, daily brief rollover, and map failure and recovery passed.");
+} finally {
+  await browser.close();
+}

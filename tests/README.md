@@ -9,3 +9,9 @@ node tests/map_smoke.mjs http://localhost:8765/ /tmp/smoke-out
 ```
 
 Screenshots are written to the output directory (default `tests/out/`). The script mirrors the worker's CORS header for localhost; behind a proxy it uses `HTTPS_PROXY` and bypasses localhost.
+
+`snapshot_smoke.mjs` uses local fixtures to test switching scenario ledgers, opening the latest daily brief, and retaining and restoring map scores through a failed request. Run it against the same local server.
+
+```
+node tests/snapshot_smoke.mjs http://localhost:8765/
+```

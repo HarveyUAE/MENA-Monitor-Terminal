@@ -174,14 +174,12 @@
   let watchWindow = "24h";
 
   // ---------- data ----------
-  function riskScores(desk) {
-    const sc = desk?.cols?.scorecards?.[0]?.[1];
-    const w = sc?.weights || {};
+  function riskScores(release) {
     const out = {};
-    for (const c of sc?.countries || []) {
-      const score = Object.entries(w).reduce((sum, [dim, weight]) => sum + (Number(c[dim]) || 0) * weight, 0);
+    for (const c of release.countries) {
+      const score = window.menaRiskScore(release,c);
       out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score:Math.round(score * 10) / 10, id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade,
-        political:c.political, security:c.security, macro:c.macro, fx:c.fx, energy:c.energy, credit:c.credit, asOf:sc?.asOf || ""};
+        political:c.political, security:c.security, macro:c.macro, fx:c.fx, energy:c.energy, credit:c.credit, asOf:release.asOf || ""};
     }
     return out;
   }
@@ -190,7 +188,7 @@
       siteJson("data/feed.json"), siteJson("data/situation.json"), siteJson("data/desk.json"),
       data.risk ? null : siteJson("mena-geo.json"), data.cables ? null : siteJson("data/layers/cables.geojson"),
     ]);
-    if (feed.status === "fulfilled" && feed.value?.items) {
+    if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
       data.wire = feed.value.items.flatMap(x => {
         if(!window.MenaEnglish.text(x.title))return [];
         const t = Date.parse(x.publishedAt || x.t);
@@ -201,7 +199,7 @@
       });
       data.loaded.wire = feed.value.lastSuccessfulCheck || feed.value.checkedAt;
     } else data.errors.wire = true;
-    if (situation.status === "fulfilled" && situation.value?.events) {
+    if (situation.status === "fulfilled" && Array.isArray(situation.value?.events)) {
       data.maritime = situation.value.events.flatMap(window.MenaEnglish.event).flatMap(ev => {
         const lead = ev.reports.find(r => r.id === ev.leadId) || ev.reports[0];
         const place = ev.title.split("·").pop();
@@ -214,7 +212,15 @@
       });
       data.loaded.maritime = situation.value.checkedAt;
     } else data.errors.maritime = true;
-    if (desk.status === "fulfilled") { data.scores = riskScores(desk.value); data.deskAsOf = desk.value?.asOf || ""; data.scoresAsOf = desk.value?.cols?.scorecards?.[0]?.[1]?.asOf || ""; data.loaded.risk = desk.value?.asOf; }
+    const scorecards = desk.status === "fulfilled" && desk.value?.cols?.scorecards;
+    const scorecard = Array.isArray(scorecards) && scorecards.find(([id]) => id === "latest")?.[1];
+    const assessedAt = Date.parse(scorecard?.asOf);
+    if (Array.isArray(scorecard?.countries) && scorecard.countries.length) {
+      if (!data.scoresAsOf || assessedAt >= Date.parse(data.scoresAsOf)) {
+        data.scores = riskScores(scorecard);
+        data.scoresAsOf = scorecard.asOf;
+      }
+    } else data.errors.risk = true;
     if (geo.status === "fulfilled" && geo.value) data.geo = geo.value;
     if (cables.status === "fulfilled" && cables.value) data.cables = cables.value;
     if (data.geo && data.scores) {
@@ -526,7 +532,7 @@
       return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}${p.grade ? " · evidence " + esc(p.grade) : ""}</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
-        <div class="mp-meta">Desk scorecard as of ${esc(p.asOf || data.deskAsOf || "n/a")}${n == null ? "" : ` · ${n} wire ${n === 1 ? "story" : "stories"} in this window`}</div>
+        <div class="mp-meta">Risk score assessed ${esc(p.asOf || "date unavailable")}${n == null ? "" : ` · ${n} wire ${n === 1 ? "story" : "stories"} in this window`}</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
         <a class="btn sm" href="#country/${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards">Scorecard</a></div>`;
     }
@@ -737,8 +743,11 @@
     const key = LOADED_KEY(id), loaded = Date.parse(data.loaded[key]);
     const fresh = Number.isFinite(loaded);
     if (id === "risk") {
-      const old = Number.isFinite(Date.parse(data.deskAsOf)) && Date.now() - Date.parse(data.deskAsOf) > 36 * 3600e3;
-      return {text:data.scoresAsOf ? `risk scores ${shortDate(data.scoresAsOf)}${old ? " · scores dated" : ""}` : "", warn:old};
+      const overdue = Date.now() - Date.parse(data.scoresAsOf) >= DAY7;
+      const failed = data.errors.risk;
+      const suffix = failed ? " · last published" : overdue ? " · update due" : "";
+      return {text:data.scoresAsOf ? `assessed ${shortDate(data.scoresAsOf)}${suffix}` :
+        data.scores ? "assessment date unavailable" : failed ? "unavailable" : "loading…", warn:overdue || failed};
     }
     if (data.errors[key] && !pending.has(key)) return {text:fresh ? "delayed · " + ageShort(Date.now() - loaded) : "unavailable", warn:true};
     if (key === "air" && !pending.has(key)) {
