@@ -1,50 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T01:46:53Z",
- "expiresAt": "2026-12-03T04:46:53Z",
+ "generatedAt": "2026-12-03T02:45:55Z",
+ "expiresAt": "2026-12-03T05:45:55Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Security Tested by Beirut Unrest and Houthi Strikes",
+   "headline": "Houthi Missile Interception in Riyadh Strains Regional Stability Efforts",
    "what": {
-    "text": "The Times of Israel reports Hezbollah supporters clashed with Lebanese troops, while Iran International reports Yemen's Houthis targeted Riyadh shortly after Iran denied involvement in Yemen.",
+    "text": "Gulf News reported debris from an intercepted Houthi cruise missile struck a Riyadh office tower, an incident Iran International noted came hours after Iran denied interference in Yemen.",
     "refs": [
      0,
      4
     ]
    },
    "why": {
-    "text": "If confrontations in Lebanon and strikes on Saudi Arabia intensify, internal security in Beirut could fracture further and complicate diplomatic efforts to maintain regional stability.",
+    "text": "Renewed cross-border strikes could trigger military responses and test regional de-escalation dialogues, such as stability talks between Iraqi and Iranian leaders reported by Middle East Eye.",
     "refs": [
      0,
      3
     ]
    },
    "watch": {
-    "text": "Middle East Eye reports Iraqi and Iranian leaders held stability talks, leaving future bilateral communiques as an observable indicator of whether regional de-escalation is pursued.",
+    "text": "Subsequent statements by Saudi defense officials and further diplomatic readouts from regional governments will test whether military escalation materializes.",
     "refs": [
+     0,
      3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Naval Standoff Lifts Crude Oil Amid Supply Questions",
+   "headline": "Strait of Hormuz Confrontation Puts Upward Pressure on Crude Markets",
    "what": {
-    "text": "Bloomberg reports oil rose for a third day amid US-Iran clashes in Hormuz, where Gulf News reports the US military challenged Iranian threats to break an American naval blockade.",
-    "refs": [
-     1,
-     5
-    ]
-   },
-   "why": {
-    "text": "If naval friction escalates in the Strait of Hormuz, maritime shipping risks could maintain short-term upward pressure on crude prices despite broader supply surplus forecasts.",
+    "text": "Bloomberg reported oil held gains on US-Iran clash concerns, as Gulf News reported the US military issued a direct challenge to Iran over threats to break an American naval blockade.",
     "refs": [
      2,
      5
     ]
    },
+   "why": {
+    "text": "Heightened naval friction in the Strait of Hormuz, where Ynetnews reported tankers ablaze, could imperil commercial shipping routes and amplify crude supply risks if transit is obstructed.",
+    "refs": [
+     1,
+     5
+    ]
+   },
    "watch": {
-    "text": "Market reactions to physical traffic reports in the strait and subsequent supply balance assessments from groups like Rystad Energy, reported by OilPrice, will test the rally.",
+    "text": "Official statements from the US military or Iranian authorities regarding enforcement of the naval blockade will show whether shipping risks escalate.",
     "refs": [
      2,
      5
@@ -54,22 +55,22 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUkRYRUdGVjlCQ3Z4RU1ENFFUYVZhV01jNGQ0UjluOFFFZ2lKVlcxUTR5WUNqYTdUcFJ5a3BpY2dfbzNRcksyd0RHV2R0R1dTdUgzbENqQnNCRGcweTBNVnZ5cTI3b2czZDBNNWFLTkQxT1FXNzRDRURnMTY5U2UyMjVNcWZMV2FNbkRxRGZBZVd0MVpfQUwxeHFWc2ZIZHVGZDVSaVJVNnQtNDMzeEtZSnpOaXPSAboBQVVfeXFMTXR2VWpKUkJEWXp0WnFKM2xrbDBTUDI0d0NuSEgyblZJdXZhdm5qTk84bnRXUE9RVnhnZ0RLMWRoWExkNnN2OEpkWFJhVGVPUl92eUZyQnA0Z3R2Y0FaM19tbENDVllHZDVzWlE5RldxSWFFS0dic1lNOWZ3YVZvZ2NqNTdyR2d1WXVKdU41NDlYb3ZZVTVlazdveTI4dWNoZ0hCU3FKWmtGd3F6anU1bjJnRV9ydGRKZTZR?oc=5",
-   "title": "Hezbollah supporters target Lebanese troops, block highway in second night of unrest",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-03T01:36:44Z"
+   "url": "https://gulfnews.com/world/gulf/saudi/four-injured-as-debris-from-intercepted-houthi-cruise-missile-hits-riyadh-office-tower-1.500769556",
+   "title": "Four injured as debris from intercepted Houthi cruise missile hits Riyadh office tower",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-03T02:24:16Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBwTURNekdLNW5qWWI2ZHBkMGpJLTdjTmxMc0J2NFYzSjFzMlFPQXV6b3hWTXR6WEJxZWZ6eXFzMnVKODY3UVVQNGtlc1YxUWV4SGtfaU13?oc=5",
+   "title": "Tea on the beach, tankers ablaze: the surreal scenes from the Strait of Hormuz",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-03T01:43:10Z"
   },
   {
    "url": "https://gulfnews.com/world/mena/us-challenges-iran-over-hormuz-blockade-i-like-to-see-them-try-1.500769443",
    "title": "US challenges Iran over Hormuz blockade: ‘I like to see them try’",
    "publisher": "Gulf News",
    "publishedAt": "2026-12-03T01:27:00Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Crude-Oil/The-2027-Oil-Glut-Exists-on-Paper-Not-in-the-Tanks.html",
-   "title": "The 2027 Oil Glut Exists on Paper, Not in the Tanks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-03T01:00:00Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pezeshkian-and-iraqi-pm-discuss-regional-situation-efforts-bolster",
