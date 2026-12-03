@@ -3,7 +3,8 @@
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 
 MAIN_PATH = "data/desk.json"
 
@@ -16,7 +17,10 @@ def _parse_ts(val):
         dt = datetime.fromisoformat(s)
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except ValueError:
-        return None
+        try:
+            return datetime.strptime(s, "%d %b %Y").replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
 
 
 def _latest_ts(doc):
@@ -29,14 +33,63 @@ def _latest_ts(doc):
     return max(valid) if valid else datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
-def _completeness(doc):
-    cols = doc.get("cols") or {}
-    sc_rows = cols.get("scorecards") or []
-    sc_n = len(sc_rows[0][1].get("countries", [])) if sc_rows and len(sc_rows[0]) > 1 else 0
-    ctx_rows = cols.get("context") or []
-    th = ctx_rows[0][1].get("theatres", {}) if ctx_rows and len(ctx_rows[0]) > 1 else {}
-    ctx_n = sum(1 for v in th.values() if v.get("actors") and v.get("disagree") and v.get("deskView"))
-    return (sc_n, ctx_n)
+def _newer(current, incoming, envelope_newer):
+    old = _parse_ts(current.get("updated") or current.get("asOf"))
+    new = _parse_ts(incoming.get("updated") or incoming.get("asOf"))
+    if not new:
+        return not old and envelope_newer
+    return not old or new > old or (new == old and envelope_newer)
+
+
+def _merge_rows(old_rows, new_rows, envelope_newer, accept=None):
+    merged = dict(old_rows)
+    for key, row in new_rows:
+        old = merged.get(key)
+        if old is None or (_newer(old, row, envelope_newer) and (accept is None or accept(old, row))):
+            merged[key] = row
+    return [[key, row] for key, row in merged.items()]
+
+
+def _complete_scorecard(old, new):
+    """Preserve a comparable release when a refresh submits only some countries."""
+    old_ids = {row["id"] for row in old.get("countries", [])}
+    new_ids = {row["id"] for row in new.get("countries", [])}
+    return old_ids <= new_ids
+
+
+def _merge_context(old, new, envelope_newer):
+    theatres = {}
+    for context in (old, new):
+        for key, row in context.get("theatres", {}).items():
+            dated = {**row, "asOf": row.get("asOf") or context.get("asOf")}
+            current = theatres.get(key)
+            if current is None or _newer(current, dated, envelope_newer):
+                # A fresh assessment can omit standing background such as actor profiles.
+                if current and not row.get("asOf") and all(current.get(k) == v for k, v in row.items() if v):
+                    continue
+                theatres[key] = {**(current or {}), **{k: v for k, v in dated.items() if v}}
+    if not theatres:
+        return []
+    newest = max((_parse_ts(row.get("asOf")) for row in theatres.values()),
+                 key=lambda stamp: stamp or datetime.min.replace(tzinfo=timezone.utc))
+    return [["theatres", {"asOf": newest.date().isoformat() if newest else None,
+                          "theatres": theatres}]]
+
+
+def merge_desk(current, incoming):
+    envelope_newer = _latest_ts(incoming) > _latest_ts(current)
+    merged = deepcopy(incoming if envelope_newer else current)
+    cols = merged["cols"]
+    old, new = current["cols"], incoming["cols"]
+    for key in ("scenarios", "scorecards", "profiles", "markets"):
+        if key in old or key in new:
+            rule = _complete_scorecard if key == "scorecards" else None
+            cols[key] = _merge_rows(old.get(key, []), new.get(key, []), envelope_newer, rule)
+    if "context" in old or "context" in new:
+        cols["context"] = _merge_context(dict(old.get("context", [])).get("theatres", {}),
+                                         dict(new.get("context", [])).get("theatres", {}),
+                                         envelope_newer)
+    return merged
 
 
 def _snap_theatres(doc):
@@ -75,6 +128,18 @@ def stamp_level_changes(cur, cand):
     return moved
 
 
+def report_review_dates(doc, now=None):
+    now = now or datetime.now(timezone.utc)
+    cols = doc["cols"]
+    tracked = [("Country risk scores", dict(cols.get("scorecards", [])).get("latest", {}), 7)]
+    tracked += [(f"Scenario {key}", row, 2) for key, row in cols.get("scenarios", [])]
+    for title, row, days in tracked:
+        value = row.get("updated") or row.get("asOf")
+        stamp = _parse_ts(value)
+        prefix = "::warning::" if not stamp or now-stamp >= timedelta(days=days) else ""
+        print(f"{prefix}{title} assessment date: {value or 'unavailable'}")
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: sync_desk.py <candidate_desk_json>", file=sys.stderr)
@@ -84,7 +149,8 @@ def main():
         print("Candidate desk.json missing or empty; keeping main.")
         return 0
     try:
-        cand = json.load(open(cand_path, encoding="utf8"))
+        with open(cand_path, encoding="utf8") as source:
+            cand = json.load(source)
     except Exception as e:
         print(f"Candidate desk.json invalid JSON ({e}); keeping main.")
         return 0
@@ -92,35 +158,24 @@ def main():
         print("Candidate desk.json missing 'cols'; keeping main.")
         return 0
     if not os.path.exists(MAIN_PATH):
-        json.dump(cand, open(MAIN_PATH, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+        with open(MAIN_PATH, "w", encoding="utf8") as output:
+            json.dump(cand, output, ensure_ascii=False, separators=(",", ":"))
         print("Initialized data/desk.json from candidate.")
         return 0
 
-    cur = json.load(open(MAIN_PATH, encoding="utf8"))
-    ts_cur, ts_cand = _latest_ts(cur), _latest_ts(cand)
-    comp_cur, comp_cand = _completeness(cur), _completeness(cand)
-
-    if ts_cand < ts_cur:
-        print(f"Candidate ({ts_cand.isoformat()}) older than main ({ts_cur.isoformat()}); keeping main.")
+    with open(MAIN_PATH, encoding="utf8") as source:
+        cur = json.load(source)
+    merged = merge_desk(cur, cand)
+    moved = stamp_level_changes(cur, merged)
+    report_review_dates(merged)
+    if merged == cur:
+        print("Candidate contains no newer publishable analysis; keeping main.")
         return 0
-    if ts_cand == ts_cur and comp_cand <= comp_cur:
-        print(f"Candidate same timestamp ({ts_cand.isoformat()}) and not richer ({comp_cand} <= {comp_cur}); keeping main.")
-        return 0
-
-    # Preserve richer scorecards/context coverage if candidate dropped coverage on the same schema
-    cur_cols = cur.get("cols") or {}
-    cand_cols = cand.get("cols") or {}
-    if comp_cand[0] < comp_cur[0] and cur_cols.get("scorecards"):
-        cand_cols["scorecards"] = cur_cols["scorecards"]
-    if comp_cand[1] < comp_cur[1] and cur_cols.get("context"):
-        cand_cols["context"] = cur_cols["context"]
-    cand["cols"] = cand_cols
-    moved = stamp_level_changes(cur, cand)
     if moved:
         print(f"Theatre level changes recorded: {moved}.")
-
-    json.dump(cand, open(MAIN_PATH, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"Synced data/desk.json ({ts_cur.isoformat()} -> {ts_cand.isoformat()}).")
+    with open(MAIN_PATH, "w", encoding="utf8") as output:
+        json.dump(merged, output, ensure_ascii=False, separators=(",", ":"))
+    print(f"Synced analysis from candidate ({_latest_ts(cand).isoformat()}).")
     return 0
 
 

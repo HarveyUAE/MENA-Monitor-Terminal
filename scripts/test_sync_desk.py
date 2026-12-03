@@ -52,5 +52,47 @@ class StampLevelChanges(unittest.TestCase):
                 os.chdir(old)
 
 
+class MergeAnalysis(unittest.TestCase):
+    def test_equal_snapshot_preserves_coverage_and_recovers_newer_context(self):
+        current = doc("2026-12-03T05:00:00Z", {})
+        incoming = doc("2026-12-03T05:00:00Z", {})
+        current["cols"]["context"] = [["theatres", {"asOf": "27 Nov 2026", "theatres": {
+            "gulf": {"deskView": "Earlier", "actors": ["actor"]},
+            "syria": {"deskView": "Syria context"},
+        }}]]
+        incoming["cols"]["context"] = [["theatres", {"asOf": "3 Dec 2026", "theatres": {
+            "gulf": {"deskView": "New assessment"},
+        }}]]
+        merged = sync_desk.merge_desk(current, incoming)
+        theatres = dict(merged["cols"]["context"])["theatres"]["theatres"]
+        self.assertEqual(theatres["gulf"], {"deskView": "New assessment", "actors": ["actor"], "asOf": "3 Dec 2026"})
+        self.assertEqual(theatres["syria"]["asOf"], "27 Nov 2026")
+        self.assertEqual(sync_desk.merge_desk(merged, incoming), merged)
+
+    def test_partial_country_release_cannot_refresh_full_scores(self):
+        current = doc("2026-12-03T05:00:00Z", {})
+        incoming = doc("2026-12-04T05:00:00Z", {})
+        old = {"asOf": "27 Nov 2026", "countries": [{"id": "KW"}, {"id": "SA"}]}
+        new = {"asOf": "4 Dec 2026", "countries": [{"id": "KW"}]}
+        current["cols"]["scorecards"] = [["latest", old]]
+        incoming["cols"]["scorecards"] = [["latest", new]]
+        merged = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(dict(merged["cols"]["scorecards"])["latest"], old)
+        new["countries"].append({"id": "SA"})
+        merged = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(dict(merged["cols"]["scorecards"])["latest"], new)
+
+    def test_independent_scenario_date_and_no_rollback(self):
+        current = doc("2026-12-04T05:00:00Z", {})
+        incoming = doc("2026-12-04T03:00:00Z", {})
+        current["cols"]["scenarios"] = [["iran", {"asOf": "2 Dec 2026"}], ["redsea", {"asOf": "3 Dec 2026"}]]
+        incoming["cols"]["scenarios"] = [["iran", {"asOf": "4 Dec 2026"}], ["redsea", {"asOf": "1 Dec 2026"}]]
+        merged = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(merged["asOf"], current["asOf"])
+        self.assertEqual(dict(merged["cols"]["scenarios"]), {
+            "iran": {"asOf": "4 Dec 2026"}, "redsea": {"asOf": "3 Dec 2026"},
+        })
+
+
 if __name__ == "__main__":
     unittest.main()

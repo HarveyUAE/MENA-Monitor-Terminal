@@ -99,6 +99,16 @@ test("cron dispatches each refresh workflow on main", async () => {
   assert.deepEqual(await dispatchRefresh({}), [], "no token, no calls");
 });
 
+test("cron dispatches secondary collectors only at their UTC slots", async () => {
+  const env = {GITHUB_TOKEN: "t", GITHUB_REPO: "o/r"};
+  upstreamReply = () => new Response(null, {status: 204});
+  const secondary = async time => (await dispatchRefresh(env, new Date(time))).slice(2);
+  assert.deepEqual(await secondary("2026-12-03T06:00:00Z"), [["refresh-research.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T06:15:00Z"), [["refresh-calendar.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T09:30:00Z"), [["refresh-commodities.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T09:45:00Z"), []);
+});
+
 const iso = m => new Date(Date.now() - m * 60e3).toUTCString();
 const RSS = (items) => `<?xml version="1.0"?><rss><channel>${items.join("")}</channel></rss>`;
 

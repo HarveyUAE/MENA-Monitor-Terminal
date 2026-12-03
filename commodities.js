@@ -89,7 +89,7 @@
         await load();
         const row=rows.find(series=>series.id===id),point=row?.points.at(-1);
         if(!point)return null;
-        return {point,status:row.status==="retained"?"Last successful data retained":
+        return {point,checkedAt:row.checkedAt,status:row.status==="retained"?"Last successful data retained":
           Date.now()-Date.parse(point[0])>7*86400000?"Delayed observation":"Latest published observation"};
       },
       async eventContext(day,back,topic) {
