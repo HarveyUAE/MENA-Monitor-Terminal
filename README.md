@@ -10,6 +10,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 |---|---|---|---|
 | Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Regional and scenario assessments | Regional snapshot, scenario probabilities and theatre context | Regional snapshot intraday; scenario assessment targeted daily | Sourced releases are pulled from `claude/desk-data` by [`scripts/sync_desk.py`](scripts/sync_desk.py). A new regional snapshot does not change the assessment date of retained analysis. |
+| Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
 | Country risk | 20-country, six-dimension scorecards and country profiles | Target a full scorecard assessment weekly; review profiles as evidence changes | Compare complete releases. A partial candidate leaves the prior scorecard and its date in place. |
 | Markets and research | Commodities, calendar and research publications | Twice daily, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
 | Live TV | 13 regional and business broadcasters | Live | Direct HLS (`.m3u8`) streams by default (works in restricted Workspace networks), with optional privacy-enhanced YouTube fallback and broadcaster direct links |
@@ -71,6 +72,10 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 ## Standards & disclaimer
 
 Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and NATO Admiralty-style source reliability / information credibility grades. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
+
+## Automated theatre levels (shadow)
+
+`python scripts/theatre_levels.py` asks the model for a level per theatre, then code applies the published rules: the evidence rule, the chokepoint floor and the 14-day hold. The result is compared with the published level under **Methodology → Theatre levels**. It does not change any published level. Use `--dry-run` to print without writing and `--force` to ignore the five-and-a-half-hour interval. The **Shadow theatre levels** workflow runs it with the `GEMINI_API_KEY` secret. Published level moves are logged in `data/level-history.json` and listed on the Theatres view.
 
 ## Situation monitor pilot
 

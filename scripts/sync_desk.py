@@ -7,6 +7,8 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 
 MAIN_PATH = "data/desk.json"
+HISTORY_PATH = "data/level-history.json"
+HISTORY_DAYS = 180
 
 
 def _parse_ts(val):
@@ -128,6 +130,28 @@ def stamp_level_changes(cur, cand):
     return moved
 
 
+def record_level_history(doc, path=HISTORY_PATH, now=None):
+    """Keep a ledger of published level moves, newest first, from the snapshot's change stamps."""
+    now = now or datetime.now(timezone.utc)
+    try:
+        with open(path, encoding="utf8") as source:
+            old = json.load(source)["changes"]
+    except (OSError, ValueError, KeyError, TypeError):
+        old = []
+    rows = {(row.get("theatre"), row.get("to"), row.get("at")): row for row in old}
+    _, theatres = _snap_theatres(doc)
+    for tid, t in theatres.items():
+        if isinstance(t, dict) and t.get("prev") is not None and t.get("changedAt") and t.get("prev") != t.get("level"):
+            row = {"theatre": tid, "from": t["prev"], "to": t.get("level"), "at": t["changedAt"]}
+            rows.setdefault((tid, row["to"], row["at"]), row)
+    cutoff = now - timedelta(days=HISTORY_DAYS)
+    changes = sorted((row for row in rows.values() if (_parse_ts(row.get("at")) or now) >= cutoff),
+                     key=lambda row: row.get("at", ""), reverse=True)
+    if changes != old or not os.path.exists(path):
+        with open(path, "w", encoding="utf8") as output:
+            json.dump({"version": 1, "changes": changes}, output, ensure_ascii=False, indent=1)
+
+
 def report_review_dates(doc, now=None):
     now = now or datetime.now(timezone.utc)
     cols = doc["cols"]
@@ -168,6 +192,7 @@ def main():
     merged = merge_desk(cur, cand)
     moved = stamp_level_changes(cur, merged)
     report_review_dates(merged)
+    record_level_history(merged)
     if merged == cur:
         print("Candidate contains no newer publishable analysis; keeping main.")
         return 0
