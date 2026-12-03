@@ -1,46 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T22:46:54Z",
- "expiresAt": "2026-12-03T01:46:54Z",
+ "generatedAt": "2026-12-03T00:16:49Z",
+ "expiresAt": "2026-12-03T03:16:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Gulf tanker strike coincides with Middle East container rate hikes",
+  "watch": {
+   "headline": "Aerial strikes and drone incursions test Gulf air defense coordination",
    "what": {
-    "text": "gCaptain reported an LNG carrier was hit exiting the Strait of Hormuz, while Hellenic Shipping News reported Hapag-Lloyd will raise Middle East to North America container rates by $1,400.",
+    "text": "Saudi air defenses intercepted a Houthi cruise missile over Riyadh, reported Middle East Eye, while AP reported an undetected Iranian drone prompted casualty-prevention measures in Kuwait.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "Repeated strikes on tankers could drive up maritime insurance premiums and prompt shipping lines to levy higher war risk surcharges and fuel adjustments on Middle East routes.",
+    "text": "Persistent cross-border missile and drone activity could prompt Gulf states to tighten collective air defense readiness and consider security policy shifts against regional Iranian-aligned actors.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "The scheduled 1 January start of Hapag-Lloyd's rate hike and adjusted fuel surcharge formula, alongside any fresh transit notices in Hormuz.",
+    "text": "Official damage assessments from Saudi authorities and subsequent security statements from Kuwait's military would clarify the extent of regional airspace vulnerabilities.",
     "refs": [
      0,
-     1
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Middle East shipping rates rise amid Hormuz clashes and carrier fee adjustments",
+   "what": {
+    "text": "Bloomberg reported oil rose on US-Iran clashes in the Strait of Hormuz, while Hellenic Shipping News reported Hapag-Lloyd announced a $1,400 container rate hike from the Middle East to North America.",
+    "refs": [
+     1,
+     3
+    ]
+   },
+   "why": {
+    "text": "Escalating maritime tensions and revised fuel surcharges could raise regional transport costs and squeeze shipping margins if navigation risks in the Persian Gulf continue to mount.",
+    "refs": [
+     1,
+     3
+    ]
+   },
+   "watch": {
+    "text": "The 1 January rollout of Hapag-Lloyd's rate increase and subsequent carrier notices regarding Persian Gulf transit conditions will test whether transport costs face sustained pressure.",
+    "refs": [
+     1,
+     3
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/debris-intercepted-houthi-missile-falls-over-riyadh-office-tower",
+   "title": "Debris from intercepted Houthi missile falls over Riyadh office tower, coalition says",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-03T00:12:51Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/latest-oil-market-news-and-analysis-for-dec-3",
+   "title": "Latest Oil Market News and Analysis for Dec. 3",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-02T23:03:31Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOU3RWTHk0aGZNcmY2UlVnWDN5anYtY0VyZW4wVU15SW0zY2hwRGNFWS1qOHJwcnZoNnJUV2RPOTBSLW50b0xjdkdoTTRaaE1fNXR2b2RVSzVYbWN0dGZUQ3llWFlWQ085OXU0dUNIVnBSRUxBVE13RnlRa1lCS2hKdmt1dDFTSEtQRWtLT25SdnpSLVJPNHJGUXRvSUNtdw?oc=5",
+   "title": "'Every effort' was made to prevent casualties from 'undetected' Iranian drone in Kuwait, Army says",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-02T22:21:00Z"
+  },
+  {
    "url": "https://www.hellenicshippingnews.com/hapag-lloyd-announces-rate-hike-from-india-middle-east-to-north-america/",
    "title": "Hapag-Lloyd announces rate hike from India, Middle East to North America",
    "publisher": "Hellenic Shipping News",
    "publishedAt": "2026-12-02T22:00:33Z"
-  },
-  {
-   "url": "https://gcaptain.com/lng-carrier-struck-by-projectile-in-strait-of-hormuz/",
-   "title": "LNG Carrier Struck by Projectile in Strait of Hormuz",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-02T21:15:21Z"
   }
  ]
 }
