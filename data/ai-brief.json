@@ -1,83 +1,228 @@
 {
  "version": 2,
- "generatedAt": "2026-12-03T07:16:04Z",
+ "generatedAt": "2026-12-03T11:45:54Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-03",
-  "title": "Houthi Missile Strikes Riyadh Tower as Hormuz Tanker Incidents Mount",
-  "bottomLine": "Attacks on commercial shipping in the Strait of Hormuz have intensified with projectile and sea mine strikes on tankers, driving up oil prices and forcing complex rerouting measures. Concurrently, an intercepted Houthi cruise missile caused casualties in central Riyadh, while the United States formally authorized military assistance to Syria.",
-  "onePara": "Maritime security in the Strait of Hormuz deteriorated further after an outbound LNG tanker was struck by an unidentified projectile and Iran reported a tanker fire caused by a sea mine, prompting traders to employ double transfers to export crude. In Saudi Arabia, intercepted Houthi cruise missile debris struck an office tower in Riyadh, injuring four people and prompting Saudi officials to demand UN Security Council action. Concurrently, the Trump administration cleared Syria to receive US military assistance as ties normalize following the fall of Bashar al-Assad. In Lebanon, Hezbollah supporters clashed with security forces in Beirut for a second consecutive night over smuggling prosecutions, coinciding with Lebanon's extradition of former Syrian general Bassam Al Hassan to France over 2013 chemical attacks.",
+  "title": "Hormuz Shipping Under Attack as Houthi Missile Hits Riyadh Tower",
+  "bottomLine": "Maritime security in the Strait of Hormuz continues to deteriorate following projectile and mine attacks on commercial tankers, forcing operators into evasive ship-to-ship transfers. Concurrently, cross-border escalation persists as an intercepted Houthi missile injured four people in Riyadh, while Washington announced a policy shift authorizing military aid to Syria.",
+  "onePara": "Commercial shipping in the Strait of Hormuz faces severe operational hazards following a projectile strike on an outbound LNG tanker reported by UKMTO and an IRGC-reported tanker mine strike, prompting traders to adopt double oil transfers. In Saudi Arabia, debris from an intercepted Houthi cruise missile injured four people in a Riyadh office tower, prompting official condemnations and coalition strikes near Sanaa. Regionally, the United States cleared future military aid to Syria in a notable diplomatic pivot, while domestic friction in Iraq escalated as Kurdish leadership accused Baghdad of hinting at war.",
   "keyJudgments": [
    {
-    "t": "Contained Houthi–Saudi attrition remains the most likely dynamic (50%), making a declared truce unlikely (15%) as cross-border missile attacks reach deep into Saudi urban centers.",
+    "t": "Contained attrition between Saudi Arabia and the Houthis remains likely (50%), while a formal Saudi–Houthi truce is unlikely (15%) given persistent missile strikes on Riyadh and reciprocal coalition activity.",
     "conf": "moderate"
    },
    {
-    "t": "An armed US–Iran stalemate remains roughly even chance (48%), while renewed full-scale war remains a distinct risk (34%) as commercial shipping and US drones continue to face strikes around the Strait of Hormuz.",
+    "t": "An armed stalemate between the United States and Iran remains the most probable outcome (48%), though ongoing maritime attacks maintain the risk of renewed full-scale war at 34%.",
     "conf": "moderate"
    },
    {
-    "t": "Persian Gulf commercial shipping operations will very likely face sustained logistical frictions and elevated security precautions, given that rerouting tactics and double transfers have failed to eliminate transit vulnerability.",
+    "t": "Commercial transit through the Strait of Hormuz is very likely to remain constrained, forcing energy traders and shipowners to continue evasive routing and double transhipments.",
     "conf": "high"
+   },
+   {
+    "t": "A negotiated de-escalation between Washington and Tehran remains unlikely (18%) as Iranian officials equate US naval blockades to active conflict.",
+    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Levant Political and Security Developments",
+    "h": "Strait of Hormuz and Energy Disruptions",
     "points": [
      {
-      "t": "US President Donald Trump declared Syria eligible to receive US military assistance, marking a major step toward normalizing ties nearly two years after the fall of Bashar al-Assad, according to multiple outlets.",
+      "t": "UKMTO and gCaptain reported that an outbound LNG carrier was struck by an unidentified projectile exiting the Strait of Hormuz, marking the second tanker attack in the waterway.",
       "s": [
        0,
-       1,
-       2,
+       1
+      ]
+     },
+     {
+      "t": "Iran's IRGC navy stated that an oil tanker caught fire after striking a sea mine while attempting to transit the Strait of Hormuz, according to Gulf News.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "t": "The Financial Times reported that shipowners and traders are resorting to double oil transfers to evade Iranian threats and sustain exports from the Strait of Hormuz.",
+      "s": [
        3
       ]
      },
      {
-      "t": "Lebanon extradited former Syrian general Bassam Al Hassan to France over his alleged involvement in 2013 sarin chemical attacks, international and regional media reported.",
+      "t": "Gulf News reported that US-Iran confrontations in Hormuz have escalated, citing the loss of 69 US drones and attacks on 15 vessels despite US protection.",
       "s": [
-       5,
+       4
+      ]
+     },
+     {
+      "t": "Iran's parliament speaker warned that the US naval blockade is worse than conventional military conflict, Al Jazeera reported.",
+      "s": [
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Houthi–Saudi Escalation",
+    "points": [
+     {
+      "t": "Saudi authorities reported that four people—two Saudis and two Egyptians—were injured when debris from an intercepted Houthi cruise missile fell on a Riyadh office tower.",
+      "s": [
        6,
        7,
        8
       ]
      },
      {
-      "t": "Hezbollah supporters blocked roads and clashed with Lebanese troops in Beirut for a second night in protest against the referral of 13 alleged smugglers to court, according to reports by AP, Reuters via Al-Monitor, and Arab News.",
+      "t": "Saudi Arabia condemned the attack and called for UN Security Council action, while strikes were reported near Sanaa airport, according to Asharq Al-Awsat and Al Jazeera.",
       "s": [
        9,
-       10,
-       11,
-       12
+       10
+      ]
+     },
+     {
+      "t": "Arab News reported that a separate Houthi drone strike on a tent in Yemen killed four children.",
+      "s": [
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional Political and Security Developments",
+    "points": [
+     {
+      "t": "The United States cleared Syria to receive future military assistance in a major policy shift welcomed by Damascus, according to Gulf News and Asharq Al-Awsat.",
+      "s": [
+       12,
+       13
+      ]
+     },
+     {
+      "t": "Tensions between Baghdad and Erbil flared as Kurdish leader Masoud Barzani stated Baghdad hinted at a coup or war over oil and border disputes, reported The National and Asharq Al-Awsat.",
+      "s": [
+       14,
+       15
+      ]
+     },
+     {
+      "t": "Lebanese authorities extradited former Assad adviser Bassam Al Hassan to France regarding his alleged role in 2013 chemical attacks, according to The National.",
+      "s": [
+       16
+      ]
+     },
+     {
+      "t": "Hezbollah supporters clashed with Lebanese security forces and blocked highways in Beirut for a second consecutive day, reported AP News and The Times of Israel.",
+      "s": [
+       17,
+       18
       ]
      }
     ]
    }
   ],
+  "gulf": [
+   {
+    "channel": "shipping",
+    "t": "Commercial vessels navigating the Strait of Hormuz may face persistent projectile and mine threats, prompting increased reliance on circumventive transfer methods.",
+    "s": [
+     3,
+     0,
+     2
+    ]
+   },
+   {
+    "channel": "security",
+    "t": "Gulf urban centers and critical infrastructure could face ongoing disruption from intercepted aerial strikes launched from Yemen.",
+    "s": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "channel": "energy",
+    "t": "Regional energy producers may accelerate moves to hedge war risks overseas if tanker passage through Hormuz remains impaired.",
+    "s": [
+     19,
+     20,
+     21
+    ]
+   }
+  ],
   "implications": {
    "investors": [
-    "Elevated maritime threat levels in the Strait of Hormuz will keep shipping insurance premiums high and reinforce crude price volatility.",
-    "US oil majors Exxon and Chevron are maintaining discipline by prioritizing debt reduction and shareholder payouts over new capital spending despite conflict-driven windfalls, according to the Financial Times."
+    "Heightened maritime war risk premiums and volatile crude pricing could persist as tanker strikes and mine incidents disrupt Hormuz operations.",
+    "Energy operators may face higher logistical costs and delays due to reliance on double transfers and offshore transhipment workarounds."
    ],
    "policy": [
-    "The US administration's approval of military aid to Damascus will accelerate diplomatic realignments across the Levant despite ongoing regional instability.",
-    "Congressional talks over a potential US government shutdown are increasingly complicated by Democratic efforts to place statutory curbs on US military action against Iran, Bloomberg reported."
+    "Saudi Arabia is likely to intensify diplomatic pressure on the UN Security Council following direct missile debris impacts in Riyadh.",
+    "The authorization of US military assistance to Damascus could alter regional alignments and complicate existing sanctions regimes."
    ]
   },
   "watch": [
-   "US military response options following reported projectile attacks on Gulf tankers and drone losses.",
-   "Diplomatic discussions at the UN Security Council in response to Saudi Arabia's formal complaints over Houthi missile strikes.",
-   "Protests and clashes between Hezbollah supporters and Lebanese security forces over judicial prosecutions.",
-   "Political consultations in Israel as Gadi Eisenkot attempts to assemble a minority coalition to replace Benjamin Netanyahu."
+   "Further retaliatory strikes by the Saudi-led coalition around Sanaa.",
+   "Official Western naval escort responses to projectile attacks on LNG carriers in Hormuz.",
+   "Follow-up reactions from regional capitals regarding US military assistance clearance for Syria.",
+   "Security responses in Beirut to ongoing clashes involving Hezbollah supporters.",
+   "Developments in Baghdad–Erbil rhetoric concerning border and oil management."
   ],
   "questions": [
-   "Will Houthi forces continue targeting central Riyadh commercial infrastructure, risking a collapse of bilateral back-channel communications?",
-   "What conditions and equipment will accompany the rollout of US military assistance to Syria?"
+   "What specific delivery mechanisms and terms are attached to the US military assistance cleared for Syria?",
+   "Will maritime insurers alter war-risk coverage zones following projectile damage to an outbound LNG tanker in Hormuz?",
+   "Does the debris strike on Riyadh indicate a change in Houthi targeting patterns against commercial districts?"
   ],
   "sources": [
+   {
+    "t": "gCaptain: LNG Carrier Struck by Projectile in Strait of Hormuz",
+    "url": "https://gcaptain.com/lng-carrier-struck-by-projectile-in-strait-of-hormuz/"
+   },
+   {
+    "t": "UKMTO: UKMTO #229 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#8691109d-7385-4cce-8b5e-6c0595755e1c"
+   },
+   {
+    "t": "Gulf News: Middle East conflict: US-Iran tensions rise as intercepted Houthi missile debris injures four in Riyadh",
+    "url": "https://gulfnews.com/world/gulf/saudi/middle-east-conflict-us-iran-tensions-rise-as-intercepted-houthi-missile-debris-injures-four-in-riyadh-1.500769566"
+   },
+   {
+    "t": "Financial Times: Shipowners resort to double oil transfers to evade Iranian threats",
+    "url": "https://www.ft.com/content/cf799476-1678-4af3-a8a5-6c8cedb4cf0a?syn-25a6b1a6=1"
+   },
+   {
+    "t": "Gulf News: Hormuz turns into war zone: 69 US drones lost, 15 ships hit despite US protection. Is America losing its grip on the strait?",
+    "url": "https://gulfnews.com/world/mena/hormuz-turns-into-war-zone-69-us-drones-lost-15-ships-hit-despite-us-protection-is-america-losing-its-grip-on-the-strait-1.500769474"
+   },
+   {
+    "t": "Al Jazeera English: Iran says US naval blockade is worse than military conflict",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/3/iran-says-us-naval-blockade-is-worse-than-military-conflict?traffic_source=rss"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Saudi Civil Defense: Four Injured at Riyadh Office Tower by Debris from Intercepted Houthi Missile",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNFJDY2NSRDU0TDhjdHJsdEI1VFRVbTlIdjZ4ZTk1dWhMQnVZLVNIMzhDc1BrckVqUWY4VUxVWVlCQVdMY05VbFNYSktIYzVLWEdrZmRpUTJhUnVIRVFfWVI5ZjE1MHNpLUhSN1ZPYmlDMXVrRGM1S2RKQUs5UXNUVzJJY0xUWWFMSDMwUXBUNG5HbVRzb0N5TEI2Q1V1LWJzNWR3cWg0bUY4dVptVkVWRk1QOEM2VHhVeGhDWE4xTlhvRWJQ?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Four hurt in Saudi Arabia as debris from Houthi missile hits Riyadh tower",
+    "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower?traffic_source=rss"
+   },
+   {
+    "t": "Gulf News: Four injured as debris from intercepted Houthi cruise missile hits Riyadh office tower",
+    "url": "https://gulfnews.com/world/gulf/saudi/four-injured-as-debris-from-intercepted-houthi-cruise-missile-hits-riyadh-office-tower-1.500769556"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Saudi Arabia Condemns Continued Houthi Attacks on Its Territory, Calls for Concrete Security Council Action",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYVNlVllOVHVTQkgtclpVUkY5RDhYVFpUX0I2eVpRa3gyTDFITExNQXRfakVaT0MwaWZWNlo1SzR2eWZwYU44eURBSlNqLTVIVWYyZFV5OGw3ODRDQ2hwSVFlS2pqdGNYQXJLRlRzLXdFVWFiLVpZZlVET18zbUJkZVZCcnkzVlRGWGo1Rmt2V3VfM3AwMFA0WHZEUXNkRy1nMEw0MDVJbDNkQWszX211d0RUUGtVaWN6RXREZDBNcE1wQQ?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Iran war live: Strikes hit near Sanaa airport; 4 injured in Riyadh attack",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked?traffic_source=rss"
+   },
+   {
+    "t": "Arab News (via Google News): Houthi drone attack on tent kills 4 children in Yemen",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPYlV6aFZWR3RYNm9vWS1KR0huOG9wd2ZvUXZic296QXZObGw1LUYwR0VJcG4wQU9xZ2prcGd2V3ZFRTNsZWZDdC1EZnhYSE0xSTA2Rm5scUJjT1EyazF6NHFtVDA3NGdCeUNaV0xWRGN0Uk52RmxWZHA3Y1JwZHBSVWMyZjYxaEkxNE9fakxyc01KZV9NMzdJVTZEWmxIU3M?oc=5"
+   },
    {
     "t": "Gulf News: US clears Syria to receive military aid in major policy shift",
     "url": "https://gulfnews.com/world/mena/us-clears-syria-to-receive-military-aid-in-major-policy-shift-1.500769468"
@@ -87,32 +232,16 @@
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRkZjbEhETGUzZ3JRN2pNZVEzb3ZHYkxHV1RRcktUT2NlazNjaXZ1OXJpdG16LWtiY1FCd21TY2NSZHlISWZmd0NQZzBGbGNxVzJKTms4cW5ndHJBNVdQSWl4RUhfNkpremg3eUF2T190N1pfSlgybFNjZllUMXhLY3duTFhVOTVURHJBMGYyZUY1TW5PbjZoM3ZrYm40d2pUdEtTMk1SQ2FZZU0wSzRmWUczaVBLUQ?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Trump clears Syria to receive US military assistance in latest step towards normalising ties",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOenkxb3FYTU9Ddk1lVWdVWjhDVEpIRjhSb2drbmEwZEJOaUVUN2FSN09nbnhhYk13TGRBR0tzNl95bS0yS1JuZzVLYUh0NEFYZEZIUWZnS3JRNm1sN2JRb3BmbHFDSGc5WlFVZzhvSTFoV1dmMXFOR0xWM1A2aVFfZVUyTllqSzFWa01fbzRkeFF2UmxJdnd0VkJGS2hlekFEclNDdk9ucWVDbEcwTjdQbmlXZVFsa2phbXdRVy0tcG0?oc=5"
+    "t": "Asharq Al-Awsat (via Google News): Barzani: Baghdad Hinted at ‘Coup or War’ Against Kurdistan",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbkNoWDhCbzVKN1B0Sk5iQmU2SmY3NjNGOURNaGZ4SDkxVmlEUGJTZ1phcC1JdHhkTGpxMnV6cHFsamUzVXRFaTdWTHkteGdMcFB6M2VubmxCSi1nSm16a1o3eGE5VU1ScDM3bDczMlQ1Rzd3VEozWGs5QmV6YVZQem9lT2FSQlYxNDB2UEVrZW1oYTlIOUJxQjhWNjBRLUNjZExRREV5WFE0dWdaRE1lM0xraFF0MHM?oc=5"
    },
    {
-    "t": "The National (via Google News): Trump paves way for Syria to receive US military assistance",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWloxNlZObkN3bldzQkZreG9ycG9GVERINGF5U1VHODRoMHlZaXZzeExZQWtTSEM5aVoyZDRDNmU0Nmx2c2pXc1l5UGVkRml3eERNdDQ0ZUtZNG9kVVJySmlOM1FNRW9rMjZnOGVTLUxBdXJTck1pOWRrendiLXA0VU9iVVRfYWlDQ3o2QllSVzYyN2sxT3hPNU9Dazk4RDB5Y0F6OU5yOUtEWEdXMUtEcw?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Trump declares Syria eligible to receive US military aid",
-    "url": "https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance?traffic_source=rss"
+    "t": "The National: Iraq power struggle escalates as Baghdad and Erbil exchange heated words",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/03/iraq-power-struggle-escalates-as-baghdad-and-erbil-exchange-heated-words/"
    },
    {
     "t": "The National: Assad general wanted over chemical attacks extradited from Lebanon to France",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/03/assad-general-wanted-over-chemical-attacks-extradited-from-lebanon-to-france/"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Report: Lebanon Extradites Former Assad Adviser to France Over 2013 Sarin Attacks",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUnJlTmZoZTVqQ3h0YmNLdmVDVHV5M3k1bWZDNnJRSmpQTExaUDMxNm42cm5LREhVa3poOUtoM3hOT3dVRzZGcnJaQ193bmVmSW5EVVFZY1llUVBxY1pnNjRnRHJxZUFPY2pSVWtvYWxzMnF6YnVhWkQyU2laVlYtSERDLVBfaUc1MW96QnNJaHVROEdVTWlRVU1UWXdtLTVORnhPYVFobzlvVDJqNW1ubVd1cDRkOWk5alZyUHN1Mmk?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Lebanon extradites Syrian general to France over 2013 chemical attacks",
-    "url": "https://www.aljazeera.com/news/2026/12/2/lebanon-extradites-syrian-general-to-france-over-2013-chemical-attacks?traffic_source=rss"
-   },
-   {
-    "t": "Reuters (via Google News): Lebanon extradites former Assad adviser to France over 2013 sarin attacks, sources say",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSHRxaFlTUGVveTN4S0ZpbkxveUtZMlRoeFhVS1p0WUhCZHd4YXdwempGNktjNVNGVmgzVUhwRDNqdS1oOHB4VXc4UkdLc3NJUUMtbzY0czZ1ejNPVy1KYWk4TERGVk1sMlg1RmRsNUl0dXQzSng1TU5VOWhsNmItZDRyRHgwdWphbkFRSGs3OFZ0MEwzSXNFbWpHdEk1UjR0UUJkd0JhSlR5NDJaNHk4MjBnbWtyQVdHX2VJbXJWeVUxcUg0dkRfY0kwSHU?oc=5"
    },
    {
     "t": "The Times of Israel (via Google News): Hezbollah supporters target Lebanese troops, block highway in second night of unrest",
@@ -123,12 +252,16 @@
     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcl96azBTZ3ZoSXNZQnNkNGxuRzQ0dk85QmxNYW5uTTBJbVJwVnk3eXZnME0zeFVDZ3ladjROeDVKd0lhTWxWc19GQUxJU1RaNUFIM012SzVhOHdBMUYwSW9oajBlYW94TWY4TmVJSGdaaUlSSW5xN0Y1a0pldDJ0QUdVbU1iWVNZZVBYZV9MX0l3MFVfWFE0bEVkVTBvb3RJVlliVmc5SFctQ3oxVEZDVVJ0ckU4bXgwVnZpMVNuc2VqODVTaXBCRlRxZEkxbm1xaW5oZFBJc0xPQ3BPVS1zcHNRR24xeF9J?oc=5"
    },
    {
-    "t": "Al-Monitor: Hezbollah supporters protest in Beirut for second evening",
-    "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-protest-beirut-second-evening"
+    "t": "Bloomberg: Oil Extends Rally as Fresh Hormuz Attacks Raise Supply Risks",
+    "url": "https://www.bloomberg.com/news/videos/2026-12-03/horizons-middle-east-africa-12-3-2026-video"
    },
    {
-    "t": "Arab News (via Google News): Hezbollah supporters block roads, clash with soldiers in Beirut for second day",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNDF2YTF4SzRjVWpWaF9oaWE5N0FnUDhjZnVXRGdoaFBXX0RwUnBhNl9VVlRrdDgyU2xmbjQ4LTdmc2k2VkFqckhpV1FaUFlPNDFfdThEeXRDQnhyN1JXdHFsOVNoT2Nic2xkMzVkdnducWFJOWYyQ3R3anpEcU8yMm0tcE1mSklaSUU3WHJTWXBpMzU0Rzh3R0VDbTBYb1poZ0RDS3RiUjhKTnRlcnN3U2FoS3dQY2hjS0NkTXB3NA?oc=5"
+    "t": "Reuters (via Google News): COMMENTARY: Gulf energy giants head overseas to hedge Iran war risks",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQODdURi1GMU9mbmZlMURjQlJCbm1VNUVmV2lsZkVHYVIyUHdNSEdUVHNoUmRPTDJ2dDc2TVpnVDM3NWlxbU05elRjbVNjVmo5WTdqNkpEUV9wX2gtb0dONmdwbmgwY1RlMTZESk9UWWdROGswbWVlV1VuRGxodGhDWlgxc3l5QU1pVGJPSUxtTXNBN1kwQUVEdHlyQkhzWklZQ1JiU0ZpYkhUbmEzeWpKc1U3Vk0zSVRScV9JamIxcw?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Oil falls as investors weigh mounting supply against Gulf shipping attacks",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5"
    }
   ]
  },
