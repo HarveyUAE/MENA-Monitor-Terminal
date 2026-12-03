@@ -1,94 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T17:01:10Z",
- "expiresAt": "2026-12-03T20:01:10Z",
+ "generatedAt": "2026-12-03T18:01:09Z",
+ "expiresAt": "2026-12-03T21:01:09Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese tensions rise amid Hezbollah protests and government standoff",
+   "headline": "Plans advance for 500-troop Gaza stabilization force",
    "what": {
-    "text": "The Wall Street Journal reported violent Hezbollah protests amid a standoff with Lebanon's cabinet, while Arab News noted President Aoun urged calm after demonstrations disrupted Beirut.",
+    "text": "AP and Al Jazeera report that 500 international troops could deploy to Gaza within two months as part of a UN-mandated stabilization force drawn from several countries.",
     "refs": [
-     5,
-     4
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If disputes like the Dahr al-Baidar case cited by L'Orient Today deepen domestic friction, political paralysis could hinder diplomatic plans such as France's draft UN resolution reported by The New Arab.",
+    "text": "If deployed, the multi-nation stabilization mission could alter security oversight on the ground and test troop-contributing governments' operational commitments.",
     "refs": [
-     3,
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Lebanese cabinet announcements on disputed files or UN Security Council consideration of the French draft resolution.",
+    "text": "Official announcements from contributing nations or the UN confirming deployment details and mandate terms within the 60-day window will test implementation.",
     "refs": [
-     3,
-     2
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "US sanctions and Gulf blockade claims pressure regional finance and shipping",
+   "headline": "Hormuz attacks squeeze Gulf crude as Russian oil revenues rise",
    "what": {
-    "text": "Al Jazeera reported US restrictions on UAE branches of Pakistan's UBL over $775 million in alleged Iran-linked transactions, as Lloyd's List noted Iran warned a US blockade could slow Gulf salvage response.",
+    "text": "gCaptain reports Gulf oil exports slipped in November amid attacks near Hormuz, while Asharq Al-Awsat reports war-lifted prices pushed Russian oil and gas revenue up 45%.",
     "refs": [
-     1,
-     0
+     2,
+     3
     ]
    },
    "why": {
-    "text": "Tighter US scrutiny on cross-border financing alongside maritime friction could raise compliance costs for regional banks and increase operational risks for commercial shipping in the Gulf.",
+    "text": "Continued maritime attacks near the Strait of Hormuz could further suppress Gulf tanker flows, conditionally sustaining price support for alternative exporters.",
     "refs": [
-     1,
-     0
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Further US regulatory enforcement notices against regional banking hubs or maritime advisories regarding Gulf salvage operations.",
+    "text": "Subsequent monthly tanker-tracking releases and maritime incident reports in the Strait of Hormuz will show whether regional crude exports decline further.",
     "refs": [
-     1,
-     0
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOEVFcENzMVRhQmdmRElHTF9mck9oOFpPS25qX21FZDFBTWd2enRQcGJSbkpmNnR3d2V3VWRSV1IzS2JUcm5JMGhVN1ZNV0NySkFrN2dFVGhlY2dKQ0VXdDQzLXVEWEJ1MVEwa2FaaXU1cGRfNGhiNHdOTkUzdi1XVmR1VUhPei1GWVpPTWo3Vm5ycTU5UmhMaQ?oc=5",
-   "title": "US blockade could slow salvage response in MEG, says Iran",
-   "publisher": "Lloyd's List (via Google News)",
-   "publishedAt": "2026-12-03T16:47:44Z"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSzQyNkN3cnhyQ3JxTDBkWjJPNjVHd01yaVFzbjh5aV9mOXR3SUg2UXgyTjFVclp5c2wycXB2RGMwdUxlWWJFLXM3S1pMLVI2ZXFsSTM1THl2c0lqX0tPNjZIRmJJbEl2Rk1TOUdwcV9VSG9XN1JETXlmQ1pjOUpDWG1LTDF5bmpUdW96dW9PRzJ1bUc5STNrSUlXelJMeXVTN3JKZnVaTjJScDg?oc=5",
+   "title": "A US general says 500 troops could deploy to Gaza within 60 days, and other Mideast news",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-03T17:37:00Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/3/pakistan-to-uae-what-is-irans-shadow-banking-network-us-is-targeting?traffic_source=rss",
-   "title": "Pakistan to UAE: What is Iran’s ‘shadow banking’ network US is targeting?",
+   "url": "https://www.aljazeera.com/news/2026/12/3/five-hundred-international-troops-to-deploy-to-gaza-within-two-months?traffic_source=rss",
+   "title": "Five hundred international troops to deploy to Gaza ‘within two months’",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-03T16:14:19Z"
+   "publishedAt": "2026-12-03T17:25:16Z"
   },
   {
-   "url": "https://www.newarab.com/news/france-drafts-plan-merge-lebanon-israel-deal-unscr-1701",
-   "title": "France drafts plan to merge Lebanon-Israel deal with UNSCR 1701",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-03T16:08:36Z"
+   "url": "https://gcaptain.com/gulf-oil-exports-edge-down-in-november-as-ship-attacks-stay-near-record-high/",
+   "title": "Gulf Oil Exports Edge Down in November as Ship Attacks Stay Near Record High",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-03T16:52:08Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbU1PXzB0SWVWdkJyM3ZzRTdod1lCc2xGSHh4dnZLWC03VXB1bWFoVWNVRW9JeWNpSER0Qy05U1lfV0VZT1pTQWNwR1JuNkg5MUZVVEFXS1EyWVV3N2RKSktwdTZUN1JhYXJ0T3pEUGpoU1lBN2ZVMWhtdXBPUDYwdF9CNmJONVFCc1ZISlNmZTgyQW5EcVRVS05WYWFWd1BpMmZIRUtfNmtBX1Azc0E3U2Z1U1RQelZwcTFRaEl3aklOQTc3Ym9Rc2JxZmpfTkc0cTQ5UFhpeHZvMDNXSlE?oc=5",
-   "title": "Hezbollah MPs accuse government of pursuing ‘coup against Resistance' over Dahr al-Baidar case",
-   "publisher": "L'Orient Today (via Google News)",
-   "publishedAt": "2026-12-03T15:55:58Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNemhRTG9fZzJRWXZfZFpTajhkV05SdHJSajhLR181NjJGWFFNRTlEWVBYaF9mUWhsWlUwWGhsUTVRWUxZZ2pwRVNHUl8zcEFMMFNreDI1ZVFzRmQzeEx5TWlwUERUSFhnTWw3Z0dYSFVlcEtzck5QVUF6aG9XVUo2N2lFX3JnVjNkSnNHazZzSVY0dzJqU013WjlWUlV2T2RPc1E?oc=5",
-   "title": "Aoun urges calm after Hezbollah protests disrupt Beirut",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-03T15:07:39Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUVBDSUYwZ0Joci1vdC04Z2VST3dDMUNWTDh3SDVVdTBoZGxoZGZ4OFFiVHh2cVVaa19jSGF0Ym5DZkg3cEJ6cUtnUUtHNjNxbFktbEd0YXRocnNyNWktSkZ6eExLMUZyM2lEUkFqdVV5cjhiSDhyQy1MZThvQnlJN0Q1cUVmOUpQVEJ4Mmx5WGNUU3RIZEtTOF9lUG9xbXdOSy1PNGVsVU4?oc=5",
-   "title": "Hezbollah Protests Spark Violence in Standoff With Lebanese Government",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-03T14:58:00Z"
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZDh2cXQ1ZHZMNGRJYTJJbGlEUEVwSnZ4SlNidkxpTEhtZWtlZ0hjcDNqdnlOamR0V2tvQ0gxVUFTLWxrRHh0X19WSll6S0d6cGc4dTNQelJGV1pXdVRiWUZ1Z2Y2UmYzT2tCT3BhT3BfMDZQcDZGS3RVZ2lYQWJ6bjVXNDRmNkdrRzdhNXQ4YV93MENFZ3Q2S0JBcExqUWdmMVVJdXhzUGdIS1lIUXVMSQ?oc=5",
+   "title": "Russia's Oil and Gas Revenue Jumps 45% in November as Iran War Lifts Prices",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-03T16:26:19Z"
   }
  ]
 }
