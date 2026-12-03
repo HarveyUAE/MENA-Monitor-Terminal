@@ -1,46 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T04:46:02Z",
- "expiresAt": "2026-12-03T07:46:02Z",
+ "generatedAt": "2026-12-03T05:45:44Z",
+ "expiresAt": "2026-12-03T08:45:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Gulf Port and Trade Routes Pivot Amid Hormuz Naval Standoff",
+  "watch": {
+   "headline": "Gulf Security Alerts Rise After Houthi Missile Hits Riyadh Tower",
    "what": {
-    "text": "Gulf states are turning to alternative ports to move essential goods, Asharq Al-Awsat reported, while Gulf News reported the US military challenged Iran over its threats to break a naval blockade.",
+    "text": "Al Jazeera English reported four injuries in Saudi Arabia from intercepted Houthi missile debris hitting a Riyadh tower, while Gulf News reported US alerts urging citizen vigilance across the region.",
+    "refs": [
+     2,
+     0
+    ]
+   },
+   "why": {
+    "text": "If cross-border strikes against Gulf urban centers continue, regional governments and US partners may tighten security protocols or adjust air defense postures to counter rising conflict risks.",
     "refs": [
      0,
      2
     ]
    },
-   "why": {
-    "text": "If shipping security in the Strait of Hormuz deteriorates, regional freight flows could shift toward alternative corridors and Russia-Iran digital trade mechanisms.",
+   "watch": {
+    "text": "Further casualty or damage reports from Saudi authorities, alongside security notices from US missions in the region, will signal whether official risk assessments are escalated.",
     "refs": [
      0,
-     1
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz Tensions Prompt Evasive Oil Transfer Strategies",
+   "what": {
+    "text": "The Financial Times reported shipowners are using double oil transfers to bypass Iranian threats in the Strait of Hormuz, as Gulf News reported the US military challenged Iranian blockade threats.",
+    "refs": [
+     1,
+     3
+    ]
+   },
+   "why": {
+    "text": "If roundabout export methods expand, tanker operating costs and maritime supply delays could rise, potentially straining Gulf energy delivery routes under ongoing naval friction.",
+    "refs": [
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Notices on alternative port traffic and official steps on the Russia-Iran digital trade initiative will test the shift, Asharq Al-Awsat and Iran International reported.",
+    "text": "Shipowner transit advisories or operational updates from Gulf maritime trade bodies regarding Hormuz transfers will indicate whether evasive offloading practices are widening.",
     "refs": [
-     0,
-     1
+     1,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNc3E5d3d2QUl0TkN4aFd4UC1FVFNLd3VYdWN3U0NwcVVYVFBFVkFDM25VQzR6Q2VPY1lWbUI3aTI4UENjZmJpODVsUjNwcXBSOUo4REpzeGJCUVVIa0pMYjRhWHBRRVM3NGFhTWVDUm5Cb0JqeV80X1o0ZHlab1dEck4yNnZfaXVnc3dBay1WR190c1VZdlRjSlhFV1BvVXBpTXhKRnc2MG1kM0M0YnFGZWVDdjRTOXoybVdacFlB?oc=5",
-   "title": "Gulf States Turn to Green Corridors, Alternative Ports to Speed Up Flow of Essential Goods",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-03T04:14:23Z"
+   "url": "https://gulfnews.com/world/gulf/kuwait/us-urges-citizens-in-kuwait-middle-east-to-exercise-heightened-vigilance-amid-security-threats-1.500769634",
+   "title": "US urges citizens in Kuwait, Middle East to exercise heightened vigilance amid security threats",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-03T05:08:46Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TVy1vSjh6Z1VzaU04alhpeEhpWDREb0NFdTY3bWhZOWFITUppUXZhRE1QSjJ0czJxNHotWC11el9xWWxzZVFzR3lrazU?oc=5",
-   "title": "Russia prepares digital trade initiative with Iran as Tehran battles US blockade",
-   "publisher": "Iran International (via Google News)",
-   "publishedAt": "2026-12-03T03:15:48Z"
+   "url": "https://www.ft.com/content/cf799476-1678-4af3-a8a5-6c8cedb4cf0a?syn-25a6b1a6=1",
+   "title": "Shipowners resort to double oil transfers to evade Iranian threats",
+   "publisher": "Financial Times",
+   "publishedAt": "2026-12-03T05:00:05Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower?traffic_source=rss",
+   "title": "Four hurt in Saudi Arabia as debris from Houthi missile hits Riyadh tower",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-03T04:41:00Z"
   },
   {
    "url": "https://gulfnews.com/world/mena/us-challenges-iran-over-hormuz-blockade-i-like-to-see-them-try-1.500769443",
