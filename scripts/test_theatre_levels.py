@@ -174,6 +174,14 @@ class HistoryTests(unittest.TestCase):
             self.assertEqual([r["to"] for r in read()], [5, 4])
 
 
+class ReplyTests(unittest.TestCase):
+    def test_wrapper_is_optional_and_failures_describe_the_reply(self):
+        for text in ('{"theatres": {"iraq": {"level": 3}}}', '{"iraq": {"level": 3}}'):
+            self.assertEqual(tl.read_reply(text, ("iraq",))["iraq"]["level"], 3)
+        with self.assertRaisesRegex(DraftError, "characters; starts"):
+            tl.read_reply('{"theatres": {"iraq": {"level": 3', ("iraq",))
+
+
 class DriftTests(unittest.TestCase):
     def test_criteria_match_the_page(self):
         page = (tl.ROOT / "index.html").read_text(encoding="utf-8")
