@@ -346,6 +346,7 @@ const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq
   "Office of Financial Sanctions Implementation": "OFSI"};
 const REGION = /\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Saudi\w*|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|Gulf|GCC|Egypt\w*|Cairo|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Baghdad|Kurd\w*|Turkey|Turkish|Libya\w*|Sudan\w*|Jordan\w*|OPEC|Brent|LNG|PIF|Tadawul|sukuk|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Djibouti|Middle East|Mideast|CENTCOM|UKMTO|DFSA|FSRA|ADGM|DIFC|CBUAE|SAMA|QFCRA|Mubadala|ADIA|ADQ|QIA)\b/i;
 const MATERIAL = /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Hamas|RSF|IDF|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|Hormuz|Suez|oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|market\w*|budget|deal\w*|billion|export\w*|trade|security|intelligence|spy|cyber|arrest\w*|court|smuggl\w*|protest\w*|refugee\w*|aid|famine|regulat\w*|AML|laundering|terrorist financing|FATF|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption)\b/i;
+const GENERIC_HEADLINE = /^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates)[.!]?$/i;
 const NOISE = /boat show|air ?show|award|festival|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|luxury|villa|restaurant|Black Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|lottery|yacht/i;
 // No generated translations: the terminal only presents English-source headlines.
 const NON_ENGLISH_SCRIPT = /[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]/;
@@ -432,7 +433,7 @@ export function wireItems(feed, entries, now = Date.now()) {
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
     const text = title + " " + e.desc;
-    if (!title || NON_ENGLISH_SCRIPT.test(title) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
+    if (!title || NON_ENGLISH_SCRIPT.test(title) || GENERIC_HEADLINE.test(title.trim()) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
       || (!MATERIAL.test(text) && !STRATEGIC_ECONOMICS.test(title))) continue;
     const tag = classify(title, TAGS, "Diplomacy");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",

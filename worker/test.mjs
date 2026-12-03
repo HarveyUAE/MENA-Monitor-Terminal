@@ -129,6 +129,14 @@ test("wire parses RSS and Atom, keeps material regional items and drops noise", 
   assert.equal(wireItems(["X", "https://x", "regional", "B3"], parseFeed(atom))[0].url, "https://b.example/1");
 });
 
+test("wire excludes unlabeled live-blog recaps", () => {
+  const items = wireItems(["Middle East Eye", "https://example.test/rss"], [
+    {title:"Morning recap", desc:"Iran and Gulf shipping face disruption as the war continues.",
+      date:new Date().toISOString(), link:"https://example.test/recap"},
+  ]);
+  assert.deepEqual(items, []);
+});
+
 test("wire preserves and grades official sanctions from open search", () => {
   const rows = wireItems(["GN", "https://news.google.com/rss/search?q=(Iran+sanctions)"], [
     {title: "OFAC targets Iranian shadow banking and money laundering network", link: "https://a.example/1",

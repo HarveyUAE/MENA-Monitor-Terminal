@@ -8,7 +8,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 | Layer | What | How often | How |
 |---|---|---|---|
-| Headlines | ~40 public news feeds (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
+| Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Regional and scenario assessments | Regional snapshot, scenario probabilities and theatre context | Regional snapshot intraday; scenario assessment targeted daily | Sourced releases are pulled from `claude/desk-data` by [`scripts/sync_desk.py`](scripts/sync_desk.py). A new regional snapshot does not change the assessment date of retained analysis. |
 | Country risk | 20-country, six-dimension scorecards and country profiles | Target a full scorecard assessment weekly; review profiles as evidence changes | Compare complete releases. A partial candidate leaves the prior scorecard and its date in place. |
 | Markets and research | Commodities, calendar and research publications | Twice daily, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
@@ -23,6 +23,10 @@ The browser checks the full wire and the edge fast feed in parallel every three 
 The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
+The wire also collects directly from Sudan Tribune, The Africa Report, and MEED’s Algeria and Morocco feeds. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
+
+Open a headline for its original publisher, publication time, and linked evidence. The reader shows other reporting on the same event and keeps theatre background in an expandable section. Full coverage puts primary records first within the source list and shows when published reports share an identified origin.
+
 
 Full coverage opens with a return link to the workspace that led to it. Back navigation restores the reading position and keyboard focus. Charts opened from an event return to the briefing when dismissed. The wire can render while secondary research, analysis and TV snapshots load. Headline, Situation and commodity refresh jobs run in independent queues and retry competing snapshot pushes.
 

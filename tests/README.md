@@ -15,3 +15,9 @@ Screenshots are written to the output directory (default `tests/out/`). The scri
 ```
 node tests/snapshot_smoke.mjs http://localhost:8765/
 ```
+
+`news_reader_smoke.mjs` checks the headline reader and Full coverage at desktop and mobile widths with fixed feed fixtures. It covers typography, duplicate reporting, recap filtering, bookmarking and the return to News.
+
+```
+node tests/news_reader_smoke.mjs http://localhost:8765/
+```
