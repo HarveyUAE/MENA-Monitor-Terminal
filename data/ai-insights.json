@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T20:30:58Z",
- "expiresAt": "2026-12-03T23:30:58Z",
+ "generatedAt": "2026-12-03T21:30:54Z",
+ "expiresAt": "2026-12-04T00:30:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "International Gaza Stabilisation Force Plans 500-Troop Deployment",
+   "headline": "Levant Security Strained by Beirut Clashes and Proposed Gaza Deployment",
    "what": {
-    "text": "Middle East Eye and The Guardian reported plans for a 500-troop international force deploying to Gaza by February, with contributions from Morocco, Kosovo, and Albania under a US peace plan.",
+    "text": "The Guardian reported Lebanese forces clashed with Hezbollah over arms, while The Washington Post reported a US general said 500 troops could deploy to Gaza within 60 days.",
     "refs": [
      0,
      2
     ]
    },
    "why": {
-    "text": "If deployed, multinational personnel could face security friction on the ground, where Middle East Eye separately reported deadly Israeli gunfire north of Khan Younis.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Official decisions confirming troop contributions or deployment schedules ahead of the February timeline described by the force's commander.",
+    "text": "If armed factional fighting in Lebanon expands alongside new foreign deployments in Gaza, regional containment efforts could fray, heightening cross-border security friction.",
     "refs": [
      0,
      2
+    ]
+   },
+   "watch": {
+    "text": "Decisions regarding the potential 60-day US troop deployment, and the outcome of Israel's Sunday coalition deadline reported by Al Jazeera.",
+    "refs": [
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Strike and US Blockade Pressure Gulf Shipping Routes",
+   "headline": "Strait of Hormuz Mine Strike and US Naval Blockade Threaten Gulf Shipping",
    "what": {
-    "text": "Hellenic Shipping News cited UKMTO on an LNG tanker strike in Hormuz, while Middle East Eye reported US Centcom turned around 163 commercial ships under an Iran blockade.",
+    "text": "Asharq Al-Awsat reported the IRGC said a tanker hit a sea mine in Hormuz, while Middle East Eye noted Centcom turned away 163 commercial vessels during an ongoing Iran blockade.",
     "refs": [
-     3,
+     1,
      4
     ]
    },
    "why": {
-    "text": "Maritime confrontations and commercial diversions could increase operational delays and freight insurance costs for energy carriers moving through Gulf waters.",
+    "text": "If naval blockades and mine hazards compound in Gulf choke points, shipping operators could face higher maritime insurance costs, longer rerouting times, or curtailed cargo trade.",
     "refs": [
-     3,
+     1,
      4
     ]
    },
    "watch": {
-    "text": "Subsequent UKMTO maritime security advisories and US Centcom updates on redirected vessel counts in regional waters.",
+    "text": "Subsequent vessel diversion tallies from Centcom alongside further maritime security statements from Iran's Revolutionary Guards regarding the Strait of Hormuz.",
     "refs": [
-     3,
+     1,
      4
     ]
    }
@@ -55,34 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/morocco-kosovo-albania-contribute-troops-international-gaza-force",
-   "title": "Morocco, Kosovo, Albania to contribute troops to international Gaza force",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-03T20:26:35Z"
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNak5yMl9XbW8wLTVvRS1NSERZT3BtNm5mb0RRTnp2U2RkU0t5OU92TmJKX3Fxbm1PS1BlMm1ZTXpkZ2x2N1BKLUx6MHFGcm5zQ2xWSl9LcWVqdU5uZFlWNG1paFU3QkUteUZZZGVZR1JhT0FqU3BFd2FOa2ktUnM4MnRJTk9kNG42SXRlVVNLckZhSmhWcUtOdTR6T3Mycm5UZjJpS0U4UTY0WkxvSDNjR0lCWURlWDR0RDBjaW1kSWNGY1c1UWI5MFVuNkVMbDNDY2VpcDRxNkszNVRyODAw?oc=5",
+   "title": "A US general says 500 troops could deploy to Gaza within 60 days, and other Mideast news",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-03T21:12:09Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-gunfire-kill-palestinian-man-north-khan-younis-gaza",
-   "title": "Israeli gunfire kills Palestinian man north of Khan Younis in Gaza",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-03T19:45:53Z"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdzNzUWpkLWJoZUV1UTRfUDNrekxGVUZwZEJIX01MSklybUY3Q0FDSi1ISEpDN2lNSnBNM3UzYlBDa3h2d2pBN2xQampEb21Md0JoaEVycmJyT2tKdS11Q3JrR3JzcmY0Qk0tQmZpY0FyOFVFcEY3VGJjLUpNbWZGTVYtTHJLVFpFVFV6VGo4R0ZJVThmb1Z6T3AxZEcxV3JNY3c1WFJub3Q?oc=5",
+   "title": "Iran's Revolutionary Guards Say Tanker Hit Sea Mine in Strait of Hormuz",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-03T21:00:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbVhOYVFNd3lzZC0wel9BT2wzQUt3b0tlUC1lTkI2ejFYVHRNc1pXYk9DMHp2ZWltaWE2TV9sb3dkX3dkcG5VY1VlbWh6UWROT0lEVFVfQUZzakNTMUN6M09qWkhVcUFhMW1YekVaUVI1LUh6c1Q0b08yTEpraHV4dV9jbjJIQnliZFNQNVNia3R0MkQxSndKSzJNNXZBci01VV9mc3lfR0RFMGM3dnJSSk5mdm5rcDBfYXAxZ2dKUjdQaGpvWTI1LQ?oc=5",
-   "title": "US military describes plan to deploy 500 international troops to Gaza",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcXQzcjdUR2I1dE9NQlROYkNESkdVSWN5RTBGZzg1dUR1VTNaVUN6eXU1Z19qSEFFUXR5WWxxZVFIWmZwTEJHckdCVFdsNUFpa2I4UlEwTnlPVnZ1bkwxc2t1V1BUT1BZT29pNzlLRmZSUlQ0RkIzdkwwT0NxTE8xMkY4a1B6T2xCaFNsamxhb3gzYTZTOUxiXzI0R2dPTF83aUx4cjFn?oc=5",
+   "title": "Lebanon’s government faces test of will in clashes with Hezbollah over arms shipment",
    "publisher": "The Guardian (via Google News)",
-   "publishedAt": "2026-12-03T19:34:00Z"
+   "publishedAt": "2026-12-03T20:40:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/3/eisenkots-push-to-form-israel-government-leaves-bennett-isolated?traffic_source=rss",
+   "title": "Eisenkot’s push to form Israel government leaves Bennett isolated",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-03T20:30:29Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/centcom-says-163-vessels-redirected-under-iran-blockade",
    "title": "Centcom says 163 vessels redirected under Iran blockade",
    "publisher": "Middle East Eye",
    "publishedAt": "2026-12-03T19:08:35Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/lng-tanker-struck-in-hormuz-strait-maritime-agency/",
-   "title": "LNG tanker struck in Hormuz strait: maritime agency",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-03T18:00:57Z"
   }
  ]
 }
