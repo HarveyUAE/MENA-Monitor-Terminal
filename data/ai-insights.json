@@ -1,59 +1,84 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T11:08:54Z",
- "expiresAt": "2026-12-03T14:08:54Z",
+ "generatedAt": "2026-12-03T12:01:24Z",
+ "expiresAt": "2026-12-03T15:01:24Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Maneuvers Coincide With Postwar Gaza Plans",
+   "headline": "Hormuz confrontation expands as Gulf states and Pakistan face regional escalation",
    "what": {
-    "text": "Al-Monitor reports Gadi Eisenkot's bid to unseat Benjamin Netanyahu is back on track, though Middle East Eye reports he may ask Israel's president for additional time to build a coalition.",
+    "text": "Iran warned Gulf states against joining a US naval blockade, while Pakistan hinted at military action against Yemen's Houthis as Pakistani troops arrived in Saudi Arabia, per IranWire and The New Arab.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    },
    "why": {
-    "text": "A protracted government transition could reshape Israeli policy on Gaza, where The New Arab reports work has begun on a UAE-backed Rafah camp ahead of an international force deployment.",
+    "text": "If Gulf partners assist US naval operations or Pakistani forces engage the Houthis, regional security pacts could broaden the confrontation across both the Persian Gulf and Red Sea corridors.",
     "refs": [
-     4,
-     5
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Israel's presidency deciding on coalition deadline extensions and formal notifications regarding international deployment in Rafah will test political and security trajectories.",
+    "text": "Official deployment statements from Islamabad or response actions from Gulf governments following Tehran's maritime warning.",
     "refs": [
-     3,
-     5
+     1,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Clashes and Mine Strike Threaten Oil Transit",
+   "headline": "Hormuz fighting and tanker incidents unsettle crude flows despite US escorts",
    "what": {
-    "text": "Reuters reports Iran's Revolutionary Guards said a tanker hit a mine in the Strait of Hormuz, as Hellenic Shipping News reports renewed US-Iran clashes kept supply disruption concerns high.",
+    "text": "Oil prices traded mixed and Brent pared gains amid US-Iran clashes in Hormuz, while Iran's Revolutionary Guards reported a tanker struck a sea mine, according to Bloomberg, Hellenic Shipping News, and Reuters.",
     "refs": [
-     1,
-     2
+     0,
+     2,
+     5
     ]
    },
    "why": {
-    "text": "If waterway hostilities intensify, tanker transit costs could rise, even as Hellenic Shipping News notes pipeline bypasses and US naval escorts have so far cushioned global energy flows.",
+    "text": "Though substantial crude flows continue via pipelines and US naval escorts, additional mine incidents could elevate maritime freight risk premiums and trigger physical disruptions along Persian Gulf transit lanes.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Official naval advisories and Hormuz tanker transit flow updates reported by maritime monitors will test whether commercial passage remains viable.",
+    "text": "Subsequent maritime security advisories or vessel casualty assessments issued by regional naval forces and shipping monitors in the Strait of Hormuz.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.bloomberg.com/news/videos/2026-12-03/oil-falls-as-traders-assess-us-iran-fighting-over-hormuz-video",
+   "title": "Oil Falls as Traders Assess US-Iran Fighting Over Hormuz",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-03T11:37:38Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/pakistan-hints-joining-saudis-war-against-yemens-houthis",
+   "title": "Pakistan hints at joining Saudi's war against Yemen's Houthis",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-03T11:33:14Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdG9KVUw3aTllT1dpMmo3N0V4bHZxdTN3S3lZREVKLWJlb2I3MjJQU1NWa1FBU3ZaWGhyYllkWTlsd2RfZGloQnozLURiOWtIZmkzTkRackZmeE5YdUVJQnRHeC1rQVZIVWtRQzU2LVdmbzJsVlYyNjI3NnZFa2ljVVFIWlpTdkNydUROakMtSUxyN2t1QU9LUmwtZGJsUTZxX0hpLVktdGRrdl9kUXFKNzRVX2ZobUJjSWc?oc=5",
+   "title": "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-03T11:18:05Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdEVsYVRnUXp6V1BsQkFxN3JpZXl0aUM3cEF0ckRGNEFILUhROTJ2UDVQYy1mZlJxZDVfRGxvb1hiV24yNUQtUFlXYmhUZWRrUGR0a01hRDI0RUFlN3lGVE9LRDlrRS1PaDJRcVJsLV9HMlpuNjl1Y3R3Q3FHZ3IyVVV2ei1uVEpRSGxObGs4UldQSTdxaXFOT2ZhRHNRb2FJYU5XQjRn?oc=5",
+   "title": "Tehran Warns Persian Gulf States Against Joining US Naval Blockade",
+   "publisher": "IranWire (via Google News)",
+   "publishedAt": "2026-12-03T11:10:40Z"
+  },
   {
    "url": "https://www.hellenicshippingnews.com/oil-is-still-flowing-from-the-mideast-but-the-situation-is-fragile-and-vulnerable-to-escalation/",
    "title": "Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation",
@@ -65,30 +90,6 @@
    "title": "Oil trades mixed as Hormuz clashes sustain supply concerns, Brent pares gains",
    "publisher": "Hellenic Shipping News",
    "publishedAt": "2026-12-03T11:00:31Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdG9KVUw3aTllT1dpMmo3N0V4bHZxdTN3S3lZREVKLWJlb2I3MjJQU1NWa1FBU3ZaWGhyYllkWTlsd2RfZGloQnozLURiOWtIZmkzTkRackZmeE5YdUVJQnRHeC1rQVZIVWtRQzU2LVdmbzJsVlYyNjI3NnZFa2ljVVFIWlpTdkNydUROakMtSUxyN2t1QU9LUmwtZGJsUTZxX0hpLVktdGRrdl9kUXFKNzRVX2ZobUJjSWc?oc=5",
-   "title": "Iran's Revolutionary Guards say tanker hit sea mine in Strait of Hormuz",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-03T10:58:09Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/news/gadi-eisenkot-may-ask-israeli-president-more-time-forming-new-government",
-   "title": "Gadi Eisenkot may ask Israeli president for more time to form new government",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-03T10:56:54Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-back-track-bid-oust-netanyahu-after-brief-coalition-snag",
-   "title": "Israel's Eisenkot back on track in bid to oust Netanyahu after brief coalition snag",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-03T10:47:32Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/israel-begins-work-uae-funded-refugee-camp-ruins-rafah",
-   "title": "Israel begins work on UAE-funded refugee camp in ruins of Rafah",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-03T10:39:06Z"
   }
  ]
 }
