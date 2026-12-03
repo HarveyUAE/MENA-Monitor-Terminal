@@ -40,7 +40,10 @@
     const getArchive = path => {
       const prior = cache.get(path);
       if (prior && Date.now()-prior.at<3*60e3) return prior.data;
-      const data = getJson("data/"+path+"-archive.json",true);
+      const data = getJson("data/"+path+"-archive.json",true).then(result=>{
+        if(!result && cache.get(path)?.data===data)cache.delete(path);
+        return result;
+      });
       cache.set(path,{at:Date.now(),data});
       return data;
     };
@@ -60,9 +63,9 @@
       return label ? `<time datetime="${esc(row.publishedAt)}">${esc(label)}</time>` : "";
     };
     const articleTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':''}>${esc(row.title)}</span>`;
-    const link = (row,label) => {
+    const link = (row,label,button=false) => {
       const url = safeUrl(row.url);
-      return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
+      return url ? `<a${button?' class="btn pri"':""} href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
     };
     const origin = row => row.origin || (row.kind==="official" ? row.publisher : "");
     const originCount = rows => new Set(rows.map(origin).filter(Boolean)).size;
@@ -78,8 +81,8 @@
       }
       return {};
     }
-    function wireModel(group, archive=false) {
-      const lead = group.lead;
+    function wireModel(group, archive, requestedUrl) {
+      const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(row=>({
         title:row.title, url:row.url, publisher:row.source, publishedAt:row.t,
         summary:row.summary,
@@ -94,10 +97,10 @@
         archived:archive, sources, official, topic:lead.theatre, leadUrl:lead.url,
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
-        analysis:`<h2>What happened</h2>
-          <p>${esc(lead.source || "The lead source")} reported:</p>
-          <p${/[\u0600-\u06ff]/.test(lead.title)?' lang="ar" dir="rtl"':''}>${esc(lead.summary || lead.title)}</p>
-          ${official.length?'':'<p class="note">The available coverage includes publisher reporting. A primary record has yet to be linked.</p>'}`,
+        sourceName:lead.source,
+        analysis:lead.summary?.trim() && lead.summary.trim()!==lead.title.trim() ?
+          `<h2>Publisher summary</h2><p class="story-summary">${esc(lead.summary)}</p>` : "",
+        significance:lead.why,
       };
     }
     function situationModel(event, archived) {
@@ -106,16 +109,17 @@
         publishedAt:event.publishedAt, sources:event.reports, official:event.reports.filter(row=>row.kind==="official")};
     }
     function renderTimeline(sources) {
-      const sorted = [...sources].sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
+      const sorted = [...sources].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
       return sorted.map(row=>`<li>${link(row,articleTitle(row))}
         <div class="event-meta">${esc(row.publisher || "")}${row.publisher?" · ":""}${row.clockLabel==="Notice record created"?"Notice created ":""}${timeTag(row)}
-        ${row.kind==="official"?" · Official record":row.origin?` · Reporting origin ${esc(row.origin)}`:""}
+        ${row.kind==="official"?" · Official record":row.origin && row.origin!==String(row.publisher||"").replace(/ \(via Google News\)$/i,"")?` · Origin ${esc(row.origin)}`:""}
         ${row.eventAt?` · Incident time ${esc(time(row.eventAt))}`:""}</div></li>`).join("");
     }
     function renderSources(model) {
-      const origins = originCount(model.sources);
-      const unknown = model.sources.filter(row=>!origin(row)).length;
-      const count = model.sources.length;
+      const reporting=model.sources.filter(row=>row.kind!=="official");
+      const origins = originCount(reporting);
+      const unknown = reporting.filter(row=>!origin(row)).length;
+      const count = reporting.length;
       const byOrigin = new Map();
       for (const row of model.sources) {
         const key=origin(row);
@@ -126,14 +130,16 @@
       }
       const syndicated = [...byOrigin].filter(([,outlets])=>outlets.size>1);
       return `<section class="event-block"><h2>Sources and evidence</h2>
-        <p class="event-meta">${count} ${count===1?"record":"records"} · ${origins ? origins+" identified reporting "+(origins===1?"origin":"origins") : "Reporting origin unverified"}
-          ${origins && unknown ? ` · ${unknown} with origin unverified` : ""}</p>
+        <p class="event-meta">${[model.official.length?`${model.official.length} primary ${model.official.length===1?"record":"records"}`:"",
+          count?`${count} ${count===1?"report":"reports"}`:"",
+          origins?`${origins} identified reporting ${origins===1?"origin":"origins"}`:"",
+          unknown?`${unknown} with origin unverified`:""].filter(Boolean).join(" · ")}</p>
         ${model.official.length?`<h3>Primary records</h3><ul class="rel event-list">${model.official.map(row=>
           `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(row.publisher)} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
         ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
           ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
           </ul></details>`:""}
-        <h3>Reporting timeline</h3><ol class="rel event-list">${renderTimeline(model.sources)}</ol>
+        <h3>Reporting timeline</h3><ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources)}</ol>
       </section>`;
     }
     function renderRelated(model) {
@@ -154,16 +160,18 @@
       back.textContent=origin ? "Back to "+origin.label : pilot ? "Situation" : "News";
       copyLink.hidden=false;
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
+      const lead=model.sources.find(row=>row.url===model.leadUrl);
       body.innerHTML=`<article class="card event-paper">
-        <div class="event-clocks event-meta">${model.clocks || esc(time(model.publishedAt))}${model.archived?" · Archived coverage":""}</div>
-        <section class="event-block event-lead">${model.analysis}</section>
+        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${model.archived?"<span>Archived coverage</span>":""}</div>
+        ${lead?`<div class="story-actions">${link(lead,"Open original",true)}</div>`:""}
+        <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
+        ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
         ${renderSources(model)}
         ${model.market?'<section class="event-block"><h2>Market context</h2><div id="eventMarketData">Loading benchmark data…</div></section>':""}
         ${model.context || ""}<div id="eventRelated">${renderRelated(model)}</div>
         <div class="event-block event-actions"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div>
       </article>`;
-      if (model.leadUrl) {
-        const lead = model.sources.find(row=>row.url===model.leadUrl);
+      if (lead && (lead.summary || model.official.length || model.sources.length>1)) {
         addStoryContext([lead,...model.official,...model.sources],body.querySelector(".event-lead"));
       }
       if (model.market && model.publishedAt) {
@@ -254,7 +262,7 @@
             const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
             if (older) return terminalFlow.replaceCoverage(situationHref(older.id));
           }
-          if (group) return paint(wireModel(group,archived),hash,revision);
+          if (group) return paint(wireModel(group,archived,route.url),hash,revision);
         }
       }
       if (revision===generation && hash===location.hash) {
