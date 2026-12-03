@@ -128,7 +128,7 @@ class RunTests(unittest.TestCase):
         self.write("desk.json", {"cols": {"snapshot": [["latest", snapshot]]}})
         self.write("feed.json", {"items": [item("https://example.com/a", "Iraq clashes", theatre="iraq")]})
         evidence = tl.gather_evidence(json.loads((self.dir / "feed.json").read_text()), {}, {}, set(), NOW)
-        self.reply = json.dumps({"theatres": {"iraq": claim(4, (evidence["iraq"][0]["id"],))}})
+        self.reply = json.dumps({"theatres": {"iraq": claim(4, (evidence["iraq"][0]["id"],)), "libya": {"level": None}}})
 
     def write(self, name, data):
         (self.dir / name).write_text(json.dumps(data), encoding="utf-8")

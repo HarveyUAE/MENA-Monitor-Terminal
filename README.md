@@ -119,7 +119,7 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 | Setting | Where | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Repository secret | Main provider (Google AI Studio key) |
-| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-2.5-flash`, tried in order |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
 | `OPENROUTER_API_KEY` | Repository secret, optional | Fallback provider |
 | `AI_MODELS` | Repository variable, optional | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` |
 | `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |

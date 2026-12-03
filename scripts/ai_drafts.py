@@ -33,7 +33,7 @@ DEFAULT_MODELS = (
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 # Gemini models tried in order; reasoning models count thinking toward max_tokens, so limits are generous.
-DEFAULT_GEMINI_MODELS = ("gemini-flash-latest", "gemini-2.5-flash")
+DEFAULT_GEMINI_MODELS = ("gemini-flash-latest", "gemini-3.5-flash-lite")
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/"
 MAX_TEXT = 450
 SYSTEM = (
@@ -120,6 +120,7 @@ class Models:
         order = [p.strip().lower() for p in env.get("AI_PROVIDERS", "").split(",") if p.strip()]
         self.order = [p for p in order if p in ("gemini", "openrouter")] or ["gemini", "openrouter"]
         self.calls = 0
+        self.timeout = 90
 
     @property
     def available(self):
@@ -130,7 +131,8 @@ class Models:
             payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0.2}
             try:
                 self.calls += 1
-                text, _ = reply_text(post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"}))
+                text, _ = reply_text(post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"},
+                                              timeout=self.timeout))
                 if text.strip():
                     # Remember the model that worked so later calls in this run start with it.
                     self.gemini_models.remove(model)
