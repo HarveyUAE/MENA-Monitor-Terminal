@@ -1,64 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T07:30:56Z",
- "expiresAt": "2026-12-04T10:30:56Z",
+ "generatedAt": "2026-12-04T08:31:45Z",
+ "expiresAt": "2026-12-04T11:31:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf security risks mount amid Iran tensions and troop deployments",
+   "headline": "Security Strains Emerge in Lebanon and Gulf Air Defence",
    "what": {
-    "text": "Middle East Eye reported Pakistan sent troops to Saudi Arabia, while Gulf News reported Donald Trump said renewed Israeli strikes on Iran could make sense after a new Israeli cabinet forms.",
+    "text": "Anadolu Agency and Middle East Eye reported three Lebanese soldiers were wounded during airport road protests, while Middle East Eye noted Saudi air defences intercepted a Houthi cruise missile.",
     "refs": [
-     2,
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If regional military deployments expand or Israeli strikes occur, regional security alignments could harden, potentially escalating diplomatic friction or maritime tensions near the Gulf.",
+    "text": "If internal protests in Lebanon and cross-border Houthi attacks continue, regional armed forces could face widened operational demands, potentially straining defensive assets and deconfliction efforts.",
     "refs": [
      0,
-     7
+     1
     ]
    },
    "watch": {
-    "text": "Diplomatic outreach by Iran toward neighboring states and subsequent UN Security Council proceedings on Hormuz navigation will test regional stability.",
+    "text": "Lebanese military updates on security deployments and official Saudi announcements on intercepted aerial threats will test whether regional defensive pressures escalate.",
     "refs": [
-     5,
-     7
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Oil prices slide despite Hormuz tanker attacks and US-Iran conflict",
+   "headline": "US Supply Growth Counters Middle East Energy Disruptions",
    "what": {
-    "text": "Bloomberg and OilPrice reported crude oil prices fell on supply glut expectations, even as tankers hit mines in the Strait of Hormuz and Houthis attacked Saudi energy infrastructure.",
+    "text": "The National and Bloomberg reported crude oil prices fell as expanding US supplies and glut expectations outweighed Middle East disruptions stemming from US-Iran clashes and maritime risks.",
     "refs": [
-     1,
-     3
-    ]
-   },
-   "why": {
-    "text": "If large global supply volumes continue to outweigh conflict fears, escalating shipping risks and tanker rerouting around Hormuz may fail to support crude prices, keeping freight margins volatile.",
-    "refs": [
-     1,
+     3,
      4
     ]
    },
-   "watch": {
-    "text": "Monitored ship attack tallies around the Strait of Hormuz and regional tanker acquisition decisions will show whether maritime disruptions impact crude flows.",
+   "why": {
+    "text": "If expectations of abundant supply endure, crude benchmarks could remain insulated from risk premiums, unless maritime mining or Gulf infrastructure strikes cause sustained physical transit halts.",
     "refs": [
-     4,
-     6
+     3,
+     5
+    ]
+   },
+   "watch": {
+    "text": "Data releases on US oil supply trends and shipping incident advisories in the Strait of Hormuz will indicate whether output buffers continue to offset Gulf transit disruptions.",
+    "refs": [
+     3,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/uae/uae-residents-update-iran-tensions-hormuz-crisis-flights-changes-and-regional-developments-1.500771024",
-   "title": "UAE residents' update: Iran tensions, Hormuz crisis, flights changes and regional developments",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-04T07:05:49Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZzRCd29nTHJhVjYwbGFfdldMWElvN2xYMnM0Qm9JZFFsNFloRU1qZ01BUUFDclQ1elFrWk41bXVta0JfN29GNVppQlczWk0xenphUHRHa2lMdnQ1UkRvMXhoWDdpZ1BacEExdWJtN181RlViRzFkc2xUb25oUnJvbldSUDI0elRfWTNCVW5UUUxveDd0WkdjSnh1bTEwMEJZQXFNNFZ4WjBIbXQ5Z29UR2ZOb2sxQVVSZXJTZA?oc=5",
+   "title": "3 Lebanese soldiers injured in attack near Beirut airport amid Hezbollah protests",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-04T08:19:35Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/morning-update-688",
+   "title": "Morning update",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T07:55:09Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/three-lebanese-soldiers-wounded-grenade-attack-during-beirut-protest",
+   "title": "Three Lebanese soldiers wounded in grenade attack during Beirut protest",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T07:46:37Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption/",
+   "title": "Oil prices edge lower as rising US supply offsets Hormuz disruption",
+   "publisher": "The National",
+   "publishedAt": "2026-12-04T07:45:50Z"
   },
   {
    "url": "https://www.bloomberg.com/news/videos/2026-12-04/oil-falls-on-expectations-of-supply-glut-rest-video",
@@ -67,40 +85,10 @@
    "publishedAt": "2026-12-04T06:46:24Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistan-says-troop-deployment-saudi-will-not-affect-ties-iran",
-   "title": "Pakistan says troop deployment to Saudi will not affect ties with Iran",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-04T06:36:00Z"
-  },
-  {
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slide-Despite-Escalating-Attacks-on-Gulf-Energy-Infrastructure.html",
    "title": "Oil Prices Slide Despite Escalating Attacks on Gulf Energy Infrastructure",
    "publisher": "OilPrice",
    "publishedAt": "2026-12-04T05:45:00Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war?traffic_source=rss",
-   "title": "Mapping 150 ship attacks in Strait of Hormuz and beyond amid Iran-US war",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-04T05:22:45Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeEdlTnlTbENOUHpjT0Y4aUJjY2VManZIajk1dzRfYkVCdEVsOC1GZjJXOUFGU1hub09fMXlzTEhiX2NjX01qSUtrNGMzVlk1Ym9DdTdoN25IUUZpYm5xZmRoOFYtWS04WW5sdVBpdV9KSU9ZMTVQazRxRzZqX2VkeWx2cEFYYTVMRDd0VHNoeFVJT21HWGFfdFFXdS1DMFl2V09WZ3dJYTRyQVZ4WGRtdVllNUlxbWFvOHRKc1E1cWFXQQ?oc=5",
-   "title": "Iran courts its neighbors as it seeks relief from the US blockade and sanctions",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-04T05:14:35Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNOS1jRmpzUkdzUUtoblJUUWRpRUlZdGFZaC02cE84b0JyMWl4Z25QU0tlZ0txU2ZKbTIxTXdQd1YxMEdNUEs2WjMtd2duVVZQM3ZZSXdFU2FqMmotaWxQTFFsenVtaFFVcWtlbGZFbkZWSzgwX0RQLTVocS1Cdll4WUZSQ1VYdHVhcWJGSVE3NnNvdEpBMzUwaWZkQzE5bzRpeHRSMktabHR3SThrSy1ad0l4SFF5THdNS2c5QU5ldGRCQQ?oc=5",
-   "title": "Dubai shipping group eyes 26 sanctioned tankers as Hormuz crisis reshapes oil trade",
-   "publisher": "Arabian Business (via Google News)",
-   "publishedAt": "2026-12-04T05:13:21Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612040201",
-   "title": "UN Security Council members urge Iran to respect freedom of navigation through Hormuz",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-04T02:44:01Z"
   }
  ]
 }
