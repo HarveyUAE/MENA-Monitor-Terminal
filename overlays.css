@@ -1,6 +1,6 @@
 :root {
   --overlay-inset: clamp(12px, 2.5vw, 20px);
-  --overlay-radius: 3px;
+  --overlay-radius: var(--radius, 2px);
   --overlay-shadow: 0 12px 32px #0004;
   --overlay-backdrop: rgb(11 16 13 / 52%);
 }
@@ -24,7 +24,7 @@ html:has(.desk-dialog[open]) {
   background: var(--panel);
   color: var(--ink);
   box-shadow: var(--overlay-shadow);
-  font: .875rem/1.55 var(--font-reading);
+  font: var(--fs-md)/var(--lh-body) var(--font-reading);
 }
 
 .desk-dialog[open] {
@@ -38,7 +38,7 @@ html:has(.desk-dialog[open]) {
 
 .desk-dialog.drawer {
   inset: 0 0 0 auto;
-  inline-size: min(42rem, 100%);
+  inline-size: min(36rem, 100%);
   block-size: 100vh;
   block-size: 100dvh;
   max-block-size: none;
@@ -73,9 +73,9 @@ html:has(.desk-dialog[open]) {
   min-inline-size: 0;
   margin: 0;
   color: var(--ink);
-  font: 650 .875rem/1.35 var(--font-reading);
-  letter-spacing: .035em;
-  text-transform: uppercase;
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .overlay-title {
@@ -88,14 +88,14 @@ html:has(.desk-dialog[open]) {
   display: block;
   margin-bottom: 3px;
   color: var(--mute);
-  font: 650 .6875rem/1.35 var(--font-reading);
-  letter-spacing: .04em;
+  font: 600 var(--fs-xs)/1.35 var(--font-reading);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
 .overlay-head .overlay-title #drTitle {
   margin: 0;
-  font: 650 clamp(1.0625rem, 1rem + .4vw, 1.3125rem)/1.25 var(--font-reading);
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -116,7 +116,7 @@ html:has(.desk-dialog[open]) {
   min-inline-size: 0;
   padding: 4px 8px;
   border-radius: var(--overlay-radius);
-  font: 600 .8125rem/1.35 var(--font-reading);
+  font: 600 var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
 
 .overlay-head .btn {
@@ -141,12 +141,12 @@ html:has(.desk-dialog[open]) {
 
 .desk-dialog :is(.rt, .ttl) {
   margin: 4px 0 10px;
-  font: 650 clamp(1.125rem, 1rem + .45vw, 1.375rem)/1.3 var(--font-reading);
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
   overflow-wrap: anywhere;
 }
 
 .desk-dialog .lead {
-  font: 400 .9375rem/1.6 var(--font-reading);
+  font: var(--fw-regular) var(--fs-md)/var(--lh-body) var(--font-reading);
 }
 
 .desk-dialog .why {
@@ -154,15 +154,15 @@ html:has(.desk-dialog[open]) {
   padding: 8px 10px;
   border-inline-start: 2px solid var(--data);
   background: var(--panel2);
-  font-size: .875rem;
+  font-size: var(--fs-md);
 }
 
 .desk-dialog :is(h3.sub, .bsec > h3) {
   margin: 12px 0 5px;
   color: var(--ink);
-  font: 650 .8125rem/1.35 var(--font-reading);
-  letter-spacing: .025em;
-  text-transform: uppercase;
+  font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .desk-dialog .meta, .desk-dialog .sit-meta {
@@ -186,7 +186,7 @@ html:has(.desk-dialog[open]) {
   border: 0;
   background: none;
   color: var(--ink);
-  font: 600 .875rem/1.4 var(--font-reading);
+  font: 600 var(--fs-md)/var(--lh-snug) var(--font-reading);
   text-align: start;
   cursor: pointer;
 }
@@ -241,7 +241,7 @@ html:has(.desk-dialog[open]) {
   border-radius: var(--overlay-radius);
   background: var(--panel);
   color: var(--ink);
-  font: 400 1rem/1.35 var(--font-reading);
+  font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
 
 .desk-dialog.cmd #cmdIn::placeholder {
@@ -261,8 +261,8 @@ html:has(.desk-dialog[open]) {
 #cmdRes .g {
   padding: 7px 8px 3px;
   color: var(--mute);
-  font: 650 .75rem/1.35 var(--font-reading);
-  letter-spacing: .025em;
+  font: 600 var(--fs-xs)/1.35 var(--font-reading);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
@@ -275,7 +275,7 @@ html:has(.desk-dialog[open]) {
   border-radius: var(--overlay-radius);
   background: transparent;
   color: var(--ink);
-  font: 500 .875rem/1.35 var(--font-reading);
+  font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
   text-align: start;
   cursor: pointer;
 }
@@ -293,7 +293,7 @@ html:has(.desk-dialog[open]) {
   display: block;
   margin-block-start: 2px;
   color: var(--mute);
-  font-size: .75rem;
+  font-size: var(--fs-sm);
 }
 
 .desk-dialog.kbd .kd-b {
@@ -321,7 +321,7 @@ html:has(.desk-dialog[open]) {
   border: 1px solid var(--line);
   border-radius: var(--overlay-radius);
   background: var(--panel2);
-  font: 600 .75rem/1.35 var(--font-reading);
+  font: 600 var(--fs-sm)/var(--lh-snug) var(--font-reading);
 }
 
 .desk-dialog.export-dialog {
@@ -341,7 +341,7 @@ html:has(.desk-dialog[open]) {
   border-radius: var(--overlay-radius);
   background: var(--panel);
   color: var(--ink);
-  font: 600 .875rem/1.35 var(--font-reading);
+  font: 600 var(--fs-md)/var(--lh-snug) var(--font-reading);
   text-align: start;
   white-space: normal;
   cursor: pointer;
@@ -355,8 +355,8 @@ html:has(.desk-dialog[open]) {
   display: block;
   margin-block-start: 2px;
   color: var(--mute);
-  font-size: .75rem;
-  font-weight: 400;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
 }
 
 .desk-dialog :is(a, button, input, select, textarea, [tabindex]):focus-visible {
@@ -379,7 +379,7 @@ html:has(.desk-dialog[open]) {
 }
 
 .mp-popup .maplibregl-popup-content, .mapbox .info {
-  font: .8125rem/1.45 var(--font-reading);
+  font: var(--fs-sm)/var(--lh-snug) var(--font-reading);
 }
 
 .mp-popup .maplibregl-popup-close-button {
@@ -445,21 +445,21 @@ html:has(.desk-dialog[open]) {
 }
 
 /* Drawers share the same reading hierarchy as the terminal tabs. */
-html.term .desk-dialog { font: var(--desk-text)/1.48 var(--font-reading); }
+html.term .desk-dialog { font: var(--fs-md)/var(--lh-snug) var(--font-reading); }
 html.term .overlay-head .overlay-title #drTitle {
-  font: 650 var(--desk-heading)/1.35 var(--font-reading);
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
 }
 html.term .desk-dialog .overlay-body { padding-block-start: 9px; }
 html.term .desk-dialog .overlay-body :is(.lead, .why, .bsec > p, .bsec > ul, .bsec > .sit-assessment) {
-  font: var(--desk-text)/1.5 var(--font-reading);
+  font: var(--fs-md)/var(--lh-body) var(--font-reading);
 }
 html.term .desk-dialog .overlay-body :is(.meta, .note, .sit-meta, .rel .mute) {
-  font: var(--desk-meta)/1.4 var(--font-reading);
+  font: var(--fs-sm)/var(--lh-snug) var(--font-reading);
 }
 html.term .desk-dialog .overlay-body .rel :is(button, a) {
-  font: 600 var(--desk-text)/1.4 var(--font-reading);
+  font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
-html.term .desk-dialog .overlay-body h3 { font-size: var(--desk-text); }
+html.term .desk-dialog .overlay-body h3 { font-size: var(--fs-md); }
 html.term .desk-dialog .overlay-body :is(.sub, .bsec > h3) { margin-block: 8px 4px; }
 html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 
@@ -481,27 +481,30 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 .story-context-output a { white-space: nowrap; }
 
 /* ---------- Provenance chips, popover, reviewer note, command help (package A) ---------- */
-.prov { display: inline-flex; align-items: center; gap: 4px; min-block-size: 0 !important; height: 20px; padding: 0 6px; margin: 0; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); color: var(--mute); font: 600 .6875rem/1 var(--font-reading); letter-spacing: .01em; white-space: nowrap; cursor: pointer; vertical-align: middle; }
+.prov { display: inline-flex; align-items: center; gap: 4px; min-block-size: 0 !important; height: 20px; padding: 0 6px; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel2); color: var(--mute); font: 600 var(--fs-xs)/1 var(--font-reading); letter-spacing: .01em; white-space: nowrap; cursor: pointer; vertical-align: middle; }
 .prov:hover { border-color: var(--data); color: var(--ink); }
 .prov-official { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
 .prov-reviewed { color: var(--data); border-color: var(--data); }
 .prov[data-stale="aging"] { color: var(--mute); }
 .prov[data-stale="dated"] { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
-.prov-flag { font-style: normal; font-weight: 700; text-transform: uppercase; font-size: .625rem; letter-spacing: .05em; }
+.prov-flag { font-style: normal; font-weight: 700; text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: .05em; }
 .prov-flag::before { content: "· "; }
 .prov-slot { display: inline-flex; align-items: center; gap: 4px; margin-inline: 6px 0; }
 .ch .prov-slot { margin-inline-end: auto; }
 .workspace-title .prov-slot { display: flex; margin: 4px 0 0; }
-.prov-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0; font-size: .75rem; color: var(--mute); }
-.prov-pop { position: fixed; z-index: 100; max-width: min(340px, calc(100vw - 16px)); padding: 8px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--data); border-radius: 4px; box-shadow: 0 8px 24px #0004; font: .75rem/1.45 var(--font-reading); }
+.prov-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0; font-size: var(--fs-sm); color: var(--mute); }
+.prov-pop { position: fixed; z-index: 100; max-width: min(340px, calc(100vw - 16px)); padding: 8px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--data); border-radius: var(--radius); box-shadow: 0 8px 24px #0004; font: var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .prov-pop p { margin: 0 0 4px; }
 .prov-pop p:last-child { margin: 0; }
 [data-desk][data-stale="dated"] { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--amber) 70%, transparent); }
-.review-note { margin: 12px 0 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 4px; background: var(--panel2); }
-.review-note h4 { margin: 0 0 3px; font: 600 .6875rem/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
-.review-note p { margin: 0; font-size: .8125rem; }
+.review-note { margin: 12px 0 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--panel2); }
+.review-note h4 { margin: 0 0 3px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--mute); }
+.review-note p { margin: 0; font-size: var(--fs-sm); }
 .review-note.has-note { border-style: solid; border-color: var(--data); }
 .review-note small { color: var(--mute); }
-.kd-g { margin: 10px 0 2px; font: 600 .6875rem/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: .06em; color: var(--amber); }
+.kd-g { margin: 10px 0 2px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--amber); }
 .kd-g:first-child { margin-top: 0; }
-.kd-r code { font: 600 .75rem var(--font-data); padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); margin-inline-start: 3px; }
+.kd-r code { font: 600 var(--fs-sm) var(--font-data); padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); margin-inline-start: 3px; }
+
+/* Drawer disclosure rows are touch targets. */
+.desk-dialog .overlay-body summary { min-block-size: var(--target-size); align-content: center; cursor: pointer; }
