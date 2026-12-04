@@ -113,6 +113,15 @@
         a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "",
       ].filter(Boolean).join(" · ");
     };
+    const provChip = a => {
+      const model = a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "";
+      const asOf = Number.isFinite(Date.parse(a.generatedAt)) ? a.generatedAt : "";
+      try {
+        if (window.MenaProv?.chip) return window.MenaProv.chip({kind:"automated", asOf, pipeline:methodLabel(a), model,
+          method:"Assessment drafted by an automated routine from the cited reports; not reviewed by a person."});
+      } catch {}
+      return `<span class="impl-chip" data-prov="automated" title="${esc(methodLabel(a)+(model?" ("+model+")":""))}">Automated</span>`;
+    };
     function eventClocks(event) {
       const material = Date.parse(event.materialReportAt);
       const leadTime = Date.parse(event.publishedAt);
@@ -153,17 +162,24 @@
       const a = insightFor(ev);
       if (!a?.what) return '<p class="mute">Assessment unavailable for this event.</p>';
       const lead = primary(ev), observation = ev.scope === "hormuz" && desk()?.transits?.sources || [];
-      let html = [["What changed", a.what], ["Why it matters", a.why], ["What to watch", a.watch]]
-        .filter(([,line]) => line?.text)
-        .map(([label,line]) => {
-          const language = label === "What changed" && lead?.language === "ar" && a.method !== "ai-assisted" ? ' lang="ar" dir="rtl"' : "";
-          const refs = refLinks(line.refs,ev);
-          return `<p><strong class="sit-label">${esc(label)}</strong><span${language}>${esc(line.text)}</span>${refs ? ` <small>${refs}</small>` : ""}</p>`;
-        }).join("");
+      const refsFor = line => { const refs = refLinks(line.refs,ev); return refs ? ` <small>${refs}</small>` : ""; };
+      const para = (label, line) => {
+        const language = label === "What changed" && lead?.language === "ar" && a.method !== "ai-assisted" ? ' lang="ar" dir="rtl"' : "";
+        return `<p><strong class="sit-label">${label}</strong><span${language}>${esc(line.text)}</span>${refsFor(line)}</p>`;
+      };
+      let html;
+      if (full) {
+        // Event page: the two lines a reader needs first; "What to watch" becomes one meta line.
+        html = [["What changed", a.what], ["Why it matters", a.why]].filter(([,line]) => line?.text).map(([label,line]) => para(label,line)).join("");
+        if (a.watch?.text) html += `<p class="sit-watch"><span class="sit-label">Watch</span> ${esc(a.watch.text)}${refsFor(a.watch)}</p>`;
+      } else {
+        html = [["What changed", a.what], ["Why it matters", a.why], ["What to watch", a.watch]]
+          .filter(([,line]) => line?.text).map(([label,line]) => para(label,line)).join("");
+      }
       if (observation.length && full) {
-        html += `<div class="sit-observations"><strong>Transit data</strong><ul>${observation.slice(0,3).map(row=>
+        html += `<details class="sit-observations"><summary>Transit data</summary><ul>${observation.slice(0,3).map(row=>
           `<li>${evidenceLink(row.source,row.url)} · ${esc(row.value)} ${esc(row.unit)} · ${esc(row.scope)}</li>`).join("")}</ul>
-          <p class="mute">Observation periods and vessel coverage differ by source.</p></div>`;
+          <p class="mute">Observation periods and vessel coverage differ by source.</p></details>`;
       }
       return html;
     };
@@ -352,13 +368,13 @@
       };
     }
     function describe(event) {
-      const a=insightFor(event), prepared=preparedText(a);
+      const a=insightFor(event);
       return {
         title:event.title, language:primary(event)?.language, scope:scopeNames[event.scope],
         clocks:eventClocks(event),
-        analysis:`<h2>${esc(a ? methodLabel(a) : "Risk assessment")}</h2>
-          ${prepared ? `<p class="event-meta">${esc(prepared)}</p>` : ""}
-          <div class="sit-assessment">${assessmentText(event,true)}</div>`,
+        // One provenance chip; the method label, preparation date and model id live in its tooltip.
+        provChip:a ? provChip(a) : "",
+        analysis:`<div class="sit-assessment">${assessmentText(event,true)}</div>`,
         context:scenarioWatch(event),
         implInput:implInput(event),
       };

@@ -44,7 +44,7 @@
     const scope = document.getElementById("eventBriefScope");
     const back = document.getElementById("eventBriefBack");
     const copyLink = document.getElementById("eventBriefCopy");
-    let activeRoute = "", rendered, generation = 0;
+    let activeRoute = "", rendered, generation = 0, marketHtml = "";
     const cache = new Map();
     const getArchive = path => {
       const prior = cache.get(path);
@@ -155,31 +155,35 @@
         }
       }
       const syndicated = [...byOrigin].filter(([,outlets])=>outlets.size>1);
-      return `<section class="event-block"><h2>Sources and evidence</h2>
-        <p class="event-meta">${[model.official.length?`${model.official.length} primary ${model.official.length===1?"record":"records"}`:"",
-          count?`${count} ${count===1?"report":"reports"}`:"",
-          origins?`${origins} identified reporting ${origins===1?"origin":"origins"}`:"",
-          unknown?`${unknown} with origin unverified`:""].filter(Boolean).join(" · ")}</p>
-        ${model.official.length?`<h3>Primary records</h3><ul class="rel event-list">${model.official.map(row=>
+      const summaryBits = [count?`${count} ${count===1?"report":"reports"}`:"",
+        origins?`${origins} ${origins===1?"origin":"origins"}`:"",
+        model.official.length?`${model.official.length} primary ${model.official.length===1?"record":"records"}`:""].filter(Boolean).join(" · ");
+      // Open on wide screens, closed on phones. The h3 sits in the summary so the heading resolves in both states.
+      const open = window.matchMedia?.("(min-width:1181px)").matches ? " open" : "";
+      return `<details class="event-block event-evidence"${open}><summary><span class="event-kicker">Coverage and evidence</span>
+        <h3>Reporting timeline</h3><span class="event-meta">${esc(summaryBits)}</span></summary>
+        ${unknown?`<p class="event-meta">${unknown} with origin unverified</p>`:""}
+        ${model.official.length?`<h4>Primary records</h4><ul class="rel event-list">${model.official.map(row=>
           `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(row.publisher)} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
         ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
           ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
           </ul></details>`:""}
-        <h3>Reporting timeline</h3><ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources)}</ol>
-      </section>`;
+        <ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources)}</ol>
+      </details>`;
     }
     function renderRelated(model) {
       const related = findReports(model);
-      return related.length?`<section class="event-block"><h2>Related deep dives</h2><ul class="rel event-list">
+      return related.length?`<section class="event-related"><h3>Related deep dives</h3><ul class="rel event-list">
         ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"";
     }
-    // index.html reserves #eventImplications between the header and the article; make one if it is absent.
+    // The So what slot lives inside the "Context and scenario links" details that paint() writes into the article.
+    // index.html still ships an empty #eventImplications between header and article; paint() removes it so the id stays unique.
     function implicationsSlot() {
       let slot = document.getElementById("eventImplications");
       if (!slot) {
         slot = document.createElement("div");
         slot.id = "eventImplications";
-        body.before(slot);
+        body.append(slot);
       }
       return slot;
     }
@@ -193,17 +197,36 @@
     }
     function fillImplications(model) {
       const slot = implicationsSlot();
-      slot.className = "card event-paper impl-wrap";
+      slot.className = "impl-wrap";
       slot.hidden = !model.impl;
       if (!model.impl) return;
       slot._implModel = model;
       if (!slot.dataset.implFilled) slot.innerHTML = '<p class="mute" role="status">Linking to scenarios, countries and markets…</p>';
       ensureImplications();
-      if (window.MenaImplications) window.MenaImplications.fill(slot, model.impl);
+      if (window.MenaImplications) window.MenaImplications.fill(slot, model.impl, {fold:true});
+    }
+    // De-duplicate once So what has rendered: scenario indicators appear only if So what found none,
+    // and market numbers appear only if So what did not already list them (the chart links always stay).
+    function applyContext() {
+      if (!rendered || rendered.hash!==location.hash) return;
+      const slot = document.getElementById("eventImplications");
+      const fallback = document.getElementById("eventScenarioFallback");
+      const market = document.getElementById("eventMarket");
+      const filled = slot?.dataset.implFilled;
+      if (fallback) fallback.hidden = Boolean(rendered.model.impl && (!filled || slot.querySelector(".impl-ind")));
+      if (market && marketHtml) {
+        const box = document.createElement("div");
+        box.innerHTML = marketHtml;
+        if (slot?.querySelector('[data-impl="markets"]')) box.querySelectorAll(".price-context-list").forEach(el => el.remove());
+        market.innerHTML = `<h3>Market context</h3>`;
+        market.append(...box.childNodes);
+        market.classList.add("event-market-ready");
+      }
     }
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
       rendered={model,hash};
+      marketHtml="";
       title.textContent=model.title;
       title.dir=model.language==="ar"?"rtl":"auto";
       title.lang=model.language || "en";
@@ -215,15 +238,21 @@
       copyLink.hidden=false;
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       const lead=model.sources.find(row=>row.url===model.leadUrl);
+      const stale = document.getElementById("eventImplications");
+      if (stale && !body.contains(stale)) stale.remove();
       body.innerHTML=`<article class="card event-paper">
-        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${model.archived?"<span>Archived coverage</span>":""}</div>
+        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
         <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
         ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
-        ${lead?`<div class="story-actions">${link(lead,"Original source",true)}</div>`:""}
+        <div class="story-actions event-actions-row">${lead?link(lead,"Open original",true):""}
+          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
         ${renderSources(model)}
-        ${model.market?'<section class="event-block"><h2>Market context</h2><div id="eventMarketData">Loading benchmark data…</div></section>':""}
-        ${model.context || ""}<div id="eventRelated">${renderRelated(model)}</div>
-        <div class="event-block event-actions"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div>
+        <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
+          <div id="eventImplications" data-mount="implications"></div>
+          <div id="eventScenarioFallback" class="event-scn" hidden>${model.context || ""}</div>
+          ${model.market?'<div id="eventMarket" class="event-market"><span class="mute">Loading benchmark data…</span></div>':'<div id="eventMarket" class="event-market"></div>'}
+          <div id="eventRelated">${renderRelated(model)}</div>
+        </details>
       </article>`;
       fillImplications(model);
       if (lead && (lead.summary || model.official.length || model.sources.length>1)) {
@@ -231,8 +260,11 @@
       }
       if (model.market && model.publishedAt) {
         const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash,model.market);
-        if (revision===generation && hash===location.hash) document.getElementById("eventMarketData").innerHTML=market;
-      }
+        if (revision===generation && hash===location.hash) {
+          marketHtml = market;
+          applyContext();
+        }
+      } else if (model.market) document.getElementById("eventMarket")?.replaceChildren();
     }
     async function getWire(groupUrl, curatedOnly, published) {
       const ranked = publishedGroup([groupUrl], published);
@@ -350,6 +382,9 @@
     document.addEventListener("mena:reports",()=>{
       const related=document.getElementById("eventRelated");
       if (rendered?.hash===location.hash && related) related.innerHTML=renderRelated(rendered.model);
+    });
+    document.addEventListener("mena:implications-filled",event=>{
+      if (event.detail?.el?.id==="eventImplications") applyContext();
     });
     document.addEventListener("mena:view",()=>enter());
     document.addEventListener("mena:implications-ready",()=>{
