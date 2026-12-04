@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T03:31:37Z",
- "expiresAt": "2026-12-04T06:31:37Z",
+ "generatedAt": "2026-12-04T04:30:51Z",
+ "expiresAt": "2026-12-04T07:30:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese leadership criticises Hezbollah protests as clashes spread",
+   "headline": "Lebanese political rift deepens over judicial probe into Hezbollah",
    "what": {
-    "text": "President Joseph Aoun criticised Hezbollah protests over a judicial explosives case, Middle East Eye reported, as supporters clashed with the army in Beirut, per The Washington Post.",
+    "text": "Lebanese President Aoun condemned protests after a case was sent to the judiciary, while Hezbollah loyalists rioted for a third night over an explosives probe, Middle East Eye and Ynetnews reported.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If unrest between party loyalists and the military escalates, political divisions within Lebanon's leadership could widen and threaten domestic security.",
+    "text": "If the explosives smuggling investigation advances, it could deepen domestic political rifts and strain ties between Hezbollah and parliamentary speaker Berri, Middle East Eye and The Arab Weekly suggest.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Further judicial steps regarding the explosives inquiry or formal updates from Lebanese security services would show whether street violence recurs.",
+    "text": "Lebanese judicial decisions regarding the smuggling investigation and turnout at fresh rallies called by Hezbollah will indicate whether domestic unrest escalates, Middle East Eye and Ynetnews report.",
     "refs": [
      0,
      1
@@ -29,31 +29,37 @@
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz tanker mine claim tests oil and maritime transport",
+   "headline": "Hormuz shipping tensions and US blockade risk crude disruptions",
    "what": {
-    "text": "Iran's IRGC stated an oil tanker was ablaze after striking a mine in Hormuz, Al Jazeera reported, while Bloomberg noted oil steadied as US-Iran clashes offset supply expectations.",
+    "text": "Oil prices edged up on Middle East disruptions, Reuters reported, while Iran's IRGC claimed an oil tanker caught fire after striking a mine in the Strait of Hormuz, according to Al Jazeera.",
     "refs": [
-     2,
-     3
+     4,
+     6
     ]
    },
    "why": {
-    "text": "If attacks and navigational hazards expand in the strait, commercial maritime insurance premiums and regional oil transport costs could increase.",
+    "text": "If mine strikes and the US naval blockade persist, commercial transit through Hormuz could face sustained disruptions and heightened maritime risk, Reuters and Maritime Executive reporting indicates.",
     "refs": [
-     2,
-     3
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Subsequent incident advisories from maritime tracking organizations or verified vessel movements through the waterway would test shipping disruption.",
+    "text": "MarineTraffic tracking of ships attempting to breach the blockade and proceedings at the International Maritime Organization will test shipping risks, Middle East Eye and Maritime Executive report.",
     "refs": [
-     2,
-     3
+     3,
+     5
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92dVFVT1VRQkJhQ2NBbllMSFNMSVpPNVRYNGxLMjdlWUNUUTFocC0tODNHNDJPY0xYaktGMklqd1FOTVUxd3lpeEI5ckREOHMwNHF4YzdR?oc=5",
+   "title": "Hezbollah supporters riot in Beirut for third night over explosives smuggling probe",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-04T02:58:32Z"
+  },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/other-peoples-wars-our-soil-lebanese-president-slams-hezbollah-protests",
    "title": "'Other people's wars on our soil': Lebanese president slams Hezbollah protests",
@@ -61,22 +67,34 @@
    "publishedAt": "2026-12-04T02:30:43Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQa1NCdTdxOVpLbktpdmw2T3dnRnJkdzR2MzdDejZ5c1huZ2ZLby1pdmVsSU9KMWs4S2duU25JbmpyQlh6UWZ5Sm04ZEQ3aEdPbFlPX09iNVQtWnQyN1B6OExoUE1sR2VoeDhEUnRQdGlFbFY5eFVaUHY4WDhIbTB1MlJQeU1BSElPYWs5eE5QTldzbm9PbWliUHJVQ1ZfaEJtNE92ZlFucGFjeHN6clFCRGQ0eVdJenFaZ1BZYUViUFRUc0twbWhn?oc=5",
-   "title": "Beirut braces for more violence after Hezbollah supporters clash with Lebanese army",
-   "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-04T01:00:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPTnhEVU50RHdUeEpaUnM3ckVhYjdITUJ3WGZvTm5BT3dfZEpaNm9QWlNFY3FYUi1PRkJjeS0yRE9lNU14cGJXdXZsYTlnWi1PVzdCaTJ3WUZCcGdmclJwYWNzLTVaUUs5SVo0aFQyTW50dG1CNW1rNVlUZ0VfYzU1U3BLREdJOG4yS3c?oc=5",
+   "title": "Berri seeks distance from Hezbollah without breaking alliance",
+   "publisher": "The Arab Weekly (via Google News)",
+   "publishedAt": "2026-12-04T01:52:08Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-linked-bulk-carrier-attempts-breach-us-naval-blockade",
+   "title": "Iran-linked bulk carrier attempts to breach US naval blockade",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T01:47:50Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
+   "title": "Oil inches up after more than 2% drop, investors eye Middle East disruptions",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-04T01:41:36Z"
+  },
+  {
+   "url": "https://maritime-executive.com/article/iran-tells-imo-us-blockade-raises-risk-and-delays-pollution-response",
+   "title": "Iran Tells IMO US Blockade Raises Risk and Delays Pollution Response",
+   "publisher": "Maritime Executive",
+   "publishedAt": "2026-12-04T00:31:52Z"
   },
   {
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz?traffic_source=rss",
    "title": "Iran war live: Tehran claims more tankers hitting naval mines in Hormuz",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-04T00:00:00Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-03/latest-oil-market-news-and-analysis-for-dec-4",
-   "title": "Latest Oil Market News and Analysis for Dec. 4",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-03T23:02:34Z"
   }
  ]
 }
