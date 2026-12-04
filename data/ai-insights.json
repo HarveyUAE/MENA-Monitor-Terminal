@@ -1,70 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T18:45:47Z",
- "expiresAt": "2026-12-04T21:45:47Z",
+ "generatedAt": "2026-12-04T19:45:43Z",
+ "expiresAt": "2026-12-04T22:45:43Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Faces Domestic Clashes and Looming UNIFIL Mandate Expiry",
+   "headline": "Security Tensions in Lebanon and Southern Syria Buffer Zone",
    "what": {
-    "text": "The New Arab reported Hezbollah backers blocked Beirut roads over weapons, while The National reported France circulated a draft UN resolution to preserve peacekeepers before UNIFIL's mandate expires.",
+    "text": "The New Arab reported Hezbollah blocked Beirut roads and warned of confrontation, while The Times of Israel reported Israeli forces killed six gunmen entering a southern Syria buffer zone.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If internal armed confrontations with authorities widen and peacekeepers lose authority, Lebanon's armed forces could face acute security strains across Beirut and southern border regions.",
+    "text": "If clashes between Hezbollah supporters and Lebanese troops escalate alongside cross-border incursions into Syria, security vacuums could deepen regional military confrontations.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "A UN Security Council decision on the French draft resolution or further detention notices from the Lebanese military would indicate stability levels.",
+    "text": "Further security notices from the Lebanese military on detentions or Israeli military statements regarding the southern Syria buffer zone will indicate whether armed incidents are spreading.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Shipping Incidents Coincide With Oil Price Declines",
+   "headline": "Strait of Hormuz Tanker Incidents and U.S. Blockade",
    "what": {
-    "text": "Hellenic Shipping News reported Iranian claims that three tankers struck mines in Hormuz, while OilPrice reported crude prices dropped due to inventory and demand concerns despite regional risk.",
+    "text": "Hellenic Shipping News reported Iran's IRGC said three tankers exploded after hitting mines in the Strait of Hormuz, while The Wall Street Journal reported Iranian oil is trickling through a U.S. blockade.",
     "refs": [
-     2,
-     4
+     3,
+     5
     ]
    },
    "why": {
-    "text": "If naval mine incidents and disruptions effectively shutter Hormuz transit, physical crude flows could be constrained even if broader macroeconomic headwinds suppress price response.",
+    "text": "If naval mine strikes and U.S. blockade operations keep the Strait of Hormuz effectively closed, maritime crude transit could remain obstructed and disrupt global energy supplies.",
     "refs": [
-     3,
-     4
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Subsequent shipping advisories on Hormuz transit or US inventory reports on crude balances would show whether tanker disruptions alter energy markets.",
+    "text": "Official transit advisories from Gulf maritime authorities and monitoring of Iranian crude flows past the U.S. blockade will show whether tanker traffic remains halted.",
     "refs": [
      3,
-     4
+     5
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVMzazEtS2YzaklhWWNpbHlTRXpyb2JiLXBNM3d4Vl9XSm1KcW1IdXV6YlBkNW9aWXpQdWgwODZYRnZ4MlFRQVI4NGdfZEhLYlZiUVFBM2ZVbUZja3p2cUVvVERnMUdoc1I4OWNpUHk5UVBaYWtWWjkzZ2FCU0NxTndmUjNTYTZQMnFoQ1ZIS1M0SldUREJIMEhjM2VlUGfSAaQBQVVfeXFMT2pMTkMxSFYxY3pYZEo3LXFEZnBLdF9HeG9NdG1rcVdCTHNvUW1KV216bDYzYnA5Z2M1ZEVzOGFKbElwcU9XWVVMV1FfZndVanZhZHpkR3J5TUhiMGJjUmYtLTY1eURUX3RPQlhhenhJZ1MwV2F1RHZ6VTZvVkFqQjNFQmFXTFVjUUx0U2l4TDc2TXZPTnVEZmp0TkhmMy1UWXVRYnA?oc=5",
+   "title": "IDF says 6 gunmen, possibly sent by Iran, killed after entering south Syria buffer zone",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-04T19:18:15Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/operation-southern-syria-ends-after-six-suspects-eliminated-israeli",
+   "title": "Operation in southern Syria ends after six 'suspects' are 'eliminated': Israeli military",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T18:57:58Z"
+  },
+  {
    "url": "https://www.newarab.com/news/hezbollah-supporters-block-beirut-roads-over-weapons-case",
    "title": "Hezbollah supporters block Beirut roads over weapons case",
    "publisher": "The New Arab",
    "publishedAt": "2026-12-04T18:25:56Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/04/france-proposes-plan-to-keep-peacekeepers-in-lebanon-days-before-unifils-mandate-expires/",
-   "title": "France proposes plan to keep peacekeepers in Lebanon, days before Unifil's mandate expires",
-   "publisher": "The National",
-   "publishedAt": "2026-12-04T18:12:24Z"
   },
   {
    "url": "https://www.hellenicshippingnews.com/iran-says-3-oil-tankers-exploded-in-strait-of-hormuz-after-striking-naval-mines/",
@@ -79,10 +85,10 @@
    "publishedAt": "2026-12-04T18:00:01Z"
   },
   {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Prices-Tumble-as-Demand-Fears-Overshadow-Hormuz-Risks.html",
-   "title": "Oil Prices Tumble as Demand Fears Overshadow Hormuz Risks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-04T16:44:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQM3BEcjZlVDExaGJxWUdzWDRmdDZiN21iTXdVZXQxcjNVZUlrWXBTR2RpVHB3UW5wZFhDNC1ZTjdEQld6b094MkJ2aGFDbUZEZnd3VTBKNWt0cTFBbVlyWWU0emxZVUpFVTctXzZuQ0RhekdDZzYtRkw5NThvcC1ROHIxajdySDdXYkQzUkRFYlB3MEdJbG53ZjBNYXA3NFI5UV9yNXJOaVctUQ?oc=5",
+   "title": "Iranian Oil Is Trickling Through the U.S. Blockade of Hormuz",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-12-04T17:01:10Z"
   }
  ]
 }
