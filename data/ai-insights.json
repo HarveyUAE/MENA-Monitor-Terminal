@@ -1,95 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T10:30:45Z",
- "expiresAt": "2026-12-04T13:30:45Z",
+ "generatedAt": "2026-12-04T11:30:48Z",
+ "expiresAt": "2026-12-04T14:30:48Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Hezbollah escalates Lebanese protests amid army precautions",
+   "headline": "Regional Security Tensions Rise With Riyadh Debris and Lebanon Shelling",
    "what": {
-    "text": "Naharnet reported that a Hezbollah MP warned protests would escalate while denying clashes with the army, as the army initiated security measures ahead of a \"Day of Anger\".",
+    "text": "The National reported four injured by intercepted Houthi missile debris hitting a Riyadh tower, while Anadolu reported an Israeli drone strike and shelling in southern Lebanon.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "why": {
-    "text": "Asharq Al-Awsat reported that political figures are rallying behind Salam as Hezbollah ramps up pressure on the government, which could heighten institutional gridlock if street mobilizations spread.",
+    "text": "If cross-border strikes and missile launches persist, regional defense postures could harden, potentially prompting retaliatory military responses or diplomatic crisis talks.",
     "refs": [
      0,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent security notices or official statements from Lebanese authorities regarding street demonstrations and cabinet stability will show whether tensions remain contained.",
+    "text": "Official military damage notices following the Riyadh interception or security updates regarding strikes in southern Lebanon.",
     "refs": [
-     1,
-     2
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Gulf maritime disruptions test oil markets despite US supply cushion",
+   "headline": "Hormuz Tanker Mine Incidents Pressure Global Shipping and Oil Flow",
    "what": {
-    "text": "Reuters and The National reported oil prices fell as expanding US supplies offset Middle East transit disruptions, while an IRGC official warned blockade participants will be treated as a single network.",
+    "text": "Ahram Online reported three tankers struck mines in the Strait of Hormuz, as Hellenic Shipping News reported escalating shipping attacks and US-Iran supply concerns.",
     "refs": [
-     3,
-     4,
-     5
+     1,
+     2
     ]
    },
    "why": {
-    "text": "According to The National and Reuters, crude disruptions linked to the Iran conflict continue; sustained maritime friction could pressure regional tanker routes if US supply additions fail to keep pace.",
+    "text": "Persistent tanker disruptions in Hormuz could elevate maritime insurance and energy supply risk, though Reuters reported rising US inventories have offset oil price rises.",
     "refs": [
-     3,
-     5
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Upcoming US supply inventory releases and further statements from coalition naval forces regarding commercial vessel transit through the Strait of Hormuz will test supply balances.",
+    "text": "Further maritime security notices regarding Hormuz commercial transit or official reports on oil inventory shifts.",
     "refs": [
-     4,
-     5
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTkpsc1pNU1U3LVpmSmhHU2gycEVhcVJiNWNuaHJpaVdhMzIzZm9IOUZGU08yS1I0cC1WU0U3QTZYbXR3Z3ptX2EtdUVNbUpFSEJveGlqNHJUOFZvaEY2bXlHaktZQ29QTXVzNktrdkFCZ2lEVnZqX1NhTkgydm9xbkNYYzJCSU10X0EtbV93aEVXc2p6eW1KUDBaMmV0WnNnREtuQkZscFYwbkpEaDZielZxeG5zcHBoanc?oc=5",
-   "title": "Hezbollah MP says protests to escalate but supporters won't clash with army",
-   "publisher": "Naharnet (via Google News)",
-   "publishedAt": "2026-12-04T10:18:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX3g4aFBxcy1hX0JoMTRHdGJSenhLNUt5TXV3c2VCNmlfai02OEZoN2RpMkRtclFuZG4xb25LcnNTeW02WWxsRHhkNi1kMFdXNGt6S2M2X0U2MnBNeXAxY1VtamdRWnlnSkFmWEg4YU42QlpJUTRZU1Z1WjVmMFVxX1RiQXFEd1NwWXhWcENWUlFCMkRtcjFhMHNPbUd5aUt2cFJn?oc=5",
+   "title": "Israeli drone strikes truck, army shells southern Lebanon",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-04T11:15:58Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcTM4eUM1bzhTc0djRk9QdVY0ODBBU3JQd2JmQ3hyRkVEaDBRX1QyZkVydUhHTlUxR0JCWVAtMF9VdllJMWVsMGtnWEVxVHI1T3NpVTJCUVF6cHMtcVFnUmNBUHNKYTdZcGZqWlNhWnhXeVlFcFpydlRObXBrcU5samRqM25Db3FZbmVnRGw3NEFUbXR0V194Q2Y1Rk1vX2hHVldXcW1QeHg?oc=5",
-   "title": "Army takes security measures ahead of Hezbollah's 'Day of Anger'",
-   "publisher": "Naharnet (via Google News)",
-   "publishedAt": "2026-12-04T10:10:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAxMS1uRlpOUGx0SFRsTGJNQTQxLWs5NjdNMGM2N0dsa1RiQy1VRlBnVFBRSWdmTEYyRkVnQ0VSTlVaa0F3VFMtNFB6ajdLU3hENVRiZ1FYajI?oc=5",
+   "title": "Iran reports three tankers hit mines as Tehran hosts 10-nation summit defying US sanctions - Region - World",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-04T11:13:37Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd0pkTmwtNVk4R0NRWjR5eWI5WVQ2czM4czBBRmROaGwtMTFtcmVVRjZKWW11WGxPUWZYSThHalgxVlJjcmt0WkJ1a1B2UnRtWTdmTjZiZ0k0dlV6dFZGNmw3Y1VFQnFzY3VTcDg2NFlqUlRwMjhiZWUya2IwMlFkWlJ5VzNWclZkb0hTSUJ0VTZZRFAyZzhNTVRCMXBGdG1uc2diTUtXZ1h3dzV0OGZCRFAzREVqVnU4SGc?oc=5",
-   "title": "Hezbollah Steps Up Pressure on Government as Political Figures Rally Behind Salam",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-04T09:31:09Z"
+   "url": "https://www.hellenicshippingnews.com/oil-set-for-strongest-weekly-gain-since-october-as-hormuz-tensions-persist/",
+   "title": "Oil set for strongest weekly gain since October as Hormuz tensions persist",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-04T11:00:31Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWXpOX0dBaUVGaElzekxyMTcxZUVpd0ItUTMtVmZzbFhoMm1rRXZGN0YtVkpQczBWNDVUNTg4aE1FNWNpN3lybzJBZW0yRVBaR0lDV1IxT3JBczJCTFFlUGc4RDY0aU5UXy1JRGNfdGQ4ckVfczRxNlZ0TDRtTEQ2bERWc0IyTmpvRDEyaUl6WVM?oc=5",
+   "title": "Middle East latest: Four injured after debris from intercepted Houthi missile hits Riyadh tower",
+   "publisher": "The National (via Google News)",
+   "publishedAt": "2026-12-04T10:48:38Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
-   "title": "Oil extends decline as rising US supply offsets Middle East disruptions",
+   "title": "Oil extends decline as rising US inventories offset Middle East disruptions",
    "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-04T09:04:35Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/countries-involved-naval-blockade-will-be-treated-single-network-irgc",
-   "title": "Countries involved in naval blockade will be treated as 'single network', IRGC says",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-04T08:30:24Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption/",
-   "title": "Oil prices edge lower as rising US supply offsets Strait of Hormuz disruption",
-   "publisher": "The National",
-   "publishedAt": "2026-12-04T07:45:50Z"
+   "publishedAt": "2026-12-04T10:31:32Z"
   }
  ]
 }
