@@ -785,6 +785,45 @@
      "label": "Pakistan's prime minister due in Tehran (mediation; no agenda reported)"
     }
    }
+  },
+  "294c5e193ef686586d18": {
+   "evidenceVersion": "a01e23e38196f1af3e78",
+   "generatedAt": "2026-12-04T11:46:00Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, Iran's Revolutionary Guards navy reported that three oil tankers struck naval mines in the Strait of Hormuz since Thursday night, triggering explosions and fires that halted their journeys.",
+    "refs": [
+     "120485f7f64432eb6caf"
+    ]
+   },
+   "why": {
+    "text": "The reported mine strikes could disrupt maritime traffic through the Strait of Hormuz and may prompt increased insurance premiums and security precautions for regional oil shipping.",
+    "refs": [
+     "120485f7f64432eb6caf"
+    ]
+   },
+   "watch": {
+    "text": "Check for official navigation warnings, confirmation of the damaged tankers' identities, or statements from international maritime security bodies.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "4 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "Reports of three tankers damaged by naval mines directly impact the tally of tankers struck in the Strait of Hormuz (120485f7f64432eb6caf).",
+     "refs": [
+      "120485f7f64432eb6caf"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-04",
+     "label": "Pakistan's prime minister due in Tehran (mediation; no agenda reported)"
+    }
+   }
   }
  }
 }
