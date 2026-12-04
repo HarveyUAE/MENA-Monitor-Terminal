@@ -824,6 +824,45 @@
      "label": "Pakistan's prime minister due in Tehran (mediation; no agenda reported)"
     }
    }
+  },
+  "9f3d9e1f1bcf451ba0cc": {
+   "evidenceVersion": "f77e0e71400b31e5d40b",
+   "generatedAt": "2026-12-04T12:31:03Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reported that escalating attacks in the Strait of Hormuz reflect Iranian efforts to break the United States blockade.",
+    "refs": [
+     "b81a5a865b6a9a7b172b"
+    ]
+   },
+   "why": {
+    "text": "Heightened tensions and attacks in the waterway could disrupt commercial shipping lanes and raise operational risks for energy transport.",
+    "refs": [
+     "b81a5a865b6a9a7b172b"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official responses or naval posture changes from Iran and the United States regarding passage through the strait.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "4 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "Reported escalation in the Strait of Hormuz aimed at breaking the US blockade may affect tanker transits in the passage [b81a5a865b6a9a7b172b].",
+     "refs": [
+      "b81a5a865b6a9a7b172b"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
+    }
+   }
   }
  }
 }

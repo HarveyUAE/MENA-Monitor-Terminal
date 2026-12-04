@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T11:30:48Z",
- "expiresAt": "2026-12-04T14:30:48Z",
+ "generatedAt": "2026-12-04T12:31:03Z",
+ "expiresAt": "2026-12-04T15:31:03Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Security Tensions Rise With Riyadh Debris and Lebanon Shelling",
+   "headline": "Lebanese politics tested by Hezbollah protests and US pressure",
    "what": {
-    "text": "The National reported four injured by intercepted Houthi missile debris hitting a Riyadh tower, while Anadolu reported an Israeli drone strike and shelling in southern Lebanon.",
+    "text": "According to Iran International, Hezbollah staged protests over member prosecutions, while Reuters reported a key ally pulled back under foreign pressure.",
     "refs": [
-     0,
+     2,
      3
     ]
    },
    "why": {
-    "text": "If cross-border strikes and missile launches persist, regional defense postures could harden, potentially prompting retaliatory military responses or diplomatic crisis talks.",
-    "refs": [
-     0,
-     3
-    ]
-   },
-   "watch": {
-    "text": "Official military damage notices following the Riyadh interception or security updates regarding strikes in southern Lebanon.",
-    "refs": [
-     0,
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz Tanker Mine Incidents Pressure Global Shipping and Oil Flow",
-   "what": {
-    "text": "Ahram Online reported three tankers struck mines in the Strait of Hormuz, as Hellenic Shipping News reported escalating shipping attacks and US-Iran supply concerns.",
+    "text": "If reported US sanction threats against Lebanese officials are enacted, cross-sectarian political pacts could fracture and drive wider unrest.",
     "refs": [
      1,
      2
     ]
    },
-   "why": {
-    "text": "Persistent tanker disruptions in Hormuz could elevate maritime insurance and energy supply risk, though Reuters reported rising US inventories have offset oil price rises.",
+   "watch": {
+    "text": "Official notices of US sanctions targeting Lebanese figures or judicial updates on members facing explosives charges.",
     "refs": [
-     2,
+     1,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Gulf tanker attacks face headwind from US crude inventory growth",
+   "what": {
+    "text": "Ahram Online reported three tankers hit mines, while OilPrice reported Hormuz attacks buoyed crude buyers until rising US inventories curtailed gains.",
+    "refs": [
+     0,
+     4
+    ]
+   },
+   "why": {
+    "text": "If repeated maritime attacks disrupt Gulf chokepoints, shipping insurance costs could climb even as higher US supply dampens global price spikes.",
+    "refs": [
+     0,
      4
     ]
    },
    "watch": {
-    "text": "Further maritime security notices regarding Hormuz commercial transit or official reports on oil inventory shifts.",
+    "text": "Further government notices on tanker mine incidents or upcoming official U.S. inventory data releases.",
     "refs": [
-     2,
+     0,
      4
     ]
    }
@@ -55,34 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX3g4aFBxcy1hX0JoMTRHdGJSenhLNUt5TXV3c2VCNmlfai02OEZoN2RpMkRtclFuZG4xb25LcnNTeW02WWxsRHhkNi1kMFdXNGt6S2M2X0U2MnBNeXAxY1VtamdRWnlnSkFmWEg4YU42QlpJUTRZU1Z1WjVmMFVxX1RiQXFEd1NwWXhWcENWUlFCMkRtcjFhMHNPbUd5aUt2cFJn?oc=5",
-   "title": "Israeli drone strikes truck, army shells southern Lebanon",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-04T11:15:58Z"
+   "url": "https://oilprice.com/Energy/Energy-General/Oil-Markets-Torn-Between-Tanker-Attacks-and-Record-US-Production.html",
+   "title": "Oil Markets Torn Between Tanker Attacks and Record U.S. Production",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-04T12:30:00Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-parliament-speaker-berri-threatened-us-sanctions-over-hezbollah",
+   "title": "Lebanese parliament speaker Berri threatened with US sanctions over Hezbollah disarmament: Reuters",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T12:21:03Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612044234",
+   "title": "Hezbollah's street protests test Lebanon's drive to end Iran's grip",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-04T12:08:48Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWDc1R1VxM0hHd3IybHRiaVN1MTZQVHVIdnZvTjFaUE1HN2YyZWFkdjUwYmE0eERPWFRBek5WLXl6TnNybldiLXRZYzlXbWtNLXpDNDh6aUJhQzhpS1dmdk1hckFQb3o5ZlN4MU9tQXAxaDBSSVRjNnBUWVBnWGt3dmt3WVNZRFNpekVLUVgzbm5fd1VBRnc0bVVkMXJpVC1VR3g4OG84dUVJTktUcWRXVjQ1b0hjTURwbWRFYg?oc=5",
+   "title": "Top ally distances himself from Lebanon's Hezbollah as US and Saudi up pressure",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-04T11:52:30Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAxMS1uRlpOUGx0SFRsTGJNQTQxLWs5NjdNMGM2N0dsa1RiQy1VRlBnVFBRSWdmTEYyRkVnQ0VSTlVaa0F3VFMtNFB6ajdLU3hENVRiZ1FYajI?oc=5",
    "title": "Iran reports three tankers hit mines as Tehran hosts 10-nation summit defying US sanctions - Region - World",
    "publisher": "Ahram Online (via Google News)",
    "publishedAt": "2026-12-04T11:13:37Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/oil-set-for-strongest-weekly-gain-since-october-as-hormuz-tensions-persist/",
-   "title": "Oil set for strongest weekly gain since October as Hormuz tensions persist",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-04T11:00:31Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWXpOX0dBaUVGaElzekxyMTcxZUVpd0ItUTMtVmZzbFhoMm1rRXZGN0YtVkpQczBWNDVUNTg4aE1FNWNpN3lybzJBZW0yRVBaR0lDV1IxT3JBczJCTFFlUGc4RDY0aU5UXy1JRGNfdGQ4ckVfczRxNlZ0TDRtTEQ2bERWc0IyTmpvRDEyaUl6WVM?oc=5",
-   "title": "Middle East latest: Four injured after debris from intercepted Houthi missile hits Riyadh tower",
-   "publisher": "The National (via Google News)",
-   "publishedAt": "2026-12-04T10:48:38Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
-   "title": "Oil extends decline as rising US inventories offset Middle East disruptions",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-04T10:31:32Z"
   }
  ]
 }
