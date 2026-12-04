@@ -1,9 +1,59 @@
+/* ---------- Design tokens (package A): the only place type, spacing and scheme values are defined ---------- */
 :root {
+  /* family: one sans for everything; mono only for the opt-in Terminal skin */
   --font-reading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", sans-serif;
-  --font-data: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
-  --reading-size: 1rem;
-  --reading-leading: 1.6;
+  --font-data: var(--font-reading);
+  --font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  /* six-step scale around a 14px body */
+  --fs-xs: 11px;   /* labels, chips, table headers */
+  --fs-sm: 12px;   /* meta: source, time, notes */
+  --fs-md: 14px;   /* body, cells, rows, buttons */
+  --fs-lg: 16px;   /* panel titles, drawer title, lead summary */
+  --fs-xl: 20px;   /* view titles, headline on mobile */
+  --fs-2xl: 26px;  /* one per page: lead headline, big numbers */
+
+  --fw-regular: 400; --fw-medium: 500; --fw-bold: 650;
+  --lh-tight: 1.2; --lh-snug: 1.35; --lh-body: 1.55;
+
+  --label-size: var(--fs-xs); --label-weight: 600; --label-tracking: .06em;
+  --measure: 72ch;
+
+  /* aliases kept for existing code */
+  --reading-size: var(--fs-md);
+  --reading-leading: var(--lh-body);
+  --desk-text: var(--fs-md); --desk-meta: var(--fs-sm); --desk-heading: var(--fs-lg);
+
+  /* spacing, 8px grid */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --panel-pad-x: var(--sp-3);
+  --panel-pad-y: var(--sp-2);
+  --panel-head-h: 36px;
+  --row-h: 32px;
+  --row-h-touch: 44px;
+  --gap: var(--sp-2);
+  --radius: 2px;
+  --rule-strong: #1a1a1a;
 }
+@media (pointer: coarse) { :root { --row-h: var(--row-h-touch); } }
+/* terminal.css re-declares --desk-* on html.term; restate them here (loaded later) so the scale wins. */
+html.term {
+  --desk-text: var(--fs-md); --desk-meta: var(--fs-sm); --desk-heading: var(--fs-lg);
+  --desk-gap: var(--gap); --desk-inset: var(--panel-pad-x);
+}
+/* Light "paper" / dark graphite scheme, in the same tokens. */
+html.term {
+  --bg: light-dark(#f5f2ec, #0f1112);
+  --panel: light-dark(#fffdf9, #16191b);
+  --panel2: light-dark(#f8f4ee, #1c2023);
+  --line: light-dark(#e3dccf, #2c3236);
+  --rule-strong: light-dark(#1a1a1a, #e6e6e3);
+  --ink: light-dark(#1b1a18, #ecebe7);
+  --mute: light-dark(#5c574f, #a7aba4);
+  --data: light-dark(#0f5f5c, #5cc6b8);
+  --radius: 2px;
+}
+html.term[data-skin="terminal"] { --font-data: var(--font-mono); --radius: 0; --rule-strong: var(--amber); }
 
 html.term :is(.num, .clock b, .terminal-actions kbd, .meta time, .event-meta time, .price-meta time,
     .sit-meta time, .watch-event-meta time, .pbar div, .case .pp, .kpi .val, .watch-market-value),
@@ -13,8 +63,8 @@ html.term :is(.overlay-body .lead, .overlay-body .bsec p, .workspace-reading .bs
   font-size: var(--reading-size);
   line-height: var(--reading-leading);
 }
-html.term .overlay-title #drTitle { font-size: clamp(1.05rem, 1rem + .35vw, 1.26rem); line-height: 1.35; }
-html.term .price-panel h2, html.term .price-card h2, html.term .event-block h2 { font-size: 1.125rem; line-height: 1.3; }
+html.term .overlay-title #drTitle { font-size: var(--fs-lg); line-height: var(--lh-tight); }
+html.term .price-panel h2, html.term .price-card h2, html.term .event-block h2 { font-size: var(--fs-md); line-height: var(--lh-tight); }
 .wire-coverage { font-weight: 650; }
 a.sit-row { text-decoration: none; }
 :where(a, button):focus-visible { outline-offset: 3px; }
@@ -22,11 +72,11 @@ a.sit-row { text-decoration: none; }
 .event-brief .workspace-head { align-items: end; padding: 14px clamp(12px,3vw,26px); gap: 8px 16px; }
 .event-brief .workspace-title { flex: 1 1 390px; }
 html.term .event-brief .workspace-title h1 {
-  font-size: clamp(1.45rem,1.2rem + 1.2vw,2.1rem);
-  font-weight: 700;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
   text-transform: none;
   letter-spacing: -.018em;
-  line-height: 1.2;
+  line-height: var(--lh-tight);
   text-align: start;
   margin-top: 5px;
 }
@@ -34,11 +84,11 @@ html.term .event-brief .workspace-title h1 {
 #eventBriefScope { margin-top: 8px; }
 #eventBriefScope:empty { display: none; }
 .event-paper { padding: clamp(12px,3vw,26px); }
-.event-meta { color: var(--mute); font-size: .83rem; line-height: 1.45; }
+.event-meta { color: var(--mute); font-size: var(--fs-sm); line-height: var(--lh-snug); }
 .event-clocks { display: flex; gap: 4px 8px; flex-wrap: wrap; }
 .event-block { margin-block: 1.2rem 0; border-top: 1px solid var(--line); padding-top: 1rem; }
 .event-block p { margin-block: .45rem; max-width: 74ch; }
-.event-block h3 { font-size: .95rem; margin-top: .9rem; }
+.event-block h3 { font-size: var(--fs-md); margin-top: var(--sp-4); }
 .event-block :is(ul, ol) { padding-inline-start: 1.25rem; }
 .event-list li { margin-block: .4rem; }
 .event-list a { font-weight: 600; overflow-wrap: anywhere; }
@@ -51,13 +101,14 @@ html.term .event-brief .workspace-title h1 {
   grid-auto-columns: minmax(7.3rem, 1fr); overflow-x: auto; overscroll-behavior-x: contain;
 }
 [data-view="markets"] .market-tape .kpi { border-bottom: 0; border-inline-end: 1px solid var(--line); }
-.market-panel .scroll { max-height: 21rem; }
+.market-panel .scroll { max-block-size: none; }
+@media (max-width: 1180px) { .market-panel .scroll { max-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); } }
 .market-rows { min-width: 0; }
 .market-rows :is(th, td) { padding: 5px 8px; }
 .market-rows thead th { position: sticky; top: 0; background: var(--panel2); z-index: 1; }
 .market-rows th[scope="row"] { text-align: start; }
 .market-rows tbody td { white-space: nowrap; }
-.market-rows small { display: block; color: var(--mute); font: .75rem var(--font-reading); }
+.market-rows small { display: block; color: var(--mute); font: var(--fs-sm) var(--font-reading); }
 .market-name {
   background: none; border: 0; color: var(--ink); padding: 0;
   text-align: start; font-weight: 650; cursor: pointer;
@@ -74,9 +125,9 @@ html.term .event-brief .workspace-title h1 {
 #eventCalendar #evStatus { margin: 0; padding-block: 5px; }
 .market-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-bottom: 8px; }
 .market-chart-controls > div { display: grid; gap: 2px; }
-.market-chart-controls label { font-size: .8rem; color: var(--mute); }
-.market-chart-controls input { font-size: .85rem; padding: 2px; }
-.market-chart-sources { padding-inline-start: 1.1rem; color: var(--mute); font-size: .8rem; }
+.market-chart-controls label { font-size: var(--fs-sm); color: var(--mute); }
+.market-chart-controls input { font-size: var(--fs-md); padding: 2px; }
+.market-chart-sources { padding-inline-start: 1.1rem; color: var(--mute); font-size: var(--fs-sm); }
 #marketChartBody svg { display: block; width: 100%; }
 #marketChartBody svg text { font-family: var(--font-data); }
 .market-chart-table { max-height: 19rem; }
@@ -90,7 +141,7 @@ html.term .event-brief .workspace-title h1 {
   .event-brief .workspace-controls { width: 100%; }
 }
 
-.fiscal-country { font-size: .95rem; font-weight: 650; color: var(--ink); vertical-align: baseline; }
+.fiscal-country { font-size: var(--fs-md); font-weight: 650; color: var(--ink); vertical-align: baseline; }
 
 .following-announcement {
   position: absolute;
@@ -127,26 +178,26 @@ html.term .event-brief .workspace-title h1 {
 }
 .following-topic-head, .following-topic-actions { padding: 10px 14px; }
 .following-topic-head { border-bottom: 1px solid var(--line); }
-.following-topic-head h2, .following-saved h2, .following-discover h2 { font-size: 1.1rem; }
+.following-topic-head h2, .following-saved h2, .following-discover h2 { font-size: var(--fs-lg); }
 .following-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 3px 10px;
   margin: 4px 0 0;
   color: var(--mute);
-  font-size: .85rem;
-  line-height: 1.45;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
 }
 .following-meta[data-level="limited"] { color: var(--amber); }
-.following-review { margin: 8px 14px 0; color: var(--mute); font-size: .86rem; }
+.following-review { margin: 8px 14px 0; color: var(--mute); font-size: var(--fs-sm); }
 .following-events { list-style: none; padding: 0; margin: 8px 0; }
 .following-events li { padding: 9px 14px; border-bottom: 1px solid var(--line); }
 .following-discover .following-events li, .following-saved .following-events li { padding-inline: 0; }
-.following-events a { color: var(--ink); font-size: 1rem; font-weight: 650; text-underline-offset: .18em; }
+.following-events a { color: var(--ink); font-size: var(--fs-md); font-weight: var(--fw-bold); text-underline-offset: .18em; }
 .following-events a:hover, .following-events a:focus-visible { color: var(--data); }
 .following-update { color: var(--data); font-weight: 650; }
-.following-count { margin-inline-start: .4rem; color: var(--data); font: 650 .78rem var(--font-data); }
-.following-material { font-size: .85rem; color: var(--mute); margin: 6px 0 0; }
+.following-count { margin-inline-start: .4rem; color: var(--data); font: 650 var(--fs-xs) var(--font-data); }
+.following-material { font-size: var(--fs-sm); color: var(--mute); margin: 6px 0 0; }
 .following-material span { display: block; color: var(--ink); }
 .follow-button[aria-pressed="true"], [data-follow-save][aria-pressed="true"] {
   background: var(--panel2);
@@ -158,22 +209,20 @@ html.term .event-brief .workspace-title h1 {
 }
 
 /* ---------- Density: compact is the true default (package A) ---------- */
-html.term[data-density="compact"] body { font-size: 13px; }
-html.term[data-density="compact"] .card { border-radius: 4px; }
+html.term .card { border-radius: var(--radius); }
 html.term[data-density="compact"] .grid, html.term[data-density="compact"] .watch-grid { gap: 5px; }
 html.term[data-density="compact"] .ch { min-block-size: 26px; padding: 3px 10px; }
 html.term[data-density="compact"] .watch-panel-head { min-height: 26px; padding: 3px 10px; }
 html.term[data-density="compact"] .pad { padding: 6px 10px; }
 html.term[data-density="compact"] .item { padding: 3px 10px; }
 html.term[data-density="compact"] .item p.s { display: none; }
-html.term[data-density="compact"] table.t th, html.term[data-density="compact"] table.t td { padding: 2px 8px; font-size: 12.5px; line-height: 1.4; }
+html.term[data-density="compact"] table.t th, html.term[data-density="compact"] table.t td { padding: 2px 8px; line-height: var(--lh-snug); }
 html.term[data-density="compact"] .workspace-head { padding-block: 6px; }
-html.term[data-density="compact"] .workspace-title p { font-size: 12px; margin-top: 1px; }
-html.term[data-density="compact"] h1 { font-size: 1.05rem; }
+html.term[data-density="compact"] .workspace-title p { margin-top: 1px; }
 /* One-line wire rows: headline, source, grade, age. Summaries on expand or hover only. */
 html.term[data-density="compact"] :is(#feed, #topNews) > .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 2px 10px; min-height: 24px; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; font-size: 13px; font-weight: 500; line-height: 1.5; text-align: start; padding: 0; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta { flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: 11.5px; overflow: hidden; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: var(--lh-snug); text-align: start; padding: 0; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta { flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: var(--fs-sm); overflow: hidden; }
 html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: none; }
 html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta time { order: -1; }
 html.term[data-density="compact"] #topNews > .item .meta > span:not(.pill) { overflow: hidden; text-overflow: ellipsis; max-width: 12rem; }
@@ -195,7 +244,7 @@ html.term[data-skin="terminal"] {
   --bad: #ff6b5e; --good: #5fd38d; --land: #14181e; --landk: #2a323c; --sea: #050607;
   --scrollbar-track: #0a0c0f; --scrollbar-thumb: #4b5460;
 }
-html.term[data-skin="terminal"] :is(.kpi .val, .watch-tape strong, .num, .tn-list time, .te-row time, .today-count) { font-family: var(--font-data); }
+html.term[data-skin="terminal"] :is(.kpi .val, .case .pp, .watch-tape strong, .num, .tn-list time, .te-row time, .today-count) { font-family: var(--font-data); }
 html.term[data-skin="terminal"] .terminal-bar { background: #000; }
 html.term[data-skin="terminal"] a { color: #ffc46b; }
 html.term[data-skin="terminal"] .btn.pri, html.term[data-skin="terminal"] .btn[aria-pressed="true"] { color: #1a1000; }
@@ -203,12 +252,12 @@ html.term[data-skin="terminal"] .btn.pri, html.term[data-skin="terminal"] .btn[a
 /* Tape: one dense line of dated figures (package A). */
 html.term .watch-tape { grid-template-columns: 150px minmax(0, 1fr); }
 html.term .watch-tape .watch-panel-head { padding: 3px 8px; gap: 2px 6px; }
-html.term .watch-tape .watch-panel-head h2 { font-size: .6875rem; }
+html.term .watch-tape .watch-panel-head h2 { font-size: var(--fs-xs); }
 html.term .watch-tape #watchMarket { grid-template-columns: repeat(6, minmax(120px, 1fr)); }
 html.term .watch-tape button { gap: 0; padding: 3px 8px; }
-html.term .watch-tape button > span:first-child { font: 600 .6875rem/1.3 var(--font-reading); color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
-html.term .watch-tape button strong { font: 600 .875rem/1.25 var(--font-data); }
-html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .625rem; }
+html.term .watch-tape button > span:first-child { font: 600 var(--fs-xs)/1.3 var(--font-reading); color: var(--mute); text-transform: uppercase; letter-spacing: var(--label-tracking); }
+html.term .watch-tape button strong { font: 600 var(--fs-md)/1.25 var(--font-data); }
+html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
 @media (min-width: 1100px) { html.term .today-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) minmax(0, 1fr); } }
 @media (max-width: 760px) {
   html.term .watch-tape { grid-template-columns: minmax(0, 1fr); }
@@ -224,11 +273,11 @@ html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-o
   html.term[data-density="compact"] [data-view="wires"] .since { margin: 0 0 4px; padding: 2px 8px; }
   html.term[data-density="compact"] [data-view="wires"] .since .btn { min-block-size: 22px; padding-block: 0; }
   html.term[data-density="compact"] [data-view="wires"] .filters { gap: 4px; padding: 4px 8px; }
-  html.term[data-density="compact"] [data-view="wires"] .filters :is(.btn, select, input) { min-block-size: 22px; padding-block: 0; font-size: 12px; }
+  html.term[data-density="compact"] [data-view="wires"] .filters :is(.btn, select, input) { min-block-size: 22px; padding-block: 0; font-size: var(--fs-sm); }
   html.term[data-density="compact"] [data-view="wires"] .filters > div { gap: 4px !important; }
   html.term[data-density="compact"] [data-view="wires"] .wire-tools > summary { min-block-size: 24px; padding-block: 2px; }
   html.term[data-density="compact"] #feed > .item { min-height: 22px; padding-block: 1px; }
-  html.term[data-density="compact"] #feed > .item .grade { font-size: 10.5px; line-height: 1.25; padding: 0 4px; height: auto; }
+  html.term[data-density="compact"] #feed > .item .grade { font-size: var(--fs-xs); line-height: 1.25; padding: 0 4px; height: auto; }
   html.term[data-density="compact"] #feed > .item .t { line-height: 1.45; }
 }
 @media (min-width: 761px) {
@@ -259,26 +308,136 @@ html.term :is(.story-reader, .event-paper) :is(h2, h3, p, time, span, strong, a,
   align-items: baseline;
   gap: 3px 10px;
   color: var(--mute);
-  font-size: .8125rem;
-  line-height: 1.4;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
 }
 .story-meta strong { color: var(--ink); font-weight: 650; }
 .story-meta time { font-variant-numeric: tabular-nums; }
 .story-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.story-actions .btn { min-height: var(--target-size); font-size: .8125rem; line-height: 1.3; }
+.story-actions .btn { min-height: var(--target-size); font-size: var(--fs-md); line-height: var(--lh-snug); }
 .event-paper > .story-actions { margin-top: 9px; }
 html.term .story-reader .story-summary,
 html.term .event-paper .story-summary {
   max-width: 72ch;
   margin: 0;
-  font-size: .975rem;
-  line-height: 1.6;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
 }
 .story-section { padding-top: 8px; border-top: 1px solid var(--line); }
-.story-section h3, .story-section summary { margin: 0 0 4px; font-weight: 650; }
+.story-section h3, .story-section summary { margin: 0 0 4px; font-size: var(--fs-md); font-weight: var(--fw-bold); }
 .story-section summary { cursor: pointer; }
 .story-section :is(p, .rel) { margin: 0; }
 .story-reports .story-meta { margin: 2px 0; }
 .story-reader .story-context { margin: 0; }
 .event-lead-empty:not(:has(.story-context, h3)) { display: none; }
 .event-lead .story-summary { margin-top: .4rem; }
+
+/* ---------- Type layer (package A) ----------
+   One role map for every view. Prefixed with html.term so it wins over index.html and terminal.css at equal specificity.
+   Roles: page title, headline, panel title, sub-heading, label, body, row headline, meta, data, chips, links. */
+html.term body { font: var(--fw-regular) var(--fs-md)/var(--lh-body) var(--font-reading); }
+html.term :is(button, input, select, textarea) { font-family: var(--font-reading); }
+
+/* Page title */
+html.term :is(.workspace-head h1, .today-head h1, .view > h1, .overlay-head h1),
+html.term[data-density] :is(.workspace-head h1, .today-head h1) {
+  font: var(--fw-bold) var(--fs-xl)/var(--lh-tight) var(--font-reading);
+  text-transform: none; letter-spacing: -.01em;
+}
+/* Headline: one per page */
+html.term :is(.today-story-lead h3, .event-brief .workspace-title h1) {
+  font-size: var(--fs-2xl); line-height: var(--lh-tight); font-weight: var(--fw-bold);
+  letter-spacing: -.015em; max-width: 32ch; text-transform: none;
+}
+html.term .event-brief .workspace-title h1 { max-width: 32ch; }
+@media (max-width: 760px) {
+  html.term :is(.today-story-lead h3, .event-brief .workspace-title h1) { font-size: var(--fs-xl); }
+}
+/* Panel title */
+html.term .view :is(.ch, .watch-panel-head, .today-section-head) :is(h2, h3),
+html.term .view :is(.workspace-split .side h3, .map-feed > h2),
+html.term :is(summary.ch, summary.watch-panel-head) :is(h2, h3) {
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
+  text-transform: none; letter-spacing: 0;
+}
+html.term :is(summary.ch, summary.watch-panel-head) { font-size: var(--fs-md); }
+/* Sub-heading */
+html.term .view :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3) {
+  font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
+  text-transform: none; letter-spacing: 0; margin-block: var(--sp-4) var(--sp-2);
+}
+html.term .view :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3):first-child { margin-block-start: 0; }
+/* Label: uppercase is only for this role */
+html.term .view :is(th, .kpi .lab, .impl-rows dt, .bluf-grid h4, .since .lbl2, .trig h4, .knum small, .lbl, .eyebrow) {
+  font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-tracking);
+  text-transform: uppercase; color: var(--mute);
+}
+/* Body */
+html.term .view :is(p, li, td, .state, .case p, .bsec p, .kj li, .bl, .tile .lead, .lead, .why, .sit-assessment, .empty) {
+  font-size: var(--fs-md); line-height: var(--lh-body); font-weight: var(--fw-regular);
+}
+html.term .view :is(.state, .case p, .bsec p, .kj li, .bl, .tile .lead, .sit-assessment, .story-summary) { max-width: var(--measure); }
+html.term .view :is(td, .kj li) { line-height: var(--lh-snug); }
+/* Row headline */
+html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .ticker-story, .monitor-wire .item .t) {
+  font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
+}
+html.term .today-story-lead h3 { font-weight: var(--fw-bold); }
+/* Meta */
+html.term :is(.meta, .note, .muted, .mute, .story-meta, .event-meta, .sit-meta, .wep, .kdates span, .ch > p, .workspace-title p, small) {
+  font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular);
+}
+html.term :is(.meta, .note, .muted, .story-meta, .event-meta, .sit-meta, .wep, .ch > p) { color: var(--mute); }
+html.term .view :is(.kdates b) { font-size: var(--fs-sm); }
+/* Data: sans tabular lining numerals (mono only in the Terminal skin via --font-data) */
+html.term :is(.num, time, td, th, .kpi .val, .pp, .heat td, .pbar div, .watch-market-value, .today-count, .knum) {
+  font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums;
+}
+html.term :is(.kpi .val, .case .pp) { font-size: var(--fs-2xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
+html.term table.t :is(th, td) { font-size: var(--fs-md); }
+html.term table.t th { font-size: var(--label-size); }
+/* Chips: keep text and .prov behaviour; only size, weight and corner are normalised */
+html.term :is(.prov, .pill, .grade, .conf, .label, .badge, .flag, .convb, .chg) {
+  font-size: var(--fs-xs); font-weight: 600; line-height: 1; border-radius: var(--radius);
+}
+/* Buttons */
+html.term :is(.btn, .btn.sm, .ib, .preset button) { font-size: var(--fs-md); font-weight: 600; }
+html.term .btn.sm { font-size: var(--fs-sm); }
+/* Links: quiet by default */
+html.term .view a:not(.btn):not(.more):not([role="button"]) {
+  text-decoration: none; color: var(--data);
+}
+html.term .view a:not(.btn):is(:hover, :focus-visible) { text-decoration: underline; }
+html.term .view :is(.case, .kdates, .event-list, .story-reports, .reports-list, .item, .sit-row, .today-story, #bSrc, .kj) a:not(.btn) { color: var(--ink); }
+html.term .view :is(p, .state, .bsec, .note, .why) a:not(.btn) {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); color: var(--data);
+}
+/* Bug: confidence chip must not overlap the judgment text */
+html.term .kj li > .conf { flex: none; }
+
+/* Stray roles: classes that index.html styles with its own px sizes (inline style attributes are package C). */
+html.term :is(b, strong, th, h4) { font-weight: var(--fw-bold); }
+html.term th { font-weight: var(--label-weight); }
+html.term .view h4 { font-size: var(--label-size); text-transform: uppercase; letter-spacing: var(--label-tracking); line-height: var(--lh-tight); color: var(--mute); }
+html.term :is(.view, .desk-dialog, .event-paper) h2:not(.sr-only) { font-size: var(--fs-lg); line-height: var(--lh-tight); font-weight: var(--fw-bold); text-transform: none; letter-spacing: 0; }
+html.term :is(.view, .desk-dialog, .event-paper) h3 { font-size: var(--fs-md); line-height: var(--lh-tight); font-weight: var(--fw-bold); text-transform: none; letter-spacing: 0; }
+html.term :is(.chg-sub, .tv-h, .impl-h) { text-transform: none; letter-spacing: 0; }
+html.term .view :is(.mute, td.mute, div.mute, p.mute, span.mute, .fn) { font-size: var(--fs-sm); }
+html.term .fn { font: var(--fw-bold) var(--fs-xs) var(--font-reading); }
+html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .evd, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
+html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-size: var(--fs-xs); font-weight: 600; }
+html.term :is(.impl-ind, .impl-mkt, button.market-name, td, .knum, .pp-sub, label) { font-size: var(--fs-md); }
+html.term button.market-name { font-weight: var(--fw-bold); }
+html.term :is(.view, .desk-dialog, .event-paper) time { font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums lining-nums; }
+html.term :is(.rrow, .rrow span, .rrow b, .lvw strong, .chn span, .ev-sev, .flag, .watch-observed, .ts, .ts b, .chg-age, .chg-type, .tv-src, .key span, .dmore summary, .deskv b, .dis2, .today-context, .today-context-label, .sig, .sig span, .pbar div, a.more) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+html.term :is(.rrow b, .lvw strong, .deskv b, .ts b, .sev-t b, .sev-sum b) { font-weight: var(--fw-bold); }
+html.term :is(.chn span, .ev-sev, .flag, .chg-type, .watch-observed) { font-size: var(--fs-xs); }
+html.term :is(.dis2, .sev-t b, .today-context, .state b, .thr b) { font-size: var(--fs-md); }
+html.term :is(.today-story h3 a, h3 a) { font-size: inherit; font-weight: inherit; }
+/* events.js injects an ID-scoped monospace rule for .ev-age; !important is the only way to retire it from here. */
+html.term :is(.ev-age, .ev-sev, .ev-cc, .ev-mix, .ev-g, .ev-meta, .ev-meta *) { font-family: var(--font-data) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+html.term .ev-age { font-size: var(--fs-sm) !important; line-height: var(--lh-snug) !important; }
+html.term :is(.chg-count, .chg-sev, .chg-delta, .chg-grade, .tv-checked) { font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums; }
+html.term :is(.chg-count, .chg-sev, .chg-delta, .chg-grade, .tv-checked) { font-size: var(--fs-xs); font-weight: 600; }
+html.term .chg-delta { font-size: var(--fs-sm); }
