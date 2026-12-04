@@ -1,88 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T20:46:45Z",
- "expiresAt": "2026-12-04T23:46:45Z",
+ "generatedAt": "2026-12-04T21:45:48Z",
+ "expiresAt": "2026-12-05T00:45:48Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf-US diplomacy on Iran pursued amid maritime drone strikes",
+   "headline": "Lebanese Cabinet Standoff With Hezbollah Over Seized Cargo",
    "what": {
-    "text": "Iran International reported JD Vance met UAE and Qatari officials on Iran diplomacy, while Maritime Executive reported the US destroyed an Iranian mine-laying sea drone.",
+    "text": "Middle East Eye reported Beirut clashes over referring seized Hezbollah explosives to court, while Asharq Al-Awsat reported politicians rallied behind Salam against Hezbollah pressure.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "If parallel diplomatic channels fail to de-escalate friction, reported mine-laying operations could trigger wider military clashes in regional waters.",
+    "text": "If the government maintains its challenge against Hezbollah over the seizure, state security forces could face deepening street confrontation and institutional friction.",
     "refs": [
      1,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Future operational announcements from US Central Command or diplomatic statements from Emirati and Qatari officials on their Iran discussions.",
+    "text": "Judicial decisions regarding the explosives consignment and further political stances from Lebanon's parliament speaker Nabih Berri.",
     "refs": [
      1,
-     2
+     6
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker mine explosions disrupt Persian Gulf maritime transit",
+   "headline": "Hormuz Tanker Blast Coincides With Expansion in Bullish Oil Bets",
    "what": {
-    "text": "Hellenic Shipping News reported three tankers hit mines in the Strait of Hormuz, while Reuters reported Qatar's emir and Donald Trump discussed maritime security.",
+    "text": "Anadolu Agency reported a tanker exploded east of the Strait of Hormuz, while Bloomberg reported hedge funds added bullish Brent crude bets at the quickest pace in four months.",
     "refs": [
-     3,
+     4,
      0
     ]
    },
    "why": {
-    "text": "If the Strait of Hormuz remains effectively closed, commercial oil tanker flows could face prolonged delays and higher regional shipping costs.",
+    "text": "If maritime explosions threaten commercial transit routes near Hormuz, shipping risk premiums could rise and encourage continued speculative buying in crude markets.",
     "refs": [
-     3,
+     0,
      4
     ]
    },
    "watch": {
-    "text": "Subsequent navigation notices from maritime agencies regarding Hormuz transit or official policy statements on security from Qatari or US officials.",
+    "text": "Official maritime navigation advisories regarding Hormuz and diplomatic measures on regional maritime security following talks between US and Qatari leaders.",
     "refs": [
-     0,
-     4
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNXlzRzZhRzZLMWE4d0JfTnZuTHdwT1NkY25aQlVaOV9HRGFHMHBWbnBZb0tsTTR4N2xGR2EzUF9sMFh1Y0JRX2lTMktLN1RsSGpBWU91YkdkOHBKVUptNEpMVkdOQmlCcWU5VnRqektyVnFPN2JlbFJkalExa08tcjBhbGpaRFkzNWwzMXluckVvYkJCVTB5Y3p6bE56cC02WmNoZkpMYUplRllGSUl3R3oxZFpBcUpLOHFQTDRn?oc=5",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-04/hedge-funds-add-bullish-oil-bets-at-fastest-pace-in-four-months",
+   "title": "Hedge Funds Add Bullish Oil Bets at Fastest Pace in Four Months",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-04T21:36:32Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-army-chief-meets-hezbollah-lawmaker-amid-fourth-day-tense",
+   "title": "Lebanese army chief meets Hezbollah lawmaker amid fourth day of tense protests",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T21:26:26Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd0pkTmwtNVk4R0NRWjR5eWI5WVQ2czM4czBBRmROaGwtMTFtcmVVRjZKWW11WGxPUWZYSThHalgxVlJjcmt0WkJ1a1B2UnRtWTdmTjZiZ0k0dlV6dFZGNmw3Y1VFQnFzY3VTcDg2NFlqUlRwMjhiZWUya2IwMlFkWlJ5VzNWclZkb0hTSUJ0VTZZRFAyZzhNTVRCMXBGdG1uc2diTUtXZ1h3dzV0OGZCRFAzREVqVnU4SGc?oc=5",
+   "title": "Hezbollah Steps Up Pressure on Government as Political Figures Rally Behind Salam",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-04T21:22:30Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/4/is-hezbollah-losing-its-ability-to-get-what-it-wants-in-lebanon?traffic_source=rss",
+   "title": "Is Hezbollah losing its ability to get what it wants in Lebanon?",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-04T21:04:24Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQlpEZHdVXzVuR1VEeUg1aGtwa0cxeUx2ejU0V21hekNXNlBPbnJZeTJndEUtekp2VGhQZ00zalpQZS1SY1FxOUkyQ2xXT1pnWE1hSTRDbFdCWVRiQ1A3d2ozQ2RiUXQzN3NmYnFteFd6U1lJVHF5VGhJbjZNR1dSOTJjWFdESlcxWDFXQjVKN2hGOS0yLXNKeTJRUzc4ZHAyWGd4bXE0RGpYcmNmWEh0OGs3aEpJQm1JQWdfbmZCMWN0akM3bGw0?oc=5",
+   "title": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-04T20:52:03Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/qatars-emir-trump-discuss-regional-diplomacy-maritime-security-and-gaza",
    "title": "Qatar's emir, Trump discuss regional diplomacy, maritime security and Gaza",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-04T20:37:21Z"
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-04T20:46:41Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612047974",
-   "title": "Vance meets UAE, Qatar officials to coordinate Iran diplomacy – Axios",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-04T19:29:00Z"
-  },
-  {
-   "url": "https://maritime-executive.com/article/u-s-destroys-second-iranian-mine-laying-sea-drone-this-week",
-   "title": "U.S. Destroys Second Iranian Mine-Laying Sea Drone This Week",
-   "publisher": "Maritime Executive",
-   "publishedAt": "2026-12-04T19:20:32Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/iran-says-3-oil-tankers-exploded-in-strait-of-hormuz-after-striking-naval-mines/",
-   "title": "Iran says 3 oil tankers exploded in Strait of Hormuz after striking naval mines",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-04T18:00:59Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/clarksons-hellas-snp-weekly-21/",
-   "title": "CLARKSONS HELLAS – SnP WEEKLY",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-04T18:00:01Z"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNVJhVWU1V2tXYXlNQ0F1TFN1UU54WG9tSmZreDdvczZ4QmkzTFU5bDM4WEF1M20tUThEbHRRRkZDOGpROF84bEFaYkZyMU5aWTY3LXREdnZxeEdrTWVSejlPbExRNnRLTXlSWGRvV09pY0d1UFVlQXYxNlNEelZiS0lINklNSlJQblhzVnZwLTFtRlZ0RldXTWJBcWMxVW5tNk9qRGVQamxpVU83bmdROElLUzRtcjJwbUpj0gHAAUFVX3lxTE9XWXJrcjFkTjlkZGVRV1cwdEp0bGVZc2ZNSVFqNzAzN2h1bHc0cVM4bmcweUdrdUs1QmRNQlMzWWZnLVpFbG93Rmc4Mmp4Rkw1QUN3LWkxb3AzWGhtNWJoN18tU2RaWWw5RThDanhiSVl1c3ZucXZFNHFwT25rNS13b2lwMVVxcWt2ZTJnN1ZDTXRhRzNnWFY2Rmo2OW1ULXQtd09RT0hNY3hvVV9zcHVHSXo0Qk1ycl9hQnpVVDF2eg?oc=5",
+   "title": "A longtime ally, Lebanon’s speaker Berri distances himself from Hezbollah amid US pressure",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-04T20:45:48Z"
   }
  ]
 }
