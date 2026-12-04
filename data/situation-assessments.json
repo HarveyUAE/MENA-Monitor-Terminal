@@ -672,6 +672,45 @@
     "text": "Watch for independent verification of the damage and details confirming the identity, flag, and ownership of the affected vessel.",
     "refs": []
    }
+  },
+  "127b03f12fcb8fae46af": {
+   "evidenceVersion": "be7cac1dd10b20d898d4",
+   "generatedAt": "2026-12-04T05:45:53Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that 150 ship attacks have been confirmed in and around the Strait of Hormuz amid the Iran-US war, disrupting oil flow.",
+    "refs": [
+     "a460e27ce3867e87e128"
+    ]
+   },
+   "why": {
+    "text": "The reported disruptions to oil flow in the corridor may impact global crude supplies and could heighten security and insurance risks for maritime shipping.",
+    "refs": [
+     "a460e27ce3867e87e128"
+    ]
+   },
+   "watch": {
+    "text": "Check for updates on regional tanker transit numbers and official confirmation of affected commercial vessels.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "4 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "Reports of confirmed ship attacks in and around the Strait of Hormuz disrupting oil flow directly relate to monitoring tanker strikes in the waterway [a460e27ce3867e87e128].",
+     "refs": [
+      "a460e27ce3867e87e128"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-04",
+     "label": "Pakistan's prime minister due in Tehran (mediation; no agenda reported)"
+    }
+   }
   }
  }
 }
