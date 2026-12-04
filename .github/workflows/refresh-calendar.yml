@@ -24,6 +24,9 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Collect from the current snapshot when a queued run starts.
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -36,8 +39,4 @@ jobs:
           git add data/calendar.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh geoeconomic calendar"
-          for attempt in 1 2 3; do
-            git pull --rebase --autostash && git push && exit 0
-            sleep 3
-          done
-          exit 1
+          bash scripts/publish_snapshot.sh

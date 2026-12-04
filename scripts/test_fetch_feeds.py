@@ -169,6 +169,20 @@ class OutletFilter(unittest.TestCase):
             "https://a.example/5": "Diplomacy",
         })
 
+    def test_generic_recap_is_hidden_but_titled_market_transmission_is_kept(self):
+        recap = item("Morning recap", "Middle East Eye", "https://a.example/recap",
+                     summary="Iran and Gulf shipping face further disruption as the war continues.")
+        rates = item("ECB May Conclude December Rate Hike Is Warranted", "Bloomberg", "https://a.example/rates",
+                     summary="The European Central Bank cited elevated prices and the Iran war.")
+        [row] = F.merge([rates], [recap], NOW)
+        self.assertEqual((row["url"], row["tag"]), (rates["url"], "Markets"))
+
+    def test_infrastructure_procurement_requires_a_material_decision(self):
+        tender = item("Morocco tenders Casablanca airport airfield packages", "MEED", "https://a.example/tender")
+        other = item("Five tips for Morocco airport passengers", "MEED", "https://a.example/tips")
+        [row] = F.merge([tender, other], [], NOW)
+        self.assertEqual((row["url"], row["theatre"], row["tag"]), (tender["url"], "maghreb", "Markets"))
+
     def test_collector_applies_the_gate_to_publishers(self):
         feed = ("The National", "https://feed.example/rss", "regional", "B3")
         rows = [

@@ -240,3 +240,39 @@ html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-o
 }
 html.term[data-skin="terminal"] :is(.btn[aria-pressed="true"], .filters .btn[aria-pressed="true"], .watch-scopes .btn[aria-pressed="true"]) { background: var(--amber); border-color: var(--amber); color: #1a1000; }
 :is(#feed, #rfeed, #topNews, #sitList) { overflow-anchor: none; }
+
+/* Use one type system for publication drawers and event coverage. */
+html.term :is(.story-reader, .event-paper),
+html.term :is(.story-reader, .event-paper) :is(h2, h3, p, time, span, strong, a, button, summary, li) {
+  font-family: var(--font-reading);
+}
+.story-reader { display: grid; gap: 12px; }
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  color: var(--mute);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.story-meta strong { color: var(--ink); font-weight: 650; }
+.story-meta time { font-variant-numeric: tabular-nums; }
+.story-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.story-actions .btn { min-height: var(--target-size); font-size: .8125rem; line-height: 1.3; }
+.event-paper > .story-actions { margin-top: 9px; }
+html.term .story-reader .story-summary,
+html.term .event-paper .story-summary {
+  max-width: 72ch;
+  margin: 0;
+  font-size: .975rem;
+  line-height: 1.6;
+}
+.story-section { padding-top: 8px; border-top: 1px solid var(--line); }
+.story-section h3, .story-section summary { margin: 0 0 4px; font-weight: 650; }
+.story-section summary { cursor: pointer; }
+.story-section :is(p, .rel) { margin: 0; }
+.story-reports .story-meta { margin: 2px 0; }
+.story-reader .story-context { margin: 0; }
+.event-lead-empty:not(:has(.story-context, h3)) { display: none; }
+.event-lead .story-summary { margin-top: .4rem; }

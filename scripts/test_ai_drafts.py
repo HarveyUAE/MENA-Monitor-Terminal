@@ -93,6 +93,19 @@ def test_brief_maps_refs_renumbers_sources_and_drops_unsupported_points():
     assert [k["t"] for k in brief["keyJudgments"]] == ["A convoy is likely."]
 
 
+def test_brief_keeps_only_cited_and_grounded_gulf_points():
+    sources = [{"title": f"{i}0 tankers wait", "url": f"https://x/{i}", "publisher": "P", "note": ""}
+               for i in range(1, 4)]
+    raw = {"bottomLine": "Risk rose.", "sections": [{"h": "H", "points": [{"t": t, "s": [1]} for t in "ABC"]}],
+           "gulf": [{"channel": "shipping", "t": "The 20 tankers could raise costs.", "s": [2]},
+                    {"channel": "energy", "t": "Output could fall by 55.", "s": [2]},
+                    {"channel": "energy", "t": "No source.", "s": []},
+                    {"channel": "weather", "t": "Wrong channel.", "s": [1]}]}
+    brief = valid_brief(raw, sources)
+    assert brief["gulf"] == [{"channel": "shipping", "t": "The 20 tankers could raise costs.", "s": [1]}]
+    assert [x["url"] for x in brief["sources"]] == ["https://x/1", "https://x/2"]
+
+
 def test_brief_with_invented_probability_in_bottom_line_is_rejected():
     sources = [{"title": "T", "url": "https://x/1", "publisher": "P"}]
     raw = {"bottomLine": "War is 90% likely.", "sections": [{"h": "H", "points": [{"t": t, "s": [1]} for t in "ABC"]}]}
@@ -121,7 +134,7 @@ def test_gemini_is_tried_first_then_openrouter(monkeypatch):
     models = ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"})
     assert models.complete("hi", 100) == ("{}", "deepseek/deepseek-v4.1-flash")
     assert [u.split("/")[2] for u, _ in seen] == ["generativelanguage.googleapis.com"] * 2 + ["openrouter.ai"]
-    assert [m for _, m in seen[:2]] == ["gemini-flash-latest", "gemini-2.5-flash"]
+    assert [m for _, m in seen[:2]] == ["gemini-flash-latest", "gemini-3.5-flash-lite"]
 
 
 def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
@@ -132,8 +145,8 @@ def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
-    assert models.complete("a", 10) == ("ok", "google/gemini-2.5-flash")
-    assert models.gemini_models[0] == "gemini-2.5-flash"
+    assert models.complete("a", 10) == ("ok", "google/gemini-3.5-flash-lite")
+    assert models.gemini_models[0] == "gemini-3.5-flash-lite"
 
 
 def test_no_keys_skips_quietly(monkeypatch, capsys):

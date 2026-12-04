@@ -39,6 +39,10 @@ FEEDS = [
     ("Amwaj.media", "https://amwaj.media/rss", "regional", "B3"),
     ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
     ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
+    ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
+    ("The Africa Report", "https://www.theafricareport.com/feed/", "regional", "B3"),
+    ("MEED", "https://www.meed.com/countries/algeria/rss/feed", "business", "B3", 168),
+    ("MEED", "https://www.meed.com/countries/north-africa/morocco/rss/feed", "business", "B3", 168),
     ("Gulf News", "https://gulfnews.com/feed", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml", "regional", "B3"),
@@ -99,7 +103,7 @@ FEEDS = [
     ("GN", G + "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net+OR+site:saudigazette.com.sa)+when:1d", "aggregator", None),
     ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
     ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:iranwire.com+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
-    ("GN", G + "(site:hurriyetdailynews.com+OR+site:libyaherald.com+OR+site:sudantribune.com+OR+site:english.enabbaladi.net+OR+site:moroccoworldnews.com)+when:2d", "aggregator", None),
+    ("GN", G + "(site:hurriyetdailynews.com+OR+site:libyaherald.com+OR+site:english.enabbaladi.net+OR+site:moroccoworldnews.com)+when:2d", "aggregator", None),
     # --- Defence and analysis (slower, deeper) ---
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
     ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "analysis", None),
@@ -240,11 +244,27 @@ RISK_KW = re.compile(
     r"\b(strike\w*|attack\w*|missile\w*|drone\w*|killed|killing|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Houthi\w*|Hezbollah|Hamas|RSF|IDF|CENTCOM|UKMTO|UNIFIL|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|cabinet|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|container\w*|Hormuz|Bab el-Mandeb|Red Sea|Suez|\boil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|central bank|econom\w*|GDP|inflation|currency|devaluat\w*|peg|reserves|deficit|debt|CDS|rating\w*|Moody|Fitch|S&P|IMF|World Bank|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|ADQ|QIA|KIA|market\w*|budget|fiscal|deal\w*|billion|million|export\w*|import\w*|trade|security|intelligence|espionage|spy|cyber|arrest\w*|court|crackdown|smuggl\w*|protest\w*|unrest|refugee\w*|aid|famine|hunger|water|dam|GERD|regulat\w*|AML|money laundering|laundering|terrorist financing|FATF|grey list|gray list|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption|asset freeze)\b",
     re.I,
 )
+INFRASTRUCTURE_ASSET = re.compile(r"\b(?:airport|railway|rail link|desalination|wastewater|power grid|solar plant)\b", re.I)
+INFRASTRUCTURE_DECISION = re.compile(r"\b(?:tender\w*|bids?|contracts?|project financ\w*|prequalif\w*|awards?)\b", re.I)
+
+
+def infrastructure_decision(title):
+    return bool(INFRASTRUCTURE_ASSET.search(title) and INFRASTRUCTURE_DECISION.search(title))
+
+
+def report_tag(title, desc):
+    return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Diplomacy")
+
+
 # The terminal is English reader-facing. We do not machine-translate a headline:
 # a translation can introduce an untraceable claim. Direct feeds are selected from
 # English publishers; this guard rejects non-Latin-script titles that leak through
 # an aggregator or a changed publisher feed.
 NON_ENGLISH_SCRIPT = re.compile(r"[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]")
+GENERIC_HEADLINE = re.compile(
+    r"(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates)[.!]?",
+    re.I,
+)
 NOISE = re.compile(
     r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|theatre review|movie review|film review|^Review:|Sherlock Holmes|mahjong|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|yacht|SailGP|sailing|regatta|Pro League|Premier League|Champions League|\bstriker\b|goalkeeper|f-bomb|entertainer|visits .{0,40}(show|exhibition|stand|pavilion)",
     re.I,
@@ -273,7 +293,7 @@ TAGS = [
     ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
-    ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?)\b"),
+    ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b"),
     ("Diplomacy", r"\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|accord|UN\b|United Nations|coalition|election\w*|parliament|court|ruling)\b"),
 ]
 
@@ -483,9 +503,9 @@ def collect(now, health):
                 # Think-tank coverage must name the region in its headline.
                 if off_topic(it.get("link", ""), title) or not KW.search(title if lab == "analysis" else text):
                     continue
-                if lab != "analysis" and not RISK_KW.search(text) and not STRATEGIC_ECONOMICS.search(title):
+                if lab != "analysis" and not (RISK_KW.search(text) or STRATEGIC_ECONOMICS.search(title) or infrastructure_decision(title)):
                     continue
-                tg = classify_scored(title, desc, TAGS, "Diplomacy")
+                tg = report_tag(title, desc)
                 th = classify_scored(title, desc, THEATRES, "gulf")
                 items.append({
                     "t": iso(d),
@@ -529,7 +549,7 @@ def off_topic(url, title):
         path = ""
     if SPORT_CULTURE_PATH.search(path):
         return not (KW.search(title) and SPORT_CULTURE_RELEVANCE.search(title))
-    return bool(NOISE.search(title))
+    return bool(GENERIC_HEADLINE.fullmatch(title.strip()) or NOISE.search(title))
 
 
 def grade_rank(x):
@@ -661,10 +681,10 @@ def merge(new, old, now):
         text = title + " " + desc
         analysis = raw.get("label") == "analysis"
         if not KW.search(title if analysis else text) or (
-            not analysis and not RISK_KW.search(text) and not STRATEGIC_ECONOMICS.search(title)
+            not analysis and not (RISK_KW.search(text) or STRATEGIC_ECONOMICS.search(title) or infrastructure_decision(title))
         ):
             continue
-        tg = classify_scored(title, desc, TAGS, "Diplomacy")
+        tg = report_tag(title, desc)
         th = classify_scored(title, desc, THEATRES, "gulf")
         if is_gn:
             gr = RELIABLE.get(src_base, "C3")
@@ -676,9 +696,7 @@ def merge(new, old, now):
             src = src_base
         x = dict(raw)
         previous = seen_urls.get(url)
-        first_seen = previous.get("firstSeenAt") if previous else iso(now)
-        if first_seen:
-            x["firstSeenAt"] = first_seen
+        x["firstSeenAt"] = (previous or {}).get("firstSeenAt") or raw.get("firstSeenAt") or iso(now)
         x.pop("regulator", None)
         x.update({
             "title": title,

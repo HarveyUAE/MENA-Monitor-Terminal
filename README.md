@@ -8,17 +8,26 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 | Layer | What | How often | How |
 |---|---|---|---|
-| Headlines | ~40 public news feeds (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
-| Desk analysis | Daily brief, scenarios & probabilities, 20/20 country scores & profiles, 16/16 theatre contexts, chokepoint status ladder, Gulf markets, fiscal breakevens | Every 2 hours in Gulf business hours (07:00–19:00), every 6 hours overnight | Research runs sync `data/desk.json` via [`scripts/sync_desk.py`](scripts/sync_desk.py) without clobbering newer enrichment |
+| Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
+| Regional and scenario assessments | Regional snapshot, scenario probabilities and theatre context | Regional snapshot intraday; scenario assessment targeted daily | Sourced releases are pulled from `claude/desk-data` by [`scripts/sync_desk.py`](scripts/sync_desk.py). A new regional snapshot does not change the assessment date of retained analysis. |
+| Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
+| Country risk | 20-country, six-dimension scorecards and country profiles | Target a full scorecard assessment weekly; review profiles as evidence changes | Compare complete releases. A partial candidate leaves the prior scorecard and its date in place. |
+| Markets and research | Commodities, calendar and research publications | Twice daily, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
 | Live TV | 13 regional and business broadcasters | Live | Privacy-enhanced YouTube embeds, muted until you press play, with ownership/funding labels. Direct broadcaster streams are opt-in for four channels only; some channels are link-out only |
+
+**Methodology → Data freshness** shows the last published dates and expected cadence. Country risk and scenarios show their assessment dates on their own views. A recent feed check shows when collection ran, and dated observations show when the underlying data was recorded.
 
 The browser checks the full wire and the edge fast feed in parallel every three minutes while visible. A manual check also tries seven existing publisher feeds through the [Hexlet All Origins RSS relay](https://github.com/Hexlet/hexlet-allorigins) when the edge feed is unavailable. Automatic checks use the relay if the last successful full collection is at least nine minutes old or the full check is degraded. The wire labels the coverage and check time, while each story keeps its publisher timestamp.
 
 **Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. The Live TV panel plays the scope-matched channel muted on request and stops when you leave the view. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. Each workspace uses the same header, action controls and panel spacing, with automatic, light and dark color schemes.
 
-The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Priority favors stronger sourcing and a mix of theatres. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
+The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Watch opens on Priority, which favors stronger sourcing and a mix of theatres. It shows jurisdiction mentions, source context where available, and links to primary records. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
+The wire collects directly from The Africa Report and MEED’s Algeria and Morocco feeds, with a publisher-specific Google News feed for Sudan Tribune. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
+
+Open a headline for its original publisher, publication time, and linked evidence. The reader shows other reporting on the same event and keeps theatre background in an expandable section. Full coverage puts primary records first within the source list and shows when published reports share an identified origin.
+
 
 Full coverage opens with a return link to the workspace that led to it. Back navigation restores the reading position and keyboard focus. Charts opened from an event return to the briefing when dismissed. The wire can render while secondary research, analysis and TV snapshots load. Headline, Situation and commodity refresh jobs run in independent queues and retry competing snapshot pushes.
 
@@ -64,6 +73,10 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 
 Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and NATO Admiralty-style source reliability / information credibility grades. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
 
+## Automated theatre levels (shadow)
+
+`python scripts/theatre_levels.py` asks the model for a level per theatre, then code applies the published rules: the evidence rule, the chokepoint floor and the 14-day hold. The result is compared with the published level under **Methodology → Theatre levels**. It does not change any published level. Use `--dry-run` to print without writing and `--force` to ignore the five-and-a-half-hour interval. The **Shadow theatre levels** workflow runs it with the `GEMINI_API_KEY` secret. Published level moves are logged in `data/level-history.json` and listed on the Theatres view.
+
 ## Situation monitor pilot
 
 Open **Situation** to follow Hormuz, Red Sea and Suez, and Gulf sanctions. The development list and map share a coverage filter. Each event has a permanent link within the retained window, an evidence drawer, a reporting timeline, and separate publication and assessment times. The source coverage panel distinguishes an empty, successful check from an unavailable source.
@@ -78,7 +91,7 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 
 ## Live map
 
-Open **Live map** (`#map`, or press **M**). Open it for a full interactive map of the region: dark basemap, layer panel, presets (Overview, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. Press **Ctrl+K** (or **/**) for map commands: presets, layers, time windows, fly to any of about 120 places, or find a live aircraft. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
+Open **Live map** (`#map`, or press **M**). Open it for a full interactive map of the region: dark basemap, layer panel, presets (Developments, Country risk, Conflict, Shipping, Energy, Military, All, Minimal), a 1h–7d time window, and a live event list that flies the map to each story. Press **Ctrl+K** (or **/**) for map commands: presets, layers, time windows, fly to any of about 120 places, or find a live aircraft. The map state is kept in the URL, so a view can be shared: `#map/<window>/<preset or layers>/<lat>,<lon>,<zoom>`.
 
 | Layer | Source | Refresh |
 |---|---|---|
@@ -93,11 +106,13 @@ Open **Live map** (`#map`, or press **M**). Open it for a full interactive map o
 | Chokepoints, energy terminals, pipelines, military bases, nuclear sites | Curated public locations in `map-data.js` (approximate; pipeline routes simplified) | Static |
 | Undersea cables | TeleGeography Submarine Cable Map (CC BY-NC-SA 3.0), clipped by `scripts/build_layers.py` | Rebuild occasionally |
 
+Developments maps grouped stories selected from the published wire, alongside maritime notices. Blue outlines and the list flag jurisdictions mentioned in material developments in the last six hours. Country risk uses the dated desk assessment. Country and News filters share the same boundary-aware mention matching. The map can show a static overview with source links if the interactive view is unavailable.
+
 The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStreetMap contributors, © CARTO), loaded only when the map is opened.
 
 ## Edge worker (optional)
 
-[`worker/`](worker/) is a free Cloudflare Worker that runs the refreshes every 15 minutes (GitHub's scheduler skips many runs), answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
+[`worker/`](worker/) is a free Cloudflare Worker that dispatches News and Situation every 15 minutes and schedules research, calendar and commodities on their respective cadences alongside the GitHub schedules, answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
 
 ## AI drafts (Gemini first)
 
@@ -106,7 +121,7 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 | Setting | Where | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Repository secret | Main provider (Google AI Studio key) |
-| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-2.5-flash`, tried in order |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
 | `OPENROUTER_API_KEY` | Repository secret, optional | Fallback provider |
 | `AI_MODELS` | Repository variable, optional | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` |
 | `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |

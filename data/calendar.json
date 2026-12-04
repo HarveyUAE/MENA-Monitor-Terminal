@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-02T03:26:21Z",
+  "checkedAt": "2026-12-04T00:15:25Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-02T03:26:21Z",
+      "checkedAt": "2026-12-04T00:15:25Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
       "status": "ok",
-      "checkedAt": "2026-12-02T03:26:21Z",
+      "checkedAt": "2026-12-04T00:15:25Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-02T03:26:21Z",
+      "checkedAt": "2026-12-04T00:15:25Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -24,17 +24,6 @@
     }
   },
   "items": [
-    {
-      "id": "eia-2026-12-02",
-      "date": "2026-12-02",
-      "title": "U.S. weekly petroleum inventories",
-      "source": "U.S. Energy Information Administration",
-      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
-      "theatre": "opec",
-      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
-      "status": "scheduled",
-      "relevance": "medium"
-    },
     {
       "id": "regional-doha-forum-2026",
       "date": "2026-12-05",
@@ -273,6 +262,17 @@
     {
       "id": "eia-2027-02-24",
       "date": "2027-02-24",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2027-03-03",
+      "date": "2027-03-03",
       "title": "U.S. weekly petroleum inventories",
       "source": "U.S. Energy Information Administration",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",

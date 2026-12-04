@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = new URL(process.argv[2] || "http://localhost:8765/");
+const now = new Date("2026-12-03T09:00:00Z");
+const titles = [
+  "Morocco signs wheat import agreement with Jordan",
+  "Morocco and Jordan sign wheat import agreement",
+  "Jordan cabinet approves electricity tariff changes",
+  "Morning recap",
+  "Türkiye, Syria and Jordan sign Ottoman-era rail deal",
+  "Omani officials discuss tariffs in Muscat",
+];
+const items = titles.map((title, index) => ({
+  title, t:new Date(+now-60000-index*1000).toISOString(), url:`https://example.test/report-${index}`,
+  source:["BBC News", "Reuters", "The National", "Example", "BBC News", "Reuters"][index], grade:"B2",
+  tag:"Markets", theatre:"maghreb", label:"regional",
+  summary:"Morocco and Jordan officials agreed on wheat import terms and discussed the impact of tariffs.",
+}));
+const publisherFeed = `<rss version="2.0"><channel><title>Test publisher</title>
+  <item><title>Oman announces ceasefire talks</title><link>https://example.test/publisher-credit</link>
+    <pubDate>${now.toUTCString()}</pubDate><description><![CDATA[<p>(Reuters) — Officials announced a ceasefire.</p>]]></description></item>
+  <item><title>Oman reports sanctions decision</title><link>https://example.test/publisher-quote</link>
+    <pubDate>${now.toUTCString()}</pubDate><description>Officials disputed a report (Reuters) published yesterday.</description></item>
+</channel></rss>`;
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
+try {
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({viewport:{width,height:850}, ignoreHTTPSErrors:true});
+    const errors = [];
+    page.on("pageerror", error=>errors.push(error.message));
+    await page.clock.setFixedTime(now);
+    await page.route(url=>url.origin!==base.origin, route=>route.abort());
+    await page.route(url=>url.hostname==="allorigins.hexlet.app" && url.searchParams.get("url")==="https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      route=>route.fulfill({contentType:"application/rss+xml",body:publisherFeed}));
+    await page.route("**/data/feed.json", route=>route.fulfill({json:{
+      items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
+    }}));
+    await page.goto(new URL("#wires",base).href);
+    await page.locator("#feed .item").filter({hasText:"wheat import agreement"}).locator("[data-rd]").click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("heading",{name:"Other reporting on this story"}).waitFor();
+    assert.equal(await dialog.locator(".story-reports li").count(),1);
+    assert.equal(await dialog.getByText(titles[2],{exact:true}).count(),0);
+    assert.equal(await page.locator("#feed").getByText("Morning recap",{exact:true}).count(),0);
+    const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-summary",
+      ".story-actions .btn",".story-reports button"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
+    assert.equal(new Set(fonts).size,1,fonts.join("\n"));
+    await dialog.getByRole("button",{name:"Save",exact:true}).click();
+    await dialog.getByRole("button",{name:"Saved",exact:true}).waitFor();
+    await dialog.getByRole("link",{name:"Full coverage",exact:true}).click();
+    await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
+    assert.equal(await page.locator(".event-list li").count(),2);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.getByRole("link",{name:"Back to News"}).click();
+    await page.waitForURL("**/#wires");
+    await page.locator("#nctry").selectOption("OM");
+    assert.equal(await page.locator("#feed").getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
+    assert.equal(await page.locator("#feed").getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
+    await page.getByRole("button",{name:"Saved headlines",exact:true}).click();
+    await page.getByRole("link",{name:"Saved briefings",exact:true}).waitFor();
+    assert.equal(await page.locator("#nSavedBriefings").getAttribute("href"),"#following/saved");
+
+    await page.locator("#nReset").click();
+    await page.locator('[data-view="wires"] [data-check-wire]').click();
+    await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
+    for (const [url,title,credit] of [
+      ["https://example.test/publisher-credit","Oman announces ceasefire talks",true],
+      ["https://example.test/publisher-quote","Oman reports sanctions decision",false],
+    ]) {
+      const row = page.locator("#feed .item").filter({hasText:title});
+      await row.locator(".wire-coverage").click();
+      await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
+      const timeline = page.locator(".event-list");
+      assert.match(await timeline.textContent(),/BBC News/);
+      assert.equal((await timeline.textContent()).includes("Origin Reuters"),credit,url);
+      await page.getByRole("link",{name:"Back to News"}).click();
+    }
+
+    await page.goto(new URL("#country/OM",base).href);
+    const profile = page.getByRole("dialog");
+    await profile.getByRole("heading",{name:"Oman",exact:true}).waitFor();
+    assert.equal(await profile.getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
+    assert.equal(await profile.getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
+    assert.deepEqual(errors,[]);
+    console.log(`${width}px: reader, publisher fallback, saved navigation, and country profile passed.`);
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}

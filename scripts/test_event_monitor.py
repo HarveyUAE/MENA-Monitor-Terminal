@@ -33,6 +33,18 @@ class EventMonitorTests(unittest.TestCase):
         self.assertEqual(len(next_event["reports"]),2)
         self.assertEqual(next_event["status"],"multiple")
 
+    def test_story_split_retains_original_id_without_reusing_it(self):
+        older = article("ft", TITLE, "https://example.com/older", "2026-11-28T09:10:00Z")
+        newer = article("ft", TITLE, "https://example.com/newer", "2026-11-28T09:55:00Z")
+        [original] = build_events([older, newer], [], NOW)
+        revised = {**older, "title": "Cargo traffic resumes after inspections"}
+        first_split = build_events([revised, newer], [original], NOW + timedelta(minutes=5))
+        self.assertEqual(len(first_split), 2)
+        self.assertEqual(len({event["id"] for event in first_split}), 2)
+        self.assertEqual(first_split[0]["id"], original["id"])
+        recheck = build_events([revised, newer], first_split, NOW + timedelta(minutes=10))
+        self.assertEqual(recheck, first_split)
+
     def test_gulf_ofac_records_have_date_precision(self):
         [row] = ofac_rows('<a href="/recent-actions/20261123">Iran-related Designations</a>')
         self.assertEqual(row["publishedAt"],"2026-11-23")

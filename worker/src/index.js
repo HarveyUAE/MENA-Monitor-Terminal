@@ -67,7 +67,7 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(dispatchRefresh(env));
+    ctx.waitUntil(dispatchRefresh(env, new Date(event.scheduledTime)));
   },
 };
 
@@ -249,20 +249,30 @@ async function ask(request, env, cors, origin) {
 }
 
 // ---------- scheduled refresh ----------
-export async function dispatchRefresh(env) {
+export async function dispatchRefresh(env, scheduledAt) {
   if (!env.GITHUB_TOKEN) return [];
   const repo = env.GITHUB_REPO || "HarveyUAE/MENA-Monitor-Terminal";
   const workflows = (env.REFRESH_WORKFLOWS || "refresh-headlines.yml,refresh-situation.yml").split(",").map(s => s.trim()).filter(Boolean);
+  const hour = scheduledAt?.getUTCHours();
+  const minute = scheduledAt?.getUTCMinutes();
+  if (minute === 0 && hour % 2 === 0) workflows.push("refresh-research.yml");
+  if (minute === 15 && hour % 6 === 0) workflows.push("refresh-calendar.yml");
+  if (minute === 30 && (hour === 9 || hour === 16)) workflows.push("refresh-commodities.yml");
   const results = [];
-  for (const wf of workflows) {
-    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(wf)}/dispatches`, {
-      method: "POST",
-      headers: {Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "mena-risk-terminal-worker/1.0", "Content-Type": "application/json"},
-      body: JSON.stringify({ref: "main"}),
-    });
-    results.push([wf, r.status]);
-    if (r.status !== 204) console.log(`dispatch ${wf}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
+  for (const wf of new Set(workflows)) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(wf)}/dispatches`, {
+        method: "POST",
+        headers: {Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "mena-risk-terminal-worker/1.0", "Content-Type": "application/json"},
+        body: JSON.stringify({ref: "main"}),
+      });
+      results.push([wf, r.status]);
+      if (r.status !== 204) console.log(`dispatch ${wf}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
+    } catch (error) {
+      results.push([wf, 0]);
+      console.log(`dispatch ${wf}: ${String(error.message).slice(0, 160)}`);
+    }
   }
   return results;
 }
@@ -336,6 +346,7 @@ const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq
   "Office of Financial Sanctions Implementation": "OFSI"};
 const REGION = /\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Saudi\w*|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|Gulf|GCC|Egypt\w*|Cairo|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Baghdad|Kurd\w*|Turkey|Turkish|Libya\w*|Sudan\w*|Jordan\w*|OPEC|Brent|LNG|PIF|Tadawul|sukuk|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Djibouti|Middle East|Mideast|CENTCOM|UKMTO|DFSA|FSRA|ADGM|DIFC|CBUAE|SAMA|QFCRA|Mubadala|ADIA|ADQ|QIA)\b/i;
 const MATERIAL = /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Hamas|RSF|IDF|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|Hormuz|Suez|oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|market\w*|budget|deal\w*|billion|export\w*|trade|security|intelligence|spy|cyber|arrest\w*|court|smuggl\w*|protest\w*|refugee\w*|aid|famine|regulat\w*|AML|laundering|terrorist financing|FATF|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption)\b/i;
+const GENERIC_HEADLINE = /^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates)[.!]?$/i;
 const NOISE = /boat show|air ?show|award|festival|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|luxury|villa|restaurant|Black Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|lottery|yacht/i;
 // No generated translations: the terminal only presents English-source headlines.
 const NON_ENGLISH_SCRIPT = /[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]/;
@@ -422,7 +433,7 @@ export function wireItems(feed, entries, now = Date.now()) {
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
     const text = title + " " + e.desc;
-    if (!title || NON_ENGLISH_SCRIPT.test(title) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
+    if (!title || NON_ENGLISH_SCRIPT.test(title) || GENERIC_HEADLINE.test(title.trim()) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
       || (!MATERIAL.test(text) && !STRATEGIC_ECONOMICS.test(title))) continue;
     const tag = classify(title, TAGS, "Diplomacy");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",

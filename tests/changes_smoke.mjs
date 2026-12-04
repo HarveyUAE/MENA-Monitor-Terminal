@@ -11,6 +11,8 @@ const OUT = (process.argv[3] || path.join(__dirname, 'out')) + '/';
 const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
 
+const ROOT_DIR = process.env.SERVE_ROOT || process.env.ROOT || process.cwd();
+const CUR_ESC = (() => { try { const d = JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')); const row = d.cols.scenarios.find(r => r[0] === 'iran'); return Number(row[1].cases.find(c => c.id === 'esc').prob); } catch { return 32; } })();
 const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, settle: 22 } }, scores: { KW: { o: 5.0, security: 5 } },
   theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
 
@@ -43,7 +45,7 @@ const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, s
     const mounts = await page.evaluate(() => !!document.getElementById('todayChanges'));
     if (!mounts) { check(false, `${name}: #todayChanges mount present`); await ctx.close(); continue; }
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
-    check(rows.some(r => /Escalation/.test(r.t) && /30.*32%/.test(r.t)), `${name}: seeded esc 30 -> 32% listed`);
+    check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
     check(rows.filter(r => r.type === 'scen' || r.type === 'score').every(r => r.prov === 'automated') && /Automated/.test(rows.find(r => r.type === 'score')?.t || ''), `${name}: desk-derived rows carry Automated chip`);
     const chipCount = await page.$$eval('#todayChanges .chg-row[data-prov="automated"]', els => els.filter(e => /Automated · \d/.test(e.textContent)).length);

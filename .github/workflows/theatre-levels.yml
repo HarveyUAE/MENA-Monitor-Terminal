@@ -1,0 +1,51 @@
+name: Shadow theatre levels
+
+# Compares model-proposed theatre levels, with the published rules applied in code, against the
+# published ones. Writes data/theatre-levels.json only; published levels are not changed.
+on:
+  schedule:
+    - cron: "29 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the last check was recent"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: theatre-levels
+  cancel-in-progress: false
+
+jobs:
+  levels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      AI_MODELS: ${{ vars.AI_MODELS }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+      AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check theatre levels
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/theatre_levels.py ${{ inputs.force && '--force' || '' }}
+      - name: Publish comparison
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/theatre-levels.json ]; then git add data/theatre-levels.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh shadow theatre levels"
+          bash scripts/publish_snapshot.sh
