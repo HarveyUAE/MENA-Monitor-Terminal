@@ -1,82 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T21:45:48Z",
- "expiresAt": "2026-12-05T00:45:48Z",
+ "generatedAt": "2026-12-04T22:45:12Z",
+ "expiresAt": "2026-12-05T01:45:12Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese Cabinet Standoff With Hezbollah Over Seized Cargo",
+   "headline": "Regional Diplomacy Explores US-Iran Dialogue and Gulf Maritime Security",
    "what": {
-    "text": "Middle East Eye reported Beirut clashes over referring seized Hezbollah explosives to court, while Asharq Al-Awsat reported politicians rallied behind Salam against Hezbollah pressure.",
+    "text": "Asharq Al-Awsat reported Iran's president is ready for dialogue with the US, while Arab News reported Qatar's emir and Donald Trump discussed maritime security.",
     "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If the government maintains its challenge against Hezbollah over the seizure, state security forces could face deepening street confrontation and institutional friction.",
-    "refs": [
-     1,
+     0,
      3
     ]
    },
-   "watch": {
-    "text": "Judicial decisions regarding the explosives consignment and further political stances from Lebanon's parliament speaker Nabih Berri.",
+   "why": {
+    "text": "Direct engagement could alter regional security alignments, which Al Jazeera English notes remain strained by ongoing conflict, sanctions, and a US naval blockade.",
     "refs": [
-     1,
+     0,
      6
+    ]
+   },
+   "watch": {
+    "text": "Diplomatic statements or official notices from Washington or Tehran would indicate whether bilateral discussions materialize.",
+    "refs": [
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Blast Coincides With Expansion in Bullish Oil Bets",
+   "headline": "Hormuz Shipping Incidents Threaten Seaborne Energy Cargo Flows",
    "what": {
-    "text": "Anadolu Agency reported a tanker exploded east of the Strait of Hormuz, while Bloomberg reported hedge funds added bullish Brent crude bets at the quickest pace in four months.",
+    "text": "Anadolu Agency reported a tanker explosion east of the Strait of Hormuz, while Hellenic Shipping News reported Hormuz disruptions have curtailed Qatari LNG exports.",
     "refs": [
-     4,
-     0
+     5,
+     1
     ]
    },
    "why": {
-    "text": "If maritime explosions threaten commercial transit routes near Hormuz, shipping risk premiums could rise and encourage continued speculative buying in crude markets.",
+    "text": "Sustained transit risks may accelerate US LNG export gains and amplify bullish Brent speculative positions described by Bloomberg.",
     "refs": [
-     0,
+     1,
      4
     ]
    },
    "watch": {
-    "text": "Official maritime navigation advisories regarding Hormuz and diplomatic measures on regional maritime security following talks between US and Qatari leaders.",
+    "text": "Subsequent tanker tracking and market reports from shipbrokers like Banchero Costa and Affinity will indicate whether vessel flows further degrade.",
     "refs": [
-     4,
-     5
+     1,
+     2
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMU13b2NGX3pqb2NSWFN4Zm1kcW10MjFzRnFFQzE0RnV2cjJ0ZVVYZmE3Z21iQVJGVlNVT292QWV6YndPTE9HanRNUVdFcXAzcks1b2I5RGdoUVB1QW83dThINC12MHg4REk5cURCcnNLbFFpd2VTNFZXeFdtTkVrNDR0eWswMG14N0lDVVVIcw?oc=5",
+   "title": "Iranian President Says Iran Is Ready for Dialogue with US",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-04T22:02:58Z"
+  },
+  {
+   "url": "https://www.hellenicshippingnews.com/us-lng-exports-surge-as-qatars-market-share-collapses-amid-hormuz-disruptions/",
+   "title": "US LNG Exports Surge as Qatar’s Market Share Collapses Amid Hormuz Disruptions",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-04T22:00:59Z"
+  },
+  {
+   "url": "https://www.hellenicshippingnews.com/affinity-tanker-weekly-4-december-2026/",
+   "title": "Affinity Tanker Weekly, 4 December 2026",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-04T22:00:50Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY1QtTXc1VTN3aFVxLUtwVzE2Q2Z6OUVFZDNBMTRxZXlBcUptN2VYc0NOVUx6ZnE2NndqX19zZ0VyQmlSQUthNGQyY1FQVWtxb2syQl91UXU1YXl5Snl1WHlLdGE5QUhTc1UtZUM1Q1c1bVNtVnhkaXc3dE9xazR3UFdVMEZDSlNOTHJiNThLak54NU00MUF0am93bnh4dDFObUJV?oc=5",
+   "title": "Qatar’s emir and Trump discuss maritime security and Gaza",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-04T21:57:29Z"
+  },
+  {
    "url": "https://www.bloomberg.com/news/articles/2026-12-04/hedge-funds-add-bullish-oil-bets-at-fastest-pace-in-four-months",
    "title": "Hedge Funds Add Bullish Oil Bets at Fastest Pace in Four Months",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-04T21:36:32Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-army-chief-meets-hezbollah-lawmaker-amid-fourth-day-tense",
-   "title": "Lebanese army chief meets Hezbollah lawmaker amid fourth day of tense protests",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-04T21:26:26Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd0pkTmwtNVk4R0NRWjR5eWI5WVQ2czM4czBBRmROaGwtMTFtcmVVRjZKWW11WGxPUWZYSThHalgxVlJjcmt0WkJ1a1B2UnRtWTdmTjZiZ0k0dlV6dFZGNmw3Y1VFQnFzY3VTcDg2NFlqUlRwMjhiZWUya2IwMlFkWlJ5VzNWclZkb0hTSUJ0VTZZRFAyZzhNTVRCMXBGdG1uc2diTUtXZ1h3dzV0OGZCRFAzREVqVnU4SGc?oc=5",
-   "title": "Hezbollah Steps Up Pressure on Government as Political Figures Rally Behind Salam",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-04T21:22:30Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/4/is-hezbollah-losing-its-ability-to-get-what-it-wants-in-lebanon?traffic_source=rss",
-   "title": "Is Hezbollah losing its ability to get what it wants in Lebanon?",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-04T21:04:24Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQlpEZHdVXzVuR1VEeUg1aGtwa0cxeUx2ejU0V21hekNXNlBPbnJZeTJndEUtekp2VGhQZ00zalpQZS1SY1FxOUkyQ2xXT1pnWE1hSTRDbFdCWVRiQ1A3d2ozQ2RiUXQzN3NmYnFteFd6U1lJVHF5VGhJbjZNR1dSOTJjWFdESlcxWDFXQjVKN2hGOS0yLXNKeTJRUzc4ZHAyWGd4bXE0RGpYcmNmWEh0OGs3aEpJQm1JQWdfbmZCMWN0akM3bGw0?oc=5",
@@ -85,16 +91,10 @@
    "publishedAt": "2026-12-04T20:52:03Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/qatars-emir-trump-discuss-regional-diplomacy-maritime-security-and-gaza",
-   "title": "Qatar's emir, Trump discuss regional diplomacy, maritime security and Gaza",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-04T20:46:41Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNVJhVWU1V2tXYXlNQ0F1TFN1UU54WG9tSmZreDdvczZ4QmkzTFU5bDM4WEF1M20tUThEbHRRRkZDOGpROF84bEFaYkZyMU5aWTY3LXREdnZxeEdrTWVSejlPbExRNnRLTXlSWGRvV09pY0d1UFVlQXYxNlNEelZiS0lINklNSlJQblhzVnZwLTFtRlZ0RldXTWJBcWMxVW5tNk9qRGVQamxpVU83bmdROElLUzRtcjJwbUpj0gHAAUFVX3lxTE9XWXJrcjFkTjlkZGVRV1cwdEp0bGVZc2ZNSVFqNzAzN2h1bHc0cVM4bmcweUdrdUs1QmRNQlMzWWZnLVpFbG93Rmc4Mmp4Rkw1QUN3LWkxb3AzWGhtNWJoN18tU2RaWWw5RThDanhiSVl1c3ZucXZFNHFwT25rNS13b2lwMVVxcWt2ZTJnN1ZDTXRhRzNnWFY2Rmo2OW1ULXQtd09RT0hNY3hvVV9zcHVHSXo0Qk1ycl9hQnpVVDF2eg?oc=5",
-   "title": "A longtime ally, Lebanon’s speaker Berri distances himself from Hezbollah amid US pressure",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-04T20:45:48Z"
+   "url": "https://www.aljazeera.com/news/2026/12/4/iran-seeks-collective-cooperation-as-it-hosts-eco-summit-months-into-war?traffic_source=rss",
+   "title": "Iran seeks collective cooperation as it hosts ECO summit months into war",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-04T20:05:19Z"
   }
  ]
 }
