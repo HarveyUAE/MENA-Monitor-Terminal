@@ -1,88 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T12:31:03Z",
- "expiresAt": "2026-12-04T15:31:03Z",
+ "generatedAt": "2026-12-04T13:30:53Z",
+ "expiresAt": "2026-12-04T16:30:53Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese politics tested by Hezbollah protests and US pressure",
+   "headline": "Lebanese Political Fractures Emerge Over Disarmament",
    "what": {
-    "text": "According to Iran International, Hezbollah staged protests over member prosecutions, while Reuters reported a key ally pulled back under foreign pressure.",
+    "text": "Al-Monitor and Arab News reported Parliament Speaker Nabih Berri distanced himself from Hezbollah amid disarmament pressure, as the group organized anti-government protests.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If reported US sanction threats against Lebanese officials are enacted, cross-sectarian political pacts could fracture and drive wider unrest.",
+    "text": "If political divisions over disarmament widen, Lebanon's governing coalition could face heightened domestic gridlock and potential street-level instability.",
     "refs": [
-     1,
-     2
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Official notices of US sanctions targeting Lebanese figures or judicial updates on members facing explosives charges.",
+    "text": "Subsequent announcements by Lebanese political leaders regarding disarmament and the progression of anti-government protest actions.",
     "refs": [
-     1,
-     2
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Gulf tanker attacks face headwind from US crude inventory growth",
+   "headline": "Tanker Security Incidents Weigh on Gulf Maritime Trade",
    "what": {
-    "text": "Ahram Online reported three tankers hit mines, while OilPrice reported Hormuz attacks buoyed crude buyers until rising US inventories curtailed gains.",
+    "text": "Middle East Eye and UKMTO reported a tanker fire off Fujairah injuring crew, while OilPrice reported tanker attacks near the Strait of Hormuz influenced oil markets.",
     "refs": [
      0,
-     4
+     5
     ]
    },
    "why": {
-    "text": "If repeated maritime attacks disrupt Gulf chokepoints, shipping insurance costs could climb even as higher US supply dampens global price spikes.",
+    "text": "If shipping security deteriorates near the Strait of Hormuz, maritime freight and insurance costs could escalate, even as record US crude output dampens oil prices.",
     "refs": [
-     0,
-     4
+     1,
+     5
     ]
    },
    "watch": {
-    "text": "Further government notices on tanker mine incidents or upcoming official U.S. inventory data releases.",
+    "text": "Subsequent UKMTO security advisories and official determinations regarding the cause of the Fujairah tanker fire.",
     "refs": [
      0,
-     4
+     2
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/crew-injuries-ship-catches-fire-uaes-fujairah",
+   "title": "Crew injuries as ship catches fire off UAE's Fujairah",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T13:19:36Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaXVHMFkyX1lzOXJqeURHSVA4Uzlnc0M3UF9PTXFGbDFjbmxQTjUycWhMY2VZZ1NhTmt4d2JRSnNPNlpTbV9vUmUzUGNTblczTW1UNXRpRHhTell4RjRFYng0a0duNTRBaHRUcVlxeXRzTEFoYUZoQWtPU3QwdXZWSFBSR2lIOXA2M3kyWFFpbHBSdUk5ME85UkM4VG55VnlaZ01WLUp4ZjZOMXVPZmhvLVRvYXF6UQ?oc=5",
+   "title": "Oil Prices Extend Decline as US Output Hits Record Despite Gulf Security Risks",
+   "publisher": "IranWire (via Google News)",
+   "publishedAt": "2026-12-04T13:12:40Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#ad652224-c814-4840-8058-2c431bf59637",
+   "title": "UKMTO #230 · Suspicious Activity · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-04T12:52:37Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQVdlYXNlV2JkZzhvME5HNURtQ1ktM0FIaXh0ck45ckdSM3k0WHBVUG9WakhCSEtIUTFfZFdtVXRTdzYyLVBtU01jQ0FaQzNLMHJkckE5N0JxTzJJc1loRGNtbTRLcVRzQkhTWUtSNWZpTngxeUJXV19lczN4QTFxakFoVEJfbVBuRjB0Q21nc1IxR2p6VWpQSzY5VVE0VVZIVnJFWUIzM1hpZXNIdzdYcnVjUFljNjR1SUFYd2JUXzdXdzBkOFVn?oc=5",
+   "title": "Anti-government protesters gather across Lebanon in ‘day of rage’ called by Hezbollah",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-04T12:49:00Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/top-ally-distances-himself-lebanons-hezbollah-us-and-saudi-pressure",
+   "title": "Top ally distances himself from Lebanon's Hezbollah as US and Saudi up pressure",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-04T12:46:31Z"
+  },
+  {
    "url": "https://oilprice.com/Energy/Energy-General/Oil-Markets-Torn-Between-Tanker-Attacks-and-Record-US-Production.html",
    "title": "Oil Markets Torn Between Tanker Attacks and Record U.S. Production",
    "publisher": "OilPrice",
    "publishedAt": "2026-12-04T12:30:00Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-parliament-speaker-berri-threatened-us-sanctions-over-hezbollah",
-   "title": "Lebanese parliament speaker Berri threatened with US sanctions over Hezbollah disarmament: Reuters",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-04T12:21:03Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612044234",
-   "title": "Hezbollah's street protests test Lebanon's drive to end Iran's grip",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-04T12:08:48Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWDc1R1VxM0hHd3IybHRiaVN1MTZQVHVIdnZvTjFaUE1HN2YyZWFkdjUwYmE0eERPWFRBek5WLXl6TnNybldiLXRZYzlXbWtNLXpDNDh6aUJhQzhpS1dmdk1hckFQb3o5ZlN4MU9tQXAxaDBSSVRjNnBUWVBnWGt3dmt3WVNZRFNpekVLUVgzbm5fd1VBRnc0bVVkMXJpVC1VR3g4OG84dUVJTktUcWRXVjQ1b0hjTURwbWRFYg?oc=5",
-   "title": "Top ally distances himself from Lebanon's Hezbollah as US and Saudi up pressure",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-04T11:52:30Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAxMS1uRlpOUGx0SFRsTGJNQTQxLWs5NjdNMGM2N0dsa1RiQy1VRlBnVFBRSWdmTEYyRkVnQ0VSTlVaa0F3VFMtNFB6ajdLU3hENVRiZ1FYajI?oc=5",
-   "title": "Iran reports three tankers hit mines as Tehran hosts 10-nation summit defying US sanctions - Region - World",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-04T11:13:37Z"
   }
  ]
 }
