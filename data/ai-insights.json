@@ -1,94 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T13:30:53Z",
- "expiresAt": "2026-12-04T16:30:53Z",
+ "generatedAt": "2026-12-04T14:30:46Z",
+ "expiresAt": "2026-12-04T17:30:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese Political Fractures Emerge Over Disarmament",
+   "headline": "Israel Weighs Iran Conflict Risks as Syria Buffer Zone Clashes Flare",
    "what": {
-    "text": "Al-Monitor and Arab News reported Parliament Speaker Nabih Berri distanced himself from Hezbollah amid disarmament pressure, as the group organized anti-government protests.",
+    "text": "The New Arab reported Israel is assessing risks of a new conflict with Iran amid US tensions, while Middle East Eye reported Israeli military helicopters attacked armed suspects in southern Syria.",
     "refs": [
-     3,
-     4
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If political divisions over disarmament widen, Lebanon's governing coalition could face heightened domestic gridlock and potential street-level instability.",
+    "text": "If cross-border skirmishes escalate, active hostilities in southern Syria could aggravate strategic differences between Washington and Tel Aviv regarding military readiness.",
     "refs": [
-     3,
-     4
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Subsequent announcements by Lebanese political leaders regarding disarmament and the progression of anti-government protest actions.",
+    "text": "Further operational notices from the IDF on buffer zone suspects or diplomatic readouts concerning US-Israel discussions will indicate if hostilities intensify.",
     "refs": [
-     3,
-     4
+     0,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Security Incidents Weigh on Gulf Maritime Trade",
+   "headline": "US Blockade Pressures Iranian Oil as Inventory Gains Offset Price Fallout",
    "what": {
-    "text": "Middle East Eye and UKMTO reported a tanker fire off Fujairah injuring crew, while OilPrice reported tanker attacks near the Strait of Hormuz influenced oil markets.",
+    "text": "Iran International reported a US naval blockade has choked Iranian oil exports, while Reuters reported oil prices declined as increasing US inventories offset Middle East disruptions.",
     "refs": [
-     0,
-     5
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If shipping security deteriorates near the Strait of Hormuz, maritime freight and insurance costs could escalate, even as record US crude output dampens oil prices.",
+    "text": "If maritime oil shipments remain restricted by the blockade, overland commerce may expand, while shifting crude inventories could continue to temper broader market supply reactions.",
     "refs": [
-     1,
-     5
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent UKMTO security advisories and official determinations regarding the cause of the Fujairah tanker fire.",
+    "text": "Future trade statements from Economic Cooperation Organization members and US inventory updates cited by Reuters will show how supply channels and market balances adjust.",
     "refs": [
-     0,
-     2
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/crew-injuries-ship-catches-fire-uaes-fujairah",
-   "title": "Crew injuries as ship catches fire off UAE's Fujairah",
+   "url": "https://www.newarab.com/news/israel-preps-possible-new-war-iran-amid-us-tensions",
+   "title": "Israel preps for possible new war with Iran amid US tensions",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-04T14:12:49Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-attack-helicopters-stike-southern-syria",
+   "title": "Israeli military helicopters attack southern Syria",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-04T13:19:36Z"
+   "publishedAt": "2026-12-04T14:12:20Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaXVHMFkyX1lzOXJqeURHSVA4Uzlnc0M3UF9PTXFGbDFjbmxQTjUycWhMY2VZZ1NhTmt4d2JRSnNPNlpTbV9vUmUzUGNTblczTW1UNXRpRHhTell4RjRFYng0a0duNTRBaHRUcVlxeXRzTEFoYUZoQWtPU3QwdXZWSFBSR2lIOXA2M3kyWFFpbHBSdUk5ME85UkM4VG55VnlaZ01WLUp4ZjZOMXVPZmhvLVRvYXF6UQ?oc=5",
-   "title": "Oil Prices Extend Decline as US Output Hits Record Despite Gulf Security Risks",
-   "publisher": "IranWire (via Google News)",
-   "publishedAt": "2026-12-04T13:12:40Z"
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONkQySE9TYkNFeFB2S0ZZTFV5T1JQQmEzelpJb3hHcU80QlZoSkZzQWVPNW9jR3NOMmIyUUJONVRxdmVaa08wOWVQRmhKbTkwby1JVXVWOHZxc2cwcUkxS2NmZ1VzemNBclZLNHFkd3pENHhFNnExRG9RS0xrTFd5cDFJbXlmN0w4YVowZEQtWDRLMno5eHBkSHJaS3l0WktnNzdkWXo2OG4tTzBneXB2VUVocEhyejlKVUdpd1R0cTAzMkdNQ21tTDNDZw?oc=5",
+   "title": "IDF says some of 6 gunmen who entered south Syria buffer zone killed; incident ongoing",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-04T13:55:48Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#ad652224-c814-4840-8058-2c431bf59637",
-   "title": "UKMTO #230 · Suspicious Activity · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-04T12:52:37Z"
+   "url": "https://www.iranintl.com/en/202612040939",
+   "title": "ECO summit will not rescue Iran's sinking economy",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-04T13:54:28Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQVdlYXNlV2JkZzhvME5HNURtQ1ktM0FIaXh0ck45ckdSM3k0WHBVUG9WakhCSEtIUTFfZFdtVXRTdzYyLVBtU01jQ0FaQzNLMHJkckE5N0JxTzJJc1loRGNtbTRLcVRzQkhTWUtSNWZpTngxeUJXV19lczN4QTFxakFoVEJfbVBuRjB0Q21nc1IxR2p6VWpQSzY5VVE0VVZIVnJFWUIzM1hpZXNIdzdYcnVjUFljNjR1SUFYd2JUXzdXdzBkOFVn?oc=5",
-   "title": "Anti-government protesters gather across Lebanon in ‘day of rage’ called by Hezbollah",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-04T12:49:00Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/top-ally-distances-himself-lebanons-hezbollah-us-and-saudi-pressure",
-   "title": "Top ally distances himself from Lebanon's Hezbollah as US and Saudi up pressure",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-04T12:46:31Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Energy-General/Oil-Markets-Torn-Between-Tanker-Attacks-and-Record-US-Production.html",
-   "title": "Oil Markets Torn Between Tanker Attacks and Record U.S. Production",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-04T12:30:00Z"
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
+   "title": "Oil extends decline as rising US inventories offset Middle East disruptions",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-04T13:44:25Z"
   }
  ]
 }
