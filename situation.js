@@ -77,6 +77,11 @@
     const evidenceLink = (title, url) => validUrl(url) ?
       `<a href="${esc(validUrl(url))}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title);
     const visibleEvents = () => snapshot?.events || [];
+    const eventByUrls = (urls,curatedOnly) => {
+      if (curatedOnly && !snapshot?.curatedOnly) return undefined;
+      const keys=new Set(urls.map(validUrl).filter(Boolean));
+      return visibleEvents().find(event=>event.reports.some(row=>keys.has(validUrl(row.url))));
+    };
     const filtered = state => visibleEvents().filter(ev => {
       const earliest = Date.now() - windows[state.window] * 36e5;
       const latest = Date.parse(ev.materialReportAt || ev.latestReportAt);
@@ -284,7 +289,6 @@
     function setWatchScope(scope) {
       watchScope = scope;
       $watchScopes.querySelectorAll("[data-watch-scope]").forEach(control=>control.setAttribute("aria-pressed",String(control.dataset.watchScope===scope)));
-      if (scope === "sanctions") $watchWindow.value = "7d";
     }
     function syncScopeFromHash() {
       if (location.hash.split("/")[0] !== "#overview" || location.hash.split("/")[1] === "live-tv") return false;
@@ -451,10 +455,12 @@
       load:()=>!snapshot || Date.now()-lastAttempt>300000 ? refresh() : loading || Promise.resolve(),
       byId:(id,curatedOnly)=>!curatedOnly || snapshot?.curatedOnly ?
         visibleEvents().find(event=>event.id===id) : undefined,
-      byUrls:(urls,curatedOnly)=>{
-        if (curatedOnly && !snapshot?.curatedOnly) return undefined;
-        const keys=new Set(urls.map(validUrl).filter(Boolean));
-        return visibleEvents().find(event=>event.reports.some(row=>keys.has(validUrl(row.url))));
+      byUrls:eventByUrls,
+      whyForReports:(lead,urls,curatedOnly)=>{
+        const event=eventByUrls([lead],curatedOnly)||eventByUrls(urls,curatedOnly);
+        if(!event)return null;
+        const why=insightFor(event)?.why;
+        return {scope:event.scope,text:why?.refs?.length ? why.text : ""};
       },
       describe, refresh,
       following:scope=>{

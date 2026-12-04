@@ -19,23 +19,23 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 The browser checks the full wire and the edge fast feed in parallel every three minutes while visible. A manual check also tries seven existing publisher feeds through the [Hexlet All Origins RSS relay](https://github.com/Hexlet/hexlet-allorigins) when the edge feed is unavailable. Automatic checks use the relay if the last successful full collection is at least nine minutes old or the full check is degraded. The wire labels the coverage and check time, while each story keeps its publisher timestamp.
 
-**Regional Watch** is the main workspace. It brings together the dated energy, FX and shipping tape, the regional map, Latest and Priority news, theatre severity, the risk brief, sourced developments, chokepoints, triggered alerts, the calendar and scenario probabilities. Use **Panels** to arrange the cards in place. The Live TV panel plays the scope-matched channel muted on request and stops when you leave the view. Markets carries the full chart tape, and the Chokepoints card links to transit observations under Market drivers and calendar. Country news is available from Countries, and the ticker is under News. Each workspace uses the same header, action controls and panel spacing, with automatic, light and dark color schemes.
+**Today** leads with a short regional briefing and an interactive map. A first visit shows the last 24 hours. After you mark the change log reviewed, Today uses that review as its starting point. Use **Explore map** to open the selected region and time window on the full map. **Desk panels** opens the full change log, market tape, theatre levels, Developments, Live TV and the regional wire. Use **Arrange panels** to move the configurable cards.
 
 The wire focuses on geopolitical developments and material changes to trade, energy, capital flows and economic statecraft. Watch opens on Priority, which favors stronger sourcing and a mix of theatres. It shows jurisdiction mentions, source context where available, and links to primary records. Latest remains chronological. Routine financial supervision and compliance coverage is excluded, while sanctions, export controls and consequential market-access changes are retained. Event coverage supports copying a dated evidence note, and Situation links published scenario indicators to explicitly related corridors.
 
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
 The wire collects directly from The Africa Report and MEED’s Algeria and Morocco feeds, with a publisher-specific Google News feed for Sudan Tribune. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
 
-Open a headline for its original publisher, publication time, and linked evidence. The reader shows other reporting on the same event and keeps theatre background in an expandable section. Full coverage puts primary records first within the source list and shows when published reports share an identified origin.
+Open a headline for the event briefing, linked evidence and the original publisher. Primary records appear first, and the reporting timeline identifies shared origins where available. **Quick read** in News opens the compact reader.
 
 
 Full coverage opens with a return link to the workspace that led to it. Back navigation restores the reading position and keyboard focus. Charts opened from an event return to the briefing when dismissed. The wire can render while secondary research, analysis and TV snapshots load. Headline, Situation and commodity refresh jobs run in independent queues and retry competing snapshot pushes.
 
 ## Following
 
-Open **Watch → Following** to follow the Strait of Hormuz, the Red Sea and Suez, or Gulf sanctions. Each topic shows its source coverage and the last seven days of developments. **Mark all reviewed** marks activity through the displayed source check. The next visit opens on **Since last review**, where new events and material changes to existing events appear. The **Latest** filter restores the seven-day list.
+Follow the Strait of Hormuz, the Red Sea and Suez, or Gulf sanctions from Today, a matching briefing, or **Watchlist**. Each topic shows its source coverage and the last seven days of developments. **Mark all reviewed** marks activity through the displayed source check. The next visit opens on **Since last review**, where new events and material changes to existing events appear. The **Latest** filter restores the seven-day list.
 
-Use **Save briefing** on a Full coverage page to return to it under **Following → Saved briefings**. Saved entries and topic review times stay in the current browser. Links follow the underlying event archive windows. The separate News bookmark filter remains available from Saved briefings.
+Use **Save briefing** on a Full coverage page to return to it under **Watchlist → Saved briefings**. Saved entries and topic review times stay in the current browser. Links follow the underlying event archive windows. The separate News bookmark filter remains available from Saved briefings.
 
 ## Full coverage and commodity prices
 

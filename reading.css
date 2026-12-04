@@ -15,7 +15,7 @@ html.term :is(.overlay-body .lead, .overlay-body .bsec p, .workspace-reading .bs
 }
 html.term .overlay-title #drTitle { font-size: clamp(1.05rem, 1rem + .35vw, 1.26rem); line-height: 1.35; }
 html.term .price-panel h2, html.term .price-card h2, html.term .event-block h2 { font-size: 1.125rem; line-height: 1.3; }
-a.wire-coverage { font-weight: 650; }
+.wire-coverage { font-weight: 650; }
 a.sit-row { text-decoration: none; }
 :where(a, button):focus-visible { outline-offset: 3px; }
 .event-brief .workspace-head, .event-paper { max-width: 880px; margin-inline: auto; }
@@ -177,7 +177,13 @@ html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta { flex-wrap
 html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: none; }
 html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta time { order: -1; }
 html.term[data-density="compact"] #topNews > .item .meta > span:not(.pill) { overflow: hidden; text-overflow: ellipsis; max-width: 12rem; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item:hover .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: inline-flex; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item:is(:hover,:focus-within) .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: inline-flex; }
+@media (max-width: 640px), (hover: none) {
+  html.term[data-density="compact"] #feed > .item { grid-template-columns: minmax(0,1fr); }
+  html.term[data-density="compact"] #feed > .item .meta { flex-wrap: wrap; white-space: normal; overflow: visible; }
+  html.term[data-density="compact"] #feed > .item .meta > :is(.wire-coverage, [data-save]) { display: inline-flex; }
+  html.term[data-density="compact"] #feed > .item:is(:hover,:focus-within) .meta > :is(.pill, .label, .major, .mute) { display: none; }
+}
 html.term[data-density="compact"] .watch-grid { grid-template-rows: clamp(320px, 38vh, 400px); }
 html.term .watch-tape #watchMarket button[data-stale="dated"] { opacity: .72; }
 html.term .watch-tape #watchMarket button[data-stale="dated"] strong { color: var(--mute); }

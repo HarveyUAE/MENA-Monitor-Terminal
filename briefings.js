@@ -74,7 +74,7 @@
     const articleTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':''}>${esc(row.title)}</span>`;
     const link = (row,label,button=false) => {
       const url = safeUrl(row.url);
-      return url ? `<a${button?' class="btn pri"':""} href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
+      return url ? `<a${button?' class="btn"':""} href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
     };
     const origin = row => row.origin || (row.kind==="official" ? row.publisher : "");
     const originCount = rows => new Set(rows.map(origin).filter(Boolean)).size;
@@ -90,14 +90,23 @@
       }
       return {};
     }
-    function wireModel(group, archive, requestedUrl) {
-      const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
-      const sources = group.items.map(row=>({
+    function wireSource(row) {
+      return {
         title:row.title, url:row.url, publisher:row.source, publishedAt:row.t,
         summary:row.summary,
         origin:reportingOrigin(row), kind:row.label==="official"?"official":"report",
         language:/[\u0600-\u06ff]/.test(row.title)?"ar":"en"
-      }));
+      };
+    }
+    function publishedGroup(urls, items) {
+      const matchedUrls = new Set(urls.map(canonicalUrl).filter(Boolean));
+      const keys = new Set(items.flatMap(row => row.eventKey && matchedUrls.has(canonicalUrl(row.url)) ? [row.eventKey] : []));
+      if (!keys.size) return [];
+      return items.filter(row => keys.has(row.eventKey)).flatMap(retainNews);
+    }
+    function wireModel(group, archive, requestedUrl) {
+      const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
+      const sources = group.items.map(wireSource);
       const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
       const official = [...new Map([...known,...sources.filter(row=>row.kind==="official")].map(row=>[row.url,row])).values()];
       return {
@@ -115,10 +124,14 @@
         significance:lead.why,
       };
     }
-    function situationModel(event, archived) {
+    function situationModel(event, archived, published) {
       const info = situation.describe(event);
+      const urls = event.reports.map(row => row.url);
+      const sources = [...new Map([
+        ...publishedGroup(urls, published).map(wireSource), ...event.reports
+      ].map(row => [canonicalUrl(row.url) || row.url, row])).values()];
       return {...info, archived, topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
-        publishedAt:event.publishedAt, sources:event.reports, official:event.reports.filter(row=>row.kind==="official"),
+        publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         impl:info.implInput};
     }
     function renderTimeline(sources) {
@@ -198,15 +211,15 @@
       const pilot=hash.startsWith("#event/situation/");
       const origin=terminalFlow.coverageReturn();
       back.href=origin?.hash || (pilot ? "#situation/"+model.topic+"/7d" : "#wires");
-      back.textContent=origin ? "Back to "+origin.label : pilot ? "Situation" : "News";
+      back.textContent="Back to "+(origin?.label || (pilot ? "Situation" : "News"));
       copyLink.hidden=false;
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       const lead=model.sources.find(row=>row.url===model.leadUrl);
       body.innerHTML=`<article class="card event-paper">
         <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${model.archived?"<span>Archived coverage</span>":""}</div>
-        ${lead?`<div class="story-actions">${link(lead,"Open original",true)}</div>`:""}
         <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
         ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
+        ${lead?`<div class="story-actions">${link(lead,"Original source",true)}</div>`:""}
         ${renderSources(model)}
         ${model.market?'<section class="event-block"><h2>Market context</h2><div id="eventMarketData">Loading benchmark data…</div></section>':""}
         ${model.context || ""}<div id="eventRelated">${renderRelated(model)}</div>
@@ -221,11 +234,13 @@
         if (revision===generation && hash===location.hash) document.getElementById("eventMarketData").innerHTML=market;
       }
     }
-    async function getWire(groupUrl, curatedOnly) {
+    async function getWire(groupUrl, curatedOnly, published) {
+      const ranked = publishedGroup([groupUrl], published);
+      const lead = ranked.find(row=>canonicalUrl(row.url)===groupUrl);
+      if (lead) return {group:{items:ranked,lead}};
       const group = curatedOnly ? null : wireGroup(groupUrl);
       if (group) return {group};
-      const feed = await readWire();
-      const current = [...(curatedOnly ? [] : liveNews()),...(feed?.items || [])];
+      const current = [...(curatedOnly ? [] : liveNews()),...published];
       const find = rows=>rows.find(row=>canonicalUrl(row.url)===groupUrl);
       let reference = find(current), archived = false;
       if (!reference) {
@@ -241,11 +256,11 @@
         }
       }
       if (!reference) return {};
-      const published = Date.parse(reference.t);
+      const referenceTime = Date.parse(reference.t);
       const rows = new Map();
       for (const item of current) {
         const key=canonicalUrl(item.url);
-        if (key && Math.abs(Date.parse(item.t)-published)<72*3600e3) {
+        if (key && Math.abs(Date.parse(item.t)-referenceTime)<72*3600e3) {
           const [accepted]=retainNews(item);
           if (accepted) rows.set(key,accepted);
         }
@@ -279,19 +294,20 @@
       onEvent(null);
       const origin=terminalFlow.coverageReturn();
       back.href=origin?.hash || (route.kind==="situation" ? "#situation" : "#wires");
-      back.textContent=origin ? "Back to "+origin.label : route.kind==="situation" ? "Situation" : "News";
+      back.textContent="Back to "+(origin?.label || (route.kind==="situation" ? "Situation" : "News"));
       body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';
       if (route.kind) {
         const situationReady=situation.load();
-        const curatedOnly=await preferPublishedNews();
-        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly):null,situationReady]);
+        const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire()]);
+        const published = Array.isArray(feed?.items) ? feed.items : [];
+        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly,published):null,situationReady]);
         if (revision!==generation || hash!==location.hash) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
-          if (event) return paint(situationModel(event,false),hash,revision);
+          if (event) return paint(situationModel(event,false,published),hash,revision);
           const archive=archivedPilot(await getArchive("situation"),curatedOnly);
           const match=archive.find(item=>item.id===route.id);
-          if (match) return paint(situationModel(match,true),hash,revision);
+          if (match) return paint(situationModel(match,true,published),hash,revision);
         } else {
           const {group, archived}=wire;
           if (revision!==generation || hash!==location.hash) return;

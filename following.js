@@ -251,11 +251,14 @@
       } catch { storageAvailable=false; }
       render();
       updateEvent();
+      document.dispatchEvent(new Event("mena:following-changed"));
     }
 
-    function followButton(id) {
+    function followButton(id,label) {
+      if (!isTopic(id)) return "";
       const selected=own(state.topics,id);
-      return `<button type="button" class="btn sm follow-button" data-follow-topic="${id}" aria-pressed="${selected}" aria-label="${esc("Follow "+topics[id].name)}">${selected?"Following":"Follow"}</button>`;
+      const text=label || (selected?"Following":"Follow");
+      return `<button type="button" class="btn sm follow-button" data-follow-topic="${id}" aria-pressed="${selected}" aria-label="${esc("Follow "+topics[id].name)}">${esc(text)}</button>`;
     }
 
     function updateEvent() {
@@ -437,8 +440,14 @@
       state=storedState();
       render();
       updateEvent();
+      document.dispatchEvent(new Event("mena:following-changed"));
     });
     enter();
-    return {onEvent(info) {currentEvent=info && eventLink.test(info.href)?info:null;updateEvent();}};
+    return window.MenaFollowing={
+      onEvent(info) {currentEvent=info && eventLink.test(info.href)?info:null;updateEvent();},
+      topicButton:followButton,
+      selectedTopics:()=>Object.keys(state.topics),
+      topicEvents:id=>isTopic(id) ? situation.following(id).events : [],
+    };
   };
 })();

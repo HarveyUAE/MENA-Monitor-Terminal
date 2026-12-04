@@ -1,11 +1,12 @@
 (() => {
   "use strict";
 
-  const routeLabels = {overview:"Watch",wires:"News",situation:"Situation",following:"Following",
-    map:"Map",theatres:"Theatres",scorecards:"Countries",countries:"Country data",brief:"Daily brief",reports:"Deep dives"};
+  const routeLabels = {overview:"Today",wires:"News",situation:"Situation",following:"Watchlist",
+    map:"Map",theatres:"Theatres",scorecards:"Country risk",countries:"Country data",brief:"Daily brief",reports:"Deep dives"};
   const rowSelector="[data-news-key]";
-  const focusTargets=["[data-save]","[data-rd]","a[href]","button"];
-  const listIds=["feed","rfeed","topNews","sitList"];
+  const focusTargets=["[data-save]","[data-rd]","[data-follow-topic]","a[href]","button"];
+  const listIds=["feed","rfeed","topNews","sitList","todayLead","todayLeadMore","todayEvents"];
+  const listSelector=listIds.map(id=>"#"+id).join(",");
   const keyedRow=(list,key)=>[...list.querySelectorAll(rowSelector)].find(row=>row.dataset.newsKey===key);
   const routeView=()=>document.querySelector(".view:not([hidden])");
   const positions=new Map();
@@ -19,7 +20,7 @@
     if(!element || !view?.contains(element))return null;
     const row=element.closest(rowSelector);
     if(row) {
-      const list=row.closest("ul,[id='sitList']");
+      const list=row.closest(listSelector);
       const action=focusTargets.find(selector=>element.matches(selector));
       if(list?.id && action) {
         return {list:list.id,key:row.dataset.newsKey,action,href:element.getAttribute("href")};
@@ -39,8 +40,9 @@
     if(key.key) {
       const list=document.getElementById(key.list);
       const row=list&&keyedRow(list,key.key);
-      return row&&[...(row.matches(key.action)?[row]:[]),...row.querySelectorAll(key.action)]
-        .find(node=>!key.href || node.getAttribute("href")===key.href);
+      if(!row)return null;
+      const actions=[...(row.matches(key.action)?[row]:[]),...row.querySelectorAll(key.action)];
+      return actions.find(node=>!key.href || node.getAttribute("href")===key.href) || actions[0];
     }
     return [...view.querySelectorAll("a[href]")].find(node=>node.getAttribute("href")===key.href);
   }
@@ -48,15 +50,15 @@
   function listPosition(list, preferredRow) {
     const top=list.scrollTop, rect=list.getBoundingClientRect();
     const header=document.querySelector(".terminal-bar")?.getBoundingClientRect().bottom || 0;
-    const pageAnchor=!top && list.scrollHeight<=list.clientHeight+1 &&
-      rect.top<header && rect.bottom>header && window.scrollY>0;
+    const pageAnchor=!top && list.scrollHeight<=list.clientHeight+1 && window.scrollY>0 &&
+      rect.bottom>header && (rect.top<header || (preferredRow && rect.top<window.innerHeight));
     if(top<=0 && !pageAnchor)return {top};
     const edge=pageAnchor?header:rect.top;
     const bottom=pageAnchor?window.innerHeight:edge+list.clientHeight;
     const preferred=preferredRow && list.contains(preferredRow) &&
       preferredRow.getBoundingClientRect().bottom>edge && preferredRow.getBoundingClientRect().top<bottom;
     const row=preferred ? preferredRow :
-      [...list.children].find(child=>child.dataset.newsKey && child.getBoundingClientRect().bottom>edge);
+      [...list.querySelectorAll(rowSelector)].find(child=>child.getBoundingClientRect().bottom>edge);
     return {top,pageAnchor,key:row?.dataset.newsKey,
       offset:row?row.getBoundingClientRect().top-(pageAnchor?0:rect.top):0};
   }
@@ -102,8 +104,13 @@
     const oldView=routeView();
     if(current && current.hash!==hash) {
       const lists=listIds.map(id=>document.getElementById(id)).filter(list=>oldView?.contains(list));
-      positions.set(current.key,{y:window.scrollY,focus:focusKey(origin,oldView),
-        lists:lists.map(list=>[list.id,listPosition(list)])});
+      const focus=focusKey(origin,oldView);
+      const preferred=origin?.closest(rowSelector);
+      const listPositions=lists.map(list=>[list.id,listPosition(list,list.id===focus?.list?preferred:null)]);
+      const anchor=listPositions.find(([id,state])=>id===focus?.list && state.pageAnchor && state.key) ||
+        listPositions.find(([,state])=>state.pageAnchor && state.key);
+      positions.set(current.key,{y:window.scrollY,focus,
+        lists:listPositions.filter(entry=>!entry[1].pageAnchor || entry===anchor)});
       if(positions.size>50)positions.delete(positions.keys().next().value);
     }
     const previous=current;

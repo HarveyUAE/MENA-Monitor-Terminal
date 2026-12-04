@@ -163,7 +163,7 @@
   }
   function mapHash() {
     const layers = state.preset || [...state.layers].join(".") || "none";
-    const current = state.view || HOME;
+    const current = state.view || (compact() ? compactView() : HOME);
     const {lat, lng} = mapReady ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
     const zoom = mapReady ? map.getZoom() : current.zoom;
     return `#map/${state.window}/${layers}/${lat.toFixed(2)},${lng.toFixed(2)},${zoom.toFixed(1)}`;
@@ -182,11 +182,12 @@
   const scopeViews = {
     all: {...HOME,bounds:MENA_BOUNDS,preset:"default"},
     hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
-    redsea: {center:[39.5,19],zoom:4.6,bounds:[[32,11],[45,30.5]],preset:"shipping"},
-    sanctions: {center:[48,26],zoom:4.2,bounds:[[34,12],[63,40]],preset:"conflict"},
+    redsea: {center:[39.5,21],zoom:4.3,bounds:[[32,11],[45,30.5]],preset:"shipping"},
+    sanctions: {center:[48,26],zoom:4.0,bounds:[[34,12],[63,40]],preset:"conflict"},
   };
   let watchScope = "all";
   let watchWindow = "24h";
+  const compactView = () => scopeViews[watchScope] || scopeViews.all;
 
   // ---------- watchlist (menaWatchlist.v1, written by the watchlist module) ----------
   const WATCH_KEY = "menaWatchlist.v1";
@@ -740,6 +741,14 @@
     if (e.key === "Escape" && popup && !e.defaultPrevented) { e.preventDefault(); popup.remove(); }
   });
 
+  function fallbackViewport() {
+    const width = 760, height = 410;
+    const focus = state.view || (compact() ? compactView() : HOME);
+    const scale = 7.65 * Math.pow(2,focus.zoom - HOME.zoom);
+    const project = ([lon,lat]) => [width/2+(lon-focus.center[0])*scale,height/2-(lat-focus.center[1])*scale];
+    const inside = ([x,y]) => x >= 0 && y >= 0 && x <= width && y <= height;
+    return {width, height, project, inside};
+  }
   function fallbackMap() {
     const fallback = $("mapFallback");
     if (mapReady) { fallback.hidden = true; return; }
@@ -748,11 +757,7 @@
       fallback.innerHTML = `<p class="empty">${checked ? "Regional map geometry is unavailable." : "Loading regional map…"}</p>`;
       return;
     }
-    const width = 760, height = 410;
-    const focus = state.view || HOME;
-    const scale = 7.65 * Math.pow(2,focus.zoom - HOME.zoom);
-    const project = ([lon,lat]) => [width/2+(lon-focus.center[0])*scale,height/2-(lat-focus.center[1])*scale];
-    const inside = ([x,y]) => x >= 0 && y >= 0 && x <= width && y <= height;
+    const {width, height, project, inside} = fallbackViewport();
     const points = (ring) => ring.map(pt=>project(pt).map(n=>n.toFixed(1)).join(",")).join("L");
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
@@ -808,7 +813,7 @@
       const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid slice"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Static map · up to 45 items · approximate locations</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid ${compact() ? "meet" : "slice"}"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Static map · up to 45 items · approximate locations</p>`;
     $("mapHome").hidden = false;
   }
 
@@ -937,7 +942,11 @@
   const inViewOnly = () => state.inView || compact();
   function visibleItems() {
     const all = timed();
-    if (!inViewOnly() || !mapReady) return all;
+    if (!inViewOnly()) return all;
+    if (!mapReady) {
+      const {inside, project} = fallbackViewport();
+      return all.filter(i => inside(project(i.pt)));
+    }
     const b = map.getBounds();
     return all.filter(i => b.contains(i.pt));
   }
@@ -1041,8 +1050,8 @@
   }
   function resetView(animate = true) {
     userMoved = false; state.view = null;
-    fitTarget = compact() ? (scopeViews[watchScope] || scopeViews.all).bounds : MENA_BOUNDS;
-    if (mapReady) fitTo(fitTarget, {animate}); else fallbackMap();
+    fitTarget = compact() ? compactView().bounds : MENA_BOUNDS;
+    if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
   view.addEventListener("change", e => {
@@ -1338,7 +1347,7 @@
     }
   }
   function applyWatchFilter(recenter) {
-    const target = scopeViews[watchScope] || scopeViews.all;
+    const target = compactView();
     state.window = watchWindow;
     if (recenter) {
       state.view = null; userMoved = false; fitTarget = target.bounds;

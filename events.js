@@ -5,7 +5,7 @@
  *   items,timeline,score}. When events[] is absent (older feed.json) the table degrades to the latest graded items.
  * Inputs: window.menaSiteJson (shared cached fetch, falls back to fetch), "mena:feed-updated" {items,events},
  *   "mena:watchlist", localStorage menaWatchlist.v1 (read only), window.MenaBriefings.wireHref (optional deep link).
- * Outputs: window.MenaEvents {render, latest, rowsFrom}; "mena:event-select" {event} when a row is expanded.
+ * Outputs: window.MenaEvents supplies ranked events and briefing links. "mena:event-select" carries an expanded event.
  * Severity is rule-based on the headline (see severity_of in fetch_feeds.py). It is not an analyst judgement. */
 (() => {
   "use strict";
@@ -72,8 +72,16 @@
 
   /* Rows from events[]; or, for a feed without events[], one row per story from the latest graded items. */
   function rowsFrom(feed) {
-    if (Array.isArray(feed?.events) && feed.events.length) return { rows: feed.events.slice(0, MAX_ROWS), degraded: false };
     const items = Array.isArray(feed?.items) ? feed.items : [];
+    if (Array.isArray(feed?.events) && feed.events.length) {
+      const leads = new Map(items.map(item => [JSON.stringify([item.eventKey, item.title]), item]));
+      const byUrl = new Map(items.map(item => [item.url, item]));
+      const rows = feed.events.slice(0, MAX_ROWS).map(ev => ({
+        ...ev,
+        lead: leads.get(JSON.stringify([ev.key, ev.title])) || ev.items?.map(url => byUrl.get(url)).find(item => item?.title === ev.title)
+      }));
+      return { rows, degraded: false };
+    }
     const rank = (x) => ("ABCDEF".indexOf((x.grade || "C")[0]) + 1 || 9);
     const cutoff = Date.now() - 36 * 3600 * 1000;
     const fresh = items.filter((x) => ms(x.t) >= cutoff && x.url && x.title);
@@ -91,7 +99,7 @@
         for (const m of members) grades[m.grade || "C3"] = (grades[m.grade || "C3"] || 0) + 1;
         const sorted = [...members].sort((a, b) => ms(a.t) - ms(b.t));
         return {
-          key: lead.eventKey || lead.story || lead.url, title: lead.title, theatre: lead.theatre, tag: lead.tag,
+          key: lead.eventKey || lead.story || lead.url, title: lead.title, theatre: lead.theatre, tag: lead.tag, lead,
           countries: lead.countries || [], entities: lead.entities || [], severity: lead.severity || 0,
           first: sorted[0].t, last: sorted[sorted.length - 1].t, size: members.length, grades,
           gradeMix: Object.keys(grades).sort().map((g) => grades[g] + "\u00d7" + g).join(" \u00b7 "),
@@ -103,21 +111,48 @@
     return { rows, degraded: true };
   }
 
+  function leadReport(ev) {
+    const tl = Array.isArray(ev.timeline) ? ev.timeline : [];
+    return ev.lead || tl.find(report => report.title === ev.title && safeUrl(report.url));
+  }
   function leadUrl(ev) {
     const tl = Array.isArray(ev.timeline) ? ev.timeline : [];
-    const hit = tl.find((t) => t.title === ev.title && safeUrl(t.url));
-    return safeUrl(hit?.url) || safeUrl(tl[0]?.url) || safeUrl((ev.items || [])[0]);
+    return safeUrl(leadReport(ev)?.url) || safeUrl(tl[0]?.url) || safeUrl(ev.items?.[0]);
   }
   function coverageHref(ev) {
-    try { return window.MenaBriefings?.wireHref?.(leadUrl(ev)) || ""; } catch { return ""; }
+    return window.MenaBriefings?.wireHref(leadUrl(ev)) || "";
+  }
+
+  const rankingStopWords = new Set(["after", "amid", "and", "before", "from", "into", "mideast", "news", "other", "reports", "said", "says", "that", "the", "with"]);
+  function headlineWords(title) {
+    const words = String(title).toLowerCase()
+      .replace(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\b/g, "")
+      .replace(/\b(?:hit|hits|struck|strikes?)\b/g, "strike")
+      .match(/[\p{L}]{3,}/gu) || [];
+    return new Set(words.filter(word => !rankingStopWords.has(word)).map(word => word.replace(/s$/, "")));
+  }
+  function distinctRows(ranked, limit = ranked.length) {
+    const selected = [];
+    for (const event of ranked) {
+      if (selected.length >= limit) break;
+      const words = headlineWords(event.title);
+      const same = selected.some(({event: prior, words: previous}) => {
+        if ((event.key && event.key === prior.key) || event.items?.some(url => prior.items?.includes(url))) return true;
+        if (event.theatre !== prior.theatre || Math.abs(ms(event.last) - ms(prior.last)) > 24 * 3600e3) return false;
+        const shared = [...words].filter(word => previous.has(word)).length;
+        return shared >= 4 && shared / Math.min(words.size, previous.size) >= .75;
+      });
+      if (!same) selected.push({event, words});
+    }
+    return selected.map(({event}) => event);
   }
 
   function rowHtml(ev, w) {
     const open = ev.key === expandedKey;
     const sev = Math.min(5, Math.max(0, Number(ev.severity) || 0));
-    const url = leadUrl(ev);
-    const title = url
-      ? `<a class="ev-title" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(ev.title)}</a>`
+    const href = coverageHref(ev);
+    const title = href
+      ? `<a class="ev-title" href="${esc(href)}">${esc(ev.title)}</a>`
       : `<span class="ev-title">${esc(ev.title)}</span>`;
     const countries = (ev.countries || []).slice(0, 4).map((c) => `<span class="ev-cc">${esc(c)}</span>`).join("");
     const th = THEATRES[ev.theatre] ? `<span class="ev-th">${esc(THEATRES[ev.theatre])}</span>` : "";
@@ -125,14 +160,15 @@
     const n = Number(ev.size) || 1;
     const sevText = sev ? `${sev}` : "\u2013";
     const sevName = sev ? `Severity ${sev} of 5, ${SEV_LABEL[sev]}` : "Severity not rated";
-    return `<li class="ev${open ? " open" : ""}${hit ? " hit" : ""}" data-key="${esc(ev.key)}" data-sev="${sev}">` +
+    const reportCount = n + (n === 1 ? " report" : " reports");
+    return `<li class="ev${open ? " open" : ""}${hit ? " hit" : ""}" data-key="${esc(ev.key)}" data-news-key="${esc(ev.key)}" data-sev="${sev}">` +
       `<div class="ev-row">` +
-      `<button type="button" class="ev-tg" aria-expanded="${open}" aria-label="${esc(sevName + ". " + n + (n === 1 ? " report" : " reports") + ". Show timeline")}" title="${esc(sevName + " (rule-based)")}">` +
-      `<span class="ev-sev s${sev}">${sevText}</span></button>` +
+      `<span class="ev-sev s${sev}" role="img" aria-label="${esc(sevName)}" title="${esc(sevName + " (rule-based)")}">${sevText}</span>` +
       `<time class="ev-age" datetime="${esc(ev.last)}" title="${esc("Latest report " + clock(ev.last))}">${esc(ago(ev.last))}</time>` +
       `${title}` +
       `<span class="ev-meta">${hit ? '<span class="ev-watch" title="Matches your watchlist">Watching</span>' : ""}${th}${countries}` +
-      `<span class="ev-mix" title="${esc("Grades of the " + n + " reports in this event")}">${esc(ev.gradeMix || "")}</span></span>` +
+      `<span class="ev-mix" title="${esc("Grades of the " + reportCount + " in this event")}">${esc(ev.gradeMix || "")}</span></span>` +
+      `<button type="button" class="ev-tg" aria-expanded="${open}" aria-label="${esc((open ? "Hide " : "Show ") + reportCount + " for " + ev.title)}" title="Reporting timeline">${n}<span aria-hidden="true">${open ? "−" : "⌄"}</span></button>` +
       `</div>${open ? detailHtml(ev) : ""}</li>`;
   }
 
@@ -157,8 +193,9 @@
   #${MOUNT_ID} .ev{border-top:1px solid var(--line,#ddd)}
   #${MOUNT_ID} .ev:first-child{border-top:0}
   #${MOUNT_ID} .ev.hit{box-shadow:inset 2px 0 0 var(--amber,#915000)}
-  #${MOUNT_ID} .ev-row{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;align-items:center;gap:0 6px;min-height:26px;padding:1px 4px 1px 2px}
-  #${MOUNT_ID} .ev-tg{all:unset;box-sizing:border-box;display:grid;place-items:center;width:26px;height:24px;cursor:pointer;border-radius:3px}
+  #${MOUNT_ID} .ev-row{display:grid;grid-template-columns:18px 34px minmax(0,1fr) auto auto;align-items:center;gap:0 6px;min-height:28px;padding:1px 4px}
+  #${MOUNT_ID} .ev-tg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:28px;min-height:26px;cursor:pointer;border:1px solid transparent;border-radius:3px;font-size:.75rem;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-tg:hover{border-color:var(--line,#ccc);color:var(--ink,#222)}
   #${MOUNT_ID} .ev-tg:focus-visible,#${MOUNT_ID} .ev-title:focus-visible{outline:2px solid var(--ink,#222);outline-offset:1px}
   #${MOUNT_ID} .ev-sev{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;border:1px solid var(--line,#ccc);font:650 .6875rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute,#555);background:var(--panel2,#f7f7f5)}
   #${MOUNT_ID} .ev-sev.s3{border-color:var(--amber,#915000);color:var(--amber,#915000)}
@@ -189,10 +226,14 @@
   #${MOUNT_ID} .ev-foot button:focus-visible{outline:2px solid var(--ink,#222);outline-offset:2px}
   #${MOUNT_ID} .ev-empty{padding:9px;color:var(--mute,#555)}
   @media (max-width:640px){
-    #${MOUNT_ID} .ev-row{grid-template-columns:26px 30px minmax(0,1fr);padding:3px 4px 3px 2px}
+    #${MOUNT_ID} .ev-row{grid-template-columns:18px 30px minmax(0,1fr) auto;padding:3px 4px}
     #${MOUNT_ID} .ev-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-    #${MOUNT_ID} .ev-meta{grid-column:3;flex-wrap:wrap;white-space:normal;margin-top:1px}
+    #${MOUNT_ID} .ev-meta{grid-column:3;grid-row:2;flex-wrap:wrap;white-space:normal;margin-top:1px}
+    #${MOUNT_ID} .ev-tg{grid-column:4;grid-row:1/3}
     #${MOUNT_ID} .ev-detail{padding-left:10px}
+  }
+  @media (pointer:coarse){
+    #${MOUNT_ID} .ev-tg{min-width:44px;min-height:44px}
   }`;
 
   function ensureStyle() {
@@ -222,12 +263,14 @@
     else foot.push(`${events.length} events ranked by severity, source diversity and recency`);
     if (asOf) foot.push("wire " + ago(asOf) + " ago");
     const toggle = events.length > VISIBLE ? `<button type="button" data-ev-more>${showAll ? "Show fewer" : "Show " + (events.length - VISIBLE) + " more"}</button>` : "";
-    el.innerHTML = `<ul class="ev-list" aria-label="Top events">${rows.map((ev) => rowHtml(ev, w)).join("")}</ul>` +
+    const html = `<ul class="ev-list" aria-label="Top events">${rows.map((ev) => rowHtml(ev, w)).join("")}</ul>` +
       `<div class="ev-foot"><span>${esc(foot.join(" \u00b7 "))}</span>${toggle}</div>`;
+    if (window.MenaTerminalFlow) window.MenaTerminalFlow.updateList(el, html);
+    else el.innerHTML = html;
     el.dataset.events = String(events.length);
   }
 
-  function ingest(feed, notify) {
+  function ingest(feed) {
     if (!feed || typeof feed !== "object") return;
     const r = rowsFrom(feed);
     events = r.rows;
@@ -236,6 +279,7 @@
     loaded = true;
     failed = false;
     render();
+    document.dispatchEvent(new Event("mena:events-updated"));
   }
 
   async function load() {
@@ -243,23 +287,34 @@
       ? () => window.menaSiteJson("data/feed.json", { maxAgeMs: 60000 })
       : () => fetch("data/feed.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
     try { ingest(await get()); }
-    catch { if (!loaded) { failed = true; render(); } }
+    catch {
+      if (!loaded && !failed) {
+        failed = true;
+        render();
+        document.dispatchEvent(new Event("mena:events-updated"));
+      }
+    }
   }
 
   function onClick(e) {
     const el = mount();
     if (!el || !el.contains(e.target)) return;
-    if (e.target.closest("[data-ev-more]")) { showAll = !showAll; render(); return; }
+    if (e.target.closest("[data-ev-more]")) {
+      showAll = !showAll;
+      render();
+      el.querySelector("[data-ev-more]")?.focus({preventScroll:true});
+      return;
+    }
     const tg = e.target.closest(".ev-tg");
     if (!tg) return;
     const li = tg.closest(".ev");
     const key = li?.dataset.key || "";
     expandedKey = expandedKey === key ? "" : key;
     render();
+    el.querySelector(`.ev[data-key="${CSS_escape(key)}"] .ev-tg`)?.focus({ preventScroll: true });
     if (expandedKey) {
       const ev = events.find((x) => x.key === expandedKey);
       if (ev) document.dispatchEvent(new CustomEvent("mena:event-select", { detail: { event: ev } }));
-      el.querySelector(`.ev[data-key="${CSS_escape(expandedKey)}"] .ev-tg`)?.focus({ preventScroll: true });
     }
   }
   const CSS_escape = (s) => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&"));
@@ -279,7 +334,8 @@
     timer = setInterval(() => { if (!document.hidden) { load(); } }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, latest: () => events.slice(), version: 1 };
+  window.MenaEvents = { render, rowsFrom, distinctRows, coverageHref, leadReport, leadUrl,
+    latest: () => events.slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 })();

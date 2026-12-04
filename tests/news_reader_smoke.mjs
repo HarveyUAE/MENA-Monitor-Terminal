@@ -37,7 +37,15 @@ try {
       items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
     await page.goto(new URL("#wires",base).href);
-    await page.locator("#feed .item").filter({hasText:"wheat import agreement"}).locator("[data-rd]").click();
+    const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
+    const headline = wheat.locator("a.t");
+    await headline.click();
+    await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
+    assert.equal(await page.locator(".event-list li").count(),2);
+    await page.getByRole("link",{name:"Back to News"}).click();
+    await headline.waitFor();
+    assert(await headline.evaluate(link=>document.activeElement===link));
+    await wheat.getByRole("button",{name:/Quick read/}).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("heading",{name:"Other reporting on this story"}).waitFor();
     assert.equal(await dialog.locator(".story-reports li").count(),1);
@@ -69,7 +77,7 @@ try {
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],
     ]) {
       const row = page.locator("#feed .item").filter({hasText:title});
-      await row.locator(".wire-coverage").click();
+      await row.locator("a.t").click();
       await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
       const timeline = page.locator(".event-list");
       assert.match(await timeline.textContent(),/BBC News/);

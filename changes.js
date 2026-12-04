@@ -1,8 +1,8 @@
 /* MENA Monitor change engine.
    Diffs the current desk, situation records, alert rules and wire against the stored baseline (menaSeen.v1)
-   and renders a ranked "since you last looked" log into #todayChanges and watchlist hits into #todayWatchlist.
-   Contracts: reads menaSeen.v1 / menaWatchlist.v1 / menaLastVisit, writes menaSeen.v1 and menaLastVisit on
-   "Mark all reviewed", emits mena:changes {count, items}. Every mount is optional; the module no-ops without it. */
+   and renders a ranked change log into #todayChanges and watchlist hits into #todayWatchlist.
+   "Mark all reviewed" stores the reviewed snapshot and advances the wire's separate visit timer.
+   Emits mena:changes {count, items, reviewedAt, available}. Every mount is optional. */
 (() => {
   "use strict";
 
@@ -12,6 +12,7 @@
   const DIMS = ["political", "security", "macro", "fx", "energy", "credit"];
   const LADDER = ["open", "conditional", "restricted", "closed"];
   const REFRESH_MS = 5 * 60 * 1000;
+  const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
   const COLLAPSED_ROWS = 12;
 
   const arr = v => (Array.isArray(v) ? v : []);
@@ -185,7 +186,8 @@
 
   function readSeen() {
     const v = lsGet(SEEN_KEY);
-    return v && typeof v === "object" && ts(v.at) ? v : null;
+    const at = ts(v?.at);
+    return at > 0 && at <= Date.now() ? v : null;
   }
 
   /* ---------- diff ---------- */
@@ -195,24 +197,19 @@
 
   function diff(cur, seen) {
     const items = [];
-    const derived = !seen;
-    const visit = ts(lsGet(VISIT_KEY)) || Date.now() - 12 * 3600e3;
-    const cutoff = derived ? visit : ts(seen.at);
-    let baselineDay = "";
-    const note = d => { if (d && (!baselineDay || d < baselineDay)) baselineDay = d; };
-    const add = item => items.push({ at: "", href: "", before: "", after: "", dir: "neutral", ...item });
+    const nowMs = Date.now();
+    const reviewedAt = seen ? ts(seen.at) : null;
+    const cutoff = reviewedAt || nowMs - FIRST_VISIT_MS;
+    const priorSnapshot = history => arr(history).filter(h => ts(h.d) > 0 && ts(h.d) <= cutoff).sort((a, b) => ts(a.d) - ts(b.d)).at(-1);
+    const add = item => {
+      if (!reviewedAt && !(ts(item.at) > cutoff && ts(item.at) <= nowMs)) return;
+      items.push({ at: "", href: "", before: "", after: "", dir: "neutral", ...item });
+    };
 
     /* scenario odds */
     for (const [setId, cases] of Object.entries(cur.scen)) {
       const meta = cur.meta["scen:" + setId] || {};
-      let base = null;
-      if (seen) base = obj(obj(seen.scen)[setId]);
-      else {
-        const hist = arr(meta.history).slice().sort((a, b) => String(a.d).localeCompare(String(b.d)));
-        const prior = hist.slice().reverse().find(h => Object.keys(cases).some(id => num(obj(h.p)[id]) != null && num(obj(h.p)[id]) !== cases[id]));
-        if (prior) { base = obj(prior.p); note(prior.d); }
-      }
-      if (!base) continue;
+      const base = seen ? obj(obj(seen.scen)[setId]) : obj(priorSnapshot(meta.history)?.p);
       for (const [id, now] of Object.entries(cases)) {
         const before = num(base[id]);
         if (before == null || before === now) continue;
@@ -234,10 +231,8 @@
       const prior = seen ? obj(obj(seen.scores)[id]) : null;
       let base = prior;
       if (!seen) {
-        const hist = arr(cur.meta.scores?.history).slice().sort((a, b) => String(a.d).localeCompare(String(b.d)));
-        const last = hist[hist.length - 1];
+        const last = priorSnapshot(cur.meta.scores?.history);
         base = last && obj(last.o)[id] != null ? { o: Number(obj(last.o)[id]) } : null;
-        if (base && base.o !== row.o) note(last.d);
       }
       if (!base) continue;
       const asOf = cur.meta.scores?.asOf;
@@ -260,7 +255,7 @@
     for (const [id, t] of Object.entries(cur.theatres)) {
       let before = null;
       if (seen) before = num(obj(obj(seen.theatres)[id]).level);
-      else if (t.prev != null && t.prev !== t.level && ts(t.changedAt) >= cutoff) { before = t.prev; note(isoDay(t.changedAt)); }
+      else if (t.prev != null && t.prev !== t.level && ts(t.changedAt) > cutoff) before = t.prev;
       if (before == null || before === t.level) continue;
       const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
       add({
@@ -305,7 +300,7 @@
     /* regulatory wire */
     const seenReg = seen ? new Set(arr(seen.regwire)) : null;
     for (const r of cur.regwire) {
-      const fresh = seenReg ? !seenReg.has(r.id) : ts(r.published) + 864e5 > cutoff;
+      const fresh = seenReg ? !seenReg.has(r.id) : ts(r.published) > cutoff;
       if (!fresh) continue;
       add({
         type: "reg", key: "reg:" + r.id, severity: /OFAC|UN|EU|HMT/i.test(r.regulator || "") ? 3 : 2,
@@ -339,9 +334,8 @@
     /* watchlist boost */
     for (const item of items) item.watch = watchHit(item);
     const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, reg: 6, cal: 7 };
-    const nowMs = Date.now();
     items.sort((a, b) => b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs));
-    return { items, derived, cutoff, baselineDay };
+    return { items, cutoff, reviewedAt };
   }
 
   function watchHit(item) {
@@ -358,7 +352,7 @@
 
   /* ---------- state ---------- */
   const S = { cur: null, diff: null, feed: null, expanded: false, seen: null, loaded: false, announce: "" };
-  let lastCount = -1;
+  const reviewedAt = () => S.seen ? ts(S.seen.at) : null;
   const painted = new WeakMap();
 
   async function load() {
@@ -383,10 +377,11 @@
     const items = (S.diff?.items || []).map(i => ({
       type: i.type, severity: i.severity, title: i.title, before: i.before, after: i.after, at: i.at, href: i.href, prov: i.prov || null,
     }));
-    if (items.length === lastCount && S.emitted === JSON.stringify(items.map(i => i.title + i.after))) return;
-    lastCount = items.length;
-    S.emitted = JSON.stringify(items.map(i => i.title + i.after));
-    document.dispatchEvent(new CustomEvent("mena:changes", { detail: { count: items.length, items } }));
+    const detail = { count: items.length, items, reviewedAt: reviewedAt(), available: !!S.cur };
+    const fingerprint = JSON.stringify(detail);
+    if (S.emitted === fingerprint) return;
+    S.emitted = fingerprint;
+    document.dispatchEvent(new CustomEvent("mena:changes", { detail }));
   }
 
   function markReviewed() {
@@ -435,8 +430,7 @@
 
   function baselineText(d) {
     if (!d) return "";
-    if (!d.derived) return "since your last review, " + clockText(S.seen.at);
-    return d.baselineDay ? `since the previous automated run (${dayText(d.baselineDay)})` : "since your last visit, " + clockText(d.cutoff);
+    return d.reviewedAt ? "since your last review on " + clockText(d.reviewedAt) : "in the last 24 hours";
   }
 
   function renderChanges() {
@@ -458,8 +452,7 @@
         body = `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>${items.length > COLLAPSED_ROWS
           ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
-      const note = d.derived ? `<p class="chg-note">No review baseline stored yet. Showing changes ${esc(baseline)}. Mark all reviewed to set your own baseline.</p>`
-        : `<p class="chg-note">Changes ${esc(baseline)}.</p>`;
+      const note = items.length ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
       const gaps = S.cur.meta.situationLoaded ? "" : '<p class="chg-note chg-warn">Primary records (UKMTO, OFAC) did not load, so they are not in this comparison.</p>';
       html = headerHtml(items.length) + note + gaps + body;
     }
@@ -474,23 +467,25 @@
   }
 
   function headerHtml(count) {
-    const disabled = count ? "" : " disabled";
+    const disabled = S.cur ? "" : " disabled";
     const outer = !!document.getElementById("todayChangesTitle");
     const countEl = document.getElementById("todayChangesCount");
     if (countEl) countEl.textContent = count == null ? "" : String(count);
-    return `<header class="chg-head${outer ? " chg-toolbar" : ""}">${outer ? "" : '<h2 class="chg-h">Changes since you last looked</h2>'}
+    return `<header class="chg-head${outer ? " chg-toolbar" : ""}">${outer ? "" : '<h2 class="chg-h">Change log</h2>'}
       ${count != null && !outer ? `<span class="chg-count" aria-label="${count} changes">${count}</span>` : ""}
       <span class="chg-actions">
         <button type="button" class="btn sm" data-chg-action="digest-copy"${S.cur ? "" : " disabled"}>Copy digest</button>
         <button type="button" class="btn sm" data-chg-action="digest-print"${S.cur ? "" : " disabled"}>Print</button>
-        <button type="button" class="btn sm pri" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
+        <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
       </span></header>`;
   }
 
   /* ---------- watchlist hits ---------- */
+  const WATCH_TOPICS = { hormuz: "Hormuz", redsea: "Red Sea", sanctions: "Gulf sanctions" };
+
   function watchlistHits() {
     const W = window.MenaWatchlist;
-    const out = { wire: [], reg: [], moves: [], alerts: [] };
+    const out = { wire: [], reg: [], moves: [], alerts: S.cur?.alerts || [] };
     if (!W || W.isEmpty()) return out;
     const horizon = Date.now() - 72 * 3600e3;
     for (const x of arr(S.feed?.items)) {
@@ -504,7 +499,6 @@
       if (hits.length) out.reg.push({ r, hits });
     }
     out.moves = (S.diff?.items || []).filter(i => i.watch && i.type !== "reg" && i.type !== "record");
-    out.alerts = S.cur?.alerts || [];
     return out;
   }
 
@@ -514,18 +508,24 @@
     const mount = document.getElementById("todayWatchlist");
     if (!mount) return false;
     const W = window.MenaWatchlist;
+    const following = window.MenaFollowing;
     const outerWatch = !!document.getElementById("todayWatchTitle");
+    const focusedTopic = mount.contains(document.activeElement) ? document.activeElement.dataset.followTopic : null;
     let html;
     if (!W) {
       html = '<p class="chg-empty">Watchlist is unavailable.</p>';
-    } else if (W.isEmpty()) {
-      html = `${outerWatch ? "" : '<header class="chg-head"><h2 class="chg-h">My watchlist</h2><span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>'}
-        <p class="chg-empty">Your watchlist is empty. Add countries, theatres, chokepoints or keywords to see matching developments here.</p>${alertBlock(S.cur?.alerts || [])}`;
     } else {
       const g = W.get(), hits = watchlistHits();
       const chips = W.groups.flatMap(k => g[k].map(v => `<li class="wl-chip wl-chip-sm" data-wl-type="${k}">${esc(W.label(k, v))}</li>`)).join("");
-      const total = hits.wire.length + hits.reg.length + hits.moves.length;
-      const rows = [];
+      const selectedTopics = following?.selectedTopics() || [];
+      const initial = !chips && !selectedTopics.length;
+      const horizon = Date.now() - 72 * 3600e3;
+      const topicRows = selectedTopics.flatMap(id => following.topicEvents(id)
+        .filter(event => ts(event.updatedAt || event.firstSeenAt) >= horizon).slice(0, 1));
+      const total = hits.wire.length + hits.reg.length + hits.moves.length + topicRows.length;
+      const rows = topicRows.map(event => `<li class="wl-hit" data-kind="topic"><span class="chg-type">Topic</span>
+        <a href="${esc(window.MenaBriefings?.situationHref(event.id) || "#following")}">${esc(event.title)}</a>
+        <span class="chg-meta">${esc(event.evidence)}</span></li>`);
       for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
         ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);
       for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(r.url || "#brief")}"${r.url ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
@@ -533,15 +533,19 @@
         <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t))}</span>${x.grade ? `<span class="chg-grade">${esc(x.grade)}</span>` : ""}</span></li>`);
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
         <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
-        <ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>
-        ${!S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${hits.wire.length > 8 ? `<p class="chg-note">${hits.wire.length - 8} more wire matches in the last 72h. <a href="#wires">Open the wire</a>.</p>` : ""}` :
-          '<p class="chg-empty">No wire items, records or moves match your watchlist in the last 72 hours.</p>'}
-        ${alertBlock(hits.alerts)}`;
+        ${following ? `<div class="wl-starters">${initial ? '<p class="chg-note">Follow a topic to see matching updates here.</p>' : ""}
+          <ul class="wl-list wl-list-inline" aria-label="Topics to follow">${Object.entries(WATCH_TOPICS).map(([id, label]) =>
+          `<li>${following.topicButton(id, label)}</li>`).join("")}</ul></div>` : ""}
+        ${chips ? `<ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>` : ""}
+        ${initial ? "" : !S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${hits.wire.length > 8 ? `<p class="chg-note">${hits.wire.length - 8} more wire matches in the last 72h. <a href="#wires">Open the wire</a>.</p>` : ""}` :
+          '<p class="chg-empty">No matching updates in the last 72 hours.</p>'}
+        ${alertBlock(S.cur?.alerts || [])}`;
     }
     if (painted.get(mount) === html) return true;
     painted.set(mount, html);
     mount.innerHTML = html;
     mount.classList.add("chg-panel");
+    if (focusedTopic) mount.querySelector(`[data-follow-topic="${CSS.escape(focusedTopic)}"]`)?.focus({ preventScroll: true });
     return true;
   }
 
@@ -698,6 +702,7 @@
     }
     for (const name of ["mena:desk-updated", "mena:situation-updated", "mena:feed-updated"]) document.addEventListener(name, refresh);
     document.addEventListener("mena:watchlist", rerender);
+    document.addEventListener("mena:following-changed", renderWatchlist);
     document.addEventListener("mena:view", () => { observeRoots(); render(); });
     window.addEventListener("storage", event => { if (event.key === SEEN_KEY || event.key === USER_ALERTS_KEY || event.key === null) refresh(); });
     setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
@@ -709,7 +714,7 @@
 
   window.MenaChanges = {
     items: () => structuredClone(S.diff?.items || []), count: () => S.diff?.items.length || 0,
-    markReviewed, refresh: load, digestText, isReady: () => S.loaded,
+    markReviewed, reviewedAt, refresh: load, digestText, isReady: () => S.loaded,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

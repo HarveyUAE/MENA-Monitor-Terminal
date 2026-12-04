@@ -15,11 +15,22 @@ const ROOT_DIR = process.env.SERVE_ROOT || process.env.ROOT || process.cwd();
 const CUR_ESC = (() => { try { const d = JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')); const row = d.cols.scenarios.find(r => r[0] === 'iran'); return Number(row[1].cases.find(c => c.id === 'esc').prob); } catch { return 32; } })();
 const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, settle: 22 } }, scores: { KW: { o: 5.0, security: 5 } },
   theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
+const LAST_DAY_RECORDS = [
+  { id: '11111111111111111111', title: 'Recent UKMTO advisory', hours: 2 },
+  { id: '22222222222222222222', title: 'Old UKMTO advisory', hours: 30 },
+];
+async function openDesk(page) {
+  const desk = page.locator('#todayDesk');
+  if (await desk.count() && !await desk.evaluate(el => el.open)) await desk.locator(':scope > summary').click();
+}
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const browser = await chromium.launch(proxy ? { proxy: { server: proxy, bypass: 'localhost,127.0.0.1' } } : {});
+  const browser = await chromium.launch({
+    ...(proxy ? { proxy: { server: proxy, bypass: 'localhost,127.0.0.1' } } : {}),
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+  });
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
     await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }); } catch { await r.abort(); } });
@@ -36,6 +47,48 @@ const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, s
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
+    if (name === 'desktop') {
+      const situationPath = /\/data\/situation\.json(?:\?|$)/;
+      const source = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/situation.json'), 'utf8'));
+      const sample = source.events.find(row => row.status === 'official' && row.scope === 'hormuz');
+      await page.route(situationPath, r => r.fulfill({ json: {
+        ...source, checkedAt: new Date().toISOString(),
+        events: LAST_DAY_RECORDS.map(({ id, title, hours }) => {
+          const at = new Date(Date.now() - hours * 3600e3).toISOString();
+          return { ...sample, id, title, publishedAt: at, firstSeenAt: at, updatedAt: at, materialReportAt: at };
+        }),
+      } }));
+      await page.addInitScript(() => {
+        if (!localStorage.getItem('menaLastVisit')) localStorage.setItem('menaLastVisit', JSON.stringify(Date.now() - 4 * 864e5));
+      });
+      await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.MenaChanges?.isReady());
+      const firstVisit = await page.evaluate(() => ({
+        text: document.getElementById('todayChanges').textContent,
+        titles: window.MenaChanges.items().map(i => i.title), reviewedAt: window.MenaChanges.reviewedAt(),
+      }));
+      check(/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
+        firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
+      'desktop: first visit uses a 24-hour window independent of wire catch-up time');
+      await page.locator('#todayWatchlist').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
+      check(await page.evaluate(() => window.MenaFollowing.selectedTopics().includes('hormuz') &&
+        document.activeElement.dataset.followTopic === 'hormuz' && document.activeElement.getAttribute('aria-pressed') === 'true'),
+      'desktop: one click follows the same Hormuz topic used by briefings and keeps button focus');
+      await openDesk(page);
+      await page.evaluate(() => {
+        window.__review = null;
+        document.addEventListener('mena:changes', e => { window.__review = e.detail.reviewedAt; });
+      });
+      await page.click('#todayChanges [data-chg-action="reviewed"]');
+      check(await page.evaluate(() => window.__review > 0 && window.__review === window.MenaChanges.reviewedAt() &&
+        /since your last review/i.test(document.getElementById('todayChanges').textContent) &&
+        document.activeElement.dataset.chgAction === 'reviewed'), 'desktop: review updates the visible baseline and keeps button focus');
+      await page.unroute(situationPath);
+      await page.evaluate(() => {
+        localStorage.removeItem('menaSeen.v1');
+        localStorage.removeItem('menaFollowing');
+      });
+    }
     await page.addInitScript(([seen, first]) => {
       try { if (first && !localStorage.getItem('menaSeen.v1')) localStorage.setItem('menaSeen.v1', JSON.stringify(seen)); } catch {}
     }, [SEEN, true]);
@@ -44,6 +97,7 @@ const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, s
     await page.waitForTimeout(1500);
     const mounts = await page.evaluate(() => !!document.getElementById('todayChanges'));
     if (!mounts) { check(false, `${name}: #todayChanges mount present`); await ctx.close(); continue; }
+    await openDesk(page);
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
@@ -69,6 +123,7 @@ const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, s
     check(/CHANGES/.test(digest) && /NEXT 7 DAYS/.test(digest) && /TOP 5 EVENTS/.test(digest) && /Automated · \d/.test(digest) && /https?:\/\//.test(digest), `${name}: digest text has sections, Automated dates and URLs`);
     // mark reviewed
     const events = [];
+    await openDesk(page);
     await page.evaluate(() => { window.__chg = []; document.addEventListener('mena:changes', e => window.__chg.push(e.detail.count)); });
     await page.click('#todayChanges [data-chg-action="reviewed"]');
     await page.waitForTimeout(500);
