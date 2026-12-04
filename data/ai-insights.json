@@ -1,59 +1,89 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T06:30:43Z",
- "expiresAt": "2026-12-04T09:30:43Z",
+ "generatedAt": "2026-12-04T07:30:56Z",
+ "expiresAt": "2026-12-04T10:30:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Strait of Hormuz Insecurity Strains Gulf Diplomatic Channels",
+   "headline": "Gulf security risks mount amid Iran tensions and troop deployments",
    "what": {
-    "text": "Arab News reported Iran is courting neighbors for relief from a US blockade, while Iran International reported UN Security Council members demanded Tehran respect Hormuz navigation freedom.",
+    "text": "Middle East Eye reported Pakistan sent troops to Saudi Arabia, while Gulf News reported Donald Trump said renewed Israeli strikes on Iran could make sense after a new Israeli cabinet forms.",
     "refs": [
-     0,
-     3
+     2,
+     0
     ]
    },
    "why": {
-    "text": "If diplomatic overtures fail to ease maritime confrontations, regional states could face expanding naval risks and heightened friction despite ongoing bilateral outreach.",
+    "text": "If regional military deployments expand or Israeli strikes occur, regional security alignments could harden, potentially escalating diplomatic friction or maritime tensions near the Gulf.",
     "refs": [
      0,
-     3
+     7
     ]
    },
    "watch": {
-    "text": "Official statements from regional foreign ministries or further UN Security Council deliberations regarding navigation security will indicate whether regional diplomacy advances.",
+    "text": "Diplomatic outreach by Iran toward neighboring states and subsequent UN Security Council proceedings on Hormuz navigation will test regional stability.",
     "refs": [
-     0,
-     3
+     5,
+     7
     ]
    }
   },
   "markets": {
-   "headline": "Rising US Supply and Tanker Redeployments Counter Hormuz Risks",
+   "headline": "Oil prices slide despite Hormuz tanker attacks and US-Iran conflict",
    "what": {
-    "text": "Reuters reported oil prices fell as higher US supply offset regional disruptions, while Arabian Business reported a Dubai shipping firm is eyeing 26 sanctioned tankers amid Hormuz crisis shifts.",
+    "text": "Bloomberg and OilPrice reported crude oil prices fell on supply glut expectations, even as tankers hit mines in the Strait of Hormuz and Houthis attacked Saudi energy infrastructure.",
     "refs": [
      1,
-     2
+     3
     ]
    },
    "why": {
-    "text": "If alternative fleet purchases expand while non-OPEC output buffers supply constraints, energy flows could continue moving through shadowed maritime channels despite elevated transit hazards.",
+    "text": "If large global supply volumes continue to outweigh conflict fears, escalating shipping risks and tanker rerouting around Hormuz may fail to support crude prices, keeping freight margins volatile.",
     "refs": [
      1,
-     2
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent fleet acquisition filings or crude inventory releases from major producers will help verify whether logistical rerouting stabilizes crude deliveries.",
+    "text": "Monitored ship attack tallies around the Strait of Hormuz and regional tanker acquisition decisions will show whether maritime disruptions impact crude flows.",
     "refs": [
-     1,
-     2
+     4,
+     6
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://gulfnews.com/uae/uae-residents-update-iran-tensions-hormuz-crisis-flights-changes-and-regional-developments-1.500771024",
+   "title": "UAE residents' update: Iran tensions, Hormuz crisis, flights changes and regional developments",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-04T07:05:49Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/videos/2026-12-04/oil-falls-on-expectations-of-supply-glut-rest-video",
+   "title": "Oil Falls on Expectations of Supply Glut Rest",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-04T06:46:24Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pakistan-says-troop-deployment-saudi-will-not-affect-ties-iran",
+   "title": "Pakistan says troop deployment to Saudi will not affect ties with Iran",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T06:36:00Z"
+  },
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slide-Despite-Escalating-Attacks-on-Gulf-Energy-Infrastructure.html",
+   "title": "Oil Prices Slide Despite Escalating Attacks on Gulf Energy Infrastructure",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-04T05:45:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war?traffic_source=rss",
+   "title": "Mapping 150 ship attacks in Strait of Hormuz and beyond amid Iran-US war",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-04T05:22:45Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeEdlTnlTbENOUHpjT0Y4aUJjY2VManZIajk1dzRfYkVCdEVsOC1GZjJXOUFGU1hub09fMXlzTEhiX2NjX01qSUtrNGMzVlk1Ym9DdTdoN25IUUZpYm5xZmRoOFYtWS04WW5sdVBpdV9KSU9ZMTVQazRxRzZqX2VkeWx2cEFYYTVMRDd0VHNoeFVJT21HWGFfdFFXdS1DMFl2V09WZ3dJYTRyQVZ4WGRtdVllNUlxbWFvOHRKc1E1cWFXQQ?oc=5",
    "title": "Iran courts its neighbors as it seeks relief from the US blockade and sanctions",
@@ -65,12 +95,6 @@
    "title": "Dubai shipping group eyes 26 sanctioned tankers as Hormuz crisis reshapes oil trade",
    "publisher": "Arabian Business (via Google News)",
    "publishedAt": "2026-12-04T05:13:21Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
-   "title": "Oil extends decline as rising US supply offsets Middle East disruptions",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-04T04:43:51Z"
   },
   {
    "url": "https://www.iranintl.com/en/202612040201",
