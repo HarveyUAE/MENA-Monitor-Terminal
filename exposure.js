@@ -74,7 +74,11 @@
 
   // ----- selection -----
   function watchlist() { const w = lsGet(WATCH_KEY); return w && typeof w === "object" ? w : {}; }
+  const GCC = ["AE", "SA", "QA", "KW", "OM", "BH"];
+  const hidden = () => !!mount?.closest("[hidden]");
   function ensureSel() {
+    // The GCC default is applied once the view is actually showing, so a hidden mount does no work.
+    if (sel?.pendingDefault && !hidden()) { sel.countries = GCC.slice(); sel.isDefault = true; delete sel.pendingDefault; }
     if (sel) return sel;
     const saved = lsGet(SEL_KEY);
     const w = watchlist();
@@ -82,6 +86,8 @@
       sel = {countries: saved.countries, sectors: saved.sectors || [], chokes: saved.chokes || [], fromWatch: false};
     } else {
       sel = {countries: (w.countries || []).map(c => String(c).toUpperCase()), sectors: (w.sectors || []).filter(s => SECTORS.includes(s)), chokes: (w.chokepoints || []).filter(c => CHOKES.some(x => x[0] === c)), fromWatch: !!(w.countries || []).length};
+      // Nothing stored and no watchlist countries: show the GCC six so the first paint is the table, not an empty hint.
+      if (!sel.countries.length) { if (hidden()) sel.pendingDefault = true; else { sel.countries = GCC.slice(); sel.isDefault = true; } }
     }
     return sel;
   }
@@ -183,7 +189,7 @@
   function triggerSection(cs, profs) {
     const list = triggers(cs, profs);
     const rows = list.map(o => `<li><span class="n">${esc(short(o.t))}</span> ${o.url && safeUrl(o.url) ? `<a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title)}</a>` : esc(o.title)} <span class="mute">${esc(o.src)} · ${esc(o.why)}</span></li>`).join("");
-    return `<section class="ex-sec" data-desk="events" data-prov="automated"><h3>Dated triggers ${prov(col("events")[0]?.[1]?.asOf, "events")}</h3>${rows ? `<ul class="ex-list">${rows}</ul>` : `<p class="mute">No dated triggers match the selection.</p>`}</section>`;
+    return `<section class="ex-sec" data-desk="events" data-prov="automated"><h3>Dated triggers ${prov(col("events")[0]?.[1]?.asOf || desk?.asOf, "events")}</h3>${rows ? `<ul class="ex-list">${rows}</ul>` : `<p class="mute">No dated triggers match the selection.</p>`}</section>`;
   }
 
   // ----- render -----
@@ -205,7 +211,7 @@
     const body = chosen.length ? countryTable(chosen, sc, profs) + scenarioSection(chosen, profs) + eventSection(chosen, profs) + triggerSection(chosen, profs)
       : `<p class="mute ex-empty">Select one or more countries${wc.length ? ", or use your watchlist," : ""} to see exposure.</p>`;
     mount.innerHTML = `<div class="ex" data-ex-root>
-      <div class="ex-head"><h2>Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>
+      <div class="ex-head"><h2>Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>${sel.isDefault ? `<span class="mute ex-default">Showing GCC by default ·</span>` : ""}
         <button type="button" class="ex-chip" data-ex-act="watch"${wc.length ? "" : " disabled"} title="${wc.length ? "Replace the selection with your watchlist countries" : "Your watchlist has no countries"}">Use my watchlist</button>
         <button type="button" class="ex-chip" data-ex-act="clear"${chosen.length ? "" : " disabled"}>Clear</button></div>
       ${chips("Countries", "countries", all.map(c => [c.id, c.name]), sel.countries)}
@@ -222,6 +228,7 @@
     }
     const b = e.target.closest("[data-ex]");
     if (!b || !mount.contains(b)) return;
+    sel.isDefault = false;
     const list = sel[b.dataset.ex], i = list.indexOf(b.dataset.id);
     if (i >= 0) list.splice(i, 1); else list.push(b.dataset.id);
     save(); render();
@@ -229,27 +236,28 @@
   }
 
   const CSS_TEXT = `
-.ex{font-size:13px;color:var(--ink)}
-.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px}.ex-head h2{margin:0;font-size:15px;margin-right:4px}
-.ex-pick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0}.ex-lab{min-width:84px;color:var(--mute);font-size:12px}
-.ex-chip{min-height:26px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.ex{font-size:var(--fs-md,14px);color:var(--ink)}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:var(--sp-2,8px)}.ex-head h2{margin:0;font-size:var(--fs-lg,16px);margin-right:4px}
+.ex-pick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0}.ex-lab{min-width:84px;color:var(--mute);font-size:var(--fs-sm,12px)}
+.ex-chip{min-height:26px;padding:0 9px;border:1px solid var(--line);border-radius:var(--radius,3px);background:var(--panel);color:var(--ink);font:inherit;font-size:var(--fs-sm,12px);cursor:pointer}
 .ex-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--data) 14%,var(--panel));border-color:var(--data);color:var(--data)}
 .ex-chip:disabled{opacity:.5;cursor:default}
-.ex-sec{margin-top:14px}.ex-sec h3{margin:0 0 6px;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.ex-set h4{margin:8px 0 4px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex-sec{margin-top:var(--sp-4,16px)}.ex-sec h3{margin:0 0 6px;font-size:var(--fs-md,14px);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ex-set h4{margin:8px 0 4px;font-size:var(--fs-sm,12px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ex-scroll{overflow-x:auto}.ex-table{border-collapse:collapse;width:100%;min-width:640px}
 .ex-table th,.ex-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
-.ex-table thead th{font-size:11.5px;color:var(--mute);font-weight:500;white-space:nowrap}.ex-table tbody th{font-weight:600;white-space:nowrap}
-.ex .n{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}.ex-table td.n,.ex-table th.n{text-align:right}
-.ex .up{color:var(--bad)}.ex .down{color:var(--data)}.ex .mute{color:var(--mute)}.ex .dims{white-space:nowrap;font-size:11.5px;color:var(--mute)}
+.ex-table thead th{font-size:var(--fs-xs,11px);color:var(--mute);font-weight:500;white-space:nowrap}.ex-table tbody th{font-weight:600;white-space:nowrap}
+.ex .n{font-variant-numeric:tabular-nums;font-family:var(--font-data,var(--font-mono,ui-monospace,monospace));font-size:var(--fs-sm,12px)}.ex-table td.n,.ex-table th.n{text-align:right}
+.ex .up{color:var(--bad)}.ex .down{color:var(--data)}.ex .mute{color:var(--mute)}.ex .dims{white-space:nowrap;font-size:var(--fs-xs,11px);color:var(--mute)}
 .ex-cases,.ex-list{list-style:none;margin:0;padding:0}.ex-cases>li{padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-case{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:3px;position:relative}
-.ex-bar{display:inline-block;width:60px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--amber) var(--w),var(--line) var(--w))}
-.ex-cases>li>div:not(.ex-case){margin:2px 0 0 0;line-height:1.4}.ex-hit{color:var(--amber);font-size:11.5px}
-.ex-list li{padding:4px 0;border-bottom:1px solid var(--line);line-height:1.4}.ex .g{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--mute)}
-.ex-prov{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:400;color:var(--mute);line-height:18px;white-space:nowrap}
+.ex-bar{display:inline-block;width:60px;height:6px;border-radius:var(--radius,3px);background:linear-gradient(90deg,var(--amber) var(--w),var(--line) var(--w))}
+.ex-cases>li>div:not(.ex-case){margin:2px 0 0 0;line-height:1.4}.ex-hit{color:var(--amber);font-size:var(--fs-xs,11px)}
+.ex-list li{padding:4px 0;border-bottom:1px solid var(--line);line-height:1.4}.ex .g{font-family:var(--font-data,var(--font-mono,ui-monospace,monospace));font-size:var(--fs-xs,11px);color:var(--mute)}
+.ex-prov{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:var(--radius,3px);font-size:var(--fs-xs,11px);font-weight:400;color:var(--mute);line-height:18px;white-space:nowrap}
 .ex-prov.dated{color:var(--amber);border-color:var(--amber)}
-.ex-note{margin:6px 0 0;font-size:11.5px;color:var(--mute);line-height:1.45}.ex-empty{padding:14px 0}
+.ex-note{margin:6px 0 0;font-size:var(--fs-xs,11px);color:var(--mute);line-height:1.45}.ex-empty{padding:14px 0}
+@media (pointer:coarse){.ex-chip{min-height:44px;padding:0 12px}}
 @media (max-width:600px){.ex-lab{flex:1 0 100%}}`;
 
   function init() {
