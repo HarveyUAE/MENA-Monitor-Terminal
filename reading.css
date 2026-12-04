@@ -157,6 +157,88 @@ html.term .event-brief .workspace-title h1 {
   .following-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---------- Density: compact is the true default (package A) ---------- */
+html.term[data-density="compact"] body { font-size: 13px; }
+html.term[data-density="compact"] .card { border-radius: 4px; }
+html.term[data-density="compact"] .grid, html.term[data-density="compact"] .watch-grid { gap: 5px; }
+html.term[data-density="compact"] .ch { min-block-size: 26px; padding: 3px 10px; }
+html.term[data-density="compact"] .watch-panel-head { min-height: 26px; padding: 3px 10px; }
+html.term[data-density="compact"] .pad { padding: 6px 10px; }
+html.term[data-density="compact"] .item { padding: 3px 10px; }
+html.term[data-density="compact"] .item p.s { display: none; }
+html.term[data-density="compact"] table.t th, html.term[data-density="compact"] table.t td { padding: 2px 8px; font-size: 12.5px; line-height: 1.4; }
+html.term[data-density="compact"] .workspace-head { padding-block: 6px; }
+html.term[data-density="compact"] .workspace-title p { font-size: 12px; margin-top: 1px; }
+html.term[data-density="compact"] h1 { font-size: 1.05rem; }
+/* One-line wire rows: headline, source, grade, age. Summaries on expand or hover only. */
+html.term[data-density="compact"] :is(#feed, #topNews) > .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 2px 10px; min-height: 24px; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; font-size: 13px; font-weight: 500; line-height: 1.5; text-align: start; padding: 0; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta { flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: 11.5px; overflow: hidden; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: none; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta time { order: -1; }
+html.term[data-density="compact"] #topNews > .item .meta > span:not(.pill) { overflow: hidden; text-overflow: ellipsis; max-width: 12rem; }
+html.term[data-density="compact"] :is(#feed, #topNews) > .item:hover .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: inline-flex; }
+html.term[data-density="compact"] .watch-grid { grid-template-rows: clamp(320px, 38vh, 400px); }
+html.term .watch-tape #watchMarket button[data-stale="dated"] { opacity: .72; }
+html.term .watch-tape #watchMarket button[data-stale="dated"] strong { color: var(--mute); }
+
+/* ---------- Terminal skin: near-black, amber, monospace numerals (package A) ---------- */
+html.term[data-skin="terminal"] {
+  --bg: #050607; --panel: #0a0c0f; --panel2: #10141a; --line: #222a33;
+  --ink: #e8e6df; --mute: #a39e91; --data: #ffb347; --onData: #1a1000; --amber: #ffb347;
+  --bad: #ff6b5e; --good: #5fd38d; --land: #14181e; --landk: #2a323c; --sea: #050607;
+  --scrollbar-track: #0a0c0f; --scrollbar-thumb: #4b5460;
+}
+html.term[data-skin="terminal"] :is(.kpi .val, .watch-tape strong, .num, .tn-list time, .te-row time, .today-count) { font-family: var(--font-data); }
+html.term[data-skin="terminal"] .terminal-bar { background: #000; }
+html.term[data-skin="terminal"] a { color: #ffc46b; }
+html.term[data-skin="terminal"] .btn.pri, html.term[data-skin="terminal"] .btn[aria-pressed="true"] { color: #1a1000; }
+
+/* Tape: one dense line of dated figures (package A). */
+html.term .watch-tape { grid-template-columns: 150px minmax(0, 1fr); }
+html.term .watch-tape .watch-panel-head { padding: 3px 8px; gap: 2px 6px; }
+html.term .watch-tape .watch-panel-head h2 { font-size: .6875rem; }
+html.term .watch-tape #watchMarket { grid-template-columns: repeat(6, minmax(120px, 1fr)); }
+html.term .watch-tape button { gap: 0; padding: 3px 8px; }
+html.term .watch-tape button > span:first-child { font: 600 .6875rem/1.3 var(--font-reading); color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
+html.term .watch-tape button strong { font: 600 .875rem/1.25 var(--font-data); }
+html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .625rem; }
+@media (min-width: 1100px) { html.term .today-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  html.term .watch-tape { grid-template-columns: minmax(0, 1fr); }
+  html.term .watch-tape #watchMarket { grid-template-columns: repeat(6, minmax(120px, 1fr)); }
+}
+
+/* Wire view: more rows per screen on desktop (package A). */
+@media (min-width: 761px) {
+  html.term[data-density="compact"] [data-view="wires"] .workspace-title p { display: none; }
+  html.term[data-density="compact"] [data-view="wires"] .workspace-head { padding-block: 4px; gap: 2px 12px; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-status { padding: 2px 10px; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-status .btn { min-block-size: 22px; }
+  html.term[data-density="compact"] [data-view="wires"] .since { margin: 0 0 4px; padding: 2px 8px; }
+  html.term[data-density="compact"] [data-view="wires"] .since .btn { min-block-size: 22px; padding-block: 0; }
+  html.term[data-density="compact"] [data-view="wires"] .filters { gap: 4px; padding: 4px 8px; }
+  html.term[data-density="compact"] [data-view="wires"] .filters :is(.btn, select, input) { min-block-size: 22px; padding-block: 0; font-size: 12px; }
+  html.term[data-density="compact"] [data-view="wires"] .filters > div { gap: 4px !important; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-tools > summary { min-block-size: 24px; padding-block: 2px; }
+  html.term[data-density="compact"] #feed > .item { min-height: 22px; padding-block: 1px; }
+  html.term[data-density="compact"] #feed > .item .grade { font-size: 10.5px; line-height: 1.25; padding: 0 4px; height: auto; }
+  html.term[data-density="compact"] #feed > .item .t { line-height: 1.45; }
+}
+@media (min-width: 761px) {
+  html.term[data-density="compact"] :is(#feed, #topNews) > .item .t { min-block-size: 0; min-height: 0; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-status .wire-details { margin: 0; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-status .btn { margin-inline-start: auto; }
+  html.term[data-density="compact"] [data-view="wires"] .workspace-head { flex-wrap: wrap; }
+}
+@media (min-width: 761px) { html.term[data-density="compact"] #feed > .item { padding-block: 0; } }
+@media (min-width: 761px) {
+  html.term[data-density="compact"] [data-view="wires"] .workspace-head { display: flex; align-items: center; }
+  html.term[data-density="compact"] [data-view="wires"] .workspace-head .section-nav { order: 2; border: 0; padding: 0; flex: none; }
+  html.term[data-density="compact"] [data-view="wires"] .workspace-head .workspace-controls { order: 3; flex: 1 1 360px; }
+}
+html.term[data-skin="terminal"] :is(.btn[aria-pressed="true"], .filters .btn[aria-pressed="true"], .watch-scopes .btn[aria-pressed="true"]) { background: var(--amber); border-color: var(--amber); color: #1a1000; }
 :is(#feed, #rfeed, #topNews, #sitList) { overflow-anchor: none; }
 
 /* Use one type system for publication drawers and event coverage. */

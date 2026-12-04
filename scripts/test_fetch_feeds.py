@@ -195,5 +195,86 @@ class OutletFilter(unittest.TestCase):
         self.assertEqual((reachable, attempted), (1, 1))
 
 
+class WireIntelligence(unittest.TestCase):
+    def test_houthi_strike_on_jazan_is_tagged(self):
+        countries, entities = F.tag_geo("Houthis strike Jazan refinery")
+        self.assertIn("SA", countries)
+        self.assertIn("YE", countries)
+        self.assertIn("Houthis", entities)
+        self.assertGreaterEqual(F.severity_of("Houthis strike Jazan refinery"), 4)
+
+    def test_title_mentions_come_before_summary_mentions(self):
+        countries, _ = F.tag_geo("Kuwait fines bank", "The lender also operates in Egypt and Qatar.")
+        self.assertEqual(countries[0], "KW")
+        self.assertEqual(set(countries), {"KW", "EG", "QA"})
+
+    def test_short_uppercase_terms_are_case_sensitive(self):
+        self.assertEqual(F.tag_geo("UAE central bank cuts rates")[0], ["AE"])
+        self.assertEqual(F.tag_geo("Let us discuss the issue")[0], [])
+
+    def test_severity_scale(self):
+        self.assertEqual(F.severity_of("Iranian missile attack kills 60 in Tehran"), 5)
+        self.assertEqual(F.severity_of("Two oil tankers hit sea mines in Strait of Hormuz"), 4)
+        self.assertEqual(F.severity_of("OFAC designates Iran oil network"), 3)
+        self.assertEqual(F.severity_of("Saudi Arabia and Qatar sign defence agreement"), 2)
+        self.assertEqual(F.severity_of("Emirates NBD posts record profit"), 1)
+        self.assertLessEqual(F.severity_of("Why Iranian missile attack matters", label="analysis"), 2)
+
+    def test_age_in_a_headline_is_not_a_casualty_count(self):
+        self.assertLess(F.severity_of("Warren Buffett died on Tuesday at 96", "Buffett died at 96."), 3)
+
+    def test_source_types(self):
+        self.assertEqual(F.source_type({"source": "Reuters (via Google News)", "label": "aggregator"}), "wire")
+        self.assertEqual(F.source_type({"source": "UN News", "label": "official"}), "official")
+        self.assertEqual(F.source_type({"source": "Middle East Eye", "label": "partisan"}), "partisan")
+        self.assertEqual(F.source_type({"source": "Crisis Group", "label": "analysis"}), "analysis")
+        self.assertEqual(F.source_type({"source": "Gulf News (via Google News)", "label": "aggregator"}), "aggregator")
+        self.assertEqual(F.source_type({"source": "Gulf News", "label": "regional"}), "regional")
+
+    def test_missing_gazetteer_degrades_to_untagged_items(self):
+        F._GAZ_CACHE.clear()
+        try:
+            self.assertIsNone(F.load_gazetteer("/nonexistent/gazetteer.json"))
+            with patch.object(F, "GAZETTEER_PATH", "/nonexistent/gazetteer.json"):
+                self.assertEqual(F.tag_geo("Houthis strike Jazan", gaz=None), ([], []))
+        finally:
+            F._GAZ_CACHE.clear()
+
+    def test_enrich_clusters_reworded_reports_and_ranks_events(self):
+        rows = F.group_stories([
+            item("Iran says tanker catches fire after hitting sea mine in Strait of Hormuz", "Reuters", "https://a.example/1",
+                 "B2", minutes=40, theatre="hormuz", tag="Shipping", label="global"),
+            item("Tanker catches fire after hitting a mine in Hormuz, Iranian state media says", "Al Jazeera English",
+                 "https://a.example/2", "B3", minutes=20, theatre="hormuz", tag="Shipping"),
+            item("Saudi Arabia and Qatar sign defence cooperation agreement", "Gulf News", "https://a.example/3",
+                 "B3", minutes=15, theatre="gulf", tag="Diplomacy"),
+        ])
+        events = F.enrich(rows, NOW)
+        keys = {r["url"]: r["eventKey"] for r in rows}
+        self.assertEqual(keys["https://a.example/1"], keys["https://a.example/2"])
+        self.assertNotEqual(keys["https://a.example/1"], keys["https://a.example/3"])
+        self.assertEqual(len(events), 2)
+        top = events[0]
+        self.assertEqual(top["key"], keys["https://a.example/1"])
+        self.assertEqual(top["size"], 2)
+        self.assertEqual(top["severity"], 4)
+        self.assertEqual(top["grades"], {"B2": 1, "B3": 1})
+        self.assertEqual(top["gradeMix"], "1\u00d7B2 \u00b7 1\u00d7B3")
+        self.assertEqual(top["title"], "Iran says tanker catches fire after hitting sea mine in Strait of Hormuz")
+        self.assertEqual(set(top["sources"]), {"Reuters", "Al Jazeera English"})
+        self.assertEqual(top["items"], ["https://a.example/1", "https://a.example/2"])
+        self.assertEqual([t["url"] for t in top["timeline"]], top["items"])
+        self.assertTrue(all("_toks" not in r and "_ts" not in r for r in rows))
+        self.assertEqual({"IR"}, set(top["countries"]))
+
+    def test_events_are_capped_and_serialisable(self):
+        rows = [item(f"Houthi drone attack number {i} hits tanker near Aden port {i}", "Gulf News", f"https://a.example/n{i}",
+                     minutes=i) for i in range(1, 90)]
+        events = F.enrich(rows, NOW)
+        self.assertLessEqual(len(events), F.MAX_EVENTS)
+        import json
+        json.dumps(events)
+
+
 if __name__ == "__main__":
     unittest.main()

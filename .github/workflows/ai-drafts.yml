@@ -2,6 +2,7 @@ name: Open-model drafts
 
 # Drafts dashboard insights, Situation assessments and a short brief after data refresh.
 # Uses the GEMINI_API_KEY secret with optional OPENROUTER_API_KEY fallback.
+# Assessments may carry an optional `implications` block, checked against data/desk.json (read only).
 on:
   push:
     branches: [main]

@@ -1,0 +1,331 @@
+/* So what: a deterministic join from one event to the theatre, the scenario indicators it touches,
+   the countries and markets exposed, and the next dated trigger. Everything here is computed in the
+   browser from data/desk.json (scenarios, profiles) and the calendars; nothing is invented. An optional
+   model-drafted note (ai_drafts.py `implications`) is shown only after its picks check out against the desk. */
+(() => {
+  "use strict";
+  if (window.MenaImplications) return;
+
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const validUrl = raw => {
+    try {
+      const u = new URL(raw);
+      return u.protocol === "https:" && !u.username && !u.password ? u.href : "";
+    } catch { return ""; }
+  };
+  const link = (label, url) => validUrl(url) ?
+    `<a href="${esc(validUrl(url))}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+
+  // Voice handling at render time: desk text says "Desk assessment by Claude", which reads as a human desk.
+  const voice = text => String(text ?? "")
+    .replace(/\bDesk assessment by Claude from the cited sources\b/gi, "Automated assessment from cited sources")
+    .replace(/\bdesk assessment\b/gi, m => (m[0] === "D" ? "Automated assessment" : "automated assessment"))
+    .replace(/\bDesk \(Claude\)/g, "Automated desk routine")
+    .replace(/\bdesk judg(e)?ment\b/gi, m => (m[0] === "D" ? "Automated judgment" : "automated judgment"));
+
+  const dayFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
+  const isoDay = value => {
+    const t = Date.parse(value);
+    return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : "";
+  };
+  const shortDay = value => { const t = Date.parse(value); return Number.isFinite(t) ? dayFmt.format(t) : ""; };
+
+  // Provenance chip: the shared helper when A has landed, else plain text with the same data attribute.
+  const chip = (asOf, extra = {}) => {
+    const iso = isoDay(asOf);
+    try {
+      if (window.MenaProv?.chip) return window.MenaProv.chip({kind:"automated", asOf:iso || asOf, pipeline:"Automated desk routine", ...extra});
+    } catch {}
+    return `<span class="impl-chip" data-prov="automated" title="Generated automatically from cited sources; not reviewed by a person.">Automated${iso ? " · " + esc(shortDay(iso)) : ""}</span>`;
+  };
+
+  /* ---------- data ---------- */
+  const loadJson = async path => {
+    try {
+      if (window.menaSiteJson) return await window.menaSiteJson(path, {maxAgeMs:300000});
+      const r = await fetch(path, {signal:AbortSignal.timeout(9000)});
+      return r.ok ? await r.json() : null;
+    } catch { return null; }
+  };
+  let deskPromise, deskAt = 0;
+  const loadContext = () => {
+    if (deskPromise && Date.now() - deskAt < 300000) return deskPromise;
+    deskAt = Date.now();
+    deskPromise = (async () => {
+      const [desk, cal, regional] = await Promise.all([
+        loadJson("data/desk.json"), loadJson("data/calendar.json"), loadJson("data/calendar-regional.json")]);
+      const cols = desk?.cols || {};
+      const pairs = key => Object.fromEntries((Array.isArray(cols[key]) ? cols[key] : []).filter(r => Array.isArray(r) && r[1]));
+      // The live page may already hold a fresher scenario set than the file.
+      const scen = {...pairs("scenarios"), ...(window.menaScenarioSnapshot?.() || {})};
+      const calendar = [...(Array.isArray(cal?.items) ? cal.items : []), ...(Array.isArray(regional) ? regional : regional?.items || [])];
+      return {ok:Boolean(desk) || Object.keys(scen).length > 0, scen, profiles:pairs("profiles"), calendar, asOf:desk?.asOf};
+    })();
+    return deskPromise;
+  };
+
+  /* ---------- the join ---------- */
+  const RE_OIL = /\b(?:brent|crude|oil prices?|opec|barrels?)\b/i;
+  const SCOPE_THEATRE = {hormuz:"hormuz", redsea:"redsea", sanctions:"sanctions"};
+  const THEATRE_SCENARIO = {hormuz:"iran", iran:"iran", gulf:"iran", opec:"iran", redsea:"redsea"};
+  const CAL_FAMILY = {
+    hormuz:["hormuz","gulf","opec","iran"], iran:["iran","gulf","opec","hormuz"], gulf:["gulf","opec","hormuz","iran"],
+    opec:["opec","gulf","hormuz"], sanctions:["gulf","opec","iran","hormuz"], redsea:["redsea","horn"],
+  };
+  // Indicator name pattern -> text that makes an event relevant to it. Extends the old Hormuz/Red Sea only list
+  // to every indicator in both scenario sets.
+  const IND_RULES = [
+    {scn:"iran", name:/tankers? struck/i, text:/tanker|vessel|\bship|\blng\b|struck|strike|attack|projectile|drone|missile|\bmine|explo|caught fire/i},
+    {scn:"iran", name:/tanker transits|transits?/i, text:/hormuz|strait|tanker|vessel|shipping|\bships?\b|crossings?|escort|passage|convoy/i},
+    {scn:"iran", name:/brent/i, text:RE_OIL},
+    {scn:"iran", name:/strikes on iranian territory/i, text:/(?:\bus\b|u\.s\.|american).{0,40}strikes?|strikes?.{0,40}iran|air ?strike|bombing/i},
+    {scn:"iran", name:/egyptian pound/i, text:/egypt.{0,30}(?:pound|currency|devalu)|\begp\b/i},
+    {scn:"iran", name:/convoy/i, text:/convoy|kharg|blockade|escort|disabled/i},
+    {scn:"redsea", name:/bab el-mandeb/i, text:/bab el|red sea|shipping|suez|houthi|gulf of aden|hijack|seiz/i},
+    {scn:"redsea", name:/yanbu|pipeline/i, text:/yanbu|east-west|pipeline|loadings?|saudi.{0,30}(?:oil|export)/i},
+    {scn:"redsea", name:/\baden\b/i, text:/\baden\b|front line|transitional council|\bstc\b/i},
+    {scn:"redsea", name:/houthi strikes on saudi/i, text:/houthi.{0,80}saudi|saudi.{0,80}houthi|jazan|jizan|riyadh|jeddah|najran|abha|ras isa/i},
+    {scn:"redsea", name:/jeddah|container|war-risk/i, text:/jeddah|container|war.risk|maersk|\bmsc\b|cma cgm|hapag|insur/i},
+  ];
+  const STATUS_RANK = {red:0, amber:1, green:2};
+  const STOP = new Set("the and for with that this from have has had into over after before about will would could their there which while were been being than then also more most some such only other under again against between through during without within".split(" "));
+  const tokens = text => new Set(String(text || "").toLowerCase().match(/[a-z]{5,}/g)?.filter(w => !STOP.has(w)) || []);
+
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const daysUntil = day => Math.round((Date.parse(day) - Date.parse(todayStr())) / 864e5);
+  const when = day => {
+    const n = daysUntil(day);
+    return n === 0 ? "today" : n === 1 ? "tomorrow" : n > 1 ? `in ${n} days` : `${-n} days ago`;
+  };
+  const mid = range => Array.isArray(range) && range.length === 2 && range.every(Number.isFinite) ? (range[0] + range[1]) / 2 : null;
+  const num = n => !Number.isFinite(n) ? "n/a" : Number.isInteger(n) ? String(n) : Math.abs(n) >= 100 ? String(Math.round(n)) : Math.abs(n) >= 10 ? n.toFixed(1).replace(/\.0$/, "") : n.toFixed(1);
+
+  function theatreOf(input) {
+    const scope = input.scope && SCOPE_THEATRE[input.scope] || input.theatre || "";
+    return scope;
+  }
+  function scenarioFor(theatre, text) {
+    if (theatre === "sanctions") return /\b(?:iran|iranian|irgc|hormuz|tehran)\b/i.test(text) ? "iran" : "";
+    return THEATRE_SCENARIO[theatre] || "";
+  }
+
+  function pickIndicators(set, scn, text) {
+    const all = Array.isArray(set?.indicators) ? set.indicators.filter(i => i && typeof i.name === "string") : [];
+    const hit = all.filter(ind => {
+      const rule = IND_RULES.find(r => r.scn === scn && r.name.test(ind.name));
+      return rule && rule.text.test(text);
+    });
+    const order = rows => rows.sort((a, b) => (STATUS_RANK[a.status] ?? 3) - (STATUS_RANK[b.status] ?? 3));
+    if (hit.length) return {rows:order(hit).slice(0, 3), specific:true};
+    // Nothing matched: say so, and show only what is nearest its threshold in this set.
+    return {rows:order(all.filter(i => i.status === "red" || i.status === "amber")).slice(0, 2), specific:false};
+  }
+
+  function pickSignposts(set, text) {
+    const t = tokens(text), out = [];
+    for (const c of Array.isArray(set?.cases) ? set.cases : []) {
+      for (const dir of ["raise", "lower"]) {
+        for (const line of Array.isArray(c[dir]) ? c[dir] : []) {
+          const shared = [...tokens(line)].filter(w => t.has(w));
+          if (shared.length >= 3) out.push({dir, line, case:c.name, prob:c.prob, score:shared.length});
+        }
+      }
+    }
+    return out.sort((a, b) => b.score - a.score).slice(0, 2);
+  }
+
+  const levelOf = value => String(value || "").split(/\s+[—-]\s+|\s{2,}/)[0].trim().toLowerCase();
+  function pickExposure(profiles, input, theatre, text) {
+    const keys = [];
+    if (theatre === "hormuz") keys.push("hormuz");
+    if (theatre === "redsea") keys.push("redsea");
+    if (RE_OIL.test(text)) keys.push("oilPrice");
+    const rank = {high:0, medium:1, moderate:1, low:2};
+    const groups = keys.map(key => {
+      const rows = Object.entries(profiles).map(([iso, p]) => ({iso, name:p.name, level:levelOf(p.exposure?.[key]), detail:p.exposure?.[key] || ""}))
+        .filter(r => r.level && r.level !== "none");
+      const wanted = key === "oilPrice" ? rows : rows.filter(r => r.level === "high" || r.level === "medium");
+      wanted.sort((a, b) => (rank[a.level] ?? 3) - (rank[b.level] ?? 3) || a.iso.localeCompare(b.iso));
+      return {key, rows:wanted};
+    }).filter(g => g.rows.length);
+    // Countries the event itself names: collected tags when the feed has them, else the profile keywords.
+    const named = new Set((Array.isArray(input.countries) ? input.countries : []).filter(c => profiles[c]));
+    for (const [iso, p] of Object.entries(profiles)) {
+      for (const kw of (p.keywords || []).concat(p.name || [])) {
+        if (kw.length < 4) continue;
+        try { if (new RegExp("(?<![\\p{L}])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "iu").test(text)) { named.add(iso); break; } } catch {}
+      }
+    }
+    return {groups, named:[...named].slice(0, 8)};
+  }
+
+  function pickMarkets(set, theatre, text) {
+    if (!set?.ranges?.rows) return null;
+    const asset = theatre === "redsea" ? /./ : theatre === "sanctions" ? /brent|pound/i : /brent|jkm|lng|war-risk|premium/i;
+    const extra = /egypt|pound/i.test(text) ? /pound/i : null;
+    let rows = set.ranges.rows.filter(r => !/gdp/i.test(r.asset) && (asset.test(r.asset) || extra?.test(r.asset)));
+    if (RE_OIL.test(text) || /\bbrent\b/i.test(text)) rows = set.ranges.rows.filter(r => /brent/i.test(r.asset)).concat(rows.filter(r => !/brent/i.test(r.asset)));
+    rows = [...new Map(rows.map(r => [r.asset, r])).values()].slice(0, 4);
+    const cases = Array.isArray(set.cases) ? set.cases : [];
+    const prob = id => cases.find(c => c.id === id)?.prob;
+    const out = rows.map(r => {
+      let sum = 0, weight = 0;
+      for (const id of ["base", "esc", "settle"]) {
+        const m = mid(r[id]), p = prob(id);
+        if (m != null && Number.isFinite(p)) { sum += m * p; weight += p; }
+      }
+      return {asset:r.asset, unit:r.unit, now:r.now, nowNote:r.nowNote, esc:r.esc, escProb:prob("esc"),
+        weighted:weight ? sum / weight : null, base:r.base, settle:r.settle};
+    });
+    const esc = cases.find(c => c.id === "esc");
+    return out.length ? {rows:out, note:set.ranges.note, escName:esc?.name, escProb:esc?.prob, impact:esc?.impact || null} : null;
+  }
+
+  function pickTriggers(ctx, set, scn, theatre) {
+    const today = todayStr(), out = [];
+    for (const d of Array.isArray(set?.keyDates) ? set.keyDates : []) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d?.date) && d.date >= today && d.label)
+        out.push({date:d.date, label:voice(d.label), source:"scenario", scenario:set.title, asOf:set.asOf});
+    }
+    const family = CAL_FAMILY[theatre] || [theatre];
+    for (const c of ctx.calendar) {
+      const end = c.endDate || c.date;
+      if (!c?.title || !/^\d{4}-\d{2}-\d{2}$/.test(c.date || "") || end < today) continue;
+      if (!family.includes(c.theatre) || /cancel|postpon/i.test(c.status || "")) continue;
+      out.push({date:c.date < today ? today : c.date, label:c.title + (c.endDate && c.endDate !== c.date ? ` (to ${shortDay(c.endDate)})` : ""),
+        source:"calendar", url:c.url, publisher:c.source, status:c.status});
+    }
+    const seen = new Set();
+    // Scenario key dates are the substantive triggers; calendar entries follow, each listed once.
+    const unique = out.filter(t => { const k = t.date + "|" + t.label.toLowerCase(); return seen.has(k) ? false : (seen.add(k), true); });
+    const order = (a, b) => a.date.localeCompare(b.date);
+    const keyDates = unique.filter(t => t.source === "scenario").sort(order);
+    const cal = unique.filter(t => t.source === "calendar" && daysUntil(t.date) <= 14).sort(order);
+    return keyDates.length ? [...keyDates.slice(0, 2), ...cal.slice(0, 1)] : cal.slice(0, 3);
+  }
+
+  // The model's optional picks are accepted only when they resolve to real desk items.
+  function adoptModel(assessment, set, profiles, triggers) {
+    const m = assessment?.implications;
+    if (!m || typeof m !== "object") return null;
+    const res = {note:null, indicator:null, countries:[], trigger:null};
+    const note = m.note;
+    if (note && typeof note.text === "string" && note.text.trim() && note.text.length <= 450 && Array.isArray(note.refs) && note.refs.length)
+      res.note = {text:note.text.trim(), refs:note.refs.map(String)};
+    if (!res.note) return null;
+    const ind = (set?.indicators || []).find(i => i.name === m.indicator);
+    if (ind) res.indicator = ind;
+    res.countries = (Array.isArray(m.countries) ? m.countries : []).filter(c => profiles[c]).slice(0, 6);
+    const tr = triggers.find(t => t.date === m.trigger?.date && t.label.startsWith(String(m.trigger?.label || "").slice(0, 20)));
+    if (tr) res.trigger = tr;
+    return res;
+  }
+
+  async function compute(input = {}) {
+    const ctx = await loadContext();
+    const theatre = theatreOf(input);
+    const text = [input.title, input.text].filter(Boolean).join(" ");
+    const model = {theatre, input, ok:ctx.ok, asOf:null, empty:true};
+    if (!ctx.ok) return model;
+    const scn = scenarioFor(theatre, text), set = scn ? ctx.scen[scn] : null;
+    model.scn = scn;
+    model.set = set;
+    model.asOf = set?.asOf || ctx.asOf;
+    if (set) {
+      const ind = pickIndicators(set, scn, text);
+      model.indicators = ind.rows;
+      model.indicatorsSpecific = ind.specific;
+      model.signposts = pickSignposts(set, text);
+      model.markets = pickMarkets(set, theatre, text);
+    }
+    const exp = pickExposure(ctx.profiles, input, theatre, text);
+    model.exposure = exp.groups;
+    model.named = exp.named.map(iso => ({iso, name:ctx.profiles[iso]?.name || iso}));
+    model.profilesAsOf = Object.values(ctx.profiles)[0]?.asOf;
+    model.triggers = pickTriggers(ctx, set, scn, theatre).slice(0, 3);
+    model.model = adoptModel(input.assessment, set, ctx.profiles, model.triggers);
+    if (model.model?.indicator && !model.indicators?.includes(model.model.indicator)) model.indicators = [...(model.indicators || []), model.model.indicator].slice(0, 4);
+    model.empty = !(model.indicators?.length || model.exposure.length || model.named.length || model.markets || model.triggers.length || model.model);
+    return model;
+  }
+
+  /* ---------- render ---------- */
+  const THEATRE_LABEL = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions", iran:"Iran", gulf:"Gulf",
+    opec:"Oil and OPEC+", levant:"Levant", iraq:"Iraq", lebanon:"Lebanon", sudan:"Sudan", syria:"Syria", turkey:"Türkiye", horn:"Horn of Africa",
+    libya:"Libya", eastmed:"East Mediterranean", nile:"Nile basin", maghreb:"Maghreb"};
+  const row = (label, body, key) => `<div class="impl-row" data-impl="${key}"><dt>${label}</dt><dd>${body}</dd></div>`;
+
+  function html(m, {compact = false} = {}) {
+    const heading = `<h2 class="impl-h">So what ${m?.ok ? chip(m.asOf) : ""}</h2>`;
+    if (!m?.ok) return `<section class="impl" data-implications="unavailable">${heading}<p class="mute">Implications unavailable: the automated scenario data did not load.</p></section>`;
+    const rows = [];
+    const th = m.theatre && THEATRE_LABEL[m.theatre];
+    const touches = [];
+    if (m.indicators?.length) {
+      touches.push(...m.indicators.map(i => {
+        const status = ["red", "amber", "green"].includes(i.status) ? i.status : "none";
+        return `<span class="impl-ind"><span class="impl-dot" data-status="${status}" aria-hidden="true"></span>${esc(m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario")} › <strong>${esc(i.name)}</strong> `
+          + `(${esc(status === "none" ? "status n/a" : status)}${i.threshold ? ", threshold " + esc(voice(i.threshold)) : ""}) ${validUrl(i.source) ? `<span class="impl-src">${link("source", i.source)}</span>` : ""}</span>`;
+      }));
+      if (m.indicatorsSpecific === false) touches.unshift('<span class="mute">No indicator matches this report; nearest to threshold in the set:</span>');
+    }
+    if (m.signposts?.length) touches.push(...m.signposts.map(s =>
+      `<span class="impl-sign">${s.dir === "raise" ? "Would raise" : "Would lower"} <strong>${esc(s.case)}</strong>${Number.isFinite(s.prob) ? ` (${esc(s.prob)}%)` : ""}: ${esc(s.line)}</span>`));
+    if (m.set) touches.push(`<span class="impl-src"><a href="#scenarios">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
+    else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
+    rows.push(row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches"));
+
+    const exp = [];
+    for (const g of m.exposure) {
+      const label = g.key === "hormuz" ? "Hormuz" : g.key === "redsea" ? "Red Sea" : "Oil price";
+      const shown = g.rows.slice(0, 8);
+      exp.push(`<div><strong>${label}:</strong> ${shown.map(r => `<span class="impl-cc" data-level="${esc(r.level)}" title="${esc(r.name + ": " + r.detail)}">${esc(r.iso)}${g.key === "oilPrice" ? " " + esc(r.level) : ""}</span>`).join(" ")}`
+        + `${g.key === "oilPrice" ? "" : ` <span class="mute">(${esc([...new Set(shown.map(r => r.level))].join("/"))})</span>`}${g.rows.length > shown.length ? ` <span class="mute">+${g.rows.length - shown.length} more</span>` : ""}</div>`);
+    }
+    const namedOnly = m.named.filter(n => !m.exposure.some(g => g.rows.slice(0, 8).some(r => r.iso === n.iso)));
+    if (m.named.length) exp.push(`<div><strong>Named in the report:</strong> ${m.named.map(n => `<span class="impl-cc" title="${esc(n.name)}">${esc(n.iso)}</span>`).join(" ")}${namedOnly.length === 0 ? "" : ""}</div>`);
+    if (m.model?.countries?.length) exp.push(`<div class="mute">Model note also names ${m.model.countries.map(esc).join(", ")}</div>`);
+    if (exp.length) rows.push(row("Exposed", exp.join("") + (m.profilesAsOf ? `<div class="impl-src">Exposure from country profiles, assessed ${esc(m.profilesAsOf)}</div>` : ""), "exposed"));
+
+    if (m.markets) {
+      const body = m.markets.rows.map(r => {
+        const range = Array.isArray(r.esc) ? `escalation ${num(r.esc[0])}–${num(r.esc[1])}${Number.isFinite(r.escProb) ? ` (${esc(r.escProb)}%)` : ""}` : "";
+        return `<div class="impl-mkt"><strong>${esc(r.asset)}</strong> <span class="mute">${esc(r.unit || "")}</span> now ${num(r.now)}${r.nowNote ? ` <span class="mute">(${esc(r.nowNote)})</span>` : ""}`
+          + `${range ? " · " + range : ""}${r.weighted != null ? ` · case-weighted midpoint ${num(r.weighted)}` : ""}</div>`;
+      }).join("");
+      const impact = m.markets.impact ? `<details class="impl-more"><summary>If ${esc(m.markets.escName || "escalation")}${Number.isFinite(m.markets.escProb) ? ` (${esc(m.markets.escProb)}%)` : ""}: sector impacts</summary><ul>${
+        Object.entries(m.markets.impact).map(([k, v]) => `<li><strong>${esc(k)}</strong> ${esc(v)}</li>`).join("")}</ul></details>` : "";
+      rows.push(row("Markets", body + `<div class="impl-src">${esc(voice(m.markets.note || ""))}</div>` + (compact ? "" : impact), "markets"));
+    }
+
+    if (m.triggers.length) {
+      const [first, ...rest] = m.triggers;
+      const one = t => `<span class="impl-date">${esc(shortDay(t.date))}</span> ${esc(t.label)} <span class="mute">(${when(t.date)})</span> `
+        + (t.source === "calendar" ? `<span class="impl-src">${link(t.publisher || "calendar", t.url)}${t.status ? " · " + esc(t.status) : ""}</span>`
+          : `<span class="impl-src">Scenario key date · <a href="#scenarios">${esc(voice(t.scenario || "scenario"))}</a></span>`);
+      rows.push(row("Next trigger", `<div>${one(first)}</div>${compact ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
+    } else rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
+
+    const note = m.model?.note;
+    const reports = m.input?.reports || {};
+    const noteHtml = note ? `<p class="impl-note"><strong>Model-drafted note</strong> ${esc(note.text)} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
+    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${
+      compact ? "" : '<p class="impl-foot mute">Linked by fixed keyword rules from the automated scenario sets, country profiles and calendars. Not reviewed by a person.</p>'}</section>`;
+  }
+
+  async function fill(el, input, opts) {
+    if (!el) return;
+    el._implInput = input;
+    el._implOpts = opts;
+    const token = el._implToken = (el._implToken || 0) + 1;
+    const model = await compute(input).catch(() => ({ok:false}));
+    if (el._implToken !== token) return;
+    el.innerHTML = html(model, opts);
+    el.dataset.implFilled = model.ok ? (model.empty ? "empty" : "ready") : "unavailable";
+    document.dispatchEvent(new CustomEvent("mena:implications-filled", {detail:{el}}));
+  }
+  document.addEventListener("mena:desk-updated", () => { deskPromise = null; });
+
+  window.MenaImplications = {compute, html, fill, voice, chip, loadContext};
+  document.dispatchEvent(new Event("mena:implications-ready"));
+})();

@@ -6,7 +6,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import ai_drafts
-from ai_drafts import DraftError, extract_json, update_assessments, update_brief, valid_assessment, valid_brief
+from ai_drafts import (DraftError, assessment_prompt, extract_json, implication_context, update_assessments,
+                       update_brief, valid_assessment, valid_brief, valid_implications)
 
 NOW = datetime(2026, 11, 28, 12, tzinfo=timezone.utc)
 
@@ -223,3 +224,59 @@ def test_insight_artifact_preserves_evidence_on_failure_and_uses_short_expiry(tm
     else:
         raise AssertionError("Unusable output should fail validation")
     assert path.read_text() == text and models.calls == 2
+
+
+DESK = {"cols": {
+    "scenarios": [["redsea", {"asOf": "29 Nov 2026",
+        "indicators": [{"name": "Front line around Aden"}, {"name": "Houthi strikes on Saudi territory"}],
+        "keyDates": [{"date": "2026-11-20", "label": "OPEC+ meeting"}, {"date": "2026-12-15", "label": "Egypt IMF programme expires"}]}]],
+    "profiles": [["SA", {"exposure": {"redsea": "high — main export route"}}],
+                 ["EG", {"exposure": {"redsea": "high — Suez revenue"}}],
+                 ["QA", {"exposure": {"redsea": "low — minimal"}}]],
+}}
+
+
+def test_implication_context_offers_only_real_desk_items():
+    context = implication_context(DESK, event(), NOW)
+    assert context["indicators"] == ["Front line around Aden", "Houthi strikes on Saudi territory"]
+    assert [d["date"] for d in context["dates"]] == ["2026-12-15"]  # the 20 Nov date has passed
+    assert context["countries"] == ["SA", "EG"]
+    assert "Indicators" in assessment_prompt(event(), context)
+    assert "Indicators" not in assessment_prompt(event())
+    unknown = dict(event(), scope="levant")
+    assert implication_context(DESK, unknown, NOW) is None
+    sanctions = dict(event(), scope="sanctions", title="Syria designations", reports=event()["reports"])
+    assert implication_context(DESK, sanctions, NOW) is None
+
+
+def test_implications_are_cite_checked_and_picks_resolve_to_the_offered_lists():
+    context = implication_context(DESK, event(), NOW)
+    raw = {"indicator": 2, "trigger": 1, "countries": ["SA", "QA", "XX"],
+           "note": {"text": "A hijack off Yemen bears on Red Sea shipping.", "refs": ["r1", "nope"]}}
+    result = valid_implications(raw, event(), context)
+    assert result["indicator"] == "Houthi strikes on Saudi territory"
+    assert result["trigger"] == {"date": "2026-12-15", "label": "Egypt IMF programme expires"}
+    assert result["countries"] == ["SA"]  # QA is not high exposure, XX is unknown
+    assert result["note"]["refs"] == ["r1"]
+    # Out-of-range picks are dropped, the cited note stays.
+    assert "indicator" not in valid_implications(dict(raw, indicator=9, trigger=0), event(), context)
+    # No citation, unknown citation or an invented percentage rejects the block.
+    for bad in ({"note": {"text": "Bears on shipping.", "refs": []}},
+                {"note": {"text": "Bears on shipping.", "refs": ["nope"]}},
+                {"note": {"text": "Raises escalation to 60%.", "refs": ["r1"]}}, {}):
+        assert valid_implications(bad, event(), context) is None
+    assert valid_implications(raw, event(), None) is None
+
+
+def test_assessment_keeps_working_when_the_optional_implications_are_bad():
+    good = json.loads(GOOD)
+    reply = json.dumps(dict(good, implications={"indicator": 1, "note": {"text": "x", "refs": []}}))
+    result, written, _, _ = update_assessments({"events": [event()]}, {}, FakeModels([reply]), NOW, 8, desk=DESK)
+    assert written == 1 and "implications" not in result["entries"]["e1"]
+    reply = json.dumps(dict(good, implications={"indicator": 1, "countries": ["EG"],
+                                                "note": {"text": "Bears on Aden.", "refs": ["r1"]}}))
+    result, written, _, _ = update_assessments({"events": [event()]}, {}, FakeModels([reply]), NOW, 8, desk=DESK)
+    assert result["entries"]["e1"]["implications"]["indicator"] == "Front line around Aden"
+    # Old callers without a desk still work and store no implications.
+    result, written, _, _ = update_assessments({"events": [event()]}, {}, FakeModels([GOOD]), NOW, 8)
+    assert written == 1 and "implications" not in result["entries"]["e1"]

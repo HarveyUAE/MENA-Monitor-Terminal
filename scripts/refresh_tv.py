@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Refresh data/tv.json: live YouTube video IDs, embeddability and ownership labels.
+
+Conservative by design:
+- The default playback path is the official YouTube embed. A channel is only
+  marked `embeddable` when YouTube's public oEmbed endpoint answers 200 for the
+  live video ID we found. 401/403 means embedding is disabled by the owner.
+- Direct HLS URLs are kept only for an explicit allowlist (France 24, DW and
+  Al Jazeera English/Arabic) and are an opt-in mode in the UI.
+- No request here bypasses a restriction: plain GETs with an honest User-Agent
+  string, no cookies, no consent-cookie tricks, no proxies.
+- Nothing is invented: a channel with no live ID found has no `video` field.
+"""
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TV_OUT = os.path.join(ROOT, "data", "tv.json")
+UA = "Mozilla/5.0 (compatible; MENAMonitorTV/1.0; +https://github.com)"
+KEEP_PREVIOUS = timedelta(hours=48)  # reuse a prior verified ID when a fetch fails
+REWRITE_EVERY = timedelta(hours=6)  # avoid a commit on every run when nothing changed
+
+# Direct HLS is opt-in and limited to broadcasters that distribute these live
+# streams to third parties. Everything else is YouTube embed or link-out.
+HLS_ALLOWLIST = {
+    "Al Jazeera English": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+    "Al Jazeera Arabic": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+    "France 24 English": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+    "DW News": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+}
+
+# slot: regional-en | gulf-ar | markets | intl   (see tv.js SLOTS)
+# funding: shown on every channel. perspective: one line on editorial stance.
+CHANNELS = {
+    "Al Jazeera English": dict(channel="UCNye-wNBqNL5ZzHSJj3l8Bg", handle="aljazeeraenglish", slot="regional-en",
+                               lang="English", funding="Qatar-funded",
+                               perspective="Qatar-based network; Qatar is a mediator in the Iran war",
+                               site="https://www.aljazeera.com/live"),
+    "Al Jazeera Arabic": dict(channel="UCfiwzLy-8yKzIbsmZTzxDgw", handle="aljazeera", slot="regional-en",
+                              lang="Arabic", funding="Qatar-funded",
+                              perspective="Qatar-based network; Arabic service",
+                              site="https://www.aljazeera.net/live"),
+    "TRT World": dict(channel="UC7fWeaHhqgM4Ry-RMpM2YYw", handle="trtworld", slot="regional-en",
+                      lang="English", funding="Turkish state broadcaster",
+                      perspective="State-funded; Turkish government perspective",
+                      site="https://www.trtworld.com/live"),
+    "i24NEWS English": dict(channel="UCvHDpsWKADrDia0c99X37vg", handle="i24NEWS_EN", slot="regional-en",
+                            lang="English", funding="Israel-based, privately owned",
+                            perspective="Israeli perspective; use as a counter-view to Qatar and Turkey",
+                            site="https://www.i24news.tv/en/live"),
+    "Al Arabiya": dict(channel="UCahpxixMCwoANAftn6IxkTg", handle="AlArabiya", slot="gulf-ar",
+                       lang="Arabic", funding="Saudi-owned (MBC Group)",
+                       perspective="Saudi-aligned editorial line",
+                       site="https://www.alarabiya.net/live-stream"),
+    "Al Hadath": dict(channel=None, handle="alhadath", slot="gulf-ar",
+                      lang="Arabic", funding="Saudi-owned (MBC Group)",
+                      perspective="Saudi-aligned; rolling conflict coverage",
+                      site="https://www.alhadath.net/"),
+    "Sky News Arabia": dict(channel="UCIJXOvggjKtCagMfxvcCzAA", handle="skynewsarabia", slot="gulf-ar",
+                            lang="Arabic", funding="Abu Dhabi-based commercial",
+                            perspective="UAE-based; Gulf-aligned editorial line",
+                            site="https://www.skynewsarabia.com/live"),
+    "Bloomberg TV": dict(channel="UCIALMKvObZNtJ6AmdCLP7Lg", handle="markets", slot="markets",
+                         lang="English", funding="Commercial (Bloomberg LP)",
+                         perspective="Markets and business focus",
+                         site="https://www.bloomberg.com/live"),
+    "Asharq News": dict(channel="UCRJUVYt9gjg8MnlGacySUdg", handle="asharqnews", slot="markets",
+                        lang="Arabic", funding="Saudi-owned (SRMG), Bloomberg content partner",
+                        perspective="Saudi-owned; Arabic business and politics",
+                        site="https://asharq.com/live/"),
+    "France 24 English": dict(channel="UCQfwfsi5VrQ8yKZ-UWmAEFg", handle="France24_en", slot="intl",
+                              lang="English", funding="French state-funded",
+                              perspective="French public international broadcaster",
+                              site="https://www.france24.com/en/live"),
+    "DW News": dict(channel="UCknLrEdhRCp1aegoMqRaCZg", handle="dwnews", slot="intl",
+                    lang="English", funding="German state-funded",
+                    perspective="German public international broadcaster",
+                    site="https://www.dw.com/en/live-tv/channel-english"),
+    "BBC News Arabic": dict(channel="UCelk6aHijZq-GJBBB9YpReA", handle="BBCNewsArabic", slot="intl",
+                            lang="Arabic", funding="UK public broadcaster",
+                            perspective="UK public broadcaster; Arabic service",
+                            site="https://www.bbc.com/arabic/live"),
+    "Sky News": dict(channel="UCoMdktPbSTixAyNGwb-UYkQ", handle="SkyNews", slot="intl",
+                     lang="English", funding="Commercial (Comcast)",
+                     perspective="UK commercial broadcaster",
+                     site="https://news.sky.com/watch-live"),
+}
+
+# Link-out only: never embedded, never given an HLS URL.
+LINK_OUT = {
+    "CNBC Arabia": dict(handle="CNBCArabia", slot="markets", lang="Arabic", funding="Commercial (CNBC)",
+                        perspective="Gulf markets; no embeddable live stream verified",
+                        site="https://www.cnbcarabia.com/"),
+    "CNBC International": dict(handle="CNBCi", slot="markets", lang="English", funding="Commercial (CNBC)",
+                               perspective="YouTube embedding is disabled by the owner",
+                               site="https://www.cnbc.com/live-tv/"),
+    "Al Mayadeen": dict(handle=None, slot="regional-en", lang="Arabic", funding="Lebanon-based, state-aligned / partisan",
+                        perspective="Partisan: aligned with Iran and its allies. Link-out only, not embedded",
+                        site="https://www.almayadeen.net/live"),
+    "Press TV": dict(handle=None, slot="regional-en", lang="English", funding="Iranian state broadcaster (IRIB)",
+                     perspective="State-aligned / partisan. Link-out only, not embedded",
+                     site="https://www.presstv.ir/live"),
+}
+
+VIDEO_ID = re.compile(r'"videoId":"([A-Za-z0-9_-]{11})"')
+HANDLE_ID = re.compile(r'"channelId":"(UC[\w-]{22})"')
+
+
+def iso(now):
+    return now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_ts(s):
+    try:
+        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def extract_live(html):
+    """Return {'video','channel','live'} from a YouTube /live or channel page.
+
+    YouTube serves `<link rel="canonical" href="undefined">` to scripted
+    fetches, so the canonical link is useless. Instead take the most frequent
+    "videoId" on the page, and only when the page carries "isLive":true. The
+    caller must still confirm the ID with oEmbed and keep it only if live.
+    """
+    out = {"video": None, "channel": None, "live": False}
+    counts = Counter(VIDEO_ID.findall(html))
+    live = '"isLive":true' in html
+    if counts and live:
+        vid, n = counts.most_common(1)[0]
+        if n >= 3:
+            out["video"] = vid
+            out["live"] = True
+    ch = Counter(HANDLE_ID.findall(html))
+    if ch:
+        out["channel"] = ch.most_common(1)[0][0]
+    return out
+
+
+def classify_oembed(status):
+    """HTTP status from oEmbed -> embeddable flag (True/False/None=unknown)."""
+    if status == 200:
+        return True
+    if status in (401, 403):
+        return False
+    return None
+
+
+def http(url, timeout=20, method="GET", limit=3_000_000):
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": UA, "Accept-Language": "en"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read(limit) if method == "GET" else b""
+            return r.status, body
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+
+
+def oembed(video):
+    url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(
+        f"https://www.youtube.com/watch?v={video}", safe="")
+    status, body = http(url, 15)
+    title = None
+    if status == 200:
+        try:
+            title = json.loads(body.decode("utf8", "replace")).get("title")
+        except Exception:
+            pass
+    return classify_oembed(status), title
+
+
+def check_channel(name, meta, prev, now, fetch=http, embed_check=oembed):
+    """Build the tv.json entry for one embeddable-candidate channel."""
+    entry = {k: meta[k] for k in ("handle", "slot", "lang", "funding", "perspective", "site") if meta.get(k)}
+    channel = meta.get("channel") or prev.get("channel")
+    video, embeddable, title, live = None, None, None, False
+    try:
+        status, body = fetch(f"https://www.youtube.com/@{meta['handle']}/live", 20)
+        if status == 200:
+            found = extract_live(body.decode("utf8", "replace"))
+            channel = found["channel"] or channel
+            if found["video"]:
+                embeddable, title = embed_check(found["video"])
+                video, live = found["video"], True
+            else:
+                embeddable = None  # no live ID found: nothing to confirm
+        else:
+            raise RuntimeError(f"status {status}")
+    except Exception as e:
+        print("tv lookup failed:", name, repr(e)[:80], file=sys.stderr)
+        # Reuse the previous verified answer only while it is recent.
+        pc = parse_ts(prev.get("checkedAt", ""))
+        if pc and now - pc < KEEP_PREVIOUS and prev.get("video"):
+            video, embeddable, title, live = prev["video"], prev.get("embeddable"), prev.get("liveTitle"), True
+            entry["checkedAt"] = prev["checkedAt"]
+            entry["stale"] = True
+    if channel:
+        entry["channel"] = channel
+    if video:
+        entry["video"] = video
+    if title:
+        entry["liveTitle"] = title
+    entry["live"] = live
+    entry["embeddable"] = embeddable
+    entry.setdefault("checkedAt", iso(now))
+    if name in HLS_ALLOWLIST:
+        entry["hls"] = HLS_ALLOWLIST[name]
+    return entry
+
+
+def link_out_entry(meta, now):
+    e = {k: meta[k] for k in ("handle", "slot", "lang", "funding", "perspective", "site") if meta.get(k)}
+    e.update({"live": False, "embeddable": False, "linkOnly": True, "checkedAt": iso(now)})
+    return e
+
+
+def build(prev_tv, now, fetch=http, embed_check=oembed):
+    prev = (prev_tv or {}).get("channels", {})
+    channels = {}
+    for name, meta in CHANNELS.items():
+        channels[name] = check_channel(name, meta, prev.get(name, {}), now, fetch, embed_check)
+    for name, meta in LINK_OUT.items():
+        channels[name] = link_out_entry(meta, now)
+    return {"updated": iso(now), "schema": 2, "channels": channels}
+
+
+def material(tv):
+    """tv.json with timestamps removed, to decide whether a rewrite is needed."""
+    def strip(e):
+        return {k: v for k, v in e.items() if k != "checkedAt"}
+    return {n: strip(e) for n, e in (tv or {}).get("channels", {}).items()}
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    try:
+        prev = json.load(open(TV_OUT))
+    except Exception:
+        prev = {}
+    new = build(prev, now)
+    last = parse_ts(prev.get("updated", ""))
+    if prev.get("schema") == new["schema"] and material(prev) == material(new) and last and now - last < REWRITE_EVERY:
+        print("tv unchanged")
+        return 0
+    with open(TV_OUT, "w") as f:
+        json.dump(new, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    live = sum(1 for e in new["channels"].values() if e.get("embeddable") and e.get("video"))
+    print(f"tv refreshed: {live} embeddable live channels of {len(new['channels'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

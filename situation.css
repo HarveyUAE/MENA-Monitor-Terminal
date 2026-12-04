@@ -81,3 +81,35 @@ html.watch-active .inner{max-width:1600px}
   .watch-grid{--watch-map-height:clamp(300px,55svh,420px)}
   .risk-events{max-height:none;overflow:visible}
 }
+
+/* So what / implications (implications.js) */
+.impl{margin-block:.2rem 0}
+.impl-h{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.impl-chip{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:3px;font-size:.72rem;font-weight:600;color:var(--mute);background:var(--panel2);white-space:nowrap}
+.impl-rows{display:grid;grid-template-columns:minmax(5.5rem,auto) minmax(0,1fr);gap:.55rem .9rem;margin:.4rem 0 0}
+.impl-row{display:contents}
+.impl-row dt{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:.15rem}
+.impl-row dd{margin:0;font-size:.9rem;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.impl-row dd>div+div{margin-top:.3rem}
+.impl-dot{display:inline-block;width:.6rem;height:.6rem;margin-inline-end:.35rem;border-radius:50%;background:var(--mute);vertical-align:baseline}
+.impl-dot[data-status="red"]{background:var(--bad)}
+.impl-dot[data-status="amber"]{background:var(--amber)}
+.impl-dot[data-status="green"]{background:var(--data)}
+.impl-src{font-size:.78rem;color:var(--mute)}
+.impl-date{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.impl-cc{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:3px;font-size:.78rem;font-weight:650;font-variant-numeric:tabular-nums;cursor:help}
+.impl-cc[data-level="high"]{border-color:var(--bad);color:var(--bad)}
+.impl-cc[data-level="medium"],.impl-cc[data-level="moderate"]{border-color:var(--amber);color:var(--amber)}
+.impl-mkt{font-variant-numeric:tabular-nums}
+.impl-more{margin-top:.3rem;font-size:.82rem}
+.impl-more ul{margin:.3rem 0 0;padding-inline-start:1.1rem}
+.impl-note{margin:.7rem 0 0;font-size:.88rem}
+.impl-foot{margin:.6rem 0 0;font-size:.76rem}
+.impl-slot{margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.impl-slot .impl-h{font-size:.95rem;margin:0}
+@media(max-width:760px){
+  .impl-rows{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .impl-row dt{padding-top:.5rem}
+}
+.impl-wrap{margin-block:0 14px;padding:clamp(12px,2.2vw,18px) clamp(12px,3vw,26px)}
+.impl-wrap[hidden]{display:none}

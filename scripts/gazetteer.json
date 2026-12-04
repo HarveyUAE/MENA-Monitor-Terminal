@@ -1,0 +1,3902 @@
+{
+"version": 1,
+"note": "Gazetteer for scripts/fetch_feeds.py wire tagging. countries: ISO2 -> terms (places, demonyms, cities). entities: canonical name, type, implied countries, aliases. Short all-caps terms (<=4 chars) match case-sensitively.",
+"countries": {
+"SA": {
+"name": "Saudi Arabia",
+"terms": [
+"Saudi Arabia",
+"Saudi",
+"Saudis",
+"KSA",
+"Riyadh",
+"Jeddah",
+"Jiddah",
+"Mecca",
+"Medina",
+"Dammam",
+"Dhahran",
+"Jubail",
+"Neom",
+"Ras Tanura",
+"Abqaiq",
+"Yanbu",
+"Jazan",
+"Jizan",
+"Najran",
+"Abha",
+"Khobar",
+"Tabuk",
+"Al-Ula",
+"Kingdom of Saudi Arabia",
+"Saudi Press Agency"
+]
+},
+"AE": {
+"name": "United Arab Emirates",
+"terms": [
+"UAE",
+"United Arab Emirates",
+"Emirati",
+"Emiratis",
+"Emirates",
+"Dubai",
+"Abu Dhabi",
+"Sharjah",
+"Ajman",
+"Fujairah",
+"Ras Al Khaimah",
+"Ras al-Khaimah",
+"Jebel Ali",
+"Khalifa Port",
+"Ruwais",
+"Das Island",
+"Al Dhafra",
+"Umm Al Quwain",
+"Khor Fakkan",
+"Al Ain"
+]
+},
+"QA": {
+"name": "Qatar",
+"terms": [
+"Qatar",
+"Qatari",
+"Qataris",
+"Doha",
+"Ras Laffan",
+"Al Udeid",
+"Lusail",
+"Mesaieed",
+"Al Wakrah"
+]
+},
+"KW": {
+"name": "Kuwait",
+"terms": [
+"Kuwait",
+"Kuwaiti",
+"Kuwaitis",
+"Kuwait City",
+"Mina al-Ahmadi",
+"Mina Abdullah",
+"Shuaiba",
+"Shuwaikh",
+"Failaka",
+"Bubiyan"
+]
+},
+"BH": {
+"name": "Bahrain",
+"terms": [
+"Bahrain",
+"Bahraini",
+"Bahrainis",
+"Manama",
+"Sitra",
+"Muharraq",
+"Isa Air Base"
+]
+},
+"OM": {
+"name": "Oman",
+"terms": [
+"Oman",
+"Omani",
+"Omanis",
+"Muscat",
+"Duqm",
+"Salalah",
+"Sohar",
+"Khasab",
+"Musandam",
+"Dhofar"
+]
+},
+"IR": {
+"name": "Iran",
+"terms": [
+"Iran",
+"Iranian",
+"Iranians",
+"Tehran",
+"Isfahan",
+"Esfahan",
+"Natanz",
+"Fordow",
+"Bandar Abbas",
+"Kharg",
+"Kharg Island",
+"Tabriz",
+"Shiraz",
+"Mashhad",
+"Qom",
+"Chabahar",
+"Bushehr",
+"Abadan",
+"Asaluyeh",
+"South Pars",
+"Kermanshah",
+"Khuzestan",
+"Islamic Republic",
+"Parchin",
+"Semnan"
+]
+},
+"IQ": {
+"name": "Iraq",
+"terms": [
+"Iraq",
+"Iraqi",
+"Iraqis",
+"Baghdad",
+"Basra",
+"Mosul",
+"Kirkuk",
+"Erbil",
+"Najaf",
+"Karbala",
+"Fallujah",
+"Ramadi",
+"Sulaymaniyah",
+"Kurdistan",
+"Iraqi Kurdistan",
+"Green Zone",
+"Umm Qasr",
+"Rumaila",
+"West Qurna",
+"Sinjar",
+"Tikrit"
+]
+},
+"SY": {
+"name": "Syria",
+"terms": [
+"Syria",
+"Syrian",
+"Syrians",
+"Damascus",
+"Aleppo",
+"Idlib",
+"Homs",
+"Hama",
+"Latakia",
+"Tartus",
+"Raqqa",
+"Deir ez-Zor",
+"Deir al-Zour",
+"Daraa",
+"Suwayda",
+"Sweida",
+"Golan",
+"Golan Heights",
+"Qamishli",
+"Kobani",
+"Manbij"
+]
+},
+"LB": {
+"name": "Lebanon",
+"terms": [
+"Lebanon",
+"Lebanese",
+"Beirut",
+"Sidon",
+"Litani",
+"Bekaa",
+"Baalbek",
+"Nabatieh",
+"South Lebanon",
+"Dahiyeh",
+"Dahieh",
+"Marjayoun",
+"Naqoura"
+]
+},
+"JO": {
+"name": "Jordan",
+"terms": [
+"Jordan",
+"Jordanian",
+"Jordanians",
+"Amman",
+"Aqaba",
+"Zarqa",
+"Irbid",
+"Hashemite Kingdom"
+]
+},
+"IL": {
+"name": "Israel",
+"terms": [
+"Israel",
+"Israeli",
+"Israelis",
+"Tel Aviv",
+"Jerusalem",
+"Haifa",
+"Eilat",
+"Ashdod",
+"Ashkelon",
+"Beersheba",
+"Be'er Sheva",
+"Knesset",
+"Negev",
+"Dimona",
+"Sderot",
+"Kiryat Shmona",
+"Galilee",
+"Ben Gurion",
+"Netanyahu",
+"Israel Defense Forces",
+"Jewish state"
+]
+},
+"PS": {
+"name": "Palestine",
+"terms": [
+"Palestine",
+"Palestinian",
+"Palestinians",
+"Gaza",
+"Gaza Strip",
+"West Bank",
+"Rafah",
+"Khan Younis",
+"Khan Yunis",
+"Ramallah",
+"Jenin",
+"Nablus",
+"Hebron",
+"Tulkarm",
+"Deir al-Balah",
+"Jabalia",
+"Beit Hanoun",
+"Gaza City",
+"Palestinian Authority",
+"East Jerusalem",
+"Bethlehem"
+]
+},
+"YE": {
+"name": "Yemen",
+"terms": [
+"Yemen",
+"Yemeni",
+"Yemenis",
+"Sanaa",
+"Aden",
+"Hodeidah",
+"Hudaydah",
+"Marib",
+"Taiz",
+"Mukalla",
+"Saada",
+"Hadramout",
+"Hadramaut",
+"Socotra",
+"Shabwa",
+"Ras Isa"
+]
+},
+"EG": {
+"name": "Egypt",
+"terms": [
+"Egypt",
+"Egyptian",
+"Egyptians",
+"Cairo",
+"Alexandria",
+"Sinai",
+"Aswan",
+"Suez",
+"Suez Canal",
+"Port Said",
+"Sharm el-Sheikh",
+"Sharm El Sheikh",
+"Giza",
+"Luxor",
+"Sokhna",
+"Ain Sokhna",
+"Damietta",
+"Nile",
+"New Administrative Capital",
+"Egyptian pound",
+"Zohr"
+]
+},
+"LY": {
+"name": "Libya",
+"terms": [
+"Libya",
+"Libyan",
+"Libyans",
+"Tripoli",
+"Benghazi",
+"Misrata",
+"Sirte",
+"Tobruk",
+"Sabha",
+"Zawiya",
+"Fezzan",
+"Ras Lanuf",
+"Sharara",
+"Brega"
+]
+},
+"SD": {
+"name": "Sudan",
+"terms": [
+"Sudan",
+"Sudanese",
+"Khartoum",
+"Omdurman",
+"Darfur",
+"El Fasher",
+"El-Fasher",
+"Port Sudan",
+"Kordofan",
+"El Obeid",
+"Gezira",
+"Kassala",
+"Nyala",
+"Wad Madani",
+"Al-Fashir"
+]
+},
+"SS": {
+"name": "South Sudan",
+"terms": [
+"South Sudan",
+"South Sudanese",
+"Juba",
+"Malakal",
+"Upper Nile",
+"Jonglei"
+]
+},
+"TN": {
+"name": "Tunisia",
+"terms": [
+"Tunisia",
+"Tunisian",
+"Tunisians",
+"Tunis",
+"Sfax",
+"Bizerte",
+"Gabes",
+"Sousse"
+]
+},
+"DZ": {
+"name": "Algeria",
+"terms": [
+"Algeria",
+"Algerian",
+"Algerians",
+"Algiers",
+"Oran",
+"Hassi Messaoud",
+"Hassi R'Mel",
+"Annaba",
+"Skikda",
+"Arzew",
+"Sonatrach"
+]
+},
+"MA": {
+"name": "Morocco",
+"terms": [
+"Morocco",
+"Moroccan",
+"Moroccans",
+"Rabat",
+"Casablanca",
+"Marrakech",
+"Marrakesh",
+"Tangier",
+"Tanger Med",
+"Agadir",
+"Fez",
+"Ceuta",
+"Melilla"
+]
+},
+"EH": {
+"name": "Western Sahara",
+"terms": [
+"Western Sahara",
+"Sahrawi",
+"Laayoune",
+"Dakhla"
+]
+},
+"MR": {
+"name": "Mauritania",
+"terms": [
+"Mauritania",
+"Mauritanian",
+"Nouakchott",
+"Nouadhibou"
+]
+},
+"TR": {
+"name": "Turkey",
+"terms": [
+"Turkey",
+"Turkish",
+"Turks",
+"Türkiye",
+"Turkiye",
+"Ankara",
+"Istanbul",
+"Izmir",
+"Incirlik",
+"Iskenderun",
+"Ceyhan",
+"Diyarbakir",
+"Bosphorus",
+"Bosporus",
+"Dardanelles",
+"Turkish lira"
+]
+},
+"CY": {
+"name": "Cyprus",
+"terms": [
+"Cyprus",
+"Cypriot",
+"Nicosia",
+"Limassol",
+"Larnaca",
+"Akrotiri",
+"Famagusta"
+]
+},
+"GR": {
+"name": "Greece",
+"terms": [
+"Greece",
+"Greek",
+"Athens",
+"Piraeus"
+]
+},
+"ET": {
+"name": "Ethiopia",
+"terms": [
+"Ethiopia",
+"Ethiopian",
+"Ethiopians",
+"Addis Ababa",
+"Tigray",
+"Amhara",
+"Oromia",
+"Mekelle",
+"GERD",
+"Grand Ethiopian Renaissance Dam"
+]
+},
+"ER": {
+"name": "Eritrea",
+"terms": [
+"Eritrea",
+"Eritrean",
+"Asmara",
+"Massawa",
+"Assab"
+]
+},
+"DJ": {
+"name": "Djibouti",
+"terms": [
+"Djibouti",
+"Djiboutian",
+"Doraleh"
+]
+},
+"SO": {
+"name": "Somalia",
+"terms": [
+"Somalia",
+"Somali",
+"Somalis",
+"Mogadishu",
+"Somaliland",
+"Puntland",
+"Berbera",
+"Bosaso",
+"Kismayo",
+"Hargeisa",
+"Galmudug",
+"Jubaland"
+]
+},
+"US": {
+"name": "United States",
+"terms": [
+"United States",
+"U.S.",
+"US",
+"USA",
+"American",
+"Americans",
+"America",
+"Washington",
+"Pentagon",
+"White House",
+"Capitol Hill",
+"US Congress",
+"State Department",
+"Treasury Department",
+"CENTCOM",
+"Central Command",
+"Fifth Fleet",
+"Fort Meade"
+]
+},
+"GB": {
+"name": "United Kingdom",
+"terms": [
+"United Kingdom",
+"UK",
+"U.K.",
+"Britain",
+"British",
+"London",
+"Downing Street",
+"Whitehall",
+"Royal Navy",
+"Foreign Office"
+]
+},
+"FR": {
+"name": "France",
+"terms": [
+"France",
+"French",
+"Paris",
+"Elysee",
+"Quai d'Orsay",
+"Macron"
+]
+},
+"DE": {
+"name": "Germany",
+"terms": [
+"Germany",
+"German",
+"Berlin",
+"Bundestag"
+]
+},
+"RU": {
+"name": "Russia",
+"terms": [
+"Russia",
+"Russian",
+"Russians",
+"Moscow",
+"Kremlin",
+"Rosatom",
+"Tartus naval base"
+]
+},
+"CN": {
+"name": "China",
+"terms": [
+"China",
+"Chinese",
+"Beijing",
+"Shanghai",
+"Xi Jinping"
+]
+},
+"IN": {
+"name": "India",
+"terms": [
+"India",
+"Indian",
+"Indians",
+"New Delhi",
+"Mumbai",
+"Gujarat",
+"Chabahar port"
+]
+},
+"PK": {
+"name": "Pakistan",
+"terms": [
+"Pakistan",
+"Pakistani",
+"Islamabad",
+"Karachi",
+"Gwadar",
+"Balochistan",
+"Lahore"
+]
+},
+"AF": {
+"name": "Afghanistan",
+"terms": [
+"Afghanistan",
+"Afghan",
+"Kabul",
+"Kandahar"
+]
+},
+"AZ": {
+"name": "Azerbaijan",
+"terms": [
+"Azerbaijan",
+"Azerbaijani",
+"Baku"
+]
+},
+"UA": {
+"name": "Ukraine",
+"terms": [
+"Ukraine",
+"Ukrainian",
+"Kyiv",
+"Kiev",
+"Zelensky"
+]
+},
+"JP": {
+"name": "Japan",
+"terms": [
+"Japan",
+"Japanese",
+"Tokyo"
+]
+},
+"KR": {
+"name": "South Korea",
+"terms": [
+"South Korea",
+"South Korean",
+"Seoul"
+]
+},
+"SG": {
+"name": "Singapore",
+"terms": [
+"Singapore",
+"Singaporean"
+]
+},
+"IT": {
+"name": "Italy",
+"terms": [
+"Italy",
+"Italian",
+"Rome"
+]
+},
+"NL": {
+"name": "Netherlands",
+"terms": [
+"Netherlands",
+"Dutch",
+"Rotterdam",
+"Amsterdam"
+]
+}
+},
+"entities": [
+{
+"name": "Houthis",
+"type": "group",
+"countries": [
+"YE"
+],
+"aliases": [
+"Houthi",
+"Ansar Allah",
+"Ansarullah",
+"Ansar Allah movement",
+"Yemen's Houthis"
+]
+},
+{
+"name": "Hezbollah",
+"type": "group",
+"countries": [
+"LB"
+],
+"aliases": [
+"Hizbollah",
+"Hizballah",
+"Hizbullah"
+]
+},
+{
+"name": "Hamas",
+"type": "group",
+"countries": [
+"PS"
+],
+"aliases": [
+"Izz ad-Din al-Qassam",
+"Qassam Brigades",
+"Al-Qassam Brigades"
+]
+},
+{
+"name": "Palestinian Islamic Jihad",
+"type": "group",
+"countries": [
+"PS"
+],
+"aliases": [
+"Islamic Jihad",
+"PIJ",
+"Al-Quds Brigades"
+]
+},
+{
+"name": "IRGC",
+"type": "force",
+"countries": [
+"IR"
+],
+"aliases": [
+"Revolutionary Guard",
+"Revolutionary Guards",
+"Islamic Revolutionary Guard Corps",
+"Quds Force",
+"IRGC Navy",
+"Basij"
+]
+},
+{
+"name": "Iranian Armed Forces",
+"type": "force",
+"countries": [
+"IR"
+],
+"aliases": [
+"Artesh",
+"Khatam al-Anbiya"
+]
+},
+{
+"name": "Israel Defense Forces",
+"type": "force",
+"countries": [
+"IL"
+],
+"aliases": [
+"IDF",
+"Israeli military",
+"Israeli army",
+"Israeli Air Force",
+"IAF",
+"Shin Bet",
+"Mossad",
+"Unit 8200"
+]
+},
+{
+"name": "Saudi-led coalition",
+"type": "force",
+"countries": [
+"SA"
+],
+"aliases": [
+"Arab coalition",
+"Coalition to Restore Legitimacy"
+]
+},
+{
+"name": "Popular Mobilization Forces",
+"type": "group",
+"countries": [
+"IQ"
+],
+"aliases": [
+"PMF",
+"Hashd al-Shaabi",
+"Kataib Hezbollah",
+"Asaib Ahl al-Haq",
+"Badr Organization",
+"Nujaba",
+"Islamic Resistance in Iraq"
+]
+},
+{
+"name": "Peshmerga",
+"type": "force",
+"countries": [
+"IQ"
+],
+"aliases": []
+},
+{
+"name": "Syrian Democratic Forces",
+"type": "group",
+"countries": [
+"SY"
+],
+"aliases": [
+"SDF",
+"YPG",
+"People's Protection Units",
+"Rojava"
+]
+},
+{
+"name": "Hayat Tahrir al-Sham",
+"type": "group",
+"countries": [
+"SY"
+],
+"aliases": [
+"HTS",
+"Syrian transitional government",
+"Syrian interim government"
+]
+},
+{
+"name": "Syrian National Army",
+"type": "group",
+"countries": [
+"SY"
+],
+"aliases": [
+"SNA"
+]
+},
+{
+"name": "Islamic State",
+"type": "group",
+"countries": [
+"SY",
+"IQ"
+],
+"aliases": [
+"ISIS",
+"ISIL",
+"Daesh",
+"IS group"
+]
+},
+{
+"name": "Al-Qaeda",
+"type": "group",
+"countries": [
+"YE"
+],
+"aliases": [
+"AQAP",
+"Al Qaeda",
+"al-Qaida"
+]
+},
+{
+"name": "Rapid Support Forces",
+"type": "group",
+"countries": [
+"SD"
+],
+"aliases": [
+"RSF",
+"Hemedti",
+"Dagalo",
+"Mohamed Hamdan Dagalo"
+]
+},
+{
+"name": "Sudanese Armed Forces",
+"type": "force",
+"countries": [
+"SD"
+],
+"aliases": [
+"SAF",
+"Burhan",
+"Abdel Fattah al-Burhan",
+"Sudan army"
+]
+},
+{
+"name": "Libyan National Army",
+"type": "force",
+"countries": [
+"LY"
+],
+"aliases": [
+"LNA",
+"Haftar",
+"Saddam Haftar"
+]
+},
+{
+"name": "Government of National Unity",
+"type": "org",
+"countries": [
+"LY"
+],
+"aliases": [
+"GNU",
+"Dbeibah",
+"Abdul Hamid Dbeibah"
+]
+},
+{
+"name": "Al-Shabaab",
+"type": "group",
+"countries": [
+"SO"
+],
+"aliases": [
+"al Shabaab",
+"Al Shabab"
+]
+},
+{
+"name": "Islamic Courts",
+"type": "group",
+"countries": [
+"SO"
+],
+"aliases": []
+},
+{
+"name": "Polisario Front",
+"type": "group",
+"countries": [
+"EH"
+],
+"aliases": [
+"Polisario"
+]
+},
+{
+"name": "PKK",
+"type": "group",
+"countries": [
+"TR"
+],
+"aliases": [
+"Kurdistan Workers' Party",
+"Kurdistan Workers Party",
+"PKK militants"
+]
+},
+{
+"name": "Fatah",
+"type": "group",
+"countries": [
+"PS"
+],
+"aliases": []
+},
+{
+"name": "Wagner Group",
+"type": "group",
+"countries": [
+"RU"
+],
+"aliases": [
+"Africa Corps",
+"Wagner"
+]
+},
+{
+"name": "Tigray People's Liberation Front",
+"type": "group",
+"countries": [
+"ET"
+],
+"aliases": [
+"TPLF"
+]
+},
+{
+"name": "Fano",
+"type": "group",
+"countries": [
+"ET"
+],
+"aliases": [
+"Fano militia"
+]
+},
+{
+"name": "Taliban",
+"type": "group",
+"countries": [
+"AF"
+],
+"aliases": []
+},
+{
+"name": "OPEC",
+"type": "org",
+"countries": [],
+"aliases": [
+"OPEC+",
+"OPEC Plus",
+"OPEC and allies"
+]
+},
+{
+"name": "GCC",
+"type": "org",
+"countries": [],
+"aliases": [
+"Gulf Cooperation Council",
+"Gulf Arab states"
+]
+},
+{
+"name": "Arab League",
+"type": "org",
+"countries": [],
+"aliases": [
+"League of Arab States"
+]
+},
+{
+"name": "United Nations",
+"type": "org",
+"countries": [],
+"aliases": [
+"UN",
+"U.N.",
+"UN Security Council",
+"UNSC",
+"Security Council",
+"UN General Assembly"
+]
+},
+{
+"name": "UNIFIL",
+"type": "org",
+"countries": [
+"LB"
+],
+"aliases": [
+"UN peacekeepers",
+"UN interim force"
+]
+},
+{
+"name": "UNRWA",
+"type": "org",
+"countries": [
+"PS"
+],
+"aliases": []
+},
+{
+"name": "IAEA",
+"type": "org",
+"countries": [],
+"aliases": [
+"International Atomic Energy Agency"
+]
+},
+{
+"name": "IMF",
+"type": "org",
+"countries": [],
+"aliases": [
+"International Monetary Fund"
+]
+},
+{
+"name": "World Bank",
+"type": "org",
+"countries": [],
+"aliases": []
+},
+{
+"name": "FATF",
+"type": "org",
+"countries": [],
+"aliases": [
+"Financial Action Task Force",
+"MENAFATF"
+]
+},
+{
+"name": "NATO",
+"type": "org",
+"countries": [],
+"aliases": []
+},
+{
+"name": "European Union",
+"type": "org",
+"countries": [],
+"aliases": [
+"EU",
+"European Commission",
+"European Council",
+"EU Council"
+]
+},
+{
+"name": "BRICS",
+"type": "org",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Shanghai Cooperation Organisation",
+"type": "org",
+"countries": [],
+"aliases": [
+"SCO"
+]
+},
+{
+"name": "African Union",
+"type": "org",
+"countries": [],
+"aliases": [
+"AU"
+]
+},
+{
+"name": "IGAD",
+"type": "org",
+"countries": [],
+"aliases": [
+"Intergovernmental Authority on Development"
+]
+},
+{
+"name": "OIC",
+"type": "org",
+"countries": [
+"SA"
+],
+"aliases": [
+"Organisation of Islamic Cooperation",
+"Organization of Islamic Cooperation"
+]
+},
+{
+"name": "WTO",
+"type": "org",
+"countries": [],
+"aliases": [
+"World Trade Organization"
+]
+},
+{
+"name": "ICC",
+"type": "org",
+"countries": [],
+"aliases": [
+"International Criminal Court"
+]
+},
+{
+"name": "ICJ",
+"type": "org",
+"countries": [],
+"aliases": [
+"International Court of Justice"
+]
+},
+{
+"name": "World Food Programme",
+"type": "org",
+"countries": [],
+"aliases": [
+"WFP"
+]
+},
+{
+"name": "International Committee of the Red Cross",
+"type": "org",
+"countries": [],
+"aliases": [
+"ICRC",
+"Red Cross"
+]
+},
+{
+"name": "Red Crescent",
+"type": "org",
+"countries": [],
+"aliases": []
+},
+{
+"name": "UKMTO",
+"type": "org",
+"countries": [
+"GB"
+],
+"aliases": [
+"UK Maritime Trade Operations"
+]
+},
+{
+"name": "JMIC",
+"type": "org",
+"countries": [],
+"aliases": [
+"Joint Maritime Information Center"
+]
+},
+{
+"name": "US Treasury",
+"type": "org",
+"countries": [
+"US"
+],
+"aliases": [
+"OFAC",
+"Office of Foreign Assets Control",
+"Treasury Department",
+"U.S. Treasury"
+]
+},
+{
+"name": "OFSI",
+"type": "org",
+"countries": [
+"GB"
+],
+"aliases": [
+"Office of Financial Sanctions Implementation"
+]
+},
+{
+"name": "US Navy",
+"type": "force",
+"countries": [
+"US"
+],
+"aliases": [
+"U.S. Navy",
+"US Fifth Fleet",
+"Fifth Fleet",
+"Combined Maritime Forces"
+]
+},
+{
+"name": "CENTCOM",
+"type": "force",
+"countries": [
+"US"
+],
+"aliases": [
+"US Central Command",
+"U.S. Central Command",
+"Central Command"
+]
+},
+{
+"name": "Operation Prosperity Guardian",
+"type": "force",
+"countries": [],
+"aliases": [
+"Prosperity Guardian"
+]
+},
+{
+"name": "EUNAVFOR Aspides",
+"type": "force",
+"countries": [],
+"aliases": [
+"Aspides",
+"EU Aspides",
+"Operation Aspides"
+]
+},
+{
+"name": "Saudi Aramco",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"Aramco"
+]
+},
+{
+"name": "ADNOC",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"Abu Dhabi National Oil Company",
+"XRG"
+]
+},
+{
+"name": "QatarEnergy",
+"type": "company",
+"countries": [
+"QA"
+],
+"aliases": [
+"Qatar Petroleum"
+]
+},
+{
+"name": "Kuwait Petroleum Corporation",
+"type": "company",
+"countries": [
+"KW"
+],
+"aliases": [
+"KPC",
+"KNPC",
+"Kuwait National Petroleum"
+]
+},
+{
+"name": "National Iranian Oil Company",
+"type": "company",
+"countries": [
+"IR"
+],
+"aliases": [
+"NIOC",
+"NITC",
+"National Iranian Tanker Company"
+]
+},
+{
+"name": "SOMO",
+"type": "company",
+"countries": [
+"IQ"
+],
+"aliases": [
+"State Oil Marketing Organization",
+"Basra Oil Company",
+"Iraqi Ministry of Oil"
+]
+},
+{
+"name": "Sonatrach",
+"type": "company",
+"countries": [
+"DZ"
+],
+"aliases": []
+},
+{
+"name": "Libya's National Oil Corporation",
+"type": "company",
+"countries": [
+"LY"
+],
+"aliases": [
+"NOC",
+"National Oil Corporation"
+]
+},
+{
+"name": "Egyptian General Petroleum Corporation",
+"type": "company",
+"countries": [
+"EG"
+],
+"aliases": [
+"EGPC",
+"EGAS"
+]
+},
+{
+"name": "OQ",
+"type": "company",
+"countries": [
+"OM"
+],
+"aliases": [
+"Oman OQ",
+"OQ Group"
+]
+},
+{
+"name": "Petroleos de Oman",
+"type": "company",
+"countries": [
+"OM"
+],
+"aliases": [
+"PDO",
+"Petroleum Development Oman"
+]
+},
+{
+"name": "SABIC",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"Saudi Basic Industries"
+]
+},
+{
+"name": "Borouge",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Masdar",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "ACWA Power",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"ACWA"
+]
+},
+{
+"name": "Ma'aden",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"Maaden"
+]
+},
+{
+"name": "Tasnim",
+"type": "company",
+"countries": [
+"IR"
+],
+"aliases": [
+"Tasnim News Agency"
+]
+},
+{
+"name": "Fars News",
+"type": "company",
+"countries": [
+"IR"
+],
+"aliases": [
+"Fars News Agency"
+]
+},
+{
+"name": "IRNA",
+"type": "company",
+"countries": [
+"IR"
+],
+"aliases": [
+"Islamic Republic News Agency"
+]
+},
+{
+"name": "Press TV",
+"type": "company",
+"countries": [
+"IR"
+],
+"aliases": [
+"PressTV"
+]
+},
+{
+"name": "Chevron",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "ExxonMobil",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": [
+"Exxon",
+"Exxon Mobil"
+]
+},
+{
+"name": "Shell plc",
+"type": "company",
+"countries": [
+"GB"
+],
+"aliases": [
+"Royal Dutch Shell",
+"Shell Energy"
+]
+},
+{
+"name": "BP",
+"type": "company",
+"countries": [
+"GB"
+],
+"aliases": [
+"British Petroleum"
+]
+},
+{
+"name": "TotalEnergies",
+"type": "company",
+"countries": [
+"FR"
+],
+"aliases": [
+"Total Energies"
+]
+},
+{
+"name": "Equinor",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Occidental",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": [
+"Oxy",
+"Occidental Petroleum"
+]
+},
+{
+"name": "Halliburton",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "SLB",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": [
+"Schlumberger"
+]
+},
+{
+"name": "Baker Hughes",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "Vitol",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Trafigura",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Glencore",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Gunvor",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Rosneft",
+"type": "company",
+"countries": [
+"RU"
+],
+"aliases": []
+},
+{
+"name": "Gazprom",
+"type": "company",
+"countries": [
+"RU"
+],
+"aliases": []
+},
+{
+"name": "CNPC",
+"type": "company",
+"countries": [
+"CN"
+],
+"aliases": [
+"China National Petroleum"
+]
+},
+{
+"name": "Sinopec",
+"type": "company",
+"countries": [
+"CN"
+],
+"aliases": []
+},
+{
+"name": "Leviathan field",
+"type": "infrastructure",
+"countries": [
+"IL"
+],
+"aliases": [
+"Leviathan",
+"Tamar",
+"Karish",
+"Energean"
+]
+},
+{
+"name": "Zohr field",
+"type": "infrastructure",
+"countries": [
+"EG"
+],
+"aliases": [
+"Zohr"
+]
+},
+{
+"name": "East-West pipeline",
+"type": "infrastructure",
+"countries": [
+"SA"
+],
+"aliases": [
+"Petroline",
+"East West pipeline",
+"East-West crude pipeline"
+]
+},
+{
+"name": "Habshan-Fujairah pipeline",
+"type": "infrastructure",
+"countries": [
+"AE"
+],
+"aliases": [
+"Habshan–Fujairah",
+"ADCOP",
+"Abu Dhabi Crude Oil Pipeline"
+]
+},
+{
+"name": "Goreh-Jask pipeline",
+"type": "infrastructure",
+"countries": [
+"IR"
+],
+"aliases": [
+"Goreh-Jask",
+"Jask"
+]
+},
+{
+"name": "SUMED pipeline",
+"type": "infrastructure",
+"countries": [
+"EG"
+],
+"aliases": [
+"SUMED",
+"Sumed"
+]
+},
+{
+"name": "Kirkuk-Ceyhan pipeline",
+"type": "infrastructure",
+"countries": [
+"IQ"
+],
+"aliases": [
+"Iraq-Turkey pipeline",
+"Kirkuk–Ceyhan"
+]
+},
+{
+"name": "TurkStream",
+"type": "infrastructure",
+"countries": [
+"TR"
+],
+"aliases": []
+},
+{
+"name": "Nord Stream",
+"type": "infrastructure",
+"countries": [
+"RU"
+],
+"aliases": []
+},
+{
+"name": "Strait of Hormuz",
+"type": "chokepoint",
+"countries": [],
+"aliases": [
+"Hormuz",
+"Straits of Hormuz",
+"Hormuz Strait"
+]
+},
+{
+"name": "Bab el-Mandeb",
+"type": "chokepoint",
+"countries": [],
+"aliases": [
+"Bab al-Mandab",
+"Bab el Mandeb",
+"Bab al-Mandeb",
+"Mandeb Strait"
+]
+},
+{
+"name": "Suez Canal",
+"type": "chokepoint",
+"countries": [
+"EG"
+],
+"aliases": [
+"Suez Canal Authority"
+]
+},
+{
+"name": "Red Sea",
+"type": "chokepoint",
+"countries": [],
+"aliases": [
+"Red Sea shipping",
+"Red Sea route"
+]
+},
+{
+"name": "Gulf of Aden",
+"type": "chokepoint",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Gulf of Oman",
+"type": "chokepoint",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Persian Gulf",
+"type": "chokepoint",
+"countries": [],
+"aliases": [
+"Arabian Gulf",
+"The Gulf"
+]
+},
+{
+"name": "Cape of Good Hope",
+"type": "chokepoint",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Jebel Ali Port",
+"type": "port",
+"countries": [
+"AE"
+],
+"aliases": [
+"Jebel Ali"
+]
+},
+{
+"name": "Port of Fujairah",
+"type": "port",
+"countries": [
+"AE"
+],
+"aliases": [
+"Fujairah"
+]
+},
+{
+"name": "Khalifa Port",
+"type": "port",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Port of Salalah",
+"type": "port",
+"countries": [
+"OM"
+],
+"aliases": [
+"Salalah"
+]
+},
+{
+"name": "Duqm Port",
+"type": "port",
+"countries": [
+"OM"
+],
+"aliases": [
+"Duqm"
+]
+},
+{
+"name": "Port of Aqaba",
+"type": "port",
+"countries": [
+"JO"
+],
+"aliases": [
+"Aqaba"
+]
+},
+{
+"name": "Jeddah Islamic Port",
+"type": "port",
+"countries": [
+"SA"
+],
+"aliases": [
+"Jeddah port"
+]
+},
+{
+"name": "King Abdullah Port",
+"type": "port",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "Ras Tanura terminal",
+"type": "terminal",
+"countries": [
+"SA"
+],
+"aliases": [
+"Ras Tanura"
+]
+},
+{
+"name": "Ras Laffan LNG",
+"type": "terminal",
+"countries": [
+"QA"
+],
+"aliases": [
+"Ras Laffan",
+"Qatar LNG",
+"North Field"
+]
+},
+{
+"name": "Kharg Island terminal",
+"type": "terminal",
+"countries": [
+"IR"
+],
+"aliases": [
+"Kharg Island",
+"Kharg terminal"
+]
+},
+{
+"name": "Basra Oil Terminal",
+"type": "terminal",
+"countries": [
+"IQ"
+],
+"aliases": [
+"Basrah Oil Terminal",
+"Al Basrah Oil Terminal"
+]
+},
+{
+"name": "Mina al-Ahmadi",
+"type": "terminal",
+"countries": [
+"KW"
+],
+"aliases": [
+"Mina Al-Ahmadi",
+"Al-Zour",
+"Al Zour"
+]
+},
+{
+"name": "Yanbu terminal",
+"type": "terminal",
+"countries": [
+"SA"
+],
+"aliases": [
+"Yanbu"
+]
+},
+{
+"name": "Hodeidah port",
+"type": "port",
+"countries": [
+"YE"
+],
+"aliases": [
+"Hodeidah",
+"Hudaydah",
+"Ras Isa"
+]
+},
+{
+"name": "Haifa port",
+"type": "port",
+"countries": [
+"IL"
+],
+"aliases": [
+"Haifa"
+]
+},
+{
+"name": "Eilat port",
+"type": "port",
+"countries": [
+"IL"
+],
+"aliases": [
+"Eilat"
+]
+},
+{
+"name": "Port Said",
+"type": "port",
+"countries": [
+"EG"
+],
+"aliases": [
+"East Port Said"
+]
+},
+{
+"name": "Damietta port",
+"type": "port",
+"countries": [
+"EG"
+],
+"aliases": [
+"Damietta"
+]
+},
+{
+"name": "Port Sudan",
+"type": "port",
+"countries": [
+"SD"
+],
+"aliases": []
+},
+{
+"name": "Berbera port",
+"type": "port",
+"countries": [
+"SO"
+],
+"aliases": [
+"Berbera"
+]
+},
+{
+"name": "DP World",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "AD Ports",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"AD Ports Group",
+"Abu Dhabi Ports"
+]
+},
+{
+"name": "Maersk",
+"type": "company",
+"countries": [],
+"aliases": [
+"A.P. Moller-Maersk",
+"AP Moller-Maersk"
+]
+},
+{
+"name": "MSC",
+"type": "company",
+"countries": [],
+"aliases": [
+"Mediterranean Shipping Company"
+]
+},
+{
+"name": "CMA CGM",
+"type": "company",
+"countries": [
+"FR"
+],
+"aliases": []
+},
+{
+"name": "Hapag-Lloyd",
+"type": "company",
+"countries": [
+"DE"
+],
+"aliases": []
+},
+{
+"name": "COSCO",
+"type": "company",
+"countries": [
+"CN"
+],
+"aliases": [
+"COSCO Shipping"
+]
+},
+{
+"name": "ZIM",
+"type": "company",
+"countries": [
+"IL"
+],
+"aliases": [
+"ZIM Integrated Shipping"
+]
+},
+{
+"name": "Euronav",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Bahri",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"National Shipping Company of Saudi Arabia"
+]
+},
+{
+"name": "Lloyd's List",
+"type": "company",
+"countries": [
+"GB"
+],
+"aliases": []
+},
+{
+"name": "Lloyd's Joint War Committee",
+"type": "org",
+"countries": [
+"GB"
+],
+"aliases": [
+"Joint War Committee",
+"JWC"
+]
+},
+{
+"name": "Ambrey",
+"type": "company",
+"countries": [
+"GB"
+],
+"aliases": []
+},
+{
+"name": "Windward",
+"type": "company",
+"countries": [],
+"aliases": []
+},
+{
+"name": "shadow fleet",
+"type": "topic",
+"countries": [],
+"aliases": [
+"dark fleet",
+"shadow tankers",
+"ghost fleet"
+]
+},
+{
+"name": "Public Investment Fund",
+"type": "fund",
+"countries": [
+"SA"
+],
+"aliases": [
+"PIF"
+]
+},
+{
+"name": "Mubadala",
+"type": "fund",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "ADIA",
+"type": "fund",
+"countries": [
+"AE"
+],
+"aliases": [
+"Abu Dhabi Investment Authority"
+]
+},
+{
+"name": "ADQ",
+"type": "fund",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "L'imad",
+"type": "fund",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Investment Corporation of Dubai",
+"type": "fund",
+"countries": [
+"AE"
+],
+"aliases": [
+"ICD"
+]
+},
+{
+"name": "Qatar Investment Authority",
+"type": "fund",
+"countries": [
+"QA"
+],
+"aliases": [
+"QIA"
+]
+},
+{
+"name": "Kuwait Investment Authority",
+"type": "fund",
+"countries": [
+"KW"
+],
+"aliases": [
+"KIA"
+]
+},
+{
+"name": "Oman Investment Authority",
+"type": "fund",
+"countries": [
+"OM"
+],
+"aliases": [
+"OIA"
+]
+},
+{
+"name": "Mumtalakat",
+"type": "fund",
+"countries": [
+"BH"
+],
+"aliases": []
+},
+{
+"name": "Saudi Central Bank",
+"type": "central bank",
+"countries": [
+"SA"
+],
+"aliases": [
+"SAMA",
+"Saudi Arabian Monetary Authority"
+]
+},
+{
+"name": "Central Bank of the UAE",
+"type": "central bank",
+"countries": [
+"AE"
+],
+"aliases": [
+"CBUAE",
+"UAE Central Bank"
+]
+},
+{
+"name": "Qatar Central Bank",
+"type": "central bank",
+"countries": [
+"QA"
+],
+"aliases": [
+"QCB"
+]
+},
+{
+"name": "Central Bank of Kuwait",
+"type": "central bank",
+"countries": [
+"KW"
+],
+"aliases": [
+"CBK"
+]
+},
+{
+"name": "Central Bank of Bahrain",
+"type": "central bank",
+"countries": [
+"BH"
+],
+"aliases": [
+"CBB"
+]
+},
+{
+"name": "Central Bank of Oman",
+"type": "central bank",
+"countries": [
+"OM"
+],
+"aliases": [
+"CBO"
+]
+},
+{
+"name": "Central Bank of Egypt",
+"type": "central bank",
+"countries": [
+"EG"
+],
+"aliases": [
+"CBE"
+]
+},
+{
+"name": "Central Bank of Iraq",
+"type": "central bank",
+"countries": [
+"IQ"
+],
+"aliases": [
+"CBI"
+]
+},
+{
+"name": "Central Bank of Iran",
+"type": "central bank",
+"countries": [
+"IR"
+],
+"aliases": [
+"CBI Iran",
+"Bank Markazi"
+]
+},
+{
+"name": "Central Bank of Libya",
+"type": "central bank",
+"countries": [
+"LY"
+],
+"aliases": [
+"CBL"
+]
+},
+{
+"name": "Central Bank of Jordan",
+"type": "central bank",
+"countries": [
+"JO"
+],
+"aliases": [
+"CBJ"
+]
+},
+{
+"name": "Banque du Liban",
+"type": "central bank",
+"countries": [
+"LB"
+],
+"aliases": [
+"BDL",
+"Lebanon's central bank"
+]
+},
+{
+"name": "Central Bank of Turkey",
+"type": "central bank",
+"countries": [
+"TR"
+],
+"aliases": [
+"TCMB",
+"Turkish central bank",
+"Central Bank of the Republic of Turkey"
+]
+},
+{
+"name": "Bank of Israel",
+"type": "central bank",
+"countries": [
+"IL"
+],
+"aliases": []
+},
+{
+"name": "Bank Al-Maghrib",
+"type": "central bank",
+"countries": [
+"MA"
+],
+"aliases": [
+"Bank al Maghrib"
+]
+},
+{
+"name": "Federal Reserve",
+"type": "central bank",
+"countries": [
+"US"
+],
+"aliases": [
+"the Fed",
+"FOMC"
+]
+},
+{
+"name": "European Central Bank",
+"type": "central bank",
+"countries": [],
+"aliases": [
+"ECB"
+]
+},
+{
+"name": "Tadawul",
+"type": "exchange",
+"countries": [
+"SA"
+],
+"aliases": [
+"TASI",
+"Saudi Exchange",
+"Saudi stock exchange"
+]
+},
+{
+"name": "Abu Dhabi Securities Exchange",
+"type": "exchange",
+"countries": [
+"AE"
+],
+"aliases": [
+"ADX"
+]
+},
+{
+"name": "Dubai Financial Market",
+"type": "exchange",
+"countries": [
+"AE"
+],
+"aliases": [
+"DFM"
+]
+},
+{
+"name": "Qatar Exchange",
+"type": "exchange",
+"countries": [
+"QA"
+],
+"aliases": [
+"QSE"
+]
+},
+{
+"name": "Boursa Kuwait",
+"type": "exchange",
+"countries": [
+"KW"
+],
+"aliases": []
+},
+{
+"name": "EGX",
+"type": "exchange",
+"countries": [
+"EG"
+],
+"aliases": [
+"Egyptian Exchange"
+]
+},
+{
+"name": "Borsa Istanbul",
+"type": "exchange",
+"countries": [
+"TR"
+],
+"aliases": [
+"BIST"
+]
+},
+{
+"name": "DIFC",
+"type": "financial centre",
+"countries": [
+"AE"
+],
+"aliases": [
+"Dubai International Financial Centre"
+]
+},
+{
+"name": "ADGM",
+"type": "financial centre",
+"countries": [
+"AE"
+],
+"aliases": [
+"Abu Dhabi Global Market"
+]
+},
+{
+"name": "DFSA",
+"type": "regulator",
+"countries": [
+"AE"
+],
+"aliases": [
+"Dubai Financial Services Authority"
+]
+},
+{
+"name": "FSRA",
+"type": "regulator",
+"countries": [
+"AE"
+],
+"aliases": [
+"Financial Services Regulatory Authority"
+]
+},
+{
+"name": "QFCRA",
+"type": "regulator",
+"countries": [
+"QA"
+],
+"aliases": [
+"QFC Regulatory Authority",
+"Qatar Financial Centre Regulatory Authority"
+]
+},
+{
+"name": "Capital Market Authority",
+"type": "regulator",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "Securities and Commodities Authority",
+"type": "regulator",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Moody's",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "Fitch Ratings",
+"type": "company",
+"countries": [
+"GB"
+],
+"aliases": [
+"Fitch"
+]
+},
+{
+"name": "S&P Global Ratings",
+"type": "company",
+"countries": [
+"US"
+],
+"aliases": [
+"S&P Global",
+"S&P"
+]
+},
+{
+"name": "Emirates NBD",
+"type": "bank",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "First Abu Dhabi Bank",
+"type": "bank",
+"countries": [
+"AE"
+],
+"aliases": [
+"FAB"
+]
+},
+{
+"name": "Abu Dhabi Commercial Bank",
+"type": "bank",
+"countries": [
+"AE"
+],
+"aliases": [
+"ADCB"
+]
+},
+{
+"name": "Dubai Islamic Bank",
+"type": "bank",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Mashreq",
+"type": "bank",
+"countries": [
+"AE"
+],
+"aliases": [
+"Mashreq Bank"
+]
+},
+{
+"name": "Emirates Islamic",
+"type": "bank",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Al Rajhi Bank",
+"type": "bank",
+"countries": [
+"SA"
+],
+"aliases": [
+"Al Rajhi"
+]
+},
+{
+"name": "Saudi National Bank",
+"type": "bank",
+"countries": [
+"SA"
+],
+"aliases": [
+"SNB",
+"NCB"
+]
+},
+{
+"name": "Riyad Bank",
+"type": "bank",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "Qatar National Bank",
+"type": "bank",
+"countries": [
+"QA"
+],
+"aliases": [
+"QNB"
+]
+},
+{
+"name": "Commercial Bank of Qatar",
+"type": "bank",
+"countries": [
+"QA"
+],
+"aliases": []
+},
+{
+"name": "National Bank of Kuwait",
+"type": "bank",
+"countries": [
+"KW"
+],
+"aliases": [
+"NBK"
+]
+},
+{
+"name": "Kuwait Finance House",
+"type": "bank",
+"countries": [
+"KW"
+],
+"aliases": [
+"KFH"
+]
+},
+{
+"name": "Commercial International Bank",
+"type": "bank",
+"countries": [
+"EG"
+],
+"aliases": [
+"CIB"
+]
+},
+{
+"name": "Banque Misr",
+"type": "bank",
+"countries": [
+"EG"
+],
+"aliases": []
+},
+{
+"name": "National Bank of Egypt",
+"type": "bank",
+"countries": [
+"EG"
+],
+"aliases": [
+"NBE"
+]
+},
+{
+"name": "Bank Muscat",
+"type": "bank",
+"countries": [
+"OM"
+],
+"aliases": [
+"BankMuscat"
+]
+},
+{
+"name": "Ahli United Bank",
+"type": "bank",
+"countries": [
+"BH"
+],
+"aliases": [
+"AUB"
+]
+},
+{
+"name": "Standard Chartered",
+"type": "bank",
+"countries": [
+"GB"
+],
+"aliases": [
+"StanChart"
+]
+},
+{
+"name": "HSBC",
+"type": "bank",
+"countries": [
+"GB"
+],
+"aliases": []
+},
+{
+"name": "JPMorgan",
+"type": "bank",
+"countries": [
+"US"
+],
+"aliases": [
+"JP Morgan",
+"JPMorgan Chase"
+]
+},
+{
+"name": "Goldman Sachs",
+"type": "bank",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "Morgan Stanley",
+"type": "bank",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "Citi",
+"type": "bank",
+"countries": [
+"US"
+],
+"aliases": [
+"Citigroup",
+"Citibank"
+]
+},
+{
+"name": "BlackRock",
+"type": "fund",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "Brookfield",
+"type": "fund",
+"countries": [],
+"aliases": []
+},
+{
+"name": "Blackstone",
+"type": "fund",
+"countries": [
+"US"
+],
+"aliases": []
+},
+{
+"name": "Aldar",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"Aldar Properties"
+]
+},
+{
+"name": "Emaar",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"Emaar Properties"
+]
+},
+{
+"name": "Damac",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Emirates airline",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"Emirates Airline"
+]
+},
+{
+"name": "Etihad",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"Etihad Airways"
+]
+},
+{
+"name": "Qatar Airways",
+"type": "company",
+"countries": [
+"QA"
+],
+"aliases": []
+},
+{
+"name": "Saudia",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"Saudi Arabian Airlines"
+]
+},
+{
+"name": "Riyadh Air",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "flydubai",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Turkish Airlines",
+"type": "company",
+"countries": [
+"TR"
+],
+"aliases": []
+},
+{
+"name": "EgyptAir",
+"type": "company",
+"countries": [
+"EG"
+],
+"aliases": []
+},
+{
+"name": "etisalat",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": [
+"e&",
+"Etisalat"
+]
+},
+{
+"name": "stc",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": [
+"Saudi Telecom"
+]
+},
+{
+"name": "G42",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Humain",
+"type": "company",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "MGX",
+"type": "fund",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "Careem",
+"type": "company",
+"countries": [
+"AE"
+],
+"aliases": []
+},
+{
+"name": "NEOM",
+"type": "project",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "Vision 2030",
+"type": "project",
+"countries": [
+"SA"
+],
+"aliases": [
+"Saudi Vision 2030"
+]
+},
+{
+"name": "Expo 2030",
+"type": "project",
+"countries": [
+"SA"
+],
+"aliases": []
+},
+{
+"name": "Suez Canal Economic Zone",
+"type": "project",
+"countries": [
+"EG"
+],
+"aliases": [
+"SCZONE"
+]
+},
+{
+"name": "Ras El-Hekma",
+"type": "project",
+"countries": [
+"EG"
+],
+"aliases": [
+"Ras El Hekma",
+"Ras al-Hikma"
+]
+},
+{
+"name": "OFAC designations",
+"type": "topic",
+"countries": [
+"US"
+],
+"aliases": [
+"SDN list",
+"Specially Designated Nationals"
+]
+},
+{
+"name": "snapback sanctions",
+"type": "topic",
+"countries": [
+"IR"
+],
+"aliases": [
+"snapback",
+"UN snapback"
+]
+},
+{
+"name": "JCPOA",
+"type": "topic",
+"countries": [
+"IR"
+],
+"aliases": [
+"Iran nuclear deal",
+"nuclear deal"
+]
+},
+{
+"name": "Abraham Accords",
+"type": "topic",
+"countries": [
+"IL"
+],
+"aliases": []
+},
+{
+"name": "Iron Dome",
+"type": "system",
+"countries": [
+"IL"
+],
+"aliases": [
+"Iron Dome",
+"David's Sling",
+"Arrow 3",
+"Arrow missile"
+]
+},
+{
+"name": "THAAD",
+"type": "system",
+"countries": [
+"US"
+],
+"aliases": [
+"Patriot battery",
+"Patriot missile",
+"Patriot"
+]
+},
+{
+"name": "S-400",
+"type": "system",
+"countries": [
+"RU"
+],
+"aliases": []
+},
+{
+"name": "Shahed drone",
+"type": "system",
+"countries": [
+"IR"
+],
+"aliases": [
+"Shahed",
+"Shahed-136"
+]
+},
+{
+"name": "Fattah missile",
+"type": "system",
+"countries": [
+"IR"
+],
+"aliases": [
+"Fattah",
+"Khorramshahr",
+"Sejjil",
+"Emad missile"
+]
+},
+{
+"name": "F-35",
+"type": "system",
+"countries": [
+"US"
+],
+"aliases": [
+"F-35 jets",
+"F-35s"
+]
+},
+{
+"name": "B-2 bomber",
+"type": "system",
+"countries": [
+"US"
+],
+"aliases": [
+"B-2",
+"B-52"
+]
+},
+{
+"name": "USS Carl Vinson",
+"type": "vessel",
+"countries": [
+"US"
+],
+"aliases": [
+"Carl Vinson"
+]
+},
+{
+"name": "USS Gerald R. Ford",
+"type": "vessel",
+"countries": [
+"US"
+],
+"aliases": [
+"Gerald R. Ford",
+"USS Ford"
+]
+},
+{
+"name": "USS Eisenhower",
+"type": "vessel",
+"countries": [
+"US"
+],
+"aliases": [
+"Eisenhower",
+"USS Dwight D. Eisenhower"
+]
+},
+{
+"name": "Galaxy Leader",
+"type": "vessel",
+"countries": [],
+"aliases": [
+"Galaxy Leader ship"
+]
+},
+{
+"name": "Rubymar",
+"type": "vessel",
+"countries": [],
+"aliases": [
+"MV Rubymar"
+]
+},
+{
+"name": "Sounion",
+"type": "vessel",
+"countries": [],
+"aliases": [
+"Sounion tanker",
+"MV Sounion"
+]
+},
+{
+"name": "Ali Khamenei",
+"type": "person",
+"countries": [
+"IR"
+],
+"aliases": [
+"Khamenei",
+"Supreme Leader Khamenei",
+"Ayatollah Khamenei"
+]
+},
+{
+"name": "Masoud Pezeshkian",
+"type": "person",
+"countries": [
+"IR"
+],
+"aliases": [
+"Pezeshkian",
+"President Pezeshkian"
+]
+},
+{
+"name": "Abbas Araghchi",
+"type": "person",
+"countries": [
+"IR"
+],
+"aliases": [
+"Araghchi"
+]
+},
+{
+"name": "Mohammed bin Salman",
+"type": "person",
+"countries": [
+"SA"
+],
+"aliases": [
+"MBS",
+"Crown Prince Mohammed bin Salman",
+"Saudi Crown Prince"
+]
+},
+{
+"name": "King Salman",
+"type": "person",
+"countries": [
+"SA"
+],
+"aliases": [
+"Salman bin Abdulaziz"
+]
+},
+{
+"name": "Faisal bin Farhan",
+"type": "person",
+"countries": [
+"SA"
+],
+"aliases": [
+"Prince Faisal bin Farhan"
+]
+},
+{
+"name": "Mohamed bin Zayed",
+"type": "person",
+"countries": [
+"AE"
+],
+"aliases": [
+"MBZ",
+"Sheikh Mohamed bin Zayed",
+"UAE president"
+]
+},
+{
+"name": "Mohammed bin Rashid",
+"type": "person",
+"countries": [
+"AE"
+],
+"aliases": [
+"Sheikh Mohammed bin Rashid",
+"Dubai ruler"
+]
+},
+{
+"name": "Abdullah bin Zayed",
+"type": "person",
+"countries": [
+"AE"
+],
+"aliases": [
+"Sheikh Abdullah bin Zayed"
+]
+},
+{
+"name": "Tamim bin Hamad",
+"type": "person",
+"countries": [
+"QA"
+],
+"aliases": [
+"Emir of Qatar",
+"Sheikh Tamim",
+"Qatari emir"
+]
+},
+{
+"name": "Mohammed bin Abdulrahman Al Thani",
+"type": "person",
+"countries": [
+"QA"
+],
+"aliases": [
+"Qatari prime minister",
+"Sheikh Mohammed bin Abdulrahman"
+]
+},
+{
+"name": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+"type": "person",
+"countries": [
+"KW"
+],
+"aliases": [
+"Emir of Kuwait",
+"Kuwaiti emir",
+"Kuwait's emir"
+]
+},
+{
+"name": "Hamad bin Isa Al Khalifa",
+"type": "person",
+"countries": [
+"BH"
+],
+"aliases": [
+"King Hamad",
+"Bahrain's king"
+]
+},
+{
+"name": "Haitham bin Tariq",
+"type": "person",
+"countries": [
+"OM"
+],
+"aliases": [
+"Sultan Haitham",
+"Oman's sultan",
+"Sultan of Oman"
+]
+},
+{
+"name": "Badr Albusaidi",
+"type": "person",
+"countries": [
+"OM"
+],
+"aliases": [
+"Omani foreign minister",
+"Oman's foreign minister"
+]
+},
+{
+"name": "Abdel Fattah al-Sisi",
+"type": "person",
+"countries": [
+"EG"
+],
+"aliases": [
+"Sisi",
+"El-Sisi",
+"President Sisi",
+"Egyptian president"
+]
+},
+{
+"name": "Mostafa Madbouly",
+"type": "person",
+"countries": [
+"EG"
+],
+"aliases": [
+"Madbouly"
+]
+},
+{
+"name": "King Abdullah II",
+"type": "person",
+"countries": [
+"JO"
+],
+"aliases": [
+"Jordan's king",
+"Jordanian king"
+]
+},
+{
+"name": "Benjamin Netanyahu",
+"type": "person",
+"countries": [
+"IL"
+],
+"aliases": [
+"Netanyahu",
+"Israeli prime minister"
+]
+},
+{
+"name": "Yoav Gallant",
+"type": "person",
+"countries": [
+"IL"
+],
+"aliases": [
+"Gallant"
+]
+},
+{
+"name": "Israel Katz",
+"type": "person",
+"countries": [
+"IL"
+],
+"aliases": [
+"Israeli defence minister",
+"Israeli defense minister"
+]
+},
+{
+"name": "Itamar Ben-Gvir",
+"type": "person",
+"countries": [
+"IL"
+],
+"aliases": [
+"Ben-Gvir",
+"Ben Gvir"
+]
+},
+{
+"name": "Bezalel Smotrich",
+"type": "person",
+"countries": [
+"IL"
+],
+"aliases": [
+"Smotrich"
+]
+},
+{
+"name": "Herzog",
+"type": "person",
+"countries": [
+"IL"
+],
+"aliases": [
+"Isaac Herzog",
+"Israeli president"
+]
+},
+{
+"name": "Naim Qassem",
+"type": "person",
+"countries": [
+"LB"
+],
+"aliases": [
+"Qassem",
+"Hezbollah chief",
+"Hezbollah leader"
+]
+},
+{
+"name": "Joseph Aoun",
+"type": "person",
+"countries": [
+"LB"
+],
+"aliases": [
+"Aoun",
+"Lebanese president",
+"President Aoun"
+]
+},
+{
+"name": "Nawaf Salam",
+"type": "person",
+"countries": [
+"LB"
+],
+"aliases": [
+"Lebanese prime minister",
+"Prime Minister Nawaf Salam"
+]
+},
+{
+"name": "Ahmed al-Sharaa",
+"type": "person",
+"countries": [
+"SY"
+],
+"aliases": [
+"al-Sharaa",
+"Sharaa",
+"Syrian president",
+"Jolani",
+"Julani",
+"Syria's interim president"
+]
+},
+{
+"name": "Mohammed Shia al-Sudani",
+"type": "person",
+"countries": [
+"IQ"
+],
+"aliases": [
+"Sudani",
+"al-Sudani",
+"Iraqi prime minister"
+]
+},
+{
+"name": "Moqtada al-Sadr",
+"type": "person",
+"countries": [
+"IQ"
+],
+"aliases": [
+"Sadr",
+"Muqtada al-Sadr",
+"Sadrist"
+]
+},
+{
+"name": "Nechirvan Barzani",
+"type": "person",
+"countries": [
+"IQ"
+],
+"aliases": [
+"Barzani",
+"Masoud Barzani",
+"KRG"
+]
+},
+{
+"name": "Abdul-Malik al-Houthi",
+"type": "person",
+"countries": [
+"YE"
+],
+"aliases": [
+"Abdulmalik al-Houthi",
+"Abdul Malik al-Houthi",
+"Houthi leader"
+]
+},
+{
+"name": "Rashad al-Alimi",
+"type": "person",
+"countries": [
+"YE"
+],
+"aliases": [
+"Alimi",
+"Presidential Leadership Council"
+]
+},
+{
+"name": "Recep Tayyip Erdogan",
+"type": "person",
+"countries": [
+"TR"
+],
+"aliases": [
+"Erdogan",
+"Erdoğan",
+"Turkish president"
+]
+},
+{
+"name": "Hakan Fidan",
+"type": "person",
+"countries": [
+"TR"
+],
+"aliases": [
+"Fidan"
+]
+},
+{
+"name": "Donald Trump",
+"type": "person",
+"countries": [
+"US"
+],
+"aliases": [
+"Trump",
+"President Trump",
+"Trump administration"
+]
+},
+{
+"name": "Marco Rubio",
+"type": "person",
+"countries": [
+"US"
+],
+"aliases": [
+"Rubio",
+"Secretary of State Rubio"
+]
+},
+{
+"name": "Steve Witkoff",
+"type": "person",
+"countries": [
+"US"
+],
+"aliases": [
+"Witkoff"
+]
+},
+{
+"name": "Pete Hegseth",
+"type": "person",
+"countries": [
+"US"
+],
+"aliases": [
+"Hegseth"
+]
+},
+{
+"name": "Scott Bessent",
+"type": "person",
+"countries": [
+"US"
+],
+"aliases": [
+"Bessent",
+"Treasury Secretary Bessent"
+]
+},
+{
+"name": "Joe Biden",
+"type": "person",
+"countries": [
+"US"
+],
+"aliases": [
+"Biden"
+]
+},
+{
+"name": "Vladimir Putin",
+"type": "person",
+"countries": [
+"RU"
+],
+"aliases": [
+"Putin"
+]
+},
+{
+"name": "Sergei Lavrov",
+"type": "person",
+"countries": [
+"RU"
+],
+"aliases": [
+"Lavrov"
+]
+},
+{
+"name": "Xi Jinping",
+"type": "person",
+"countries": [
+"CN"
+],
+"aliases": [
+"Chinese President Xi"
+]
+},
+{
+"name": "Wang Yi",
+"type": "person",
+"countries": [
+"CN"
+],
+"aliases": []
+},
+{
+"name": "Emmanuel Macron",
+"type": "person",
+"countries": [
+"FR"
+],
+"aliases": [
+"Macron"
+]
+},
+{
+"name": "Keir Starmer",
+"type": "person",
+"countries": [
+"GB"
+],
+"aliases": [
+"Starmer"
+]
+},
+{
+"name": "Antonio Guterres",
+"type": "person",
+"countries": [],
+"aliases": [
+"Guterres",
+"UN chief",
+"UN Secretary-General"
+]
+},
+{
+"name": "Rafael Grossi",
+"type": "person",
+"countries": [],
+"aliases": [
+"Grossi",
+"IAEA chief"
+]
+},
+{
+"name": "Mahmoud Abbas",
+"type": "person",
+"countries": [
+"PS"
+],
+"aliases": [
+"Abbas",
+"Palestinian president"
+]
+},
+{
+"name": "Yahya Sinwar",
+"type": "person",
+"countries": [
+"PS"
+],
+"aliases": [
+"Sinwar"
+]
+},
+{
+"name": "Ismail Haniyeh",
+"type": "person",
+"countries": [
+"PS"
+],
+"aliases": [
+"Haniyeh"
+]
+},
+{
+"name": "Abdel Fattah al-Burhan",
+"type": "person",
+"countries": [
+"SD"
+],
+"aliases": [
+"al-Burhan",
+"Burhan"
+]
+},
+{
+"name": "Abdullah Hamdok",
+"type": "person",
+"countries": [
+"SD"
+],
+"aliases": [
+"Hamdok"
+]
+},
+{
+"name": "Abiy Ahmed",
+"type": "person",
+"countries": [
+"ET"
+],
+"aliases": [
+"Abiy"
+]
+},
+{
+"name": "Hassan Sheikh Mohamud",
+"type": "person",
+"countries": [
+"SO"
+],
+"aliases": [
+"Somali president"
+]
+},
+{
+"name": "Kais Saied",
+"type": "person",
+"countries": [
+"TN"
+],
+"aliases": [
+"Saied",
+"Tunisian president"
+]
+},
+{
+"name": "Abdelmadjid Tebboune",
+"type": "person",
+"countries": [
+"DZ"
+],
+"aliases": [
+"Tebboune",
+"Algerian president"
+]
+},
+{
+"name": "King Mohammed VI",
+"type": "person",
+"countries": [
+"MA"
+],
+"aliases": [
+"Mohammed VI",
+"Moroccan king"
+]
+},
+{
+"name": "Aziz Akhannouch",
+"type": "person",
+"countries": [
+"MA"
+],
+"aliases": [
+"Akhannouch"
+]
+},
+{
+"name": "Mohammed al-Menfi",
+"type": "person",
+"countries": [
+"LY"
+],
+"aliases": [
+"Menfi"
+]
+},
+{
+"name": "Khalifa Haftar",
+"type": "person",
+"countries": [
+"LY"
+],
+"aliases": [
+"Haftar"
+]
+}
+]
+}

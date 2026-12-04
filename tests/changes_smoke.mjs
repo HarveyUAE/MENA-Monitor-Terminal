@@ -1,0 +1,97 @@
+// Package B smoke: change log (menaSeen.v1 diff, mark reviewed, digest) and watchlist (menaWatchlist.v1).
+// Usage: node tests/changes_smoke.mjs [baseUrl] [outDir]   (serve the repo at baseUrl first)
+// Exit code = number of failed checks. Screenshots: changes-{desktop,mobile}.png, following-{desktop,mobile}.png
+import { chromium } from 'playwright';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const BASE = process.argv[2] || 'http://localhost:8765/';
+const OUT = (process.argv[3] || path.join(__dirname, 'out')) + '/';
+const fails = [];
+const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
+
+const ROOT_DIR = process.env.SERVE_ROOT || process.env.ROOT || process.cwd();
+const CUR_ESC = (() => { try { const d = JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')); const row = d.cols.scenarios.find(r => r[0] === 'iran'); return Number(row[1].cases.find(c => c.id === 'esc').prob); } catch { return 32; } })();
+const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, settle: 22 } }, scores: { KW: { o: 5.0, security: 5 } },
+  theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+  const browser = await chromium.launch(proxy ? { proxy: { server: proxy, bypass: 'localhost,127.0.0.1' } } : {});
+  for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
+    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+    await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }); } catch { await r.abort(); } });
+    if (process.env.SERVE_ROOT) { // sandbox mode: serve the repo through page routes instead of an http server
+      await ctx.route(/^http:\/\/localhost:8765\//, r => {
+        let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
+        const f = process.env.SERVE_ROOT + p;
+        if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
+        const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', geojson: 'application/json' };
+        r.fulfill({ status: 200, contentType: types[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
+      });
+    }
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
+    await page.addInitScript(([seen, first]) => {
+      try { if (first && !localStorage.getItem('menaSeen.v1')) localStorage.setItem('menaSeen.v1', JSON.stringify(seen)); } catch {}
+    }, [SEEN, true]);
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.MenaChanges?.isReady?.(), null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+    const mounts = await page.evaluate(() => !!document.getElementById('todayChanges'));
+    if (!mounts) { check(false, `${name}: #todayChanges mount present`); await ctx.close(); continue; }
+    const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
+    check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
+    check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
+    check(rows.filter(r => r.type === 'scen' || r.type === 'score').every(r => r.prov === 'automated') && /Automated/.test(rows.find(r => r.type === 'score')?.t || ''), `${name}: desk-derived rows carry Automated chip`);
+    const chipCount = await page.$$eval('#todayChanges .chg-row[data-prov="automated"]', els => els.filter(e => /Automated · \d/.test(e.textContent)).length);
+    check(chipCount > 0, `${name}: Automated chips show a date`);
+    await page.screenshot({ path: OUT + `changes-${name}.png` });
+    // watchlist persists and produces hits
+    await page.evaluate(() => { window.MenaWatchlist.add('countries', 'KW'); window.MenaWatchlist.add('keywords', 'OFAC'); });
+    await page.waitForTimeout(600);
+    const wl = await page.evaluate(() => JSON.parse(localStorage.getItem('menaWatchlist.v1')));
+    check(wl.countries.includes('KW') && wl.keywords.includes('OFAC'), `${name}: watchlist stored in menaWatchlist.v1`);
+    const hitText = await page.$eval('#todayWatchlist', e => e.textContent);
+    check(/OFAC|Kuwait/.test(hitText) && !/empty/.test(hitText), `${name}: watchlist hits render on Today`);
+    const flagged = await page.$$eval('#todayChanges .chg-row[data-watch]', els => els.length);
+    check(flagged >= 1, `${name}: watched change rows are flagged (${flagged})`);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.MenaChanges?.isReady?.(), null, { timeout: 30000 }).catch(() => {});
+    const wl2 = await page.evaluate(() => window.MenaWatchlist.get());
+    check(wl2.countries.includes('KW') && wl2.keywords.includes('OFAC'), `${name}: watchlist persists across reload`);
+    // digest
+    const digest = await page.evaluate(() => window.MenaChanges.digestText());
+    check(/CHANGES/.test(digest) && /NEXT 7 DAYS/.test(digest) && /TOP 5 EVENTS/.test(digest) && /Automated · \d/.test(digest) && /https?:\/\//.test(digest), `${name}: digest text has sections, Automated dates and URLs`);
+    // mark reviewed
+    const events = [];
+    await page.evaluate(() => { window.__chg = []; document.addEventListener('mena:changes', e => window.__chg.push(e.detail.count)); });
+    await page.click('#todayChanges [data-chg-action="reviewed"]');
+    await page.waitForTimeout(500);
+    const after = await page.evaluate(() => ({ n: document.querySelectorAll('#todayChanges .chg-row').length, count: window.MenaChanges.count(), ev: window.__chg, empty: document.querySelector('#todayChanges .chg-empty')?.textContent || '', seen: JSON.parse(localStorage.getItem('menaSeen.v1')) }));
+    check(after.n === 0 && after.count === 0 && /No material change/.test(after.empty), `${name}: after Mark all reviewed the log is empty`);
+    check(after.ev.includes(0) && after.seen?.scen?.iran?.esc != null, `${name}: mena:changes fired with 0 and baseline written`);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.MenaChanges?.isReady?.(), null, { timeout: 30000 }).catch(() => {});
+    check(await page.evaluate(() => window.MenaChanges.count()) === 0, `${name}: still 0 after reload`);
+    // following page watchlist manager
+    await page.evaluate(() => { location.hash = '#following'; });
+    await page.waitForSelector('#watchlistManager:not([hidden])', { timeout: 8000 }).catch(() => {});
+    await page.fill('#wlInput', 'Hormuz');
+    await page.press('#wlInput', 'Enter');
+    await page.waitForTimeout(300);
+    const added = await page.evaluate(() => window.MenaWatchlist.get());
+    check(added.theatres.includes('hormuz') && added.chokepoints.includes('hormuz'), `${name}: manager adds Hormuz as theatre and chokepoint`);
+    await page.screenshot({ path: OUT + `following-${name}.png` });
+    check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name}: no horizontal overflow`);
+    check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 2).join(' | ')}`);
+    await ctx.close();
+  }
+  await browser.close();
+  console.log(fails.length ? `\n${fails.length} failed` : '\nall passed');
+  process.exit(fails.length);
+})();
