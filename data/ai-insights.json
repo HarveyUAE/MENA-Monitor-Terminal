@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T08:31:45Z",
- "expiresAt": "2026-12-04T11:31:45Z",
+ "generatedAt": "2026-12-04T09:30:42Z",
+ "expiresAt": "2026-12-04T12:30:42Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Security Strains Emerge in Lebanon and Gulf Air Defence",
+   "headline": "Regional Security Risks Rise Amid Missile Intercept and Shipping Tensions",
    "what": {
-    "text": "Anadolu Agency and Middle East Eye reported three Lebanese soldiers were wounded during airport road protests, while Middle East Eye noted Saudi air defences intercepted a Houthi cruise missile.",
+    "text": "Middle East Eye reported Saudi forces intercepted a Houthi missile aimed at Riyadh, while The National noted the UN chief warned that regional shipping disruptions could trigger wider conflicts.",
     "refs": [
-     0,
-     1
+     2,
+     4
     ]
    },
    "why": {
-    "text": "If internal protests in Lebanon and cross-border Houthi attacks continue, regional armed forces could face widened operational demands, potentially straining defensive assets and deconfliction efforts.",
+    "text": "If aerial attacks intersect with maritime friction, regional logistics routes and coalition members could face expanded retaliatory strikes under the IRGC's single-network warning.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Lebanese military updates on security deployments and official Saudi announcements on intercepted aerial threats will test whether regional defensive pressures escalate.",
+    "text": "Official defense communiques from Riyadh and public statements from naval blockade participants will show whether deterrence holds or counter-strikes occur.",
     "refs": [
      1,
      2
@@ -29,36 +29,42 @@
    }
   },
   "markets": {
-   "headline": "US Supply Growth Counters Middle East Energy Disruptions",
+   "headline": "US Supply Influx Depresses Oil Prices Despite Regional Disruptions",
    "what": {
-    "text": "The National and Bloomberg reported crude oil prices fell as expanding US supplies and glut expectations outweighed Middle East disruptions stemming from US-Iran clashes and maritime risks.",
+    "text": "According to The National and Reuters, oil prices declined as increasing US crude and fuel supplies outweighed disruptions stemming from the Middle East and the Strait of Hormuz.",
     "refs": [
-     3,
-     4
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If expectations of abundant supply endure, crude benchmarks could remain insulated from risk premiums, unless maritime mining or Gulf infrastructure strikes cause sustained physical transit halts.",
+    "text": "If high US production continues to counter Middle East supply losses, benchmark crude prices could remain depressed despite escalating US-Iran clashes reported by Bloomberg.",
     "refs": [
      3,
      5
     ]
    },
    "watch": {
-    "text": "Data releases on US oil supply trends and shipping incident advisories in the Strait of Hormuz will indicate whether output buffers continue to offset Gulf transit disruptions.",
+    "text": "Subsequent reporting on US crude inventory levels and Iranian oil flows through the Hormuz blockade reported by The Wall Street Journal will show if supply offsets persist.",
     "refs": [
      3,
-     5
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZzRCd29nTHJhVjYwbGFfdldMWElvN2xYMnM0Qm9JZFFsNFloRU1qZ01BUUFDclQ1elFrWk41bXVta0JfN29GNVppQlczWk0xenphUHRHa2lMdnQ1UkRvMXhoWDdpZ1BacEExdWJtN181RlViRzFkc2xUb25oUnJvbldSUDI0elRfWTNCVW5UUUxveDd0WkdjSnh1bTEwMEJZQXFNNFZ4WjBIbXQ5Z29UR2ZOb2sxQVVSZXJTZA?oc=5",
-   "title": "3 Lebanese soldiers injured in attack near Beirut airport amid Hezbollah protests",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-04T08:19:35Z"
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQXFxLXpxNXd0dFpjUmJrQXRvd3JGUko1MmhDalZrazNDOW9zaWg1QkN6cUtfVi1EdzF6TFFDcUhObVBoVGpQLW9ETTB4a2pWNFZYQXJxZWtMS21LSG15SEFackJZNWhERGQzME1rR2g5QzRRT2VQa0FfbU1KLXpZVU9jbjBDbjQ1UnlXZGxyQWdCNll0Z2lVYlAzcU04MDgybkV0bHN3dHoyVVlLVTA4eF9MWmduMXZGZDI0OFR1WndLcnJu?oc=5",
+   "title": "Oil extends decline as rising US supply offsets Middle East disruptions",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-04T09:04:35Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/countries-involved-naval-blockade-will-be-treated-single-network-irgc",
+   "title": "Countries involved in naval blockade will be treated as 'single network', IRGC says",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T08:30:24Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/morning-update-688",
@@ -67,16 +73,16 @@
    "publishedAt": "2026-12-04T07:55:09Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/three-lebanese-soldiers-wounded-grenade-attack-during-beirut-protest",
-   "title": "Three Lebanese soldiers wounded in grenade attack during Beirut protest",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-04T07:46:37Z"
-  },
-  {
    "url": "https://www.thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption/",
-   "title": "Oil prices edge lower as rising US supply offsets Hormuz disruption",
+   "title": "Oil prices edge lower as rising US supply offsets Strait of Hormuz disruption",
    "publisher": "The National",
    "publishedAt": "2026-12-04T07:45:50Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSE1aVHFLZEJRdzg3YTlfeWhKYVVtbl9QMEtpZkpIU0RQN0l4UzAtTlFLdHdfV3JEQXBSMVo2WFlweXlwTlAyUGJYWDJQb2NaWU5IODRjZTdsSjBUSmY2Q2RQRWVDWG55T2xQZDdSU1JVVndGbEF6VXp5SmpSQ0R2Vw?oc=5",
+   "title": "UN chief warns Middle East shipping disruptions could lead to new conflicts",
+   "publisher": "The National (via Google News)",
+   "publishedAt": "2026-12-04T07:26:36Z"
   },
   {
    "url": "https://www.bloomberg.com/news/videos/2026-12-04/oil-falls-on-expectations-of-supply-glut-rest-video",
@@ -85,10 +91,10 @@
    "publishedAt": "2026-12-04T06:46:24Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slide-Despite-Escalating-Attacks-on-Gulf-Energy-Infrastructure.html",
-   "title": "Oil Prices Slide Despite Escalating Attacks on Gulf Energy Infrastructure",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-04T05:45:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQM3BEcjZlVDExaGJxWUdzWDRmdDZiN21iTXdVZXQxcjNVZUlrWXBTR2RpVHB3UW5wZFhDNC1ZTjdEQld6b094MkJ2aGFDbUZEZnd3VTBKNWt0cTFBbVlyWWU0emxZVUpFVTctXzZuQ0RhekdDZzYtRkw5NThvcC1ROHIxajdySDdXYkQzUkRFYlB3MEdJbG53ZjBNYXA3NFI5UV9yNXJOaVctUQ?oc=5",
+   "title": "Iranian Oil Is Trickling Through the U.S. Blockade of Hormuz",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-12-04T06:35:10Z"
   }
  ]
 }
