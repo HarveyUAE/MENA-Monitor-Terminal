@@ -255,8 +255,13 @@
     libya:"Libya", eastmed:"East Mediterranean", nile:"Nile basin", maghreb:"Maghreb"};
   const row = (label, body, key) => `<div class="impl-row" data-impl="${key}"><dt>${label}</dt><dd>${body}</dd></div>`;
 
-  function html(m, {compact = false} = {}) {
-    const heading = `<h2 class="impl-h">So what ${m?.ok ? chip(m.asOf) : ""}</h2>`;
+  const METHOD = "Linked by fixed keyword rules from the automated scenario sets, country profiles and calendars. Not reviewed by a person.";
+  // Model notes cite report ids in square brackets; they mean nothing to a reader.
+  const stripIds = text => String(text ?? "").replace(/\s*\[[0-9a-f]{16,}\]/gi, "").trim();
+
+  // fold: event page. Touches, next trigger and the note stay visible; exposure and markets sit in a nested details.
+  function html(m, {compact = false, fold = false} = {}) {
+    const heading = `<h2 class="impl-h">So what ${m?.ok ? chip(m.asOf, {method:METHOD}) : ""}</h2>`;
     if (!m?.ok) return `<section class="impl" data-implications="unavailable">${heading}<p class="mute">Implications unavailable: the automated scenario data did not load.</p></section>`;
     const rows = [];
     const th = m.theatre && THEATRE_LABEL[m.theatre];
@@ -273,7 +278,8 @@
       `<span class="impl-sign">${s.dir === "raise" ? "Would raise" : "Would lower"} <strong>${esc(s.case)}</strong>${Number.isFinite(s.prob) ? ` (${esc(s.prob)}%)` : ""}: ${esc(s.line)}</span>`));
     if (m.set) touches.push(`<span class="impl-src"><a href="#scenarios">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
     else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
-    rows.push(row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches"));
+    const touchRow = row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
+    rows.push(touchRow);
 
     const exp = [];
     for (const g of m.exposure) {
@@ -285,7 +291,9 @@
     const namedOnly = m.named.filter(n => !m.exposure.some(g => g.rows.slice(0, 8).some(r => r.iso === n.iso)));
     if (m.named.length) exp.push(`<div><strong>Named in the report:</strong> ${m.named.map(n => `<span class="impl-cc" title="${esc(n.name)}">${esc(n.iso)}</span>`).join(" ")}${namedOnly.length === 0 ? "" : ""}</div>`);
     if (m.model?.countries?.length) exp.push(`<div class="mute">Model note also names ${m.model.countries.map(esc).join(", ")}</div>`);
-    if (exp.length) rows.push(row("Exposed", exp.join("") + (m.profilesAsOf ? `<div class="impl-src">Exposure from country profiles, assessed ${esc(m.profilesAsOf)}</div>` : ""), "exposed"));
+    const foldRows = [];
+    const addFold = r => (fold ? foldRows : rows).push(r);
+    if (exp.length) addFold(row("Exposed", exp.join("") + (m.profilesAsOf ? `<div class="impl-src">Exposure from country profiles, assessed ${esc(m.profilesAsOf)}</div>` : ""), "exposed"));
 
     if (m.markets) {
       const body = m.markets.rows.map(r => {
@@ -295,7 +303,7 @@
       }).join("");
       const impact = m.markets.impact ? `<details class="impl-more"><summary>If ${esc(m.markets.escName || "escalation")}${Number.isFinite(m.markets.escProb) ? ` (${esc(m.markets.escProb)}%)` : ""}: sector impacts</summary><ul>${
         Object.entries(m.markets.impact).map(([k, v]) => `<li><strong>${esc(k)}</strong> ${esc(v)}</li>`).join("")}</ul></details>` : "";
-      rows.push(row("Markets", body + `<div class="impl-src">${esc(voice(m.markets.note || ""))}</div>` + (compact ? "" : impact), "markets"));
+      addFold(row("Markets", body + `<div class="impl-src">${esc(voice(m.markets.note || ""))}</div>` + (compact ? "" : impact), "markets"));
     }
 
     if (m.triggers.length) {
@@ -308,9 +316,9 @@
 
     const note = m.model?.note;
     const reports = m.input?.reports || {};
-    const noteHtml = note ? `<p class="impl-note"><strong>Model-drafted note</strong> ${esc(note.text)} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
-    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${
-      compact ? "" : '<p class="impl-foot mute">Linked by fixed keyword rules from the automated scenario sets, country profiles and calendars. Not reviewed by a person.</p>'}</section>`;
+    const noteHtml = note ? `<p class="impl-note"><strong>Model-drafted note</strong> ${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
+    const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
+    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
   }
 
   async function fill(el, input, opts) {
