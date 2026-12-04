@@ -1,59 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T22:45:12Z",
- "expiresAt": "2026-12-05T01:45:12Z",
+ "generatedAt": "2026-12-04T23:45:48Z",
+ "expiresAt": "2026-12-05T02:45:48Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Diplomacy Explores US-Iran Dialogue and Gulf Maritime Security",
+   "headline": "Gulf tensions persist amid diplomatic openings and military incidents",
    "what": {
-    "text": "Asharq Al-Awsat reported Iran's president is ready for dialogue with the US, while Arab News reported Qatar's emir and Donald Trump discussed maritime security.",
+    "text": "Middle East Eye reported an F-16 went down near Hormuz, while Asharq Al-Awsat reported Iran's president stated Tehran is ready for dialogue with the United States.",
     "refs": [
      0,
      3
     ]
    },
    "why": {
-    "text": "Direct engagement could alter regional security alignments, which Al Jazeera English notes remain strained by ongoing conflict, sanctions, and a US naval blockade.",
+    "text": "If diplomatic overtures gain traction, maritime tensions could abate, though persistent military activity around the Strait of Hormuz may disrupt potential reconciliation.",
     "refs": [
      0,
-     6
+     3
     ]
    },
    "watch": {
-    "text": "Diplomatic statements or official notices from Washington or Tehran would indicate whether bilateral discussions materialize.",
+    "text": "Official statements or diplomatic readouts from Washington regarding Iran's dialogue offer will indicate whether direct bilateral talks proceed.",
     "refs": [
-     0,
+     2,
      3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Shipping Incidents Threaten Seaborne Energy Cargo Flows",
+   "headline": "Hormuz disruptions reshape global LNG flows and tanker earnings",
    "what": {
-    "text": "Anadolu Agency reported a tanker explosion east of the Strait of Hormuz, while Hellenic Shipping News reported Hormuz disruptions have curtailed Qatari LNG exports.",
+    "text": "Hellenic Shipping News reported Hormuz disruptions curtailed Qatari LNG shipments, while Bloomberg reported hedge funds raised bullish Brent bets amid regional violence.",
     "refs": [
-     5,
-     1
+     4,
+     6
     ]
    },
    "why": {
-    "text": "Sustained transit risks may accelerate US LNG export gains and amplify bullish Brent speculative positions described by Bloomberg.",
+    "text": "If Gulf shipping disruptions persist, global buyers may turn further to alternative energy exporters, while tanker charter rates could remain supported at high levels.",
     "refs": [
      1,
      4
     ]
    },
    "watch": {
-    "text": "Subsequent tanker tracking and market reports from shipbrokers like Banchero Costa and Affinity will indicate whether vessel flows further degrade.",
+    "text": "Future tanker market assessments from shipbrokers and trade trackers will show whether elevated vessel rates and shifting cargo movements endure.",
     "refs": [
      1,
-     2
+     5
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/f-16-goes-down-near-iran-pilot-rescued-drone-boat-wsj-reports",
+   "title": "F-16 goes down near Iran, pilot rescued by drone boat, WSJ reports",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T23:33:22Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOTdxbXBsWWtLYVQxNXZqZzk0dExXTElMVWJBSU5EX1ZvYS1KSUxIenZEM1oyek52SU9uekVDUXJhR0lRY3RCNGppcFFuM2J2ZEhhOE5nOXJxblF1dnVPaUQ3MmRxdEJKbVlTWXNQeFVaWXFUZ2hZeDcyZ3RWaG5wcXRhOUdfN1NadTVoZ3pIVXFpWjYyWjJablB0S0haMUJ1Q3VhT1RvOTdkTnMwV1E?oc=5",
+   "title": "Tanker earnings bonanza continues as rates stabilise at very high levels",
+   "publisher": "Lloyd's List (via Google News)",
+   "publishedAt": "2026-12-04T23:32:11Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSVRKTklkVGhPVEV5RGdTNXV2VUh4elFEeGVVM2lwQ3hMOHBfYTZtS09BUnZNSjJQR2o4anlOV29nYXMwTWs3bThWUndSYkVBdW1JLWl4T2VHMVFKX3pyMVBMbEpGT1ZvM1ZUeGZyY2VpXzdUT2habnlNV0ZIVGs5TVlMQmdyQVlCX1I2QUlQa2cycE9KeHl4T2s4NTJJb2tMWl9DeFhpSi1SeHZfdGV1Skg2dWRuSnZzbzlKQ2tfQk9GLTJQS2c?oc=5",
+   "title": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-04T22:54:54Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMU13b2NGX3pqb2NSWFN4Zm1kcW10MjFzRnFFQzE0RnV2cjJ0ZVVYZmE3Z21iQVJGVlNVT292QWV6YndPTE9HanRNUVdFcXAzcks1b2I5RGdoUVB1QW83dThINC12MHg4REk5cURCcnNLbFFpd2VTNFZXeFdtTkVrNDR0eWswMG14N0lDVVVIcw?oc=5",
    "title": "Iranian President Says Iran Is Ready for Dialogue with US",
@@ -73,28 +91,10 @@
    "publishedAt": "2026-12-04T22:00:50Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY1QtTXc1VTN3aFVxLUtwVzE2Q2Z6OUVFZDNBMTRxZXlBcUptN2VYc0NOVUx6ZnE2NndqX19zZ0VyQmlSQUthNGQyY1FQVWtxb2syQl91UXU1YXl5Snl1WHlLdGE5QUhTc1UtZUM1Q1c1bVNtVnhkaXc3dE9xazR3UFdVMEZDSlNOTHJiNThLak54NU00MUF0am93bnh4dDFObUJV?oc=5",
-   "title": "Qatar’s emir and Trump discuss maritime security and Gaza",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-04T21:57:29Z"
-  },
-  {
    "url": "https://www.bloomberg.com/news/articles/2026-12-04/hedge-funds-add-bullish-oil-bets-at-fastest-pace-in-four-months",
    "title": "Hedge Funds Add Bullish Oil Bets at Fastest Pace in Four Months",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-04T21:36:32Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQlpEZHdVXzVuR1VEeUg1aGtwa0cxeUx2ejU0V21hekNXNlBPbnJZeTJndEUtekp2VGhQZ00zalpQZS1SY1FxOUkyQ2xXT1pnWE1hSTRDbFdCWVRiQ1A3d2ozQ2RiUXQzN3NmYnFteFd6U1lJVHF5VGhJbjZNR1dSOTJjWFdESlcxWDFXQjVKN2hGOS0yLXNKeTJRUzc4ZHAyWGd4bXE0RGpYcmNmWEh0OGs3aEpJQm1JQWdfbmZCMWN0akM3bGw0?oc=5",
-   "title": "Iran’s Revolutionary Guard says oil tanker explodes east of Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-04T20:52:03Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/4/iran-seeks-collective-cooperation-as-it-hosts-eco-summit-months-into-war?traffic_source=rss",
-   "title": "Iran seeks collective cooperation as it hosts ECO summit months into war",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-04T20:05:19Z"
   }
  ]
 }
