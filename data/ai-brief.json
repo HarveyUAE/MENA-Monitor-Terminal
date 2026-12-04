@@ -1,87 +1,89 @@
 {
  "version": 2,
- "generatedAt": "2026-12-03T23:45:56Z",
+ "generatedAt": "2026-12-04T06:00:57Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-04",
-  "title": "MENA Daily: Hormuz Transit Pressures Mount as Houthi Strike Targets Riyadh",
-  "bottomLine": "Houthi missile attacks have struck central Riyadh and reportedly killed visiting Syrian naval officers in Saudi Arabia, escalating regional security risks. Concurrently, maritime disruption persists in the Strait of Hormuz where shipowners face Iranian tolling schemes, drone strikes, and over 150 recorded vessel incidents.",
-  "onePara": "Regional military friction intensified over the last 24 hours as Saudi authorities intercepted a Houthi missile over central Riyadh, leaving four injured from falling debris, while Syrian officials reported their naval chief and officers were killed in a strike in Saudi Arabia. In the Strait of Hormuz, the International Maritime Organization confirmed 151 vessel-related incidents as Iran continues strikes against shipping and US drones. Meanwhile, planning advances for Gaza, with commanders announcing 500 international troops could deploy within 60 days, and Lebanon faces mounting domestic unrest following clashes between the army and Hezbollah supporters over an arms shipment.",
+  "title": "Hormuz shipping adapts to toll scheme amid strikes as Houthi missile hits Riyadh",
+  "bottomLine": "Commercial vessels are increasingly utilizing Iran's northern Strait of Hormuz route under Tehran's toll framework despite more than 150 confirmed maritime incidents. Concurrently, regional security risks escalated as Houthi missile strikes reached central Riyadh and killed four visiting Syrian officers in Saudi Arabia.",
+  "onePara": "",
   "keyJudgments": [
    {
-    "t": "An armed stalemate remains roughly even chance (48%) as Iranian actions against shipping continue and commercial vessels increasingly adopt evasive transit methods or Iranian toll routes.",
+    "t": "An armed US–Iran stalemate remains the most probable regional trajectory (48%, roughly even chance), as commercial shipping gradually adapts to Iranian transit controls despite ongoing tanker mine detonations.",
     "conf": "moderate"
    },
    {
-    "t": "Contained attrition between Saudi Arabia and Houthi forces is likely the dominant dynamic at a roughly even chance (50%), whereas a Saudi–Houthi truce remains unlikely (15%) following the missile strike on central Riyadh.",
+    "t": "Contained Houthi–Saudi attrition is roughly even (50%), while a declared truce remains unlikely (15%) following direct strikes on Riyadh and lethal attacks on foreign military delegations in the Kingdom.",
     "conf": "moderate"
    },
    {
-    "t": "Renewed full-scale war is unlikely to occur immediately but stands at a 34% probability as cross-border missile strikes and Hormuz maritime attacks test defensive thresholds.",
-    "conf": "moderate"
+    "t": "A negotiated de-escalation between Washington and Tehran remains unlikely (18%) in the near term as US leadership promotes naval blockade pressure and Iran expands maritime interdictions.",
+    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Persian Gulf Maritime Security and Energy Flows",
+    "h": "Hormuz Shipping and Energy Disruption",
     "points": [
      {
-      "t": "Lloyd's List Intelligence reported growing vessel traffic along Iran's northern route in the Strait of Hormuz, pointing to increasing commercial acceptance of Tehran's toll scheme.",
+      "t": "The International Maritime Organization confirmed 151 vessel-related incidents around the Strait of Hormuz over the past two months as attacks on commercial shipping continue.",
       "s": [
-       0
+       0,
+       1
       ]
      },
      {
-      "t": "The Financial Times reported that traders and shipowners are resorting to double transfers and evasive measures to bypass Iranian threats, while The New York Times reported ongoing Iranian strikes on ships and US drones.",
+      "t": "Iran's Islamic Revolutionary Guard Corps claimed an oil tanker caught fire after striking a sea mine during an uncoordinated transit, while Lloyd's List Intelligence reported that growing traffic on the northern route signals widening commercial acceptance of Tehran's toll regime.",
       "s": [
-       1,
-       2
-      ]
-     },
-     {
-      "t": "Reuters reported oil prices settled $2 lower per barrel as global markets weighed mounting crude supply against the ongoing tanker attacks in the Gulf.",
-      "s": [
+       2,
        3
+      ]
+     },
+     {
+      "t": "US President Donald Trump stated Washington is inflicting major damage through a naval blockade and claimed the war could conclude very quickly.",
+      "s": [
+       4,
+       5
       ]
      }
     ]
    },
    {
-    "h": "Houthi Strikes and Gulf Security Escalation",
+    "h": "Houthi Strikes and Gulf Defense Alignments",
     "points": [
      {
-      "t": "Saudi authorities and media reported that falling debris from an intercepted Houthi missile struck an office tower in central Riyadh, injuring four people.",
+      "t": "Saudi authorities reported intercepting a Houthi missile over Riyadh, where falling debris struck an office tower in the city center and injured four people.",
       "s": [
-       4,
-       5,
-       6
-      ]
-     },
-     {
-      "t": "Syrian officials told Reuters that Syria's navy commander and military officers deployed on a Saudi mission were killed in a Houthi attack, though Gulf News noted conflicting reports over whether the deaths stemmed from an exercise accident.",
-      "s": [
+       6,
        7,
-       8,
-       9,
-       10
+       8
       ]
      },
      {
-      "t": "Saudi Arabia condemned the attacks and called for concrete UN Security Council action, as coalition spokesmen briefed foreign military attaches on the incursions.",
+      "t": "Syria's naval commander and three other Syrian military officers were killed in Saudi Arabia, with Damascus officials attributing the fatalities to a Houthi strike while other accounts cited a naval training accident.",
       "s": [
-       13,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "t": "Saudi Arabia appealed for concrete UN Security Council action against Houthi attacks, as Pakistan's defense minister affirmed that deploying Pakistani forces to the Kingdom would not disrupt relations with Tehran.",
+      "s": [
+       6,
        14
       ]
      }
     ]
    },
    {
-    "h": "Levant Instability and Gaza Deployment Plans",
+    "h": "Levant Instability and Gaza Planning",
     "points": [
      {
-      "t": "A US general leading an international force announced that 500 troops could deploy to Gaza within 60 days under a stabilisation mandate backed by the US Board of Peace.",
+      "t": "Clashes between Hezbollah supporters and Lebanese security forces continued for a third day in Beirut following government moves to refer an arms smuggling case to the Judicial Council.",
       "s": [
        15,
        16,
@@ -90,20 +92,12 @@
       ]
      },
      {
-      "t": "In Lebanon, the army clashed with Hezbollah supporters protesting the government's referral of an arms shipment smuggling case to the Judicial Council, amid reports of assaults on journalists.",
+      "t": "A US general announced that a 500-strong international stabilization force could deploy to Gaza within 60 days to supervise demilitarization.",
       "s": [
-       22,
-       23,
-       24,
-       25
-      ]
-     },
-     {
-      "t": "French prosecutors detained and charged a former Syrian general and Assad adviser with war crimes connected to a 2013 chemical attack.",
-      "s": [
-       26,
-       27,
-       28
+       19,
+       20,
+       21,
+       22
       ]
      }
     ]
@@ -111,69 +105,72 @@
   ],
   "gulf": [
    {
-    "channel": "security",
-    "t": "Missile attacks reaching Riyadh and targeting bases hosting foreign personnel could prompt Saudi Arabia to adjust air defense postures and escalate counter-strikes.",
-    "s": [
-     4,
-     7,
-     5
-    ]
-   },
-   {
     "channel": "shipping",
-    "t": "Continued incidents around the Strait of Hormuz may induce more commercial operators to pay Iranian route tolls or conduct complex offshore cargo transfers.",
+    "t": "Commercial navigation through the Strait of Hormuz could increasingly normalize around Iranian toll requirements, despite the International Maritime Organization confirming 151 vessel-related incidents.",
     "s": [
-     0,
-     29,
+     3,
      1
     ]
    },
    {
-    "channel": "energy",
-    "t": "Regional export volumes may face continued downward pressure if attacks on crude tankers persist above recent baseline levels.",
+    "channel": "security",
+    "t": "Direct missile impacts on Riyadh and strikes on foreign personnel could compel Saudi Arabia to reinforce multi-layered air defenses and expand bilateral troop deployments.",
     "s": [
-     30,
-     3
+     6,
+     7,
+     10,
+     8
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Persisting maritime attacks and double-transfer requirements in the Strait of Hormuz could keep tanker transit costs and marine insurance premiums elevated.",
-    "Direct missile impacts and falling debris in urban centres like Riyadh may heighten operational risk perceptions for Gulf infrastructure and multinational offices."
+    "Maritime insurance premiums and transit costs for Gulf shipping may bifurcate as operators choose between Iranian toll compliance and contested southern Hormuz corridors.",
+    "Energy markets may remain vulnerable to sudden price spikes if Iranian naval mining operations disable export tankers despite resilient November export volumes."
    ],
    "policy": [
-    "Saudi Arabia is likely to intensify its diplomatic campaign at the UN Security Council for punitive measures against Houthi forces following strikes on Riyadh.",
-    "Lebanese state authorities face direct internal security tests as armed factions resist judicial oversight of weapons shipments."
+    "Riyadh is likely to intensify diplomatic pressure at the UN Security Council while expanding defense partnerships with regional and foreign militaries.",
+    "Washington faces rising operational friction as its planned 500-troop Gaza mission coincides with deepening instability and street unrest in Lebanon."
    ]
   },
   "watch": [
-   "Retaliatory coalition or Saudi military strikes inside Yemen following the Riyadh missile interception.",
-   "US administration policy responses or military deployments in the Persian Gulf regarding Iranian drone strikes.",
-   "Security clashes in Beirut surrounding legal proceedings on Hezbollah weapons shipments.",
-   "Finalization of participating nations for the planned 500-troop Gaza deployment force.",
-   "Shipowner compliance trends regarding Iran's northern Hormuz transit fee structure."
+   "Further IRGC interdictions or mine strikes against commercial tankers attempting unapproved transit through the Strait of Hormuz.",
+   "Saudi retaliatory strikes or Coalition operations following the Houthi missile attack on Riyadh.",
+   "Protest dynamics and security force clashes in Beirut surrounding Hezbollah arms smuggling investigations.",
+   "Diplomatic reaction to Pakistan's troop deployment to Saudi Arabia during bilateral contacts with Tehran."
   ],
   "questions": [
-   "Will Saudi Arabia retaliate militarily against Houthi command targets following the direct strike on central Riyadh?",
-   "What specific national contingents will comprise the 500 international troops slated for Gaza within 60 days?"
+   "To what extent will major international shipping registries formally recognize or comply with Tehran's Hormuz toll regime?",
+   "Will the strike that killed Syrian military officers in Saudi Arabia accelerate or disrupt Damascus–Riyadh defense cooperation?"
   ],
   "sources": [
+   {
+    "t": "Al Jazeera English: Mapping 150 ship attacks in Strait of Hormuz and beyond amid Iran-US war",
+    "url": "https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war?traffic_source=rss"
+   },
+   {
+    "t": "gCaptain: IMO Confirms More Than 150 Ship Incidents as Attacks Surge Around Strait of Hormuz",
+    "url": "https://gcaptain.com/imo-confirms-more-than-150-ship-incidents-as-attacks-surge-around-strait-of-hormuz/"
+   },
+   {
+    "t": "Al Jazeera English: Iran war live: Tehran claims more tankers hitting naval mines in Hormuz",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz?traffic_source=rss"
+   },
    {
     "t": "gCaptain: Growing Ship Traffic Signals Acceptance of Iran’s Hormuz Toll Scheme",
     "url": "https://gcaptain.com/people-are-willing-to-accept-the-iranian-traffic-system-lloyds-list-intelligence/"
    },
    {
-    "t": "Financial Times: Shipowners use complex methods to evade Iranian threats",
-    "url": "https://www.ft.com/content/cf799476-1678-4af3-a8a5-6c8cedb4cf0a?syn-25a6b1a6=1"
+    "t": "Gulf News: Trump says US ‘kicking the hell out of Iran’: Could Washington end the war quickly?",
+    "url": "https://gulfnews.com/world/mena/trump-says-us-kicking-the-hell-out-of-iran-could-washington-end-the-war-quickly-1.500770591"
    },
    {
-    "t": "The New York Times (via Google News): Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcXVMNWtCekJJemlIMGNSbHI3NTE0U2xJcHhJN3VSTW5ybC0wQzE1dERDOXBFOEgwRkRYcDVGR0Z2MWtYODNHR0ZXYmVwTmEyemJMQXhwM2g5UkNHUDJVSWx6RnMyend1bW5kSjhXaWl0MTlmOUZvUER1cFkzclk1WDJMeEM?oc=5"
+    "t": "Arab News (via Google News): Trump says Iran war ‘going well’ and denies planning to sack Hegseth",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUXZOM202cE1tcVdpdE9xWUV4cXFTaXdJa2tXdl9EZFVvNE9RVC1HNWVyYzZtSjBwalh0VWlnd3FJSjFGMi0tSUF1YXhmUEpNZUxialg5Zld3S0xGdGFsRjh6MldHWGJ3Y19RNk5PNThabzVqNW0zQjNTS1JBbGx0OUFNUFFfXzRoT3dZQUwyRURaZ1FacHlWaUpwM0Z1ZlRsRENBMFVpTk4?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Oil settles $2 per barrel lower as market weighs mounting supply and Gulf tanker attacks",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5"
+    "t": "Gulf News: Middle East tensions: Iran reports more tanker blasts in Hormuz; Saudi Arabia intercepts Houthi missile",
+    "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
    },
    {
     "t": "France 24: Houthi rebels strike central Riyadh for first time in years-long war",
@@ -182,10 +179,6 @@
    {
     "t": "Arab News (via Google News): Four injured as debris from intercepted Houthi missile falls on Riyadh tower",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeEhyeFkwRk5xdVZBVlFWcm9JYmY0bU1xcWNJZ1JuVFVUT1BvVGY3TUNWOUJiUkYzNlBmV2oxZEFsdVBDbm5UMkRidmxfUV9FM2daY3R6SkZldlAyS0dTNDRqTG1GMm9QUUdJRDFPUFRiRTI0aFk0TzE3bGNCU0Q1T1FqWEQ4NzFfaGZ1VjBwaWtXTC12T1labDNGWkJMdjNldjBpRk40MUNURGZ4bS0wbVFWWUdkMldWc3BSZnNiaw?oc=5"
-   },
-   {
-    "t": "Gulf News: Middle East war: 8 things UAE residents need to know tonight, December 3",
-    "url": "https://gulfnews.com/uae/middle-east-war-8-things-uae-residents-need-to-know-tonight-december-3-1.500770360"
    },
    {
     "t": "BBC News: Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack",
@@ -208,28 +201,32 @@
     "url": "https://gulfnews.com/world/gulf/saudi/syrias-navy-chief-killed-in-saudi-arabia-naval-exercise-accident-or-houthi-strike-1.500770554"
    },
    {
-    "t": "Al-Monitor: Syrian naval chief, others killed in Saudi Arabia: What to know",
-    "url": "https://www.al-monitor.com/originals/2026/12/syrian-naval-chief-others-killed-saudi-arabia-what-know"
-   },
-   {
-    "t": "Arab News (via Google News): Coalition spokesman briefs military attaches on Houthi attacks on Saudi Arabia",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOW8xUHFXQXNUTnlWWnYwbi1QZkRXTHk3UTV4Q2g3TGR2U3FfWXdLWW0wbU1QSjRVOEs0MlE2ZTlKSzdvd3hmaFhHY2tId3VwZWpoVXNhQ3RaSWJlZWdPdnVMckJacFEtYTc5elQzbTN2WG9sMUQxVi0tblZpTjZIcUZYWHlSMmtZWWQ2dlprQ3d6eTk5WUxSZ3UtM2NoSC10MlNIanY2MTljR05XZUU3cDYyN2l0S1VHSmdlemFPaVc?oc=5"
-   },
-   {
     "t": "Asharq Al-Awsat (via Google News): Saudi Arabia Condemns Continued Houthi Attacks on Its Territory, Calls for Concrete Security Council Action",
     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYVNlVllOVHVTQkgtclpVUkY5RDhYVFpUX0I2eVpRa3gyTDFITExNQXRfakVaT0MwaWZWNlo1SzR2eWZwYU44eURBSlNqLTVIVWYyZFV5OGw3ODRDQ2hwSVFlS2pqdGNYQXJLRlRzLXdFVWFiLVpZZlVET18zbUJkZVZCcnkzVlRGWGo1Rmt2V3VfM3AwMFA0WHZEUXNkRy1nMEw0MDVJbDNkQWszX211d0RUUGtVaWN6RXREZDBNcE1wQQ?oc=5"
    },
    {
-    "t": "The Times of Israel (via Google News): Chief of international Gaza force says 500 troops to deploy to Rafah within 60 days",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTUFDUjNPX3JiRlp6NWcyMkk5T1RtZDV3Yk1ya0JGRTM3aGlfUXNJa2h3ZVFIZ3JJSkNrR2t3bGFEY0RWZ2xFUUpTNTZjeEdWaHY4NEdwTHZpOXdSZjFWTzY4bTJ1VXpqUWFNMUQ5RzJRaG9rNHpiWTdhS2RzcVhMMV82UkNhWEV2VEFsY3ZsVTVoUjR4UmhyNXlsX0ZpREpHVHBUelBLMTBLZnFPSnRQSUtTLU_SAboBQVVfeXFMT1dtdnZiRS1ucVB2SjI0eG9WU2pESlRDcEstY2lZbHRBYzlDTDZBdUJINVFqaW1TVU81TDB0N2t4VVd2d3ZRREZQMlhIOHN0Rnd6alhTNTNBNFI5YkQ5MFFPLWlHMnBqM1JhTUpRZF83Vm1qeEwxbWpZQk9RSExUZDdjTzBCVFZfdzQwNklHQUdkNXZLMHh5SEppeHdLaW9oVHp2MmRmQ0ZHQjAyOVJuOHZ0VnM1eXF3QzJB?oc=5"
+    "t": "The Washington Post (via Google News): Beirut braces for more violence after Hezbollah supporters clash with Lebanese army",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQa1NCdTdxOVpLbktpdmw2T3dnRnJkdzR2MzdDejZ5c1huZ2ZLby1pdmVsSU9KMWs4S2duU25JbmpyQlh6UWZ5Sm04ZEQ3aEdPbFlPX09iNVQtWnQyN1B6OExoUE1sR2VoeDhEUnRQdGlFbFY5eFVaUHY4WDhIbTB1MlJQeU1BSElPYWs5eE5QTldzbm9PbWliUHJVQ1ZfaEJtNE92ZlFucGFjeHN6clFCRGQ0eVdJenFaZ1BZYUViUFRUc0twbWhn?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Clashes in Beirut as Hezbollah protests enter third day",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/4/clashes-in-beirut-as-hezbollah-protests-enter-third-day?traffic_source=rss"
+   },
+   {
+    "t": "The Guardian (via Google News): Lebanon’s government faces test of will in clashes with Hezbollah over arms shipment",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcXQzcjdUR2I1dE9NQlROYkNESkdVSWN5RTBGZzg1dUR1VTNaVUN6eXU1Z19qSEFFUXR5WWxxZVFIWmZwTEJHckdCVFdsNUFpa2I4UlEwTnlPVnZ1bkwxc2t1V1BUT1BZT29pNzlLRmZSUlQ0RkIzdkwwT0NxTE8xMkY4a1B6T2xCaFNsamxhb3gzYTZTOUxiXzI0R2dPTF83aUx4cjFn?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Is Lebanon descending into instability?",
+    "url": "https://www.aljazeera.com/video/inside-story/2026/12/3/is-lebanon-descending-into-instability?traffic_source=rss"
    },
    {
     "t": "AP News (via Google News): A US general says 500 troops could deploy to Gaza within 60 days, and other Mideast news",
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSzQyNkN3cnhyQ3JxTDBkWjJPNjVHd01yaVFzbjh5aV9mOXR3SUg2UXgyTjFVclp5c2wycXB2RGMwdUxlWWJFLXM3S1pMLVI2ZXFsSTM1THl2c0lqX0tPNjZIRmJJbEl2Rk1TOUdwcV9VSG9XN1JETXlmQ1pjOUpDWG1LTDF5bmpUdW96dW9PRzJ1bUc5STNrSUlXelJMeXVTN3JKZnVaTjJScDg?oc=5"
    },
    {
-    "t": "The Washington Post (via Google News): A US general says 500 troops could deploy to Gaza within 60 days, and other Mideast news",
-    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNak5yMl9XbW8wLTVvRS1NSERZT3BtNm5mb0RRTnp2U2RkU0t5OU92TmJKX3Fxbm1PS1BlMm1ZTXpkZ2x2N1BKLUx6MHFGcm5zQ2xWSl9LcWVqdU5uZFlWNG1paFU3QkUteUZZZGVZR1JhT0FqU3BFd2FOa2ktUnM4MnRJTk9kNG42SXRlVVNLckZhSmhWcUtOdTR6T3Mycm5UZjJpS0U4UTY0WkxvSDNjR0lCWURlWDR0RDBjaW1kSWNGY1c1UWI5MFVuNkVMbDNDY2VpcDRxNkszNVRyODAw?oc=5"
+    "t": "The Guardian (via Google News): US plans to send 500 international troops to Gaza – with no winter relief for Palestinians",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbVhOYVFNd3lzZC0wel9BT2wzQUt3b0tlUC1lTkI2ejFYVHRNc1pXYk9DMHp2ZWltaWE2TV9sb3dkX3dkcG5VY1VlbWh6UWROT0lEVFVfQUZzakNTMUN6M09qWkhVcUFhMW1YekVaUVI1LUh6c1Q0b08yTEpraHV4dV9jbjJIQnliZFNQNVNia3R0MkQxSndKSzJNNXZBci01VV9mc3lfR0RFMGM3dnJSSk5mdm5rcDBfYXAxZ2dKUjdQaGpvWTI1LQ?oc=5"
    },
    {
     "t": "Al Jazeera English: Five hundred international troops to deploy to Gaza ‘within two months’",
@@ -238,50 +235,6 @@
    {
     "t": "Asharq Al-Awsat (via Google News): US General: 500 Troops Could Deploy to Gaza in 60 Days",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMl9pQVE0NHJ4aVk1SFBOakFmYlRaeU5YenBvOFdrb3E2SVQ0SDgyVGdKX3RveWN3ejlxTEpKRzNYV2RZanlGN1dZY2l5NWhBMXlPei12Y0NQQmczNU5IX1pGMmphT1M1RURDX2w4UkN5Y2kzUmhNT1g4RUtyRnM2Sllkek84bzJnaElzM0wySUY0SHdVbUowZA?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Foreign peacekeepers to deploy to Gaza within 60 days, commander says",
-    "url": "https://www.al-monitor.com/originals/2026/12/foreign-peacekeepers-deploy-gaza-within-60-days-commander-says"
-   },
-   {
-    "t": "Al-Monitor: US-backed peacekeeping force to enter Gaza within 60 days, commander says",
-    "url": "https://www.al-monitor.com/originals/2026/12/us-backed-peacekeeping-force-enter-gaza-within-60-days-commander-says"
-   },
-   {
-    "t": "The Washington Post (via Google News): Beirut braces for more violence after Hezbollah supporters clash with Lebanese army",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQa1NCdTdxOVpLbktpdmw2T3dnRnJkdzR2MzdDejZ5c1huZ2ZLby1pdmVsSU9KMWs4S2duU25JbmpyQlh6UWZ5Sm04ZEQ3aEdPbFlPX09iNVQtWnQyN1B6OExoUE1sR2VoeDhEUnRQdGlFbFY5eFVaUHY4WDhIbTB1MlJQeU1BSElPYWs5eE5QTldzbm9PbWliUHJVQ1ZfaEJtNE92ZlFucGFjeHN6clFCRGQ0eVdJenFaZ1BZYUViUFRUc0twbWhn?oc=5"
-   },
-   {
-    "t": "The Guardian (via Google News): Lebanon’s government faces test of will in clashes with Hezbollah over arms shipment",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcXQzcjdUR2I1dE9NQlROYkNESkdVSWN5RTBGZzg1dUR1VTNaVUN6eXU1Z19qSEFFUXR5WWxxZVFIWmZwTEJHckdCVFdsNUFpa2I4UlEwTnlPVnZ1bkwxc2t1V1BUT1BZT29pNzlLRmZSUlQ0RkIzdkwwT0NxTE8xMkY4a1B6T2xCaFNsamxhb3gzYTZTOUxiXzI0R2dPTF83aUx4cjFn?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Media watchdog condemns attacks on four Lebanese journalists at pro-Hezbollah protests",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOEt0U2xsR1hqN2hpYmxWMnktY091RGhQT0dYdlVYX2szeUNvYzN5NWlxemU2SklyWkFvZ2pxWHo0c1Z1aHE2OWIxOWQ3UlM3aFl4R2MyZWc0emdSV0Z5TGRDZ1VEZUtxSW5qdWNxeUg5ZGtTLTVhNFN2ME9sVXk2SU9HNThJMjhZQ1lmUXJkN3Y3eGQwU2NJdHhOM2lwU01leDB3bVNwODZIbTNIeVBZZFUtbUlsSy0yajl1anROT0EwNWM?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Is Lebanon descending into instability?",
-    "url": "https://www.aljazeera.com/video/inside-story/2026/12/3/is-lebanon-descending-into-instability?traffic_source=rss"
-   },
-   {
-    "t": "Arab News (via Google News): Could the extradition of a former Assad adviser unlock justice for Syria’s chemical attack victims?",
-    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZlIwM1VKNlNWT2UwQV9kWFkwMnZGUE5pZGR1Y1dTZkdxZ1NaZk1va0FLT0F1c0R4SlM3NXpCZ1EyMUhGZjVBcFM3cFhoRlFOT0djZVZTR0N5Sk81Y3FWckpmU2taLUotVGZaSkpaMWduMXAyRWlQWUFPeXJKeXFOVGNwRU9vRHRJVlpDaVBHTUxyOHFMQ29SQjJCTDRhYmh5YnlqOG9tTnBqQTdGc1VnN3RBTFpBWFFFQ1h0c3IxY3hBd01HeklzTWVTajFWOWFRQ2I5bmpYYW9RUQ?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): A former Assad aide detained in France over 2013 chemical attack that killed hundreds in Syria",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQbFhselZWUmlhaGt5T3lqbTVmTG5PRXdUR2ZnWEFCcDVNenV3aU9wdGh1NDRwZy1pRkJkbXZqUk8yX1lKaXp0bVRJSW9jQ0hydld0bkpabzNaMnVEcElnVHBiQWdOWFlXcTF0QUtsVGpnUUpPZGs3ZjRWcVN5b1o4TG5vb2hEOE9hWU9Ld2dWWjVNelNkZlJ4Y0V0Nm5MeW1feHNkOFNMR01vb0ptQTBLeUxjNFNXa2hGcnZGV2RIYmlvUnpaYWdJWFRTRGdwMUhoektzNUl3?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): French prosecutors charge former Assad general with war crimes over 2013 Syria chemical attack",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxObEstSjFjb3hHUnRKZno1TDNnSTk3aUl1bk5fb0lWOElwRWVSZ3l5cktMQUM4dy1lTzJnTkFjYUp5TFVDM25ua3pRTmRtNVdyMmRoZlRmVE9ZZnZrNmNkWVNJeVRYY3FhWWpPZHExbzR3Y0NHQTVwVWFqUE1NWTAyUGdwNFhCeWswMmlUbzRjY01PdGlmSVUtS09RRXNkZHJUNTU2TUVwZkVabHRuMDdVUmZNV2xnbl9XQTVDVWtDUy1QTlhEbUZCVlltT094bW5SRlV0a1Jn?oc=5"
-   },
-   {
-    "t": "gCaptain: IMO Confirms More Than 150 Ship Incidents as Attacks Surge Around Strait of Hormuz",
-    "url": "https://gcaptain.com/imo-confirms-more-than-150-ship-incidents-as-attacks-surge-around-strait-of-hormuz/"
-   },
-   {
-    "t": "gCaptain: Gulf Oil Exports Edge Down in November as Ship Attacks Stay Near Record High",
-    "url": "https://gcaptain.com/gulf-oil-exports-edge-down-in-november-as-ship-attacks-stay-near-record-high/"
    }
   ]
  },
