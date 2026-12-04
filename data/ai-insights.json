@@ -1,34 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T00:35:50Z",
- "expiresAt": "2026-12-04T03:35:50Z",
+ "generatedAt": "2026-12-04T01:30:46Z",
+ "expiresAt": "2026-12-04T04:30:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Middle East Maritime Attacks and US-Iran Tensions Sway Energy and Shipping",
+  "watch": {
+   "headline": "Gulf security risks rise after Houthi missile interception and US blockade",
    "what": {
-    "text": "Bloomberg reported oil steadied as US-Iran clashes balanced ample supplies, while the IMO confirmed at least 150 commercial vessel attacks in the region this year, according to Middle East Eye.",
+    "text": "Middle East Eye reported Saudi defences intercepted a Houthi missile aimed at Riyadh, while Gulf News reported Donald Trump claimed a US naval blockade is inflicting severe damage on Iran.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If attacks against commercial vessels persist, maritime shipping routes could see prolonged diversions, while crude markets could experience heightened geopolitical risk premiums.",
+    "text": "If cross-border missile launches continue alongside naval blockades, security tensions could broaden across regional transit corridors and airspaces.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Subsequent shipping security bulletins from the IMO and commercial carrier updates regarding Middle East navigation risks.",
+    "text": "Subsequent official statements from the Saudi-led coalition or US announcements regarding ongoing naval blockade operations.",
     "refs": [
-     0
+     0,
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Oil steadies as tanker attacks and Gulf blockade threaten shipping corridors",
+   "what": {
+    "text": "Bloomberg reported oil steadied as US-Iran clashes counter ample supply outlooks, while Middle East Eye reported the IMO confirmed at least 150 commercial ships were attacked this year.",
+    "refs": [
+     3,
+     4
+    ]
+   },
+   "why": {
+    "text": "If shipping disruptions and naval blockades persist, commercial transit could face severe operational delays, potentially impacting global fuel supplies.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Subsequent International Maritime Organization reviews or official notices regarding navigation risks in Middle East waters.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-houthi-missile-fired-towards-riyadh-intercepted",
+   "title": "Saudi-led coalition says Houthi missile fired towards Riyadh intercepted",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-04T01:27:14Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/trump-says-us-kicking-the-hell-out-of-iran-could-washington-end-the-war-quickly-1.500770591",
+   "title": "Trump says US ‘kicking the hell out of Iran’: Could Washington end the war quickly?",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-04T01:07:00Z"
+  },
+  {
+   "url": "https://maritime-executive.com/article/iran-tells-imo-us-blockade-raises-risk-and-delays-pollution-response",
+   "title": "Iran Tells IMO US Blockade Raises Risk and Delays Pollution Response",
+   "publisher": "Maritime Executive",
+   "publishedAt": "2026-12-04T00:31:52Z"
+  },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-maritime-agency-says-150-vessels-middle-east-attacked-year",
    "title": "UN maritime agency says 150 vessels in Middle East attacked this year",
