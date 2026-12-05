@@ -62,6 +62,7 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.getByRole("link",{name:"Back to News"}).click();
     await page.waitForURL("**/#wires");
+    if(await page.locator("#nfilToggle").isVisible()) await page.locator("#nfilToggle").click(); // filters are collapsed on mobile
     await page.locator("#nctry").selectOption("OM");
     assert.equal(await page.locator("#feed").getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
     assert.equal(await page.locator("#feed").getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
