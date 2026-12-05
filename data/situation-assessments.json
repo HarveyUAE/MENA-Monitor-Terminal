@@ -854,6 +854,78 @@
     "text": "Further advisories or updates from UKMTO clarifying the nature and status of the tanker incident off Fujairah.",
     "refs": []
    }
+  },
+  "4996e0b29f245e43c438": {
+   "evidenceVersion": "bfdbf530971bd4e24546",
+   "generatedAt": "2026-12-05T13:00:57Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "The National reported that Houthi rebels struck a Saudi Red Sea island port.",
+    "refs": [
+     "9fcf85a70497f41941d7"
+    ]
+   },
+   "why": {
+    "text": "Attacks on Saudi port infrastructure could escalate maritime security risks and disrupt commercial shipping routes across the Red Sea.",
+    "refs": [
+     "9fcf85a70497f41941d7"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official statements from Saudi authorities detailing any operational disruptions, damage, or security updates for regional shipping.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [
+     "SA",
+     "YE"
+    ],
+    "note": {
+     "text": "The strike on a Saudi Red Sea island port directly bears on the indicator tracking Houthi strikes on Saudi territory [9fcf85a70497f41941d7].",
+     "refs": [
+      "9fcf85a70497f41941d7"
+     ]
+    },
+    "indicator": "Houthi strikes on Saudi territory"
+   }
+  },
+  "4a0fc669a3d82b692468": {
+   "evidenceVersion": "cff56f04b26c52ee362c",
+   "generatedAt": "2026-12-05T13:00:57Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reported that Yemen’s Houthis attacked a Saudi Red Sea port, while the Saudi-led coalition bombed Sanaa and stated it intercepted and destroyed several Houthi-launched drones targeting the kingdom.",
+    "refs": [
+     "0e0c6b3e39f395a1391e"
+    ]
+   },
+   "why": {
+    "text": "Drone attacks targeting Saudi Red Sea port facilities could threaten coastal infrastructure and influence maritime security assessments in the region.",
+    "refs": [
+     "0e0c6b3e39f395a1391e"
+    ]
+   },
+   "watch": {
+    "text": "Watch for statements detailing port damage or disruptions to commercial shipping along the Saudi Red Sea coast.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [
+     "SA",
+     "YE"
+    ],
+    "note": {
+     "text": "The reported drone launch against a Saudi Red Sea port directly represents Houthi strikes targeting Saudi territory [0e0c6b3e39f395a1391e].",
+     "refs": [
+      "0e0c6b3e39f395a1391e"
+     ]
+    },
+    "indicator": "Houthi strikes on Saudi territory"
+   }
   }
  }
 }
