@@ -958,6 +958,39 @@
     },
     "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
    }
+  },
+  "2bfdf28fe6e87d21b5ba": {
+   "evidenceVersion": "0640646406ff2b19fdff",
+   "generatedAt": "2026-12-05T19:46:00Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, an unidentified projectile struck a tanker 18 nautical miles east of Fujairah in the United Arab Emirates, igniting a fire that has since been extinguished.",
+    "refs": [
+     "88506fcf5c6a4e85a981"
+    ]
+   },
+   "why": {
+    "text": "Strikes on commercial vessels near Fujairah could elevate maritime security concerns, raise shipping insurance rates, and disrupt regional energy transit routes.",
+    "refs": [
+     "88506fcf5c6a4e85a981"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official assessments identifying the weapon or responsible party, as well as any impact on vessel traffic near Fujairah.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The projectile strike on a tanker east of Fujairah directly relates to tracking tanker incidents in and around the Hormuz corridor (88506fcf5c6a4e85a981).",
+     "refs": [
+      "88506fcf5c6a4e85a981"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
