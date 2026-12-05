@@ -1,63 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T00:45:55Z",
- "expiresAt": "2026-12-05T03:45:55Z",
+ "generatedAt": "2026-12-05T01:45:38Z",
+ "expiresAt": "2026-12-05T04:45:38Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Escalation Accompanied by US-Iran Dialogue Push",
+   "headline": "US-Iran Hormuz Incident Tests Diplomatic Ceasefire Initiatives",
    "what": {
-    "text": "Saudi Arabia intercepted a Houthi missile fired at Riyadh, while a US F-16 crashed near the Strait of Hormuz, according to Al Jazeera and Bloomberg.",
+    "text": "Middle East Eye reports an F-16 went down near Hormuz amid US suspicions of an Iranian strike, while Reuters reports Iran's president stated Tehran is ready for dialogue with the US.",
     "refs": [
      0,
      2
     ]
    },
    "why": {
-    "text": "Recurring strikes and Gulf incidents could derail mediation efforts, even as Iranian President Pezeshkian declared readiness for dialogue with Washington, as reported by Asharq Al-Awsat.",
+    "text": "If armed incidents around the strait intensify, efforts mediated by Pakistan to revive a US-Iran ceasefire noted by The New Arab could face severe political resistance.",
     "refs": [
-     2,
-     5
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Diplomatic engagements between regional leaders and Pakistani mediators could indicate whether ceasefire discussions gain traction, per The New Arab.",
+    "text": "US military investigation findings regarding hostile fire and further diplomatic statements from Iran on the Islamabad memorandum mentioned by The New Arab.",
     "refs": [
-     1
+     1,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Shipping Disruptions Shake Global LNG and Oil Markets",
+   "headline": "Hormuz Disruptions Shift Global LNG Supply and Lift Oil Bullish Bets",
    "what": {
-    "text": "Hellenic Shipping News reports Hormuz disruptions hit Qatari shipments as US LNG surged, while Bloomberg notes hedge funds raised bullish Brent bets at the fastest pace in four months.",
+    "text": "Hellenic Shipping News reports US LNG exports expanded as Hormuz disruptions hit Qatari shipments, while Bloomberg reports hedge funds added bullish Brent bets at the fastest pace since August.",
     "refs": [
-     6,
-     8
-    ]
-   },
-   "why": {
-    "text": "Prolonged maritime transit risks in the Gulf may sustain elevated tanker rates, which Lloyd's List reports have stabilised at very high levels.",
-    "refs": [
-     3,
+     5,
      6
     ]
    },
-   "watch": {
-    "text": "Outcomes from US-Qatari discussions on maritime navigation and regional security could clarify protection measures for Gulf shipping lanes, per Anadolu Agency.",
+   "why": {
+    "text": "Ongoing maritime transit risks could keep tanker rates high as reported by Lloyd's List and accelerate structural shifts toward non-Middle Eastern energy exporters.",
     "refs": [
      4,
-     7
+     5
+    ]
+   },
+   "watch": {
+    "text": "Future shipbroker assessments from Banchero Costa on LNG shipments and updates on tanker earnings levels reported by Lloyd's List.",
+    "refs": [
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
-   "title": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-05T00:00:00Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-says-f-16-pilot-great-shape-pentagon-believes-iranian-missile",
+   "title": "Trump says F-16 pilot in 'great shape' as Pentagon 'believes' Iranian missile downed plane",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-05T01:01:22Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612056578",
+   "title": "US F-16 crashes near Strait of Hormuz, pilot rescued",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-05T00:45:25Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMlVHUWZBQXhDTEttTXJJRUY5N050QnJaN3NEZXhKYVFjMUItSll1alo0MGRxQ25meG11R0ZycWlTRmJIVEhHX2paanZ0R2ljTnZONXk5OGFaVldmNXRoRWROSDBpa0VZbU5FR2lIUUZ4eHRDdUFnZFd0N3p1VXRDWmZZOEdZd3BYU0ZJNzdGUnptSXlDYXQ2Q2lpNmxOSHRsLXdlUUVuQlduQzBj?oc=5",
+   "title": "Iranian president says Iran is ready for dialogue with US",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-05T00:09:20Z"
   },
   {
    "url": "https://www.newarab.com/news/pakistan-pushes-revive-us-iran-ceasefire-during-tehran-visit",
@@ -66,40 +79,16 @@
    "publishedAt": "2026-12-04T23:58:41Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-04/trump-says-us-pilot-ok-after-f-16-crashes-near-strait-of-hormuz",
-   "title": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-04T23:44:29Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOTdxbXBsWWtLYVQxNXZqZzk0dExXTElMVWJBSU5EX1ZvYS1KSUxIenZEM1oyek52SU9uekVDUXJhR0lRY3RCNGppcFFuM2J2ZEhhOE5nOXJxblF1dnVPaUQ3MmRxdEJKbVlTWXNQeFVaWXFUZ2hZeDcyZ3RWaG5wcXRhOUdfN1NadTVoZ3pIVXFpWjYyWjJablB0S0haMUJ1Q3VhT1RvOTdkTnMwV1E?oc=5",
    "title": "Tanker earnings bonanza continues as rates stabilise at very high levels",
    "publisher": "Lloyd's List (via Google News)",
    "publishedAt": "2026-12-04T23:32:11Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSVRKTklkVGhPVEV5RGdTNXV2VUh4elFEeGVVM2lwQ3hMOHBfYTZtS09BUnZNSjJQR2o4anlOV29nYXMwTWs3bThWUndSYkVBdW1JLWl4T2VHMVFKX3pyMVBMbEpGT1ZvM1ZUeGZyY2VpXzdUT2habnlNV0ZIVGs5TVlMQmdyQVlCX1I2QUlQa2cycE9KeHl4T2s4NTJJb2tMWl9DeFhpSi1SeHZfdGV1Skg2dWRuSnZzbzlKQ2tfQk9GLTJQS2c?oc=5",
-   "title": "Qatari emir, US president discuss regional tensions, maritime navigation, Gaza in call",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-04T22:54:54Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMU13b2NGX3pqb2NSWFN4Zm1kcW10MjFzRnFFQzE0RnV2cjJ0ZVVYZmE3Z21iQVJGVlNVT292QWV6YndPTE9HanRNUVdFcXAzcks1b2I5RGdoUVB1QW83dThINC12MHg4REk5cURCcnNLbFFpd2VTNFZXeFdtTkVrNDR0eWswMG14N0lDVVVIcw?oc=5",
-   "title": "Iranian President Says Iran Is Ready for Dialogue with US",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-04T22:02:58Z"
-  },
-  {
    "url": "https://www.hellenicshippingnews.com/us-lng-exports-surge-as-qatars-market-share-collapses-amid-hormuz-disruptions/",
    "title": "US LNG Exports Surge as Qatar’s Market Share Collapses Amid Hormuz Disruptions",
    "publisher": "Hellenic Shipping News",
    "publishedAt": "2026-12-04T22:00:59Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY1QtTXc1VTN3aFVxLUtwVzE2Q2Z6OUVFZDNBMTRxZXlBcUptN2VYc0NOVUx6ZnE2NndqX19zZ0VyQmlSQUthNGQyY1FQVWtxb2syQl91UXU1YXl5Snl1WHlLdGE5QUhTc1UtZUM1Q1c1bVNtVnhkaXc3dE9xazR3UFdVMEZDSlNOTHJiNThLak54NU00MUF0am93bnh4dDFObUJV?oc=5",
-   "title": "Qatar’s emir and Trump discuss maritime security and Gaza",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-04T21:57:29Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-04/hedge-funds-add-bullish-oil-bets-at-fastest-pace-in-four-months",
