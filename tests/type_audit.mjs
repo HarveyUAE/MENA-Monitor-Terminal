@@ -35,6 +35,13 @@ const scanContrast = () => {
   const cache = new Map();
   const parse = c => {
     if (cache.has(c)) return cache.get(c);
+    // Exact parse of the serialisations getComputedStyle emits: rgb()/rgba() and color(srgb r g b / a) (what color-mix() yields).
+    // Canvas readback is lossy for low alpha (premultiplied 8-bit), so it is only the fallback for other colour spaces.
+    const num = (t, i) => t.endsWith('%') ? parseFloat(t) / 100 * (i === 3 ? 1 : 255) : parseFloat(t);
+    let m = c.match(/^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
+    if (m) { const v = [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : num(m[4], 3)]; cache.set(c, v); return v; }
+    m = c.match(/^color\(srgb\s+([-\d.e]+)\s+([-\d.e]+)\s+([-\d.e]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/);
+    if (m) { const k = x => Math.min(255, Math.max(0, parseFloat(x) * 255)); const v = [k(m[1]), k(m[2]), k(m[3]), m[4] === undefined ? 1 : num(m[4], 3)]; cache.set(c, v); return v; }
     cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
     const d = cx.getImageData(0, 0, 1, 1).data;
     // Canvas premultiplies; recover straight alpha from a second paint over white if translucent.

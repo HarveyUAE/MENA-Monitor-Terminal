@@ -491,14 +491,12 @@ html.term .view td button.fn { font-size: var(--fs-md); font-weight: var(--fw-me
 
 /* ---------- Pass 2 (package A): component contrast ----------
    Chip and badge text must reach 4.5:1 on its own fill in light and dark. */
-html.term .stance { color: color-mix(in srgb, var(--sc) 55%, var(--ink)); }
+html.term .stance { color: color-mix(in srgb, var(--sc) 45%, var(--ink)); }
 html.term .case .pp { color: color-mix(in srgb, var(--c) 62%, var(--ink)); }
 html.term .flag.alert { color: light-dark(#fff, #1a0606); }
 html.term .flag.opp { color: light-dark(#fff, #04150e); }
 html.term .tier.on i { color: light-dark(#fff, #04150e); }
 html.term .ml-age.ml-warn { color: light-dark(#8a4b00, #ffa726); }
-/* Level and scenario fills arrive as inline colours (index.html); an inline background shorthand resets background-image, hence !important: a 14% black wash lifts white text to 5:1. */
-html.term :is(.pbar div, .badge, .ladder span.on) { background-image: linear-gradient(rgb(0 0 0 / .14), rgb(0 0 0 / .14)) !important; }
 
 /* ---------- Pass 2 (package A): one disclosure style ----------
    Native marker hidden everywhere; a right-aligned + / − marks every collapsible bar. Rules that already draw it (dcard, sev-strip, today-desk,
