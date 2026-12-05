@@ -814,6 +814,39 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "65e3c543c2da585a0443": {
+   "evidenceVersion": "05c808537dd593cf33d1",
+   "generatedAt": "2026-12-05T08:31:39Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported an incident 18 nautical miles east of Fujairah, United Arab Emirates, where a company security officer stated that a tanker was struck.",
+    "refs": [
+     "72fe852f667d7ef8e5e0"
+    ]
+   },
+   "why": {
+    "text": "Physical strikes on tankers near Fujairah may increase maritime transit risks and prompt elevated security precautions for regional shipping.",
+    "refs": [
+     "72fe852f667d7ef8e5e0"
+    ]
+   },
+   "watch": {
+    "text": "Check for follow-up UKMTO updates detailing the vessel's condition, crew safety, and navigation warnings in the area.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The reported strike on a tanker east of Fujairah bears directly on tracking tanker attack incidents in the Hormuz maritime approach [72fe852f667d7ef8e5e0].",
+     "refs": [
+      "72fe852f667d7ef8e5e0"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
