@@ -53,6 +53,21 @@ ROUNDUP = re.compile(
 HOUR = timedelta(hours=1)
 WINDOW = timedelta(days=7)
 CLUSTER_WINDOW = timedelta(hours=36)
+# Keep sources reviewed against the original notice or reporting together.
+# Headlines alone cannot safely attach other reports to these specific incidents.
+# Require the reviewed headline for the rolling live blog, which can change topic.
+MINE_WIRE = "https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/"
+MINE_LIVE_BLOG = "https://www.thenationalnews.com/news/mena/2026/12/04/live-iran-war-strait-of-hormuz/"
+MINE_LIVE_HEADLINE = "Middle East latest: IRGC says three oil tankers hit naval mines in Strait of Hormuz"
+REVIEWED_REPORTS = {
+    UKMTO + "#8691109d-7385-4cce-8b5e-6c0595755e1c": "229-26",
+    "https://gcaptain.com/lng-carrier-struck-by-projectile-in-strait-of-hormuz/": "229-26",
+    MINE_WIRE: "irgc-2026-12-04",
+    MINE_LIVE_BLOG: "irgc-2026-12-04",
+    UKMTO + "#bf775019-4101-4a1e-904b-b38eff9cb0d7": "225-26",
+    "https://gcaptain.com/armed-individuals-exit-ship-off-yemen-with-crew-safe/": "225-26",
+    "https://www.thenationalnews.com/news/gulf/2026/11/29/uae-based-cargo-ship-briefly-seized-by-armed-men-in-gulf-of-aden/": "225-26",
+}
 MATERIAL = {
     "hormuz": {
         "impact": "A sustained change in passage would affect tanker and LNG schedules and could raise shipping or insurance costs.",
@@ -219,6 +234,12 @@ def report_matches(a, b):
     return shared >= 4 and shared / len(left | right) >= 0.55
 
 
+def reviewed_report(row):
+    if row["url"] == MINE_LIVE_BLOG and row["title"].casefold() != MINE_LIVE_HEADLINE.casefold():
+        return None
+    return REVIEWED_REPORTS.get(row["url"])
+
+
 def report_score(row):
     return (row["kind"] == "official", row["language"] == "en", bool(row["origin"]), row["publishedAt"])
 
@@ -238,21 +259,46 @@ def assessment(scope, lead, evidence_key):
 
 def build_events(articles, previous, now):
     article_order = sorted(articles, key=lambda row: to_utc(row["publishedAt"]), reverse=True)
-    prior_by_article = {row["id"]: event for event in previous for row in event["reports"]}
+    prior_by_article = {
+        (row["id"], reviewed_report(row)): event for event in previous for row in event["reports"]
+    }
+    reviewed = defaultdict(list)
     groups = []
     for row in article_order:
-        found = next((group for group in groups if report_matches(row, group[0])), None)
+        if match := reviewed_report(row):
+            # The direct article credits Reuters, even when the RSS excerpt omits the byline.
+            if row["url"] == MINE_WIRE:
+                row = {**row, "origin": "Reuters"}
+            reviewed[row["scope"], match].append(row)
+            continue
+        found = next((group for group in groups if report_matches(row, group[0])
+                      and all(report_matches(row, member) for member in group if member.get("recordId"))), None)
         if found is None:
             groups.append([row])
         else:
             found.append(row)
     used = set()
     events = []
-    for rows in groups:
+    for rows in [*reviewed.values(), *groups]:
         scope = rows[0]["scope"]
-        prior = next((event for row in rows if (event := prior_by_article.get(row["id"]))
-                      and event["scope"] == scope and event["id"] not in used), None)
-        eid = prior["id"] if prior else changed_key(scope, rows[-1]["id"])
+        anchors, anchor = rows, rows[-1]
+        reviewed_group = reviewed_report(rows[0])
+        if reviewed_group:
+            # Prefer the original official event if both it and a duplicate already have IDs.
+            anchors = sorted(rows, key=lambda row: (row["kind"] != "official", to_utc(row["publishedAt"])))
+            anchor = anchors[0]
+        prior_events = [
+            event for row in anchors
+            if (event := prior_by_article.get((row["id"], reviewed_group)))
+            and event["scope"] == scope and event["id"] not in used
+        ]
+        prior = next(iter(prior_events), None)
+        if prior:
+            eid = prior["id"]
+        elif anchor["url"] == MINE_LIVE_BLOG and not reviewed_report(anchor):
+            eid = changed_key(scope, anchor["id"], anchor["title"])
+        else:
+            eid = changed_key(scope, anchor["id"])
         if eid in used:
             # A newly split group can contain the original ID's anchor article.
             eid = changed_key(scope, "split", [row["id"] for row in rows])
@@ -262,8 +308,11 @@ def build_events(articles, previous, now):
         publishers = {row["publisher"] for row in rows}
         # Syndicated copies share origin even if their headlines are phrased differently.
         # Without a known origin we can show additional reports without inferring independence.
+        has_mine_wire = any(row["url"] == MINE_WIRE for row in rows)
+        # The reviewed live-blog headline repeats the same attributed claim.
+        material_rows = [row for row in rows if not (has_mine_wire and row["url"] == MINE_LIVE_BLOG)]
         unique_records = {}
-        for row in reversed(rows):
+        for row in reversed(material_rows):
             origin = row["origin"] or row["publisher"]
             unique_records.setdefault(origin, (origin, " ".join(sorted(words(row["title"]))),
                                                  row["excerpt"] if row["kind"] == "official" else ""))
@@ -273,15 +322,19 @@ def build_events(articles, previous, now):
         if same:
             lead = next((row for row in rows if row["id"]==prior["leadId"]), lead)
         latest = max((r["publishedAt"] for r in rows), key=to_utc)
+        latest_material = material_rows[0]["publishedAt"]
         moment = iso(now)
+        first_seen = prior["firstSeenAt"] if prior else moment
+        if reviewed_group and prior_events:
+            first_seen = min((event["firstSeenAt"] for event in prior_events), key=to_utc)
         event = {
             "id": eid, "scope": scope, "title": lead["title"], "leadId": lead["id"],
-            "firstSeenAt": prior["firstSeenAt"] if prior else moment,
+            "firstSeenAt": first_seen,
             "updatedAt": prior["updatedAt"] if same else moment,
             "publishedAt": lead["publishedAt"], "precision": lead["precision"],
             "clockLabel": lead.get("clockLabel","Published"),
             "latestReportAt": latest,
-            "materialReportAt": prior.get("materialReportAt",prior["latestReportAt"]) if same else latest,
+            "materialReportAt": prior.get("materialReportAt",prior["latestReportAt"]) if same else latest_material,
             "evidenceVersion": evidence_key, "reports": rows,
             "origins": origins,
             "status": "official" if any(r["kind"] == "official" for r in rows) else
@@ -362,6 +415,8 @@ def collect_snapshot(snapshot_path, *, now=None, broad=None):
     for info in source_data.values():
         for row in info.pop("rows"):
             old = records.get(row["id"], {})
+            if old and reviewed_report(old) != reviewed_report(row):
+                old = {}
             records[row["id"]] = {**row, "firstSeenAt": old.get("firstSeenAt", iso(now))}
     valid = [row for row in records.values()
              if news_url_allowed(row, holds) and now - WINDOW <= to_utc(row["publishedAt"]) <= now + HOUR]

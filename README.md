@@ -87,7 +87,7 @@ The pilot collects direct UKMTO and OFAC records alongside selected English and 
 - `python scripts/situation_service.py` runs the independent collector every five minutes. It serves `/situation.json` and `/health`. Set `MENA_SITUATION_STATE` to persistent storage and `PORT` to the listening port. The Dockerfile bundles the initial fallback and drops privileges before it starts listening.
 - The terminal can read the independent service through its `situation-endpoint` meta tag, with the repository snapshot available as a fallback. The scope counts describe the check behind the displayed snapshot.
 - AI-assisted assessments in `data/situation-assessments.json` are shown only while their evidence version and citations still match. New or changed records use an attributed source brief until a matching assessment is published.
-- The comparison records exact primary-record overlap with the broad wire. Publication dates and notice creation times are retained at their original precision. Publisher-availability lag and duplicate judgments need their own review.
+- The comparison records exact primary-record overlap with the broad wire. Publication dates and notice creation times are retained at their original precision. Use the [pilot measurement guide](scripts/SITUATION_PILOT_MEASUREMENT.md) to measure publisher-availability lag and review duplicate slots separately.
 
 ## Live map
 
