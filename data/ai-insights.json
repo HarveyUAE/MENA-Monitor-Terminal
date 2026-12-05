@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T03:45:51Z",
- "expiresAt": "2026-12-05T06:45:51Z",
+ "generatedAt": "2026-12-05T04:44:14Z",
+ "expiresAt": "2026-12-05T07:44:14Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Military Incidents and US-Iran Ceasefire Diplomacy",
+   "headline": "US jet crash and Riyadh strikes test Gulf escalation risks",
    "what": {
-    "text": "Financial Times reports an F-16 crashed near the Strait of Hormuz, while Reuters reports Iran's president stated Tehran is prepared for dialogue with the United States.",
+    "text": "Gulf News reports a US F-16 crashed near the Strait of Hormuz, while Middle East Eye notes Saudi forces intercepted a Houthi projectile fired towards Riyadh.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If military friction near Iran escalates, efforts by Pakistan to revive a US-Iran ceasefire could be undermined despite Tehran's public commitment to dialogue.",
+    "text": "If investigators confirm hostile action behind the crash, military friction could intensify across regional corridors despite reported Iranian openness to US dialogue.",
     "refs": [
-     1,
+     2,
      4
     ]
    },
    "watch": {
-    "text": "An investigation into whether the aircraft went down due to enemy fire or a technical malfunction will test prospects for diplomatic de-escalation.",
+    "text": "Findings from the US crash inquiry and any formal diplomatic follow-up between Washington and Tehran will test de-escalation potential.",
     "refs": [
-     0,
+     2,
      4
     ]
    }
   },
   "markets": {
-   "headline": "Fujairah Tanker Strike and Regional Maritime Pressures",
+   "headline": "Tanker attack off UAE tests Gulf shipping lanes and freight rates",
    "what": {
-    "text": "Middle East Eye reports a tanker was struck off Fujairah, while Bloomberg reports hedge funds raised bullish Brent oil wagers at the fastest pace since August amid regional violence.",
+    "text": "Middle East Eye reports a tanker caught fire off Fujairah after a projectile hit, while Bloomberg reports hedge funds added bullish Brent oil bets at the fastest pace since August.",
     "refs": [
-     2,
-     6
+     3,
+     7
     ]
    },
    "why": {
-    "text": "If vessel attacks near the UAE spread, sustained risks could keep tanker rates high and reinforce global energy shipping re-alignments.",
+    "text": "If maritime strikes expand beyond the Gulf of Oman, sustained shipping hazards could elevate already high tanker earnings and exacerbate Hormuz LNG trade disruptions.",
     "refs": [
-     2,
-     5
+     5,
+     6
     ]
    },
    "watch": {
-    "text": "Further UKMTO security notices and tanker rate data from Lloyd's List will show whether commercial vessel movements face broader disruption.",
+    "text": "Further UKMTO incident notices off the UAE coast and updates to tanker freight rates from maritime monitors will test the commercial impact.",
     "refs": [
-     2,
+     3,
      5
     ]
    }
@@ -55,16 +55,22 @@
  },
  "sources": [
   {
+   "url": "https://gulfnews.com/world/mena/iran-war-us-f-16-pilot-rescued-near-strait-of-hormuz-what-we-know-so-far-1.500771964",
+   "title": "US-Iran war: F-16 pilot rescued near Strait of Hormuz – what we know so far",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-05T04:13:03Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-houthi-missile-fired-towards-riyadh-0",
+   "title": "Saudi-led coalition says Houthi missile fired towards Riyadh intercepted",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-05T03:20:20Z"
+  },
+  {
    "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape?traffic_source=rss",
    "title": "Trump says pilot of F-16 jet downed near Strait of Hormuz ‘in good shape’",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-05T02:14:48Z"
-  },
-  {
-   "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
-   "title": "US pilot rescued after F-16 fighter jet downed near Iran",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-05T01:57:11Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-hit-unknown-projectile-uae-coast-crew-injured",
@@ -79,16 +85,16 @@
    "publishedAt": "2026-12-05T00:09:20Z"
   },
   {
-   "url": "https://www.newarab.com/news/pakistan-pushes-revive-us-iran-ceasefire-during-tehran-visit",
-   "title": "Pakistan pushes to revive US-Iran ceasefire during Tehran visit",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-04T23:58:41Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOTdxbXBsWWtLYVQxNXZqZzk0dExXTElMVWJBSU5EX1ZvYS1KSUxIenZEM1oyek52SU9uekVDUXJhR0lRY3RCNGppcFFuM2J2ZEhhOE5nOXJxblF1dnVPaUQ3MmRxdEJKbVlTWXNQeFVaWXFUZ2hZeDcyZ3RWaG5wcXRhOUdfN1NadTVoZ3pIVXFpWjYyWjJablB0S0haMUJ1Q3VhT1RvOTdkTnMwV1E?oc=5",
    "title": "Tanker earnings bonanza continues as rates stabilise at very high levels",
    "publisher": "Lloyd's List (via Google News)",
    "publishedAt": "2026-12-04T23:32:11Z"
+  },
+  {
+   "url": "https://www.hellenicshippingnews.com/us-lng-exports-surge-as-qatars-market-share-collapses-amid-hormuz-disruptions/",
+   "title": "US LNG Exports Surge as Qatar’s Market Share Collapses Amid Hormuz Disruptions",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-04T22:00:59Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-04/hedge-funds-add-bullish-oil-bets-at-fastest-pace-in-four-months",
