@@ -13,7 +13,7 @@
   const format=new Intl.NumberFormat("en-GB",{maximumFractionDigits:2});
   const routeFor=(id,day,back)=>"#markets/chart/"+id+(day?"/"+day+(back?"/"+encodeURIComponent(back):""):"");
   const shortDate=(day,monthly=false)=>new Intl.DateTimeFormat("en-GB",{
-    day:monthly?undefined:"numeric",month:"short",year:"2-digit",timeZone:"UTC",
+    day:monthly?undefined:"numeric",month:"short",year:"numeric",timeZone:"UTC",
   }).format(new Date(day+"T00:00:00Z"));
 
   window.startMenaCommodities=({getJson,esc,chart})=>{
