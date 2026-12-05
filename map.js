@@ -82,7 +82,12 @@
   const timeFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
   const $ = id => document.getElementById(id);
-  const isDark = () => document.querySelector('meta[name="color-scheme"]')?.content !== "light";
+  // Auto is "light dark": follow the OS. Explicit "light" is light; "dark" and Terminal (dark) are dark.
+  const osDark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  const isDark = () => {
+    const c = document.querySelector('meta[name="color-scheme"]')?.content;
+    return c === "light dark" ? !!osDark?.matches : c !== "light";
+  };
   const getJson = async (url, ms = 12000) => {
     if (url.startsWith("data/") || url==="mena-geo.json") return window.MenaTerminalFlow.json(url,true);
     const r = await fetch(url, {cache:"no-cache", credentials:"omit", signal:AbortSignal.timeout(ms)});
@@ -1318,6 +1323,7 @@
     activeMap.setStyle(style, {diff:false});
   }
   document.addEventListener("mena:scheme", syncMapTheme);
+  osDark?.addEventListener?.("change", syncMapTheme);
   function collapseAttribution() {
     const a = $("mapCanvas").querySelector(".maplibregl-ctrl-attrib");
     if (!a) return;
