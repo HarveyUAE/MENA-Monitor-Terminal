@@ -1025,6 +1025,41 @@
      ]
     }
    }
+  },
+  "381e9cc4ec3c8ceff2f9": {
+   "evidenceVersion": "a0e62353c5f046bd7d4c",
+   "generatedAt": "2026-12-05T23:46:12Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reported that Iran's IRGC navy said five oil tankers caught fire in the Strait of Hormuz, claiming the vessels were illicitly transporting crude oil via unauthorised routes.",
+    "refs": [
+     "66f203d86b1286855cca"
+    ]
+   },
+   "why": {
+    "text": "Fires involving multiple tankers could disrupt commercial navigation in the Strait of Hormuz and may indicate heightened operational and security risks for regional crude transport.",
+    "refs": [
+     "66f203d86b1286855cca"
+    ]
+   },
+   "watch": {
+    "text": "Watch for vessel identification, damage assessments, and official statements from flag states or international maritime monitoring bodies.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The IRGC navy's statement that five tankers caught fire directly affects counts of tanker incidents in the Strait of Hormuz [66f203d86b1286855cca].",
+     "refs": [
+      "66f203d86b1286855cca"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
