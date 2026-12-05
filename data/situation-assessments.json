@@ -2,24 +2,45 @@
  "version": 1,
  "entries": {
   "1852a34c5cd27a1949e2": {
-   "evidenceVersion": "ac6ab7672c29f1109ce2",
-   "generatedAt": "2026-11-28T23:46:42Z",
+   "evidenceVersion": "1263aad50bfb85d6d806",
+   "generatedAt": "2026-12-05T10:44:07Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "According to gCaptain, a UK maritime monitoring agency reported that armed individuals who had boarded and taken over a cargo ship off Yemen have vacated the vessel, and the crew is safe.",
+    "text": "The National and gCaptain reported that armed individuals briefly boarded and took over a UAE-based cargo ship off Yemen in the Gulf of Aden on Saturday before vacating the vessel, leaving the crew safe.",
     "refs": [
+     "41104cbfe46ea2227d5a",
      "2aea25b2072b444da8d9"
     ]
    },
    "why": {
-    "text": "Hostile boardings of commercial vessels off Yemen may signal sustained maritime security threats, which could disrupt shipping routes and impact transit risks in regional waters.",
+    "text": "Vessel boardings off Yemen could heighten perceived security threats to merchant shipping and may influence commercial transit patterns and maritime risk assessments in adjacent waterways.",
     "refs": [
+     "41104cbfe46ea2227d5a",
      "2aea25b2072b444da8d9"
     ]
    },
    "watch": {
-    "text": "Subsequent advisories or updates from maritime monitoring agencies regarding vessel movements and security conditions off Yemen.",
+    "text": "Watch for further updates or security advisories from maritime monitoring agencies regarding shipping conditions off the coast of Yemen.",
     "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "Armed boardings of commercial vessels off Yemen's coast bear directly on maritime transit security approaching the Bab el-Mandeb strait [41104cbfe46ea2227d5a, 2aea25b2072b444da8d9].",
+     "refs": [
+      "41104cbfe46ea2227d5a",
+      "2aea25b2072b444da8d9"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek to bar funds for force against Iran, which could affect Red Sea escort operations"
+    }
    }
   },
   "b5ca898bea052fdf37fb": {
@@ -40,27 +61,6 @@
    },
    "watch": {
     "text": "Watch for further statements regarding the tanker's identity and maritime safety advisories near the Strait of Hormuz.",
-    "refs": []
-   }
-  },
-  "fe2671f5373850807184": {
-   "evidenceVersion": "392a520b69f60233d259",
-   "generatedAt": "2026-11-29T07:01:28Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "The National reported that armed men briefly seized a UAE-based cargo ship in the Gulf of Aden on Saturday after boarding it off Yemen's coast, according to information from the UK Maritime Trade Operations agency.",
-    "refs": [
-     "41104cbfe46ea2227d5a"
-    ]
-   },
-   "why": {
-    "text": "Renewed boardings off Yemen could elevate security risks for merchant shipping and may impact maritime insurance rates or transit routes in the Gulf of Aden corridor.",
-    "refs": [
-     "41104cbfe46ea2227d5a"
-    ]
-   },
-   "watch": {
-    "text": "Monitor further advisories from UK Maritime Trade Operations and regional maritime security forces regarding the identity of the boarders and vessel safety.",
     "refs": []
    }
   },
@@ -382,24 +382,40 @@
    }
   },
   "43b185466b9d374aa001": {
-   "evidenceVersion": "27c89f53917e20f1189d",
-   "generatedAt": "2026-12-02T13:16:32Z",
+   "evidenceVersion": "f58a8042868afcc561d5",
+   "generatedAt": "2026-12-05T10:44:07Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "UKMTO reported receiving a verified report that an LNG tanker was struck by an unknown projectile while transiting outbound in the Strait of Hormuz.",
+    "text": "UKMTO and gCaptain report that an outbound LNG carrier was struck by an unidentified projectile while transiting the Strait of Hormuz, with gCaptain noting it as the second reported attack on a tanker in the waterway.",
     "refs": [
+     "ad7fe521aaead72987b8",
      "e878e76235ada6a679fd"
     ]
    },
    "why": {
-    "text": "An attack on a tanker could disrupt commercial shipping flows and may heighten security risks for maritime energy transport in the area.",
+    "text": "Repeated attacks on commercial vessels could disrupt LNG shipping flows and drive up maritime insurance premiums for traffic transiting the strategic corridor.",
+    "refs": [
+     "ad7fe521aaead72987b8"
+    ]
+   },
+   "watch": {
+    "text": "Further security updates or transit advisories from UKMTO regarding navigation safety in the Strait of Hormuz.",
     "refs": [
      "e878e76235ada6a679fd"
     ]
    },
-   "watch": {
-    "text": "Monitor subsequent maritime advisories and official updates regarding vessel damage or traffic conditions in the Strait of Hormuz.",
-    "refs": []
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "The incident represents a verified attack on an LNG carrier in the waterway, noted by gCaptain as the second reported tanker strike there.",
+     "refs": [
+      "ad7fe521aaead72987b8",
+      "e878e76235ada6a679fd"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
    }
   },
   "ea7cbb0451f07bdcf6de": {
@@ -462,27 +478,6 @@
    },
    "watch": {
     "text": "Check for further details from OFAC identifying the specific individuals, entities, or property targeted by the designation.",
-    "refs": []
-   }
-  },
-  "19e405917516b7377c9b": {
-   "evidenceVersion": "e9d5e99d998bdabebcb1",
-   "generatedAt": "2026-12-02T21:46:29Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "According to gCaptain, a liquefied natural gas carrier was struck by an unidentified projectile while exiting the Strait of Hormuz, in a second reported attack on a tanker transiting the waterway.",
-    "refs": [
-     "ad7fe521aaead72987b8"
-    ]
-   },
-   "why": {
-    "text": "The incident could disrupt maritime shipping and energy transport through the strategic Strait of Hormuz waterway.",
-    "refs": [
-     "ad7fe521aaead72987b8"
-    ]
-   },
-   "watch": {
-    "text": "Watch for official statements identifying the vessel, the extent of damage, or the source of the projectile.",
     "refs": []
    }
   },
@@ -665,82 +660,40 @@
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
   },
-  "4506a299c6f0ec748198": {
-   "evidenceVersion": "9a7faff866e5dd6c325e",
-   "generatedAt": "2026-12-04T11:15:59Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "The National reported that Iran's IRGC stated three oil tankers were struck by naval mines in the Strait of Hormuz.",
-    "refs": [
-     "7b8f571f74556f6a9717"
-    ]
-   },
-   "why": {
-    "text": "Reported mine strikes in the Strait of Hormuz could disrupt commercial tanker traffic, raise maritime insurance risks, and trigger volatility in crude shipping routes.",
-    "refs": [
-     "7b8f571f74556f6a9717"
-    ]
-   },
-   "watch": {
-    "text": "Independent verification of the damaged tankers, statements from flag states or vessel operators, and updated navigation warnings for the strait.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "4 Dec 2026",
-    "countries": [
-     "IR"
-    ],
-    "note": {
-     "text": "The IRGC claim that three tankers hit naval mines directly bears on the count of tankers struck in Hormuz [7b8f571f74556f6a9717].",
-     "refs": [
-      "7b8f571f74556f6a9717"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)",
-    "trigger": {
-     "date": "2026-12-04",
-     "label": "Pakistan's prime minister due in Tehran (mediation; no agenda reported)"
-    }
-   }
-  },
   "294c5e193ef686586d18": {
-   "evidenceVersion": "a01e23e38196f1af3e78",
-   "generatedAt": "2026-12-04T11:46:00Z",
+   "evidenceVersion": "009d744ea820f7e10c1d",
+   "generatedAt": "2026-12-05T10:44:07Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "According to gCaptain, Iran's Revolutionary Guards navy reported that three oil tankers struck naval mines in the Strait of Hormuz since Thursday night, triggering explosions and fires that halted their journeys.",
+    "text": "Iran's Revolutionary Guards navy stated that three oil tankers struck naval mines in the Strait of Hormuz since Thursday night, causing explosions and fires that halted their journeys, according to gCaptain and The National.",
     "refs": [
+     "7b8f571f74556f6a9717",
      "120485f7f64432eb6caf"
     ]
    },
    "why": {
-    "text": "The reported mine strikes could disrupt maritime traffic through the Strait of Hormuz and may prompt increased insurance premiums and security precautions for regional oil shipping.",
+    "text": "Reported mine strikes in the Strait of Hormuz could disrupt commercial navigation, raise maritime transit risks, and impact regional crude shipping flows.",
     "refs": [
      "120485f7f64432eb6caf"
     ]
    },
    "watch": {
-    "text": "Check for official navigation warnings, confirmation of the damaged tankers' identities, or statements from international maritime security bodies.",
+    "text": "Watch for independent confirmation of the affected vessels, damage assessments, or maritime security advisories for the Strait of Hormuz.",
     "refs": []
    },
    "implications": {
     "scenario": "iran",
-    "deskAsOf": "4 Dec 2026",
+    "deskAsOf": "5 Dec 2026",
     "countries": [
      "IR"
     ],
     "note": {
-     "text": "Reports of three tankers damaged by naval mines directly impact the tally of tankers struck in the Strait of Hormuz (120485f7f64432eb6caf).",
+     "text": "The report that three tankers were damaged by naval mines in the strait directly relates to tracking tanker strikes in Hormuz, as cited by gCaptain [120485f7f64432eb6caf].",
      "refs": [
       "120485f7f64432eb6caf"
      ]
     },
-    "indicator": "Tankers struck in Hormuz (month to date)",
-    "trigger": {
-     "date": "2026-12-04",
-     "label": "Pakistan's prime minister due in Tehran (mediation; no agenda reported)"
-    }
+    "indicator": "Tankers struck in Hormuz (month to date)"
    }
   },
   "9f3d9e1f1bcf451ba0cc": {

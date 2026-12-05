@@ -1,82 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T09:45:44Z",
- "expiresAt": "2026-12-05T12:45:44Z",
+ "generatedAt": "2026-12-05T10:44:07Z",
+ "expiresAt": "2026-12-05T13:44:07Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese Political Fractures Widen as Hezbollah and Allies Distance Leaders",
+   "headline": "Diplomatic Mediation and Regional Tensions Surrounding US-Iran Relations",
    "what": {
-    "text": "Asharq Al-Awsat reported Hezbollah cut contact with Lebanon's presidency, and Iran International reported an Iranian mission left Beirut without meeting Parliament Speaker Nabih Berri.",
+    "text": "Iran expressed readiness for talks with the US over sanctions relief, while Qatar's prime minister stated mediation efforts with Pakistan remain active, according to The Arab Weekly and Bloomberg.",
     "refs": [
-     0,
-     3
+     3,
+     5
     ]
    },
    "why": {
-    "text": "If political divisions deepen between Hezbollah, its allies, and state officials, Lebanon's governance could face renewed paralysis and strained policymaking.",
+    "text": "If diplomatic talks advance, regional friction could ease, though reported military incidents near the Strait of Hormuz could complicate confidence between the parties.",
     "refs": [
-     0,
+     1,
      3
     ]
    },
    "watch": {
-    "text": "Official announcements from the Lebanese presidency or Speaker Nabih Berri's office will show whether high-level political contacts resume.",
+    "text": "Official responses from US and Iranian authorities or mediator briefings from Qatar will indicate whether formal negotiations proceed.",
     "refs": [
-     0,
-     3
+     3,
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Attacks Off UAE Coast Elevate Persian Gulf Maritime Shipping Risks",
+   "headline": "Commercial Tanker Strikes Off UAE Coast Threaten Gulf Shipping Routes",
    "what": {
-    "text": "UKMTO reported a tanker was struck east of Fujairah, while Gulf News reported 33 Indian crew members were confirmed safe after a tanker attack near Hormuz.",
+    "text": "Two tankers were struck by unknown projectiles off the UAE coast, with one catching fire, according to UKMTO and reports cited by Ahram Online and The Peninsula.",
     "refs": [
-     2,
-     1
+     0,
+     4
     ]
    },
    "why": {
-    "text": "If targeting of commercial vessels in the Gulf of Oman persists, shipping operators could face higher maritime war risk premiums and trade route re-evaluations.",
+    "text": "If projectile attacks against merchant vessels persist, commercial shipping operators could face heightened maritime security risks and potential route adjustments near Hormuz.",
     "refs": [
-     2,
-     1
+     0,
+     6
     ]
    },
    "watch": {
-    "text": "Subsequent incident notices from UKMTO and reports from India's shipping ministry will clarify the security posture for vessels transiting the corridor.",
+    "text": "Subsequent maritime security incident notices from UKMTO and crew safety confirmations from flag-state authorities will indicate transit conditions.",
     "refs": [
      2,
-     1
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNGNKd2tWNkt6ZXpUcWluZzFqeFYtbUwtNFh6WTF2c1R3a1R0T2Fub2JBM002dkc1NHk1YTlYMXNIaG5VX1NVcHFneC1QNHBUc2tLaHpSVE5TQkJjUlZ2VFRmRUVSTzhMWWM4VlJHRGtvOWFvV2VrS3Y2ZXRzQkZyTWYzMlp0OFZnN19vaVFwUHNGQQ?oc=5",
-   "title": "Hezbollah Cuts Contact With Lebanese Presidency",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-05T09:13:36Z"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdFNXYnRNai1jeEdCdDM0a2V1X2s3SUZKeU5RbGkxYzhoRkhvb1c0eExvODVZNE5HNW9oLTdfbHJQWTNLQmFXX1J4aXk5U0xJWG8wNVNpejZQTEkyaE1pWm5OWE4wSk52bnc3VjM3S29Da1NQdlhwZmJ6aUZlZDBQOGhyX1UyVFdHQUdYeC1VamYwQ0RWRmNwb1dsQ3dhR3BBb1NwdWphXy1lcXlHTFE?oc=5",
+   "title": "Two tanker struck by unknown projectiles off UAE coast: UKMTO",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-05T10:26:49Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612051432",
+   "title": "Iran claims, then disowns, downing of US F-16 near Hormuz",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-05T10:09:39Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#fe4fad4f-596e-44cc-861d-e7d5dea719bf",
+   "title": "UKMTO #232 · Attack · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-05T09:50:38Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-05/qatar-still-hopeful-on-iran-us-mediation-efforts-pm-says",
+   "title": "Qatar Still Hopeful on Iran-US Mediation Efforts, PM Says",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-05T09:41:41Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNUxuZVN6Y09ZVExvN3E5NEg3YkpiNmpta2JCd3k4U1VqZXh6SWp4VU1sbUl6aXRTdm9BTklXazBUeVk3V1RJZmcwcjR0eVRyMnZ6QUJ6ejhsdHc5bC1iRXQzVWhTbkJiM1FvQ3N5NXpEZVcyc2dzWmhNZkIzUGNVbGZvQ3lsT3dFM0JYbklVd0lMRnpNQW9jMWFGQ0pfeFJzcEJoc05IYkNfSm9aS1FncWRoMEQzeGJ2bDVOdg?oc=5",
+   "title": "Tanker catches fire off UAE after attack: Maritime agencies - Region - World",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-05T08:56:58Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVVU5cnZpbmM4VjZRTEJRckZKZjhZa25KSzhiU1UwVEhJRXBTV1BQYXRCQnpRU3VuMkR2emJJbDRIWFN5eDc2cndFakZQenVhMHFaRjBzNXJWOUptZkpkbjl2NGpveHBLVm0yM3k4cURaeVR0blpnOFVCT1hTeEM2UUVlOEFkeFBTQmlJZzZR?oc=5",
+   "title": "Iran says ‘ready for dialogue’ with US, seeks regional relief from sanctions",
+   "publisher": "The Arab Weekly (via Google News)",
+   "publishedAt": "2026-12-05T08:56:10Z"
   },
   {
    "url": "https://gulfnews.com/world/asia/india/india-confirms-33-crew-safe-after-tanker-attack-near-strait-of-hormuz-1.500772180",
    "title": "India confirms 33 crew safe after tanker attack near Strait of Hormuz",
    "publisher": "Gulf News",
    "publishedAt": "2026-12-05T08:40:46Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#edb3fbfd-8a84-426d-8d6a-271d29ebc4ff",
-   "title": "UKMTO #231 · Attack · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-05T08:26:07Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612059618",
-   "title": "Hezbollah's top ally snubs Iranian envoys sent to mend rift - Al Arabiya",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-05T07:37:16Z"
   }
  ]
 }
