@@ -991,6 +991,40 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "7c0f904fa8d30201ee55": {
+   "evidenceVersion": "ddf96804ee0c5a105d51",
+   "generatedAt": "2026-12-05T21:46:27Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, Energy Minister Saad al-Kaabi stated that construction on part of QatarEnergy's North Field gas expansion project will be delayed due to shipping disruptions in the Strait of Hormuz.",
+    "refs": [
+     "fccb5c89c8f02a69c4c3"
+    ]
+   },
+   "why": {
+    "text": "The delay could affect long-term liquefied natural gas project timelines and indicates that maritime disruptions in the Strait of Hormuz may impede regional energy infrastructure development.",
+    "refs": [
+     "fccb5c89c8f02a69c4c3"
+    ]
+   },
+   "watch": {
+    "text": "Monitor statements from QatarEnergy regarding revised construction milestones and any further guidance on Strait of Hormuz shipping conditions.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [
+     "QA"
+    ],
+    "note": {
+     "text": "Strait of Hormuz shipping disruptions are delaying construction on QatarEnergy's North Field expansion project.",
+     "refs": [
+      "fccb5c89c8f02a69c4c3"
+     ]
+    }
+   }
   }
  }
 }
