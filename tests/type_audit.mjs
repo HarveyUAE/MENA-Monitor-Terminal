@@ -2,6 +2,8 @@
 // Usage: node tests/type_audit.mjs [baseUrl] [outDir]
 // Set SERVE_ROOT=<repo> to serve the files from disk through page routes at http://localhost:8765/ (no http server needed).
 // Set AUDIT_STRICT=1 to also fail on off-scale sizes/weights and more than 12 combos per view (target once the inline px sizes in index.html are tokenised).
+// AUDIT_STRICT=1 also enforces: rendered text contrast (WCAG AA) per view in Light/Dark/Terminal (Light only on mobile),
+// the .prov 24px touch-target extension on mobile, and the Today lead headline size (>=26px desktop, >=20px mobile).
 // Set AUDIT_ONLY=desktop|mobile to run one viewport.
 // Set AUDIT_REPORT=1 to print each view's distinct size/line-height/weight combinations.
 // Exit code = number of failed checks. Lines starting INFO are layout observations owned by other packages and do not fail.
@@ -20,6 +22,62 @@ const VIEWS = ['overview','wires','situation','scenarios','scorecards','theatres
 const SIZES = new Set([11, 12, 14, 16, 20, 26]);
 const WEIGHTS = new Set([400, 500, 600, 650]);
 const MAX_COMBOS = 12;
+const STRICT = !!process.env.AUDIT_STRICT;
+// Failing in strict mode, INFO otherwise.
+const soft = (ok, msg) => (STRICT ? check(ok, msg) : ok ? check(true, msg) : info('(target, enforced with AUDIT_STRICT=1) ' + msg));
+
+// Rendered text contrast. Blends each text element's colour over the nearest opaque ancestor background.
+// Skips svg, canvas, the map, [disabled], [hidden], and anything under an ancestor with a gradient or image background
+// (the real colour is then unknowable from CSS, e.g. heatmap cells).
+const scanContrast = () => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const cache = new Map();
+  const parse = c => {
+    if (cache.has(c)) return cache.get(c);
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    // Canvas premultiplies; recover straight alpha from a second paint over white if translucent.
+    let v;
+    if (d[3] === 255 || d[3] === 0) v = [d[0], d[1], d[2], d[3] / 255];
+    else { cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const e = cx.getImageData(0, 0, 1, 1).data; const a = e[3] / 255; v = [Math.round(e[0] / a), Math.round(e[1] / a), Math.round(e[2] / a), a]; }
+    cache.set(c, v); return v;
+  };
+  const over = (f, b) => [0, 1, 2].map(i => f[i] * f[3] + b[i] * (1 - f[3]));
+  const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const nm = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + (e.id ? '#' + e.id : '');
+  const out = [];
+  const scopes = [...document.querySelectorAll('.view:not([hidden]), dialog[open]')];
+  for (const sc of scopes) for (const el of sc.querySelectorAll('*')) {
+    if (el.closest('svg, canvas, .maplibregl-map, .map-stage, script, style, [hidden], [disabled], [aria-disabled="true"]')) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    // Walk up for the backdrop.
+    let bg = [255, 255, 255], layers = [], skip = false;
+    for (let a = el; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (s.backgroundImage !== 'none') { skip = true; break; }
+      const c = parse(s.backgroundColor);
+      if (c[3] > 0) { layers.push(c); if (c[3] === 1) break; }
+    }
+    if (skip) continue;
+    const rootBg = parse(getComputedStyle(document.documentElement).backgroundColor);
+    const base = layers.length && layers[layers.length - 1][3] === 1 ? layers.pop() : (rootBg[3] ? rootBg : [255, 255, 255, 1]);
+    bg = base.slice(0, 3);
+    while (layers.length) bg = over(layers.pop(), bg);
+    const fgc = parse(cs.color);
+    const fg = over([fgc[0], fgc[1], fgc[2], fgc[3] * (parseFloat(cs.opacity) || 1)], bg);
+    const fsz = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight, 10);
+    const need = (fsz >= 24 || (fsz >= 18.66 && fw >= 600)) ? 3 : 4.5;
+    const cr = ratio(fg, bg);
+    if (cr < need) out.push({ sel: nm(el) + (el.getAttribute('aria-pressed') === 'true' ? '[pressed]' : '') + (!(typeof el.className === 'string' && el.className.trim()) && el.parentElement ? ' < ' + nm(el.parentElement) : ''), cr: Math.round(cr * 100) / 100, need, text: el.textContent.trim().slice(0, 24) });
+  }
+  return out;
+};
 
 // Collect what is painted inside `root`: text nodes with their computed type, plus heading and numeral checks.
 const collect = root => {
@@ -154,6 +212,75 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
           .map(b => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 24)), v);
         const okT = small.length === 0, msgT = `mobile view ${v}: all buttons, a.btn, summary and tabs >= 44px${small.length ? ' | ' + [...new Set(small)].slice(0, 6).join(', ') : ''}`;
         if (process.env.AUDIT_STRICT) check(okT, msgT); else if (okT) check(true, msgT); else info('(target, enforced with AUDIT_STRICT=1) ' + msgT);
+      }
+    }
+
+    // Rendered text contrast per view, event page and drawer: Light, Dark, Terminal on desktop; Light on mobile.
+    const setScheme = scheme => page.evaluate(scheme => {
+      document.querySelector('meta[name="color-scheme"]').content = scheme === 'terminal' ? 'dark' : scheme;
+      if (scheme === 'terminal') document.documentElement.dataset.skin = 'terminal'; else delete document.documentElement.dataset.skin;
+    }, scheme);
+    for (const scheme of mobile ? ['light'] : ['light', 'dark', 'terminal']) {
+      await setScheme(scheme);
+      const bad = new Map();
+      const scan = async tag => { for (const o of await page.evaluate(scanContrast)) { const k = `${o.sel} ${o.cr}<${o.need}`; if (!bad.has(k)) bad.set(k, `${o.sel} "${o.text}" ${o.cr} (<${o.need}) [${tag}]`); } };
+      for (const v of VIEWS) {
+        await page.evaluate(v => { location.hash = v; }, v);
+        await page.waitForTimeout(700);
+        await scan(v);
+      }
+      await page.evaluate(() => { location.hash = 'overview'; });
+      await page.locator('#todayLead h3 a').first().click();
+      await page.waitForSelector('.event-paper');
+      await page.waitForTimeout(500);
+      await scan('event page');
+      await page.evaluate(() => { location.hash = 'wires'; });
+      await page.waitForSelector('#feed .item');
+      await page.waitForTimeout(500);
+      await page.evaluate(() => openReader('n:0'));
+      await page.getByRole('dialog').waitFor();
+      await page.waitForTimeout(300);
+      await scan('reader drawer');
+      await page.keyboard.press('Escape');
+      const list = [...bad.values()];
+      soft(list.length === 0, `${name} ${scheme}: rendered text contrast >= 4.5 (3 for large text), ${list.length} offenders${list.length ? ' | ' + list.slice(0, 40).join('; ') : ''}`);
+    }
+    await setScheme('light');
+
+    // Today lead headline must be a visual lead (M1).
+    await page.evaluate(() => { location.hash = 'overview'; });
+    await page.waitForTimeout(600);
+    const leadPx = await page.evaluate(() => { const h = document.querySelector('.today-story-lead h3'); return h ? parseFloat(getComputedStyle(h).fontSize) : 0; });
+    const leadMin = mobile ? 20 : 26;
+    soft(leadPx >= leadMin, `${name} Today lead headline font-size ${leadPx}px >= ${leadMin}px`);
+
+    // .prov hit area: >=24px tall (vertical extension only) on coarse pointers (item 5).
+    if (mobile) {
+      for (const v of ['overview', 'scenarios', 'markets']) {
+        await page.evaluate(v => { location.hash = v; }, v);
+        await page.waitForTimeout(1000);
+        const res = await page.evaluate(v => {
+          const out = { n: 0, bad: [] };
+          for (const el of document.querySelectorAll(`.view[data-view="${v}"]:not([hidden]) .prov`)) {
+            const s0 = getComputedStyle(el);
+            if (s0.visibility === 'hidden' || s0.display === 'none') continue;
+            el.scrollIntoView({ block: 'center' });
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height || r.top < 0 || r.bottom > innerHeight) continue;
+            out.n++;
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && (e === el || el.contains(e)); };
+            const why = [];
+            if (!hit(cx, cy - 11)) why.push('top');
+            if (!hit(cx, cy + 11)) why.push('bottom');
+            if (hit(r.left - 1, cy)) why.push('left-overlap');
+            if (hit(r.right + 1, cy)) why.push('right-overlap');
+            if (why.length) out.bad.push(`${(el.textContent || '').trim().slice(0, 16)} (${Math.round(r.height)}px: ${why.join(',')})`);
+          }
+          return out;
+        }, v);
+        if (!res.n) info(`mobile view ${v}: no visible .prov chips to check`);
+        else soft(res.bad.length === 0, `mobile view ${v}: .prov hit area >= 24px tall, no horizontal overlap (${res.n} checked)${res.bad.length ? ' | ' + res.bad.slice(0, 6).join('; ') : ''}`);
       }
     }
 
