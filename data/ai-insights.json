@@ -1,40 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T16:45:48Z",
- "expiresAt": "2026-12-05T19:45:48Z",
+ "generatedAt": "2026-12-05T18:01:45Z",
+ "expiresAt": "2026-12-05T21:01:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Houthi threats target Aramco as Bab al-Mandeb transit rebounds",
+  "watch": {
+   "headline": "Saudi Coalition Strikes in Yemen Follow Houthi Attack on Farasan Port",
    "what": {
-    "text": "The New Arab reports Yemen's Houthis threatened to hit Saudi Aramco's headquarters, while Al Jazeera reports Bab al-Mandeb shipping reached its highest point since December 2023.",
+    "text": "The Saudi-led coalition launched strikes after a Houthi attack on a Farasan port pier, per The National, as Middle East Eye cited Houthi claims of 91 coalition air and missile hits.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "why": {
-    "text": "Renewed attacks on Saudi energy facilities or Red Sea corridors could disrupt regional petroleum logistics and threaten maritime traffic gains if shipping operators face heightened risk.",
+    "text": "If cross-border strikes persist, reported Houthi threats against Riyadh could prompt wider military escalation between the coalition and Yemeni forces.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Future shipping volume counts through the Bab al-Mandeb strait and defense updates from Saudi authorities will test if transit levels remain resilient.",
+    "text": "Next operational statements or damage assessments issued by the Saudi-led coalition or Houthi military spokespersons.",
     "refs": [
-     0,
-     1
+     1,
+     0
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker Attack Reported Off UAE as Bab al-Mandeb Shipping Volume Rises",
+   "what": {
+    "text": "Ahram Online cited maritime agencies reporting a tanker caught fire off the UAE after an attack, while Al Jazeera English reported Bab al-Mandeb shipping hit its highest level since December 2023.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "If maritime security incidents expand across regional waters, commercial shipping corridors could encounter operational disruptions and shifts in transit activity.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent security notices or vessel transit updates from maritime agencies monitoring UAE waters and the Red Sea corridor.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.newarab.com/news/yemens-houthis-threaten-hit-saudi-skyscraper-aramco-hq",
-   "title": "Yemen's Houthis threaten to hit Saudi skyscraper, Aramco HQ",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-05T15:40:29Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-report-91-saudi-air-missile-attacks-across-yemen-24-hours",
+   "title": "Houthis report 91 Saudi air, missile attacks across Yemen in 24 hours",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-05T17:35:37Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/05/saudi-led-coalition-launches-response-as-houthis-threaten-strikes-targeting-riyadh/",
+   "title": "Saudi-led coalition launches response as Houthis threaten strikes targeting Riyadh",
+   "publisher": "The National",
+   "publishedAt": "2026-12-05T17:07:21Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdXBTYk54ejdEZXI3Z1JFUTZtdkltZ25uY1NwUWUwVHAtVXR1Q3Q4TkFwRUJoZV9xME5pYUMwdHEtRDFtVGNxNFVzODc1bC1wTFotMTRCbnFEMEk3NjlPNTJGemRDVGNCVlJOVkI2LWpOVkNfRjJueUVJVTBxY3gwVklXb0FVZHJEVHRPdy1QRWU3MktyZXVId0NIYmtySzlCdktEQWFfbnNzVXdmZVRkYVBR?oc=5",
+   "title": "Tanker catches fire off UAE after attack: Maritime agencies - Region - World",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-05T14:26:15Z"
   },
   {
    "url": "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat?traffic_source=rss",
