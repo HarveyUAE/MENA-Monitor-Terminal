@@ -1,70 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T01:45:38Z",
- "expiresAt": "2026-12-05T04:45:38Z",
+ "generatedAt": "2026-12-05T02:46:04Z",
+ "expiresAt": "2026-12-05T05:46:04Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US-Iran Hormuz Incident Tests Diplomatic Ceasefire Initiatives",
+   "headline": "Gulf Tensions Rise Following Downed US Jet and Missile Intercept",
    "what": {
-    "text": "Middle East Eye reports an F-16 went down near Hormuz amid US suspicions of an Iranian strike, while Reuters reports Iran's president stated Tehran is ready for dialogue with the US.",
+    "text": "Al Jazeera reported a US F-16 crashed near the Strait of Hormuz, while Gulf News reported that the Saudi-led coalition intercepted a missile heading towards Riyadh.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "If armed incidents around the strait intensify, efforts mediated by Pakistan to revive a US-Iran ceasefire noted by The New Arab could face severe political resistance.",
+    "text": "If the aircraft was downed by hostile fire rather than a malfunction, military friction could intensify despite Iranian presidential remarks signaling readiness for dialogue.",
     "refs": [
      0,
      3
     ]
    },
    "watch": {
-    "text": "US military investigation findings regarding hostile fire and further diplomatic statements from Iran on the Islamabad memorandum mentioned by The New Arab.",
+    "text": "The conclusion of the crash investigation into the F-16 incident and subsequent diplomatic responses regarding US-Iran dialogue will test de-escalation prospects.",
     "refs": [
-     1,
+     0,
      3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Disruptions Shift Global LNG Supply and Lift Oil Bullish Bets",
+   "headline": "Tanker Attacks and Hormuz Strife Propel Crude and Shipping Risk",
    "what": {
-    "text": "Hellenic Shipping News reports US LNG exports expanded as Hormuz disruptions hit Qatari shipments, while Bloomberg reports hedge funds added bullish Brent bets at the fastest pace since August.",
+    "text": "UKMTO reported a tanker caught fire after being struck off Fujairah, while Bloomberg reported hedge funds raised bullish Brent bets at the fastest pace since August amid Middle East violence.",
     "refs": [
-     5,
-     6
+     2,
+     5
     ]
    },
    "why": {
-    "text": "Ongoing maritime transit risks could keep tanker rates high as reported by Lloyd's List and accelerate structural shifts toward non-Middle Eastern energy exporters.",
+    "text": "If attacks on regional shipping persist, high tanker earnings could become entrenched and oil price premiums may expand further as supply routes face recurring disruption.",
     "refs": [
      4,
      5
     ]
    },
    "watch": {
-    "text": "Future shipbroker assessments from Banchero Costa on LNG shipments and updates on tanker earnings levels reported by Lloyd's List.",
+    "text": "Further UKMTO maritime security advisories and updates to tanker earnings levels will show whether Persian Gulf shipping disruptions continue to impact energy flows.",
     "refs": [
-     4,
-     5
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-says-f-16-pilot-great-shape-pentagon-believes-iranian-missile",
-   "title": "Trump says F-16 pilot in 'great shape' as Pentagon 'believes' Iranian missile downed plane",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-05T01:01:22Z"
+   "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape?traffic_source=rss",
+   "title": "US F-16 jet crashes near Strait of Hormuz, Trump says pilot ‘in good shape’",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-05T02:14:48Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612056578",
-   "title": "US F-16 crashes near Strait of Hormuz, pilot rescued",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-05T00:45:25Z"
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-led-coalition-downed-missile-headed-for-riyadh-1.500771880",
+   "title": "Saudi-led coalition downed missile headed for Riyadh",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-05T02:07:51Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-hit-unknown-projectile-uae-coast-crew-injured",
+   "title": "UKMTO says tanker hit by unknown projectile off UAE coast, crew injured",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-05T01:52:14Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMlVHUWZBQXhDTEttTXJJRUY5N050QnJaN3NEZXhKYVFjMUItSll1alo0MGRxQ25meG11R0ZycWlTRmJIVEhHX2paanZ0R2ljTnZONXk5OGFaVldmNXRoRWROSDBpa0VZbU5FR2lIUUZ4eHRDdUFnZFd0N3p1VXRDWmZZOEdZd3BYU0ZJNzdGUnptSXlDYXQ2Q2lpNmxOSHRsLXdlUUVuQlduQzBj?oc=5",
@@ -73,22 +79,10 @@
    "publishedAt": "2026-12-05T00:09:20Z"
   },
   {
-   "url": "https://www.newarab.com/news/pakistan-pushes-revive-us-iran-ceasefire-during-tehran-visit",
-   "title": "Pakistan pushes to revive US-Iran ceasefire during Tehran visit",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-04T23:58:41Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOTdxbXBsWWtLYVQxNXZqZzk0dExXTElMVWJBSU5EX1ZvYS1KSUxIenZEM1oyek52SU9uekVDUXJhR0lRY3RCNGppcFFuM2J2ZEhhOE5nOXJxblF1dnVPaUQ3MmRxdEJKbVlTWXNQeFVaWXFUZ2hZeDcyZ3RWaG5wcXRhOUdfN1NadTVoZ3pIVXFpWjYyWjJablB0S0haMUJ1Q3VhT1RvOTdkTnMwV1E?oc=5",
    "title": "Tanker earnings bonanza continues as rates stabilise at very high levels",
    "publisher": "Lloyd's List (via Google News)",
    "publishedAt": "2026-12-04T23:32:11Z"
-  },
-  {
-   "url": "https://www.hellenicshippingnews.com/us-lng-exports-surge-as-qatars-market-share-collapses-amid-hormuz-disruptions/",
-   "title": "US LNG Exports Surge as Qatar’s Market Share Collapses Amid Hormuz Disruptions",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-04T22:00:59Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-04/hedge-funds-add-bullish-oil-bets-at-fastest-pace-in-four-months",
