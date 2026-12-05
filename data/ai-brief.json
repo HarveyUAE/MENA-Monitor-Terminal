@@ -1,38 +1,34 @@
 {
  "version": 2,
- "generatedAt": "2026-12-05T06:31:17Z",
+ "generatedAt": "2026-12-05T12:34:35Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-05",
-  "title": "US F-16 Crashes Near Hormuz Amid Tanker Mining Claims and Riyadh Missile Interceptions",
-  "bottomLine": "A US Air Force F-16 crashed near the Strait of Hormuz with its pilot rescued, amid Iranian claims of mining three tankers and US strikes on Iranian sea drones. Concurrently, Saudi air defenses intercepted a Houthi ballistic missile over Riyadh for a third consecutive night. These simultaneous maritime and missile actions elevate friction across the Gulf without shifting the broader military balance.",
-  "onePara": "A US Air Force F-16 crashed near the Strait of Hormuz and Oman on Friday, with the pilot safely rescued by a drone boat while investigators examine the cause. Maritime tensions escalated after Iran's Revolutionary Guards claimed three tankers were disabled by naval mines, UKMTO reported an incident off Fujairah, and US forces destroyed a second Iranian mine-laying sea drone this week. In Saudi Arabia, air defenses intercepted a Houthi ballistic missile targeting Riyadh for a third consecutive night. Meanwhile, Israeli forces killed six armed men near the southern Syrian buffer zone, and Hezbollah supporters clashed with security forces across Beirut over state disarmament efforts.",
+  "title": "US Jet Downed Near Hormuz, Gulf Tankers Targeted, Riyadh Intercepts Missiles",
+  "bottomLine": "A US F-16 fighter jet went down near the Strait of Hormuz, while UKMTO reported multiple attacks and suspicious activities targeting tankers off the UAE coast. Meanwhile, Saudi air defenses intercepted a Houthi ballistic missile and drone targeting Riyadh for a third consecutive night. In Lebanon, security forces clashed with Hezbollah supporters protesting state disarmament moves, compounding regional friction.",
+  "onePara": "Regional military tensions intensified as a US F-16 fighter jet went down near the Strait of Hormuz, with the pilot rescued in good condition, while UKMTO reported multiple tanker attacks and suspicious incidents off Fujairah and Dibba. Concurrently, the Saudi-led coalition intercepted a Houthi-launched ballistic missile and drone over the Riyadh region, marking the third straight night of strikes on the capital. In Beirut, security forces clashed with Hezbollah supporters for a fourth consecutive day over a government weapons crackdown. At the same time, participants at the Doha Forum voiced deepening frustration over the ongoing US-Iran conflict and Gaza strikes.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%), though recurring maritime incidents like the F-16 crash and Hormuz mining keep the probability of renewed full-scale war at 35%.",
+    "t": "An armed stalemate between the US and Iran remains a roughly even chance (48%), though recurring maritime attacks and downing of military aircraft near Hormuz keep escalation risks elevated at 35%.",
     "conf": "moderate"
    },
    {
-    "t": "Contained Houthi–Saudi attrition is at a roughly even chance (50%), while persistent missile attacks on Riyadh render a declared Saudi–Houthi truce unlikely (15%).",
+    "t": "Contained Houthi-Saudi attrition is likely to persist as the dominant posture (50%), evidenced by Houthi missile and drone launches reaching the Riyadh region for three consecutive nights.",
     "conf": "moderate"
    },
    {
-    "t": "Iranian forces are very likely to continue mine-laying and unmanned maritime operations near the Musandam Peninsula to challenge the US naval presence and commercial traffic.",
-    "conf": "moderate"
-   },
-   {
-    "t": "Further civil clashes in Lebanon are likely as Hezbollah supporters mobilize against state disarmament pressures ahead of the UNIFIL mandate expiration.",
+    "t": "Domestic confrontation between Lebanese authorities and Hezbollah is likely to continue in the near term as supporters resist state attempts to disarm the group.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Strait of Hormuz and Maritime Incidents",
+    "h": "Maritime Incidents and Downed Aircraft Near Hormuz",
     "points": [
      {
-      "t": "US Central Command and President Donald Trump confirmed a US Air Force F-16 crashed near Oman and the Strait of Hormuz, with the pilot safely rescued by a drone boat and the cause under investigation.",
+      "t": "UKMTO recorded multiple maritime security incidents off the UAE coast in the Gulf of Oman, including a tanker struck 18NM east of Fujairah, an attack on a tanker 15NM east of Dibba, an incident 9NM east of Fujairah, and suspicious activity 10NM east of Fujairah.",
       "s": [
        0,
        1,
@@ -41,41 +37,26 @@
       ]
      },
      {
-      "t": "Iran's Revolutionary Guards navy claimed three commercial oil tankers suffered explosions and fires after striking naval mines in the Strait of Hormuz, while UKMTO recorded an incident nine nautical miles east of Fujairah.",
+      "t": "A US Air Force F-16 fighter jet went down near the Strait of Hormuz and the coast of Oman, and US forces rescued the pilot in good condition with assistance from a drone boat.",
       "s": [
+       4,
        5,
        6,
        7
       ]
      },
      {
-      "t": "US forces destroyed a second Iranian mine-laying maritime drone in the Strait of Hormuz this week, as Oman's northern Musandam coastline emerged as an operational flashpoint in the shipping confrontation.",
+      "t": "Conflicting accounts emerged regarding the downing: The Washington Post reported US officials suspect Iranian air defenses, while Iran's military claimed another US F-16 shot the jet down via friendly fire, and Mehr retracted a downing claim.",
       "s": [
-       8,
-       9,
-       10,
-       11
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Cross-Border Clashes and Regional Defense",
-    "points": [
-     {
-      "t": "Saudi Arabia and the Saudi-led coalition stated that air defenses destroyed a Houthi ballistic missile targeting Riyadh, marking the third consecutive night the capital was targeted.",
-      "s": [
-       12,
-       13,
        14,
-       15
+       15,
+       16,
+       17
       ]
      },
      {
-      "t": "The Israeli military killed six armed individuals near its southern Syria security zone after they fired on an Israeli drone, prompting an investigation by Syrian authorities.",
+      "t": "Gulf News highlighted Oman's Musandam coastline near the Strait of Hormuz as a critical flashpoint in the escalating conflict affecting shipping.",
       "s": [
-       16,
-       17,
        18,
        19
       ]
@@ -83,40 +64,31 @@
     ]
    },
    {
-    "h": "Regional Diplomacy and Lebanese Unrest",
+    "h": "Regional Missile Strikes and Lebanese Domestic Unrest",
     "points": [
      {
-      "t": "Hezbollah supporters clashed with Lebanese troops and security forces in Beirut during demonstrations protesting the government's disarmament measures.",
+      "t": "The Saudi-led coalition destroyed a ballistic missile and a UAV launched by the Houthis toward the Riyadh region, marking the third consecutive night the capital was targeted.",
       "s": [
+       18,
+       20,
        21,
-       22,
+       15
+      ]
+     },
+     {
+      "t": "Lebanese security forces clashed with Hezbollah supporters who blocked roads in Beirut for a fourth consecutive day to protest a government weapons crackdown and disarmament measures.",
+      "s": [
        23,
-       24
+       24,
+       25
       ]
      },
      {
-      "t": "France circulated a draft UN resolution seeking to extend UNIFIL's mandate in Lebanon just days before it expires.",
+      "t": "Regional leaders and delegates at the Doha Forum expressed public frustration as the US-Iran war and strikes in Gaza continue without resolution.",
       "s": [
-       26
-      ]
-     },
-     {
-      "t": "Iranian President Masoud Pezeshkian urged regional unity against foreign powers as Tehran convened a 10-nation ECO summit amid conflict and a US naval blockade.",
-      "s": [
-       13,
-       27
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Cyber Operations",
-    "points": [
-     {
-      "t": "Iran-linked hackers reportedly breached US systems to steal inmate data and sent bomb threats to correctional facilities, opening an external front in the confrontation.",
-      "s": [
-       28,
-       29
+       26,
+       27,
+       28
       ]
      }
     ]
@@ -125,69 +97,100 @@
   "gulf": [
    {
     "channel": "shipping",
-    "t": "Commercial navigation through the Strait of Hormuz and off Fujairah may face severe disruption if Iranian mine-laying drones and naval mines continue to threaten tankers.",
+    "t": "Commercial maritime transit through the Gulf of Oman and the Strait of Hormuz could face heightened route diversions or delays following multiple reported attacks on tankers off Fujairah and Dibba.",
     "s": [
-     5,
-     7,
-     10,
-     11
+     0,
+     1,
+     2,
+     3
     ]
    },
    {
     "channel": "security",
-    "t": "Riyadh could face recurrent civil alerts and physical risks as Houthi ballistic missile launches target the Saudi capital over consecutive nights.",
+    "t": "Saudi Arabia's defense readiness may remain at maximum posture as coalition forces confront ballistic missile and drone threats targeting the capital area for three consecutive nights.",
     "s": [
-     12,
-     13,
-     14,
+     18,
+     20,
+     21,
      15
     ]
    },
    {
     "channel": "energy",
-    "t": "Oil transit routes passing the Musandam Peninsula could see operational slowdowns or rerouting if tanker mining incidents near Oman multiply.",
+    "t": "Tanker loading and bunkering activities along the UAE's eastern seaboard could experience precautionary slowdowns if strikes on commercial vessels near Fujairah persist.",
     "s": [
-     7,
-     8,
-     9
+     0,
+     1,
+     2,
+     3
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Underwriters may reassess maritime transit insurance rates in the Gulf of Oman and Strait of Hormuz following claims of sea-mine detonations against commercial tankers.",
-    "Heightened ballistic missile activity toward Riyadh could prompt defense alerts and operational caution for commercial aviation and businesses in the Saudi capital.",
-    "US commercial and public facilities face ongoing operational disruption from disruptive cyber campaigns attributed to Iran-linked actors."
+    "Clustering of tanker attacks off Fujairah and Dibba could prompt underwriters to increase maritime war-risk premiums for vessels operating in the Gulf of Oman.",
+    "Repeated missile and drone launches targeting Riyadh may increase operational disruption risks for commercial and infrastructure hubs in central Saudi Arabia."
    ],
    "policy": [
-    "US and allied defense planners must assess whether the F-16 crash involved hostile anti-air action or mechanical failure before calibrating defensive posture.",
-    "Lebanese authorities face mounting security friction as they balance sovereign disarmament enforcement against organized resistance from Hezbollah supporters.",
-    "Saudi military leadership is forced to maintain high-readiness missile defense around Riyadh amid recurring cross-border Houthi launches."
+    "Western and regional naval forces may be compelled to increase maritime patrols and defensive coordination along UAE and Omani transit corridors.",
+    "Lebanese authorities face an escalating governance test that could devolve into wider internal instability if disarmament enforcement continues to provoke Hezbollah street clashes."
    ]
   },
   "watch": [
-   "US military findings regarding the cause of the F-16 crash near the Strait of Hormuz.",
-   "Independent verification or commercial tanker damage reports confirming naval mine strikes in Hormuz.",
-   "Subsequent Houthi ballistic missile launches targeting Riyadh or Saudi infrastructure.",
-   "UN Security Council negotiations over France's draft resolution to renew UNIFIL's mandate in Lebanon.",
-   "Further road blockades and skirmishes between Hezbollah backers and Lebanese security forces in Beirut."
+   "Official conclusions from US Central Command's investigation into the cause of the F-16 crash near Hormuz.",
+   "Further UKMTO alerts concerning commercial shipping near Fujairah and Dibba.",
+   "Potential subsequent Houthi missile or drone launches targeting Riyadh or other Saudi territory.",
+   "Security dynamics in Beirut and whether Lebanese authorities sustain their weapons crackdown against Hezbollah.",
+   "Diplomatic pronouncements on the US-Iran war emerging from the Doha Forum."
   ],
   "questions": [
-   "Did hostile fire or electronic warfare play any role in the downing of the US F-16 off Oman?",
-   "Will Saudi Arabia initiate direct retaliatory strikes in Yemen after three consecutive nights of missile attacks on Riyadh?",
-   "Are commercial vessel operators rerouting traffic away from the Musandam Peninsula in response to the reported mines?"
+   "Will US CENTCOM confirm whether hostile fire or operational factors downed the F-16 off Oman?",
+   "How will the Saudi-led coalition respond militarily if Houthi targeting of Riyadh continues past a third night?",
+   "Will Lebanese security enforcement lead to direct armed clashes with Hezbollah's organized militia elements?"
   ],
   "sources": [
    {
+    "t": "UKMTO: UKMTO #233 · Suspicious Activity · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#dc79bb94-bdc7-4ccf-8071-e5eef8b21b2c"
+   },
+   {
+    "t": "UKMTO: UKMTO #232 · Attack · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#fe4fad4f-596e-44cc-861d-e7d5dea719bf"
+   },
+   {
+    "t": "UKMTO: UKMTO #231 · Attack · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#edb3fbfd-8a84-426d-8d6a-271d29ebc4ff"
+   },
+   {
+    "t": "UKMTO: UKMTO #230 · Attack · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#ad652224-c814-4840-8058-2c431bf59637"
+   },
+   {
+    "t": "Financial Times: US pilot rescued after F-16 fighter jet downed near Iran",
+    "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1"
+   },
+   {
+    "t": "Reuters (via Google News): US F-16 pilot in good condition after fighter downed near Iran, US military says",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaEpFRVBXWlZuTWFoTjF0NDVJamMxcmR5NUZIMENuelJaMU83dURHQjlkbGdZbUxpRFVtVnpKZzdTU2FLLUdJWE1rTjdneEprWXpLdzVNa0cwN1dXS0RuZFFUUjQzNGw5VHN2alJhclZjRmo1VWU3N3VUQXNJamJqemlFUS16LVd1cnY3M3VjSkVQSDYzYWp2S0VoclVVcnRZSXpTNU9LYUZKR0ZvZE15NGYzUzVFQ3BFd0E?oc=5"
+   },
+   {
+    "t": "Khaleej Times (via Google News): US F-16 pilot in good condition after fighter jet downed near Iran, US military says",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYkRjUmRxNE1tSlhIN2VHaXRFSllhdTB2V01VTWt1VEdjTzQ0TlI0LVFCTXJiN3pVOUVxQ3lMZkkwQi0tMFh1aGtfRmZaUW9wZ0hxcjgxSEtmUjhRY1hpU0NfanR0SzhESnBjcU5BdW55UnVUTzJGeXM3RFJhSjlxSGpOblhaZ2dOUzRlR196TTFPNWlzQkVKbTBmZ1I0UVBJdk1F0gGrAUFVX3lxTE1wWTBRanM5WWFQbGRyeFpnR0U2NzM4MkVnT2ZpTUlCMHBzcVZ6bENSTTZCc0NxQlVTRFlDcnFnWGp1OFhEUXpYUXFNa2RuUGRyQUJ3VVk3WlRkY2F5QWduclFqVTlrYi00YnhXRHBGWkVoVlRJM1NhdHBsUGxyOWNzVTlKX2F3QzJMck1mWlpzbEhNVC1QbjVoN3ljTnZNeGZ1ZUVJYnZOWDRRMA?oc=5"
+   },
+   {
     "t": "Al Jazeera English: Trump says US F-16 pilot rescued after crash near Strait of Hormuz",
     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/trump-says-us-f-16-pilot-rescued-after-crash-near-strait-of-hormuz?traffic_source=rss"
+   },
+   {
+    "t": "Gulf News: US-Iran war: F-16 pilot rescued near Strait of Hormuz – what we know so far",
+    "url": "https://gulfnews.com/world/mena/iran-war-us-f-16-pilot-rescued-near-strait-of-hormuz-what-we-know-so-far-1.500771964"
    },
    {
     "t": "AP News (via Google News): F-16 fighter jet goes down over the Strait of Hormuz and a drone boat helps rescue the pilot",
     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRnJwQTluWDN3NW53dmFIM1A5X2VzRU5hbU9oSjJEaXhVbUNSbm1QM05SSl9Nd210eWc5V19rRVdiY3Y2Rl9JbF9MVW9STWh2QzFHQUhKRDVYaDRONGZBM0F3TGlyMHV4aFYyZ0tEWXZjdlMwdk8yVU42Q3ZzaTY2bk40Nm1VUGtMdzgwZ2NlSUxIb2oxZ1E?oc=5"
    },
    {
-    "t": "The National: US F-16 jet goes down in Strait of Hormuz and pilot rescued by drone boat",
+    "t": "The National: US F-16 pilot rescued by drone boat after jet goes down in Strait of Hormuz",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/05/f-16-pilot-hormuz-iran-trump/"
    },
    {
@@ -195,108 +198,72 @@
     "url": "https://www.al-monitor.com/originals/2026/12/us-f-16-fighter-jet-goes-down-near-iran-trump-says-pilot-great-shape"
    },
    {
+    "t": "Al-Monitor: US F-16 pilot in good condition after fighter downed near Iran, US military says",
+    "url": "https://www.al-monitor.com/originals/2026/12/us-f-16-pilot-good-condition-after-fighter-downed-near-iran-us-military-says"
+   },
+   {
     "t": "Bloomberg: Trump Says Pilot OK After F-16 Crashes Near Strait of Hormuz",
     "url": "https://www.bloomberg.com/news/articles/2026-12-04/trump-says-us-pilot-ok-after-f-16-crashes-near-strait-of-hormuz"
    },
    {
-    "t": "UKMTO: UKMTO #230 · Attack · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#ad652224-c814-4840-8058-2c431bf59637"
-   },
-   {
-    "t": "The National: Middle East latest: IRGC says three oil tankers hit naval mines in Strait of Hormuz",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/04/live-iran-war-strait-of-hormuz/"
-   },
-   {
-    "t": "gCaptain: Iran’s Revolutionary Guards Say Three Oil Tankers Hit Naval Mines in Strait of Hormuz",
-    "url": "https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/"
-   },
-   {
-    "t": "Al-Monitor: How an Omani smugglers' cove became front line in Iran's war on shipping",
-    "url": "https://www.al-monitor.com/originals/2026/12/how-omani-smugglers-cove-became-front-line-irans-war-shipping"
-   },
-   {
-    "t": "Gulf News: Strait of Hormuz’s new danger zone: Why Oman’s Musandam has become a flashpoint in Iran’s war on shipping",
-    "url": "https://gulfnews.com/world/mena/strait-of-hormuzs-new-danger-zone-why-omans-musandam-has-become-a-flashpoint-in-irans-war-on-shipping-1.500771863"
-   },
-   {
-    "t": "Maritime Executive: U.S. Destroys Second Iranian Mine-Laying Sea Drone This Week",
-    "url": "https://maritime-executive.com/article/u-s-destroys-second-iranian-mine-laying-sea-drone-this-week"
-   },
-   {
-    "t": "gCaptain: U.S. Destroys Second Iranian Mine-Laying Drone as Hormuz Threat Persists",
-    "url": "https://gcaptain.com/u-s-destroys-second-iranian-mine-laying-drone-as-hormuz-threat-persists/"
-   },
-   {
-    "t": "The National: Middle East latest: Ballistic missile targeting Riyadh intercepted",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/live-iran-war-saudi-arabia-houthis/"
+    "t": "Reuters (via Google News): Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaHhYU2NwVE90SDg5M2owU3EtRmRjZkhEaTVIc1JRQXlzNjhVa3AySVJuU1Y2WFNBRW9NODU0cFZKZEQ2cHY2MHJvWVhlRldXSE1wY0NOR253YzZXeG03ejlxSVpqZ1JkQ04tbEMtZkM2QXIwRFgzUjNZV1ZVa1VIM0J0dWpXa3MwbWxaM0tWbHdUeVF3MU9FYVhEZ3U1VnlTSmY2cWZnbllUTnAtdUJBeEZUU2JUTVVZRE03LTlDaE83OFNKWEoxYlQ5d1RLVldWTDUw?oc=5"
    },
    {
     "t": "Gulf News: Middle East War: US fighter jet crashes near Iran, Riyadh targeted for third straight night",
     "url": "https://gulfnews.com/world/gulf/saudi/middle-east-war-riyadh-targeted-for-third-straight-night-us-fighter-jet-crashes-near-iran-1.500771926"
    },
    {
+    "t": "Al Jazeera English: Trump says pilot of F-16 jet downed near Strait of Hormuz ‘in good shape’",
+    "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-jet-crashes-near-strait-of-hormuz-trump-says-pilot-in-good-shape?traffic_source=rss"
+   },
+   {
+    "t": "Al Jazeera English: Iran war live: Tehran claims another US F-16 downed US jet near Hormuz",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss"
+   },
+   {
+    "t": "Gulf News: Middle East war: 4 things UAE residents need to know today",
+    "url": "https://gulfnews.com/uae/middle-east-war-4-things-uae-residents-need-to-know-today-1.500772078"
+   },
+   {
+    "t": "Gulf News: Strait of Hormuz’s new danger zone: Why Oman’s Musandam has become a flashpoint in Iran’s war on shipping",
+    "url": "https://gulfnews.com/world/mena/strait-of-hormuzs-new-danger-zone-why-omans-musandam-has-become-a-flashpoint-in-irans-war-on-shipping-1.500771863"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Coalition: Air Defenses Destroy Ballistic Missile, UAV Launched by the Houthis Toward Riyadh Region",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa05hSi1hbmE1M3RxY2w5TnE4d2ljdS1yQllKbEo1cE5WTWY5aDY0LXFPS2d6eW9pYUhkSW9wUXdhN2gyOXVhRU56a1hQZkFPOU1Ib0NBSzBnNWltdGxJcDNOeFZyaVpIbms3SEZNM2szenN5TlZ3WURkMEhZMVpCT3QxYlJZU0dlLXVyQXM1Y216Wl9zTWRkS0lQSVRobkRjcnIyb0ZHS2tXbkdTUmlULUc5TWg0YnpPWnphS2M0OWo?oc=5"
+   },
+   {
+    "t": "The National: Middle East latest: Ballistic missile targeting Riyadh intercepted",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/live-iran-war-saudi-arabia-houthis/"
+   },
+   {
     "t": "Gulf News: Saudi-led coalition downed missile headed for Riyadh",
     "url": "https://gulfnews.com/world/gulf/saudi/saudi-led-coalition-downed-missile-headed-for-riyadh-1.500771880"
    },
    {
-    "t": "Reuters (via Google News): Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX3F2LThWR2FYcXNKTjZlUVBXMUUxVjhURktGV0JDMEJKMUhwejF1ckVhZXFzU0FnaU9WQ19sY2RnWTdwYW1EMUpfNXE0TWROWXpQZURfT21wTU8xVzh3VEQ2eXNSb3M4ZkpyZ1daNkxYandWWHVDWFNfTUdHSTg0aXdrV29zNnZnQmJHWHI1MDZKZWhBVnRISmxzejd4OWljNDhUOVRyYlQ4cFZCM2xQYzV6WkY4T0RNb3dBcUJGbmxzdkIzV0VHaQ?oc=5"
+    "t": "Al Jazeera English: What’s next for Lebanon; could Hezbollah clash with the government?",
+    "url": "https://www.aljazeera.com/news/2026/12/5/whats-next-for-lebanon-could-hezbollah-clash-with-the-government?traffic_source=rss"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Israeli Military Says It Struck Armed Suspects in Southern Syria",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdkpyQlRFZ1oydkRsX3ludjdmdTJpMDRZaUZNQVpfTlUza0MyVExjUTVLNjd1TmQxYW1MbEFCSVFhZDFoN3l2LVBkWHBvN3N2bFlFZ0dxWnJRSGVIb0pFVWhvUmUza2NzallINlJYcWw2QlNxTmJwZjVwNWVWU0pWSVNrZHRtZmo3YU1fcE02MUVMeFQxbTMyS2NCbG9fUFpjMDJ2bldvWXMwdm8?oc=5"
-   },
-   {
-    "t": "Reuters (via Google News): Israeli military says it killed six armed suspects in southern Syria",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTEwxcExUQ0V6NHI4ZDEtaGpfUE9hX3hNXzRvaHNXRzdZX011VnpzUExpVEZBRTVDeTY5dGplTXM3QVgwQVRvckxEVDBwSkM0QkRPRjJ3X0RjTi00dU0yRTZVYlBqOERJZDNsZ01VT0sxemdjeXFxdm5nLUFkZVNlVGkxQnFIcm1xWWlIYmhONFJoQTVLR19oS21pR1VqYllRNTZPcU9QaGNWZkVjR3phX3BreUVNQQ?oc=5"
-   },
-   {
-    "t": "The Times of Israel (via Google News): IDF says it views Syria 'responsible' following killing of gunmen who entered Israeli buffer zone",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMFQ5QlVsYTRWem5sYjlzV0ExZWFYYk5sNm9kMHAyVFd0SmlNV3FQRC1zVGtQTzVwamZIOGZUOVJRb3JSdGhST1BCekZWSFNJandodzVRMzlTbDF5RWYzM2lFZWxIWWRhREtzeW1BNWFiWWhSZ0pVcmlidXd4LWlEcE9QY0RVNG1ycE9VRHlrS3RvNlR2WEpaMGNUeFpISlFJOVVvUjR2RHdqOEp6TzcxWk13T1o5TXMxWUFNa0xTTDk5U2xDMkdkZ1Y1VzZ0UFRBQlBvbUhsV0U?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Israeli army kills six people near southern Syria buffer zone",
-    "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss"
-   },
-   {
-    "t": "The National: Israeli military says it 'eliminated' six armed men in southern Syria",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/04/israeli-military-says-it-eliminated-six-armed-men-in-southern-syria/"
+    "t": "France 24: Hezbollah supporters block Beirut roads and clash with Lebanese police over weapons case",
+    "url": "https://www.france24.com/en/hezbollah-supporters-block-beirut-roads-and-clash-with-lebanese-police-over-weapons-case"
    },
    {
     "t": "The Times of Israel (via Google News): Hezbollah vows to keep up pressure on Lebanon as its backers again clash with security forces",
     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWXcxczJ1QVNobUVMV1N2TTBqazhKZTJIMVVQUnQtSHRlRnNtMkRpN0UxTzFfZU1IS1FaV1hDWi05czJ2SEc2TkhtWmF3aHUwVzY4cUFCZVo0UExJR3VKLWNHNGtWTEZJRkFCUHJoM1oySGlBLTdESGZRSjFrbnJ5TnRtTGt4SXBqVXFfajcxaTJveUxSUjhLSjBNS2tyMFN3a0J1TG42TlFJLWdWTnh5X3RoVmxlRXBWSnJZNjdjLUZ6QdIBxwFBVV95cUxQUHBQWEwwdFdlLTNzQVlxSG5laVdFZnJkY2lkM0VYWTlPWnlYYUpRZmx0dzJTc2h5LTMtaDhrYm5pb0ZYSXBsSnFveDZfTVJqdldPVDhkOVdoMGRJanB1NlBYRFhrdXczYWtqTDdzX09BMy1ZNmNlYzZIY3pDU2ZmV2UyaDc2ZVhsOEhfb21YTHlsb3ByQTVGV0lEN2xGN0JneDhYVjhidEJZeTF4MTViX1VvZmFybmRDS2tPdHgzRDNYS1JFMVBR?oc=5"
    },
    {
-    "t": "Reuters (via Google News): 'Day of Rage': Clashes as Hezbollah supporters rally against government",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE05ejgtTF9tOVFaV0xua29XY0NJaFAtZzNWdjgwVm1VTmhZbG1yWDhtLUZzU05FaW1uWWtYOWprQ2xNMllWNkpWcGR1X1hSVk56MUpUQ0FOcmhNY1NqUEN6Ujdmd1RKVHA2TDRYeVJlMHkzQ3Y5X05qSjhvVjg?oc=5"
+    "t": "Arab News (via Google News): Leaders at Doha Forum voice frustration as US-Iran war and Gaza strikes drag on",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQeFpycXBpeXU4NE9zUFg3SGMzSlRwRXlYbll2cUxTeU13bmFBc2RKYjhDNXhGNUQ5U1FrSFpqTU10bkNPLTZkZ2p3Mm5mblFZcmdaWFdyUEVFcElwenRSdGw1WTNHQ3Nsemt6ZjhadGxZYUkyXzdxeDJrc3A1UHcybFVVN3ZCVnBXcjZfQnQ5UHJFcWdWdkpfNEYzZ0FJdUk2d1cyMGh1c3VYZ2pSSHhBRndOc00wY1dzTGlWdDVSdWFvZw?oc=5"
    },
    {
-    "t": "AP News (via Google News): Hezbollah supporters clash with security forces in Beirut",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONk9WNjE3c3V0QXJDekoxMmtYVERmMXZYd1c1M2M3LV82NnpfR1RUWGdNeFI0T3ZEa0JERjg4eG1SVWg5ekRILWk4dUFyS1lPSEJPVmk1bXZ4aDNqWUV6VDdXMWdPSlMzcjQ0a3d0VUhpbkxWVTBSa3lwRDlaTmY2Q3Y3YVEyX1lwNDRsUzREODhmOE9XTGs3M2lBeF9ldi1aOTZ0TzEyR2tZUEtXTUxIYWNERDBLUQ?oc=5"
+    "t": "The Washington Post (via Google News): Leaders at Doha Forum voice frustration as US-Iran war and Gaza strikes drag on",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWFBEUkNpcHpVcEo3WUN0ZnJ1bG1ldTdjS296OC1fMnBzYWNiSWdLSTBtOVdwUDNkQV8taWc2NkZRZFZSQVBCaVdkTkpJN0JwYjAtSTNHWVhya3BqWnRPOFBkbUxVc0ExYWxESFdtbkVQTGFNSC05cHBjTFI3NTRScUJGSzNrS0R0Z3Y0endPb3JUcWNIT25NQmp1TVpVeFhBSUhZeTlTMm5qOFhkcVBoanhYa3lBY0RhSTg1WEJfM0NUQ3JVZUMyd2pB?oc=5"
    },
    {
-    "t": "Al-Monitor: Hezbollah supporters, Lebanese troops face off in Beirut",
-    "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-lebanese-troops-face-beirut"
-   },
-   {
-    "t": "Financial Times: Hizbollah stages protests across Lebanon over disarmament drive",
-    "url": "https://www.ft.com/content/9d4a35ac-37e3-4fc8-a038-4a5129a5ce8b?syn-25a6b1a6=1"
-   },
-   {
-    "t": "The National: France proposes plan to keep peacekeepers in Lebanon, days before Unifil's mandate expires",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/04/france-proposes-plan-to-keep-peacekeepers-in-lebanon-days-before-unifils-mandate-expires/"
-   },
-   {
-    "t": "Al Jazeera English: Iran seeks collective cooperation as it hosts ECO summit months into war",
-    "url": "https://www.aljazeera.com/news/2026/12/4/iran-seeks-collective-cooperation-as-it-hosts-eco-summit-months-into-war?traffic_source=rss"
-   },
-   {
-    "t": "Gulf News: From FBI chief to US jails: How Iran-linked hackers are opening a new front in the war",
-    "url": "https://gulfnews.com/world/mena/from-fbi-chief-to-us-jails-how-iran-linked-hackers-are-opening-a-new-front-in-the-war-1.500771871"
-   },
-   {
-    "t": "Reuters (via Google News): EXCLUSIVE: Iran-linked hackers steal US inmate data, send bomb threats to jails",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUDktQjZKQmZEdy1PZWdLaFhaeTUxdDJqY0NsTjJrcnFaVE9VNC1hTHI0Z285LTk1LURHNkY5NzM1eFlFb1dGQlpaZzdTNjM5bF9CZ3hVZXBIeHV3N2ZXbHd2X0NiMVpLeXUxaDZpYTRlbDRQbnQ2V2UwNkdDcWRtTmxIUG9DeGdjOEIxSXMwckQ1MzlFUHVZRjNLbWVZVldjeHhnczdET2FsSHdEa0E?oc=5"
+    "t": "AP News (via Google News): Leaders at Doha Forum voice frustration as US-Iran war and Gaza strikes drag on",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOODBqZlE4X3NiczBtTGx0TzctUDZaekZsY3JOVHh3VG0wNGltNFhWMkhxSFlNeXNidkxpaV9RNmtkaFZXZGVZdjAwdGdXQ3lSblY1TEFPUGh5am9MVjh2UjMycUJtU3F1dTE5SXlvRjlxM0hsUTZ6LXh0NS10alVlc1lkd2xBNmdEdWYwalJGblY0eGlQaUpUWWVR?oc=5"
    }
   ]
  },
