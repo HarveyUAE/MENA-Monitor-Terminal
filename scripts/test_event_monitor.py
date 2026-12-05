@@ -4,7 +4,10 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 
-from event_monitor import article, build_events, collect_snapshot, ofac_rows, rss_rows
+from event_monitor import (
+    MINE_LIVE_BLOG, MINE_LIVE_HEADLINE, MINE_WIRE, UKMTO,
+    article, build_events, collect_snapshot, ofac_rows, rss_rows,
+)
 from fetch_feeds import merge
 
 NOW = datetime(2026, 11, 28, 10, tzinfo=timezone.utc)
@@ -44,6 +47,105 @@ class EventMonitorTests(unittest.TestCase):
         self.assertEqual(first_split[0]["id"], original["id"])
         recheck = build_events([revised, newer], first_split, NOW + timedelta(minutes=10))
         self.assertEqual(recheck, first_split)
+
+    def test_reviewed_lng_report_joins_official_notice_and_keeps_its_id(self):
+        key = "8691109d-7385-4cce-8b5e-6c0595755e1c"
+        notice = article("ukmto", "UKMTO #229 · Attack · Strait of Hormuz", UKMTO,
+                         "2026-12-02T13:12:22Z", record="ukmto:" + key)
+        notice["url"] += "#" + key
+        other = article("ukmto", "UKMTO #228 · Attack · Strait of Hormuz", UKMTO + "/other",
+                        "2026-12-02T12:14:35Z", record="ukmto:other")
+        media = article("gcap", "LNG Carrier Struck by Projectile in Strait of Hormuz",
+                        "https://gcaptain.com/lng-carrier-struck-by-projectile-in-strait-of-hormuz/",
+                        "2026-12-02T21:15:21Z")
+        checked = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        [official] = build_events([notice], [], checked)
+        [duplicate] = build_events([media], [], checked - timedelta(hours=2))
+        self.assertNotEqual(duplicate["id"], official["id"])
+        joined, nearby = build_events([media, notice, other], [duplicate, official], checked)
+        self.assertEqual(joined["id"], official["id"])
+        self.assertEqual(joined["leadId"], notice["id"])
+        self.assertEqual(joined["firstSeenAt"], duplicate["firstSeenAt"])
+        self.assertEqual(joined["status"], "official")
+        self.assertEqual(joined["reports"], [media, notice])
+        self.assertNotEqual(joined["evidenceVersion"], official["evidenceVersion"])
+        self.assertEqual(nearby["reports"], [other])
+        self.assertEqual(build_events([other, notice, media], [joined, nearby], checked + timedelta(minutes=5)),
+                         [joined, nearby])
+
+    def test_distinct_official_records_cannot_merge_through_a_media_title(self):
+        first = article("ukmto", TITLE, UKMTO + "/first", "2026-11-28T08:10:00Z", record="ukmto:first")
+        second = article("ukmto", TITLE, UKMTO + "/second", "2026-11-28T09:10:00Z", record="ukmto:second")
+        media = article("gcap", TITLE, "https://gcaptain.com/report/", "2026-11-28T09:55:00Z")
+        events = build_events([first, media, second], [], NOW)
+        self.assertEqual(len(events), 2)
+        self.assertEqual([row["id"] for event in events for row in event["reports"] if row["kind"] == "official"],
+                         [second["id"], first["id"]])
+
+    def test_reviewed_mine_claim_preserves_material_clock_and_checks_live_headline(self):
+        wire = article("gcap", "Iran’s Revolutionary Guards Say Three Oil Tankers Hit Naval Mines in Strait of Hormuz",
+                       MINE_WIRE, "2026-12-04T09:40:35Z")
+        live = article("national", MINE_LIVE_HEADLINE, MINE_LIVE_BLOG, "2026-12-04T11:04:09Z")
+        checked = datetime(2026, 12, 4, 12, tzinfo=timezone.utc)
+        [original] = build_events([wire], [], checked)
+        [merged] = build_events([live, wire], [original], checked + timedelta(minutes=5))
+        for key in ("id", "leadId", "materialReportAt", "updatedAt", "evidenceVersion", "insight"):
+            self.assertEqual(merged[key], original[key])
+        self.assertEqual(merged["latestReportAt"], live["publishedAt"])
+        self.assertEqual(merged["origins"], ["Reuters"])
+        self.assertEqual(merged["status"], "multiple")
+        self.assertEqual(len(merged["reports"]), 2)
+
+        revised = {**live, "title": "Middle East latest: Oil tanker catches fire east of Fujairah"}
+        after = build_events([wire, revised], [merged], checked + timedelta(minutes=10))
+        self.assertEqual(len(after), 2)
+        self.assertEqual(after[0]["reports"], [revised])
+        self.assertEqual(after[1]["id"], original["id"])
+        self.assertEqual(after[1]["evidenceVersion"], original["evidenceVersion"])
+
+        [live_only] = build_events([live], [], checked)
+        [changed_topic] = build_events([revised], [live_only], checked + timedelta(minutes=5))
+        self.assertNotEqual(changed_topic["id"], live_only["id"])
+
+    def test_reviewed_aden_boarding_reports_share_one_event(self):
+        wire = article("gcap", "Armed Individuals Exit Ship Off Yemen With Crew Safe",
+                       "https://gcaptain.com/armed-individuals-exit-ship-off-yemen-with-crew-safe/",
+                       "2026-11-28T15:12:48Z", "Nov 28 (Reuters) – The crew are safe.")
+        regional = article("national", "UAE-based cargo ship briefly seized by armed men in Gulf of Aden",
+                           "https://www.thenationalnews.com/news/gulf/2026/11/29/uae-based-cargo-ship-briefly-seized-by-armed-men-in-gulf-of-aden/",
+                           "2026-11-29T06:54:42Z")
+        [original] = build_events([wire], [], NOW)
+        [joined] = build_events([wire, regional], [original], NOW + timedelta(days=1))
+        self.assertEqual(joined["id"], original["id"])
+        self.assertEqual(joined["origins"], ["Reuters"])
+        self.assertEqual(joined["reports"], [regional, wire])
+
+        key = "bf775019-4101-4a1e-904b-b38eff9cb0d7"
+        notice = article("ukmto", "UKMTO #225 · Hijack · Gulf of Aden", UKMTO,
+                         "2026-11-28T07:59:57Z", record="ukmto:" + key)
+        notice["url"] += "#" + key
+        [confirmed] = build_events([wire, regional, notice], [joined], NOW + timedelta(days=1))
+        self.assertEqual(confirmed["id"], joined["id"])
+        self.assertEqual(confirmed["leadId"], notice["id"])
+        self.assertEqual(confirmed["status"], "official")
+
+    def test_revised_live_blog_url_has_its_own_tracking_time(self):
+        checked = datetime(2026, 12, 4, 12, tzinfo=timezone.utc)
+        live = article("national", MINE_LIVE_HEADLINE, MINE_LIVE_BLOG, "2026-12-04T11:04:09Z")
+        def source(key, _):
+            return {"lastSuccessAt": checked.isoformat(), "status": "ok",
+                    "rows": [live] if key == "national" else []}
+
+        with TemporaryDirectory() as folder, patch("event_monitor.fetch_source", side_effect=source):
+            path = Path(folder) / "snapshot.json"
+            first = collect_snapshot(path, now=checked, broad={})
+            live = {**live, "title": "Middle East latest: Oil tanker catches fire east of Fujairah"}
+            second = collect_snapshot(path, now=checked + timedelta(minutes=5), broad={})
+        [before], [after] = first["events"], second["events"]
+        self.assertEqual(before["firstSeenAt"], "2026-12-04T12:00:00Z")
+        self.assertEqual(after["firstSeenAt"], "2026-12-04T12:05:00Z")
+        self.assertEqual(after["reports"][0]["firstSeenAt"], after["firstSeenAt"])
+        self.assertEqual(after["reports"][0]["publishedAt"], live["publishedAt"])
 
     def test_gulf_ofac_records_have_date_precision(self):
         [row] = ofac_rows('<a href="/recent-actions/20261123">Iran-related Designations</a>')
