@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T21:45:44Z",
- "expiresAt": "2026-12-06T00:45:44Z",
+ "generatedAt": "2026-12-05T22:45:45Z",
+ "expiresAt": "2026-12-06T01:45:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Tensions Rise Over Disarmament Decisions and Protests",
+   "headline": "Lebanon Tensions Rise as Hezbollah Vows Indefinite Protests",
    "what": {
-    "text": "Hezbollah cut contact with Lebanon's presidency and pledged indefinite protests over arms decisions, reported Asharq Al-Awsat, as supporters blocked roads, according to Al Jazeera.",
+    "text": "Haaretz reported Lebanon's PM called Hezbollah protests acts of war with 80 troops hurt, while Asharq Al-Awsat reported Hezbollah pledged to protest indefinitely.",
     "refs": [
-     2,
+     0,
      4
     ]
    },
    "why": {
-    "text": "If confrontations escalate between demonstrators and the state, executive governance could face heightened paralysis and civil unrest, according to The Washington Post and The Times of Israel.",
+    "text": "If confrontations over cabinet decisions and the group's arms widen, domestic security forces could face severe strain, potentially deepening state gridlock in Beirut.",
     "refs": [
-     0,
+     2,
      3
     ]
    },
    "watch": {
-    "text": "Further announcements by the Lebanese government and any shift in Hezbollah's standoff with the presidency will show whether mediation can resume (Asharq Al-Awsat, The Times of Israel).",
+    "text": "Lebanese cabinet security announcements and further protest mobilization calls by Hezbollah leadership will indicate whether street unrest escalates.",
     "refs": [
      3,
      4
@@ -29,23 +29,23 @@
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Disruptions Delay Qatar's North Field Gas Project",
+   "headline": "Hormuz Shipping Disruptions Delay Qatari LNG Expansion Project",
    "what": {
-    "text": "Hormuz shipping disruptions will delay part of QatarEnergy's North Field expansion, per gCaptain citing Qatar's energy minister, amid Iranian reports of fires on five tankers, per Anadolu.",
-    "refs": [
-     1,
-     6
-    ]
-   },
-   "why": {
-    "text": "If navigation risks in the waterway remain elevated, project supply chains and regional gas delivery schedules could face prolonged setbacks, according to gCaptain and The Peninsula.",
+    "text": "gCaptain reported Hormuz transit disruptions will delay Qatar's North Field expansion, while DW reported Iranian forces claimed hitting five tankers in the strait.",
     "refs": [
      1,
      5
     ]
    },
+   "why": {
+    "text": "If maritime transit risks through Hormuz persist, regional energy infrastructure projects and global liquefied natural gas delivery timelines could face sustained friction.",
+    "refs": [
+     5,
+     7
+    ]
+   },
    "watch": {
-    "text": "Future advisories on Hormuz tanker incidents and corporate notices on the North Field East production target will show the disruption's impact (Anadolu Agency, The Peninsula).",
+    "text": "Project milestone notices for the first North Field East LNG train, scheduled for the first half of 2027 per The Peninsula, will test the extent of construction delays.",
     "refs": [
      5,
      6
@@ -55,10 +55,34 @@
  },
  "sources": [
   {
+   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxONnJJaVVGMlVUdDJqbUVpZmlsV1RBb0p1Q1o3b2JzX0R0dzFoUnNLUzh6MmFmQUdrTnIyRXFXLWtfUGtJSE9rVWhoempGM18zd3pyVzRTSnRXMG5UTGpURG5Dd0JKanR2TkhmcjVpZDR6R3Z2LWktV3hyZm0tT1N5Rng5ZXF4TlZHTEZTMmYyUkduOHpiamVya0tRUmpfVmRzMWVGbHJuZXhReVljb2tCQkRWQ2dLTm55ZDRhY0czTE54VXlocWkxRFZoV1JkUUdDRjZtU0xsV25zVWxFVFpTUlp1Nk1STVZwR3F5NUZDbmZFUlFhSHlJckJldnB2cktEZm5aaEphQXZuV01xcDdYUGJzeUxxeE0zVjRj?oc=5",
+   "title": "Lebanon PM Calls Hezbollah Protests 'Acts of War,' Says 80 Troops Wounded",
+   "publisher": "Haaretz (via Google News)",
+   "publishedAt": "2026-12-05T22:31:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
+   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
+   "publisher": "DW (via Google News)",
+   "publishedAt": "2026-12-05T22:21:50Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORFVmVVJXQ0VNaEI1RU9OQXNCakFVbWZCWEs3TmVseVZENHZnV2x3cXptVFRhM25pd3NPbk05WDk1aW95Q3VqMnNwVWg0bG1tVmpKXzlSMDZHaHUzYTRXdTE2X08wQklhSUdMamltR3ZyaTRVSi1pVXIxS0FobWJLYnM0SDk5VFZ5TWhCYzVMLWdFekJRSFcwYjE3bGRWQU9pZm81VXpkWlNobE13ekxBdUpycjdlUGNrWmpreVNYYS1RLUprWkpINDRNMmZvTmRIM2lZX21NYnJsZw?oc=5",
+   "title": "Fresh clashes with Hezbollah supporters as Salam says over 80 security personnel hurt since Tuesday",
+   "publisher": "Naharnet (via Google News)",
+   "publishedAt": "2026-12-05T21:45:00Z"
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5",
    "title": "Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
    "publisher": "The Washington Post (via Google News)",
    "publishedAt": "2026-12-05T21:31:24Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYjE2YW9rOVphNXNiVUh4cWpCdkp0NjBfYWRGbU9weDVoOG1iZzlWdWpnZUJVa1JmeDczaWROdURwTFREMThDOF9wbk1xS21iVVFkYzJyM0Q3LXlsNzdvTjl6OEFfNFJFbi1XNTQ2eW16Mkhmd01ueE1GQUVFZDl5czFFQjdTMGtQRmNrVm9EV0tTVzZNdlh6cmRYUTJWdTFfUnVHOA?oc=5",
+   "title": "Hezbollah Vows to Protest Government Decisions 'Indefinitely'",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-05T21:13:34Z"
   },
   {
    "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/",
@@ -67,28 +91,10 @@
    "publishedAt": "2026-12-05T20:44:57Z"
   },
   {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/hezbollah-supporters-block-roads-in-protest-over-disarmament?traffic_source=rss",
-   "title": "Hezbollah supporters block roads in protest over disarmament",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-05T20:31:14Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPakFKR1FHZzNwZ25aVXdZeG9rc1p6eFlZN21jSWgxamFMNHZXTGtYalpGekh1MlM2aUNEOE1QY3Z0MDBfTVI1eDZvZzFCaC1BMTBKLWt4ZmNweWhfRkg0czNoOE9pb2JhcTJPUFFFcXVtSjAzMGhGN2syVXA5MkhqeV96UnVJM1NrUFVhTllFWkhzRE9OVmQyRnBkYjRsaGNrdVAzMnZnMC1sQTM1cUpTZVhXVXVZWkd2N0p3SzlSNGRIZHZaU2c?oc=5",
-   "title": "Hezbollah protests in Lebanon continue for 5th day as country’s PM decries ‘warfare’",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-05T19:57:14Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNGNKd2tWNkt6ZXpUcWluZzFqeFYtbUwtNFh6WTF2c1R3a1R0T2Fub2JBM002dkc1NHk1YTlYMXNIaG5VX1NVcHFneC1QNHBUc2tLaHpSVE5TQkJjUlZ2VFRmRUVSTzhMWWM4VlJHRGtvOWFvV2VrS3Y2ZXRzQkZyTWYzMlp0OFZnN19vaVFwUHNGQQ?oc=5",
-   "title": "Hezbollah Cuts Contact With Lebanese Presidency",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-05T19:49:11Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOOVlSeVIzdnFIZEVyY21PY0ZlY1FQZjByYnVLYzNBMjdtVzIxVXZtUW9DemVjaXBMU3QxdkhId0VOMGVOa2dvc0hBc3FyQ3QtNXA1NHYxaGRuaDIwWEpGdkJNSUdkcm81V1A5MmFLODNFaUxIcjZQUTdpMXV3a1FVdGNCYmlyb0MxVzRBM2VJU2kzUmJVaFB6dEJsZ2hQUy12YlVZSWJGLVVwV19CQzZaSzZBZGFsdko4QmItVENNM0pDOHdET040dTZrYWJVREQyRUJFbWN2QXA1VEJ2ZzhuR2RWbG1HaXFEMEUxTHNxVnVlNFdf?oc=5",
    "title": "Minister of State for Energy Affairs: First North Field East LNG Train Will Begin Production in First Half of 2027",
    "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-05T19:47:34Z"
+   "publishedAt": "2026-12-05T19:41:00Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWFxR1RFNHRtY1hDd1VLRVA1UldaVW9zbXA2emZIS1pHc3pvWWNDcDNJd3pod3JtSjFDXzdOQ2JqbU5rdVE3U2IxcUFqemhnbXRBZExjYWg0LTJQSVhEZ0Q1cnpwbUVQQzNER3NVdkVmX3d3V1hGYXdjQXNaVUluczhZZ0hNZ1Z4dTExT1Z4bTk0OHV2cjFqd2s0Ykl6NEc1SERvS1I3QXFMNXZWQ2hQWDFNWVdnY0E?oc=5",
