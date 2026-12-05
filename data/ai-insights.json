@@ -1,70 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T20:45:44Z",
- "expiresAt": "2026-12-05T23:45:44Z",
+ "generatedAt": "2026-12-05T21:45:44Z",
+ "expiresAt": "2026-12-06T00:45:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Hezbollah Protests Challenge Lebanese Government Push to Monopolize Arms",
+   "headline": "Lebanon Tensions Rise Over Disarmament Decisions and Protests",
    "what": {
-    "text": "Hezbollah supporters blocked roads for a fifth day over disarmament, Al Jazeera reported, as Lebanon's prime minister decried the unrest as warfare according to The Times of Israel.",
+    "text": "Hezbollah cut contact with Lebanon's presidency and pledged indefinite protests over arms decisions, reported Asharq Al-Awsat, as supporters blocked roads, according to Al Jazeera.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    },
    "why": {
-    "text": "If the state's drive to assert a monopoly on arms continues to trigger unrest, institutional instability could deepen and spark broader civil friction across Lebanon.",
+    "text": "If confrontations escalate between demonstrators and the state, executive governance could face heightened paralysis and civil unrest, according to The Washington Post and The Times of Israel.",
     "refs": [
-     1,
-     2
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Lebanese cabinet decisions regarding arms control enforcement and additional speeches by Hezbollah leadership addressing disarmament.",
+    "text": "Further announcements by the Lebanese government and any shift in Hezbollah's standoff with the presidency will show whether mediation can resume (Asharq Al-Awsat, The Times of Israel).",
     "refs": [
-     1,
-     3
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Incidents Reported Across Strait of Hormuz and UAE Waters",
+   "headline": "Strait of Hormuz Disruptions Delay Qatar's North Field Gas Project",
    "what": {
-    "text": "Anadolu Agency reported fires aboard five oil tankers in the Strait of Hormuz, while gCaptain reported a tanker was struck by an unidentified projectile off Fujairah.",
+    "text": "Hormuz shipping disruptions will delay part of QatarEnergy's North Field expansion, per gCaptain citing Qatar's energy minister, amid Iranian reports of fires on five tankers, per Anadolu.",
     "refs": [
-     4,
-     5
+     1,
+     6
     ]
    },
    "why": {
-    "text": "If attacks on commercial vessels persist in Gulf chokepoints, shipping insurance costs could increase and energy transport routes could face disruption.",
+    "text": "If navigation risks in the waterway remain elevated, project supply chains and regional gas delivery schedules could face prolonged setbacks, according to gCaptain and The Peninsula.",
     "refs": [
-     4,
+     1,
      5
     ]
    },
    "watch": {
-    "text": "Official incident reports and navigation notices issued by regional maritime bodies or naval authorities regarding Gulf transit safety.",
+    "text": "Future advisories on Hormuz tanker incidents and corporate notices on the North Field East production target will show the disruption's impact (Anadolu Agency, The Peninsula).",
     "refs": [
-     4,
-     5
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5",
+   "title": "Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-05T21:31:24Z"
+  },
+  {
+   "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/",
+   "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-05T20:44:57Z"
+  },
+  {
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/hezbollah-supporters-block-roads-in-protest-over-disarmament?traffic_source=rss",
    "title": "Hezbollah supporters block roads in protest over disarmament",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-05T20:31:14Z"
-  },
-  {
-   "url": "https://www.newarab.com/analysis/why-are-there-anti-government-protests-lebanon",
-   "title": "Why are there anti-government protests in Lebanon?",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-05T20:27:27Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPakFKR1FHZzNwZ25aVXdZeG9rc1p6eFlZN21jSWgxamFMNHZXTGtYalpGekh1MlM2aUNEOE1QY3Z0MDBfTVI1eDZvZzFCaC1BMTBKLWt4ZmNweWhfRkg0czNoOE9pb2JhcTJPUFFFcXVtSjAzMGhGN2syVXA5MkhqeV96UnVJM1NrUFVhTllFWkhzRE9OVmQyRnBkYjRsaGNrdVAzMnZnMC1sQTM1cUpTZVhXVXVZWkd2N0p3SzlSNGRIZHZaU2c?oc=5",
@@ -73,22 +79,22 @@
    "publishedAt": "2026-12-05T19:57:14Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9HU19YV0l1Rm5UX2hiMVg2Q1FGdmJ6YXd4Mmg2NjZ0SHV2bzExMDZ3dE5iNFZzcjlmYzVuR2tOTzl1YzBDenMzbGQ2cnNTNUlWTTdVdg?oc=5",
-   "title": "Riots erupt in Lebanon after Hezbollah leader's speech, fireworks and tear gas used",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2026-12-05T19:32:40Z"
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNGNKd2tWNkt6ZXpUcWluZzFqeFYtbUwtNFh6WTF2c1R3a1R0T2Fub2JBM002dkc1NHk1YTlYMXNIaG5VX1NVcHFneC1QNHBUc2tLaHpSVE5TQkJjUlZ2VFRmRUVSTzhMWWM4VlJHRGtvOWFvV2VrS3Y2ZXRzQkZyTWYzMlp0OFZnN19vaVFwUHNGQQ?oc=5",
+   "title": "Hezbollah Cuts Contact With Lebanese Presidency",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-05T19:49:11Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOOVlSeVIzdnFIZEVyY21PY0ZlY1FQZjByYnVLYzNBMjdtVzIxVXZtUW9DemVjaXBMU3QxdkhId0VOMGVOa2dvc0hBc3FyQ3QtNXA1NHYxaGRuaDIwWEpGdkJNSUdkcm81V1A5MmFLODNFaUxIcjZQUTdpMXV3a1FVdGNCYmlyb0MxVzRBM2VJU2kzUmJVaFB6dEJsZ2hQUy12YlVZSWJGLVVwV19CQzZaSzZBZGFsdko4QmItVENNM0pDOHdET040dTZrYWJVREQyRUJFbWN2QXA1VEJ2ZzhuR2RWbG1HaXFEMEUxTHNxVnVlNFdf?oc=5",
+   "title": "Minister of State for Energy Affairs: First North Field East LNG Train Will Begin Production in First Half of 2027",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-05T19:47:34Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWFxR1RFNHRtY1hDd1VLRVA1UldaVW9zbXA2emZIS1pHc3pvWWNDcDNJd3pod3JtSjFDXzdOQ2JqbU5rdVE3U2IxcUFqemhnbXRBZExjYWg0LTJQSVhEZ0Q1cnpwbUVQQzNER3NVdkVmX3d3V1hGYXdjQXNaVUluczhZZ0hNZ1Z4dTExT1Z4bTk0OHV2cjFqd2s0Ykl6NEc1SERvS1I3QXFMNXZWQ2hQWDFNWVdnY0E?oc=5",
    "title": "Explosions, fires reported aboard 5 oil tankers in Strait of Hormuz: Iran",
    "publisher": "Anadolu Agency (via Google News)",
    "publishedAt": "2026-12-05T19:19:22Z"
-  },
-  {
-   "url": "https://gcaptain.com/tanker-struck-by-unidentified-projectile-off-uae/",
-   "title": "Tanker Struck By Unidentified Projectile Off UAE",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-05T18:04:57Z"
   }
  ]
 }
