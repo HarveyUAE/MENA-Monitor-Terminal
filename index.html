@@ -889,20 +889,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </header>
   <div class="grid">
     <div class="card c12 market-tape" data-desk="snapshot"><div class="ch"><h2>Energy, FX and shipping indicators</h2><div class="tools"><a class="more" href="#markets/commodities">Commodities</a><a class="more" href="#markets/calendar">Calendar</a></div></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
-    <section class="card c6 market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
+    <div class="c6 market-stack">
+    <section class="card" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
+      <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
+      <div class="pad" id="marketInsightBody"></div>
+    </section>
+    <section class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
       <div class="ch"><h2 id="marketEquitiesTitle">Equity indices</h2></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"></table></div>
     </section>
-    <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
-      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
-      <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
-        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead>
-        <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
-      </div>
-      <p class="note market-basis">Daily: latest observation by 27 Feb 2026 (within 14 days). Monthly: Jan 2026 average.</p>
-      <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
-    </section>
-    <div class="card c12" id="eventCalendar">
+    <div class="card" id="eventCalendar">
       <div class="ch"><h2>Event calendar</h2><div class="tools">
         <select class="btn sm" id="evRange" aria-label="Calendar period"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">12 months</option></select>
         <button class="btn sm" id="evIcs" type="button">Download .ics</button><button class="btn sm" id="evCopy" type="button">Copy list</button>
@@ -910,9 +906,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <p class="note pad" id="evStatus" role="status"></p>
       <ul class="evl" id="evAll"></ul>
     </div>
-    <section class="card c12" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
-      <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
-      <div class="pad" id="marketInsightBody"></div>
+    </div>
+    <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
+      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead>
+        <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
+      </div>
+      <p class="note market-basis">Daily: latest observation by 27 Feb 2026 (within 14 days). Monthly: Jan 2026 average.</p>
+      <p class="note market-basis">Tape: desk mark. Table: benchmark series.</p>
+      <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
     <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div><p class="note pad">Fiscal breakevens are annual projections. The spot-price comparison shows a price gap. Fiscal outcomes also depend on export volumes, realized prices, non-oil revenues and spending.</p></div>
     <div class="card c12" data-desk="markets"><div class="ch"><h2>Debt issuance tracker</h2><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="t" id="mkIss"></table></div></div>
@@ -956,7 +959,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="since" id="since" hidden></div>
   <details class="card dcard wire-tools" id="wireTools">
     <summary class="ch"><h2>Headlines and update times</h2></summary>
-    <div class="topmeta" id="topMeta"><div class="snapban" id="snapBan" hidden>Public data. See methodology for coverage and limitations.</div><div class="fresh" id="freshBar"><span id="fresh">Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
+    <p class="wire-feed-note" id="wireFeedNote" role="status"></p><div class="topmeta" id="topMeta"><div class="snapban" id="snapBan" hidden>Public data. See methodology for coverage and limitations.</div><div class="fresh" id="freshBar"><span id="fresh">Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
   <div class="ticker" id="ticker" role="region" aria-label="Latest headlines" hidden>
     <span class="lbl">LATEST</span>
     <div class="ticker-headline" id="tickerViewport">
@@ -975,7 +978,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
     </details>
   <div class="grid">
-    <div class="card c7"><div class="ch"><h2>Latest</h2><p id="newsCount"></p></div><div class="filters" id="nfil"></div><ul class="list feed tall" id="feed"><li class="empty">Loading the wire…</li></ul><div class="pad" style="border-top:1px solid var(--line)"><h3 style="font-size:var(--fs-md,14px);margin-bottom:6px">News velocity, last 7 days <span class="mute" style="font-weight:400;font-size:var(--fs-sm,12px)">(click a theatre to filter)</span></h3><div id="vel"></div></div></div>
+    <div class="card c7"><div class="ch"><h2>Latest</h2><p id="newsCount"></p><button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button></div><div class="nfil-body" id="nfilBody"><div class="filters" id="nfil"></div><div class="vel-chips" id="vel" role="group" aria-label="7-day activity by theatre"></div></div><ul class="list feed tall" id="feed"><li class="empty">Loading the wire…</li></ul></div>
     <section class="card c5" aria-labelledby="researchTitle">
       <div class="ch"><h2 id="researchTitle">Research</h2><p id="researchCount"></p></div>
       <div class="filters">
@@ -1218,7 +1221,10 @@ const analysisLanguage=value=>String(value??"")
   .replace(/\bdesk judgment\b/gi, phrase=>phrase[0]==="D"?"Automated judgment":"automated judgment")
   .replace(/\bDesk \(Claude\)/g,"Automated pipeline (Claude model)")
   .replace(/\bdesk (score note|score|structural note|alert level)\b/gi,
-    (_,label)=>({"score note":"score rationale","score":"risk score","structural note":"structural context","alert level":"alert threshold"})[label.toLowerCase()]);
+    (_,label)=>({"score note":"score rationale","score":"risk score","structural note":"structural context","alert level":"alert threshold"})[label.toLowerCase()])
+  /* Sentence-initial first person only: "We judge that X" becomes "X"; mid-sentence text is left alone. */
+  .replace(/(^|[.!?]\s+|\n\s*|Assessment:\s*)We (?:judge|assess)(?: that)? ([A-Za-z])/g,(_,pre,ch)=>pre+ch.toUpperCase());
+window.MenaVoice=analysisLanguage;
 /* Reserved slot for a future human-reviewed note, shown in detail views only. */
 const reviewNoteHtml=o=>{
   const n=o&&o.reviewNote;
@@ -1446,7 +1452,7 @@ function marketTiming(x){
   const observed=x.observedAt||x.quoteDate||x.asOf||x.date;
   if(observed)return "Observed "+(String(observed).includes("T")&&isoT(observed)||fmtD(observed));
   const dates=arr(x.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}(?:-\d{2})?$/.test(d)).sort();
-  return dates.length?"Last chart point "+(dates.at(-1).length===7?dates.at(-1):fmtD(dates.at(-1))):"Observation date unavailable";
+  return dates.length?"Last chart point "+(dates.at(-1).length===7?fmtP(dates.at(-1)):fmtD(dates.at(-1))):"Observation date unavailable";
 }
 function deskMark(x){
   const dates=arr(x?.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
@@ -1465,7 +1471,7 @@ function renderWatchMarkets(kpis){
     <small class="watch-observed">${esc(x.id==="brent"?marketTiming(x).replace(/^Last chart point /,"Desk mark · ").replace(/^Observed /,"Desk mark · "):marketTiming(x))}${x.id==="brent"&&x.source?" · "+esc(x.source):""}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
 }
 
-function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);$('soWhat').innerHTML=arr(snap?.soWhat).slice(0,4).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><small class="mute" style="font-size:var(--fs-xs,11px)">${esc(marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
+function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);$('soWhat').innerHTML=arr(snap?.soWhat).slice(0,4).map(x=>`<li class="alrt"><span class="pill" style="--c:#0a6f7a">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span><small class="mute" style="font-size:var(--fs-xs,11px)">${esc(x.id==="brent"?marketTiming(x).replace(/^(Last chart point|Observed) /,"Desk mark · "):marketTiming(x))}</small></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
 /* ---------- landing severity strip ---------- */
 const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
@@ -1491,7 +1497,7 @@ function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.thea
 renderShadow();
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="font-size:var(--fs-sm,12px);margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
-function newsItem(x,withSum){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}" class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(x.t)}" title="${esc(isoT(x.t))}">${esc(fmtT(x.t))}</time><span>${esc(x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}" class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(opts.cleanSource?String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""):x.source)}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -1823,7 +1829,7 @@ function renderWireStatus(){
   const elapsed=t=>fmtAgo(new Date(t).toISOString());
   const cover=s=>s?.attempted?`${s.reachable}/${s.attempted} feeds`:"sources";
   const checked=t=>`checked ${elapsed(t)}`;
-  let state="delayed",message;
+  let state="delayed",message,short="";
   if(!SITE){state="current";message="Regional wire"}
   else if(edgeCurrent){
     const cachedFeeds=edgeWireSources?.cached;
@@ -1832,11 +1838,14 @@ function renderWireStatus(){
     state="current";message=`Fast feed · ${cover(edgeWireSources)}${cachedFeeds?` · ${cachedFeeds} cached`:""}`;
     if(backup)message+=` · Full-feed backup${backupAt?` collected ${gulfTime(backupAt)}`:""}`;
     message+=` · ${checked(edgeWireAt)}`;
+    short=`${cover(edgeWireSources)} · ${elapsed(edgeWireAt)}`;
   }else if(supplemental&&liveWireCount&&liveWireChecked>feedAt&&now-liveWireChecked<=7*60e3){
     state=recent&&!siteWireFailed?"current":"delayed";
     message=`${recent&&!siteWireFailed?"Publisher check":"Limited coverage"} · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${checked(liveWireChecked)}`;
+    short=`${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${elapsed(liveWireChecked)}`;
   }else if(recent&&!siteWireFailed){
     state="current";message=`Full wire · ${cover(siteFeed?.sources)} · ${checked(feedAt)}`;
+    short=`${cover(siteFeed?.sources)} · ${elapsed(feedAt)}`;
   }else if(feedAt){
     message=`Delayed · last full check ${gulfTime(feedAt)}`;
   }else{
@@ -1850,8 +1859,9 @@ function renderWireStatus(){
     btn.disabled=siteChecking;
     btn.textContent=siteChecking?"Checking…":"Check now";
     bar.dataset.state=state;
-    label.title=[feedAt&&`Full feed checked ${gulfTime(feedAt)}`, latest&&`Latest item published ${gulfTime(latest)}`].filter(Boolean).join(" · ");
-    if(label.textContent!==message)label.textContent=message;
+    label.title=[message,feedAt&&`Full feed checked ${gulfTime(feedAt)}`, latest&&`Latest item published ${gulfTime(latest)}`].filter(Boolean).join(" · ");
+    const shown=short&&!bar.id&&window.matchMedia("(max-width:760px)").matches?short:message;
+    if(label.textContent!==shown)label.textContent=shown;
   });
   const details=$("wireFeedDetails");
   const edgeDetailsCurrent=supplemental&&edgeWireChecked&&now-edgeWireChecked<=7*60e3;
@@ -1862,6 +1872,8 @@ function renderWireStatus(){
     const feeds=failures.length===1?"feed":"feeds";
     details.querySelector("summary").textContent=`${failures.length} ${feeds} ${allTimedOut?"timed out":"unavailable"}`;
   }
+  const feedNote=$("wireFeedNote");
+  if(feedNote)feedNote.textContent=failures.length?`${failures.length} ${failures.length===1?"feed":"feeds"} unavailable: ${failures.map(f=>f.displayName||f.source).filter(Boolean).slice(0,6).join(", ")}${failures.length>6?"…":""}`:"";
   details.querySelector("ul").replaceChildren(...failures.map(failure=>{
     const item=document.createElement("li");
     const cachedAt=Date.parse(failure.cachedAt);
@@ -1870,6 +1882,7 @@ function renderWireStatus(){
     return item;
   }));
 }
+window.matchMedia("(max-width:760px)").addEventListener?.("change",()=>renderWireStatus());
 const HOUR=36e5, DAY=24*HOUR;
 function dateStatus(label,value,limit) {
   const stamp=Date.parse(value);
@@ -1971,12 +1984,15 @@ function evRow(e,compact=false){
       <span class="pill ${e.status==="confirmed"?"ok":"watch"}">${calendarStatus[e.status]||"Scheduled"}</span>
       ${duration}${source}</div>${e.context&&!compact?`<div class="mute">${esc(e.context)}</div>`:""}</div></li>`;
 }
+let evShowAll=false;const EV_CAP=6;
 function renderEvents(){
   const status=$("evStatus"), range=Number($("evRange").value);
   const sections=[[$("ev7"),calendarItems(7),true],[$("evAll"),calendarItems(range),false]];
   for(const [el,items,compact] of sections){
     if(!el)continue;
-    el.innerHTML=items.length?items.map(e=>evRow(e,compact)).join(""):`<li class="empty">${events?
+    const cap=el.id==="evAll"&&!evShowAll&&items.length>EV_CAP?EV_CAP:items.length;
+    const more=cap<items.length?`<li class="more-row"><button type="button" class="btn sm" id="evShowAll">Show all ${items.length}</button><span class="mute">${cap} of ${items.length} shown</span></li>`:"";
+    el.innerHTML=items.length?items.slice(0,cap).map(e=>evRow(e,compact)).join("")+more:`<li class="empty">${events?
       "No events scheduled in this view.":calendarFailed?"Calendar temporarily unavailable.":"Checking upcoming events…"}</li>`;
   }
   const sources=Object.values(events?.sources||{});
@@ -2027,7 +2043,7 @@ function evExport(kind){
   }).join("\r\n");
   saveFile(`MENA-Monitor-calendar-${dateTag()}.ics`,new Blob([folded],{type:"text/calendar;charset=utf-8"}));
 }
-$("evRange").addEventListener("change",renderEvents);
+$("evRange").addEventListener("change",()=>{evShowAll=false;renderEvents()});
 document.addEventListener("click",e=>{
   if(e.target.closest("#evIcs"))evExport("ics");
   if(e.target.closest("#evCopy"))evExport("copy");
@@ -2303,7 +2319,9 @@ function syncNewsFilters(){initNewsFilters();const box=$("nfil");if(!box)return;
   const ha=$("nHideAgg");if(ha)ha.setAttribute("aria-pressed",String(nhideAgg));
   if($("nctry"))$("nctry").value=nctry;if($("nlab"))$("nlab").value=nlab;if($("nth"))$("nth").value=nth;
   const dirty=ntag!=="All"||nth!=="all"||nlab!=="all"||nctry!=="all"||ntriage!=="all"||nhideAgg||nPrimaryOnly||nq.trim().length>0;
-  if($("nReset"))$("nReset").hidden=!dirty}
+  if($("nReset"))$("nReset").hidden=!dirty;
+  const activeN=[ntag!=="All",nth!=="all",nlab!=="all",nctry!=="all",ntriage!=="all",nhideAgg,nPrimaryOnly,nq.trim().length>0].filter(Boolean).length;
+  const ft=$("nfilToggle");if(ft)ft.textContent=activeN?`Filters (${activeN} active)`:"Filters"}
 function resetNewsFilters(){
   ntag="All";nth="all";nlab="all";nctry="all";ntriage="all";nhideAgg=false;nPrimaryOnly=false;nq="";
   if($("nq"))$("nq").value="";
@@ -2329,7 +2347,7 @@ function renderNews({reset=false}={}){if(reset)newsCap=NEWS_PAGE;syncNewsFilters
   const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} events shown</span></li>`:"";
   terminalFlow.updateList($("feed"),cl.length?shownEv.map(c=>newsC(c)).join("")+moreRow:`<li class="empty">${empty}</li>`,{reset});
   const wk=Date.now()-7*864e5,cnt={};news.forEach(x=>{if(new Date(x.t)>wk)cnt[x.theatre]=(cnt[x.theatre]||0)+1});const mx=Math.max(1,...Object.values(cnt));
-  $("vel").innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button class="vrow" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}"><span>${esc(TM[id]?.[1]||id)}</span><div><div class="vbar" style="width:${(c/mx*100).toFixed(0)}%;background:${RC[lv(id)]}"></div></div><b>${c}</b></button>`).join("")||`<p class="mute" style="font-size:var(--fs-md,14px)">No items in the last 7 days.</p>`;renderTopNews()}
+  $("vel").innerHTML=Object.keys(cnt).length?`<span class="vel-label">7-day activity</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button type="button" class="btn sm vchip" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}">${esc(TM[id]?.[1]||id)} <b>${c}</b></button>`).join("")}`:`<span class="vel-label">No items in the last 7 days</span>`;renderTopNews()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
 $("nfil").addEventListener("click",e=>{
   const tr=e.target.closest("[data-triage]");if(tr){ntriage=tr.dataset.triage;
@@ -2345,11 +2363,12 @@ $("nfil").addEventListener("click",e=>{
 });
 $("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews({reset:true})}});
 $("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews({reset:true})}if(e.target.id==="nlab"){nlab=e.target.value;renderNews({reset:true})}if(e.target.id==="nctry"){nctry=e.target.value;renderNews({reset:true})}});
-document.addEventListener("click",e=>{if(e.target.closest("#newsMore")){newsCap+=NEWS_PAGE;renderNews()}else if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
+document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#newsMore")){newsCap+=NEWS_PAGE;renderNews()}else if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
+$("nfilToggle").addEventListener("click",e=>{const body=$("nfilBody"),open=!body.classList.contains("open");body.classList.toggle("open",open);e.currentTarget.setAttribute("aria-expanded",String(open))});
 $("vel").addEventListener("click",e=>{const b=e.target.closest("[data-velth]");if(!b)return;nth=nth===b.dataset.velth?"all":b.dataset.velth;renderNews({reset:true})});
 document.addEventListener("click",e=>{const sv=e.target.closest("[data-save]");if(!sv)return;e.stopPropagation();const x=sv.dataset.wireUrl?news.find(item=>item.url===sv.dataset.wireUrl):news[+sv.dataset.save];if(!x)return;const on=toggleSaved(x);if(sv.closest(".story-reader")){sv.textContent=on?"Saved":"Save";sv.setAttribute("aria-pressed",String(on))}toast(on?"Saved headline":"Removed from saved");renderNews()});
 let mcp=null;
-let resCap=20;const RES_PAGE=20;
+let resCap=10;const RES_PAGE=10;
 function renderResearch({reset=false}={}){
   if(reset)resCap=RES_PAGE;
   const select=$("researchPublisher"),picked=select.value;
@@ -2547,7 +2566,7 @@ function addStoryContext(items,body=$("drB")){
   const section=document.createElement("section");
   section.className="story-context";
   section.setAttribute("aria-label","Story context");
-  section.innerHTML='<header><span class="story-ctx-label">AI-assisted context</span><button type="button" class="ib story-explain">Explain \u2197</button></header>'+
+  section.innerHTML='<header><span class="story-ctx-label">AI-assisted context</span><button type="button" class="ib story-explain">Explain</button></header>'+
     '<p class="note" role="status"></p><div class="story-context-output" tabindex="-1"></div>';
   const anchor=body.querySelector(":scope > .story-section, :scope > h3, :scope > .bsec, :scope > .acts2");
   body.insertBefore(section,anchor);
@@ -2611,7 +2630,7 @@ function storyMeta(item,includeTheatre=true){
   const shown=Number.isFinite(parsed)?(/^\d{4}-\d{2}-\d{2}$/.test(stamp)?fmtP(stamp):gulfTime(parsed)):"";
   const publisher=item.source||item.org||hostOf(item.url);
   const theatre=includeTheatre&&TM[item.theatre]?.[1];
-  return `<div class="story-meta"><strong>${esc(publisher)}</strong>${shown?`<time datetime="${esc(stamp)}">${esc(shown)}</time>`:""}${gradeChip(item.grade)}${theatre?`<span>${esc(theatre)}</span>`:""}${item.label==="analysis"?'<span>Analysis</span>':item.label==="official"?'<span>Primary record</span>':""}</div>`;
+  return `<div class="story-meta"><strong>${esc(publisher)}</strong>${shown?`<time datetime="${esc(stamp)}">${esc(shown)}</time>`:""}${gradeChip(item.grade)}${theatre?`<span>${esc(theatre)}</span>`:""}${item.label==="analysis"?'<span>Analysis</span>':item.label==="official"?'<span>Primary record</span>':""}${safeUrl(item.url)?"":'<span class="mute">No source link</span>'}</div>`;
 }
 function storyActions(item,{coverage="",bookmark="",citation=true}={}){
   const url=safeUrl(item.url);
@@ -2657,12 +2676,12 @@ function openReader(key){
   const summary=x.summary&&x.summary.trim()!==x.title.trim()?x.summary:"";
   const primary=primaryEvidence(x.url);
   openDrawer(kind==="n"?"News":"Research",`<h2 id="drT">${esc(x.title)}</h2><article class="story-reader">
-    ${storyMeta(x)}${summary?`<p class="story-summary">${esc(summary)}</p>`:""}
+    ${storyMeta(x)}${summary?`<p class="story-summary">${esc(summary)}</p>`:!x.why&&!related.length&&!primary?'<p class="story-summary mute">The publisher gave no summary.</p>':""}
     ${x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
     ${related.length?`<details class="story-section story-related"${related.length<=3?" open":""}><summary><h3>Other reporting on this story</h3><span class="mute">${related.length} ${related.length===1?"report":"reports"}</span></summary>${storyReportRows(related.map(row=>["n",row,news.indexOf(row)]))}</details>`:""}
-    ${theatre?`<details class="story-section"><summary>${esc(theatre[1])} context</summary>
+    ${theatre?`<details class="story-section"${!summary&&!x.why&&!related.length&&!primary?" open":""}><summary>${esc(theatre[1])} context</summary>
       <p>${esc(lvl(x.theatre).line||theatre[4])}</p><button class="btn sm" data-th="${esc(x.theatre)}">Open theatre profile</button></details>`:""}
     ${storyReferences(x.url)}</article>`);
   if(kind==="n"){
@@ -3139,8 +3158,22 @@ function stampProv(root=document){
     el.dataset.prov="automated";el.dataset.stale=MenaProv.stale(sec,info.asOf);
   }
 }
+/* View-level notice when a desk section is past its freshness limit; uses the same thresholds as the chip. */
+const STALE_VIEWS={scorecards:["scores","Country scores"],countries:["scores","Country scores"],exposure:["scores","Country scores"],reports:["reports","Deep dives"]};
+function renderStaleBanners(){
+  if(!window.MenaProv)return;
+  for(const [view,[sec,label]] of Object.entries(STALE_VIEWS)){
+    const el=document.querySelector(`.view[data-view="${view}"]`);if(!el)continue;
+    const asOf=deskAsOf(sec),dated=asOf&&MenaProv.stale(sec,asOf)==="dated";
+    let b=el.querySelector(":scope > [data-stale-banner]");
+    if(!dated){b?.remove();continue}
+    const text=`${label} last updated ${MenaProv.fmtDate(asOf)} (${MenaProv.age(asOf)} ago). The automated refresh is overdue; treat as background.`;
+    if(!b){b=document.createElement("p");b.className="view-banner";b.setAttribute("role","note");b.dataset.staleBanner="";el.querySelector(":scope > .workspace-head")?.after(b)}
+    if(b.textContent!==text)b.textContent=text;
+  }
+}
 let stampFrame=0;
-const stampSoon=()=>{if(stampFrame)return;stampFrame=requestAnimationFrame(()=>{stampFrame=0;try{stampProv();renderToday()}catch(e){console.warn(e)}})};
+const stampSoon=()=>{if(stampFrame)return;stampFrame=requestAnimationFrame(()=>{stampFrame=0;try{stampProv();renderStaleBanners();renderToday()}catch(e){console.warn(e)}})};
 /* chip popover */
 document.addEventListener("click",e=>{
   const b=e.target.closest(".prov"),old=document.querySelector(".prov-pop");
@@ -3184,6 +3217,50 @@ function renderTodayStatus(){
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
 const todayDateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Dubai"});
+/* Today lead "why it matters": the automated implications for the same event, swapped in after the publisher summary renders. */
+const todayWhy=new Map();
+document.addEventListener("mena:desk-updated",()=>todayWhy.clear());
+function todayWhyHtml(m){
+  if(!m?.ok||m.empty)return "";
+  const V=window.MenaImplications?.voice||(x=>x);
+  const dayFmt=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  const parts=[];
+  const ind=m.indicators?.[0];
+  if(ind){
+    const status=["red","amber","green"].includes(ind.status)?ind.status:"";
+    parts.push(`Touches <i>${esc(ind.name)}</i>${status?`: ${status}`:""}${ind.threshold?`; threshold ${esc(V(ind.threshold))}`:""}.`);
+  }else if(m.signposts?.[0]){
+    const sp=m.signposts[0];
+    parts.push(`${sp.dir==="raise"?"Would raise":"Would lower"} <i>${esc(sp.case)}</i>${Number.isFinite(sp.prob)?` (${esc(sp.prob)}%)`:""}: ${esc(clip(sp.line,120))}`);
+  }else if(m.model?.note?.text){
+    parts.push(esc(clip(String(m.model.note.text).replace(/\s*\[[0-9a-f]{16,}\]/gi,""),200)));
+  }
+  const tr=m.triggers?.[0];
+  if(tr){const t=Date.parse(tr.date);parts.push(`Next trigger: ${Number.isFinite(t)?dayFmt.format(t)+", ":""}${esc(clip(tr.label,90))}.`)}
+  return parts.join(" ");
+}
+function fillTodayWhy(row,report,mount){
+  const key=row.key;
+  if(!key||todayWhy.has(key)||todayWhy.has("pending:"+key))return;
+  const run=()=>{
+    const api=window.MenaImplications;
+    if(!api){document.addEventListener("mena:implications-ready",run,{once:true});return}
+    todayWhy.set("pending:"+key,1);
+    api.compute({title:row.title,text:String(report?.summary||""),theatre:row.theatre,scope:row.scope}).then(m=>{
+      const html=todayWhyHtml(m);
+      todayWhy.delete("pending:"+key);
+      if(!html)return;
+      todayWhy.set(key,html);
+      const li=[...mount.querySelectorAll("[data-news-key]")].find(el=>el.dataset.newsKey===key);
+      if(!li||li.querySelector('.today-context[data-today-why="1"]'))return;
+      let p=li.querySelector(".today-context");
+      if(!p){p=document.createElement("p");p.className="today-context";li.querySelector("h3")?.after(p)}
+      p.dataset.todayWhy="1";
+      p.innerHTML=`<span class="today-context-label"><strong>Why it matters</strong><small>Automated</small></span>${html}`;
+    }).catch(()=>{todayWhy.delete("pending:"+key)});
+  };
+  run();
+}
 function renderTodayLead(){
   const mount=$("todayLead"),now=new Date(),reviewedAt=window.MenaChanges?.reviewedAt();
   const date=$("todayDate");
@@ -3206,8 +3283,9 @@ function renderTodayLead(){
     const analysis=fact?.text||report?.why;
     const summary=String(report?.summary||"").trim();
     const excerpt=summary&&summary.toLowerCase()!==row.title.toLowerCase()?summary:"";
+    const soWhat=lead&&!analysis?todayWhy.get(row.key):"";
     const context=analysis||excerpt;
-    const contextLabel=analysis?"Why it matters":"Report context";
+    const contextLabel=analysis||soWhat?"Why it matters":"Publisher summary";
     const label=TM[row.theatre]?.[1]||row.tag||"Regional news";
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
@@ -3216,7 +3294,7 @@ function renderTodayLead(){
     return `<li class="today-story${lead?" today-story-lead":""}" data-news-key="${esc(row.key)}">
       <div class="today-story-meta"><span>${esc(label)}</span>${time}<span>${n} ${n===1?"report":"reports"}</span></div>
       <h3><a href="${esc(href)}">${esc(row.title)}</a></h3>
-      ${context?`<p class="today-context">${lead?`<span class="today-context-label"><strong>${contextLabel}</strong>${fact?.text?'<small>Automated assessment</small>':""}</span>`:""}${esc(clip(context,lead?260:145))}</p>`:""}
+      ${soWhat?`<p class="today-context" data-today-why="1"><span class="today-context-label"><strong>${contextLabel}</strong><small>Automated</small></span>${soWhat}</p>`:context?`<p class="today-context"${lead&&!analysis?' data-today-why="0"':""}>${lead?`<span class="today-context-label"><strong>${contextLabel}</strong>${fact?.text?'<small>Automated assessment</small>':""}</span>`:""}${esc(clip(context,lead?260:145))}</p>`:""}
       ${lead&&topic?following.topicButton?.(topic)||"":""}
     </li>`;
   };
@@ -3224,6 +3302,7 @@ function renderTodayLead(){
   const list=rows=>`<ul class="today-stories">${rows.join("")}</ul>`;
   mount.removeAttribute("aria-busy");
   terminalFlow.updateList(mount,leadRows.length?list([story(leadRows[0],true)]):`<p class="empty">${empty}</p>`);
+  if(leadRows.length)fillTodayWhy(leadRows[0],leadRows[0].report||source?.leadReport(leadRows[0]),mount);
   const more=leadRows.slice(1);
   $("todayMoreHeading").hidden=!more.length;
   terminalFlow.updateList($("todayLeadMore"),more.length?list(more.map(row=>story(row,false))):"");
@@ -3497,7 +3576,8 @@ function filteredEvents(articles){
   });
 }
 function newsC(c,ws){
-  const card=newsItem(c.lead,ws);
+  const latest=c.items.reduce((m,x)=>Date.parse(x.t)>Date.parse(m)?x.t:m,c.lead.t);
+  const card=newsItem(c.lead,ws,{t:latest,cleanSource:true});
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
   const tags=theatres.length>1?`<span class="mute">${esc(theatres.join(" · "))}</span>`:"";

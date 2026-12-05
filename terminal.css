@@ -665,3 +665,47 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 }
 .pctl [data-lmove] { min-height: var(--target-size, 24px); padding-inline: .4rem; }
 .pctl [data-lmove][aria-disabled="true"] { opacity: .45; cursor: default; }
+
+/* Package B: Markets stack, calendar, news velocity chips, mobile News filters */
+.market-stack { display: flex; flex-direction: column; gap: var(--desk-gap, 10px); min-width: 0; }
+.market-stack > .card { margin: 0; }
+.market-stack > [hidden] { display: none; }
+html.term #eventCalendar .evl { max-height: none; overflow: visible; }
+#eventCalendar .more-row { display: flex; align-items: center; gap: var(--sp-2, 8px); padding: var(--sp-2, 8px) var(--sp-3, 12px); list-style: none; }
+.market-basis + .market-basis { margin-block-start: 0; }
+@media (max-width: 760px) {
+  .view > .grid > .market-stack { grid-column: 1 / -1; }
+  [data-view="markets"] .grid > .market-stack { order: 0; }
+  .market-stack > .card { margin-block-end: 0; }
+}
+.vel-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1, 4px) 6px; padding: 6px var(--sp-3, 12px) 8px; }
+.vel-label { font-size: var(--fs-sm, 12px); line-height: var(--lh-snug, 1.35); color: var(--mute); margin-inline-end: var(--sp-1, 4px); }
+.vchip b { font-family: var(--font-data, inherit); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--fw-bold, 650); margin-inline-start: 2px; }
+.nfil-toggle { display: none; }
+.wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm, 12px); color: var(--mute); }
+@media (max-width: 760px) {
+  .nfil-toggle { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: auto; }
+  [data-view="wires"] .workspace-title > p { display: none; }
+  .nfil-body { display: none; }
+  .nfil-body.open { display: block; }
+  [data-view="wires"] .workspace-head { gap: 0 8px; flex-wrap: wrap; align-items: center; }
+  [data-view="wires"] .workspace-head > .workspace-title { flex: 0 0 auto; }
+  [data-view="wires"] .workspace-head > .wire-status { flex: 1 1 0; min-width: 0; }
+  [data-view="wires"] .wire-status [data-wire-state] { font-size: var(--fs-sm, 12px); overflow-wrap: anywhere; }
+  [data-view="wires"] .wire-status .wire-details { display: none; }
+  [data-view="wires"] .wire-status { flex-wrap: nowrap; justify-content: space-between; }
+  .wire-feed-note { display: block; }
+  [data-view="wires"] #since { margin-block: 4px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+  [data-view="wires"] #since > * { flex: 0 0 auto; }
+  [data-view="wires"] #since { margin-block: 2px 0; padding-block: 2px; }
+  [data-view="wires"] .workspace-head { padding-block-end: 2px; }
+  [data-view="wires"] #wireTools { margin-block: 2px; }
+  [data-view="wires"] .workspace-head > .wire-status { padding-block: 0; margin-block: 0; }
+  [data-view="wires"] #wireTools > summary { padding-block: 0; min-height: 44px; }
+  [data-view="wires"] .grid > .card > .ch:has(> .nfil-toggle) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: 0; gap: 0 8px; }
+  [data-view="wires"] .ch > .nfil-toggle { grid-column: 2; grid-row: 1 / span 2; }
+  [data-view="wires"] .ch:has(> .nfil-toggle) > p { grid-column: 1; margin: 0; }
+  [data-view="wires"] #since > a { display: none; }
+  [data-view="wires"] #wireTools > summary { min-height: 44px; }
+}
+.view-banner { margin: 0 0 var(--desk-gap, 10px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md, 14px); line-height: var(--lh-snug, 1.35); }
