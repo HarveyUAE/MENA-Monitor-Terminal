@@ -926,6 +926,41 @@
     },
     "indicator": "Houthi strikes on Saudi territory"
    }
+  },
+  "f99959f0896374a712a8": {
+   "evidenceVersion": "6816d3a48d9ecf97496c",
+   "generatedAt": "2026-12-05T14:46:01Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that shipping through the Bab al-Mandeb strait has reached its highest point since December 2023 despite continued conflict in Yemen.",
+    "refs": [
+     "47556c39a99626935b39"
+    ]
+   },
+   "why": {
+    "text": "Higher transit levels through the strait may signal evolving maritime risk management and could affect Red Sea commercial shipping patterns despite the persistent threat.",
+    "refs": [
+     "47556c39a99626935b39"
+    ]
+   },
+   "watch": {
+    "text": "Monitor whether commercial transit volumes through the Bab al-Mandeb strait remain sustained alongside reports of continued conflict in Yemen.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "5 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "Reported vessel traffic through the Bab al-Mandeb strait has hit its highest level since December 2023 despite ongoing conflict in Yemen, directly touching commercial transit levels [47556c39a99626935b39].",
+     "refs": [
+      "47556c39a99626935b39"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
+   }
   }
  }
 }
