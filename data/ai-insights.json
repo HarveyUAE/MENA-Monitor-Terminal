@@ -1,51 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T11:46:00Z",
- "expiresAt": "2026-12-05T14:46:00Z",
+ "generatedAt": "2026-12-05T12:45:44Z",
+ "expiresAt": "2026-12-05T15:45:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US Jet Incident Near Hormuz Strains Regional Mediation",
+   "headline": "Red Sea strikes and Hormuz tensions test regional diplomacy",
    "what": {
-    "text": "The Financial Times reported a US pilot was rescued after an F-16 went down near Iran, while Iran International reported Tehran's negotiator vowed to keep Iran's grip on Hormuz.",
+    "text": "Al Jazeera and Middle East Eye report Houthi strikes on Saudi Arabia's Farasan port alongside coalition raids on Sanaa, as a US F-16 downed near Hormuz.",
     "refs": [
      0,
-     1
-    ]
-   },
-   "why": {
-    "text": "Heightened military friction near the Strait of Hormuz could complicate mediation efforts undertaken by Qatar and Pakistan to facilitate US-Iran dialogue.",
-    "refs": [
-     1,
-     5
-    ]
-   },
-   "watch": {
-    "text": "Statements from Washington on the aircraft incident and updates from Qatari mediators on diplomatic progress with Tehran will indicate if talks can proceed.",
-    "refs": [
-     0,
-     5
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Tanker Strikes off UAE Coast Escalate Shipping Risks",
-   "what": {
-    "text": "Bloomberg reported an Indian-flagged crude tanker was struck near Fujairah, while Arab News reported two tankers caught fire off the UAE following attacks.",
-    "refs": [
-     2,
      4
     ]
    },
    "why": {
-    "text": "Repeated projectile attacks on commercial vessels near the Gulf of Oman could increase marine insurance premiums and disrupt crude shipping schedules along Gulf transit routes.",
+    "text": "Renewed strikes on maritime and port infrastructure could undermine ongoing multilateral diplomatic efforts aimed at regional de-escalation.",
     "refs": [
-     2,
-     6
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Further security advisories from UKMTO and navigational updates from UAE maritime authorities will clarify the operational impact on commercial tanker traffic.",
+    "text": "Readouts from ongoing talks among Egyptian, Iranian, and Qatari foreign ministers, and US reports on the aircraft incident.",
+    "refs": [
+     2,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker attacks off UAE coast threaten regional crude transport",
+   "what": {
+    "text": "Bloomberg and Arab News report commercial tankers were struck off the UAE coast, including an Indian-flagged vessel hit by a projectile near Fujairah.",
+    "refs": [
+     5,
+     7
+    ]
+   },
+   "why": {
+    "text": "Persistent security threats against commercial tankers near the Strait of Hormuz could raise maritime war-risk insurance premiums and freight charges.",
+    "refs": [
+     5,
+     8
+    ]
+   },
+   "watch": {
+    "text": "Further UKMTO incident notices and transit advisories issued to commercial vessels operating in the Gulf of Oman.",
     "refs": [
      3,
      6
@@ -55,16 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
-   "title": "US pilot rescued after F-16 fighter jet downed near Iran",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-05T11:40:06Z"
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPX1l0elFQdmh1b2VUMWh0UUpPcnU5QzJIUkhoUU5Ka3Zhby1URnF5LWd6SVZrN0Qzb3BTbzFOTGlGYjZrMV9GQmFxUU1wY1dMTGpUX296V3p6cG1PV19EM01QRGp5Q0ZZMTRNTlVKZlN3NzVPWm8wckR0OGRYS3M5Z2pvZ0FwWFBRZ2h1WHFaXzNoaHhoLTVwdnZHSHVMdkxpaDM3ckFudzRScWRNV1FNRTJwTkxobVXSAbwBQVVfeXFMT2k2MjgxVV9MTzZRQ1FPR3BraFVtaFZKb0phalY5VGgxZndMUl8tdUVhVmZtcWx5SDFmYlJsR2JlXzE1VEMxbXcxN2pCZFlnbjRuUDNqdDdWdEk1dlZvM2MzUXMxU3R4RkRnc0pMNTZxU0VXS0VuZEZmUGtMZlBHMlBoc2d6cnNReWpMdEw3TFJUcWZSb2RxTWFCMWwtWndHTHlObmR2aEozNVpYMGZDR3Z2akhQS0dYTG9DaUI?oc=5",
+   "title": "Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
+   "publisher": "Al Jazeera English (via Google News)",
+   "publishedAt": "2026-12-05T12:36:10Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612055987",
-   "title": "Iran's top negotiator invokes Prophet's battles to vow grip on Hormuz",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-05T11:12:54Z"
+   "url": "https://www.middleeasteye.net/news/Houthis-strike-Saudi-Red-Sea-port-attacks-kingdom-infrastructure-escalate",
+   "title": "Houthis strike Saudi Red Sea port as attacks on kingdom’s infrastructure escalate",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-05T12:22:20Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBjNGNickp0VWZsUUpSRHZhZS1YNmNUNGNUQi1BaG1Fa3JnaGlKN0VTcmZweWRoSVFrVHNsZ3pXalMydzRqVzVVRU1CSm55VUhVSElGdjYyUms?oc=5",
+   "title": "Egypt FM discusses regional de-escalation, US-Iran talks with Iranian, Qatari, Pakistani counterparts",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-05T12:13:54Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#dc79bb94-bdc7-4ccf-8071-e5eef8b21b2c",
+   "title": "UKMTO #233 · Suspicious Activity · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-05T12:07:46Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how?traffic_source=rss",
+   "title": "US F-16 aircraft downed near Hormuz: What happened and how?",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-05T11:29:30Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-05/indian-flagged-tanker-attacked-off-uae-port-crew-safe",
@@ -85,16 +103,10 @@
    "publishedAt": "2026-12-05T09:47:17Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-05/qatar-still-hopeful-on-iran-us-mediation-efforts-pm-says",
-   "title": "Qatar Still Hopeful on Iran-US Mediation Efforts, PM Says",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-05T09:41:41Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#edb3fbfd-8a84-426d-8d6a-271d29ebc4ff",
-   "title": "UKMTO #231 · Attack · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-05T08:26:07Z"
+   "url": "https://gulfnews.com/world/asia/india/india-confirms-33-crew-safe-after-tanker-attack-near-strait-of-hormuz-1.500772180",
+   "title": "India confirms 33 crew safe after tanker attack near Strait of Hormuz",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-05T08:40:46Z"
   }
  ]
 }
