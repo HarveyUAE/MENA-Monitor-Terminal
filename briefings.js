@@ -20,6 +20,9 @@
   const dateLabel = new Intl.DateTimeFormat("en-GB", {
     day:"numeric", month:"short", year:"numeric", timeZone:"UTC"
   });
+  const DUBAI = new Intl.DateTimeFormat("en-GB", {
+    day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"
+  });
   const UTC = new Intl.DateTimeFormat("en-GB", {
     day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"UTC"
   });
@@ -65,11 +68,16 @@
     const time = (value, precision) => {
       const stamp = Date.parse(value);
       if (!Number.isFinite(stamp)) return "";
-      return precision==="day" ? dateLabel.format(stamp) : UTC.format(stamp) + " UTC";
+      return precision==="day" ? dateLabel.format(stamp) : DUBAI.format(stamp) + " Dubai";
+    };
+    const utcTitle = (value, precision) => {
+      const stamp = Date.parse(value);
+      return Number.isFinite(stamp) && precision!=="day" ? UTC.format(stamp) + " UTC" : "";
     };
     const timeTag = row => {
       const label = time(row.publishedAt,row.precision);
-      return label ? `<time datetime="${esc(row.publishedAt)}">${esc(label)}</time>` : "";
+      const full = utcTitle(row.publishedAt,row.precision);
+      return label ? `<time datetime="${esc(row.publishedAt)}"${full?` title="${esc(full)}"`:""}>${esc(label)}</time>` : "";
     };
     const articleTitle = row => `<span${row.language==="ar"?' lang="ar" dir="rtl"':''}>${esc(row.title)}</span>`;
     const link = (row,label,button=false) => {
@@ -235,17 +243,19 @@
       const origin=terminalFlow.coverageReturn();
       back.href=origin?.hash || (pilot ? "#situation/"+model.topic+"/7d" : "#wires");
       back.textContent="Back to "+(origin?.label || (pilot ? "Situation" : "News"));
-      copyLink.hidden=false;
+      copyLink.hidden=true;
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       const lead=model.sources.find(row=>row.url===model.leadUrl);
+      const openUrl=lead && safeUrl(lead.url);
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();
       body.innerHTML=`<article class="card event-paper">
-        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
+        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
         <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
         ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
-        <div class="story-actions event-actions-row">${lead?link(lead,"Open original",true):""}
-          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
+        <div class="story-actions event-actions-row">${openUrl?link(lead,"Open original",true):""}
+          <span id="eventSaveMount" class="event-save-mount"></span>
+          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
         ${renderSources(model)}
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
           <div id="eventImplications" data-mount="implications"></div>
@@ -254,6 +264,7 @@
           <div id="eventRelated">${renderRelated(model)}</div>
         </details>
       </article>`;
+      document.dispatchEvent(new Event("mena:event-actions"));
       fillImplications(model);
       if (lead && (lead.summary || model.official.length || model.sources.length>1)) {
         addStoryContext([lead,...model.official,...model.sources],body.querySelector(".event-lead"));
@@ -371,6 +382,7 @@
         cache.clear();
         enter({force:true});
       }
+      if (event.target.closest("#copyBriefLink")) copyText(location.href);
       if (event.target.closest("#copyBriefEvidence") && rendered) {
         const {model,hash}=rendered;
         const rows=[...model.official,...model.sources];

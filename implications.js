@@ -17,11 +17,18 @@
     `<a href="${esc(validUrl(url))}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
 
   // Voice handling at render time: desk text says "Desk assessment by Claude", which reads as a human desk.
-  const voice = text => String(text ?? "")
+  const baseVoice = text => String(text ?? "")
     .replace(/\bDesk assessment by Claude from the cited sources\b/gi, "Automated assessment from cited sources")
     .replace(/\bdesk assessment\b/gi, m => (m[0] === "D" ? "Automated assessment" : "automated assessment"))
     .replace(/\bDesk \(Claude\)/g, "Automated desk routine")
     .replace(/\bdesk judg(e)?ment\b/gi, m => (m[0] === "D" ? "Automated judgment" : "automated judgment"));
+
+  // Delegates to the shared window.MenaVoice (index.html) when present, so desk wording is rewritten once.
+  const voice = text => {
+    const out = baseVoice(text);
+    try { if (typeof window.MenaVoice === "function") return String(window.MenaVoice(out) ?? out); } catch {}
+    return out;
+  };
 
   const dayFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
   const isoDay = value => {
@@ -317,7 +324,7 @@
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note"><strong>Model-drafted note</strong> ${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
-    const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
+    const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets (${foldRows.length})</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
     return `<section class="impl" data-implications="ready" data-prov="automated">${heading}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
   }
 
