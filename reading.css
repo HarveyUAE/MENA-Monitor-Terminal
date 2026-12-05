@@ -345,13 +345,13 @@ html.term[data-density] :is(.workspace-head h1, .today-head h1) {
   text-transform: none; letter-spacing: -.01em;
 }
 /* Headline: one per page */
-html.term :is(.today-story-lead h3, .event-brief .workspace-title h1) {
+html.term :is(.today-stories .today-story.today-story-lead h3, .event-brief .workspace-title h1) {
   font-size: var(--fs-2xl); line-height: var(--lh-tight); font-weight: var(--fw-bold);
-  letter-spacing: -.015em; max-width: 32ch; text-transform: none;
+  letter-spacing: -.015em; max-width: min(36ch, 100%); text-transform: none;
 }
 html.term .event-brief .workspace-title h1 { max-width: 32ch; }
 @media (max-width: 760px) {
-  html.term :is(.today-story-lead h3, .event-brief .workspace-title h1) { font-size: var(--fs-xl); }
+  html.term :is(.today-stories .today-story.today-story-lead h3, .event-brief .workspace-title h1) { font-size: var(--fs-xl); }
 }
 /* Panel title */
 html.term .view :is(.ch, .watch-panel-head, .today-section-head) :is(h2, h3),
@@ -382,7 +382,6 @@ html.term .view :is(td, .kj li) { line-height: var(--lh-snug); }
 html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .ticker-story, .monitor-wire .item .t) {
   font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
-html.term .today-story-lead h3 { font-weight: var(--fw-bold); }
 /* Meta */
 html.term :is(.meta, .note, .muted, .mute, .story-meta, .event-meta, .sit-meta, .wep, .kdates span, .ch > p, .workspace-title p, small) {
   font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular);
@@ -462,3 +461,54 @@ html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset butto
 html.term .view .sig :is(span, b) { font-weight: var(--fw-bold); }
 /* Today: the map shell fills the card (no blank strip under the map when the left column is taller) */
 html.term .today-map .map-shell { flex: 1 1 auto; height: auto; min-height: var(--watch-map-height); }
+
+/* ---------- Pass 2 (package A): one line-height per size and role ----------
+   Titles 1.2, rows and meta 1.35, paragraphs 1.55. Weight 600 is for uppercase labels and chips; everything else 400/500/650. */
+html.term :is(.ev-tg, .snapban, #mapStatus, a.more, .evd, .watch-observed, .ev-sev, .chg-delta, .chg-vals, .kpi .lab, #fresh, #fresh span, div.mute, .mute) { line-height: var(--lh-snug); }
+html.term .view :is(.ev-tg, .snapban) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.snapban, .ev-tg, #mapStatus) { font-size: var(--fs-sm); line-height: var(--lh-snug) !important; }
+html.term :is(a.more.map-open-full, .evd) { font-weight: var(--fw-bold); }
+html.term :is(.ev-sev, .kpi .lab, #markCaughtUp b, .review-note h4, .view h4) { font-size: var(--fs-xs); line-height: var(--lh-snug) !important; font-weight: 600; }
+html.term :is(.watch-observed, #fresh span, .view div.mute) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.chg-delta, .chg-vals) { font-weight: var(--fw-bold); }
+html.term :is(.wl-hit a, .chg-title, button.fn, .wl-hit a:link) { font-size: var(--fs-md); line-height: var(--lh-snug); font-weight: var(--fw-medium); }
+html.term :is(.view, .event-paper, dialog) :is(strong, b) { line-height: var(--lh-snug); }
+html.term :is(.view, .event-paper, dialog) button strong { font-size: var(--fs-md); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+html.term :is(.view, .event-paper, dialog) a.t { line-height: var(--lh-snug); }
+html.term .kpi span.num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
+html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-snug); }
+html.term .today-stories .today-story.today-story-lead h3 a { line-height: inherit; }
+html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
+html.term :is(.ev-foot button, .actx, .actx *, .view .cprow p) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term .actx b { font-weight: var(--fw-bold); }
+html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height: var(--lh-snug); }
+html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+html.term .chg-prov { font-weight: var(--fw-regular); }
+html.term .chg-arrow { font-weight: inherit; }
+html.term .view :is(small.mute, .hstrip span) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term .view :is(b, strong).num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
+html.term .view td button.fn { font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: var(--lh-snug); }
+
+/* ---------- Pass 2 (package A): component contrast ----------
+   Chip and badge text must reach 4.5:1 on its own fill in light and dark. */
+html.term .stance { color: color-mix(in srgb, var(--sc) 55%, var(--ink)); }
+html.term .case .pp { color: color-mix(in srgb, var(--c) 62%, var(--ink)); }
+html.term .flag.alert { color: light-dark(#fff, #1a0606); }
+html.term .flag.opp { color: light-dark(#fff, #04150e); }
+html.term .tier.on i { color: light-dark(#fff, #04150e); }
+html.term .ml-age.ml-warn { color: light-dark(#8a4b00, #ffa726); }
+/* Level and scenario fills arrive as inline colours (index.html); an inline background shorthand resets background-image, hence !important: a 14% black wash lifts white text to 5:1. */
+html.term :is(.pbar div, .badge, .ladder span.on) { background-image: linear-gradient(rgb(0 0 0 / .14), rgb(0 0 0 / .14)) !important; }
+
+/* ---------- Pass 2 (package A): one disclosure style ----------
+   Native marker hidden everywhere; a right-aligned + / − marks every collapsible bar. Rules that already draw it (dcard, sev-strip, today-desk,
+   sit-*, event-evidence/context) are left alone so there is never a second marker. */
+html.term :is(details.wire-tools, details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary {
+  list-style: none; display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
+}
+html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::-webkit-details-marker { display: none; }
+html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::marker { content: ""; }
+html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::after {
+  content: "+"; margin-inline-start: auto; padding-inline-start: var(--sp-2); flex: none; color: var(--data); font-weight: var(--fw-bold);
+}
+html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold)[open] > summary::after { content: "\2212"; }

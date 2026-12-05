@@ -508,3 +508,9 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 
 /* Drawer disclosure rows are touch targets. */
 .desk-dialog .overlay-body summary { min-block-size: var(--target-size); align-content: center; cursor: pointer; }
+/* Touch: the chip stays 20px; its hit area grows to 24px vertically only (WCAG 2.2 target size), never sideways onto neighbouring text. */
+@media (pointer: coarse) {
+  .prov { position: relative; }
+  .prov::after { content: ""; position: absolute; inset: -3px -1px; } /* padding box sits inside the 1px border: -3px vertical = 2px beyond the 20px chip; -1px sideways only reaches the border edge */
+  .prov-slot { margin-block: 2px; }
+}

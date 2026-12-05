@@ -157,3 +157,6 @@ html.watch-active .inner{max-width:1600px}
   .event-paper .impl-more>summary,.event-origins>summary{display:flex;align-items:center}
   .event-paper .event-market .btn{display:inline-flex;align-items:center}
 }
+/* Row titles read as ink like the wire; the accent shows on hover and focus only. */
+.sit-row .sit-row-title, html.term .view .sit-row .sit-row-title { color: var(--ink); }
+.sit-row:is(:hover, :focus-visible) .sit-row-title { color: var(--data); }
