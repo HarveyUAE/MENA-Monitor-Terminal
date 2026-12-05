@@ -1,111 +1,118 @@
 {
  "version": 2,
- "generatedAt": "2026-12-04T18:16:00Z",
+ "generatedAt": "2026-12-05T00:16:01Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-04",
-  "title": "Hormuz Tanker Mine Strikes Escalate as Lebanon and Syria Tensions Flare",
-  "bottomLine": "Iran's Revolutionary Guards reported that multiple tankers struck naval mines in the Strait of Hormuz, intensifying maritime security risks near regional choke points. Concurrently, armed clashes between security forces and Hezbollah backers erupted in Beirut, while Israeli forces killed armed infiltrators in the southern Syria buffer zone.",
-  "onePara": "Regional confrontations expanded across maritime and land theaters over the past 24 hours. Iranian state television cited the IRGC claiming three commercial tankers struck naval mines in the Strait of Hormuz, accompanied by a reported incident off Fujairah and missile activity targeting Riyadh. Concurrently, Lebanese army units clashed with Hezbollah demonstrators in Beirut amid government moves toward disarmament, while Israeli forces engaged an armed cell along the southern Syrian buffer zone. Israel's political opposition leader Gadi Eisenkot asserted a new coalition would be formed next week, even as regional proxy pressures persist.",
+  "date": "2026-12-05",
+  "title": "Hormuz Tanker Mine Strikes and Beirut Clashes Escalate Regional Risk",
+  "bottomLine": "Maritime security in the Strait of Hormuz deteriorated further following Iranian claims of mine strikes against three tankers, alongside the crash of a US F-16 and CENTCOM strikes on Iranian mine-laying drones. Concurrently, armed clashes between Hezbollah supporters and Lebanese security forces over disarmament, paired with lethal border friction in southern Syria, underscore mounting multi-front instability.",
+  "onePara": "Iranian Revolutionary Guard statements claiming three tankers struck naval mines in the Strait of Hormuz, coupled with a reported incident off Fujairah, highlight severe ongoing disruption to Gulf energy flows. US Central Command confirmed destroying a second Iranian mine-laying sea drone, while President Donald Trump confirmed a US F-16 pilot was rescued after crashing near the strait. In the Levant, violent street clashes broke out in Beirut between Lebanese security forces and Hezbollah supporters protesting government disarmament efforts, as senior Hezbollah officials warned against targeting their arms. Along the Syrian frontier, Israeli forces killed six armed men near the southern buffer zone, while Saudi air defenses intercepted another Houthi missile aimed at Riyadh.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%), as repeated mine strikes in the Strait of Hormuz and drone incidents demonstrate ongoing disruption without immediate diplomatic breakthroughs.",
+    "t": "An armed US–Iran stalemate remains the most likely scenario at a 48% probability (roughly even chance), as naval mine warfare and drone strikes persist despite neither side escalating to full-scale territorial conflict.",
     "conf": "moderate"
    },
    {
-    "t": "Escalation into renewed full-scale war remains a distinct risk at 34%, while a negotiated de-escalation is unlikely at 18% given sustained IRGC operations against maritime traffic.",
+    "t": "Disruption to maritime traffic through the Strait of Hormuz is very likely to continue in the near term as Iranian forces deploy sea drones and naval mines against commercial vessels.",
+    "conf": "high"
+   },
+   {
+    "t": "Contained Houthi–Saudi attrition remains at a 50% probability (roughly even chance) following renewed missile fire intercepted over Riyadh, making a declared truce unlikely at 15%.",
     "conf": "moderate"
    },
    {
-    "t": "Further domestic security friction in Lebanon is likely as Hezbollah leadership actively resists government disarmament initiatives and street skirmishes persist in Beirut.",
-    "conf": "moderate"
-   },
-   {
-    "t": "Contained Houthi–Saudi attrition is roughly even at 50%, with cross-border missile fire toward Riyadh continuing alongside severe internal displacement in Yemen.",
+    "t": "Hezbollah is likely to sustain civil unrest and confront Lebanese state security forces to resist state-led disarmament initiatives.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and energy",
+    "h": "Strait of Hormuz and Gulf Maritime Escalation",
     "points": [
      {
-      "t": "Iranian state television reported IRGC claims that three oil tankers hit naval mines in the Strait of Hormuz, causing explosions and fires that halted their passage.",
+      "t": "Iran's Revolutionary Guards navy claimed three oil tankers struck naval mines in the Strait of Hormuz, causing explosions and fires that halted their journeys, according to Iranian state television.",
       "s": [
        0,
        1,
-       2,
-       3
+       2
       ]
      },
      {
-      "t": "UKMTO recorded an incident involving a tanker experiencing suspicious activity 9 nautical miles east of Fujairah, UAE.",
+      "t": "UKMTO reported a maritime incident nine nautical miles east of Fujairah, while Bloomberg reported that Middle East oil export recoveries suffered setbacks amid waves of tanker attacks.",
       "s": [
+       3,
        4
       ]
      },
      {
-      "t": "Al Jazeera reported that maritime incidents in and around the Strait of Hormuz have reached 150 confirmed attacks amid the confrontation between Iran and the US.",
+      "t": "US Central Command announced the destruction of a second Iranian mine-laying maritime drone in the Strait of Hormuz this week.",
       "s": [
        5,
-       6
+       6,
+       7
       ]
-     }
-    ]
-   },
-   {
-    "h": "Levant instability",
-    "points": [
+     },
      {
-      "t": "Hezbollah supporters clashed with Lebanese security forces across Beirut after official efforts to pursue disarmament, with senior official Wafiq Safa threatening retaliation against attempts to target the group's weapons.",
+      "t": "President Donald Trump confirmed that a US F-16 fighter jet crashed near the Strait of Hormuz and the pilot was safely rescued.",
       "s": [
-       7,
        8,
-       9,
-       10
-      ]
-     },
-     {
-      "t": "Reuters reported via Al-Monitor that Lebanese Parliament Speaker Nabih Berri distanced himself from Hezbollah as international pressure from the US and Saudi Arabia increased.",
-      "s": [
-       11
-      ]
-     },
-     {
-      "t": "The Israeli military stated it killed between four and six armed men who crossed into the southern Syria buffer zone and fired at an Israeli drone, with an IAF helicopter sustaining gunfire damage before landing safely.",
-      "s": [
-       12,
-       13,
-       14,
-       15
+       9
       ]
      }
     ]
    },
    {
-    "h": "Regional conflict and domestic politics",
+    "h": "Levant Instability and Border Clashes",
     "points": [
      {
-      "t": "Saudi forces intercepted a Houthi missile fired toward Riyadh, while Asharq Al-Awsat cited reports that Houthi attacks have displaced over 429,000 Yemenis in four months.",
+      "t": "Hezbollah supporters clashed with Lebanese security forces across Beirut to protest government crackdowns and disarmament pressure, with senior official Wafiq Safa vowing retaliation against anyone targeting the group's weapons.",
       "s": [
-       25,
-       3
+       10,
+       11,
+       12,
+       13
       ]
      },
      {
-      "t": "Israeli opposition figure Gadi Eisenkot rejected Prime Minister Benjamin Netanyahu and publicly pledged to assemble a replacement government next week.",
+      "t": "The Israeli military reported eliminating six armed men in southern Syria near its buffer zone after an Israeli drone was fired upon and an Israeli helicopter was struck by gunfire.",
       "s": [
-       26,
-       27,
-       28
+       14,
+       15,
+       16,
+       17
       ]
      },
      {
-      "t": "The Maritime Executive reported that Syrian naval commander Commodore Mohammad al Saud and four Syrian officers were killed in Saudi Arabia.",
+      "t": "France circulated a draft UN resolution proposing to extend the UNIFIL peacekeeping mandate in Lebanon before it expires.",
       "s": [
-       29
+       23
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional Security and Yemen Front",
+    "points": [
+     {
+      "t": "Saudi Arabia intercepted a Houthi missile targeting Riyadh, while Syrian military officers, including navy commander Commodore Mohammad al Saud, were reported killed in a training accident in the kingdom.",
+      "s": [
+       24,
+       2,
+       25
+      ]
+     },
+     {
+      "t": "Houthi attacks have displaced more than 429,000 Yemenis over a four-month period, according to Asharq Al-Awsat reporting.",
+      "s": [
+       26
+      ]
+     },
+     {
+      "t": "Tehran convened senior officials from 10 nations for an Economic Cooperation Organization summit amid conflict, sanctions, and a US naval blockade, according to Al Jazeera English.",
+      "s": [
+       27
       ]
      }
     ]
@@ -114,53 +121,52 @@
   "gulf": [
    {
     "channel": "shipping",
-    "t": "Commercial navigation through the Strait of Hormuz and UAE coastal waters may face severe delays or disruption if naval mine activity continues to be reported by Iranian authorities and maritime agencies.",
+    "t": "Commercial vessels transiting the Strait of Hormuz and waters off Fujairah may encounter elevated operational hazards from naval mines and unmanned surface vessels.",
     "s": [
-     4,
-     0,
+     3,
      1,
-     2
+     5,
+     7
     ]
    },
    {
     "channel": "security",
-    "t": "Saudi air defense forces could remain on elevated alert following intercepted missile strikes targeting Riyadh alongside persistent cross-border Houthi hostility.",
+    "t": "Saudi urban and critical infrastructure could face intermittent missile threats despite active air defense interceptions.",
     "s": [
-     25,
-     3
+     2
     ]
    },
    {
     "channel": "energy",
-    "t": "Crude loadings and tanker transits from Gulf terminals could experience insurance surcharges and rerouting demands due to fires and explosions reported in key transit lanes.",
+    "t": "Regional crude and product shipments could experience logistical delays if tanker fires and mine incidents suppress tanker traffic momentum.",
     "s": [
      1,
-     6,
-     3
+     28,
+     4
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Commercial maritime transit through the Strait of Hormuz and Fujairah anchorage faces elevated war-risk insurance premiums following confirmed mine detonations.",
-    "Energy logistics assets near regional choke points could incur operational delays or route alterations."
+    "Heightened tanker mine strike reports and naval drone engagements could increase maritime war-risk insurance premiums for Gulf of Oman and Strait of Hormuz transit.",
+    "Sustained disruption to Middle Eastern oil transport flows may exert upward volatility on global crude benchmarks."
    ],
    "policy": [
-    "Western and regional maritime task forces face increased pressure to augment mine-countermeasure operations around the Strait of Hormuz.",
-    "The Lebanese government's disarmament enforcement risks wider civil unrest unless political compromises emerge among parliamentary factions."
+    "Western and allied navies face growing pressure to expand mine-clearing and unmanned counter-drone operations near regional choke points.",
+    "The Lebanese government faces severe domestic security risks if it accelerates militant disarmament measures without cross-factional consensus."
    ]
   },
   "watch": [
-   "Further UKMTO and commercial shipping advisories near Fujairah and the Strait of Hormuz.",
-   "Developments regarding Eisenkot's efforts to form a new Israeli governing coalition.",
-   "Security stability and armed clashes in central Beirut surrounding the Lebanese cabinet's disarmament drive.",
-   "Syrian and Israeli responses following the cross-border confrontation in the southern Syria buffer zone.",
-   "Official Saudi statements regarding the death of the Syrian naval commander on Saudi soil."
+   "Further mine-clearing or counter-drone announcements by US Central Command in the Strait of Hormuz.",
+   "Developments regarding the French draft resolution on UNIFIL's mandate renewal at the UN Security Council.",
+   "Additional street confrontations between Lebanese security forces and Hezbollah demonstrators in Beirut.",
+   "Verified damage assessments or vessel identities from reported tanker mine strikes off Hormuz and Fujairah.",
+   "Official Israeli findings regarding the affiliation of armed infiltration cells in southern Syria.",
+   "Political maneuvering in Israel following Gadi Eisenkot's pledge to form a new government."
   ],
   "questions": [
-   "What specific mine-laying methods or units are responsible for the tanker explosions reported by the IRGC in the Strait of Hormuz?",
-   "Will Lebanese security forces continue disarming Hezbollah personnel if street protests escalate further in Beirut?",
-   "What circumstances led to the death of Syria's naval commander and accompanying officers in Saudi Arabia?"
+   "What specific mine-laying tactics and drone capabilities is Iran employing to circumvent US and allied naval surveillance?",
+   "Will Lebanese security forces maintain their enforcement drive against Hezbollah arms amid threats from group leaders?"
   ],
   "sources": [
    {
@@ -172,24 +178,40 @@
     "url": "https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/"
    },
    {
-    "t": "Al Jazeera English: Iran war live: Tehran claims more tankers hitting naval mines in Hormuz",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz?traffic_source=rss"
-   },
-   {
     "t": "Gulf News: Middle East war: 10 things UAE residents need to know tonight, December 4",
     "url": "https://gulfnews.com/world/mena/middle-east-war-10-things-uae-residents-need-to-know-tonight-december-4-1.500771648"
    },
    {
-    "t": "UKMTO: UKMTO #230 · Suspicious Activity · Gulf of Oman",
+    "t": "UKMTO: UKMTO #230 · Attack · Gulf of Oman",
     "url": "https://www.ukmto.org/recent-incidents#ad652224-c814-4840-8058-2c431bf59637"
    },
    {
-    "t": "Al Jazeera English: Why are attacks intensifying in the Strait of Hormuz and what’s next?",
-    "url": "https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next?traffic_source=rss"
+    "t": "Bloomberg: Middle East Oil Recovery Suffers Setback From Attacks on Tankers",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-04/middle-east-oil-recovery-suffers-setback-from-attacks-on-tankers"
    },
    {
-    "t": "Al Jazeera English: Mapping 150 ship attacks in Strait of Hormuz and beyond amid Iran-US war",
-    "url": "https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war?traffic_source=rss"
+    "t": "Maritime Executive: U.S. Destroys Second Iranian Mine-Laying Sea Drone This Week",
+    "url": "https://maritime-executive.com/article/u-s-destroys-second-iranian-mine-laying-sea-drone-this-week"
+   },
+   {
+    "t": "Arab News (via Google News): US forces strike Iranian sea drone laying mines in Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVVhJU0k1WHZyeThJRy15MHN2TWVkZERXT2ptQW5EWERIa0RSV1VtT3dpZ2JiZXlEMlhRajk0dEhkaUhqYmhvNlhnRTJ2Qnk1X1V6Z01HMjF3dlh2X2MwUVVfQjdGYmRWWGxRZXIzT183YU54dWFxWVBBb1BsaGktZGVESWJYejl0bHZBcXN5dURBXzhVekVtMVNLdlZXbTJrbUdHag?oc=5"
+   },
+   {
+    "t": "gCaptain: U.S. Destroys Second Iranian Mine-Laying Drone as Hormuz Threat Persists",
+    "url": "https://gcaptain.com/u-s-destroys-second-iranian-mine-laying-drone-as-hormuz-threat-persists/"
+   },
+   {
+    "t": "Bloomberg: Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-04/trump-says-us-pilot-ok-after-f-16-crashes-near-strait-of-hormuz"
+   },
+   {
+    "t": "Reuters (via Google News): F-16 goes down near Iran, pilot rescued by drone boat, WSJ reports",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaEpFRVBXWlZuTWFoTjF0NDVJamMxcmR5NUZIMENuelJaMU83dURHQjlkbGdZbUxpRFVtVnpKZzdTU2FLLUdJWE1rTjdneEprWXpLdzVNa0cwN1dXS0RuZFFUUjQzNGw5VHN2alJhclZjRmo1VWU3N3VUQXNJamJqemlFUS16LVd1cnY3M3VjSkVQSDYzYWp2S0VoclVVcnRZSXpTNU9LYUZKR0ZvZE15NGYzUzVFQ3BFd0E?oc=5"
+   },
+   {
+    "t": "AP News (via Google News): Hezbollah supporters clash with security forces in Beirut",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONk9WNjE3c3V0QXJDekoxMmtYVERmMXZYd1c1M2M3LV82NnpfR1RUWGdNeFI0T3ZEa0JERjg4eG1SVWg5ekRILWk4dUFyS1lPSEJPVmk1bXZ4aDNqWUV6VDdXMWdPSlMzcjQ0a3d0VUhpbkxWVTBSa3lwRDlaTmY2Q3Y3YVEyX1lwNDRsUzREODhmOE9XTGs3M2lBeF9ldi1aOTZ0TzEyR2tZUEtXTUxIYWNERDBLUQ?oc=5"
    },
    {
     "t": "Al-Monitor: Hezbollah supporters, Lebanese troops face off in Beirut",
@@ -204,28 +226,28 @@
     "url": "https://www.france24.com/en/middle-east/20261204-hezbollah-vows-to-cut-off-the-hand-of-anyone-targeting-its-weapons-during-anti-govt-protests"
    },
    {
-    "t": "Arab News (via Google News): Hezbollah warns of ‘surprises’ as clashes with Lebanese army continue",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRXI2VWdIV3EzU0FJaUw5aklOTnhBc2k2VjJJeFNyeUQwY1o5b1pNMGcxdWE1b1dFOFl4a1pBQzVWZGZwQzBEcEtfRnpQVUtma080NGF1RkRWRGJFekVkb3J0MGpQRmFEODBBZ1Eyc09STGsxVm1Hc3B4WGJfZkFfVk04OHRQcVhnemhNSGd0UVBWZWtlWTZIV1Z2enFlQTlVdlpMV0RnVXJjamZLTmxndDZ3?oc=5"
+    "t": "Asharq Al-Awsat (via Google News): Israeli Military Says It Struck Armed Suspects in Southern Syria",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdkpyQlRFZ1oydkRsX3ludjdmdTJpMDRZaUZNQVpfTlUza0MyVExjUTVLNjd1TmQxYW1MbEFCSVFhZDFoN3l2LVBkWHBvN3N2bFlFZ0dxWnJRSGVIb0pFVWhvUmUza2NzallINlJYcWw2QlNxTmJwZjVwNWVWU0pWSVNrZHRtZmo3YU1fcE02MUVMeFQxbTMyS2NCbG9fUFpjMDJ2bldvWXMwdm8?oc=5"
    },
    {
-    "t": "Al-Monitor: Top ally distances himself from Lebanon's Hezbollah as US and Saudi up pressure",
-    "url": "https://www.al-monitor.com/originals/2026/12/top-ally-distances-himself-lebanons-hezbollah-us-and-saudi-pressure"
+    "t": "The Times of Israel (via Google News): IDF says 6 gunmen, possibly sent by Iran, killed after entering south Syria buffer zone",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVMzazEtS2YzaklhWWNpbHlTRXpyb2JiLXBNM3d4Vl9XSm1KcW1IdXV6YlBkNW9aWXpQdWgwODZYRnZ4MlFRQVI4NGdfZEhLYlZiUVFBM2ZVbUZja3p2cUVvVERnMUdoc1I4OWNpUHk5UVBaYWtWWjkzZ2FCU0NxTndmUjNTYTZQMnFoQ1ZIS1M0SldUREJIMEhjM2VlUGfSAaQBQVVfeXFMT2pMTkMxSFYxY3pYZEo3LXFEZnBLdF9HeG9NdG1rcVdCTHNvUW1KV216bDYzYnA5Z2M1ZEVzOGFKbElwcU9XWVVMV1FfZndVanZhZHpkR3J5TUhiMGJjUmYtLTY1eURUX3RPQlhhenhJZ1MwV2F1RHZ6VTZvVkFqQjNFQmFXTFVjUUx0U2l4TDc2TXZPTnVEZmp0TkhmMy1UWXVRYnA?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Israeli military says it killed six armed suspects in southern Syria",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTEwxcExUQ0V6NHI4ZDEtaGpfUE9hX3hNXzRvaHNXRzdZX011VnpzUExpVEZBRTVDeTY5dGplTXM3QVgwQVRvckxEVDBwSkM0QkRPRjJ3X0RjTi00dU0yRTZVYlBqOERJZDNsZ01VT0sxemdjeXFxdm5nLUFkZVNlVGkxQnFIcm1xWWlIYmhONFJoQTVLR19oS21pR1VqYllRNTZPcU9QaGNWZkVjR3phX3BreUVNQQ?oc=5"
    },
    {
     "t": "The Times of Israel (via Google News): IDF says it views Syria 'responsible' following killing of gunmen who entered Israeli buffer zone",
     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMFQ5QlVsYTRWem5sYjlzV0ExZWFYYk5sNm9kMHAyVFd0SmlNV3FQRC1zVGtQTzVwamZIOGZUOVJRb3JSdGhST1BCekZWSFNJandodzVRMzlTbDF5RWYzM2lFZWxIWWRhREtzeW1BNWFiWWhSZ0pVcmlidXd4LWlEcE9QY0RVNG1ycE9VRHlrS3RvNlR2WEpaMGNUeFpISlFJOVVvUjR2RHdqOEp6TzcxWk13T1o5TXMxWUFNa0xTTDk5U2xDMkdkZ1Y1VzZ0UFRBQlBvbUhsV0U?oc=5"
    },
    {
-    "t": "Al Jazeera English: Israeli army kills at least four people near southern Syria buffer zone",
+    "t": "Al Jazeera English: Israeli army kills six people near southern Syria buffer zone",
     "url": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss"
    },
    {
     "t": "The National: Israeli military says it 'eliminated' six armed men in southern Syria",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/04/israeli-military-says-it-eliminated-six-armed-men-in-southern-syria/"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Israeli Military Says It Struck Armed Suspects in Southern Syria",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdkpyQlRFZ1oydkRsX3ludjdmdTJpMDRZaUZNQVpfTlUza0MyVExjUTVLNjd1TmQxYW1MbEFCSVFhZDFoN3l2LVBkWHBvN3N2bFlFZ0dxWnJRSGVIb0pFVWhvUmUza2NzallINlJYcWw2QlNxTmJwZjVwNWVWU0pWSVNrZHRtZmo3YU1fcE02MUVMeFQxbTMyS2NCbG9fUFpjMDJ2bldvWXMwdm8?oc=5"
    },
    {
     "t": "The Times of Israel (via Google News): IDF says 6 heavily armed gunmen killed in southern Syria may have been sent by Iran",
@@ -236,52 +258,32 @@
     "url": "https://www.al-monitor.com/originals/2026/12/israeli-military-says-it-killed-six-armed-men-south-syria-buffer-zone"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Israel Strikes Infiltrators in South Syria, Says at Least Four Dead",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNck1VV3NMM3RfdzY2bF9wY3JmdGZWd25QdEx1MFR5aG9HWi1oRXdkandQZVY3U3A0YlBVYjVHUHBhcFFYS21MMzFFREpiNDJFQ0hTQUg4dzVnMFdlQzladzhfYWR6VWtSQ0NuVTQ2ajZmVjVUWElUN0FBamdhZHlKTDh3cGNXY0ZRNDVPRjUxWGVVWWc1SlJYVHZGU2M5dXVlWHBRLWRINkVZQQ?oc=5"
-   },
-   {
-    "t": "The Times of Israel (via Google News): IDF says 6 gunmen entered its south Syria buffer zone, at least 4 killed",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNVMzazEtS2YzaklhWWNpbHlTRXpyb2JiLXBNM3d4Vl9XSm1KcW1IdXV6YlBkNW9aWXpQdWgwODZYRnZ4MlFRQVI4NGdfZEhLYlZiUVFBM2ZVbUZja3p2cUVvVERnMUdoc1I4OWNpUHk5UVBaYWtWWjkzZ2FCU0NxTndmUjNTYTZQMnFoQ1ZIS1M0SldUREJIMEhjM2VlUGfSAaQBQVVfeXFMT2pMTkMxSFYxY3pYZEo3LXFEZnBLdF9HeG9NdG1rcVdCTHNvUW1KV216bDYzYnA5Z2M1ZEVzOGFKbElwcU9XWVVMV1FfZndVanZhZHpkR3J5TUhiMGJjUmYtLTY1eURUX3RPQlhhenhJZ1MwV2F1RHZ6VTZvVkFqQjNFQmFXTFVjUUx0U2l4TDc2TXZPTnVEZmp0TkhmMy1UWXVRYnA?oc=5"
-   },
-   {
     "t": "The Times of Israel (via Google News): IAF helicopter hit by gunfire during clash in southern Syria, lands safely",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPekMwcEJkajNSNlpJQl83UXZsZmVSeDNmV0JFVGMyN1d4SU9WZlpYQVhuWFFXdDNOaWlpZG9vaWNYN3kwZFE2MVNXbzB0VXZweVhyS3dLenZjVkgyRkNNbVZHZVJwTUZiU2VIRmZBRi04SkJTTWZSNUhUOWEwQ0xOREdhY2R5dVV0dmRka3ZJUGpRQUxpX2JqUjVkRVZEdjYzeUVQdjVfdld3WjNjQnFldmlBMHdDS055Qjdv?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Israeli military says it struck armed suspects in southern Syria",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTEwxcExUQ0V6NHI4ZDEtaGpfUE9hX3hNXzRvaHNXRzdZX011VnpzUExpVEZBRTVDeTY5dGplTXM3QVgwQVRvckxEVDBwSkM0QkRPRjJ3X0RjTi00dU0yRTZVYlBqOERJZDNsZ01VT0sxemdjeXFxdm5nLUFkZVNlVGkxQnFIcm1xWWlIYmhONFJoQTVLR19oS21pR1VqYllRNTZPcU9QaGNWZkVjR3phX3BreUVNQQ?oc=5"
+    "t": "The National: France proposes plan to keep peacekeepers in Lebanon, days before Unifil's mandate expires",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/04/france-proposes-plan-to-keep-peacekeepers-in-lebanon-days-before-unifils-mandate-expires/"
    },
    {
-    "t": "The Times of Israel (via Google News): IDF says some of 6 gunmen who entered south Syria buffer zone killed; incident ongoing",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONkQySE9TYkNFeFB2S0ZZTFV5T1JQQmEzelpJb3hHcU80QlZoSkZzQWVPNW9jR3NOMmIyUUJONVRxdmVaa08wOWVQRmhKbTkwby1JVXVWOHZxc2cwcUkxS2NmZ1VzemNBclZLNHFkd3pENHhFNnExRG9RS0xrTFd5cDFJbXlmN0w4YVowZEQtWDRLMno5eHBkSHJaS3l0WktnNzdkWXo2OG4tTzBneXB2VUVocEhyejlKVUdpd1R0cTAzMkdNQ21tTDNDZw?oc=5"
+    "t": "Arab News (via Google News): Syria buries four army officers killed in Saudi training accident as allies offer condolences",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOMXBQZ3hFY3V2bElRWndEZzdVZVdXZVBLWjBISnZybHI5Mm9VTnI3MHJaQ0pjVDV6SWhDb1RrRl91cGFFUVZUTl9MMkRTT3hoU2JxbXZnaTFLQkpVVFFpRlU3OFlBbHBhWVVJRnF5R0R0NWZTMTRsckpZZ1hZMHUyLU9aXzFpM1VZWW9NY191dWo0QXRaT0NKdXBQTFZUa3l2QmFPN19zX29lMW9vT19sdzhydWl4NzRyV0pmVUpwNzlreTlhdmNQbFJHdExWcFJ6SzZWaQ?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Israel says strikes infiltrators in Syria zone, deaths reported",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVmw0UWs3eVR3LXBkdGw4ajhpRTRsM3ZiM3RVbnZhZk9PcU9LakRUaG1ubnhyVEktYnBVTHlMVFN6anBpRmZZTHhKaXF2NzBsU3VPeU9mVi10N0JRWHEwa05hWVpoYTlpU2hBQjYtbW1IRm4wMVo2MnpXd2NLVkpHNF9pYVQ5emdFX2RweXF3Qk9VdTRsMXhTX0lHcW5hNTB2Wm5vNW5SWHdLZ28?oc=5"
-   },
-   {
-    "t": "The Times of Israel (via Google News): IDF estimates that 6 gunmen approached troops in Syria, choppers killed some or all of them",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONHVrUHA2N0FFeDdUU3lKVndvaV9aVkdPbnJfenFURjYyQUhxMklVWnl4VVNabTlVVzZjUnNIT1lBaUJVZzVsaXFEVHV1R0NjQWVSS3ZnSXhJeGJ1VkxCVHpiTUNMY0xrMUl3cEVrX0poZkUzV0ZsTWNIaWVSbHBBeGtOMGh2UjFWelhFZXBLMUVxLUtQNHdabEl5aGdMZFdWZjIxRVp2SHU1V3VGOHZLZ0lHdFIzNkRRRDdNU1hIV2ZKZV9iUXBUWkk5RDhnVVF2dlE?oc=5"
+    "t": "Maritime Executive: Syrian Naval Commander Killed in Saudi Arabia",
+    "url": "https://maritime-executive.com/article/syrian-naval-commander-killed-in-saudi-arabia"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): Houthi Attacks Displace More Than 429,000 Yemenis in Four Months",
     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSXlhVW85WXFJVmRHTjJkbkhQRmxjam43bU1QU0pwazE3OHgwUGZhY0xGeHpBQU9udXUteEFHajdQNUVXalNIVVVnNjhVaEpha0l1Z0gtM1NyZHQ0c0toS29KUGJucDZFa0pvTzN5YzRWUnJlVndTNktNd2R5cXJhejZlSVhpUk5DNFJ1dlJNMmR4VlN0SldLZDY1Sm5EMFFIdHhN?oc=5"
    },
    {
-    "t": "Al Jazeera English: Benjamin Netanyahu, the man who finally may be leaving power in Israel",
-    "url": "https://www.aljazeera.com/news/2026/12/4/benjamin-netanyahu-the-man-who-finally-may-be-leaving-power-in-israel?traffic_source=rss"
+    "t": "Al Jazeera English: Iran seeks collective cooperation as it hosts ECO summit months into war",
+    "url": "https://www.aljazeera.com/news/2026/12/4/iran-seeks-collective-cooperation-as-it-hosts-eco-summit-months-into-war?traffic_source=rss"
    },
    {
-    "t": "AP News (via Google News): Israel Opposition Leader Eisenkot attends memorial for son and another solider killed in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPaXVFNkhIbmNmVlpkY0FWTjI2WlQyZ1VvV2R6WjE4bHl2SndNUlVqM2JrVVlfUVE0ZE5CRUpVNHNENl9Gb0tvVWJPbW96VjZKTE9qMjd4YkNaZVYyc05JSHNPbGdpbjFTU2NPUUU0Y05JWFJFSUQ1Y1ZKNkkxTjVZQkRwbmtIOXdlb1NuUGJnMUlhbjBUeEt0UHI1U1BzeE5LWjA3WjlnWjQwLUEycUtVTzRzUVJBanlXSGI5Tms3bFh2LTNUckZueWtqejdLWHY4QlZUT1NEVDQ0eDkyTjBnUGlMX1BjQQ?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Eisenkot promises new Israel government next week, rejecting Netanyahu",
-    "url": "https://www.al-monitor.com/originals/2026/12/eisenkot-promises-new-israel-government-next-week-rejecting-netanyahu"
-   },
-   {
-    "t": "Maritime Executive: Syrian Naval Commander Killed in Saudi Arabia",
-    "url": "https://maritime-executive.com/article/syrian-naval-commander-killed-in-saudi-arabia"
+    "t": "Al Jazeera English: Mapping 150 ship attacks in Strait of Hormuz and beyond amid Iran-US war",
+    "url": "https://www.aljazeera.com/news/2026/12/4/mapping-150-ship-attacks-in-strait-of-hormuz-and-beyond-amid-iran-us-war?traffic_source=rss"
    }
   ]
  },
