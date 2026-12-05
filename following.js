@@ -262,21 +262,33 @@
     }
 
     function updateEvent() {
+      const saveMount=document.getElementById("eventSaveMount");
+      const followMount=document.getElementById("eventFollowMount");
       if (!currentEvent) {
         eventActions.replaceChildren();
+        saveMount?.replaceChildren();
+        followMount?.replaceChildren();
         return;
       }
       const {href,topic}=currentEvent;
       if (location.hash!==href) return;
       const isSaved=state.saved.some(row=>row.href===href);
-      const html=`<button class="btn sm" type="button" data-follow-save aria-pressed="${isSaved}" aria-label="Save briefing">${isSaved?"Saved":"Save briefing"}</button>
-        ${isTopic(topic)?followButton(topic):""}`;
-      if(html!==eventActions.innerHTML) {
-        const focused=eventActions.contains(document.activeElement);
-        const isFollow=focused && document.activeElement.hasAttribute("data-follow-topic");
-        eventActions.innerHTML=html;
-        if (focused) eventActions.querySelector(isFollow?"[data-follow-topic]":"[data-follow-save]")?.focus({preventScroll:true});
+      const saveHtml=`<button class="btn sm" type="button" data-follow-save aria-pressed="${isSaved}" aria-label="Save briefing">${isSaved?"Saved":"Save"}</button>`;
+      const followHtml=isTopic(topic)?followButton(topic):"";
+      const set=(node,html,selector)=>{
+        if (!node || html===node.innerHTML) return;
+        const focused=node.contains(document.activeElement) && document.activeElement.matches(selector);
+        node.innerHTML=html;
+        if (focused) node.querySelector(selector)?.focus({preventScroll:true});
+      };
+      if (!saveMount) {
+        // Fallback when the event page has no action row: keep both in the header cluster.
+        set(eventActions,saveHtml+followHtml,"[data-follow-save],[data-follow-topic]");
+        return;
       }
+      eventActions.replaceChildren();
+      set(saveMount,saveHtml,"[data-follow-save]");
+      set(followMount,followHtml,"[data-follow-topic]");
     }
 
     function eventCard(row,reviewed) {
@@ -434,6 +446,7 @@
 
     refresh.addEventListener("click",()=>enter(true));
     document.addEventListener("mena:view",()=>enter());
+    document.addEventListener("mena:event-actions",updateEvent);
     document.addEventListener("mena:situation-updated",render);
     window.addEventListener("storage",event=>{
       if (!storageAvailable || event.key!==KEY && event.key!==null) return;
