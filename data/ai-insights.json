@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T10:44:07Z",
- "expiresAt": "2026-12-05T13:44:07Z",
+ "generatedAt": "2026-12-05T11:46:00Z",
+ "expiresAt": "2026-12-05T14:46:00Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Diplomatic Mediation and Regional Tensions Surrounding US-Iran Relations",
+   "headline": "US Jet Incident Near Hormuz Strains Regional Mediation",
    "what": {
-    "text": "Iran expressed readiness for talks with the US over sanctions relief, while Qatar's prime minister stated mediation efforts with Pakistan remain active, according to The Arab Weekly and Bloomberg.",
+    "text": "The Financial Times reported a US pilot was rescued after an F-16 went down near Iran, while Iran International reported Tehran's negotiator vowed to keep Iran's grip on Hormuz.",
     "refs": [
-     3,
-     5
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If diplomatic talks advance, regional friction could ease, though reported military incidents near the Strait of Hormuz could complicate confidence between the parties.",
+    "text": "Heightened military friction near the Strait of Hormuz could complicate mediation efforts undertaken by Qatar and Pakistan to facilitate US-Iran dialogue.",
     "refs": [
      1,
-     3
+     5
     ]
    },
    "watch": {
-    "text": "Official responses from US and Iranian authorities or mediator briefings from Qatar will indicate whether formal negotiations proceed.",
+    "text": "Statements from Washington on the aircraft incident and updates from Qatari mediators on diplomatic progress with Tehran will indicate if talks can proceed.",
     "refs": [
-     3,
+     0,
      5
     ]
    }
   },
   "markets": {
-   "headline": "Commercial Tanker Strikes Off UAE Coast Threaten Gulf Shipping Routes",
+   "headline": "Tanker Strikes off UAE Coast Escalate Shipping Risks",
    "what": {
-    "text": "Two tankers were struck by unknown projectiles off the UAE coast, with one catching fire, according to UKMTO and reports cited by Ahram Online and The Peninsula.",
+    "text": "Bloomberg reported an Indian-flagged crude tanker was struck near Fujairah, while Arab News reported two tankers caught fire off the UAE following attacks.",
     "refs": [
-     0,
+     2,
      4
     ]
    },
    "why": {
-    "text": "If projectile attacks against merchant vessels persist, commercial shipping operators could face heightened maritime security risks and potential route adjustments near Hormuz.",
+    "text": "Repeated projectile attacks on commercial vessels near the Gulf of Oman could increase marine insurance premiums and disrupt crude shipping schedules along Gulf transit routes.",
     "refs": [
-     0,
+     2,
      6
     ]
    },
    "watch": {
-    "text": "Subsequent maritime security incident notices from UKMTO and crew safety confirmations from flag-state authorities will indicate transit conditions.",
+    "text": "Further security advisories from UKMTO and navigational updates from UAE maritime authorities will clarify the operational impact on commercial tanker traffic.",
     "refs": [
-     2,
+     3,
      6
     ]
    }
@@ -55,16 +55,22 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdFNXYnRNai1jeEdCdDM0a2V1X2s3SUZKeU5RbGkxYzhoRkhvb1c0eExvODVZNE5HNW9oLTdfbHJQWTNLQmFXX1J4aXk5U0xJWG8wNVNpejZQTEkyaE1pWm5OWE4wSk52bnc3VjM3S29Da1NQdlhwZmJ6aUZlZDBQOGhyX1UyVFdHQUdYeC1VamYwQ0RWRmNwb1dsQ3dhR3BBb1NwdWphXy1lcXlHTFE?oc=5",
-   "title": "Two tanker struck by unknown projectiles off UAE coast: UKMTO",
-   "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-05T10:26:49Z"
+   "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+   "title": "US pilot rescued after F-16 fighter jet downed near Iran",
+   "publisher": "Financial Times",
+   "publishedAt": "2026-12-05T11:40:06Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612051432",
-   "title": "Iran claims, then disowns, downing of US F-16 near Hormuz",
+   "url": "https://www.iranintl.com/en/202612055987",
+   "title": "Iran's top negotiator invokes Prophet's battles to vow grip on Hormuz",
    "publisher": "Iran International",
-   "publishedAt": "2026-12-05T10:09:39Z"
+   "publishedAt": "2026-12-05T11:12:54Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-05/indian-flagged-tanker-attacked-off-uae-port-crew-safe",
+   "title": "Indian-Flagged Tanker Attacked Off UAE Port, Crew Safe",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-05T10:35:45Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents#fe4fad4f-596e-44cc-861d-e7d5dea719bf",
@@ -73,28 +79,22 @@
    "publishedAt": "2026-12-05T09:50:38Z"
   },
   {
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNazJoclhNV1hKQkM5V2E3ZVNzRDZRSWtVUTd2U05peHpvZjdJcXlwQnQ3ejFhQ1pNaFRMaTBIVTVjemFadlhOb09iSWI4UkVJTzVZQ0NIVkswTGwzMk1VYl9faFpWc1psZ2RLNFRfS21VNEpyNW1rSHNYRkloTGwtME4zV2djUTNzOTdjVFpuRU1teGRIa21VLUd5ME1kTTVIYnRnS0o1Vko1NUk?oc=5",
+   "title": "Two tankers catch fire off UAE after attacks: maritime agencies",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-05T09:47:17Z"
+  },
+  {
    "url": "https://www.bloomberg.com/news/articles/2026-12-05/qatar-still-hopeful-on-iran-us-mediation-efforts-pm-says",
    "title": "Qatar Still Hopeful on Iran-US Mediation Efforts, PM Says",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-05T09:41:41Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNUxuZVN6Y09ZVExvN3E5NEg3YkpiNmpta2JCd3k4U1VqZXh6SWp4VU1sbUl6aXRTdm9BTklXazBUeVk3V1RJZmcwcjR0eVRyMnZ6QUJ6ejhsdHc5bC1iRXQzVWhTbkJiM1FvQ3N5NXpEZVcyc2dzWmhNZkIzUGNVbGZvQ3lsT3dFM0JYbklVd0lMRnpNQW9jMWFGQ0pfeFJzcEJoc05IYkNfSm9aS1FncWRoMEQzeGJ2bDVOdg?oc=5",
-   "title": "Tanker catches fire off UAE after attack: Maritime agencies - Region - World",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-05T08:56:58Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVVU5cnZpbmM4VjZRTEJRckZKZjhZa25KSzhiU1UwVEhJRXBTV1BQYXRCQnpRU3VuMkR2emJJbDRIWFN5eDc2cndFakZQenVhMHFaRjBzNXJWOUptZkpkbjl2NGpveHBLVm0yM3k4cURaeVR0blpnOFVCT1hTeEM2UUVlOEFkeFBTQmlJZzZR?oc=5",
-   "title": "Iran says ‘ready for dialogue’ with US, seeks regional relief from sanctions",
-   "publisher": "The Arab Weekly (via Google News)",
-   "publishedAt": "2026-12-05T08:56:10Z"
-  },
-  {
-   "url": "https://gulfnews.com/world/asia/india/india-confirms-33-crew-safe-after-tanker-attack-near-strait-of-hormuz-1.500772180",
-   "title": "India confirms 33 crew safe after tanker attack near Strait of Hormuz",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-05T08:40:46Z"
+   "url": "https://www.ukmto.org/recent-incidents#edb3fbfd-8a84-426d-8d6a-271d29ebc4ff",
+   "title": "UKMTO #231 · Attack · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-05T08:26:07Z"
   }
  ]
 }
