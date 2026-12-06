@@ -1,100 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T23:45:46Z",
- "expiresAt": "2026-12-06T02:45:46Z",
+ "generatedAt": "2026-12-06T00:46:32Z",
+ "expiresAt": "2026-12-06T03:46:32Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Hezbollah Protests and Violent Clashes with Lebanese Security Forces",
+   "headline": "Lebanese Arms Dispute and Israeli Parliamentary Shifts",
    "what": {
-    "text": "Lebanon's prime minister labeled Hezbollah demonstrations 'acts of war' after clashes injured 80 troops, while Hezbollah pledged indefinite protests, per Haaretz and Asharq Al-Awsat.",
+    "text": "The Washington Post reported Hezbollah pledged more protests after Beirut clashes over its arms, while Middle East Eye reported Gadi Eisenkot's Yashar party gained six lawmakers to match Likud.",
     "refs": [
-     2,
-     6
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If clashes over the group's weaponry intensify, domestic political gridlock could worsen and potentially trigger wider street confrontations across Beirut.",
+    "text": "If domestic controversy over Hezbollah's weapons destabilizes Beirut, parallel political maneuvering in Israel could complicate regional deterrence and border diplomacy.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Statements from Lebanon's cabinet on security measures and further protest calls announced by Hezbollah leadership.",
+    "text": "Decisions from Lebanon's highest court regarding the weapons case and coalition developments in Israel's Knesset will indicate whether governance instability widens.",
     "refs": [
      1,
-     4
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Incidents and Delays to Qatari Gas Expansion",
+   "headline": "Hormuz Tanker Fires and Qatari Gas Expansion Delays",
    "what": {
-    "text": "DW reported Iran's Revolutionary Guards claimed to hit five tankers in the Strait of Hormuz, while gCaptain reported shipping disruptions will delay Qatar's North Field gas expansion.",
+    "text": "Iran's IRGC said five tankers caught fire in the Strait of Hormuz, per Middle East Eye, while gCaptain reported Hormuz disruptions delayed construction on QatarEnergy's North Field project.",
     "refs": [
-     3,
-     7
+     2,
+     5
     ]
    },
    "why": {
-    "text": "If navigation through the strait remains insecure, regional LNG project completion schedules could slip further alongside elevated transit risks for Gulf crude cargoes.",
+    "text": "If transit hazards in Hormuz persist, commercial shipping traffic could face sustained rerouting and insurance cost increases, potentially delaying regional energy export infrastructure.",
     "refs": [
-     0,
-     7
+     2,
+     5
     ]
    },
    "watch": {
-    "text": "Project updates from QatarEnergy on North Field East LNG production and further official bilateral talks on maritime security.",
+    "text": "Further notices regarding Qatar's North Field East schedule or official readouts on maritime security from US-Qatari discussions will test operational risk levels.",
     "refs": [
-     5,
-     8
+     4,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss",
-   "title": "Five oil tankers catch fire in Strait of Hormuz, IRGC navy says",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-05T23:34:18Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5",
    "title": "Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
    "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-05T23:01:57Z"
+   "publishedAt": "2026-12-06T00:31:57Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxONnJJaVVGMlVUdDJqbUVpZmlsV1RBb0p1Q1o3b2JzX0R0dzFoUnNLUzh6MmFmQUdrTnIyRXFXLWtfUGtJSE9rVWhoempGM18zd3pyVzRTSnRXMG5UTGpURG5Dd0JKanR2TkhmcjVpZDR6R3Z2LWktV3hyZm0tT1N5Rng5ZXF4TlZHTEZTMmYyUkduOHpiamVya0tRUmpfVmRzMWVGbHJuZXhReVljb2tCQkRWQ2dLTm55ZDRhY0czTE54VXlocWkxRFZoV1JkUUdDRjZtU0xsV25zVWxFVFpTUlp1Nk1STVZwR3F5NUZDbmZFUlFhSHlJckJldnB2cktEZm5aaEphQXZuV01xcDdYUGJzeUxxeE0zVjRj?oc=5",
-   "title": "Lebanon PM Calls Hezbollah Protests 'Acts of War,' Says 80 Troops Wounded",
-   "publisher": "Haaretz (via Google News)",
-   "publishedAt": "2026-12-05T22:31:00Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eisenkot-gains-six-knesset-members-bringing-yashar-level-likud",
+   "title": "Eisenkot gains six Knesset members, bringing Yashar level with Likud",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T00:31:53Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
-   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
-   "publisher": "DW (via Google News)",
-   "publishedAt": "2026-12-05T22:21:50Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-five-tankers-using-unauthorised-route-catch-fire-hormuz",
+   "title": "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T00:01:16Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORFVmVVJXQ0VNaEI1RU9OQXNCakFVbWZCWEs3TmVseVZENHZnV2x3cXptVFRhM25pd3NPbk05WDk1aW95Q3VqMnNwVWg0bG1tVmpKXzlSMDZHaHUzYTRXdTE2X08wQklhSUdMamltR3ZyaTRVSi1pVXIxS0FobWJLYnM0SDk5VFZ5TWhCYzVMLWdFekJRSFcwYjE3bGRWQU9pZm81VXpkWlNobE13ekxBdUpycjdlUGNrWmpreVNYYS1RLUprWkpINDRNMmZvTmRIM2lZX21NYnJsZw?oc=5",
-   "title": "Fresh clashes with Hezbollah supporters as Salam says over 80 security personnel hurt since Tuesday",
-   "publisher": "Naharnet (via Google News)",
-   "publishedAt": "2026-12-05T21:45:00Z"
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+   "title": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-06T00:00:00Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY1QtTXc1VTN3aFVxLUtwVzE2Q2Z6OUVFZDNBMTRxZXlBcUptN2VYc0NOVUx6ZnE2NndqX19zZ0VyQmlSQUthNGQyY1FQVWtxb2syQl91UXU1YXl5Snl1WHlLdGE5QUhTc1UtZUM1Q1c1bVNtVnhkaXc3dE9xazR3UFdVMEZDSlNOTHJiNThLak54NU00MUF0am93bnh4dDFObUJV?oc=5",
    "title": "Qatar’s emir and Trump discuss maritime security and Gaza",
    "publisher": "Arab News (via Google News)",
    "publishedAt": "2026-12-05T21:37:45Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYjE2YW9rOVphNXNiVUh4cWpCdkp0NjBfYWRGbU9weDVoOG1iZzlWdWpnZUJVa1JmeDczaWROdURwTFREMThDOF9wbk1xS21iVVFkYzJyM0Q3LXlsNzdvTjl6OEFfNFJFbi1XNTQ2eW16Mkhmd01ueE1GQUVFZDl5czFFQjdTMGtQRmNrVm9EV0tTVzZNdlh6cmRYUTJWdTFfUnVHOA?oc=5",
-   "title": "Hezbollah Vows to Protest Government Decisions 'Indefinitely'",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-05T21:13:34Z"
   },
   {
    "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/",
