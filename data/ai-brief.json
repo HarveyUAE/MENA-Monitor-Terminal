@@ -1,38 +1,34 @@
 {
  "version": 2,
- "generatedAt": "2026-12-05T19:00:42Z",
+ "generatedAt": "2026-12-06T01:00:45Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-05",
-  "title": "Gulf Tensions Rise with Tanker Strikes, Houthi Attacks, and US Jet Crash",
-  "bottomLine": "Houthi strikes against Saudi port infrastructure and threats against Riyadh have triggered coalition airstrikes, while UKMTO reported multiple tanker incidents off the UAE coast. Concurrent US-Iran friction remains acute following an F-16 crash near Hormuz and Iranian threats against US bases in neighbouring states.",
-  "onePara": "Cross-border hostilities escalated as Yemen's Houthis struck Saudi Arabia's Farasan island port and threatened targets in Riyadh, prompting coalition counter-strikes on Sanaa and air defense interceptions. Simultaneously, UKMTO reported multiple tanker attacks and suspicious activity off Fujairah and Dibba, coinciding with the rescue of a US F-16 pilot after a crash near the Strait of Hormuz attributed to friendly fire. At the Doha Forum, Iranian Foreign Minister Araghchi warned that Tehran can strike US bases in neighbouring countries, while US lawmakers weigh funding leverage to restrict the war. In Lebanon, pro-Hezbollah demonstrations against a state crackdown on weapons smuggling sparked clashes with police and disrupted official transit in Beirut.",
+  "date": "2026-12-06",
+  "title": "Hormuz Tanker Attacks and Houthi Escalation Drive Regional Geopolitical Risks",
+  "bottomLine": "Maritime security incidents in the Strait of Hormuz and Gulf of Oman have escalated, with multiple tankers catching fire and commercial projects facing delays. Concurrently, Houthi attacks on Saudi Arabia's Red Sea coast and threats targeting Riyadh have triggered a decisive military response from the Saudi-led coalition. These parallel escalations significantly heighten regional security and shipping risks.",
+  "onePara": "A surge in maritime hostilities has disrupted shipping near the Strait of Hormuz, where Iranian authorities reported five tankers catching fire and UKMTO recorded projectile strikes off the UAE, prompting QatarEnergy to delay parts of its North Field expansion. In Yemen, the Saudi-led coalition launched decisive counterstrikes after Houthi forces attacked a Red Sea port and threatened targets in Riyadh. Meanwhile, questions remain over the downing of a US F-16 fighter jet near Hormuz amid competing claims of friendly fire and Iranian strikes. Regionally, Iranian officials at the Doha Forum asserted their right to hit US bases in neighbouring states, while pro-Hezbollah protests over weapons custody led to roadblocks and clashes in Lebanon.",
   "keyJudgments": [
    {
-    "t": "Contained Houthi–Saudi attrition has a roughly even chance (50%) of persisting, while a declared truce remains unlikely (15%) following Houthi strikes on Farasan port and threats targeting Riyadh.",
+    "t": "An armed stalemate remains the most probable baseline at 48% (roughly even chance), but recurring maritime interdictions near Hormuz make operational friction likely to persist.",
     "conf": "moderate"
    },
    {
-    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%), as Tehran threatens US regional bases but expresses interest in negotiations, keeping renewed full-scale war at 35% and de-escalation unlikely at 17%.",
+    "t": "A shift toward renewed full-scale war (35%) remains a critical risk, as recurring incidents involving US military aircraft and Iranian threats against regional US bases make miscalculation likely.",
     "conf": "moderate"
    },
    {
-    "t": "Further disruptions to commercial navigation in the Gulf of Oman are likely following verified strikes and suspicious approaches reported near UAE waters.",
+    "t": "A formal Saudi–Houthi truce is unlikely (15%) in the near term following direct strikes on Saudi port facilities and Houthi threats against Riyadh.",
     "conf": "moderate"
-   },
-   {
-    "t": "Sustained confrontation between Lebanese internal security forces and Hezbollah demonstrators is likely if the government maintains its disarmament and smuggling enforcement.",
-    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Houthi Escalation and Saudi Coalition Retaliation",
+    "h": "Strait of Hormuz and Gulf Maritime Security",
     "points": [
      {
-      "t": "The Saudi-led coalition reported launching a decisive military response and bombing Sanaa after Houthi forces struck a pier at Farasan port on a Saudi Red Sea island.",
+      "t": "Iran's IRGC naval forces claimed five tankers caught fire in the Strait of Hormuz while allegedly transporting crude oil illicitly, as UKMTO reported multiple tanker security incidents and a projectile strike off Fujairah.",
       "s": [
        0,
        1,
@@ -41,79 +37,70 @@
       ]
      },
      {
-      "t": "Saudi air defenses destroyed a ballistic missile and a drone fired toward the Riyadh region, following Houthi announcements threatening strikes on Aramco headquarters and skyscrapers.",
-      "s": [
-       1,
-       5,
-       2,
-       6
-      ]
-     },
-     {
-      "t": "Al Jazeera reported that shipping traffic through the Bab al-Mandeb strait reached its highest level since December 2023 despite ongoing regional conflict.",
+      "t": "QatarEnergy's North Field gas expansion project will face construction delays on one component due to shipping disruptions in the Strait of Hormuz, according to Qatar's Energy Minister.",
       "s": [
        7
       ]
-     }
-    ]
-   },
-   {
-    "h": "Persian Gulf Incidents and US-Iran Stand-Off",
-    "points": [
+     },
      {
-      "t": "UKMTO recorded maritime incidents off the UAE coast, including a tanker struck 18 nautical miles east of Fujairah, an attack 15 nautical miles east of Dibba, and suspicious activity 10 nautical miles east of Fujairah.",
+      "t": "A US F-16 fighter jet crashed near the Strait of Hormuz, with conflicting claims over whether it was targeted by an Iranian missile or downed by friendly fire, while the US military confirmed the pilot was rescued.",
       "s": [
        8,
        9,
        10,
-       11
-      ]
-     },
-     {
-      "t": "A US F-16 crashed near the Strait of Hormuz due to suspected friendly fire, with the pilot rescued in good condition after Iranian state media retracted downing claims.",
-      "s": [
-       12,
-       11,
-       13,
-       14
-      ]
-     },
-     {
-      "t": "At the Doha Forum, Iranian Foreign Minister Araghchi stated that Iran targets US bases in neighbouring nations because it cannot strike US territory, while advocating for a negotiated solution.",
-      "s": [
-       17,
-       18,
-       19,
-       20
-      ]
-     },
-     {
-      "t": "US Democratic lawmakers are reportedly seeking to use an approaching government shutdown as leverage to constrain the administration's military operations involving Iran.",
-      "s": [
-       22,
-       23
+       6
       ]
      }
     ]
    },
    {
-    "h": "Levant Instability and Border Security",
+    "h": "Saudi-Houthi Conflict and Red Sea Developments",
     "points": [
      {
-      "t": "Hezbollah supporters blocked Beirut airport roads and clashed with Lebanese police for multiple days over a state crackdown on weapons smuggling, forcing the visiting Belgian king to travel by helicopter.",
+      "t": "The Saudi-led coalition initiated a decisive military response and intercepted drones and a ballistic missile after Houthi forces struck a pier at Farasan port on a Red Sea island.",
       "s": [
-       24,
-       25,
-       26,
-       27
+       13,
+       14,
+       15,
+       16
       ]
      },
      {
-      "t": "The Israeli military engaged six armed individuals attempting to cross the border from Syria, reporting the recovery of rifles, explosives, and an RPG.",
+      "t": "Houthi representatives declared intentions to target a skyscraper and the Aramco headquarters in Riyadh, even as transit through the Bab al-Mandeb strait reached its highest level since late 2023.",
       "s": [
-       28,
+       19,
+       17,
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional Diplomacy and Internal Tensions",
+    "points": [
+     {
+      "t": "Iranian Foreign Minister Abbas Araghchi stated at the Doha Forum that Tehran targets US bases in neighbouring states because it cannot strike US territory directly, while calling for a negotiated settlement.",
+      "s": [
+       21,
+       22,
+       23
+      ]
+     },
+     {
+      "t": "Hezbollah supporters staged protests and blocked roads in Beirut over a judicial case regarding the group's weapons, disrupting local transit during a diplomatic visit by Belgium's monarch.",
+      "s": [
+       24,
+       5,
+       25,
+       26
+      ]
+     },
+     {
+      "t": "US Defense Secretary Pete Hegseth urged Congress to fulfill a major military spending request as lawmakers consider using government funding negotiations to constrain military operations involving Iran.",
+      "s": [
        29,
-       30
+       30,
+       31
       ]
      }
     ]
@@ -121,88 +108,61 @@
   ],
   "gulf": [
    {
-    "channel": "security",
-    "t": "Regional states hosting American military personnel could face retaliatory missile and drone attacks from Tehran if US-Iran hostilities broaden.",
-    "s": [
-     17,
-     18,
-     19
-    ]
-   },
-   {
     "channel": "shipping",
-    "t": "Vessels operating off the eastern coastline of the UAE may encounter immediate navigation threats after multiple tankers were targeted near Fujairah and Dibba.",
+    "t": "Attacks and projectile impacts off the UAE coast may elevate maritime insurance rates and disrupt tanker navigation through the Gulf of Oman.",
     "s": [
-     8,
-     9,
-     10,
-     11
+     1,
+     2,
+     3,
+     4
     ]
    },
    {
     "channel": "energy",
-    "t": "Critical energy assets in Saudi Arabia could face renewed disruption if Houthi forces act upon threats to target Aramco facilities in Riyadh.",
+    "t": "Sustained transit impediments in the Strait of Hormuz could delay key energy infrastructure schedules, including components of Qatar's gas expansion.",
     "s": [
-     5,
-     2,
-     6
+     7
+    ]
+   },
+   {
+    "channel": "security",
+    "t": "Renewed Houthi threats against commercial and administrative hubs in Riyadh could lead to heightened air defence readiness across Saudi Arabia.",
+    "s": [
+     16,
+     17,
+     20
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Maritime insurance premiums and security surcharges may face upward pressure following confirmed tanker strikes off the coast of the UAE.",
-    "Threats directed against Saudi energy infrastructure and Riyadh real estate could reintroduce localized physical risk premiums."
+    "Maritime insurance premiums for Gulf of Oman and Strait of Hormuz routes are positioned to climb amid confirmed projectile strikes and tanker fires.",
+    "Global energy markets face delivery and infrastructure risks as regional logistical disruptions delay construction on Qatari LNG expansion facilities."
    ],
    "policy": [
-    "Host governments across the GCC face direct diplomatic and security pressure due to Tehran's declared intent to target US installations on neighbouring soil.",
-    "The Lebanese government risks broader domestic political instability if it expands operations against Hezbollah's weapons distribution networks."
+    "Gulf states hosting US facilities face acute diplomatic and defence dilemmas following direct Iranian warnings regarding strikes on regional bases.",
+    "Saudi Arabia is compelled to escalate military deterrence in Yemen following direct Houthi infrastructure strikes and threats against Riyadh."
    ]
   },
   "watch": [
-   "Further Saudi-led coalition air strikes targeting Houthi positions inside Yemen.",
-   "UKMTO advisories and identification of entities responsible for tanker strikes off Fujairah and Dibba.",
-   "US congressional negotiations on federal funding deadlines and war authority limitations.",
-   "Subsequent protest activity by Hezbollah factions across Beirut transit corridors.",
-   "Diplomatic engagements and speeches concluding the Doha Forum."
+   "Retaliatory airstrikes by the Saudi-led coalition against Houthi command targets in Sanaa and elsewhere in Yemen.",
+   "Potential Houthi projectile or drone launches aimed at Riyadh, including commercial towers and Aramco sites.",
+   "Further UKMTO reports of maritime interdictions or tanker strikes off Fujairah and Dibba.",
+   "Official US military findings regarding the cause of the F-16 crash near the Strait of Hormuz.",
+   "Escalation of pro-Hezbollah demonstrations and road closures in Beirut over the disarmament legal challenge."
   ],
   "questions": [
-   "What specific munitions were used to strike commercial tankers off the UAE's eastern coastline?",
-   "Will Houthi forces execute attempted long-range strikes against Aramco assets in Riyadh following the Farasan port operation?",
-   "Does the Lebanese cabinet intend to continue anti-smuggling enforcement given escalating street unrest in Beirut?"
+   "Will the IRGC expand physical interdictions and seizures of commercial tankers transiting the Strait of Hormuz under claims of route violations?",
+   "How will Saudi air defence forces adapt if Houthi attacks shift focus toward high-profile urban and corporate targets in Riyadh?"
   ],
   "sources": [
    {
-    "t": "The National: Middle East latest: Houthi rebels strike Saudi Red Sea island port",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/live-iran-war-houthi-rebels-strike-red-sea-port-saudi-arabia/"
+    "t": "Al Jazeera English: Five oil tankers catch fire in Strait of Hormuz, Iran says",
+    "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera English: Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
-    "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition?traffic_source=rss"
-   },
-   {
-    "t": "The National: Saudi-led coalition launches response as Houthis threaten strikes targeting Riyadh",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/saudi-led-coalition-launches-response-as-houthis-threaten-strikes-targeting-riyadh/"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Coalition Launches Decisive Military Response to Houthi Attacks",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQUo2OWstclh2XzFneG16U0oyNWR4VWtLendqOE9uamZaM0k4cnk0Rk42a2tOUUU3WWNyeXZfY0RTN3QycjFmdUNMeGdpalo1a0JqaDRMdmlNRE1NeEJiZk9DNUxJMGZIRzZzdVcwaUs5bTZZcHcxenZlR2JROFhIOVJ1aHplZ3gtUlhQMURhblVTUlRNaHpKX0o1bi1lYW1oU2c?oc=5"
-   },
-   {
-    "t": "AP News (via Google News): Saudi Arabia accuses Houthis of port attack, and other Mideast news",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdlJXTGVNWkpUOWtUU0NBMG55aGFkQXNLeXpVVVpoLWZldDd4MGVpTmxqQUF1UEVuMmMtdGtveHJPNDdrN2FDa3BwYzUyUTVpVjdMUG9Oa0hYcVVYXzZkMExrZVlZa2w1UE13M0s5UDRUdGdDY1JfRVg1Z3dBaXc0cld2cXlnanR4ZFZGNUxqUFZraHNyeUVIRzJPQTF2Qnl6U3dUZjlVbG5vbllxR1E?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Coalition: Air Defenses Destroy Ballistic Missile, UAV Launched by the Houthis Toward Riyadh Region",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa05hSi1hbmE1M3RxY2w5TnE4d2ljdS1yQllKbEo1cE5WTWY5aDY0LXFPS2d6eW9pYUhkSW9wUXdhN2gyOXVhRU56a1hQZkFPOU1Ib0NBSzBnNWltdGxJcDNOeFZyaVpIbms3SEZNM2szenN5TlZ3WURkMEhZMVpCT3QxYlJZU0dlLXVyQXM1Y216Wl9zTWRkS0lQSVRobkRjcnIyb0ZHS2tXbkdTUmlULUc5TWg0YnpPWnphS2M0OWo?oc=5"
-   },
-   {
-    "t": "L'Orient Today (via Google News): Houthis announce they will strike skyscraper and Aramco headquarters in Riyadh",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcGxBbnNuYUEzU2VxRVl4NzNQdkZHMGIyUmFacjlDR0ExRGNKVnBBT1NnUzE3Z05Pcm1Hc0pIbzBHZHB6ZEtvMUszdW9wRjcwemVqc0g2UDV0c1ZiT0JMUmhLeTg2d0xVelBRR043dFM4WS02eTZGRmF5aWxlTERmOHVLTmtVZW1DSDg0TTN5aVJPT0RFbUNSWF92WjhhQ0lnQ1VwMGdzNHpnbnlGRFdSUDJ3VkF1UXdLdk5JR0Y5ZWE4dWQ0Vk5qdnpzNA?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: How are ships getting through Bab al-Mandeb despite Houthi threat?",
-    "url": "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat?traffic_source=rss"
+    "t": "gCaptain: Tanker Struck By Unidentified Projectile Off UAE",
+    "url": "https://gcaptain.com/tanker-struck-by-unidentified-projectile-off-uae/"
    },
    {
     "t": "UKMTO: UKMTO #233 · Suspicious Activity · Gulf of Oman",
@@ -217,8 +177,24 @@
     "url": "https://www.ukmto.org/recent-incidents#edb3fbfd-8a84-426d-8d6a-271d29ebc4ff"
    },
    {
+    "t": "Al Jazeera English: Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss"
+   },
+   {
     "t": "Gulf News: Middle East conflict: Key developments UAE residents need to know this evening, December 5",
     "url": "https://gulfnews.com/world/mena/middle-east-conflict-key-developments-uae-residents-need-to-know-this-evening-december-5-1.500772548"
+   },
+   {
+    "t": "gCaptain: Hormuz Disruption To Delay Qatar’s North Field Expansion",
+    "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/"
+   },
+   {
+    "t": "Gulf News: Iranian missile or friendly fire? Mystery deepens over downed US F-16",
+    "url": "https://gulfnews.com/world/mena/iranian-missile-or-friendly-fire-mystery-deepens-over-downed-us-f-16-1.500772747"
+   },
+   {
+    "t": "Al Jazeera English: As F-16 downed near Hormuz, how many US aircraft impacted in Iran war?",
+    "url": "https://www.aljazeera.com/news/2026/12/5/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war?traffic_source=rss"
    },
    {
     "t": "France 24: Is friendly fire to blame for the US F-16 crash in the Strait of Hormuz?",
@@ -233,12 +209,36 @@
     "url": "https://www.france24.com/en/trump-says-pilot-rescued-after-us-f-16-crashes-in-strait-of-hormuz"
    },
    {
-    "t": "Financial Times: US pilot rescued after F-16 fighter jet downed near Iran",
-    "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1"
+    "t": "The National: Middle East latest: Houthi rebels strike Saudi Red Sea island port",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/live-iran-war-houthi-rebels-strike-red-sea-port-saudi-arabia/"
    },
    {
-    "t": "Reuters (via Google News): Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaHhYU2NwVE90SDg5M2owU3EtRmRjZkhEaTVIc1JRQXlzNjhVa3AySVJuU1Y2WFNBRW9NODU0cFZKZEQ2cHY2MHJvWVhlRldXSE1wY0NOR253YzZXeG03ejlxSVpqZ1JkQ04tbEMtZkM2QXIwRFgzUjNZV1ZVa1VIM0J0dWpXa3MwbWxaM0tWbHdUeVF3MU9FYVhEZ3U1VnlTSmY2cWZnbllUTnAtdUJBeEZUU2JUTVVZRE03LTlDaE83OFNKWEoxYlQ5d1RLVldWTDUw?oc=5"
+    "t": "Al Jazeera English: Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
+    "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition?traffic_source=rss"
+   },
+   {
+    "t": "Gulf News: Saudi-led coalition launches decisive military response against Houthis",
+    "url": "https://gulfnews.com/world/gulf/saudi/saudi-led-coalition-launches-decisive-military-response-against-houthis-1.500772666"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Coalition: Air Defenses Destroy Ballistic Missile, UAV Launched by the Houthis Toward Riyadh Region",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa05hSi1hbmE1M3RxY2w5TnE4d2ljdS1yQllKbEo1cE5WTWY5aDY0LXFPS2d6eW9pYUhkSW9wUXdhN2gyOXVhRU56a1hQZkFPOU1Ib0NBSzBnNWltdGxJcDNOeFZyaVpIbms3SEZNM2szenN5TlZ3WURkMEhZMVpCT3QxYlJZU0dlLXVyQXM1Y216Wl9zTWRkS0lQSVRobkRjcnIyb0ZHS2tXbkdTUmlULUc5TWg0YnpPWnphS2M0OWo?oc=5"
+   },
+   {
+    "t": "The National: Saudi-led coalition launches response as Houthis threaten strikes targeting Riyadh",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/saudi-led-coalition-launches-response-as-houthis-threaten-strikes-targeting-riyadh/"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Coalition Launches Decisive Military Response to Houthi Attacks",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQUo2OWstclh2XzFneG16U0oyNWR4VWtLendqOE9uamZaM0k4cnk0Rk42a2tOUUU3WWNyeXZfY0RTN3QycjFmdUNMeGdpalo1a0JqaDRMdmlNRE1NeEJiZk9DNUxJMGZIRzZzdVcwaUs5bTZZcHcxenZlR2JROFhIOVJ1aHplZ3gtUlhQMURhblVTUlRNaHpKX0o1bi1lYW1oU2c?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: How are ships getting through Bab al-Mandeb despite Houthi threat?",
+    "url": "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat?traffic_source=rss"
+   },
+   {
+    "t": "L'Orient Today (via Google News): Houthis announce they will strike skyscraper and Aramco headquarters in Riyadh",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcGxBbnNuYUEzU2VxRVl4NzNQdkZHMGIyUmFacjlDR0ExRGNKVnBBT1NnUzE3Z05Pcm1Hc0pIbzBHZHB6ZEtvMUszdW9wRjcwemVqc0g2UDV0c1ZiT0JMUmhLeTg2d0xVelBRR043dFM4WS02eTZGRmF5aWxlTERmOHVLTmtVZW1DSDg0TTN5aVJPT0RFbUNSWF92WjhhQ0lnQ1VwMGdzNHpnbnlGRFdSUDJ3VkF1UXdLdk5JR0Y5ZWE4dWQ0Vk5qdnpzNA?oc=5"
    },
    {
     "t": "AP News (via Google News): Iran says war with US remains volatile as leaders at Doha Forum voice frustration",
@@ -253,20 +253,16 @@
     "url": "https://www.aljazeera.com/news/2026/12/5/irans-araghchi-says-us-war-goals-have-failed-urges-negotiated-solution?traffic_source=rss"
    },
    {
-    "t": "Arab News (via Google News): Leaders at Doha Forum voice frustration as US-Iran war and Gaza strikes drag on",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQeFpycXBpeXU4NE9zUFg3SGMzSlRwRXlYbll2cUxTeU13bmFBc2RKYjhDNXhGNUQ5U1FrSFpqTU10bkNPLTZkZ2p3Mm5mblFZcmdaWFdyUEVFcElwenRSdGw1WTNHQ3Nsemt6ZjhadGxZYUkyXzdxeDJrc3A1UHcybFVVN3ZCVnBXcjZfQnQ5UHJFcWdWdkpfNEYzZ0FJdUk2d1cyMGh1c3VYZ2pSSHhBRndOc00wY1dzTGlWdDVSdWFvZw?oc=5"
+    "t": "The Washington Post (via Google News): Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5"
    },
    {
-    "t": "The Washington Post (via Google News): Leaders at Doha Forum voice frustration as US-Iran war and Gaza strikes drag on",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWFBEUkNpcHpVcEo3WUN0ZnJ1bG1ldTdjS296OC1fMnBzYWNiSWdLSTBtOVdwUDNkQV8taWc2NkZRZFZSQVBCaVdkTkpJN0JwYjAtSTNHWVhya3BqWnRPOFBkbUxVc0ExYWxESFdtbkVQTGFNSC05cHBjTFI3NTRScUJGSzNrS0R0Z3Y0endPb3JUcWNIT25NQmp1TVpVeFhBSUhZeTlTMm5qOFhkcVBoanhYa3lBY0RhSTg1WEJfM0NUQ3JVZUMyd2pB?oc=5"
+    "t": "Al Jazeera English: Hezbollah supporters block roads in protest over disarmament",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/hezbollah-supporters-block-roads-in-protest-over-disarmament?traffic_source=rss"
    },
    {
-    "t": "Gulf News: Donald Trump faces growing pressure over Iran war as shutdown looms",
-    "url": "https://gulfnews.com/world/americas/donald-trump-faces-growing-pressure-over-iran-war-as-shutdown-looms-1.500772431"
-   },
-   {
-    "t": "AP News (via Google News): Democrats see new leverage to restrict Trump’s war in Iran as a possible government shutdown looms",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTEw3bjZSdjRjdmlXT2lTSzlWNm1Vd0hqT2tGWllEcW1hWFphRXhjSWxvcHEyT2VIWlVicEZXTHZrUVpHNG9SV0RKVTNxWWNlN051Tm1GZ3lzOHQ0aWpxd3FCNHpHNmtWMDhQTExua1VPYzlnei00eldBemRmWmxacWJJNWhPXzRFeU5ycVByai1BNU45NnBmbmdrYXo0SEZPdXZwaUhqNkdhdUxRSlFBVw?oc=5"
+    "t": "The Times of Israel (via Google News): Belgian king meets UNIFIL chief in south Lebanon town where Israel struck Hezbollah",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQjJBQ1dxOUFfdWNkY1dBU2hqUVluY0JkTy12S3VSN1FXOG5ETXdpMG5yTXdGeWt3WV9PbURHdVY4d1pkNHJiYjZHd3pmRVRYbGdzOVVrV2M2WlUtaU9xdFpVZGk0Wk5HOEU0ZzJpcmRXX0ZvWHBrTUQ3VUJFSTdoNDFRejB5Nm5GTWhmWk0wa0xkWFBkUjYzQnZGUEdtOXNVUVZnMzdxOV9rM0hqRlIzOHV6WjjSAboBQVVfeXFMUG1HTEhRTmI0aVNaM0JFb08yUDdNWDVYTVh2bnhWNjVNZ05kRDl1RVZIMHpTS2xjRFpaVUpDUDZpZ0NDYjRPT0JoM3R3emM0cjFaNFlyMnJHZG55NGpCWGRhQmZLSGs0UzJSRFZKaE9pWmlCckZNajRPYXh0a0ZmMVhXMXpQaVB2VXh6RUs2Q1otLWdVNkxBOUhfM2o2RGZpZFdwM2VoVi11Mlp4eDd6LXhxYVZmblRvNVBn?oc=5"
    },
    {
     "t": "The National: From Hezbollah protests to Israeli strikes, Belgium’s king experiences Lebanon’s reality first-hand",
@@ -277,24 +273,16 @@
     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeTBfZGplanFYV0llTWluanpLZ3BYTGdVNmlfbWNJMENLUkp2VGZYOC1KaU5zQmVYcnM3TmkwYlVKRnAzdXhnRUNuNk9qN1VIcTl4N3FWdkcyYTdnVmJ6cXUwNFI5ckswcnRxLVlFSXd6ekhsWTNuOUJFZ3NOaklHY3hwMEViSm5NWC1wV2lpUXFyZTZDY2JxMzllNzRlMGVjWTZZZ29GSXBHZjhlaWxZakw0ZEV2ZmN1SE5nVElsTVVVdk5XRjhBcmFiT3JNakd2TWtEYkJ1NWJvUQ?oc=5"
    },
    {
-    "t": "Al Jazeera English: What’s next for Lebanon; could Hezbollah clash with the government?",
-    "url": "https://www.aljazeera.com/news/2026/12/5/whats-next-for-lebanon-could-hezbollah-clash-with-the-government?traffic_source=rss"
+    "t": "Al-Monitor: US defense chief presses for massive Pentagon spending boost",
+    "url": "https://www.al-monitor.com/originals/2026/12/us-defense-chief-presses-massive-pentagon-spending-boost"
    },
    {
-    "t": "France 24: Hezbollah supporters block Beirut roads and clash with Lebanese police over weapons case",
-    "url": "https://www.france24.com/en/hezbollah-supporters-block-beirut-roads-and-clash-with-lebanese-police-over-weapons-case"
+    "t": "Gulf News: Donald Trump faces growing pressure over Iran war as shutdown looms",
+    "url": "https://gulfnews.com/world/americas/donald-trump-faces-growing-pressure-over-iran-war-as-shutdown-looms-1.500772431"
    },
    {
-    "t": "The Times of Israel (via Google News): IDF publishes footage showing helicopters engaging 6 gunmen approaching border from Syria",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNc2pUS1pQYUpBUDRPSjlicVZWMzRGbDE1UzZ0aFVDMjQ0dGNpZzFacnhiYnc3SkRCQ2V3WWVoZV9GbFVWM082MzRVanpTNmVPbVg5SnpVa3VrR2hrbVVlck56NERKb2JKUkVmOUlYRFViS3B3c1ZTNHR0emZpRC0zTGJPOFFpajI2cnNaRzJvQzJYYjJZRTh0Nm9pOFJqRkdVbGpxVUJESS1yWmZGc0gzd0pSY0cteXl3TnE3czFHLWhuR2VfQUhKcVQ0ODQ2alR4?oc=5"
-   },
-   {
-    "t": "The Times of Israel (via Google News): IDF says it found rifles, explosives, RPG on bodies of 6 gunmen who neared border in Syria",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVHRmS1NQaVpYeFZIclBQOVl0U2J3RXBUWFBTZm1xNXlpaE9MN3l1eFBpc2hTMW5XTHVaSVdJMHNib1FyTW51dlhuUmJwUW5LOXozVF9MOUIwOGhDUmVSUTQ2a2NPMDV4eEdsOGg0V19FcjQ0MmgzcWtvZFFJV1BLWmdPb05UbEk2VGZKS0ZHTEJUbkJZY192UjlMV0d3Qld5V09pTWw4TkRQa2VQbHVfR094a0RlWklpM2dpWGxFR2xaNzh3LWJyekJtUm5qSDQ?oc=5"
-   },
-   {
-    "t": "The Times of Israel (via Google News): IDF said scanning site of clash in southern Syria, as unconfirmed report claims to identify gunmen",
-    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQamM5dFZOZmF2aWFDU3IwTzE0Rm1WOUdhSENjOFVWTmpOOHlGR05fbVpXVzdKUWE4M1IxRklHRFJub1hCMFZhanZtWjd6U044VnRZS0lGVEpCeUFPMFpyNDNTT3pRVGZBUXFteHBqZVRHaVVCeXdCRXNTOVRZOHdLZ3NnQkJRNEpWS1RTMFpLRFk1NWxMVk9PdWNVbVFmblNOT09VS0lKYWF2Ym5nVVlNdW4tZTRtd2ItbVNmZndDaV9xbXhnUC1fcUh1NmhHaEl2Y2sxUEJmQ2hCM0k?oc=5"
+    "t": "AP News (via Google News): Democrats see new leverage to restrict Trump’s war in Iran as a possible government shutdown looms",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTEw3bjZSdjRjdmlXT2lTSzlWNm1Vd0hqT2tGWllEcW1hWFphRXhjSWxvcHEyT2VIWlVicEZXTHZrUVpHNG9SV0RKVTNxWWNlN051Tm1GZ3lzOHQ0aWpxd3FCNHpHNmtWMDhQTExua1VPYzlnei00eldBemRmWmxacWJJNWhPXzRFeU5ycVByai1BNU45NnBmbmdrYXo0SEZPdXZwaUhqNkdhdUxRSlFBVw?oc=5"
    }
   ]
  },
