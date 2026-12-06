@@ -13,7 +13,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 | Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
 | Country risk | 20-country, six-dimension scorecards and country profiles | Target a full scorecard assessment weekly; review profiles as evidence changes | Compare complete releases. A partial candidate leaves the prior scorecard and its date in place. |
 | Markets and research | Commodities, calendar and research publications | Twice daily, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
-| Live TV | 13 regional and business broadcasters | Live | Privacy-enhanced YouTube embeds, muted until you press play, with ownership/funding labels. Direct broadcaster streams are opt-in for four channels only; some channels are link-out only |
+| Live TV | 12 regional and business broadcasters with live YouTube embeds, plus 3 link-out only (15 in the directory) | Live | Privacy-enhanced YouTube embeds, muted until you press play, with ownership/funding labels. Direct broadcaster streams are opt-in for three channels only (DW News, Al Jazeera English and Arabic); some channels are link-out only |
 
 **Methodology → Data freshness** shows the last published dates and expected cadence. Country risk and scenarios show their assessment dates on their own views. A recent feed check shows when collection ran, and dated observations show when the underlying data was recorded.
 
@@ -54,7 +54,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.
 - **20-country risk scorecards & deep links**: All 20 MENA economies scored across 6 weighted dimensions (political, security, macro, FX, energy, credit) with radar charts, country comparisons, PDF one-pagers, and shareable `#country/<ISO2>` URLs.
 - **16-theatre context**: Actors, redlines, leverage, dated analyst disagreements, and desk views across Hormuz, Iran, Red Sea, Levant, Gulf markets, Iraq, Lebanon, Sudan, Syria, OPEC+, Turkey, Horn of Africa, Libya, Eastern Med gas, Nile/GERD, and Maghreb.
-- **Live TV wall**: official YouTube embeds (youtube-nocookie, muted by default) with funding labels, scope-aware channel choice, and opt-in direct streams for four channels.
+- **Live TV wall**: official YouTube embeds (youtube-nocookie, muted by default) with funding labels, scope-aware channel choice, and opt-in direct streams for three channels.
 
 ## Files
 
@@ -66,7 +66,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 - `map.js`, `map-data.js`, `map.css` — the live map and its curated reference layers
 - `data/layers/cables.geojson` — undersea cables clipped to the region
 - `data/layers/gps.json` — rolling six-hour GPS interference estimate (`scripts/gps_scan.py`)
-- `scripts/fetch_feeds.py` — RSS headline collector & TV channel refresher (Python standard library only)
+- `scripts/fetch_feeds.py` — RSS headline collector; `scripts/refresh_tv.py` is the TV channel refresher (Python standard library only)
 - `scripts/sync_desk.py` — timestamp- and coverage-preserving `desk.json` synchroniser
 
 ## Standards & disclaimer

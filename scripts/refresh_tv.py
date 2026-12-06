@@ -5,7 +5,7 @@ Conservative by design:
 - The default playback path is the official YouTube embed. A channel is only
   marked `embeddable` when YouTube's public oEmbed endpoint answers 200 for the
   live video ID we found. 401/403 means embedding is disabled by the owner.
-- Direct HLS URLs are kept only for an explicit allowlist (France 24, DW and
+- Direct HLS URLs are kept only for an explicit allowlist (DW and
   Al Jazeera English/Arabic) and are an opt-in mode in the UI.
 - No request here bypasses a restriction: plain GETs with an honest User-Agent
   string, no cookies, no consent-cookie tricks, no proxies.
@@ -32,7 +32,6 @@ REWRITE_EVERY = timedelta(hours=6)  # avoid a commit on every run when nothing c
 HLS_ALLOWLIST = {
     "Al Jazeera English": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
     "Al Jazeera Arabic": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
-    "France 24 English": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
     "DW News": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
 }
 
@@ -55,10 +54,6 @@ CHANNELS = {
                             lang="English", funding="Israel-based, privately owned",
                             perspective="Israeli perspective; use as a counter-view to Qatar and Turkey",
                             site="https://www.i24news.tv/en/live"),
-    "Al Arabiya": dict(channel="UCahpxixMCwoANAftn6IxkTg", handle="AlArabiya", slot="gulf-ar",
-                       lang="Arabic", funding="Saudi-owned (MBC Group)",
-                       perspective="Saudi-aligned editorial line",
-                       site="https://www.alarabiya.net/live-stream"),
     "Al Hadath": dict(channel=None, handle="alhadath", slot="gulf-ar",
                       lang="Arabic", funding="Saudi-owned (MBC Group)",
                       perspective="Saudi-aligned; rolling conflict coverage",
@@ -71,14 +66,19 @@ CHANNELS = {
                          lang="English", funding="Commercial (Bloomberg LP)",
                          perspective="Markets and business focus",
                          site="https://www.bloomberg.com/live"),
-    "Asharq News": dict(channel="UCRJUVYt9gjg8MnlGacySUdg", handle="asharqnews", slot="markets",
-                        lang="Arabic", funding="Saudi-owned (SRMG), Bloomberg content partner",
-                        perspective="Saudi-owned; Arabic business and politics",
-                        site="https://asharq.com/live/"),
-    "France 24 English": dict(channel="UCQfwfsi5VrQ8yKZ-UWmAEFg", handle="France24_en", slot="intl",
-                              lang="English", funding="French state-funded",
-                              perspective="French public international broadcaster",
-                              site="https://www.france24.com/en/live"),
+    # Renamed from "Asharq News" (Asharq Business with Bloomberg rebranded, June 2026). Same 24/7 stream, same
+    # channel. Do not point this at @AsharqBusiness: its /live page serves Radio Asharq.
+    "Asharq Bloomberg": dict(channel="UCRJUVYt9gjg8MnlGacySUdg", handle="AsharqNews", slot="markets",
+                             lang="Arabic", funding="Saudi-owned (SRMG), Bloomberg content partner",
+                             perspective="Saudi-owned; Arabic business and markets, Bloomberg content (formerly Asharq News)",
+                             site="https://asharq.com/videos/live/"),
+    # The handle was confirmed one-directionally (the channel's About links to cnbcarabia.com, but the site does
+    # not link back). Owner to verify at https://www.youtube.com/@cnbcarabiaTV/about. The old handle
+    # CNBCArabia is a different, empty channel. No video ID is hard-coded: the refresher finds the live one.
+    "CNBC Arabia": dict(channel="UCsHdPPJXT-yKVTLGkn3DSvQ", handle="cnbcarabiaTV", slot="markets",
+                        lang="Arabic", funding="Commercial; CNBC franchise (Middle East Business News, Dubai)",
+                        perspective="Dubai-based Arabic business channel; Gulf markets focus",
+                        site="https://www.cnbcarabia.com/"),
     "DW News": dict(channel="UCknLrEdhRCp1aegoMqRaCZg", handle="dwnews", slot="intl",
                     lang="English", funding="German state-funded",
                     perspective="German public international broadcaster",
@@ -95,9 +95,6 @@ CHANNELS = {
 
 # Link-out only: never embedded, never given an HLS URL.
 LINK_OUT = {
-    "CNBC Arabia": dict(handle="CNBCArabia", slot="markets", lang="Arabic", funding="Commercial (CNBC)",
-                        perspective="Gulf markets; no embeddable live stream verified",
-                        site="https://www.cnbcarabia.com/"),
     "CNBC International": dict(handle="CNBCi", slot="markets", lang="English", funding="Commercial (CNBC)",
                                perspective="YouTube embedding is disabled by the owner",
                                site="https://www.cnbc.com/live-tv/"),

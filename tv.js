@@ -15,17 +15,19 @@
 
   const SLOT_LABEL = { "regional-en": "Regional (English)", "gulf-ar": "Gulf (Arabic)", markets: "Markets", intl: "International" };
   const SLOT_ORDER = ["regional-en", "gulf-ar", "markets", "intl"];
-  const DEFAULT_SLOTS = ["Al Jazeera English", "Al Arabiya", "Bloomberg TV", "France 24 English"];
+  const DEFAULT_SLOTS = ["Al Jazeera English", "CNBC Arabia", "Bloomberg TV", "Asharq Bloomberg"];
+  // Channels removed or renamed in the catalogue. Saved walls are rewritten through this map (keep in step with index.html).
+  const TV_RENAMED = { "France 24 English": "Asharq Bloomberg", "Al Arabiya": "CNBC Arabia", "Asharq News": "Asharq Bloomberg" };
   const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
   const STORE_KEY = "menaTv.v1";
   const STALE_MS = 12 * 36e5; // stream check older than this is shown as "dated"
 
   // Scope -> preferred channels (first usable wins) and the wire headlines that go with it.
   const SCOPES = {
-    all: { label: "Region", channels: ["Al Jazeera English", "TRT World", "France 24 English"], theatres: null },
-    hormuz: { label: "Hormuz", channels: ["Al Jazeera English", "France 24 English"], theatres: ["hormuz", "iran", "gulf"], re: /hormuz|persian gulf|tanker|iran/i },
+    all: { label: "Region", channels: ["Al Jazeera English", "TRT World", "DW News"], theatres: null },
+    hormuz: { label: "Hormuz", channels: ["Al Jazeera English", "Asharq Bloomberg"], theatres: ["hormuz", "iran", "gulf"], re: /hormuz|persian gulf|tanker|iran/i },
     redsea: { label: "Red Sea & Suez", channels: ["Al Hadath", "Al Jazeera Arabic", "Al Jazeera English"], theatres: ["redsea"], re: /red sea|houthi|suez|bab el|aden|yemen/i },
-    sanctions: { label: "Gulf sanctions", channels: ["Bloomberg TV", "Asharq News", "Al Jazeera English"], theatres: null, tag: "Sanctions", re: /sanction|ofac|treasury|designat/i },
+    sanctions: { label: "Gulf sanctions", channels: ["Bloomberg TV", "Asharq Bloomberg", "CNBC Arabia", "Al Jazeera English"], theatres: null, tag: "Sanctions", re: /sanction|ofac|treasury|designat/i },
     levant: { label: "Levant", channels: ["Al Jazeera English", "i24NEWS English"], theatres: ["levant", "lebanon", "syria"], re: /lebanon|syria|gaza|israel|hezbollah/i },
   };
 
@@ -57,19 +59,49 @@
   };
 
   /* ---------- state ---------- */
+  // Apply the rename map, drop duplicates (a duplicate takes the first default not already used) and pad to four.
+  function migrateSlots(arr) {
+    const src = Array.isArray(arr) ? arr : [];
+    const used = new Set();
+    const out = DEFAULT_SLOTS.map((d, i) => {
+      let n = typeof src[i] === "string" ? src[i] : d;
+      n = TV_RENAMED[n] || n;
+      if (used.has(n)) n = DEFAULT_SLOTS.find((x) => !used.has(x)) || d;
+      used.add(n);
+      return n;
+    });
+    return out;
+  }
   function loadPrefs() {
     const saved = store.get(STORE_KEY, null);
     if (saved && typeof saved === "object") {
       if (saved.mode === "direct" || saved.mode === "youtube") st.mode = saved.mode;
-      if (Array.isArray(saved.slots)) st.slots = DEFAULT_SLOTS.map((d, i) => (typeof saved.slots[i] === "string" ? saved.slots[i] : d));
+      if (Array.isArray(saved.slots)) {
+        st.slots = migrateSlots(saved.slots);
+        if (JSON.stringify(st.slots) !== JSON.stringify(saved.slots)) savePrefs();
+      }
       if (typeof saved.autoScope === "boolean") st.auto = saved.autoScope;
       return;
     }
     // Migrate the legacy keys once. An explicit "hls" choice becomes the opt-in direct mode.
     const oldMode = store.get("menaTvMode", null), oldWall = store.get("menaTvWall", null);
     if (oldMode === "hls") st.mode = "direct";
-    if (Array.isArray(oldWall)) st.slots = DEFAULT_SLOTS.map((d, i) => (typeof oldWall[i] === "string" ? oldWall[i] : d));
+    if (Array.isArray(oldWall)) st.slots = migrateSlots(oldWall);
     if (oldMode || oldWall) savePrefs();
+  }
+  // A saved slot whose channel is no longer in tv.json falls back to a default that is (guards future removals).
+  function guardSlots() {
+    if (!names().length) return;
+    const used = new Set();
+    let changed = false;
+    st.slots = st.slots.map((n, i) => {
+      if (info(n) && !used.has(n)) { used.add(n); return n; }
+      const r = [DEFAULT_SLOTS[i], ...DEFAULT_SLOTS, ...names()].find((x) => info(x) && !used.has(x));
+      changed = true;
+      if (r) { used.add(r); return r; }
+      return n;
+    });
+    if (changed) savePrefs();
   }
   const savePrefs = () => store.set(STORE_KEY, { mode: st.mode, slots: st.slots, autoScope: st.auto });
 
@@ -191,8 +223,12 @@
     const old = Date.now() - Date.parse(c.checkedAt) > STALE_MS || c.stale;
     return `<span class="tv-checked${old ? " dated" : ""}" data-tv-checked title="${esc(fmtChecked(c.checkedAt))}">${old ? "Dated: checked " : "Checked "}${esc(age(c.checkedAt))} ago</span>`;
   }
+  function directTitle() {
+    const n = names().filter(canHls);
+    return n.length ? `Opt-in. Direct streams are offered only for ${n.join(", ")}.` : "Opt-in. No channel offers a direct stream right now.";
+  }
   function modeToggle() {
-    return `<div class="tv-modes" role="group" aria-label="Playback source"><button class="btn sm" type="button" data-tv-mode="youtube" aria-pressed="${st.mode === "youtube"}">YouTube embed</button><button class="btn sm" type="button" data-tv-mode="direct" aria-pressed="${st.mode === "direct"}" title="Opt-in. Only France 24, DW and Al Jazeera offer direct streams.">Direct stream (opt-in)</button></div>`;
+    return `<div class="tv-modes" role="group" aria-label="Playback source"><button class="btn sm" type="button" data-tv-mode="youtube" aria-pressed="${st.mode === "youtube"}">YouTube embed</button><button class="btn sm" type="button" data-tv-mode="direct" aria-pressed="${st.mode === "direct"}" title="${esc(directTitle())}">Direct stream (opt-in)</button></div>`;
   }
   function chanOptions(sel) {
     const by = {};
@@ -398,7 +434,7 @@
   }
   async function loadTv() {
     const tv = await getJson("data/tv.json", 3e5);
-    if (tv?.channels) { st.tv = tv; st.loadedAt = Date.now(); }
+    if (tv?.channels) { st.tv = tv; st.loadedAt = Date.now(); guardSlots(); }
     return !!st.tv;
   }
   async function loadSide() {
