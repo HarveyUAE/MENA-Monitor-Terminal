@@ -1,35 +1,69 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T14:30:47Z",
- "expiresAt": "2026-12-06T17:30:47Z",
+ "generatedAt": "2026-12-06T15:31:53Z",
+ "expiresAt": "2026-12-06T18:31:53Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Tanker Struck off UAE Coast as Regional Hostilities Pressure Markets",
+  "watch": {
+   "headline": "Israel coalition talks intersect with regional security proposal",
    "what": {
-    "text": "Iran International reports a tanker anchored off the UAE coast was struck by an unknown projectile, while Reuters reports Saudi-Houthi hostilities have weighed on most Gulf markets.",
+    "text": "The National reported Gadi Eisenkot's coalition talks faced unresolved issues near his deadline, while Asharq Al-Awsat reported Sharaa opened the door to a security deal contingent on a new Israeli government.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If maritime attacks near UAE anchorages recur alongside ongoing hostilities, commercial shipping insurance rates could rise and investor sentiment across Gulf bourses could weaken further.",
+    "text": "If an Israeli coalition forms, bilateral discussions on security arrangements could potentially proceed, whereas ongoing political gridlock could stall diplomatic engagement.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Further incident updates from UKMTO regarding the targeted tanker and performance reports from Gulf equity markets.",
+    "text": "Political announcements on unresolved coalition disputes before Eisenkot's 28-day negotiation window expires will indicate if a new administration takes office.",
     "refs": [
-     0,
-     2
+     0
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Gulf shipping security incidents and regional market pressures",
+   "what": {
+    "text": "Middle East Eye cited UKMTO reporting a tanker off Khor Fakkan was struck by a projectile, while DW reported Iran's Revolutionary Guards claimed hitting five tankers in the Strait of Hormuz.",
+    "refs": [
+     3,
+     4
+    ]
+   },
+   "why": {
+    "text": "If attacks on Gulf shipping persist, heightened maritime risks could raise transit costs and, alongside regional hostilities, exert further downward pressure on regional bourses.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent incident notices from UKMTO will clarify whether physical strikes on regional commercial shipping are expanding.",
+    "refs": [
+     3
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/06/eisenkots-talks-with-ultra-orthodox-party-keep-israel-waiting-for-new-government/",
+   "title": "Eisenkot's talks with ultra-Orthodox party keep Israel waiting for new government",
+   "publisher": "The National",
+   "publishedAt": "2026-12-06T14:56:36Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa1ZOVDQxMXpUNTFhbkZ4SnkyV05nVlhlOEZvZ0NrSHZ2ZnZCSkhaOS1vUW05WVJ1RDQ0aVk0YjlsVWtzcG1HS2xkVW9XVF9tSnNEVTFZcGxoWDhoUTlscVRoVnR6Q1ROanRwRkhJSWl5dExDWVhBdkhUZ0liVXpIM0RZOFdKczgzQ3IxVDlubVlpXzI0NjlVMFFZSEFxNG5RYWwyMENyVi1RTnp4WjYzTUppYTBWcFVr?oc=5",
+   "title": "Sharaa Opens Door to Security Deal with Israel, Contingent on Formation of New Israeli Government",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-06T14:00:53Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUXpEd2hwQ1BXenNYTm54V0VtTGEyRl9tTU5kN1RJdUJIM09vYlYtZlY4Z1pQNHNUZnR5ZlhqcXpVdl9KQW9mVHRVYUdUVUlLWU1jVmtSNmN6dXZsV2ZLOHFjd1dQVE1xVEQ0aDJTZnBPVEw2aEpGU3cwRWNpc1hwdWRiQzFsU3VvOE5yUkh6UWx0NVhQQ1FWSUJBbFk3WXJ1T0tGdw?oc=5",
    "title": "Saudi-Houthi hostilities weigh on most Gulf markets",
@@ -37,16 +71,16 @@
    "publishedAt": "2026-12-06T13:19:44Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBGMnRzS0hGcWt6UFV1MVd6YUI5XzNUVV8xeHBfUTNISnQ5ZVJ0WFJlbXAySWZhZkVNdi1NX3AxT2VMa3JPd2o1WURVNS0?oc=5",
-   "title": "Tanker struck by unknown projectile while at anchor off UAE coast, UKMTO says",
-   "publisher": "Iran International (via Google News)",
-   "publishedAt": "2026-12-06T12:20:17Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-struck-uaes-khor-fakkan-ukmto",
+   "title": "Tanker struck off UAE's Khor Fakkan: UKMTO",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T12:45:30Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#7de1a076-bf15-4567-b885-9ad7fcc860a0",
-   "title": "UKMTO #234 · Attack · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-06T12:00:38Z"
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
+   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
+   "publisher": "DW (via Google News)",
+   "publishedAt": "2026-12-06T12:38:41Z"
   }
  ]
 }
