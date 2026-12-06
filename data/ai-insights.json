@@ -1,59 +1,71 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T16:30:47Z",
- "expiresAt": "2026-12-06T19:30:47Z",
+ "generatedAt": "2026-12-06T17:29:38Z",
+ "expiresAt": "2026-12-06T20:29:38Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Saudi-Iran talks held amid projectile strikes on Riyadh",
+   "headline": "Gulf security tested by projectile strike on Riyadh tower",
    "what": {
-    "text": "Saudi Arabia and Iran met in Doha on regional security, per The New Arab, as the Saudi coalition confirmed a projectile struck Riyadh's Al Faisaliah Tower, per Gulf News.",
+    "text": "Gulf News reported the Saudi-led coalition confirmed a projectile struck a Riyadh tower, which Middle East Eye reported Yemen's Houthis claimed as a direct hit.",
+    "refs": [
+     0,
+     3
+    ]
+   },
+   "why": {
+    "text": "If cross-border strikes continue, diplomatic overtures could stall after Riyadh demanded Iran cease hostile actions against Saudi Arabia, as cited by Middle East Eye.",
     "refs": [
      1,
      3
     ]
    },
-   "why": {
-    "text": "If cross-border strikes persist, Saudi demands for concrete action rather than words could stall dialogue with Tehran and prompt accelerated regional defense measures.",
-    "refs": [
-     3,
-     4
-    ]
-   },
    "watch": {
-    "text": "Subsequent statements from Saudi officials or Doha Forum participants will show whether bilateral engagement continues despite intensifying attacks.",
+    "text": "Future official coalition communiques or Saudi diplomatic statements regarding attacks on Riyadh will test whether regional security tensions escalate further.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Tanker mine strike adds to Strait of Hormuz transit disruptions",
+   "headline": "Tanker mine incident east of Hormuz highlights maritime risk",
    "what": {
-    "text": "Iran's army said a tanker hit a mine east of Hormuz, Asharq Al-Awsat reported, as OilPrice reported that Strait of Hormuz closures and trade limits are altering global energy.",
+    "text": "Asharq Al-Awsat reported the Iranian army said a tanker hit a mine east of Hormuz, while OilPrice noted global energy shifts following Strait of Hormuz transit limits.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    },
    "why": {
-    "text": "Persistent waterway hazards could further restrict crude transit through Persian Gulf chokepoints and accelerate structural shifts in international energy supply chains.",
+    "text": "If sea mines and transit limitations around the strait persist, international energy supply chains and regional maritime transport routes could see ongoing disruption.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Further announcements by shipping operators, navies, or Iranian military authorities regarding navigation conditions east of the Strait of Hormuz.",
+    "text": "Subsequent maritime security notices or official statements from regional authorities on Hormuz navigation would clarify the operational risks facing commercial shipping.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-claim-attack-riyadhs-faisaliah-tower",
+   "title": "Houthis claim attack on Riyadh’s Faisaliah Tower",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T17:27:11Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-arabia-seeks-partnership-iran-demands-action-and-not-just-words",
+   "title": "Saudi Arabia seeks partnership with Iran but demands action and 'not just words'",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T16:59:16Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcXBxQWJWcVlFWE5tRVJJRjJGVFVjQVI4Nkd5VWFrM3hTR3FjNU54NFA4aDZkLWFzMFlIUlk1aVlmV0RQMHFUaTlfTkZnTGpTcWczVFpPOFdldHZKVm1sYWtObUNBUFZJTmpMbWdmeW9vdHQ1YkgyUVFybkp1WmJyU194VlZFRkRUbUJtX195U0s?oc=5",
    "title": "Iranian Army Says Tanker Hits Mine East of Hormuz",
@@ -71,18 +83,6 @@
    "title": "How the Iran War Is Permanently Reshaping Global Energy Markets",
    "publisher": "OilPrice",
    "publishedAt": "2026-12-06T16:00:00Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/iran-saudi-top-diplomats-meet-doha",
-   "title": "Iran, Saudi top diplomats meet in Doha",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-06T15:41:49Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/news/saudi-arabia-seeks-partnership-iran-demands-action-and-not-just-words",
-   "title": "Saudi Arabia seeks partnership with Iran but demands action and 'not just words'",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T15:36:18Z"
   }
  ]
 }
