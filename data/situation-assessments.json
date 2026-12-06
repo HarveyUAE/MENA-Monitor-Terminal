@@ -376,27 +376,6 @@
     "refs": []
    }
   },
-  "2eb7057627e623701fad": {
-   "evidenceVersion": "bb60459fb22cc10e45f7",
-   "generatedAt": "2026-12-02T14:15:31Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "France 24 reported that Pakistan deployed troops to Saudi Arabia as Yemen's Houthis threatened to strike Red Sea ports in response to what they described as a Saudi attack on a port under their control.",
-    "refs": [
-     "a1194b3eed9bfd64427c"
-    ]
-   },
-   "why": {
-    "text": "Threats against Red Sea ports could elevate operational risks for commercial shipping and may disrupt maritime transit and energy logistics in the region.",
-    "refs": [
-     "a1194b3eed9bfd64427c"
-    ]
-   },
-   "watch": {
-    "text": "Watch for reports of attempted strikes on Red Sea port infrastructure or further military escalations between Houthi forces and Saudi Arabia.",
-    "refs": []
-   }
-  },
   "a8dd11c7d96d9a3228b4": {
    "evidenceVersion": "f63bd8d63304d3f9cb39",
    "generatedAt": "2026-12-02T14:47:16Z",
@@ -1031,6 +1010,42 @@
      "text": "The IRGC claim that five tankers exploded near the Strait of Hormuz bears directly on monitoring tankers struck in the waterway (7c73ad2b0527757224c1).",
      "refs": [
       "7c73ad2b0527757224c1"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "0614564b2eac441ee288": {
+   "evidenceVersion": "1b3f650e1406ecd5a3bd",
+   "generatedAt": "2026-12-06T10:31:38Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that tankers are on fire in the Strait of Hormuz, Houthi drones were destroyed, and top diplomats from six nations met in Doha calling for intensified diplomacy to de-escalate tensions.",
+    "refs": [
+     "ebc15caf0b082e4105be"
+    ]
+   },
+   "why": {
+    "text": "Vessel fires in the Strait of Hormuz could disrupt maritime traffic through a critical energy chokepoint, while diplomatic talks in Doha may signal efforts to contain broader regional escalation.",
+    "refs": [
+     "ebc15caf0b082e4105be"
+    ]
+   },
+   "watch": {
+    "text": "Watch for details identifying the affected tankers and any maritime security advisories or transit halts issued for the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR",
+     "QA"
+    ],
+    "note": {
+     "text": "Reports of tankers on fire in the Strait of Hormuz directly bear on tracking maritime strikes in the waterway [ebc15caf0b082e4105be].",
+     "refs": [
+      "ebc15caf0b082e4105be"
      ]
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
