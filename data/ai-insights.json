@@ -1,88 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T01:45:44Z",
- "expiresAt": "2026-12-06T04:45:44Z",
+ "generatedAt": "2026-12-06T02:45:43Z",
+ "expiresAt": "2026-12-06T05:45:43Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Saudi-Iran De-escalation Talks Strained by Houthi Clashes",
+   "headline": "Clashes Erupt in Beirut Over Hezbollah's Weapons",
    "what": {
-    "text": "Iranian and Saudi foreign ministers met in Doha to urge de-escalation amid intensifying Houthi-Saudi clashes, Middle East Eye reported, as Iran warned of fresh conflict, according to Gulf News.",
+    "text": "Al Jazeera reported over 80 Lebanese security personnel were injured in protests, while The Washington Post reported Hezbollah's leader vowed more demonstrations following clashes over the group's arms.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "Rising clashes could undermine bilateral dialogue and complicate security coordination if regional cross-border hostilities widen, according to developments reported by Middle East Eye and Gulf News.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Further official readouts from Saudi and Iranian foreign ministries or additional military incident updates from the Saudi-led coalition, Middle East Eye reported.",
+    "text": "If street mobilization and road blockades persist across Beirut, Lebanese state security forces could face severe strain, potentially heightening domestic political instability.",
     "refs": [
      0,
      2
     ]
+   },
+   "watch": {
+    "text": "Subsequent statements from Hezbollah leadership on protest activity and official Lebanese security casualty updates will indicate whether the confrontations are expanding.",
+    "refs": [
+     0,
+     1
+    ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Fires and LNG Expansion Delays Press Gulf Energy",
+   "headline": "Hormuz Shipping Disruptions Delay Qatari Gas Project",
    "what": {
-    "text": "Iran's Revolutionary Guards reported hitting tankers ablaze in the Strait of Hormuz, while Qatar announced shipping disruptions would delay its North Field gas project, DW and gCaptain reported.",
+    "text": "Iran said five tankers caught fire in the Strait of Hormuz, per Middle East Eye, while gCaptain reported Qatar delayed part of its North Field gas expansion because of shipping disruptions in the strait.",
     "refs": [
-     4,
-     6
+     3,
+     5
     ]
    },
    "why": {
-    "text": "Continued maritime incidents could disrupt liquefied natural gas project timelines and restrict trade transit if shipping risks through Hormuz persist, based on reporting by gCaptain and Middle East Eye.",
+    "text": "If passage through the Strait of Hormuz remains disrupted, regional gas development schedules could face prolonged delays and commercial maritime traffic could encounter heightened transit risks.",
     "refs": [
-     3,
-     6
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Subsequent shipping transit notices in the Strait of Hormuz and diplomatic follow-ups on maritime security discussed by Qatar's emir, Arab News and gCaptain reported.",
+    "text": "Further project status updates from QatarEnergy and maritime security notices regarding Strait of Hormuz shipping will show the extent of operational delays.",
     "refs": [
-     5,
-     6
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/araghchi-prince-faisal-call-preventing-escalation-insecurity",
-   "title": "Araghchi, Prince Faisal call for 'preventing escalation of insecurity'",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T01:27:50Z"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss",
+   "title": "Grenade injures Lebanese security forces during Hezbollah protests",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-06T02:19:56Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/all-negotiations-with-the-us-have-ended-up-with-war-iran-warns-of-fresh-conflict-1.500772748",
-   "title": "‘All negotiations with the US have ended up with war’: Iran warns of fresh conflict",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-06T01:19:00Z"
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5",
+   "title": "Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-06T02:01:57Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-air-defences-intercept-houthi-drone-over-riyadh",
-   "title": "Saudi-led coalition air defences intercept Houthi drone over Riyadh region",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T00:57:56Z"
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQVmJUUUY0d1NmMFFCXzNKZ2tNU3dyaE9mLVBVLV83UnhpRTFYUldQYkItNWh1SWxVMElramdYLUhqU01rYUk4ZGNqNDVmMWFrQm1mRGhTR1FkSTMzSE9ZWWl5ckwwb1lDRG9WREx5RU9xRGlLejdWZk1BdWdmR2dHTTlMNmRra005TGZ1b2dBSVg2X194NU1Jb2hBb0Q4UzlUSjBFdGtXVUJjUjhjbVFsRGlyYktKMnVQMHBEWnhKNXl6Nll0MEJ5WTQ1QjdwcldZVi1rVmlpQ2NCWmM2elg2RmVoSzVOZXVJc2MzbzA1TGI?oc=5",
+   "title": "Hezbollah supporters block main roads and clash with Lebanese security forces in Beirut for fifth day",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-06T01:08:00Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-five-tankers-using-unauthorised-route-catch-fire-hormuz",
    "title": "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz",
    "publisher": "Middle East Eye",
    "publishedAt": "2026-12-06T00:01:16Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
-   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
-   "publisher": "DW (via Google News)",
-   "publishedAt": "2026-12-05T22:20:58Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPY1QtTXc1VTN3aFVxLUtwVzE2Q2Z6OUVFZDNBMTRxZXlBcUptN2VYc0NOVUx6ZnE2NndqX19zZ0VyQmlSQUthNGQyY1FQVWtxb2syQl91UXU1YXl5Snl1WHlLdGE5QUhTc1UtZUM1Q1c1bVNtVnhkaXc3dE9xazR3UFdVMEZDSlNOTHJiNThLak54NU00MUF0am93bnh4dDFObUJV?oc=5",
