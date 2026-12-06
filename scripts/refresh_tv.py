@@ -72,9 +72,9 @@ CHANNELS = {
                              lang="Arabic", funding="Saudi-owned (SRMG), Bloomberg content partner",
                              perspective="Saudi-owned; Arabic business and markets, Bloomberg content (formerly Asharq News)",
                              site="https://asharq.com/videos/live/"),
-    # The handle was confirmed one-directionally (the channel's About links to cnbcarabia.com, but the site does
-    # not link back). Owner to verify at https://www.youtube.com/@cnbcarabiaTV/about. The old handle
-    # CNBCArabia is a different, empty channel. No video ID is hard-coded: the refresher finds the live one.
+    # Confirmed by the owner on 2026-12-06: https://www.youtube.com/live/OLbqCS3OrPM is the CNBC Arabia live
+    # stream and belongs to @cnbcarabiaTV. The old handle CNBCArabia is a different, empty channel.
+    # No video ID is hard-coded: the refresher finds the live one.
     "CNBC Arabia": dict(channel="UCsHdPPJXT-yKVTLGkn3DSvQ", handle="cnbcarabiaTV", slot="markets",
                         lang="Arabic", funding="Commercial; CNBC franchise (Middle East Business News, Dubai)",
                         perspective="Dubai-based Arabic business channel; Gulf markets focus",
