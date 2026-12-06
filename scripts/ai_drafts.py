@@ -696,6 +696,14 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
     return data, "written"
 
 
+def exit_code(attempted, produced):
+    """Non-zero only when drafts were attempted and none was usable (partial failure stays green)."""
+    if attempted and not produced:
+        print(f"::error::Open-model drafts: 0 of {attempted} attempted drafts were usable", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--max-events", type=int, default=int(os.environ.get("AI_MAX_EVENTS", "8")))
@@ -712,21 +720,30 @@ def main():
     now = now_utc()
     situation = load_json(ROOT / "data" / "situation.json", {})
     feed = load_json(ROOT / "data" / "feed.json", {})
+    # A run fails only when it tried to draft something and produced nothing usable.
+    # Partial success exits 0 so the drafts that did work are still published.
+    attempted = produced = 0
     try:
         status = update_insights(ROOT / "data" / "ai-insights.json", feed, situation, models, now,
                                  held_news_urls(), args.force_insights)
         print(f"Dashboard insights: {status}")
+        if status == "written":
+            attempted += 1
+            produced += 1
     except (DraftError, OSError, ValueError) as error:
+        attempted += 1
         print(f"Dashboard insights skipped: {error}", file=sys.stderr)
     if args.insights_only:
         print(f"Model calls: {models.calls}")
-        return 0
+        return exit_code(attempted, produced)
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events,
         desk=load_json(ROOT / "data" / "desk.json", {}))
     write_json(store_path, store)
     print(f"Assessments: {written} written, {pending} needed, {len(store['entries'])} kept")
+    attempted += min(pending, args.max_events)
+    produced += written
     for failure in failures:
         print("  " + failure[:300], file=sys.stderr)
     try:
@@ -734,10 +751,14 @@ def main():
                                  args.brief_hours, args.force_brief,
                                  desk=load_json(ROOT / "data" / "desk.json", {}))
         print(f"Brief: {status}")
+        if status == "written":
+            attempted += 1
+            produced += 1
     except DraftError as error:
+        attempted += 1
         print(f"Brief failed: {error}", file=sys.stderr)
     print(f"Model calls: {models.calls}")
-    return 0
+    return exit_code(attempted, produced)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,33 @@ ALLOWED_ORIGIN = "https://harveyuae.github.io"
 GITHUB_REPO = "HarveyUAE/MENA-Monitor-Terminal"
 GEMINI_MODEL = "gemini-flash-latest"
 REFRESH_WORKFLOWS = "refresh-headlines.yml,refresh-situation.yml"
+# Global cap on POST /ask per UTC day. Counted in the edge cache (per data centre) unless ASK_KV is bound below.
+ASK_DAILY_CAP = "300"
+
+# Keep Workers Logs so failed cron dispatches (see /health lastDispatch) can be diagnosed.
+[observability]
+enabled = true
+
+# OPTIONAL bindings. Leave them commented out until the resource exists: a binding that points at a
+# missing namespace makes the deploy fail. The worker works without them and falls back to the edge cache.
+#
+# Shared daily cap for /ask (KV is eventually consistent, so the cap stays soft).
+# Create it first with `npx wrangler kv namespace create ASK_KV`, then paste the id:
+# [[kv_namespaces]]
+# binding = "ASK_KV"
+# id = "<namespace id from the command above>"
+#
+# Per-visitor rate limit for /ask (Workers rate limiting binding, needs Wrangler 4.36 or newer).
+# The limit is per location and approximate, so it reduces abuse but is not a hard guarantee.
+# [[ratelimits]]
+# name = "ASK_LIMIT"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 3
+#   period = 60
 
 # Secrets are set with `wrangler secret put NAME` or in the dashboard, never in this file:
-#   GEMINI_API_KEY, GITHUB_TOKEN, FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional)
+#   GEMINI_API_KEY (a key used ONLY by this worker, never the GitHub Actions key), GITHUB_TOKEN,
+#   FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional),
+#   TURNSTILE_SECRET (optional, off when unset; when set /ask also needs a "turnstile" token from the page),
+#   MENA_HELD_NEWS_URLS (optional, same JSON array as the GitHub secret, hides held URLs from /wire)

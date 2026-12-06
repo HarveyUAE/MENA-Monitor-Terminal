@@ -61,6 +61,8 @@ jobs:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/ai_drafts.py ${{ inputs.force_brief && '--force-brief' || '' }} ${{ inputs.force_insights && '--force-insights' || '' }} ${{ inputs.insights_only && '--insights-only' || '' }}
       - name: Publish drafts
+        # Still publish usable partial drafts when a later step failed; skipped only if the run was cancelled.
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

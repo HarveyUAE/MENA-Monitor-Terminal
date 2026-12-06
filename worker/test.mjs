@@ -13,7 +13,7 @@ let upstreamReply = () => new Response("{}");
 globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), init}); return upstreamReply(String(url), init); };
 
 const worker = (await import("./src/index.js")).default;
-const {firmsGeoJson, dispatchRefresh, parseFeed, wireItems, buildWire, WIRE_FEEDS, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
+const {firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 const ORIGIN = "https://harveyuae.github.io";
 const pending = [];
 const ctx = {waitUntil: p => { pending.push(p); }};
@@ -24,7 +24,7 @@ const get = (path, e = env) => worker.fetch(new Request("https://w.example" + pa
 test("health reports configured features and sends CORS", async () => {
   const r = await get("/health", {ALLOWED_ORIGIN: ORIGIN, GEMINI_API_KEY: "g"});
   assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGIN);
-  assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, adsb: true, adsbLastGoodAgeS: null, refresh: false, wire: true});
+  assert.deepEqual(await r.json(), {ok: true, ask: true, firms: false, outages: false, adsb: true, adsbLastGoodAgeS: null, refresh: false, lastDispatch: null, wire: true});
   const live = await (await get("/health", {...env, BUILD_REVISION: "revision"})).json();
   assert.equal(live.revision, "revision");
 });
@@ -34,7 +34,7 @@ test("aircraft routes proxy adsb.lol, cap the radius and cache", async () => {
   upstreamReply = () => new Response(JSON.stringify({ac: [{hex: "abc"}]}));
   const r = await get("/adsb/point/26/52/400");
   assert.equal(r.status, 200);
-  assert.equal(calls[0].url, "https://api.adsb.lol/v2/point/26/52/250");
+  assert.equal(calls[0].url, "https://api.adsb.lol/v2/point/26.0/52.0/250");
   await settle();
   await get("/adsb/point/26/52/400");
   assert.equal(calls.length, 1, "second request is served from the edge cache");
@@ -85,8 +85,8 @@ test("ask requires the page origin and the desk prompt, streams from Gemini, and
   assert.equal(sent.stream, true);
   assert.equal(calls.at(-1).init.headers.Authorization, "Bearer g");
   const statuses = [];
-  for (let i = 0; i < 6; i++) statuses.push((await post({prompt: "You are a senior MENA geopolitics analyst. Q"}, ORIGIN, "2.2.2.2")).status);
-  assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429]);
+  for (let i = 0; i < 4; i++) statuses.push((await post({prompt: "You are a senior MENA geopolitics analyst. Q"}, ORIGIN, "2.2.2.2")).status);
+  assert.deepEqual(statuses, [200, 200, 200, 429]);
 });
 
 test("cron dispatches each refresh workflow on main", async () => {
@@ -352,4 +352,127 @@ test("adsb /emg merges the three squawk codes into one cached response", async (
   await get("/adsb/emg");
   assert.equal(calls.length, n, "second call served from cache");
   assert.match(r.headers.get("cache-control") || "", /max-age=600/);
+});
+
+const askPost = (e, body = {prompt: "You are a senior MENA geopolitics analyst. Q"}, ip = "9.9.9.9") => worker.fetch(new Request("https://w.example/ask", {
+  method: "POST", headers: {Origin: ORIGIN, "Content-Type": "application/json", "CF-Connecting-IP": ip}, body: JSON.stringify(body)}), e, ctx);
+
+test("ask stops at the global daily cap, using the edge cache when no KV is bound", async () => {
+  store.clear();
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const capped = {...env, ASK_DAILY_CAP: "2"};
+  const statuses = [];
+  for (let i = 0; i < 4; i++) statuses.push((await askPost(capped, undefined, "10.0.0." + i)).status);
+  assert.deepEqual(statuses, [200, 200, 429, 429], "different visitors share one daily cap");
+});
+
+test("ask global cap uses the ASK_KV namespace when bound and survives a KV failure", async () => {
+  store.clear();
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const kv = new Map();
+  const bound = {...env, ASK_DAILY_CAP: "1", ASK_KV: {get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }}};
+  assert.equal((await askPost(bound, undefined, "11.0.0.1")).status, 200);
+  assert.equal((await askPost(bound, undefined, "11.0.0.2")).status, 429);
+  assert.equal(kv.size, 1);
+  store.clear();
+  const broken = {...env, ASK_DAILY_CAP: "1", ASK_KV: {get: async () => { throw new Error("down"); }, put: async () => { throw new Error("down"); }}};
+  assert.equal((await askPost(broken, undefined, "11.0.0.3")).status, 200, "falls back to the edge counter");
+  assert.equal((await askPost(broken, undefined, "11.0.0.4")).status, 429);
+});
+
+test("ask honours the optional rate-limit binding and ignores a failing one", async () => {
+  store.clear();
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const deny = {...env, ASK_LIMIT: {limit: async () => ({success: false})}};
+  assert.equal((await askPost(deny, undefined, "12.0.0.1")).status, 429);
+  const broken = {...env, ASK_LIMIT: {limit: async () => { throw new Error("x"); }}};
+  assert.equal((await askPost(broken, undefined, "12.0.0.2")).status, 200);
+});
+
+test("Turnstile is off by default and enforced, failing closed, when TURNSTILE_SECRET is set", async () => {
+  store.clear(); calls.length = 0;
+  upstreamReply = url => url.includes("siteverify") ? new Response(JSON.stringify({success: url && true})) : new Response("data: {}\n\n", {status: 200});
+  assert.equal((await askPost(env, undefined, "13.0.0.1")).status, 200);
+  assert.ok(!calls.some(c => c.url.includes("siteverify")), "no verification call when off");
+  const on = {...env, TURNSTILE_SECRET: "s"};
+  assert.equal((await askPost(on, {prompt: "You are a senior MENA geopolitics analyst. Q"}, "13.0.0.2")).status, 403, "missing token");
+  assert.equal((await askPost(on, {prompt: "You are a senior MENA geopolitics analyst. Q", turnstile: "tok"}, "13.0.0.3")).status, 200);
+  const sent = calls.find(c => c.url.includes("siteverify"));
+  assert.equal(sent.init.body.get("secret"), "s");
+  assert.equal(sent.init.body.get("response"), "tok");
+  upstreamReply = url => url.includes("siteverify") ? new Response(JSON.stringify({success: false})) : new Response("data: {}\n\n");
+  assert.equal((await askPost(on, {prompt: "You are a senior MENA geopolitics analyst. Q", turnstile: "tok"}, "13.0.0.4")).status, 403);
+  upstreamReply = url => { if (url.includes("siteverify")) throw new Error("down"); return new Response("data: {}\n\n"); };
+  assert.equal((await askPost(on, {prompt: "You are a senior MENA geopolitics analyst. Q", turnstile: "tok"}, "13.0.0.5")).status, 403, "verification outage fails closed");
+});
+
+test("adsb /point rounds coordinates, clamps ranges and shares one upstream call", async () => {
+  store.clear(); calls.length = 0;
+  upstreamReply = () => new Response(JSON.stringify({ac: []}));
+  assert.deepEqual(pointTarget(25.12345, 55.14, 37), ["25.1", "55.1", 50]);
+  assert.deepEqual(pointTarget(123, -400, 9999), ["90.0", "-180.0", 250]);
+  await get("/adsb/point/25.12345/55.1/37");
+  await settle();
+  await get("/adsb/point/25.1/55.14999/50");
+  await get("/adsb/point/25.09/55.12/20");
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://api.adsb.lol/v2/point/25.1/55.1/50");
+  assert.equal((await get("/adsb/point/abc/55/50")).status, 404);
+});
+
+test("adsb /point cannot burn the upstream quota with distinct points", async () => {
+  store.clear(); calls.length = 0; adsbRestReset();
+  upstreamReply = () => new Response(JSON.stringify({ac: []}));
+  const statuses = [];
+  for (let i = 0; i < 33; i++) { statuses.push((await get(`/adsb/point/${10 + i}/40/100`)).status); await settle(); }
+  assert.equal(calls.length, 30);
+  assert.deepEqual(statuses.slice(28), [200, 200, 429, 429, 429]);
+  assert.equal((await get("/adsb/mil")).status, 200, "other routes are unaffected");
+});
+
+test("cron records the last dispatch result and /health exposes only booleans and counts", async () => {
+  store.clear();
+  upstreamReply = () => new Response(null, {status: 401});
+  await dispatchRefresh({GITHUB_TOKEN: "secret-token"}, new Date("2026-12-06T10:07:00Z"));
+  const health = await (await get("/health", env)).json();
+  assert.equal(health.lastDispatch.ok, false);
+  assert.equal(health.lastDispatch.failed, 2);
+  assert.equal(health.lastDispatch.total, 2);
+  assert.match(health.lastDispatch.at, /^\d{4}-\d\d-\d\dT/);
+  assert.doesNotMatch(JSON.stringify(health), /secret-token/);
+  upstreamReply = () => new Response(null, {status: 204});
+  await dispatchRefresh({GITHUB_TOKEN: "secret-token"}, new Date("2026-12-06T10:22:00Z"));
+  assert.equal((await (await get("/health", env)).json()).lastDispatch.ok, true);
+  store.clear();
+  await dispatchRefresh({}, new Date());
+  assert.equal((await (await get("/health", env)).json()).lastDispatch, null, "no token, no dispatch, nothing recorded");
+});
+
+test("wire hides operator-held URLs, matching the Python moderation rules", async () => {
+  const items = ["https://a.example/story?utm_source=x", "https://a.example/other#frag", "https://b.example/keep"]
+    .map((url, i) => ({url, title: "t" + i, t: "2026-12-06T10:00:00.000Z"}));
+  const data = {sources: {reachable: 1}, count: 3, items};
+  const held = JSON.stringify(["https://A.example/story", "https://a.example/other#frag"]);
+  const out = applyHolds(data, {MENA_HELD_NEWS_URLS: held});
+  assert.deepEqual(out.items.map(i => i.url), ["https://b.example/keep"]);
+  assert.equal(out.count, 1);
+  assert.equal(applyHolds(data, {}), data, "no holds, no change");
+  // A fragment-less hold hides every fragment of that page; a fragment hold hides only that fragment.
+  assert.equal(applyHolds(data, {MENA_HELD_NEWS_URLS: JSON.stringify(["https://a.example/other"])}).items.length, 2);
+  assert.equal(applyHolds(data, {MENA_HELD_NEWS_URLS: JSON.stringify(["https://a.example/other#nope"])}).items.length, 3);
+  assert.throws(() => applyHolds(data, {MENA_HELD_NEWS_URLS: "not json"}));
+  assert.throws(() => applyHolds(data, {MENA_HELD_NEWS_URLS: JSON.stringify(["http://insecure.example/x"])}));
+  assert.equal(canonicalUrl("https://X.example/p?utm_a=1&b=2&at_c=3#f"), "https://x.example/p?b=2");
+});
+
+test("the /wire route applies holds and answers 503 when the hold list is invalid", async () => {
+  // Wire data is held in memory between tests, so take a real item from it and hold that.
+  const open = await (await get("/wire", env)).json();
+  assert.ok(open.items.length > 1, "need items to hold");
+  const victim = open.items[0].url;
+  const hidden = await (await get("/wire", {...env, MENA_HELD_NEWS_URLS: JSON.stringify([victim])})).json();
+  assert.ok(!hidden.items.some(i => i.url === victim));
+  assert.equal(hidden.count, hidden.items.length);
+  assert.ok((await (await get("/wire", env)).json()).items.some(i => i.url === victim), "holds do not leak into the cache");
+  assert.equal((await get("/wire", {...env, MENA_HELD_NEWS_URLS: "{bad"})).status, 503);
 });

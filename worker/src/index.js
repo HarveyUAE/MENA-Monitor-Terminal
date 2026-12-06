@@ -1,10 +1,10 @@
 // MENA Risk Terminal edge worker (Cloudflare Workers, no dependencies).
 //
 // Routes (all GET unless noted; every response carries CORS for ALLOWED_ORIGIN):
-//   /health                       status and which optional features are configured
+//   /health                       status, which optional features are configured, and the last cron dispatch result
 //   /adsb/mil                     military aircraft (adsb.lol), cached 30 s
 //   /adsb/sqk/7500|7600|7700      emergency squawks, cached 30 s
-//   /adsb/point/:lat/:lon/:nm     aircraft in a circle (nm <= 250), cached 60 s
+//   /adsb/point/:lat/:lon/:nm     aircraft in a circle; lat/lon rounded to 0.1 degree, nm to 50 (50..250), cached 5 min
 //   /firms                        NASA FIRMS VIIRS fire detections over MENA, last 24 h, GeoJSON, cached 30 min
 //   /outages                      Cloudflare Radar internet outages in MENA, last 7 days, cached 15 min
 //   /wire                         live MENA headlines from ~30 fast feeds, refreshed at most every 2.5 min
@@ -12,8 +12,10 @@
 // Cron: dispatches the repository's refresh workflows, because GitHub's own scheduler skips many runs.
 //
 // Secrets: GEMINI_API_KEY, GITHUB_TOKEN (fine-grained, Actions read/write on the repo),
-//          FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional, Cloudflare API token with Radar read).
-// Vars:    ALLOWED_ORIGIN, GITHUB_REPO, GEMINI_MODEL, REFRESH_WORKFLOWS.
+//          FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional, Cloudflare API token with Radar read),
+//          TURNSTILE_SECRET (optional, off when unset), MENA_HELD_NEWS_URLS (optional JSON array of held URLs).
+// Bindings (all optional): ASK_LIMIT (rate-limit binding), ASK_KV (KV namespace for a shared daily cap).
+// Vars:    ALLOWED_ORIGIN, GITHUB_REPO, GEMINI_MODEL, REFRESH_WORKFLOWS, ASK_DAILY_CAP.
 
 const MENA = ["AE","SA","QA","KW","OM","BH","EG","IQ","JO","IR","IL","PS","TR","LB","SD","YE","SY","LY","TN","DZ","MA"];
 const FIRMS_BOX = "-18,12,63,42"; // west,south,east,north
@@ -26,8 +28,10 @@ export const resetAdsbBreaker = () => adsbRest.clear();
 const ADSB_PROBES = ["mil", "emg", "sqk/7500", "sqk/7600", "sqk/7700"];
 const ASK_PREAMBLE = "You are a senior MENA geopolitics";
 const ASK_MAX_CHARS = 60000;
-const ASK_PER_MINUTE = 5;
-const ASK_PER_DAY = 60;
+const ASK_PER_MINUTE = 3;
+const ASK_PER_DAY = 20;
+const ASK_GLOBAL_PER_DAY = 300; // overridden by the ASK_DAILY_CAP variable
+const POINT_MISSES_PER_HOUR = 30; // distinct /adsb/point upstream calls this data centre will make per hour
 
 export default {
   async fetch(request, env, ctx) {
@@ -49,10 +53,12 @@ export default {
     try {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, wire: true, ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
+          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
       if (path === "/wire" && request.method === "GET") {
-        const data = await wire(ctx);
+        let data = await wire(ctx);
+        try { data = applyHolds(data, env); }
+        catch { return json({error: "holds misconfigured"}, cors, 0, 503); }
         const available = data.sources.reachable > 0;
         return json(data, cors, available ? 60 : 0, available ? 200 : 503);
       }
@@ -102,9 +108,9 @@ async function adsb(path, cors, ctx) {
   if (path === "/adsb/mil") { target = "mil"; ttl = ADSB_TTL.mil; }
   else if (path === "/adsb/emg") { target = "emg"; ttl = ADSB_TTL.emg; }
   else if ((m = path.match(/^\/adsb\/sqk\/(7500|7600|7700)$/))) { target = "sqk/" + m[1]; ttl = ADSB_TTL.emg; }
-  else if ((m = path.match(/^\/adsb\/point\/(-?\d{1,2}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)\/(\d{1,3})$/))) {
-    const [lat, lon, nm] = [Number(m[1]), Number(m[2]), Math.min(250, Number(m[3]))];
-    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return json({error: "bad point"}, cors, 0, 400);
+  else if ((m = path.match(/^\/adsb\/point\/(-?\d{1,3}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)\/(\d{1,3})$/))) {
+    // Quantise so arbitrary decimals cannot bypass the cache or multiply upstream calls.
+    const [lat, lon, nm] = pointTarget(Number(m[1]), Number(m[2]), Number(m[3]));
     target = `point/${lat}/${lon}/${nm}`;
   } else return json({error: "not found"}, cors, 0, 404);
   const fresh = await cacheGet("adsb/" + target);
@@ -114,6 +120,10 @@ async function adsb(path, cors, ctx) {
   if ((adsbRest.get(target) || 0) > Date.now()) {
     if (good) return stale();
     return json({error: "upstream resting", detail: "adsb.lol rate limited"}, cors, 0, 502);
+  }
+  if (target.startsWith("point/") && await pointBudgetSpent()) {
+    if (good) return stale();
+    return json({error: "rate_limited"}, cors, 0, 429);
   }
   try {
     const data = target === "emg" ? await adsbEmergencies() : await (await upstream("https://api.adsb.lol/v2/" + target)).json();
@@ -125,6 +135,23 @@ async function adsb(path, cors, ctx) {
     if (good) return stale();
     throw error;
   }
+}
+
+export function pointTarget(lat, lon, nm) {
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const tenth = v => (Math.round(v * 10) / 10).toFixed(1);
+  return [tenth(clamp(lat, -90, 90)), tenth(clamp(lon, -180, 180)), clamp(Math.round(nm / 50) * 50, 50, 250)];
+}
+
+// Best-effort cap on distinct point lookups that reach adsb.lol (about 500 requests a day per address).
+async function pointBudgetSpent() {
+  const key = "ptbudget/" + Math.floor(Date.now() / 3600000);
+  try {
+    const used = Number(await cacheGet(key)) || 0;
+    if (used >= POINT_MISSES_PER_HOUR) return true;
+    await cachePut(key, used + 1, 3600);
+  } catch { /* cache unavailable: the 5 minute cache and last good copy still apply */ }
+  return false;
 }
 
 // One combined emergency feed: the three squawk codes are fetched one after another and merged, so the
@@ -226,6 +253,41 @@ async function rateLimited(request) {
   return false;
 }
 
+// Optional Cloudflare Turnstile check, on only when TURNSTILE_SECRET is set. Fails closed when on.
+async function turnstileFailed(request, env, token) {
+  if (!env.TURNSTILE_SECRET) return false;
+  if (typeof token !== "string" || !token || token.length > 2048) return true;
+  try {
+    const form = new URLSearchParams({secret: env.TURNSTILE_SECRET, response: token});
+    const ip = request.headers.get("CF-Connecting-IP");
+    if (ip) form.set("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {method: "POST", body: form, signal: AbortSignal.timeout(4000)});
+    return !(r.ok && (await r.json()).success === true);
+  } catch { return true; }
+}
+
+// Global daily cap across all visitors. Exact enough with an ASK_KV namespace bound (KV is eventually
+// consistent, so still soft); without it the count lives in this data centre's edge cache.
+async function globalDailyCapHit(env) {
+  const cap = Number(env.ASK_DAILY_CAP) || ASK_GLOBAL_PER_DAY;
+  const day = new Date().toISOString().slice(0, 10);
+  if (env.ASK_KV) {
+    try {
+      const used = Number(await env.ASK_KV.get("ask:" + day)) || 0;
+      if (used >= cap) return true;
+      await env.ASK_KV.put("ask:" + day, String(used + 1), {expirationTtl: 172800});
+      return false;
+    } catch { /* fall back to the edge cache counter */ }
+  }
+  try {
+    const key = "askcap/" + day;
+    const used = Number(await cacheGet(key)) || 0;
+    if (used >= cap) return true;
+    await cachePut(key, used + 1, 86400);
+  } catch { /* no counter available: the per-visitor limits still apply */ }
+  return false;
+}
+
 async function ask(request, env, cors, origin) {
   if (!env.GEMINI_API_KEY) return json({error: "not configured"}, cors, 0, 501);
   // Browsers send Origin; this keeps casual use from other sites out (it is not a security boundary).
@@ -234,7 +296,14 @@ async function ask(request, env, cors, origin) {
   try { body = await request.json(); } catch { return json({error: "bad request"}, cors, 0, 400); }
   const prompt = typeof body?.prompt === "string" ? body.prompt : "";
   if (!prompt.startsWith(ASK_PREAMBLE) || prompt.length > ASK_MAX_CHARS) return json({error: "bad request"}, cors, 0, 400);
+  if (await turnstileFailed(request, env, body?.turnstile)) return json({error: "forbidden"}, cors, 0, 403);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (env.ASK_LIMIT) {
+    try { if (!(await env.ASK_LIMIT.limit({key: "ask:" + ip})).success) return json({error: "rate_limited"}, cors, 0, 429); }
+    catch { /* binding unavailable: the cache limiter below still applies */ }
+  }
   if (await rateLimited(request)) return json({error: "rate_limited"}, cors, 0, 429);
+  if (await globalDailyCapHit(env)) return json({error: "rate_limited"}, cors, 0, 429);
   const model = env.GEMINI_MODEL || "gemini-flash-latest";
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",
@@ -274,7 +343,46 @@ export async function dispatchRefresh(env, scheduledAt) {
       console.log(`dispatch ${wf}: ${String(error.message).slice(0, 160)}`);
     }
   }
+  // Booleans and timestamps only, shown on /health so an expired token is visible.
+  const failed = results.filter(([, status]) => status !== 204).length;
+  try { await cachePut("last-dispatch", {at: new Date().toISOString(), ok: failed === 0, failed, total: results.length}, 86400); }
+  catch { /* best effort */ }
   return results;
+}
+
+// ---------- operator news holds ----------
+// Mirrors scripts/fetch_feeds.py (canonical_url, moderation_url, news_url_allowed) so a held URL is
+// hidden from the live wire as well. MENA_HELD_NEWS_URLS is the same JSON array of https URLs.
+export function canonicalUrl(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || !u.hostname || u.username || u.password) return "";
+    const kept = [...u.searchParams].filter(([k]) => !/^(utm_|at_)/i.test(k));
+    const query = new URLSearchParams(kept).toString();
+    return "https://" + u.host + u.pathname + (query ? "?" + query : "");
+  } catch { return ""; }
+}
+function moderationUrl(value) {
+  const key = canonicalUrl(value);
+  let fragment = "";
+  if (key) { try { fragment = new URL(value).hash.slice(1); } catch { /* keep empty */ } }
+  return fragment ? key + "#" + fragment : key;
+}
+export function heldUrls(env) {
+  const raw = env?.MENA_HELD_NEWS_URLS;
+  if (!raw) return new Set();
+  const values = JSON.parse(raw);
+  if (!Array.isArray(values) || !values.every(v => typeof v === "string" && moderationUrl(v))) throw new Error("Invalid MENA_HELD_NEWS_URLS");
+  return new Set(values.map(moderationUrl));
+}
+export function applyHolds(data, env) {
+  const holds = heldUrls(env);
+  if (!holds.size) return data;
+  const items = data.items.filter(item => {
+    const key = moderationUrl(item.url);
+    return !holds.has(key) && !holds.has(key.split("#", 1)[0]);
+  });
+  return {...data, items, count: Math.min(items.length, 250)};
 }
 
 // ---------- live wire ----------

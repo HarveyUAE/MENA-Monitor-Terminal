@@ -37,7 +37,15 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
       - name: Scan GPS interference
-        run: python scripts/gps_scan.py || echo "GPS scan failed; keeping the previous snapshot"
+        id: gps
+        # Non-fatal so the situation snapshot still publishes, but a failure is shown in the run summary.
+        continue-on-error: true
+        run: python scripts/gps_scan.py
+      - name: Flag a failed GPS scan
+        if: steps.gps.outcome == 'failure'
+        run: |
+          echo "::warning title=GPS scan failed::data/layers/gps.json was not refreshed; the previous snapshot is kept."
+          echo "GPS scan failed: the previous gps layer is kept." >> "$GITHUB_STEP_SUMMARY"
       - name: Publish backup snapshot
         run: |
           git config user.name "github-actions[bot]"
