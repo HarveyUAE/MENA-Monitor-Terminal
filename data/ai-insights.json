@@ -1,40 +1,106 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T05:30:46Z",
- "expiresAt": "2026-12-06T08:30:46Z",
+ "generatedAt": "2026-12-06T06:30:44Z",
+ "expiresAt": "2026-12-06T09:30:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Strains Mount Over Riyadh Attack and Beirut Unrest",
+   "headline": "Doha Forum talks meet regional strain from Houthi strikes on Riyadh",
    "what": {
-    "text": "Gulf News reported Houthis targeted Riyadh as US-Iran talks reached deadlock, while The Washington Post reported Hezbollah's leader vowed more protests following clashes in Beirut.",
+    "text": "Saudi defenses destroyed Houthi drones targeting Riyadh while regional foreign ministers gathered in Doha to urge dialogue, report Asharq Al-Awsat and Middle East Eye.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If armed faction pressures intensify across the Gulf and the Levant, regional security pacts and de-escalation initiatives could face renewed strain.",
+    "text": "If cross-border attacks intensify, diplomatic efforts among regional powers could stall and trigger retaliatory coalition strikes, according to reporting by Gulf News and The Peninsula.",
     "refs": [
      0,
-     1
+     8
     ]
    },
    "watch": {
-    "text": "Outcomes from the Regional Quartet talks involving Saudi Arabia, Egypt, Pakistan, and Turkey, or subsequent protest actions over Hezbollah's weapons.",
+    "text": "Diplomatic communiques from Doha Forum sessions or military announcements on coalition counter-actions will show if talks endure.",
     "refs": [
-     0,
-     1
+     4,
+     8
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Reported tanker attacks in Strait of Hormuz disrupt Gulf maritime routes",
+   "what": {
+    "text": "Iran's Revolutionary Guards claimed five tankers were hit and caught fire near the Strait of Hormuz, report DW and The National.",
+    "refs": [
+     6,
+     7
+    ]
+   },
+   "why": {
+    "text": "If Hormuz transit remains compromised, global shipping patterns may undergo lasting shifts while oil flows face blockade pressures, according to Khaleej Times and The Wall Street Journal.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Official maritime traffic advisories and casualty verification from regional authorities monitoring Hormuz corridors.",
+    "refs": [
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5",
-   "title": "Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
-   "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-06T05:01:57Z"
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWnB1eHItRE1aLUV6MXVhWEpkZFNLZjU0cV80TWdBYkhrX3pqbTh6TW9JbTFoRy1lY2JuQjdFS1hEeVQxa3h0Q2lOdTNJU3V0NmNoR0ZCTDBBVnRENTQzM0FqTzdTXzU0TFBDeWFfby1FdHBzS2drMUxKclAwbU5Lb1RTTVJibTFpbml3NGg0ckNLLUtad2x4VFlyZERMOHotZnFWUWdUV0FIcWJP?oc=5",
+   "title": "Coalition downs Houthi drone launched towards Riyadh region",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-06T06:23:27Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ3lOTzJCbGM3SVVEd25pUlN0dC02c0tRUjB3Snc5WHhuaUlCQ2Q5cWx3SnBmeGNNdF9fb2xYX0NjcWk2Rm9ObXBDOWZ1a3VCMC1rRnd6eUdieXZhRlAzdnN5ZUdmbDlEYzBHSy1MZlhxaUpDTmtvSkt6QjdBZ21GVUtZVG5zT3VkQVhwak16Ty1DLW5QLWxUOFFjMmVVRU1INHc?oc=5",
+   "title": "Saudi Air Defenses Destroy Two Houthi Drones Launched at Riyadh",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-06T06:00:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZU9NWlk2aXp0WWVzSDBEeC1iVzBxUXR6cFpOVGFEeHlPVWZOand5aXM1eWNRUUtZWnREcnlCN0RoM1Rma0hNMEhlcmpkQUQ1azBoOHpQdlZtb1RNSnY2a2lrc25GeUdmNmJzX1JoeTNRTDhkYWZmQk5FbElnbS1Na28yWFJiQjlEeWFSMncyMkNaN29waHVMQ3pKa3p6VGtyTFI5SFgwREc3dEtpZ01LQTk2MS1DdDZsQTdTcVlR0gHGAUFVX3lxTE5XOWYtNVNYQnU1YzlQenlkTVAwMXRGNF9aU01rcHdvQW9jWUNVbkNWYUR2MkVHT211OTZNQjRZT1BfbU04VmZfUGxFeEVVY2hoS2tvLWhZZ0piWjhlQjl3MjdXSXhMQjRtc0Y5OTZFRnFCTjE4SVNlS3pwN3VMeWpJZnQyVWdxWWI1S3lIMWxSa3FRN0VVM1o3Q3B3UHJFQ3RoQzVBeGRRN0FXeUZid3JXRGNhZ3p1bDdXQlpwczJFUXVuck1LUQ?oc=5",
+   "title": "UAE owns one of the world’s biggest fleets as Hormuz closure redraws global shipping",
+   "publisher": "Khaleej Times (via Google News)",
+   "publishedAt": "2026-12-06T05:48:36Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQM3BEcjZlVDExaGJxWUdzWDRmdDZiN21iTXdVZXQxcjNVZUlrWXBTR2RpVHB3UW5wZFhDNC1ZTjdEQld6b094MkJ2aGFDbUZEZnd3VTBKNWt0cTFBbVlyWWU0emxZVUpFVTctXzZuQ0RhekdDZzYtRkw5NThvcC1ROHIxajdySDdXYkQzUkRFYlB3MEdJbG53ZjBNYXA3NFI5UV9yNXJOaVctUQ?oc=5",
+   "title": "Iranian Oil Is Trickling Through the U.S. Blockade of Hormuz",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-12-06T05:44:06Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/doha-forum-saudi-arabia-says-foreign-ministers-five-nations-urge",
+   "title": "Doha Forum: Saudi Arabia says foreign ministers of five nations urge dialogue",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T05:35:07Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaXdpSFpaTEpCSnBlZVV2YWZvbE1hWm8wM05pTWRZXzNyMWlXb2NudGZiZ25Ialg3VDMyaFNsdElNZS1JVm5WV3lYbWgzRmpNUFBzV3o5dU1KOGR4amdjaVM3enMybjhtR3hSRUdkanF0THNTcVc1MWFKQXBoOUtUVUYxbjhuNlFHU2tERWJGUW5mMXBzNWpabXdKem1MZ1dUYkhmLXNEaTltQdIBqgFBVV95cUxNaXdpSFpaTEpCSnBlZVV2YWZvbE1hWm8wM05pTWRZXzNyMWlXb2NudGZiZ25Ialg3VDMyaFNsdElNZS1JVm5WV3lYbWgzRmpNUFBzV3o5dU1KOGR4amdjaVM3enMybjhtR3hSRUdkanF0THNTcVc1MWFKQXBoOUtUVUYxbjhuNlFHU2tERWJGUW5mMXBzNWpabXdKem1MZ1dUYkhmLXNEaTltQQ?oc=5",
+   "title": "Iran Says Five Tankers Caught Fire on ‘Unauthorized’ Hormuz Route",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-06T05:22:54Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/06/live-iran-war-tankers-fire-hormuz/",
+   "title": "Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz",
+   "publisher": "The National",
+   "publishedAt": "2026-12-06T05:15:58Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
+   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
+   "publisher": "DW (via Google News)",
+   "publishedAt": "2026-12-06T03:33:46Z"
   },
   {
    "url": "https://gulfnews.com/uae/middle-east-war-houthis-target-riyadh-as-us-iran-talks-face-deadlock-1.500772797",
