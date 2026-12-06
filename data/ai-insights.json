@@ -1,35 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T10:30:42Z",
- "expiresAt": "2026-12-06T13:30:42Z",
+ "generatedAt": "2026-12-06T11:30:45Z",
+ "expiresAt": "2026-12-06T14:30:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Gulf Maritime Incidents Threaten LNG Timelines and Shipping",
+  "watch": {
+   "headline": "Gaza Strike Kills Hamas Commander as Regional Security Strains Mount",
    "what": {
-    "text": "Upstream Online reports QatarEnergy LNG projects face delays from shipping disruptions, while Asharq Al-Awsat reports the Iranian army said a tanker hit a mine east of Hormuz.",
+    "text": "The Israeli military reported it killed Hamas military chief Nafez Sabih in a Gaza City air strike, according to The National and Asharq Al-Awsat.",
     "refs": [
-     0,
-     1
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If naval hazards near Hormuz escalate, commercial navigation risks could compound shipping disruptions and delay regional energy infrastructure timelines.",
+    "text": "The leadership strike could escalate regional hostilities and strain wartime diplomacy as Jordan prepares to convene international talks on upholding the rules of war.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "watch": {
-    "text": "Official navigation warnings from maritime authorities off Hormuz or project timeline notices published by QatarEnergy.",
+    "text": "Official statements and diplomatic commitments released from Jordan's Dead Sea conference on the laws of war.",
     "refs": [
-     0,
-     1
+     0
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz Sea Mine Strike Stirs Shipping and Energy Supply Concerns",
+   "what": {
+    "text": "Iran's military reported a commercial tanker caught fire after hitting a sea mine east of the Strait of Hormuz, according to Anadolu Agency and Asharq Al-Awsat.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "why": {
+    "text": "Mined waters in the Hormuz corridor could increase maritime freight risks and exacerbate regional shipping disruptions that are already impacting QatarEnergy LNG projects.",
+    "refs": [
+     4,
+     5
+    ]
+   },
+   "watch": {
+    "text": "Navigational safety advisories for Hormuz transit alongside formal project scheduling updates from QatarEnergy.",
+    "refs": [
+     2,
+     5
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/06/jordan-china-law/",
+   "title": "Jordan to host talks on upholding laws of war",
+   "publisher": "The National",
+   "publishedAt": "2026-12-06T11:14:58Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPY2RTVnVRMlZtRlBBalYwMDdGd0FhNkI5RlBfNXhYY0Z4NnZ1TjVPQUhXLUx2TGE5dFdoRS1MUEs4LXZxZ1lhenhnZ2ljNHJnc2lxSXRqclFUbDlwMzZtT3dDYWJXbmI3aENwTzVKdVVkWDRhNi1BNnhRN3dTZGpBTUpIWFd2aTd5T0dMbw?oc=5",
+   "title": "Israel Kills Hamas Military Chief in Gaza",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-06T11:03:34Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZk9PcUIyb3BENFptdFhoN1EtYnAzUFpKcC1rQkpHSlg2cU5pOWhnbzNfbmhBQjhyZHQ1enRGNWFyREhERXJ0eWlHOUM4TzVpM2pzTVN1ZFB6NDYxTWljYmlvaFp6V3l4eU1BVkNDR3dvTUFyemJMMU80TkVXRnRrcUxwdkNCRk5maHE2VE5TOU9uemhQMTFlamJKNV9oMDdlc2lScnZuS01jR2M?oc=5",
+   "title": "Tanker catches fire after hitting sea mine in Hormuz, Iran says",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-06T10:39:18Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/06/israel-says-it-killed-hamas-military-wing-chief-in-gaza-city-strike/",
+   "title": "Israel says it killed Hamas military wing chief in Gaza city strike",
+   "publisher": "The National",
+   "publishedAt": "2026-12-06T10:29:31Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcXBxQWJWcVlFWE5tRVJJRjJGVFVjQVI4Nkd5VWFrM3hTR3FjNU54NFA4aDZkLWFzMFlIUlk1aVlmV0RQMHFUaTlfTkZnTGpTcWczVFpPOFdldHZKVm1sYWtObUNBUFZJTmpMbWdmeW9vdHQ1YkgyUVFybkp1WmJyU194VlZFRkRUbUJtX195U0s?oc=5",
    "title": "Iranian Army Says Tanker Hits Mine East of Hormuz",
