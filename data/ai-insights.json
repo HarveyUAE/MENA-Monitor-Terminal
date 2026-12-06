@@ -1,57 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T21:30:44Z",
- "expiresAt": "2026-12-07T00:30:44Z",
+ "generatedAt": "2026-12-06T22:30:44Z",
+ "expiresAt": "2026-12-07T01:30:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli opposition announces government to challenge Netanyahu",
+   "headline": "Eisenkot Declares Formation of New Israeli Government",
    "what": {
-    "text": "Opposition leader Gadi Eisenkot announced the formation of an emergency government to replace Prime Minister Benjamin Netanyahu, Middle East Eye and the Financial Times reported.",
-    "refs": [
-     1,
-     3
-    ]
-   },
-   "why": {
-    "text": "If approved, the leadership change could reshape regional diplomacy, where Asharq Al-Awsat reported security deal talks may be contingent on a new Israeli government.",
-    "refs": [
-     3,
-     5
-    ]
-   },
-   "watch": {
-    "text": "A parliamentary confidence vote in the Knesset in the coming days will determine whether the new government is ratified, Middle East Eye reported.",
-    "refs": [
-     1
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Naval confrontations disrupt Gulf tanker transit",
-   "what": {
-    "text": "The US disabled a tanker attempting to breach a blockade on Iran, Arab News reported, while UKMTO reported a separate maritime incident involving an LPG tanker and military forces.",
+    "text": "Gadi Eisenkot announced he has formed an emergency government to replace Benjamin Netanyahu and will submit it to parliament, AP News and the Financial Times reported.",
     "refs": [
      0,
      2
     ]
    },
    "why": {
-    "text": "If naval blockade actions intensify, commercial vessel operations could face prolonged disruptions, which Upstream Online reported is already threatening regional LNG projects.",
+    "text": "If confirmed by parliament, the new administration could unseat Netanyahu and potentially reshape Israeli governance and regional wartime decision-making.",
     "refs": [
      2,
      4
     ]
    },
    "watch": {
-    "text": "Subsequent maritime security advisories from UKMTO will test whether commercial vessels encounter further military enforcement actions in the Gulf of Oman.",
+    "text": "A confidence vote in the Knesset, reported by Middle East Eye and the Financial Times, will determine whether the proposed government is approved.",
     "refs": [
-     0
+     2,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "US Disables Tanker Attempting to Breach Gulf of Oman Blockade",
+   "what": {
+    "text": "Arab News and UKMTO reported that US forces disabled a commercial tanker in the Gulf of Oman after the vessel attempted to breach a naval blockade against Iran.",
+    "refs": [
+     3,
+     5
+    ]
+   },
+   "why": {
+    "text": "If military enforcement and mine hazards intensify near the Strait of Hormuz, maritime freight could face elevated security risks and transit disruptions.",
+    "refs": [
+     1,
+     5
+    ]
+   },
+   "watch": {
+    "text": "Subsequent security advisories from UKMTO and statements from US Central Command will show whether additional commercial vessels are intercepted in the Gulf.",
+    "refs": [
+     3,
+     5
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdENRT3pKN2RXUmxlRzFHaDN4WUU4SDRLekhZWkhpWUM0bGVMeXUyZnp3c0xGNGwyLXBxMUNLZWV1UzFlQnRCTmN5LTBUT1VMdUREbXFvdnJUdFNIY2pKVjNKbElMcHRZUWNaMXl6QW05bEN2NVd2N3NDVUl1YlN5Ym42dHRPMUlWdFRtRlFaRkx5b2xaMWdRZWY5LUtCU1dHYUZCX3pyRm94aUdvZzFtazlEakQ?oc=5",
+   "title": "Israel’s Eisenkot says he has formed a new government for parliament approval",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-06T22:06:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWjQyVktlcUwtMVZ3T3FSYjVzTXhQY3l3VjhFTXZ0Q0hZeXduN211dGhMTGl2d3JDcnZpMTVOdWZOdG9vVG5lLXIxZF9QbDZ5MEFBWlRHalVKLVBGUUY3aFJNX0NkekhFLTYtVmpUQTIzdmllWjl2Ml85a0ZwR2VtU1dwSTNsRDFEUncyaGtZRDc1NDUzSkNFZFBOdW02dklBTW9DR2lVTFcxSlBRRkg4V2JGck5nTDVUUkh4RA?oc=5",
+   "title": "Iran says oil tanker exploded after hitting naval mine east of Strait of Hormuz",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-06T21:39:34Z"
+  },
+  {
+   "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
+   "title": "Eisenkot says he has succeeded in forming an Israeli government to topple Netanyahu",
+   "publisher": "Financial Times",
+   "publishedAt": "2026-12-06T21:30:14Z"
+  },
   {
    "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980",
    "title": "UKMTO · Advisory · Gulf of Oman",
@@ -69,24 +89,6 @@
    "title": "Commercial tanker in Gulf of Oman disabled by US military",
    "publisher": "Arab News",
    "publishedAt": "2026-12-06T20:24:49Z"
-  },
-  {
-   "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
-   "title": "Eisenkot says he has succeeded in forming an Israeli government to topple Netanyahu",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-06T20:23:17Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcUxtalNKYkZCd193SG1VblNONnJIYXQwdW5uTXctVm91elM1NHR1bnRXVlZFSHBjODljV3ZPekFhNXkzR2ExYTRuTm84TTVjaGs0Nk52ZWplNDItdUdYV2Z0TzdXVDlCNW14dWhENktxZ3FGOEJzd21aQ3JmZkZ4RFJXWTM5azZ3ZFRPMUFJWlZPM1RubGlWNHo3YUVPQ2t0LWVLU0lKbzB2SnZTOHlYZGRhZFhWRXlfV0VyYlJrMEQ4b1pWTDZHbUZxczU?oc=5",
-   "title": "QatarEnergy mega LNG projects poised for delay amid shipping disruption",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-06T20:15:08Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa1ZOVDQxMXpUNTFhbkZ4SnkyV05nVlhlOEZvZ0NrSHZ2ZnZCSkhaOS1vUW05WVJ1RDQ0aVk0YjlsVWtzcG1HS2xkVW9XVF9tSnNEVTFZcGxoWDhoUTlscVRoVnR6Q1ROanRwRkhJSWl5dExDWVhBdkhUZ0liVXpIM0RZOFdKczgzQ3IxVDlubVlpXzI0NjlVMFFZSEFxNG5RYWwyMENyVi1RTnp4WjYzTUppYTBWcFVr?oc=5",
-   "title": "Sharaa Opens Door to Security Deal with Israel, Contingent on Formation of New Israeli Government",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-06T20:15:00Z"
   }
  ]
 }
