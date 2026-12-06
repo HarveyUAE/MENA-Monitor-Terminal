@@ -1,94 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T04:00:47Z",
- "expiresAt": "2026-12-06T07:00:47Z",
+ "generatedAt": "2026-12-06T05:30:46Z",
+ "expiresAt": "2026-12-06T08:30:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Yemen Airstrikes and Drone Interception in Saudi Arabia",
+   "headline": "Regional Strains Mount Over Riyadh Attack and Beirut Unrest",
    "what": {
-    "text": "Gulf News reported a Saudi coalition intercepted a Houthi drone aimed at Riyadh, while Middle East Eye reported Yemeni government forces claimed eight airstrikes on Houthi sites in Taiz.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If cross-border Houthi attacks resume alongside internal clashes in Yemen, regional security arrangements between Saudi Arabia and the group could face renewed strain.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Future operational communiqués or claims of responsibility from the Saudi-led coalition and Houthi officials will indicate whether cross-border strikes persist.",
-    "refs": [
-     1,
-     2
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Reported Tanker Explosions in the Strait of Hormuz",
-   "what": {
-    "text": "DW and Middle East Eye reported Iran's Revolutionary Guards claimed five crude oil tankers caught fire after explosions while transiting unauthorized routes in the Strait of Hormuz.",
-    "refs": [
-     3,
-     4
-    ]
-   },
-   "why": {
-    "text": "If transit routes through the strait face active targeting, maritime security risks could disrupt regional crude transport and commercial vessel movements.",
-    "refs": [
-     3,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Official damage assessments or shipping route alerts from regional authorities will show whether commercial vessel traffic through the strait is being restricted.",
+    "text": "Gulf News reported Houthis targeted Riyadh as US-Iran talks reached deadlock, while The Washington Post reported Hezbollah's leader vowed more protests following clashes in Beirut.",
     "refs": [
      0,
-     5
+     1
+    ]
+   },
+   "why": {
+    "text": "If armed faction pressures intensify across the Gulf and the Levant, regional security pacts and de-escalation initiatives could face renewed strain.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "watch": {
+    "text": "Outcomes from the Regional Quartet talks involving Saudi Arabia, Egypt, Pakistan, and Turkey, or subsequent protest actions over Hezbollah's weapons.",
+    "refs": [
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/world/mena/irans-guards-say-five-tankers-catch-fire-in-hormuz-strait-1.500772686",
-   "title": "Iran's Guards say five tankers catch fire in Hormuz Strait",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-06T03:25:21Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-forces-claim-eight-taiz-airstrikes-houthis-accused-targeting",
-   "title": "Yemeni forces claim eight Taiz airstrikes, Houthis accused of targeting ambulances",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T02:39:14Z"
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5",
+   "title": "Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-06T05:01:57Z"
   },
   {
    "url": "https://gulfnews.com/uae/middle-east-war-houthis-target-riyadh-as-us-iran-talks-face-deadlock-1.500772797",
    "title": "Middle East War: Houthis target Riyadh as US-Iran talks face deadlock",
    "publisher": "Gulf News",
    "publishedAt": "2026-12-06T02:34:32Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
-   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
-   "publisher": "DW (via Google News)",
-   "publishedAt": "2026-12-06T00:30:42Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-five-tankers-using-unauthorised-route-catch-fire-hormuz",
-   "title": "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T00:01:16Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss",
-   "title": "Five oil tankers catch fire in Strait of Hormuz, Iran says",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-05T23:34:18Z"
   }
  ]
 }
