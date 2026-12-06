@@ -1,58 +1,95 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T11:30:45Z",
- "expiresAt": "2026-12-06T14:30:45Z",
+ "generatedAt": "2026-12-06T12:30:47Z",
+ "expiresAt": "2026-12-06T15:30:47Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza Strike Kills Hamas Commander as Regional Security Strains Mount",
+   "headline": "Lebanese Protests and Gaza Strike Threaten Regional Ceasefire Stability",
    "what": {
-    "text": "The Israeli military reported it killed Hamas military chief Nafez Sabih in a Gaza City air strike, according to The National and Asharq Al-Awsat.",
-    "refs": [
-     1,
-     3
-    ]
-   },
-   "why": {
-    "text": "The leadership strike could escalate regional hostilities and strain wartime diplomacy as Jordan prepares to convene international talks on upholding the rules of war.",
+    "text": "BBC News reports an IDF strike killed Hamas military leader Nafez Sabih, while The New Arab reports Lebanon's President Joseph Aoun urged de-escalation after Hezbollah protests injured dozens of troops.",
     "refs": [
      0,
-     3
-    ]
-   },
-   "watch": {
-    "text": "Official statements and diplomatic commitments released from Jordan's Dead Sea conference on the laws of war.",
-    "refs": [
-     0
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz Sea Mine Strike Stirs Shipping and Energy Supply Concerns",
-   "what": {
-    "text": "Iran's military reported a commercial tanker caught fire after hitting a sea mine east of the Strait of Hormuz, according to Anadolu Agency and Asharq Al-Awsat.",
-    "refs": [
-     2,
-     4
+     5
     ]
    },
    "why": {
-    "text": "Mined waters in the Hormuz corridor could increase maritime freight risks and exacerbate regional shipping disruptions that are already impacting QatarEnergy LNG projects.",
+    "text": "Simultaneous violence in Gaza and domestic unrest in Lebanon could unravel the regional ceasefire, which Belgium's foreign minister told Anadolu Agency is more theoretical than real.",
     "refs": [
      4,
      5
     ]
    },
    "watch": {
-    "text": "Navigational safety advisories for Hormuz transit alongside formal project scheduling updates from QatarEnergy.",
+    "text": "Discussions at Jordan's upcoming conference on the laws of war and any announced next moves by Hezbollah will test whether regional actors pursue coordinated escalation.",
     "refs": [
      2,
-     5
+     6
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker Incidents Near Strait of Hormuz Rattle Energy and Shipping Routes",
+   "what": {
+    "text": "UKMTO reported a tanker was attacked east of Khor Fakkan, UAE, while DW reported that Iran's Revolutionary Guards claimed hitting five tankers in the Strait of Hormuz.",
+    "refs": [
+     3,
+     7
+    ]
+   },
+   "why": {
+    "text": "Heightened strikes along Hormuz transit lanes could elevate maritime war-risk insurance premiums and complicate regional crude supply flows as traders weigh recent OPEC+ decisions.",
+    "refs": [
+     1,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent incident notices from UKMTO and future market assessments on OPEC+ supply conditions will indicate whether maritime commerce faces sustained disruption.",
+    "refs": [
+     1,
+     3
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo",
+   "title": "Hamas military chief killed in overnight Gaza strike",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-06T12:17:02Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDkwTDlhRmxQbU5fV3VxeFlnR0NlTEQwWlVLQ204UWNYTFlMQmY3NFB6dmJCLXZ4NFZmVjFFaTB0cFZyaWJWUVRxdUwxaHJtQWM0TmQyUDRuS1duS1FvR0lpbjJscmJtNXNhbUhfTDBwcmRRRFJ6TU1UMXJseHlSWFBqZ0RrNXhGOWlaNFFPQnQtVkt4eG5MalBlV0FiX01lSlB3eE5XUllTbHNkYUdFLQ?oc=5",
+   "title": "Oil Settles Mixed as Traders Assess OPEC+ Decision, Supply Outlook",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-12-06T12:14:23Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9VelVqNHE0M0tQWVBQaGd2TWpfaEJqcGZ1S1p5MkhUOXFJN1NTcjdLS2NtUTM0S0Z0YzNVR0Z0UjNwSjFBRExtYXBCZ1ZwTkVKV0RrRHhjRTBxYXdr?oc=5",
+   "title": "Hezbollah escalates as all eyes fall on Lebanon's next moves",
+   "publisher": "The Jerusalem Post (via Google News)",
+   "publishedAt": "2026-12-06T12:06:40Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#7de1a076-bf15-4567-b885-9ad7fcc860a0",
+   "title": "UKMTO #234 · Attack · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-06T12:00:38Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMTRsRTkzdW5oNklTUnRiZzY5bDlvaFJiQlI0Nzhtc2Q1YnhYMEVvNHA3TEhhaWxHNVZ0dTFaZ1JURmVjVktGOEtzaHNuRV8xRVZkbHdodnVUWUZJMWdQNU9Pd1RjR3dwLXJMYVFUeWh2aDNUT0ZlRGpjR2JVdHE2bzRJRFNiOFVtYXAwVGc3U3hXb0xodFZGaXV5ckV4dzR3MmlGVlhxRk15UUp5RUhYdFB3UGxkWWVfc2c?oc=5",
+   "title": "Belgian foreign minister says ceasefire in Lebanon ‘more theoretical than real’",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-06T11:59:49Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/lebanons-aoun-urges-de-escalation-after-days-protests",
+   "title": "Lebanon's Aoun urges de-escalation after days of protests",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-06T11:57:09Z"
+  },
   {
    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/jordan-china-law/",
    "title": "Jordan to host talks on upholding laws of war",
@@ -60,34 +97,10 @@
    "publishedAt": "2026-12-06T11:14:58Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPY2RTVnVRMlZtRlBBalYwMDdGd0FhNkI5RlBfNXhYY0Z4NnZ1TjVPQUhXLUx2TGE5dFdoRS1MUEs4LXZxZ1lhenhnZ2ljNHJnc2lxSXRqclFUbDlwMzZtT3dDYWJXbmI3aENwTzVKdVVkWDRhNi1BNnhRN3dTZGpBTUpIWFd2aTd5T0dMbw?oc=5",
-   "title": "Israel Kills Hamas Military Chief in Gaza",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-06T11:03:34Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZk9PcUIyb3BENFptdFhoN1EtYnAzUFpKcC1rQkpHSlg2cU5pOWhnbzNfbmhBQjhyZHQ1enRGNWFyREhERXJ0eWlHOUM4TzVpM2pzTVN1ZFB6NDYxTWljYmlvaFp6V3l4eU1BVkNDR3dvTUFyemJMMU80TkVXRnRrcUxwdkNCRk5maHE2VE5TOU9uemhQMTFlamJKNV9oMDdlc2lScnZuS01jR2M?oc=5",
-   "title": "Tanker catches fire after hitting sea mine in Hormuz, Iran says",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-06T10:39:18Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/06/israel-says-it-killed-hamas-military-wing-chief-in-gaza-city-strike/",
-   "title": "Israel says it killed Hamas military wing chief in Gaza city strike",
-   "publisher": "The National",
-   "publishedAt": "2026-12-06T10:29:31Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcXBxQWJWcVlFWE5tRVJJRjJGVFVjQVI4Nkd5VWFrM3hTR3FjNU54NFA4aDZkLWFzMFlIUlk1aVlmV0RQMHFUaTlfTkZnTGpTcWczVFpPOFdldHZKVm1sYWtObUNBUFZJTmpMbWdmeW9vdHQ1YkgyUVFybkp1WmJyU194VlZFRkRUbUJtX195U0s?oc=5",
-   "title": "Iranian Army Says Tanker Hits Mine East of Hormuz",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-06T10:22:53Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcUxtalNKYkZCd193SG1VblNONnJIYXQwdW5uTXctVm91elM1NHR1bnRXVlZFSHBjODljV3ZPekFhNXkzR2ExYTRuTm84TTVjaGs0Nk52ZWplNDItdUdYV2Z0TzdXVDlCNW14dWhENktxZ3FGOEJzd21aQ3JmZkZ4RFJXWTM5azZ3ZFRPMUFJWlZPM1RubGlWNHo3YUVPQ2t0LWVLU0lKbzB2SnZTOHlYZGRhZFhWRXlfV0VyYlJrMEQ4b1pWTDZHbUZxczU?oc=5",
-   "title": "QatarEnergy mega LNG projects poised for delay amid shipping disruption",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-06T08:22:43Z"
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSlo1VExZNUpOVHNYWjVWeV80WmpBWXNWdC14NFZ3cUhHRWljWktja05lMEJRMXNkSFNKOHRfVnc3THlMcUJHV21Bd1JKSm9QSzc1dEJuSW1sVS1NRGZiOTM1bjdKV3FhVF9ScVNqa0E2d0dlZFNOLVZsVWFpblZzaHdPV2tNTWxISWpBN3pLeW1NY082RXZUUNIBmAFBVV95cUxOQUI0QXlnQU5zbTBLWDZoeGdPVElwWE5sS2J2bzdDb0Z4YWFGYjhVUVhEOVpsaHp0ZVJhSEROM0RZNWVKTkEyYng3RmU3T2d6VWhhaUk4V2hqX25iYW1hbUszNVVzdjZRaE1uMzRSeDllSlFHRVFRTDFUT0IyUGtONWNPdjk2MW1sNFVBVUxoVGlTNUJodGlYQg?oc=5",
+   "title": "Iran's Revolutionary Guards say they hit 5 tankers in Strait of Hormuz",
+   "publisher": "DW (via Google News)",
+   "publishedAt": "2026-12-06T09:39:05Z"
   }
  ]
 }
