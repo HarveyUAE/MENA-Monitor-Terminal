@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T22:30:44Z",
- "expiresAt": "2026-12-07T01:30:44Z",
+ "generatedAt": "2026-12-06T23:30:50Z",
+ "expiresAt": "2026-12-07T02:30:50Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Eisenkot Declares Formation of New Israeli Government",
+   "headline": "Cross-Border Strikes on Saudi Infrastructure Challenge Stability",
    "what": {
-    "text": "Gadi Eisenkot announced he has formed an emergency government to replace Benjamin Netanyahu and will submit it to parliament, AP News and the Financial Times reported.",
+    "text": "Middle East Eye reported a Houthi attack on a Farasan power plant, while Arab News reported a Houthi drone struck an office tower in Riyadh, according to Saudi Civil Defense.",
     "refs": [
      0,
      2
     ]
    },
    "why": {
-    "text": "If confirmed by parliament, the new administration could unseat Netanyahu and potentially reshape Israeli governance and regional wartime decision-making.",
+    "text": "If strikes on civilian and energy infrastructure persist, regional security conditions could deteriorate, challenging the regional stability Qatar's prime minister linked to local efforts.",
     "refs": [
      2,
-     4
+     3
     ]
    },
    "watch": {
-    "text": "A confidence vote in the Knesset, reported by Middle East Eye and the Financial Times, will determine whether the proposed government is approved.",
+    "text": "Further announcements from the Saudi-led coalition or verification of damage from Saudi authorities will test whether cross-border attacks provoke expanded military retaliation.",
     "refs": [
-     2,
-     4
+     0,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "US Disables Tanker Attempting to Breach Gulf of Oman Blockade",
+   "headline": "Hormuz Incidents Heighten Supply Risks for Tanker Shipping",
    "what": {
-    "text": "Arab News and UKMTO reported that US forces disabled a commercial tanker in the Gulf of Oman after the vessel attempted to breach a naval blockade against Iran.",
+    "text": "Iran stated a tanker exploded after hitting a mine east of the Strait of Hormuz, per Anadolu Agency, while UKMTO reported a military-related incident with an LPG tanker in the Gulf of Oman.",
     "refs": [
-     3,
+     4,
      5
     ]
    },
    "why": {
-    "text": "If military enforcement and mine hazards intensify near the Strait of Hormuz, maritime freight could face elevated security risks and transit disruptions.",
+    "text": "If marine passage near Hormuz becomes increasingly hazardous, oil markets could see supply disruptions, a risk Bloomberg reports has already halted a two-day crude price drop.",
     "refs": [
      1,
-     5
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent security advisories from UKMTO and statements from US Central Command will show whether additional commercial vessels are intercepted in the Gulf.",
+    "text": "Forthcoming UKMTO security advisories or vessel casualty assessments will reveal whether commercial transit routes in the Gulf of Oman face operational curtailments.",
     "refs": [
-     3,
+     1,
      5
     ]
    }
@@ -55,10 +55,28 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdENRT3pKN2RXUmxlRzFHaDN4WUU4SDRLekhZWkhpWUM0bGVMeXUyZnp3c0xGNGwyLXBxMUNLZWV1UzFlQnRCTmN5LTBUT1VMdUREbXFvdnJUdFNIY2pKVjNKbElMcHRZUWNaMXl6QW05bEN2NVd2N3NDVUl1YlN5Ym42dHRPMUlWdFRtRlFaRkx5b2xaMWdRZWY5LUtCU1dHYUZCX3pyRm94aUdvZzFtazlEakQ?oc=5",
-   "title": "Israel’s Eisenkot says he has formed a new government for parliament approval",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-06T22:06:00Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-houthis-attacked-farasan-power-plant",
+   "title": "Saudi-led coalition says Houthis attacked Farasan power plant",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T23:04:27Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-06/latest-oil-market-news-and-analysis-for-dec-7",
+   "title": "Latest Oil Market News and Analysis for Dec. 7",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-06T23:03:02Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYlVEQTVKdE1UdFJEVnZ6UFBkMHVDQXVxX2RoQkpyaE9sVmI4dUM5VS1fRFFrb2Q3ZldLc2FNalRNRUowaGU0VmZvOVkxTXBvZ3NkRGZoNHFTQWhocmFZNHhSaGVyblE3S2FLZnQ4dGo5WkhJWXlUVWJBV1lreFJuQVFEMVRaUlhWMXlsWTcyekYwSkw5eGJwc1k3SE54RDk3SkNLTExvSVE5Y0dKaFFpZVBuLU1RQQ?oc=5",
+   "title": "Houthi drone strike targets office tower in Riyadh, Civil Defense says",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-06T22:51:58Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/6/qatar-pm-says-middle-east-security-must-come-from-within-the-region?traffic_source=rss",
+   "title": "Qatar PM says Middle East security must come from within the region",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-06T22:19:56Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWjQyVktlcUwtMVZ3T3FSYjVzTXhQY3l3VjhFTXZ0Q0hZeXduN211dGhMTGl2d3JDcnZpMTVOdWZOdG9vVG5lLXIxZF9QbDZ5MEFBWlRHalVKLVBGUUY3aFJNX0NkekhFLTYtVmpUQTIzdmllWjl2Ml85a0ZwR2VtU1dwSTNsRDFEUncyaGtZRDc1NDUzSkNFZFBOdW02dklBTW9DR2lVTFcxSlBRRkg4V2JGck5nTDVUUkh4RA?oc=5",
@@ -67,28 +85,10 @@
    "publishedAt": "2026-12-06T21:39:34Z"
   },
   {
-   "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
-   "title": "Eisenkot says he has succeeded in forming an Israeli government to topple Netanyahu",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-06T21:30:14Z"
-  },
-  {
    "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980",
    "title": "UKMTO · Advisory · Gulf of Oman",
    "publisher": "UKMTO",
    "publishedAt": "2026-12-06T21:13:29Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-opposition-leader-eisenkot-announces-new-government",
-   "title": "Israeli opposition leader Eisenkot announces new government",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T21:10:07Z"
-  },
-  {
-   "url": "https://www.arabnews.com/middle-east/commercial-tanker-in-gulf-of-oman-disabled-by-us-military-3015481",
-   "title": "Commercial tanker in Gulf of Oman disabled by US military",
-   "publisher": "Arab News",
-   "publishedAt": "2026-12-06T20:24:49Z"
   }
  ]
 }
