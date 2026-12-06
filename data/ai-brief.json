@@ -1,107 +1,108 @@
 {
  "version": 2,
- "generatedAt": "2026-12-06T13:16:33Z",
+ "generatedAt": "2026-12-06T19:30:52Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-06",
-  "title": "Strait of Hormuz Disruptions Escalate as Israel Kills Hamas Military Chief",
-  "bottomLine": "Maritime transit risks near the Strait of Hormuz have intensified following reported tanker strikes off the UAE coast, Iranian claims of five tanker fires, and announced delays to Qatar's North Field gas project. Concurrently, Israel's killing of Hamas military chief Nafez Sabih in Gaza and intercepted Houthi drone attacks on Riyadh underscore widening regional conflict fronts. Multilateral talks in Doha continue to emphasize the lack of an exit strategy for the US–Iran war.",
-  "onePara": "Gulf maritime insecurity deepened over the last 24 hours after projectile attacks struck commercial tankers off Khor Fakkan and Fujairah, Iran claimed five tankers caught fire in the Strait of Hormuz, and QatarEnergy announced delays to its North Field gas expansion due to transit disruptions. In Gaza, an Israeli overnight airstrike killed Hamas military commander Nafez Sabih. Regionally, Saudi air defenses intercepted two Houthi drones targeting Riyadh following a Houthi strike on Farasan Port, while pro-Hezbollah demonstrations in Lebanon entered their fifth day with security clashes. At the Doha Forum, diplomats and Iran's foreign minister warned that the US–Iran conflict remains volatile and without an exit strategy.",
+  "title": "Houthi Drone Hits Riyadh Tower as Hormuz Tanker Incidents Disrupt Qatari LNG",
+  "bottomLine": "Iran-backed Houthi militants struck the Al Faisaliah Tower in central Riyadh with a drone, escalating cross-border targeting of Saudi urban centers. Meanwhile, reported tanker fires and maritime attacks near the Strait of Hormuz have delayed construction on Qatar's North Field gas expansion. Tense diplomatic exchanges in Doha underline deepening friction between Gulf states and Tehran.",
+  "onePara": "Regional security risks intensified after a Houthi drone struck the Al Faisaliah skyscraper in Riyadh's central business district, triggering regional condemnations and rare public sparring between Saudi and Iranian officials at the Doha Forum. Concurrently, maritime security deteriorated near the Strait of Hormuz, where the IRGC claimed five tankers caught fire and UKMTO reported an attack off Khor Fakkan. QatarEnergy announced that Hormuz shipping disruptions will delay construction on part of its North Field expansion project, marking direct industrial fallout. In Gaza, the Israeli military confirmed the killing of Hamas armed wing chief Nafez Sabih in an air strike. With Iranian officials warning that regional volatility cannot persist, the risk of retaliatory escalation across multiple fronts remains elevated.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains the most likely outcome through February 2027 (48%, roughly even chance), while renewed full-scale war stands at 35% and negotiated de-escalation is unlikely (17%), as kinetic maritime incidents persist alongside stalled diplomatic tracks.",
+    "t": "An armed stalemate between the US and Iran remains at a roughly even chance (48%), while renewed full-scale war remains at 35% as diplomatic discussions in Doha reveal sharp friction over proxy attacks.",
     "conf": "moderate"
    },
    {
-    "t": "Kinetic disruptions to commercial maritime transit in the Strait of Hormuz and Gulf of Oman are very likely to continue in the near term following repeated projectile hits and IRGC enforcement claims.",
-    "conf": "high"
-   },
-   {
-    "t": "A Saudi–Houthi truce is unlikely (14%) in the next month, with mutual cross-border strikes likely to persist after Houthi drones targeted Riyadh and Farasan Port.",
+    "t": "A Saudi–Houthi truce remains unlikely (14%) over the near term following direct drone strikes on Riyadh commercial infrastructure and subsequent coalition counter-actions.",
     "conf": "moderate"
    },
    {
-    "t": "Civil unrest in Lebanon is likely to escalate as Hezbollah maintains indefinite street protests against the government despite clashes with security personnel.",
+    "t": "Shipping disruptions around the Strait of Hormuz are likely to continue generating project delays and maritime transit risks given ongoing attacks and Iranian claims of tanker interdictions.",
     "conf": "moderate"
+   },
+   {
+    "t": "Negotiated de-escalation remains unlikely (17%) despite multilateral meetings in Doha, as Iranian leadership insists regional volatility and the costs of sovereignty preclude an immediate political settlement.",
+    "conf": "low"
    }
   ],
   "sections": [
    {
+    "h": "What changed since yesterday",
+    "points": [
+     {
+      "t": "Houthi militants struck the Al Faisaliah Tower in Riyadh's central business district with a drone, while Saudi air defenses intercepted two additional drones launched at the capital, according to Saudi civil defence and regional media.",
+      "s": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "t": "In Doha, a senior Saudi diplomat publicly confronted an Iranian counterpart over Tehran's support for escalated Houthi attacks against the kingdom, Bloomberg reported.",
+      "s": [
+       7
+      ]
+     },
+     {
+      "t": "The Israeli military reported that an air strike in Gaza City killed the head of Hamas's armed wing, Nafez Sabih (Sbeih), along with three commanders, which Hamas confirmed.",
+      "s": [
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    ]
+   },
+   {
     "h": "Shipping and energy",
     "points": [
      {
-      "t": "QatarEnergy will delay construction on a portion of its North Field gas expansion project due to shipping disruptions in the Strait of Hormuz, according to Energy Minister Saad al-Kaabi.",
+      "t": "Qatar's Energy Minister stated that shipping disruptions in the Strait of Hormuz will delay construction on part of QatarEnergy's North Field gas expansion project, according to gCaptain and Reuters.",
       "s": [
-       0
+       16
       ]
      },
      {
-      "t": "The IRGC claimed five oil tankers caught fire in the Strait of Hormuz after allegedly using unauthorized routes to transport illicit crude, while UKMTO and Reuters reported projectile strikes on tankers off Khor Fakkan and Fujairah.",
+      "t": "The IRGC naval forces claimed five oil tankers caught fire near the Strait of Hormuz, alleging the vessels were illicitly transporting crude on unauthorized routes, Al Jazeera and The National reported.",
       "s": [
-       1,
-       2,
-       3,
-       4
-      ]
-     },
-     {
-      "t": "Iranian craft have reportedly operated from Omani coves near Khasab under the cover of smugglers' speedboats, and Tehran claimed to have seized a US drone boat involved in recovering a downed F-16 pilot.",
-      "s": [
-       5,
-       6
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Regional conflict fronts",
-    "points": [
-     {
-      "t": "The Israeli military killed Hamas military wing chief Nafez Sabih in an overnight airstrike on an apartment building in Gaza City, which Palestinian officials stated also killed two children.",
-      "s": [
-       7,
-       8,
-       9,
-       10
-      ]
-     },
-     {
-      "t": "Saudi air defenses intercepted and destroyed two Houthi drones targeting Riyadh, following a Houthi attack on Farasan Port that drew official condemnation from the GCC and Arab Parliament.",
-      "s": [
-       12,
-       13,
-       14
-      ]
-     },
-     {
-      "t": "Lebanese President Joseph Aoun urged de-escalation and warned against leniency as pro-Hezbollah protests against the government entered a fifth day, injuring soldiers and security forces.",
-      "s": [
-       15,
-       16,
        17,
-       18
+       18,
+       19
       ]
-     }
-    ]
-   },
-   {
-    "h": "Diplomacy and strategic posture",
-    "points": [
+     },
      {
-      "t": "Top diplomats from six nations convened in Doha to call for intensified de-escalation efforts, while leaders at the Doha Forum expressed concern over the lack of a clear exit strategy for the US–Iran war.",
+      "t": "UKMTO received a report of a tanker attack 13 nautical miles east of Khor Fakkan, UAE, while reports also highlighted Iranian craft allegedly using Omani smuggler speedboats as cover near Khasab.",
       "s": [
        20,
-       21,
-       22
+       21
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Diplomacy and regional conflict",
+    "points": [
+     {
+      "t": "Iranian Foreign Minister Abbas Araghchi told Al Jazeera that the region cannot remain in a state of neither war nor peace, framing blockades and sanctions as the cost of Iranian sovereignty.",
+      "s": [
+       22,
+       23
       ]
      },
      {
-      "t": "Iran's foreign minister warned in Doha that the conflict could spiral out of control at any moment, as US congressional Democrats prepared efforts to defund administration operations against Iran.",
+      "t": "Qatar's Prime Minister emphasized that maintaining a partnership with the United States cannot be used to justify Iranian attacks.",
       "s": [
-       23,
-       22
+       24
+      ]
+     },
+     {
+      "t": "Lebanese President Joseph Aoun warned against escalation following clashes between pro-Hezbollah protesters and security forces after a government crackdown, according to Al-Monitor.",
+      "s": [
+       25
       ]
      }
     ]
@@ -110,146 +111,161 @@
   "gulf": [
    {
     "channel": "energy",
-    "t": "Project delivery schedules for regional LNG exports may suffer setbacks, as disruptions in the Strait of Hormuz have already delayed work on Qatar's North Field expansion.",
+    "t": "Delays to QatarEnergy's North Field expansion show that Strait of Hormuz transit hazards may directly impact project delivery and regional gas infrastructure schedules.",
     "s": [
-     0
+     16
     ]
    },
    {
     "channel": "shipping",
-    "t": "Vessels operating near UAE waters could face ongoing physical security hazards following projectile strikes reported off Fujairah and Khor Fakkan.",
+    "t": "Merchant vessels operating near Khor Fakkan and the Strait of Hormuz could face heightened risks from clandestine small-boat operations and tanker interdictions.",
     "s": [
-     1,
-     4
+     20,
+     21,
+     19
     ]
    },
    {
     "channel": "security",
-    "t": "Saudi municipal and logistical infrastructure may remain vulnerable to Houthi cross-border actions following intercepted drone attacks on Riyadh and strikes on Farasan Port.",
+    "t": "Commercial centers in Riyadh and peripheral Saudi ports could face repeated Houthi drone strikes, potentially necessitating enhanced air defense deployments.",
     "s": [
-     12,
-     13,
-     14
+     0,
+     2,
+     26,
+     4
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Commercial shipping operators face higher war-risk premiums and logistical rerouting delays following confirmed strikes on tankers off UAE anchorages.",
-    "Global gas markets face extended supply timelines due to project execution delays in Qatar's North Field expansion."
+    "Energy infrastructure timelines in the Gulf face direct disruption, as demonstrated by the delay to QatarEnergy's North Field expansion due to maritime instability.",
+    "Commercial real estate and high-profile corporate assets in Gulf capital cities face renewed physical damage and business interruption risks from long-range drone strikes."
    ],
    "policy": [
-    "Gulf states face mounting diplomatic pressure to arbitrate between Washington and Tehran as maritime incidents encroach directly on Gulf territorial waters.",
-    "The incoming US Congress may trigger policy uncertainty regarding military funding for operations against Iran."
+    "Gulf governments face increased pressure to coordinate air defense and maritime escort operations against asymmetric aerial and naval threats.",
+    "Diplomatic normalization efforts between Saudi Arabia and Iran face severe friction due to ongoing Houthi strikes on Saudi civilian infrastructure."
    ]
   },
   "watch": [
-   "Further IRGC maritime interdictions or kinetic actions against commercial vessels transiting the Strait of Hormuz.",
-   "Retaliatory strikes by the Saudi-led coalition in response to Houthi drone launches against Riyadh.",
-   "The operational succession within Hamas's military wing following the death of Nafez Sabih.",
-   "The outcome of the international conference on the laws of war scheduled to open at the Dead Sea in Jordan.",
-   "Escalation of clashes between Lebanese security forces and pro-Hezbollah demonstrators in Beirut."
+   "Saudi military retaliatory strikes against Houthi launching sites following the Riyadh tower attack.",
+   "Further official disclosures on the revised schedule for Qatar's North Field expansion project.",
+   "Follow-up incident reports and naval advisories from UKMTO near Khor Fakkan and the Strait of Hormuz.",
+   "Hamas response or retaliatory fire following the confirmed death of military wing chief Nafez Sabih.",
+   "Internal security stability in Lebanon following President Aoun's warning over pro-Hezbollah demonstrations."
   ],
   "questions": [
-   "How significantly will the announced construction delays to Qatar's North Field project alter long-term regional LNG delivery timelines?",
-   "Will documented Iranian activity around Omani coves near Khasab prompt adjusted naval patrols by Gulf maritime forces?"
+   "Will Saudi Arabia take direct military counter-measures against Houthi leadership assets or alter its diplomatic participation in Doha talks?",
+   "What specific security adjustments will QatarEnergy and international contractors require to resume normal construction on the North Field?",
+   "How will maritime security coalitions adapt their patrol postures to counter Iranian small-craft tactics identified off Oman and Khor Fakkan?"
   ],
   "sources": [
    {
-    "t": "gCaptain: Hormuz Disruption To Delay Qatar’s North Field Expansion",
-    "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/"
+    "t": "Khaleej Times (via Google News): Saudi civil defence says Houthis attacked Riyadh office tower with drone",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRnFnNWpZY0dybW1qWVQ1OWFBeHFNZDRuQ0xNNktNWHpmOUlIMjdHazVoZWE4dUtvUDhFQlJxQ2RHTlhDeUlTWXpwaW5QYThSRl9admNkNmxrNGJLMjJLN0lIRXNrblJYdWV5Qkd4bjlQSW8wWmUxX1NfSnYtV1J1NXpMb3hFUXFYakRYNENHd3MwLWJPbVHSAZ4BQVVfeXFMT0xrLTlRcVZLeXBPS2o0SnZudHBsYl9CaFctZTZBblI0WUx6NEprbnlBYnBRZzNROW5uN04tMVhXc3E1WVFSZk5rOVR6UUowLU9nOEVOMHR4eGdfV1dEZTcxLVBwWDdma0N3LVBCbnU3Q2xSbjhCbFFPbE8yTEE3NnRvUzB6TTdDZjNvMlNxeFhQOXlDQ0M3d3lyRlhXNFE?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #234 · Attack · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#7de1a076-bf15-4567-b885-9ad7fcc860a0"
+    "t": "Bloomberg: Iran-Backed Houthis Hit Another Tower in Saudi Arabia’s Capital",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-06/iran-backed-houthis-hit-another-tower-in-saudi-arabia-s-capital"
    },
    {
-    "t": "The National: Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/live-iran-war-tankers-fire-hormuz/"
+    "t": "Financial Times: Houthi drone attack hits Al Faisaliah Tower in Riyadh’s central business district",
+    "url": "https://www.ft.com/content/9fdd9880-79af-4188-8a1c-52a2c353ea73?syn-25a6b1a6=1"
    },
    {
-    "t": "Al Jazeera English: Five oil tankers catch fire in Strait of Hormuz, Iran says",
-    "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss"
-   },
-   {
-    "t": "gCaptain: Tanker Struck By Unidentified Projectile Off UAE",
-    "url": "https://gcaptain.com/tanker-struck-by-unidentified-projectile-off-uae/"
-   },
-   {
-    "t": "Al Jazeera English: Is Iran using Oman cove smugglers as cover for attacks on Hormuz ships?",
-    "url": "https://www.aljazeera.com/news/2026/12/6/is-iran-using-oman-cove-smugglers-as-cover-for-attacks-on-hormuz-ships?traffic_source=rss"
-   },
-   {
-    "t": "Al Jazeera English: Iran says it seized US sea drone that rescued downed F-16 pilot",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/iran-says-it-seized-us-sea-drone-that-rescued-downed-f-16-pilot?traffic_source=rss"
-   },
-   {
-    "t": "BBC News: Hamas military chief killed in overnight Gaza strike",
-    "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss"
-   },
-   {
-    "t": "Al-Monitor: Israel kills Hamas military chief in Gaza",
-    "url": "https://www.al-monitor.com/originals/2026/12/israel-kills-hamas-military-chief-gaza"
-   },
-   {
-    "t": "The National: Hamas military wing chief Nafez Sabih killed in Israeli strike on Gaza city",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/israel-says-it-killed-hamas-military-wing-chief-in-gaza-city-strike/"
-   },
-   {
-    "t": "Gulf News: Israel says it killed a top Hamas militant in Gaza strike",
-    "url": "https://gulfnews.com/world/mena/israel-says-it-killed-a-top-hamas-militant-in-gaza-strike-1.500773022"
-   },
-   {
-    "t": "Al-Monitor: Israeli military says chief of Hamas' armed wing killed in Gaza strike",
-    "url": "https://www.al-monitor.com/originals/2026/12/israeli-military-says-chief-hamas-armed-wing-killed-gaza-strike"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): GCC, Arab Parliament Condemn Houthi Attack on Farasan Port",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdjlZOFZHTWlReHpOWVNlUnVLV0NpcnJHQXEtcjRMSFpJV3lJTXRkMlhrZkJ5TjVTUUlIVDAyV1JmVWZmQWpLWllnLUN2MWtaMktEQkJYMjZOajBGTTljTDF3aUltNVl6TGJzSTRRZ3lqRVlfODNSQzl5TDlkdDFERzczS1JBTWVMQkw3N0xUQnc4QU8xN29FSDhR?oc=5"
+    "t": "AP News (via Google News): A skyscraper in Saudi Arabia’s capital is hit in attack claimed by Iran-backed Houthis",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeGxJWUF1S3NDSmlvTUUyNV9CclY5T2NOTFl4RlB0eldEXzA2bmM5bW4xckdGYlBzbkpqMl80NE9ha0h5VFRxeHE1RUJIUmhIazVEeGJMcVg0MGQwVFVVOUJmR2dSXzdyTFlsbHJtR0RNUDhTSnZtbFB4OVJxMWQtOE5icU1BV1ZHb3dHVGxadVEtR0tCUkE4WHpZeHNmbEVfZjVyNFRTaw?oc=5"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): Saudi Air Defenses Destroy Two Houthi Drones Launched at Riyadh",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ3lOTzJCbGM3SVVEd25pUlN0dC02c0tRUjB3Snc5WHhuaUlCQ2Q5cWx3SnBmeGNNdF9fb2xYX0NjcWk2Rm9ObXBDOWZ1a3VCMC1rRnd6eUdieXZhRlAzdnN5ZUdmbDlEYzBHSy1MZlhxaUpDTmtvSkt6QjdBZ21GVUtZVG5zT3VkQVhwak16Ty1DLW5QLWxUOFFjMmVVRU1INHc?oc=5"
    },
    {
-    "t": "Gulf News: Middle East war: 5 things UAE residents need to know today (Nov 6, 2026)",
-    "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-nov-6-2026-1.500772934"
+    "t": "Arab News (via Google News): Houthi drone strike targets office tower in Riyadh, Civil Defense says",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYlVEQTVKdE1UdFJEVnZ6UFBkMHVDQXVxX2RoQkpyaE9sVmI4dUM5VS1fRFFrb2Q3ZldLc2FNalRNRUowaGU0VmZvOVkxTXBvZ3NkRGZoNHFTQWhocmFZNHhSaGVyblE3S2FLZnQ4dGo5WkhJWXlUVWJBV1lreFJuQVFEMVRaUlhWMXlsWTcyekYwSkw5eGJwc1k3SE54RDk3SkNLTExvSVE5Y0dKaFFpZVBuLU1RQQ?oc=5"
    },
    {
-    "t": "France 24: Hezbollah vows to protest Lebanon govt 'indefinitely' as violence flares",
-    "url": "https://www.france24.com/en/hezbollah-vows-to-protest-lebanon-govt-indefinitely-as-violence-flares"
+    "t": "Reuters (via Google News): Riyadh's Faisaliah Tower struck by drone in Houthi attack",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQamM3LXhkNzdmem9GR1o0SFdzaDJ5bVg5WWZYUDV3UFNuaGg2YkcxSjB1bnBDb2ZfVE9jTzl2NjRodjNER2RvemNZRWVPcGVseDRHbDFrUmw5N2s2RjNadk5tMjBCWHRZVF9XamRmVTdFbXdtVW5mSnVISVlwekJoQmFNc3BTMXlIVVJPZndkWloxM29PaFV3MUhkTHZsNUlnT1E?oc=5"
    },
    {
-    "t": "Al-Monitor: Lebanon's Aoun urges de-escalation after days of protests by Hezbollah supporters",
-    "url": "https://www.al-monitor.com/originals/2026/12/lebanons-aoun-urges-de-escalation-after-days-protests-hezbollah-supporters"
+    "t": "Bloomberg: Top Saudi and Iran Officials Spar in Rare Public Debate on War",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-06/top-saudi-and-iran-officials-spar-in-rare-public-debate-on-war"
    },
    {
-    "t": "The National: Lebanon's Aoun urges restraint as Hezbollah supporters persist with protests",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/lebanons-aoun-urges-restraint-as-hezbollah-supporters-persist-with-protests/"
+    "t": "France 24: Israeli military kills chief of Hamas' armed wing in Gaza strike",
+    "url": "https://www.france24.com/en/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike"
    },
    {
-    "t": "L'Orient Today (via Google News): Aoun says no leniency over Hezbollah protests after clashes injure security personnel",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9vWU9Uc2xaU0JkSFR5WjRhU0tWa0dwbU1ORmVxSklJdnRBQ1kxNU4ySEVwTnhkNVpYcVBxc2xoT3pDMmFWMTJWTkw3OGtsZXN5SjZlNk94ZmNyTkZObDBzT3NfWmYyOWp0dzZCNA?oc=5"
+    "t": "Asharq Al-Awsat (via Google News): Israel Kills Hamas Military Chief in Gaza",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPY2RTVnVRMlZtRlBBalYwMDdGd0FhNkI5RlBfNXhYY0Z4NnZ1TjVPQUhXLUx2TGE5dFdoRS1MUEs4LXZxZ1lhenhnZ2ljNHJnc2lxSXRqclFUbDlwMzZtT3dDYWJXbmI3aENwTzVKdVVkWDRhNi1BNnhRN3dTZGpBTUpIWFd2aTd5T0dMbw?oc=5"
    },
    {
-    "t": "The Washington Post (via Google News): Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5"
+    "t": "Reuters (via Google News): Israeli military kills chief of Hamas' armed wing in Gaza strike",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ2g1LVZBTkxrY1ItYlVhXzhDSEZmMVpoRnZXVFpGekk1WWNXekhhandGWG9YbVR3UVpEek5ESE9uNldjUHFfNVZHV3JYa2FGQXVZcF9OWTJQWi0yMjZUZjRZYTJWNVdmWmRWRkozczBSMkJIRDFjSlI1ckVpWE1GU0p3WWNtRmx0YkZoZHVjX01VMWoyOEs5TzlqMGdwYi03VkpiNUZxTV8wbnplaTExTDB6eDFuaDA0?oc=5"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Israel says it killed latest chief of Hamas military wing in Gaza City strike",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMzc1OGdLNzhJUEJHTkE1Y2pxV1hDSlU0ZFl5dlJkTm1aMHo3SGhMbTRoMXF1U04wSU96VFdDeW1lQjB5TVM4Q1BFa2VBVnAzYVduTFZPelFiTVBOVzV1VHJaMUFyMVdNU2ZuOWVYazJKdE0wY3dPTnlOVXQ2UU5ZVXQwanMwZjFHVl82MzJGeXUzaThQdFpYb1Z2VGZtQWVwXzd3bEdSR1h0ZUwz0gGyAUFVX3lxTE1ZVE9fSUxlU3BURXVpS2ZYQXFpbTJ4cEJ2ODFPTS1QUE5jc095N19BLTd1QzB3MTBsWE9ZeVRxR2ZsOUNhdVBvVXVpX2hNNVRjbEdzNGFmV3QzWVRfWkh3eWZhYnFJcmItbEl4dmV0cnpQTk15bmhDcWNUWFZmYmxoUmUyLUNmbXdwVE1SR0FNSVVIWENHQWNwb1g3dkRhWUFLOXc4YTQyeEI2bE1DNWR2d2c?oc=5"
+   },
+   {
+    "t": "AP News (via Google News): Israeli strike kills Hamas’ military chief and 3 others in Gaza",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU09hcl9Ga3JMVDQ0RmFnMU9kdzJNNlBXdnJWWmhsMHdvUzRmVEVHZTh4UVF5VHE2bVNXZXVXSjNqcV9iNnAxSHpSUi1sU25BbHhzdmxFYUtOcmhkTU4xRkwwaS1kYTVZeV9EdVJYaE5lenJud1pHaTdaODRlQWVWOWFtZm55Qy1ROUplTS14SDdtdXBVR1QtOFZjLXlRWXZac1Fua01zdw?oc=5"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Hamas confirms military chief Nafez Sabih killed in Israeli strike in Gaza City",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSlpISXJZZTBVR0lzaTh2QXJLdkcwaVBWRmY5X19laEZ2a2VDSXMxWmNSU0ppckZwTXcyc05wUWRqYmQtcXVhMWNxb3ZPMk9RUUJKNGk0emRua3JOZ0lYblVFRDV5eklmWEliUHRTYl81bGNfS0E2b3c3dFhaWXRGNmZpZzBhQl9LZHp2MmpCeC1CNkdOcnp3aXBvUGRUNF9KLTg0VTBIQnVkOWx4eXdsTEtLN3EtdzYySl9ONnI2aTJRNjA?oc=5"
+   },
+   {
+    "t": "BBC News: Hamas military chief killed in overnight Gaza strike",
+    "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "t": "Khaleej Times (via Google News): Israeli military kills chief of Hamas' armed wing in Gaza strike",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNVFza21sWkQtc2tHUzljR0hGOUFfR3ptbzFvSVBuVDUzc0RoTndya1prZFhWSVJwZmVyUFlwRGl0TTJNT3dYRzlmWUhBYV80emlUckZ2SjhDTzJkck5kM25RU1A4SFVSTkp4Z2ZXT1FyRmtmYXh5ekk4NkVtbE1ZNURHOHVNVUs4TjBoYWVzVdIBlwFBVV95cUxNb3lOazBhZnVsNzVsUkVvZVVjcERNeEQ4cThtdFBCVEw5cXNGOFRFa0F5Skczd2RxVmZ5aFRCY3BPTmZ6RjJWZWQycVpfYTRJQTZaYXlYaDFtT0Vtd0VWU0JDUGJ3ZkRNakl5aVk1SFpZcm4wcnBNMG1ib3NHaWFoUmtReS15Wnd4R3BLU2FqVjEtRGE0X3lZ?oc=5"
+   },
+   {
+    "t": "gCaptain: Hormuz Disruption To Delay Qatar’s North Field Expansion",
+    "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/"
+   },
+   {
+    "t": "The National: Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/live-iran-war-tankers-fire-hormuz/"
    },
    {
     "t": "Al Jazeera English: Iran war live: Houthi drones destroyed; tankers on fire in Hormuz",
     "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss"
    },
    {
+    "t": "Al Jazeera English: Five oil tankers catch fire in Strait of Hormuz, Iran says",
+    "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss"
+   },
+   {
+    "t": "Al Jazeera English: Is Iran using Oman cove smugglers as cover for attacks on Hormuz ships?",
+    "url": "https://www.aljazeera.com/news/2026/12/6/is-iran-using-oman-cove-smugglers-as-cover-for-attacks-on-hormuz-ships?traffic_source=rss"
+   },
+   {
+    "t": "UKMTO: UKMTO #234 · Attack · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#7de1a076-bf15-4567-b885-9ad7fcc860a0"
+   },
+   {
+    "t": "Al Jazeera English: Iran’s FM: Blockade and sanctions are cost to pay for our sovereignty",
+    "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/6/irans-fm-blockade-and-sanctions-are-cost-to-pay-for-our-sovereignty?traffic_source=rss"
+   },
+   {
     "t": "Asharq Al-Awsat (via Google News): Iran Says War with US Remains Volatile as Leaders at Doha Forum Voice Frustration",
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZzJXaHIwX1BGNGVYRmRuZ2FGbEo0Z1NudTNTSExqTTFXZDZZTTBFT0pRTTF0VEhlRmFvdWVFMFNfb3pzQVVtVlhBOUh2a3kxVlYwajlZdFJSck9wV3dfNVVBY1k1UjUxT3VwdjBYd09IdVUxLVVRV1pTVkFMS3ZIZXFvZHJXWm8zS2Z0Z25Sam5KSWt1YXV1Zkt4N2NwNktCamlJNG1Pa3lDSVdqT3dpVw?oc=5"
    },
    {
-    "t": "France 24: Iran says war with US remains volatile as leaders attend Doha Forum",
-    "url": "https://www.france24.com/en/iran-says-war-with-us-remains-volatile-as-leaders-attend-doha-forum"
+    "t": "Al Jazeera English: Qatar’s PM says partnership with US can’t justify Iranian attacks",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/qatars-pm-says-partnership-with-us-cant-justify-iranian-attacks?traffic_source=rss"
    },
    {
-    "t": "Financial Times: Trump is running out of time in Iran as Democrats vow to defund his war",
-    "url": "https://www.ft.com/content/8fae43a8-84d9-4ec0-a460-ed6953e1e6c6?syn-25a6b1a6=1"
+    "t": "Al-Monitor: Lebanon's Aoun warns against escalation after pro-Hezbollah protests",
+    "url": "https://www.al-monitor.com/originals/2026/12/lebanons-aoun-warns-against-escalation-after-pro-hezbollah-protests"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): GCC, Arab Parliament Condemn Houthi Attack on Farasan Port",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdjlZOFZHTWlReHpOWVNlUnVLV0NpcnJHQXEtcjRMSFpJV3lJTXRkMlhrZkJ5TjVTUUlIVDAyV1JmVWZmQWpLWllnLUN2MWtaMktEQkJYMjZOajBGTTljTDF3aUltNVl6TGJzSTRRZ3lqRVlfODNSQzl5TDlkdDFERzczS1JBTWVMQkw3N0xUQnc4QU8xN29FSDhR?oc=5"
    }
   ]
  },
