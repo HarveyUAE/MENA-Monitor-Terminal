@@ -236,6 +236,8 @@ html .main, html.watch-active .main {
   padding: 8px max(8px, env(safe-area-inset-right, 0px)) 30px max(8px, env(safe-area-inset-left, 0px));
 }
 html .inner, html.watch-active .inner { max-width: 1720px; }
+/* Data views may use the width; reading views keep 1720px. */
+html:has(.view:is([data-view="overview"], [data-view="markets"], [data-view="scorecards"], [data-view="tv"], [data-view="map"], [data-view="situation"], [data-view="wires"]):not([hidden])) .inner { max-width: 2240px; }
 
 .watch-tv-stage {
   position: relative;
@@ -350,6 +352,9 @@ html .inner, html.watch-active .inner { max-width: 1720px; }
 .desk-panel .risk-events { max-height: 16rem; }
 .desk-panel #ovChanges, .desk-panel #ev7 { max-height: 16rem; overflow: auto; }
 .desk-panel #rankMini { max-height: 10rem; overflow: auto; }
+.desk-panel #soWhat { max-height: 22rem; overflow: auto; overscroll-behavior: contain; }
+/* Live TV inside Desk panels shows the player only; the full controls stay on the TV wall. */
+.desk-panel.watch-tv :is(#tvCardHeads, #tvCardLead, .tv-alts) { display: none; }
 #ev7 li { grid-template-columns: 40px minmax(0, 1fr); gap: 7px; padding: var(--sp-1, 4px) var(--desk-inset); }
 #ev7 .meta { gap: 3px 6px; }
 #ev7 .meta .mute { display: none; }
@@ -390,7 +395,7 @@ html .inner, html.watch-active .inner { max-width: 1720px; }
 #countryNews { max-height: none; overflow: visible; }
 @media (max-width: 760px) { #countryNews { max-height: 24rem; overflow: auto; } }
 #layoutBtn[aria-expanded="true"] { color: var(--data); border-color: var(--data); }
-html .sev-strip { margin-bottom: 6px; }
+html .sev-strip { margin-bottom: var(--desk-gap); }
 .sev-strip summary { min-height: 38px; list-style: none; cursor: pointer; justify-content: flex-start; flex-wrap: wrap; }
 .sev-strip summary::-webkit-details-marker { display: none; }
 .sev-strip summary::after { margin-inline-start: auto; content: "+"; color: var(--data); }
@@ -597,7 +602,7 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 .today-desk[open] > summary::after { content: "−"; }
 .today-desk:not([open]) > summary { border-bottom: 0; }
 /* body padding set above */
-.today-tools { justify-content: flex-end; margin-block-end: 6px; }
+.today-tools { justify-content: flex-end; margin-block-end: var(--desk-gap); }
 .wl-starters { padding: var(--sp-2, 8px) var(--desk-inset); }
 .wl-starters .wl-list-inline { padding: 4px 0 0; }
 /* Empty states collapse to one quiet row instead of a card. */
@@ -709,3 +714,27 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   [data-view="wires"] #wireTools > summary { min-height: 44px; }
 }
 .view-banner { margin: 0 0 var(--desk-gap, 10px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md, 14px); line-height: var(--lh-snug, 1.35); }
+
+/* Layout pass: no empty columns. Grids align to start; short columns stick or fill instead of leaving a hole. */
+@media (min-width: 1181px) {
+  /* Alerts: the right column holds both small cards; the first one sticks */
+  .view[data-view="alerts"] > .grid { grid-template-rows: auto 1fr; }
+  .view[data-view="alerts"] > .grid > .card[data-desk="alerts"] { grid-row: span 2; }
+  .view[data-view="alerts"] > .grid > .card.c7:not([data-desk]) { grid-column: 8 / span 5; grid-row: 2; }
+  .view[data-view="alerts"] > .grid > .card.c5 { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); }
+  .view[data-view="alerts"] .actx ul { max-height: 10rem; overflow: auto; }
+  /* Scorecards: Confidence and evidence sits under the profile */
+  .view[data-view="scorecards"] > .grid { grid-template-rows: auto 1fr; }
+  .view[data-view="scorecards"] > .grid > .card.c7:first-child { grid-row: 1 / span 2; }
+  .view[data-view="scorecards"] > .grid > #profCard { grid-column: 8 / span 5; grid-row: 1; }
+  .view[data-view="scorecards"] > .grid > .card.c5:has(#scoreConf) { grid-column: 8 / span 5; grid-row: 2; }
+  .view[data-view="scorecards"] > .grid > .card.c7:has(#scoreKac) { grid-column: span 12; }
+  /* Daily brief: the side rail sticks and scrolls */
+  .view[data-view="brief"] .workspace-split > .side { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); max-block-size: calc(100dvh - var(--terminal-height, 44px) - 2 * var(--desk-gap)); overflow: auto; }
+  /* Methodology: two-column masonry */
+  .view[data-view="method"] .mgrid { display: block; columns: 2 560px; column-gap: var(--desk-gap); }
+  .view[data-view="method"] .mgrid > .card { break-inside: avoid; margin: 0 0 var(--desk-gap); display: block; }
+  /* Situation: Developments takes the height of the right column and scrolls inside it */
+  .sit-grid .sit-developments { contain: size; align-self: stretch; display: flex; flex-direction: column; min-block-size: 36rem; }
+  .sit-grid .sit-developments > .sit-news { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
+}
