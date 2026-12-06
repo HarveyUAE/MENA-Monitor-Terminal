@@ -1,70 +1,80 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T20:30:55Z",
- "expiresAt": "2026-12-06T23:30:55Z",
+ "generatedAt": "2026-12-06T21:30:44Z",
+ "expiresAt": "2026-12-07T00:30:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Deal Faces Knesset Vote Amid Potential Regional Shifts",
+   "headline": "Israeli opposition announces government to challenge Netanyahu",
    "what": {
-    "text": "Gadi Eisenkot announced he reached an agreement to form an Israeli government to unseat Prime Minister Benjamin Netanyahu, according to Financial Times and Al-Monitor.",
+    "text": "Opposition leader Gadi Eisenkot announced the formation of an emergency government to replace Prime Minister Benjamin Netanyahu, Middle East Eye and the Financial Times reported.",
     "refs": [
-     0,
-     4
-    ]
-   },
-   "why": {
-    "text": "If confirmed, a new Israeli cabinet could test regional diplomacy, as Asharq Al-Awsat reported Sharaa opened the door to a security pact contingent on Israel forming a new government.",
-    "refs": [
-     0,
+     1,
      3
     ]
    },
-   "watch": {
-    "text": "The parliamentary confidence vote to determine whether the opposition can unseat Netanyahu, reported by Financial Times and Middle East Eye.",
+   "why": {
+    "text": "If approved, the leadership change could reshape regional diplomacy, where Asharq Al-Awsat reported security deal talks may be contingent on a new Israeli government.",
     "refs": [
-     0,
+     3,
+     5
+    ]
+   },
+   "watch": {
+    "text": "A parliamentary confidence vote in the Knesset in the coming days will determine whether the new government is ratified, Middle East Eye reported.",
+    "refs": [
      1
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Mine Strike and Shipping Delays Pressure Regional Energy Supply Chains",
+   "headline": "Naval confrontations disrupt Gulf tanker transit",
    "what": {
-    "text": "Upstream Online reports QatarEnergy mega LNG projects face delays from shipping disruptions, while Middle East Eye reports a tanker was immobilised by a naval mine in the Sea of Oman.",
+    "text": "The US disabled a tanker attempting to breach a blockade on Iran, Arab News reported, while UKMTO reported a separate maritime incident involving an LPG tanker and military forces.",
     "refs": [
-     2,
-     5
+     0,
+     2
     ]
    },
    "why": {
-    "text": "Persistent maritime hazards could prolong transit disruptions for regional fuel cargoes if vessels avoid restricted passages or incur delivery setbacks.",
+    "text": "If naval blockade actions intensify, commercial vessel operations could face prolonged disruptions, which Upstream Online reported is already threatening regional LNG projects.",
     "refs": [
      2,
-     5
+     4
     ]
    },
    "watch": {
-    "text": "Navigation advisories for the western Sea of Oman and project timeline updates from QatarEnergy, as monitored by Middle East Eye and Upstream Online.",
+    "text": "Subsequent maritime security advisories from UKMTO will test whether commercial vessels encounter further military enforcement actions in the Gulf of Oman.",
     "refs": [
-     2,
-     5
+     0
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980",
+   "title": "UKMTO · Advisory · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-06T21:13:29Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-opposition-leader-eisenkot-announces-new-government",
+   "title": "Israeli opposition leader Eisenkot announces new government",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T21:10:07Z"
+  },
+  {
+   "url": "https://www.arabnews.com/middle-east/commercial-tanker-in-gulf-of-oman-disabled-by-us-military-3015481",
+   "title": "Commercial tanker in Gulf of Oman disabled by US military",
+   "publisher": "Arab News",
+   "publishedAt": "2026-12-06T20:24:49Z"
+  },
+  {
    "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
    "title": "Eisenkot says he has succeeded in forming an Israeli government to topple Netanyahu",
    "publisher": "Financial Times",
    "publishedAt": "2026-12-06T20:23:17Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/news/israeli-opposition-leader-eisenkot-announces-new-government",
-   "title": "Israeli opposition leader Eisenkot announces new government",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T20:17:00Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcUxtalNKYkZCd193SG1VblNONnJIYXQwdW5uTXctVm91elM1NHR1bnRXVlZFSHBjODljV3ZPekFhNXkzR2ExYTRuTm84TTVjaGs0Nk52ZWplNDItdUdYV2Z0TzdXVDlCNW14dWhENktxZ3FGOEJzd21aQ3JmZkZ4RFJXWTM5azZ3ZFRPMUFJWlZPM1RubGlWNHo3YUVPQ2t0LWVLU0lKbzB2SnZTOHlYZGRhZFhWRXlfV0VyYlJrMEQ4b1pWTDZHbUZxczU?oc=5",
@@ -77,18 +87,6 @@
    "title": "Sharaa Opens Door to Security Deal with Israel, Contingent on Formation of New Israeli Government",
    "publisher": "Asharq Al-Awsat (via Google News)",
    "publishedAt": "2026-12-06T20:15:00Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-announces-new-government-set-unseat-netanyahu-0",
-   "title": "Israel's Eisenkot announces new government, set to unseat Netanyahu",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-06T19:46:28Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/another-tanker-strikes-mine-says-irans-army",
-   "title": "Another tanker strikes mine, says Iran’s army",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T19:03:41Z"
   }
  ]
 }
