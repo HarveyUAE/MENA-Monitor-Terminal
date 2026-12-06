@@ -1083,6 +1083,41 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "0447db5f66e5beeb93b5": {
+   "evidenceVersion": "ca06e58de84f8aaa107d",
+   "generatedAt": "2026-12-06T12:45:59Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that attacks near Oman's Khasab have surged since October, with Iranian vessels reportedly concealing themselves among smugglers' speedboats.",
+    "refs": [
+     "af73fbe44b77bd4ba5d7"
+    ]
+   },
+   "why": {
+    "text": "The reported tactic could hinder maritime threat detection and elevate security risks for commercial vessels navigating the Strait of Hormuz.",
+    "refs": [
+     "af73fbe44b77bd4ba5d7"
+    ]
+   },
+   "watch": {
+    "text": "Watch for verified reports of shipping disruptions or naval responses near Khasab and the Musandam Peninsula.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "Surging attacks around Khasab with Iranian craft using local boat traffic as cover directly bear on tanker strike tallies in Hormuz [af73fbe44b77bd4ba5d7].",
+     "refs": [
+      "af73fbe44b77bd4ba5d7"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
