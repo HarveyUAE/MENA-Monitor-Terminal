@@ -3,7 +3,7 @@
   --desk-gap: var(--gap, 8px);
   --desk-inset: var(--panel-pad-x, 12px);
 }
-html.term {
+html.term:where(:not(.exporting)) {
   --bg: light-dark(#f3f3f1, #10100f);
   --panel: light-dark(#fff, #171716);
   --panel2: light-dark(#f7f7f5, #1d1d1c);

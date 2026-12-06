@@ -244,6 +244,11 @@ html:has(.desk-dialog[open]) {
   font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
 
+/* iOS zooms into any focused input under 16px. */
+@media (pointer: coarse) {
+  .desk-dialog.cmd #cmdIn { font-size: var(--fs-lg); }
+}
+
 .desk-dialog.cmd #cmdIn::placeholder {
   color: var(--mute);
 }
@@ -378,9 +383,16 @@ html:has(.desk-dialog[open]) {
   bottom: max(10px, env(safe-area-inset-bottom, 0px));
 }
 
-.mp-popup .maplibregl-popup-content, .mapbox .info {
-  font: var(--fs-sm)/var(--lh-snug) var(--font-reading);
+/* Compact overlay register: anchored popups, tooltips and the toast share one set of roles.
+   Meta 12/1.35/400; the first bold line is the 14/650 title; a prose paragraph inside stays on the compact size. */
+:is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip, .prov-pop) {
+  font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading);
 }
+:is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip) :is(b:first-of-type, h3) {
+  font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
+}
+html.term .view :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip) p { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.toast { font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading); }
 
 .mp-popup .maplibregl-popup-close-button {
   min-inline-size: var(--target-size);
@@ -445,15 +457,15 @@ html:has(.desk-dialog[open]) {
 }
 
 /* Drawers share the same reading hierarchy as the terminal tabs. */
-html.term .desk-dialog { font: var(--fs-md)/var(--lh-snug) var(--font-reading); }
+/* Dialog prose leads like page prose (1.55); short UI text gets 1.35 from the line-height rule in reading.css. */
+html.term .desk-dialog { font: var(--fw-regular) var(--fs-md)/var(--lh-body) var(--font-reading); }
 html.term .overlay-head .overlay-title #drTitle {
   font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
 }
 html.term .desk-dialog .overlay-body { padding-block-start: 9px; }
-html.term .desk-dialog .overlay-body :is(.lead, .why, .bsec > p, .bsec > ul, .bsec > .sit-assessment) {
-  font: var(--fs-md)/var(--lh-body) var(--font-reading);
-}
-html.term .desk-dialog .overlay-body :is(.meta, .note, .sit-meta, .rel .mute) {
+/* Table cells and headers wrap at word boundaries; only unbroken strings (URLs) may break. */
+.desk-dialog .overlay-body :is(th, td) { overflow-wrap: break-word; }
+html.term .desk-dialog .overlay-body :is(.meta, .note, .sit-meta, .prov-line, .review-note p, .rel .mute) {
   font: var(--fs-sm)/var(--lh-snug) var(--font-reading);
 }
 html.term .desk-dialog .overlay-body .rel :is(button, a) {
@@ -487,7 +499,7 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 .prov-reviewed { color: var(--data); border-color: var(--data); }
 .prov[data-stale="aging"] { color: var(--mute); }
 .prov[data-stale="dated"] { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
-.prov-flag { font-style: normal; font-weight: 700; text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: .05em; }
+.prov-flag { font-style: normal; font-weight: 600; text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: var(--label-tracking); }
 .prov-flag::before { content: "· "; }
 .prov-slot { display: inline-flex; align-items: center; gap: 4px; margin-inline: 6px 0; }
 .ch .prov-slot { margin-inline-end: auto; }
@@ -503,6 +515,12 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 .review-note.has-note { border-style: solid; border-color: var(--data); }
 .review-note small { color: var(--mute); }
 .kd-g { margin: 10px 0 2px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--amber); }
+html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--amber); }
+/* Rows wrap before a command is clipped: the label grows, the commands keep their full text. */
+.desk-dialog.kbd .kd-r { flex-wrap: wrap; }
+.desk-dialog.kbd .kd-r > :first-child { flex: 1 1 9rem; min-inline-size: 0; }
+.desk-dialog.kbd .kd-r > code { flex: none; }
+.desk-dialog .kd-r :is(code, kbd) { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; line-height: var(--lh-snug); }
 .kd-g:first-child { margin-top: 0; }
 .kd-r code { font: 600 var(--fs-sm) var(--font-data); padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); margin-inline-start: 3px; }
 

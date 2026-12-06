@@ -42,7 +42,7 @@ html.term {
   --desk-gap: var(--gap); --desk-inset: var(--panel-pad-x);
 }
 /* Light "paper" / dark graphite scheme, in the same tokens. */
-html.term {
+html.term:where(:not(.exporting)) {
   --bg: light-dark(#f5f2ec, #0f1112);
   --panel: light-dark(#fffdf9, #16191b);
   --panel2: light-dark(#f8f4ee, #1c2023);
@@ -362,22 +362,22 @@ html.term :is(summary.ch, summary.watch-panel-head) :is(h2, h3) {
 }
 html.term :is(summary.ch, summary.watch-panel-head) { font-size: var(--fs-md); }
 /* Sub-heading */
-html.term .view :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3) {
+html.term :is(.view, .desk-dialog) :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3) {
   font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
   text-transform: none; letter-spacing: 0; margin-block: var(--sp-4) var(--sp-2);
 }
-html.term .view :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3):first-child { margin-block-start: 0; }
+html.term :is(.view, .desk-dialog) :is(h3.sub, .bsec h3, .event-block h2, .event-block h3, .story-section h3):first-child { margin-block-start: 0; }
 /* Label: uppercase is only for this role */
-html.term .view :is(th, .kpi .lab, .impl-rows dt, .bluf-grid h4, .since .lbl2, .trig h4, .knum small, .lbl, .eyebrow) {
+html.term :is(.view, .desk-dialog) :is(th, .kpi .lab, .impl-rows dt, .bluf-grid h4, .since .lbl2, .trig h4, .knum small, .cp-tile b, .lbl, .eyebrow) {
   font-size: var(--label-size); font-weight: var(--label-weight); letter-spacing: var(--label-tracking);
   text-transform: uppercase; color: var(--mute);
 }
 /* Body */
-html.term .view :is(p, li, td, .state, .case p, .bsec p, .kj li, .bl, .tile .lead, .lead, .why, .sit-assessment, .empty) {
+html.term :is(.view, .desk-dialog) :is(p, li, td, .state, .case p, .bsec p, .kj li, .kf li, .bl, .tile .lead, .lead, .why, .sit-assessment, .empty) {
   font-size: var(--fs-md); line-height: var(--lh-body); font-weight: var(--fw-regular);
 }
-html.term .view :is(.state, .case p, .bsec p, .kj li, .bl, .tile .lead, .sit-assessment, .story-summary) { max-width: var(--measure); }
-html.term .view :is(td, .kj li) { line-height: var(--lh-snug); }
+html.term :is(.view, .desk-dialog) :is(.state, .case p, .bsec p, .bsec li, .kf li, .kj li, .bl, .tile .lead, .sit-assessment, .story-summary) { max-width: var(--measure); }
+html.term :is(.view, .desk-dialog) td { line-height: var(--lh-snug); }
 /* Row headline */
 html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .ticker-story, .monitor-wire .item .t) {
   font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
@@ -387,9 +387,9 @@ html.term :is(.meta, .note, .muted, .mute, .story-meta, .event-meta, .sit-meta, 
   font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular);
 }
 html.term :is(.meta, .note, .muted, .story-meta, .event-meta, .sit-meta, .wep, .ch > p) { color: var(--mute); }
-html.term .view :is(.kdates b) { font-size: var(--fs-sm); }
+html.term :is(.view, .desk-dialog) :is(.kdates b) { font-size: var(--fs-sm); }
 /* Data: sans tabular lining numerals (mono only in the Terminal skin via --font-data) */
-html.term :is(.num, time, td, th, .kpi .val, .pp, .heat td, .pbar div, .watch-market-value, .today-count, .knum) {
+html.term :is(.num, time, td, th, .kpi .val, .pp, .heat td, .pbar div, .watch-market-value, .today-count, .knum b) {
   font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums;
 }
 html.term :is(.kpi .val, .case .pp) { font-size: var(--fs-2xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
@@ -418,15 +418,32 @@ html.term .kj li > .conf { flex: none; }
 /* Stray roles: classes that index.html styles with its own px sizes (inline style attributes are package C). */
 html.term :is(b, strong, th, h4) { font-weight: var(--fw-bold); }
 html.term th { font-weight: var(--label-weight); }
-html.term .view h4 { font-size: var(--label-size); text-transform: uppercase; letter-spacing: var(--label-tracking); line-height: var(--lh-tight); color: var(--mute); }
+html.term :is(.view, .desk-dialog) h4 { font-size: var(--label-size); text-transform: uppercase; letter-spacing: var(--label-tracking); line-height: var(--lh-tight); color: var(--mute); }
 html.term :is(.view, .desk-dialog, .event-paper) h2:not(.sr-only) { font-size: var(--fs-lg); line-height: var(--lh-tight); font-weight: var(--fw-bold); text-transform: none; letter-spacing: 0; }
 html.term :is(.view, .desk-dialog, .event-paper) h3 { font-size: var(--fs-md); line-height: var(--lh-tight); font-weight: var(--fw-bold); text-transform: none; letter-spacing: 0; }
 html.term :is(.chg-sub, .tv-h, .impl-h) { text-transform: none; letter-spacing: 0; }
-html.term .view :is(.mute, td.mute, div.mute, p.mute, span.mute, .fn) { font-size: var(--fs-sm); }
-html.term .fn { font: var(--fw-bold) var(--fs-xs) var(--font-reading); }
+html.term :is(.view, .desk-dialog) :is(.mute, td.mute, div.mute, p.mute, span.mute) { font-size: var(--fs-sm); }
+/* Modifiers that replace inline font styles: body text and meta text for elements the role map does not reach (div, a, td), and the data face. */
+html.term :is(.view, .desk-dialog) :is(.t-body, .mute.t-body) { font-size: var(--fs-md); line-height: var(--lh-body); }
+html.term :is(.view, .desk-dialog) :is(.t-meta, .mute.t-meta) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+html.term :is(.view, .desk-dialog) .t-data { font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums; }
+/* Doubled class: .eyebrow on a <p> must beat the body rule above (its longest arm is .tile .lead). */
+html.term :is(.view, .desk-dialog) .eyebrow.eyebrow { font-size: var(--label-size); line-height: var(--lh-snug); font-weight: var(--label-weight); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--mute); }
+html.term :is(.view, .desk-dialog) .num.num-2xl { font-size: var(--fs-2xl); line-height: var(--lh-tight); }
+html.term :is(.view, .desk-dialog) :is(td.hc, .a .b td.hc) { font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+/* Definition terms that are not uppercase labels keep the one bold weight (the label list above sets 600 for the uppercase ones). */
+html.term :is(.view, .desk-dialog) dl:not(.impl-rows) > dt { font-weight: var(--fw-bold); }
+/* The brief date is a <time> (data register, like the Today date): stays a single muted meta line under the title. */
+html.term .workspace-title time { display: block; margin-top: 2px; color: var(--mute); max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.term .workspace-title time:empty { display: none; }
+html.term[data-density="compact"] .workspace-title time { margin-top: 1px; }
+@media (max-width: 760px) { html.term .workspace-title time { white-space: normal; } }
+/* Citation marker: one 11px superscript everywhere. A button that reuses .fn as a source-title link carries .fn-link (or .srclink) and reads as a link. */
+html.term .fn { font: var(--fw-bold) var(--fs-xs)/1 var(--font-reading); vertical-align: super; }
+html.term :is(.fn.fn-link, button.fn.srclink) { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading); vertical-align: baseline; color: var(--ink); }
 html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .evd, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
 html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-size: var(--fs-xs); font-weight: 600; }
-html.term :is(.impl-ind, .impl-mkt, button.market-name, td, .knum, .pp-sub, label) { font-size: var(--fs-md); }
+html.term :is(.impl-ind, .impl-mkt, button.market-name, td, .pp-sub, label) { font-size: var(--fs-md); }
 html.term button.market-name { font-weight: var(--fw-bold); }
 html.term :is(.view, .desk-dialog, .event-paper) time { font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums lining-nums; }
 html.term :is(.rrow, .rrow span, .rrow b, .lvw strong, .chn span, .ev-sev, .flag, .watch-observed, .ts, .ts b, .chg-age, .chg-type, .tv-src, .key span, .dmore summary, .deskv b, .dis2, .today-context, .today-context-label, .sig, .sig span, .pbar div, a.more) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
@@ -457,7 +474,7 @@ html.term .map-new { font-size: var(--fs-xs); font-weight: 600; }
 /* One line-height per role: inline runs inherit the paragraph strut, so snug here never shrinks a prose line. */
 html.term :is(.view, .event-paper, dialog) :is(span, small, b, strong, em, a, time, button, summary, th, td, dt, dd, label, h2, h3, h4) { line-height: var(--lh-snug); }
 /* Controls and strong inline text use the one bold weight (600 stays for uppercase labels and chips only). */
-html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, dt, td a, .evd, .today-context-label) { font-weight: var(--fw-bold); }
+html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, td a, .evd, .today-context-label) { font-weight: var(--fw-bold); }
 html.term .view .sig :is(span, b) { font-weight: var(--fw-bold); }
 /* Today: the map shell fills the card (no blank strip under the map when the left column is taller) */
 html.term .today-map .map-shell { flex: 1 1 auto; height: auto; min-height: var(--watch-map-height); }
@@ -468,10 +485,10 @@ html.term :is(.ev-tg, .snapban, #mapStatus, a.more, .evd, .watch-observed, .ev-s
 html.term .view :is(.ev-tg, .snapban) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.snapban, .ev-tg, #mapStatus) { font-size: var(--fs-sm); line-height: var(--lh-snug) !important; }
 html.term :is(a.more.map-open-full, .evd) { font-weight: var(--fw-bold); }
-html.term :is(.ev-sev, .kpi .lab, #markCaughtUp b, .review-note h4, .view h4) { font-size: var(--fs-xs); line-height: var(--lh-snug) !important; font-weight: 600; }
+html.term :is(.ev-sev, .kpi .lab, #markCaughtUp b, .review-note h4, :is(.view, .desk-dialog) h4) { font-size: var(--fs-xs); line-height: var(--lh-snug) !important; font-weight: 600; }
 html.term :is(.watch-observed, #fresh span, .view div.mute) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.chg-delta, .chg-vals) { font-weight: var(--fw-bold); }
-html.term :is(.wl-hit a, .chg-title, button.fn, .wl-hit a:link) { font-size: var(--fs-md); line-height: var(--lh-snug); font-weight: var(--fw-medium); }
+html.term :is(.wl-hit a, .chg-title, .wl-hit a:link) { font-size: var(--fs-md); line-height: var(--lh-snug); font-weight: var(--fw-medium); }
 html.term :is(.view, .event-paper, dialog) :is(strong, b) { line-height: var(--lh-snug); }
 html.term :is(.view, .event-paper, dialog) button strong { font-size: var(--fs-md); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
 html.term :is(.view, .event-paper, dialog) a.t { line-height: var(--lh-snug); }
@@ -485,9 +502,8 @@ html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height:
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term .chg-prov { font-weight: var(--fw-regular); }
 html.term .chg-arrow { font-weight: inherit; }
-html.term .view :is(small.mute, .hstrip span) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
-html.term .view :is(b, strong).num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
-html.term .view td button.fn { font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: var(--lh-snug); }
+html.term :is(.view, .desk-dialog) :is(small.mute, .hstrip span) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.view, .desk-dialog) :is(b, strong).num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 
 /* ---------- Pass 2 (package A): component contrast ----------
    Chip and badge text must reach 4.5:1 on its own fill in light and dark. */
