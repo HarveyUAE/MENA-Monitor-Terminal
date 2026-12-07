@@ -1,58 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T20:45:49Z",
- "expiresAt": "2026-12-07T23:45:49Z",
+ "generatedAt": "2026-12-07T21:45:49Z",
+ "expiresAt": "2026-12-08T00:45:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Mideast Security Alignments Tested Amid US-Iran Friction",
+   "headline": "Cross-Border Gulf Strikes and Regional Security Debates",
    "what": {
-    "text": "Iran International reported Iran's foreign minister warned war could erupt at any moment, while Arab News cited US Vice President Vance stating Washington is not in major combat operations with Tehran.",
+    "text": "Al-Monitor reported Houthis struck a Riyadh skyscraper followed by deadly Saudi strikes, while The National reported Iran's foreign minister urged a new regional security structure.",
     "refs": [
-     6,
+     0,
      3
     ]
    },
    "why": {
-    "text": "If diplomatic outreach fails to stabilize Gulf security, military posture adjustments and proxy friction across the region could intensify.",
+    "text": "If cross-border attacks continue to strike Gulf urban centers, regional security frameworks could collapse, potentially triggering retaliatory military escalations across multiple fronts.",
     "refs": [
      0,
-     5
+     3
     ]
    },
    "watch": {
-    "text": "Official statements from the Iranian foreign minister's visit to Iraq, reported by Asharq Al-Awsat for Wednesday, will test whether regional talks progress.",
+    "text": "Coalition announcements on intercepted missiles or official diplomatic reactions to Iran's call for a new security structure will test regional stability.",
     "refs": [
-     4
+     1,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Incidents Threaten Gulf Maritime Traffic",
+   "headline": "Hormuz Tanker Attack and Escalating Regional LNG Costs",
    "what": {
-    "text": "UKMTO reported an LNG tanker was struck off Oman, while Reuters reported an Iranian claim that four oil tankers hit mines and caught fire in the Strait of Hormuz.",
+    "text": "UKMTO reported an LNG tanker caught fire after being struck off Oman, while Ahram Online reported Egypt's petroleum minister stated the country's LNG import bill has doubled amid regional war.",
     "refs": [
      2,
-     7
+     4
     ]
    },
    "why": {
-    "text": "If attacks on commercial shipping continue in Hormuz, maritime transit disruptions and insurance costs for regional crude and LNG shipments could escalate.",
+    "text": "If transit through the Strait of Hormuz faces ongoing projectile threats, regional maritime war-risk premiums could climb, potentially increasing import expenses for regional energy consumers.",
     "refs": [
-     1,
-     7
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent navigation advisories from UKMTO and reports from maritime monitors will test whether tanker traffic through the Strait faces sustained disruption.",
+    "text": "Future maritime incident advisories from UKMTO and upcoming energy expenditure releases from Egypt's petroleum ministry will test the severity of supply disruption.",
     "refs": [
-     1,
-     2
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit",
+   "title": "Yemen's Houthis say Saudi strikes kill 9 after Riyadh skyscraper hit",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-07T21:30:26Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-houthi-missile-targeting-riyadh",
+   "title": "Saudi-led coalition says it intercepted Houthi missile targeting Riyadh",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-07T21:02:48Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYk9SNWttTkl2c3ZUWVNGNnNCWmNJVFdrZzFmNjJ1d1NiMW9fa1NNUTNVYnpFaXFCSlVhekNuV1R2SWNSWnFISDEyQjhna1J2OEVFNW9PMDliYzk3M2xsNGYtLXc0bW8zZXc0Rk9DUjFiNGFQNzVaOVZhX1EyekMwREJFcGJ5djNfTEd6UnVBb0FIRU5Dbmc?oc=5",
+   "title": "Egypt’s LNG import bill has doubled as regional war drove up energy costs: Petroleum minister",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-07T20:37:30Z"
+  },
   {
    "url": "https://www.thenationalnews.com/news/mena/2026/12/07/tucker-carlson-iran-araghchi-interview/",
    "title": "Iran's Foreign Minister says Middle East needs 'new security structure'",
@@ -60,46 +79,10 @@
    "publishedAt": "2026-12-07T20:27:19Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-lng-tanker-hit-unknown-projectile-hormuz",
-   "title": "UKMTO: LNG tanker hit by 'unknown projectile' in Hormuz",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T20:21:47Z"
-  },
-  {
    "url": "https://www.ukmto.org/recent-incidents#039e23ab-3a5c-4516-ba4c-1bd7de1b2501",
    "title": "UKMTO #237 · Attack · Strait of Hormuz",
    "publisher": "UKMTO",
    "publishedAt": "2026-12-07T20:08:17Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbml0WW0yQVJVeWZIVm9CVDM1SVhiaXd2aUtkRFhuOHU3dXdxWHBFLXpWWHVFZC03LWpPQjRDNnJqOTF6eDZYemZuZ2dHWmxaYVhZbDFpd2lFWnlyOXR0Ni1ISmJQN01GWVZpX253d0ktX0dkMWVNVGxIcFVrUnZmdkVtWXRVYmVUdXF5aXFndVVCMTJUSmlPV1NEQnVuTkdqdUFRaWlubmd6bGF5VGJlZW1rMVZJX3VuWU5ySm52VzJfQQ?oc=5",
-   "title": "Vance: US not in major combat operations with Iran after downed jet near Hormuz Strait",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-07T20:05:53Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaDZEdlViR3JOcXQweDQ3ZU1PRXlfd0ZuTmtxd095ZGZ3LVFUTFVEd0NaWFNvZDZCVUNnTzNDeUpqVndYcWxDOTdFaTdGQUFzOHJrcVhBMmpTYmFkLVRsc21sVUFGMV9seG9adFNBTXExc1F3REtvMFhfblk3RmtUWFJXTzBqTFpyOHdHdnZ0a1FxZzAxdEFEUVM5WWxrRTQ?oc=5",
-   "title": "Iran’s Foreign Minister to Visit Iraq on Wednesday",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-07T19:50:19Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/aragchi-says-us-bases-source-insecurity-host-countries",
-   "title": "Araghchi says US bases source of insecurity for host countries",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T19:46:32Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612073387",
-   "title": "Araghchi tells Tucker Carlson war could erupt 'at any moment'",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-07T19:00:17Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMTF4Wm9JVnVjMWJ4c3VBWm5UMzduMVpPMUkzRnZsVVRSbHlTTmg2S191cUJ1cXhSWnRXdGlscWxreFluMG1OSnRzWmtuaERRVUJkMzdsRGhCNm9mcjQ5dG9xX09ldGlfLWxfTjIwMlVvT1h5RHl0Zm83cXdoM1ZjTzBHdWpWRjNKbXIwRmtBcV9fMUVwYUhlLWhUdTVVSTY2ZS1DbWtmSQ?oc=5",
-   "title": "Iran says four oil tankers hit mines, caught fire in Strait of Hormuz",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-07T18:09:03Z"
   }
  ]
 }
