@@ -40,6 +40,7 @@ jobs:
         id: gps
         # Non-fatal so the situation snapshot still publishes, but a failure is shown in the run summary.
         continue-on-error: true
+        timeout-minutes: 2
         run: python scripts/gps_scan.py
       - name: Flag a failed GPS scan
         if: steps.gps.outcome == 'failure'

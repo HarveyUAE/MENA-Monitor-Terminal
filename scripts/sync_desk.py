@@ -6,6 +6,9 @@ import sys
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atomic_io import write_json  # noqa: E402
+
 MAIN_PATH = "data/desk.json"
 HISTORY_PATH = "data/level-history.json"
 HISTORY_DAYS = 180
@@ -148,8 +151,7 @@ def record_level_history(doc, path=HISTORY_PATH, now=None):
     changes = sorted((row for row in rows.values() if (_parse_ts(row.get("at")) or now) >= cutoff),
                      key=lambda row: row.get("at", ""), reverse=True)
     if changes != old or not os.path.exists(path):
-        with open(path, "w", encoding="utf8") as output:
-            json.dump({"version": 1, "changes": changes}, output, ensure_ascii=False, indent=1)
+        write_json(path, {"version": 1, "changes": changes}, indent=1, newline=False)
 
 
 def report_review_dates(doc, now=None):
@@ -178,12 +180,11 @@ def main():
     except Exception as e:
         print(f"Candidate desk.json invalid JSON ({e}); keeping main.")
         return 0
-    if not isinstance(cand, dict) or "cols" not in cand:
+    if not isinstance(cand, dict) or not isinstance(cand.get("cols"), dict):
         print("Candidate desk.json missing 'cols'; keeping main.")
         return 0
     if not os.path.exists(MAIN_PATH):
-        with open(MAIN_PATH, "w", encoding="utf8") as output:
-            json.dump(cand, output, ensure_ascii=False, separators=(",", ":"))
+        write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)
         print("Initialized data/desk.json from candidate.")
         return 0
 
@@ -198,8 +199,7 @@ def main():
         return 0
     if moved:
         print(f"Theatre level changes recorded: {moved}.")
-    with open(MAIN_PATH, "w", encoding="utf8") as output:
-        json.dump(merged, output, ensure_ascii=False, separators=(",", ":"))
+    write_json(MAIN_PATH, merged, separators=(",", ":"), newline=False)
     print(f"Synced analysis from candidate ({_latest_ts(cand).isoformat()}).")
     return 0
 

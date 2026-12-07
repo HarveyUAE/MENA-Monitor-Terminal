@@ -2,11 +2,13 @@
 """Collect a small MENA pilot and publish a dated, source-linked event snapshot."""
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
 import sys
 import tempfile
+import zlib
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -383,9 +385,9 @@ def fetch_source(key, previous):
             rows = ukmto_rows()
         else:
             body = fetch(url, timeout=12)
-            rows = ofac_rows(body.decode("utf-8")) if key == "ofac" else rss_rows(key, body)
+            rows = ofac_rows(body.decode("utf-8", errors="replace")) if key == "ofac" else rss_rows(key, body)
         return {**metadata, "status": "ok", "lastSuccessAt": now, "rows": rows}
-    except (ValueError, RuntimeError, OSError, ET.ParseError) as error:
+    except (ValueError, RuntimeError, OSError, ET.ParseError, EOFError, zlib.error, http.client.HTTPException) as error:
         print(f"{key}: {type(error).__name__}: {str(error)[:180]}", file=sys.stderr)
         return {**metadata, "status": "retained" if previous.get("lastSuccessAt") else "unavailable",
                 "lastSuccessAt": previous.get("lastSuccessAt"), "rows": previous.get("rows", [])}
@@ -423,7 +425,7 @@ def collect_snapshot(snapshot_path, *, now=None, broad=None):
     events = build_events(valid, before, now)
     snapshot = {
         "version": 1, "checkedAt": iso(now), "curatedOnly": bool(holds), "sources": source_data, "events": events,
-        "shadow": {} if holds else shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
+        "shadow": previous.get("shadow", {}) if holds else shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
     }
     write_json(snapshot_path, snapshot)
     print(f"{sum(x['status'] == 'ok' for x in source_data.values())}/{len(SOURCES)} sources reached, {len(events)} events")
