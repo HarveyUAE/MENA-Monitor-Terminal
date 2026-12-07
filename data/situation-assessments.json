@@ -1094,6 +1094,45 @@
      "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
     }
    }
+  },
+  "8d14422e4b3fb92e4316": {
+   "evidenceVersion": "c355dfa3d4976a1a7e43",
+   "generatedAt": "2026-12-07T10:00:48Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "gCaptain reports that a spate of attacks on tankers near the vital trans-shipment hub of Fujairah is threatening Persian Gulf oil exports and rattling risk-averse shippers.",
+    "refs": [
+     "fa962dcef04b47844414"
+    ]
+   },
+   "why": {
+    "text": "Disruptions to regional trans-shipment operations and shuttling trade could constrain Persian Gulf crude export flows and prompt risk-averse shippers to scale back activity.",
+    "refs": [
+     "fa962dcef04b47844414"
+    ]
+   },
+   "watch": {
+    "text": "Watch for shipping diversions or slowdowns at regional trans-shipment hubs and export terminals.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "BH",
+     "IQ",
+     "IR",
+     "KW",
+     "QA"
+    ],
+    "note": {
+     "text": "The spate of tanker strikes threatens Persian Gulf oil export flows through a key trans-shipment hub [fa962dcef04b47844414].",
+     "refs": [
+      "fa962dcef04b47844414"
+     ]
+    },
+    "indicator": "Gulf crude exports (Kpler)"
+   }
   }
  }
 }
