@@ -1,28 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T04:16:41Z",
- "expiresAt": "2026-12-07T07:16:41Z",
+ "generatedAt": "2026-12-07T05:46:51Z",
+ "expiresAt": "2026-12-07T08:46:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli coalition moves toward confidence vote amid regional war",
+   "headline": "Regional Security Strains Follow Riyadh Strikes and Gulf Maritime Attacks",
    "what": {
-    "text": "Opposition leader Gadi Eisenkot has formed a government seeking parliamentary approval to unseat Prime Minister Benjamin Netanyahu, according to Gulf News and The National.",
+    "text": "Canada condemned a Houthi attack on Riyadh reported by Middle East Eye, while Arab News stated an Indian tanker off Fujairah was among six vessels attacked across the region in 48 hours.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "A change in leadership could shift Israeli security policy while conflict continues, including Gaza strikes reported by The Washington Post.",
+    "text": "Strikes targeting Saudi urban centers alongside maritime attacks near the UAE could prompt heightened defensive postures and renewed diplomatic or military coordination among regional allies.",
+    "refs": [
+     1,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Official statements from Saudi defense authorities regarding damage assessments or retaliatory measures, along with updates from Indian maritime agencies on crew and vessel safety.",
+    "refs": [
+     1,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Fujairah Tanker Incidents and Strait Strikes Lift Crude Oil Benchmarks",
+   "what": {
+    "text": "OilPrice reported crude prices ticked higher following tanker attacks around the Strait of Hormuz, while Arab News confirmed India-flagged supertanker Desh Viraat was attacked while anchored at Fujairah.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "why": {
+    "text": "Targeting trans-shipment anchorage at Fujairah may disrupt Gulf oil export flows and increase risk premiums if risk-averse commercial shippers alter crude loading schedules or routes.",
     "refs": [
      0,
      2
     ]
    },
    "watch": {
-    "text": "The Knesset confidence vote expected within days, as reported by The National, will determine if the coalition takes power.",
+    "text": "Marine insurer notices regarding Gulf and Fujairah war-risk surcharges, as well as crude export volume counts tracked across Strait of Hormuz transit points.",
     "refs": [
+     0,
      2
     ]
    }
@@ -30,22 +55,22 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZHA3bF9qQ09VWVNfTXhCZ0tBTXB5WWtJM0R1RlNsNm1IX1hQSkdOXy1EdDRwWnpnWmxYOXRLM19sekhVazJxVWtXbzRicVFzUVpxMVE4WmZ2a0E4XzBWS1dlQjdtY0FmRlNUMDNvM2FUQk9HSTZERVJhM1hlYzYyM25HRHdjYWRrel9Zc29MakJrNGwydU1IR2FwV21KN0ltNjdoeA?oc=5",
-   "title": "Israel says it killed senior Hamas leader in Gaza strike",
-   "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-07T02:57:53Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Higher-as-Fresh-Tanker-Attacks-Rattle-Markets.html",
+   "title": "Oil Prices Edge Higher as Fresh Tanker Attacks Rattle Markets",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-07T05:40:36Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/israels-eisenkot-forms-new-government-seeks-parliament-approval-1.500773609",
-   "title": "Israel's Eisenkot says new government is ready, seeks parliament's approval",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-07T02:27:49Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/canada-condemns-houthi-attack-riyadh-urges-protection-civilians",
+   "title": "Canada condemns Houthi attack on Riyadh, urges protection of civilians",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-07T05:08:57Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/07/gadi-eisenkot-israel-government/",
-   "title": "Gadi Eisenkot announces he is ready to form new government in Israel",
-   "publisher": "The National",
-   "publishedAt": "2026-12-07T02:24:27Z"
+   "url": "https://www.arabnews.com/middle-east/india-supertanker-among-vessels-attacked-off-uae-over-the-weekend-3015501",
+   "title": "India supertanker among vessels attacked off UAE over the weekend",
+   "publisher": "Arab News",
+   "publishedAt": "2026-12-07T02:10:47Z"
   }
  ]
 }
