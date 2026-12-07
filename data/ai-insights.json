@@ -1,76 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T01:45:43Z",
- "expiresAt": "2026-12-07T04:45:43Z",
+ "generatedAt": "2026-12-07T02:45:48Z",
+ "expiresAt": "2026-12-07T05:45:48Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli coalition announcement comes amid Lebanese street unrest",
+   "headline": "Israeli government formation and Iranian diplomatic signaling",
    "what": {
-    "text": "Gadi Eisenkot notified Israel's president he formed a new government, Semafor reported, while Anadolu Agency reported clashes and roadblocks marked a sixth day of Lebanon protests.",
+    "text": "Israeli opposition leader Eisenkot formed a new government seeking parliament approval, per Gulf News, while Iranian Foreign Minister Araghchi said Tehran is ready to talk if Washington is sincere, per Middle East Eye.",
     "refs": [
-     5,
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If presented to parliament, an Israeli leadership change could reset military and diplomatic stances while concurrent Lebanese unrest poses stability risks for the state.",
+    "text": "A government change in Israel could alter regional conflict policy, though Arab League head Fahmy cautioned hostilities could turn more violent and again target regional states, according to The National.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "watch": {
-    "text": "A parliamentary presentation of the proposed Israeli cabinet and public turnout shifts in Lebanese demonstrations will indicate the traction of both political developments.",
+    "text": "An Israeli parliamentary vote on Eisenkot's proposed cabinet noted by Gulf News, and any diplomatic communications between Washington and Tehran referenced by Middle East Eye, will test these dynamics.",
     "refs": [
-     1,
-     4
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Gulf naval blockade enforcement adds to regional shipping strains",
+   "headline": "Gulf tanker interdiction heightens energy supply concerns",
    "what": {
-    "text": "US Centcom disabled a tanker violating a naval blockade against Iran, Middle East Eye reported, while Upstream reported QatarEnergy LNG megaprojects face shipping disruption delays.",
+    "text": "US Centcom said it disabled a commercial tanker violating an Iran naval blockade in the Gulf of Oman, Middle East Eye reported, as Bloomberg noted oil rose on fears of regional supply disruptions.",
     "refs": [
      3,
-     6
+     4
     ]
    },
    "why": {
-    "text": "If physical interdictions and route disruptions multiply across Gulf corridors, commercial shipping constraints could delay export timelines and restrict Persian Gulf maritime access.",
+    "text": "Enforcing naval blockades could impede maritime transit in the Gulf, potentially heightening supply disruption risks that Bloomberg reported have already pushed crude oil prices higher.",
     "refs": [
      3,
-     6
+     4
     ]
    },
    "watch": {
-    "text": "Further Centcom operational notices regarding blockade enforcement and official project timeline statements from QatarEnergy will track maritime delivery impacts.",
+    "text": "Centcom incident notices on maritime blockade enforcement reported by Middle East Eye, and crude oil price movements tracking supply disruption concerns reported by Bloomberg.",
     "refs": [
      3,
-     6
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOGRkWWNIZzNUZzlmLUc3YXJuMDdOWlZIdmFrSU1NekhCT2dXazZOb2ZVZndOanVpWDdqQlFvRnJXOHhmLWV3bTg1dkk3VDJtdHVhSUJscnJBUF9VTzFqR3A4MEdjMFdSMWVHd2NHMFdLXzB3QjA0SWJBX0NlQzlnV0ZiSkdpSVpFNlZkaS1ma3l1Yms0dWd5ZktVRHBLcmRIQXZrcmNmanduMlpZa1V4M3Nn?oc=5",
-   "title": "Roadblocks, clashes mark 6th day of pro-Hezbollah protests in Lebanon",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-07T01:43:47Z"
+   "url": "https://gulfnews.com/world/mena/israels-eisenkot-forms-new-government-seeks-parliament-approval-1.500773609",
+   "title": "Israel's Eisenkot forms new government, seeks parliament approval",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-07T02:27:49Z"
   },
   {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/context-as-eisenkot-says-he-has-formed-a-new-government-in-israel?traffic_source=rss",
-   "title": "Context as Eisenkot says he has formed a new government in Israel",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-07T01:22:26Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/aragchi-says-netanyahu-too-small-demand-fall-iranian-government",
+   "title": "Aragchi: Tehran open to dialogue, Netanyahu 'too small' to demand Iran's fall",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-07T02:25:07Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNS3cyZTZKRmxxMXpjeDMwOVltamlYSW03ZzJXRWlTQnlnMlBNdGg4X1BpaUxha2htZEdsWlRaUW9RcmJvMEV1ZnkyOU9ranBMeWNzd0pNZzdZTnVDcnBfYzd4V3JJWVpiY3RSODhnTkFya19zUzBaRFdSVFl5Q19UeU1SRVNxUk1vZHhkOWVOeWc0QQ?oc=5",
-   "title": "Hezbollah’s street offensive raises stakes in clash with Lebanese state",
-   "publisher": "The Arab Weekly (via Google News)",
-   "publishedAt": "2026-12-07T00:43:32Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/07/exclusive/",
+   "title": "Arab League chief fears Iran war will get ‘more violent’ before peace is reached",
+   "publisher": "The National",
+   "publishedAt": "2026-12-07T02:00:01Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/centcom-says-commercial-tanker-violating-naval-blockade-disabled-gulf",
@@ -79,22 +79,10 @@
    "publishedAt": "2026-12-07T00:34:41Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMC10U252bnYwOXlFdXRvZ2dfZ09RZEliR1lOeDBSQlc2bS1ERkdnZko1Z1U1ek5za2ZSMWxFcy1RNHA0akpCZG1ra2N5UmRHcmdvWVRCT29BYjBLc2RJYzJEYVlDUWtUbVR4Y1FTMUs4alByOXA4aEUzN0tJR2lNTFVCRlE5VUVaOVRycE9NZjJvMnVYTy00UFVyYnZiX1JxdnJ5Z0pyaWxweHhvd0E?oc=5",
-   "title": "Protester Turnout Exposes Unpopularity of Hezbollah Demonstrations",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-06T23:08:56Z"
-  },
-  {
-   "url": "https://www.semafor.com/article/12/06/2026/eisenkot-announces-new-government",
-   "title": "Eisenkot announces new government in Israel",
-   "publisher": "Semafor",
-   "publishedAt": "2026-12-06T22:42:43Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQLVQ1a1VuR0NoZ01MajFBQk9EUjVhZk1IbmJ2MXNGY3d4QTdQZm4tVHZOb21qM2NwS1RsaXpRSkVWX2xzckxONzlaTTRWWTVITFdyaGdESkV4VFVTVS1zWjBfcUdUbW5pa1hjT3o3TzV3Y3JlemJXRFZHbWMwMkMxay1jUXVBaWkyVV81WnJZZEJERU9IUkt4ZHp6dksxMGkwcFJaWnI2N19DRzBTR1d0bHBraVptTTcwZndib011MC1BSDhqS0IzZnVVSQ?oc=5",
-   "title": "QatarEnergy LNG megaprojects poised for delay amid shipping disruption",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-06T22:30:00Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-06/latest-oil-market-news-and-analysis-for-dec-7",
+   "title": "Latest Oil Market News and Analysis for Dec. 7",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-06T23:03:02Z"
   }
  ]
 }
