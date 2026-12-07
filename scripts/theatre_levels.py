@@ -61,8 +61,8 @@ def strong(row):
 def evidence_ok(rows):
     if any(strong(row) for row in rows):
         return True
-    independent = {row["origin"].casefold() for row in rows}
-    return len(independent) >= 2 and any(row.get("label") not in WEAK_LABELS for row in rows)
+    independent = {row["origin"].casefold() for row in rows if row.get("label") not in WEAK_LABELS}
+    return len(independent) >= 2
 
 
 def gather_evidence(feed, archive, situation, holds, now):
