@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T23:30:50Z",
- "expiresAt": "2026-12-07T02:30:50Z",
+ "generatedAt": "2026-12-07T00:31:49Z",
+ "expiresAt": "2026-12-07T03:31:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Cross-Border Strikes on Saudi Infrastructure Challenge Stability",
+   "headline": "Israeli coalition moves toward parliament vote amid continuing Gaza strikes",
    "what": {
-    "text": "Middle East Eye reported a Houthi attack on a Farasan power plant, while Arab News reported a Houthi drone struck an office tower in Riyadh, according to Saudi Civil Defense.",
+    "text": "Opposition leader Eisenkot announced he formed a government, Semafor reported, while Middle East Eye reported an Israeli strike killed two people in northern Gaza.",
     "refs": [
-     0,
-     2
+     3,
+     1
     ]
    },
    "why": {
-    "text": "If strikes on civilian and energy infrastructure persist, regional security conditions could deteriorate, challenging the regional stability Qatar's prime minister linked to local efforts.",
+    "text": "If approved by parliament, an opposition-led cabinet could alter Israeli governance, though persistent military strikes risk sustaining cross-border hostilities.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Further announcements from the Saudi-led coalition or verification of damage from Saudi authorities will test whether cross-border attacks provoke expanded military retaliation.",
+    "text": "A parliamentary vote on the proposed government and official coalition statements will test whether a political transition occurs.",
     "refs": [
      0,
      2
@@ -29,25 +29,25 @@
    }
   },
   "markets": {
-   "headline": "Hormuz Incidents Heighten Supply Risks for Tanker Shipping",
+   "headline": "Shipping disruptions impact LNG project schedules and global supply routes",
    "what": {
-    "text": "Iran stated a tanker exploded after hitting a mine east of the Strait of Hormuz, per Anadolu Agency, while UKMTO reported a military-related incident with an LPG tanker in the Gulf of Oman.",
+    "text": "Upstream Online reported QatarEnergy LNG projects face delays from shipping disruption, while Hellenic Shipping News reported Europe remained the top US LNG destination amid wartime trade disruptions.",
     "refs": [
      4,
      5
     ]
    },
    "why": {
-    "text": "If marine passage near Hormuz becomes increasingly hazardous, oil markets could see supply disruptions, a risk Bloomberg reports has already halted a two-day crude price drop.",
+    "text": "If shipping disruptions persist and project completions slip, regional supply imbalances could compel buyers to pay premiums for prompt cargoes or switch to alternative fuels.",
     "refs": [
-     1,
-     4
+     4,
+     6
     ]
    },
    "watch": {
-    "text": "Forthcoming UKMTO security advisories or vessel casualty assessments will reveal whether commercial transit routes in the Gulf of Oman face operational curtailments.",
+    "text": "Subsequent shipping transit notices and formal project timeline announcements from QatarEnergy will show the extent of delivery delays.",
     "refs": [
-     1,
+     4,
      5
     ]
    }
@@ -55,40 +55,46 @@
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-houthis-attacked-farasan-power-plant",
-   "title": "Saudi-led coalition says Houthis attacked Farasan power plant",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdENRT3pKN2RXUmxlRzFHaDN4WUU4SDRLekhZWkhpWUM0bGVMeXUyZnp3c0xGNGwyLXBxMUNLZWV1UzFlQnRCTmN5LTBUT1VMdUREbXFvdnJUdFNIY2pKVjNKbElMcHRZUWNaMXl6QW05bEN2NVd2N3NDVUl1YlN5Ym42dHRPMUlWdFRtRlFaRkx5b2xaMWdRZWY5LUtCU1dHYUZCX3pyRm94aUdvZzFtazlEakQ?oc=5",
+   "title": "Israel’s Eisenkot says he has formed a new government for parliament approval",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-07T00:25:00Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-strike-gaza-kills-two-wounds-several-others",
+   "title": "Israeli strike on Gaza kills two, wounds several others",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-06T23:04:27Z"
+   "publishedAt": "2026-12-07T00:13:22Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-06/latest-oil-market-news-and-analysis-for-dec-7",
-   "title": "Latest Oil Market News and Analysis for Dec. 7",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-06T23:03:02Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-politicians-react-after-eisenkots-announcement-new-israeli",
+   "title": "Israeli politicians react after Eisenkot's announcement of new Israeli government",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-06T23:02:10Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYlVEQTVKdE1UdFJEVnZ6UFBkMHVDQXVxX2RoQkpyaE9sVmI4dUM5VS1fRFFrb2Q3ZldLc2FNalRNRUowaGU0VmZvOVkxTXBvZ3NkRGZoNHFTQWhocmFZNHhSaGVyblE3S2FLZnQ4dGo5WkhJWXlUVWJBV1lreFJuQVFEMVRaUlhWMXlsWTcyekYwSkw5eGJwc1k3SE54RDk3SkNLTExvSVE5Y0dKaFFpZVBuLU1RQQ?oc=5",
-   "title": "Houthi drone strike targets office tower in Riyadh, Civil Defense says",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-06T22:51:58Z"
+   "url": "https://www.semafor.com/article/12/06/2026/eisenkot-announces-new-government",
+   "title": "Eisenkot announces new government in Israel",
+   "publisher": "Semafor",
+   "publishedAt": "2026-12-06T22:42:43Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/6/qatar-pm-says-middle-east-security-must-come-from-within-the-region?traffic_source=rss",
-   "title": "Qatar PM says Middle East security must come from within the region",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-06T22:19:56Z"
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQLVQ1a1VuR0NoZ01MajFBQk9EUjVhZk1IbmJ2MXNGY3d4QTdQZm4tVHZOb21qM2NwS1RsaXpRSkVWX2xzckxONzlaTTRWWTVITFdyaGdESkV4VFVTVS1zWjBfcUdUbW5pa1hjT3o3TzV3Y3JlemJXRFZHbWMwMkMxay1jUXVBaWkyVV81WnJZZEJERU9IUkt4ZHp6dksxMGkwcFJaWnI2N19DRzBTR1d0bHBraVptTTcwZndib011MC1BSDhqS0IzZnVVSQ?oc=5",
+   "title": "QatarEnergy LNG megaprojects poised for delay amid shipping disruption",
+   "publisher": "Upstream Online (via Google News)",
+   "publishedAt": "2026-12-06T22:30:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWjQyVktlcUwtMVZ3T3FSYjVzTXhQY3l3VjhFTXZ0Q0hZeXduN211dGhMTGl2d3JDcnZpMTVOdWZOdG9vVG5lLXIxZF9QbDZ5MEFBWlRHalVKLVBGUUY3aFJNX0NkekhFLTYtVmpUQTIzdmllWjl2Ml85a0ZwR2VtU1dwSTNsRDFEUncyaGtZRDc1NDUzSkNFZFBOdW02dklBTW9DR2lVTFcxSlBRRkg4V2JGck5nTDVUUkh4RA?oc=5",
-   "title": "Iran says oil tanker exploded after hitting naval mine east of Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-06T21:39:34Z"
+   "url": "https://www.hellenicshippingnews.com/europe-remains-top-destination-for-us-lng-in-nov-as-winter-competition-persists/",
+   "title": "Europe remains top destination for US LNG in Nov as winter competition persists",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-06T22:00:40Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980",
-   "title": "UKMTO · Advisory · Gulf of Oman",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-06T21:13:29Z"
+   "url": "https://oilprice.com/Energy/Natural-Gas/Asia-Turns-to-Coal-as-Europe-Is-Forced-to-Buy-Expensive-LNG.html",
+   "title": "Asia Turns to Coal as Europe Is Forced to Buy Expensive LNG",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-06T22:00:00Z"
   }
  ]
 }
