@@ -1,86 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T08:16:58Z",
- "expiresAt": "2026-12-07T11:16:58Z",
+ "generatedAt": "2026-12-07T09:16:54Z",
+ "expiresAt": "2026-12-07T12:16:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Iranian Foreign Minister to Visit Baghdad Amid US Sanctions Pressure",
+   "headline": "Eisenkot moves to form Israeli government amid Iranian appeals in Lebanon",
    "what": {
-    "text": "Middle East Eye and Asharq Al-Awsat report Iranian Foreign Minister Abbas Araqchi will visit Iraq on Tuesday, amid US pressure on Baghdad to curb bilateral trade ties.",
+    "text": "BBC News reports Eisenkot announced an emergency government to replace Netanyahu, while The Times of Israel reports Iran urged the Lebanese state and Hezbollah to collaborate against Israel.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "why": {
-    "text": "If Washington tightens pressure on Baghdad, Iraqi leadership could struggle to preserve commercial links with Tehran while preventing retaliatory friction or stalled diplomacy.",
+    "text": "A change in Israeli leadership could alter regional military policy, while coordinated action between Beirut and Hezbollah might intensify friction along the northern frontier.",
     "refs": [
      0,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Official communiques and statements from Araqchi’s scheduled meetings with senior leaders in Baghdad and the Kurdistan region.",
+    "text": "Next indicators include announcements regarding Eisenkot's coalition negotiations and any formal response from Lebanese authorities to Tehran's call.",
     "refs": [
-     0
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Attacks Off Fujairah Threaten Gulf Maritime Trade Routes",
+   "headline": "Gulf equities fluctuate amid regional clashes and diplomatic signals",
    "what": {
-    "text": "Splash247 reports up to six tankers were attacked off Fujairah over the weekend, while Asharq Al-Awsat reports a US military fighter jet was downed by friendly fire near Hormuz.",
+    "text": "Reuters reports Gulf bourses were mixed amid Saudi-Houthi fighting and US-Iran diplomatic hopes, as Iran International reports Tehran dismissed US claims on naval blockade and sanctions effectiveness.",
     "refs": [
-     3,
-     4
+     1,
+     2
     ]
    },
    "why": {
-    "text": "If maritime attacks broaden along the UAE coast, commercial shippers and cargo handlers could face elevated war-risk insurance premiums and logistical rerouting across Gulf lanes.",
+    "text": "Ongoing armed hostilities could weigh on regional trade and investor sentiment, whereas tangible progress in US-Iran diplomacy might ease risk premiums across Gulf financial markets.",
     "refs": [
-     3,
-     4
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Further incident verification and incident reports issued by the Joint Maritime Information Center.",
+    "text": "Subsequent market direction will test whether official statements confirm US-Iran diplomatic engagement or report further escalation in Saudi-Houthi fighting.",
     "refs": [
-     4
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/araghchi-visit-iraq-us-pressure-mounts-baghdad-curb-ties",
-   "title": "Araghchi to visit Iraq as US pressure mounts on Baghdad to curb ties",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T07:53:46Z"
+   "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno",
+   "title": "Eisenkot says he has formed a government to replace Netanyahu as Israeli PM",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-07T08:36:25Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNLTh5aklKS0VYSjFIRjhFM1JOR0JLS01BeGlSUTJIaDV1Y05aYUR6WmFVeXpkdUZ3eXpqdEdhdFA0RkxkY0dsQVZCVHg3SW1MVEl1NVBRMk1nRlc0VktGMTZOV1g0TUpNRjBCMy1LZHd2VU1MQnlrZEp3OE16RFljWE5FeG1UQ1dIdXBIeFVraGtvc0E3anR3YjFaMFU?oc=5",
-   "title": "Iran’s Foreign Minister to Visit Iraq on Tuesday",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-07T07:47:24Z"
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZE1kemRCSnF2dWRvNElCckVFeDZtRkdRM0tXWlVxNXQ2OGRFdm5DaTV6LW5pbTBDaTFmQ1UzMEdYUWFIQUc1VndPQW1LSkxDdWJaVjktZUZ6bXlHVkR5ZDE5cmxQSkRrNWVNX25ma0dzMjNiVG9tVUw2Z3F0cWd4cktDV21NNE9oeFJiSHBJWU5OMEg4Mk04NjNxT0dRc1lqRzk2NTNzUGE4UU41V1M1SnFDLUs1NWV6blJSTWNkVW8?oc=5",
+   "title": "Gulf markets mixed amid Saudi-Houthi fighting, Iran-US diplomacy hopes",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-07T08:34:52Z"
   },
   {
-   "url": "https://www.newarab.com/news/protests-lebanon-strikes-yemen-and-stalled-us-iran-talks",
-   "title": "Protests in Lebanon, strikes in Yemen, and stalled US-Iran talks",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-07T07:31:05Z"
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56cmtaaThSUEc2SkVvSlBVYS1hWEprUzNTNkk3UHJjdjdqYmNzZEI4S2QzTW9HZVdJZXZ4M2w5VDdueGUwOFR6RFo5NUQ?oc=5",
+   "title": "Iran dismisses US assertions of sanctions and naval blockade effectiveness",
+   "publisher": "Iran International (via Google News)",
+   "publishedAt": "2026-12-07T08:31:13Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPU3RMWktxM3lKc0ZqQklnNTBPbmFyc3NSbURaSk0tU2thY2pTZ3NmQURweDR2c3hDM3RqWnpQM2hHOGduSmkxczB6bnVGTm9tVWdtUDVVVFpMdnNzWTFKa2RSV2RKSzN5enJiNjVFeEhOODN5QmNPbXJMdGdSV0FWd01hMlllTjJweVBwcTVFSFZvQ3dKODBVQ3YzSmdEc1F6clFhQm43TQ?oc=5",
-   "title": "US Military: Friendly Fire Downed Fighter Jet Near Strait of Hormuz",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-07T07:18:00Z"
-  },
-  {
-   "url": "https://splash247.com/fujairah-becomes-new-flashpoint-in-gulf-tanker-war/",
-   "title": "Fujairah becomes new flashpoint in Gulf tanker war",
-   "publisher": "Splash247",
-   "publishedAt": "2026-12-07T06:20:44Z"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ29ySF82VGpLVmxYbmc0MnN6Vklpa2pkTTZJbHlObW0xNkJuLTlUd3o0dWdpS2VfN2hsbDg4MUZWNjBkODZrZnJrMUlJZEpZNHBGVE13RzlXdVY5ZzJucjE4VWtiVXBoV2l1NnQyeG1WUE5LalhXY1JpcU5oaGl1ckF1LWI0WEtVczljZEo1NjhLT3pmNERnbkxaTUdablc2T3psOXNiWFhkT1hGbjJBWXJra0dYaHcz?oc=5",
+   "title": "Iran urges Lebanese state and Hezbollah to work together against Israel",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-07T08:30:34Z"
   }
  ]
 }
