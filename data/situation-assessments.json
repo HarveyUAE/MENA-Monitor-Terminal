@@ -1039,6 +1039,66 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "5ba8481fafebbd94dd3b": {
+   "evidenceVersion": "9b9ec050ec800b8388b0",
+   "generatedAt": "2026-12-07T18:01:15Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, the maritime security threat level was raised in the Gulf of Oman following attacks on six tankers over four days, including strikes off the UAE and in the Strait of Hormuz, while the U.S. disabled a blockade runner and lost an F-16.",
+    "refs": [
+     "8b35d08da8da0b22fcb0"
+    ]
+   },
+   "why": {
+    "text": "Recurring strikes on tankers and heightened threat levels in the Strait of Hormuz and Gulf of Oman could increase maritime transit risks, affect insurance costs, and disrupt regional energy transport routes.",
+    "refs": [
+     "8b35d08da8da0b22fcb0"
+    ]
+   },
+   "watch": {
+    "text": "Monitor official advisories from regional maritime security agencies and operational assessments of tanker traffic through the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The fresh attacks on tankers in the Strait of Hormuz directly add to the count of commercial vessels struck in the waterway as maritime tensions escalate (8b35d08da8da0b22fcb0).",
+     "refs": [
+      "8b35d08da8da0b22fcb0"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
+    }
+   }
+  },
+  "a59602d2d41b992ec7e3": {
+   "evidenceVersion": "7859adb4d94dc0600041",
+   "generatedAt": "2026-12-07T18:01:15Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, the U.S. Department of the Treasury removed eight tankers from its sanctions blacklist, including vessels previously targeted for links to Iranian shipping and oil trading networks.",
+    "refs": [
+     "e1aa871567f20c4f6535"
+    ]
+   },
+   "why": {
+    "text": "The delistings could affect sanctions screening protocols for maritime operators and may alter trading status for the released vessels in global shipping networks.",
+    "refs": [
+     "e1aa871567f20c4f6535"
+    ]
+   },
+   "watch": {
+    "text": "Check updated sanctions lists and shipping registries for the specific names and future operational activity of the eight delisted tankers.",
+    "refs": []
+   }
   }
  }
 }
