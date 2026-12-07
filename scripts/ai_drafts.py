@@ -12,6 +12,7 @@ Citations must point at real reports and text is length-limited. Situation draft
 evidence version. The dashboard insights have a short expiry.
 """
 import argparse
+import http.client
 import json
 import os
 import re
@@ -90,7 +91,7 @@ def post_json(url, payload, headers, timeout=90):
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:300]
         raise DraftError(f"HTTP {error.code}: {detail}") from None
-    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError, http.client.HTTPException) as error:
         raise DraftError(f"{type(error).__name__}: {error}") from None
 
 
@@ -154,7 +155,7 @@ class Models:
                 self.calls += 1
                 text, model = reply_text(post_json(OPENROUTER_URL, payload, {
                     "Authorization": f"Bearer {self.openrouter_key}",
-                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}))
+                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=self.timeout))
                 if text.strip():
                     return text, model or self.models[0]
                 errors.append("OpenRouter: empty reply")
@@ -300,6 +301,8 @@ def assessment_prompt(event, context=None):
 
 def valid_assessment(raw, event):
     available = {row["id"] for row in event["reports"]}
+    source_text = " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in event["reports"])
+    allowed_percent = set(percentages(source_text))
     result = {}
     for field in ("what", "why", "watch"):
         line = raw.get(field)
@@ -307,7 +310,9 @@ def valid_assessment(raw, event):
             return None
         text = tidy(line.get("text"))
         refs = line.get("refs", [])
-        if not text or not isinstance(refs, list):
+        if not text or not isinstance(refs, list) or leaks_ids(text):
+            return None
+        if unknown_percentages(text, allowed_percent):
             return None
         refs = [ref for ref in dict.fromkeys(map(str, refs)) if ref in available]
         if field == "what" and not refs:
@@ -601,18 +606,40 @@ def brief_prompt(sources, scenarios, judgments):
     )
 
 
-def text_list(value, limit, size=MAX_TEXT):
-    return [t for t in (tidy(v, size) for v in (value if isinstance(value, list) else [])) if t][:limit]
+def text_list(value, limit, size=MAX_TEXT, allowed=None):
+    rows = (tidy(v, size) for v in (value if isinstance(value, list) else []))
+    return [t for t in rows if t and not leaks_ids(t) and (allowed is None or not unknown_percentages(t, allowed))][:limit]
+
+
+PERCENT = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d+)?)\s?(?:%|per\s?cent\b|percent\b)", re.I)
+ID_LEAK = re.compile(r"\b[0-9a-f]{12,}\b")
+PERCENT_WORDS = {"ten": 10, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+                 "eighty": 80, "ninety": 90, "hundred": 100}
+PERCENT_WORD = re.compile(r"\b(" + "|".join(PERCENT_WORDS) + r")(?:[- ]?(?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b", re.I)
+
+
+def percentages(text):
+    """Every percentage a text states, including decimals, 'percent' and spelled-out tens."""
+    text = str(text or "")
+    found = [float(n) for n in PERCENT.findall(text)]
+    found += [float(PERCENT_WORDS[m.lower()]) for m in PERCENT_WORD.findall(text)]
+    return found
 
 
 def unknown_percentages(text, allowed):
-    return [n for n in re.findall(r"(\d{1,3})\s?%", text) if int(n) not in allowed]
+    known = {float(a) for a in allowed}
+    return [n for n in percentages(text) if n not in known]
+
+
+def leaks_ids(text):
+    """Internal report ids (long hex strings) must not reach readers."""
+    return bool(ID_LEAK.search(str(text or "")))
 
 
 def valid_brief(raw, sources, allowed_probs=()):
     allowed = {int(p) for p in allowed_probs}
     bottom = tidy(raw.get("bottomLine"), 700)
-    if not bottom or unknown_percentages(bottom, allowed):
+    if not bottom or unknown_percentages(bottom, allowed) or leaks_ids(bottom):
         return None
     cited, sections = [], []
     for section in raw.get("sections", []) if isinstance(raw.get("sections"), list) else []:
@@ -663,17 +690,29 @@ def valid_brief(raw, sources, allowed_probs=()):
                 judgments.append({"t": text, "conf": conf})
     implications = raw.get("implications") if isinstance(raw.get("implications"), dict) else {}
     one = tidy(raw.get("onePara"), 1200)
+    # Only sources that survive the section/gulf caps are kept, renumbered to their new positions.
+    sections, gulf = sections[:4], gulf[:4]
+    used = []
+    for group in [point for section in sections for point in section["points"]] + gulf:
+        for index in group["s"]:
+            if index not in used:
+                used.append(index)
+    renumber = {old: new for new, old in enumerate(used)}
+    for group in [point for section in sections for point in section["points"]] + gulf:
+        group["s"] = [renumber[index] for index in group["s"]]
+    cited = [cited[index] for index in used]
     return {
-        "title": tidy(raw.get("title"), 120) or "Daily brief",
+        "title": ("" if unknown_percentages(raw.get("title"), allowed) or leaks_ids(raw.get("title"))
+                  else tidy(raw.get("title"), 120)) or "Daily brief",
         "bottomLine": bottom,
         "onePara": "" if unknown_percentages(one, allowed) else one,
         "keyJudgments": judgments[:5],
-        "sections": sections[:4],
-        "gulf": gulf[:4],
-        "implications": {"investors": text_list(implications.get("investors"), 3),
-                         "policy": text_list(implications.get("policy"), 3)},
-        "watch": text_list(raw.get("watch"), 6, 200),
-        "questions": text_list(raw.get("questions"), 3, 300),
+        "sections": sections,
+        "gulf": gulf,
+        "implications": {"investors": text_list(implications.get("investors"), 3, allowed=allowed),
+                         "policy": text_list(implications.get("policy"), 3, allowed=allowed)},
+        "watch": text_list(raw.get("watch"), 6, 200, allowed),
+        "questions": text_list(raw.get("questions"), 3, 300, allowed),
         "sources": [{"t": f"{sources[r - 1]['publisher']}: {sources[r - 1]['title']}", "url": sources[r - 1]["url"]}
                     for r in cited],
     }
