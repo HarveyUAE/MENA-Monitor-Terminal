@@ -32,7 +32,7 @@
   const SELF = document.currentScript;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => { try { const p = new URL(u, location.href); return /^https?:$/.test(p.protocol); } catch (e) { return false; } };
+  const safeUrl = (u) => { if (typeof u !== "string" || /[\r\n]/.test(u)) return false; try { const p = new URL(u); return p.protocol === "https:" && !p.username && !p.password; } catch (e) { return false; } };
   const store = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
@@ -110,7 +110,7 @@
     if (window.Hls) return Promise.resolve(window.Hls);
     hlsLoading = hlsLoading || new Promise((res) => {
       const s = document.createElement("script");
-      s.src = HLS_JS; s.async = true; s.crossOrigin = "anonymous";
+      s.src = HLS_JS; s.async = true; s.crossOrigin = "anonymous"; s.integrity = "sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni";
       s.onload = () => res(window.Hls || null);
       s.onerror = () => res(null);
       document.head.appendChild(s);
@@ -280,13 +280,13 @@
     const el = $("tvCardLead");
     if (!el) return;
     const n = st.cardName;
-    const d = st.desk?.tv;
+    const d = st.desk?.cols?.tv?.find?.(([id]) => id === "now")?.[1] || st.desk?.tv;
     const lead = d?.channels?.[n];
     if (!lead || !lead.lead) {
       el.innerHTML = `<h3 class="tv-h">Now leading</h3><p class="empty">No automated lead-story note for this channel.</p>`;
       return;
     }
-    const asOf = d.asOf || st.desk.asOf || "";
+    const asOf = d.asOf || st.desk?.asOf || "";
     const chip = window.MenaProv?.chip ? window.MenaProv.chip({ kind: "automated", asOf, pipeline: "desk routine" })
       : `<span data-prov="automated">Automated${asOf ? " · " + esc(String(asOf).slice(0, 10)) : ""}</span>`;
     const t = safeUrl(lead.url) ? `<a href="${esc(lead.url)}" target="_blank" rel="noopener noreferrer">${esc(lead.lead)}</a>` : esc(lead.lead);

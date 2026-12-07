@@ -290,7 +290,7 @@ THEATRES = [
 ]
 TAGS = [
     ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
-    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
+    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transits?|transiting|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
     ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b"),
@@ -859,6 +859,9 @@ def casualty_count(text):
     best = 0
     for m in CASUALTY_COUNT.finditer(text or ""):
         raw = m.group(1) or m.group(2) or m.group(3) or ""
+        # A number that is an age or part of a list of ages ("aged 35, 25 and 19 were killed") is not a toll.
+        if m.group(2) and re.search(r"(?:\bages?d?\b|\band|,)\s*$", (text or "")[max(0, m.start(2) - 14):m.start(2)], re.I):
+            continue
         try:
             best = max(best, int(raw.replace(",", "")))
         except ValueError:

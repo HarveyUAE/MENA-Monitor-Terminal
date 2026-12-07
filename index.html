@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en" class="term" data-density="compact">
 <head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MENA Monitor</title>
@@ -1233,7 +1235,7 @@ const reviewNoteHtml=o=>{
   return `<aside class="review-note" data-review-note><h4>Reviewer note</h4><p class="mute">No reviewed note. Automated content only.</p></aside>`;
 };
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:null;
+const safeUrl=u=>{if(typeof u!=="string"||/[\r\n]/.test(u))return null;try{const p=new URL(u);return p.protocol==="https:"&&!p.username&&!p.password?p.href:null}catch{return null}};
 const link=(u,t)=>{const s=safeUrl(u);return s?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -2991,12 +2993,15 @@ function rangesSvg(){const R=scen?.ranges;if(!R)return null;const cs=arr(scen.ca
 
 /* ---------- PDF / PPTX ---------- */
 const scriptLoads=new Map();
+const SRI={"https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js":"sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni",
+"https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js":"sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ",
+"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js":"sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"};
 function loadJs(src){
   if(scriptLoads.has(src))return scriptLoads.get(src);
   if(document.querySelector(`script[src="${src}"]`))return Promise.resolve();
   const pending=new Promise((resolve,reject)=>{
     const script=document.createElement("script");
-    script.src=src;
+    script.src=src;if(SRI[src]){script.integrity=SRI[src];script.crossOrigin="anonymous"}
     script.onload=resolve;
     script.onerror=()=>{script.remove();scriptLoads.delete(src);reject(new Error("Could not load "+src))};
     document.head.appendChild(script);

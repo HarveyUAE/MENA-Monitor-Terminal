@@ -502,7 +502,7 @@
     return out;
   }
 
-  const wireHref = url => { try { return window.MenaBriefings?.wireHref?.(url) || url; } catch { return url; } };
+  const wireHref = url => { try { return window.MenaBriefings?.wireHref?.(url) || ""; } catch { return ""; } };
 
   function renderWatchlist() {
     const mount = document.getElementById("todayWatchlist");

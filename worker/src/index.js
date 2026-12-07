@@ -103,8 +103,10 @@ async function adsb(path, cors, ctx) {
   else if (path === "/adsb/emg") { target = "emg"; ttl = ADSB_TTL.emg; }
   else if ((m = path.match(/^\/adsb\/sqk\/(7500|7600|7700)$/))) { target = "sqk/" + m[1]; ttl = ADSB_TTL.emg; }
   else if ((m = path.match(/^\/adsb\/point\/(-?\d{1,2}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)\/(\d{1,3})$/))) {
-    const [lat, lon, nm] = [Number(m[1]), Number(m[2]), Math.min(250, Number(m[3]))];
-    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return json({error: "bad point"}, cors, 0, 400);
+    // Quantised and confined to the MENA box so arbitrary coordinates cannot drain the shared adsb.lol quota.
+    const q = v => Math.round(Number(v) * 2) / 2;
+    const [lat, lon, nm] = [q(m[1]), q(m[2]), Math.min(250, Number(m[3]))];
+    if (lat < -2 || lat > 46 || lon < -20 || lon > 66) return json({error: "bad point"}, cors, 0, 400);
     target = `point/${lat}/${lon}/${nm}`;
   } else return json({error: "not found"}, cors, 0, 404);
   const fresh = await cacheGet("adsb/" + target);
@@ -239,6 +241,7 @@ async function ask(request, env, cors, origin) {
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: `Bearer ${env.GEMINI_API_KEY}`},
+    signal: AbortSignal.timeout(30000),
     body: JSON.stringify({model, stream: true, temperature: 0.3, max_tokens: 6000,
       messages: [{role: "user", content: prompt}]}),
   });

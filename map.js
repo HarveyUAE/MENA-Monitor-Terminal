@@ -94,7 +94,7 @@
     if (!r.ok) throw Error(url + " " + r.status);
     return r.json();
   };
-  const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h >>> 0; };
   // Spread items that share a place so they don't sit exactly on top of each other.
   const jitter = (pt, key, amount = 0.12) => [pt[0] + ((hash(key) % 1000) / 1000) * amount - amount / 2,
                                               pt[1] + ((hash(key + "y") % 1000) / 1000) * amount - amount / 2];
@@ -162,8 +162,8 @@
       state.preset = Object.hasOwn(PRESETS, layerSpec) ? layerSpec : "default";
       state.layers = new Set(presetIds(state.preset));
     }
-    const v = (parts[3] || "").split(",").map(Number);
-    if (v.length === 3 && v.every(Number.isFinite)) state.view = {center:[v[1], v[0]], zoom:v[2]};
+    const v = (parts[3] || "").split(",").map(x => x.trim() === "" ? NaN : Number(x));
+    if (v.length === 3 && v.every(Number.isFinite) && Math.abs(v[0]) <= 85 && Math.abs(v[1]) <= 180 && v[2] >= 0 && v[2] <= 18) state.view = {center:[v[1], v[0]], zoom:v[2]};
     return true;
   }
   function mapHash() {
@@ -396,7 +396,7 @@
         if (!inBox(a)) continue;
         const layer = r.value.kind === "emg" ? "aircraft-emg" : "aircraft-mil";
         if (layer === "aircraft-mil" && planes.has(a.hex)) continue;
-        planes.set(a.hex, aircraftItem(a, layer, now));
+        planes.set(a.hex, aircraftItem(a, layer, r.value.d?.stale === true && Number.isFinite(Date.parse(r.value.d.fetchedAt)) ? Date.parse(r.value.d.fetchedAt) : now));
       }
     }
     if (jobs.length) {
@@ -511,7 +511,7 @@
     if (!document.querySelector('link[data-map-library]')) {
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = LIB + "maplibre-gl.min.css";
+      css.href = LIB + "maplibre-gl.min.css"; css.integrity = "sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg"; css.crossOrigin = "anonymous";
       css.dataset.mapLibrary = "";
       document.head.append(css);
     }
@@ -523,7 +523,7 @@
         reject(Error("Map library unavailable"));
       };
       const timeout = setTimeout(fail, 10000);
-      script.src = LIB + "maplibre-gl.min.js";
+      script.src = LIB + "maplibre-gl.min.js"; script.integrity = "sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY"; script.crossOrigin = "anonymous";
       script.async = true;
       script.onerror = fail;
       script.onload = () => {
@@ -1030,7 +1030,7 @@
     if (sig === legendSig) return;
     legendSig = sig;
     const rows = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label)}</li>`).join("");
-    const watchNote = hasWatch() ? `<p class="ml-watch"><i></i>Amber outline: on your watchlist (${[...watch.countries].join(", ") || "keywords"})</p>` : "";
+    const watchNote = hasWatch() ? `<p class="ml-watch"><i></i>Amber outline: on your watchlist (${esc([...watch.countries].join(", ") || "keywords")})</p>` : "";
     body.innerHTML = `${watchNote}${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)${data.scoresAsOf ? " · assessed " + esc(shortDate(data.scoresAsOf)) : ""}</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
   }
 
