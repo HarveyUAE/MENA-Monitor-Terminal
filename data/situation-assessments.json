@@ -1055,6 +1055,45 @@
     "text": "Further UKMTO updates regarding the identity of the military forces and the operational status of the vessel.",
     "refs": []
    }
+  },
+  "cc5365623cede49f0217": {
+   "evidenceVersion": "fb293f219e1323c37c5a",
+   "generatedAt": "2026-12-07T08:30:59Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that the US military attacked an LPG tanker in the Gulf of Oman, with the US stating that it disabled the vessel.",
+    "refs": [
+     "6797c86f7d03885d3585"
+    ]
+   },
+   "why": {
+    "text": "Direct military action against a commercial tanker near the Strait of Hormuz could heighten maritime security risks and disrupt energy shipping through regional transit corridors.",
+    "refs": [
+     "6797c86f7d03885d3585"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official statements identifying the targeted vessel and any retaliatory maritime moves in the Gulf of Oman or Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The US military disabling an LPG tanker in the Gulf of Oman directly impacts tracking of tanker interdictions and maritime enforcement actions in the area [6797c86f7d03885d3585].",
+     "refs": [
+      "6797c86f7d03885d3585"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
+    }
+   }
   }
  }
 }
