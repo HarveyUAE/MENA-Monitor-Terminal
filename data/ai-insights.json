@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T05:46:51Z",
- "expiresAt": "2026-12-07T08:46:51Z",
+ "generatedAt": "2026-12-07T06:45:45Z",
+ "expiresAt": "2026-12-07T09:45:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Security Strains Follow Riyadh Strikes and Gulf Maritime Attacks",
+   "headline": "GCC States Respond to Regional Strikes and Threat Warnings",
    "what": {
-    "text": "Canada condemned a Houthi attack on Riyadh reported by Middle East Eye, while Arab News stated an Indian tanker off Fujairah was among six vessels attacked across the region in 48 hours.",
+    "text": "Asharq Al-Awsat reported Bahrain, the MWL, and the GCC chief condemned a Houthi attack on a Riyadh tower, while Gulf News said the UAE rejected threats against Gulf states and sought a political solution.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "Strikes targeting Saudi urban centers alongside maritime attacks near the UAE could prompt heightened defensive postures and renewed diplomatic or military coordination among regional allies.",
+    "text": "Further cross-border strikes could test Gulf security consensus, potentially prompting collective GCC defense coordination or renewed diplomatic positioning to avert broader regional escalation.",
     "refs": [
      1,
      2
     ]
    },
    "watch": {
-    "text": "Official statements from Saudi defense authorities regarding damage assessments or retaliatory measures, along with updates from Indian maritime agencies on crew and vessel safety.",
+    "text": "Any official GCC joint ministerial statement or formal response to the call for action following the attack on Riyadh will indicate whether member states adopt collective security measures.",
     "refs": [
      1,
      2
@@ -29,48 +29,54 @@
    }
   },
   "markets": {
-   "headline": "Fujairah Tanker Incidents and Strait Strikes Lift Crude Oil Benchmarks",
+   "headline": "Tanker Attacks and Interdictions Escalate Gulf Shipping Risks",
    "what": {
-    "text": "OilPrice reported crude prices ticked higher following tanker attacks around the Strait of Hormuz, while Arab News confirmed India-flagged supertanker Desh Viraat was attacked while anchored at Fujairah.",
+    "text": "Splash247 reported up to six tankers were attacked off Fujairah, while Kurdistan24 reported the US disabled an Angola-flagged tanker in the Gulf of Oman amid an Iranian blockade.",
     "refs": [
      0,
-     2
+     3
     ]
    },
    "why": {
-    "text": "Targeting trans-shipment anchorage at Fujairah may disrupt Gulf oil export flows and increase risk premiums if risk-averse commercial shippers alter crude loading schedules or routes.",
+    "text": "Heightened maritime interdictions and tanker strikes could elevate regional war-risk insurance premiums, disrupt commercial freight corridors, or prompt carriers to alter Gulf of Oman routing.",
     "refs": [
      0,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Marine insurer notices regarding Gulf and Fujairah war-risk surcharges, as well as crude export volume counts tracked across Strait of Hormuz transit points.",
+    "text": "Subsequent JMIC incident advisories and maritime safety notices off Fujairah and the Gulf of Oman will indicate whether commercial shipping encounters sustained navigational disruption.",
     "refs": [
      0,
-     2
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Edge-Higher-as-Fresh-Tanker-Attacks-Rattle-Markets.html",
-   "title": "Oil Prices Edge Higher as Fresh Tanker Attacks Rattle Markets",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-07T05:40:36Z"
+   "url": "https://splash247.com/fujairah-becomes-new-flashpoint-in-gulf-tanker-war/",
+   "title": "Fujairah becomes new flashpoint in Gulf tanker war",
+   "publisher": "Splash247",
+   "publishedAt": "2026-12-07T06:20:44Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/canada-condemns-houthi-attack-riyadh-urges-protection-civilians",
-   "title": "Canada condemns Houthi attack on Riyadh, urges protection of civilians",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T05:08:57Z"
+   "url": "https://gulfnews.com/uae/government/uae-rejects-threats-against-gulf-states-calls-for-political-solution-to-regional-crisis-1.500773749",
+   "title": "UAE rejects threats against Gulf states, calls for political solution to regional crisis",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-07T06:16:30Z"
   },
   {
-   "url": "https://www.arabnews.com/middle-east/india-supertanker-among-vessels-attacked-off-uae-over-the-weekend-3015501",
-   "title": "India supertanker among vessels attacked off UAE over the weekend",
-   "publisher": "Arab News",
-   "publishedAt": "2026-12-07T02:10:47Z"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRm1xSXk0NVR0cGZObWowOFl0Mkx5T2FPZElzc042anJXX191eldvSXRwVnZjdm8xNUtTZlNuOXZhY19EaTliMHJYTU1iUzdtZF9lLTZDczhwcThIaFYxbnhGUDYwbUZWRGhQaGdKSEVQelNTQ1FMVzJNTHNnV1g4MnVTR1FZTlk3TWJLSjduQ1lYeUtkTjRuT0QzT29ybS1iZzlhQjhWdGJEUDJtSVFqdXpBclk1WDBXdS1B?oc=5",
+   "title": "Bahrain, MWL and GCC Chief Condemn Houthi Attack on Riyadh Office Tower, Call for Action",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-07T06:00:37Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNWZMcXlLS211SHI1R00zbTFTSEZVUE8wSnJRVE9KWFY0TGNMZ0tIT0tXdVV1cWFmck4zSDhUcXRGV1lReUNUMnJfNzRGSE81bHRnVzEwX0lHT3ZoeEZaeFRIZzZHME5ZX2w5Y0dtN291SGU3VllPTUZTQVdud1Bqb2VoWWk0cUJ3U1NLWGJGTkxhUzRwdUVHd2dlVzlpMkptclhyNm9GRUN6a2lGNTNWdG5n?oc=5",
+   "title": "US Disables Angola-Flagged Tanker in Gulf of Oman Amid Iran Blockade",
+   "publisher": "Kurdistan24 (via Google News)",
+   "publishedAt": "2026-12-07T05:59:00Z"
   }
  ]
 }
