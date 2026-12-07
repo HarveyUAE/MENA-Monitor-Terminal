@@ -308,6 +308,7 @@ async function ask(request, env, cors, origin) {
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: `Bearer ${env.GEMINI_API_KEY}`},
+    signal: AbortSignal.timeout(30000),
     body: JSON.stringify({model, stream: true, temperature: 0.3, max_tokens: 6000,
       messages: [{role: "user", content: prompt}]}),
   });

@@ -34,7 +34,7 @@
   const SELF = document.currentScript;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => { try { const p = new URL(u, location.href); return /^https?:$/.test(p.protocol); } catch (e) { return false; } };
+  const safeUrl = (u) => { if (typeof u !== "string" || /[\r\n]/.test(u)) return false; try { const p = new URL(u); return p.protocol === "https:" && !p.username && !p.password; } catch (e) { return false; } };
   const store = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
@@ -315,7 +315,7 @@
     const el = $("tvCardLead");
     if (!el) return;
     const n = st.cardName;
-    const d = st.desk?.tv;
+    const d = st.desk?.cols?.tv?.find?.(([id]) => id === "now")?.[1] || st.desk?.tv;
     const lead = d?.channels?.[n];
     if (!lead || !lead.lead) {
       el.innerHTML = `<h3 class="tv-h">Now leading</h3><p class="empty">No automated lead-story note for this channel.</p>`;

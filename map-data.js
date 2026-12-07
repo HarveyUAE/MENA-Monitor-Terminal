@@ -12,8 +12,8 @@ window.MENA_MAP_DATA = (() => {
     ["Haifa", 34.99, 32.79],
     ["Eilat", 34.95, 29.56],
     ["Golan", 35.75, 33.00, "Quneitra"],
-    ["Southern Lebanon", 35.40, 33.27, "Hezbollah", "Litani", "Tyre", "Nabatieh", "حزب الله"],
     ["Beirut", 35.50, 33.89, "بيروت"],
+    ["Southern Lebanon", 35.40, 33.27, "Hezbollah", "Litani", "Tyre", "Nabatieh", "حزب الله"],
     ["Damascus", 36.29, 33.51, "دمشق"],
     ["Aleppo", 37.16, 36.20, "حلب"],
     ["Idlib", 36.63, 35.93],
@@ -122,7 +122,7 @@ window.MENA_MAP_DATA = (() => {
   const theatres = {
     levant: [35.2, 31.9], gulf: [52.0, 25.5], iran: [53.7, 32.4], redsea: [40.0, 17.0], iraq: [43.7, 33.2],
     hormuz: [56.25, 26.57], lebanon: [35.86, 33.85], libya: [17.2, 26.3], nile: [33.0, 17.0], sudan: [30.2, 12.86],
-    turkey: [35.24, 38.96], maghreb: [-2.0, 32.0], syria: [38.99, 34.8], horn: [45.0, 8.0], emed: [33.5, 33.5],
+    turkey: [35.24, 38.96], maghreb: [-2.0, 32.0], syria: [38.99, 34.8], horn: [45.0, 8.0], emed: [33.5, 33.5], eastmed: [33.5, 33.5],
   };
 
   const chokepoints = [

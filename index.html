@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en" class="term" data-density="compact">
 <head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MENA Monitor</title>
@@ -1270,7 +1272,7 @@ const reviewNoteHtml=o=>{
   return "";
 };
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:null;
+const safeUrl=u=>{if(typeof u!=="string"||/[\r\n]/.test(u))return null;try{const p=new URL(u);return p.protocol==="https:"&&!p.username&&!p.password?p.href:null}catch{return null}};
 const link=(u,t)=>{const s=safeUrl(u);return s?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));if(v==null)return d;if(Array.isArray(d))return Array.isArray(v)?v:d;if(d&&typeof d==="object")return v&&typeof v==="object"&&!Array.isArray(v)?v:d;if(d!=null&&typeof d!==typeof v)return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
