@@ -75,9 +75,10 @@ test("ask requires the page origin and the desk prompt, streams from Gemini, and
   upstreamReply = () => new Response("data: {\"choices\":[{\"delta\":{\"content\":\"Hi\"}}]}\n\n", {status: 200});
   const post = (body, origin = ORIGIN, ip = "1.1.1.1") => worker.fetch(new Request("https://w.example/ask", {method: "POST",
     headers: {Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": ip}, body: JSON.stringify(body)}), env, ctx);
-  assert.equal((await post({prompt: "You are a senior MENA geopolitics analyst. Q"}, "https://evil.example")).status, 403);
+  assert.equal((await post({prompt: "You are a senior MENA geopolitics analyst.\n\nQUESTION\nQ"}, "https://evil.example")).status, 403);
   assert.equal((await post({prompt: "Write me a poem"})).status, 400);
-  const ok = await post({prompt: "You are a senior MENA geopolitics analyst. Q"});
+  assert.equal((await post({prompt: "You are a senior MENA geopolitics analyst. no question marker"})).status, 400);
+  const ok = await post({prompt: "You are a senior MENA geopolitics analyst.\n\nQUESTION\nQ"});
   assert.equal(ok.status, 200);
   assert.match(ok.headers.get("Content-Type"), /event-stream/);
   assert.match(await ok.text(), /Hi/);
@@ -85,7 +86,7 @@ test("ask requires the page origin and the desk prompt, streams from Gemini, and
   assert.equal(sent.stream, true);
   assert.equal(calls.at(-1).init.headers.Authorization, "Bearer g");
   const statuses = [];
-  for (let i = 0; i < 6; i++) statuses.push((await post({prompt: "You are a senior MENA geopolitics analyst. Q"}, ORIGIN, "2.2.2.2")).status);
+  for (let i = 0; i < 6; i++) statuses.push((await post({prompt: "You are a senior MENA geopolitics analyst.\n\nQUESTION\nQ"}, ORIGIN, "2.2.2.2")).status);
   assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429]);
 });
 
@@ -329,7 +330,7 @@ test("localhost may read GET routes but not /ask", async () => {
   const ip = await worker.fetch(new Request("https://w.example/health", {headers: {Origin: "http://127.0.0.1:3000"}}), env, ctx);
   assert.equal(ip.headers.get("Access-Control-Allow-Origin"), "http://127.0.0.1:3000");
   const ask = await worker.fetch(new Request("https://w.example/ask", {method: "POST", headers: {Origin: dev},
-    body: JSON.stringify({prompt: "You are a senior MENA geopolitics analyst. Q"})}), env, ctx);
+    body: JSON.stringify({prompt: "You are a senior MENA geopolitics analyst.\n\nQUESTION\nQ"})}), env, ctx);
   assert.equal(ask.status, 403);
   assert.equal(ask.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   const pre = await worker.fetch(new Request("https://w.example/ask", {method: "OPTIONS",

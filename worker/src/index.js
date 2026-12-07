@@ -25,7 +25,10 @@ const adsbRest = new Map(); // target -> epoch ms until which upstream is not ca
 export const resetAdsbBreaker = () => adsbRest.clear();
 const ADSB_PROBES = ["mil", "emg", "sqk/7500", "sqk/7600", "sqk/7700"];
 const ASK_PREAMBLE = "You are a senior MENA geopolitics";
-const ASK_MAX_CHARS = 60000;
+const ASK_MAX_CHARS = 30000;
+const ASK_MAX_QUESTION = 1000;
+const ASK_ISOLATE_PER_MINUTE = 120; // fail-safe global cap per isolate
+const askWindow = {minute: 0, count: 0};
 const ASK_PER_MINUTE = 5;
 const ASK_PER_DAY = 60;
 
@@ -213,11 +216,19 @@ async function outages(env, cors, ctx) {
 }
 
 // ---------- Ask the desk ----------
-async function rateLimited(request) {
+async function rateLimited(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const now = Date.now();
+  // In-isolate global cap: works even where the Cache API is a no-op (e.g. *.workers.dev).
+  const minute = Math.floor(now / 60000);
+  if (askWindow.minute !== minute) { askWindow.minute = minute; askWindow.count = 0; }
+  if (++askWindow.count > ASK_ISOLATE_PER_MINUTE) return true;
+  // Preferred: a Workers Rate Limiting binding (see wrangler.toml), enforced across isolates.
+  if (env?.ASK_LIMITER?.limit) {
+    try { return !(await env.ASK_LIMITER.limit({key: ip})).success; } catch { /* fall through to cache */ }
+  }
   const cache = caches.default;
-  const checks = [[`m/${ip}/${Math.floor(now / 60000)}`, ASK_PER_MINUTE, 60], [`d/${ip}/${Math.floor(now / 86400000)}`, ASK_PER_DAY, 86400]];
+  const checks = [[`m/${ip}/${minute}`, ASK_PER_MINUTE, 60], [`d/${ip}/${Math.floor(now / 86400000)}`, ASK_PER_DAY, 86400]];
   for (const [key, limit, ttl] of checks) {
     const req = new Request("https://mena-ratelimit.internal/" + key);
     const hit = await cache.match(req);
@@ -236,7 +247,10 @@ async function ask(request, env, cors, origin) {
   try { body = await request.json(); } catch { return json({error: "bad request"}, cors, 0, 400); }
   const prompt = typeof body?.prompt === "string" ? body.prompt : "";
   if (!prompt.startsWith(ASK_PREAMBLE) || prompt.length > ASK_MAX_CHARS) return json({error: "bad request"}, cors, 0, 400);
-  if (await rateLimited(request)) return json({error: "rate_limited"}, cors, 0, 429);
+  // The page's grounded prompt ends with the user's question; refuse anything not shaped like it.
+  const at = prompt.lastIndexOf("\n\nQUESTION\n");
+  if (at < 0 || prompt.length - at - 12 > ASK_MAX_QUESTION) return json({error: "bad request"}, cors, 0, 400);
+  if (await rateLimited(request, env)) return json({error: "rate_limited"}, cors, 0, 429);
   const model = env.GEMINI_MODEL || "gemini-flash-latest";
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",

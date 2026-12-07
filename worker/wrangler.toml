@@ -14,3 +14,11 @@ REFRESH_WORKFLOWS = "refresh-headlines.yml,refresh-situation.yml"
 
 # Secrets are set with `wrangler secret put NAME` or in the dashboard, never in this file:
 #   GEMINI_API_KEY, GITHUB_TOKEN, FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional)
+
+# Optional but recommended: a Workers Rate Limiting binding for /ask (enforced across isolates; the Cache API
+# fallback is a no-op on *.workers.dev). Uncomment after choosing a unique namespace_id.
+# [[unsafe.bindings]]
+# name = "ASK_LIMITER"
+# type = "ratelimit"
+# namespace_id = "1001"
+# simple = { limit = 5, period = 60 }
