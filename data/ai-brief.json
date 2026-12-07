@@ -1,38 +1,34 @@
 {
  "version": 2,
- "generatedAt": "2026-12-07T01:31:39Z",
+ "generatedAt": "2026-12-07T07:45:51Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-07",
-  "title": "US F-16 Downed by Friendly Fire; Houthi Drone Hits Riyadh Tower; Israel Coalition Shift",
-  "bottomLine": "The US military determined that an F-16 lost near the Strait of Hormuz was downed by American friendly fire rather than hostile action, averting an immediate direct US-Iran flashpoint. Meanwhile, a Houthi drone strike hit an office tower in central Riyadh, highlighting persistent cross-border threats to Gulf infrastructure. In Israel, former military chief Gadi Eisenkot declared he has formed a coalition, setting the stage for a confidence vote to unseat Prime Minister Benjamin Netanyahu.",
-  "onePara": "The US military confirmed that an F-16 fighter jet downed near the Strait of Hormuz was brought down due to incorrect targeting by another American aircraft, defusing immediate concerns over direct Iranian engagement despite ongoing maritime frictions in the Gulf of Oman. In Saudi Arabia, a Houthi drone hit the Al Faisaliah Tower in central Riyadh, causing limited damage and prompting condemnation from regional bodies alongside public diplomatic clashes between Saudi and Iranian officials. In Israel, political dynamics shifted rapidly as Gadi Eisenkot announced the formation of a government to challenge Benjamin Netanyahu, even as Israeli forces confirmed the killing of Hamas armed wing chief Nafez Sbeih in Gaza. Concurrently, Lebanon faced mounting domestic unrest as Hezbollah supporters blocked routes to Beirut's airport and clashed with security personnel over explosives-smuggling referrals.",
+  "title": "MENA Daily: US F-16 Friendly Fire Confirmed; Gulf Tanker and Houthi Attacks Escalate",
+  "bottomLine": "The US military's assessment that friendly fire downed an F-16 near the Strait of Hormuz temporarily averts a direct US-Iran escalation trigger. However, ongoing tanker strikes off the UAE coast and Houthi drone hits on Riyadh infrastructure continue to threaten regional energy flows and security.",
+  "onePara": "The US military confirmed that an F-16 downed near the Strait of Hormuz was accidentally hit by another American aircraft, though Iran has rejected this account. Maritime risks mounted across the Gulf of Oman and UAE coastlines following strikes on tankers—including an Indian supertanker—and a US operation disabling an Iran-linked LPG carrier, pushing oil prices up over $1 a barrel. In Saudi Arabia, Houthi strikes damaged Riyadh's Faisaliah Tower and a power plant on Farasan Island. In the Levant, Israeli strikes killed Hamas commanders in Gaza as Gadi Eisenkot claimed he can form a government, while Hezbollah supporters blocked routes to Beirut's airport.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains a roughly even chance (48%) through early 2027, as confirmation that the US F-16 loss resulted from friendly fire eliminates an immediate pretext for acute military escalation, though renewed full-scale war remains a moderate risk (35%).",
+    "t": "An armed stalemate remains the most likely trajectory (48%) as the US confirmation of friendly fire regarding its downed F-16 lowers immediate pressure for direct US-Iran kinetic retaliation.",
     "conf": "moderate"
    },
    {
-    "t": "The Houthi–Saudi exchange is likely to persist following the drone strike on Riyadh's commercial center, rendering a declared Saudi–Houthi truce unlikely (14%) in the near term.",
+    "t": "A Saudi–Houthi truce remains unlikely (14%) following Houthi strikes on Riyadh's Faisaliah Tower and Farasan Island power infrastructure.",
     "conf": "moderate"
    },
    {
-    "t": "A negotiated de-escalation across regional fronts remains unlikely (17%), as demonstrated by public diplomatic friction between Saudi and Iranian representatives and continuing proxy strikes.",
-    "conf": "low"
-   },
-   {
-    "t": "Lebanese domestic unrest is likely to continue in the near term as Hezbollah supporters contest the state's judicial actions, increasing operational friction for national security forces.",
-    "conf": "moderate"
+    "t": "Maritime disruption near Fujairah and the Strait of Hormuz is very likely to persist, threatening Persian Gulf oil shuttling and sustaining upward pressure on crude prices.",
+    "conf": "high"
    }
   ],
   "sections": [
    {
-    "h": "US-Iran Escalation and Gulf Maritime Incidents",
+    "h": "Strait of Hormuz and Gulf Maritime Security",
     "points": [
      {
-      "t": "The US military stated that the Air Force F-16 jet downed near the Strait of Hormuz crashed due to incorrect targeting by another American aircraft in a friendly-fire incident [7, 9, 14, 15, 16, 19, 20, 22].",
+      "t": "The US military confirmed that an F-16 fighter jet downed near the Strait of Hormuz was mistakenly struck by another American aircraft due to incorrect targeting, though Iran has rejected Washington's explanation.",
       "s": [
        0,
        1,
@@ -41,58 +37,171 @@
       ]
      },
      {
-      "t": "UKMTO received reports of maritime security incidents in the Gulf of Oman, including an incident involving an LPG tanker and military forces, as well as an attack 13 nautical miles east of Khor Fakkan [1, 4].",
-      "s": [
-       8,
-       9
-      ]
-     },
-     {
-      "t": "Iranian media reported the IRGC captured a Saronic Corsair sea drone, following earlier IRGC claims that five tankers caught fire near the Strait of Hormuz [5, 31].",
-      "s": [
-       10,
-       11
-      ]
-     },
-     {
-      "t": "Iranian Foreign Minister Abbas Araghchi stated that the region cannot remain in a state of neither war nor peace, while Qatar's Prime Minister affirmed that ties with the US cannot justify Iranian attacks [2, 43].",
+      "t": "Fresh attacks on tankers off the UAE, including an Indian supertanker and an incident east of Khor Fakkan, are threatening Persian Gulf crude exports and the shuttling trade around Fujairah.",
       "s": [
        12,
-       13
+       13,
+       14,
+       15
+      ]
+     },
+     {
+      "t": "Maritime Executive reported that US forces disabled an Iran-linked LPG carrier attempting to run a naval blockade in the Gulf of Oman, while UKMTO noted a separate incident involving an LPG tanker and military forces.",
+      "s": [
+       16,
+       17
+      ]
+     },
+     {
+      "t": "Al Jazeera English reported that attacks near Oman's Khasab have surged since October, with Iranian craft reportedly using smuggler speedboats as cover.",
+      "s": [
+       18
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Houthi Strikes and Regional Energy",
+    "points": [
+     {
+      "t": "A Houthi drone strike hit Riyadh's Faisaliah Tower, and the coalition reported that Houthi militia also targeted a power generation plant on Farasan Island.",
+      "s": [
+       1,
+       19,
+       20,
+       21
+      ]
+     },
+     {
+      "t": "Bahrain, the Muslim World League, and the GCC secretary general issued statements condemning the attack on the Riyadh office tower and calling for action.",
+      "s": [
+       22
+      ]
+     },
+     {
+      "t": "Crude oil rose over $1 a barrel on supply concerns linked to tanker attacks, even as EGA's Al Taweelah alumina refinery returned to full production following an earlier Iranian strike.",
+      "s": [
+       23,
+       24,
+       25,
+       26
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional Diplomacy and Political Developments",
+    "points": [
+     {
+      "t": "Iranian Foreign Minister Abbas Araghchi stated that blockades and sanctions are the cost of Iranian sovereignty, and he is scheduled to visit Baghdad and the Iraqi Kurdistan region for talks on Tuesday.",
+      "s": [
+       28,
+       29
+      ]
+     },
+     {
+      "t": "Former Israeli military chief Gadi Eisenkot announced he can form a government to be put to a Knesset vote, as Israeli strikes in Gaza killed the chief of Hamas's armed wing.",
+      "s": [
+       30,
+       31,
+       32,
+       33
+      ]
+     },
+     {
+      "t": "Hezbollah supporters obstructed roads to Beirut's international airport and clashed with Lebanese security forces after 13 individuals accused of smuggling explosives were referred to the judiciary.",
+      "s": [
+       34,
+       35
+      ]
+     },
+     {
+      "t": "Human Rights Watch reported evidence that UAE authorities trained Colombian mercenaries and Rapid Support Forces fighters involved in the war in Sudan.",
+      "s": [
+       36,
+       37
       ]
      }
     ]
    }
   ],
-  "gulf": [],
+  "gulf": [
+   {
+    "channel": "shipping",
+    "t": "Commercial tanker shuttling around Fujairah and Khor Fakkan could face operational slowdowns as risk-averse shippers reassess safety following attacks on vessels.",
+    "s": [
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "channel": "security",
+    "t": "Critical Gulf urban and utility infrastructure may face renewed vulnerability after Houthi drone strikes hit Riyadh's Faisaliah Tower and Farasan Island's power generation plant.",
+    "s": [
+     1,
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "channel": "energy",
+    "t": "Regional industrial supply chains may demonstrate operational resilience, as indicated by the Al Taweelah refinery resuming full production, though broader crude export routes could remain vulnerable.",
+    "s": [
+     23,
+     24,
+     13
+    ]
+   }
+  ],
   "implications": {
    "investors": [
-    "Clarification that the US F-16 was downed by friendly fire could temporarily suppress extreme war-risk spikes in Persian Gulf maritime insurance.",
-    "Direct drone strikes on commercial real estate in Riyadh may sustain higher perceived operational risks for multinational firms in the capital.",
-    "Potential political transitions in Israel and street disruptions in Lebanon could drive near-term regional market volatility."
+    "Persian Gulf oil shuttling and trans-shipment hubs face logistical friction, sustaining upward pressure and risk premiums on crude contracts.",
+    "Commercial maritime shipping around Fujairah and the Gulf of Oman faces elevated operational hazards and potential insurance re-evaluations."
    ],
    "policy": [
-    "US and coalition forces will likely review air coordination procedures over the Gulf to prevent recurring friendly-fire incidents amid crowded airspace.",
-    "Saudi authorities may pursue diplomatic pressure on Tehran and review domestic air defense coverage following the penetration of central Riyadh airspace.",
-    "Lebanese security institutions face delicate balancing tests to contain Hezbollah street protests without triggering broader internal conflict."
+    "The US military's attribution of the F-16 downing to friendly fire lowers immediate pressure for kinetic retaliation against Iran over the incident.",
+    "Direct Houthi strikes on central Riyadh commercial real estate and Farasan utility infrastructure will likely prompt GCC calls for coordinated defensive countermeasures."
    ]
   },
   "watch": [
-   "Knesset vote scheduling and political alignments regarding Gadi Eisenkot's proposed coalition in Israel [18, 27].",
-   "Saudi-led coalition response or potential air operations following Houthi drone strikes on Riyadh [24, 35].",
-   "Protest developments and transport disruption along the route to Beirut's international airport [17, 25].",
-   "Subsequent UKMTO advisories regarding reported tanker incidents in the Gulf of Oman [1, 4].",
-   "Diplomatic fallout from the public confrontation between Saudi and Iranian officials in Doha [33, 45]."
+   "Iranian Foreign Minister Abbas Araghchi's Tuesday meetings in Baghdad and Iraqi Kurdistan.",
+   "Knesset developments following Gadi Eisenkot's declaration that he can form an Israeli government.",
+   "Potential Saudi coalition retaliatory strikes following Houthi attacks on Riyadh and Farasan Island.",
+   "Further UKMTO advisories or security incidents affecting tankers near Khor Fakkan and Fujairah.",
+   "Civil unrest and airport route disruptions in Beirut driven by Hezbollah supporters."
   ],
   "questions": [
-   "Will Eisenkot assemble sufficient parliamentary support to finalize a government and end Netanyahu's tenure?",
-   "How will Saudi Arabia adjust its defense posture after a Houthi drone reached a landmark skyscraper in Riyadh?",
-   "Does the clarification of the US F-16 friendly-fire incident reduce immediate operational readiness requirements for US forces near Hormuz?"
+   "How will Iran respond operationally if the US continues kinetic enforcement of its naval blockade against Iranian LPG carriers?",
+   "Will Saudi Arabia launch renewed airstrikes against Houthi targets in Yemen following the drone strike on the Faisaliah Tower?",
+   "Will shippers begin diverting crude trans-shipment operations away from Fujairah if shuttle tanker strikes continue?"
   ],
   "sources": [
    {
+    "t": "Asharq Al-Awsat (via Google News): US Military: Friendly Fire Downed Fighter Jet Near Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPU3RMWktxM3lKc0ZqQklnNTBPbmFyc3NSbURaSk0tU2thY2pTZ3NmQURweDR2c3hDM3RqWnpQM2hHOGduSmkxczB6bnVGTm9tVWdtUDVVVFpMdnNzWTFKa2RSV2RKSzN5enJiNjVFeEhOODN5QmNPbXJMdGdSV0FWd01hMlllTjJweVBwcTVFSFZvQ3dKODBVQ3YzSmdEc1F6clFhQm43TQ?oc=5"
+   },
+   {
+    "t": "Gulf News: UAE residents' update: Houthi drone strikes Riyadh tower, US F-16 incident, Eisenkot's move and more",
+    "url": "https://gulfnews.com/uae/uae-residents-update-houthi-drone-strikes-riyadh-tower-us-f-16-incident-eisenkots-move-and-more-1.500773809"
+   },
+   {
+    "t": "The National: Middle East latest: US says F-16 fighter jet hit 'by friendly fire' in Strait of Hormuz",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/07/live-iran-war-f-16-fighter-jet-hormuz/"
+   },
+   {
     "t": "Reuters (via Google News): Another American aircraft brought down US F-16 jet near Strait of Hormuz, US military says",
     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPVzVVcGFqTmltRmM3UnN1eEZyYVhLUlRaLVUtamtsNWJ5SGFPZjk0NlZwdG1YWDJ5WEdNZXJtLW9zX3c5NjBQMFc3bHpIbWhjQU9IeUF0dnZHN1BYN1FEekU3RGJIdzJZQkVMQVctMWdPTVM1MDBvSFpDMGJDVXo2YzQ0WTExdmtvQVlQQ3Y0TTVLcU15ODBmLXY2WlRURGMwc05oa2plT2tqMlJtdHAzS3FOUVlROW5vMlppcGxONWNBNU80OV83d1Fhc0hlenBP?oc=5"
+   },
+   {
+    "t": "Gulf News: F-16 downed near Strait of Hormuz in 'friendly fire' incident: US reveals what went wrong",
+    "url": "https://gulfnews.com/world/mena/us-says-f-16-fighter-jet-downed-near-iran-was-hit-by-friendly-fire-1.500773600"
+   },
+   {
+    "t": "BBC News: Fighter jet downed near Hormuz was 'friendly fire' incident, US military says",
+    "url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo?at_medium=RSS&at_campaign=rss"
    },
    {
     "t": "Al Jazeera English: Iran war live: US says F-16 downed near Hormuz hit by another US aircraft",
@@ -115,36 +224,112 @@
     "url": "https://www.ft.com/content/f5070568-0569-49c6-b226-f4d19dd751e6?syn-25a6b1a6=1"
    },
    {
-    "t": "Arab News (via Google News): US military says F-16 went down in Hormuz Strait after ‘incorrect targeting’ by another US aircraft",
-    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOejMxTV9PSnJjQUZTQ2FLVEtGa3ZqMXhZSjI4bURfYUpDa3luUTJ6bEJIUm52V1pPdFpnaGQ1bFRUT2JBRTBOUGhEaVB5WmlfWVZQbFNXeklMVHFyQ1J4RjlLN3l1QW42RUpodHFKVXMxRVhpYWNUSTZ1U3A1TlJfOHR3b3lYT09weGRpNXVhSkpJOGFCSHdwWE14clFqN2dlc0pmOGhrOHhZQXdJUmlDc1g5WThyaXlaaHRPMnduN1pRajdnM2hVTlJaZWdVYnhUT1FtQWxaNHQ3QQ?oc=5"
-   },
-   {
-    "t": "Bloomberg: US Says F-16 Fighter Downed Near Iran Due to Friendly Fire",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-06/us-says-f-16-fighter-downed-near-iran-was-due-to-friendly-fire"
-   },
-   {
-    "t": "UKMTO: UKMTO · Advisory · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980"
+    "t": "Arab News: Another American aircraft brought down US F-16 jet near Strait of Hormuz, US military says",
+    "url": "https://www.arabnews.com/middle-east/another-american-aircraft-brought-down-us-f-16-jet-near-strait-of-hormuz-us-military-says-3015486"
    },
    {
     "t": "UKMTO: UKMTO #234 · Attack · Gulf of Oman",
     "url": "https://www.ukmto.org/recent-incidents#7de1a076-bf15-4567-b885-9ad7fcc860a0"
    },
    {
-    "t": "The National: Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/live-iran-war-tankers-fire-hormuz/"
+    "t": "Bloomberg: Attacks on Tankers Near Fujairah a Threat to Oil Shuttling Trade",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-07/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade"
    },
    {
-    "t": "Maritime Executive: Iran Claims to Have Captured a Saronic Corsair Sea Drone",
-    "url": "https://maritime-executive.com/article/iran-claims-to-have-captured-a-saronic-corsair-sea-drone"
+    "t": "Zawya (via Google News): India supertanker among vessels attacked off UAE over the weekend",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0QxajdZcGJpVjNwUXZsMnA3eW5XZ2tlR1JZT1o3OWF4TXZOa1prQjdETXVNWjBYamQyMGYyck9BS3pVSTk5bGh5R25HX3RTTF96OTFxLW9DY0lpRldVcXd2ZW5nSGpzbUlOa28tdVMxM1hMbTNVZTZRY0FUODBwUHJ5VWVtQzNMU3BiWXZLVGdXOW5LbS1OMlFTUUR2UERJMTNLenlsQWcyVy1yNk9EWHJCT0x4Y1FfZlN0bg?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): India supertanker among vessels attacked off UAE over the weekend",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONjdlTHo4X3JFLU5yN1VpaHUzNjJhWWxGbmhWTDZBeXVtUE5kWXNnSkVXeFFGcC1mMS1YLUFXa2EzdnFSMThQN2l5ZzFkOUtYWE9sOHFudmF6VjJsY1JXa3REMDFWb2NERjZuNmVkY3hieGxaN2xmWEdSclFLekxhekxWT3JJVElVNFg2dDRHSHlvSHB2ck84cEVDaEdSa2FpUTloU3gwNW8tNF80cVE?oc=5"
+   },
+   {
+    "t": "UKMTO: UKMTO #235 · Advisory · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980"
+   },
+   {
+    "t": "Maritime Executive: U.S. Forces Disable Iran-Linked LPG Carrier in Gulf of Oman",
+    "url": "https://maritime-executive.com/article/u-s-forces-disable-iran-linked-tanker-in-gulf-of-oman"
+   },
+   {
+    "t": "Al Jazeera English: Is Iran using Oman cove smugglers as cover for attacks on Hormuz ships?",
+    "url": "https://www.aljazeera.com/news/2026/12/6/is-iran-using-oman-cove-smugglers-as-cover-for-attacks-on-hormuz-ships?traffic_source=rss"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Coalition: Farasan Island Power Generation Plant Attacked by Houthi Militia",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYUVuS3dhNkJ6QXgyU0o5Q0lvN0ZBRXJxUFo4d1RHVlFrcDVvT1FsUTZOR0FpNmJwd3h3cHhSNE94aXRHUU43ZWRJQU9MeGFSUDFEdHBGQlBJandSa0laVTFRQVZuZFZjeVdaZTVXcFNORnV5ZUdjNFJ3NWpOSDJmWmdIejhVdm1nX0N3czluaDNyMktFMGxUbHBYZWZ3TnRVMkU2RGhRZ1FJMUNhdWJUdA?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Riyadh's iconic Faisaliah Tower struck by drone in Houthi attack",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQamM3LXhkNzdmem9GR1o0SFdzaDJ5bVg5WWZYUDV3UFNuaGg2YkcxSjB1bnBDb2ZfVE9jTzl2NjRodjNER2RvemNZRWVPcGVseDRHbDFrUmw5N2s2RjNadk5tMjBCWHRZVF9XamRmVTdFbXdtVW5mSnVISVlwekJoQmFNc3BTMXlIVVJPZndkWloxM29PaFV3MUhkTHZsNUlnT1E?oc=5"
+   },
+   {
+    "t": "Arab News (via Google News): Houthi drone strike targets office tower in Riyadh, Civil Defense says",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYlVEQTVKdE1UdFJEVnZ6UFBkMHVDQXVxX2RoQkpyaE9sVmI4dUM5VS1fRFFrb2Q3ZldLc2FNalRNRUowaGU0VmZvOVkxTXBvZ3NkRGZoNHFTQWhocmFZNHhSaGVyblE3S2FLZnQ4dGo5WkhJWXlUVWJBV1lreFJuQVFEMVRaUlhWMXlsWTcyekYwSkw5eGJwc1k3SE54RDk3SkNLTExvSVE5Y0dKaFFpZVBuLU1RQQ?oc=5"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Bahrain, MWL and GCC Chief Condemn Houthi Attack on Riyadh Office Tower, Call for Action",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRm1xSXk0NVR0cGZObWowOFl0Mkx5T2FPZElzc042anJXX191eldvSXRwVnZjdm8xNUtTZlNuOXZhY19EaTliMHJYTU1iUzdtZF9lLTZDczhwcThIaFYxbnhGUDYwbUZWRGhQaGdKSEVQelNTQ1FMVzJNTHNnV1g4MnVTR1FZTlk3TWJLSjduQ1lYeUtkTjRuT0QzT29ybS1iZzlhQjhWdGJEUDJtSVFqdXpBclk1WDBXdS1B?oc=5"
+   },
+   {
+    "t": "The Wall Street Journal (via Google News): Oil Prices Rebound as Fresh Attacks Renew Middle East Supply Concerns",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd2N2NFV5UGJxTU9ka1ByWGc5Q0hVLTJsdF8wQ3B4UVp6M3Bwc0VWT0VlTmtJZWJSdWhOVi1VNzZabWFZSEJ1ZnpaSU9zQkQ2Zm5tTnN4LXVRaExkUVpoSE4yaXVKNlpGTndhX0hqMklaM1F6dlEzSkpuX2FiN1hoR0Y0Q0ZfWDMtUnRwSi1PTVNtekRDY1RzUUUzbDNHQnJUSnVMYVVQMkNWYzJSTDl3UGFTRTZYbzZiZlE?oc=5"
+   },
+   {
+    "t": "Khaleej Times (via Google News): EGA’s Al Taweelah alumina refinery is back at full production after Iranian attack",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMk1BOTVzbWJ3a2hlSnNBU2hkMWlzWVN4Ulc5VnNZVjh5eUU5ZFZqNmVCOUJmaUFNb3dlalBBX1NtaXluMmN5UTNFSFJnMl9GV0plRG0yZG9XZ2UxOW1fdkxwWjFEbnBQbDFYZF9kblRQTHZ5YkM4aGtXLTBiZzltRmNaM0Y3cGMtNExmR25jaFRrSGIyZy1ycktUSXZHdENTOWhYOWJSTzQ3N3hyOGUwTnVrY29JWHVaZzRJ0gHDAUFVX3lxTE9kS2R0UXV2cVo1Q0czWGZ4b2JFemtaZi13QjUyWkd1NTRUd3RGb0ZNOHM3d1liaXJDZkNWQzd3RG0zQk1wOGNLa25WR0xLNnZXOXhiNlhzeGVmOFVaYWx6VDhsc3NBdDJxZURjQld6S1hDeWoxOGpoVlpLM1M2VXpRQXJubDBXMGEzQmRIdDFBLVZZSFFrUWEwVU9zRlp1a0ZRZDhLbjU0NE1aYXFXMEZCdW1kbnFBa2dsaXhRS3BOTkhibw?oc=5"
+   },
+   {
+    "t": "Arab News (via Google News): Oil rises over $1 a barrel on supply concerns, tanker attacks",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVU0xb2xHNnJOV1h4U3NZdE1rUm9ZdUxrRVFvM0ZYdXRRT3Z5NllRYXVtN3Z5VGxQYVBiTEYwakxWcWVRSnhWNVlEV0U2bzJ5X1ZRQWhKeGhxZm1wcmdJYVhLdUxzVXBPV0dWOXRaUmpmcW13bjFDZElreF9kOHB3emRuWENNaEY4RkxtcUFPRC1qci1SeVBJTXplRmNaTE9s?oc=5"
+   },
+   {
+    "t": "Zawya (via Google News): Oil rises over $1 a barrel on supply concerns, tanker attacks",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLURnZXBSY1NiVnFQX0xTdUU2WHRmdTRlaWZJUjdubzJfLXZXbC10T3BKa1l0dlhKR0FsUzZWVmMzWFVzYUVzT1dOVi1CT2JXWHVjNVdrYzhncVFNaVA0VlV2b0o5MmQ3UVNPa0pkMkR0OXBhU05XVXFidVBNaWJ3bDRIYm8tWjEtbEhja2d1TXRYeGdhNkxUVDQzNDlrOG9zdEpF?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Oil rises over $1 a barrel on supply concerns, tanker attacks",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPU2xEOUVaLU81akVkdzBqc0NJRVUzOElhT3RPOUE3NHhEekhwTnZVaFliT0xmQ2l6N3JOSkJ0b2ZMRnRULXNweWo2V3haQ1hLTWkzTzhoUmhxUm82UUZmRG1wS2Zja0o1OFNLSWFLeXlaemE0UDhxXzlKS1dRVEt4MGoxUFl4WHBBdDJuNjdUX3RGM1pxT2R4UHBhUWxSVDFhd1g5dUVrXzc2UGVjMm9md1AyZHZlSllk?oc=5"
    },
    {
     "t": "Al Jazeera English: Iran’s FM: Blockade and sanctions are cost to pay for our sovereignty",
     "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/6/irans-fm-blockade-and-sanctions-are-cost-to-pay-for-our-sovereignty?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera English: Qatar’s PM says partnership with US can’t justify Iranian attacks",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/qatars-pm-says-partnership-with-us-cant-justify-iranian-attacks?traffic_source=rss"
+    "t": "Gulf News: Middle East war: Houthis strike Riyadh tower; US F-16 downed near Hormuz in friendly fire",
+    "url": "https://gulfnews.com/uae/middle-east-war-houthis-strike-riyadh-tower-as-regional-tensions-rise-2-1.500773622"
+   },
+   {
+    "t": "The Washington Post (via Google News): Israel says it killed senior Hamas leader in Gaza strike",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZHA3bF9qQ09VWVNfTXhCZ0tBTXB5WWtJM0R1RlNsNm1IX1hQSkdOXy1EdDRwWnpnWmxYOXRLM19sekhVazJxVWtXbzRicVFzUVpxMVE4WmZ2a0E4XzBWS1dlQjdtY0FmRlNUMDNvM2FUQk9HSTZERVJhM1hlYzYyM25HRHdjYWRrel9Zc29MakJrNGwydU1IR2FwV21KN0ltNjdoeA?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Israeli military kills chief of Hamas' armed wing in Gaza strike",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ2g1LVZBTkxrY1ItYlVhXzhDSEZmMVpoRnZXVFpGekk1WWNXekhhandGWG9YbVR3UVpEek5ESE9uNldjUHFfNVZHV3JYa2FGQXVZcF9OWTJQWi0yMjZUZjRZYTJWNVdmWmRWRkozczBSMkJIRDFjSlI1ckVpWE1GU0p3WWNtRmx0YkZoZHVjX01VMWoyOEs5TzlqMGdwYi03VkpiNUZxTV8wbnplaTExTDB6eDFuaDA0?oc=5"
+   },
+   {
+    "t": "The Times of Israel (via Google News): 2 said killed in Israeli strike on Gaza; target reportedly is Hamas battalion deputy commander",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOb3Q0ZE9admxsLTZaWlFmclFxX0xOS1Q5Y3R5Rmt4NHIwVE5WdnJEM0JheEZDNk9WS3RrV3ZaU0VYVHlKcjRQQnF4emhXZ1dwSWRBcEZXQzlaMmNQcFhHVnZTUjNqQWV1ZWdOUEhjNlJqSDB3VUs5WjN1QWF5cmdBaXBXeF9RZW5jVEtEbFlGM0J1NnE5ZlhKc2pMZnh4X05zRURXNE9PU0xSUG03eVdnY2dnMTNUNW1ScGZkNVROSmJ2SW9pbU5sSU1lbzQyM0lSZUhTQ19B?oc=5"
+   },
+   {
+    "t": "Financial Times: Israel’s Eisenkot says he can form government",
+    "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6"
+   },
+   {
+    "t": "AP News (via Google News): Hezbollah supporters block major roads in Beirut and southern suburbs, clash with Lebanese security forces",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPQWQ4cjBrcGpiTFU1dU9UMTlrNkRGb1UtRXBHcXo4V3BLeFJHN3QzdHRlZ0NHekNGaGNLN3ktUEpsVDNZaHU5cl85SlUyajVaVm1yeUc0SkVXUFZaYmpsVVVqNllEeGl1VHJUYnVXNTFQU3pzTTZjdTJ4QVRtOFZxMElFMHVqcGpDM19uN1RyZTFMVUpadmdfYUpfQXBCRTE1RlByMTl4TWNMbXpyZDFoNkZpQkRPLThiMFdDdXVqUl9xakFYMmxHbUUzZ01ZOTRRLXgzVWViakJ3dUNndG1pQW1paVlteHQ0VWpSLUViU1ltVWMyOEE?oc=5"
+   },
+   {
+    "t": "France 24: Hezbollah supporters block Beirut airport route amid government clashes",
+    "url": "https://www.france24.com/en/middle-east/20261206-hezbollah-supporters-block-beirut-airport-route-amid-government-clashes"
+   },
+   {
+    "t": "Al-Monitor: UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+    "url": "https://www.al-monitor.com/originals/2026/12/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says"
+   },
+   {
+    "t": "Reuters (via Google News): UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNXFkNHJGVnNOWlVIb3c3dFVwUHZxNTFNdV9KWHNLV0ZCZkhDRThEWFp6Z0tTTE1NVkJPeWM3WWx0OWlfSWJTcHplRmFkZFNiOXFOSTRhMDhQLWo1MUx1c212aHI3ZUpIckVVMFllY1kzdnZialNNYkZsR0I0RGZ3X24yVFJXME5ldm85dkk3bGhKNmRWUlRXdWJtd0VMcFR6NTU0X1EyT3c3M2RHU3pSWjNTVVNOemdhQ3FzT1E3VmhGczVxeENYNm83RQ?oc=5"
    }
   ]
  },
