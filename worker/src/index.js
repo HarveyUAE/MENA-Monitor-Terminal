@@ -31,6 +31,8 @@ const ASK_MAX_CHARS = 60000;
 const ASK_PER_MINUTE = 3;
 const ASK_PER_DAY = 20;
 const ASK_GLOBAL_PER_DAY = 300; // overridden by the ASK_DAILY_CAP variable
+const ASK_ISOLATE_PER_MINUTE = 120; // fail-safe cap per isolate, for where the edge cache is a no-op (*.workers.dev)
+const askWindow = {minute: 0, count: 0};
 const POINT_MISSES_PER_HOUR = 30; // distinct /adsb/point upstream calls this data centre will make per hour
 
 export default {
@@ -68,7 +70,8 @@ export default {
       if (path === "/ask" && request.method === "POST") return await ask(request, env, cors, origin);
       return json({error: "not found"}, cors, 0, 404);
     } catch (error) {
-      return json({error: "upstream unavailable", detail: String(error?.message || error).slice(0, 200)}, cors, 0, 502);
+      console.log(`upstream error: ${String(error?.message || error).replace(/key=[^&\s]+/gi, "key=***").slice(0, 200)}`);
+      return json({error: "upstream unavailable"}, cors, 0, 502);
     }
   },
 
@@ -241,6 +244,9 @@ async function outages(env, cors, ctx) {
 async function rateLimited(request) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const now = Date.now();
+  const minute = Math.floor(now / 60000);
+  if (askWindow.minute !== minute) { askWindow.minute = minute; askWindow.count = 0; }
+  if (++askWindow.count > ASK_ISOLATE_PER_MINUTE) return true;
   const cache = caches.default;
   const checks = [[`m/${ip}/${Math.floor(now / 60000)}`, ASK_PER_MINUTE, 60], [`d/${ip}/${Math.floor(now / 86400000)}`, ASK_PER_DAY, 86400]];
   for (const [key, limit, ttl] of checks) {

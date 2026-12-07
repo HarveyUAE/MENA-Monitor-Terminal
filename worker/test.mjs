@@ -562,3 +562,14 @@ test("with no Google News feeds the live wire takes Google News headlines from t
   assert.equal(result.sources.fullWireBackup, 1);
   assert.deepEqual(result.items, [report]);
 });
+
+test("a 502 from an upstream failure does not leak the error detail", async () => {
+  store.clear();
+  upstreamReply = () => { throw new Error("secret key=ABC123 failed"); };
+  const r = await worker.fetch(new Request("https://w.example/ask", {method: "POST",
+    headers: {Origin: ORIGIN, "CF-Connecting-IP": "14.0.0.1"},
+    body: JSON.stringify({prompt: "You are a senior MENA geopolitics analyst. Q"})}), env, ctx);
+  assert.equal(r.status, 502);
+  const text = await r.text();
+  assert.ok(!/ABC123|detail/.test(text), text);
+});
