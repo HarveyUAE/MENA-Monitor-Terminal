@@ -1,82 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T15:30:51Z",
- "expiresAt": "2026-12-07T18:30:51Z",
+ "generatedAt": "2026-12-07T16:31:05Z",
+ "expiresAt": "2026-12-07T19:31:05Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel coalition negotiations open as Iraq mediates US-Iran talks",
+   "headline": "Israeli Opposition Moves to Challenge Netanyahu Amid Ongoing Conflict",
    "what": {
-    "text": "BBC News reports Gadi Eisenkot is negotiating to expand a coalition to unseat Benjamin Netanyahu, while IranWire reports Iraq has joined mediation efforts between Tehran and Washington.",
+    "text": "Bloomberg and AP News report opposition leader Gadi Eisenkot is seeking to replace Prime Minister Benjamin Netanyahu, while maintaining support for ongoing military operations.",
     "refs": [
      1,
-     0
+     2
     ]
    },
    "why": {
-    "text": "A change in Israeli leadership alongside Iraqi mediation could alter regional security calculations and conditionally influence diplomatic engagement between Washington and Tehran.",
+    "text": "If a government change unfolds, domestic political priorities could shift while broad military and regional security postures may remain largely unchanged.",
     "refs": [
      1,
-     0
+     2
     ]
    },
    "watch": {
-    "text": "The outcome of any parliamentary vote on Israel's premiership and official announcements on Iraq's mediation efforts will indicate if diplomatic trajectories shift.",
+    "text": "Official party announcements, parliamentary motions, or formal coalition statements in Israel will indicate whether Eisenkot commands sufficient legislative backing.",
     "refs": [
      1,
-     0
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Gulf tanker attacks prompt Egyptian proposal for wartime shipping talks",
+   "headline": "Tanker Incidents in Strait of Hormuz Signal Shipping Security Concerns",
    "what": {
-    "text": "Argus Media cites UKMTO reporting at least four tankers were hit off the UAE, while Ahram Online reports Egypt has proposed talks on protecting wartime shipping.",
+    "text": "Middle East Eye and UKMTO report a tanker was hit by a projectile, while Iran's navy claimed another tanker caught fire from a mine in the Strait of Hormuz.",
     "refs": [
-     3,
-     2
+     4,
+     5
     ]
    },
    "why": {
-    "text": "Continued maritime strikes could escalate regional shipping risks and insurance premiums, potentially increasing commercial pressure to establish international maritime protection frameworks.",
+    "text": "If transit threats multiply in the strategic waterway, commercial tanker operators and insurers could reassess navigation safety and adjust maritime risk premiums.",
     "refs": [
-     3,
-     2
+     0,
+     4
     ]
    },
    "watch": {
-    "text": "Forthcoming maritime incident advisories from UKMTO and diplomatic responses to Egypt's proposed talks on shipping safety will test whether protection measures materialize.",
+    "text": "Subsequent incident updates or advisory notices issued by UKMTO and regional naval authorities will clarify the operational status and security of the shipping corridor.",
     "refs": [
      3,
-     2
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMmh3dGNKbDBJOFN5YzlINl9XZXd1bXF5SG5kZU40MmZuTXBPeG1ybklBWnQtbUpKT2xQVldOcW9kLThSa09FWWNzZDU3MlczWU9GdGNyRV9RUXJnZlJtc3IxZ0dWV1NFWTdZSWpRdU9HQjZwY3NaZks3Ny1FZ3pRNkpEazhqSFJlN3BLQUJ5TzNNb0Jtd18tTHFtNA?oc=5",
-   "title": "Iraq Joins Mediation Efforts Between Tehran and Washington",
-   "publisher": "IranWire (via Google News)",
-   "publishedAt": "2026-12-07T15:27:24Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaDNjTkgtUlRIZ3V6MXVYVi0ta3BCZGpoVXM1SjZ3MjBhYzQ0ZTdERnN5WENEVUNiN0NhX1dHeHdKTndpMFFZLXdBOTEtSUdibzJPUnF4LUxJR0QtQzRlUEJGN1pLNzg2WG51Y2ZHMU51LWh6dUZ1RFVsSEcyT0tCRF9uLWlIUFl5WjdIVnlySzZZRHg1QzYxbnhvV2VMQnVKc0ljak90b3hmQjBseE11SkI5em1OUQ?oc=5",
+   "title": "Tanker struck by unknown projectile within Hormuz strait, says monitor",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-07T16:23:20Z"
   },
   {
-   "url": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o",
-   "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-07T15:21:07Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/eisenkot-tees-up-next-israeli-cabinet-looking-beyond-netanyahu",
+   "title": "Eisenkot Tees Up Next Israeli Cabinet, Looking Beyond Netanyahu",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-07T16:15:20Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSW1WYXN4cVBNeHN4dTRGdlRPWHZlQko1cGJ4cGtHOV9VTERuNGNoOTJrYTZ6a2JQM1JfRW5icXFxVHBkNjZnajEtQ05VLTd1Yjc5bmFwa3ZLRk5wQWNDWHVlcTU1aElVQXZMVkZOU1VkM3RpZ2x2bjQ5a1RIT0tDbWFRdUdtMjBDRHZ2aVBLZzQ3TFBZMlJ2R0R0b1diQzJMdVhxMU9rNGlmX2JGbS16dTRwR1hCWC1yY2dEWkVfVjFHSkdoREpJYlowVnE?oc=5",
-   "title": "Egypt urges immediate Gaza aid access, proposes talks on protecting wartime shipping - Foreign Affairs - Egypt",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-07T14:15:19Z"
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc3dkRzc5MTZad3JwdzM0Z2lrZ1plN0lmTUNTRmlWajRQaHdzTXMwUF8zXzU0MHZ4UTM3cm5INTNrV3ZMRjFqVEc5UjN3LWVDZkR1ZnU3ckttVG1vTlBSNDYtbkU1LUdaS0RJT0RHOWtRamdrM3c5akxPcWNvRUo0WTV3eERUS1R2ejd5blR4MDRObzE3VFVQQU1TR0tzYlRGNkRFSWtqQQ?oc=5",
+   "title": "Israel’s would-be prime minister has vowed change but largely supports the ongoing wars",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-07T15:36:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYzdyejExRU51dXV3U2tCUFdJbHZsN2lBU0RlaURMMzVLN3U2Zy1nRU9PV0Z4YUIyVWJnM3NuNkROLU9oSERhVi16WDJZWjdLd2E3VUdGSWp2UGo0TkdiOWVfcDU5MVczSjVTc3hfd0gyNVNDc0pMa3RJYmJlRnZUcHN0SmppUkZjMTkyb0U5T3h0dXBOVDkwMExmbHNuY3JuMVVwM2hxWTRGLUNhelYwRmVBVzFrQUxERnU0VTAyNFVQdw?oc=5",
-   "title": "At least four tankers hit off UAE over weekend: UKMTO",
-   "publisher": "Argus Media (via Google News)",
-   "publishedAt": "2026-12-07T14:06:26Z"
+   "url": "https://www.ukmto.org/recent-incidents#ffcea350-6769-433f-ba40-ba836078a74a",
+   "title": "UKMTO #236 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-07T15:35:30Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-hit-unknown-projectile-hormuz",
+   "title": "UKMTO says tanker hit by 'unknown projectile' in Hormuz",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-07T15:35:15Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/oil-tanker-hits-mine-catches-fire-hormuz",
+   "title": "Oil tanker hits mine, catches fire in Hormuz",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-07T15:19:43Z"
   }
  ]
 }
