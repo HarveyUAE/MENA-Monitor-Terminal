@@ -1,29 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T19:46:47Z",
- "expiresAt": "2026-12-07T22:46:47Z",
+ "generatedAt": "2026-12-07T20:45:49Z",
+ "expiresAt": "2026-12-07T23:45:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli coalition vote approaches amid Lebanese tension and US diplomatic shifts",
+   "headline": "Mideast Security Alignments Tested Amid US-Iran Friction",
    "what": {
-    "text": "AP News reports Israel's parliament faces a coalition government vote within seven days, as Middle East Eye reports Benjamin Netanyahu warned the country will be destroyed from within by a new government.",
+    "text": "Iran International reported Iran's foreign minister warned war could erupt at any moment, while Arab News cited US Vice President Vance stating Washington is not in major combat operations with Tehran.",
     "refs": [
-     2,
+     6,
      3
     ]
    },
    "why": {
-    "text": "A transition in government could reshape US-Israel relations according to Chuck Schumer via Middle East Eye, potentially impacting military engagement over Hezbollah disarmament reported by The Jerusalem Post.",
+    "text": "If diplomatic outreach fails to stabilize Gulf security, military posture adjustments and proxy friction across the region could intensify.",
     "refs": [
      0,
-     1
+     5
     ]
    },
    "watch": {
-    "text": "Parliament's coalition vote within seven days reported by AP News and bilateral military talks between Israel and Lebanon on Hezbollah disarmament reported by The Jerusalem Post will indicate regional stability.",
+    "text": "Official statements from the Iranian foreign minister's visit to Iraq, reported by Asharq Al-Awsat for Wednesday, will test whether regional talks progress.",
     "refs": [
-     0,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz Tanker Incidents Threaten Gulf Maritime Traffic",
+   "what": {
+    "text": "UKMTO reported an LNG tanker was struck off Oman, while Reuters reported an Iranian claim that four oil tankers hit mines and caught fire in the Strait of Hormuz.",
+    "refs": [
+     2,
+     7
+    ]
+   },
+   "why": {
+    "text": "If attacks on commercial shipping continue in Hormuz, maritime transit disruptions and insurance costs for regional crude and LNG shipments could escalate.",
+    "refs": [
+     1,
+     7
+    ]
+   },
+   "watch": {
+    "text": "Subsequent navigation advisories from UKMTO and reports from maritime monitors will test whether tanker traffic through the Strait faces sustained disruption.",
+    "refs": [
+     1,
      2
     ]
    }
@@ -31,28 +54,52 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUUENiQXNMRllUNGQ5QmUzLVJYd0FGcHNITnhNX2s1elNMRS1fZkotN2lDRGU2R1NKWGttYzFzcUI4YTdTbnR3TzRBMmpjSnREMVpmaDRsT1lnVzRS?oc=5",
-   "title": "Israel, Lebanon military delegations to meet on Hezbollah disarmament",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-07T19:34:02Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/07/tucker-carlson-iran-araghchi-interview/",
+   "title": "Iran's Foreign Minister says Middle East needs 'new security structure'",
+   "publisher": "The National",
+   "publishedAt": "2026-12-07T20:27:19Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/schumer-says-new-israeli-government-can-readjust-democratic-and-american",
-   "title": "Schumer says new Israeli government can 'readjust' Democratic and American attitudes to Israel",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-lng-tanker-hit-unknown-projectile-hormuz",
+   "title": "UKMTO: LNG tanker hit by 'unknown projectile' in Hormuz",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T19:21:12Z"
+   "publishedAt": "2026-12-07T20:21:47Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQXJ3ZVdGZ2s3MG15UzJSUWt4M3h2WnBZVnZ1d2ZLeVRvWUtaVzlaR1h0OHhLTjFicXRTN2hrN3JWcWFsbHhzbjBiSFJWNmpjbVVhbDgzenpOZEhTckpMamRPMzRlYnV4RkNYdnRGUFNwZENQaHRvR3VoTU5nb3UzaFhIaFFDaGstbzRyYVpsLWFFN3owYXBkQnBXdFZhbFpsNm9KRFZfYw?oc=5",
-   "title": "Israel’s parliament to vote within 7 days on a coalition government, and other Mideast news",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-07T19:04:00Z"
+   "url": "https://www.ukmto.org/recent-incidents#039e23ab-3a5c-4516-ba4c-1bd7de1b2501",
+   "title": "UKMTO #237 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-07T20:08:17Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/netanyahu-says-israel-will-be-destroyed-within",
-   "title": "Netanyahu says Israel will be 'destroyed from within'",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbml0WW0yQVJVeWZIVm9CVDM1SVhiaXd2aUtkRFhuOHU3dXdxWHBFLXpWWHVFZC03LWpPQjRDNnJqOTF6eDZYemZuZ2dHWmxaYVhZbDFpd2lFWnlyOXR0Ni1ISmJQN01GWVZpX253d0ktX0dkMWVNVGxIcFVrUnZmdkVtWXRVYmVUdXF5aXFndVVCMTJUSmlPV1NEQnVuTkdqdUFRaWlubmd6bGF5VGJlZW1rMVZJX3VuWU5ySm52VzJfQQ?oc=5",
+   "title": "Vance: US not in major combat operations with Iran after downed jet near Hormuz Strait",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-07T20:05:53Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaDZEdlViR3JOcXQweDQ3ZU1PRXlfd0ZuTmtxd095ZGZ3LVFUTFVEd0NaWFNvZDZCVUNnTzNDeUpqVndYcWxDOTdFaTdGQUFzOHJrcVhBMmpTYmFkLVRsc21sVUFGMV9seG9adFNBTXExc1F3REtvMFhfblk3RmtUWFJXTzBqTFpyOHdHdnZ0a1FxZzAxdEFEUVM5WWxrRTQ?oc=5",
+   "title": "Iran’s Foreign Minister to Visit Iraq on Wednesday",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-07T19:50:19Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/aragchi-says-us-bases-source-insecurity-host-countries",
+   "title": "Araghchi says US bases source of insecurity for host countries",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T18:40:40Z"
+   "publishedAt": "2026-12-07T19:46:32Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612073387",
+   "title": "Araghchi tells Tucker Carlson war could erupt 'at any moment'",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-07T19:00:17Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMTF4Wm9JVnVjMWJ4c3VBWm5UMzduMVpPMUkzRnZsVVRSbHlTTmg2S191cUJ1cXhSWnRXdGlscWxreFluMG1OSnRzWmtuaERRVUJkMzdsRGhCNm9mcjQ5dG9xX09ldGlfLWxfTjIwMlVvT1h5RHl0Zm83cXdoM1ZjTzBHdWpWRjNKbXIwRmtBcV9fMUVwYUhlLWhUdTVVSTY2ZS1DbWtmSQ?oc=5",
+   "title": "Iran says four oil tankers hit mines, caught fire in Strait of Hormuz",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-07T18:09:03Z"
   }
  ]
 }
