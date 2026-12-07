@@ -1,57 +1,74 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T13:30:50Z",
- "expiresAt": "2026-12-07T16:30:50Z",
- "model": "google/gemini-flash-latest",
+ "generatedAt": "2026-12-07T14:31:25Z",
+ "expiresAt": "2026-12-07T17:31:25Z",
+ "model": "google/gemini-3.5-flash-lite",
  "cards": {
   "watch": {
-   "headline": "Israel Coalition Talks Face Parliamentary Confidence Vote",
+   "headline": "Regional Shipping Disruptions and Political Tensions",
    "what": {
-    "text": "Gadi Eisenkot is seeking support to form a minority government while his party stated it would join potential US attacks on Iran, according to Middle East Eye and Al-Monitor.",
+    "text": "Egypt has urged immediate access to aid in Gaza and proposed talks focused on protecting wartime shipping, according to Ahram Online.",
     "refs": [
-     3,
-     6
+     0
     ]
    },
    "why": {
-    "text": "If established, the government could maintain military pressure against Tehran, though its razor-thin margin leaves regional policy vulnerable to domestic division, Al-Monitor notes.",
+    "text": "If diplomatic efforts to secure maritime routes gain traction, shipping disruptions in regional waterways could potentially ease, influencing trade flows.",
     "refs": [
-     3,
-     6
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "The Israeli parliament's confidence vote on Eisenkot's proposed administration, which BBC News reports must occur within seven days.",
+    "text": "Future updates from Greece and Bahrain regarding their United Nations group of friends initiative will test whether multilateral maritime security coordination expands.",
     "refs": [
      2
     ]
    }
   },
   "markets": {
-   "headline": "Persian Gulf Shipping Risks Threaten Energy Transport Hubs",
+   "headline": "Tanker Attacks Impact Gulf Shipping and Energy Routes",
    "what": {
-    "text": "Lloyd's List reports at least six vessels were struck over the weekend, while OilPrice notes US forces disabled a sanctioned LPG tanker attempting to breach a blockade on Iran.",
+    "text": "Argus Media and Lloyd's List report that at least four to six vessels, including Iran-linked gas tankers, were hit off the UAE and in the Middle East Gulf.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "why": {
-    "text": "Continued strikes on tankers and the Fujairah transfer hub could disrupt regional oil and LPG flows unless operators establish wartime workarounds, Bloomberg reports.",
+    "text": "Persistent maritime strikes and tightening U.S. blockades could drive up insurance and operational costs across key energy shipping lanes.",
     "refs": [
-     4,
+     3,
      5
     ]
    },
    "watch": {
-    "text": "Commercial vessel owner decisions on implementing shipping workarounds or avoiding Fujairah transfers, as highlighted by Bloomberg.",
+    "text": "Official updates from United Kingdom Maritime Trade Operations on security incidents in the Gulf will indicate whether maritime transit risks remain elevated.",
     "refs": [
-     5
+     1
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSW1WYXN4cVBNeHN4dTRGdlRPWHZlQko1cGJ4cGtHOV9VTERuNGNoOTJrYTZ6a2JQM1JfRW5icXFxVHBkNjZnajEtQ05VLTd1Yjc5bmFwa3ZLRk5wQWNDWHVlcTU1aElVQXZMVkZOU1VkM3RpZ2x2bjQ5a1RIT0tDbWFRdUdtMjBDRHZ2aVBLZzQ3TFBZMlJ2R0R0b1diQzJMdVhxMU9rNGlmX2JGbS16dTRwR1hCWC1yY2dEWkVfVjFHSkdoREpJYlowVnE?oc=5",
+   "title": "Egypt urges immediate Gaza aid access, proposes talks on protecting wartime shipping - Foreign Affairs - Egypt",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-07T14:15:19Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYzdyejExRU51dXV3U2tCUFdJbHZsN2lBU0RlaURMMzVLN3U2Zy1nRU9PV0Z4YUIyVWJnM3NuNkROLU9oSERhVi16WDJZWjdLd2E3VUdGSWp2UGo0TkdiOWVfcDU5MVczSjVTc3hfd0gyNVNDc0pMa3RJYmJlRnZUcHN0SmppUkZjMTkyb0U5T3h0dXBOVDkwMExmbHNuY3JuMVVwM2hxWTRGLUNhelYwRmVBVzFrQUxERnU0VTAyNFVQdw?oc=5",
+   "title": "At least four tankers hit off UAE over weekend: UKMTO",
+   "publisher": "Argus Media (via Google News)",
+   "publishedAt": "2026-12-07T14:06:26Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/greece-and-bahrain-announce-un-group-friends-freedom-navigation",
+   "title": "Greece and Bahrain announce UN \"group of friends\" for freedom of navigation",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-07T13:46:31Z"
+  },
   {
    "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Strikes-Tanker-Trying-to-Breach-Blockade-Against-Iran.html",
    "title": "U.S. Strikes Tanker Trying to Breach Blockade Against Iran",
@@ -65,34 +82,10 @@
    "publishedAt": "2026-12-07T13:12:10Z"
   },
   {
-   "url": "https://www.bbc.co.uk/news/articles/c6n839em4570o",
-   "title": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-07T13:10:26Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/news/israeli-government-under-eisenkot-would-also-join-us-attack-iran",
-   "title": "Israeli government under Eisenkot would also join US attack Iran",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T13:03:30Z"
-  },
-  {
    "url": "https://www.bloomberg.com/news/articles/2026-12-07/iran-linked-gas-tankers-struck-as-us-steps-up-blockade-pressure",
    "title": "Iran-Linked Gas Tankers Struck as US Steps Up Blockade Pressure",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-07T12:57:30Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-07/iranian-attacks-on-ship-transfer-hub-fujairah-are-a-new-hurdle-for-oil-flows",
-   "title": "Iranian Attacks on Ship-Transfer Hub Fujairah Are a New Hurdle for Oil Flows",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-07T12:46:57Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-seeks-expand-support-after-announcing-new-government",
-   "title": "Israel's Eisenkot seeks to expand support after announcing new government",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-07T12:46:32Z"
   }
  ]
 }
