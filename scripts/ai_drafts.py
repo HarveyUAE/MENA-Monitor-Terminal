@@ -316,8 +316,10 @@ def valid_assessment(raw, event):
     return result
 
 
-def update_assessments(situation, store, models, now, limit, desk=None):
+def update_assessments(situation, store, models, now, limit, desk=None, holds=frozenset()):
     entries = store.get("entries", {}) if store.get("version") == 1 else {}
+    situation = {**situation, "events": [event for event in situation.get("events", [])
+                                         if all(news_url_allowed(row, holds) for row in event.get("reports", []))]}
     events = {event["id"]: event for event in situation.get("events", [])}
     # Drop drafts for events that have left the retained window.
     entries = {key: value for key, value in entries.items() if key in events}
@@ -531,17 +533,19 @@ GULF_CHANNELS = {"energy", "shipping", "capital", "security"}
 DUBAI = timezone(timedelta(hours=4))
 
 
-def brief_sources(feed, situation, now):
+def brief_sources(feed, situation, now, holds=frozenset()):
     cutoff = now - timedelta(hours=24)
     items = []
     for row in situation.get("events", []):
+        if any(not news_url_allowed(r, holds) for r in row.get("reports", [])):
+            continue
         lead = next((r for r in row["reports"] if r["id"] == row["leadId"]), row["reports"][0])
         if (parse_time(row["latestReportAt"]) or cutoff) > cutoff:
             items.append({"title": row["title"], "url": lead["url"], "publisher": lead["publisher"],
                           "time": row["latestReportAt"], "note": lead.get("excerpt", ""), "weight": 3})
     for row in feed.get("items", []):
         when = parse_time(row.get("publishedAt") or row.get("t"))
-        if when and when > cutoff and row.get("url"):
+        if when and when > cutoff and row.get("url") and news_url_allowed(row, holds):
             items.append({"title": row.get("title", ""), "url": row["url"],
                           "publisher": row.get("source", ""), "time": iso(when),
                           "note": (row.get("summary") or "")[:220], "weight": row.get("weight", 1)})
@@ -675,12 +679,12 @@ def valid_brief(raw, sources, allowed_probs=()):
     }
 
 
-def update_brief(path, feed, situation, models, now, every_hours, force=False, desk=None):
+def update_brief(path, feed, situation, models, now, every_hours, force=False, desk=None, holds=frozenset()):
     current = load_json(path, {})
     made = parse_time(current.get("generatedAt"))
     if not force and current.get("version") == 2 and made and now - made < timedelta(hours=every_hours):
         return current, "fresh"
-    sources = brief_sources(feed, situation, now)
+    sources = brief_sources(feed, situation, now, holds)
     if len(sources) < 5:
         return current, "too few sources"
     scenarios, judgments = desk_context(desk or {})
@@ -712,9 +716,10 @@ def main():
     now = now_utc()
     situation = load_json(ROOT / "data" / "situation.json", {})
     feed = load_json(ROOT / "data" / "feed.json", {})
+    holds = held_news_urls()
     try:
         status = update_insights(ROOT / "data" / "ai-insights.json", feed, situation, models, now,
-                                 held_news_urls(), args.force_insights)
+                                 holds, args.force_insights)
         print(f"Dashboard insights: {status}")
     except (DraftError, OSError, ValueError) as error:
         print(f"Dashboard insights skipped: {error}", file=sys.stderr)
@@ -724,7 +729,7 @@ def main():
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events,
-        desk=load_json(ROOT / "data" / "desk.json", {}))
+        desk=load_json(ROOT / "data" / "desk.json", {}), holds=holds)
     write_json(store_path, store)
     print(f"Assessments: {written} written, {pending} needed, {len(store['entries'])} kept")
     for failure in failures:
@@ -732,7 +737,7 @@ def main():
     try:
         _, status = update_brief(ROOT / "data" / "ai-brief.json", feed, situation, models, now,
                                  args.brief_hours, args.force_brief,
-                                 desk=load_json(ROOT / "data" / "desk.json", {}))
+                                 desk=load_json(ROOT / "data" / "desk.json", {}), holds=holds)
         print(f"Brief: {status}")
     except DraftError as error:
         print(f"Brief failed: {error}", file=sys.stderr)

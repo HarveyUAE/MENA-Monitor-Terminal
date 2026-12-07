@@ -664,7 +664,7 @@
     }
     if (layer === "gps") {
       return `<div class="mp-tag" style="--c:${p.level === "high" ? "#ff1744" : "#ffd600"}">GPS interference · ${p.level === "high" ? "high" : "medium"}</div>
-        <b>${esc(p.bad)} of ${esc(p.total)} aircraft (${esc(p.ratio)}%) reported degraded GPS accuracy</b>
+        <b>${esc(p.bad)} aircraft with degraded GPS accuracy in ${esc(p.total)} position reports (${esc(p.ratio)}%)</b>
         <p>Measured from the position accuracy (NIC) that aircraft broadcast over ADS-B in this 1° square over the last ${esc(data.gpsCoverage?.split(" over ")[1] || "6 h")}. Above 10% usually indicates jamming or spoofing.</p>
         <div class="mp-meta">Source: adsb.lol · scan ${data.loaded.gps ? esc(timeFmt.format(Date.parse(data.loaded.gps))) + " Dubai" : ""}</div>`;
     }

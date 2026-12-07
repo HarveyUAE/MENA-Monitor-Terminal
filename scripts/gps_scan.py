@@ -9,12 +9,16 @@ rolling six-hour window so one quiet scan does not erase the picture.
 Writes data/layers/gps.json. Run from the refresh workflow: python scripts/gps_scan.py
 """
 import json
+import os
 import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atomic_io import write_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "layers" / "gps.json"
@@ -25,6 +29,8 @@ BOX = (-20.0, -2.0, 66.0, 46.0)  # west, south, east, north
 WINDOW = timedelta(hours=6)
 MIN_AIRCRAFT = 5
 MIN_DEGRADED = 2
+BUDGET_SECONDS = 100  # whole scan must finish inside the workflow step timeout
+MAX_POSITION_AGE = 60  # seconds; older positions are not current
 
 
 def iso(moment):
@@ -38,14 +44,30 @@ def fetch(point):
         return json.load(response).get("ac", [])
 
 
+def current(aircraft):
+    """Airborne with a fresh position: ground traffic and stale fixes say nothing about interference."""
+    if aircraft.get("alt_baro") == "ground":
+        return False
+    age = aircraft.get("seen_pos", aircraft.get("seen", 0))
+    return not isinstance(age, (int, float)) or age <= MAX_POSITION_AGE
+
+
 def degraded(aircraft):
     return aircraft.get("nic", 99) < 7 or "gpsOkBefore" in aircraft
 
 
 def scan():
     seen, cells, reached = set(), {}, 0
+    deadline = time.monotonic() + BUDGET_SECONDS
+
+    def paced(point):
+        if time.monotonic() > deadline:
+            return None
+        time.sleep(0.4)  # avoid bursts that draw 429s and drop whole areas
+        return _safe(fetch, point)
+
     with ThreadPoolExecutor(max_workers=2) as pool:
-        for result in pool.map(lambda p: _safe(fetch, p), POINTS):
+        for result in pool.map(paced, POINTS):
             if result is None:
                 continue
             reached += 1
@@ -55,12 +77,13 @@ def scan():
                     continue
                 if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
                     continue
-                if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]):
+                if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]) or not current(a):
                     continue
                 seen.add(a["hex"])
                 key = f"{int(lon // 1)},{int(lat // 1)}"
-                total, bad = cells.get(key, (0, 0))
-                cells[key] = (total + 1, bad + int(degraded(a)))
+                total, bad, hexes = cells.get(key, (0, 0, []))
+                is_bad = degraded(a)
+                cells[key] = (total + 1, bad + int(is_bad), hexes + [a["hex"]] if is_bad else hexes)
     return reached, len(seen), cells
 
 
@@ -76,12 +99,20 @@ def _safe(fn, arg):
 
 def features(scans):
     totals = {}
+    unique = {}
     for s in scans:
-        for key, (total, bad) in s["cells"].items():
+        for key, cell in s["cells"].items():
+            total, bad = cell[0], cell[1]
             t, b = totals.get(key, (0, 0))
             totals[key] = (t + total, b + bad)
+            if len(cell) > 2:
+                unique.setdefault(key, set()).update(cell[2])
+            else:
+                unique[key] = None  # legacy scan without aircraft ids: fall back to observation counts
     out = []
     for key, (total, bad) in sorted(totals.items()):
+        if unique.get(key) is not None:
+            bad = len(unique[key])  # distinct aircraft, not repeat sightings of one
         ratio = bad / total
         if total < MIN_AIRCRAFT or bad < MIN_DEGRADED or ratio < 0.02:
             continue
@@ -112,8 +143,7 @@ def main(now=None):
             "aircraft": sum(s["aircraft"] for s in scans),
             "source": "adsb.lol ADS-B feed; NIC below 7 or lost GPS counted as degraded",
             "features": features(scans)}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+    write_json(OUT, data, separators=(",", ":"))
     print(f"GPS scan: {reached}/{len(POINTS)} areas, {aircraft} aircraft, {len(data['features'])} cells flagged over {len(scans)} scans")
     return 0
 

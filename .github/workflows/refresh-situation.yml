@@ -37,6 +37,7 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
       - name: Scan GPS interference
+        timeout-minutes: 2
         run: python scripts/gps_scan.py || echo "GPS scan failed; keeping the previous snapshot"
       - name: Publish backup snapshot
         run: |
