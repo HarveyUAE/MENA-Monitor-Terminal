@@ -1,53 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T22:45:51Z",
- "expiresAt": "2026-12-08T01:45:51Z",
+ "generatedAt": "2026-12-07T23:44:21Z",
+ "expiresAt": "2026-12-08T02:44:21Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel-Iran rhetoric sharpens amid calls for regional security shift",
+   "headline": "US Budget Talks and Israeli Politics Shape Iran Strategy",
    "what": {
-    "text": "Asharq Al-Awsat reported Israel's Eisenkot is open to attacking Iran, while The National reported Iran's foreign minister said the region needs a new security structure amid continuing war.",
+    "text": "Iran International reported Eisenkot may differ on using force against Iran, while Al Jazeera noted US Democrats suggest withholding Iran war funding in budget talks.",
     "refs": [
-     0,
-     3
+     1,
+     2
     ]
    },
    "why": {
-    "text": "Renewed direct confrontation could trigger broader regional escalation if leadership changes in Israel yield a more aggressive posture and regional security mechanisms remain absent.",
+    "text": "Divergence in US defense funding and domestic Israeli political friction could alter the coordination and timing of potential military action against Iranian targets.",
     "refs": [
-     0,
-     3
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Subsequent statements from Israeli officials on defense policy and further diplomatic outreach from Tehran will test whether the hostile posturing leads to military action.",
+    "text": "Action in the US Congress regarding Iran war funding provisions within the broader government funding bill.",
     "refs": [
-     0,
+     1,
      3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz LNG tanker strike threatens higher regional energy import costs",
+   "headline": "Persian Gulf Tanker Attacks and Oil Export Resilience",
    "what": {
-    "text": "UKMTO reported an LNG tanker was struck near Khasab, Oman, while Ahram Online reported Egypt's petroleum minister said the country's LNG import bill doubled due to war-driven energy costs.",
+    "text": "Bloomberg reported resilient Gulf crude exports outweighed escalating tanker attacks, while AP News reported Iran's claim that three oil tankers struck mines in Hormuz.",
     "refs": [
-     2,
-     4
+     0,
+     5
     ]
    },
    "why": {
-    "text": "Strikes against vessels near the Strait of Hormuz could increase maritime insurance and cargo rates, further straining government budgets in regional states reliant on LNG imports.",
+    "text": "Sustained strikes on commercial vessels could disrupt maritime flows and accelerate multinational efforts to implement maritime security measures.",
     "refs": [
-     2,
+     0,
      4
     ]
    },
    "watch": {
-    "text": "Further maritime security notifications from UKMTO and developments in the Bahrain-Greece push to safeguard shipping lanes will show whether transit threats escalate.",
+    "text": "Announcements by Bahrain and Greece concerning their initiative to coordinate international protections for shipping lanes.",
     "refs": [
-     1,
      4
     ]
    }
@@ -55,10 +54,28 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNXp2WXBOdU9aeTVZbWFKajlTQnptVjNVZ09BalJZZjkwV1lPZ18zVENlbllhMDlfOW5WZkhOOHRzSjdraG5ObGd4RGlfUHl2em42NUdyVm0wNUNQX3Q3T3lnM0RfbnR6TDA5WVNJRFRkbFdrdlpBU0RZdG44dXhkZ0g1Y0QyM2N4M3U0SmRGWHV6ZzU4aVN6cUpzYjRTdw?oc=5",
-   "title": "Israel’s Eisenkot Open to Attacking Iran, Party Says",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-07T22:07:30Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/latest-oil-market-news-and-analysis-for-dec-8",
+   "title": "Latest Oil Market News and Analysis for Dec. 8",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-07T23:03:28Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/7/trump-threatens-ukraine-aid-military-shift-over-budget-row-with-democrats?traffic_source=rss",
+   "title": "Trump threatens Ukraine aid, military shift over budget row with Democrats",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-07T22:59:50Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612077065",
+   "title": "Would Eisenkot take Israel back to war with Iran?",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-07T22:38:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcEtoT0xsb0RyNy1qQV9zZVJpME1fTmxBNHpCWEZKRzBQbDJUbkdGQVNhTWIxZjR2WURfYlpna0hXY3RWSzBaV0dhQTItM3puS2x2dVkyOENrVFhLMDRHTm9qcTlQNXVEckdGU2lHMmE2Mm9xczZrNHVOb1dGN3dqQU5MOGg0NUx1Q0lfOWpETEdtcktnRnZFSXRfN3FQSHNaVVA3Mzg5ZzkyZ2dKMWRpM3A0MTZmZTBhS2dsWUR3U1lMRnotN25CakROd18?oc=5",
+   "title": "Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-07T22:24:50Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOblZmZWVUaEE3NlVoRzZoM1Y1TFQtSHJJRHRoWE1LRmppMklVSDVYWE5OWFJxSWR2QzdMUTN0YUNsY3VBTU5hX29WOHlPUWpyYzIweDJvSnpRZWUwWXUwaFk3NzhpX2VicUtQbTBMZjZCamhLZF9zV1lUREJiOXNtT2sySlBQdzdqV0hDMURQSTI?oc=5",
@@ -67,22 +84,10 @@
    "publishedAt": "2026-12-07T22:05:17Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYk9SNWttTkl2c3ZUWVNGNnNCWmNJVFdrZzFmNjJ1d1NiMW9fa1NNUTNVYnpFaXFCSlVhekNuV1R2SWNSWnFISDEyQjhna1J2OEVFNW9PMDliYzk3M2xsNGYtLXc0bW8zZXc0Rk9DUjFiNGFQNzVaOVZhX1EyekMwREJFcGJ5djNfTEd6UnVBb0FIRU5Dbmc?oc=5",
-   "title": "Egypt’s LNG import bill has doubled as regional war drove up energy costs: Petroleum minister",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-07T20:37:30Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/07/tucker-carlson-iran-araghchi-interview/",
-   "title": "Iran's Foreign Minister says Middle East needs 'new security structure'",
-   "publisher": "The National",
-   "publishedAt": "2026-12-07T20:27:19Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#039e23ab-3a5c-4516-ba4c-1bd7de1b2501",
-   "title": "UKMTO #237 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-07T20:08:17Z"
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQXJ3ZVdGZ2s3MG15UzJSUWt4M3h2WnBZVnZ1d2ZLeVRvWUtaVzlaR1h0OHhLTjFicXRTN2hrN3JWcWFsbHhzbjBiSFJWNmpjbVVhbDgzenpOZEhTckpMamRPMzRlYnV4RkNYdnRGUFNwZENQaHRvR3VoTU5nb3UzaFhIaFFDaGstbzRyYVpsLWFFN3owYXBkQnBXdFZhbFpsNm9KRFZfYw?oc=5",
+   "title": "Iran says 3 oil tankers struck mines in the Strait of Hormuz, and other Mideast news",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-07T21:39:00Z"
   }
  ]
 }
