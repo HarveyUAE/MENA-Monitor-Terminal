@@ -2,7 +2,7 @@ name: Refresh headlines
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7 * * * *"  # fallback only; the Worker cron dispatches every 15 min
   push:
     branches: [main]
     paths:

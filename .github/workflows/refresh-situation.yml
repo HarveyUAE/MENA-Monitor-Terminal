@@ -2,7 +2,7 @@ name: Refresh situation backup
 
 on:
   schedule:
-    - cron: "2,17,32,47 * * * *"
+    - cron: "2 * * * *"  # fallback only; the Worker cron dispatches every 15 min
   push:
     branches: [main]
     paths:
