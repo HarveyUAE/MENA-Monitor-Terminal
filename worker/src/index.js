@@ -65,7 +65,8 @@ export default {
       if (path === "/ask" && request.method === "POST") return await ask(request, env, cors, origin);
       return json({error: "not found"}, cors, 0, 404);
     } catch (error) {
-      return json({error: "upstream unavailable", detail: String(error?.message || error).slice(0, 200)}, cors, 0, 502);
+      console.log(`upstream error: ${String(error?.message || error).replace(/key=[^&\s]+/gi, "key=***").slice(0, 200)}`);
+      return json({error: "upstream unavailable"}, cors, 0, 502);
     }
   },
 
