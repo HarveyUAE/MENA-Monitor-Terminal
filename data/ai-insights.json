@@ -1,56 +1,71 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T14:31:25Z",
- "expiresAt": "2026-12-07T17:31:25Z",
- "model": "google/gemini-3.5-flash-lite",
+ "generatedAt": "2026-12-07T15:30:51Z",
+ "expiresAt": "2026-12-07T18:30:51Z",
+ "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Shipping Disruptions and Political Tensions",
+   "headline": "Israel coalition negotiations open as Iraq mediates US-Iran talks",
    "what": {
-    "text": "Egypt has urged immediate access to aid in Gaza and proposed talks focused on protecting wartime shipping, according to Ahram Online.",
+    "text": "BBC News reports Gadi Eisenkot is negotiating to expand a coalition to unseat Benjamin Netanyahu, while IranWire reports Iraq has joined mediation efforts between Tehran and Washington.",
     "refs": [
+     1,
      0
     ]
    },
    "why": {
-    "text": "If diplomatic efforts to secure maritime routes gain traction, shipping disruptions in regional waterways could potentially ease, influencing trade flows.",
+    "text": "A change in Israeli leadership alongside Iraqi mediation could alter regional security calculations and conditionally influence diplomatic engagement between Washington and Tehran.",
     "refs": [
-     0,
-     2
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Future updates from Greece and Bahrain regarding their United Nations group of friends initiative will test whether multilateral maritime security coordination expands.",
+    "text": "The outcome of any parliamentary vote on Israel's premiership and official announcements on Iraq's mediation efforts will indicate if diplomatic trajectories shift.",
     "refs": [
-     2
+     1,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Attacks Impact Gulf Shipping and Energy Routes",
+   "headline": "Gulf tanker attacks prompt Egyptian proposal for wartime shipping talks",
    "what": {
-    "text": "Argus Media and Lloyd's List report that at least four to six vessels, including Iran-linked gas tankers, were hit off the UAE and in the Middle East Gulf.",
+    "text": "Argus Media cites UKMTO reporting at least four tankers were hit off the UAE, while Ahram Online reports Egypt has proposed talks on protecting wartime shipping.",
     "refs": [
-     1,
-     4
+     3,
+     2
     ]
    },
    "why": {
-    "text": "Persistent maritime strikes and tightening U.S. blockades could drive up insurance and operational costs across key energy shipping lanes.",
+    "text": "Continued maritime strikes could escalate regional shipping risks and insurance premiums, potentially increasing commercial pressure to establish international maritime protection frameworks.",
     "refs": [
      3,
-     5
+     2
     ]
    },
    "watch": {
-    "text": "Official updates from United Kingdom Maritime Trade Operations on security incidents in the Gulf will indicate whether maritime transit risks remain elevated.",
+    "text": "Forthcoming maritime incident advisories from UKMTO and diplomatic responses to Egypt's proposed talks on shipping safety will test whether protection measures materialize.",
     "refs": [
-     1
+     3,
+     2
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMmh3dGNKbDBJOFN5YzlINl9XZXd1bXF5SG5kZU40MmZuTXBPeG1ybklBWnQtbUpKT2xQVldOcW9kLThSa09FWWNzZDU3MlczWU9GdGNyRV9RUXJnZlJtc3IxZ0dWV1NFWTdZSWpRdU9HQjZwY3NaZks3Ny1FZ3pRNkpEazhqSFJlN3BLQUJ5TzNNb0Jtd18tTHFtNA?oc=5",
+   "title": "Iraq Joins Mediation Efforts Between Tehran and Washington",
+   "publisher": "IranWire (via Google News)",
+   "publishedAt": "2026-12-07T15:27:24Z"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o",
+   "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-07T15:21:07Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSW1WYXN4cVBNeHN4dTRGdlRPWHZlQko1cGJ4cGtHOV9VTERuNGNoOTJrYTZ6a2JQM1JfRW5icXFxVHBkNjZnajEtQ05VLTd1Yjc5bmFwa3ZLRk5wQWNDWHVlcTU1aElVQXZMVkZOU1VkM3RpZ2x2bjQ5a1RIT0tDbWFRdUdtMjBDRHZ2aVBLZzQ3TFBZMlJ2R0R0b1diQzJMdVhxMU9rNGlmX2JGbS16dTRwR1hCWC1yY2dEWkVfVjFHSkdoREpJYlowVnE?oc=5",
    "title": "Egypt urges immediate Gaza aid access, proposes talks on protecting wartime shipping - Foreign Affairs - Egypt",
@@ -62,30 +77,6 @@
    "title": "At least four tankers hit off UAE over weekend: UKMTO",
    "publisher": "Argus Media (via Google News)",
    "publishedAt": "2026-12-07T14:06:26Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/greece-and-bahrain-announce-un-group-friends-freedom-navigation",
-   "title": "Greece and Bahrain announce UN \"group of friends\" for freedom of navigation",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-07T13:46:31Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Strikes-Tanker-Trying-to-Breach-Blockade-Against-Iran.html",
-   "title": "U.S. Strikes Tanker Trying to Breach Blockade Against Iran",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-07T13:30:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZE9VbUhFNjhXWVdzZG8xZTd3VkVmZkM0UWpOUnBrQ1JHQnBQODRJS2xSa2V4TW1wMzRCek1pemRFZDBlS1FKR213eGdFZThxdE93OHM0Q242dkM4Ym1JQnVYRm8wYlZhT1ExTV9CR2g5SVJ5Y1RXU0Znc2RydXM4WGl6XzFtY012bEJSclVRM0lxVFVRQ2VDRWpGZFdPYVk?oc=5",
-   "title": "At least six vessels hit over the weekend in Middle East Gulf",
-   "publisher": "Lloyd's List (via Google News)",
-   "publishedAt": "2026-12-07T13:12:10Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/iran-linked-gas-tankers-struck-as-us-steps-up-blockade-pressure",
-   "title": "Iran-Linked Gas Tankers Struck as US Steps Up Blockade Pressure",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-07T12:57:30Z"
   }
  ]
 }
