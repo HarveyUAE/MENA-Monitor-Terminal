@@ -1,94 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T16:31:05Z",
- "expiresAt": "2026-12-07T19:31:05Z",
+ "generatedAt": "2026-12-07T17:46:09Z",
+ "expiresAt": "2026-12-07T20:46:09Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "watch": {
-   "headline": "Israeli Opposition Moves to Challenge Netanyahu Amid Ongoing Conflict",
-   "what": {
-    "text": "Bloomberg and AP News report opposition leader Gadi Eisenkot is seeking to replace Prime Minister Benjamin Netanyahu, while maintaining support for ongoing military operations.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If a government change unfolds, domestic political priorities could shift while broad military and regional security postures may remain largely unchanged.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Official party announcements, parliamentary motions, or formal coalition statements in Israel will indicate whether Eisenkot commands sufficient legislative backing.",
-    "refs": [
-     1,
-     2
-    ]
-   }
-  },
   "markets": {
-   "headline": "Tanker Incidents in Strait of Hormuz Signal Shipping Security Concerns",
+   "headline": "Hormuz Shipping Incident Follows Saudi Crude Output Dip",
    "what": {
-    "text": "Middle East Eye and UKMTO report a tanker was hit by a projectile, while Iran's navy claimed another tanker caught fire from a mine in the Strait of Hormuz.",
+    "text": "A monitor reported a tanker was struck by an unknown projectile in the Hormuz strait, per The Times of Israel, while Bloomberg reported OPEC crude output slipped last month as Saudi Arabia's retreated.",
     "refs": [
-     4,
-     5
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If transit threats multiply in the strategic waterway, commercial tanker operators and insurers could reassess navigation safety and adjust maritime risk premiums.",
+    "text": "If hostilities in the Persian Gulf persist, maritime risks could elevate shipping costs and compound oil supply pressures stemming from the Saudi output retreat reported by Bloomberg.",
     "refs": [
      0,
-     4
+     1
     ]
    },
    "watch": {
-    "text": "Subsequent incident updates or advisory notices issued by UKMTO and regional naval authorities will clarify the operational status and security of the shipping corridor.",
+    "text": "Future notices from the monitor and further crude production surveys will show whether Persian Gulf hostilities continue to affect commercial shipping and output, per Bloomberg and The Times of Israel.",
     "refs": [
-     3,
-     4
+     1,
+     0
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/opec-s-crude-production-slipped-on-saudi-setback-survey-shows",
+   "title": "OPEC’s Crude Production Slipped on Saudi Setback, Survey Shows",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-07T17:06:21Z"
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaDNjTkgtUlRIZ3V6MXVYVi0ta3BCZGpoVXM1SjZ3MjBhYzQ0ZTdERnN5WENEVUNiN0NhX1dHeHdKTndpMFFZLXdBOTEtSUdibzJPUnF4LUxJR0QtQzRlUEJGN1pLNzg2WG51Y2ZHMU51LWh6dUZ1RFVsSEcyT0tCRF9uLWlIUFl5WjdIVnlySzZZRHg1QzYxbnhvV2VMQnVKc0ljak90b3hmQjBseE11SkI5em1OUQ?oc=5",
    "title": "Tanker struck by unknown projectile within Hormuz strait, says monitor",
    "publisher": "The Times of Israel (via Google News)",
    "publishedAt": "2026-12-07T16:23:20Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/eisenkot-tees-up-next-israeli-cabinet-looking-beyond-netanyahu",
-   "title": "Eisenkot Tees Up Next Israeli Cabinet, Looking Beyond Netanyahu",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-07T16:15:20Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc3dkRzc5MTZad3JwdzM0Z2lrZ1plN0lmTUNTRmlWajRQaHdzTXMwUF8zXzU0MHZ4UTM3cm5INTNrV3ZMRjFqVEc5UjN3LWVDZkR1ZnU3ckttVG1vTlBSNDYtbkU1LUdaS0RJT0RHOWtRamdrM3c5akxPcWNvRUo0WTV3eERUS1R2ejd5blR4MDRObzE3VFVQQU1TR0tzYlRGNkRFSWtqQQ?oc=5",
-   "title": "Israel’s would-be prime minister has vowed change but largely supports the ongoing wars",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-07T15:36:00Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#ffcea350-6769-433f-ba40-ba836078a74a",
-   "title": "UKMTO #236 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-07T15:35:30Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-hit-unknown-projectile-hormuz",
-   "title": "UKMTO says tanker hit by 'unknown projectile' in Hormuz",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T15:35:15Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/oil-tanker-hits-mine-catches-fire-hormuz",
-   "title": "Oil tanker hits mine, catches fire in Hormuz",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-07T15:19:43Z"
   }
  ]
 }
