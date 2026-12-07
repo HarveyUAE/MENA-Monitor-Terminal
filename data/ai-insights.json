@@ -1,46 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T10:16:36Z",
- "expiresAt": "2026-12-07T13:16:36Z",
+ "generatedAt": "2026-12-07T11:15:45Z",
+ "expiresAt": "2026-12-07T14:15:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Fujairah Tanker Attacks and Regional Investment Impact",
+  "watch": {
+   "headline": "Iran Rebuffs Western Mediation as Tensions With Israel and US Persist",
    "what": {
-    "text": "gCaptain reported attacks on tankers near Fujairah threaten Persian Gulf oil shuttling, while The National cited the UAE Investment Minister noting regional war has unsettled foreign direct investment.",
+    "text": "Middle East Eye reports Iran rejected UK mediation with the US, while Asharq Al-Awsat reports Tehran stated that US sanctions will not raise diplomatic leverage.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If maritime attacks around the Fujairah trans-shipment hub persist, Persian Gulf crude oil exports and investor confidence across the region could suffer further setbacks, per gCaptain and The National.",
+    "text": "If Tehran resists economic pressure and third-party mediation, diplomatic talks could stall while reported Israeli openness to attacking Iran may heighten escalation risks.",
     "refs": [
      1,
-     0
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent shipping incident reports and official foreign direct investment updates will test the extent of commercial and maritime disruption, according to gCaptain and The National.",
+    "text": "Official diplomatic statements clarifying US-Iran contacts or Israeli government decisions regarding potential strikes against Iran.",
     "refs": [
-     1,
-     0
+     0,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Crude Edges Up on Regional Hostilities as OPEC+ Quotas Hold Into 2027",
+   "what": {
+    "text": "Hellenic Shipping News reports oil prices rose amid Middle East disruption fears, while Reuters reports Russia announced OPEC+ will maintain its existing oil output quotas into 2027.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "If OPEC+ keeps production limits unchanged into 2027, persistent Middle East hostilities could elevate supply disruption worries despite expectations of ample global supply.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent OPEC+ announcements on crude output quotas or reports tracking Middle East supply disruptions.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/07/uae-investment-minister-expects-growth-in-fdi-for-2026-despite-correction/",
-   "title": "UAE Investment Minister expects growth in FDI for 2026 despite ‘correction’",
-   "publisher": "The National",
-   "publishedAt": "2026-12-07T09:22:58Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/exclusive-iran-says-britain-has-no-role-negotiations-us-despite-reported",
+   "title": "Exclusive: Iran says Britain has no role in negotiations with US despite reported contacts",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-07T11:11:46Z"
   },
   {
-   "url": "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/",
-   "title": "Attacks on Tankers Near Fujairah a Threat to Oil Shuttling Trade",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-07T09:08:40Z"
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONkRYQTEtSHlTOEZTT1R2Ym16aTgzZjdndnRpMmVjYWhFOVVIZERtOEt2N0dLV2ZRYWpPM3U2VVBFTGhZVVZqQ3IyYjc4R0c5Q2lvbmJxLVFsOUpMSVo4N0xtWEpvZGNWeHFzZTBJMEJXNkZaek5XQnpUSmxOb2x0aFVkcTRWcnRVMHNsa2JqV2NRM0NQZ3pQTzRqckpWWkdJZDRrRkx3?oc=5",
+   "title": "Iran Says US Sanctions Won’t Raise Diplomatic Leverage",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-07T11:03:45Z"
+  },
+  {
+   "url": "https://www.hellenicshippingnews.com/oil-prices-rise-after-two-day-decline-as-gulf-tensions-persist/",
+   "title": "Oil prices rise after two-day decline as Gulf tensions persist",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-07T11:00:29Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVG83Ykt2a3Q2bmlvVDB0bTdmNXo3eklxUTJpYXprTDhPa2w2cmt5Sl9KN3lHdjZOVDBoaU1GUVFjQkkzdUZLMnloM3NJZk9yWmp1czFHb1VWM3FWM24ycGpZQmpNVlRnbjFpeDNCWFhaR2ZxTUhOS1RmT1J5R0VJTXQyaFp6TnJ2TUtKNGUyanRLaEE5VmZ1VG5Qc0g3bXNuQ3BiWkxabTVJVmhVS0p6UXJkVnJNdHNGRnc?oc=5",
+   "title": "Russia says OPEC+ to continue with current oil output quotas into 2027",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-07T10:55:09Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNXp2WXBOdU9aeTVZbWFKajlTQnptVjNVZ09BalJZZjkwV1lPZ18zVENlbllhMDlfOW5WZkhOOHRzSjdraG5ObGd4RGlfUHl2em42NUdyVm0wNUNQX3Q3T3lnM0RfbnR6TDA5WVNJRFRkbFdrdlpBU0RZdG44dXhkZ0g1Y0QyM2N4M3U0SmRGWHV6ZzU4aVN6cUpzYjRTdw?oc=5",
+   "title": "Israel’s Eisenkot Open to Attacking Iran, Party Says",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-07T10:11:00Z"
   }
  ]
 }
