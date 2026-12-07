@@ -1,126 +1,121 @@
 {
  "version": 2,
- "generatedAt": "2026-12-07T13:47:47Z",
+ "generatedAt": "2026-12-07T19:51:36Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-07",
-  "title": "Hormuz Tanker Incidents, US Friendly Fire, and Israeli Coalition Shifts",
-  "bottomLine": "The US military confirmed that friendly fire downed an F-16 near the Strait of Hormuz while forces disabled an LPG tanker in the Gulf of Oman, intensifying shipping risks that drove oil prices higher. Concurrently, Israeli opposition leader Gadi Eisenkot has asserted support for joint strikes against Iran while attempting to form a government to unseat Prime Minister Benjamin Netanyahu. Meanwhile, Houthi strikes on Saudi infrastructure in Riyadh and Farasan Island demonstrate widening regional attrition.",
-  "onePara": "Regional security tensions deepened as the US military reported that an F-16 downed near Hormuz was struck by friendly fire, coinciding with a US operation that disabled an LPG tanker in the Gulf of Oman. Renewed maritime attacks near Fujairah have lifted crude prices by over $1 a barrel and delayed equipment deliveries for Qatar's LNG expansion. In Israel, Gadi Eisenkot moved to assemble a minority government, with his party denying claims he opposes war continuation and confirming openness to joint US-Israeli strikes on Iran. Cross-border attacks persisted as Houthi drones struck Riyadh and a Farasan Island power plant, while Hezbollah supporters blocked routes to Beirut's airport.",
+  "title": "Hormuz Tanker Attacks Escalate as US Disables Vessel and Confirms Friendly Fire",
+  "bottomLine": "Maritime security risks around the Strait of Hormuz and Fujairah have spiked following attacks on six tankers in four days and the US disabling of an LPG tanker. Iranian domestic economic strain is intensifying under the US blockade, while political developments in Israel show incoming leadership remaining open to military action against Tehran.",
+  "onePara": "A surge in maritime incidents near the Strait of Hormuz has disrupted energy transport, with six tankers targeted in four days, a mine strike reported by Iran's navy, and an LPG tanker disabled by US forces. In parallel, the US military confirmed that friendly fire downed an F-16 near the strait, while oil prices rose over $1 a barrel on supply concerns. Inside Iran, the US blockade has driven worker wages down to covering barely a quarter of monthly family costs as public discontent deepens. Meanwhile, Israeli political rival Gadi Eisenkot is forming a minority government while signaling openness to joint strikes on Iran, and military clashes involving Houthis and Sudanese forces continue unabated.",
   "keyJudgments": [
    {
-    "t": "An armed US-Iran stalemate remains the most probable baseline at 48% (roughly even chance), but maritime interdictions and strikes maintain the risk of renewed full-scale war at 35%.",
+    "t": "An armed stalemate between the US and Iran remains a roughly even chance (48%), with renewed full-scale war remaining at 35%, as maritime clashes near Hormuz continue alongside sustained economic warfare.",
     "conf": "moderate"
    },
    {
-    "t": "A formal Saudi-Houthi truce is unlikely (14%), as recent Houthi drone strikes on Riyadh and Farasan Island make renewed coalition escalation likely.",
+    "t": "Heightened threats to commercial shipping near Fujairah and the Strait of Hormuz are very likely to persist in the near term following multiple confirmed attacks and mine incidents.",
+    "conf": "high"
+   },
+   {
+    "t": "A formal Saudi–Houthi truce is unlikely (14%) in the immediate future, given intensive cross-border drone interceptions and hundreds of military strikes reported against Houthi targets.",
     "conf": "moderate"
    },
    {
-    "t": "A prospective Israeli government under Eisenkot is likely to maintain military pressure against Iran, given explicit party statements supporting potential joint US-Israeli strikes.",
+    "t": "A transition to an Eisenkot-led Israeli government is unlikely to reduce confrontation with Tehran, as his party openly maintains readiness for potential strikes on Iran.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Maritime security and energy disruption",
+    "h": "Shipping and Hormuz Escalation",
     "points": [
      {
-      "t": "The US military reported disabling an LPG tanker in the Gulf of Oman, while the UKMTO recorded an incident involving military forces and an LPG tanker with no casualties reported.",
+      "t": "Six tankers have been attacked over four days off the UAE and in the Strait of Hormuz, prompting an elevated maritime security threat level in the Gulf of Oman and pushing oil prices up by more than $1 a barrel, according to gCaptain and Asharq Al-Awsat.",
       "s": [
        0,
-       1
+       1,
+       2,
+       3
       ]
      },
      {
-      "t": "Attacks on tankers near the Fujairah trans-shipment hub heightened Persian Gulf supply fears, contributing to a rise of over $1 per barrel in crude oil prices.",
+      "t": "UKMTO and Iranian state sources reported distinct incidents on December 7, including an attack in the Strait of Hormuz and an oil tanker catching fire after striking a mine.",
       "s": [
-       2,
-       3,
        4,
        5
       ]
      },
      {
-      "t": "Conflict around the Strait of Hormuz is delaying equipment deliveries required for Qatar's LNG expansion plans, while the US military confirmed that a downed F-16 was accidentally struck by another US aircraft.",
+      "t": "The US military announced it disabled an LPG tanker in the Gulf of Oman, while UKMTO confirmed a military-linked incident involving an LPG tanker without casualties.",
       "s": [
+       6,
+       7
+      ]
+     },
+     {
+      "t": "Asharq Al-Awsat reported the US military attributed the loss of an F-16 fighter jet near the Strait of Hormuz to friendly fire, coinciding with the US Treasury removing eight tankers from its sanctions blacklist.",
+      "s": [
+       0,
        8,
-       9,
+       9
+      ]
+     },
+     {
+      "t": "Conflict disruptions around Hormuz have delayed equipment shipments required for Qatar's LNG expansion, according to Semafor, even as the UAE Minister of Foreign Trade insisted the country's trade model remains resilient.",
+      "s": [
        10,
        11
       ]
+     }
+    ]
+   },
+   {
+    "h": "Iranian Domestic and Military Pressures",
+    "points": [
+     {
+      "t": "The National and Arab News report Iranian public sentiment has hit record lows under the US blockade, with workers' wages covering barely a quarter of basic household expenses amid soaring food inflation.",
+      "s": [
+       12,
+       13
+      ]
      },
      {
-      "t": "EGA announced that its Al Taweelah alumina refinery in the UAE has returned to full production following a previous attack linked to Iran.",
+      "t": "Experts cited by The National assess Iran is likely working on high-speed hybrid missiles designed to defeat Western air defences, although Iran's nuclear chief stated the supreme leader has not authorised nuclear weapons.",
       "s": [
-       14
+       14,
+       15
       ]
      }
     ]
    },
    {
-    "h": "Israeli politics and Iran strike posture",
+    "h": "Regional Security and Political Maneuvering",
     "points": [
      {
-      "t": "Gadi Eisenkot announced that he has assembled a coalition to oust Prime Minister Benjamin Netanyahu and is seeking to expand support ahead of a parliamentary confidence vote.",
+      "t": "In Israel, former military chief Gadi Eisenkot is seeking support to seat a minority government, while his Yashar party stated he is open to renewed Israeli-US military action against Iran, according to Al-Monitor and Al Jazeera.",
       "s": [
-       15,
        16,
-       17
-      ]
-     },
-     {
-      "t": "Eisenkot's Yashar party stated that he would support a joint US-Israeli military attack on Iran, rejecting accusations from Israeli Defence Minister Israel Katz that Eisenkot rushed government formation to prevent such an operation.",
-      "s": [
+       17,
        18,
-       19,
-       20,
-       21
+       19
       ]
      },
      {
-      "t": "In Gaza, Israeli airstrikes killed at least two Palestinians and targeted a senior Hamas leader despite an ongoing ceasefire agreement.",
+      "t": "Yemen's military claimed executing 507 strikes against Houthis within 24 hours, while Saudi air defences intercepted a Houthi drone and reports surfaced that the UK carrier HMS Prince of Wales had previously sailed through a Houthi drone attack.",
+      "s": [
+       20,
+       21,
+       22,
+       15
+      ]
+     },
+     {
+      "t": "Sudan's army chief Abdel Fattah al-Burhan demanded the RSF disarm and called for an end to UAE support, as the military deployed reinforcements to Blue Nile state to counter RSF operations.",
       "s": [
        23,
        24
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Regional conflict and proxy friction",
-    "points": [
-     {
-      "t": "Houthi forces targeted a Riyadh office tower and the Farasan Island power generation plant, drawing condemnations from the GCC and Bahrain.",
-      "s": [
-       25,
-       17,
-       13,
-       26
-      ]
-     },
-     {
-      "t": "Hezbollah supporters obstructed roads to Beirut's international airport for a sixth day after Lebanese authorities referred 13 individuals accused of explosives smuggling to the judiciary.",
-      "s": [
-       27
-      ]
-     },
-     {
-      "t": "Iranian Foreign Minister Abbas Araghchi stated that economic blockade and sanctions are the cost of sovereignty and claimed Hezbollah is not in a position to decide to disarm.",
-      "s": [
-       28,
-       29,
-       30
-      ]
-     },
-     {
-      "t": "Sudan's military deployed reinforcements to Blue Nile state to counter an RSF offensive, as Human Rights Watch alleged UAE authorities trained Colombian mercenaries and RSF fighters.",
-      "s": [
-       31,
-       32,
-       33
       ]
      }
     ]
@@ -129,59 +124,57 @@
   "gulf": [
    {
     "channel": "shipping",
-    "t": "Commercial vessel attacks near Fujairah and military actions in the Gulf of Oman could lead risk-averse operators to reroute or curtail shuttling operations.",
+    "t": "Repeated attacks on vessels anchored near Fujairah and navigating the Strait of Hormuz could force operators to alter routes and substantially increase trans-shipment costs.",
     "s": [
-     2,
      0,
-     1
+     4,
+     1,
+     5
     ]
    },
    {
     "channel": "energy",
-    "t": "Hormuz transit disruptions may prolong equipment supply delays for Qatar's LNG expansion projects.",
+    "t": "Hormuz shipping disruptions could prolong delays for regional energy infrastructure projects, including delivery of critical equipment for Qatari LNG facilities.",
     "s": [
-     8
+     10
     ]
    },
    {
     "channel": "security",
-    "t": "Houthi strikes against Riyadh and Farasan Island could prompt expanded Saudi air operations against missile and drone launch sites.",
+    "t": "Continued Houthi drone launches toward Saudi Arabia and maritime targets could sustain civil aviation suspensions and elevate air defence readiness across the Gulf.",
     "s": [
-     25,
-     17,
-     13,
-     26
+     21,
+     22,
+     15
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Persisting maritime security incidents near Fujairah and the Gulf of Oman may keep marine insurance premiums elevated and constrain regional tanker availability.",
-    "Delivery bottlenecks in the Strait of Hormuz could threaten execution timelines and capital expenditure schedules for Qatar's LNG export infrastructure."
+    "Persisting tanker incidents around Fujairah and Hormuz will likely maintain upward pressure on crude prices and drive higher maritime insurance premiums for regional transit.",
+    "Delivery delays for Qatar's LNG expansion infrastructure could defer anticipated mid-term additions to global gas supply."
    ],
    "policy": [
-    "The confirmed friendly-fire loss of a US F-16 may compel US Central Command to adjust operational deconfliction rules during active Gulf patrol missions.",
-    "Direct Houthi strikes on Saudi civilian and power infrastructure will heighten pressure on Riyadh and allied forces to conduct retaliatory strikes in Yemen."
+    "Confirmation of friendly fire in the loss of a US F-16 highlights elevated operational friction and coordination risks for coalition forces patrolling the Strait of Hormuz.",
+    "The Yashar party's declared willingness to strike Iran signals that an Israeli government under Eisenkot would preserve military options against Tehran."
    ]
   },
   "watch": [
-   "Outcome of the confidence vote in the Israeli Knesset regarding Gadi Eisenkot's proposed minority government.",
-   "Official Saudi and coalition military responses following Houthi drone strikes on Riyadh and Farasan Island.",
-   "Further operational updates from US Central Command or UKMTO regarding the disabled LPG tanker in the Gulf of Oman.",
-   "Security conditions around Beirut's international airport amid continuing protests by Hezbollah supporters."
+   "Knesset confidence vote developments regarding Gadi Eisenkot's proposed minority government.",
+   "Further maritime advisories or attack reports from UKMTO in the Strait of Hormuz and Gulf of Oman.",
+   "Operational details or fallout following the US military's disabling of the LPG tanker in the Gulf of Oman.",
+   "Saudi air defence responses to Houthi drone activity and status of airline suspensions to Riyadh and Dammam.",
+   "Developments in Sudan's Blue Nile state following the deployment of army reinforcements against the RSF."
   ],
   "questions": [
-   "Will Gadi Eisenkot secure sufficient legislative support to finalize a government, or will Benjamin Netanyahu retain authority as caretaker?",
-   "How significantly will Hormuz equipment delays impact the projected completion date of Qatar's LNG capacity expansion?"
+   "What specific military mechanism was used by US forces to disable the LPG tanker in the Gulf of Oman?",
+   "Will additional commercial operators suspend Gulf port calls or transits following the six tanker attacks near Fujairah and Hormuz?",
+   "How will the conclusion of Israel's government formation affect bilateral coordination with Washington over potential strikes on Iran?"
   ],
   "sources": [
    {
-    "t": "Al Jazeera English: US military attacks LPG tanker in Gulf of Oman",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman?traffic_source=rss"
-   },
-   {
-    "t": "UKMTO: UKMTO #235 · Advisory · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980"
+    "t": "gCaptain: Six Tankers Attacked in Four Days as U.S. Disables Blockade Runner and Loses F-16 Near Hormuz",
+    "url": "https://gcaptain.com/six-tankers-attacked-in-four-days-as-u-s-disables-blockade-runner-and-loses-f-16-near-hormuz/"
    },
    {
     "t": "gCaptain: Attacks on Tankers Near Fujairah a Threat to Oil Shuttling Trade",
@@ -196,44 +189,56 @@
     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZ19mczhrU3ZZLWV2blQtVXRGUVVkbXBYV3pEM3BoNWNWVWJSeVpnTzRNVlVMWEI5bzVBbm1OZ3NITXd1dVI3dDQtZFU5VkxMR1RheDJpM181TnJrcDlsSUVUbEpvRHhxRFVWT2dPWlZ2TDhKU2dmbWc0ODZudU5ybERoVzlHTjlFV0pnQjI5X1k1Q29UaXA0TWRXVzdOZjQ?oc=5"
    },
    {
-    "t": "The Wall Street Journal (via Google News): Oil Prices Rebound as Fresh Attacks Renew Middle East Supply Concerns",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd2N2NFV5UGJxTU9ka1ByWGc5Q0hVLTJsdF8wQ3B4UVp6M3Bwc0VWT0VlTmtJZWJSdWhOVi1VNzZabWFZSEJ1ZnpaSU9zQkQ2Zm5tTnN4LXVRaExkUVpoSE4yaXVKNlpGTndhX0hqMklaM1F6dlEzSkpuX2FiN1hoR0Y0Q0ZfWDMtUnRwSi1PTVNtekRDY1RzUUUzbDNHQnJUSnVMYVVQMkNWYzJSTDl3UGFTRTZYbzZiZlE?oc=5"
+    "t": "UKMTO: UKMTO #236 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#ffcea350-6769-433f-ba40-ba836078a74a"
    },
    {
-    "t": "Arab News (via Google News): Oil rises over $1 a barrel on supply concerns, tanker attacks",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVU0xb2xHNnJOV1h4U3NZdE1rUm9ZdUxrRVFvM0ZYdXRRT3Z5NllRYXVtN3Z5VGxQYVBiTEYwakxWcWVRSnhWNVlEV0U2bzJ5X1ZRQWhKeGhxZm1wcmdJYVhLdUxzVXBPV0dWOXRaUmpmcW13bjFDZElreF9kOHB3emRuWENNaEY4RkxtcUFPRC1qci1SeVBJTXplRmNaTE9s?oc=5"
+    "t": "Arab News (via Google News): Iran’s navy says oil tanker catches fire after hitting mine in Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkgzWjZoR3B1aXdFa0xrSC01ekZJQUItdzBtZ1dwT3h3UjRRODFXZ2dxRDhEcmFzUmVuWXZfN1g1cU5BWlUtX1NGMFZsWDJiUUhQSF9ackRtZkRJbUx0bXl6TzlIQUtFRXc0ODlVS0NNdy1yXzUxSndUODZzNGZ4WElWMW42THFXcWNpTkNVS01vTXVYX0FCejFxSVZGNXR2bnQwNVJucDhfdjhWY2c0NHFpQQ?oc=5"
    },
    {
-    "t": "Zawya (via Google News): Oil rises over $1 a barrel on supply concerns, tanker attacks",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLURnZXBSY1NiVnFQX0xTdUU2WHRmdTRlaWZJUjdubzJfLXZXbC10T3BKa1l0dlhKR0FsUzZWVmMzWFVzYUVzT1dOVi1CT2JXWHVjNVdrYzhncVFNaVA0VlV2b0o5MmQ3UVNPa0pkMkR0OXBhU05XVXFidVBNaWJ3bDRIYm8tWjEtbEhja2d1TXRYeGdhNkxUVDQzNDlrOG9zdEpF?oc=5"
+    "t": "Al Jazeera English: US military attacks LPG tanker in Gulf of Oman",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman?traffic_source=rss"
    },
    {
-    "t": "Semafor: War disruption delays Qatar's LNG expansion",
-    "url": "https://www.semafor.com/article/12/07/2026/war-disruption-delays-qatars-lng-expansion"
+    "t": "UKMTO: UKMTO #235 · Advisory · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#afc89810-489c-43b4-af10-574870b27980"
    },
    {
-    "t": "The National (via Google News): Middle East latest: US says F-16 fighter jet hit 'by friendly fire' in Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOakF5SDJhMkpCQ3MyUlA0TU9lRnVPYzlneEwtYm1IX001ZE14ellDd0pOcW50UEtXNFNMak9ObERNUHpvU3BJaVI4eDh0bjlyRWZoZDBQdTNlQy12WUNCMTZra1hZVmltbDB3eGhxNFNxQ2N5TEdUWFFnUFRqVWRfdjhWSUc1aTlULUFoQ25yWF9fQ08tMVE?oc=5"
-   },
-   {
-    "t": "BBC News: Fighter jet downed near Hormuz was 'friendly fire' incident, US military says",
-    "url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo?at_medium=RSS&at_campaign=rss"
-   },
-   {
-    "t": "Gulf News: Iran war: Why modern militaries still shoot down their own aircraft",
-    "url": "https://gulfnews.com/world/mena/iran-war-why-modern-militaries-still-shoot-down-their-own-aircraft-1.500773992"
+    "t": "gCaptain: U.S. Removes Eight Tankers From Sanctions List in Latest OFAC Review",
+    "url": "https://gcaptain.com/u-s-removes-eight-tankers-from-sanctions-list-in-latest-ofac-review/"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): US Military: Friendly Fire Downed Fighter Jet Near Strait of Hormuz",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPU3RMWktxM3lKc0ZqQklnNTBPbmFyc3NSbURaSk0tU2thY2pTZ3NmQURweDR2c3hDM3RqWnpQM2hHOGduSmkxczB6bnVGTm9tVWdtUDVVVFpMdnNzWTFKa2RSV2RKSzN5enJiNjVFeEhOODN5QmNPbXJMdGdSV0FWd01hMlllTjJweVBwcTVFSFZvQ3dKODBVQ3YzSmdEc1F6clFhQm43TQ?oc=5"
    },
    {
-    "t": "Gulf News: UAE residents' update: Houthi drone strikes Riyadh tower, US F-16 incident, Eisenkot's move and more",
-    "url": "https://gulfnews.com/uae/uae-residents-update-houthi-drone-strikes-riyadh-tower-us-f-16-incident-eisenkots-move-and-more-1.500773809"
+    "t": "Semafor: War disruption delays Qatar's LNG expansion",
+    "url": "https://www.semafor.com/article/12/07/2026/war-disruption-delays-qatars-lng-expansion"
    },
    {
-    "t": "Khaleej Times (via Google News): EGA’s Al Taweelah alumina refinery in UAE back at full production after Iran attack",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMk1BOTVzbWJ3a2hlSnNBU2hkMWlzWVN4Ulc5VnNZVjh5eUU5ZFZqNmVCOUJmaUFNb3dlalBBX1NtaXluMmN5UTNFSFJnMl9GV0plRG0yZG9XZ2UxOW1fdkxwWjFEbnBQbDFYZF9kblRQTHZ5YkM4aGtXLTBiZzltRmNaM0Y3cGMtNExmR25jaFRrSGIyZy1ycktUSXZHdENTOWhYOWJSTzQ3N3hyOGUwTnVrY29JWHVaZzRJ0gHDAUFVX3lxTE9kS2R0UXV2cVo1Q0czWGZ4b2JFemtaZi13QjUyWkd1NTRUd3RGb0ZNOHM3d1liaXJDZkNWQzd3RG0zQk1wOGNLa25WR0xLNnZXOXhiNlhzeGVmOFVaYWx6VDhsc3NBdDJxZURjQld6S1hDeWoxOGpoVlpLM1M2VXpRQXJubDBXMGEzQmRIdDFBLVZZSFFrUWEwVU9zRlp1a0ZRZDhLbjU0NE1aYXFXMEZCdW1kbnFBa2dsaXhRS3BOTkhibw?oc=5"
+    "t": "The National: UAE trade model remains strong despite being 'tested' this year",
+    "url": "https://www.thenationalnews.com/business/economy/2026/12/07/uae-trade-model-remains-strong-despite-being-tested-this-year/"
+   },
+   {
+    "t": "The National: Iran workers face inflation ‘tsunami’ as US blockade bites",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/12/07/iran-workers-face-inflation-tsunami-as-us-blockade-bites/"
+   },
+   {
+    "t": "Arab News (via Google News): Iranians turn on their leaders as war and blockade sink public mood to record lows, survey finds",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPekhCMTdkc3R4T3hZTW45ZUh6LUZVYXhQcFAyNXJFV2NJWURITzhpVlpHdFZPeFp3R1JIQVBUQ01oZ0RsRmN1NzlQZFRUa0JDT1VnM0J4a1VMd2EtUFdIT2ZFSno4cFBrb1NWcjJ3Zk9DTkJMNW4wdDBVemR1aHB5ektYZUp5V0NLWW5Fc3NwUkI1LUhheVFqSDhYX1hEV1cyWHoxSlNZVllRLXNwT1NLM1VqdmJBQk1IVFdIVHVqdWlOTWR3XzJmTVp4UkRfcldUdnJZQUdxOA?oc=5"
+   },
+   {
+    "t": "The National: Iran seeks to outsmart Western defences with hybrid missiles",
+    "url": "https://www.thenationalnews.com/news/2026/12/07/iran-seeks-to-outsmart-defences-with-hybrid-missiles/"
+   },
+   {
+    "t": "Gulf News: Middle East conflict: 10 key developments for UAE residents today, December 7, 2026",
+    "url": "https://gulfnews.com/world/gulf/middle-east-conflict-10-key-developments-for-uae-residents-today-december-7-2026-1.500774551"
+   },
+   {
+    "t": "Asharq Al-Awsat (via Google News): Israel’s Eisenkot Open to Attacking Iran, Party Says",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNXp2WXBOdU9aeTVZbWFKajlTQnptVjNVZ09BalJZZjkwV1lPZ18zVENlbllhMDlfOW5WZkhOOHRzSjdraG5ObGd4RGlfUHl2em42NUdyVm0wNUNQX3Q3T3lnM0RfbnR6TDA5WVNJRFRkbFdrdlpBU0RZdG44dXhkZ0g1Y0QyM2N4M3U0SmRGWHV6ZzU4aVN6cUpzYjRTdw?oc=5"
    },
    {
     "t": "Al-Monitor: Explainer-Israel's Netanyahu closer to losing power but rival Eisenkot still faces hurdles",
@@ -244,72 +249,28 @@
     "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-seeks-expand-support-after-announcing-new-government"
    },
    {
-    "t": "Bloomberg (via Google News): Eisenkot Says He Has Coalition to Oust Netanyahu as Houthi Drone Hits Riyadh",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYmZLdU5TaWNNMEZFRkZIOGRpUkZsZDctLVRKakR4MndHa2UwcHpaWHBraklRaWxwU24yR19udW9vSkJYTnQ2ME1Cby1tV0JlNkpDdG9SNXd2OVN3ak1iYURpT24zUHdoZU9hWUt2SUF4Yi12SGRrYnU3OHdsZktUcjlEZGZ4ZVpNM0g2dHRMUThxS2VLSnJ3dnNBNFd1N1ZIbnZQMFZxM0ExajZlTkhxMGdn?oc=5"
-   },
-   {
     "t": "Al Jazeera English: Eisenkot’s party says he is open to new Israeli-US attack on Iran",
     "url": "https://www.aljazeera.com/news/2026/12/7/eisenkots-party-says-he-is-open-to-new-israeli-us-attack-on-iran?traffic_source=rss"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Israel’s Eisenkot Open to Attacking Iran, Party Says",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNXp2WXBOdU9aeTVZbWFKajlTQnptVjNVZ09BalJZZjkwV1lPZ18zVENlbllhMDlfOW5WZkhOOHRzSjdraG5ObGd4RGlfUHl2em42NUdyVm0wNUNQX3Q3T3lnM0RfbnR6TDA5WVNJRFRkbFdrdlpBU0RZdG44dXhkZ0g1Y0QyM2N4M3U0SmRGWHV6ZzU4aVN6cUpzYjRTdw?oc=5"
+    "t": "Arab News (via Google News): Yemen’s military says it carried out 507 strikes on Houthis in 24 hours",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNUGVMVGw0MG5MaWFjNk9sRGFjamJYYV9PaEdZTnAxYzJjSjF3Z215aUN0c0FYdmlTbFhqUmpaSFh2V1lfaWt2YThubnN3cENiYzFUb2ZwblVCQVU0R2ZZMmFjRmU1VWxnTEtNWW9Db0dncmdTZkdmY2wtYzZiQ05JSUdGRmtTVXFUM1gzbU5WbHVKVzZrbkRXV2t6NTRyYmduNVBxSERReGtBY2VpVXA4RXdLVUh0UmxnOFBXYWFB?oc=5"
    },
    {
-    "t": "Gulf News: Did Eisenkot rush to form a government to prevent a US-Israeli strike on Iran?",
-    "url": "https://gulfnews.com/world/mena/did-eisenkot-rush-to-form-a-government-to-prevent-a-us-israeli-strike-on-iran-1.500774070"
+    "t": "Arab News (via Google News): Houthi drone targeted UK carrier: Report",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbmw3R3hyLUFYUk5qLThTOTdyejdWYzNwQi1tN09XVDR3MUt3QmtxREtqaGJmbmVpRThpVHRzUUdwRHJMbjVCV0hFNWlJeldwQzdyNDBWc1cyMXloNnRVdnpqQ3BJNEFuT0tyZDBXMFBWLUYzZXY4SjZhUzRpWE9uTGtHU2JqaUxBQWc3aA?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Eisenkot would support joint US-Israeli attack on Iran: party",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQWFsSTRqTXdfYWJnOFkxbFpvY0xxMGhYUHhabndaY1B1eUpNOTcwMWRmcTJhLXAzaVFvdUpzeVNUbWVHWERMYmVaZklLQ011Q2NpZjdzZUdPazRaZ0NDcXhGQmdiX2wwbWtmQ01nSmV6bEJiTXdCY0lhZDhOM2w4NzVlNlpfNlpOZ19OUm5sRVA1bG1QaE5tcWZXVEM0OXUyRmNMektSQkc?oc=5"
+    "t": "Maritime Executive: HMS Prince of Wales Sailed Through Houthi Drone Attack",
+    "url": "https://maritime-executive.com/article/hms-prince-of-wales-sailed-through-houthi-drone-attack"
    },
    {
-    "t": "Gulf News: Israeli defence minister accuses Eisenkot of rushing to form government to block Iran attack",
-    "url": "https://gulfnews.com/world/mena/israeli-defence-minister-accuses-eisenkot-of-rushing-to-form-government-to-block-iran-attack-1.500774032"
-   },
-   {
-    "t": "Al Jazeera English: Israeli air strike in Gaza kills at least two Palestinians",
-    "url": "https://www.aljazeera.com/news/2026/12/7/israeli-air-strike-in-gaza-kills-at-least-two-palestinians?traffic_source=rss"
-   },
-   {
-    "t": "The Washington Post (via Google News): Israel says it killed senior Hamas leader in Gaza strike",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZHA3bF9qQ09VWVNfTXhCZ0tBTXB5WWtJM0R1RlNsNm1IX1hQSkdOXy1EdDRwWnpnWmxYOXRLM19sekhVazJxVWtXbzRicVFzUVpxMVE4WmZ2a0E4XzBWS1dlQjdtY0FmRlNUMDNvM2FUQk9HSTZERVJhM1hlYzYyM25HRHdjYWRrel9Zc29MakJrNGwydU1IR2FwV21KN0ltNjdoeA?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Coalition: Farasan Island Power Generation Plant Attacked by Houthi Militia",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYUVuS3dhNkJ6QXgyU0o5Q0lvN0ZBRXJxUFo4d1RHVlFrcDVvT1FsUTZOR0FpNmJwd3h3cHhSNE94aXRHUU43ZWRJQU9MeGFSUDFEdHBGQlBJandSa0laVTFRQVZuZFZjeVdaZTVXcFNORnV5ZUdjNFJ3NWpOSDJmWmdIejhVdm1nX0N3czluaDNyMktFMGxUbHBYZWZ3TnRVMkU2RGhRZ1FJMUNhdWJUdA?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Bahrain, MWL and GCC Chief Condemn Houthi Attack on Riyadh Office Tower, Call for Action",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRm1xSXk0NVR0cGZObWowOFl0Mkx5T2FPZElzc042anJXX191eldvSXRwVnZjdm8xNUtTZlNuOXZhY19EaTliMHJYTU1iUzdtZF9lLTZDczhwcThIaFYxbnhGUDYwbUZWRGhQaGdKSEVQelNTQ1FMVzJNTHNnV1g4MnVTR1FZTlk3TWJLSjduQ1lYeUtkTjRuT0QzT29ybS1iZzlhQjhWdGJEUDJtSVFqdXpBclk1WDBXdS1B?oc=5"
-   },
-   {
-    "t": "France 24: Lebanon: Hezbollah supporters block Beirut airport road",
-    "url": "https://www.france24.com/en/video/20261207-lebanon-hezbollah-supporters-block-beirut-airport-road"
-   },
-   {
-    "t": "The National: Iran workers face inflation ‘tsunami’ as US blockade bites",
-    "url": "https://www.thenationalnews.com/news/gulf/2026/12/07/iran-workers-face-inflation-tsunami-as-us-blockade-bites/"
-   },
-   {
-    "t": "Al Jazeera English: Iran’s FM: Blockade and sanctions are cost to pay for our sovereignty",
-    "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/6/irans-fm-blockade-and-sanctions-are-cost-to-pay-for-our-sovereignty?traffic_source=rss"
-   },
-   {
-    "t": "The National: Iran's Araghchi believes Hezbollah is not in a position to decide to disarm",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/07/irans-araghchi-believes-hezbollah-is-not-in-a-position-to-decide-to-disarm/"
+    "t": "Al Jazeera English: Sudan’s army chief demands RSF disarm and UAE end its support",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/sudans-army-chief-demands-rsf-disarm-and-uae-end-its-support?traffic_source=rss"
    },
    {
     "t": "The National: Sudan's military moves troops into Blue Nile region to counter RSF offensive",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/07/sudans-military-moves-troops-into-blue-nile-region-to-counter-rsf-offensive/"
-   },
-   {
-    "t": "Al Jazeera English: HRW accuses UAE of training Colombian fighters in Sudan: What we know",
-    "url": "https://www.aljazeera.com/news/2026/12/7/hrw-accuses-uae-of-training-colombian-fighters-in-sudan-what-we-know?traffic_source=rss"
-   },
-   {
-    "t": "Al-Monitor: UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
-    "url": "https://www.al-monitor.com/originals/2026/12/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says"
    }
   ]
  },
