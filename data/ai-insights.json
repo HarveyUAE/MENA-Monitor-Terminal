@@ -1,51 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T11:16:40Z",
- "expiresAt": "2026-12-08T14:16:40Z",
+ "generatedAt": "2026-12-08T12:15:54Z",
+ "expiresAt": "2026-12-08T15:15:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Strait of Hormuz tanker attacks elevate Gulf security risks",
+   "headline": "Lebanese Political Tensions and Potential Qatari Mediation",
    "what": {
-    "text": "IranWire reported the IRGC claimed three tankers hit mines in the Strait of Hormuz, while Seatrade Maritime News reported Qatar condemned an attack on an LNG carrier as a dangerous escalation.",
+    "text": "Asharq Al-Awsat reported Hezbollah escalated protests against Lebanon's government while keeping cabinet seats, as Naharnet reported on whether Qatar will mediate between the group and the state.",
     "refs": [
-     3,
-     4
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If attacks against commercial vessels broaden, regional states could be drawn into wider conflict or face severed maritime transit channels, according to Gulf News.",
+    "text": "If domestic demonstrations intensify without mediated talks, cabinet cohesion in Beirut could weaken further, potentially hampering state governance.",
     "refs": [
-     1
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Official naval advisories and regional security statements regarding transit defense in the Gulf, as reported by Gulf News and Seatrade Maritime News.",
+    "text": "Official statements from Beirut, Hezbollah, or Qatari officials regarding any mediation initiative or cabinet proceedings.",
     "refs": [
-     1,
-     4
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Gulf crude surplus cushions oil prices against tanker risks",
+   "headline": "Strait of Hormuz Tanker Strikes and European Gas Surge",
    "what": {
-    "text": "Hellenic Shipping News and Reuters reported oil prices eased or held steady, as strong Persian Gulf crude exports and surplus worries outweighed escalating tanker attacks in the Middle East.",
+    "text": "Investing.com reported European gas surged after Hormuz mines and an LNG tanker strike, while Lloyd's List reported that Sinokor and Nakilat vessels were struck in Hormuz.",
     "refs": [
-     0,
+     1,
      2
     ]
    },
    "why": {
-    "text": "If Persian Gulf oil export volumes remain resilient, sustained supply may continue to counteract geopolitical risk premiums from shipping disruptions, according to Hellenic Shipping News.",
+    "text": "If attacks on tankers in Hormuz persist, global energy supply flows could tighten further, potentially elevating liquefied natural gas import costs.",
     "refs": [
-     0
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Upcoming export volume tallies and shipping transit notices to determine if crude surplus conditions sustain price stability, monitored by Reuters and Hellenic Shipping News.",
+    "text": "Subsequent shipping damage assessments or transit announcements from Gulf maritime authorities and commercial operators.",
     "refs": [
-     0,
+     1,
      2
     ]
    }
@@ -53,34 +55,28 @@
  },
  "sources": [
   {
-   "url": "https://www.hellenicshippingnews.com/oil-slips-for-4th-straight-session-as-resilient-gulf-exports-weigh/",
-   "title": "Oil slips for 4th straight session as resilient Gulf exports weigh",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-08T11:00:33Z"
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVjNvOFpXclZJLWRaVTJPZ0oxWUVva3MtdXZhNkFCejF0RkxaVWF2WVpSN09pbExsRTREcFZQWXE0OG5ObGhGN2dZeHRNVnM2N3dMSk9nejdaSHg0YkxUUFhKWk15eVVRZTVhY0Nnbk1zQzliTkN6Tlo3WUJRMk1OdEt3cUNfNzJha250S0FuV3F3VDVfSTR2WG5Ec3ROSFE?oc=5",
+   "title": "Will Qatar mediate between Hezbollah and Lebanese state?",
+   "publisher": "Naharnet (via Google News)",
+   "publishedAt": "2026-12-08T12:11:00Z"
   },
   {
-   "url": "https://gulfnews.com/world/gulf/qatar/could-iran-s-tanker-attacks-draw-gulf-states-into-the-conflict-1.500775396",
-   "title": "Gulf tankers under attack from Iran: Is the war entering a dangerous new phase?",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-08T10:56:45Z"
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWEdJTnBiTEdBS00tWmhWeUR6clRHekFhamZUZ0RkS0I5dWJlZkRrNnl4TDhDX2plWTIyV1JTeThjVnRNWXYxdnY4ZUt5RlZmSmQ2QlVBenNmZUI3TUlfRHhIaWxoUUlwRHdOaTNZWndKLVF2X3BDdG5LUkhDS0IzNE9OUzhCNS1D?oc=5",
+   "title": "Sinokor and Nakilat vessels struck in Hormuz",
+   "publisher": "Lloyd's List (via Google News)",
+   "publishedAt": "2026-12-08T12:05:08Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
-   "title": "Oil prices steady as surplus concern outweighs Hormuz shipping risk",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-08T10:30:31Z"
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObTZ5T1hzV0w3YWE0TXRLcDA2OFRBdjZORnVFWVZUcERYUVZHS05pTldFcHpaS3JRcWIxSDhFRlBaUjM1YmNhNzYtZjVUYU5sSTBYOEVKWlBRTlYtbnZLaFFqX25WNlNMQnRSN0hUSWdfSjh5RHNtREM5WTltNFhZNFpIUTd5QWNnR2pvVUdBX0ZBMFJfeXNNV29faG1EZVpYajZiX014Zld2OThkam00TUNxZHBEVFE?oc=5",
+   "title": "European gas surges after Hormuz mines and LNG tanker strike",
+   "publisher": "Investing.com (via Google News)",
+   "publishedAt": "2026-12-08T12:03:04Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNclEwWEpvRFZBN1hJeUoxTkFLR3hDY000bnlhOFJHVlg3SWUwMHhlTlpWdnpXMXNBdThmY3NNNWd5XzNNTkUwc3FueVVuazQzVllNcURrNFBwa2djSXByZDZnUjZqM25Qb0pSOGJ0NU91ZjVZSWktN3Z4MldNMVFEWUdKbFlNYTJzOGdCbS1hTjR5MERaNnYtOFJ6bFYzVkJRdGZNTDllQXN2SldlREE?oc=5",
-   "title": "IRGC Says Three Tankers Exploded After Hitting Mines in Strait of Hormuz",
-   "publisher": "IranWire (via Google News)",
-   "publishedAt": "2026-12-08T10:16:14Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZnBBSUozSlQ1aE0xYy1idm9TblE3ZEV0YU9FYzlFeUdzQVEwREZPMHdFSXRYOExqb09VYzhJTVR2OGRxWVlhMkx5VzBzczIwdHVOQ2VrVmdpQ0gwSHp6UXFxaS02WGdoVjlLWE5RZFJ2VmZvTE9YNFl3MDVPcnhpV195Ymg1QXQ5R1ctVDAzbjczcHRTLTlWN1dnVjJhajlZN1k5dUoxbGhFUDJubWc?oc=5",
-   "title": "Qatar calls attack on LNG carrier Umm Slal a ‘dangerous escalation’",
-   "publisher": "Seatrade Maritime News (via Google News)",
-   "publishedAt": "2026-12-08T09:13:32Z"
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdVZsMWd0R20zZUlSdWF1SllLdWlnWEdLOWdmZHdwaGhERmp5XzNiU3JLSFJ5TFlJTEtHaUtDcmtmT1NOVjVUZnJjQW5McGFKZDh2X0g3OFQxTkRMLWVZRDg5bGx3RklTMGlkTTlLWDZnMUJQYXQ0OXUzN0dyYnVNUmhYejJFZnlBaE5YV3AzR1d4Q243N3dRNUNyUUUwbHVZQmk0TDc0QWZ6bFpHX2loZjlWV1BOQVNxdnVsd1R1OA?oc=5",
+   "title": "Hezbollah Escalates Street Protests Against Lebanese Govt While Clinging to Its Cabinet Seats",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-08T11:42:42Z"
   }
  ]
 }
