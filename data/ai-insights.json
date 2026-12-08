@@ -1,94 +1,86 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T09:46:10Z",
- "expiresAt": "2026-12-08T12:46:10Z",
+ "generatedAt": "2026-12-08T11:16:40Z",
+ "expiresAt": "2026-12-08T14:16:40Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Syria Shifts Post-Assad Alignments Amid Regional Friction",
+   "headline": "Strait of Hormuz tanker attacks elevate Gulf security risks",
    "what": {
-    "text": "i24NEWS reported US envoy Barrack called Syria a partner in countering Iran-backed threats, while Ahram Online reported Syria's president vowed to rebuild the nation.",
+    "text": "IranWire reported the IRGC claimed three tankers hit mines in the Strait of Hormuz, while Seatrade Maritime News reported Qatar condemned an attack on an LNG carrier as a dangerous escalation.",
     "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If Damascus expands cooperation against Tehran-aligned influence, it could alter regional security dynamics as Hezbollah seeks allies for escalation, reported by L'Orient Today.",
-    "refs": [
-     2,
+     3,
      4
     ]
    },
+   "why": {
+    "text": "If attacks against commercial vessels broaden, regional states could be drawn into wider conflict or face severed maritime transit channels, according to Gulf News.",
+    "refs": [
+     1
+    ]
+   },
    "watch": {
-    "text": "Diplomatic statements or bilateral announcements between Damascus and Washington on security partnership and reconstruction could signal further policy shifts.",
+    "text": "Official naval advisories and regional security statements regarding transit defense in the Gulf, as reported by Gulf News and Seatrade Maritime News.",
     "refs": [
      1,
-     2
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Strike Heightens Maritime Transit Risks",
+   "headline": "Gulf crude surplus cushions oil prices against tanker risks",
    "what": {
-    "text": "The Defense Post reported an LNG tanker caught fire from a projectile in the Strait of Hormuz, while Asharq Al-Awsat reported Qatar accused Iran of targeting the vessel.",
+    "text": "Hellenic Shipping News and Reuters reported oil prices eased or held steady, as strong Persian Gulf crude exports and surplus worries outweighed escalating tanker attacks in the Middle East.",
     "refs": [
      0,
-     3
+     2
     ]
    },
    "why": {
-    "text": "If projectile attacks threaten Gulf waterways, commercial energy flows and cargo shipping could face heightened transit disruption, with UKMTO also reporting an attack in the Gulf of Aden.",
+    "text": "If Persian Gulf oil export volumes remain resilient, sustained supply may continue to counteract geopolitical risk premiums from shipping disruptions, according to Hellenic Shipping News.",
     "refs": [
-     3,
-     5
+     0
     ]
    },
    "watch": {
-    "text": "Future incident advisories from UKMTO and official updates from Qatari authorities concerning navigation in the Strait of Hormuz will provide indicators of maritime security.",
+    "text": "Upcoming export volume tallies and shipping transit notices to determine if crude surplus conditions sustain price stability, monitored by Reuters and Hellenic Shipping News.",
     "refs": [
-     3,
-     5
+     0,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50c09uUjQ0TWljUzJnMFRQLU9uMHVFcWNWQ2k4Y1B2OFVuYk5wQjJHUzVjT3hLZlBkZng5X2E1MnVOcU5SeWdXcnBRNTFEd1NoTGhMXy05WTF1WnVTUF9PRHZ1eW5hSEdCNnlrZnp5b0U?oc=5",
-   "title": "LNG Tanker Set Ablaze by Projectile in Strait of Hormuz",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-08T09:28:46Z"
+   "url": "https://www.hellenicshippingnews.com/oil-slips-for-4th-straight-session-as-resilient-gulf-exports-weigh/",
+   "title": "Oil slips for 4th straight session as resilient Gulf exports weigh",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-08T11:00:33Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ0VtdHQxM1ZJUlhyZVNpWnMtTlV5ZjBDQnNIRDFsZ3cxSWVORE9KM1diQTByUVNQc1NYdVUyMldSSGVsNlpWRWRxSGpHNnNiaW1aQjFzdEN0LXgybmIxWEFGV0Uwblo0RVFEM0RGYzNrQnR5djJnYTA0aTEzUDZOWU5kZE83OUplQjFaVmZfRzB6aGhzR1o2UzJFVWR0VlltVTlfVXQxQ29qZk15RzgyTXhpR3lYZWljb0hHZQ?oc=5",
-   "title": "Syria president vows to rebuild country, two years after Assad's fall - Region - World",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-08T09:26:55Z"
+   "url": "https://gulfnews.com/world/gulf/qatar/could-iran-s-tanker-attacks-draw-gulf-states-into-the-conflict-1.500775396",
+   "title": "Gulf tankers under attack from Iran: Is the war entering a dangerous new phase?",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-08T10:56:45Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPakdjM1JBSDBjRUdOUmU5Vy1FTmZYMlNBVjN5aURMX0pwTW42SkYtWGNLTzZFZHVHVno3MkJ6U1JMWkdYRVk2UVF1Qy1UWVRRX0NQcjMxbVBPalhjZTVzNTI3cVRXbDJjRzVyT2d6X0MwVG0xNFUycTRyd0RxUDJnNFNvY0VpMVRxWTI4RmxsTHlwbmdhZ053ckRjWlNPOGZHVFRRc2xpdTNjN29yVnhacUFCWDVFeHhrTWJPYVUwbHBhZEVVUFlRWXZjU3FmUlptRW03Mm0wN3FIR09KUGp3aFhpNWVldEk1YWUxaHJ3?oc=5",
-   "title": "Two years after Assad's fall, US envoy Barrack says Syria is now a partner in countering Iran-backed threats",
-   "publisher": "i24NEWS (via Google News)",
-   "publishedAt": "2026-12-08T09:20:38Z"
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
+   "title": "Oil prices steady as surplus concern outweighs Hormuz shipping risk",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-08T10:30:31Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUHdvSnppV2ZWVjBLSndZR1Vhc1VVbGdwMUkySURraWZXWDVLYnN3V240RURraVl2MDUxX2RIQWQ5RXNQandKVHZHRklrM2ZES1V3VGtvd3hDc2hINy1mVmJpQnpvYnk4RzhGV1VqNEtoRmxWVFdKb01LeWxtQjQ4X1F1a3lqbjRRUmFCWlc2cXBySGFKbVlMc0xSME1iMWthcldTX0owXzJJMmQzLXlpMncwYzA?oc=5",
-   "title": "Qatar Says Iran Targeted LNG Tanker in ‘Dangerous Escalation’",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-08T09:12:46Z"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNclEwWEpvRFZBN1hJeUoxTkFLR3hDY000bnlhOFJHVlg3SWUwMHhlTlpWdnpXMXNBdThmY3NNNWd5XzNNTkUwc3FueVVuazQzVllNcURrNFBwa2djSXByZDZnUjZqM25Qb0pSOGJ0NU91ZjVZSWktN3Z4MldNMVFEWUdKbFlNYTJzOGdCbS1hTjR5MERaNnYtOFJ6bFYzVkJRdGZNTDllQXN2SldlREE?oc=5",
+   "title": "IRGC Says Three Tankers Exploded After Hitting Mines in Strait of Hormuz",
+   "publisher": "IranWire (via Google News)",
+   "publishedAt": "2026-12-08T10:16:14Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSHFvaWpHVDVYc1JUNmdKdS1aN0VZeDJ0bDNqbkRGdHY2Qmo2akJyTlZPenM0LW8ydHVqQk5nOWo1SjJfUlBROW8zUENXbktUQ2pWRGJodHpGS2JfakppYnFncjFEdU4wQlZTRXAwSENLZEZKVENSdGd0UmVVUW5lYTVmRlp4cjJfSEl2ZnVqN3IzSXVBNnJiSnF5T3Z3NlM3SXJtb1lFTWQ0UzRRV0Rwckp0djk3U29vX0JpWlNR?oc=5",
-   "title": "Hezbollah seeks allies for escalation with uncertain political gains",
-   "publisher": "L'Orient Today (via Google News)",
-   "publishedAt": "2026-12-08T09:09:55Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#3df5d95d-b102-4b32-864b-661c9dd8452b",
-   "title": "UKMTO #238 · Attack · Gulf of Aden",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-08T08:52:42Z"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZnBBSUozSlQ1aE0xYy1idm9TblE3ZEV0YU9FYzlFeUdzQVEwREZPMHdFSXRYOExqb09VYzhJTVR2OGRxWVlhMkx5VzBzczIwdHVOQ2VrVmdpQ0gwSHp6UXFxaS02WGdoVjlLWE5RZFJ2VmZvTE9YNFl3MDVPcnhpV195Ymg1QXQ5R1ctVDAzbjczcHRTLTlWN1dnVjJhajlZN1k5dUoxbGhFUDJubWc?oc=5",
+   "title": "Qatar calls attack on LNG carrier Umm Slal a ‘dangerous escalation’",
+   "publisher": "Seatrade Maritime News (via Google News)",
+   "publishedAt": "2026-12-08T09:13:32Z"
   }
  ]
 }
