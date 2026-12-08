@@ -1389,6 +1389,76 @@
     "text": "Watch for official US Treasury notices identifying specific vessels, owners, and jurisdictions tied to the sanctioned shipping network.",
     "refs": []
    }
+  },
+  "cdd33943d194e43c85ac": {
+   "evidenceVersion": "d1f93b90fe63a43a8f54",
+   "generatedAt": "2026-12-08T16:16:10Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that the United States is lifting sanctions on parts of Iran's shadow fleet, while experts caution the move could benefit oil-exporting countries without significantly lowering energy prices.",
+    "refs": [
+     "fa9dc5fd281bd23cce94"
+    ]
+   },
+   "why": {
+    "text": "The decision could alter sanctions screening lists for maritime shipping and may impact oil exporters' revenues, though it may not provide substantial relief to energy markets.",
+    "refs": [
+     "fa9dc5fd281bd23cce94"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official US regulatory updates confirming which specific vessels are delisted from sanctions.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Experts cited by Al Jazeera English note that delisting Iranian shadow fleet vessels could benefit oil exporters without significantly lowering energy prices, which may bear on front-month crude benchmarks.",
+     "refs": [
+      "fa9dc5fd281bd23cce94"
+     ]
+    },
+    "indicator": "Brent front-month"
+   }
+  },
+  "a8353f762f07be43d3f8": {
+   "evidenceVersion": "a2468ff7533e2131f4c1",
+   "generatedAt": "2026-12-08T16:16:10Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that the US Treasury Department unveiled new sanctions targeting Iran's oil exports as top Treasury official Bessent warned of a \"reckoning\" for Tehran.",
+    "refs": [
+     "ee504906dca906f28065"
+    ]
+   },
+   "why": {
+    "text": "The measures could intensify compliance risks for maritime shippers and potentially disrupt illicit or gray-market petroleum trade involving Iranian crude.",
+    "refs": [
+     "ee504906dca906f28065"
+    ]
+   },
+   "watch": {
+    "text": "Official Treasury designations detailing the specific entities, vessels, and networks targeted under the new sanctions package.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "New US sanctions targeting Iran's oil exports may affect regional crude export flows [ee504906dca906f28065].",
+     "refs": [
+      "ee504906dca906f28065"
+     ]
+    },
+    "indicator": "Gulf crude exports (Kpler)",
+    "trigger": {
+     "date": "2026-12-15",
+     "label": "Approx.: Iran's crude export revenue projected to reach zero by mid-December (OilPrice); risk of a declared convoy against the blockade"
+    }
+   }
   }
  }
 }
