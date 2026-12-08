@@ -1606,6 +1606,45 @@
     },
     "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
    }
+  },
+  "ef6e872d7f64e0340bc5": {
+   "evidenceVersion": "dfc7e35c029c9eb99c7c",
+   "generatedAt": "2026-12-08T22:00:59Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, Iran is mounting almost daily missile and drone attacks against shipping near the Strait of Hormuz, threatening the recovery of Persian Gulf oil and gas flows.",
+    "refs": [
+     "24d76027bc9399471c78"
+    ]
+   },
+   "why": {
+    "text": "Persistent attacks could disrupt regional energy flows and may increase transit risks and security costs for commercial vessels operating in the Persian Gulf.",
+    "refs": [
+     "24d76027bc9399471c78"
+    ]
+   },
+   "watch": {
+    "text": "Watch for confirmed vessel strikes, transit rerouting, or escort announcements in the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR",
+     "BH",
+     "IQ",
+     "KW",
+     "QA"
+    ],
+    "note": {
+     "text": "gCaptain reports that Iranian drone and missile strikes against shipping near the Strait of Hormuz are occurring almost daily [24d76027bc9399471c78].",
+     "refs": [
+      "24d76027bc9399471c78"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
