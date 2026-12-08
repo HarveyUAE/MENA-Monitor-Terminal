@@ -1,59 +1,71 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T20:45:53Z",
- "expiresAt": "2026-12-08T23:45:53Z",
+ "generatedAt": "2026-12-08T22:03:01Z",
+ "expiresAt": "2026-12-09T01:03:01Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Faces Standoff Over Judicial Action on Hezbollah Case",
+   "headline": "Lebanese Strike Call Follows Presidential Stand on Hezbollah Weapons",
    "what": {
-    "text": "Arab News reported President Aoun signed a decree referring an explosives case to the Judicial Council, as Al-Monitor reported Hezbollah called for a nationwide strike after Aoun vowed no retreat.",
+    "text": "Al-Monitor and The New Arab report Hezbollah called a nationwide strike after President Joseph Aoun stated there is no going back on sending a weapons case to the Judicial Council.",
     "refs": [
      1,
-     2
+     3
     ]
    },
    "why": {
-    "text": "If street protests spread, Lebanon could face deepening political gridlock and security confrontations between state institutions and Hezbollah supporters.",
+    "text": "If protests escalate, Lebanon could face heightened domestic unrest and political gridlock that complicates state authority and judicial actions regarding armed factions.",
     "refs": [
      1,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Public turnout in the called Wednesday strike and next notices from the Judicial Council will indicate whether the government enforces the judicial referral.",
+    "text": "Participation in the called general strike and further judicial proceedings by Lebanon's Judicial Council will show whether the government maintains its stance.",
     "refs": [
      1,
-     2
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Gulf Shipping Faces Security Push After Tanker Attack and US Meeting",
+   "headline": "US Invites Industry to London Talks as Gulf Maritime Incidents Persist",
    "what": {
-    "text": "The Peninsula reported Qatar notified the UN after Iran targeted gas carrier Umm Slal, while Bloomberg reported the US called a London meeting with Gulf producers and shippers to protect regional energy flows.",
+    "text": "Bloomberg reports the US invited traders, Gulf producers, and shippers to London to discuss energy flows, as The Peninsula reports Qatar notified the UN that Iran targeted its LNG carrier.",
     "refs": [
-     0,
-     3
+     2,
+     4
     ]
    },
    "why": {
-    "text": "If tanker targeting threatens Gulf maritime lanes, commercial shipping risks and supply arrangements could alter trade routes and prompt joint security measures.",
+    "text": "If Persian Gulf vessel attacks continue, energy transit risks may keep global shipping costs elevated despite diplomatic and trade initiatives to safeguard maritime lanes.",
     "refs": [
      0,
-     3
+     4
     ]
    },
    "watch": {
-    "text": "Statements from the London maritime gathering and any UN Security Council response to Qatar's letters will show international steps to safeguard regional flows.",
+    "text": "Readouts from the London stakeholder meeting and any UN Security Council action following Qatar's letters will signal future protection measures for regional fuel transit.",
     "refs": [
-     0,
-     3
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.bloomberg.com/news/videos/2026-12-08/bloomberg-businessweek-daily-12-8-2026-video",
+   "title": "Oil Fluctuates on Waning Risk Appetite",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-08T21:28:13Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/no-going-back-hezbollah-weapons-case-lebanons-aoun-says",
+   "title": "'No going back' in Hezbollah weapons case, Lebanon's Aoun says",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-08T20:58:27Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPdE8wN3VsUHp5WnotaldacTV6WVMyMVNoOFl1RTdDT2YxZk9ZWHVIZVUxTTBDT2RXbWladVkwT3pENWwwZ0k3d0x3Y1FVamwyZGNLUjNtOFlyNkd3Nkl2blQ4ZTBuTU5CU2JDRU1ab2pYdllRNzN3YWotRUdUNUN5SUtRVVFKTWloVHNCdmt2WVpDWklodEVmdllucFdBXzFfcFd3Zi1GOEd0bnVhd0d2WnpwUTFMVENoYi1mUVlsZklJR0x0YlpfVmxnTW1KNmJFN1RmeXJlTFkyb0YwZG1kdHNrTnZIYUZzeExuRGo2OU83MkFZd2NRWjlRRzdYbWpCdldTNmw5M1k0U1FKaWwtVjlzWlRldVVkYVRnd25wMjNreEo3SWlYNXc2dFBsenc?oc=5",
    "title": "Qatar sends two identical letters to the United Nations and the Security Council regarding targeting of Qatari gas carrier “Umm Slal” by Iran",
@@ -67,14 +79,8 @@
    "publishedAt": "2026-12-08T20:30:27Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPelhCdVRGWjFJNmlqV2dVZDk0dVpmcFk4NkdWQ2JHMVZtNUgtUjhNQXdFeFN6NktONWV2SU9OMlFma3NxUkktU2JkTzJNTWo3OGJMZk8wM2d5dFQ2ZHhqWmRLSlpnOFhxeWJGVm5vVHYtZGVwU3dVODB2b29DQjZrcmVHT2ljNzk4TE5FNWpreDJqc0hlaXVneXhXWUtNWHQwdU9mcHVEWS1ncTRtUEJHRzJVclE0Mkk?oc=5",
-   "title": "Aoun signs decree sending Hezbollah explosives case to Judicial Council",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-08T20:05:16Z"
-  },
-  {
    "url": "https://www.bloomberg.com/news/articles/2026-12-08/us-invites-oil-traders-to-discuss-boosting-mideast-energy-flows",
-   "title": "US Invites Oil Traders to Discuss Boosting Mideast Energy Flows",
+   "title": "US Invites Oil Traders to Talk Boosting Mideast Energy Flows",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-08T20:01:42Z"
   }

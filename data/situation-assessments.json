@@ -1461,40 +1461,26 @@
    }
   },
   "5f99ac902ace0314ec5d": {
-   "evidenceVersion": "84a2eb608df22634b2a6",
-   "generatedAt": "2026-12-08T17:01:32Z",
+   "evidenceVersion": "d06f972285a8f09a9b63",
+   "generatedAt": "2026-12-08T22:03:01Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "Al-Monitor reported that US Treasury Secretary Scott Bessent stated Iran's economic collapse is accelerating under US pressure, as Washington imposed fresh sanctions targeting oil shipping networks.",
+    "text": "Al-Monitor reported that US Treasury Secretary Scott Bessent said Iran's economic collapse is accelerating under US pressure, as Washington imposed fresh sanctions targeting oil shipping.",
     "refs": [
+     "c8cdeaa4e0aed6a72677",
      "ec41cac826638e213103"
     ]
    },
    "why": {
-    "text": "New designations against oil transport networks may heighten compliance and screening obligations for maritime operators and could further constrict petroleum movements.",
+    "text": "The measures could disrupt oil transport networks and may increase sanctions screening requirements for maritime and energy operators.",
     "refs": [
+     "c8cdeaa4e0aed6a72677",
      "ec41cac826638e213103"
     ]
    },
    "watch": {
-    "text": "Specific vessels, shipping entities, and maritime intermediaries identified by the US Treasury in the latest sanctions action.",
+    "text": "Watch for official US Treasury notices detailing the specific shipping entities and vessels targeted by the designations.",
     "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "6 Dec 2026",
-    "countries": [],
-    "note": {
-     "text": "Additional US sanctions on oil transport networks could further depress tracked crude export flows, as reported by Al-Monitor.",
-     "refs": [
-      "ec41cac826638e213103"
-     ]
-    },
-    "indicator": "Gulf crude exports (Kpler)",
-    "trigger": {
-     "date": "2026-12-15",
-     "label": "Approx.: Iran's crude export revenue projected to reach zero by mid-December (OilPrice); risk of a declared convoy against the blockade"
-    }
    }
   },
   "c3624ec7c640a5179c9f": {
