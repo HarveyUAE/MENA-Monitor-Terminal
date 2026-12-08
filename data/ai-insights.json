@@ -1,88 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T16:31:11Z",
- "expiresAt": "2026-12-08T19:31:11Z",
+ "generatedAt": "2026-12-08T17:31:24Z",
+ "expiresAt": "2026-12-08T20:31:24Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US Sanctions and Maritime Strikes Escalate Regional Gulf Tensions",
+   "headline": "Gulf States Condemn Iranian Tanker Attack Amid US Warnings",
    "what": {
-    "text": "Bloomberg reported the US is expanding Iran sanctions amid naval blockade risks, while Gulf News reported an Iranian attack on a Qatari LNG tanker.",
+    "text": "Qatar and Saudi Arabia condemned an Iranian strike on the gas tanker \"Um Salal\", according to Middle East Eye and Asharq Al-Awsat.",
     "refs": [
      2,
-     3
+     4
     ]
    },
    "why": {
-    "text": "If tightening US restrictions provoke further strikes on regional energy assets, American forces warned of a devastating response that could widen conflict.",
+    "text": "If commercial tanker targeting persists, shipping security in Gulf waters could deteriorate and prompt military escalation, according to Bloomberg and Asharq Al-Awsat.",
     "refs": [
-     0,
-     2
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Official announcements from the US Treasury on sanctions enforcement and statements by Gulf governments on regional maritime security responses.",
+    "text": "Diplomatic statements from Tehran on Gulf shipping or further military notices from US and regional authorities, covered by Middle East Eye and Bloomberg.",
     "refs": [
-     0,
-     3
+     2,
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Gulf Shipping Turmoil Prompts Tanker Rule Easing and Logistics Push",
+   "headline": "US Sanctions Target Iranian Oil Shipping Networks",
    "what": {
-    "text": "Bloomberg reported India allowed refiners to charter Chinese-flagged tankers for Gulf oil, while Semafor reported Saudi PIF launched a logistics firm amid sea lane turmoil.",
+    "text": "The US Treasury sanctioned an international shipping network and vessels transporting Iranian oil, according to OilPrice and Middle East Eye.",
     "refs": [
-     1,
-     4
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If shipping through the Strait of Hormuz and Red Sea remains hindered, broadening tanker access and local logistics capacity could alleviate import constraints.",
+    "text": "If sanctions enforcement restrains illicit maritime networks, Iranian oil export flows could face disruption, according to Reuters and OilPrice.",
     "refs": [
      1,
-     4
+     6
     ]
    },
    "watch": {
-    "text": "Import tender awards by Indian state refiners and subsequent operational milestones announced by the PIF logistics entity.",
+    "text": "Further US Treasury designations and notices targeting Tehran-linked financial intermediaries over the next 100 days, as reported by Iran International and OilPrice.",
     "refs": [
      1,
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-08/bessent-lays-out-next-phase-of-iran-sanctions-campaign-video",
-   "title": "Bessent Lays Out Next Phase of Iran Sanctions Campaign",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-imposes-more-iran-related-sanctions",
+   "title": "US imposes more Iran-related sanctions",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-08T17:30:17Z"
+  },
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Sanctions-Oil-Smuggling-Network-With-Russian-Ties.html",
+   "title": "U.S. Sanctions Oil Smuggling Network With Russian Ties",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-08T17:30:00Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/qatar-condemns-irans-targeting-gas-tanker",
+   "title": "Qatar condemns Iran’s targeting of gas tanker",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-08T17:23:44Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612088685",
+   "title": "Bessent warns Iran of a ‘reckoning’ in next 100 days of US campaign",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-08T17:14:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnlTLVROMlYzaXI3SmNEUDF4NjZTbHI1XzM0QjFlM3p6RVczaFo2ZUdfOUdkOXhMazdiVlFPVnFQSVJobVAwSWlDOG5uOFFwME5yZ3YtaHl0QTZMbDJ2Y0g4NzNnckhDMF9Sd1N3VWZnWkN0S0Q1OTg5cE5ScU1JWk91MXhha0dMVkpZMENuMjNQelAzYm5JSGVyWG5Gb3gw?oc=5",
+   "title": "Saudi Arabia Strongly Condemns Iranian Attack on Qatari Tanker",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-08T17:05:07Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/videos/2026-12-08/bessent-threatens-devastating-response-if-iran-attacks-video-mxexgaz4",
+   "title": "Bessent Warns Iran of 'Devastating Response' If Tehran Attacks",
    "publisher": "Bloomberg",
-   "publishedAt": "2026-12-08T16:10:35Z"
+   "publishedAt": "2026-12-08T16:42:15Z"
   },
   {
-   "url": "https://www.semafor.com/article/12/08/2026/saudis-public-investment-fund-creates-logistics-unit-global-ports-and-logistics-company",
-   "title": "Public Investment Fund creates ports and logistics company",
-   "publisher": "Semafor",
-   "publishedAt": "2026-12-08T16:02:54Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/bessent-hints-us-moves-spur-iran-retaliation-risk-gives-warning",
-   "title": "Bessent Hints US Moves Spur Iran Retaliation Risk, Gives Warning",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-08T15:59:44Z"
-  },
-  {
-   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-iranian-attack-on-qatari-lng-tanker-umm-salal-1.500776003",
-   "title": "UAE strongly condemns Iranian attack on Qatari LNG tanker Umm Salal",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-08T15:59:06Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/india-lifts-curbs-on-chinese-tankers-for-gulf-oil-imports",
-   "title": "India Lifts Curbs on Chinese Tankers For Gulf Oil Imports",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-08T15:46:16Z"
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg?oc=5",
+   "title": "Bessent says Iran's economy is collapsing as more sanctions target oil transport",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-08T16:39:18Z"
   }
  ]
 }
