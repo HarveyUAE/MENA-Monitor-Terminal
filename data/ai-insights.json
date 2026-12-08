@@ -1,59 +1,71 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T04:45:58Z",
- "expiresAt": "2026-12-08T07:45:58Z",
+ "generatedAt": "2026-12-08T05:46:33Z",
+ "expiresAt": "2026-12-08T08:46:33Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf missile interception and Iranian warnings signal ongoing tension",
+   "headline": "Gulf friction persists despite US denial of major Iran combat operations",
    "what": {
-    "text": "Gulf News reported Saudi Arabia intercepted a missile targeting Riyadh, while Amwaj.media noted Iranian officials at the Doha Forum warned the war with the US and Israel could spin out of control.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "why": {
-    "text": "Continued missile exchanges could heighten pressure on regional security frameworks and increase the likelihood of retaliatory military steps across the Gulf.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Diplomatic statements from the Bahrain-Greece UN maritime freedom group or official military releases regarding missile source attribution.",
-    "refs": [
-     1,
-     5
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz tanker incidents meet falling oil prices amid surplus fears",
-   "what": {
-    "text": "Anadolu Agency reported Iran's IRGC said three tankers struck mines in Hormuz, while Reuters reported oil prices extended declines as surplus worries outweighed shipping risks.",
+    "text": "Saudi Arabia intercepted a missile targeting Riyadh as the US vice president said a downed jet near Hormuz does not justify major combat with Iran, according to Gulf News and Asharq Al-Awsat.",
     "refs": [
      3,
-     4
+     0
     ]
    },
    "why": {
-    "text": "Persistent shipping hazards could accelerate importer diversification, reinforcing shifts toward non-Middle Eastern barrels highlighted by Bloomberg.",
+    "text": "If cross-border exchanges continue despite US reluctance for major conflict, regional deterrence could erode, particularly as Iranian officials warn clashes could spiral out of control.",
     "refs": [
      2,
      3
     ]
    },
    "watch": {
-    "text": "Official damage reports from maritime agencies regarding the Hormuz tanker strikes or trade data tracking alternative crude deliveries into major ports.",
+    "text": "Official statements from Washington or regional defense authorities reporting subsequent missile intercepts or changes in US operational posture.",
     "refs": [
-     2,
+     0,
+     3
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Surplus concerns mute oil price reaction to Hormuz tanker incidents",
+   "what": {
+    "text": "Iran's Revolutionary Guard claimed three tankers struck mines in the Strait of Hormuz, though oil fell as surplus concerns outweighed shipping risks, Anadolu Agency and Reuters reported.",
+    "refs": [
+     4,
+     1
+    ]
+   },
+   "why": {
+    "text": "If market focus remains on oil inventory overhangs, localized shipping incidents in the Persian Gulf may fail to support crude prices unless verified passage restrictions materialize.",
+    "refs": [
+     1,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Shipping verification notices regarding the affected vessels and future freight rate adjustments or navigation advisories for the Strait of Hormuz.",
+    "refs": [
+     1,
      4
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObGltaGszZVhiRDFDUHRWb3JoXzJLanZaZTdyTFhqQUlPaGpGY3ZkSHRfUVRfLXhraFRJQlZRRTFRVkxNNVRJT2FfU0I4d3U3Q0RiSVpCejVKZ3k1cko1d1BqWlBfaV91cjg4X2NRVWZselk4QnN6aHh3eUFxZTZFSWdmWTlVZWk2eUNob0ZlWWdsSkd2SjlWVVpVdktWLXlyVkJRU0x6SXN3MXlzT3QtQWlnWURqbkhUOEE?oc=5",
+   "title": "Vance: US Not in Major Combat Operations with Iran After Downed Jet Near Hormuz Strait",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-08T05:31:59Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
+   "title": "Oil extends decline as surplus concern outweighs Hormuz shipping risk",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-08T05:03:46Z"
+  },
   {
    "url": "https://amwaj.media/en/media-monitor/at-doha-forum-iran-talks-tough-on-war-nukes-and-protests",
    "title": "At Doha Forum, Iran talks tough on war, nukes and protests",
@@ -67,28 +79,10 @@
    "publishedAt": "2026-12-08T03:05:55Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/china-rebuilds-oil-stocks-as-imports-jump-above-pre-war-levels",
-   "title": "China Rebuilds Oil Stocks as Imports Top Pre-War Levels",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-08T02:52:08Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
-   "title": "Oil extends decline as surplus concern outweighs Hormuz shipping risk",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-08T02:01:09Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVE1ncGk3VlRvLTJ6QkdSYW5scmZtQWNZUk05cU5MaFRWaGZuOTU1UldMSUdqMDM1NS1tQ1lnNmlLYmozc1NHTklpSEtiNDFSR2NaMkJwbG9CUlFnWkJYblJhLUI2RXFXbjhxb1FOMVBqandlUnhaU1BrYW4xajZpc29UaWdHRmtudEdwNkFrV29QQVV4VVNSUGwxWDZ5LWRCOVUyc05xMEdSX3djRTlzS0xTSXZGQXJRYlk5UFdXWHc2U3Y5YVdmM2V5QXZ3RG5GVjBsRE5na3Y?oc=5",
    "title": "Iran’s Revolutionary Guard says 3 oil tankers struck naval mines and caught fire in Strait of Hormuz",
    "publisher": "Anadolu Agency (via Google News)",
    "publishedAt": "2026-12-08T00:56:15Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOem9YQUV0OE4zRzhGRnV6R1U2Vy1JYlFnUDNCeVR1dVUyWTFwdGhvZU84d3hSVGZHTDVDcUozWHhzdktvNFkydmk0MmJvR1FVMDRIaE5Cb2twbHU2WHMteVVIWGhpbUwxelcyWm5RTVZHWnpfb1NKRU9zRk0zVE5weGtVM0I1MlJ2bXRTSGNkWW5nZkJ1eWZBQlFBemdEQzE4cHYtYlJCa2JRUkp6dGQ5RXNRZnJkSU9GajEwUDdWYTA3bFg4NTNjOXVpT0pUU29iQk9rOA?oc=5",
-   "title": "Bahrain and Greece launch UN group to defend maritime freedom amid Hormuz and Red Sea threats",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-07T23:35:02Z"
   }
  ]
 }
