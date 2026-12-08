@@ -1134,6 +1134,67 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "3ea3d11387120e9c8947": {
+   "evidenceVersion": "cfd1ac07a1e523e1e168",
+   "generatedAt": "2026-12-08T00:01:12Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that the US Treasury Department removed eight aged tankers with ties to Iran or Iran-affiliated groups from its sanctions list, appearing to clear the path for the vessels to be scrapped.",
+    "refs": [
+     "18b7f6309dcc444084e8"
+    ]
+   },
+   "why": {
+    "text": "The removal may affect maritime compliance and sanctions screening by allowing shipbreakers and recycling facilities to handle the designated vessels without triggering US enforcement.",
+    "refs": [
+     "18b7f6309dcc444084e8"
+    ]
+   },
+   "watch": {
+    "text": "Official US Treasury Department notices regarding additional maritime delistings or related vessel dispositions.",
+    "refs": []
+   }
+  },
+  "cecad2cc165e1e87d404": {
+   "evidenceVersion": "f0a355427e6fef447702",
+   "generatedAt": "2026-12-08T00:01:12Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "gCaptain reported that a liquefied natural gas carrier caught fire after being struck by an unidentified projectile while exiting the Strait of Hormuz on Monday.",
+    "refs": [
+     "e7c9e21d0c74c7ede504"
+    ]
+   },
+   "why": {
+    "text": "The attack could heighten maritime security risks, drive up war risk insurance premiums, and threaten commercial energy transit through a critical regional chokepoint.",
+    "refs": [
+     "e7c9e21d0c74c7ede504"
+    ]
+   },
+   "watch": {
+    "text": "Confirmation of the tanker's identity and any official statements regarding the source or launch site of the projectile.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "QA",
+     "IR"
+    ],
+    "note": {
+     "text": "The strike on an LNG carrier in the waterway directly increases the count of tankers struck in Hormuz month to date [e7c9e21d0c74c7ede504].",
+     "refs": [
+      "e7c9e21d0c74c7ede504"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
+    }
+   }
   }
  }
 }
