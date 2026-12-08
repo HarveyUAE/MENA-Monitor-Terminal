@@ -1,59 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T02:46:28Z",
- "expiresAt": "2026-12-08T05:46:28Z",
+ "generatedAt": "2026-12-08T03:48:29Z",
+ "expiresAt": "2026-12-08T06:48:29Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Strained US-Iran Relations Coincide With Political Clashes in Beirut",
+   "headline": "Iran Deterrence Debate and Regional Missile Strikes",
    "what": {
-    "text": "Al Jazeera reported Donald Trump stated the US no longer needs to deal with Tehran, while Anadolu Agency reported Hezbollah supporters clashed with security forces near Beirut's government headquarters.",
+    "text": "Iran International reported calls within Iran to drop its nuclear taboo, while Gulf News reported Saudi Arabia intercepted a missile targeting Riyadh as US officials denied strike plans.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If diplomatic avenues between Washington and Tehran close, armed friction involving regional allies could intensify, potentially destabilizing fragile Lebanese state institutions.",
+    "text": "If Iranian authorities question conventional deterrence after US and Israeli attacks, regional missile exchanges could escalate and prompt shifts toward nuclear weaponization.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Official notices from Lebanese security authorities or public decisions by Tehran regarding defense preparations will indicate whether the confrontation broadens.",
+    "text": "Official announcements on further missile interceptions or diplomatic statements regarding US-Tehran negotiations will indicate whether regional conflict expands.",
     "refs": [
-     2,
-     3
+     1,
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Crude Prices Fall as Resilient Gulf Exports Outweigh Hormuz Mine Strikes",
+   "headline": "Hormuz Shipping Incidents and Global Crude Supply",
    "what": {
-    "text": "Bloomberg reported oil dropped as Gulf exports outweighed tanker attacks, while Anadolu Agency reported Iran's Revolutionary Guard said three tankers struck naval mines in the Strait of Hormuz.",
+    "text": "Anadolu Agency reported Guard claims that three tankers hit mines in Hormuz, while Reuters reported oil prices extended declines as surplus concerns outweighed shipping risks.",
     "refs": [
-     1,
+     3,
      4
     ]
    },
    "why": {
-    "text": "If crude export flows from the Persian Gulf remain uninterrupted despite tanker damage, physical market surplus concerns may continue to cap geopolitical risk premiums.",
+    "text": "If crude buyers increasingly source barrels outside the Middle East as Bloomberg reported for China, shipping disruptions in Hormuz may have a limited upward impact on oil prices.",
     "refs": [
-     0,
-     4
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent shipping incident reports from the Strait of Hormuz and Gulf export volume tracking will show if maritime risks start restricting physical crude deliveries.",
+    "text": "Further reports on maritime incidents in the Strait of Hormuz and updates on crude import flows will test whether surplus supply continues to suppress oil price reactions.",
     "refs": [
-     1,
+     2,
      4
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.iranintl.com/en/202612076009",
+   "title": "War and Khamenei's death test Iran's nuclear taboo",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-08T03:29:07Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/americas/middle-east-conflict-saudi-arabia-intercepts-missile-targeting-riyadh-as-us-officials-deny-imminent-iran-strike-plans-1.500774893",
+   "title": "Middle East conflict: Saudi Arabia intercepts missile targeting Riyadh as US officials deny imminent Iran strike plans",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-08T03:05:55Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/china-rebuilds-oil-stocks-as-imports-jump-above-pre-war-levels",
+   "title": "China Rebuilds Oil Stocks as Imports Top Pre-War Levels",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-08T02:52:08Z"
+  },
   {
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
    "title": "Oil extends decline as surplus concern outweighs Hormuz shipping risk",
@@ -67,22 +85,10 @@
    "publishedAt": "2026-12-08T00:56:15Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOX2ZVRlJjS0ZrNzZjaUlYS2N4UGFnWGlmQVMzYnhhTWFDanNhT1pDaTZXVHhVcHd2RVMwdzNYY1NTSUxkOUxtMUVoZFA5U2VRN1BTOE4zU2ItNFh0aGNvbDBGbnI5bmROZVBHMGVRRmRwWXlIWGZIalV0T0VWc293T3JLUjFDMGo1VVUzb3V1Q1hvc2RvdFIxd3R0X2diUk1TUHFTLUtsTm1UY1JXZGhfUVNVc25Cb0xPMVpDS1R2UkpJV2Uzb1ZwTk9oOA?oc=5",
-   "title": "Hezbollah supporters clash with security forces near government headquarters in Beirut",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-08T00:39:29Z"
-  },
-  {
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh?traffic_source=rss",
    "title": "Iran war live: Trump says US ‘doesn’t need to deal with’ Tehran anymore",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-08T00:00:00Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/latest-oil-market-news-and-analysis-for-dec-8",
-   "title": "Latest Oil Market News and Analysis for Dec. 8",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-07T23:03:28Z"
   }
  ]
 }
