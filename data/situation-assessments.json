@@ -1532,6 +1532,80 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "582809982b409fdbaf55": {
+   "evidenceVersion": "c7b206a9734fd55997d3",
+   "generatedAt": "2026-12-08T20:01:20Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, US Treasury Secretary Scott Bessent stated that Iran's economic collapse is accelerating as Washington imposed new sanctions targeting a shipping network accused of moving millions of dollars' worth of oil.",
+    "refs": [
+     "c553b800b4d6335fad99"
+    ]
+   },
+   "why": {
+    "text": "The enforcement action may heighten compliance and screening risks for maritime operators, insurers, and vessels operating in regional crude transport routes.",
+    "refs": [
+     "c553b800b4d6335fad99"
+    ]
+   },
+   "watch": {
+    "text": "Watch for detailed US Treasury designations specifying the individual tankers and maritime entities added to sanctions lists.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Expanded US sanctions targeting Iranian oil transport networks could further disrupt regional crude export volumes [c553b800b4d6335fad99].",
+     "refs": [
+      "c553b800b4d6335fad99"
+     ]
+    },
+    "indicator": "Gulf crude exports (Kpler)",
+    "trigger": {
+     "date": "2026-12-15",
+     "label": "Approx.: Iran's crude export revenue projected to reach zero by mid-December (OilPrice); risk of a declared convoy against the blockade"
+    }
+   }
+  },
+  "6bd87aa8e465b273c352": {
+   "evidenceVersion": "400b4e09e44a47da9969",
+   "generatedAt": "2026-12-08T20:01:20Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, citing a document seen by Bloomberg, India has temporarily allowed its largest state refiners to hire Chinese- or Hong Kong-flagged tankers to import oil and gas from the Persian Gulf.",
+    "refs": [
+     "a6e37853c4e03c7493a7"
+    ]
+   },
+   "why": {
+    "text": "The temporary waiver could expand vessel availability and affect shipping options for crude and gas movements out of the Persian Gulf.",
+    "refs": [
+     "a6e37853c4e03c7493a7"
+    ]
+   },
+   "watch": {
+    "text": "Watch for fixtures by Indian state refiners utilizing Chinese- or Hong Kong-flagged tonnage for Gulf loadings.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IQ",
+     "KW",
+     "QA"
+    ],
+    "note": {
+     "text": "Allowing Chinese- and Hong Kong-flagged tankers to transport Indian oil and gas imports could influence Hormuz tanker transit volumes [a6e37853c4e03c7493a7].",
+     "refs": [
+      "a6e37853c4e03c7493a7"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
+   }
   }
  }
 }
