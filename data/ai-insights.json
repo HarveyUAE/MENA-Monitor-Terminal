@@ -1,100 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T19:45:47Z",
- "expiresAt": "2026-12-08T22:45:47Z",
+ "generatedAt": "2026-12-08T20:45:53Z",
+ "expiresAt": "2026-12-08T23:45:53Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Houthi Missile Strikes Threaten Saudi Infrastructure",
+   "headline": "Lebanon Faces Standoff Over Judicial Action on Hezbollah Case",
    "what": {
-    "text": "Middle East Eye reported a Houthi missile attack on Jazan, while The Peninsula reported Saudi Arabia suspended operations at Khamis Mushait's Al Ahliya facility following an attack.",
+    "text": "Arab News reported President Aoun signed a decree referring an explosives case to the Judicial Council, as Al-Monitor reported Hezbollah called for a nationwide strike after Aoun vowed no retreat.",
     "refs": [
-     4,
-     6
+     1,
+     2
     ]
    },
    "why": {
-    "text": "Middle East Eye noted Egypt and the UAE warned attacks imperil stability, meaning continued strikes could spur wider military retaliation by the Saudi-led coalition and endanger regional assets.",
+    "text": "If street protests spread, Lebanon could face deepening political gridlock and security confrontations between state institutions and Hezbollah supporters.",
     "refs": [
-     2,
-     4
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Official Saudi-led coalition statements regarding facility damage and subsequent Houthi evacuation warnings or strike claims against Saudi targets.",
+    "text": "Public turnout in the called Wednesday strike and next notices from the Judicial Council will indicate whether the government enforces the judicial referral.",
     "refs": [
      1,
-     4
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Asian Tanker Fleet Exemptions and Gulf Crude Flows",
+   "headline": "Gulf Shipping Faces Security Push After Tanker Attack and US Meeting",
    "what": {
-    "text": "OilPrice reported India temporarily exempted Chinese and Hong Kong tankers for three state refiners, while Bloomberg reported the US reduced 2027 gasoline price projections as oil market strains eased.",
+    "text": "The Peninsula reported Qatar notified the UN after Iran targeted gas carrier Umm Slal, while Bloomberg reported the US called a London meeting with Gulf producers and shippers to protect regional energy flows.",
     "refs": [
-     3,
-     5
+     0,
+     3
     ]
    },
    "why": {
-    "text": "Expanded tanker availability could ease Persian Gulf transport costs, though broadened US sanctions on Iran reported by Rudaw could disrupt regional maritime trade networks and commercial compliance.",
+    "text": "If tanker targeting threatens Gulf maritime lanes, commercial shipping risks and supply arrangements could alter trade routes and prompt joint security measures.",
     "refs": [
      0,
-     5
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent charter decisions by Indian state-owned refiners and further US Treasury sanctions announcements targeting Iranian economic lifelines.",
+    "text": "Statements from the London maritime gathering and any UN Security Council response to Qatar's letters will show international steps to safeguard regional flows.",
     "refs": [
      0,
-     5
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yQzQ2UTk4bUFzUTZtelNHMlFVNXhyaVpxVExVQ2xiZ0RZckxILXVrN0NlV3dMSmF5M2MwaVp2ZWdzSUh4WEtvWEI2aGdQTmx3T0J4T01GZXlydnphaUVN?oc=5",
-   "title": "US Treasury doubles down on sanctions targeting Iran’s remaining economic lifelines",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-08T19:35:47Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-issue-evacuation-warning-saudi-arabias-kingdom-tower",
-   "title": "Yemen's Houthis issue evacuation warning for Saudi Arabia's Kingdom Tower",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T19:17:43Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/egypt-uae-kuwait-denounce-houthi-attack-saudi-gas-station",
-   "title": "Egypt, UAE, Kuwait denounce Houthi attack on Saudi petrol station",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T18:57:23Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/us-lowers-forecasts-for-2027-gasoline-prices-as-oil-crunch-eases",
-   "title": "US Cuts 2027 Gasoline Price Forecast as Oil Supply Concerns Ease",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-08T18:45:18Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-houthis-carried-out-missile-attack-jazan",
-   "title": "Saudi-led coalition says Houthis carried out a missile attack on Jazan",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T18:39:22Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Eases-Chinese-Tanker-Ban-as-Shipping-Costs-Soar.html",
-   "title": "India Eases Chinese Tanker Ban as Shipping Costs Soar",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-08T18:30:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNcVJQZElCaFo3eV9PWkNXRFppRFRCSUNZSG1CQ2dlWFFleWVsek0wSWpyWG5XVXc3R2hKU0VKR1Q5Q0NkN2I1aGVJX0J0SnhzdlhvdVZaRFB0TjVMZW1CTXJDNEJQX09BcnhWUllZMzVqa2lwOVNtc1VEUGNYTkY3aGotbF90RVE1TE5GcXprc21GTUd0UmVqblk0ekhRc0RzWDF3Q21rTmFQaThzZWg4RGlEYmtYN0F4UUxMWER1bWNrVURPc294amlhZ21CX09pSHZMMm1Obw?oc=5",
-   "title": "Saudi Energy Ministry: operations suspended at Khamis Mushait's Al Ahliya after Houthi attack",
+   "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPdE8wN3VsUHp5WnotaldacTV6WVMyMVNoOFl1RTdDT2YxZk9ZWHVIZVUxTTBDT2RXbWladVkwT3pENWwwZ0k3d0x3Y1FVamwyZGNLUjNtOFlyNkd3Nkl2blQ4ZTBuTU5CU2JDRU1ab2pYdllRNzN3YWotRUdUNUN5SUtRVVFKTWloVHNCdmt2WVpDWklodEVmdllucFdBXzFfcFd3Zi1GOEd0bnVhd0d2WnpwUTFMVENoYi1mUVlsZklJR0x0YlpfVmxnTW1KNmJFN1RmeXJlTFkyb0YwZG1kdHNrTnZIYUZzeExuRGo2OU83MkFZd2NRWjlRRzdYbWpCdldTNmw5M1k0U1FKaWwtVjlzWlRldVVkYVRnd25wMjNreEo3SWlYNXc2dFBsenc?oc=5",
+   "title": "Qatar sends two identical letters to the United Nations and the Security Council regarding targeting of Qatari gas carrier “Umm Slal” by Iran",
    "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-08T18:26:22Z"
+   "publishedAt": "2026-12-08T20:31:54Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-calls-nationwide-protests-govt-presses-explosives-case",
+   "title": "Hezbollah calls for nationwide protests as govt presses explosives case",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-08T20:30:27Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPelhCdVRGWjFJNmlqV2dVZDk0dVpmcFk4NkdWQ2JHMVZtNUgtUjhNQXdFeFN6NktONWV2SU9OMlFma3NxUkktU2JkTzJNTWo3OGJMZk8wM2d5dFQ2ZHhqWmRLSlpnOFhxeWJGVm5vVHYtZGVwU3dVODB2b29DQjZrcmVHT2ljNzk4TE5FNWpreDJqc0hlaXVneXhXWUtNWHQwdU9mcHVEWS1ncTRtUEJHRzJVclE0Mkk?oc=5",
+   "title": "Aoun signs decree sending Hezbollah explosives case to Judicial Council",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-08T20:05:16Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/us-invites-oil-traders-to-discuss-boosting-mideast-energy-flows",
+   "title": "US Invites Oil Traders to Discuss Boosting Mideast Energy Flows",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-08T20:01:42Z"
   }
  ]
 }
