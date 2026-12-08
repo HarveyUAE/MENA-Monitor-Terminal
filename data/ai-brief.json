@@ -1,38 +1,34 @@
 {
  "version": 2,
- "generatedAt": "2026-12-08T02:01:08Z",
+ "generatedAt": "2026-12-08T08:15:58Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-08",
-  "title": "Strait of Hormuz Tanker Attacks Escalate as Saudi-Houthi Exchange Widens",
-  "bottomLine": "Attacks on maritime traffic around the Strait of Hormuz and Gulf of Oman have intensified with fresh strikes on LNG and crude carriers, alongside a US military operation disabling a blockade runner. Meanwhile, cross-border strikes between Saudi Arabia and Yemen's Houthis widened to target Riyadh and Yemeni sites, sustaining high regional security risks. In Israel, political transition talks under Gadi Eisenkot continue amid signals of readiness to strike Iran.",
-  "onePara": "Maritime security risks in the Gulf surged following strikes on an LNG tanker and multiple vessels around the Strait of Hormuz and the UAE coast, prompting higher threat levels and disruptions to Qatar's LNG expansion. Cross-border hostilities between the Saudi-led coalition and Yemeni Houthis also intensified, marked by a missile downed over Riyadh, a strike on a Riyadh skyscraper, and retaliatory strikes across Yemen. Concurrently, US authorities stated an F-16 lost near Hormuz was downed by friendly fire, while the US Treasury removed eight Iran-linked tankers from its sanctions list, clearing paths for scrapping. Inside Iran, severe economic strains from the US blockade persist as Tehran signals openness to a deal ensuring peace while threatening counterstrikes. In Israel, Gadi Eisenkot navigates coalition hurdles while his party projects openness to striking Iran.",
+  "title": "Hormuz Strikes Hit Qatari LNG Carrier as US Downplays Escalation",
+  "bottomLine": "Maritime security around the Strait of Hormuz deteriorated sharply after a projectile strike set a Qatari LNG tanker ablaze, prompting condemnation from Doha. Despite expanding attacks on commercial shipping and renewed Saudi-Houthi missile exchanges, US leadership indicated the threat does not warrant major combat operations against Iran.",
+  "onePara": "A projectile attack that set a Qatari LNG carrier on fire in the Strait of Hormuz marks a serious escalation in Gulf waters, drawing direct condemnation from Qatar. The incident follows strikes on multiple tankers over recent days near Fujairah, alongside renewed cross-border missile and airstrike exchanges between Saudi Arabia and Yemen's Houthis. Despite these hostilities, US Vice President JD Vance stated the threat does not justify major combat operations, and US officials denied plans for imminent strikes on Iran. Meanwhile, Iranian officials at the Doha Forum paired diplomatic overtures with warnings of widening conflict as domestic economic strain deepens under the US blockade. In Israel, political figure Gadi Eisenkot is reported open to attacking Iran while navigating domestic coalition obstacles.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains the most probable baseline at 48% (roughly even chance), while escalation to renewed full-scale war stands at 35% (roughly even chance) and a negotiated de-escalation is unlikely at 17%.",
+    "t": "An armed US–Iran stalemate remains the most probable outcome (48%), as Washington maintains deterrence while explicitly denying plans for imminent major combat operations.",
     "conf": "moderate"
    },
    {
-    "t": "Maritime disruptions in the Strait of Hormuz and Gulf of Oman are likely to persist, as repeated strikes on commercial vessels and trans-shipment hubs elevate threat postures and delay regional energy projects.",
+    "t": "Maritime attacks against commercial vessels in the Strait of Hormuz and Fujairah trans-shipment zones are very likely to persist in the near term, elevating regional transport risks.",
     "conf": "high"
    },
    {
-    "t": "The Saudi–Houthi conflict is likely to see sustained cross-border exchanges, with a formal truce remaining unlikely at 14% following strikes on Riyadh and Yemeni positions.",
-    "conf": "moderate"
-   },
-   {
-    "t": "Israeli policy toward Iran is likely to maintain a confrontational military posture regardless of coalition formation, as Gadi Eisenkot's party indicates openness to attacking Iran amid domestic government-building delays.",
+    "t": "A formal Saudi–Houthi truce is unlikely (14%) in the immediate future following Houthi strikes on a Riyadh skyscraper and retaliatory coalition airstrikes on Yemen.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and energy",
+    "h": "Shipping and maritime security",
     "points": [
      {
-      "t": "An LNG carrier caught fire after being struck by an unidentified projectile while exiting the Strait of Hormuz off Khasab, Oman, amid reports of six tankers attacked over four days in the region.",
+      "t": "A Qatari LNG carrier was struck by an unidentified projectile while exiting the Strait of Hormuz and caught fire, an action Qatar condemned as an Iranian attack and a dangerous escalation.",
       "s": [
        0,
        1,
@@ -41,32 +37,19 @@
       ]
      },
      {
-      "t": "A series of attacks targeting anchored tankers off the UAE and near Fujairah has raised the maritime security threat level and rattled ship-to-ship oil shuttling operations.",
+      "t": "Up to six commercial tankers were attacked across four days near Hormuz and Fujairah, raising maritime threat levels in the Gulf of Oman and disrupting vital oil shuttling operations.",
       "s": [
-       2,
-       4,
-       5
-      ]
-     },
-     {
-      "t": "The US military disabled a blockade-running vessel in the Gulf of Oman, while Iran's navy separately reported an oil tanker caught fire after hitting a mine in the Strait of Hormuz.",
-      "s": [
-       2,
-       6,
-       7
-      ]
-     },
-     {
-      "t": "Conflict disruptions in the Strait of Hormuz are causing delays in equipment deliveries for Qatar's LNG expansion projects.",
-      "s": [
-       8
-      ]
-     },
-     {
-      "t": "Global crude prices rose by over $1 a barrel as the spate of tanker strikes renewed concerns over Middle East energy supply flows.",
-      "s": [
+       7,
+       8,
        9,
        10
+      ]
+     },
+     {
+      "t": "The US Department of the Treasury removed eight Iran-linked tankers from its sanctions blacklist, a step reported as clearing the path for the aged vessels to be scrapped.",
+      "s": [
+       12,
+       13
       ]
      }
     ]
@@ -75,65 +58,56 @@
     "h": "Diplomacy and regional conflict",
     "points": [
      {
-      "t": "A missile was intercepted over Riyadh after Houthis struck a landmark skyscraper in the Saudi capital, prompting coalition air raids that Houthis claim killed nine people in Yemen.",
+      "t": "Saudi Arabia intercepted a missile targeting Riyadh, but Houthi forces claimed Saudi airstrikes killed nine people after a landmark Riyadh skyscraper was struck, while airstrikes also hit Yemeni ports.",
       "s": [
-       11,
-       12,
-       13
-      ]
-     },
-     {
-      "t": "Yemen's military claimed conducting 507 strikes against Houthi forces in 24 hours, while front-line reports in Sabr indicated further repelled Houthi assaults.",
-      "s": [
+       0,
        14,
        15
       ]
      },
      {
-      "t": "The US military attributed the loss of an F-16 fighter jet operating near the Strait of Hormuz to friendly fire.",
+      "t": "US Vice President JD Vance stated that the Iranian threat near Hormuz does not warrant major US combat operations, and US officials denied having imminent strike plans against Iran.",
       "s": [
-       2,
+       14
+      ]
+     },
+     {
+      "t": "Iranian officials at the Doha Forum warned that the regional war could spin out of control while publicly asserting readiness to retaliate and calling for a deal to secure peace.",
+      "s": [
+       0,
        16
       ]
      },
      {
-      "t": "Iran's top diplomat expressed desire for a deal ensuring genuine peace while warning that Tehran is prepared to retaliate strongly against attacks.",
-      "s": [
-       11
-      ]
-     },
-     {
-      "t": "More than 100 nations pledged to uphold the rules of war during a conference in Jordan, though Israel was among the non-signatories.",
+      "t": "Party representatives for Israeli politician Gadi Eisenkot stated he is open to attacking Iran, even as controversy over ultra-Orthodox military exemptions complicates his path to power.",
       "s": [
        17,
-       18
+       18,
+       19
       ]
      }
     ]
    },
    {
-    "h": "Sanctions and domestic pressures",
+    "h": "Economic and domestic pressures",
     "points": [
      {
-      "t": "The US Treasury Department delisted eight Iran-linked tankers, a move reported to facilitate the scrapping of the aged vessels.",
+      "t": "Iranian workers face severe inflation and currency depreciation that leaves wages covering roughly one-quarter of basic family costs under the US blockade.",
       "s": [
-       19,
-       20
+       20,
+       21
       ]
      },
      {
-      "t": "The US economic blockade is accelerating inflation and currency depreciation in Iran, leaving workers struggling to cover basic food costs amid widespread public discontent.",
+      "t": "Major Gulf equity markets traded lower as regional investors reacted to Hormuz maritime disruptions and renewed Saudi-Houthi clashes.",
       "s": [
-       21,
        22
       ]
      },
      {
-      "t": "In Israel, former general Gadi Eisenkot faces coalition obstacles over ultra-Orthodox military draft exemptions, while his party stated he remains open to attacking Iran.",
+      "t": "Chinese engineers installed machinery at an Iranian aerospace plant linked to Iran's military and subject to US sanctions, according to Reuters reporting.",
       "s": [
-       23,
-       24,
-       25
+       23
       ]
      }
     ]
@@ -142,52 +116,66 @@
   "gulf": [
    {
     "channel": "shipping",
-    "t": "Sustained projectile and mine strikes in the Strait of Hormuz and Fujairah anchorage could lead commercial operators to alter routing or delay ship-to-ship transfers.",
+    "t": "Persistent projectile strikes on tankers off Fujairah and Hormuz could disrupt trans-shipment operations and elevate war risk insurance rates for regional fleets.",
     "s": [
-     0,
      1,
-     2,
-     4
+     7,
+     9,
+     6
     ]
    },
    {
     "channel": "energy",
-    "t": "Equipment delivery hold-ups linked to Hormuz transit insecurity may extend the timeline for Qatari LNG export expansion projects.",
+    "t": "Attacks targeting LNG carriers could threaten export flows to European markets and disrupt crude shuttling through Gulf loading zones.",
     "s": [
-     8
+     9,
+     10,
+     6
     ]
    },
    {
     "channel": "security",
-    "t": "Renewed Houthi missile and drone targeting of Riyadh infrastructure could spur additional air defense mobilizations across Saudi Arabia and the UAE.",
+    "t": "Cross-border missile activity against urban centers in Riyadh may trigger intensified coalition responses and heightened air defense alerts across the Gulf.",
     "s": [
-     11,
-     12,
-     13
+     14,
+     15
+    ]
+   },
+   {
+    "channel": "capital",
+    "t": "Escalating regional clashes and maritime transit risks may continue to dampen performance across major Gulf stock exchanges.",
+    "s": [
+     22
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Elevated war-risk insurance premiums and transit delays around Fujairah and Hormuz may increase operating costs for energy shippers.",
-    "Equity performance for tanker operators could see short-term gains driven by higher freight rates linked to Gulf shipping risks."
+    "Heightened risk premiums may persist for regional maritime transport and tanker equities as attacks spread to trans-shipment zones near Fujairah.",
+    "Gulf equities could face continued downward pressure if cross-border strikes against Gulf infrastructure and Hormuz shipping disruptions persist."
    ],
    "policy": [
-    "Western and regional maritime task forces face rising demands to protect vital trans-shipment nodes off the UAE and Oman.",
-    "Delays in Qatari LNG infrastructure deliveries may affect long-term supply planning for international gas importers."
+    "Gulf states may recalibrate diplomatic ties with Tehran following direct targeting of Qatari-flagged energy transport.",
+    "Washington faces the task of preserving shipping security in Hormuz while resisting calls for direct military strikes on Iranian territory."
    ]
   },
   "watch": [
-   "Official confirmation of vessel damage assessments and fire-suppression efforts on the LNG carrier struck near Khasab.",
-   "Saudi coalition retaliatory military actions in Yemen following the strike on the Riyadh skyscraper.",
-   "Political progress by Gadi Eisenkot to secure a coalition government in Israel ahead of statutory deadlines.",
-   "Any direct military response by Iranian forces to the US disabling of a tanker in the Gulf of Oman."
+   "Official Iranian government reactions to Qatar's formal condemnation of the LNG tanker strike.",
+   "US naval movements or defensive posture adjustments in the Strait of Hormuz following JD Vance's statements.",
+   "Further Houthi missile launches targeting Saudi infrastructure or Riyadh landmarks.",
+   "Operational advisories from UKMTO and commercial shipping operators regarding transit through the Gulf of Oman.",
+   "Coalition developments in Israel surrounding Gadi Eisenkot and ultra-Orthodox conscription exemptions."
   ],
   "questions": [
-   "Will the projectile strike on an LNG carrier trigger coordinated naval escort measures for commercial gas shipments through Hormuz?",
-   "How will the coalition in Yemen adjust its defensive posture around Riyadh following the skyscraper strike and intercepted missiles?"
+   "Will Qatar pursue diplomatic mediation or retaliatory security measures following the strike on its LNG tanker?",
+   "Does Washington's public reluctance to engage in major combat operations alter Israeli calculus regarding unilateral strikes on Iran?",
+   "Are maritime strikes in Hormuz shifting from oil tankers to gas carriers as part of a deliberate escalation strategy?"
   ],
   "sources": [
+   {
+    "t": "Al Jazeera English: Iran war live: Qatari vessel hit in Hormuz; air strikes hit Yemeni ports",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh?traffic_source=rss"
+   },
    {
     "t": "gCaptain: LNG Tanker Ablaze After Projectile Strike in Strait of Hormuz",
     "url": "https://gcaptain.com/lng-tanker-ablaze-after-projectile-strike-in-strait-of-hormuz/"
@@ -195,6 +183,22 @@
    {
     "t": "UKMTO: UKMTO #237 · Attack · Strait of Hormuz",
     "url": "https://www.ukmto.org/recent-incidents#039e23ab-3a5c-4516-ba4c-1bd7de1b2501"
+   },
+   {
+    "t": "Arab News (via Google News): Qatar condemns Iranian attack on its LNG tanker in Gulf",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUDE1UXVzZ1B1R3RaMWVFbng5MmZiazRCUjF2cFlsYnRTYnJCcXIxVHVvWkpLUGRqYmVqVElQY0Fad1BRTDVyeWVoVG5VV3cwaEo1QU5LSHdJOVIxbHN3RDMyVHJTbV9jcVlENG9KLUhYNHE1ZndDOFMtd2NiblFkQms2R1lRNmRGSTFYZXpXQ1hna0Zmanl1TXc3RG1Sd25qdGc?oc=5"
+   },
+   {
+    "t": "Arab News (via Google News): Qatar Condemns Iranian Attack on LNG Tanker as ‘Dangerous Escalation’",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYU9hQk9xSjdzaFJxTXlLbk1wYUxTMjdCVTRMUzJ3VWdCeEhRWmNyTEJDTU12bm05NFpMRzEzRmFlV01zeDFWTEVtVDZWY3V4azNYbXlZRDVSWW42a3RXQ29CVVZONzFLRDI2VHZDM0xINXc0VUNVZE1qVnVjMTIzckNpOWdscFVpbllYLVBTMnFWMy1XN1RpRkZydU9QUVdTbzctMjRVcndaYnY4aWd3REJB?oc=5"
+   },
+   {
+    "t": "The National: Middle East latest: Qatar condemns Iranian attack on LNG tanker Umm Slal",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/08/live-iran-war-riyadh-houthi-missile/"
+   },
+   {
+    "t": "Bloomberg: Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-08/qatari-lng-tanker-caught-fire-in-strait-of-hormuz-after-attack"
    },
    {
     "t": "gCaptain: Six Tankers Attacked in Four Days as U.S. Disables Blockade Runner and Loses F-16 Near Hormuz",
@@ -209,60 +213,12 @@
     "url": "https://gcaptain.com/attacks-on-tankers-near-fujairah-a-threat-to-oil-shuttling-trade/"
    },
    {
+    "t": "Bloomberg: Three Tankers Hit Near Fujairah as Attacks Threaten Gulf Oil Recovery",
+    "url": "https://www.bloomberg.com/news/videos/2026-12-08/horizons-middle-east-africa-12-8-2026-video"
+   },
+   {
     "t": "Lloyd's List (via Google News): Tanker shares rise after Iran intensifies attacks in Hormuz and STS zones",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMEprSGROYUdvMmNvWXJsUlJYcmlfYXVpc1JFLTZKLVljUUtHWnNRY212dmNTMENROERMTHdJcUhUdU44bHNWUE1hNERvYVF0NTctazBIcGRkSzU4YlUtUll6RzdwVUdEOU5yRG5wUGJYV3FCWDhQX1RCZFd6NVFtWERTMkpBeGRKN0ZpYUp2alpaQ0xPWUZCMFF3cUM2UHFQUmhVWHBnZDN0ZDZmVjI0?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: US military attacks LPG tanker in Gulf of Oman",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman?traffic_source=rss"
-   },
-   {
-    "t": "Arab News (via Google News): Iran’s navy says oil tanker catches fire after hitting mine in Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWkgzWjZoR3B1aXdFa0xrSC01ekZJQUItdzBtZ1dwT3h3UjRRODFXZ2dxRDhEcmFzUmVuWXZfN1g1cU5BWlUtX1NGMFZsWDJiUUhQSF9ackRtZkRJbUx0bXl6TzlIQUtFRXc0ODlVS0NNdy1yXzUxSndUODZzNGZ4WElWMW42THFXcWNpTkNVS01vTXVYX0FCejFxSVZGNXR2bnQwNVJucDhfdjhWY2c0NHFpQQ?oc=5"
-   },
-   {
-    "t": "Semafor: War disruption delays Qatar's LNG expansion",
-    "url": "https://www.semafor.com/article/12/07/2026/war-disruption-delays-qatars-lng-expansion"
-   },
-   {
-    "t": "Reuters (via Google News): Oil rises as tanker attacks add to supply concerns",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPU2xEOUVaLU81akVkdzBqc0NJRVUzOElhT3RPOUE3NHhEekhwTnZVaFliT0xmQ2l6N3JOSkJ0b2ZMRnRULXNweWo2V3haQ1hLTWkzTzhoUmhxUm82UUZmRG1wS2Zja0o1OFNLSWFLeXlaemE0UDhxXzlKS1dRVEt4MGoxUFl4WHBBdDJuNjdUX3RGM1pxT2R4UHBhUWxSVDFhd1g5dUVrXzc2UGVjMm9md1AyZHZlSllk?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Oil Rises Over $1 a Barrel on Supply Concerns, Tanker Attacks",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZ19mczhrU3ZZLWV2blQtVXRGUVVkbXBYV3pEM3BoNWNWVWJSeVpnTzRNVlVMWEI5bzVBbm1OZ3NITXd1dVI3dDQtZFU5VkxMR1RheDJpM181TnJrcDlsSUVUbEpvRHhxRFVWT2dPWlZ2TDhKU2dmbWc0ODZudU5ybERoVzlHTjlFV0pnQjI5X1k1Q29UaXA0TWRXVzdOZjQ?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Iran war live: Tehran wants a ‘real peace’ deal; missile downed over Riyadh",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh?traffic_source=rss"
-   },
-   {
-    "t": "Al-Monitor: Yemen's Houthis say Saudi strikes kill 9 after Riyadh skyscraper hit",
-    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit"
-   },
-   {
-    "t": "Gulf News: Middle East conflict: 10 key developments for UAE residents today, December 7, 2026",
-    "url": "https://gulfnews.com/world/gulf/middle-east-conflict-10-key-developments-for-uae-residents-today-december-7-2026-1.500774551"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): Al-Nuwaihi to Asharq Al-Awsat: Sabr Fronts Have Foiled Houthi Attacks",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVVNIT3VBZ3k2dFZCNkR0RHluT3dFZXB6ajRscWNISjU0Q1NxYXpVaHhBbVo2RjVVcGt3a2gyREpjVlZqcVJrSXNFdDNKXy1kRUhLbVZYTDdUa2pzZ0w0WVRCdHNQYjh0SW45UjVOSW1sV3F6enhWYjZJWDNLekNqaFpXWGxrN19jVlJ0MEpEMXJSUy05UnJ2QTB4OTlydV9RNi1wa2tZOHgwdDgxRDhDeQ?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Yemen’s military says it carried out 507 strikes on Houthis in 24 hours",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNUGVMVGw0MG5MaWFjNk9sRGFjamJYYV9PaEdZTnAxYzJjSjF3Z215aUN0c0FYdmlTbFhqUmpaSFh2V1lfaWt2YThubnN3cENiYzFUb2ZwblVCQVU0R2ZZMmFjRmU1VWxnTEtNWW9Db0dncmdTZkdmY2wtYzZiQ05JSUdGRmtTVXFUM1gzbU5WbHVKVzZrbkRXV2t6NTRyYmduNVBxSERReGtBY2VpVXA4RXdLVUh0UmxnOFBXYWFB?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat (via Google News): US Military: Friendly Fire Downed Fighter Jet Near Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPU3RMWktxM3lKc0ZqQklnNTBPbmFyc3NSbURaSk0tU2thY2pTZ3NmQURweDR2c3hDM3RqWnpQM2hHOGduSmkxczB6bnVGTm9tVWdtUDVVVFpMdnNzWTFKa2RSV2RKSzN5enJiNjVFeEhOODN5QmNPbXJMdGdSV0FWd01hMlllTjJweVBwcTVFSFZvQ3dKODBVQ3YzSmdEc1F6clFhQm43TQ?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: More than 100 states pledge to uphold rules of war at Jordan conference",
-    "url": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss"
-   },
-   {
-    "t": "The National: More than 130 nations commit to upholding laws of war",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/07/jordans-king-abdullah-calls-for-end-to-double-standards-in-rules-of-war/"
    },
    {
     "t": "Al-Monitor: US removes 8 Iran-linked tankers from sanctions list, appearing to clear the way for scrapping",
@@ -273,12 +229,16 @@
     "url": "https://gcaptain.com/u-s-removes-eight-tankers-from-sanctions-list-in-latest-ofac-review/"
    },
    {
-    "t": "The National: Iran workers face inflation ‘tsunami’ as US blockade bites",
-    "url": "https://www.thenationalnews.com/news/gulf/2026/12/07/iran-workers-face-inflation-tsunami-as-us-blockade-bites/"
+    "t": "Gulf News: Middle East conflict: Saudi Arabia intercepts missile targeting Riyadh as US officials deny imminent Iran strike plans",
+    "url": "https://gulfnews.com/world/americas/middle-east-conflict-saudi-arabia-intercepts-missile-targeting-riyadh-as-us-officials-deny-imminent-iran-strike-plans-1.500774893"
    },
    {
-    "t": "Arab News (via Google News): Iranians turn on their leaders as war and blockade sink public mood to record lows, survey finds",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPekhCMTdkc3R4T3hZTW45ZUh6LUZVYXhQcFAyNXJFV2NJWURITzhpVlpHdFZPeFp3R1JIQVBUQ01oZ0RsRmN1NzlQZFRUa0JDT1VnM0J4a1VMd2EtUFdIT2ZFSno4cFBrb1NWcjJ3Zk9DTkJMNW4wdDBVemR1aHB5ektYZUp5V0NLWW5Fc3NwUkI1LUhheVFqSDhYX1hEV1cyWHoxSlNZVllRLXNwT1NLM1VqdmJBQk1IVFdIVHVqdWlOTWR3XzJmTVp4UkRfcldUdnJZQUdxOA?oc=5"
+    "t": "Al-Monitor: Yemen's Houthis say Saudi strikes kill 9 after Riyadh skyscraper hit",
+    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit"
+   },
+   {
+    "t": "Amwaj.media: At Doha Forum, Iran talks tough on war, nukes and protests",
+    "url": "https://amwaj.media/en/media-monitor/at-doha-forum-iran-talks-tough-on-war-nukes-and-protests"
    },
    {
     "t": "France 24: Military exemptions demand by ultra-Orthodox places Eisenkot in bind",
@@ -291,6 +251,22 @@
    {
     "t": "France 24: Israel: Who is Gadi Eisenkot?",
     "url": "https://www.france24.com/en/video/20261207-israel-who-is-gadi-eisenkot"
+   },
+   {
+    "t": "The National: Iran workers face inflation ‘tsunami’ as US blockade bites",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/12/07/iran-workers-face-inflation-tsunami-as-us-blockade-bites/"
+   },
+   {
+    "t": "Arab News (via Google News): Iranians turn on their leaders as war and blockade sink public mood to record lows, survey finds",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPekhCMTdkc3R4T3hZTW45ZUh6LUZVYXhQcFAyNXJFV2NJWURITzhpVlpHdFZPeFp3R1JIQVBUQ01oZ0RsRmN1NzlQZFRUa0JDT1VnM0J4a1VMd2EtUFdIT2ZFSno4cFBrb1NWcjJ3Zk9DTkJMNW4wdDBVemR1aHB5ektYZUp5V0NLWW5Fc3NwUkI1LUhheVFqSDhYX1hEV1cyWHoxSlNZVllRLXNwT1NLM1VqdmJBQk1IVFdIVHVqdWlOTWR3XzJmTVp4UkRfcldUdnJZQUdxOA?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Major Gulf stocks subdued as Saudi-Houthi clashes, Hormuz disruptions weigh",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcm5DSnAtLXVhcWhvdGg5UjRBM1RfQXY0anVfSGh4YjdUNS1qbzhuTEx0NVRtM2pFTl82QXFadzVjcUZBdjF2RVZYZWV3djlCQzZVVUFfdTg2WjVkSEl2YjdvQVVwV1N4VWhqUHV5Wm5tUkFmdVYxTWQ2WGt1X2JFWjQwcjdjOWJmeDg3aDlaeEg4aFhwOGh1TVZxQXg3eF9iVzViVTMySEh5OVFXdnBONXBmOWtFVk5GMk5KX1lPWjZPeUE?oc=5"
+   },
+   {
+    "t": "Al-Monitor: Exclusive-Chinese experts installed machinery at Iranian factory run by US-sanctioned aerospace firm, sources say",
+    "url": "https://www.al-monitor.com/originals/2026/12/exclusive-chinese-experts-installed-machinery-iranian-factory-run-us-sanctioned"
    }
   ]
  },

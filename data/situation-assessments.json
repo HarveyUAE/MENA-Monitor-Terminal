@@ -1216,6 +1216,40 @@
     "text": "Watch for potential US secondary sanctions designations or regulatory actions targeting the Chinese entities and personnel involved.",
     "refs": []
    }
+  },
+  "2e3887c3f8477b3b40ae": {
+   "evidenceVersion": "678930b19a05acb34bae",
+   "generatedAt": "2026-12-08T08:15:58Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that a Qatari vessel was hit in the Strait of Hormuz, as air strikes hit Yemeni ports and Iran warned it is prepared to fight back hard while urging a deal that ensures real peace.",
+    "refs": [
+     "3c4a77ead4c8eb7a37fb"
+    ]
+   },
+   "why": {
+    "text": "Attacks on maritime vessels in Hormuz may elevate operational risks for commercial shipping and could disrupt energy flows through the strait.",
+    "refs": []
+   },
+   "watch": {
+    "text": "Monitor official statements regarding the condition of the targeted vessel and further security advisories for Hormuz transit.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "QA",
+     "IR"
+    ],
+    "note": {
+     "text": "A reported strike on a Qatari vessel in Hormuz directly bears on tracking vessel incidents in the strait, as reported by Al Jazeera English [3c4a77ead4c8eb7a37fb].",
+     "refs": [
+      "3c4a77ead4c8eb7a37fb"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
