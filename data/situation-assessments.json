@@ -1250,6 +1250,45 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "7841f6803dd3b61b153f": {
+   "evidenceVersion": "164d9b4af3aea5e33d17",
+   "generatedAt": "2026-12-08T09:00:55Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO stated that it received a report from a ship's master concerning an attack incident in the Gulf of Aden occurring at 0540 UTC on 8 December 2026.",
+    "refs": [
+     "00a247f0657da33c3212"
+    ]
+   },
+   "why": {
+    "text": "Reported attacks in the Gulf of Aden could heighten perceived maritime risks and may influence commercial shipping routes and insurance considerations near the Bab el-Mandeb strait.",
+    "refs": [
+     "00a247f0657da33c3212"
+    ]
+   },
+   "watch": {
+    "text": "Watch for further UKMTO advisories detailing vessel status, crew safety, or the nature of the reported incident.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "A reported attack in the Gulf of Aden could impact merchant traffic volumes tracked by commercial transit indicators [00a247f0657da33c3212].",
+     "refs": [
+      "00a247f0657da33c3212"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek to bar funds for force against Iran, which could affect Red Sea escort operations"
+    }
+   }
   }
  }
 }
