@@ -1,88 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T14:15:57Z",
- "expiresAt": "2026-12-08T17:15:57Z",
+ "generatedAt": "2026-12-08T15:30:57Z",
+ "expiresAt": "2026-12-08T18:30:57Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Refers Hezbollah Explosives Case to Judiciary",
+   "headline": "Gulf maritime strikes test diplomatic avenues",
    "what": {
-    "text": "The National and The Times of Israel report Lebanese President Joseph Aoun signed a decree sending a Hezbollah explosives-smuggling case to the Judicial Council, insisting there is no going back.",
+    "text": "Bloomberg reported Iranian missile attacks targeting Gulf shuttle tankers, while Al Jazeera reported Tehran reaffirmed its nuclear red lines alongside openness to diplomacy.",
     "refs": [
-     0,
-     2
+     3,
+     5
     ]
    },
    "why": {
-    "text": "If protests by Hezbollah supporters escalate further, political friction and security challenges could deepen across the country.",
+    "text": "If maritime attacks persist, threats of retaliation reported by Bloomberg could heighten escalation risks, potentially narrowing room for reported diplomatic engagement.",
     "refs": [
      0,
-     2
+     5
     ]
    },
    "watch": {
-    "text": "Subsequent Judicial Council notices or security responses to demonstrations will test whether political unrest expands.",
+    "text": "Future military advisories and diplomatic statements from Iranian or US officials will indicate whether deterrence or dialogue prevails.",
     "refs": [
      0,
-     2
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Strike Heightens Gulf Energy Shipping Risks",
+   "headline": "US sanctions hit Iranian oil shipping network",
    "what": {
-    "text": "The Wall Street Journal and gCaptain report a Qatari LNG tanker caught fire after being struck in the Strait of Hormuz, with Qatar blaming Iran as Gulf shipping risks mount.",
+    "text": "The National reported US sanctions on a global network moving Iranian oil, while Semafor reported crude prices held steady despite fresh Strait of Hormuz attacks.",
     "refs": [
      1,
-     3
+     4
     ]
    },
    "why": {
-    "text": "If attacks in Hormuz continue, LNG shipments to Asia and Europe could face operational disruptions despite broader market surplus concerns.",
+    "text": "If targeted maritime enforcement reduces available tanker tonnage, regional shipping rates could face upward pressure even if oil prices initially remain stable.",
     "refs": [
-     3,
+     1,
      4
     ]
    },
    "watch": {
-    "text": "Upcoming maritime notices or reported adjustments to Gulf LNG cargo movements will show whether tanker transit faces lasting interruption.",
+    "text": "Further US Treasury sanction notices and tanker activity reports in the Gulf will test how effectively tanker capacity is constrained.",
     "refs": [
      1,
-     3
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQd3JucDhCcjNDMmlBWmtZamlUN0tPN2VXMjVMSHJLV3NhZ3ZVUmRFQm9lN1lkQnVFVUd2OW51RUZLWkxFZURVT3RJRHJZSG9KcGYyOVRjYjN2dVc4YVVfVGtPWUQyd2JPMEVCN1RVQkVLdmpzM1J5YzJadGdrbUhMM2E1RnJqR3Y3SV82V1p1bnR5d2FtdkZkdFh6YzFka3FmZF9vcDI4aFVjLU1DYUFfSWRldWxSTjBUcHhUbVdJclJmdm12ckJ1RkdWdms4VXFPRl9JdA?oc=5",
-   "title": "Lebanon president says 'no going back' on referring Hezbollah explosives case to judicial body",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-08T14:11:16Z"
+   "url": "https://www.bloomberg.com/news/videos/2026-12-08/bessent-threatens-devastating-response-if-iran-attacks-video",
+   "title": "Bessent Threatens 'Devastating' Response If Iran Attacks",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-08T15:02:30Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
-   "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-08T14:05:00Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/08/lebanon-braces-for-further-unrest-as-aoun-signs-hezbollah-case-referral/",
-   "title": "Lebanon braces for further unrest as Aoun signs Hezbollah case referral",
+   "url": "https://www.thenationalnews.com/news/us/2026/12/08/us-vows-iran-wont-sell-a-single-drop-of-oil-as-it-announces-new-sanctions/",
+   "title": "US vows Iran won't sell 'a single drop of oil' as it announces new sanctions",
    "publisher": "The National",
-   "publishedAt": "2026-12-08T13:59:04Z"
+   "publishedAt": "2026-12-08T15:02:00Z"
   },
   {
-   "url": "https://gcaptain.com/qatari-lng-tanker-attack-threatens-recovery-in-exports/",
-   "title": "Qatari LNG Tanker Attack Threatens Recovery in Exports",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-08T13:20:20Z"
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg?oc=5",
+   "title": "US sanctions shipping network it says transported oil for Iran",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-08T14:52:09Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONG1jYUx6M0hBTElmaEN0aGo1MHc3eDhiZ1YxS1pGR1FGQVZrc0FXMzk0T1dQN2d5Q1czUFk1eG11UTc1cFhFVWo5RndoR3MyREoyS1l5TW5SS3NiLTF5RFZvaENxZjZKYnkzU011Z2ZVUXNrV25VUW5JanVkdElsX2JNaFc5czk3c0c1RE95Q3dWSDRQVlBvZTBWSGg1X2tDclRjQlU4akxqMHhZNl9n?oc=5",
-   "title": "Oil Extends Decline as Surplus Concern Outweighs Hormuz Shipping Risk",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-08T13:08:07Z"
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-08/iranian-attacks-target-tankers-and-shuttles-in-gulf",
+   "title": "Iranian Attacks Target Tankers and Shuttles in Gulf",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-08T14:46:34Z"
+  },
+  {
+   "url": "https://www.semafor.com/article/12/08/2026/oil-and-gas-markets-show-signs-of-normalizing-despite-war",
+   "title": "Oil and gas markets show signs of normalizing despite war",
+   "publisher": "Semafor",
+   "publishedAt": "2026-12-08T14:40:36Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/8/iran-reaffirms-nuclear-red-lines-amid-calls-for-diplomacy?traffic_source=rss",
+   "title": "Iran reaffirms nuclear red lines amid calls for diplomacy",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-08T14:33:38Z"
   }
  ]
 }
