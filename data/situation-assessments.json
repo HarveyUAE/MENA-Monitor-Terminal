@@ -1459,6 +1459,79 @@
      "label": "Approx.: Iran's crude export revenue projected to reach zero by mid-December (OilPrice); risk of a declared convoy against the blockade"
     }
    }
+  },
+  "5f99ac902ace0314ec5d": {
+   "evidenceVersion": "84a2eb608df22634b2a6",
+   "generatedAt": "2026-12-08T17:01:32Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that US Treasury Secretary Scott Bessent stated Iran's economic collapse is accelerating under US pressure, as Washington imposed fresh sanctions targeting oil shipping networks.",
+    "refs": [
+     "ec41cac826638e213103"
+    ]
+   },
+   "why": {
+    "text": "New designations against oil transport networks may heighten compliance and screening obligations for maritime operators and could further constrict petroleum movements.",
+    "refs": [
+     "ec41cac826638e213103"
+    ]
+   },
+   "watch": {
+    "text": "Specific vessels, shipping entities, and maritime intermediaries identified by the US Treasury in the latest sanctions action.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Additional US sanctions on oil transport networks could further depress tracked crude export flows, as reported by Al-Monitor.",
+     "refs": [
+      "ec41cac826638e213103"
+     ]
+    },
+    "indicator": "Gulf crude exports (Kpler)",
+    "trigger": {
+     "date": "2026-12-15",
+     "label": "Approx.: Iran's crude export revenue projected to reach zero by mid-December (OilPrice); risk of a declared convoy against the blockade"
+    }
+   }
+  },
+  "c3624ec7c640a5179c9f": {
+   "evidenceVersion": "b46ec8c90a1b04b28169",
+   "generatedAt": "2026-12-08T17:01:32Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that Qatar's Foreign Ministry blamed Iran for an attack on the Qatar Gas Transport Company-owned LNG tanker Umm Slal in the Strait of Hormuz.",
+    "refs": [
+     "a20f85664efeb9a8c72b"
+    ]
+   },
+   "why": {
+    "text": "Direct strikes on LNG carriers in the Strait of Hormuz could increase security risks for commercial energy shipping and may further impact regional export flows.",
+    "refs": [
+     "a20f85664efeb9a8c72b"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official statements from Iran regarding the incident and updates on navigation advisories for vessels transiting the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "QA",
+     "IR"
+    ],
+    "note": {
+     "text": "The attack on the Umm Slal directly adds to the count of tankers struck in the Strait of Hormuz, as reported by Al-Monitor (a20f85664efeb9a8c72b).",
+     "refs": [
+      "a20f85664efeb9a8c72b"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
   }
  }
 }
