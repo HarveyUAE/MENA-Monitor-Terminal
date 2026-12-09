@@ -1,52 +1,93 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T11:31:41Z",
- "expiresAt": "2026-12-09T14:31:41Z",
+ "generatedAt": "2026-12-09T13:15:49Z",
+ "expiresAt": "2026-12-09T16:15:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Hormuz Traffic Recovery Eases LNG Bunker Rates and Backs Crude Trade",
+  "watch": {
+   "headline": "Israeli Coalition Deal Nears Vote Amid Gaza Ceasefire Friction",
    "what": {
-    "text": "OilPrice reports India's IOC bought 2 million Basra Heavy barrels as Hormuz flows recover, while Hellenic Shipping News reports ARA LNG bunker rates dropped $111/mt on Hormuz flows.",
+    "text": "The National and the FT report Gadi Eisenkot secured an ultra-Orthodox deal to form a government, while Anadolu Agency reports Israeli forces killed three Palestinians in Gaza.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "Sustained maritime passage through Hormuz could lower bunker expenses for regional shippers and support consistent Asian refinery deliveries if tanker routes remain stable.",
+    "text": "A potential transfer of power from Benjamin Netanyahu could alter Israeli defense decision-making and influence whether fragile ceasefire arrangements can be sustained.",
     "refs": [
      0,
      2
     ]
    },
    "watch": {
-    "text": "Late December Basra crude loading progress and Drewry's fortnightly Red Sea and Suez transit tracker updates will test shipping flow durability.",
+    "text": "The upcoming vote in Israel's parliament to approve the prospective Eisenkot-led governing coalition.",
     "refs": [
-     0,
-     1
+     1,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Iran Gas Shortages and New US Sanctions Pressure Energy Channels",
+   "what": {
+    "text": "BBC News reports Iran declared a public shutdown amid gas shortages, while Al Arabiya reports the United States has issued fresh sanctions targeting Iran.",
+    "refs": [
+     3,
+     4
+    ]
+   },
+   "why": {
+    "text": "Domestic gas deficits alongside tighter US sanctions could increase economic strain on Tehran and complicate cross-border trade and regional energy diplomacy.",
+    "refs": [
+     3,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Official statements and agreements on energy and oil emerging from Iranian Foreign Minister Araghchi's meetings in Baghdad and Erbil.",
+    "refs": [
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Ramps-Up-Iraqi-Oil-Purchases-as-Hormuz-Flows-Recover.html",
-   "title": "India Ramps Up Iraqi Oil Purchases as Hormuz Flows Recover",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-09T11:30:00Z"
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNnZjeU90VnJGVTUxNS1hMnQ3ZUZ5ZjRtVFBMbENvVEFCTnA4b2t1ZWw1UDNxUGc1NjBEckpESk9TeFpudDNiWlg0aHhPZEZpTlFqdGtlZ2luRlo2VENwRmRGa1ZPaG5xX1BUWUVmdW9vbjZDMjdfQ2JxRlFJZXl3SUVlVTlqLWhSVUltNXRFdnJUZGN5dnRITTRZSWNmdVItRnhvdFlQY3ZiODhtcnNkdFBvdThCTnRfNWZkOEx1bDAzY0E5bWs4?oc=5",
+   "title": "Israeli army kills 3 Palestinians, including child, in Gaza in new violation of ceasefire",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-09T13:13:49Z"
   },
   {
-   "url": "https://www.hellenicshippingnews.com/drewry-suez-canal-crossings-on-the-rise/",
-   "title": "Drewry: Suez Canal Crossings on the Rise",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-09T11:00:59Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/09/eisenkot-on-brink-of-ruling-israel-after-deal-with-ultra-orthodox-party/",
+   "title": "Eisenkot on brink of ruling Israel after deal with ultra-Orthodox party",
+   "publisher": "The National",
+   "publishedAt": "2026-12-09T13:09:35Z"
   },
   {
-   "url": "https://www.hellenicshippingnews.com/lng-bunker-snapshot-us-exports-and-hormuz-flows-pull-ara-lower/",
-   "title": "LNG Bunker Snapshot: US exports and Hormuz flows pull ARA lower",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-09T11:00:55Z"
+   "url": "https://www.ft.com/content/1e21f9cc-ee22-461b-af53-af242f44c3f6?syn-25a6b1a6=1",
+   "title": "Israel’s Eisenkot strikes vital coalition deal",
+   "publisher": "Financial Times",
+   "publishedAt": "2026-12-09T13:07:27Z"
+  },
+  {
+   "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o",
+   "title": "Iran in public shutdown over flu outbreak and gas shortages",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-09T12:49:43Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOR3RPYlotRzFXTFB2dUJVQUVzV2hNM2ludHRDcEhqRlN1bXBwWGxsbVFjb1ZXR1Q2cHpwLWF4dENoS0xkd09CZVJSNzQzOUxLRXBwTXMxcmNMMDZJVy1WNmJjTmZrZWhqUVc3VFZXQnN1VC1Wc1NrZkZQTTUzTXVYLUFvb2RoNWhaMzZYaG9ORFJEeFlfdEp3cy1GVG1HZnM5alhxcllyWXZ0SG5HdW8weEZGdUgtVzlBeUVaNEttaFJlNldRcEhBM3BNVGduWEpxY2NNQ1RIeWh1bTZn0gHiAUFVX3lxTFBudm1UZXVHcEZIN2hfN0Nab2JBWmtEUzJpbTF2QXdxaVEyUi1ydDVrU2I1TzRIeFFvTmVrWUJxY0VwWDB2MkxfaU10ODNDdTVGX05ScUliRkNKbHNHU1lVYU04aWsyS1RENkl4M19fTWIxLXpXeHdGS0hiRE5uXzBRQTRvZjF1LVhmYllpLTliRGVYcFo0a0cyaklnRldCYUp1TzhyZVdyYnVVN3lEWEs4ZHEtdDd5TFZIOHhhUVJycDFfMmZFTWJWNVJJYUV5MVdZR2dMOVBMb3ZmV0hsS3ExTUE?oc=5",
+   "title": "US issues fresh Iran sanctions – Former US negotiator for 2015 JCPOA Iran Nuclear Deal",
+   "publisher": "Al Arabiya English (via Google News)",
+   "publishedAt": "2026-12-09T12:07:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/9/iran-fm-araghchis-iraq-visit-to-discuss-borders-oil-and-kurdish-groups?traffic_source=rss",
+   "title": "Iran FM Araghchi’s Iraq visit to discuss borders, oil and Kurdish groups",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-09T11:23:48Z"
   }
  ]
 }
