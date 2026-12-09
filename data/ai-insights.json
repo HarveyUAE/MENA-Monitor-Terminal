@@ -1,70 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T22:30:51Z",
- "expiresAt": "2026-12-10T01:30:51Z",
+ "generatedAt": "2026-12-09T23:30:51Z",
+ "expiresAt": "2026-12-10T02:30:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli coalition expands ahead of confidence vote amid Syria border alert",
+   "headline": "Israeli Coalition Talks Advance Ahead of Confidence Vote",
    "what": {
-    "text": "BBC News reports Gadi Eisenkot secured a coalition deal ahead of a succession vote, while The Times of Israel reports the Israeli military is bolstering forces on the Syrian border.",
+    "text": "BBC News reports Gadi Eisenkot agreed on a coalition deal ahead of a scheduled vote to succeed Benjamin Netanyahu, while The Times of Israel reports the military bolstered forces along the Syria border.",
     "refs": [
-     2,
-     3
+     4,
+     5
     ]
    },
    "why": {
-    "text": "If Eisenkot assumes the premiership, his incoming cabinet could face immediate defense pressures along the northern frontier alongside broader domestic security challenges.",
+    "text": "A change in leadership could alter Israel's handling of West Bank settler violence and northern border security if the incoming government faces immediate regional frictions.",
     "refs": [
-     2,
-     3
+     3,
+     5
     ]
    },
    "watch": {
-    "text": "The parliamentary confidence vote scheduled for Thursday reported by BBC News, or military updates concerning Syrian border operations reported by The Times of Israel.",
+    "text": "The parliamentary confidence vote scheduled for Thursday will test whether Eisenkot secures the simple majority required to form a new government.",
     "refs": [
-     2,
-     3
+     4
     ]
    }
   },
   "markets": {
-   "headline": "US sanctions Iran oil shipping network as Tehran rejects export halt claims",
+   "headline": "US Moves to Secure Gulf Crude Shipments Amid Tanker Attacks",
    "what": {
-    "text": "Hellenic Shipping News reports the US sanctioned an Iranian oil shipping network, while Middle East Eye reports Iran's acting oil minister rejected US assertions that Iranian crude exports have halted.",
+    "text": "OilPrice reports Washington is asking commodity traders to boost crude outflow from the Middle East amid Strait of Hormuz attacks, as Bloomberg reports oil prices steadied on robust overall supply.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If US sanctions and blockade measures increasingly constrain intermediaries, maritime shipping operators may face steeper compliance risks and disrupted crude tanker logistics in regional corridors.",
+    "text": "If maritime attacks persist, commercial transit through the waterway could face rising freight and insurance burdens unless trader cooperation and security measures mitigate shipping risks.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Subsequent US sanctions enforcement notices reported by Hellenic Shipping News, or statements on export continuity from Iran's oil ministry reported by Middle East Eye.",
+    "text": "Further US Department of Energy guidance on trader partnerships or additional shipping sanctions notices will test the feasibility of sustaining regional crude flows.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-oil-chief-dismisses-us-remarks-irans-oil-fantasies",
-   "title": "Iranian oil minister calls US remarks on Iran’s oil ‘fantasies’",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-09T22:13:18Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/latest-oil-market-news-and-analysis-for-dec-10",
+   "title": "Latest Oil Market News and Analysis for Dec. 10",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-09T23:02:18Z"
+  },
+  {
+   "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
+   "title": "U.S. Turns to Oil Traders to Keep Middle East Crude Flowing",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T23:00:00Z"
   },
   {
    "url": "https://www.hellenicshippingnews.com/us-sanctions-iran-oil-shipping-network-in-ongoing-economic-pressure-campaign/",
    "title": "US sanctions Iran oil shipping network in ongoing economic pressure campaign",
    "publisher": "Hellenic Shipping News",
    "publishedAt": "2026-12-09T22:00:49Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/graphics/2026-israeli-settlers-west-bank/",
+   "title": "Israel’s Eisenkot Faces West Bank Crisis Amid Settler Attacks On Palestinians",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-09T22:00:18Z"
   },
   {
    "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo",
