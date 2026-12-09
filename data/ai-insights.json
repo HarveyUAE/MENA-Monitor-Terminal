@@ -1,100 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T16:46:00Z",
- "expiresAt": "2026-12-09T19:46:00Z",
+ "generatedAt": "2026-12-09T17:47:07Z",
+ "expiresAt": "2026-12-09T20:47:07Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese Protests Over Disarmament Risk Wider Civil Unrest",
+   "headline": "Israeli Coalition Deal Threatens Netanyahu as Eisenkot Eyes Gaza Plan",
    "what": {
-    "text": "Hezbollah supporters blocked major Lebanese roads in a show of force against state disarmament efforts, according to Al-Monitor, amid spreading demonstrations reported by Haaretz.",
+    "text": "Middle East Eye and Khaleej Times report Gadi Eisenkot secured an ultra-Orthodox deal to potentially unseat Benjamin Netanyahu, triggering protest threats from Itamar Ben Gvir.",
     "refs": [
-     0,
-     1
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If confrontations between security forces and protesters continue, Lebanon could face deepened governance paralysis and sectarian unrest, as reported by Haaretz.",
+    "text": "The New Arab reports Eisenkot’s proposed government intends to implement Trump’s Gaza plan and expand West Bank settlements, which could redirect regional security and diplomacy.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "Decisions by Lebanese security forces on clearing roads and statements from faction leaders will indicate whether street mobilizations expand.",
+    "text": "Middle East Eye reports a parliamentary vote on Thursday will test whether Eisenkot retains his backing or if defections urged by Netanyahu's allies block the transition.",
     "refs": [
-     1,
-     4
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Blasts East of Hormuz Heighten Gulf Shipping Risks",
+   "headline": "Tankers Shift from UAE to Oman Amid Mounting Gulf Shipping Risks",
    "what": {
-    "text": "Anadolu Agency reported two oil tankers caught fire after explosions east of the Strait of Hormuz, while Bloomberg noted ongoing economic pressure from a Hormuz blockade.",
+    "text": "Bloomberg reports oil tankers are moving cargo transfers from Fujairah to Oman due to vessel attacks, while Lloyd's List reports Sohar is preparing for lasting Hormuz trade shifts.",
     "refs": [
-     3,
-     5
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If maritime attacks intensify, transit risks and vessel insurance could increase, though The Wall Street Journal reports crude exports have remained resilient.",
+    "text": "Ongoing security threats near Fujairah and Hormuz could permanently alter Middle East oil transit routes and increase regional logistics costs, according to Bloomberg and Lloyd's List.",
     "refs": [
-     3,
-     6
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Advisories or security guidance connected to the US Centcom maritime forum will signal whether Gulf shipping operations face revised operational measures.",
+    "text": "Ongoing ship-to-ship transfer activity and regional port announcements will show if traffic continues redirecting to Oman, according to Bloomberg and Lloyd's List.",
     "refs": [
-     2,
-     6
+     1,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQLXloMWRiTXc4c041c1QwZlR4V0gxVjVCRUpBMlRLb01PdGY2VThoOVdNRnRDRjNqbkxjcS1IMU5HRkM4NVQwMDBFMlJNNkNyRlhucmRWQ2FhZTFsWUpIWmktUldQb0QtQnMxZEVWSFZoWjZ6Rl9aV0preUtTNjlmcW5pSjl5NnlSOHdWXzF5OVhSNjRzR3EtU2dvVy1YenNYNm5jYzI1eXBpR25JVzRiaHBrUXFRSHdOczJEamhHYUZVcExwZzhLLTVES1FfY3FmWUpEekVDa3JkVTlIQzNGa3dIUFYyMGswX09odjl4VDl4Z1g1Wjk1dUJNaFdFRDBjLXdic2pTUEVncGFUYmREcXdKR3NBOXBvdXBZ?oc=5",
-   "title": "Hezbollah protests spread across Lebanon, raising fears of civil unrest",
-   "publisher": "Haaretz (via Google News)",
-   "publishedAt": "2026-12-09T16:31:00Z"
+   "url": "https://www.newarab.com/news/what-would-gadi-eisenkots-government-mean-palestinians",
+   "title": "What would Gadi Eisenkot's government mean for Palestinians?",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-09T17:28:09Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-block-roads-hours-show-force-against-govt",
-   "title": "Hezbollah supporters block roads for hours in show of force against govt",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-09T16:30:24Z"
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaFRoSHlJeUNIVnVXSWVqZXNwd3VqLU5IOG5WYlpXb1ZSSW5fcmM2VG43aVFUODR3ZFFBX0xPdXc3VXpxSFBjZENQb2phWnpheE1tdXI4M1dINFh4VWN3UE5lN2pyeXREMFNFZ0toc2xLcDllSm8xWUIzTG0wTXB1M2NGS1lNTm9qeDl6YzNFWmhyU0ZDMl9KaUMyZWV4SWtzQS1xVTVVS0lJOHpIWlgyYThiSTJwczQxZ2RYdXlhMA?oc=5",
+   "title": "Sohar prepares for lasting shift in Gulf shipping as Hormuz disruption reshapes trade",
+   "publisher": "Lloyd's List (via Google News)",
+   "publishedAt": "2026-12-09T17:26:28Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdkpYNDRBa3dOZElrSEZfS3M3SVF5a3VKTGlOaF9LenRlaVh6X3prVjcyQWlqOXMxRnlfb0s2Q0gtYzB1M1RRT1pQVVg2aW1WUEQ4ejVmdzE3M0E0ck9KR2Z1M2c0bTktZE5INW1TX0JNT25adGZiYk5wc0VKenlTY0ZZT2s0R1gyZjd1VXZBWUZXaXBrd3l0eGg2WkI4amFqYks5MmVmQ0pybUxXOWdNb3RrQldsdDJmUUE?oc=5",
-   "title": "US Centcom hosts Middle East maritime forum",
-   "publisher": "Argus Media (via Google News)",
-   "publishedAt": "2026-12-09T16:11:26Z"
+   "url": "https://www.middleeasteye.net/news/ben-gvir-vows-protests-steroids-eisenkot-nears-netanyahu-ouster",
+   "title": "Ben Gvir vows protests ‘on steroids’ as Eisenkot’s ouster of Netanyahu nears",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-09T17:21:30Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOY1VUc1QzM2NzcE1EcGtiVVNBTWFQTWIzZVZGMG9hTzhEV29JQlpNNS04bzNFTTNrNUpVXzZ5Q2k1WEhXVUhpWkREMFprOWZ0ODZZNXJOaVUtamxIYko2enB5bXZrTlhMWTVNMHdiRVdWdVRzRXFtX0xMZXdNMzhZOWVmOUY2WURxQ1JCMnlfajZsT0ptMWs1WVlBWmFzSndFR1JvLS15YUhDTGgxa2NrRzJzR1JZT3hs?oc=5",
-   "title": "Iran says 2 oil tankers catch fire after explosions east of Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-09T16:02:21Z"
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc0ZSd0tVaDR0U1l2MUF5RVBzNGN2MUJPWk9Bb3NoMEYxX1E0aDRPMkZwd1ZLQW5qT3hDcGs1U0NDc0ItTERoUW5kMVY0WnZmdVAxNGtFRDljZFZvRjh3eHprOGtyeGMwZERNMTFLNmREUEFicEowVFhYWVpUdXZyalhpUnAzcWpuQ2xKVnNUY3VNbFZJb01YMDk3V0lJWjYy0gGoAUFVX3lxTFB1NEFmLWc2cnhTZG9GZ3BXRHN0MTRtZEVkWFhlWDVjZ3drZC1Rd1ZOMDNLNlVxMGJabkpjV01VcEY3QzFZdm9pNmJZSWRMU3oxWXl4bUdpenNzVmdsejhDZ0ZvUURNY2drQmFQLTBsYlRrQk5NSzV0ZXJfLVB1eHV2aGNQbFg1aWxLNmxFcEVKRE1nNUpCMnluNnRKYTBoSmlGT2YzX2pKbA?oc=5",
+   "title": "Israel's Eisenkot set to oust Netanyahu after sealing deal with Jewish party",
+   "publisher": "Khaleej Times (via Google News)",
+   "publishedAt": "2026-12-09T16:46:25Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV2VBVm44TkxNZmdiLWN3dXB1RkpJUTFfZzJFSTB6bG1zal91VjhqUGxzVFl1VTU2QUNPczUtWElGdzREcDNKd2dPbW1HRGl4YzBSdEk3NmJVdnhBekJiR202cExFWHF0VXV5ZjZ6UngxQlN4UGw0R1MtVllnN25QME9VZ05HaU5wNjN4cThkMVA0NjZ1NUlZZkJYVndjRmw1TlhmOWE2bXlqX1YtTnp4OVc4aw?oc=5",
-   "title": "Hezbollah Protests Temporarily Cut Off Lebanese Capital and Its Suburbs",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-09T15:57:33Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/iran-s-economy-under-pressure-from-trump-s-war-sanctions-hormuz-blockade",
-   "title": "Iran’s Economy Under Pressure From Trump’s War, Sanctions, Hormuz Blockade",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/oil-tanker-shuttling-shifts-toward-oman-as-fujairah-risks-mount",
+   "title": "Oil Tanker Shuttling Shifts Toward Oman as Fujairah Risks Mount",
    "publisher": "Bloomberg",
-   "publishedAt": "2026-12-09T15:30:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNajlraEpYRHhyNTZ0Q2g1cXRPNDVsRWJaczdjUDVXeC1aX0JXTjZTNDFnamZhbll1ODdZdm11emhDMnJJT0lIX19BYXZZNVo3dE5zM0R1TG94VVRiRnZybWVPbjFxTjM0NjRYSDI1VzZ2X2tCa3pEdE5jY3BJS2RsaXVmeVFEM1NfNFRGMnNacVdqLU1DcDBJVjQzUHdJWTJ2aFJpVXAtWi12MzRyLUs4?oc=5",
-   "title": "Oil Little Changed Amid Gulf Shipping Risks, Resilient Exports",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-09T14:51:28Z"
+   "publishedAt": "2026-12-09T16:43:14Z"
   }
  ]
 }
