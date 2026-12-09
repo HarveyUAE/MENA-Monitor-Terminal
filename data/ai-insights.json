@@ -1,92 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T21:30:59Z",
- "expiresAt": "2026-12-10T00:30:59Z",
+ "generatedAt": "2026-12-09T22:30:51Z",
+ "expiresAt": "2026-12-10T01:30:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli coalition negotiations challenge West Bank governance",
+   "headline": "Israeli coalition expands ahead of confidence vote amid Syria border alert",
    "what": {
-    "text": "Reuters and Middle East Eye report Gadi Eisenkot reached a deal with United Torah Judaism to potentially oust Benjamin Netanyahu, while Itamar Ben Gvir threatened protests.",
+    "text": "BBC News reports Gadi Eisenkot secured a coalition deal ahead of a succession vote, while The Times of Israel reports the Israeli military is bolstering forces on the Syrian border.",
     "refs": [
-     0,
-     4
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If a transition occurs, Al Jazeera reports Bezalel Smotrich could lose authority over the West Bank settlement administration, potentially returning control to the Defence Ministry.",
+    "text": "If Eisenkot assumes the premiership, his incoming cabinet could face immediate defense pressures along the northern frontier alongside broader domestic security challenges.",
     "refs": [
-     0,
-     5
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Middle East Eye reports Ben Gvir's pledge of intense protests, which will test whether Eisenkot can finalize a parliamentary majority and implement administrative changes.",
+    "text": "The parliamentary confidence vote scheduled for Thursday reported by BBC News, or military updates concerning Syrian border operations reported by The Times of Israel.",
     "refs": [
-     0
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "US blockade on Iran tests Strait of Hormuz energy transit",
+   "headline": "US sanctions Iran oil shipping network as Tehran rejects export halt claims",
    "what": {
-    "text": "Middle East Eye reports the US is defending Hormuz oil traffic while blocking Iranian crude, as Iran International reports Iran initiated energy-conserving nationwide shutdowns.",
+    "text": "Hellenic Shipping News reports the US sanctioned an Iranian oil shipping network, while Middle East Eye reports Iran's acting oil minister rejected US assertions that Iranian crude exports have halted.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If US naval and economic containment continues, Iranian oil export volumes could remain curtailed, while domestic supply shortages in Iran may worsen without alternative supplies.",
+    "text": "If US sanctions and blockade measures increasingly constrain intermediaries, maritime shipping operators may face steeper compliance risks and disrupted crude tanker logistics in regional corridors.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Al-Monitor reports a UK lawmaker called for government action against an Iranian oil trader, which would show whether third-party transit and trading networks face formal sanctions.",
+    "text": "Subsequent US sanctions enforcement notices reported by Hellenic Shipping News, or statements on export continuity from Iran's oil ministry reported by Middle East Eye.",
     "refs": [
-     3
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ben-gvir-vows-protests-steroids-eisenkots-ouster-netanyahu-nears",
-   "title": "Ben Gvir vows protests ‘on steroids’ as Eisenkot’s ouster of Netanyahu nears",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-oil-chief-dismisses-us-remarks-irans-oil-fantasies",
+   "title": "Iranian oil minister calls US remarks on Iran’s oil ‘fantasies’",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-09T20:59:06Z"
+   "publishedAt": "2026-12-09T22:13:18Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612093376",
-   "title": "Iran extends school closures as US touts impact of blockade",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-09T20:38:57Z"
+   "url": "https://www.hellenicshippingnews.com/us-sanctions-iran-oil-shipping-network-in-ongoing-economic-pressure-campaign/",
+   "title": "US sanctions Iran oil shipping network in ongoing economic pressure campaign",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-09T22:00:49Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/rubio-says-us-economic-pressure-against-iran-will-continue-foreseeable",
-   "title": "Rubio says US economic pressure against Iran will continue ‘for the foreseeable future’",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-09T20:00:47Z"
+   "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo",
+   "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-09T21:41:34Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/uk-lawmaker-calls-action-against-iran-oil-trader",
-   "title": "UK lawmaker calls for action against Iran oil trader",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-09T19:46:32Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU29ReEU0Mk1mV0NnQ0N6bFF0MHVXOG53N0lEYk5sUG5rN0pHV0JTaW5rNWVKNFJSUDUyeVlhQmdsRUFDT1FHdVBGLUtKRTFaUk10dlZjZHljdkpTU29nQ09sbjNlV1NnRzJVMHVwWEJLMnB4di0yMnNqVmhrTUkzWTNrd2NvaFFPNHkzRTlxUFZ3b3NpbWVzeXFkdVR4UnJkRllfUEdibm0xczhIZGNpcm4xbnZqQQ?oc=5",
-   "title": "Israel's Eisenkot set to oust Netanyahu after sealing deal with religious party",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-09T19:35:04Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/9/israel-may-strip-smotrichs-west-bank-settlement-powers-whats-next?traffic_source=rss",
-   "title": "Israel may strip Smotrich’s West Bank settlement powers; what’s next?",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-09T19:28:05Z"
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONVdjbUxhM3ljcVpyZ0xVenJMbm53dXE3UGczUDd4cWo3Y3Vha2hjMFhORnFfR1JyMnBLUkJRRTRpYUQ2V2RGTWF4cVB4MFlrbHpkZEFralN4a2kzbVAxSTl6S2xhZ0dfaW5vbk52c2otdklQcnlHdVlrZUFpUnRXNjJCZVJBcFZqVVNBZHZYTTJyTU1CV3QyUVJiUVRZUTFqMFNqS2Rjbmg0THBYcXgwTmlvbFJiN09rVmZoSmFqUnZtYVZ0?oc=5",
+   "title": "IDF says bolstering forces on Syria border, searching to ‘rule out an infiltration’",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-09T21:04:16Z"
   }
  ]
 }
