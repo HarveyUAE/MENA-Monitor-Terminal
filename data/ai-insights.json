@@ -1,59 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T06:01:56Z",
- "expiresAt": "2026-12-09T09:01:56Z",
+ "generatedAt": "2026-12-09T07:00:56Z",
+ "expiresAt": "2026-12-09T10:00:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Security Strains Follow Riyadh Strike and Beirut Unrest",
+   "headline": "Regional security strains mount amid Riyadh strike and Beirut unrest",
    "what": {
-    "text": "Houthis struck Riyadh's Kingdom Tower injuring 13, while Hezbollah supporters protested in Lebanon over a judicial referral, report Bloomberg and The National.",
+    "text": "Bloomberg reported a Houthi strike injured 13 at Riyadh's Kingdom Tower, while Al Jazeera reported Hezbollah supporters blocked Lebanese roads over an explosives probe.",
     "refs": [
-     0,
-     1
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If cross-border strikes persist alongside Lebanese political friction, regional security cooperation could deteriorate and heighten risks of wider confrontation.",
+    "text": "If cross-border strikes and political unrest persist, regional stability could deteriorate, potentially weakening state authority in Beirut and triggering further Saudi military actions.",
     "refs": [
-     0,
-     1
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Proceedings from Lebanon's top security court and official Saudi announcements regarding the strike will test whether political and military tensions widen.",
+    "text": "Subsequent official statements from Saudi defense authorities and judicial steps by Lebanon's security court will test further escalation.",
     "refs": [
-     0,
-     1
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "US Sanctions Target IRGC-Linked Oil Shipping Network",
+   "headline": "Tanker attacks lift crude as India shifts Gulf shipping rules",
    "what": {
-    "text": "The US Treasury sanctioned 11 individuals, 21 companies, and two tankers tied to an IRGC oil shipping network under Operation Economic Outcast, report Iran International and Al Jazeera.",
+    "text": "OilPrice reported Brent topped $90 after tankers hit mines and a projectile in Hormuz, while Reuters reported India cleared refiners to use Chinese ships for Gulf energy imports.",
     "refs": [
      2,
-     3
+     5
     ]
    },
    "why": {
-    "text": "If the designations disrupt the targeted maritime network, illicit Iranian crude exports could face logistical bottlenecks, raising compliance burdens for regional shippers.",
+    "text": "If maritime attacks in the Strait continue, tanker availability and freight costs could shift, potentially prompting refiners to adjust vessel sourcing to safeguard supply.",
     "refs": [
      2,
-     3
+     5
     ]
    },
    "watch": {
-    "text": "Further US Treasury enforcement notices and maritime tracking updates on the two blocked tankers will show whether the targeted shipping operations are curtailed.",
+    "text": "Future Gulf crude export assessments and Indian refiner import contracts will indicate whether shipping disruptions depress deliveries.",
     "refs": [
-     2,
-     3
+     0,
+     5
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Sees-Gulf-Oil-Exports-Recovering-Despite-Tanker-Attacks.html",
+   "title": "Goldman Sachs Sees Gulf Oil Exports Recovering Despite Tanker Attacks",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T07:00:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/9/lebanon-live-pro-hezbollah-protesters-block-roads-after-calls-for-shutdown?traffic_source=rss",
+   "title": "Lebanon protests live: Hezbollah supporters block roads in Beirut, Bekaa",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-09T06:20:25Z"
+  },
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Climbs-Back-Above-90-as-Middle-East-Tensions-Rise.html",
+   "title": "Brent Climbs Back Above $90 as Middle East Tensions Rise",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T06:00:00Z"
+  },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-09/houthis-strike-saudi-prince-alwaleed-s-iconic-tower-injuring-13",
    "title": "Houthis Strike Saudi Prince Alwaleed’s Iconic Tower, Injuring 13",
@@ -67,16 +85,10 @@
    "publishedAt": "2026-12-09T05:18:32Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612091119",
-   "title": "US targets Iranian oil shipping network led by former Ukrainian lawmaker",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-09T02:10:38Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/9/an-economic-reckoning-us-treasurys-bessent-announces-new-iran-sanctions?traffic_source=rss",
-   "title": "An economic ‘reckoning’? US Treasury’s Bessent announces new Iran sanctions",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-09T02:02:52Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMTE2V2JaNlhZWU5sdXNvaDFYTGF2TERDME1uUkV0ZHAtLTQzaWMwWGlBYWNxRUo0XzhOcnpCdEJQVkZTYUViVVFqOWtOR1Q3ckt6LXFBdGZnMHpWb1pqbFBPVTF1ZXV3c2xlSDktZkNMdnYtU2VRTDJoQnZKeThlUDJ3OHd6OXhxWnd0T0VZQVpZRkVJTG5keFN5a3V1UHZmbUdTUU5raVNXeXBlQkZIRENn?oc=5",
+   "title": "India allows refiners to use Chinese ships for Gulf oil, gas imports",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-09T04:13:54Z"
   }
  ]
 }
