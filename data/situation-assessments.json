@@ -1685,6 +1685,70 @@
     "text": "Official government publications detailing the specific shipping entities, individuals, and vessels added to sanctions lists.",
     "refs": []
    }
+  },
+  "a97f08ea267e2a307e7b": {
+   "evidenceVersion": "cb5317bc2d1169ca207e",
+   "generatedAt": "2026-12-09T18:01:15Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "gCaptain reported that Shams, an Iranian oil trader who acquired British citizenship after being taken off death row, is active in London after helping design a multibillion-dollar network of expatriate Iranian trustees used to evade oil sanctions.",
+    "refs": [
+     "1938b14aba30495602eb"
+    ]
+   },
+   "why": {
+    "text": "The operation of key sanctions-evasion figures in Western commercial hubs could complicate compliance, maritime monitoring, and sanctions screening for Iranian oil transactions and associated trustee networks.",
+    "refs": [
+     "1938b14aba30495602eb"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official UK or international enforcement and designations targeting London-based entities or expatriate trustee networks linked to Iranian oil trading.",
+    "refs": []
+   }
+  },
+  "4360990f79189f6452cb": {
+   "evidenceVersion": "65d3c0f5ef48461dfe7e",
+   "generatedAt": "2026-12-09T18:01:15Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "U.S. Central Command stated that around 4,500 commercial vessels, including tankers carrying over two billion barrels, have transited the Strait of Hormuz under American military protection in recent months, according to gCaptain.",
+    "refs": [
+     "88e778b0440e6e2851bf"
+    ]
+   },
+   "why": {
+    "text": "The reported transit volumes under military escort may indicate ongoing reliance on U.S. naval protection to maintain commercial shipping and crude flows through the strait.",
+    "refs": [
+     "88e778b0440e6e2851bf"
+    ]
+   },
+   "watch": {
+    "text": "Watch whether U.S. escort operations continue at current levels or face legislative constraints during upcoming defense funding debates.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "BH",
+     "KW",
+     "IR",
+     "IQ",
+     "QA"
+    ],
+    "note": {
+     "text": "CENTCOM's reported escort of commercial traffic directly bears on transit activity and tanker flows through the Strait of Hormuz [88e778b0440e6e2851bf].",
+     "refs": [
+      "88e778b0440e6e2851bf"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
+    }
+   }
   }
  }
 }
