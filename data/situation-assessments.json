@@ -1713,6 +1713,41 @@
      "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
     }
    }
+  },
+  "e86619bbb4306ff90227": {
+   "evidenceVersion": "a132584a15a9caee51a8",
+   "generatedAt": "2026-12-09T23:02:51Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "The Financial Times reported that US officials have asked shipping companies to take more risk and transport larger volumes of crude through the Strait of Hormuz despite Iranian attacks.",
+    "refs": [
+     "e78864deb8dc3beee0a6"
+    ]
+   },
+   "why": {
+    "text": "Shipowner reluctance to navigate the strategic waterway amid attacks could depress crude shipments and heighten disruptions for maritime energy transport.",
+    "refs": [
+     "e78864deb8dc3beee0a6"
+    ]
+   },
+   "watch": {
+    "text": "Watch whether commercial shipowners alter crude transit volumes through the Strait of Hormuz in response to US requests.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "US requests for companies to move larger volumes of crude through the waterway despite Iranian attacks bear directly on Hormuz transit activity [e78864deb8dc3beee0a6].",
+     "refs": [
+      "e78864deb8dc3beee0a6"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
+   }
   }
  }
 }
