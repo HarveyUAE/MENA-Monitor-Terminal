@@ -1,70 +1,76 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T04:00:52Z",
- "expiresAt": "2026-12-09T07:00:52Z",
+ "generatedAt": "2026-12-09T05:00:49Z",
+ "expiresAt": "2026-12-09T08:00:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Riyadh tower strike coincides with US-Saudi civil nuclear vote",
+   "headline": "Lebanese Tensions Rise Over Hezbollah Explosives Case",
    "what": {
-    "text": "The National and Gulf News report a Houthi strike injured 13 at a Riyadh tower as Saudi forces responded, while the US Senate rejected an effort to block a civil nuclear pact with Riyadh.",
+    "text": "Reuters and Arab News reported Hezbollah supporters protested and threw flares at security forces after Lebanon's president vowed to press an explosives case.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If cross-border strikes persist alongside Saudi retaliation, Riyadh could seek accelerated US security and nuclear cooperation to deter regional threats.",
+    "text": "If prosecutors pursue the case, domestic stability could erode after Lebanon's parliament speaker warned the truck investigation threatens civil peace.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Statements from Saudi Civil Defence regarding further strikes or legislative updates concerning the US-Saudi civil nuclear cooperation agreement.",
+    "text": "Subsequent judicial decisions or statements from Lebanon's presidency regarding the prosecution will test whether sectarian friction escalates.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "US designates Iranian oil shipping network under new sanctions",
+   "headline": "US Imposes Sanctions on Iranian Oil Shipping Network",
    "what": {
-    "text": "Iran International and Al Jazeera report the US sanctioned 21 firms, 11 people, and two tankers tied to an IRGC oil shipping network under Operation Economic Outcast.",
+    "text": "Iran International and Al Jazeera reported the US sanctioned 11 individuals, 21 firms, and two tankers tied to an IRGC oil network under Operation Economic Outcast.",
     "refs": [
-     2,
-     3
-    ]
-   },
-   "why": {
-    "text": "If maritime enforcement tightens against designated vessels, illicit crude flows could contract, potentially heightening compliance friction and chartering risks for regional shipping.",
-    "refs": [
-     2,
+     3,
      4
     ]
    },
-   "watch": {
-    "text": "Subsequent US Treasury enforcement notices under Operation Economic Outcast or diplomatic announcements regarding Iranian trade talks with neighboring states.",
+   "why": {
+    "text": "If enforcement constricts tanker operations, Iranian crude flows could tighten amid US statements that Iran's economic decline is accelerating.",
     "refs": [
-     3,
+     4,
      5
+    ]
+   },
+   "watch": {
+    "text": "Subsequent US Treasury enforcement actions and regional diplomatic responses to Iranian outreach will test the sanctions' pressure on trade.",
+    "refs": [
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/09/at-least-13-injured-as-houthi-attack-damages-landmark-saudi-tower/",
-   "title": "At least 13 injured as Houthi attack damages landmark tower in Riyadh",
-   "publisher": "The National",
-   "publishedAt": "2026-12-09T03:44:43Z"
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE03U0M2d0RIN2E0MlR1YnZXNVpkOUMzRmhpVEZEWUdzVmZDNW5hcFZoT3ZGd1RWM0xjcEM3N05HR2ExRnNiZ0IxLU1la1ZKZG9HeTZET0dONXNkNVZqUGZPdDRHbDc4cEU?oc=5",
+   "title": "Hezbollah supporters throw flares at security forces in Beirut",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-09T04:27:53Z"
   },
   {
-   "url": "https://gulfnews.com/uae/middle-east-war-13-hurt-in-riyadh-attack-us-tightens-iran-sanctions-1.500776439",
-   "title": "Middle East War: 13 hurt in Riyadh attack; US tightens Iran sanctions",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-09T03:39:44Z"
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZ240dnB4ZDNSamVNMDJtS0tHLWM1bUZVY1RWa1ByNTMxVXB0VUxFS3QxcDZMaUNGUm9OR0s5UWVHN2J2UXBoakRvRnd0X1VLcGZXZ3ByQzZMd1QwM2oteHR4MXdrcTU4RURDLWdjeFdNaEVkUnRiRHhWSFN6bU03U19RUVFFTFVSSG5DZV9XWHJId1l0WjNwT3p6OGlaNXctM2E2TjAxVEVuVk9IU0xSMV9jYTN3aGhfQlJMZnhoczZJZW1ucWc?oc=5",
+   "title": "Hezbollah supporters protest after Lebanon president vows to press explosives case",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-09T04:18:35Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUEZCNnp4dVlDaUhTZGlWV2J5dWZQMXdpYy1GUlhRLUZvcjBjZ081cnJBd3JhUVJhcW9lV1lMYk01d1BMQ0tZZnJ2SmlnYUtCRzNMc3lkTTkzRnNzX1gtWG92WlFYV1BuN3h4ckVFbXFha293ci10MEtlQ09OWWFHNmhWRE5ET2tXUFlHY0hySXVKQl9fbnQxUlB6d0FsWHBPM3FrdUZNMXA3OUM2cVhRc3dYR0hwcnJvU1V1NXB5VHlmUi1pRVcxTW54YzZjdw?oc=5",
+   "title": "Lebanese parliament speaker warns Hezbollah explosives truck case could threaten civil peace",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-09T03:06:40Z"
   },
   {
    "url": "https://www.iranintl.com/en/202612091119",
