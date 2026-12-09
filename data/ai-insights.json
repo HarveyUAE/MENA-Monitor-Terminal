@@ -1,27 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T23:01:35Z",
- "expiresAt": "2026-12-09T02:01:35Z",
+ "generatedAt": "2026-12-09T00:00:52Z",
+ "expiresAt": "2026-12-09T03:00:52Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Houthi Strikes on Saudi Targets Escalate Regional Hostilities",
+   "headline": "Gulf Security Strained After Strikes on Saudi Civilian Infrastructure",
    "what": {
-    "text": "Middle East Eye reported a projectile struck Riyadh's Kingdom Tower after a Houthi warning, while Asharq Al-Awsat reported four injured in a Houthi drone strike on a Khamis Mushait gas station.",
+    "text": "Middle East Eye reported a projectile struck Riyadh's Kingdom Tower, while Asharq Al-Awsat reported four people were injured in a Houthi drone strike on a Khamis Mushait gas station.",
     "refs": [
-     1,
-     3
+     4,
+     5
     ]
    },
    "why": {
-    "text": "If cross-border strikes against Saudi infrastructure intensify, regional security could deteriorate further amid ongoing confrontations between Iran and the United States cited by IRGC and US reports.",
+    "text": "If strikes inside Saudi Arabia escalate alongside tanker incidents, regional confrontation may intensify and complicate diplomatic efforts to de-escalate hostilities across the Gulf.",
     "refs": [
-     0,
-     4
+     5,
+     6
     ]
    },
    "watch": {
-    "text": "Coalition air defense interceptions and official announcements regarding further drone launches or retaliatory operations will indicate the conflict's trajectory.",
+    "text": "Decisions by the US Congress on Iran war funding before December 11, alongside Saudi statements on tanker security, will test diplomatic and defense responses.",
+    "refs": [
+     3,
+     6
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Shipping Bottlenecks Inflate Freight Costs and Hit Asian Refiners",
+   "what": {
+    "text": "gCaptain reported record Trafigura earnings driven by Hormuz shipping disruption, while OilPrice noted surging freight costs are eliminating profits for Asian refiners.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "why": {
+    "text": "If escalating tanker strikes further disrupt regional transit, elevated shipping and freight expenses could continue squeezing downstream margins despite firm crude prices.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Further reports on tanker traffic stability in Middle East waters and crude price movements will indicate whether shipping disruptions remain severe.",
     "refs": [
      1,
      2
@@ -31,10 +55,28 @@
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/news/us-navy-reports-14-members-died-suicide-war-against-iran-began",
-   "title": "US Navy reports 14 members died by suicide since war against Iran began",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T22:58:09Z"
+   "url": "https://oilprice.com/Energy/Crude-Oil/Soaring-Freight-Costs-Wipe-Out-Asian-Refiners-Profits.html",
+   "title": "Soaring Freight Costs Wipe Out Asian Refiners’ Profits",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T00:00:00Z"
+  },
+  {
+   "url": "https://gcaptain.com/trafigura-posts-record-profit-as-hormuz-crisis-reshapes-global-shipping/",
+   "title": "Trafigura Posts Record Profit as Hormuz Crisis Reshapes Global Shipping",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-08T23:07:07Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/latest-oil-market-news-and-analysis-for-dec-9",
+   "title": "Latest Oil Market News and Analysis for Dec. 9",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-08T23:05:14Z"
+  },
+  {
+   "url": "https://responsiblestatecraft.org/iran-funding-continuing-resolution/",
+   "title": "Democrats will own war if they cave on defunding, ending blockade",
+   "publisher": "Responsible Statecraft",
+   "publishedAt": "2026-12-08T22:45:36Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/smoke-seen-rising-above-olaya-district-central-riyadh",
@@ -43,22 +85,16 @@
    "publishedAt": "2026-12-08T22:44:06Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-say-another-two-houthi-drones-intercepted-and",
-   "title": "Saudi-led coalition say another two Houthi drones intercepted and destroyed",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T22:33:30Z"
-  },
-  {
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUTkzWFUwNmRxN3ZhRDdMZmNuenZVRW9OTDJyeWRCV2UyN3pTRFB3dnJqVFBSbWZNZXJLejhvXy1TVlA1aWp6cTFObHV5UHhocHVoRUg2emtIWFdXM2syUk5JR19lZGtlYlY5R096S3VFMXYxbXM3bzBsSFVzRjlfN3Q0VGV5YmlJVTNOaGtEc0hNdEFTZUJMTTRMcnpmWHgwTEN4a1FQWWhoUGJBQzhpMDhCR2QtczQwb3hMOF9IMA?oc=5",
    "title": "Four Injured in Houthi Drone Attack on Gas Station in Saudi Arabia’s Khamis Mushait",
    "publisher": "Asharq Al-Awsat (via Google News)",
    "publishedAt": "2026-12-08T22:23:44Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-spokesman-says-iran-has-defeated-us-100-percent",
-   "title": "IRGC spokesman says Iran has defeated US '100 percent'",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T22:09:53Z"
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnlTLVROMlYzaXI3SmNEUDF4NjZTbHI1XzM0QjFlM3p6RVczaFo2ZUdfOUdkOXhMazdiVlFPVnFQSVJobVAwSWlDOG5uOFFwME5yZ3YtaHl0QTZMbDJ2Y0g4NzNnckhDMF9Sd1N3VWZnWkN0S0Q1OTg5cE5ScU1JWk91MXhha0dMVkpZMENuMjNQelAzYm5JSGVyWG5Gb3gw?oc=5",
+   "title": "Saudi Arabia Strongly Condemns Iranian Attack on Qatari Tanker",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-08T22:23:44Z"
   }
  ]
 }
