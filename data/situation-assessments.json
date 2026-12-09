@@ -2,37 +2,36 @@
  "version": 1,
  "entries": {
   "43b185466b9d374aa001": {
-   "evidenceVersion": "f58a8042868afcc561d5",
-   "generatedAt": "2026-12-05T10:44:07Z",
+   "evidenceVersion": "e9d5e99d998bdabebcb1",
+   "generatedAt": "2026-12-09T13:16:44Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "UKMTO and gCaptain report that an outbound LNG carrier was struck by an unidentified projectile while transiting the Strait of Hormuz, with gCaptain noting it as the second reported attack on a tanker in the waterway.",
+    "text": "According to gCaptain, a liquefied natural gas carrier was struck by an unidentified projectile while exiting the Strait of Hormuz, representing the second reported attack on a tanker transiting the waterway.",
     "refs": [
-     "ad7fe521aaead72987b8",
-     "e878e76235ada6a679fd"
+     "ad7fe521aaead72987b8"
     ]
    },
    "why": {
-    "text": "Repeated attacks on commercial vessels could disrupt LNG shipping flows and drive up maritime insurance premiums for traffic transiting the strategic corridor.",
+    "text": "The incident could heighten maritime security risks and insurance premiums for tankers operating in the Strait of Hormuz, potentially impacting regional gas and energy transport.",
     "refs": [
      "ad7fe521aaead72987b8"
     ]
    },
    "watch": {
-    "text": "Further security updates or transit advisories from UKMTO regarding navigation safety in the Strait of Hormuz.",
-    "refs": [
-     "e878e76235ada6a679fd"
-    ]
+    "text": "Official statements identifying the vessel, assessments of damage or casualties, and any claims of responsibility for the projectile strike.",
+    "refs": []
    },
    "implications": {
     "scenario": "iran",
-    "deskAsOf": "5 Dec 2026",
-    "countries": [],
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR",
+     "QA"
+    ],
     "note": {
-     "text": "The incident represents a verified attack on an LNG carrier in the waterway, noted by gCaptain as the second reported tanker strike there.",
+     "text": "The strike marks the second reported tanker attack in the strategic waterway, directly registering under the monthly count of tankers struck in Hormuz according to gCaptain.",
      "refs": [
-      "ad7fe521aaead72987b8",
-      "e878e76235ada6a679fd"
+      "ad7fe521aaead72987b8"
      ]
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
