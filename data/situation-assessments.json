@@ -1652,6 +1652,42 @@
     "text": "Watch for official US Treasury listings detailing the specific names of the sanctioned shipping firms, individuals, and tankers.",
     "refs": []
    }
+  },
+  "e2942f27973e075c6062": {
+   "evidenceVersion": "b8fb45b802c1b37318af",
+   "generatedAt": "2026-12-09T08:31:25Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "BBC News reported that Saudi officials said a Houthi projectile struck a Riyadh skyscraper, injuring at least 13 people, after the group warned it was preparing to hit the Kingdom Tower.",
+    "refs": [
+     "63221f5a13318cb77136"
+    ]
+   },
+   "why": {
+    "text": "Direct strikes on the Saudi capital could escalate regional tensions and raise perceived security risks for Gulf energy infrastructure and commercial centers.",
+    "refs": [
+     "63221f5a13318cb77136"
+    ]
+   },
+   "watch": {
+    "text": "Official Saudi statements regarding retaliatory measures or changes to air defense alerts.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "SA",
+     "YE"
+    ],
+    "note": {
+     "text": "The reported strike directly tracks the indicator for Houthi strikes on Saudi territory [63221f5a13318cb77136].",
+     "refs": [
+      "63221f5a13318cb77136"
+     ]
+    },
+    "indicator": "Houthi strikes on Saudi territory"
+   }
   }
  }
 }
