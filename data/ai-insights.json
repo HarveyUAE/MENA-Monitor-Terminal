@@ -1,63 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T00:00:52Z",
- "expiresAt": "2026-12-09T03:00:52Z",
+ "generatedAt": "2026-12-09T01:00:54Z",
+ "expiresAt": "2026-12-09T04:00:54Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Security Strained After Strikes on Saudi Civilian Infrastructure",
+   "headline": "Houthi strikes on Saudi Arabia and US sanctions test regional stability",
    "what": {
-    "text": "Middle East Eye reported a projectile struck Riyadh's Kingdom Tower, while Asharq Al-Awsat reported four people were injured in a Houthi drone strike on a Khamis Mushait gas station.",
+    "text": "Al Jazeera reports Houthi strikes hit a tower in Riyadh amid tightened US sanctions, while Reuters reports a Houthi drone struck a Saudi gas facility.",
     "refs": [
-     4,
-     5
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If strikes inside Saudi Arabia escalate alongside tanker incidents, regional confrontation may intensify and complicate diplomatic efforts to de-escalate hostilities across the Gulf.",
+    "text": "Should strikes against Saudi infrastructure persist alongside new US sanctions, regional outreach reported by AP News could falter, potentially heightening military tensions.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Diplomatic statements regarding neighborly talks or official damage assessments from Saudi authorities will test whether regional de-escalation efforts can proceed.",
+    "refs": [
+     0,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker attacks and Hormuz crisis heighten shipping disruption risks",
+   "what": {
+    "text": "Bloomberg reports Middle East tanker attacks raised export disruption fears, while gCaptain reports the Hormuz crisis and war with Iran have disrupted global energy supply chains.",
     "refs": [
      5,
      6
     ]
    },
-   "watch": {
-    "text": "Decisions by the US Congress on Iran war funding before December 11, alongside Saudi statements on tanker security, will test diplomatic and defense responses.",
+   "why": {
+    "text": "If tanker disruptions in Middle East waterways persist, elevated freight charges could further undermine Asian refinery margins, which OilPrice reports are already under pressure.",
     "refs": [
      3,
      6
     ]
-   }
-  },
-  "markets": {
-   "headline": "Shipping Bottlenecks Inflate Freight Costs and Hit Asian Refiners",
-   "what": {
-    "text": "gCaptain reported record Trafigura earnings driven by Hormuz shipping disruption, while OilPrice noted surging freight costs are eliminating profits for Asian refiners.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "why": {
-    "text": "If escalating tanker strikes further disrupt regional transit, elevated shipping and freight expenses could continue squeezing downstream margins despite firm crude prices.",
-    "refs": [
-     0,
-     2
-    ]
    },
    "watch": {
-    "text": "Further reports on tanker traffic stability in Middle East waters and crude price movements will indicate whether shipping disruptions remain severe.",
+    "text": "Future maritime security reports on tanker movements through Hormuz or updates on freight rate levels will indicate the extent of ongoing supply chain strain.",
     "refs": [
-     1,
-     2
+     3,
+     5
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.al-monitor.com/originals/2026/12/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness",
+   "title": "Missile hits central Riyadh after Houthis threaten to attack tower, Reuters witness says",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-09T00:46:27Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNejRITmZwaG9jWFF3aV9rOEdhOHBFb3k1OEMyYkRaeDk2Y3RwbHRSU1ZGWHl4YXZkQjFtOUh4VnN1N0I1dU1YNnhCNHFuMkJRS3ZQcjExMTI2eFN1QVdwRmRGR09sRUdvazBIU1dnZk10SzN5bWN1czFxMGFHWU9WQzBDYndPVl9PLTRnLTZyNmRPVWdmQTRQQkhqZkJUekxRS0cySDBMeDZqb0xqUEFkZTd0dGlDQkU2V2tpakJZNWhyemhzcjVITHAtZw?oc=5",
+   "title": "Houthi drone hits Saudi gas facility as group threatens famous Riyadh tower",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-09T00:45:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYkx4eEZWVG5rNThNSEpqeTdwWEw2YWNVdkl5RTJ6a1RvZzM4bkhkaVk0NV9CV0ZoSUF5czA1Zk9ack81UzdMVnpFZTRvRDR3WWVNMzJuX3kydDltY1M2aEUtc0FJNnpIOV8wblhsZWxTajVobFZFb0lFOFFnazhRY0JBX2dlZDl3WG5WNzdQSTdYczVkbklfTDA2SQ?oc=5",
+   "title": "Iran courts its neighbors as it seeks relief from the US blockade and sanctions",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-09T00:16:40Z"
+  },
+  {
    "url": "https://oilprice.com/Energy/Crude-Oil/Soaring-Freight-Costs-Wipe-Out-Asian-Refiners-Profits.html",
    "title": "Soaring Freight Costs Wipe Out Asian Refiners’ Profits",
    "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T00:00:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/9/iran-war-live-us-tightens-sanctions-houthi-missile-hits-tower-in-riyadh?traffic_source=rss",
+   "title": "Iran war live: US tightens sanctions; Houthi missile hits tower in Riyadh",
+   "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-09T00:00:00Z"
   },
   {
@@ -71,30 +95,6 @@
    "title": "Latest Oil Market News and Analysis for Dec. 9",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-08T23:05:14Z"
-  },
-  {
-   "url": "https://responsiblestatecraft.org/iran-funding-continuing-resolution/",
-   "title": "Democrats will own war if they cave on defunding, ending blockade",
-   "publisher": "Responsible Statecraft",
-   "publishedAt": "2026-12-08T22:45:36Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/smoke-seen-rising-above-olaya-district-central-riyadh",
-   "title": "Projectile hits Kingdom Tower in Riyadh after Houthi warning",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-08T22:44:06Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUTkzWFUwNmRxN3ZhRDdMZmNuenZVRW9OTDJyeWRCV2UyN3pTRFB3dnJqVFBSbWZNZXJLejhvXy1TVlA1aWp6cTFObHV5UHhocHVoRUg2emtIWFdXM2syUk5JR19lZGtlYlY5R096S3VFMXYxbXM3bzBsSFVzRjlfN3Q0VGV5YmlJVTNOaGtEc0hNdEFTZUJMTTRMcnpmWHgwTEN4a1FQWWhoUGJBQzhpMDhCR2QtczQwb3hMOF9IMA?oc=5",
-   "title": "Four Injured in Houthi Drone Attack on Gas Station in Saudi Arabia’s Khamis Mushait",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-08T22:23:44Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnlTLVROMlYzaXI3SmNEUDF4NjZTbHI1XzM0QjFlM3p6RVczaFo2ZUdfOUdkOXhMazdiVlFPVnFQSVJobVAwSWlDOG5uOFFwME5yZ3YtaHl0QTZMbDJ2Y0g4NzNnckhDMF9Sd1N3VWZnWkN0S0Q1OTg5cE5ScU1JWk91MXhha0dMVkpZMENuMjNQelAzYm5JSGVyWG5Gb3gw?oc=5",
-   "title": "Saudi Arabia Strongly Condemns Iranian Attack on Qatari Tanker",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-08T22:23:44Z"
   }
  ]
 }
