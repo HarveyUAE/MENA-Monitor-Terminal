@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T08:00:53Z",
- "expiresAt": "2026-12-09T11:00:53Z",
+ "generatedAt": "2026-12-09T09:00:52Z",
+ "expiresAt": "2026-12-09T12:00:52Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional security pressured by Riyadh strike and Israeli vote",
+   "headline": "Houthi Strike on Riyadh Tower Escalates Regional Security Concerns",
    "what": {
-    "text": "Reuters reported a Houthi strike damaged Riyadh's Kingdom Tower, injuring 13, while Al-Monitor reported Israel's Knesset is set to hold a confidence vote Thursday on Gadi Eisenkot's government.",
+    "text": "BBC News and The New Arab reported a Houthi projectile damaged Riyadh's Kingdom Tower and injured 13 people, an attack confirmed by Kingdom Holding's chairman.",
     "refs": [
-     5,
-     1
-    ]
-   },
-   "why": {
-    "text": "If Israeli political leadership shifts while Houthi attacks continue to target Gulf infrastructure, regional security dynamics could destabilize further, as reported by Bloomberg and The New Arab.",
-    "refs": [
-     2,
+     0,
      3
     ]
    },
+   "why": {
+    "text": "Cross-border attacks could escalate regional tensions as Bloomberg and Middle East Eye report Israel's Knesset faces a vote on Gadi Eisenkot, whose Iran posture divides opinion.",
+    "refs": [
+     1,
+     5
+    ]
+   },
    "watch": {
-    "text": "The Knesset confidence vote on Thursday and any further verified reports of cross-border strikes will test whether regional political and security tensions escalate.",
+    "text": "Outcomes from the Israeli Knesset vote on Eisenkot and any response from Tehran will test shifts in regional deterrence, as reported by Bloomberg and Middle East Eye.",
     "refs": [
      1,
      5
@@ -29,72 +29,63 @@
    }
   },
   "markets": {
-   "headline": "Hormuz crisis shifts tanker chartering and prompts US sanctions",
+   "headline": "Hormuz Disruption Drives Tanker Realignment and European Economic Fallout",
    "what": {
-    "text": "Splash247 reported India temporarily eased curbs on Chinese tankers due to a Gulf vessel scramble, while Seatrade Maritime News reported OFAC targeted an Iran oil shipping network.",
+    "text": "Splash247 reported India temporarily eased six-year curbs on chartering Chinese tankers amid Persian Gulf transit risks, while the US announced fresh international sanctions.",
     "refs": [
-     0,
-     4
+     2
     ]
    },
    "why": {
-    "text": "If tanker availability stays constrained by regional hazards and sanctions, chartering costs and Gulf oil shipment routes may face continued friction, as observed by Splash247 and Goldman Sachs.",
+    "text": "Prolonged Hormuz shipping stress could compound broader economic headwinds, following Bloomberg reports citing EU officials that the Hormuz energy shock has already slowed European job creation.",
     "refs": [
-     0,
-     6
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent estimates of Persian Gulf oil export volumes and further OFAC sanctions announcements will indicate whether Gulf tanker flows can sustain their reported recovery.",
+    "text": "Decisions on US sanctions rollouts and changes in tanker chartering in the Persian Gulf will test the depth of maritime bottlenecks, according to Splash247.",
     "refs": [
-     6,
-     4
+     2
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.newarab.com/news/houthis-strike-kingdom-tower-riyadh-wounding-13-people",
+   "title": "Houthis strike Kingdom Tower in Riyadh, wounding 13 people",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-09T08:50:09Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/news/how-iranians-view-prospect-new-israeli-prime-minister",
+   "title": "How Iranians view the prospect of a new Israeli prime minister",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-09T08:50:09Z"
+  },
+  {
    "url": "https://splash247.com/hormuz-crisis-forces-india-to-turn-to-chinese-tankers/",
    "title": "Hormuz crisis forces India to turn to Chinese tankers",
    "publisher": "Splash247",
-   "publishedAt": "2026-12-09T07:54:45Z"
+   "publishedAt": "2026-12-09T08:29:45Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/israels-knesset-set-hold-confidence-vote-new-eisenkot-government-thursday",
-   "title": "Israel's Knesset set to hold confidence vote on new Eisenkot government on Thursday",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-09T07:46:29Z"
+   "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo",
+   "title": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-09T08:23:34Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/videos/2026-12-09/hormuz-energy-shock-hit-eu-jobs-says-eu-commissioner-video",
+   "title": "Hormuz Energy Shock Hit EU Jobs, says EU Commissioner",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-09T07:35:32Z"
   },
   {
    "url": "https://www.bloomberg.com/news/videos/2026-12-09/horizons-middle-east-africa-12-9-2026-video",
    "title": "Houthi Strike Hits Kingdom Tower in Riyadh, Eisenkot Faces Knesset Vote",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-09T07:32:42Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/protests-intensify-lebanon-houthis-strike-saudi-arabia",
-   "title": "Protests intensify in Lebanon, Houthis strike Saudi Arabia",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-09T07:31:47Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcVZONmMta2twY2VKcHRYaHBqUUZXMzUxS19uMWJTUVRSNEg2Um0zdFZoUjlGaDY3dUQwckNhSjl3dUhOdlYzM2tFMG9tNmQxcmJYaFNTRGY1cG1VV1dKMTdiekoxbjBNTXJLNTdwNUJSUXVRZmlOd3V6NlhlMXZtcUNzUGxPZWJTMmlFQVpZcUk3M3hCMDJxcGM1YUdMNjFwYzFV?oc=5",
-   "title": "OFAC targets Baranskyi-linked Iran oil shipping network",
-   "publisher": "Seatrade Maritime News (via Google News)",
-   "publishedAt": "2026-12-09T07:27:24Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5",
-   "title": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-09T07:12:51Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Sees-Gulf-Oil-Exports-Recovering-Despite-Tanker-Attacks.html",
-   "title": "Goldman Sachs Sees Gulf Oil Exports Recovering Despite Tanker Attacks",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-09T07:00:00Z"
   }
  ]
 }
