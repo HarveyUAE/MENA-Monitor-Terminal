@@ -1,100 +1,91 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T19:15:55Z",
- "expiresAt": "2026-12-09T22:15:55Z",
+ "generatedAt": "2026-12-09T20:15:52Z",
+ "expiresAt": "2026-12-09T23:15:52Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Houthi Strikes on Riyadh Escalate Regional Security Pressures",
+   "headline": "Israeli Opposition Secures Coalition Deal Ahead of Confidence Vote",
    "what": {
-    "text": "Middle East Eye and Al-Monitor report a Houthi strike hit a Riyadh skyscraper, wounding 13 people and causing serious structural damage, marking their fifth such attack on the Saudi capital.",
+    "text": "Reuters and BBC News report Israeli opposition leader Eisenkot secured a deal with a religious party, positioning him to potentially replace Prime Minister Netanyahu.",
+    "refs": [
+     3,
+     5
+    ]
+   },
+   "why": {
+    "text": "If a new government is formed, authority over West Bank settlements could be stripped from Smotrich and transferred to the Defence Ministry, according to Al Jazeera English.",
+    "refs": [
+     4
+    ]
+   },
+   "watch": {
+    "text": "A simple-majority confidence vote scheduled for Thursday will test whether Eisenkot succeeds Netanyahu as prime minister, as reported by BBC News.",
+    "refs": [
+     5
+    ]
+   }
+  },
+  "markets": {
+   "headline": "US and UK Move to Tighten Economic Pressure on Iranian Petroleum",
+   "what": {
+    "text": "Middle East Eye reports Secretary Rubio said US pressure will continue while protecting Hormuz shipments, and Al-Monitor reports a UK lawmaker urged action against an Iran oil trader.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "Sustained projectile attacks on high-profile civilian infrastructure could force shifts in Saudi air defense allocations and harden Yemeni government opposition to Iranian backing of the group.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Official statements from the Saudi Civil Defence and coalition commands regarding damage assessments and counter-strike actions.",
+    "text": "If Western actions against petroleum traders and maritime routes expand, Iranian oil shipments leaving via the Strait of Hormuz could face further constraints.",
     "refs": [
      1,
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "US Economic Campaign Against Iran Persists Amid Gulf Shipping Risks",
-   "what": {
-    "text": "Bloomberg reports the US will maintain economic pressure against Iran, while The Wall Street Journal reports oil held steady amid Gulf shipping risks and rising stocks.",
-    "refs": [
-     4,
-     5
-    ]
-   },
-   "why": {
-    "text": "Continued sanctions pressure coupled with heightened maritime security risks could alter regional trade flows, tanker charter rates, and border commerce between Iran and neighbors like Iraq.",
-    "refs": [
-     4,
-     6
+     2
     ]
    },
    "watch": {
-    "text": "Future US State Department sanctions determinations and Iraqi decisions regarding border crossings with Iran.",
+    "text": "Senate action on the stopgap funding bill before the Friday deadline will test whether limits on Iran war funding are included, according to Al Jazeera English.",
     "refs": [
-     4,
-     6
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWmcydUI4bDhBU2JYb3BqeHpxNHFoekk4a3J4MlJsdjdFR3pXWjR0aU01UEdFM1kxOWZ2Ykh3Qno1am9Wcl9CcS1wTm9YekJGNE9SYkl0SXhfVGJjc1BtMDdPYzhGQ0pNU3E5elRMR3ktUmtFakpJSm9tYkM1RzM5SThMeF9OWE5aSk5rOUhORWVRUWZKVnJEdHZPWXB4cHlPbzJSVVA0LXJkSHBaZGxqRlQxN096NmhPNXZueHhvMGUwQWl5TU9pRA?oc=5",
-   "title": "Yemen Slams Iran for ‘Reducing an Entire Nation to a Militia It Arms and Funds’",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-09T19:07:30Z"
+   "url": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss",
+   "title": "US House passes stopgap funding bill as government shutdown looms",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-09T20:02:41Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-skyscraper-hit-houthi-strike-least-13-wounded",
-   "title": "Saudi skyscraper hit by Houthi strike, with at least 13 wounded",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/rubio-says-us-economic-pressure-against-iran-will-continue-foreseeable",
+   "title": "Rubio says US economic pressure against Iran will continue ‘for the foreseeable future’",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-09T18:39:48Z"
+   "publishedAt": "2026-12-09T20:00:47Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/houthis-strike-landmark-tower-saudi-capital-injuring-13",
-   "title": "Houthis strike landmark tower in Saudi capital injuring 13",
+   "url": "https://www.al-monitor.com/originals/2026/12/uk-lawmaker-calls-action-against-iran-oil-trader",
+   "title": "UK lawmaker calls for action against Iran oil trader",
    "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-09T18:30:34Z"
+   "publishedAt": "2026-12-09T19:46:32Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Kingdom-Tower-Hit-as-Houthis-Take-Aim-at-Saudi-Arabias-Skyline.html",
-   "title": "Kingdom Tower Hit as Houthis Take Aim at Saudi Arabia's Skyline",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-09T18:30:00Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU29ReEU0Mk1mV0NnQ0N6bFF0MHVXOG53N0lEYk5sUG5rN0pHV0JTaW5rNWVKNFJSUDUyeVlhQmdsRUFDT1FHdVBGLUtKRTFaUk10dlZjZHljdkpTU29nQ09sbjNlV1NnRzJVMHVwWEJLMnB4di0yMnNqVmhrTUkzWTNrd2NvaFFPNHkzRTlxUFZ3b3NpbWVzeXFkdVR4UnJkRllfUEdibm0xczhIZGNpcm4xbnZqQQ?oc=5",
+   "title": "Israel's Eisenkot set to oust Netanyahu after sealing deal with religious party",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-09T19:35:04Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/us-iran-status-quo-will-continue-for-now-rubio-says",
-   "title": "Rubio Says US Will Maintain Economic Pressure Campaign Against Iran",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-09T18:28:51Z"
+   "url": "https://www.aljazeera.com/news/2026/12/9/israel-may-strip-smotrichs-west-bank-settlement-powers-whats-next?traffic_source=rss",
+   "title": "Israel may strip Smotrich’s West Bank settlement powers; what’s next?",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-09T19:28:05Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNajlraEpYRHhyNTZ0Q2g1cXRPNDVsRWJaczdjUDVXeC1aX0JXTjZTNDFnamZhbll1ODdZdm11emhDMnJJT0lIX19BYXZZNVo3dE5zM0R1TG94VVRiRnZybWVPbjFxTjM0NjRYSDI1VzZ2X2tCa3pEdE5jY3BJS2RsaXVmeVFEM1NfNFRGMnNacVdqLU1DcDBJVjQzUHdJWTJ2aFJpVXAtWi12MzRyLUs4?oc=5",
-   "title": "Oil Little Changed Amid Gulf Shipping Risks and Rising Stocks",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-09T17:59:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZ0xXQ1RZbmZrX3dBOWVZSEVQd0ZINmhhSGRhbWZNQVBzaWZyeUx1YTZIOHdwdFFUc2ZrOXFFY2lCVkxNUURYenhlUi1QUWZfbjdHSTZZT2RscHJhSGo5REhwaEtWV2hwWDREUV8waGNHV05Tc3pxalZkaGNQM0xpVnVuMFBaLU1VZ0J6aDVsZFVnQkl3cEk5ekpYaVQzRDNwLW1YcV8weE1VVDRYTDRrS1pIMXhRQ29GTmpvTzZ3?oc=5",
-   "title": "Iran FM Urges Iraq to Facilitate Trade Amid US Pressure to Close Border Crossings",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-09T17:48:45Z"
+   "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo",
+   "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-09T18:53:01Z"
   }
  ]
 }
