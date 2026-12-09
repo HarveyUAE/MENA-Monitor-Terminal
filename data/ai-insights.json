@@ -1,61 +1,68 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T20:15:52Z",
- "expiresAt": "2026-12-09T23:15:52Z",
+ "generatedAt": "2026-12-09T21:30:59Z",
+ "expiresAt": "2026-12-10T00:30:59Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Opposition Secures Coalition Deal Ahead of Confidence Vote",
+   "headline": "Israeli coalition negotiations challenge West Bank governance",
    "what": {
-    "text": "Reuters and BBC News report Israeli opposition leader Eisenkot secured a deal with a religious party, positioning him to potentially replace Prime Minister Netanyahu.",
+    "text": "Reuters and Middle East Eye report Gadi Eisenkot reached a deal with United Torah Judaism to potentially oust Benjamin Netanyahu, while Itamar Ben Gvir threatened protests.",
     "refs": [
-     3,
-     5
-    ]
-   },
-   "why": {
-    "text": "If a new government is formed, authority over West Bank settlements could be stripped from Smotrich and transferred to the Defence Ministry, according to Al Jazeera English.",
-    "refs": [
+     0,
      4
     ]
    },
-   "watch": {
-    "text": "A simple-majority confidence vote scheduled for Thursday will test whether Eisenkot succeeds Netanyahu as prime minister, as reported by BBC News.",
+   "why": {
+    "text": "If a transition occurs, Al Jazeera reports Bezalel Smotrich could lose authority over the West Bank settlement administration, potentially returning control to the Defence Ministry.",
     "refs": [
+     0,
      5
+    ]
+   },
+   "watch": {
+    "text": "Middle East Eye reports Ben Gvir's pledge of intense protests, which will test whether Eisenkot can finalize a parliamentary majority and implement administrative changes.",
+    "refs": [
+     0
     ]
    }
   },
   "markets": {
-   "headline": "US and UK Move to Tighten Economic Pressure on Iranian Petroleum",
+   "headline": "US blockade on Iran tests Strait of Hormuz energy transit",
    "what": {
-    "text": "Middle East Eye reports Secretary Rubio said US pressure will continue while protecting Hormuz shipments, and Al-Monitor reports a UK lawmaker urged action against an Iran oil trader.",
+    "text": "Middle East Eye reports the US is defending Hormuz oil traffic while blocking Iranian crude, as Iran International reports Iran initiated energy-conserving nationwide shutdowns.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "If Western actions against petroleum traders and maritime routes expand, Iranian oil shipments leaving via the Strait of Hormuz could face further constraints.",
+    "text": "If US naval and economic containment continues, Iranian oil export volumes could remain curtailed, while domestic supply shortages in Iran may worsen without alternative supplies.",
     "refs": [
      1,
      2
     ]
    },
    "watch": {
-    "text": "Senate action on the stopgap funding bill before the Friday deadline will test whether limits on Iran war funding are included, according to Al Jazeera English.",
+    "text": "Al-Monitor reports a UK lawmaker called for government action against an Iranian oil trader, which would show whether third-party transit and trading networks face formal sanctions.",
     "refs": [
-     0
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss",
-   "title": "US House passes stopgap funding bill as government shutdown looms",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-09T20:02:41Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ben-gvir-vows-protests-steroids-eisenkots-ouster-netanyahu-nears",
+   "title": "Ben Gvir vows protests ‘on steroids’ as Eisenkot’s ouster of Netanyahu nears",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-09T20:59:06Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612093376",
+   "title": "Iran extends school closures as US touts impact of blockade",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-09T20:38:57Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/rubio-says-us-economic-pressure-against-iran-will-continue-foreseeable",
@@ -80,12 +87,6 @@
    "title": "Israel may strip Smotrich’s West Bank settlement powers; what’s next?",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-09T19:28:05Z"
-  },
-  {
-   "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo",
-   "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-09T18:53:01Z"
   }
  ]
 }
