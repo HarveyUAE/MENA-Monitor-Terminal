@@ -1,93 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T13:15:49Z",
- "expiresAt": "2026-12-09T16:15:49Z",
+ "generatedAt": "2026-12-09T14:45:49Z",
+ "expiresAt": "2026-12-09T17:45:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Deal Nears Vote Amid Gaza Ceasefire Friction",
+   "headline": "Gulf Security Under Scrutiny Following Attacks on Riyadh and Tanker",
    "what": {
-    "text": "The National and the FT report Gadi Eisenkot secured an ultra-Orthodox deal to form a government, while Anadolu Agency reports Israeli forces killed three Palestinians in Gaza.",
+    "text": "Gulf News and Reuters reported attacks damaged Riyadh's Kingdom Tower, wounding 13 in a strike by Yemen's Houthis, alongside an attack on a Qatari gas tanker.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "A potential transfer of power from Benjamin Netanyahu could alter Israeli defense decision-making and influence whether fragile ceasefire arrangements can be sustained.",
+    "text": "If infrastructure strikes persist across the region, Gulf governments could seek closer diplomatic alignment and collective defense measures to reduce vulnerabilities.",
     "refs": [
      0,
      2
     ]
    },
    "watch": {
-    "text": "The upcoming vote in Israel's parliament to approve the prospective Eisenkot-led governing coalition.",
+    "text": "Official statements or joint policy announcements from Gulf states regarding collective security cooperation.",
     "refs": [
-     1,
-     2
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Iran Gas Shortages and New US Sanctions Pressure Energy Channels",
+   "headline": "Hormuz Tanker Mine Incident Highlights Shipping Risks",
    "what": {
-    "text": "BBC News reports Iran declared a public shutdown amid gas shortages, while Al Arabiya reports the United States has issued fresh sanctions targeting Iran.",
+    "text": "Anadolu Agency reported an oil tanker caught fire after hitting a mine in the Strait of Hormuz, while Reuters reported oil prices remained little changed.",
     "refs": [
      3,
      4
     ]
    },
    "why": {
-    "text": "Domestic gas deficits alongside tighter US sanctions could increase economic strain on Tehran and complicate cross-border trade and regional energy diplomacy.",
+    "text": "If maritime hazards escalate across the Strait of Hormuz, commercial shipping operators could face higher marine insurance premiums and transit delays.",
     "refs": [
      3,
      4
     ]
    },
    "watch": {
-    "text": "Official statements and agreements on energy and oil emerging from Iranian Foreign Minister Araghchi's meetings in Baghdad and Erbil.",
+    "text": "Subsequent maritime security advisories or official incident assessments for commercial vessels operating in the Strait of Hormuz.",
     "refs": [
-     5
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNnZjeU90VnJGVTUxNS1hMnQ3ZUZ5ZjRtVFBMbENvVEFCTnA4b2t1ZWw1UDNxUGc1NjBEckpESk9TeFpudDNiWlg0aHhPZEZpTlFqdGtlZ2luRlo2VENwRmRGa1ZPaG5xX1BUWUVmdW9vbjZDMjdfQ2JxRlFJZXl3SUVlVTlqLWhSVUltNXRFdnJUZGN5dnRITTRZSWNmdVItRnhvdFlQY3ZiODhtcnNkdFBvdThCTnRfNWZkOEx1bDAzY0E5bWs4?oc=5",
-   "title": "Israeli army kills 3 Palestinians, including child, in Gaza in new violation of ceasefire",
+   "url": "https://gulfnews.com/uae/middle-east-war-8-things-uae-residents-need-to-know-tonight-december-9-1.500777389",
+   "title": "Middle East war: 8 things UAE residents need to know tonight, December 9",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-09T14:31:32Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5",
+   "title": "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-09T14:26:27Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOS2ZxQ1dqcWtYTzQ1QUpIaXdCUVVzeDdlMTNLSzZIbTY0cmVDcG9ELXk4TnAycjk2OEF5Z2FmbGtRRWY4SkJxQ2dUYVQyZGVHN1B3SExGQ2lQQzNncWR5NWF5ejBjbThwOGVnU2g4azU2WUJ6d2FwbTZRMzF0VlllZV9yZVl1U2JSLXFvT0JWTm9GVmZEdGcya2liXzVUVERJTE4tVjVTeEZFdw?oc=5",
+   "title": "Yemen's Iran-backed Houthi rebels strike skyscraper in Saudi capital, second hit in less than a week",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-09T14:07:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSnpBN0l6S0RRTTFaTjQwNmFNUnlBSHZxM295YmExR3ItM255SnJQb2UyZUdITFBqX2stZXo0a3E0emdMSVIwUHNHd0VfRm00allCQ0Nud2xMR0J2d3hxZlAwTGZMY21reWlxOTBFQ2lBU283clBicXJkSHlLOGdOSmtKSThROW00dFJYSnlkVW5zV0FfdnZOZnpKYkp6Q0VTajNOYzFEZUFWaXp1ZWNGR3pjN2w1c2s?oc=5",
+   "title": "Iran says oil tanker caught fire after hitting mine in Strait of Hormuz",
    "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-09T13:13:49Z"
+   "publishedAt": "2026-12-09T13:53:30Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/09/eisenkot-on-brink-of-ruling-israel-after-deal-with-ultra-orthodox-party/",
-   "title": "Eisenkot on brink of ruling Israel after deal with ultra-Orthodox party",
-   "publisher": "The National",
-   "publishedAt": "2026-12-09T13:09:35Z"
-  },
-  {
-   "url": "https://www.ft.com/content/1e21f9cc-ee22-461b-af53-af242f44c3f6?syn-25a6b1a6=1",
-   "title": "Israel’s Eisenkot strikes vital coalition deal",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-09T13:07:27Z"
-  },
-  {
-   "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o",
-   "title": "Iran in public shutdown over flu outbreak and gas shortages",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-09T12:49:43Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOR3RPYlotRzFXTFB2dUJVQUVzV2hNM2ludHRDcEhqRlN1bXBwWGxsbVFjb1ZXR1Q2cHpwLWF4dENoS0xkd09CZVJSNzQzOUxLRXBwTXMxcmNMMDZJVy1WNmJjTmZrZWhqUVc3VFZXQnN1VC1Wc1NrZkZQTTUzTXVYLUFvb2RoNWhaMzZYaG9ORFJEeFlfdEp3cy1GVG1HZnM5alhxcllyWXZ0SG5HdW8weEZGdUgtVzlBeUVaNEttaFJlNldRcEhBM3BNVGduWEpxY2NNQ1RIeWh1bTZn0gHiAUFVX3lxTFBudm1UZXVHcEZIN2hfN0Nab2JBWmtEUzJpbTF2QXdxaVEyUi1ydDVrU2I1TzRIeFFvTmVrWUJxY0VwWDB2MkxfaU10ODNDdTVGX05ScUliRkNKbHNHU1lVYU04aWsyS1RENkl4M19fTWIxLXpXeHdGS0hiRE5uXzBRQTRvZjF1LVhmYllpLTliRGVYcFo0a0cyaklnRldCYUp1TzhyZVdyYnVVN3lEWEs4ZHEtdDd5TFZIOHhhUVJycDFfMmZFTWJWNVJJYUV5MVdZR2dMOVBMb3ZmV0hsS3ExTUE?oc=5",
-   "title": "US issues fresh Iran sanctions – Former US negotiator for 2015 JCPOA Iran Nuclear Deal",
-   "publisher": "Al Arabiya English (via Google News)",
-   "publishedAt": "2026-12-09T12:07:00Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/9/iran-fm-araghchis-iraq-visit-to-discuss-borders-oil-and-kurdish-groups?traffic_source=rss",
-   "title": "Iran FM Araghchi’s Iraq visit to discuss borders, oil and Kurdish groups",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-09T11:23:48Z"
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZndrLXIzbmtIUEwzMjNsdzZmbUtfeFAxYjZZNDE5WUcyRHF0TU82QU9fVHpnZWctM0dORjhGemVWSW1jOFh0UkdHbHlxUWxuSVRjTWgtay04WWxFUFowVnZsa0NaN1pWUzcxbzhIZlY2ekw4X0xfZGdweFBZTmNsQ1dLbTFYVXdsQjZvNmFVYlNsNmpuVHdMRWlNZFoyWjA?oc=5",
+   "title": "Oil little changed as US stock builds offset Hormuz shipping risks",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-09T13:19:29Z"
   }
  ]
 }
