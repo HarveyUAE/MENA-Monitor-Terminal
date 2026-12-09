@@ -2,26 +2,38 @@
  "version": 1,
  "entries": {
   "a2c6b29e394fa691e91b": {
-   "evidenceVersion": "1e43010704f9d770502d",
-   "generatedAt": "2026-12-02T11:46:44Z",
+   "evidenceVersion": "9fe04e96b99a4adcff07",
+   "generatedAt": "2026-12-09T09:01:35Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "According to Al-Monitor and gCaptain, Iran's navy reported that a tanker caught fire in the eastern Strait of Hormuz after hitting a sea mine, having entered a prohibited area with its identification and navigation systems turned off.",
+    "text": "gCaptain reported, citing Iranian state media, that Iran's navy said a tanker caught fire early on Wednesday after striking a sea mine in the eastern Strait of Hormuz while navigating a prohibited area with its identification and navigation systems off.",
     "refs": [
-     "1d88122dc400ebf05cfb",
-     "d594f31a0ca451321bb4"
+     "1d88122dc400ebf05cfb"
     ]
    },
    "why": {
-    "text": "Reported mine detonations in the Strait of Hormuz could heighten security risks for commercial vessels and may impact maritime shipping and tanker operations in the waterway.",
+    "text": "The reported presence of naval mines could elevate maritime security risks, affect vessel routing, and increase war-risk insurance premiums for commercial tankers operating in the Strait of Hormuz.",
     "refs": [
-     "1d88122dc400ebf05cfb",
-     "d594f31a0ca451321bb4"
+     "1d88122dc400ebf05cfb"
     ]
    },
    "watch": {
-    "text": "Watch for independent verification of the tanker's identity, flag state, and any subsequent navigation advisories issued for the Strait of Hormuz.",
+    "text": "Monitor for maritime advisories and verification of the damaged tanker's identity, flag state, and operational status.",
     "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "6 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The reported sea mine explosion and fire on a tanker directly bears on counts of tankers struck in the Strait of Hormuz.",
+     "refs": [
+      "1d88122dc400ebf05cfb"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
    }
   },
   "43b185466b9d374aa001": {
