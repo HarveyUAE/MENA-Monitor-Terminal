@@ -1,87 +1,112 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T14:45:49Z",
- "expiresAt": "2026-12-09T17:45:49Z",
+ "generatedAt": "2026-12-09T15:45:51Z",
+ "expiresAt": "2026-12-09T18:45:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Security Under Scrutiny Following Attacks on Riyadh and Tanker",
+   "headline": "Regional Security Strained by Riyadh Strike and Beirut Unrest",
    "what": {
-    "text": "Gulf News and Reuters reported attacks damaged Riyadh's Kingdom Tower, wounding 13 in a strike by Yemen's Houthis, alongside an attack on a Qatari gas tanker.",
+    "text": "Reuters reported a Houthi strike damaged Riyadh's Kingdom Tower, while AP News reported Hezbollah supporters blocked roads in Beirut amid presidential warnings over civil peace.",
     "refs": [
-     0,
-     1
+     2,
+     7
     ]
    },
    "why": {
-    "text": "If infrastructure strikes persist across the region, Gulf governments could seek closer diplomatic alignment and collective defense measures to reduce vulnerabilities.",
+    "text": "If strikes on capital landmarks and urban blockades persist, regional security could fray as Iranian-aligned factions resist pressure and disarmament efforts.",
     "refs": [
-     0,
-     2
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Official statements or joint policy announcements from Gulf states regarding collective security cooperation.",
+    "text": "Security directives or legal responses from Lebanese authorities to unblock roads, and official Saudi damage and casualty updates following landmark strikes.",
     "refs": [
-     0
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Mine Incident Highlights Shipping Risks",
+   "headline": "Iran Energy and Shipping Pressures Mount Under US Blockade",
    "what": {
-    "text": "Anadolu Agency reported an oil tanker caught fire after hitting a mine in the Strait of Hormuz, while Reuters reported oil prices remained little changed.",
+    "text": "Bloomberg reported Iran authorized extending office closures until Dec. 21 to save fuel under a US naval blockade, while OilPrice reported gas shortages are severely crippling state operations.",
     "refs": [
-     3,
-     4
+     0,
+     8
     ]
    },
    "why": {
-    "text": "If maritime hazards escalate across the Strait of Hormuz, commercial shipping operators could face higher marine insurance premiums and transit delays.",
+    "text": "If fuel rationing widens and Washington chokes oil revenues, potential Iranian maneuvers to contest the naval blockade could threaten Gulf shipping routes and energy trade.",
     "refs": [
      3,
-     4
+     5
     ]
    },
    "watch": {
-    "text": "Subsequent maritime security advisories or official incident assessments for commercial vessels operating in the Strait of Hormuz.",
+    "text": "Decisions by Iranian provincial governors on prolonging closures to Dec. 21, and operational reports on vessel traffic and export resilience across Gulf shipping lanes.",
     "refs": [
-     3,
-     4
+     6,
+     8
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/uae/middle-east-war-8-things-uae-residents-need-to-know-tonight-december-9-1.500777389",
-   "title": "Middle East war: 8 things UAE residents need to know tonight, December 9",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-09T14:31:32Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Urges-Households-to-Cut-Heating-as-Gas-Output-Edges-Higher.html",
+   "title": "Iran Urges Households to Cut Heating as Gas Output Edges Higher",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T15:30:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUU1EVzJfZVQ0QmtMSEV2MHFXUjFYUGtlSE9kUTJWM1VxR3ktN3lOYmN1VEFsYWZRN0RXSGNqYklsTUU1Unh2X3RBaFRMUkxNYnF0c3EzaExIcnBMOHU1c0Vidm1QZkpyUUZJTXp1RkQ4Uk1tOUN6aFFfUUZrTWF4Wk1qOWpxMWpNdzdibG5HcmVzc3dKTGNCZFJhaGJvakVFTXdQWjRROEI?oc=5",
+   "title": "Lebanon’s Aoun warns Hezbollah protests ‘threaten civil peace’",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-09T15:29:37Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5",
    "title": "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark",
    "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-09T14:26:27Z"
+   "publishedAt": "2026-12-09T15:24:41Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOS2ZxQ1dqcWtYTzQ1QUpIaXdCUVVzeDdlMTNLSzZIbTY0cmVDcG9ELXk4TnAycjk2OEF5Z2FmbGtRRWY4SkJxQ2dUYVQyZGVHN1B3SExGQ2lQQzNncWR5NWF5ejBjbThwOGVnU2g4azU2WUJ6d2FwbTZRMzF0VlllZV9yZVl1U2JSLXFvT0JWTm9GVmZEdGcya2liXzVUVERJTE4tVjVTeEZFdw?oc=5",
-   "title": "Yemen's Iran-backed Houthi rebels strike skyscraper in Saudi capital, second hit in less than a week",
+   "url": "https://oilprice.com/Geopolitics/Middle-East/US-Tightens-the-Noose-on-Irans-Oil-Revenues.html",
+   "title": "U.S. Tightens the Noose on Iran’s Oil Revenues",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-09T15:00:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQX1c3OFg3MEVtOWduRjcxc0F6ZUxIOS1oX0Y4NEVXTGV5ekZlMnNQeDlvSjVwV0E5QTc3RmJHN3VDeXJLY0ZhbWMxT0VGWnQxNmZzZWN6NjZGcXB4ZDQ1TUlwemtTcnhmSVFmVlB4TFh0RHZ2bHY1b1BOa0NPbGU5SU9jNnh5VjN3UVBxNmlueXhXd3gtMWxsSl9qNWk0UjFQbVZUYzBjVE9iQXJnNkRzRERWLVpYMHE5dXJVRg?oc=5",
+   "title": "Iran security chief says push to disarm Lebanon’s Hezbollah ‘destined to fail’",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-09T14:54:01Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612094213",
+   "title": "Iran can challenge US blockade, but can it break it?",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-09T14:49:40Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNajlraEpYRHhyNTZ0Q2g1cXRPNDVsRWJaczdjUDVXeC1aX0JXTjZTNDFnamZhbll1ODdZdm11emhDMnJJT0lIX19BYXZZNVo3dE5zM0R1TG94VVRiRnZybWVPbjFxTjM0NjRYSDI1VzZ2X2tCa3pEdE5jY3BJS2RsaXVmeVFEM1NfNFRGMnNacVdqLU1DcDBJVjQzUHdJWTJ2aFJpVXAtWi12MzRyLUs4?oc=5",
+   "title": "Oil Little Changed Amid Gulf Shipping Risks, Resilient Exports",
+   "publisher": "The Wall Street Journal (via Google News)",
+   "publishedAt": "2026-12-09T14:47:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcWk0di1zc0RRSW0ycDhmZExxbWJONmxWRjI2bldaUW01Qi15WUxTRDNMVXNZdnFjeDRQQ2RxSTYyX1ZRMVozTUZPWlczRXdEUEpZNUxweGd6LW00S2dOeXdmRWNDOFNVbXZoTzduWGhibmdkRkozOW1MN0dRNnVTLUVJWjNIUGhJeVR4MXpmbm5yRVA1M3JtdzE3b0VRS0liN3pEQ2FYeTRKRDFSeFZIR0NvWVkwOFZnTjdycWhPWmI3ZWpMWFNr?oc=5",
+   "title": "Hezbollah supporters block roads with fire and sand in Beirut protests",
    "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-09T14:07:00Z"
+   "publishedAt": "2026-12-09T14:46:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSnpBN0l6S0RRTTFaTjQwNmFNUnlBSHZxM295YmExR3ItM255SnJQb2UyZUdITFBqX2stZXo0a3E0emdMSVIwUHNHd0VfRm00allCQ0Nud2xMR0J2d3hxZlAwTGZMY21reWlxOTBFQ2lBU283clBicXJkSHlLOGdOSmtKSThROW00dFJYSnlkVW5zV0FfdnZOZnpKYkp6Q0VTajNOYzFEZUFWaXp1ZWNGR3pjN2w1c2s?oc=5",
-   "title": "Iran says oil tanker caught fire after hitting mine in Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-09T13:53:30Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZndrLXIzbmtIUEwzMjNsdzZmbUtfeFAxYjZZNDE5WUcyRHF0TU82QU9fVHpnZWctM0dORjhGemVWSW1jOFh0UkdHbHlxUWxuSVRjTWgtay04WWxFUFowVnZsa0NaN1pWUzcxbzhIZlY2ekw4X0xfZGdweFBZTmNsQ1dLbTFYVXdsQjZvNmFVYlNsNmpuVHdMRWlNZFoyWjA?oc=5",
-   "title": "Oil little changed as US stock builds offset Hormuz shipping risks",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-09T13:19:29Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/iran-may-extend-office-closures-until-dec-21-to-conserve-energy",
+   "title": "Iran May Extend Office Closures Until Dec. 21 to Save Fuel",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-09T14:18:39Z"
   }
  ]
 }
