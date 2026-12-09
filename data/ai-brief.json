@@ -1,38 +1,38 @@
 {
  "version": 2,
- "generatedAt": "2026-12-09T08:31:25Z",
+ "generatedAt": "2026-12-09T14:31:52Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-09",
-  "title": "MENA Brief: Houthi Strike on Riyadh Tower and Expanded US Sanctions on Iran",
-  "bottomLine": "Yemen's Houthis struck Riyadh's landmark Kingdom Tower, injuring at least 13 people and escalating cross-border attacks against Saudi civilian infrastructure. Concurrently, the US Treasury expanded sanctions targeting Iranian oil-shipping networks under Operation Economic Outcast amid ongoing maritime strikes in the Strait of Hormuz. In Lebanon, internal political instability surged as Hezbollah initiated a nationwide general strike.",
-  "onePara": "A Houthi projectile strike damaged Riyadh’s Kingdom Tower and injured 13 people after the group issued advance warnings calling the landmark a legitimate target, triggering Arab League mobilization at the UN. At the same time, the US Treasury unveiled fresh sanctions against shipping networks and tankers moving Iranian oil, with US officials citing accelerating economic pressure on Tehran. Maritime security concerns deepened in the Persian Gulf after Qatar attributed a tanker attack in the Strait of Hormuz to Iran, prompting nations such as India to ease rules for Chinese-flagged tankers. Internally, Iran instituted fuel-conservation closures, while Lebanon faced street clashes and shutdown calls led by Hezbollah over an explosives-smuggling judicial referral.",
+  "title": "Houthis Strike Riyadh Tower as US Tightens Iran Oil Sanctions",
+  "bottomLine": "A Houthi projectile strike on Riyadh's Kingdom Tower injured at least 13 people, marking a serious escalation against Saudi civilian landmarks. Concurrently, the United States intensified sanctions against Iranian oil transport networks while Tehran instituted fuel-conservation closures amid naval and economic blockades. Regional political volatility deepened with Gadi Eisenkot securing a coalition deal to challenge Israeli Prime Minister Benjamin Netanyahu.",
+  "onePara": "Yemen's Houthis struck Riyadh's landmark Kingdom Tower with a projectile, injuring at least 13 people in their second strike on the capital in less than a week, according to BBC News and France 24. Amid tightening economic pressure, Washington announced sanctions on Iranian oil-shipping networks under Operation Economic Outcast, while Iranian authorities mandated public closures to conserve fuel during winter shortages, as reported by Al Jazeera and the Financial Times. Ongoing attacks on shipping near the Strait of Hormuz have pushed commodities trader Trafigura to record profits and prompted India to temporarily authorize Chinese-flagged tankers for Gulf imports, according to gCaptain. In Lebanon, pro-Hezbollah demonstrations and road closures escalated into clashes with the army, while in Israel, Gadi Eisenkot finalized a coalition pact with an ultra-Orthodox party to challenge Benjamin Netanyahu in an upcoming Knesset vote.",
   "keyJudgments": [
    {
-    "t": "The Houthi–Saudi exchange is likely to intensify over the next week following the strike on Riyadh's Kingdom Tower, making a declared truce in the near term unlikely (14%).",
+    "t": "An armed US–Iran stalemate remains the desk's baseline scenario at 48% (roughly even chance), but renewed full-scale war remains a substantial risk at 35% as maritime clashes and severe economic sanctions persist.",
     "conf": "moderate"
    },
    {
-    "t": "Persian Gulf maritime transit is very likely to experience sustained disruption as near-daily missile and drone attacks persist near the Strait of Hormuz.",
+    "t": "A formal Saudi–Houthi truce is unlikely (14%) in the short term, given the Houthis' demonstrated intent and capability to conduct repeat strikes on Riyadh commercial centers.",
+    "conf": "moderate"
+   },
+   {
+    "t": "Israeli political leadership is likely to transition toward a Gadi Eisenkot-led coalition following his agreement with an ultra-Orthodox party ahead of a Knesset confidence vote.",
+    "conf": "moderate"
+   },
+   {
+    "t": "Persistent maritime security threats in the Strait of Hormuz will very likely continue disrupting Persian Gulf energy logistics, necessitating ad hoc shipping accommodations.",
     "conf": "high"
-   },
-   {
-    "t": "An armed US–Iran stalemate remains the most likely trajectory through February 2027 (48%, roughly even chance), with renewed full-scale war remaining at 35% as economic sanctions and maritime friction mount.",
-    "conf": "moderate"
-   },
-   {
-    "t": "Internal unrest and street-level security friction in Lebanon are likely to escalate further following Hezbollah's nationwide strike and clashes with the army.",
-    "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Cross-Border Strikes and Security Escalation",
+    "h": "Houthi Attacks on Saudi Infrastructure",
     "points": [
      {
-      "t": "A Houthi projectile attack struck Riyadh's landmark Kingdom Tower early Wednesday, injuring at least 13 people after the group issued advance evacuation warnings, prompting the Arab League to mobilize at the UN.",
+      "t": "Saudi officials and media reported that a Houthi projectile damaged Riyadh's landmark Kingdom Tower overnight, injuring at least 13 people in the second attack on the capital in less than a week.",
       "s": [
        0,
        1,
@@ -41,72 +41,102 @@
       ]
      },
      {
-      "t": "The UAE condemned a Houthi attack on a Saudi gas facility, while presidential adviser Anwar Gargash called for rebuilding GCC trust and joint action amid regional attacks.",
+      "t": "Arab News reported that the Arab League has mobilized at the United Nations to address the fallout of continued Houthi attacks against Saudi Arabia.",
       "s": [
-       7,
-       8
+       9
       ]
      },
      {
-      "t": "Clashes erupted between the Lebanese army and Hezbollah supporters after the group called a nationwide shutdown in response to a presidential decree referring an explosives-smuggling case to the top court.",
+      "t": "UAE Presidential Adviser Anwar Gargash publicly called for rebuilding GCC trust and unity to counter expanding Iranian and Houthi threats, according to Gulf News.",
       "s": [
-       9,
-       10,
-       11
+       10
       ]
      }
     ]
    },
    {
-    "h": "Maritime Disruptions and Energy Security",
+    "h": "Sanctions and Iranian Domestic Strain",
     "points": [
      {
-      "t": "Qatar blamed Iran for an attack on the Nakilat-owned LNG tanker Umm Slal in the Strait of Hormuz, causing a fire that threatens export revivals, though Tehran rejected the accusation.",
+      "t": "US Treasury Secretary Scott Bessent announced new sanctions targeting shipping companies, individuals, and two tankers under Operation Economic Outcast, claiming Iran's economic collapse is accelerating.",
       "s": [
+       11,
        12,
        13,
        14
       ]
      },
      {
-      "t": "Iran continues to mount near-daily drone and missile attacks on shipping near the Strait of Hormuz alongside reported incidents in the Gulf of Aden, even as commodities trading giant Trafigura posted record earnings from energy supply-chain disruption.",
+      "t": "Iran shut down government offices and businesses in a public holiday to conserve fuel as US blockade measures exacerbate severe gas and medicine shortages during cold weather, according to the Financial Times and Asharq Al-Awsat.",
       "s": [
-       15,
        16,
-       17
+       17,
+       18
       ]
      },
      {
-      "t": "India temporarily authorized state refiners to hire Chinese- or Hong Kong-flagged tankers to sustain crude and gas import flows from the Persian Gulf.",
+      "t": "Iranian Foreign Minister Abbas Araghchi visited Baghdad to push back against US pressure targeting Iraqi-Iranian border trade and allied armed groups, Al Jazeera reported.",
       "s": [
-       18
+       19
       ]
      }
     ]
    },
    {
-    "h": "Economic Warfare and Regional Fallout",
+    "h": "Maritime Disruptions and Energy Logistics",
     "points": [
      {
-      "t": "US Treasury Secretary Scott Bessent announced fresh sanctions on shipping companies, individuals, and tankers transporting Iranian oil under Operation Economic Outcast, asserting Iran's economic collapse is accelerating.",
+      "t": "gCaptain reported that Iran is mounting near-daily drone and missile attacks on vessels near the Strait of Hormuz, testing the recovery of Gulf energy flows.",
       "s": [
-       19,
-       20,
-       21,
+       20
+      ]
+     },
+     {
+      "t": "India temporarily authorized state refiners to charter Chinese- and Hong Kong-flagged tankers to sustain crude and gas imports from the Persian Gulf, according to gCaptain.",
+      "s": [
+       21
+      ]
+     },
+     {
+      "t": "Commodities trader Trafigura posted record annual earnings driven by elevated demand for shipping and trading amid disruptions stemming from the war with Iran, gCaptain reported.",
+      "s": [
        22
       ]
      },
      {
-      "t": "Severe energy strains led Iranian authorities to declare a public holiday and close government offices and businesses to conserve fuel.",
+      "t": "The US Navy Secretary stated that underwater drones are currently the sole capability clearing sea mines amid Iranian naval threats, according to Breaking Defense.",
       "s": [
-       24
+       23
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional Political and Security Developments",
+    "points": [
+     {
+      "t": "In Israel, former general Gadi Eisenkot secured an agreement with an ultra-Orthodox party to bolster his bid to replace Benjamin Netanyahu as prime minister, while vowing an October 7 inquiry commission, according to the Financial Times and Al Jazeera.",
+      "s": [
+       24,
+       25,
+       26,
+       27
       ]
      },
      {
-      "t": "Airspace closures and flight curbs linked to the US-Iran war added 73.3 million extra flight kilometers for commercial airlines in 2026, according to IATA.",
+      "t": "Hezbollah called a nationwide strike and mobilized supporters to block roads across Beirut and Lebanon, triggering clashes with the Lebanese army as Tehran declared disarmament efforts doomed to fail, according to Lebanese and regional media.",
       "s": [
-       25,
-       26
+       28,
+       29,
+       30,
+       31
+      ]
+     },
+     {
+      "t": "British authorities charged a joint national with espionage on behalf of Iran against Foreign Office staff, prompting the UK to summon the Iranian ambassador, according to the Financial Times and Arab News.",
+      "s": [
+       36,
+       37
       ]
      }
     ]
@@ -115,55 +145,54 @@
   "gulf": [
    {
     "channel": "security",
-    "t": "Commercial centers and energy infrastructure in Saudi Arabia could face recurring missile and projectile threats from Houthi forces following the Kingdom Tower strike.",
+    "t": "Direct missile and drone strikes on commercial towers in Riyadh could increase demands on Saudi air defense systems and complicate GCC security posture.",
     "s": [
      0,
-     27,
-     8
+     2,
+     3,
+     4
     ]
    },
    {
     "channel": "shipping",
-    "t": "Vessels navigating the Strait of Hormuz may face continued targeting by Iranian or proxy forces, potentially compelling regional states to expand naval protections or alter vessel flag usage.",
+    "t": "Persistent Iranian attacks near the Strait of Hormuz may compel regional energy shippers to rely on non-traditional flags and autonomous mine-clearing platforms to safeguard transit.",
     "s": [
-     16,
-     18,
-     12
+     20,
+     21,
+     23
     ]
    },
    {
     "channel": "energy",
-    "t": "Flows of LNG and crude exports from Gulf producers could experience delays or operational friction if attacks on tankers like Qatar's Umm Slal recur.",
+    "t": "Escalating maritime risks could prompt Asian importers to alter vessel-contracting rules to maintain access to Gulf oil and gas flows.",
     "s": [
-     12,
-     13,
-     28
+     20,
+     21
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Commodities traders and shipping firms could see heightened revenue volatility as rerouting and chartering adjustments alter standard Gulf supply lanes.",
-    "International airlines may experience margin erosion from fuel and routing costs driven by sustained Middle Eastern airspace closures.",
-    "Regional commercial investment could maintain its trajectory if broad institutional banking activity continues despite conflict disruptions."
+    "Persisting maritime interdictions and mine threats near Hormuz will sustain elevated tanker freight premiums and benefit diversified global trading houses.",
+    "Iranian domestic fuel shortages and state shutdowns highlight deepening operational instability that could spill over into regional trade corridors."
    ],
    "policy": [
-    "Gulf governments could seek accelerated collective defense measures through the GCC and UN forums following direct hits on commercial high-rises.",
-    "The US administration is likely to tighten enforcement on third-country maritime facilitators handling Iranian petroleum flows.",
-    "Lebanese state institutions face severe operational tests in maintaining security against pushback from Hezbollah over judicial referrals."
+    "Renewed strikes on central Riyadh undermine Saudi-Houthi détente efforts and may pressure Gulf capitals to pursue combined defensive measures.",
+    "A potential Israeli government change led by Eisenkot could alter the timing and nature of domestic security inquiries and military posture toward northern borders."
    ]
   },
   "watch": [
-   "Saudi military responses or airstrikes targeting Houthi positions in Yemen following the Riyadh attack.",
-   "Security developments and troop deployments during Hezbollah's nationwide strike in Lebanon.",
-   "Diplomatic discussions at the United Nations initiated by the Arab League regarding Houthi cross-border strikes.",
-   "Further official reports or damage assessments regarding the Umm Slal LNG tanker in the Strait of Hormuz.",
-   "Implementation of India's import operations using Chinese-flagged tankers in Gulf waters."
+   "Outcome of the Israeli Knesset vote scheduled for Thursday regarding Gadi Eisenkot's coalition bid.",
+   "Bilateral video military talks scheduled between Israel and Lebanon.",
+   "Potential Saudi military or diplomatic responses following the Kingdom Tower strike.",
+   "Actions at the UN mobilized by the Arab League regarding Houthi cross-border attacks.",
+   "Further street closures or clashes across Lebanon linked to Hezbollah's general strike.",
+   "Operational deployment steps regarding the US-proposed international force for Gaza involving Morocco and Uganda."
   ],
   "questions": [
-   "Will Saudi Arabia expand direct retaliatory strikes on Houthi infrastructure following the attack on Kingdom Tower?",
-   "To what extent will Iran's domestic fuel-conservation closures disrupt its domestic refining and export supply chains?",
-   "Will the referral of the explosives-smuggling case against Hezbollah members trigger sustained civil conflict in Lebanon?"
+   "Will Saudi Arabia retaliate militarily against Houthi command targets in Yemen following the strike on Riyadh's Kingdom Tower?",
+   "How rapidly will India's temporary waiver for Chinese-flagged tankers alter freight market dynamics in the Persian Gulf?",
+   "Will Lebanese armed forces move forcefully against Hezbollah road closures if civil unrest continues to spread?"
   ],
   "sources": [
    {
@@ -175,72 +204,44 @@
     "url": "https://www.aljazeera.com/news/liveblog/2026/12/9/iran-war-live-us-tightens-sanctions-houthi-missile-hits-tower-in-riyadh?traffic_source=rss"
    },
    {
-    "t": "Reuters (via Google News): Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark",
+    "t": "Reuters (via Google News): Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark",
     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Arab League Mobilizes at UN to Address Fallout of Houthi Attacks on Saudi Arabia",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa1JaekVsbmEzRGZKSWM2bENUTFVMYnBrVmJCYUxsclozdFFWYjA3eXJNdHpzNU9NN1hwNy1MV0pJR25idFlSWGZRMktrSk00Z2N2Q2IyVGZaQTF0TmpMRnNZS19FbzJhcXhOZ2NTUGJ2c0Z1T1BPQlBoQUx3bGxFTjRsLTlZeDhmck8zaWMtZ01ncko3TmVvUGZRVWoxTjVfVi1tMC1fb0pDZjBF?oc=5"
+    "t": "AP News (via Google News): Yemen's Iran-backed Houthi rebels strike skyscraper in Saudi capital, second hit in less than a week",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOS2ZxQ1dqcWtYTzQ1QUpIaXdCUVVzeDdlMTNLSzZIbTY0cmVDcG9ELXk4TnAycjk2OEF5Z2FmbGtRRWY4SkJxQ2dUYVQyZGVHN1B3SExGQ2lQQzNncWR5NWF5ejBjbThwOGVnU2g4azU2WUJ6d2FwbTZRMzF0VlllZV9yZVl1U2JSLXFvT0JWTm9GVmZEdGcya2liXzVUVERJTE4tVjVTeEZFdw?oc=5"
+   },
+   {
+    "t": "France 24: Houthis strike iconic Saudi skyscraper, second hit in less than a week",
+    "url": "https://www.france24.com/en/video/20261209-houthis-strike-iconic-saudi-skyscraper-second-hit-in-less-than-a-week"
+   },
+   {
+    "t": "Al Jazeera English: Damage seen at Saudi Arabia’s Kingdom Tower after Houthi attack",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/damage-seen-at-saudi-arabias-kingdom-tower-after-houthi-attack?traffic_source=rss"
    },
    {
     "t": "Asharq Al-Awsat (via Google News): 13 Injured in Houthi Attack on Riyadh Tower",
     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUU5mVUh2M2tuamw3RENkNWFkcHluOXVwSngyMWN0dG1mRHBvb1dzOFE2bmctd0xlaE5kQjRNZU9KTl9ENDNzZEM1bjhpNDZ3eGlrU2Vkb0pnQ1hfb3EzQm1La0JONzZhNktlMFc1RG5PWmdERWZkbUJCTllmRUNFM09Sbw?oc=5"
    },
    {
-    "t": "Al-Monitor: Houthis hit Saudi landmark after warning",
-    "url": "https://www.al-monitor.com/originals/2026/12/houthis-hit-saudi-landmark-after-warning"
-   },
-   {
-    "t": "Al Jazeera English: Houthi missile attack on Riyadh’s Kingdom Tower in Saudi Arabia injures 13",
-    "url": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site?traffic_source=rss"
-   },
-   {
-    "t": "Gulf News: Anwar Gargash calls for rebuilding GCC trust and unity amid Iranian and Houthi attacks",
-    "url": "https://gulfnews.com/uae/government/anwar-gargash-calls-for-rebuilding-gcc-trust-and-unity-amid-iranian-and-houthi-attacks-1.500776647"
-   },
-   {
-    "t": "The National (via Google News): Middle East latest: UAE condemns Houthi attack on Saudi gas facility",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOXZ1bVlXblF6bWo1cmpCWk8tV25fVWR4Yk81cDR3dlNJdWNsRG9ibHdkWU9hcHhWRUJEbXhUdTh2TzV2NzZHU2hnYUptanZTanBhdmh1U2t5b0gxcmpPYVR6WUNRNVQ0eTl4SmhHSFdmbnhtZGd2YkJpZklMeUkyZXdWSXZYLUs5M0dNNS05MFVURU0?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Hezbollah calls for nationwide strike as Lebanon protests escalate",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/hezbollah-calls-for-nationwide-strike-as-lebanon-protests-escalate-3?traffic_source=rss"
-   },
-   {
-    "t": "The Times of Israel (via Google News): Clashes in Lebanon between Hezbollah supporters and army after terror group calls for general strike",
-    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZU9LdWd4RTN4VE1ldUFlVmx0UHFJUDJhOGZuMGRhM1FhTUdZeG94N1dhcF8tM0hibWE3dGwzN19hUW1iN0xPcGw1X2F1V1pRY1pLSWs2V2VRVm9YcGJSRTlZcFdCZzR2a1BsWjNRWHlRNjdqRDNqOG8zWmNQOE5aSWJRb3NKZ3o3Y0h6LVMwRkhjVGJ5WnZNOEpqa2F3UlNQVDZBYkQ2Y081QTZwNW5IdTNXYmFSUS1uTFZJcUNOVlM0VzRfdTAtRHVZTFBwejdkcGJhSktvdzRJQVdiWnJF?oc=5"
-   },
-   {
-    "t": "The National: Hezbollah supporters to stage nationwide shutdown as Lebanon tensions soar",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/09/hezbollah-supporters-to-stage-nationwide-shutdown-as-lebanon-tensions-soar/"
-   },
-   {
-    "t": "Al-Monitor: Qatar blames Iran for LNG tanker attack in Strait of Hormuz as exports lag",
-    "url": "https://www.al-monitor.com/originals/2026/12/qatar-blames-iran-lng-tanker-attack-strait-hormuz-exports-lag"
-   },
-   {
-    "t": "gCaptain: Qatari LNG Tanker Attack Threatens Recovery in Exports",
-    "url": "https://gcaptain.com/qatari-lng-tanker-attack-threatens-recovery-in-exports/"
+    "t": "Financial Times: Houthi attack on Saudi Arabia’s Kingdom Tower injures 13",
+    "url": "https://www.ft.com/content/298561c9-fad6-4261-b1d1-c019af1936fc?syn-25a6b1a6=1"
    },
    {
     "t": "Gulf News: Middle East war: 7 things UAE residents need to know today, December 9",
     "url": "https://gulfnews.com/world/mena/middle-east-war-7-things-uae-residents-need-to-know-today-december-9-1.500776644"
    },
    {
-    "t": "gCaptain: Trafigura Posts Record Profit as Hormuz Crisis Reshapes Global Shipping",
-    "url": "https://gcaptain.com/trafigura-posts-record-profit-as-hormuz-crisis-reshapes-global-shipping/"
+    "t": "Arab News (via Google News): Arab League mobilizes at UN to address fallout of Houthi attacks on Saudi Arabia",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcU1VVnJ1N0EtNEFORE5xbTVZWXQ0T1lLOWlnNFVhMGJnQkJ3enN2NE15LVUwRVR3aFBUQUVDTndqOHJUVEtOZDV4ZFRraWdhNl9DSXdJYlF3YUZFenZiMGVNSHFRNy1fV1dZMmN0OUplWmxkNlFTVV85WFQwS0UzQ0Z4bGFqRHlSdjN1TnZGdkN4ZmNVZGhUWEl6YXRKMm5MM250VldYaWRQQ2F2eFhxQnJtRzhiLW84YnVhbFlzdWtvems?oc=5"
    },
    {
-    "t": "gCaptain: Iran’s Expanding Tanker Attacks Threaten Gulf Oil and Gas Recovery",
-    "url": "https://gcaptain.com/261812-2/"
+    "t": "Gulf News: Anwar Gargash calls for rebuilding GCC trust and unity amid Iranian and Houthi attacks",
+    "url": "https://gulfnews.com/uae/government/anwar-gargash-calls-for-rebuilding-gcc-trust-and-unity-amid-iranian-and-houthi-attacks-1.500776647"
    },
    {
-    "t": "UKMTO: UKMTO #238 · Attack · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#3df5d95d-b102-4b32-864b-661c9dd8452b"
-   },
-   {
-    "t": "gCaptain: India Lifts Curbs on Chinese Tankers For Gulf Oil Imports",
-    "url": "https://gcaptain.com/india-lifts-curbs-on-chinese-tankers-for-gulf-oil-imports/"
+    "t": "Al Jazeera English: New US sanctions on Iran’s oil trade: What are they, whom do they target?",
+    "url": "https://www.aljazeera.com/news/2026/12/9/new-us-sanctions-on-irans-oil-trade-what-are-they-whom-do-they-target?traffic_source=rss"
    },
    {
     "t": "Al Jazeera English: An economic ‘reckoning’? US Treasury’s Bessent announces new Iran sanctions",
@@ -259,28 +260,92 @@
     "url": "https://www.al-monitor.com/originals/2026/12/bessent-says-irans-economy-collapsing-more-sanctions-target-oil-transport"
    },
    {
-    "t": "Al-Monitor: Bessent vows 'reckoning' for Iran as sanctions push enters new phase",
-    "url": "https://www.al-monitor.com/originals/2026/12/bessent-vows-reckoning-iran-sanctions-push-enters-new-phase"
+    "t": "Financial Times: Iran holds public holiday to conserve fuel",
+    "url": "https://www.ft.com/content/6c151e05-38f5-4273-9c49-e893ac92254e"
    },
    {
-    "t": "Gulf News: Middle East War: 13 hurt in Riyadh attack; US tightens Iran sanctions",
-    "url": "https://gulfnews.com/uae/middle-east-war-13-hurt-in-riyadh-attack-us-tightens-iran-sanctions-1.500776439"
+    "t": "Asharq Al-Awsat (via Google News): Iran Shuts Govt Offices, Businesses to Conserve Fuel as War Strains Energy Supplies",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pRzd1SF9yWG1ubl9qM0dBZmsyVGYzdENNR19Pd00xU2d6Q2FzVHBuV0VBZ0VqQmYxb3cweXBCd2xUdzdJUXN3NnpMUHlic29x?oc=5"
    },
    {
-    "t": "Khaleej Times (via Google News): US-Iran war: Airspace closures added 73.3 million extra kilometres to flights in 2026",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeWZ2ZDZpUnZKb3BoLUZsQmZpcC15SkhibGRQc3dVYXNEVTBjTlVwN3NWZFBzR0Itc3FOQk1USzdvcXg3dzA2ZlZmR2dCY3hFUjV2clVRSHFha2pidWlqY21LUlp4YmhlZzA5aHZaVWFrcmllSjI4YlRWelpJeHQxS3ZmZjVCSzd2SDRxYzJjZlkzeFJkMHc5dVJIaGIySEdqOW9PTkJnOHNCTHMzUXJIR1ZYc3RwQ2pTUlBRdy1B0gHGAUFVX3lxTE9UUEVtdlNZUDBRN0swSjJ5LUZHaktXcnU1dlF1YVdjU3hveE42RlR2VDZsOFA2Q1dIaTJ4RU0yd24zMXFoZUZJc0NDelJILVhXZ3RNd19GY083MzVEQXotelkxdENlZVJQcXp0SVktMlc3bGxPR2hhSFBzdl9fLWFFMW5GcmYyRHJ1a2I4cnA2ZVNBbHdPc2N6QWhWTFBPUC00SlJ3TmJ1SVdtX190Q1hWYjRydjlaRkJmM0l5YktmR043QUxpdw?oc=5"
+    "t": "The Guardian (via Google News): Iran shuts government offices and businesses to conserve fuel as war strains energy supplies",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPaEtqMlhheURWMnZSaVEtZ3lKNHloQmVDUjJYSnNKQjB6SXZPT0JsWDE0a1hLdldYTGtPRG40UGVtcjF4TXJvQlp4Z2o3bTk1MGNSUzVJUndZWmdnOEgzSTM3UUJxRlllLTVWNksyWWs2SUVfdHBIMmttZUk3X2pPQy1pVGZpNlZQaDVvdHdYSURtRms2YUtoN1dNVFB3bEk0TTkwUVY3U3hXWDdUM3RCZDNLLW9KTXZ3WUhMTzZuSTNlMlRzdFY4blFkMlB4TGJBdDM2Zi11U2lobFJw?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Iran war airspace curbs forced airlines to fly extra 73.3 million kilometers, IATA says",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSWt3Q01BamhHUXc3Q1d5TFFxRTJxSWljYUtLSDlPSEU0UkhqcVFRczA5cFRjalNPMlNRV3V1RnRhMC1CSFFrVjVKY0hWYmZyalhDY2JzT1JaODdSQlp6TmRNNTJrdURiNHdwcVJSSmotak1jZHRITHJEUVJXaFpRR3FNWTNENGJEQmNNaF9IckRBM2FvMmN5VXI5ako5Ykl1UmtzbmthVUNNM3JQcl91RzYtWUVlZk1lUk1NSVRoR3lwTVQzMlNvZ0ZpWQ?oc=5"
+    "t": "Al Jazeera English: Iran’s Araghchi visits Iraq amid US war: Why it matters",
+    "url": "https://www.aljazeera.com/news/2026/12/9/irans-araghchi-visits-iraq-amid-us-war-why-it-matters?traffic_source=rss"
    },
    {
-    "t": "Bloomberg: Houthis Injure 13 in Strike on Saudi Prince Alwaleed’s Tower",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-09/houthis-strike-saudi-prince-alwaleed-s-iconic-tower-injuring-13"
+    "t": "gCaptain: Iran’s Expanding Tanker Attacks Threaten Gulf Oil and Gas Recovery",
+    "url": "https://gcaptain.com/261812-2/"
    },
    {
-    "t": "Reuters (via Google News): Gulf oil exports adapting to shipping attacks, says Goldman Sachs",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYkJnQ28tSU5UNU9jLTkwbkt3T3hyTEc2R2tEVlo1MWpnc0FIZEJTSmFkRDk3RzAxWXFWTk5YbUQyYUg4VDc5SmE5S09icHI3TndsRF9Zd0xkdllackUzNHMycDRlQS1hQ3o5cnQ0bDNZRFFhTjZsZ2R1X1gyRFBXV0pVQ2xuLUkxT1Q3cFlPLUtBU1dLVU1qOUROMnlXdk9paEdLTmNrUXhyTGtGaUFoUjdYOA?oc=5"
+    "t": "gCaptain: India Lifts Curbs on Chinese Tankers For Gulf Oil Imports",
+    "url": "https://gcaptain.com/india-lifts-curbs-on-chinese-tankers-for-gulf-oil-imports/"
+   },
+   {
+    "t": "gCaptain: Trafigura Posts Record Profit as Hormuz Crisis Reshapes Global Shipping",
+    "url": "https://gcaptain.com/trafigura-posts-record-profit-as-hormuz-crisis-reshapes-global-shipping/"
+   },
+   {
+    "t": "Breaking Defense (via Google News): Amid Iranian threat, underwater drones ‘only thing’ clearing mines: Navy secretary",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNGxQeDdpVVFZQ0UwWDY4M3BtUTh5dE5tT2kxU3g1cmNJOElrS1NKLVdJUHZqczdCUS1xd18yeE5LZkd4aVg3Vy1qWHdNZEczN3BmaFFTU0oxVFFLY1I3Q1JnT196QzVORlBxQlRXV2NyMzQxNlNMUE9wM19rQ0s4WkNobmhHQTNKMVdQZEtJRmJMaDRUb3k3Vlk0SGN0UjkyRm54ckMyNmFObW9TQ2hUZTNGOHBjdw?oc=5"
+   },
+   {
+    "t": "Financial Times: Israel’s Eisenkot strikes vital coalition deal",
+    "url": "https://www.ft.com/content/1e21f9cc-ee22-461b-af53-af242f44c3f6?syn-25a6b1a6=1"
+   },
+   {
+    "t": "AP News (via Google News): Israel’s Gadi Eisenkot strikes deal with ultra-Orthodox party, boosting bid to become prime minister",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOS0k2b2o1eEpSanJ0OGpmSnltVHZxVHdzUWtyX0d2ZmZXbnZNNFZ6TEphRWxUZkpXU2EybjFwYmdFSXRvdUFuTUZrN3N3NUU3QjBBa3ViX1Jjd1l1dTVXaXBFbUNmUHJqdEhEZ3l1WDRSc0ZIVTE3RC0xYzk4YUt1di1ya0lWTDlDb1BlUFYwVmEzekwyRmY5d0x4YTZaQUdvMHpXQkQ2d3VfbWdFUi0zajF5LWdhSmg4aXF2TTlB?oc=5"
+   },
+   {
+    "t": "Bloomberg: Houthi Strike Hits Kingdom Tower in Riyadh, Eisenkot Faces Knesset Vote",
+    "url": "https://www.bloomberg.com/news/videos/2026-12-09/horizons-middle-east-africa-12-9-2026-video"
+   },
+   {
+    "t": "Al Jazeera English: Eisenkot vows to establish October 7 inquiry commission",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/eisenkot-vows-to-establish-october-7-inquiry-commission?traffic_source=rss"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Top Iranian security official: Attempts to disarm Hezbollah will fail",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPY29GbjdVUzFIV1MwZVFCcGtaZC1IZ3FxUHZabVRncF9KQnBHSHhrcHM1SGhRT3FkcXUxMExHdUZWRGJETDVxMTZ4YWgxajVkX3ZTcXdHYlBhbTJxakhubXdpVE1jOXQ0VjBFS29STi1rSjd1bHp0SEVSV0RYOC14cVNCRVl2QndtTUpacDZ5bTN1Rk5waTltM2N6ZFZlRzg1d0N3NTJ0UHFoNHVIcGl5Smo2blg?oc=5"
+   },
+   {
+    "t": "L'Orient Today (via Google News): Afternoon recap: Hezbollah blocks traffic across Lebanon for several hours; Iran says disarmament 'doomed to fail'; another Riyadh landmark tower hit",
+    "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPRFAtZ0xxVEhaRUNzcnIxM0xfSUJLdU9kYldJUjJCb2NWMWFadGgwZE1yMzBLazFMT3c2MmV6QnJ5YzN2djNqeGJKZmRhakJQNFF0eG90ejNTNXlYQUpoYklESlpBaGRXOTZtWUx3cVk0bGVxbzlBSGkwckVORk1CUWlwbEloX3lRX2k4SW13cDJkb0pZZ3ZCVzlhV1dSTTBobF85NUNaUVFBQnFlRXA3RFcyTmZLaGJLZGV1a1Zzdkw1XzFVeFIxSF91Y0tWUVNEVzA2cmlJSWlrdkR0aENGd2s3YlFVbDJIWGJKLUFDXzBTcjdROGdUbmxEbTI2bmRjNHFGU3lXTkQwSnZUZjdNTEpRdEE0dDNlSzl6ZWt2QXJITk8tWnJR?oc=5"
+   },
+   {
+    "t": "L'Orient Today (via Google News): Tehran says disarmament of Hezbollah 'doomed to fail'; Iran's embassy in Beirut calls on govt to heed 'Berri's warning'",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcHJqdGkydnVrSW1QV3h0anJiRjFqOGh2MndfQnRzZlRaSHNkakZEVVYyTkp3SnZCVFF2SXFudTd6N0dnVUpTNVQtc1N5Q1JUY1c1X3BWWFFqX0NJa2pvbllhbFNKMFVMS2ZZOXJVWGplVEFZMGczNTVidmtWRVpDaXpKSW1BMW43bktGOWxSSWFnWkVfekJnZlFvRGJmTUFid0xJZUhZdXZfMEo1emItRlBadUh4S3Q1WTVjYm9EQ0VuTXFoZGRvZlpSN1NKNnZ0c2wwVzh1UE5MQQ?oc=5"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Pro-Hezbollah protesters riot, block roads, as clashes with troops escalate across Lebanon",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQcWxsT19YZUdIVVNGbTBOUGFhUVhkcWpmSnk0bUZuOTJ4MFFmQk0xdldzQVk0NlZFTGVlaFU0Q1FGTmwxbHVCUlZhOHRKX0pxdTJpUVRSMGFLMVJ3TXA4TUxqSjJHV1VNeWN4c2RWZE5CU0JJMFRHcV8tdDNGR2JGLTRXUy1Zekk4ejRoVlF6X3hVQ3FyOS1OQjUzZnlTMjlRMDFva1BJMzdxUU9fUWdfU3NVbTZTOGZmOWVB0gHAAUFVX3lxTE5JanNDR0xtNExRcmxZRjZKY2VrSVRiZm43TWE0VFNINWVSSmxLT1VhZURLektoQ0NlejA4UmRTWjFGYXBnUmJGV1FOeWZORVBWLUZtdmpnU25EYWxJSmRYam1RT0t1elppbkZBV0o0UVpULVBCWUZYZjVVYmtsU0Zfc3U4N1UxMkxtTmZnQXlHZU80NHQ2SVdfdVdaSV9vWkFiSmlxUG9BMVFzNVdsZXJmYmJ0X0FNMl9kd2pfbWJwcg?oc=5"
+   },
+   {
+    "t": "Al-Monitor: Beirut road closures widen as Hezbollah supporters keep up pressure",
+    "url": "https://www.al-monitor.com/originals/2026/12/beirut-road-closures-widen-hezbollah-supporters-keep-pressure"
+   },
+   {
+    "t": "Al Jazeera English: Hezbollah calls for nationwide strike as Lebanon protests escalate",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/hezbollah-calls-for-nationwide-strike-as-lebanon-protests-escalate-3?traffic_source=rss"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Clashes in Lebanon between Hezbollah supporters and army after terror group calls for general strike",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZU9LdWd4RTN4VE1ldUFlVmx0UHFJUDJhOGZuMGRhM1FhTUdZeG94N1dhcF8tM0hibWE3dGwzN19hUW1iN0xPcGw1X2F1V1pRY1pLSWs2V2VRVm9YcGJSRTlZcFdCZzR2a1BsWjNRWHlRNjdqRDNqOG8zWmNQOE5aSWJRb3NKZ3o3Y0h6LVMwRkhjVGJ5WnZNOEpqa2F3UlNQVDZBYkQ2Y081QTZwNW5IdTNXYmFSUS1uTFZJcUNOVlM0VzRfdTAtRHVZTFBwejdkcGJhSktvdzRJQVdiWnJF?oc=5"
+   },
+   {
+    "t": "L'Orient Today (via Google News): Hezbollah supporters launch early protests nationwide, blocking roads; Houthis strike Kingdom Tower: Everything you need to know this Wednesday",
+    "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNR1RiRFk5WFdILWdsa3VINmRqTVc4YUxuM2JvZ0J4elJPeE5oMDRLdVFLQWZsMzZZS2QxRldqclJQLTZSVFRIUmRYUGxqTmlDODBrUl8xUWdFN2YxRkZrdVdodkhNTnRrVnZHQXo5eEtCMXFDT25oZGJjZFVBdXBlaURLUTJrVnpyVWpxcXFudkFDdkxzb1o3bW9tbERyN1ZfbnZ2Q2pVbmJEYkI0TnQ2c2hPSnV6bmdyekpQT2JucHR2WW15VDJNU25xMlp1b0U3NUQwd1k0TTJZNkk1RU9jeElMMnloSGZaU1BGTWstajNlUVZIZ2JGWWdudEtIS1ZZNTJhOXlPYko2LTBoVk1fem82Sk1vSElWdjRMVm5PMnN6WHJDMmx1bk85RQ?oc=5"
+   },
+   {
+    "t": "Financial Times: Joint national charged with helping Iran to spy on UK Foreign Office staff",
+    "url": "https://www.ft.com/content/f7946fb6-0a6f-4d52-8594-8ccfee2d0b66?syn-25a6b1a6=1"
+   },
+   {
+    "t": "Arab News (via Google News): UK Summons Iranian Ambassador over Spy Charges Against Dual National",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZlpLSkxKdXQ2bzNhdUVid2Y0cEFsUXAzTXJJSkVnQ1FzbHVtMU5sM2c5XzkxMmhodEtYNWNYcTQ2WVNOQVROT09ZSHJScy1TS3RUSmp1eFZ1bzZTS0hlN3JxalVUdURJWTBvZ2hEcHFMQS1faGluY3o4c0lxZGIzM0F5ai1vOVc5TEViS1pVR01NMGh3ODIxV0t3?oc=5"
    }
   ]
  },
