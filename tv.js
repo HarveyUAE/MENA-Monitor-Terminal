@@ -19,6 +19,7 @@
   // Channels removed or renamed in the catalogue. Saved walls are rewritten through this map (keep in step with index.html).
   const TV_RENAMED = { "France 24 English": "Asharq Bloomberg", "Al Arabiya": "CNBC Arabia", "Asharq News": "Asharq Bloomberg" };
   const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+  const HLS_SRI = "sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni"; // sha384 of the exact pinned file
   const STORE_KEY = "menaTv.v1";
   const STALE_MS = 12 * 36e5; // stream check older than this is shown as "dated"
 
@@ -142,7 +143,7 @@
     if (window.Hls) return Promise.resolve(window.Hls);
     hlsLoading = hlsLoading || new Promise((res) => {
       const s = document.createElement("script");
-      s.src = HLS_JS; s.async = true; s.crossOrigin = "anonymous";
+      s.src = HLS_JS; s.async = true; s.integrity = HLS_SRI; s.crossOrigin = "anonymous";
       s.onload = () => res(window.Hls || null);
       s.onerror = () => res(null);
       document.head.appendChild(s);

@@ -10,6 +10,8 @@
   if (!D || !view) return;
 
   const LIB = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/";
+  // sha384 of the exact pinned files above (Subresource Integrity).
+  const LIB_SRI = {js:"sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY", css:"sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg"};
   const STYLE = {dark:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
                  light:"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"};
   const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
@@ -512,6 +514,8 @@
       const css = document.createElement("link");
       css.rel = "stylesheet";
       css.href = LIB + "maplibre-gl.min.css";
+      css.integrity = LIB_SRI.css;
+      css.crossOrigin = "anonymous";
       css.dataset.mapLibrary = "";
       document.head.append(css);
     }
@@ -524,6 +528,8 @@
       };
       const timeout = setTimeout(fail, 10000);
       script.src = LIB + "maplibre-gl.min.js";
+      script.integrity = LIB_SRI.js;
+      script.crossOrigin = "anonymous";
       script.async = true;
       script.onerror = fail;
       script.onload = () => {
@@ -684,7 +690,7 @@
     if (item?.live) {
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)} aircraft · live</div><b>${esc(item.title)}</b>
         <div class="mp-meta">${esc(item.where)}${item.reg ? " · " + esc(item.reg) : ""}${item.type ? " · " + esc(item.type) : ""}</div>
-        <div class="mp-meta">Position ${esc(ago(item.time))} · ADS-B via adsb.lol. Many military aircraft do not broadcast, so this is a partial picture.</div>
+        <div class="mp-meta">Position ${esc(ago(item.time))} · ADS-B via adsb.lol${WORKER ? "" : ", fetched through a public relay (unverified copy)"}. Many military aircraft do not broadcast, so this is a partial picture.</div>
         <div class="mp-acts"><a class="btn sm pri" href="${esc(item.url)}" target="_blank" rel="noopener">Track on adsb.lol ↗</a></div>`;
     }
     if (item) {

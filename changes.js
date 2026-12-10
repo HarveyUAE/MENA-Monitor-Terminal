@@ -27,11 +27,22 @@
   };
   const lsGet = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const lsSet = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
-  const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dubai" });
+  const isoFmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Dubai" });
   const clockFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+  /* Data-supplied links: https only (or a same-origin relative path), no credentials. Anything else renders as no link. */
+  const safeExt = u => {
+    if (typeof u !== "string" || !u.trim()) return "";
+    try {
+      const x = new URL(u.trim(), location.href);
+      if (x.username || x.password) return "";
+      return x.protocol === "https:" || x.origin === location.origin ? x.href : "";
+    } catch { return ""; }
+  };
+  const isExternalUrl = u => { try { return !!u && new URL(u).origin !== location.origin; } catch { return false; } };
   const dayText = v => (ts(v) ? dayFmt.format(ts(v)) : "");
   const clockText = v => (ts(v) ? clockFmt.format(ts(v)) + " Dubai" : "");
-  const isoDay = v => { const t = ts(v); return t ? new Date(t).toISOString().slice(0, 10) : ""; };
+  const isoDay = v => { const t = ts(v); return t ? isoFmt.format(t) : ""; };
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
   const round1 = n => Math.round(n * 10) / 10;
   const fmtN = n => (Number.isInteger(n) ? String(n) : n.toFixed(1));
@@ -304,8 +315,8 @@
       if (!fresh) continue;
       add({
         type: "reg", key: "reg:" + r.id, severity: /OFAC|UN|EU|HMT/i.test(r.regulator || "") ? 3 : 2,
-        title: `${r.regulator || r.jur || "Regulator"}: ${r.title || "New publication"}`, label: r.title || "", href: r.url || "#brief", external: !!r.url,
-        at: r.published, prov: { kind: "automated", asOf: cur.meta.regAsOf }, jur: r.jur || "", url: r.url || "",
+        title: `${r.regulator || r.jur || "Regulator"}: ${r.title || "New publication"}`, label: r.title || "", href: safeExt(r.url) || "#brief", external: isExternalUrl(safeExt(r.url)),
+        at: r.published, prov: { kind: "automated", asOf: cur.meta.regAsOf }, jur: r.jur || "", url: safeExt(r.url),
       });
     }
 
@@ -325,7 +336,7 @@
           if (seenCal.has(c.key)) continue;
           add({
             type: "cal", key: "cal:" + c.key, severity: c.relevance === "high" ? 3 : 2, title: `New date ${dayText(c.date)}: ${c.title}`, label: c.title,
-            href: c.url || "#scenarios/calendar", external: !!c.url, at: ts(c.date), prov: { kind: "automated", asOf: cur.meta.calAsOf }, url: c.url || "",
+            href: safeExt(c.url) || "#scenarios/calendar", external: isExternalUrl(safeExt(c.url)), at: ts(c.date), prov: { kind: "automated", asOf: cur.meta.calAsOf }, url: safeExt(c.url),
           });
         }
       }
@@ -393,6 +404,21 @@
     S.seen = snap;
     S.diff = diff(S.cur, snap);
     S.announce = "All changes marked reviewed. Baseline is now " + clockText(at) + ".";
+    emit();
+    render();
+    return true;
+  }
+
+  /* Review baseline snapshot and restore, so a shortcut press can be undone. */
+  const baseline = () => ({ seen: lsGet(SEEN_KEY), visit: lsGet(VISIT_KEY) });
+  function restoreBaseline(b) {
+    if (!b || !S.cur) return false;
+    const put = (key, value) => { if (value == null) { try { localStorage.removeItem(key); } catch {} } else lsSet(key, value); };
+    put(SEEN_KEY, b.seen);
+    put(VISIT_KEY, b.visit);
+    S.seen = readSeen();
+    S.diff = diff(S.cur, S.seen);
+    S.announce = "Review undone. The earlier baseline is restored.";
     emit();
     render();
     return true;
@@ -528,7 +554,7 @@
         <span class="chg-meta">${esc(event.evidence)}</span></li>`);
       for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
         ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);
-      for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(r.url || "#brief")}"${r.url ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
+      for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(safeExt(r.url) || "#brief")}"${safeExt(r.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
       for (const { x, hits: h } of hits.wire.slice(0, 8)) rows.push(`<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
         <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t))}</span>${x.grade ? `<span class="chg-grade">${esc(x.grade)}</span>` : ""}</span></li>`);
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
@@ -571,21 +597,21 @@
     const sinceCut = d.cutoff;
     const serverEvents = arr(S.feed?.events).slice(0, 5);
     if (serverEvents.length) {
-      for (const e of serverEvents) lines.events.push({ text: `${e.title}${e.sources?.length ? ` (${arr(e.sources).slice(0, 3).join(", ")})` : ""}`, url: arr(e.items)[0] || "" });
+      for (const e of serverEvents) lines.events.push({ text: `${e.title}${e.sources?.length ? ` (${arr(e.sources).slice(0, 3).join(", ")})` : ""}`, url: safeExt(arr(e.items)[0]) });
     } else {
       const gradeRank = g => ({ A: 3, B: 2, C: 1 })[String(g || "C")[0]] || 0;
       const pool = arr(S.feed?.items).filter(x => ts(x.t) > Math.max(sinceCut, now - 72 * 3600e3));
       pool.sort((a, b) => (Number(b.weight) || 1) - (Number(a.weight) || 1) || gradeRank(b.grade) - gradeRank(a.grade) || ts(b.t) - ts(a.t));
-      for (const x of pool.slice(0, 5)) lines.events.push({ text: `${x.title} (${x.source || "source"}${x.grade ? ", " + x.grade : ""})`, url: x.url || "" });
+      for (const x of pool.slice(0, 5)) lines.events.push({ text: `${x.title} (${x.source || "source"}${x.grade ? ", " + x.grade : ""})`, url: safeExt(x.url) });
     }
     const horizon = now + 7 * 864e5;
     for (const c of cur.cal.filter(c => ts(c.date) + 864e5 > now && ts(c.date) <= horizon)) {
-      lines.next.push({ text: `${dayText(c.date)}: ${c.title} (${plainProv("automated", cur.meta.calAsOf)})`, url: c.url || "" });
+      lines.next.push({ text: `${dayText(c.date)}: ${c.title} (${plainProv("automated", cur.meta.calAsOf)})`, url: safeExt(c.url) });
     }
     const hits = watchlistHits();
     for (const i of hits.moves) lines.watch.push({ text: `${i.title}${i.before !== "" || i.after !== "" ? " " + (i.before !== "" ? i.before + "→" : "") + i.after : ""} (${plainProv("automated", i.prov?.asOf)})`, url: siteUrl(i.href) });
-    for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: r.url || "" });
-    for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: x.url || "" });
+    for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: safeExt(r.url) });
+    for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: safeExt(x.url) });
     for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });
     const title = `MENA Monitor digest, ${baselineText(d)}`;
     return { title, generated: clockText(now), lines };
@@ -697,7 +723,7 @@
   function start() {
     if (!document.querySelector('link[href^="changes.css"]')) {
       const link = document.createElement("link");
-      link.rel = "stylesheet"; link.href = "changes.css?v=1"; link.onerror = () => link.remove();
+      link.rel = "stylesheet"; link.href = "changes.css?v=20261205a"; link.onerror = () => link.remove();
       document.head.append(link);
     }
     for (const name of ["mena:desk-updated", "mena:situation-updated", "mena:feed-updated"]) document.addEventListener(name, refresh);
@@ -714,7 +740,7 @@
 
   window.MenaChanges = {
     items: () => structuredClone(S.diff?.items || []), count: () => S.diff?.items.length || 0,
-    markReviewed, reviewedAt, refresh: load, digestText, isReady: () => S.loaded,
+    markReviewed, baseline, restoreBaseline, reviewedAt, refresh: load, digestText, isReady: () => S.loaded,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

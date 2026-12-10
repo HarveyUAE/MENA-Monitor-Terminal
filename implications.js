@@ -30,10 +30,12 @@
     return out;
   };
 
-  const dayFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
+  /* All day maths uses the Asia/Dubai calendar day, not the UTC date. */
+  const dayFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"Asia/Dubai"});
+  const isoFmt = new Intl.DateTimeFormat("en-CA", {year:"numeric", month:"2-digit", day:"2-digit", timeZone:"Asia/Dubai"});
   const isoDay = value => {
     const t = Date.parse(value);
-    return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : "";
+    return Number.isFinite(t) ? isoFmt.format(t) : "";
   };
   const shortDay = value => { const t = Date.parse(value); return Number.isFinite(t) ? dayFmt.format(t) : ""; };
 
@@ -98,7 +100,7 @@
   const STOP = new Set("the and for with that this from have has had into over after before about will would could their there which while were been being than then also more most some such only other under again against between through during without within".split(" "));
   const tokens = text => new Set(String(text || "").toLowerCase().match(/[a-z]{5,}/g)?.filter(w => !STOP.has(w)) || []);
 
-  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const todayStr = () => isoFmt.format(new Date());
   const daysUntil = day => Math.round((Date.parse(day) - Date.parse(todayStr())) / 864e5);
   const when = day => {
     const n = daysUntil(day);

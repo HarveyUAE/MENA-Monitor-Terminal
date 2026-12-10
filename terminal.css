@@ -565,6 +565,10 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 .today-brief-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 2px var(--desk-inset); border-top: 1px solid var(--line); }
 .today-briefing .empty { padding: var(--sp-3, 12px) var(--desk-inset); }
 .today-map .mapview { --watch-map-height: clamp(270px, 33vw, 350px); }
+/* Reserved space for Today's async blocks, so loading placeholders do not shift the page when data arrives (CLS). */
+#todayLead { min-block-size: 229px; }
+#overviewMapMount { min-block-size: calc(clamp(270px, 33vw, 350px) + 138px); }
+.today-utility { min-block-size: 222px; }
 .today-map .watch-map .map-bar {
   gap: 4px 10px;
   padding: var(--sp-1, 4px) var(--desk-inset);
@@ -663,8 +667,13 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 @media (max-width: 760px) {
   .today-hero, .today-utility, .today-grid { grid-template-columns: minmax(0, 1fr); gap: var(--desk-gap); }
   .today-hero { grid-template-areas: "lead" "map" "more"; grid-template-rows: auto; }
-  .today-head > div { display: grid; }
+  .today-head > div { display: grid; min-block-size: 46px; }
   .today-map .mapview { --watch-map-height: clamp(175px, 58vw, 260px); }
+  #todayLead { min-block-size: 303px; }
+  #overviewMapMount { min-block-size: calc(clamp(175px, 58vw, 260px) + 82px); }
+  #todayLeadMore { min-block-size: 290px; }
+  .today-utility { min-block-size: 0; }
+  .today-utility > .card { min-block-size: 240px; }
   .today-desk > summary > span { display: none; }
   .today-story h3 a { min-block-size: var(--target-size); align-content: center; }
 }
