@@ -3,10 +3,14 @@
 
 feed.json is refreshed every 15 minutes (the page shows "delayed" after 20), so 90 minutes
 means several consecutive refreshes were missed. desk.json is edited less often, so it gets 72 hours.
-Limits can be overridden with FEED_MAX_MINUTES and DESK_MAX_HOURS.
+The scenario sets and the regional snapshot inside desk.json carry their own assessment dates and use the
+page's own limits (48 and 24 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
+desk.json as a whole still looks fresh. The other collectors are checked against a few missed runs.
+Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS and SNAPSHOT_MAX_HOURS.
 """
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,18 +18,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def parse_time(value):
+def end_of_day(stamp, now):
+    """A date-only value counts as the end of that UTC day (as MenaProv.toMs does on the page), never later than now."""
+    stamp = stamp.replace(hour=23, minute=59, second=59, tzinfo=timezone.utc)
+    return min(stamp, now) if now and stamp.date() == now.date() else stamp
+
+
+def parse_time(value, now=None):
     if not isinstance(value, str):
         return None
+    text = value.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return end_of_day(datetime.fromisoformat(text), now)
     try:
-        stamp = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return end_of_day(datetime.strptime(text, "%d %b %Y"), now)
+    except ValueError:
+        pass
+    try:
+        stamp = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return None
     return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
 
 
-def newest(doc, keys):
-    stamps = [parse_time(doc.get(key)) for key in keys] if isinstance(doc, dict) else []
+def newest(doc, keys, now=None):
+    """Newest timestamp among top-level keys. A key may also be a function that picks values out of the document."""
+    stamps = []
+    if isinstance(doc, dict):
+        for key in keys:
+            for value in (key(doc) if callable(key) else [doc.get(key)]):
+                stamps.append(parse_time(value, now))
     stamps = [stamp for stamp in stamps if stamp]
     return max(stamps) if stamps else None
 
@@ -36,7 +58,7 @@ def check(name, path, keys, limit, now):
         doc = json.loads(Path(path).read_text(encoding="utf8"))
     except (OSError, ValueError) as error:
         return f"{name}: cannot read {path} ({error})"
-    stamp = newest(doc, keys)
+    stamp = newest(doc, keys, now)
     if not stamp:
         return f"{name}: none of {', '.join(keys)} holds a valid timestamp"
     age = now - stamp
@@ -47,18 +69,59 @@ def check(name, path, keys, limit, now):
     return None
 
 
+def desk_rows(doc, column):
+    cols = doc.get("cols") if isinstance(doc, dict) else None
+    rows = cols.get(column) if isinstance(cols, dict) else None
+    return [row for row in rows if isinstance(row, list) and len(row) == 2 and isinstance(row[1], dict)] if isinstance(rows, list) else []
+
+
+def scenario_checks(path, limit, now):
+    """One problem per scenario set whose own assessment date is older than limit."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return []  # an unreadable desk.json is already reported by the desk check
+    rows = desk_rows(doc, "scenarios")
+    if not rows:
+        return ["data/desk.json: no scenario sets found"]
+    problems = []
+    for set_id, body in rows:
+        problem = check(f"data/desk.json scenarios.{set_id}", path, (lambda d, b=body: [b.get("asOf")],), limit, now)
+        if problem:
+            problems.append(problem)
+    return problems
+
+
+def hours(name, default):
+    return timedelta(hours=float(os.environ.get(name, default)))
+
+
 def main(now=None):
     now = now or datetime.now(timezone.utc)
     feed_limit = timedelta(minutes=float(os.environ.get("FEED_MAX_MINUTES", "90")))
-    desk_limit = timedelta(hours=float(os.environ.get("DESK_MAX_HOURS", "72")))
+    desk_limit = hours("DESK_MAX_HOURS", "72")
+    data = ROOT / "data"
+    snapshot = lambda d: [row[1].get("asOf") or row[1].get("updated") for row in desk_rows(d, "snapshot")]
+    series = lambda d: [s.get("lastSuccessAt") or s.get("checkedAt") for s in d.get("series", []) if isinstance(s, dict)]
     problems = [p for p in (
-        check("data/feed.json", ROOT / "data" / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
-        check("data/desk.json", ROOT / "data" / "desk.json", ("asOf", "updated"), desk_limit, now),
+        check("data/feed.json", data / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
+        check("data/desk.json", data / "desk.json", ("asOf", "updated"), desk_limit, now),
+        check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "24"), now),
+        # Collectors, with room for a few missed runs: situation every 15 minutes, research every 2 hours,
+        # TV every 3 hours, calendar every 6 hours, commodities twice a day, theatre levels and AI brief every 6 hours.
+        check("data/situation.json", data / "situation.json", ("checkedAt",), timedelta(hours=3), now),
+        check("data/research.json", data / "research.json", ("checkedAt", "updated"), timedelta(hours=12), now),
+        check("data/tv.json", data / "tv.json", ("updated",), timedelta(hours=12), now),
+        check("data/calendar.json", data / "calendar.json", ("checkedAt",), timedelta(hours=24), now),
+        check("data/commodities.json", data / "commodities.json", (series,), timedelta(hours=36), now),
+        check("data/theatre-levels.json", data / "theatre-levels.json", ("generatedAt",), timedelta(hours=24), now),
+        check("data/ai-brief.json", data / "ai-brief.json", ("generatedAt",), timedelta(hours=24), now),
     ) if p]
+    problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     for problem in problems:
         print(f"::error::Stale data: {problem}")
     if not problems:
-        print("data/feed.json and data/desk.json are within their freshness limits.")
+        print("All published data files are within their freshness limits.")
     return 1 if problems else 0
 
 

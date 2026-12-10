@@ -970,6 +970,11 @@ def merge(new, old, now):
 GAZETTEER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gazetteer.json")
 MAX_EVENTS = 60
 MAX_COUNTRIES = 6
+# Gulf states are principals in most regional stories, but only about one feed item in six names one.
+# Events that involve a GCC state rank a little higher. This is a ranking nudge only: it never admits an item,
+# so the relevance filter and the source grades are unchanged.
+GCC_STATES = frozenset({"AE", "SA", "QA", "KW", "OM", "BH"})
+GCC_RANK_FACTOR = 1.15
 MAX_ENTITIES = 8
 _GAZ_CACHE = {}
 
@@ -1230,6 +1235,8 @@ def build_events(clusters, now, limit=MAX_EVENTS):
              for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
             key=lambda kv: (-kv[1], kv[0]))]
         countries = tally("countries")[:MAX_COUNTRIES]
+        if GCC_STATES.intersection(countries):
+            score *= GCC_RANK_FACTOR
         entities = tally("entities")[:MAX_ENTITIES]
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
         tag_ = (tally("tag") or [lead.get("tag") or ""])[0]

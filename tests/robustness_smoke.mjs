@@ -193,8 +193,9 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 
 /* ---- 7. desktop alert dedupe: one notification per breach episode ---- */
 {
-  let brent = '~91';
-  const ctx = await makeContext({ overrides: { '/data/desk.json': deskWith(d => { const s = d.cols.snapshot.find(r => r[1].kpis)[1]; s.kpis.find(k => k.id === 'brent').value = brent; }) } });
+  /* The site shows one Brent figure, the commodities series, so the alert is driven from that. */
+  let brent = 91;
+  const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const o = d.series.find(x => x.id === 'brent').observations; o[o.length - 1][1] = brent; return d; } } });
   await ctx.addInitScript(() => {
     class N { constructor(title, o) { const a = JSON.parse(localStorage.getItem('__notes') || '[]'); a.push(o && o.body); localStorage.setItem('__notes', JSON.stringify(a)); } static requestPermission() { return Promise.resolve('granted'); } }
     N.permission = 'granted';
@@ -207,10 +208,10 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const load = async () => { await page.goto(BASE, { waitUntil: 'domcontentloaded' }); await page.locator('#todayLead').waitFor({ state: 'attached' }); await page.waitForTimeout(2500); };
   await load();
   const n1 = await notes();
-  brent = '~93.4'; await load(); const n2 = await notes();
-  brent = '~95.1'; await load(); const n3 = await notes();
-  brent = '~40'; await load(); const n4 = await notes();
-  brent = '~97'; await load(); const n5 = await notes();
+  brent = 93.4; await load(); const n2 = await notes();
+  brent = 95.1; await load(); const n3 = await notes();
+  brent = 40; await load(); const n4 = await notes();
+  brent = 97; await load(); const n5 = await notes();
   check(n1 === 1 && n2 === 1 && n3 === 1, `alert dedupe: one notification while the breach continues and the value changes (${n1}, ${n2}, ${n3})`);
   check(n4 === 1 && n5 === 2, `alert dedupe: recovery clears it and a new breach notifies again (${n4}, ${n5})`);
   check(!errors.length, 'alert dedupe: no page errors');

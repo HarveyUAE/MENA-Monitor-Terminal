@@ -60,8 +60,14 @@ Strict-only checks:
 
 Once the type, colour and layout work lands, the contrast, `.prov` and lead-size checks are meant to become always-on.
 
-`landing_visuals_smoke.mjs` checks the Today risk-level strip (published levels only, number and word on every cell), market tiles and their source labels, scenario bars, the Gulf map frame and legend, and the absence of console errors, at desktop and mobile widths.
+`landing_visuals_smoke.mjs` checks the Today status strip (published levels only, number and word on every light, one Brent figure with source and date, last material change), market tiles and their source labels, scenarios led by the ICD 203 word with the number second and band-move highlighting, the Gulf map frame and legend, and the absence of console errors, at desktop and mobile widths.
 
 ```
 SERVE_ROOT=$PWD node tests/landing_visuals_smoke.mjs http://localhost:8765/ /tmp/o/lv
+```
+
+`status_smoke.mjs` checks the stale state on the status strip, the Today scenario card and the Scenarios view (clock set five days past the data), the "Automated assessment" label on Where views differ, and that Priority keeps a slot for each lane.
+
+```
+SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 ```
