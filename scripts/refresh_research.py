@@ -11,10 +11,11 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urljoin, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from xml.etree import ElementTree
 
 from fetch_feeds import held_news_urls, news_url_allowed
+from safe_http import open_url, read_capped
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -273,13 +274,10 @@ def publication(publisher, raw):
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html, application/rss+xml, application/xml"})
-    with urlopen(request, timeout=12) as response:
+    with open_url(request, timeout=12) as response:
         if not publisher_url(url, response.geturl()):
             raise ValueError("unexpected publisher redirect")
-        body = response.read(MAX_BYTES + 1)
-    if len(body) > MAX_BYTES:
-        raise ValueError("publisher response too large")
-    return body
+        return read_capped(response, MAX_BYTES)
 
 
 def collect_publisher(publisher, previous_items, previous_source, now, read=fetch, holds=frozenset()):

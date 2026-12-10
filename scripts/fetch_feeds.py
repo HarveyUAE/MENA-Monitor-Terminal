@@ -2,7 +2,7 @@
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
 Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
-import argparse, gzip, hashlib, html, http.client, ipaddress, json, math, os, re, socket, sys, urllib.error, urllib.request, zlib
+import argparse, hashlib, html, json, math, os, re, sys
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +11,8 @@ from email.utils import parsedate_to_datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
+from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
+                       _public_host, bounded_decompress, fetch_bytes)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_OUT = os.path.join(ROOT, "data", "feed.json")
@@ -508,81 +510,10 @@ def classify_theatre(title, desc):
     return "opec" if re.search(r"\b(oil|crude|LNG|OPEC\+?|Brent)\b", title, re.I) else "gulf"
 
 
-MAX_BODY_BYTES = 8_000_000
-MAX_DECOMPRESSED_BYTES = 32_000_000
-
-
-class FetchError(OSError):
-    """Any failure to download or decode a source, so callers need catch only OSError."""
-
-
-def _public_host(host):
-    """True when every address the host resolves to is publicly routable."""
-    try:
-        infos = socket.getaddrinfo(host, None)
-    except OSError:
-        return False
-    return bool(infos) and all(ipaddress.ip_address(i[4][0]).is_global for i in infos)
-
-
-class SafeRedirect(urllib.request.HTTPRedirectHandler):
-    """Follow redirects only to http(s) public hosts and never downgrade https to http."""
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        old, new = urlsplit(req.full_url), urlsplit(newurl)
-        if new.scheme not in ("http", "https") or (old.scheme == "https" and new.scheme != "https"):
-            raise urllib.error.URLError(f"blocked redirect to {new.scheme or 'unknown'} URL")
-        if not new.hostname or not _public_host(new.hostname):
-            raise urllib.error.URLError("blocked redirect to a non-public host")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
-urllib.request.install_opener(urllib.request.build_opener(SafeRedirect))
-
-
-def bounded_decompress(data, encoding, limit=MAX_DECOMPRESSED_BYTES):
-    """Decompress gzip/deflate without letting a small body expand past ``limit`` bytes."""
-    if encoding not in ("gzip", "deflate"):
-        return data
-    wbits = 31 if encoding == "gzip" else zlib.MAX_WBITS
-    try:
-        try:
-            inflater = zlib.decompressobj(wbits)
-            out = inflater.decompress(data, limit + 1)
-        except zlib.error:
-            if encoding != "deflate":
-                raise
-            inflater = zlib.decompressobj(-zlib.MAX_WBITS)  # raw deflate streams
-            out = inflater.decompress(data, limit + 1)
-    except (zlib.error, EOFError) as error:
-        raise FetchError(f"bad {encoding} body: {error}") from error
-    if len(out) > limit:
-        raise FetchError("decompressed body too large")
-    return out
-
-
 def fetch(url, timeout=25):
-    try:
-        return _fetch(url, timeout)
-    except OSError:
-        raise
-    except (http.client.HTTPException, zlib.error, EOFError) as error:
-        raise FetchError(f"{type(error).__name__}: {error}") from error
-
-
-def _fetch(url, timeout=25):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": UA,
-            "Accept-Encoding": "gzip, deflate",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read(MAX_BODY_BYTES)
-        enc = r.headers.get("Content-Encoding", "")
-    return bounded_decompress(data, enc)
+    """Download a feed or page: public http(s) hosts only (also across redirects), size capped before and after decompression."""
+    return fetch_bytes(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip, deflate",
+                                     "Accept-Language": "en-US,en;q=0.9"}, timeout=timeout)
 
 
 def tag(e):

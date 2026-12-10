@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
+from safe_http import open_url, read_capped  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TV_OUT = os.path.join(ROOT, "data", "tv.json")
@@ -158,8 +159,8 @@ def classify_oembed(status):
 def http(url, timeout=20, method="GET", limit=3_000_000):
     req = urllib.request.Request(url, method=method, headers={"User-Agent": UA, "Accept-Language": "en"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read(limit) if method == "GET" else b""
+        with open_url(req, timeout=timeout) as r:
+            body = read_capped(r, limit) if method == "GET" else b""
             return r.status, body
     except urllib.error.HTTPError as e:
         return e.code, b""

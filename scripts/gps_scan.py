@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
+from safe_http import open_url, read_capped  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "layers" / "gps.json"
@@ -40,8 +41,8 @@ def iso(moment):
 def fetch(point):
     lat, lon = point
     request = urllib.request.Request(API.format(lat=lat, lon=lon), headers={"User-Agent": "mena-risk-terminal/1.0"})
-    with urllib.request.urlopen(request, timeout=25) as response:
-        return json.load(response).get("ac", [])
+    with open_url(request, timeout=25) as response:
+        return json.loads(read_capped(response, 5_000_000)).get("ac", [])
 
 
 def current(aircraft):
