@@ -390,24 +390,33 @@ export function applyHolds(data, env) {
 // it reads the fastest feeds directly (kept under the free plan's 50 outbound requests per call),
 // applies the same regional and materiality filters, and is cached for 150 seconds.
 const G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=";
+// Every entry is a direct publisher feed. The Google News queries were removed: they sat at the end of the queue
+// and timed out against WIRE_DEADLINE_MS. Google News headlines still reach the live wire through
+// fullWireGoogleHeadlines(), which reads the scheduled wire. Wire-like feeds come first, analysis feeds last.
 export const WIRE_FEEDS = [
   ["BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"],
   ["Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2", "Bloomberg Politics"],
   ["Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2", "Bloomberg Markets"],
-  ["France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"],
   ["Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"],
+  ["France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"],
   ["Al-Monitor", "https://www.al-monitor.com/rss", "regional", "B3"],
+  ["Asharq Al-Awsat", "https://english.aawsat.com/feed", "regional", "B3"],
   ["The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", "regional", "B3"],
-  ["Gulf News", "https://gulfnews.com/feed", "regional", "B3"],
+  ["Gulf News", "https://gulfnews.com/stories.rss?section=world", "regional", "B3"],
+  ["Gulf News", "https://gulfnews.com/stories.rss?section=business", "business", "B3"],
+  ["Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=business", "business", "B3"],
+  ["Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=world", "regional", "B3"],
   ["Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"],
+  ["Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=middle-east", "state", "C3"],
+  ["The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"],
   ["Amwaj.media", "https://amwaj.media/rss", "regional", "B3"],
   ["The New Arab", "https://www.newarab.com/rss", "regional", "C3"],
-  ["AGBI", "https://www.agbi.com/feed/", "business", "B3"],
-  ["gCaptain", "https://gcaptain.com/feed/", "business", "B3"],
-  ["Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"],
   ["Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"],
   ["Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"],
   ["UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"],
+  ["gCaptain", "https://gcaptain.com/feed/", "business", "B3"],
+  ["Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"],
+  ["Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"],
   // Verified English, publisher-operated analysis feeds.  Keep these aligned with
   // scripts/fetch_feeds.py so the live wire does not lose the scheduled wire's coverage.
   ["ECFR", "https://ecfr.eu/feed/", "analysis", "B3"],
@@ -417,26 +426,13 @@ export const WIRE_FEEDS = [
   ["Responsible Statecraft", "https://responsiblestatecraft.org/feeds/feed.rss", "analysis", "C3"],
   ["War on the Rocks", "https://warontherocks.com/feed/", "analysis", "C3"],
   ["The Diplomat", "https://thediplomat.com/feed/", "analysis", "C3"],
-  ...[
-    ["Reuters", "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+UAE+OR+Qatar+OR+Israel+OR+Iraq+OR+Lebanon)+when:6h"],
-    ["AP News", "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Saudi+OR+UAE+OR+Israel+OR+Gaza+OR+Lebanon)+when:6h"],
-    ["Asharq Al-Awsat and Arab News", "(site:english.aawsat.com+OR+site:arabnews.com)+when:6h"],
-    ["Khaleej Times, Zawya and Al Arabiya", "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net)+when:6h"],
-    ["Sanctions", "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+UAE+OR+Dubai)+when:6h"],
-    ["Trade and investment", "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:1d"],
-    ["Shipping", "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+attack)+when:6h"],
-    ["Energy", "(OPEC%2B+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+Brent)+when:6h"],
-    ["Levant", "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza+OR+%22West+Bank%22)+when:3h"],
-    ["Sudan, Libya, Iraq and Yemen", "(Sudan+OR+Libya+OR+Iraq+OR+Yemen)+(attack+OR+killed+OR+talks+OR+ceasefire+OR+oil)+when:6h"],
-    ["Gulf markets", "(Tadawul+OR+%22Gulf+stocks%22+OR+sukuk+OR+PIF+OR+Mubadala+OR+ADIA+OR+%22Qatar+Investment+Authority%22)+when:1d"],
-  ].map(([topic, query]) => ["GN", G + query, "aggregator", null, `${topic} via Google News`]),
 ];
 const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloomberg", "Financial Times", "The Wall Street Journal",
   "The New York Times", "The Washington Post", "The Guardian", "BBC", "BBC News", "CNN", "Politico", "Axios", "Al Jazeera English",
   "Al-Monitor", "Asharq Al-Awsat", "ASHARQ AL-AWSAT English", "Arab News", "The National", "Gulf News", "Khaleej Times", "Zawya",
   "Al Arabiya English", "Saudi Gazette", "The Peninsula", "Kuwait Times", "Jordan Times", "L'Orient Today", "Rudaw", "The New Arab",
   "Middle East Eye", "Iran International", "IranWire", "Ahram Online", "Hurriyet Daily News", "Daily Sabah", "Anadolu Agency",
-  "Libya Herald", "Sudan Tribune", "Radio Dabanga", "Enab Baladi", "The Arab Weekly", "The Times of Israel", "Times of Israel",
+  "Libya Herald", "Sudan Tribune", "Radio Dabanga", "Enab Baladi", "Kurdistan24", "Hellenic Shipping News", "Maritime Executive", "The Arab Weekly", "The Times of Israel", "Times of Israel",
   "Haaretz", "Ynetnews", "The Jerusalem Post", "The Defense Post", "Breaking Defense", "Lloyd's List", "TradeWinds", "Splash247",
   "gCaptain", "S&P Global", "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "UN News",
   "ECFR", "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
@@ -444,18 +440,37 @@ const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloom
 const OFFICIAL_WIRE = new Set(["UN News", "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI"]);
 const RELIABLE = {"Reuters": "B3", "AP News": "B3", "Associated Press": "B3", "Bloomberg": "B3", "Financial Times": "B3",
   "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3", "The National": "B3", "Al-Monitor": "B3",
-  "Khaleej Times": "B3", "Zawya": "B3", "The Times of Israel": "B3", "The Guardian": "B3", "The Washington Post": "B3",
+  "Khaleej Times": "B3", "Zawya": "B3", "The Times of Israel": "B3", "The Jerusalem Post": "B3", "The Guardian": "B3", "The Washington Post": "B3",
   "ECFR": "B3", "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
   "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
   "UN News": "A2", "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1"};
-const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq Al-Awsat", "Times of Israel": "The Times of Israel",
+const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq Al-Awsat", "Asharq Al-Awsat English": "Asharq Al-Awsat",
+  "Asharq Al-Awsat - English": "Asharq Al-Awsat", "Anadolu Ajansı": "Anadolu Agency", "Hürriyet Daily News": "Hurriyet Daily News",
+  "Jerusalem Post": "The Jerusalem Post", "JPost": "The Jerusalem Post", "Times of Israel": "The Times of Israel",
   "Al Jazeera": "Al Jazeera English", "Bloomberg.com": "Bloomberg", "Treasury (.gov)": "U.S. Department of the Treasury",
   "Home (.gov)": "U.S. Department of the Treasury", "Office of Foreign Assets Control": "OFAC",
   "Office of Financial Sanctions Implementation": "OFSI"};
-const REGION = /\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Saudi\w*|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|Gulf|GCC|Egypt\w*|Cairo|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Baghdad|Kurd\w*|Turkey|Turkish|Libya\w*|Sudan\w*|Jordan\w*|OPEC|Brent|LNG|PIF|Tadawul|sukuk|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Djibouti|Middle East|Mideast|CENTCOM|UKMTO|DFSA|FSRA|ADGM|DIFC|CBUAE|SAMA|QFCRA|Mubadala|ADIA|ADQ|QIA)\b/i;
-const MATERIAL = /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Hamas|RSF|IDF|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|Hormuz|Suez|oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|market\w*|budget|deal\w*|billion|export\w*|trade|security|intelligence|spy|cyber|arrest\w*|court|smuggl\w*|protest\w*|refugee\w*|aid|famine|regulat\w*|AML|laundering|terrorist financing|FATF|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption)\b/i;
-const GENERIC_HEADLINE = /^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates)[.!]?$/i;
-const NOISE = /boat show|air ?show|award|festival|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|luxury|villa|restaurant|Black Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|lottery|yacht/i;
+// ---- Relevance gate: generated from scripts/fetch_feeds.py (HARD_EXCLUDE ... PATH_DENY). Keep the two in step; the shared
+// fixture tests/fixtures/news-relevance.json is run against both. ----
+const HARD_EXCLUDE = new RegExp(String.raw`firework|\bnew year\b|\bhatta winter\b|\bfestivals?\b|\bconcerts?\b|\bbrunch|\blifestyle\b|weekend guide|things to do|where to (?:watch|eat|shop|go)|drone shows?|light shows?|\bparade\b|march of the union|national day celebrat|property (?:hotspots?|launch\w*|prices?|market|investment)|rental (?:market|court|index)|most popular areas|holiday homes|\bvillas?\b|penthouse|\bapartments?\b|off-plan|\bhomebuyers?\b|tenancy|corporate housing|real estate (?:fund|investment fund|launch|project|market|transactions|recovery)|waterfront|mixed-use|megaproject|\d[\d,]* (?:homes|units)\b|\bdevelopments? (?:launch|signs)|\bstadium|football|soccer|cricket|tennis|\bgolf\b(?! (?:of|coast))|basketball|\bFIFA\b|(?<!Arab )\bleague\b|Manchester (?:United|City)|Man United|Formula 1|\bF1\b|Grand Prix|\bGP\b|McLaren|\bmarathon\b(?! (?:talks|negotiations|session|meeting))|olympic|\bANOC\b|athlet|tournament|championship|regatta|horse rac|celebrity|(?<!state )\bactors?\b|actress|singer|\bfilm\b|movie|cinema|Bollywood|\balbum|book fair|art (?:week|fair)|museum|Guggenheim|culture summit|\b(?:art|charity|jewel\w*|cars?|vintage|plate)\s+auctions?\b|auction house|Sotheby|Christie's|weather|rain(?:fall)? alert|\bfog\b|cloud-seeding|hottest year|horoscope|recipes?|restaurant|dining|\bchef\b|perfume|fashion|luxury|jewel|gold (?:prices?|rate)|shopping|smart buys|amazon deals|\bsale\b(?! of)|\bdiscount(?:s|ed)?\b(?! rate)|black friday|\bmalls?\b|retail (?:market|demand)|premium economy|travel alert|passengers? expected|flying (?:from|this)|AirTag|Apple Pay|WhatsApp|\bschool\b|students?\b|university|teachers?\b|\bexams?\b|diploma programmes|jobs of the future|cancer|patients|hospital beds|wellness|longevity|clinic\b|robotic surgery|trachoma|tourism (?:campaign|revenue|promotion)|tourists?\b|\bhotels?\b|\bresorts?\b(?! to)|staycation|days off|public holidays? (?:for|announced)|Isra Wal Miraj|lottery|raffle|jackpot|Big Ticket|award ceremony|\bawards? (?:night|gala|winners?)\b|\b20\d\d awards\b|\bwins? .{0,25}(?:prize|award|title)|named .{0,30}of the Year|influencer|wedding|crowned|traffic (?:law|violation|fines)|black points|speed limit|road closures? for|parking|driving licen[cs]|autonomous vehicles?|seaglider|\bGTA\b|Grand Theft Auto|video game|esports|\bGitex\b|showcases?|unveils .{0,30}(?:platform|assistant|initiatives?)|official partner|halal certif|lab-grown|robots across|road crash|car plunges|bus overturns|mauled|trampoline|stranded hiker|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|father for refusing`, "i");
+const ACCIDENT = new RegExp(String.raw`road crash|car plunges|bus overturns|traffic accident|mauled|trampoline|mispronounced|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|girl killed by father`, "i");
+const SOFT_FILLER = new RegExp(String.raw`\b(partners? (?:to|with)|island expansion|arrives? in|departs?|receives? (?:credentials|delegation)|meets? (?:with )?(?:counterpart|delegation|ambassador|former)|participates? in|partnership|MoU|memorandum|forum|business council|chamber|roundtable|conference|summit opens|exhibition|pavilion|launch(?:es|ed)? (?:a |its |new )?(?:platform|app|programme|initiative|service)|appoints?|signs? (?:agreement|deal) to (?:boost|enhance|explore)|explores? (?:ties|cooperation|opportunities))\b`, "i");
+const EXCEPTION = new RegExp(String.raw`\b(new (?:federal )?law|federal law|decree|regulation|illicit|scandal|probe|fraud|corruption|laundering|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit)|intercept\w*|killed|explosion\w*|blast|projectile|Houthi\w*|Hezbollah|Hamas|IRGC|protest\w*|riot\w*|security forces|army|troops|militia\w*|blockade|sanction\w*|OFAC|OFSI|designat\w*|seiz\w*|airspace|GPS jamming|evacuat\w*|curfew|war|ceasefire|central bank|rate (?:hike|cut)s?|OPEC\+?|Brent|oil prices?|capital controls|default|downgrad\w*|sovereign|boycott\w*|geopolit\w*|diplomat\w*)\b`, "i");
+const STATE_ANCHOR = new RegExp(String.raw`\b(UNRWA|UNIFIL|Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Bab el-Mandeb|Bab al-Mandab|Saudi\w*|UAE|Emirat\w*|Qatar\w*|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|countries|markets|stocks|bourses|banks|economies|Arab|allies|airlines|shipping|oil|exports|of Oman|of Aden)|Arabian Gulf|Persian Gulf|Egypt\w*|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Kurd\w*|Turkey|Turkish|T[uü]rkiye|Libya\w*|Sudan\w*|Jordan\w*|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Middle East|Mideast|MENA|Arab League|OPEC|Aramco|ADNOC|QatarEnergy|PIF|Mubadala|ADIA|ADQ|QIA|ADGM|DIFC|DFSA|FSRA|CBUAE|SAMA|Hamas|IRGC|CENTCOM|UKMTO|Netanyahu|Eisenkot|Erdo[gğ]an|Araghchi|Khamenei|Pezeshkian|Sharaa|Aoun|Sisi|Haftar|Fujairah|Ras Laffan|Musandam|Jebel Ali)\b`, "i");
+const CITY_ANCHOR = new RegExp(String.raw`\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b`, "i");
+const GLOBAL_ENERGY = new RegExp(String.raw`\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b`, "i");
+const STRONG = new RegExp(String.raw`\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b`, "i");
+const MEDIUM = new RegExp(String.raw`\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:field|output|exports|shortage|supply)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b`, "i");
+const CONFLICT_ACTOR = new RegExp(String.raw`\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Eisenkot|Araghchi|Khamenei|Pezeshkian|Sharaa)\b`, "i");
+const LOCAL_MARKET = new RegExp(String.raw`\b(ADX|DFM|Tadawul|QSE|Boursa|EGX|Abu Dhabi Securities Exchange|Dubai Financial Market|stock (?:market|exchange)|exchange|IPO\w*|listings?|ETFs?|24-hour trading|foreign investors?|investment inflows|borrowing costs|interest rates?|VAT|corporate tax|income tax|excise|customs|Jebel Ali|Khalifa Port|Cepas?|trade agreements?|new law|federal law|decree|regulat\w*|rules for|licen[cs]\w*|bankruptcy|DFSA|FSRA|SCA\b|CBUAE|central bank|airspace|flights? (?:resume|suspend\w*|cancel\w*|divert\w*)|resumes? .{0,30}flights|GPS jamming|civil defence|residents need to know)\b`, "i");
+const TRANSMISSION = new RegExp(String.raw`\b(rate (?:hike|cut)s?|interest rates?|central bank|ECB|Fed\b|inflation|bond yields?|oil|crude|LNG|gas prices?|freight|shipping|tankers?|sanctions?|insurance premiums?|war-risk)\b`, "i");
+const PATH_DENY = new RegExp(String.raw`/(?:sport|sports|entertainment|celebrity|lifestyle|life-and-living|living-in-uae|best-buys|gn-focus|ask-gulf-news|your-money|kt-smart-buys|business/property|business/corporate-news|business/company-releases|business/retail|uae/education|uae/health|world/asia|world/court-crime|offbeat|horoscope|food|travel|property)(?:/|$)`, "i");
+const INFRASTRUCTURE_ASSET = new RegExp(String.raw`\b(?:airport|railway|rail link|desalination|wastewater|power grid|solar plant)\b`, "i");
+const INFRASTRUCTURE_DECISION = new RegExp(String.raw`\b(?:tender\w*|bids?|contracts?|project financ\w*|prequalif\w*|awards?)\b`, "i");
+const AHRAM_SUFFIX = new RegExp(String.raw`\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$`);
+const GENERIC_HEADLINE = new RegExp(String.raw`^(?:(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?)$`, "i");
+const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Sharjah24", "Splash247", "The Peninsula", "WAM", "Zawya"]);
+const TIER1_GLOBAL = new Set(["AP News", "BBC News", "Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal"]);
 // No generated translations: the terminal only presents English-source headlines.
 const NON_ENGLISH_SCRIPT = /[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]/;
 // Match the editorial gate in scripts/fetch_feeds.py for fast-feed candidates.
@@ -482,8 +497,9 @@ const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["reds
   ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara)\b/gi],
   ["horn", /\b(Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti)\b/gi], ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar)\b/gi],
   ["nile", /\b(Egypt\w*|Cairo|Nile|GERD)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
-  ["gulf", /\b(Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf|DFSA|DIFC|ADGM)\b/gi]];
-const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|intercept\w*|shelling|navy|armed|hostage\w*)\b/gi],
+  // A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
+  ["gulf", /\b(Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses)|DFSA|DIFC|ADGM)\b/gi]];
+const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|intercept\w*|shelling|navy|armed|hostage\w*)\b/gi],
   ["Shipping", /\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|rerout\w*|convoy)\b/gi],
   ["Sanctions", /\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e)\b/gi],
   ["Energy", /\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|pipeline\w*|energy|petrochemical\w*|barrels)\b/gi],
@@ -525,6 +541,50 @@ function classify(title, rules, fallback) {
   return best;
 }
 
+const infrastructureDecision = title => INFRASTRUCTURE_ASSET.test(title) && INFRASTRUCTURE_DECISION.test(title);
+
+// Returns [keep, reason]. Same rules, in the same order, as relevance_decision() in scripts/fetch_feeds.py:
+// generic recap, accident, hard exclusion, URL-path deny, title anchor, then a topic score against the source threshold.
+export function relevanceDecision(title, source = "", url = "", summary = "") {
+  const name = String(source).replace(" (via Google News)", "");
+  const base = ALIAS[name] || name;
+  const t = String(title).replace(AHRAM_SUFFIX, "").trim();
+  if (GENERIC_HEADLINE.test(t)) return [false, "generic"];
+  if (ACCIDENT.test(t)) return [false, "accident"];
+  const exc = EXCEPTION.test(t);
+  if (HARD_EXCLUDE.test(t) && !exc) return [false, "hard_exclude"];
+  let path = "";
+  try { path = new URL(url).pathname; } catch { /* no usable URL */ }
+  if (url && !url.includes("news.google.com") && PATH_DENY.test(path) && !exc) return [false, "path_deny"];
+  const state = STATE_ANCHOR.test(t), city = CITY_ANCHOR.test(t), glob = GLOBAL_ENERGY.test(t);
+  if (!(state || city || glob)) {
+    if (TIER1_GLOBAL.has(base) && TRANSMISSION.test(t) && summary && CONFLICT_ACTOR.test(summary)) return [true, "transmission"];
+    return [false, "no_title_anchor"];
+  }
+  let score = 0;
+  if (STRONG.test(t)) score += 3;
+  if (MEDIUM.test(t)) score += 2;
+  if (CONFLICT_ACTOR.test(t)) score += 3; else if (state) score += 1;
+  if (summary && (STRONG.test(summary) || MEDIUM.test(summary))) score += 1;
+  if (SOFT_FILLER.test(t) && !STRONG.test(t)) score -= 3;
+  if (glob && !state) score += 1;
+  if (city && !state) score -= 2;
+  if (LOCAL_MARKET.test(t) && (state || city)) score += 2;
+  const threshold = STRICTEST.has(base) ? 4 : 3;
+  if (score >= threshold) return [true, `score=${score}/thr=${threshold}`];
+  if ((state || glob) && (STRATEGIC_ECONOMICS.test(t) || infrastructureDecision(t))) return [true, "structural"];
+  return [false, `score=${score}/thr=${threshold}`];
+}
+export const relevanceKeep = (title, source, url, summary) => relevanceDecision(title, source, url, summary)[0];
+
+// Theatre from the headline first. The summary is used only when the headline names no theatre but carries a
+// region anchor or a market-transmission term. No match falls back to the Gulf theatre (opec for an oil headline).
+function classifyTheatre(title, desc) {
+  let best = classify(title, THEATRES, "");
+  if (!best && (STATE_ANCHOR.test(title) || CITY_ANCHOR.test(title) || TRANSMISSION.test(title))) best = classify(desc, THEATRES, "");
+  return best || (/\b(oil|crude|LNG|OPEC\+?|Brent)\b/i.test(title) ? "opec" : "gulf");
+}
+
 export function wireItems(feed, entries, now = Date.now()) {
   const [name, url, label = "aggregator", grade = null] = feed;
   const open = name === "GN" && !url.includes("site:");
@@ -540,13 +600,12 @@ export function wireItems(feed, entries, now = Date.now()) {
       if (!base || (open && !TRUSTED.has(base))) continue;
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
-    const text = title + " " + e.desc;
-    if (!title || NON_ENGLISH_SCRIPT.test(title) || GENERIC_HEADLINE.test(title.trim()) || NOISE.test(title) || !editorialKeep(title, source) || !REGION.test(text)
-      || (!MATERIAL.test(text) && !STRATEGIC_ECONOMICS.test(title))) continue;
+    const summary = name === "GN" ? "" : decode(e.desc).slice(0, 300);
+    if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || !relevanceKeep(title, source, e.link, summary)) continue;
     const tag = classify(title, TAGS, "Diplomacy");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
-      url: e.link, theatre: classify(title, THEATRES, "gulf"), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
-      summary: name === "GN" ? "" : decode(e.desc).slice(0, 300), alsoReportedBy: [], auto: true, edge: true});
+      url: e.link, theatre: classifyTheatre(title, summary), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
+      summary, alsoReportedBy: [], auto: true, edge: true});
   }
   return rows;
 }
@@ -649,7 +708,9 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
   };
   await Promise.all(Array.from({length: Math.min(WIRE_CONNECTIONS, feeds.length)}, readQueue));
   if (ctx) await reuseGoogleFeeds(feeds, results, ctx);
-  const missingGoogle = ctx && results.some((r, i) => feeds[i][0] === "GN" && r.failure) &&
+  // With no Google News feeds configured (the default) or when every one failed, take Google News headlines
+  // from the scheduled full wire instead.
+  const missingGoogle = ctx && (!feeds.some(f => f[0] === "GN") || results.some((r, i) => feeds[i][0] === "GN" && r.failure)) &&
     !results.some((r, i) => feeds[i][0] === "GN" && (r.rows?.length || r.cachedAt));
   const backup = missingGoogle ? await fullWireGoogleHeadlines() : null;
   const seen = new Set(), items = [];
@@ -677,7 +738,7 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
 async function wire(ctx) {
   if (wireState.data && Date.now() - wireState.at < WIRE_CACHE_SECONDS * 1000) return wireState.data;
   if (!wireState.pending) {
-    wireState.pending = cached("wire-v7", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
+    wireState.pending = cached("wire-v8", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
       if (data.sources.reachable) {
         wireState.data = data;
         wireState.at = Date.parse(data.generatedAt) || Date.now();
