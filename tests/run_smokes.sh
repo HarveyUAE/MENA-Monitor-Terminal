@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run the headless browser smokes against a local static server and report every failure at the end.
+# Usage: bash tests/run_smokes.sh [outDir]      (needs Playwright with chromium; see tests/README.md)
+# tests/type_audit.mjs is not run here: its desktop Today view is known to fail at baseline (13 type
+# combos against a maximum of 12), and it reports INFO only unless AUDIT_STRICT=1.
+set -u
+cd "$(dirname "$0")/.."
+OUT="${1:-/tmp/smoke-out}"
+PORT=8765
+BASE="http://localhost:$PORT/"
+mkdir -p "$OUT"
+python3 -m http.server "$PORT" --bind 127.0.0.1 >"$OUT/http.log" 2>&1 &
+SERVER=$!
+trap 'kill "$SERVER" 2>/dev/null' EXIT
+sleep 1
+export ROOT="$PWD" SERVE_ROOT="$PWD"
+failed=()
+for file in tests/*smoke*.mjs; do
+  name=$(basename "$file" .mjs)
+  echo "::group::$name"
+  if timeout 300 node "$file" "$BASE" "$OUT/$name"; then
+    echo "PASS $name"
+  else
+    echo "::warning title=Browser smoke failed::$name"
+    failed+=("$name")
+  fi
+  echo "::endgroup::"
+done
+if ((${#failed[@]})); then
+  echo "Failed smokes: ${failed[*]}"
+  exit 1
+fi
+echo "All browser smokes passed"

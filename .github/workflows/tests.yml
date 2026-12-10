@@ -37,3 +37,21 @@ jobs:
         run: for f in *.js; do node --check "$f"; done
       - name: Syntax check inline scripts in index.html
         run: python3 scripts/check_inline_scripts.py index.html
+
+  # Non-blocking at first (continue-on-error): browser smokes are slower and depend on a CDN and Chromium.
+  # Once they have run green for a while, drop continue-on-error to make them a required check.
+  browser-smokes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install Playwright (not a project dependency)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Browser smokes
+        run: bash tests/run_smokes.sh "$RUNNER_TEMP/smoke-out"

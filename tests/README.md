@@ -1,6 +1,6 @@
 # Browser smoke test
 
-`map_smoke.mjs` drives the site with Playwright (chromium) at 1440x900 and 390x844 and checks the map and landing acceptance items: default view fit, wheel zoom, layer focus, popups and Escape, search, deep links, attribution and wire header layout. The exit code is the number of failed checks. It is not part of CI because Playwright is not a project dependency and needs network access.
+`map_smoke.mjs` drives the site with Playwright (chromium) at 1440x900 and 390x844 and checks the map and landing acceptance items: default view fit, wheel zoom, layer focus, popups and Escape, search, deep links, attribution and wire header layout. The exit code is the number of failed checks. It is not part of the blocking CI job because Playwright is not a project dependency and needs network access; the `browser-smokes` job in `.github/workflows/tests.yml` runs it with the other smokes (see below).
 
 ```
 npm i --no-save playwright && npx playwright install chromium
@@ -39,6 +39,12 @@ SERVE_ROOT=$PWD AUDIT_STRICT=1 node tests/type_audit.mjs http://localhost:8765/ 
 `ROOT` is read by `tv_smoke`, `events_smoke` and `exposure_smoke`; `SERVE_ROOT` by `today_smoke`, `implications_smoke` and `type_audit`. The other smokes take a base URL and need a local route-served page or a static server.
 
 `tv_smoke.mjs` opens the collapsed "Desk panels" section (`#todayDesk`) before it uses the Live TV card, because the card lives inside it.
+
+## All smokes in one go (also run in CI)
+
+`bash tests/run_smokes.sh [outDir]` starts a static server on port 8765, runs every `tests/*smoke*.mjs` headless with `ROOT` and `SERVE_ROOT` set, and lists the failures at the end. Playwright must be installed (`npm i --no-save playwright && npx playwright install chromium`).
+
+The `browser-smokes` job in `.github/workflows/tests.yml` runs this script. It is non-blocking at first (`continue-on-error: true`), so a failure shows as a warning and does not fail the workflow; remove that line once the job has been green for a while. `type_audit.mjs` is not part of it: its desktop Today view fails at baseline (13 type combos against a maximum of 12) and it only reports INFO unless `AUDIT_STRICT=1`.
 
 ## Type audit and `AUDIT_STRICT`
 
