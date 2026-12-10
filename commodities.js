@@ -6,8 +6,13 @@
     food:["wheat","maize","rice","soybeans","palm-oil","sugar","coffee","cocoa"],
     metals:["gold","silver","copper","aluminium","iron-ore","nickel"],
     fertiliser:["urea","phosphate"],
+    rates:["fed-upper","iorb","sofr"],
   };
-  const categories={all:"All",energy:"Energy",food:"Food",metals:"Metals",fertiliser:"Fertiliser"};
+  const categories={all:"All",energy:"Energy",food:"Food",metals:"Metals",fertiliser:"Fertiliser",rates:"Dollar rates"};
+  // Gulf pegs: the UAE central bank anchors its base rate to IORB; other pegged banks follow Fed decisions.
+  const notes={"japan-lng":"Landed imports; latest two monthly figures are estimates.",
+    "iorb":"The UAE central bank anchors its base rate to this rate.",
+    "fed-upper":"Gulf central banks with dollar pegs usually move with the Fed."};
   const comparisons={compare:["brent","wti"],gas:["ttf","japan-lng"]};
   const ids=Object.values(groups).flat();
   const format=new Intl.NumberFormat("en-GB",{maximumFractionDigits:2});
@@ -31,7 +36,8 @@
             ...row,name:row.title,monthly:row.frequency==="Monthly",
             points:observations(row.observations),
             url:row.seriesUrl || row.sourceUrl,
-            note:row.id==="japan-lng"?"Landed imports; latest two monthly figures are estimates.":row.type,
+            rate:row.unit==="%",
+            note:notes[row.id]||row.type,
           }));
           loadedAt=Date.now();
         }
@@ -45,8 +51,9 @@
       const list=keys.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
       const html=list.length?list.map(row=>{
         const last=row.points.at(-1), before=baseline(row);
-        const change=last&&before&&before[1]>0?(last[1]/before[1]-1)*100:null;
-        const value=change===null?"—":(change>0?"+":"")+change.toFixed(1)+"%";
+        // Rates move in basis points; a percent change of a rate would mislead.
+        const change=last&&before?(row.rate?Math.round((last[1]-before[1])*100):before[1]>0?(last[1]/before[1]-1)*100:null):null;
+        const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)}</small></th>
           <td class="num">${last?format.format(last[1]):"—"}${last?`<small>${esc(date(last[0],row))}${row.status==="retained"?" · retained":""}</small>`:""}</td>

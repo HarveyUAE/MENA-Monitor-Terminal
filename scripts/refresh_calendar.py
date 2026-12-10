@@ -75,7 +75,7 @@ def fed_schedule(html, today):
             is_strategy = "Monetary Policy Strategy Meeting" in meeting
             title = "Federal Reserve strategy meeting" if is_strategy else "Federal Reserve rate decision"
             context = ("Monetary policy strategy discussion. The published calendar does not list a rate decision for this meeting." if is_strategy
-                       else "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.")
+                       else "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.")
             # The previous meeting confirms the upcoming dates. Publish all future dates
             # as scheduled, since the machine-readable calendar does not separately flag this.
             rows.append(event(f"fed-{year}-{MONTHS[month]:02d}", day, title, "Federal Reserve",

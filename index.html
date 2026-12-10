@@ -939,12 +939,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </div>
     </div>
     <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
-      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
+      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities and dollar rates</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
         <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead>
         <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
       </div>
-      <p class="note market-basis">Pre-war: 27 Feb 2026 (daily), Jan 2026 (monthly).</p>
+      <p class="note market-basis">Pre-war: 27 Feb 2026 (daily), Jan 2026 (monthly). Rates show the change in basis points.</p>
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
     <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="be-chart" id="mkBeChart"></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div></div>
@@ -1228,8 +1228,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261204b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261211b" defer onerror="this.remove()"></script>
-<script src="events.js?v=20261210d" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261211c" defer onerror="this.remove()"></script>
+<script src="events.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
@@ -1237,7 +1237,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="briefings.js?v=20261211b"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
-<script src="commodities.js?v=20261211a"></script>
+<script src="commodities.js?v=20261211b"></script>
 <script src="situation.js?v=20261210e"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261211a"></script>
@@ -2288,12 +2288,14 @@ function latestEquityDate(){
 }
 function renderMarkets(){
   const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);
+  /* A close more than four days behind the newest one is marked, so a reader never compares a stale index with a fresh one unawares. */
+  const newestClose=Date.parse(latestEquityDate()||"");
   $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody>`+
     (I.length?I.map(row=>{
       const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
       const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button></th>
-        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}</small>`:""}</td>
+        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?" · older close":""}</small>`:""}</td>
         <td class="num">${pct(move)}${base?`<small>${esc(fmtP(base[0]))}</small>`:""}</td></tr>`;
     }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
