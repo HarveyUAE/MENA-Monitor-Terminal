@@ -520,7 +520,6 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 .prov-pop { position: fixed; z-index: 100; max-width: min(340px, calc(100vw - 16px)); padding: 8px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--data); border-radius: var(--radius); box-shadow: 0 8px 24px #0004; font: var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .prov-pop p { margin: 0 0 4px; }
 .prov-pop p:last-child { margin: 0; }
-[data-desk][data-stale="dated"] { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--amber) 70%, transparent); }
 .review-note { margin: 12px 0 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--panel2); }
 .review-note h4 { margin: 0 0 3px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--mute); }
 .review-note p { margin: 0; font-size: var(--fs-sm); }

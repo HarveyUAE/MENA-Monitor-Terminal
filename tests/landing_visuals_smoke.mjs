@@ -51,18 +51,19 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(stack.length >= 3 && stack.every(t => /×\d+/.test(t)), `${name}: stacked count per level (${stack.join(' | ')})`);
     check(/Published levels for 16 theatres/.test(await page.locator('#pulseSum').textContent()), `${name}: strip has a text summary`);
     // polish: intro, trust, no shift of order
-    check(await page.locator('.today-about').count() === 1 && /Graded, sourced risk monitor/.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
+    check(await page.locator('.today-about').count() === 1 && /Risk levels, scenarios and markets for the Gulf and wider MENA\./.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
     if (!mobile) check(await page.locator('.today-about a.btn').isVisible(), `${name}: call to action visible`);
-    const trust = await page.locator('#todayTrust').textContent();
-    check(/wire/i.test(trust) && /levels/i.test(trust) && /scenarios/i.test(trust) && /country scores/i.test(trust), `${name}: trust line lists dataset dates (${trust.replace(/\s+/g, ' ').trim()})`);
+    const foot = (await page.locator('footer.terminal-foot').textContent()).replace(/\s+/g, ' ').trim();
+    check(await page.locator('#todayTrust').count() === 0 && /^For information only\. Public sources; not investment advice or credit ratings\./.test(foot), `${name}: no trust line; footnote carries the disclaimer (${foot})`);
     // 3. markets
     await page.locator('#todayMk').scrollIntoViewIfNeeded();
     await page.locator('#todayMk button.mk-tile').first().waitFor();
     const M = await page.evaluate(() => [...document.querySelectorAll('#todayMk button.mk-tile')].map(b => ({
-      id: b.dataset.kpi, lab: b.querySelector('.lab')?.textContent, spark: !!b.querySelector('svg.spark'), basis: b.querySelector('.mk-basis')?.textContent, chg: b.querySelector('.mk-chg')?.textContent,
+      id: b.dataset.kpi, lab: b.querySelector('.lab')?.textContent, spark: !!b.querySelector('svg.spark'), basis: b.getAttribute('title'), basisEl: b.querySelectorAll('.mk-basis').length, chg: b.querySelector('.mk-chg')?.textContent,
       color: getComputedStyle(b.querySelector('.mk-chg')).color, ink: getComputedStyle(b).color, aria: b.getAttribute('aria-label'),
     })));
     check(M.length === 6, `${name}: six market tiles (${M.length})`);
+    check(M.every(t => t.basisEl === 0), `${name}: tiles show no visible basis line`);
     const brent = M.find(t => t.id === 'brent');
     check(brent?.spark && /desk mark/i.test(brent.basis) && /\b\d{1,2} [A-Z][a-z]{2}\b/.test(brent.basis) && /·\s*\S.{2,}$/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
     check(!M.some(t => /98\.28/.test(t.aria + t.basis)), `${name}: Brent spot value is not mixed into the Today tile`);

@@ -665,10 +665,10 @@
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
       const n = countryWire(p.id);
-      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}${p.grade ? " · evidence " + esc(p.grade) : ""}</div>
+      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
-        <div class="mp-meta">Risk score assessed ${esc(p.asOf || "date unavailable")} · ${n} grouped wire ${n === 1 ? "story" : "stories"} mentioning this jurisdiction</div>
+        <div class="mp-meta">${n} related ${n === 1 ? "report" : "reports"}</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
         <a class="btn sm" href="#country/${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards">Scorecard</a></div>`;
     }
@@ -699,10 +699,10 @@
     }
     if (item) {
       const url = safeUrl(item.url);
-      return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}${item.grade ? " · " + esc(item.grade) : ""}</div>
+      return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}</div>
         <b>${esc(item.title)}</b>
-        <div class="mp-meta">${esc(item.source || "")} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
-        <div class="mp-meta">${item.approx ? "Approximate position: " : "Located from: "}${esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
+        <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
+        <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${url ? `<a class="btn sm pri" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
         ${coverageHref(item) ? `<a class="btn sm" href="${esc(coverageHref(item))}">Full coverage</a>` : ""}</div>`;
     }
@@ -828,7 +828,7 @@
       const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid ${compact() ? "meet" : "slice"}"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Static map · up to 45 items · approximate locations</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid ${compact() ? "meet" : "slice"}"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
     $("mapHome").hidden = false;
   }
 
@@ -883,31 +883,21 @@
        <p class="ml-note" id="mapNote"></p>`;
   }
   const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  /* Layer captions show only "loading…" and "unavailable"; ages, delays and assessment dates are not shown. */
   function layerStatus(id, n, week) {
     const key = LOADED_KEY(id), loaded = Date.parse(data.loaded[key]);
     const fresh = Number.isFinite(loaded);
     if (id === "risk") {
-      const overdue = Date.now() - Date.parse(data.scoresAsOf) >= DAY7;
-      const failed = data.errors.risk;
-      const suffix = failed ? " · last published" : overdue ? " · update due" : "";
-      return {text:data.scoresAsOf ? `assessed ${shortDate(data.scoresAsOf)}${suffix}` :
-        data.scores ? "assessment date unavailable" : failed ? "unavailable" : "loading…", warn:overdue || failed};
+      return {text:data.scores ? "" : data.errors.risk ? "unavailable" : "loading…", warn:!data.scores && !!data.errors.risk};
     }
-    if (data.errors[key] && !pending.has(key)) return {text:fresh ? "delayed · " + ageShort(Date.now() - loaded) : "unavailable", warn:true};
+    if (data.errors[key] && !pending.has(key)) return fresh ? {text:"", warn:false} : {text:"unavailable", warn:true};
     if (key === "air" && !pending.has(key)) {
       const k = data.airKinds?.[id === "aircraft-emg" ? "emg" : "mil"];
-      if (k && !k.ok) return {text:"unavailable · feed failed", warn:true};
-      if (k?.staleMs) return {text:`delayed · positions ${ageShort(k.staleMs)} old`, warn:true};
-      if (k?.partial) return {text:"partial · some data unavailable", warn:true};
+      if (k && !k.ok) return {text:"unavailable", warn:true};
     }
-    if (key === "air" && data.airStaleMs) return {text:`delayed · positions ${ageShort(data.airStaleMs)} old`, warn:true};
     if (!EVENT_LAYERS.has(id) && id !== "gps") return {text:"", warn:false};
     if (!fresh) return {text:pending.has(key) || !checked ? "loading…" : "", warn:false};
-    const label = {wire:"wire", maritime:"notices", quakes:"USGS", natural:"NASA", air:"ADS-B", gps:"GPS", outages:"Radar", fires:"FIRMS"}[key] || key;
-    if (!n && NATURAL.has(id)) return {text:`quiet in 7 d · ${label} ${ageShort(Date.now() - loaded)}`, warn:false};
-    if (!n && week) return {text:`none in ${state.window} (${week} in 7 d)`, warn:false};
-    if (!n && !NATURAL.has(id) && id !== "gps" && !id.startsWith("aircraft-")) return {text:`none in ${state.window} · ${label} ${ageShort(Date.now() - loaded)}`, warn:false};
-    return {text:`${label} ${ageShort(Date.now() - loaded)}`, warn:Date.now() - loaded > (key === "gps" ? 720 : 90) * 6e4};
+    return {text:"", warn:false};
   }
   function renderControls() {
     buildControls();
@@ -936,8 +926,8 @@
     updateOpenHref();
   }
   function updateStatus() {
-    const status = state.preset === "risk" ? `Country risk · ${layerStatus("risk").text}` : eventStatus(visibleItems().length);
-    setText($("mapStatus"), mapUnavailable ? `Static map · ${status}` : status);
+    const status = state.preset === "risk" ? "Country risk" + (layerStatus("risk").text ? " · " + layerStatus("risk").text : "") : eventStatus(visibleItems().length);
+    setText($("mapStatus"), status);
     $("mapRetry").hidden = !mapUnavailable;
     $("mapRetry").disabled = !!initializingMap;
   }
@@ -979,16 +969,12 @@
     ].filter(([, , active]) => active);
     const limited = feeds.flatMap(([id, label, , maxAge]) => {
       const updated = Date.parse(data.loaded[id]);
-      const stale = Number.isFinite(updated) && Date.now() - updated > maxAge * 6e4;
       if (id === "air" && !pending.has(id)) {
         const names = {mil:"military aircraft", emg:"emergency squawks"};
         const bad = Object.entries(data.airKinds || {}).filter(([, k]) => !k.ok).map(([kind]) => names[kind] + " unavailable");
         if (bad.length) return bad;
-        const part = Object.entries(data.airKinds || {}).filter(([, k]) => k.partial).map(([kind]) => names[kind] + " partial");
-        if (part.length) return part;
       }
-      if (id === "air" && data.airStaleMs) return [`aircraft delayed (positions ${ageShort(data.airStaleMs)} old)`];
-      if (stale || data.errors[id] && Number.isFinite(updated)) return [label + " delayed"];
+      if (Number.isFinite(updated)) return [];
       if (pending.has(id)) return [];
       if (data.errors[id] || checked && !Number.isFinite(updated)) return [label + " unavailable"];
       return [];
@@ -998,10 +984,9 @@
     const total = timed().length;
     if (!total && (!checked || refreshing)) return "Checking event sources…";
     let count;
-    if (!total) count = limited.length ? `No mapped items in available coverage · ${state.window} view` : `No mapped items for selected layers · ${state.window} view`;
-    else if (inViewOnly() && mapReady) count = `${shown} in view · ${total} ${state.preset === "default" ? "developments" : "total"} · ${state.window} view`;
-    else count = `${total} mapped ${total === 1 ? "item" : "items"} · ${state.window} view`;
-    if (state.preset === "default") count = count.replace("mapped item", "mapped development");
+    if (!total) count = limited.length ? "No mapped items in available coverage" : "No mapped items for selected layers";
+    else if (inViewOnly() && mapReady) count = `${shown} in view · ${total} ${state.preset === "default" ? "developments" : "total"}`;
+    else count = `${total} ${state.preset === "default" ? (total === 1 ? "development" : "developments") : (total === 1 ? "item" : "items")}`;
     return count + (limited.length ? ` · ${limited.join(", ")}` : "");
   }
   let listHtml = "";
@@ -1013,7 +998,7 @@
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
       const isNew = state.preset === "default" && isHighlight(i);
-      const meta = [i.source, when, i.approx && i.where ? "Approximate · " + i.where : i.where,
+      const meta = [String(i.source || "").replace(/\s*\(via Google News\)\s*$/i, ""), when,
         i.reports > 1 ? `${i.reports} reports` : ""].filter(Boolean).join(" · ");
       const label = `<i style="--c:${color}"></i><span class="mi-title">${isNew ? '<span class="map-new">New</span> ' : ""}${esc(i.title)}</span>
         <span class="mi-meta">${esc(meta)}</span>`;
@@ -1040,7 +1025,7 @@
     if (sig === keySig) return;
     keySig = sig;
     const items = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`);
-    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number: several reports</li>`);
+    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = reports</li>`);
     key.innerHTML = items.join("");
   }
   function renderLegend() {
@@ -1053,7 +1038,7 @@
     legendSig = sig;
     const rows = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label)}</li>`).join("");
     const watchNote = hasWatch() ? `<p class="ml-watch"><i></i>Amber outline: on your watchlist (${[...watch.countries].join(", ") || "keywords"})</p>` : "";
-    body.innerHTML = `${watchNote}${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)${data.scoresAsOf ? " · assessed " + esc(shortDate(data.scoresAsOf)) : ""}</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
+    body.innerHTML = `${watchNote}${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
   }
 
   function saveLayers() {

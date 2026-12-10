@@ -74,18 +74,21 @@ try {
     await page.locator("#nctry").selectOption("OM");
     assert.equal(await page.locator("#feed").getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
     assert.equal(await page.locator("#feed").getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
-    await page.getByRole("button",{name:"Saved headlines",exact:true}).click();
+    await page.getByRole("button",{name:"Saved",exact:true}).click();
     await page.getByRole("link",{name:"Saved briefings",exact:true}).waitFor();
     assert.equal(await page.locator("#nSavedBriefings").getAttribute("href"),"#following/saved");
 
     await page.locator("#nReset").click();
     await page.locator('[data-view="wires"] [data-check-wire]').click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
-    // Rows fetched through the public relay are unverified copies: labelled as such, no publisher grade, with a visible note.
+    // Rows fetched through the public relay show only the publisher: no relay label, no grade chip, no relay note.
     const relayRow = page.locator("#feed .item").filter({hasText:"Oman announces ceasefire talks"});
-    assert.match(await relayRow.locator(".meta").textContent(),/unverified relay copy/);
+    const relayMeta=await relayRow.locator(".meta").textContent();
+    assert.doesNotMatch(relayMeta,/unverified relay copy/);
+    assert.match(await relayRow.locator(".meta > span").first().textContent(),/\S/); // publisher name remains
     assert.equal(await relayRow.locator(".grade").count(),0);
-    assert.match(await page.locator("#wireFeedNote").textContent(),/unverified copies fetched through a public relay/);
+    assert.equal(await page.locator("#feed .grade").count(),0);
+    assert.doesNotMatch(await page.locator("#wireFeedNote").textContent(),/relay/);
     for (const [url,title,credit] of [
       ["https://example.test/publisher-credit","Oman announces ceasefire talks",true],
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],

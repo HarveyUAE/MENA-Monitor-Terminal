@@ -148,12 +148,12 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.close(); await ctx.close();
 }
 
-/* ---- 5. status strip is not a live region ---- */
+/* ---- 5. footnote Updated time is not a live region ---- */
 {
   const ctx = await makeContext();
   const { page } = await open(ctx);
-  const r = await page.evaluate(() => { const e = document.getElementById('todayStatus'); return { role: e.getAttribute('role'), live: e.getAttribute('aria-live'), inside: !!e.closest('[aria-live]:not([aria-live="off"]),[role="status"]') }; });
-  check(!r.role && !r.live && !r.inside, `status strip: not announced every minute (role ${r.role}, aria-live ${r.live}, inside live region ${r.inside})`);
+  const r = await page.evaluate(() => { const e = document.getElementById('footUpdated'); return { role: e.getAttribute('role'), live: e.getAttribute('aria-live'), inside: !!e.closest('[aria-live]:not([aria-live="off"]),[role="status"]') }; });
+  check(!r.role && !r.live && !r.inside, `footnote: not announced every minute (role ${r.role}, aria-live ${r.live}, inside live region ${r.inside})`);
   await page.close(); await ctx.close();
 }
 
