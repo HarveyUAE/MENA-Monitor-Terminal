@@ -1,59 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T08:00:50Z",
- "expiresAt": "2026-12-10T11:00:50Z",
+ "generatedAt": "2026-12-10T09:00:47Z",
+ "expiresAt": "2026-12-10T12:00:47Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel Prepares for Coalition Transition Under Eisenkot",
+   "headline": "Israel Governance Transition and Lebanon Security Talks",
    "what": {
-    "text": "The National reports Benjamin Netanyahu was told to vacate his Knesset office, as Middle East Eye reports Gadi Eisenkot heads a new coalition with hawkish records on Palestine.",
+    "text": "The Jerusalem Post reports Israel and Lebanon will resume talks on Hezbollah disarmament and troop withdrawal, while Reuters reports Israeli lawmakers will vote on a new cabinet.",
     "refs": [
-     4,
-     0
+     0,
+     4
     ]
    },
    "why": {
-    "text": "If Eisenkot assumes power, the coalition could pursue hawkish stances on Palestinians as noted by Middle East Eye, while initiating October 7 inquiries cited by Al Jazeera.",
+    "text": "If Israel's parliament confirms the coalition described by Middle East Eye as hawkish on Palestine, any border agreements or troop pullouts discussed with Beirut may face revised terms.",
     "refs": [
      0,
-     5
+     3
     ]
    },
    "watch": {
-    "text": "The National and The Jerusalem Post coverage of the Knesset confidence vote will show whether Eisenkot's coalition takes power.",
+    "text": "The Israeli parliament's vote on the proposed government and subsequent diplomatic communiques from the resumed Lebanon talks will show whether negotiations proceed.",
     "refs": [
-     4,
-     3
+     0,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Shipping Risks Persist Amid Crude Market Glut Concerns",
+   "headline": "Strait of Hormuz Tanker Reluctance and Escort Efforts",
    "what": {
-    "text": "Splash247 reports the US is urging shipowners to transit Hormuz despite attacks, while OilPrice reports oil prices slipped as glut expectations overshadowed regional tensions.",
+    "text": "Bloomberg reports more oil tankers are avoiding picking up cargoes near Hormuz after attacks, while Splash247 reports Washington is pressing shipowners to take maritime risks.",
     "refs": [
      1,
-     6
+     2
     ]
    },
    "why": {
-    "text": "If attacks on merchant shipping persist, commercial transit could face operational disruption even as markets dismiss security concerns amid perceived oil surpluses, per Splash247 and OilPrice.",
+    "text": "If shipowners continue shunning the corridor despite official reassurance, regional shuttle trade and maritime freight movements could face disruptions and elevated risk terms.",
     "refs": [
      1,
-     6
+     2
     ]
    },
    "watch": {
-    "text": "Asharq Al-Awsat and Splash247 reporting on multinational efforts by 100 nations to protect Hormuz shipping will show whether maritime security measures restore shipowner confidence.",
+    "text": "Commercial vessel movements around Hormuz and formal defense communiques from nations seeking to safeguard shipping will indicate whether maritime confidence is restored.",
     "refs": [
      2,
-     1
+     5
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5hNjl0clZuZ243Zy1Ya0NnaV9IaFlzZTJjZnI2U0xRcG41TXAzcVVSdVUya080ODhDYzU4U2xGY1FFYzY2MUpCUElXbl82V3prdnNqbHJUcXd4dTlG?oc=5",
+   "title": "Israel, Lebanon to resume talks on Hezbollah disarmament, IDF withdrawal",
+   "publisher": "The Jerusalem Post (via Google News)",
+   "publishedAt": "2026-12-10T08:37:18Z"
+  },
+  {
+   "url": "https://splash247.com/washington-urges-shipowners-to-take-more-risks-in-hormuz/",
+   "title": "Washington urges shipowners to take more risks in Hormuz",
+   "publisher": "Splash247",
+   "publishedAt": "2026-12-10T08:30:30Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-10/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz",
+   "title": "More Oil Tankers Appear Reluctant to Pick Up Cargoes Near Hormuz",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-10T08:05:17Z"
+  },
   {
    "url": "https://www.middleeasteye.net/news/israel-new-government-ministers-record-Palestine",
    "title": "Israel’s new government: Five key ministers and their records on Palestine",
@@ -61,40 +79,16 @@
    "publishedAt": "2026-12-10T07:59:07Z"
   },
   {
-   "url": "https://splash247.com/washington-urges-shipowners-to-take-more-risks-in-hormuz/",
-   "title": "Washington urges shipowners to take more risks in Hormuz",
-   "publisher": "Splash247",
-   "publishedAt": "2026-12-10T07:04:30Z"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOU9jSkxVakxGTjZZSmllRTRHSEpYcFNtZU1VTlc4d3VJSEVObURDenA1OV9lRUdwVm1EakYzRDFTZTRERUEtamdsNXV5LUY4dU9NWGVkLVhHOHpfZmtXRGJ3OUtzbUFCVlVGZ3p3dFB0dlZGem1jb0k4VlF4czJ3OENkQXhqLXdVLWhmTzFQc2FlcFVnY2k5d2ZqRFdjQlpCSkRzQ2VweWNRWFVyRTBmYUh0R0R4Y2JV?oc=5",
+   "title": "Israeli parliament to vote on new government, pushing Netanyahu from office",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-10T07:57:18Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSnNYN2VVR3BjaGhPQjNxNDZvZVJPLUs5cnZxekdNbFlQNDc4SWFMRVF1VW1IQmgzVjAzOVlWdVZSejNvVlRfc3ZqelZzXzI3dENPeGlyYnJvVThSTFdtRml2MUt0d2dxZDBtcUk2eGNybjBDX3FmdmxQN2dCUTNxU3czY0V5TUV1UmxiTE1hTWdZYkV6ME1HZDlFelFrMENjVHVZdVpXdzl0QUxPa3UxUjN5M0R2TkRrVFpLZ1VjYmh1SG5JTGNOQ2ZjOWV5Y3hK?oc=5",
    "title": "100 Nations Seek to Safeguard Shipping in Hormuz as Tehran Hints at Developing ‘Deterrent’ Weapons",
    "publisher": "Asharq Al-Awsat (via Google News)",
    "publishedAt": "2026-12-10T06:45:20Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9TdFVGVG5mZ1g0d0ZCLVpIYVU3Q1BZdy1LUjlSRzdIZW9PVkt4dV9TWVZzaWdzaTdOZGNaZmJXVjJSZkxUd1M1R1g1RXI0U1o4eHNXTHpjT1VJWV9nbUxqMUNtckhhcWRtLWJGeXRTYWhpQUIyUnI1ZTN3dw?oc=5",
-   "title": "Seven challenges facing Gadi Eisenkot as Israel's incoming prime minister",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-10T06:41:43Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/10/netanyahu-told-to-vacate-knesset-office-as-eisenkot-prepares-to-take-power/",
-   "title": "Netanyahu 'told to vacate Knesset office' as Eisenkot prepares to take power",
-   "publisher": "The National",
-   "publishedAt": "2026-12-10T06:21:34Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/israeli-who-lost-parents-on-october-7-holds-government-accountable?traffic_source=rss",
-   "title": "Israeli who lost parents on October 7 holds government accountable",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T05:57:38Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Glut-Fears-Overshadow-Middle-East-Tensions.html",
-   "title": "Oil Prices Slip as Glut Fears Overshadow Middle East Tensions",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-10T05:40:00Z"
   }
  ]
 }
