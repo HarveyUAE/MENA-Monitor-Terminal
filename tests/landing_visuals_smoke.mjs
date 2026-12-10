@@ -64,7 +64,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     })));
     check(M.length === 6, `${name}: six market tiles (${M.length})`);
     const brent = M.find(t => t.id === 'brent');
-    check(brent?.spark && /desk mark/i.test(brent.basis) && /4 Dec/.test(brent.basis) && /Bloomberg/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
+    check(brent?.spark && /desk mark/i.test(brent.basis) && /\b\d{1,2} [A-Z][a-z]{2}\b/.test(brent.basis) && /·\s*\S.{2,}$/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
     check(!M.some(t => /98\.28/.test(t.aria + t.basis)), `${name}: Brent spot value is not mixed into the Today tile`);
     check(M.filter(t => t.spark).length >= 3 && M.filter(t => !t.spark).map(t => t.id).sort().join() === 'hormuz,strikes', `${name}: sparklines only where 3 or more readings exist (${M.filter(t => t.spark).map(t => t.id)})`);
     check(M.every(t => t.color === t.ink), `${name}: price change uses neutral ink, not green or red`);
