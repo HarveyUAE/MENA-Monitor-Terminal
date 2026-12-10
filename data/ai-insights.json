@@ -1,45 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-06T09:30:56Z",
- "expiresAt": "2026-12-06T12:30:56Z",
+ "generatedAt": "2026-12-10T10:00:58Z",
+ "expiresAt": "2026-12-10T13:00:58Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Shipping Disruptions Threaten Qatar LNG Expansion Timelines",
+  "watch": {
+   "headline": "Israel-Lebanon Military Talks Open Ahead of Knesset Government Vote",
    "what": {
-    "text": "Upstream Online reported QatarEnergy mega LNG projects face potential delays amid shipping disruptions, while The Peninsula reported the first NFE LNG train will begin production in H1 2027.",
+    "text": "Bloomberg reports Gadi Eisenkot is set to replace Benjamin Netanyahu as prime minister via a Knesset vote, while Naharnet reports Lebanon and Israel arranged virtual military talks.",
     "refs": [
-     0,
+     2,
      1
     ]
    },
    "why": {
-    "text": "If logistics bottlenecks persist, prolonged delivery delays could slow anticipated liquefied natural gas export growth and alter availability for long-term international offtakers.",
+    "text": "A change in Israeli leadership could recalibrate the security approach toward Hezbollah as Lebanese and Israeli delegations hold direct talks, which Naharnet notes US officials have welcomed.",
     "refs": [
+     2,
      0
     ]
    },
    "watch": {
-    "text": "Official project notices or revised construction updates from QatarEnergy on the H1 2027 NFE timeline will show the operational impact of ongoing maritime disruptions.",
+    "text": "The scheduled Knesset coalition vote and any official statements issued after the virtual military talks will demonstrate whether bilateral security coordination advances.",
     "refs": [
-     0,
+     2,
      1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "US Urges Hormuz Ship Transits as Gulf Equities Trade Mixed",
+   "what": {
+    "text": "Splash247 reports the US is urging shipowners to transit Hormuz despite mounting vessel attacks, while Reuters reports major Gulf stock markets traded mixed amid geopolitical and interest rate pressures.",
+    "refs": [
+     4,
+     3
+    ]
+   },
+   "why": {
+    "text": "If attacks on merchant shipping continue to concern seafarers, reluctance to transit Hormuz could disrupt maritime traffic and continue to weigh on Gulf stock market performance.",
+    "refs": [
+     4,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Decisions by shipowners on Hormuz transits and forthcoming Gulf market trading sessions will indicate whether maritime navigation expands and regional equity sentiment steadies.",
+    "refs": [
+     4,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcUxtalNKYkZCd193SG1VblNONnJIYXQwdW5uTXctVm91elM1NHR1bnRXVlZFSHBjODljV3ZPekFhNXkzR2ExYTRuTm84TTVjaGs0Nk52ZWplNDItdUdYV2Z0TzdXVDlCNW14dWhENktxZ3FGOEJzd21aQ3JmZkZ4RFJXWTM5azZ3ZFRPMUFJWlZPM1RubGlWNHo3YUVPQ2t0LWVLU0lKbzB2SnZTOHlYZGRhZFhWRXlfV0VyYlJrMEQ4b1pWTDZHbUZxczU?oc=5",
-   "title": "QatarEnergy mega LNG projects poised for delay amid shipping disruption",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-06T08:22:43Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaGI5VFJ2bVBpRW02cF9oWkpySFZXdFQwR2lFOEhESWs3QXF4ZGlOSGZsZ09uSEhRLXZqRDVvQy1jV3gtZFVIYlBENTFlcTZkT1lib1E5eFpUY2Q2UFJsa0w4OEVzTDRkSFNCQ2E2MjFIeDlaOEw0UUl2Y29XZWJqTnRZSDdVOFpiaUM0QklNUVB3X3EzQnFrWGFxLTV5QzEzTE5taHMtNDRzVFN6ZTBLWVVTM2p5OG1VMXV0RA?oc=5",
+   "title": "Rubio says Lebanon doesn't belong to Hezbollah, hails direct talks with Israel",
+   "publisher": "Naharnet (via Google News)",
+   "publishedAt": "2026-12-10T09:49:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNS3IwVGhrczBkNHhDME9DVHFLSjlRSVFWSlRNZDRHTXp3WDlPVkE3bVd6X1hwcmltNmdobzVlRURic2tHUmtpMDlOZnhwd0xTZkVRb2lpRm9KNHQ3Y0FTemo4TXVVVnVST3dONjFraUdCTk1wOXRlZU40WmJxU1BBRW9EUXMyM1FlMjZoZzF3SldrSFpjTjF3LUFEZGJfa0hqeUhF?oc=5",
-   "title": "‘First NFE LNG train will begin production in H1 2027’",
-   "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-06T06:13:00Z"
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZmRrejg1TDNQX1VuQ1g4Y25Ta09vZmZJZXVIRGlrUm40a0JHUHFKOUlfb2U2QmFKX1hCdGl0S0ZuS2FzcXNXMFNqRGptQ2gxM29Zb21LRWMxa1Y3OXN5UV9uWXZKdWlBcFc5cWNDOGU1cnlCWldPbTRJSW4yR00yTk1TaG01RHJyVHpVek5TLXluTUkyU0tvNFc3aXM5UQ?oc=5",
+   "title": "Lebanon, Israel to hold virtual military talks at 3 p.m.",
+   "publisher": "Naharnet (via Google News)",
+   "publishedAt": "2026-12-10T09:11:00Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-10/israel-s-eisenkot-set-to-replace-netanyahu-as-knesset-vote-nears",
+   "title": "Israel’s Eisenkot Set to Replace Netanyahu as Knesset Vote Nears",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-10T08:59:29Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYmJ0Y1FjQTR0YTR1d21FUkVYNkpzakJSZUhlbHdldVotZlNFUWI5cF95cTRGXzlodFRWX045UHNwNGlzaEpaLWhrVlB3VGlxYmtaNEhqMy01VVR3eFp6LU5STG1LSHd6dV9lM2Jsa1NJWGw4N0VHSmZQdFpVZnhZNEYwNE5SelJKZUR1N2RmaXdjSmZjZ1JQWmExbWkydUFMYnpJTDQtR2FaZw?oc=5",
+   "title": "Major Gulf markets mixed as rate hike, geopolitics weigh",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-10T08:53:43Z"
+  },
+  {
+   "url": "https://splash247.com/washington-urges-shipowners-to-take-more-risks-in-hormuz/",
+   "title": "Washington urges shipowners to take more risks in Hormuz",
+   "publisher": "Splash247",
+   "publishedAt": "2026-12-10T08:30:30Z"
   }
  ]
 }

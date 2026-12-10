@@ -1,73 +1,85 @@
 {
  "version": 2,
- "generatedAt": "2026-12-06T07:01:39Z",
+ "generatedAt": "2026-12-10T09:00:47Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-06",
-  "title": "Hormuz Disruption Hits Qatar LNG; Houthis Target Riyadh as Coalition Strikes Sanaa",
-  "bottomLine": "Maritime security incidents off the UAE and in the Strait of Hormuz have begun inflicting tangible economic damage, forcing QatarEnergy to delay parts of its North Field gas expansion. Concurrently, the Saudi-Houthi conflict has escalated sharply with drone and missile attacks toward Riyadh and Farasan Port met by coalition air strikes on Sanaa. Street unrest in Lebanon and targeted Israeli strikes in Gaza further exacerbate regional instability.",
-  "onePara": "Commercial maritime operations in the Gulf face mounting operational friction following projectile strikes off Fujairah and Iranian claims of tanker fires, prompting QatarEnergy to delay construction on its North Field expansion project. Cross-border fighting between Saudi Arabia and Houthi forces intensified as Saudi air defenses intercepted drones and a ballistic missile launched at Riyadh, prompting the Saudi-led coalition to launch military strikes on Sanaa. In Beirut, pro-Hezbollah protests against disarmament turned violent for a fifth day, leaving more than 80 security personnel injured. Meanwhile, Israeli forces targeted and killed senior Hamas commander Nafez Sabih in Gaza City, as Israeli opposition figure Gadi Eisenkot approaches a Sunday deadline to unseat Prime Minister Benjamin Netanyahu. Amid these crises, six regional states convened in Doha to push for diplomatic de-escalation.",
+  "date": "2026-12-10",
+  "title": "US Presses Hormuz Transits as Houthi Strikes Hit Riyadh Landmark",
+  "bottomLine": "Yemen's Houthis struck Riyadh's Kingdom Tower, injuring 13 people and triggering heavy retaliatory coalition airstrikes across Yemen. Simultaneously, Washington is pushing commercial shippers to take more risk in the Strait of Hormuz despite ongoing Iranian attacks, while the Pentagon estimates the conflict and blockade costs at $47 billion.",
+  "onePara": "Regional hostilities expanded overnight as a Houthi missile struck Riyadh's Kingdom Tower, injuring at least 13 people and drawing more than 130 coalition air strikes on Sanaa. In the Gulf, the Financial Times reports US officials are urging reluctant commercial tanker operators to move crude through the Strait of Hormuz despite Iranian attacks, even as CENTCOM reports escorting 4,500 vessels to date. The Pentagon's Inspector General now estimates the total cost of the Iran war and naval operations at $47 billion, according to Maritime Executive. Meanwhile, Washington expanded sanctions targeting UK-linked Iranian oil smuggling networks, as Donald Trump and Marco Rubio affirmed that maximum US pressure will continue.",
   "keyJudgments": [
    {
-    "t": "An armed US–Iran stalemate remains at a roughly even chance (48%), as multilateral diplomatic calls in Doha face headwinds from Iranian rhetoric warning that negotiations end in conflict.",
+    "t": "An armed stalemate between the US and Iran remains the most likely trajectory (48%), as US President Donald Trump insists Washington cannot quit the war and Marco Rubio pledges sustained economic pressure, according to Al Jazeera English and The National.",
     "conf": "moderate"
    },
    {
-    "t": "A Saudi–Houthi truce remains unlikely (14%) in the near term following Houthi strikes targeting Riyadh and Farasan Port and the coalition's declared 'decisive military response'.",
-    "conf": "moderate"
+    "t": "The Houthi-Saudi exchange of strikes is very likely to persist in the near term, with contained attrition remaining probable (50%) following the Kingdom Tower attack and more than 130 coalition air strikes hitting Sanaa as reported by Al Jazeera English and BBC News.",
+    "conf": "high"
    },
    {
-    "t": "Maritime disruption near the Strait of Hormuz is likely to continue slowing Gulf energy supply chains and infrastructure schedules, as demonstrated by the delay to Qatar's LNG expansion.",
-    "conf": "moderate"
+    "t": "A Saudi-Houthi truce remains unlikely (13%) in the near term as Arab League diplomatic mobilization at the UN proceeds alongside escalating military retaliation, according to Asharq Al-Awsat.",
+    "conf": "low"
    },
    {
-    "t": "Lebanese internal security forces are likely to face persistent unrest as Hezbollah leadership pledges further street demonstrations over disarmament.",
+    "t": "Disruption to Strait of Hormuz tanker traffic is likely to continue despite CENTCOM reporting 4,500 protected ship transits, as the Financial Times reports American officials are actively pleading with shipowners to accept greater transit risks.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and Energy",
+    "h": "Saudi-Houthi Escalation",
     "points": [
      {
-      "t": "QatarEnergy's North Field gas expansion construction will be delayed due to shipping disruptions in the Strait of Hormuz, according to Qatar's Energy Minister cited by gCaptain.",
+      "t": "A Houthi projectile struck the landmark Kingdom Tower skyscraper in Riyadh, injuring at least 13 people and causing serious structural damage, according to Saudi officials cited by BBC News and Al-Monitor.",
       "s": [
-       0
-      ]
-     },
-     {
-      "t": "Iran's IRGC claimed five tankers exploded and caught fire in the Strait of Hormuz for allegedly using unauthorized routes, while UKMTO reported a tanker was struck by an unidentified projectile off Fujairah and another incident occurred east of Dibba.",
-      "s": [
+       0,
        1,
        2,
-       3,
-       4
+       3
       ]
      },
      {
-      "t": "Al Jazeera English reported that vessel transit through the Bab al-Mandeb strait reached its highest level since December 2023 despite continued Houthi threats.",
+      "t": "In response, Yemeni government forces and the Saudi-led coalition launched an intense bombardment, conducting 133 air strikes on Sanaa over a 24-hour period as well as targets in Taiz and Saada, Al Jazeera English reported.",
       "s": [
-       7
+       4,
+       5
+      ]
+     },
+     {
+      "t": "The UAE strongly condemned the attack in solidarity with Saudi Arabia, while the Arab League mobilized at the UN to address the fallout from the strikes, according to Gulf News and Asharq Al-Awsat.",
+      "s": [
+       6,
+       7,
+       8
       ]
      }
     ]
    },
    {
-    "h": "Saudi-Houthi Hostilities",
+    "h": "US-Iran Conflict and Hormuz Shipping",
     "points": [
      {
-      "t": "The Saudi-led coalition launched a 'decisive military response' and bombed Sanaa after Houthi forces attacked Saudi Arabia's Farasan island port, Gulf News and Al Jazeera English reported.",
+      "t": "The Financial Times reported that US officials are asking commercial shipowners to transport larger volumes of crude through the Strait of Hormuz and accept higher risk despite Iranian attacks.",
       "s": [
-       8,
-       9,
-       10,
+       9
+      ]
+     },
+     {
+      "t": "CENTCOM stated that approximately 4,500 commercial vessels carrying over two billion barrels of oil have transited the Strait of Hormuz under US military escort in recent months, gCaptain reported.",
+      "s": [
+       10
+      ]
+     },
+     {
+      "t": "The Pentagon Inspector General estimated the total cost of the war with Iran, the Hormuz shipping corridor, and the Gulf of Oman blockade at $47 billion, according to Maritime Executive.",
+      "s": [
        11
       ]
      },
      {
-      "t": "Saudi air defenses destroyed a ballistic missile and multiple Houthi drones directed toward the Riyadh region, according to Asharq Al-Awsat and Gulf News.",
+      "t": "The US identified and sanctioned an opaque network of UK front companies tied to Viktor Baranskyi and London-based Iranian oil traders used to smuggle hundreds of millions of dollars of crude, according to The National, Al Jazeera English, and gCaptain.",
       "s": [
        12,
        13,
@@ -80,35 +92,25 @@
     "h": "Levant and Regional Security",
     "points": [
      {
-      "t": "More than 80 Lebanese security personnel were injured during a fifth day of clashes with pro-Hezbollah demonstrators protesting disarmament in Beirut, with Hezbollah's leader vowing further protests, according to Al Jazeera English and The Washington Post.",
+      "t": "In Israel, former military chief Gadi Eisenkot reached an agreement with an ultra-Orthodox party ahead of a parliamentary confidence vote to lead the government, AP News and The National reported.",
       "s": [
        15,
-       16,
+       16
+      ]
+     },
+     {
+      "t": "US lawmakers unveiled annual defense policy legislation that provides record military funding but dropped provisions for closer US-Israeli military ties, according to Reuters and Al-Monitor.",
+      "s": [
        17,
        18
       ]
      },
      {
-      "t": "Israeli forces targeted and killed senior Hamas commander Nafez Sabih in a strike on Gaza City that left at least four dead, Israeli officials and Al Jazeera English reported.",
+      "t": "The Israeli military reported killing two Hamas commanders in Gaza while winter storms battered displacement camps, and bolstered forces along the Syrian border to rule out infiltrations, according to The Times of Israel and Al Jazeera English.",
       "s": [
        19,
        20,
-       21,
-       22
-      ]
-     },
-     {
-      "t": "Diplomats from Saudi Arabia, Iran, Qatar, Turkey, Pakistan, and Egypt met in Doha urging diplomacy to reduce regional tensions, while Iran warned that past negotiations with the US ended in war, according to Al Jazeera English and Gulf News.",
-      "s": [
-       25,
-       26,
-       27
-      ]
-     },
-     {
-      "t": "Al-Monitor reported that former Israeli military chief Gadi Eisenkot faces a Sunday night deadline to announce a new governing coalition to replace Prime Minister Benjamin Netanyahu.",
-      "s": [
-       28
+       21
       ]
      }
     ]
@@ -116,182 +118,152 @@
   ],
   "gulf": [
    {
-    "channel": "energy",
-    "t": "QatarEnergy's North Field expansion timeline could face further revisions if maritime transit bottlenecks through Hormuz persist.",
+    "channel": "security",
+    "t": "Urban commercial hubs in Saudi Arabia could face sustained disruption and physical threats if Houthi missile and drone salvos continue targeting high-profile civilian skyscrapers.",
     "s": [
-     0
+     0,
+     1,
+     22
     ]
    },
    {
     "channel": "shipping",
-    "t": "Commercial vessels operating near Fujairah and Dibba may face heightened operational risk and insurance surcharges following confirmed projectile attacks.",
+    "t": "Maritime logistics and tanker traffic through the Strait of Hormuz could encounter operational hesitations if commercial shipowners refuse US requests to shoulder higher transit risks.",
     "s": [
-     3,
-     4,
-     5,
-     6
-    ]
-   },
-   {
-    "channel": "security",
-    "t": "Saudi urban centers and Red Sea maritime ports could face recurring drone and ballistic missile threats as coalition operations over Sanaa continue.",
-    "s": [
-     8,
      9,
-     12,
-     13
+     10
     ]
    },
    {
     "channel": "capital",
-    "t": "Surging war-risk insurance rates could raise capital hurdles for long-term domestic infrastructure projects across Saudi Arabia.",
+    "t": "Aviation and tourism revenues across the GCC could experience extended uncertainty, with IATA indicating the full financial cost of the war to Gulf airlines will not be clear before August 2027.",
     "s": [
-     29
+     23,
+     24
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Project completion schedules for regional gas infrastructure face downstream delays as maritime security hazards constrain shipping through the Strait of Hormuz.",
-    "War-risk insurance premiums surging up to 20-fold could impair debt financing and development timelines for Saudi Arabian real estate and technology infrastructure, such as data centers."
+    "Elevated geopolitical risk premiums for Gulf infrastructure assets could persist following direct hits on commercial high-rises in Riyadh.",
+    "Tanker freight rates and war-risk premiums for Hormuz transits could remain elevated as the US urges commercial operators to absorb higher operational risks."
    ],
    "policy": [
-    "Escalating Houthi strikes on Riyadh and Red Sea ports threaten to unravel quiet diplomacy between Saudi Arabia and Yemen-based factions.",
-    "Deepening political deadlock and violent clashes in Beirut over Hezbollah's weapons threaten to overwhelm Lebanese state security apparatuses."
+    "US insistence on sustaining the economic blockade and military escort operations will keep pressure on allied defense resources, with operations already evaluated at $47 billion by the Pentagon.",
+    "Gulf diplomatic alignments may see renewed strain as Baghdad seeks to assert border and trade control over Iranian-backed networks while Iraq proposes mediation initiatives."
    ]
   },
   "watch": [
-   "Outcome of Gadi Eisenkot's Sunday night deadline to form an Israeli government coalition.",
-   "Further operational details or damage assessments regarding QatarEnergy's North Field expansion delay.",
-   "Potential retaliatory Houthi drone and missile launches following coalition airstrikes on Sanaa.",
-   "Further reports or verification of tanker damage in the Gulf of Oman and Strait of Hormuz.",
-   "Developments regarding pro-Hezbollah demonstrations and Lebanese security deployment in Beirut."
+   "Outcome of the Israeli parliamentary confidence vote on Gadi Eisenkot's proposed government.",
+   "Further Houthi projectile launches targeting Riyadh infrastructure and additional coalition airstrikes in Yemen.",
+   "Shipper response to US requests for increased unescorted or higher-risk crude transits through Hormuz.",
+   "US congressional action on federal budget and defense policy legislation before funding deadlines.",
+   "Developments regarding Iraq's regional mediation proposal amid sustained US pressure on Tehran."
   ],
   "questions": [
-   "What specific components of the North Field expansion are delayed by the Hormuz transit disruptions?",
-   "Will the Saudi coalition's 'decisive military response' expand to include broader infrastructure targets across northern Yemen?",
-   "What was the verified cause of the US F-16 loss near the Strait of Hormuz?"
+   "Will commercial shipping operators increase loadings through the Strait of Hormuz without expanded US naval escort capacity?",
+   "Can Saudi air defenses successfully mitigate repeated Houthi attacks targeting high-visibility commercial targets in Riyadh?"
   ],
   "sources": [
    {
-    "t": "gCaptain: Hormuz Disruption To Delay Qatar’s North Field Expansion",
-    "url": "https://gcaptain.com/hormuz-disruption-to-delay-qatars-north-field-expansion/"
+    "t": "BBC News: Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+    "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo"
    },
    {
-    "t": "The National: Middle East latest: IRGC claims five tankers exploded and caught fire near Strait of Hormuz",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/06/live-iran-war-tankers-fire-hormuz/"
+    "t": "Al-Monitor: Houthis strike landmark tower in Saudi capital injuring 13",
+    "url": "https://www.al-monitor.com/originals/2026/12/houthis-strike-landmark-tower-saudi-capital-injuring-13"
    },
    {
-    "t": "Al Jazeera English: Five oil tankers catch fire in Strait of Hormuz, Iran says",
-    "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss"
+    "t": "The National: At least 13 injured as Houthi attack damages Kingdom Tower in Riyadh",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/12/09/latest-saudi-arabia-photos-kingdom-tower-riyadh-houthi-strike/"
    },
    {
-    "t": "gCaptain: Tanker Struck By Unidentified Projectile Off UAE",
-    "url": "https://gcaptain.com/tanker-struck-by-unidentified-projectile-off-uae/"
+    "t": "Asharq Al-Awsat (via Google News): 13 Injured in Houthi Attack on Riyadh Tower",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUU5mVUh2M2tuamw3RENkNWFkcHluOXVwSngyMWN0dG1mRHBvb1dzOFE2bmctd0xlaE5kQjRNZU9KTl9ENDNzZEM1bjhpNDZ3eGlrU2Vkb0pnQ1hfb3EzQm1La0JONzZhNktlMFc1RG5PWmdERWZkbUJCTllmRUNFM09Sbw?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #233 · Suspicious Activity · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#dc79bb94-bdc7-4ccf-8071-e5eef8b21b2c"
+    "t": "Al Jazeera English: Air strikes intensify on Sanaa as Saudi Arabia, Houthis trade harsher blows",
+    "url": "https://www.aljazeera.com/news/2026/12/10/air-strikes-intensify-on-sanaa-as-saudi-arabia-houthis-trade-harsher-blows?traffic_source=rss"
    },
    {
-    "t": "UKMTO: UKMTO #232 · Attack · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#fe4fad4f-596e-44cc-861d-e7d5dea719bf"
+    "t": "Al Jazeera English: Saudi-led coalition, Yemeni government attack Houthis after Riyadh strike",
+    "url": "https://www.aljazeera.com/news/2026/12/9/saudi-led-coalition-yemeni-government-attack-houthis-after-riyadh-strike?traffic_source=rss"
    },
    {
-    "t": "UKMTO: UKMTO #231 · Attack · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#edb3fbfd-8a84-426d-8d6a-271d29ebc4ff"
+    "t": "Gulf News: Middle East war: 7 things UAE residents need to know today, December 10",
+    "url": "https://gulfnews.com/uae/middle-east-war-7-things-uae-residents-need-to-know-today-december-10-1.500777972"
    },
    {
-    "t": "Al Jazeera English: How are ships getting through Bab al-Mandeb despite Houthi threat?",
-    "url": "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat?traffic_source=rss"
+    "t": "Gulf News: Middle East war: UAE condemns Houthi attack on Riyadh as US vows sustained pressure on Iran",
+    "url": "https://gulfnews.com/world/americas/middle-east-war-uae-condemns-houthi-attack-on-riyadh-as-us-vows-sustained-pressure-on-iran-1.500777908"
    },
    {
-    "t": "The National: Middle East latest: Houthi rebels strike Saudi Red Sea island port",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/05/live-iran-war-houthi-rebels-strike-red-sea-port-saudi-arabia/"
+    "t": "Asharq Al-Awsat (via Google News): Arab League Mobilizes at UN to Address Fallout of Houthi Attacks on Saudi Arabia",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa1JaekVsbmEzRGZKSWM2bENUTFVMYnBrVmJCYUxsclozdFFWYjA3eXJNdHpzNU9NN1hwNy1MV0pJR25idFlSWGZRMktrSk00Z2N2Q2IyVGZaQTF0TmpMRnNZS19FbzJhcXhOZ2NTUGJ2c0Z1T1BPQlBoQUx3bGxFTjRsLTlZeDhmck8zaWMtZ01ncko3TmVvUGZRVWoxTjVfVi1tMC1fb0pDZjBF?oc=5"
    },
    {
-    "t": "Al Jazeera English: Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
-    "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition?traffic_source=rss"
+    "t": "Financial Times: US pleads with shipowners to take more risk to get oil through Strait of Hormuz",
+    "url": "https://www.ft.com/content/bee86882-cb78-49b4-8955-45af0e9ea78f?syn-25a6b1a6=1"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): GCC, Arab Parliament Condemn Houthi Attack on Farasan Port",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdjlZOFZHTWlReHpOWVNlUnVLV0NpcnJHQXEtcjRMSFpJV3lJTXRkMlhrZkJ5TjVTUUlIVDAyV1JmVWZmQWpLWllnLUN2MWtaMktEQkJYMjZOajBGTTljTDF3aUltNVl6TGJzSTRRZ3lqRVlfODNSQzl5TDlkdDFERzczS1JBTWVMQkw3N0xUQnc4QU8xN29FSDhR?oc=5"
+    "t": "gCaptain: CENTCOM Says 4,500 Ships Have Transited Hormuz Under U.S. Military Protection",
+    "url": "https://gcaptain.com/centcom-says-4500-ships-have-transited-hormuz-under-u-s-military-protection/"
    },
    {
-    "t": "Gulf News: Saudi-led coalition launches decisive military response against Houthis",
-    "url": "https://gulfnews.com/world/gulf/saudi/saudi-led-coalition-launches-decisive-military-response-against-houthis-1.500772666"
+    "t": "Maritime Executive: Pentagon Estimates Cost of Iran War & Blockade at $47 Billion",
+    "url": "https://maritime-executive.com/article/pentagon-estimates-cost-of-iran-war-blockade-at-47-billion"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Saudi Air Defenses Destroy Two Houthi Drones Launched at Riyadh",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ3lOTzJCbGM3SVVEd25pUlN0dC02c0tRUjB3Snc5WHhuaUlCQ2Q5cWx3SnBmeGNNdF9fb2xYX0NjcWk2Rm9ObXBDOWZ1a3VCMC1rRnd6eUdieXZhRlAzdnN5ZUdmbDlEYzBHSy1MZlhxaUpDTmtvSkt6QjdBZ21GVUtZVG5zT3VkQVhwak16Ty1DLW5QLWxUOFFjMmVVRU1INHc?oc=5"
+    "t": "The National: Sanctions busters used UK companies to run tankers smuggling Iranian oil, says US",
+    "url": "https://www.thenationalnews.com/news/uk/2026/12/10/uk-companies-used-by-sanction-busters-to-run-tankers-smuggling-iranian-oil/"
    },
    {
-    "t": "Gulf News: Middle East War: Houthis target Riyadh as US-Iran talks face deadlock",
-    "url": "https://gulfnews.com/uae/middle-east-war-houthis-target-riyadh-as-us-iran-talks-face-deadlock-1.500772797"
+    "t": "gCaptain: Iran’s Sanctions-Busting Oil Trader is Off Death Row and Back in Business in London",
+    "url": "https://gcaptain.com/irans-sanctions-busting-oil-trader-is-off-death-row-and-back-in-business-in-london/"
    },
    {
-    "t": "Asharq Al-Awsat (via Google News): Coalition: Air Defenses Destroy Ballistic Missile, UAV Launched by the Houthis Toward Riyadh Region",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa05hSi1hbmE1M3RxY2w5TnE4d2ljdS1yQllKbEo1cE5WTWY5aDY0LXFPS2d6eW9pYUhkSW9wUXdhN2gyOXVhRU56a1hQZkFPOU1Ib0NBSzBnNWltdGxJcDNOeFZyaVpIbms3SEZNM2szenN5TlZ3WURkMEhZMVpCT3QxYlJZU0dlLXVyQXM1Y216Wl9zTWRkS0lQSVRobkRjcnIyb0ZHS2tXbkdTUmlULUc5TWg0YnpPWnphS2M0OWo?oc=5"
+    "t": "Al Jazeera English: New US sanctions on Iran’s oil trade: What are they, whom do they target?",
+    "url": "https://www.aljazeera.com/news/2026/12/9/new-us-sanctions-on-irans-oil-trade-what-are-they-whom-do-they-target?traffic_source=rss"
    },
    {
-    "t": "The Washington Post (via Google News): Hezbollah leader vows more protests after Beirut clashes erupt over group’s arms",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSElPblRVcDZpbE9kZjVqMVZXam93blczRUVsRHA0NmJablNCQm9jNWd4Y1cySGNMcmlSaFR6RExZa3V3MFVsWmgzRE5CNHJOSW9vaEJURXB2VDdzdGswWTZnbkg1MkNjTXk4RnZtSzMzSExtV3VGQ3hubjNha29PVzIxNWF5NDVGbUhHRnVJWEwwSktYOVNSU29KLU9TbGljVk9FZkJ6N0xXVHlHX1VJMGdwamxaNHdUejRwQVNhWVJueUJUS3ZMd2dSM2xhTHpf?oc=5"
+    "t": "The National: How might a Gadi Eisenkot government handle Israel’s wars?",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/10/how-might-a-gadi-eisenkot-government-handle-israels-wars/"
    },
    {
-    "t": "Al Jazeera English: Grenade injures Lebanese security forces during Hezbollah protests",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss"
+    "t": "AP News (via Google News): Israel’s Gadi Eisenkot strikes deal with ultra-Orthodox party, boosting bid to become prime minister",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOS0k2b2o1eEpSanJ0OGpmSnltVHZxVHdzUWtyX0d2ZmZXbnZNNFZ6TEphRWxUZkpXU2EybjFwYmdFSXRvdUFuTUZrN3N3NUU3QjBBa3ViX1Jjd1l1dTVXaXBFbUNmUHJqdEhEZ3l1WDRSc0ZIVTE3RC0xYzk4YUt1di1ya0lWTDlDb1BlUFYwVmEzekwyRmY5d0x4YTZaQUdvMHpXQkQ2d3VfbWdFUi0zajF5LWdhSmg4aXF2TTlB?oc=5"
    },
    {
-    "t": "AP News (via Google News): Hezbollah supporters block main roads and clash with Lebanese security forces in Beirut for fifth day",
-    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQVmJUUUY0d1NmMFFCXzNKZ2tNU3dyaE9mLVBVLV83UnhpRTFYUldQYkItNWh1SWxVMElramdYLUhqU01rYUk4ZGNqNDVmMWFrQm1mRGhTR1FkSTMzSE9ZWWl5ckwwb1lDRG9WREx5RU9xRGlLejdWZk1BdWdmR2dHTTlMNmRra005TGZ1b2dBSVg2X194NU1Jb2hBb0Q4UzlUSjBFdGtXVUJjUjhjbVFsRGlyYktKMnVQMHBEWnhKNXl6Nll0MEJ5WTQ1QjdwcldZVi1rVmlpQ2NCWmM2elg2RmVoSzVOZXVJc2MzbzA1TGI?oc=5"
+    "t": "Reuters (via Google News): US Congress backs more money for military, drops plan for closer Israel ties",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUjVXUklzMHR5Z3FuOHdSYVppamlHaHQ5MzcwTnNVV1F1d29iSkVBYUtpcmdOOU9NZmJhOGtOeGhBNU93cjhheWRjQ3NxMm5WcjRfZ1J4NGVfZGJKd1hqMno1UmdOaHlrVWI1Vk41TGhXcGNKTlkwYzFtTk1vMGwyVUZQMHhYZEswa2t2U01ScnZMQXJtcUpJMlFQNA?oc=5"
    },
    {
-    "t": "Al Jazeera English: Hezbollah supporters block roads in protest over disarmament",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/hezbollah-supporters-block-roads-in-protest-over-disarmament?traffic_source=rss"
+    "t": "Al-Monitor: US Congress drops plan for closer Israel military ties",
+    "url": "https://www.al-monitor.com/originals/2026/12/us-congress-drops-plan-closer-israel-military-ties"
    },
    {
-    "t": "Arab News (via Google News): Netanyahu, Katz announce strike on senior Hamas commander in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbVlIazNOdG1uWF9YTzFfcmFUQ2tndHl5Wk5Ha0xaa3BGN1EwdlA1QWNScVQtZmktN1ZfMFItUFdUVVZLTmx6aEEwQ3NrSm5Fd09ZUm0weGdHVUNwR1dHTGdMVVhCSndpTTVQVlV2RUZaRjY3eHdBUW5YeUZqQVo3WTdkWk1mbWVWYnFGZmNpZmJxaVVyWlh2UkROVFVuRnlXcHliMmFYOVBhTWxabnc?oc=5"
+    "t": "The Times of Israel (via Google News): IDF says two Hamas commanders killed in Gaza strikes; winter storm batters enclave",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObUpsVWwyN0RFU3ltZFIwU3ZrUnZHSm9JcUVnYTV1TEo2RzktVFpUcUI1cnJqZ191cTVnY2lYc0czcy1FQzFqOU5BVndsRXAtTzZFWktTcWJLODI1djVDZXpzS2p0eWtGRmI1TVktOEVCUlNLZk1PS1lidnF2djFuYWdlV2kwV2RvMGFvUl9vU2hZU3g0WG90WjlneWtadmFaWi0yOURic1J6OXNnQ1Vfdmt30gG3AUFVX3lxTE1qNzdtSEkwR0ZyZDQ0TWVKckEyTnpHdHJIS2lEWnBzRk5qeW42RHNpSno1LWFsMkhsQ1BkRUUwOWNiWVRNTUNOOXVPU0UtYWh5S1RtemgwY3p5SVUwQlRJSm9PZnF1RF9GVmZVeElBbEVEeDFnUnpCREl0T05aRUpyZ3VvaDBRUzlJZzVyVm9NRHhoZGdmSlNYdm9BWTU3WEVfUHd1eHBfOENYaDd0RUx6NjAyVThIaw?oc=5"
    },
    {
-    "t": "The Washington Post (via Google News): Israel says it targeted top Hamas militant in Gaza strike",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSmpfc3hjRWJlMjdqcWdaZlJOWkxaZXZ5WjRVZlNQd3dpblNqNGtucVpKbTN6M2V2Tms4Wk9KVnl6MW9xVzFMMFNFTmpSU1FNbDlWWGNRdzRuZnVpWjJBRzNRWFZKVXB5S1NVTDZkNnFVcEhkaVQ3aVZPbVhKM2ZSaFN0d040TXNTa1FVSWpETjdOQUtST1puVnB6M05IZUtvR0lkc1dzRG1tTXRuQTJBSTItcVhsM0xYUEVzUkdNZDZzMzRtQnR0bklSaFB5eC0zaDlEN1JNbw?oc=5"
+    "t": "The Times of Israel (via Google News): IDF says bolstering forces on Syria border, searching to ‘rule out an infiltration’",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONVdjbUxhM3ljcVpyZ0xVenJMbm53dXE3UGczUDd4cWo3Y3Vha2hjMFhORnFfR1JyMnBLUkJRRTRpYUQ2V2RGTWF4cVB4MFlrbHpkZEFralN4a2kzbVAxSTl6S2xhZ0dfaW5vbk52c2otdklQcnlHdVlrZUFpUnRXNjJCZVJBcFZqVVNBZHZYTTJyTU1CV3QyUVJiUVRZUTFqMFNqS2Rjbmg0THBYcXgwTmlvbFJiN09rVmZoSmFqUnZtYVZ0?oc=5"
    },
    {
-    "t": "Al Jazeera English: Israel says it killed Hamas commander Nafez Sabih in Gaza attack",
-    "url": "https://www.aljazeera.com/news/2026/12/6/israel-says-it-killed-hamas-commander-nafez-sabih-in-gaza-attack?traffic_source=rss"
+    "t": "Al Jazeera English: Child among three killed in Israeli attacks on Gaza",
+    "url": "https://www.aljazeera.com/news/2026/12/9/israeli-drone-attack-kills-two-in-gaza-as-storm-floods-displacement-camps?traffic_source=rss"
    },
    {
-    "t": "AP News (via Google News): Israel says it targeted top Hamas militant in Gaza strike",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU09hcl9Ga3JMVDQ0RmFnMU9kdzJNNlBXdnJWWmhsMHdvUzRmVEVHZTh4UVF5VHE2bVNXZXVXSjNqcV9iNnAxSHpSUi1sU25BbHhzdmxFYUtOcmhkTU4xRkwwaS1kYTVZeV9EdVJYaE5lenJud1pHaTdaODRlQWVWOWFtZm55Qy1ROUplTS14SDdtdXBVR1QtOFZjLXlRWXZac1Fua01zdw?oc=5"
+    "t": "Al-Monitor: Saudis rattled but not deterred by attacks on iconic buildings",
+    "url": "https://www.al-monitor.com/originals/2026/12/saudis-rattled-not-deterred-attacks-iconic-buildings"
    },
    {
-    "t": "The Times of Israel (via Google News): Commander of Hamas military wing targeted in overnight Gaza strike",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdmJGOUxCNVhXaVhYVmVFbkpSSFB3MGppa0syeUNFNnVrMmRxMGJWYUJJaE1nMmFnUnp1ck5YRHpCc1E2NVBaNUJKQ0NwVm4tM3VCci1mRVZJNlAyczVFU2t4YXdrem1qWGlVSE1DTE5BRExHWVZOanFBdy1tZFpyd0ludkpFdktDSEZnUDBXclpEZkk1UUJLeUhMS3RtMWUwWXJrTE02NnNUSDdVUTdKczkyWQ?oc=5"
+    "t": "Asharq Al-Awsat (via Google News): IATA Tells Asharq Al-Awsat: War’s Cost to Gulf Airlines Won’t Be Clear Before August 2027",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRndMSVg4S0Mzc2FFVENrdDc1ZHV4bE9yUEhxQ3lZcTc4c3RsTFluWU5FX0lTd3hITE5ILWFVUlRiR1p1ZzdnYnhzajM0VHlsTTRBcHU5N2R1dFV5eFYwM1lBMUhIRGUtb0NoVy1pSktBVUszWkZKTTFKejFHQ3ZlS3dPZndocXQwNFlxNDJPVC01c2lZRV9hbHA5a0U4RldCVHF2b1NUaWpxMWlxWV9MU3ZCMUdYalJaNG5tdzVIenp2V0R4X3FNSGVWM0lCOFdPcmxGSw?oc=5"
    },
    {
-    "t": "The Times of Israel (via Google News): IDF and Shin Bet say they struck senior Hamas terrorist in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeWNZa003eDdQVnhHYzdRLUN3RnhrNTh5QzZTZXZ2RVZ3SThDMUlLeFBZdjJucmR0ZHIweW81WEozazJHd0drcERBalBFWVJrUHR6dUtGWVBOb2ZBRmdFOFVaSlZGbUVQOGVRTFZPX2l1UEkwX3VleHJpRWRFT3RDZE1oR0ZGaXNQdFhYYkRTLUxwc0JYa1U0N1VCaEFSVlRnRFBqMUFYUDZncklfckE?oc=5"
-   },
-   {
-    "t": "Gulf News: ‘All negotiations with the US have ended up with war’: Iran warns of fresh conflict",
-    "url": "https://gulfnews.com/world/mena/all-negotiations-with-the-us-have-ended-up-with-war-iran-warns-of-fresh-conflict-1.500772748"
-   },
-   {
-    "t": "Al Jazeera English: Iran war live: Saudi, Iran, Qatar, Turkiye, Pakistan, Egypt urge diplomacy",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss"
-   },
-   {
-    "t": "AP News (via Google News): Iran says war with US remains volatile as leaders at Doha Forum voice frustration",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOODBqZlE4X3NiczBtTGx0TzctUDZaekZsY3JOVHh3VG0wNGltNFhWMkhxSFlNeXNidkxpaV9RNmtkaFZXZGVZdjAwdGdXQ3lSblY1TEFPUGh5am9MVjh2UjMycUJtU3F1dTE5SXlvRjlxM0hsUTZ6LXh0NS10alVlc1lkd2xBNmdEdWYwalJGblY0eGlQaUpUWWVR?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Israel's Eisenkot faces deadline in bid to end Netanyahu era",
-    "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-faces-deadline-bid-end-netanyahu-era"
-   },
-   {
-    "t": "EnterpriseAM KSA: War-risk insurance is becoming a financing hurdle for Saudi data centers",
-    "url": "https://enterpriseam.com/ksa/2026/12/06/war-risk-insurance-is-becoming-a-financing-hurdle-for-saudi-data-centers/"
+    "t": "Al-Monitor: 'Loss of innocence': Saudis adjust to life in the shadow of war",
+    "url": "https://www.al-monitor.com/originals/2026/12/loss-innocence-saudis-adjust-life-shadow-war"
    }
   ]
  },

@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-06T08:04:08Z",
+  "checkedAt": "2026-12-10T06:15:26Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-06T08:04:08Z",
+      "checkedAt": "2026-12-10T06:15:26Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
       "status": "ok",
-      "checkedAt": "2026-12-06T08:04:08Z",
+      "checkedAt": "2026-12-10T06:15:26Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-06T08:04:08Z",
+      "checkedAt": "2026-12-10T06:15:26Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -24,18 +24,6 @@
     }
   },
   "items": [
-    {
-      "id": "regional-doha-forum-2026",
-      "date": "2026-12-05",
-      "endDate": "2026-12-06",
-      "status": "confirmed",
-      "relevance": "high",
-      "theatre": "gulf",
-      "title": "Doha Forum",
-      "source": "Doha Forum",
-      "url": "https://dohaforum.org/about-us/faq",
-      "context": "Main program on diplomacy and international cooperation. Partner events continue on 7 December."
-    },
     {
       "id": "regional-adfw-2026",
       "date": "2026-12-07",
@@ -59,28 +47,6 @@
       "source": "United Nations",
       "url": "https://sdgs.un.org/conferences/water2026/about",
       "context": "Water security, cross-border cooperation and funding for infrastructure."
-    },
-    {
-      "id": "fed-2026-12",
-      "date": "2026-12-09",
-      "title": "Federal Reserve rate decision",
-      "source": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm#42828",
-      "theatre": "gulf",
-      "context": "U.S. rate decisions can affect monetary conditions in dollar-pegged Gulf economies.",
-      "status": "scheduled",
-      "relevance": "high"
-    },
-    {
-      "id": "eia-2026-12-09",
-      "date": "2026-12-09",
-      "title": "U.S. weekly petroleum inventories",
-      "source": "U.S. Energy Information Administration",
-      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
-      "theatre": "opec",
-      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
-      "status": "scheduled",
-      "relevance": "medium"
     },
     {
       "id": "tcmb-rates-2026-12",
@@ -273,6 +239,17 @@
     {
       "id": "eia-2027-03-03",
       "date": "2027-03-03",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "eia-2027-03-10",
+      "date": "2027-03-10",
       "title": "U.S. weekly petroleum inventories",
       "source": "U.S. Energy Information Administration",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
