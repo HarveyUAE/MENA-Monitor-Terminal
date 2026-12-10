@@ -11,6 +11,7 @@ from email.utils import parsedate_to_datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
+from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
                        _public_host, bounded_decompress, fetch_bytes)
 
@@ -1213,11 +1214,17 @@ def cluster_events(items, window_hours=30):
     clusters, by_story = [], {}
     for x in sorted(items, key=grade_rank):
         sid = x.get("story")
-        cl = by_story.get(sid) if sid else None
-        if cl is None and len(x["_toks"]) >= 3:
+        profile = x.get("development")
+        identity = (profile["type"], profile["subject"]) if profile else None
+        cl = by_story.get(sid) if sid and not profile else None
+        if profile:
+            cl = next((c for c in clusters if c["identity"] == identity
+                       and all(abs((m["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600
+                               for m in c["members"])), None)
+        if not profile and cl is None and len(x["_toks"]) >= 3:
             best, best_sim = None, 0.0
             for c in clusters:
-                if not (x["_toks"] & c["toks"]):
+                if c["identity"] or not (x["_toks"] & c["toks"]):
                     continue
                 if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
                     continue
@@ -1230,16 +1237,20 @@ def cluster_events(items, window_hours=30):
                     union = x["_toks"] | m["_toks"]
                     sim = sum(idf.get(t, 1.0) for t in shared) / max(sum(idf.get(t, 1.0) for t in union), 1e-9)
                     distinctive = [t for t in shared if t not in GENERIC_TOKENS]
-                    if sim > best_sim and sim >= 0.3 and len(distinctive) >= 2:
+                    # A gazetteer match bridges transliterations such as Hizbollah and Hezbollah
+                    # only when the headline also shares several distinctive event terms.
+                    same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
+                    threshold = 0.24 if same_actor and len(distinctive) >= 3 else 0.3
+                    if sim > best_sim and sim >= threshold and len(distinctive) >= 2:
                         best, best_sim = c, sim
             cl = best
         if cl is None:
-            cl = {"members": [], "toks": set(), "theatre": x.get("theatre"), "countries": set()}
+            cl = {"members": [], "toks": set(), "theatre": x.get("theatre"), "countries": set(), "identity": identity}
             clusters.append(cl)
         cl["members"].append(x)
         cl["toks"] |= x["_toks"]
         cl["countries"] |= set(x.get("countries") or [])
-        if sid:
+        if sid and not profile:
             by_story[sid] = cl
     for c in clusters:
         first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
@@ -1257,13 +1268,23 @@ def grade_mix(members):
     return dict(sorted(counts.items()))
 
 
-def build_events(clusters, now, limit=MAX_EVENTS):
+def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     """Top clusters by rank = severity x source diversity x recency x best grade."""
     gn = " (via Google News)"
     events = []
+    clusters_by_key = {}
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
         lead = min(members, key=lambda m: (grade_rank(m), m["_ts"]))
+        profile = None
+        if c["identity"]:
+            # A weakly sourced claim cannot replace credible live coverage on Today.
+            eligible = [row for row in members if str(row.get("grade") or "")[:1] in {"A", "B"}
+                        and row.get("label") not in {"partisan", "state"}]
+            lead = min(eligible or members, key=lambda m: (
+                -STAGE_RANK[m["development"]["stage"]], grade_rank(m), -m["_ts"].timestamp()
+            ))
+            profile = lead["development"]
         sources = []
         for m in sorted(members, key=grade_rank):
             s = (m.get("source") or "").replace(gn, "")
@@ -1274,7 +1295,19 @@ def build_events(clusters, now, limit=MAX_EVENTS):
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
         grade_factor = {0: 1.2, 1: 1.0}.get(best, 0.85)
-        score = sev * (1 + 0.5 * math.log2(len(sources) or 1)) * (0.5 ** (age_h / 24)) * grade_factor
+        def newsroom(row):
+            name = row.get("source", "")
+            return row.get("reportingOrigin") or reporting_origin(name, row.get("summary", "")) or name.replace(gn, "")
+
+        diversity = len({newsroom(row) for row in members} - {""})
+        weight = sev
+        if profile:
+            origins = {newsroom(row) for row in eligible}
+            diversity = min(4, len(origins - {""}))
+            if diversity >= 2 and age_h < 18:
+                floor = 4 if profile["stage"] == "reported-result" else 3.5
+                weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
+        score = weight * (1 + 0.5 * math.log2(diversity or 1)) * (0.5 ** (age_h / 24)) * grade_factor
         tally = lambda f: [k for k, _ in sorted(
             ((k, sum(1 for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v == k))
              for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
@@ -1286,7 +1319,8 @@ def build_events(clusters, now, limit=MAX_EVENTS):
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
         tag_ = (tally("tag") or [lead.get("tag") or ""])[0]
         mix = grade_mix(members)
-        events.append({
+        timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile else members[:6]
+        event = {
             "key": members[0]["eventKey"],
             "title": lead.get("title", ""),
             "theatre": theatre,
@@ -1302,10 +1336,18 @@ def build_events(clusters, now, limit=MAX_EVENTS):
             "sources": sources[:12],
             "items": [m["url"] for m in members][:20],
             "timeline": [{"t": m["t"], "source": m.get("source", "").replace(gn, ""), "grade": m.get("grade") or "C3",
-                          "title": m.get("title", ""), "url": m.get("url", "")} for m in members][:6],
+                          "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
             "score": round(score, 3),
-        })
+        }
+        if profile:
+            event["development"] = {**profile, "title": TITLES[profile["type"]]}
+            clusters_by_key[event["key"]] = members
+        events.append(event)
     events.sort(key=lambda e: (-e["score"], e["first"]))
+    for event in events[:limit]:
+        if profile := event.get("development"):
+            members = clusters_by_key[event["key"]]
+            profile["paths"] = coverage(profile, members, candidates)
     return events[:limit]
 
 
@@ -1319,8 +1361,13 @@ def enrich(items, now, gaz=None):
         x["countries"], x["entities"] = countries, entities
         x["sourceType"] = source_type(x)
         x["severity"] = severity_of(title, summary, x.get("theatre", ""), x.get("label", ""), x.get("grade", ""))
+        title_countries, _ = tag_geo(title, "", gaz)
+        if profile := recognise(title, title_countries, x.get("label")):
+            x["development"] = profile
+        else:
+            x.pop("development", None)
     clusters = cluster_events(items)
-    events = build_events(clusters, now)
+    events = build_events(clusters, now, candidates=items)
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)

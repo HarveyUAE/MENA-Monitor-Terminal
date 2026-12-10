@@ -1125,6 +1125,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 14px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline.</p></div>
     <div class="card"><div class="ch"><h2>Updates and sources</h2></div><table class="mtable"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
+      <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs recency, severity and distinct reporting sources. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
       <tr><td><b>Assessments</b></td><td>Briefs, scenario probabilities and country scores carry their own assessment dates. AI-assisted analysis links to its supporting reports.</td></tr>
       <tr><td><b>Trends</b></td><td>Arrows compare with the previous available assessment.</td></tr>
       <tr><td><b>Calibration</b></td><td>Probability history is kept so outcomes can be scored later (Brier score) once scenarios resolve.</td></tr>
@@ -1233,7 +1234,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
 <script src="wire-context.js?v=20261204a"></script>
-<script src="briefings.js?v=20261211a"></script>
+<script src="briefings.js?v=20261211b"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261211a"></script>
@@ -1640,7 +1641,7 @@ renderShadow();
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
 function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}" class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""))}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
-let eventNews,eventGroups;
+let eventNews,eventGroups,eventSnapshot;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
 const {isStrongSource,isMaterial}=window.MenaWireContext;
@@ -1653,9 +1654,10 @@ function overviewEvents(events,now){
     const eligible=recent.filter(x=>isStrongSource(x)&&!WIRE_ROUNDUP.test(x.title));
     if(!eligible.length)return [];
     const published=Math.max(...eligible.map(x=>Date.parse(x.t)));
-    const lead=pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
+    const lead=event.ranked?.development&&eligible.includes(event.lead)?event.lead:
+      pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
     const primary=Boolean(eventPrimaryRecords({items:eligible}).length||eligible.some(x=>x.label==="official"));
-    const material=eligible.some(isMaterial);
+    const material=eligible.some(isMaterial)||Boolean(event.ranked?.development);
     const origins=new Set(eligible.map(reportingOrigin).filter(Boolean)).size;
     if(!primary&&!material&&origins<2&&!eligible.some(x=>x.why))return [];
     /* Gulf states are principals: a story that names one ranks a notch higher. It never admits a story the filters above dropped. */
@@ -1700,12 +1702,12 @@ function renderTopNews(){
   const byCountry=filteredEvents(news.filter(x=>inCtry(x,ovCtry)));
   $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>newsC(c,0)).join(""):'<li class="empty">No headlines match this country.</li>';
   const now=Date.now(),groups=wireEvents(),priority=watchWireMode==="priority";
-  const picks=priority?diversePriority(groups,now):groups.flatMap(({items})=>{
-    const lead=items.find(x=>{
+  const picks=priority?diversePriority(groups,now):groups.flatMap(({items,lead,ranked})=>{
+    const latest=items.find(x=>{
       const age=now-Date.parse(x.t);
       return age>=-5*60e3&&age<24*36e5&&!WIRE_ROUNDUP.test(x.title);
     });
-    return lead?[{lead,published:Date.parse(lead.t)}]:[];
+    return latest?[{lead:ranked?.development?lead:latest,items,published:Date.parse(latest.t)}]:[];
   }).sort((a,b)=>b.published-a.published);
   document.querySelectorAll("[data-watch-wire]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.watchWire===watchWireMode)));
   const html=picks.slice(0,priority?8:16).map(({lead,items=[lead],primary,origins})=>{
@@ -3410,6 +3412,7 @@ function renderTodayLead(){
     const report=row.report||source?.leadReport(row);
     const fact=report?.title===row.title&&!isLiveBlogReport(report.url)?situation.whyForReport(report.url,Boolean(siteFeed?.curatedOnly)):null;
     const analysis=fact?.text;
+    const paths=arr(row.development?.paths).map(path=>path.title).filter(Boolean);
     const context=analysis||todayReportExcerpt(report,row.title);
     const label=TM[row.theatre]?.[1]||row.tag||"Regional news";
     const published=report?.t||row.last;
@@ -3420,6 +3423,7 @@ function renderTodayLead(){
       <div class="today-story-meta"><span>${esc(label)}</span>${time}<span>${n} ${n===1?"report":"reports"}</span></div>
       <h3><a href="${esc(href)}">${esc(row.title)}</a></h3>
       ${context?`<p class="today-context">${analysis?'<strong class="today-context-label">Why it matters</strong>':""}${esc(clip(context,lead?260:145))}</p>`:""}
+      ${paths.length?`<p class="today-context">Watch ${esc(paths.join(" · "))}</p>`:""}
       ${lead&&topic?following.topicButton?.(topic)||"":""}
     </li>`;
   };
@@ -3712,11 +3716,25 @@ function headlineSimilarity(a,b){
   return overlap>=3?overlap/(a.size+b.size-overlap):0;
 }
 function clusterNews(L){
-  const out=[];
+  const out=[],published=new Map(), positions=new Map(L.map((row,i)=>[row,i]));
+  const ranked=new Map(arr(siteFeed?.events).map(row=>[row.key,row]));
+  const add=(rows,lead,ranked)=>out.push({items:rows,lead,ranked});
   for(const x of L){
+    if(x.eventKey){
+      if(!published.has(x.eventKey))published.set(x.eventKey,[]);
+      published.get(x.eventKey).push(x);
+    }
+  }
+  for(const [key,items] of published){
+    const event=ranked.get(key);
+    add(items,items.find(row=>row.title===event?.title)||pickLead(items),event);
+  }
+  const fallback=[];
+  for(const x of L){
+    if(x.eventKey)continue;
     const key=eventKey(x),headline=eventHeadline(x.title),t=Date.parse(x.t);
     let best=null,score=0;
-    for(const group of out){
+    for(const group of fallback){
       if(Math.abs(group.t-t)>48*HOUR)continue;
       if(key||group.key){
         if(key&&key===group.key){best=group;break}
@@ -3729,12 +3747,13 @@ function clusterNews(L){
       if(similarity>=.45&&similarity>score){best=group;score=similarity}
     }
     if(best)best.items.push(x);
-    else out.push({key,headline,theatre:x.theatre,t,items:[x]});
+    else fallback.push({key,headline,theatre:x.theatre,t,items:[x]});
   }
-  return out.map(group=>({items:group.items,lead:pickLead(group.items)}));
+  for(const group of fallback)add(group.items,pickLead(group.items));
+  return out.sort((a,b)=>positions.get(a.items[0])-positions.get(b.items[0]));
 }
 function wireEvents(){
-  if(eventNews!==news){eventNews=news;eventGroups=clusterNews(news)}
+  if(eventNews!==news||eventSnapshot!==siteFeed){eventNews=news;eventSnapshot=siteFeed;eventGroups=clusterNews(news)}
   return eventGroups;
 }
 function filteredEvents(articles){

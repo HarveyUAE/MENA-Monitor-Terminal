@@ -458,6 +458,67 @@ class WireIntelligence(unittest.TestCase):
         self.assertTrue(F.GCC_STATES.issuperset({"AE", "SA", "QA", "KW", "OM", "BH"}))
         self.assertLess(F.GCC_RANK_FACTOR, 1.25)
 
+    def test_developments_follow_vote_lifecycle_without_crossing_countries_or_repeating_wires(self):
+        rows = [
+            item("Iraq parliament to vote on installing a new government", "Reuters", "https://a.example/1",
+                 "B2", minutes=90, theatre="iraq"),
+            item("Iraq lawmakers debate confidence vote on new government", "Reuters (via Google News)",
+                 "https://a.example/2", "B2", minutes=60, theatre="iraq"),
+            item("Iraq parliament approves the new cabinet", "Al Jazeera English", "https://a.example/3",
+                 "B3", minutes=10, theatre="iraq"),
+            item("Lebanon parliament convenes for confidence vote", "BBC News", "https://a.example/4",
+                 "B2", minutes=30, theatre="lebanon"),
+            item("Iraq cabinet resigns after political crisis", "BBC News", "https://a.example/5",
+                 "B2", minutes=40, theatre="iraq"),
+        ]
+        events = F.enrich(rows, NOW)
+        self.assertEqual(len(events), 3)
+        result = events[0]
+        self.assertEqual(result["title"], rows[2]["title"])
+        self.assertEqual(result["development"]["stage"], "reported-result")
+        self.assertEqual(result["items"], [row["url"] for row in rows[:3]])
+        self.assertEqual({e["development"]["type"] for e in events}, {"government-formation", "government-fall"})
+
+    def test_ceasefire_and_rate_decision_paths_require_related_evidence(self):
+        rows = [
+            item("Egypt central bank to vote on interest rates", "Reuters", "https://a.example/1", minutes=90,
+                 theatre="nile"),
+            item("Egypt central bank cuts interest rates", "BBC News", "https://a.example/2", minutes=15,
+                 theatre="nile"),
+            item("Sudan ceasefire negotiations begin", "BBC News", "https://a.example/3", minutes=40,
+                 theatre="sudan"),
+            item("Sudan ceasefire agreement signed", "Reuters", "https://a.example/4", minutes=35, theatre="sudan",
+                 summary="The agreement calls for opening humanitarian crossings."),
+            item("Sudan ceasefire violations reported", "BBC News", "https://a.example/5", minutes=10,
+                 theatre="sudan"),
+            item("Iran threatens further strikes after warning", "Bloomberg", "https://a.example/6", minutes=5,
+                 theatre="iran"),
+        ]
+        events = F.enrich(rows, NOW)
+        profiles = {ev["development"]["type"]: ev["development"] for ev in events if ev.get("development")}
+        egypt = profiles["rate-decision"]
+        self.assertEqual(egypt["stage"], "reported-result")
+        self.assertIn("Rates and financing", [path["title"] for path in egypt["paths"]])
+        sudan = profiles["ceasefire"]
+        self.assertEqual(sudan["stage"], "reported-result")
+        self.assertEqual([(path["title"], path["source"]["url"]) for path in sudan["paths"]],
+                         [("Humanitarian access", rows[3]["url"])])
+        self.assertEqual(rows[3]["eventKey"], rows[2]["eventKey"])
+        self.assertNotEqual(rows[3]["eventKey"], rows[4]["eventKey"])
+
+    def test_cluster_links_aliases_when_incident_terms_match(self):
+        rows = [
+            item("Lebanon postpones cabinet meeting after Hizbollah blocks roads", "Financial Times",
+                 "https://a.example/1", "B2", theatre="lebanon"),
+            item("Hezbollah supporters block roads in bid to disrupt Lebanese cabinet meeting", "The National",
+                 "https://a.example/2", "B3", theatre="lebanon"),
+            item("Hezbollah criticises Lebanon's new central bank governor", "BBC News",
+                 "https://a.example/3", "B2", theatre="lebanon"),
+        ]
+        F.enrich(rows, NOW)
+        self.assertEqual(rows[0]["eventKey"], rows[1]["eventKey"])
+        self.assertNotEqual(rows[0]["eventKey"], rows[2]["eventKey"])
+
     def test_events_are_capped_and_serialisable(self):
         rows = [item(f"Houthi drone attack number {i} hits tanker near Aden port {i}", "Gulf News", f"https://a.example/n{i}",
                      minutes=i) for i in range(1, 90)]
