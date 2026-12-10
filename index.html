@@ -66,7 +66,7 @@
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=20261205a">
-<link rel="stylesheet" href="map.css?v=20261205a">
+<link rel="stylesheet" href="map.css?v=20261210e">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <style>
 .analysis-signal{display:grid;gap:5px;font-size:var(--fs-md,14px);line-height:1.4}
@@ -599,9 +599,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   .monitor-grid .item .t:hover{color:var(--data)}
 }
 </style>
-<link rel="stylesheet" href="terminal.css?v=20261210a">
+<link rel="stylesheet" href="terminal.css?v=20261210e">
 <link rel="stylesheet" href="overlays.css?v=20261210d">
-<link rel="stylesheet" href="reading.css?v=20261205a">
+<link rel="stylesheet" href="reading.css?v=20261210e">
 <link rel="stylesheet" href="changes.css?v=20261205a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
 </head>
@@ -645,12 +645,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
     <p class="today-about">Risk levels, scenarios and markets for the Gulf and wider MENA.<span class="today-cta"><a class="btn sm pri" href="#brief">Read today's brief</a></span></p>
   </header>
-  <section class="card today-pulse" id="todayPulse" data-desk="snapshot" aria-labelledby="pulseTitle">
-    <div class="today-section-head"><h2 id="pulseTitle">Risk levels</h2><span class="pulse-key">▲ worsening · ● alert · Δ changed in 72h</span><a class="more" href="#theatres">All theatres</a></div>
-    <ul class="pulse-stack" id="pulseStack" aria-label="Theatres per risk level"></ul>
-    <ol class="pulse-row" id="pulseRow" aria-labelledby="pulseTitle" aria-describedby="pulseSum"><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li><li><span class="pulse-cell sk" aria-hidden="true"></span></li></ol>
-    <p class="watch-sr" id="pulseSum" role="status">Loading risk levels.</p>
-  </section>
   <div class="today-hero">
     <section class="card today-briefing" aria-labelledby="todayLeadTitle">
       <div class="today-section-head"><h2 id="todayLeadTitle">What changed</h2><span id="todayPeriod">Last 24 hours</span></div>
@@ -662,7 +656,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="watch-map" id="overviewMapMount"></div>
       <div class="today-map-filter">
         <span id="todayMapFocus" class="watch-sr">Map and developments</span>
-        <ul class="map-key" id="todayMapKey" aria-label="Map key"><li><i style="--c:#00e5ff"></i>Maritime incidents</li><li><i style="--c:#ef5350"></i>Conflict</li><li><i style="--c:#29b6f6"></i>Shipping</li><li><i style="--c:#ffa726"></i>Energy</li><li><i style="--c:#ab47bc"></i>Sanctions</li><li><i style="--c:#66bb6a"></i>Diplomacy</li><li><i style="--c:#ffd54f"></i>Markets</li><li><i style="--c:#fdd835"></i>Chokepoints</li><li class="mk-more">Number = reports</li></ul>
+        <ul class="map-key" id="todayMapKey" aria-label="Map key"><li><i style="--c:#00e5ff"></i>Maritime incidents</li><li><i style="--c:#ef5350"></i>Conflict</li><li><i style="--c:#29b6f6"></i>Shipping</li><li><i style="--c:#ffa726"></i>Energy</li><li><i style="--c:#ab47bc"></i>Sanctions</li><li><i style="--c:#66bb6a"></i>Diplomacy</li><li><i style="--c:#ffd54f"></i>Markets</li><li><i style="--c:#fdd835"></i>Chokepoints</li><li class="mk-more">Number = reports</li><li class="mk-more">Select a marker for details</li></ul>
         <div class="watch-scopes" role="group" aria-labelledby="todayMapFocus" id="watchScopes">
           <button class="btn sm" type="button" data-watch-scope="all" aria-pressed="true">Region</button>
           <button class="btn sm" type="button" data-watch-scope="hormuz" aria-pressed="false">Hormuz</button>
@@ -674,11 +668,19 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </div>
     </section>
     <section class="card today-brief-more" aria-labelledby="todayMoreTitle">
-      <div class="today-section-head" id="todayMoreHeading" hidden><h2 id="todayMoreTitle">More developments</h2></div>
+      <div class="today-section-head" id="todayMoreHeading" hidden><h2 id="todayMoreTitle">Other top stories</h2></div>
       <div id="todayLeadMore"></div>
       <div class="today-brief-footer"><a class="more" href="#wires">Browse all news</a><a class="more" href="#overview/changes">Change log</a></div>
     </section>
   </div>
+  <section class="card today-pulse" id="todayPulse" data-desk="snapshot" aria-labelledby="pulseTitle">
+    <div class="today-section-head"><h2 id="pulseTitle">Theatre risk levels</h2><a class="more" href="#theatres">All theatres</a></div>
+    <ul class="pulse-stack" id="pulseStack" aria-label="Theatre counts by risk level" aria-busy="true">
+      <li>Active conflict <b class="num">–</b></li><li>High <b class="num">–</b></li>
+      <li>Elevated <b class="num">–</b></li><li>Watch <b class="num">–</b></li>
+    </ul>
+    <p class="pulse-other" id="pulseOther" hidden></p>
+  </section>
   <div class="today-viz">
     <section class="card today-markets" data-desk="snapshot" aria-labelledby="todayMkTitle">
       <div class="today-section-head"><h2 id="todayMkTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets</a></div>
@@ -791,9 +793,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="mapview" id="mapWorkspace">
   <div class="map-bar">
     <h2>Regional map</h2>
-    <a class="more map-open-full" href="#map" id="watchOpenMap">Explore map</a>
-    <div class="map-chips" role="group" aria-label="Time window"><button type="button" data-map-window="1h">1h</button><button type="button" data-map-window="6h">6h</button><button type="button" data-map-window="24h">24h</button><button type="button" data-map-window="48h">48h</button><button type="button" data-map-window="72h">72h</button><button type="button" data-map-window="7d">7d</button></div>
-    <div class="map-chips" role="group" aria-label="Layer presets"><button type="button" data-map-preset="default">Developments</button><button type="button" data-map-preset="risk">Country risk</button><button type="button" data-map-preset="conflict">Conflict</button><button type="button" data-map-preset="shipping">Shipping</button><button type="button" data-map-preset="energy">Energy</button><button type="button" data-map-preset="military">Military</button><button type="button" data-map-preset="all">All</button><button type="button" data-map-preset="minimal">Minimal</button></div>
+    <a class="btn sm pri map-open-full" href="#map" id="watchOpenMap">Explore map</a>
     <button class="btn sm" type="button" id="mapRefresh">Refresh</button>
     <button class="btn sm" type="button" id="mapLayerToggle" aria-controls="mapLayers" aria-expanded="false">Layers <b id="mapLayerCount"></b></button>
     <span id="mapStatus" role="status">Loading map…</span>
@@ -1227,9 +1227,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261204a"></script>
 <script src="commodities.js?v=20261204a"></script>
-<script src="situation.js?v=20261210d"></script>
+<script src="situation.js?v=20261210e"></script>
 <script src="map-data.js?v=20261206b"></script>
-<script src="map.js?v=20261210d"></script>
+<script src="map.js?v=20261210e"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1531,18 +1531,17 @@ function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.thea
 /* ---------- Today visuals: risk-level strip, market tiles ---------- */
 /* Lazy render: run fn once, when el first comes within 300px of the viewport. */
 const lazyViz=(el,fn)=>{if(!el)return;if(!("IntersectionObserver" in window)){fn(el);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(el)}},{rootMargin:"300px"});io.observe(el)};
-const PULSE_SHORT={hormuz:"Hormuz",iran:"Iran",redsea:"Red Sea",levant:"Gaza",lebanon:"Lebanon",sudan:"Sudan",syria:"Syria",opec:"OPEC+",iraq:"Iraq",turkey:"Turkey",horn:"Horn",gulf:"Gulf",libya:"Libya",eastmed:"E. Med",nile:"Nile",maghreb:"Maghreb"};
-/* Published levels only (snap.theatres). data/theatre-levels.json holds automated comparison values and is never read here. */
-function renderPulse(){const row=$("pulseRow"),stack=$("pulseStack"),sum=$("pulseSum");if(!row)return;
-  if(!snap?.theatres){row.innerHTML="";stack.innerHTML="";sum.textContent="Published risk levels are unavailable right now.";return}
-  const L=[...T].sort((a,b)=>(lv(b[0])-lv(a[0]))||((lvl(b[0]).trend==="up")-(lvl(a[0]).trend==="up")));
-  const recent=id=>{const s=lvl(id);return Number(s.prev)&&Number(s.prev)!==lv(id)&&s.changedAt&&Date.now()-Date.parse(s.changedAt)<72*36e5};
-  row.innerHTML=L.map(t=>{const id=t[0],s=lvl(id),n=lv(id),up=s.trend==="up"&&s.basis!=="structural",dn=s.trend==="down"&&s.basis!=="structural",alert=s.flag==="alert",chg=recent(id);
-    const words=`${t[1]}: level ${n}, ${RN[n]}${up?", worsening":dn?", easing":s.basis==="structural"?", structural":""}${alert?", alert":""}${chg?", changed from "+s.prev:""}`;
-    return `<li><a class="pulse-cell" href="#theatres/${esc(id)}" style="--c:${RC[n]};--ci:${RI[n]}" aria-label="${esc(words)}" title="${esc(words)}"><b class="num">${n}</b><span>${esc(PULSE_SHORT[id]||t[1])}</span>${up?'<i aria-hidden="true">▲</i>':dn?'<i aria-hidden="true">▼</i>':""}${alert?'<em class="pulse-alert" aria-hidden="true"></em>':""}${chg?'<em class="pulse-chg" aria-hidden="true">Δ</em>':""}</a></li>`}).join("");
-  const cnt=[5,4,3,2,1,0].map(n=>[n,L.filter(t=>lv(t[0])===n).length]).filter(x=>x[1]);
-  stack.innerHTML=cnt.map(([n,c])=>`<li style="flex:${c} 1 auto;--c:${RC[n]};--ci:${RI[n]}" title="${c} theatre${c===1?"":"s"} at level ${n}, ${RN[n]}">${n?n+" · ":""}${esc(RN[n])} <b class="num">×${c}</b></li>`).join("");
-  sum.textContent=`Published levels for ${L.length} theatres: `+cnt.map(([n,c])=>`${c} at level ${n}, ${RN[n]}`).join("; ")+(snap.asOf?`. Assessed ${snap.asOf}.`:".")}
+/* Use the published snapshot; the automated comparison has its own view. */
+function renderPulse(){
+  const stack=$("pulseStack"),other=$("pulseOther");
+  if(!stack)return;
+  stack.removeAttribute("aria-busy");
+  const counts=[0,0,0,0,0,0];
+  if(snap?.theatres)for(const [id] of T)counts[lv(id)]++;
+  stack.innerHTML=[5,4,3,2].map(n=>`<li data-level="${n}" style="--risk-color:${RC[n]}"><span>${esc(RN[n])}</span><b class="num">${snap?.theatres?counts[n]:"–"}</b></li>`).join("");
+  other.textContent=snap?.theatres?[counts[1]&&`${counts[1]} calm`,counts[0]&&`${counts[0]} not assessed`].filter(Boolean).join(" · "):"Published levels are unavailable.";
+  other.hidden=!other.textContent;
+}
 const MK_IDS=["brent","jkm","hormuz","strikes","egp","irr"];
 const MK_LAB={brent:"Brent futures",jkm:"Asia LNG (JKM)",hormuz:"Hormuz transits",strikes:"Tankers struck",egp:"EGP per USD",irr:"Iran rial (open)"};
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
@@ -1568,6 +1567,7 @@ const LADDER_NAMES=[["hormuz","Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez",
 function renderLadder(){const el=$("todayLadder");if(!el)return;const C=snap?.chokepoints||{};
   el.innerHTML=LADDER_NAMES.filter(([id])=>C[id]).map(([id,name])=>{const c=C[id],k=Math.max(0,LAD.indexOf(c.ladder)),days=Date.parse(c.since)?Math.max(0,Math.round((Date.now()-Date.parse(c.since))/864e5)):null;
     return `<li><a href="#markets/chokepoints" title="${esc(c.figure||"")}"><b>${esc(name)}</b><span class="steps" aria-hidden="true">${LAD.map((l,i)=>`<i class="${i===k?"on":i<k?"past":""}" style="--c:${RC[LADN[c.ladder]||1]}"></i>`).join("")}</span><span>${esc(c.ladder||"Unknown")}${c.since?` <small>since ${esc(ptDate(c.since))}${days!=null?", "+days+" days":""}</small>`:""}</span></a></li>`}).join("")}
+const VOLUME_THEATRE_LABELS={hormuz:"Hormuz",iran:"Iran",redsea:"Red Sea",levant:"Gaza",lebanon:"Lebanon",sudan:"Sudan",syria:"Syria",opec:"OPEC+",iraq:"Iraq",turkey:"Turkey",horn:"Horn",gulf:"Gulf",libya:"Libya",eastmed:"E. Med",nile:"Nile",maghreb:"Maghreb"};
 function renderVolume(){const box=$("volMount");if(!box)return;
   const items=arr(siteFeed?.items),now=Date.now(),by={};
   for(const x of items){const h=Math.floor((now-Date.parse(x.publishedAt||x.t))/36e5);if(!(h>=0&&h<72))continue;const id=TM[x.theatre]?x.theatre:"other";
@@ -1575,7 +1575,7 @@ function renderVolume(){const box=$("volMount");if(!box)return;
   const all=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,6),mx=Math.max(1,...all.flatMap(([,b])=>b.bins));
   box.removeAttribute("aria-busy");
   if(!all.length){box.innerHTML='<p class="empty">No headlines in the last 72 hours.</p>';return}
-  box.innerHTML=all.map(([id,b])=>{const nm=id==="other"?"Other":PULSE_SHORT[id]||thName(id),pk=Math.max(...b.bins);
+  box.innerHTML=all.map(([id,b])=>{const nm=id==="other"?"Other":VOLUME_THEATRE_LABELS[id]||thName(id),pk=Math.max(...b.bins);
     return `<div class="vol-row"><span>${esc(nm)}</span><svg viewBox="0 0 216 24" preserveAspectRatio="none" role="img" aria-label="${esc(`${nm}: ${b.n} headlines in 72 hours, peak ${pk} in one hour`)}">${b.bins.map((v,i)=>v?`<rect x="${i*3}" y="${(24-v/mx*22).toFixed(1)}" width="2" height="${(v/mx*22).toFixed(1)}" fill="var(--data)" opacity=".6"/>${b.hot[i]?`<rect x="${i*3}" y="${(24-b.hot[i]/mx*22).toFixed(1)}" width="2" height="${(b.hot[i]/mx*22).toFixed(1)}" fill="var(--ink)"/>`:""}`:"").join("")}</svg><b class="num">${b.n}</b></div>`}).join("")}
 let volArmed=false;
 function armVolume(){if(volArmed)return;volArmed=true;lazyViz($("volMount"),()=>{volReady=true;renderVolume()})}
@@ -3319,49 +3319,10 @@ function renderTodayStatus(){
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
 const todayDateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Dubai"});
-/* Today lead "why it matters": the automated implications for the same event, swapped in after the publisher summary renders. */
-const todayWhy=new Map();
-document.addEventListener("mena:desk-updated",()=>todayWhy.clear());
-function todayWhyHtml(m){
-  if(!m?.ok||m.empty)return "";
-  const V=window.MenaImplications?.voice||(x=>x);
-  const dayFmt=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-  const parts=[];
-  const ind=m.indicators?.[0];
-  if(ind){
-    const status=["red","amber","green"].includes(ind.status)?ind.status:"";
-    parts.push(`Touches <i>${esc(ind.name)}</i>${status?`: ${status}`:""}${ind.threshold?`; threshold ${esc(V(ind.threshold))}`:""}.`);
-  }else if(m.signposts?.[0]){
-    const sp=m.signposts[0];
-    parts.push(`${sp.dir==="raise"?"Would raise":"Would lower"} <i>${esc(sp.case)}</i>${Number.isFinite(sp.prob)?` (${esc(sp.prob)}%)`:""}: ${esc(clip(sp.line,120))}`);
-  }else if(m.model?.note?.text){
-    parts.push(esc(clip(String(m.model.note.text).replace(/\s*\[[0-9a-f]{16,}\]/gi,""),200)));
-  }
-  const tr=m.triggers?.[0];
-  if(tr){const t=Date.parse(tr.date);parts.push(`Next trigger: ${Number.isFinite(t)?dayFmt.format(t)+", ":""}${esc(clip(tr.label,90))}.`)}
-  return parts.join(" ");
-}
-function fillTodayWhy(row,report,mount){
-  const key=row.key;
-  if(!key||todayWhy.has(key)||todayWhy.has("pending:"+key))return;
-  const run=()=>{
-    const api=window.MenaImplications;
-    if(!api){document.addEventListener("mena:implications-ready",run,{once:true});return}
-    todayWhy.set("pending:"+key,1);
-    api.compute({title:row.title,text:String(report?.summary||""),theatre:row.theatre,scope:row.scope}).then(m=>{
-      const html=todayWhyHtml(m);
-      todayWhy.delete("pending:"+key);
-      if(!html)return;
-      todayWhy.set(key,html);
-      const li=[...mount.querySelectorAll("[data-news-key]")].find(el=>el.dataset.newsKey===key);
-      if(!li||li.querySelector('.today-context[data-today-why="1"]'))return;
-      let p=li.querySelector(".today-context");
-      if(!p){p=document.createElement("p");p.className="today-context";li.querySelector("h3")?.after(p)}
-      p.dataset.todayWhy="1";
-      p.innerHTML=`<span class="today-context-label"><strong>Why it matters</strong></span>${html}`;
-    }).catch(()=>{todayWhy.delete("pending:"+key)});
-  };
-  run();
+function todayReportExcerpt(report,title){
+  if(report?.title!==title || !safeUrl(report.url) || isLiveBlogReport(report.url))return "";
+  const summary=String(report.summary||"").trim();
+  return summary.toLowerCase()!==title.toLowerCase()?summary:"";
 }
 function renderTodayLead(){
   const mount=$("todayLead"),now=new Date(),reviewedAt=window.MenaChanges?.reviewedAt();
@@ -3381,13 +3342,9 @@ function renderTodayLead(){
   const story=(row,lead)=>{
     const href=row.href||source.coverageHref(row);
     const report=row.report||source?.leadReport(row);
-    const fact=situation.whyForReports(report?.url,row.items||[],Boolean(siteFeed?.curatedOnly));
-    const analysis=fact?.text||report?.why;
-    const summary=String(report?.summary||"").trim();
-    const excerpt=summary&&summary.toLowerCase()!==row.title.toLowerCase()?summary:"";
-    const soWhat=lead&&!analysis?todayWhy.get(row.key):"";
-    const context=analysis||excerpt;
-    const contextLabel=analysis||soWhat?"Why it matters":"";
+    const fact=report?.title===row.title&&!isLiveBlogReport(report.url)?situation.whyForReport(report.url,Boolean(siteFeed?.curatedOnly)):null;
+    const analysis=fact?.text;
+    const context=analysis||todayReportExcerpt(report,row.title);
     const label=TM[row.theatre]?.[1]||row.tag||"Regional news";
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
@@ -3396,7 +3353,7 @@ function renderTodayLead(){
     return `<li class="today-story${lead?" today-story-lead":""}" data-news-key="${esc(row.key)}">
       <div class="today-story-meta"><span>${esc(label)}</span>${time}<span>${n} ${n===1?"report":"reports"}</span></div>
       <h3><a href="${esc(href)}">${esc(row.title)}</a></h3>
-      ${soWhat?`<p class="today-context" data-today-why="1"><span class="today-context-label"><strong>${contextLabel}</strong></span>${soWhat}</p>`:context?`<p class="today-context"${lead&&!analysis?' data-today-why="0"':""}>${lead&&contextLabel?`<span class="today-context-label"><strong>${contextLabel}</strong></span>`:""}${esc(clip(context,lead?260:145))}</p>`:""}
+      ${context?`<p class="today-context">${analysis?'<strong class="today-context-label">Why it matters</strong>':""}${esc(clip(context,lead?260:145))}</p>`:""}
       ${lead&&topic?following.topicButton?.(topic)||"":""}
     </li>`;
   };
@@ -3404,7 +3361,6 @@ function renderTodayLead(){
   const list=rows=>`<ul class="today-stories">${rows.join("")}</ul>`;
   mount.removeAttribute("aria-busy");
   terminalFlow.updateList(mount,leadRows.length?list([story(leadRows[0],true)]):`<p class="empty">${empty}</p>`);
-  if(leadRows.length)fillTodayWhy(leadRows[0],leadRows[0].report||source?.leadReport(leadRows[0]),mount);
   const more=leadRows.slice(1);
   $("todayMoreHeading").hidden=!more.length;
   terminalFlow.updateList($("todayLeadMore"),more.length?list(more.map(row=>story(row,false))):"");
@@ -3772,9 +3728,15 @@ function editorialKeep(title, source) {
   if (STRATEGIC_ECONOMICS.test(title)) return true;
   return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
 }
+// Live-blog feeds can attach the text of a different update on the same page.
+function isLiveBlogReport(url){
+  try{
+    return /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i.test(new URL(url).pathname);
+  }catch{return false}
+}
 function retainNews(item){
   if(!window.MenaEnglish.text(item?.title)||!item.title||GENERIC_WIRE_HEADLINE.test(item.title.trim())||!editorialKeep(item.title,item.source||item.org||""))return [];
-  if(item.summary&&!window.MenaEnglish.text(item.summary))item={...item,summary:""};
+  if(item.summary&&(isLiveBlogReport(item.url)||!window.MenaEnglish.text(item.summary)))item={...item,summary:""};
   return [item.tag==="Regulation"?{...item,tag:publisherTag(item.title)}:item];
 }
 function publicReviewStatus(status){

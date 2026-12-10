@@ -485,8 +485,6 @@ html.term :is(.view, .event-paper, dialog) :is(span, small, b, strong, em, a, ti
 /* Controls and strong inline text use the one bold weight (600 stays for uppercase labels and chips only). */
 html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, td a, .evd, .today-context-label) { font-weight: var(--fw-bold); }
 html.term .view .sig :is(span, b) { font-weight: var(--fw-bold); }
-/* Today: the map shell fills the card (no blank strip under the map when the left column is taller) */
-html.term .today-map .map-shell { flex: 1 1 auto; height: auto; min-height: var(--watch-map-height); }
 
 /* ---------- Pass 2 (package A): one line-height per size and role ----------
    Titles 1.2, rows and meta 1.35, paragraphs 1.55. Weight 600 is for uppercase labels and chips; everything else 400/500/650. */

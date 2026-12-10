@@ -618,6 +618,19 @@ def clean_summary(raw, title, n=300):
     return clean(s, n, ellipsis=True)
 
 
+LIVE_COVERAGE_PATH = re.compile(r"/live(?:/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)", re.I)
+
+
+def report_summary(raw, title, url):
+    # A rolling page can publish an entry's headline with the entire blog's description.
+    try:
+        if LIVE_COVERAGE_PATH.search(urlsplit(url).path):
+            return ""
+    except ValueError:
+        return ""
+    return clean_summary(raw, title)
+
+
 def norm_src(src):
     s = re.sub(r"\s*\(\.(?:gov|mil)\)$", "", (src or "").strip())
     return SRC_ALIAS.get(s, s)
@@ -690,7 +703,7 @@ def collect(now, health):
                 if not d or d < cut or d > now + PUBLICATION_SKEW:
                     continue
                 title = clean(it.get("title"), 300)
-                desc = clean_summary(it.get("desc"), title, 300)
+                desc = report_summary(it.get("desc"), title, it.get("link", ""))
                 src, lab, gr = name, label, grade
                 if name == "GN":
                     raw_src = it.get("src") or (title.rsplit(" - ", 1)[-1] if " - " in title else "Google News")
@@ -900,7 +913,7 @@ def merge(new, old, now):
             continue
         if is_gn and not raw.get("gnSite") and src_base not in TRUSTED_OUTLETS:
             continue
-        desc = "" if is_gn else clean_summary(raw.get("summary"), title, 300)
+        desc = "" if is_gn else report_summary(raw.get("summary"), title, url)
         if not relevance_keep(title, src_base, url, desc, raw.get("label") or ""):
             continue
         tg = report_tag(title, desc)

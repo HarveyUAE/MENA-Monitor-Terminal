@@ -464,11 +464,12 @@
       byId:(id,curatedOnly)=>!curatedOnly || snapshot?.curatedOnly ?
         visibleEvents().find(event=>event.id===id) : undefined,
       byUrls:eventByUrls,
-      whyForReports:(lead,urls,curatedOnly)=>{
-        const event=eventByUrls([lead],curatedOnly)||eventByUrls(urls,curatedOnly);
+      whyForReport:(url,curatedOnly)=>{
+        const event=eventByUrls([url],curatedOnly);
         if(!event)return null;
         const why=insightFor(event)?.why;
-        return {scope:event.scope,text:why?.refs?.length ? why.text : ""};
+        const report=event.reports.find(row=>validUrl(row.url)===validUrl(url));
+        return {scope:event.scope,text:why?.refs?.includes(report?.id) ? why.text : ""};
       },
       describe, refresh,
       following:scope=>{

@@ -1,16 +1,17 @@
 /* Live map view */
 .mapview .map-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
 .mapview .map-bar h1{margin:0 6px 0 0}
-.map-chips{display:inline-flex;flex-wrap:wrap;gap:4px}
-.map-chips button{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size: var(--fs-md, 14px);cursor:pointer}
-.map-chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.map-chips button:focus-visible,.map-feed button:focus-visible,.map-feed a:focus-visible,#mapLayerToggle:focus-visible{outline:2px solid #29b6f6;outline-offset:2px}
+.map-feed button:focus-visible,.map-feed a:focus-visible,#mapLayerToggle:focus-visible{outline:2px solid #29b6f6;outline-offset:2px}
 #mapStatus{font-size:var(--desk-meta, .8125rem);color:var(--mute);margin-left:auto}
 #mapRefresh[aria-busy="true"]{opacity:.6;pointer-events:none}
-.map-shell{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:10px;height:max(560px,calc(100vh - 190px))}
+.map-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);gap:10px;height:max(480px,calc(100svh - 185px));position:relative}
 .map-layers,.map-feed{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius,3px);overflow:auto;min-height:0}
-.map-layers{padding:10px 12px}
-#mapLayerToggle{display:none}
+.map-layers{display:none;padding:10px 12px}
+.mapview.ml-open .map-layers{display:block}
+#mapLayerToggle{display:inline-flex;gap:6px;align-items:center}
+@media (min-width:901px){
+  #fullMapMount .ml-open .map-layers{position:absolute;z-index:5;inset:52px auto 8px 8px;width:min(250px,60%);overscroll-behavior:contain;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+}
 .map-layers fieldset{border:0;margin:0 0 10px;padding:0}
 .map-layers legend{font-size: var(--label-size, 11px);font-weight:600;letter-spacing:var(--label-tracking);text-transform:uppercase;color:var(--mute);padding:0 0 4px}
 .ml-row{display:grid;grid-template-columns:18px 12px 1fr auto;align-items:center;gap:7px;min-height:30px;font-size:var(--desk-text, .9375rem);cursor:pointer}
@@ -43,22 +44,13 @@
 .mp-score strong{font-size: var(--fs-lg, 16px)}
 .mp-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .maplibregl-ctrl-attrib{font-size: var(--fs-xs, 11px)}
-@media (max-width:1100px){.map-shell{grid-template-columns:220px minmax(0,1fr)}.map-feed{grid-column:1/-1;max-height:420px}}
 @media (max-width:900px){
   .map-shell{display:flex;flex-direction:column;height:auto}
   .map-stage{height:clamp(340px, 52svh, 510px);min-height:340px;order:1}
-  /* one compact control row instead of two wrapping chip rows */
-  .mapview:not(.mv-compact) .map-chips{display:none}
-  .mapview:not(.mv-compact) .map-sel{display:inline-block;flex:1 1 0;min-width:0;max-width:130px}
-  .mapview:not(.mv-compact) .map-bar{gap:6px;margin-bottom:6px}
-  .mapview:not(.mv-compact) #mapRegion{flex:1 1 100%;max-width:none}
-  .mapview:not(.mv-compact) #mapStatus{font-size:var(--desk-meta, .8125rem);line-height:1.3}
+  .mapview .map-bar{gap:6px;margin-bottom:6px}
+  .map-bar :is(button,select){flex-shrink:0;max-width:100%;min-height:var(--target-size)}
   .map-layers{order:2;padding:8px 10px}
-  .mapview:not(.ml-open) .map-layers{display:none}
   .map-feed{order:3;max-height:none}
-  #mapLayerToggle{display:inline-flex;gap:6px;align-items:center}
-  #mapLayers{display:none;margin-top:8px}
-  .mapview.ml-open #mapLayers{display:block}
   #mapStatus{margin-left:0;flex-basis:100%}
 }
 .ml-gps{grid-template-columns:12px auto 12px 1fr;margin-top:10px}
@@ -73,7 +65,6 @@
 .watch-map .map-bar{padding:4px 8px;min-height:36px;margin:0;border-bottom:1px solid var(--line);background:var(--panel2)}
 .watch-map .map-bar h2,.watch-map .map-open-full{display:inline;font-size: var(--fs-md, 14px)}
 .watch-map .map-open-full{font-size: var(--fs-sm, 12px);margin-inline-start:auto}
-.watch-map .map-bar .map-chips{display:none}
 .watch-map #mapRefresh{display:none}
 .watch-map #mapLayerToggle{display:inline-flex;gap:4px}
 .watch-map #mapStatus{flex:1 0 100%;margin:0;font-size:var(--desk-meta, .8125rem);line-height:1.3}
@@ -103,6 +94,7 @@
 #mapFallback a:hover circle,#mapFallback a:focus circle{stroke-width:2;r:6}
 #mapFallback .fallback-choke{fill:light-dark(#805013,#f7c65f);stroke:light-dark(#fff,#08141d);stroke-width:.8}
 #mapFallback text{fill:currentColor;paint-order:stroke;stroke:light-dark(#eaf2f5,#12242e);stroke-width:2.3px;font:650 .8125rem var(--font-reading, system-ui)}
+@media (max-width:760px){#mapFallback text{font-size:1.25rem;stroke-width:3px}}
 #mapFallback .fallback-map-note{position:absolute;bottom:5px;left:6px;padding:2px 5px;background:var(--panel);color:var(--mute);border:1px solid var(--line);font-size:var(--desk-meta, .8125rem);pointer-events:none}
 #mapFallback .fallback-pipelines,#mapFallback .fallback-cables{fill:none;stroke-width:1.2;opacity:.64}
 #mapFallback .fallback-pipelines{stroke:#d8673b;stroke-dasharray:5 2}
@@ -115,11 +107,10 @@
 #mapFallback .fallback-gps.high{fill:#ff4160;stroke:#ad2540}
 
 /* ---- injected controls ---- */
-.map-sel{display:none;min-height:32px;padding:0 6px;border:1px solid var(--line);border-radius:var(--radius,3px);background:var(--panel);color:var(--ink);font:inherit;font-size: var(--fs-md, 14px)}
+.map-sel{min-height:32px;padding:0 6px;border:1px solid var(--line);border-radius:var(--radius,3px);background:var(--panel);color:var(--ink);font:inherit;font-size: var(--fs-md, 14px)}
 .map-sel:focus-visible,#mapInView:focus-visible,#mapSearch:focus-visible,#mapLegendToggle:focus-visible,.mp-popup button:focus-visible,.mp-popup a:focus-visible{outline:2px solid #29b6f6;outline-offset:2px}
-#mapRegion{display:inline-block}
 #mapInView[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.watch-map #mapRegion,.watch-map #mapInView,.watch-map .map-sel{display:none!important}
+.watch-map #mapInView,.watch-map .map-sel{display:none}
 .map-search{position:absolute;top:10px;left:104px;right:52px;max-width:300px;z-index:3}
 .map-search input{width:100%;box-sizing:border-box;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:var(--radius,3px);background:var(--panel);color:var(--ink);font:inherit;font-size: var(--fs-md, 14px)}
 .map-search ul{list-style:none;margin:4px 0 0;padding:4px;max-height:min(300px,45vh);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius,3px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
