@@ -13,7 +13,8 @@
   const LADDER = ["open", "conditional", "restricted", "closed"];
   const REFRESH_MS = 5 * 60 * 1000;
   const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
-  const COLLAPSED_ROWS = 12;
+  const COLLAPSED_ROWS = 6;
+  const collapsedRows = () => (window.matchMedia?.("(max-width: 760px)").matches ? 4 : COLLAPSED_ROWS);
 
   const arr = v => (Array.isArray(v) ? v : []);
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -27,6 +28,13 @@
   };
   const lsGet = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const lsSet = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
+  /* ICD 203 words of estimative probability, the same bands as index.html. A scenario moving within a band is not a material change. */
+  const WEP = [[95, "Almost certain"], [80, "Very likely"], [55, "Likely"], [45, "Roughly even chance"], [20, "Unlikely"], [5, "Very unlikely"], [1, "Almost no chance"]];
+  const bandIdx = p => { const n = Math.max(1, Math.min(99, Number(p) || 0)); const i = WEP.findIndex(w => n >= w[0]); return i < 0 ? WEP.length - 1 : i; };
+  const GRADE_R = { A: "completely reliable", B: "usually reliable", C: "fairly reliable", D: "not usually reliable", E: "unreliable", F: "reliability cannot be judged" };
+  const GRADE_C = { 1: "confirmed", 2: "probably true", 3: "possibly true", 4: "doubtful", 5: "improbable", 6: "cannot be judged" };
+  const gradeOf = v => (/^[A-F][1-6]$/.test(String(v || "").trim().toUpperCase()) ? String(v).trim().toUpperCase() : "");
+  const gradeTitle = g => `Evidence grade ${g}: source ${GRADE_R[g[0]]}, information ${GRADE_C[g[1]]}`;
   const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dubai" });
   const isoFmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Dubai" });
   const clockFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
@@ -104,7 +112,7 @@
       const names = {};
       for (const c of arr(set?.cases)) { const p = num(c.prob); if (p != null) { cases[c.id] = p; names[c.id] = c.name || c.id; } }
       cur.scen[id] = cases;
-      cur.meta["scen:" + id] = { title: set?.title || id, asOf: set?.asOf || "", names, history: arr(set?.history) };
+      cur.meta["scen:" + id] = { title: set?.title || id, asOf: set?.asOf || "", names, history: arr(set?.history), grade: gradeOf(set?.evidenceGrade) };
     }
     const sc = deskRow(desk, "scorecards", "latest");
     if (sc) {
@@ -114,6 +122,7 @@
         for (const d of cur.meta.scores.dims) { const v = num(c[d]); if (v != null) row[d] = v; }
         cur.scores[c.id] = row;
         cur.meta["country:" + c.id] = c.name || c.id;
+        cur.meta["countryGrade:" + c.id] = gradeOf(c.evidenceGrade);
       }
     }
     const snap = deskRow(desk, "snapshot", "latest");
@@ -218,11 +227,15 @@
         const before = num(base[id]);
         if (before == null || before === now) continue;
         const delta = now - before, abs = Math.abs(delta);
+        const moved = bandIdx(now) !== bandIdx(before);
+        if (!moved && abs < 5) continue;
         const worse = /^esc/.test(id) ? delta > 0 : /^settle/.test(id) ? delta < 0 : null;
         const setName = (meta.title || setId).replace(/:.*$/, "");
         add({
-          type: "scen", key: `scen:${setId}:${id}`, severity: abs >= 5 ? 4 : abs >= 2 ? 3 : 2,
-          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})`, label: meta.names?.[id] || id, before: String(before), after: now + "%",
+          type: "scen", key: `scen:${setId}:${id}`, severity: abs >= 5 ? 4 : moved ? 3 : 2,
+          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})`, label: meta.names?.[id] || id,
+          before: moved ? WEP[bandIdx(before)][1] : String(before), after: moved ? WEP[bandIdx(now)][1] : now + "%", detail: `${before}% to ${now}%`,
+          tag: setName, grade: meta.grade,
           dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
           prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
         });
@@ -249,6 +262,7 @@
           type: "score", key: `score:${id}:${dim}`, severity: dim === "o" ? (abs >= 1 ? 4 : 3) : abs >= 2 ? 4 : 3,
           title: `${name} ${label}`, label: `${name} ${label}`, before: fmtN(before), after: fmtN(now), dir: delta > 0 ? "worse" : "better",
           href: "#scorecards", at: ts(asOf) || cur.meta.deskAsOf, prov: { kind: "automated", asOf }, country: id,
+          tag: name, grade: cur.meta["countryGrade:" + id] || "",
         });
       };
       emit("o", "overall");
@@ -266,6 +280,7 @@
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
         title: `${name} risk level`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
         href: "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
+        tag: name,
       });
     }
 
@@ -285,7 +300,7 @@
         type: "choke", key: `choke:${id}`, severity: worse === false ? 2 : ci >= 2 ? 5 : 4,
         title: `${name} status`, label: name, before: before === "earlier" ? "" : word(before), after: word(c.ladder || c.status),
         dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#sources/chokepoints",
-        at: ts(c.since) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, choke: id,
+        at: ts(c.since) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, choke: id, tag: name,
       });
     }
 
@@ -297,7 +312,7 @@
       const hard = /attack|strike|hit|seiz|explos|mine|incident|collision|fire|boarded/i.test(r.title);
       add({
         type: "record", key: "record:" + r.id, severity: hard ? 4 : 3, title: r.title, label: r.title,
-        href: "#event/situation/" + r.id, at: r.at, prov: { kind: "official" }, scope: r.scope, origin: r.origins[0] || "",
+        href: "#event/situation/" + r.id, at: r.at, prov: { kind: "official" }, scope: r.scope, origin: r.origins[0] || "", tag: WATCH_TOPICS[r.scope] || "",
       });
     }
 
@@ -309,7 +324,7 @@
       add({
         type: "reg", key: "reg:" + r.id, severity: /OFAC|UN|EU|HMT/i.test(r.regulator || "") ? 3 : 2,
         title: `${r.regulator || r.jur || "Regulator"}: ${r.title || "New publication"}`, label: r.title || "", href: safeExt(r.url) || "#brief", external: isExternalUrl(safeExt(r.url)),
-        at: r.published, prov: { kind: "automated", asOf: cur.meta.regAsOf }, jur: r.jur || "", url: safeExt(r.url),
+        at: r.published, prov: { kind: "automated", asOf: cur.meta.regAsOf }, jur: r.jur || "", url: safeExt(r.url), tag: r.jur || "",
       });
     }
 
@@ -433,7 +448,7 @@
   function rowHtml(item) {
     const hasVals = item.before !== "" || item.after !== "";
     const change = hasVals
-      ? `<span class="chg-delta" data-dir="${item.dir}"><span class="chg-vals">${item.before !== "" ? `${esc(item.before)}<span aria-hidden="true">→</span><span class="sr">to</span>` : ""}${esc(item.after)}</span>${item.dir !== "neutral" ? `<span class="chg-arrow" aria-hidden="true">${ARROW[item.dir]}</span><span class="sr">${DIR_WORD[item.dir]}</span>` : ""}</span>`
+      ? `<span class="chg-delta" data-dir="${item.dir}"${item.detail ? ` title="${esc(item.detail)}"` : ""}><span class="chg-vals">${item.before !== "" ? `${esc(item.before)}<span aria-hidden="true">→</span><span class="sr">to</span>` : ""}${esc(item.after)}</span>${item.dir !== "neutral" ? `<span class="chg-arrow" aria-hidden="true">${ARROW[item.dir]}</span><span class="sr">${DIR_WORD[item.dir]}</span>` : ""}</span>`
       : "";
     const prov = item.prov?.kind === "official" ? "official" : item.prov?.kind === "local" ? "local" : "automated";
     const link = item.external ? ` target="_blank" rel="noopener noreferrer"` : "";
@@ -443,7 +458,7 @@
       <span class="chg-type">${TYPE_LABEL[item.type] || item.type}</span>
       <a class="chg-title" href="${esc(item.href || "#")}"${link}>${esc(item.title)}</a>
       ${change}
-      <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
+      <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${item.tag && !item.title.includes(item.tag) ? `<span class="chg-tag">${esc(item.tag)}</span>` : ""}${item.grade ? `<span class="chg-grade" title="${esc(gradeTitle(item.grade))}">${esc(item.grade)}</span>` : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
     </li>`;
   }
 
@@ -455,20 +470,21 @@
   function renderChanges() {
     const mount = document.getElementById("todayChanges");
     if (!mount) return false;
-    const focused = mount.contains(document.activeElement) ? document.activeElement.getAttribute("data-chg-action") : null;
+    const slot = document.getElementById("todayChangesActions");
+    const focused = mount.contains(document.activeElement) || slot?.contains(document.activeElement) ? document.activeElement.getAttribute("data-chg-action") : null;
     let html;
     if (!S.loaded) {
       html = headerHtml(null) + '<p class="chg-empty">Loading changes…</p>';
     } else if (!S.cur) {
       html = headerHtml(null) + '<p class="chg-empty">The change log is unavailable because the desk data did not load. It will retry automatically.</p>';
     } else {
-      const d = S.diff, items = d.items, shown = S.expanded ? items : items.slice(0, COLLAPSED_ROWS);
+      const d = S.diff, items = d.items, rows = collapsedRows(), shown = S.expanded ? items : items.slice(0, rows);
       const baseline = baselineText(d);
       let body;
       if (!items.length) {
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
-        body = `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>${items.length > COLLAPSED_ROWS
+        body = `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>${items.length > rows
           ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
@@ -481,22 +497,34 @@
     mount.innerHTML = html;
     mount.classList.add("chg-panel");
     mount.setAttribute("data-changes-count", S.diff ? String(S.diff.items.length) : "");
-    if (focused) mount.querySelector(`[data-chg-action="${focused}"]`)?.focus({ preventScroll: true });
+    rememberHeight(mount);
+    if (focused) (mount.querySelector(`[data-chg-action="${focused}"]`) || slot?.querySelector(`[data-chg-action="${focused}"]`))?.focus({ preventScroll: true });
     return true;
   }
 
-  function headerHtml(count) {
+  function actionsHtml() {
     const disabled = S.cur ? "" : " disabled";
+    return `<span class="chg-actions">
+        <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
+        <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
+        <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
+      </span>`;
+  }
+
+  /* On Today the actions sit in the section heading (#todayChangesActions) so an empty log is one quiet line. */
+  function headerHtml(count) {
     const outer = !!document.getElementById("todayChangesTitle");
     const countEl = document.getElementById("todayChangesCount");
-    if (countEl) countEl.textContent = count == null ? "" : String(count);
+    if (countEl) countEl.textContent = count ? String(count) : "";
+    const slot = document.getElementById("todayChangesActions");
+    if (slot) {
+      const html = actionsHtml();
+      if (painted.get(slot) !== html) { painted.set(slot, html); slot.innerHTML = html; }
+      return "";
+    }
     return `<header class="chg-head${outer ? " chg-toolbar" : ""}">${outer ? "" : '<h2 class="chg-h">Change log</h2>'}
       ${count != null && !outer ? `<span class="chg-count" aria-label="${count} changes">${count}</span>` : ""}
-      <span class="chg-actions">
-        <button type="button" class="btn sm" data-chg-action="digest-copy"${S.cur ? "" : " disabled"}>Copy digest</button>
-        <button type="button" class="btn sm" data-chg-action="digest-print"${S.cur ? "" : " disabled"}>Print</button>
-        <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
-      </span></header>`;
+      ${actionsHtml()}</header>`;
   }
 
   /* ---------- watchlist hits ---------- */
@@ -716,7 +744,7 @@
   function start() {
     if (!document.querySelector('link[href^="changes.css"]')) {
       const link = document.createElement("link");
-      link.rel = "stylesheet"; link.href = "changes.css?v=20261205a"; link.onerror = () => link.remove();
+      link.rel = "stylesheet"; link.href = "changes.css?v=20261211a"; link.onerror = () => link.remove();
       document.head.append(link);
     }
     for (const name of ["mena:desk-updated", "mena:situation-updated", "mena:feed-updated"]) document.addEventListener(name, refresh);
@@ -727,8 +755,27 @@
     setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
     observeRoots();
+    reserveHeight();
     render();
     load();
+  }
+
+  /* The change log leads Today and fills in after the page has painted. Reserve the height it took last time on this device, so the
+     lead story and map below it do not jump when it arrives. The reservation is released after the first paint with real content. */
+  const heightKey = () => "menaChgH." + (collapsedRows() === COLLAPSED_ROWS ? "d" : "m");
+  function reserveHeight() {
+    const mount = document.getElementById("todayChanges");
+    if (!mount) return;
+    /* A first visit has no baseline, so the block stays one short line and nothing is reserved. */
+    const fallback = lsGet(SEEN_KEY) ? (collapsedRows() === COLLAPSED_ROWS ? 240 : 220) : 0;
+    const stored = Number(lsGet(heightKey())) || fallback;
+    if (stored) mount.style.minBlockSize = Math.min(Math.max(stored, 64), 480) + "px";
+  }
+  function rememberHeight(mount) {
+    if (!S.loaded || !S.cur) return;
+    mount.style.minBlockSize = "";
+    const h = Math.round(mount.getBoundingClientRect().height);
+    if (h > 0) lsSet(heightKey(), h);
   }
 
   window.MenaChanges = {
