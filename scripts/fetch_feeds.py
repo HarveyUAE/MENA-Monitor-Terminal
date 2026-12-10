@@ -87,7 +87,7 @@ FEEDS = [
     ("Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"),
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
-    ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),
+    ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
     ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
     ("GN", G + "site:mees.com+when:7d", "aggregator", None),
@@ -135,6 +135,11 @@ FEEDS = [
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
     ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "analysis", None),
 ]
+# Google News site: searches that only stand in for a direct feed. They run while the direct feed is failing, and
+# while it works the outlet's Google News copies are dropped, so readers land on the publisher's own link.
+GN_FALLBACK = {
+    G + "site:arabnews.com+when:1d": "Arab News",
+}
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
 TRUSTED_OUTLETS = {
@@ -271,8 +276,11 @@ def editorial_keep(title, source=""):
 
 
 def reader_safe_title(title):
-    """Whether a headline is safe to present verbatim to an English reader."""
-    return bool(title and not NON_ENGLISH_SCRIPT.search(title))
+    """Whether a headline is safe to present verbatim to an English reader. Paid placements are never news."""
+    return bool(title and not NON_ENGLISH_SCRIPT.search(title) and not SPONSORED.search(title))
+
+
+SPONSORED = re.compile(r"\b(?:sponsored content|sponsored|advertorial|partner content)\s*$", re.I)
 
 
 # Country, institution and actor names only. A Gulf city name or the bare word "Gulf" is not relevance on its own
@@ -593,6 +601,10 @@ def clean(s, n, ellipsis=False):
     return cut.rstrip(" ,;:-") + "…"
 
 
+# Publisher promos inside RSS descriptions, for example Al Arabiya's "follow our Google News channel" line.
+FEED_BOILERPLATE = re.compile(r"For (?:all )?the latest (?:headlines|updates)[^.]{0,80}?(?:follow our|visit our)[^.]{0,80}\.", re.I)
+
+
 def clean_summary(raw, title, n=300):
     s = clean(raw, 1200)
     if not s:
@@ -612,6 +624,7 @@ def clean_summary(raw, title, n=300):
     )
     if title and s.lower().startswith(title.lower()):
         s = s[len(title) :].lstrip(" :-–—")
+    s = FEED_BOILERPLATE.sub(" ", s).strip()
     return clean(s, n, ellipsis=True)
 
 
@@ -681,9 +694,49 @@ def gn_label(src_base):
             else "partisan" if src_base in PARTISAN else "aggregator")
 
 
+def direct_healthy(name, health):
+    """True when every direct feed of this outlet worked on its last attempt."""
+    rows = [health.get(feed_key(f)) or {} for f in FEEDS if f[0] == name]
+    return bool(rows) and all(h.get("lastOk") and not h.get("fails") for h in rows)
+
+
+def wanted(f, health, now):
+    """A Google News fallback is skipped while the outlet's own feed is healthy."""
+    stands_in_for = GN_FALLBACK.get(f[1])
+    return due(f, health, now) and not (stands_in_for and direct_healthy(stands_in_for, health))
+
+
+# Think-tank reports are indexed page by page ("A new security strategy for the Gulf | Conclusion").
+REPORT_SECTION = re.compile(r"\s+\|\s+(?:summary|executive summary|introduction|conclusions?|recommendations|acknowledge?ments|"
+                            r"about the authors?|endnotes|notes|references|bibliography|annex\w*|appendix\w*|foreword|methodology)\s*$", re.I)
+
+
+def prefer_direct(items, direct_ok):
+    """Drop Google News copies of outlets whose own feed delivered in this run."""
+    gn = " (via Google News)"
+    return [x for x in items if not (x["source"].endswith(gn) and x["source"][: -len(gn)] in direct_ok)]
+
+
+def collapse_report_sections(items):
+    """Keep one entry per report when an outlet's report arrives as several section pages."""
+    kept, seen = [], set()
+    for x in items:
+        title = x.get("title") or ""
+        base = REPORT_SECTION.sub("", title)
+        if base == title:
+            kept.append(x)
+            continue
+        key = (norm_src(x.get("source", "").replace(" (via Google News)", "")), title_key(base) or base)
+        if key not in seen:
+            seen.add(key)
+            kept.append({**x, "title": base})
+    return kept
+
+
 def collect(now, health):
     items, reachable = [], 0
-    active = [f for f in FEEDS if due(f, health, now)]
+    direct_ok = set()
+    active = [f for f in FEEDS if wanted(f, health, now)]
     with ThreadPoolExecutor(16) as ex:
         for f, entries, error in ex.map(get, active):
             name, url, label, grade = f[:4]
@@ -692,6 +745,8 @@ def collect(now, health):
             if entries is None:
                 continue
             reachable += 1
+            if name != "GN":
+                direct_ok.add(name)
             open_query = name == "GN" and "site:" not in url
             keep = keep or (ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
             cut = now - timedelta(hours=keep)
@@ -740,7 +795,7 @@ def collect(now, health):
                     **({"gnSite": True} if name == "GN" and not open_query else {}),
                     **({"keepHours": keep} if keep != KEEP_HOURS else {}),
                 })
-    return items, reachable, len(active)
+    return prefer_direct(items, direct_ok), reachable, len(active)
 
 
 STOP = set("""a an the and or of to in on for with by at from as is are was were be been has have had will would
@@ -1457,7 +1512,7 @@ def refresh_headlines():
     new, reachable, attempted = collect(now, health)
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
-    items = merge(allowed_new, allowed_old, now) if reachable else [
+    items = collapse_report_sections(merge(allowed_new, allowed_old, now)) if reachable else [
         item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
         and not off_topic(item.get("url", ""), item.get("title", ""))
     ]

@@ -249,6 +249,48 @@ class FeedConfig(unittest.TestCase):
             self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
 
 
+class DirectFirst(unittest.TestCase):
+    def test_google_news_fallback_runs_only_while_the_direct_feed_fails(self):
+        [fallback] = [f for f in F.FEEDS if F.GN_FALLBACK.get(f[1]) == "Arab News"]
+        [direct] = [f for f in F.FEEDS if f[0] == "Arab News"]
+        healthy = {F.feed_key(direct): {"fails": 0, "lastOk": F.iso(NOW)}}
+        failing = {F.feed_key(direct): {"fails": 3, "lastOk": F.iso(NOW - timedelta(days=2))}}
+        self.assertFalse(F.wanted(fallback, healthy, NOW))
+        self.assertTrue(F.wanted(fallback, failing, NOW))
+        self.assertTrue(F.wanted(fallback, {}, NOW))
+        self.assertTrue(F.wanted(direct, healthy, NOW))
+        for url, name in F.GN_FALLBACK.items():
+            self.assertIn(url, [f[1] for f in F.FEEDS])
+            self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
+
+    def test_google_news_copies_of_a_working_direct_outlet_are_dropped(self):
+        rows = [
+            item("Houthis claim drone attack", "Asharq Al-Awsat", "https://english.aawsat.com/1"),
+            item("Houthis claim drone attack", "Asharq Al-Awsat (via Google News)", "https://news.google.com/rss/articles/a"),
+            item("Gulf markets mixed", "Reuters (via Google News)", "https://news.google.com/rss/articles/b"),
+        ]
+        kept = F.prefer_direct(rows, {"Asharq Al-Awsat"})
+        self.assertEqual([r["url"] for r in kept], ["https://english.aawsat.com/1", "https://news.google.com/rss/articles/b"])
+
+    def test_a_report_published_page_by_page_is_listed_once(self):
+        rows = [
+            item("A new security strategy for the Gulf Arab states | Conclusion", "Chatham House (via Google News)", "https://g/1"),
+            item("A new security strategy for the Gulf Arab states | Acknowledgments", "Chatham House (via Google News)", "https://g/2"),
+            item("A new security strategy for the Gulf Arab states | Summary", "Chatham House (via Google News)", "https://g/3"),
+            item("Iran talks resume | Reuters", "Reuters", "https://r/1"),
+        ]
+        kept = F.collapse_report_sections(rows)
+        self.assertEqual([r["title"] for r in kept], ["A new security strategy for the Gulf Arab states", "Iran talks resume | Reuters"])
+
+    def test_paid_placements_and_publisher_promos_are_removed(self):
+        self.assertFalse(F.reader_safe_title("No Torah on Christmas Eve. Here's why. - Sponsored Content"))
+        self.assertTrue(F.reader_safe_title("Saudi sponsored talks resume in Jeddah"))
+        summary = F.clean_summary("The IMF said exports were at zero. For all the latest headlines, follow our Google News "
+                                  "channel online or via the app. Inflation is above 80 percent.", "IMF on Iran")
+        self.assertNotIn("Google News", summary)
+        self.assertIn("Inflation is above 80 percent", summary)
+
+
 class Freshness(unittest.TestCase):
     def test_atom_uses_original_publication_and_article_url(self):
         [row] = F.parse(b'''<feed xmlns="http://www.w3.org/2005/Atom">
