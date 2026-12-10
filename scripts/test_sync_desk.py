@@ -94,5 +94,76 @@ class MergeAnalysis(unittest.TestCase):
         })
 
 
+class PartialCollections(unittest.TestCase):
+    """A newer candidate that is missing, empties or mangles a collection must not wipe the published one."""
+
+    def published(self):
+        current = doc("2026-12-04T05:00:00Z", {"iraq": 3})
+        current["cols"].update({
+            "news": [["n1", {"t": "Headline"}]],
+            "tv": [["now", {"channels": {"BBC": {"lead": "x"}}}]],
+            "regwire": [["r1", {"title": "Reg item"}]],
+            "briefs": [["2026-12-04", {"bottomLine": "Brief"}]],
+            "markets": [["gulf", {"asOf": "4 Dec 2026", "indices": [1]}]],
+            "context": [["theatres", {"asOf": "27 Nov 2026", "theatres": {"gulf": {"deskView": "Kept"}}}]],
+        })
+        return current
+
+    def test_missing_collections_keep_prior_data(self):
+        incoming = doc("2026-12-05T05:00:00Z", {"iraq": 4})
+        merged = sync_desk.merge_desk(self.published(), incoming)
+        for key in ("news", "tv", "regwire", "briefs", "markets"):
+            self.assertEqual(merged["cols"][key], self.published()["cols"][key], key)
+        self.assertEqual(dict(merged["cols"]["context"])["theatres"]["theatres"]["gulf"]["deskView"], "Kept")
+        self.assertEqual(merged["asOf"], "2026-12-05T05:00:00Z")
+        self.assertEqual(merged["cols"]["snapshot"][0][1]["theatres"]["iraq"]["level"], 4)
+
+    def test_empty_or_malformed_collections_keep_prior_data(self):
+        incoming = doc("2026-12-05T05:00:00Z", {"iraq": 4})
+        incoming["cols"].update({"news": [], "tv": "oops", "regwire": None, "briefs": [["bad"]],
+                                 "markets": {"not": "rows"}, "context": [["theatres", "broken"]]})
+        merged = sync_desk.merge_desk(self.published(), incoming)
+        for key in ("news", "tv", "regwire", "briefs", "markets"):
+            self.assertEqual(merged["cols"][key], self.published()["cols"][key], key)
+        self.assertEqual(dict(merged["cols"]["context"])["theatres"]["theatres"]["gulf"]["deskView"], "Kept")
+
+    def test_a_usable_newer_collection_still_replaces_the_old_one(self):
+        incoming = doc("2026-12-05T05:00:00Z", {"iraq": 4})
+        incoming["cols"]["news"] = [["n2", {"t": "Newer"}]]
+        merged = sync_desk.merge_desk(self.published(), incoming)
+        self.assertEqual(merged["cols"]["news"], [["n2", {"t": "Newer"}]])
+
+    def test_older_candidate_fills_a_collection_the_published_desk_lacks(self):
+        current = doc("2026-12-05T05:00:00Z", {})
+        incoming = doc("2026-12-04T05:00:00Z", {})
+        incoming["cols"]["tv"] = [["now", {"channels": {}}]]
+        merged = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(merged["asOf"], "2026-12-05T05:00:00Z")
+        self.assertEqual(merged["cols"]["tv"], [["now", {"channels": {}}]])
+
+    def test_published_desk_without_usable_cols_does_not_crash(self):
+        for bad in ({"asOf": "2026-12-01T00:00:00Z"}, {"asOf": "2026-12-01T00:00:00Z", "cols": []}):
+            merged = sync_desk.merge_desk(bad, doc("2026-12-05T05:00:00Z", {"iraq": 4}))
+            self.assertEqual(merged["cols"]["snapshot"][0][1]["theatres"]["iraq"]["level"], 4)
+
+    def test_main_keeps_main_when_candidate_is_only_partial(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = os.getcwd()
+            os.chdir(d)
+            try:
+                os.makedirs("data")
+                json.dump(self.published(), open("data/desk.json", "w"))
+                cand = doc("2026-12-05T05:00:00Z", {"iraq": 3})
+                cand["cols"]["news"] = []
+                json.dump(cand, open("cand.json", "w"))
+                sys.argv = ["sync_desk.py", "cand.json"]
+                sync_desk.main()
+                out = json.load(open("data/desk.json"))
+                self.assertEqual(out["cols"]["news"], [["n1", {"t": "Headline"}]])
+                self.assertEqual(out["cols"]["tv"], self.published()["cols"]["tv"])
+            finally:
+                os.chdir(old)
+
+
 if __name__ == "__main__":
     unittest.main()

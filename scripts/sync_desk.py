@@ -30,8 +30,7 @@ def _parse_ts(val):
 
 def _latest_ts(doc):
     stamps = [_parse_ts(doc.get("asOf"))]
-    cols = doc.get("cols") or {}
-    snap_rows = cols.get("snapshot") or []
+    snap_rows = _cols(doc).get("snapshot") or []
     if snap_rows and isinstance(snap_rows[0], list) and len(snap_rows[0]) > 1 and isinstance(snap_rows[0][1], dict):
         stamps.append(_parse_ts(snap_rows[0][1].get("updated")))
     valid = [t for t in stamps if t is not None]
@@ -81,20 +80,52 @@ def _merge_context(old, new, envelope_newer):
                           "theatres": theatres}]]
 
 
+KEYED_MERGE = ("scenarios", "scorecards", "profiles", "markets")
+
+
+def _rows(value):
+    """A collection is a list of [key, object] rows. Anything else counts as absent."""
+    if not isinstance(value, list):
+        return []
+    return [row for row in value if isinstance(row, list) and len(row) == 2 and isinstance(row[0], str) and isinstance(row[1], dict)]
+
+
+def _cols(doc):
+    cols = doc.get("cols") if isinstance(doc, dict) else None
+    return cols if isinstance(cols, dict) else {}
+
+
 def merge_desk(current, incoming):
+    """Merge a candidate desk into the published one, collection by collection.
+
+    The newer envelope wins for most collections, but a collection that is missing, empty or malformed on the
+    winning side never wipes the other side's published rows. Scenarios, scorecards, profiles, markets and
+    context are merged row by row with their own date rules.
+    """
     envelope_newer = _latest_ts(incoming) > _latest_ts(current)
+    old, new = _cols(current), _cols(incoming)
+    preferred, other = (new, old) if envelope_newer else (old, new)
     merged = deepcopy(incoming if envelope_newer else current)
-    cols = merged["cols"]
-    old, new = current["cols"], incoming["cols"]
-    for key in ("scenarios", "scorecards", "profiles", "markets"):
-        if key in old or key in new:
+    cols = merged["cols"] = {}
+    for key in dict.fromkeys([*preferred, *other]):
+        use = preferred if _rows(preferred.get(key)) or not _rows(other.get(key)) else other
+        cols[key] = deepcopy(use[key] if key in use else other[key])
+    for key in KEYED_MERGE:
+        if _rows(old.get(key)) or _rows(new.get(key)):
             rule = _complete_scorecard if key == "scorecards" else None
-            cols[key] = _merge_rows(old.get(key, []), new.get(key, []), envelope_newer, rule)
-    if "context" in old or "context" in new:
-        cols["context"] = _merge_context(dict(old.get("context", [])).get("theatres", {}),
-                                         dict(new.get("context", [])).get("theatres", {}),
-                                         envelope_newer)
+            cols[key] = _merge_rows(_rows(old.get(key)), _rows(new.get(key)), envelope_newer, rule)
+    old_context, new_context = dict(_rows(old.get("context"))), dict(_rows(new.get("context")))
+    if old_context or new_context:
+        merged_context = _merge_context(_theatres_of(old_context), _theatres_of(new_context), envelope_newer)
+        if merged_context:
+            cols["context"] = merged_context
     return merged
+
+
+def _theatres_of(context):
+    value = context.get("theatres")
+    theatres = value.get("theatres") if isinstance(value, dict) else None
+    return {"theatres": theatres if isinstance(theatres, dict) else {}, "asOf": value.get("asOf") if isinstance(value, dict) else None}
 
 
 def _snap_theatres(doc):
@@ -190,6 +221,8 @@ def main():
 
     with open(MAIN_PATH, encoding="utf8") as source:
         cur = json.load(source)
+    if not isinstance(cur, dict):
+        cur = {}
     merged = merge_desk(cur, cand)
     moved = stamp_level_changes(cur, merged)
     report_review_dates(merged)
