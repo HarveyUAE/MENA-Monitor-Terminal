@@ -467,5 +467,46 @@ class WireIntelligence(unittest.TestCase):
         json.dumps(events)
 
 
+class Hardening(unittest.TestCase):
+    def test_title_hold_withholds_mirror_copies(self):
+        key = F.title_key("Tanker attacked near Hormuz, crew evacuated - Reuters")
+        holds = F.Holds({"https://a.example/x"}, {key})
+        self.assertFalse(F.news_url_allowed({"url": "https://news.google.com/rss/articles/CBMi123",
+                                             "title": "Tanker attacked near Hormuz, crew evacuated - Gulf News"}, holds))
+        self.assertTrue(F.news_url_allowed({"url": "https://b.example/y", "title": "Unrelated headline about markets today"}, holds))
+
+    def test_casualty_count_ignores_ages(self):
+        self.assertEqual(F.casualty_count("Three sisters aged 35, 25 and 19 were killed in a crash"), 0)
+        self.assertEqual(F.casualty_count("19 killed in strike"), 19)
+
+    def test_transitional_is_not_shipping(self):
+        import re
+        pattern = dict(F.TAGS)["Shipping"]
+        self.assertIsNone(re.search(pattern, "Syria's Transitional Justice Court rules", re.I))
+        self.assertIsNotNone(re.search(pattern, "Tankers transit the strait", re.I))
+
+    def test_decompression_bomb_is_rejected(self):
+        import gzip
+        bomb = gzip.compress(b"0" * 5_000_000)
+        with self.assertRaises(F.FetchError):
+            F.bounded_decompress(bomb, "gzip", limit=1_000_000)
+        self.assertEqual(F.bounded_decompress(gzip.compress(b"ok"), "gzip"), b"ok")
+        with self.assertRaises(F.FetchError):
+            F.bounded_decompress(b"not gzip", "gzip")
+
+    def test_feed_with_entity_declaration_is_rejected(self):
+        with self.assertRaises(ValueError):
+            F.parse(b'<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "b">]><rss></rss>')
+
+    def test_redirect_to_http_or_private_host_blocked(self):
+        import urllib.error
+        import urllib.request
+        handler = F.SafeRedirect()
+        req = urllib.request.Request("https://a.example/feed")
+        for target in ("http://a.example/feed", "https://127.0.0.1/feed", "file:///etc/passwd"):
+            with self.assertRaises(urllib.error.URLError):
+                handler.redirect_request(req, None, 302, "Found", {}, target)
+
+
 if __name__ == "__main__":
     unittest.main()

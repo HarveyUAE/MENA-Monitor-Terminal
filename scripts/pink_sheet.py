@@ -7,6 +7,14 @@ from datetime import date, datetime
 from xml.etree import ElementTree as XML
 from zipfile import ZipFile
 
+MAX_MEMBER_BYTES = 40_000_000  # a workbook part larger than this once unzipped is refused
+
+
+def read_member(workbook, name):
+    if workbook.getinfo(name).file_size > MAX_MEMBER_BYTES:
+        raise ValueError(f"{name} is too large")
+    return workbook.read(name)
+
 PAGE = "https://www.worldbank.org/en/research/commodity-markets"
 LINK = re.compile(r'https://thedocs\.worldbank\.org/en/doc/[a-zA-Z0-9-]+/related/CMO-Historical-Data-Monthly\.xlsx')
 BENCHMARKS = {
@@ -45,21 +53,21 @@ def cell_value(cell, strings):
 
 def monthly_prices(body, start, today):
     with ZipFile(io.BytesIO(body)) as workbook:
-        index = XML.fromstring(workbook.read("xl/workbook.xml"))
+        index = XML.fromstring(read_member(workbook, "xl/workbook.xml"))
         sheet = next((node for node in index.findall(".//{*}sheet") if node.get("name") == "Monthly Prices"), None)
         if sheet is None:
             raise ValueError("Monthly Prices worksheet missing")
         relation = sheet.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
-        relations = XML.fromstring(workbook.read("xl/_rels/workbook.xml.rels"))
+        relations = XML.fromstring(read_member(workbook, "xl/_rels/workbook.xml.rels"))
         target = next((node.get("Target") for node in relations if node.get("Id") == relation), "")
         path = posixpath.normpath(posixpath.join("xl", target)) if not target.startswith("/") else target.lstrip("/")
         if not path.startswith("xl/worksheets/"):
             raise ValueError("Unexpected worksheet path")
         strings = []
         if "xl/sharedStrings.xml" in workbook.namelist():
-            shared = XML.fromstring(workbook.read("xl/sharedStrings.xml"))
+            shared = XML.fromstring(read_member(workbook, "xl/sharedStrings.xml"))
             strings = ["".join(node.text or "" for node in entry.findall(".//{*}t")) for entry in shared]
-        prices = XML.fromstring(workbook.read(path))
+        prices = XML.fromstring(read_member(workbook, path))
 
     def columns(row):
         return {cell.get("r").rstrip("0123456789"): cell_value(cell, strings)

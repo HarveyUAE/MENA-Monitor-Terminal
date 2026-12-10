@@ -11,8 +11,11 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urljoin, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from xml.etree import ElementTree
+
+from fetch_feeds import held_news_urls, news_url_allowed
+from safe_http import open_url, read_capped
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -271,16 +274,13 @@ def publication(publisher, raw):
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html, application/rss+xml, application/xml"})
-    with urlopen(request, timeout=12) as response:
+    with open_url(request, timeout=12) as response:
         if not publisher_url(url, response.geturl()):
             raise ValueError("unexpected publisher redirect")
-        body = response.read(MAX_BYTES + 1)
-    if len(body) > MAX_BYTES:
-        raise ValueError("publisher response too large")
-    return body
+        return read_capped(response, MAX_BYTES)
 
 
-def collect_publisher(publisher, previous_items, previous_source, now, read=fetch):
+def collect_publisher(publisher, previous_items, previous_source, now, read=fetch, holds=frozenset()):
     state = {"name": publisher.name, "url": publisher.url, "description": publisher.description}
     if not publisher.adapter:
         return {**state, "status": "directory", "count": 0}, []
@@ -295,7 +295,7 @@ def collect_publisher(publisher, previous_items, previous_source, now, read=fetc
         successful = True
     except (OSError, ValueError, ElementTree.ParseError) as exc:
         print(f"{publisher.name}: {type(exc).__name__}: {exc}")
-    by_url = {item["url"].rstrip("/"): item for item in previous_items + published}
+    by_url = {item["url"].rstrip("/"): item for item in previous_items + published if news_url_allowed(item, holds)}
     window_start = (now - MAX_AGE).date().isoformat()
     window_end = now.date().isoformat()
     items = sorted(
@@ -309,8 +309,9 @@ def collect_publisher(publisher, previous_items, previous_source, now, read=fetc
     return state, items
 
 
-def update(path, now=None):
+def update(path, now=None, holds=None):
     now = now or datetime.now(timezone.utc).replace(microsecond=0)
+    holds = held_news_urls() if holds is None else holds
     try:
         previous = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -320,7 +321,7 @@ def update(path, now=None):
 
     def collect(publisher):
         rows = [row for row in previous_items if row["org"] == publisher.name]
-        return collect_publisher(publisher, rows, previous_sources.get(publisher.name, {}), now)
+        return collect_publisher(publisher, rows, previous_sources.get(publisher.name, {}), now, holds=holds)
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(collect, PUBLISHERS))

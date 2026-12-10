@@ -9,8 +9,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urljoin
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from zoneinfo import ZoneInfo
+
+from safe_http import open_url, read_capped
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "calendar.json"
@@ -41,8 +43,8 @@ def plain(fragment):
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 (MENA Monitor calendar; https://harveyuae.github.io/MENA-Monitor-Terminal/)"})
-    with urlopen(request, timeout=12) as response:
-        return response.read(2_000_000).decode(response.headers.get_content_charset() or "utf-8", "replace")
+    with open_url(request, timeout=12) as response:
+        return read_capped(response, 2_000_000).decode(response.headers.get_content_charset() or "utf-8", "replace")
 
 
 def event(event_id, day, title, source, url, theatre, context, *, status="confirmed", relevance="high"):

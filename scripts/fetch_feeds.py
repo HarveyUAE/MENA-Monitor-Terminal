@@ -2,12 +2,17 @@
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
 Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
-import argparse, gzip, hashlib, html, json, math, os, re, sys, urllib.request, zlib
+import argparse, hashlib, html, json, math, os, re, sys
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atomic_io import write_json  # noqa: E402
+from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
+                       _public_host, bounded_decompress, fetch_bytes)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_OUT = os.path.join(ROOT, "data", "feed.json")
@@ -180,6 +185,7 @@ RELIABLE = {
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
 SRC_ALIAS = {
+    "International Monetary Fund | IMF": "IMF",
     "Crude Oil Prices Today | OilPrice.com": "OilPrice",
     "www.thenationalnews.com": "The National",
     "Al Jazeera": "Al Jazeera English",
@@ -324,7 +330,7 @@ THEATRES = [
 ]
 TAGS = [
     ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
-    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
+    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transits?|transiting|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
     ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b"),
@@ -505,22 +511,9 @@ def classify_theatre(title, desc):
 
 
 def fetch(url, timeout=25):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": UA,
-            "Accept-Encoding": "gzip, deflate",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read(8_000_000)
-        enc = r.headers.get("Content-Encoding", "")
-    if enc == "gzip":
-        data = gzip.decompress(data)
-    elif enc == "deflate":
-        data = zlib.decompress(data)
-    return data
+    """Download a feed or page: public http(s) hosts only (also across redirects), size capped before and after decompression."""
+    return fetch_bytes(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip, deflate",
+                                     "Accept-Language": "en-US,en;q=0.9"}, timeout=timeout)
 
 
 def tag(e):
@@ -528,6 +521,9 @@ def tag(e):
 
 
 def parse(data):
+    head = data[:4096].lower() if isinstance(data, (bytes, bytearray)) else str(data)[:4096].lower().encode()
+    if b"<!doctype" in head or b"<!entity" in head:
+        raise ValueError("DTD and entity declarations are not accepted in feeds")
     root = ET.fromstring(data)
     if tag(root.tag).lower() not in {"rss", "feed", "rdf"}:
         raise ValueError("Not an RSS or Atom feed")
@@ -862,12 +858,41 @@ def canonical_url(value):
         return ""
 
 
+class Holds(set):
+    """Held URLs, plus hashed titles so a mirror of a held story (e.g. a Google News copy) is withheld too."""
+
+    def __init__(self, urls=(), titles=()):
+        super().__init__(urls)
+        self.titles = set(titles)
+
+
+def title_key(title):
+    """Stable hash of a headline without its trailing publisher credit; empty for very short titles."""
+    text = re.sub(r"\s+[-|–—]\s+[^-|–—]{2,60}$", "", str(title or ""))
+    text = re.sub(r"[^a-z0-9\u0600-\u06ff]+", "", text.lower())
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16] if len(text) >= 12 else ""
+
+
 def held_news_urls():
     """Read operator-only holds injected by the scheduled workflows."""
     values = json.loads(os.environ.get("MENA_HELD_NEWS_URLS") or "[]")
     if not isinstance(values, list) or not all(isinstance(url, str) and moderation_url(url) for url in values):
         raise ValueError("Invalid MENA_HELD_NEWS_URLS")
-    return {moderation_url(url) for url in values}
+    urls = {moderation_url(url) for url in values}
+    titles = set()
+    if urls:
+        try:
+            with open(FEED_OUT, encoding="utf8") as source:
+                published = json.load(source)
+            titles.update(k for k in published.get("heldTitleKeys", []) if isinstance(k, str))
+            for item in published.get("items", []):
+                key = moderation_url(item.get("url"))
+                if key in urls or key.split("#", 1)[0] in urls:
+                    titles.add(title_key(item.get("title")))
+        except (OSError, ValueError, AttributeError):
+            pass
+        titles.discard("")
+    return Holds(urls, titles)
 
 
 def moderation_url(url):
@@ -878,7 +903,24 @@ def moderation_url(url):
 
 def news_url_allowed(item, holds):
     key = moderation_url(item.get("url"))
-    return key not in holds and key.split("#", 1)[0] not in holds
+    if key in holds or key.split("#", 1)[0] in holds:
+        return False
+    titles = getattr(holds, "titles", None)
+    return not (titles and title_key(item.get("title")) in titles)
+
+
+def mentions_held(value, holds):
+    """True when any object with a "url" anywhere inside ``value`` is held. Used to withdraw published
+    documents (drafts, level checks, desk rows) that cite a story which was held after they were written."""
+    if not holds:
+        return False
+    if isinstance(value, dict):
+        if isinstance(value.get("url"), str) and not news_url_allowed(value, holds):
+            return True
+        return any(mentions_held(item, holds) for item in value.values())
+    if isinstance(value, list):
+        return any(mentions_held(item, holds) for item in value)
+    return False
 
 
 def reporting_origin(source, desc):
@@ -1096,6 +1138,9 @@ def casualty_count(text):
     best = 0
     for m in CASUALTY_COUNT.finditer(text or ""):
         raw = m.group(1) or m.group(2) or m.group(3) or ""
+        # A number that is an age or part of a list of ages ("aged 35, 25 and 19 were killed") is not a toll.
+        if m.group(2) and re.search(r"(?:\bages?d?\b|\band|,)\s*$", (text or "")[max(0, m.start(2) - 14):m.start(2)], re.I):
+            continue
         try:
             best = max(best, int(raw.replace(",", "")))
         except ValueError:
@@ -1308,14 +1353,14 @@ def refresh_headlines():
         events = enrich(items, now)
     except Exception as e:  # tagging is additive: never fail the wire because of it
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
-        events = previous.get("events") or []
+        events = [] if holds else previous.get("events") or []  # never republish unfiltered events during a hold
         for x in items:
             x.pop("_toks", None)
             x.pop("_ts", None)
     checked = iso(datetime.now(timezone.utc))
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
-    healthy = attempted and reachable * 2 >= attempted
+    healthy = attempted and reachable * 2 >= attempted and reachable * 4 >= len(FEEDS)
     feed = {
         "updated": checked if items != old else previous.get("updated"),
         "checkedAt": checked,
@@ -1323,6 +1368,7 @@ def refresh_headlines():
         "sources": {"reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
                     "resting": [{"name": n, "until": u} for n, u in resting]},
         "curatedOnly": bool(holds),
+        "heldTitleKeys": sorted(getattr(holds, "titles", ())),
         "latestPublishedAt": max((x["t"] for x in items if (published := to_utc(x.get("t"))) and published <= now), default=None),
         "latestFirstSeenAt": max((x["firstSeenAt"] for x in items if x.get("firstSeenAt")), default=None),
         "stories": len({x.get("story") for x in items}),
@@ -1331,8 +1377,7 @@ def refresh_headlines():
         "events": events,
         "items": items,
     }
-    with open(FEED_OUT, "w", encoding="utf8") as f:
-        json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
+    write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "
           f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")
     for n, u in resting:

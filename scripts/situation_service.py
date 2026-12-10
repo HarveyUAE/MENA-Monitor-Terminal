@@ -3,6 +3,8 @@
 import json
 import os
 import shutil
+import signal
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,10 +35,17 @@ def update_forever():
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 10  # drop idle/slow connections (Slowloris)
+
     def do_GET(self):
         if self.path == "/health":
-            payload = b'{"status":"ok"}\n'
-            status = 200
+            try:
+                age = time.time() - SNAPSHOT.stat().st_mtime
+                ok = age < INTERVAL * 6 + 600
+            except OSError:
+                ok = True  # still awaiting first snapshot; the seed copy covers this
+            payload = b'{"status":"ok"}\n' if ok else b'{"status":"stale"}\n'
+            status = 200 if ok else 503
         elif self.path.split("?", 1)[0] == "/situation.json":
             try:
                 payload = SNAPSHOT.read_bytes()
@@ -50,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(payload)))
-        self.send_header("Cache-Control", "public, max-age=30" if status == 200 else "no-store")
+        self.send_header("Cache-Control", "public, max-age=30" if status == 200 and self.path != "/health" else "no-store")
         self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
@@ -75,6 +84,7 @@ def main():
     if not SNAPSHOT.exists() and seed.exists():
         shutil.copyfile(seed, SNAPSHOT)
     threading.Thread(target=update_forever, daemon=True).start()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     with ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Handler) as server:
         server.serve_forever()
 

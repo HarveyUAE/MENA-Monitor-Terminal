@@ -6,6 +6,10 @@ import sys
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atomic_io import write_json  # noqa: E402
+from fetch_feeds import held_news_urls, mentions_held, news_url_allowed  # noqa: E402
+
 MAIN_PATH = "data/desk.json"
 HISTORY_PATH = "data/level-history.json"
 HISTORY_DAYS = 180
@@ -27,8 +31,7 @@ def _parse_ts(val):
 
 def _latest_ts(doc):
     stamps = [_parse_ts(doc.get("asOf"))]
-    cols = doc.get("cols") or {}
-    snap_rows = cols.get("snapshot") or []
+    snap_rows = _cols(doc).get("snapshot") or []
     if snap_rows and isinstance(snap_rows[0], list) and len(snap_rows[0]) > 1 and isinstance(snap_rows[0][1], dict):
         stamps.append(_parse_ts(snap_rows[0][1].get("updated")))
     valid = [t for t in stamps if t is not None]
@@ -78,20 +81,80 @@ def _merge_context(old, new, envelope_newer):
                           "theatres": theatres}]]
 
 
+KEYED_MERGE = ("scenarios", "scorecards", "profiles", "markets")
+
+
+def _rows(value):
+    """A collection is a list of [key, object] rows. Anything else counts as absent."""
+    if not isinstance(value, list):
+        return []
+    return [row for row in value if isinstance(row, list) and len(row) == 2 and isinstance(row[0], str) and isinstance(row[1], dict)]
+
+
+def _cols(doc):
+    cols = doc.get("cols") if isinstance(doc, dict) else None
+    return cols if isinstance(cols, dict) else {}
+
+
 def merge_desk(current, incoming):
+    """Merge a candidate desk into the published one, collection by collection.
+
+    The newer envelope wins for most collections, but a collection that is missing, empty or malformed on the
+    winning side never wipes the other side's published rows. Scenarios, scorecards, profiles, markets and
+    context are merged row by row with their own date rules.
+    """
     envelope_newer = _latest_ts(incoming) > _latest_ts(current)
+    old, new = _cols(current), _cols(incoming)
+    preferred, other = (new, old) if envelope_newer else (old, new)
     merged = deepcopy(incoming if envelope_newer else current)
-    cols = merged["cols"]
-    old, new = current["cols"], incoming["cols"]
-    for key in ("scenarios", "scorecards", "profiles", "markets"):
-        if key in old or key in new:
+    cols = merged["cols"] = {}
+    for key in dict.fromkeys([*preferred, *other]):
+        use = preferred if _rows(preferred.get(key)) or not _rows(other.get(key)) else other
+        cols[key] = deepcopy(use[key] if key in use else other[key])
+    for key in KEYED_MERGE:
+        if _rows(old.get(key)) or _rows(new.get(key)):
             rule = _complete_scorecard if key == "scorecards" else None
-            cols[key] = _merge_rows(old.get(key, []), new.get(key, []), envelope_newer, rule)
-    if "context" in old or "context" in new:
-        cols["context"] = _merge_context(dict(old.get("context", [])).get("theatres", {}),
-                                         dict(new.get("context", [])).get("theatres", {}),
-                                         envelope_newer)
+            cols[key] = _merge_rows(_rows(old.get(key)), _rows(new.get(key)), envelope_newer, rule)
+    old_context, new_context = dict(_rows(old.get("context"))), dict(_rows(new.get("context")))
+    if old_context or new_context:
+        merged_context = _merge_context(_theatres_of(old_context), _theatres_of(new_context), envelope_newer)
+        if merged_context:
+            cols["context"] = merged_context
     return merged
+
+
+def _theatres_of(context):
+    value = context.get("theatres")
+    theatres = value.get("theatres") if isinstance(value, dict) else None
+    return {"theatres": theatres if isinstance(theatres, dict) else {}, "asOf": value.get("asOf") if isinstance(value, dict) else None}
+
+
+ITEM_COLLECTIONS = ("news", "research", "regwire")
+DOCUMENT_COLLECTIONS = ("briefs", "reports")
+
+
+def apply_holds(doc, holds):
+    """Remove rows that cite a held URL from the desk before it is published.
+
+    News, research and regulatory-wire rows are dropped one by one. A brief or deep dive that cites a held
+    URL anywhere is withheld whole, because its text may be built on the held story. Returns the rows removed.
+    """
+    removed = 0
+    cols = _cols(doc)
+    if not holds:
+        return removed
+    for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
+        rows = cols.get(key)
+        if not isinstance(rows, list):
+            continue
+        if key in ITEM_COLLECTIONS:
+            keep = [row for row in rows if not (isinstance(row, list) and len(row) == 2 and isinstance(row[1], dict)
+                                                and not news_url_allowed(row[1], holds))]
+        else:
+            keep = [row for row in rows if not mentions_held(row, holds)]
+        removed += len(rows) - len(keep)
+        cols[key] = keep
+    return removed
 
 
 def _snap_theatres(doc):
@@ -148,8 +211,7 @@ def record_level_history(doc, path=HISTORY_PATH, now=None):
     changes = sorted((row for row in rows.values() if (_parse_ts(row.get("at")) or now) >= cutoff),
                      key=lambda row: row.get("at", ""), reverse=True)
     if changes != old or not os.path.exists(path):
-        with open(path, "w", encoding="utf8") as output:
-            json.dump({"version": 1, "changes": changes}, output, ensure_ascii=False, indent=1)
+        write_json(path, {"version": 1, "changes": changes}, indent=1, newline=False)
 
 
 def report_review_dates(doc, now=None):
@@ -164,32 +226,52 @@ def report_review_dates(doc, now=None):
         print(f"{prefix}{title} assessment date: {value or 'unavailable'}")
 
 
+def enforce_holds_on_main(holds):
+    """Apply the holds to the already published desk, so a hold takes effect even when no candidate arrives."""
+    if not holds or not os.path.exists(MAIN_PATH):
+        return 0
+    with open(MAIN_PATH, encoding="utf8") as source:
+        cur = json.load(source)
+    removed = apply_holds(cur, holds) if isinstance(cur, dict) else 0
+    if removed:
+        write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)
+        print(f"Held URLs: removed {removed} row(s) from data/desk.json.")
+    return removed
+
+
 def main():
+    holds = held_news_urls()
     if len(sys.argv) < 2:
         print("Usage: sync_desk.py <candidate_desk_json>", file=sys.stderr)
         return 0
     cand_path = sys.argv[1]
     if not os.path.exists(cand_path) or os.path.getsize(cand_path) == 0:
         print("Candidate desk.json missing or empty; keeping main.")
+        enforce_holds_on_main(holds)
         return 0
     try:
         with open(cand_path, encoding="utf8") as source:
             cand = json.load(source)
     except Exception as e:
         print(f"Candidate desk.json invalid JSON ({e}); keeping main.")
+        enforce_holds_on_main(holds)
         return 0
-    if not isinstance(cand, dict) or "cols" not in cand:
+    if not isinstance(cand, dict) or not isinstance(cand.get("cols"), dict):
         print("Candidate desk.json missing 'cols'; keeping main.")
+        enforce_holds_on_main(holds)
         return 0
     if not os.path.exists(MAIN_PATH):
-        with open(MAIN_PATH, "w", encoding="utf8") as output:
-            json.dump(cand, output, ensure_ascii=False, separators=(",", ":"))
+        apply_holds(cand, holds)
+        write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)
         print("Initialized data/desk.json from candidate.")
         return 0
 
     with open(MAIN_PATH, encoding="utf8") as source:
         cur = json.load(source)
+    if not isinstance(cur, dict):
+        cur = {}
     merged = merge_desk(cur, cand)
+    apply_holds(merged, holds)
     moved = stamp_level_changes(cur, merged)
     report_review_dates(merged)
     record_level_history(merged)
@@ -198,8 +280,7 @@ def main():
         return 0
     if moved:
         print(f"Theatre level changes recorded: {moved}.")
-    with open(MAIN_PATH, "w", encoding="utf8") as output:
-        json.dump(merged, output, ensure_ascii=False, separators=(",", ":"))
+    write_json(MAIN_PATH, merged, separators=(",", ":"), newline=False)
     print(f"Synced analysis from candidate ({_latest_ts(cand).isoformat()}).")
     return 0
 

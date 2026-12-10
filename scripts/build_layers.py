@@ -9,6 +9,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from safe_http import open_url, read_capped  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CABLES = "https://www.submarinecablemap.com/api/v3/cable/cable-geo.json"
 # Longitude/latitude box covering the Maghreb to Iran and the Horn of Africa.
@@ -31,8 +34,8 @@ def simplify(line):
 
 def build_cables():
     request = urllib.request.Request(CABLES, headers={"User-Agent": "mena-risk-terminal/1.0"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        data = json.load(response)
+    with open_url(request, timeout=60) as response:
+        data = json.loads(read_capped(response, 20_000_000))
     features = []
     for feature in data.get("features", []):
         geometry = feature.get("geometry") or {}

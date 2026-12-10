@@ -712,7 +712,7 @@ li.ts-stale { align-self: center; }
 .te-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .te-row a:hover { text-decoration: underline; }
 .te-meta { color: var(--mute); font-variant-numeric: tabular-nums lining-nums; }
-.nav-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--bad); color: #fff; font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums; line-height: 16px; text-align: center; }
+.nav-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--bad); color: light-dark(#fff, #1a0606); font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums; line-height: 16px; text-align: center; }
 .terminal-menu .my-pop { position: absolute; inset: calc(100% + 5px) 0 auto auto; z-index: 40; display: grid; min-width: 11rem; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius, 3px); box-shadow: 0 10px 28px #0003; }
 .my-pop a { padding: 7px 9px; color: var(--ink); text-decoration: none; border-radius: var(--radius, 3px); }
 .my-pop a:hover, .my-pop a[aria-current] { background: var(--panel2); color: var(--data); }
@@ -892,3 +892,4 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--font-data); white-space: nowrap; }
 .be-row { grid-template-columns: 7.5rem minmax(0, 1fr) 11rem; }
 @media (max-width: 760px) { .today-status.today-trust { block-size: 28px; min-block-size: 28px; align-items: center; overflow-y: hidden; } }
+.ts-box { position: fixed; inset: auto 12px 12px auto; z-index: 60; }

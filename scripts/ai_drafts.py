@@ -12,6 +12,7 @@ Citations must point at real reports and text is length-limited. Situation draft
 evidence version. The dashboard insights have a short expiry.
 """
 import argparse
+import http.client
 import json
 import os
 import re
@@ -22,7 +23,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
+from safe_http import open_url, read_capped
+from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS = (
@@ -85,12 +87,12 @@ def post_json(url, payload, headers, timeout=90):
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
                                      headers={"Content-Type": "application/json", **headers})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8"))
+        with open_url(request, timeout=timeout) as response:
+            return json.loads(read_capped(response, 8_000_000).decode("utf-8"))
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:300]
         raise DraftError(f"HTTP {error.code}: {detail}") from None
-    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError, http.client.HTTPException) as error:
         raise DraftError(f"{type(error).__name__}: {error}") from None
 
 
@@ -154,7 +156,7 @@ class Models:
                 self.calls += 1
                 text, model = reply_text(post_json(OPENROUTER_URL, payload, {
                     "Authorization": f"Bearer {self.openrouter_key}",
-                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}))
+                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=self.timeout))
                 if text.strip():
                     return text, model or self.models[0]
                 errors.append("OpenRouter: empty reply")
@@ -300,6 +302,8 @@ def assessment_prompt(event, context=None):
 
 def valid_assessment(raw, event):
     available = {row["id"] for row in event["reports"]}
+    source_text = " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in event["reports"])
+    allowed_percent = set(percentages(source_text))
     result = {}
     for field in ("what", "why", "watch"):
         line = raw.get(field)
@@ -307,7 +311,9 @@ def valid_assessment(raw, event):
             return None
         text = tidy(line.get("text"))
         refs = line.get("refs", [])
-        if not text or not isinstance(refs, list):
+        if not text or not isinstance(refs, list) or leaks_ids(text):
+            return None
+        if unknown_percentages(text, allowed_percent):
             return None
         refs = [ref for ref in dict.fromkeys(map(str, refs)) if ref in available]
         if field == "what" and not refs:
@@ -316,8 +322,10 @@ def valid_assessment(raw, event):
     return result
 
 
-def update_assessments(situation, store, models, now, limit, desk=None):
+def update_assessments(situation, store, models, now, limit, desk=None, holds=frozenset()):
     entries = store.get("entries", {}) if store.get("version") == 1 else {}
+    situation = {**situation, "events": [event for event in situation.get("events", [])
+                                         if all(news_url_allowed(row, holds) for row in event.get("reports", []))]}
     events = {event["id"]: event for event in situation.get("events", [])}
     # Drop drafts for events that have left the retained window.
     entries = {key: value for key, value in entries.items() if key in events}
@@ -531,17 +539,19 @@ GULF_CHANNELS = {"energy", "shipping", "capital", "security"}
 DUBAI = timezone(timedelta(hours=4))
 
 
-def brief_sources(feed, situation, now):
+def brief_sources(feed, situation, now, holds=frozenset()):
     cutoff = now - timedelta(hours=24)
     items = []
     for row in situation.get("events", []):
+        if any(not news_url_allowed(r, holds) for r in row.get("reports", [])):
+            continue
         lead = next((r for r in row["reports"] if r["id"] == row["leadId"]), row["reports"][0])
         if (parse_time(row["latestReportAt"]) or cutoff) > cutoff:
             items.append({"title": row["title"], "url": lead["url"], "publisher": lead["publisher"],
                           "time": row["latestReportAt"], "note": lead.get("excerpt", ""), "weight": 3})
     for row in feed.get("items", []):
         when = parse_time(row.get("publishedAt") or row.get("t"))
-        if when and when > cutoff and row.get("url"):
+        if when and when > cutoff and row.get("url") and news_url_allowed(row, holds):
             items.append({"title": row.get("title", ""), "url": row["url"],
                           "publisher": row.get("source", ""), "time": iso(when),
                           "note": (row.get("summary") or "")[:220], "weight": row.get("weight", 1)})
@@ -597,18 +607,40 @@ def brief_prompt(sources, scenarios, judgments):
     )
 
 
-def text_list(value, limit, size=MAX_TEXT):
-    return [t for t in (tidy(v, size) for v in (value if isinstance(value, list) else [])) if t][:limit]
+def text_list(value, limit, size=MAX_TEXT, allowed=None):
+    rows = (tidy(v, size) for v in (value if isinstance(value, list) else []))
+    return [t for t in rows if t and not leaks_ids(t) and (allowed is None or not unknown_percentages(t, allowed))][:limit]
+
+
+PERCENT = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d+)?)\s?(?:%|per\s?cent\b|percent\b)", re.I)
+ID_LEAK = re.compile(r"\b[0-9a-f]{12,}\b")
+PERCENT_WORDS = {"ten": 10, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+                 "eighty": 80, "ninety": 90, "hundred": 100}
+PERCENT_WORD = re.compile(r"\b(" + "|".join(PERCENT_WORDS) + r")(?:[- ]?(?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b", re.I)
+
+
+def percentages(text):
+    """Every percentage a text states, including decimals, 'percent' and spelled-out tens."""
+    text = str(text or "")
+    found = [float(n) for n in PERCENT.findall(text)]
+    found += [float(PERCENT_WORDS[m.lower()]) for m in PERCENT_WORD.findall(text)]
+    return found
 
 
 def unknown_percentages(text, allowed):
-    return [n for n in re.findall(r"(\d{1,3})\s?%", text) if int(n) not in allowed]
+    known = {float(a) for a in allowed}
+    return [n for n in percentages(text) if n not in known]
+
+
+def leaks_ids(text):
+    """Internal report ids (long hex strings) must not reach readers."""
+    return bool(ID_LEAK.search(str(text or "")))
 
 
 def valid_brief(raw, sources, allowed_probs=()):
     allowed = {int(p) for p in allowed_probs}
     bottom = tidy(raw.get("bottomLine"), 700)
-    if not bottom or unknown_percentages(bottom, allowed):
+    if not bottom or unknown_percentages(bottom, allowed) or leaks_ids(bottom):
         return None
     cited, sections = [], []
     for section in raw.get("sections", []) if isinstance(raw.get("sections"), list) else []:
@@ -659,28 +691,40 @@ def valid_brief(raw, sources, allowed_probs=()):
                 judgments.append({"t": text, "conf": conf})
     implications = raw.get("implications") if isinstance(raw.get("implications"), dict) else {}
     one = tidy(raw.get("onePara"), 1200)
+    # Only sources that survive the section/gulf caps are kept, renumbered to their new positions.
+    sections, gulf = sections[:4], gulf[:4]
+    used = []
+    for group in [point for section in sections for point in section["points"]] + gulf:
+        for index in group["s"]:
+            if index not in used:
+                used.append(index)
+    renumber = {old: new for new, old in enumerate(used)}
+    for group in [point for section in sections for point in section["points"]] + gulf:
+        group["s"] = [renumber[index] for index in group["s"]]
+    cited = [cited[index] for index in used]
     return {
-        "title": tidy(raw.get("title"), 120) or "Daily brief",
+        "title": ("" if unknown_percentages(raw.get("title"), allowed) or leaks_ids(raw.get("title"))
+                  else tidy(raw.get("title"), 120)) or "Daily brief",
         "bottomLine": bottom,
         "onePara": "" if unknown_percentages(one, allowed) else one,
         "keyJudgments": judgments[:5],
-        "sections": sections[:4],
-        "gulf": gulf[:4],
-        "implications": {"investors": text_list(implications.get("investors"), 3),
-                         "policy": text_list(implications.get("policy"), 3)},
-        "watch": text_list(raw.get("watch"), 6, 200),
-        "questions": text_list(raw.get("questions"), 3, 300),
+        "sections": sections,
+        "gulf": gulf,
+        "implications": {"investors": text_list(implications.get("investors"), 3, allowed=allowed),
+                         "policy": text_list(implications.get("policy"), 3, allowed=allowed)},
+        "watch": text_list(raw.get("watch"), 6, 200, allowed),
+        "questions": text_list(raw.get("questions"), 3, 300, allowed),
         "sources": [{"t": f"{sources[r - 1]['publisher']}: {sources[r - 1]['title']}", "url": sources[r - 1]["url"]}
                     for r in cited],
     }
 
 
-def update_brief(path, feed, situation, models, now, every_hours, force=False, desk=None):
+def update_brief(path, feed, situation, models, now, every_hours, force=False, desk=None, holds=frozenset()):
     current = load_json(path, {})
     made = parse_time(current.get("generatedAt"))
     if not force and current.get("version") == 2 and made and now - made < timedelta(hours=every_hours):
         return current, "fresh"
-    sources = brief_sources(feed, situation, now)
+    sources = brief_sources(feed, situation, now, holds)
     if len(sources) < 5:
         return current, "too few sources"
     scenarios, judgments = desk_context(desk or {})
@@ -694,6 +738,37 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
             "note": "AI-drafted from public headlines. Unreviewed: verify against the sources."}
     write_json(path, data)
     return data, "written"
+
+
+EPOCH = "1970-01-01T00:00:00Z"
+
+
+def withdraw_held_drafts(data_dir, holds):
+    """Blank any published draft that cites a URL held after it was written.
+
+    The page ignores a stub (it is expired and carries no cards or brief) and the next run redrafts from
+    allowed sources, because the stub's generatedAt is long past. Returns the files withdrawn.
+    """
+    data_dir = Path(data_dir)
+    stubs = {"ai-insights.json": {"version": 1, "generatedAt": EPOCH, "expiresAt": EPOCH, "cards": {}, "sources": []},
+             "ai-brief.json": {"version": 2, "generatedAt": EPOCH,
+                               "note": "Withdrawn while a source is under review."}}
+    withdrawn = []
+    for name, stub in stubs.items():
+        doc = load_json(data_dir / name, {})
+        if holds and mentions_held(doc, holds):
+            write_json(data_dir / name, stub)
+            withdrawn.append(name)
+    path = data_dir / "situation-assessments.json"
+    store = load_json(path, {})
+    if holds and store.get("version") == 1:
+        allowed = {event["id"] for event in load_json(data_dir / "situation.json", {}).get("events", [])
+                   if all(news_url_allowed(row, holds) for row in event.get("reports", []))}
+        kept = {key: value for key, value in store.get("entries", {}).items() if key in allowed}
+        if kept != store.get("entries"):
+            write_json(path, {**store, "entries": kept})
+            withdrawn.append(path.name)
+    return withdrawn
 
 
 def exit_code(attempted, produced):
@@ -713,6 +788,9 @@ def main():
     parser.add_argument("--insights-only", action="store_true")
     args = parser.parse_args()
 
+    # A hold applies to what is already published, whether or not a model is available to redraft.
+    for name in withdraw_held_drafts(ROOT / "data", held_news_urls()):
+        print(f"Withdrew {name}: it cites a held URL.")
     models = Models()
     if not models.available:
         print("No OPENROUTER_API_KEY or GEMINI_API_KEY set; skipping open-model drafts.")
@@ -723,9 +801,10 @@ def main():
     # A run fails only when it tried to draft something and produced nothing usable.
     # Partial success exits 0 so the drafts that did work are still published.
     attempted = produced = 0
+    holds = held_news_urls()
     try:
         status = update_insights(ROOT / "data" / "ai-insights.json", feed, situation, models, now,
-                                 held_news_urls(), args.force_insights)
+                                 holds, args.force_insights)
         print(f"Dashboard insights: {status}")
         if status == "written":
             attempted += 1
@@ -739,7 +818,7 @@ def main():
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events,
-        desk=load_json(ROOT / "data" / "desk.json", {}))
+        desk=load_json(ROOT / "data" / "desk.json", {}), holds=holds)
     write_json(store_path, store)
     print(f"Assessments: {written} written, {pending} needed, {len(store['entries'])} kept")
     attempted += min(pending, args.max_events)
@@ -749,7 +828,7 @@ def main():
     try:
         _, status = update_brief(ROOT / "data" / "ai-brief.json", feed, situation, models, now,
                                  args.brief_hours, args.force_brief,
-                                 desk=load_json(ROOT / "data" / "desk.json", {}))
+                                 desk=load_json(ROOT / "data" / "desk.json", {}), holds=holds)
         print(f"Brief: {status}")
         if status == "written":
             attempted += 1

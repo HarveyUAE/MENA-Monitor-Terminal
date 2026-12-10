@@ -20,7 +20,7 @@ from pathlib import Path
 
 from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json, now_utc, parse_time,
                        tidy, write_json)
-from fetch_feeds import THEATRES, held_news_urls, moderation_url, news_url_allowed
+from fetch_feeds import THEATRES, held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 THEATRE_IDS = tuple(sorted(key for key, _ in THEATRES))
@@ -61,8 +61,8 @@ def strong(row):
 def evidence_ok(rows):
     if any(strong(row) for row in rows):
         return True
-    independent = {row["origin"].casefold() for row in rows}
-    return len(independent) >= 2 and any(row.get("label") not in WEAK_LABELS for row in rows)
+    independent = {row["origin"].casefold() for row in rows if row.get("label") not in WEAK_LABELS}
+    return len(independent) >= 2
 
 
 def gather_evidence(feed, archive, situation, holds, now):
@@ -314,11 +314,22 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     return "written"
 
 
+def withdraw_held(data_dir, holds):
+    """Remove a published level check whose references include a URL held after it was written."""
+    path = Path(data_dir) / "theatre-levels.json"
+    if holds and path.exists() and mentions_held(load_json(path, {}), holds):
+        write_json(path, {})
+        return True
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if not args.dry_run and withdraw_held(ROOT / "data", held_news_urls()):
+        print("Withdrew data/theatre-levels.json: it cites a held URL.")
     models = Models()
     models.timeout = MODEL_TIMEOUT
     if not models.available:

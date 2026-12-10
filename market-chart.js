@@ -253,7 +253,7 @@
       const button=event.target.closest("#marketChartCsv,#marketChartPng");
       if (!button || !current) return;
       const {title,scale}=current,rows=selected();
-      const csvCell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+      const csvCell=value=>{let t=String(value??"");if(/^[=+\-@\t\r]/.test(t)&&!/^-?\d+(\.\d+)?$/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
       if (button.id==="marketChartCsv") {
         const lines=rows.flatMap(row=>row.shown.map(([day,value])=>
           [day,row.name,scale==="value"?row.unit:scale,value.toFixed(4),row.source,row.url].map(csvCell).join(",")));

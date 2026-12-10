@@ -8,7 +8,7 @@
       for (const key of [...url.searchParams.keys()]) {
         if (/^(utm_|at_)/i.test(key)) url.searchParams.delete(key);
       }
-      url.hash="";
+      if (!/(^|\.)ukmto\.org$/i.test(url.hostname)) url.hash="";
       return url.href;
     } catch { return ""; }
   };
@@ -246,7 +246,7 @@
       back.textContent="Back to "+(origin?.label || (pilot ? "Situation" : "News"));
       copyLink.hidden=true;
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
-      const lead=model.sources.find(row=>row.url===model.leadUrl);
+      const lead=model.sources.find(row=>row.url===model.leadUrl)||model.official[0]||model.sources[0];
       const openUrl=lead && safeUrl(lead.url);
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();

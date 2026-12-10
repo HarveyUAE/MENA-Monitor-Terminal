@@ -21,6 +21,10 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atomic_io import write_json  # noqa: E402
+from safe_http import open_url, read_capped  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TV_OUT = os.path.join(ROOT, "data", "tv.json")
 UA = "Mozilla/5.0 (compatible; MENAMonitorTV/1.0; +https://github.com)"
@@ -155,8 +159,8 @@ def classify_oembed(status):
 def http(url, timeout=20, method="GET", limit=3_000_000):
     req = urllib.request.Request(url, method=method, headers={"User-Agent": UA, "Accept-Language": "en"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read(limit) if method == "GET" else b""
+        with open_url(req, timeout=timeout) as r:
+            body = read_capped(r, limit) if method == "GET" else b""
             return r.status, body
     except urllib.error.HTTPError as e:
         return e.code, b""
@@ -240,7 +244,8 @@ def material(tv):
 def main():
     now = datetime.now(timezone.utc)
     try:
-        prev = json.load(open(TV_OUT))
+        with open(TV_OUT, encoding="utf-8") as source:
+            prev = json.load(source)
     except Exception:
         prev = {}
     new = build(prev, now)
@@ -248,9 +253,7 @@ def main():
     if prev.get("schema") == new["schema"] and material(prev) == material(new) and last and now - last < REWRITE_EVERY:
         print("tv unchanged")
         return 0
-    with open(TV_OUT, "w") as f:
-        json.dump(new, f, indent=1, ensure_ascii=False)
-        f.write("\n")
+    write_json(TV_OUT, new, indent=1)
     live = sum(1 for e in new["channels"].values() if e.get("embeddable") and e.get("video"))
     print(f"tv refreshed: {live} embeddable live channels of {len(new['channels'])}")
     return 0
