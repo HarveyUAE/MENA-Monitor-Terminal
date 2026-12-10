@@ -441,6 +441,24 @@ class WireIntelligence(unittest.TestCase):
         self.assertTrue(all("_toks" not in r and "_ts" not in r for r in rows))
         self.assertEqual({"IR"}, set(top["countries"]))
 
+    def test_israeli_investiture_group_keeps_latest_result_and_excludes_policy_explainer(self):
+        rows = [
+            item("Israel’s Eisenkot Set to Replace Netanyahu in Knesset Vote", "Bloomberg",
+                 "https://a.example/1", "B2", minutes=60, theatre="levant"),
+            item("Israeli parliament to vote on installing new government led by Gadi Eisenkot", "France 24",
+                 "https://a.example/2", "B2", minutes=30, theatre="levant"),
+            item("Knesset approves Eisenkot's new government", "Al-Monitor",
+                 "https://a.example/3", "B3", minutes=5, theatre="levant"),
+            item("How might a Gadi Eisenkot government handle Israel’s wars?", "The National",
+                 "https://a.example/4", "B3", minutes=10, theatre="levant"),
+        ]
+        top, related = F.enrich(rows, NOW)
+        self.assertEqual(top["title"], rows[2]["title"])
+        self.assertEqual(top["items"], [row["url"] for row in rows[:3]])
+        self.assertEqual(related["title"], rows[3]["title"])
+        self.assertEqual(F.israeli_government_vote({"title": "What happens if Eisenkot wins the confidence vote?"}), 0)
+        self.assertEqual(F.israeli_government_vote({"title": "Eisenkot may be sworn in as prime minister"}), 1)
+
     def test_events_naming_a_gcc_state_rank_slightly_higher_without_changing_which_items_are_kept(self):
         def score(title, factor):
             with patch.object(F, "GCC_RANK_FACTOR", factor):
