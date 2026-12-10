@@ -42,6 +42,69 @@ class FeatureThresholds(unittest.TestCase):
         self.assertEqual(out[0]["geometry"]["coordinates"][0][0], [10, 20])
 
 
+def ac(hex_id, nic=8, lat=26.5, lon=52.5, **extra):
+    return {"hex": hex_id, "type": "adsb_icao", "nic": nic, "lat": lat, "lon": lon, "alt_baro": 30000, **extra}
+
+
+class Dedupe(unittest.TestCase):
+    """An aircraft that several scans or overlapping circles see counts once."""
+
+    def cell(self, bad_ids, all_ids):
+        return [len(all_ids), len(bad_ids), list(bad_ids), list(all_ids)]
+
+    def test_the_same_aircraft_in_many_scans_counts_once_for_total_and_degraded(self):
+        ids = ["a1", "a2", "a3", "a4", "a5", "a6"]
+        scans = [scan_at(NOW, {"10,20": self.cell(["a1", "a2"], ids)}) for _ in range(12)]
+        (feature,) = gps_scan.features(scans)
+        props = feature["properties"]
+        self.assertEqual((props["total"], props["bad"], props["ratio"]), (6, 2, 33))
+
+    def test_repeat_sightings_no_longer_dilute_the_ratio_or_pass_the_minimum_alone(self):
+        # Two aircraft seen in 12 scans is 24 observations but only 2 aircraft: below MIN_AIRCRAFT.
+        scans = [scan_at(NOW, {"10,20": self.cell(["a1", "a2"], ["a1", "a2"])}) for _ in range(12)]
+        self.assertEqual(gps_scan.features(scans), [])
+
+    def test_different_aircraft_across_scans_add_up(self):
+        scans = [scan_at(NOW, {"10,20": self.cell(["a1"], ["a1", "a2", "a3"])}),
+                 scan_at(NOW, {"10,20": self.cell(["b1"], ["b1", "b2", "b3"])})]
+        (feature,) = gps_scan.features(scans)
+        self.assertEqual((feature["properties"]["total"], feature["properties"]["bad"]), (6, 2))
+
+    def test_old_and_new_scan_formats_mix_without_error(self):
+        scans = [scan_at(NOW, {"10,20": [3, 1]}), scan_at(NOW, {"10,20": [3, 1, ["x1"]]}),
+                 scan_at(NOW, {"10,20": self.cell(["a1"], ["a1", "a2", "a3"])})]
+        (feature,) = gps_scan.features(scans)
+        self.assertEqual((feature["properties"]["total"], feature["properties"]["bad"]), (9, 3))
+
+    def test_a_degraded_count_can_never_exceed_the_total(self):
+        (feature,) = gps_scan.features([scan_at(NOW, {"1,1": [0, 5, ["a", "b", "c", "d", "e"]]})])
+        self.assertEqual(feature["properties"]["total"], 5)
+        self.assertLessEqual(feature["properties"]["ratio"], 100)
+
+    def test_distinct_aircraft_across_the_window(self):
+        scans = [scan_at(NOW, {"1,1": self.cell([], ["a", "b"]), "2,2": self.cell(["c"], ["c"])}),
+                 scan_at(NOW, {"1,1": self.cell([], ["b", "d"])}), {"at": gps_scan.iso(NOW), "aircraft": 7, "cells": {"3,3": [2, 0]}}]
+        self.assertEqual(gps_scan.distinct_aircraft(scans), 4 + 7)
+
+    def test_scan_counts_an_aircraft_once_across_overlapping_circles_and_skips_bad_records(self):
+        rows = [ac("aaaaaa", nic=5), ac("bbbbbb"), ac("cccccc"), ac("dddddd"),
+                {"type": "adsb_icao", "nic": 5, "lat": 26.5, "lon": 52.5, "alt_baro": 30000},  # no hex
+                ac("eeeeee", type="mlat"), ac("ffffff", alt_baro="ground")]
+        rows[4].pop("hex", None)
+        calls = []
+
+        def fake_fetch(point):
+            calls.append(point)
+            return rows  # every circle reports the same aircraft
+
+        with mock.patch.object(gps_scan, "fetch", fake_fetch), mock.patch("time.sleep"):
+            reached, aircraft, cells = gps_scan.scan()
+        self.assertEqual((reached, aircraft), (len(gps_scan.POINTS), 4))
+        self.assertGreater(len(calls), 1)
+        total, bad, bad_ids, all_ids = cells["52,26"]
+        self.assertEqual((total, bad, bad_ids, sorted(all_ids)), (4, 1, ["aaaaaa"], ["aaaaaa", "bbbbbb", "cccccc", "dddddd"]))
+
+
 class Degraded(unittest.TestCase):
     def test_rules(self):
         self.assertTrue(gps_scan.degraded({"nic": 6}))

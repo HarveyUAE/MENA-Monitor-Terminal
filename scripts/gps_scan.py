@@ -9,6 +9,7 @@ rolling six-hour window so one quiet scan does not erase the picture.
 Writes data/layers/gps.json. Run from the refresh workflow: python scripts/gps_scan.py
 """
 import json
+import math
 import os
 import sys
 import time
@@ -74,17 +75,19 @@ def scan():
             reached += 1
             for a in result:
                 lat, lon = a.get("lat"), a.get("lon")
-                if a.get("type") != "adsb_icao" or a.get("hex") in seen or not isinstance(a.get("nic"), int):
+                hex_id = a.get("hex")
+                if a.get("type") != "adsb_icao" or not isinstance(hex_id, str) or not hex_id or hex_id in seen \
+                        or not isinstance(a.get("nic"), int):
                     continue
                 if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
                     continue
                 if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]) or not current(a):
                     continue
-                seen.add(a["hex"])
-                key = f"{int(lon // 1)},{int(lat // 1)}"
-                total, bad, hexes = cells.get(key, (0, 0, []))
+                seen.add(hex_id)
+                key = f"{math.floor(lon)},{math.floor(lat)}"
+                total, bad, bad_ids, all_ids = cells.get(key, (0, 0, [], []))
                 is_bad = degraded(a)
-                cells[key] = (total + 1, bad + int(is_bad), hexes + [a["hex"]] if is_bad else hexes)
+                cells[key] = (total + 1, bad + int(is_bad), bad_ids + [hex_id] if is_bad else bad_ids, all_ids + [hex_id])
     return reached, len(seen), cells
 
 
@@ -98,23 +101,48 @@ def _safe(fn, arg):
     return None
 
 
-def features(scans):
-    totals = {}
-    unique = {}
-    for s in scans:
-        for key, cell in s["cells"].items():
+def pool(scans):
+    """Combine the window's scans per grid cell, counting each aircraft once however many scans saw it.
+
+    A scan stores a cell as [observations, degraded observations, degraded ids, all ids]. Older files hold
+    only the first two or three fields; those scans can only add their raw counts, so they are summed
+    separately and never mixed into the id sets.
+    """
+    cells = {}
+    for scan_ in scans:
+        for key, cell in scan_["cells"].items():
+            entry = cells.setdefault(key, {"all": set(), "bad": set(), "plain_total": 0, "plain_bad": 0})
             total, bad = cell[0], cell[1]
-            t, b = totals.get(key, (0, 0))
-            totals[key] = (t + total, b + bad)
-            if len(cell) > 2:
-                unique.setdefault(key, set()).update(cell[2])
+            bad_ids = cell[2] if len(cell) > 2 and isinstance(cell[2], list) else None
+            all_ids = cell[3] if len(cell) > 3 and isinstance(cell[3], list) else None
+            if bad_ids is not None:
+                entry["bad"].update(bad_ids)
             else:
-                unique[key] = None  # legacy scan without aircraft ids: fall back to observation counts
+                entry["plain_bad"] += bad
+            if all_ids is not None:
+                entry["all"].update(all_ids)
+            else:
+                entry["plain_total"] += total
+    return {key: (len(e["all"]) + e["plain_total"], len(e["bad"]) + e["plain_bad"], e["all"]) for key, e in cells.items()}
+
+
+def distinct_aircraft(scans):
+    """Aircraft seen in the window, each counted once. Scans without id lists add their own count."""
+    ids, plain = set(), 0
+    for scan_ in scans:
+        listed = [cell[3] for cell in scan_["cells"].values() if len(cell) > 3 and isinstance(cell[3], list)]
+        if listed or not scan_["cells"]:
+            ids.update(i for cell in listed for i in cell)
+        else:
+            plain += scan_.get("aircraft", 0)
+    return len(ids) + plain
+
+
+def features(scans):
     out = []
-    for key, (total, bad) in sorted(totals.items()):
-        if unique.get(key) is not None:
-            bad = len(unique[key])  # distinct aircraft, not repeat sightings of one
-        ratio = bad / total
+    for key, (total, bad, _ids) in sorted(pool(scans).items()):
+        total = max(total, bad)  # a degraded aircraft is also an aircraft seen (older scans carried no id list)
+        ratio = bad / total if total else 0
         if total < MIN_AIRCRAFT or bad < MIN_DEGRADED or ratio < 0.02:
             continue
         x, y = map(int, key.split(","))
@@ -141,7 +169,7 @@ def main(now=None):
     scans.append({"at": iso(now), "aircraft": aircraft, "cells": {k: list(v) for k, v in cells.items()}})
     data = {"version": 1, "generatedAt": scans[-1]["at"], "windowHours": WINDOW.total_seconds() / 3600,
             "scans": scans, "areas": f"{reached}/{len(POINTS)}",
-            "aircraft": sum(s["aircraft"] for s in scans),
+            "aircraft": distinct_aircraft(scans),
             "source": "adsb.lol ADS-B feed; NIC below 7 or lost GPS counted as degraded",
             "features": features(scans)}
     write_json(OUT, data, separators=(",", ":"))
