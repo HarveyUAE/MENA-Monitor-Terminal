@@ -1,81 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T05:01:56Z",
- "expiresAt": "2026-12-10T08:01:56Z",
+ "generatedAt": "2026-12-10T06:00:51Z",
+ "expiresAt": "2026-12-10T09:00:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Intensified Yemen Strikes Confront Iraqi Regional Mediation",
+   "headline": "Israeli leadership vote coincides with planned Gaza stabilization force entry",
    "what": {
-    "text": "Al Jazeera reported government forces conducted 133 air strikes on Sanaa in 24 hours, while Gulf News reported Iraq proposed regional mediation following a Houthi attack on Riyadh.",
+    "text": "Al-Monitor reports Israel's parliament faces a vote to replace Benjamin Netanyahu with Gadi Eisenkot, while Responsible Statecraft reports up to 500 foreign troops are set to enter Gaza within 60 days.",
     "refs": [
-     1,
-     2
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If regional mediation fails to gain support, sustained cross-border strikes could entrench hostilities and heighten regional security risks.",
+    "text": "If a new minority government takes office in Israel, policy coordination concerning incoming international stabilization forces in Gaza and broader diplomatic approaches toward Iran could shift.",
     "refs": [
      1,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Formal diplomatic announcements or policy statements from regional governments regarding the Iraqi mediation initiative.",
+    "text": "The outcome of the parliamentary confidence vote in Israel and notices regarding the planned deployment of foreign troops to Gaza will indicate whether these leadership and security shifts materialize.",
     "refs": [
-     1
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Disrupted Middle East Flows Diverge From Chinese Oil Demand",
+   "headline": "Oil slips as Chinese demand drop and glut concerns outweigh Middle East risks",
    "what": {
-    "text": "Bloomberg cited a Sinopec researcher noting a record drop in Chinese oil demand, while OilPrice reported China imported its highest crude volumes in November since conflict began.",
+    "text": "OilPrice reports crude prices slipped on oil glut concerns, while Bloomberg reports a Sinopec researcher recorded China's largest oil demand drop after war disrupted imports and accelerated fuel substitution.",
     "refs": [
-     0,
-     3
+     2,
+     4
     ]
    },
    "why": {
-    "text": "If the domestic demand slump persists, Chinese buying could retrench, potentially curbing shipping and trade flows through the Strait of Hormuz.",
+    "text": "If lower Chinese consumption persists alongside glut expectations, global crude prices may face sustained downward pressure despite recent Houthi attacks on Saudi Arabia and stalled US-Iran talks.",
     "refs": [
-     0,
-     3
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent Chinese crude import figures or further research disclosures from Sinopec.",
+    "text": "Future reports on US-Iran diplomatic negotiations and releases tracking Chinese oil demand trends will indicate whether supply surplus fears continue to override Middle East conflict risks.",
     "refs": [
-     0,
-     3
+     2,
+     4
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.al-monitor.com/originals/2026/12/israeli-parliament-vote-new-government-pushing-netanyahu-office",
+   "title": "Israeli parliament to vote on new government, pushing Netanyahu from office",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-10T05:46:31Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/explainer-challenges-awaiting-israels-eisenkot-if-he-ousts-netanyahu",
+   "title": "Explainer-The challenges awaiting Israel's Eisenkot if he ousts Netanyahu",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-10T05:46:31Z"
+  },
+  {
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Glut-Fears-Overshadow-Middle-East-Tensions.html",
+   "title": "Oil Prices Slip as Glut Fears Overshadow Middle East Tensions",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-10T05:40:00Z"
+  },
+  {
+   "url": "https://responsiblestatecraft.org/international-stabilization-force-gaza/",
+   "title": "Foreign troops are set to enter Gaza. Is this good news?",
+   "publisher": "Responsible Statecraft",
+   "publishedAt": "2026-12-10T05:05:02Z"
+  },
+  {
    "url": "https://www.bloomberg.com/news/articles/2026-12-10/sinopec-sees-record-drop-in-chinese-oil-demand-after-iran-war",
    "title": "Sinopec Sees Record Drop in Chinese Oil Demand After Iran War",
    "publisher": "Bloomberg",
    "publishedAt": "2026-12-10T04:18:16Z"
-  },
-  {
-   "url": "https://gulfnews.com/uae/middle-east-war-7-things-uae-residents-need-to-know-today-december-10-1.500777972",
-   "title": "Middle East war: 7 things UAE residents need to know today, December 10",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-10T04:09:28Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/10/air-strikes-intensify-on-sanaa-as-saudi-arabia-houthis-trade-harsher-blows?traffic_source=rss",
-   "title": "Air strikes intensify on Sanaa as Saudi Arabia, Houthis trade harsher blows",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T03:42:56Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
-   "title": "China’s Crude Buying Spree May Be Short-Lived",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-10T01:00:00Z"
   }
  ]
 }
