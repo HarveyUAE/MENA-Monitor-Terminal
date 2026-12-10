@@ -1,106 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T18:27:18Z",
- "expiresAt": "2026-12-10T21:27:18Z",
+ "generatedAt": "2026-12-10T23:33:45Z",
+ "expiresAt": "2026-12-11T02:33:45Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Potential Israeli leadership shift and regional security readiness",
+   "headline": "Israeli Leadership Transition Meets Evolving Pressures Over Iran",
    "what": {
-    "text": "AP News and Reuters report Gadi Eisenkot is poised to replace Benjamin Netanyahu as prime minister after reaching an agreement with a religious party, subject to approval by the Israeli parliament.",
+    "text": "AP News reports Gadi Eisenkot won the vote to unseat Benjamin Netanyahu as prime minister, while Middle East Eye reports the US House backed a resolution seeking to end the Iran war.",
     "refs": [
-     1,
-     5
+     3,
+     0
     ]
    },
    "why": {
-    "text": "If parliament endorses the government, regional security policy could be tested quickly as Asharq Al-Awsat reports Israel is monitoring Lebanese developments and preparing for potential confrontation.",
+    "text": "Atlantic Council reports Israel's preventive posture on Iran is unlikely to reverse under a new government, suggesting regional military actions could endure despite US congressional pushback.",
+    "refs": [
+     1,
+     0
+    ]
+   },
+   "watch": {
+    "text": "Initial policy statements from Eisenkot's government and further actions in the US Congress will indicate whether Israeli and American approaches to Iran diverge.",
     "refs": [
      0,
      1
     ]
-   },
-   "watch": {
-    "text": "A parliamentary vote on approving the cabinet and diplomatic reactions to Italian calls for peace, reported by Anadolu Agency, would signal whether Israeli defense posture shifts.",
-    "refs": [
-     1,
-     3
-    ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz shipping risks and Iranian energy disruptions",
+   "headline": "Middle East Tanker Attacks Contrast With Broader Oil Supply Pressure",
    "what": {
-    "text": "gCaptain reports oil tankers are shifting ship-to-ship transfers from Fujairah toward Oman after attacks, while Al Jazeera reports Iran closed schools in five provinces to save energy amid US pressure.",
+    "text": "Bloomberg reports oil headed for a weekly drop as strong supply offset Middle East tanker attacks, while The National reports US officials briefed shipping firms on Strait of Hormuz security.",
     "refs": [
-     6,
-     7
+     2,
+     4
     ]
    },
    "why": {
-    "text": "If attacks persist, crude logistics could face ongoing disruption because US officials have urged more Hormuz transits without offering additional military support, according to gCaptain.",
+    "text": "If maritime strikes persist, commercial shipping routes and transit operations through the Strait of Hormuz could face disruption even as global supply continues to dampen crude prices.",
     "refs": [
      2,
-     6
+     4
     ]
    },
    "watch": {
-    "text": "Further vessel transfer reports near Oman and any potential US decision on the blockade, referenced by Anadolu Agency, would show whether Gulf shipping workarounds hold.",
+    "text": "Subsequent security guidance from US officials and commercial shipping notices across the Strait of Hormuz will show whether transit practices shift.",
     "refs": [
-     4,
-     6
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5351396",
-   "title": "Israel Watches Developments in Lebanon, Prepares for Possible Confrontation",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-10T18:01:24Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-house-backs-resolution-seeking-end-iran-war",
+   "title": "US House backs resolution seeking to end Iran war",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-10T23:19:49Z"
+  },
+  {
+   "url": "https://www.atlanticcouncil.org/blogs/menasource/israel-is-not-going-to-stop-pursuing-regime-change-in-iran/",
+   "title": "Israel is not going to stop pursuing regime change in Iran",
+   "publisher": "Atlantic Council",
+   "publishedAt": "2026-12-10T23:17:59Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-10/latest-oil-market-news-and-analysis-for-dec-11",
+   "title": "Latest Oil Market News and Analysis for Dec. 11",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-10T23:04:47Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
-   "title": "Israel will have a new prime minister if parliament backs Eisenkot’s government",
+   "title": "Gadi Eisenkot wins vote to become Israel’s prime minister, unseating Benjamin Netanyahu",
    "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-10T17:47:00Z"
+   "publishedAt": "2026-12-10T22:49:00Z"
   },
   {
-   "url": "https://gcaptain.com/u-s-presses-for-more-hormuz-transits-but-offers-no-additional-military-support-sources-say/",
-   "title": "U.S. Presses for More Hormuz Transits But Offers No Additional Military Support, Sources Say",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-10T17:11:50Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/europe/italian-premier-urges-israel-s-new-government-to-choose-peace-over-conflict/4154937",
-   "title": "Italian premier urges Israel’s new government to choose peace over conflict",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-10T17:05:22Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/trump-claims-iran-reeling-under-us-naval-blockade-wants-deal-so-badly/4154923",
-   "title": "Trump claims Iran 'reeling' under US naval blockade, wants deal 'so badly'",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-10T16:45:27Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU29ReEU0Mk1mV0NnQ0N6bFF0MHVXOG53N0lEYk5sUG5rN0pHV0JTaW5rNWVKNFJSUDUyeVlhQmdsRUFDT1FHdVBGLUtKRTFaUk10dlZjZHljdkpTU29nQ09sbjNlV1NnRzJVMHVwWEJLMnB4di0yMnNqVmhrTUkzWTNrd2NvaFFPNHkzRTlxUFZ3b3NpbWVzeXFkdVR4UnJkRllfUEdibm0xczhIZGNpcm4xbnZqQQ?oc=5",
-   "title": "Israel's Eisenkot set to oust Netanyahu after sealing deal with religious party",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-10T16:41:52Z"
-  },
-  {
-   "url": "https://gcaptain.com/oil-tanker-shuttling-shifts-toward-oman-as-fujairah-risks-mount/",
-   "title": "Oil Tanker Shuttling Shifts Toward Oman as Fujairah Risks Mount",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-10T16:37:56Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/10/iran-closes-some-schools-to-save-energy-as-rubio-defends-us-pressure?traffic_source=rss",
-   "title": "Iran closes some schools to save energy as Rubio defends US pressure",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T16:34:04Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPempVbU1pd3RORG00elVBMGpWSW8wcGwtT0JkTDd2OWt6cEhFNWZERzBHUl9rbC1Jamp4TnFpdUhLa3FiUjRlWGNnejRyNzFJUTZzMmpJRlBkRzNielZSbDh6dHg5UWRTbDFCSk1vTGVpeUR6M2xMbG5zcW9pRmtSQ2t1anMwQ3M3dW5ody1qTy12YmV2eEp3a0M0V04tcUFaWGNxMFZKUUtPQkFCU0k4NnlmdXloYTE2TkFRQg?oc=5",
+   "title": "US officials brief shipping industry on security in Strait of Hormuz",
+   "publisher": "The National (via Google News)",
+   "publishedAt": "2026-12-10T19:32:52Z"
   }
  ]
 }
