@@ -1,59 +1,77 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T17:30:56Z",
- "expiresAt": "2026-12-10T20:30:56Z",
+ "generatedAt": "2026-12-10T18:27:18Z",
+ "expiresAt": "2026-12-10T21:27:18Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Knesset votes on Eisenkot coalition to replace Netanyahu",
+   "headline": "Potential Israeli leadership shift and regional security readiness",
    "what": {
-    "text": "Gadi Eisenkot addressed the Knesset ahead of a confidence vote to unseat Netanyahu, with Donald Trump endorsing Eisenkot's bid, Bloomberg and Al Jazeera report.",
+    "text": "AP News and Reuters report Gadi Eisenkot is poised to replace Benjamin Netanyahu as prime minister after reaching an agreement with a religious party, subject to approval by the Israeli parliament.",
     "refs": [
-     2,
-     3
-    ]
-   },
-   "why": {
-    "text": "If approved, a new administration could face immediate diplomatic tests after Eisenkot warned of foreign crises and Italy called for peace over conflict.",
-    "refs": [
-     0,
+     1,
      5
     ]
    },
+   "why": {
+    "text": "If parliament endorses the government, regional security policy could be tested quickly as Asharq Al-Awsat reports Israel is monitoring Lebanese developments and preparing for potential confrontation.",
+    "refs": [
+     0,
+     1
+    ]
+   },
    "watch": {
-    "text": "The Knesset confidence vote result and ensuing parliamentary notices will test whether Netanyahu's government is officially unseated.",
+    "text": "A parliamentary vote on approving the cabinet and diplomatic reactions to Italian calls for peace, reported by Anadolu Agency, would signal whether Israeli defense posture shifts.",
     "refs": [
      1,
-     4
+     3
     ]
    }
   },
   "markets": {
-   "headline": "US blockade cuts Iran oil sales as Hormuz risks hit Qatar",
+   "headline": "Strait of Hormuz shipping risks and Iranian energy disruptions",
    "what": {
-    "text": "CENTCOM said a US naval blockade halted over $35 billion in Iranian oil sales, while Qatar forecast a $5.4 billion deficit due to Hormuz disruptions, IranWire and Al Jazeera report.",
-    "refs": [
-     6,
-     8
-    ]
-   },
-   "why": {
-    "text": "If naval blockades and Hormuz transit hazards persist, regional fiscal deficits could widen while buyers like India may diversify crude options.",
-    "refs": [
-     7,
-     8
-    ]
-   },
-   "watch": {
-    "text": "Future crude sourcing decisions by India and further CENTCOM announcements on naval blockade operations would test market impacts.",
+    "text": "gCaptain reports oil tankers are shifting ship-to-ship transfers from Fujairah toward Oman after attacks, while Al Jazeera reports Iran closed schools in five provinces to save energy amid US pressure.",
     "refs": [
      6,
      7
+    ]
+   },
+   "why": {
+    "text": "If attacks persist, crude logistics could face ongoing disruption because US officials have urged more Hormuz transits without offering additional military support, according to gCaptain.",
+    "refs": [
+     2,
+     6
+    ]
+   },
+   "watch": {
+    "text": "Further vessel transfer reports near Oman and any potential US decision on the blockade, referenced by Anadolu Agency, would show whether Gulf shipping workarounds hold.",
+    "refs": [
+     4,
+     6
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://english.aawsat.com/node/5351396",
+   "title": "Israel Watches Developments in Lebanon, Prepares for Possible Confrontation",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-10T18:01:24Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
+   "title": "Israel will have a new prime minister if parliament backs Eisenkot’s government",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-10T17:47:00Z"
+  },
+  {
+   "url": "https://gcaptain.com/u-s-presses-for-more-hormuz-transits-but-offers-no-additional-military-support-sources-say/",
+   "title": "U.S. Presses for More Hormuz Transits But Offers No Additional Military Support, Sources Say",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-10T17:11:50Z"
+  },
   {
    "url": "https://www.aa.com.tr/en/europe/italian-premier-urges-israel-s-new-government-to-choose-peace-over-conflict/4154937",
    "title": "Italian premier urges Israel’s new government to choose peace over conflict",
@@ -61,52 +79,28 @@
    "publishedAt": "2026-12-10T17:05:22Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
-   "title": "Israel will have a new prime minister if parliament backs Eisenkot’s government",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-10T17:02:00Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/eisenkot-is-one-vote-away-from-ending-netanyahu-s-longtime-rule-in-israel",
-   "title": "Eisenkot Is One Vote Away from Ending Netanyahu’s Longtime Rule in Israel",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-10T17:01:17Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-eisenkot-will-be-excellent-shortly-before-israeli-govt-vote?traffic_source=rss",
-   "title": "Trump says Eisenkot will ‘be excellent’ shortly before Israeli govt vote",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T16:52:20Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOU9jSkxVakxGTjZZSmllRTRHSEpYcFNtZU1VTlc4d3VJSEVObURDenA1OV9lRUdwVm1EakYzRDFTZTRERUEtamdsNXV5LUY4dU9NWGVkLVhHOHpfZmtXRGJ3OUtzbUFCVlVGZ3p3dFB0dlZGem1jb0k4VlF4czJ3OENkQXhqLXdVLWhmTzFQc2FlcFVnY2k5d2ZqRFdjQlpCSkRzQ2VweWNRWFVyRTBmYUh0R0R4Y2JV?oc=5",
-   "title": "Netanyahu on brink as parliament meets for vote on new government",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-10T16:44:09Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-faces-severe-international-crisis-eisenkot-says/4154907",
-   "title": "Israel faces severe international crisis, Eisenkot says",
+   "url": "https://www.aa.com.tr/en/middle-east/trump-claims-iran-reeling-under-us-naval-blockade-wants-deal-so-badly/4154923",
+   "title": "Trump claims Iran 'reeling' under US naval blockade, wants deal 'so badly'",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-10T16:26:47Z"
+   "publishedAt": "2026-12-10T16:45:27Z"
   },
   {
-   "url": "https://iranwire.com/en/news/161407-centcom-us-blockade-has-halted-35-billion-in-iranian-oil-sales/",
-   "title": "CENTCOM: US Blockade Has Halted $35 Billion in Iranian Oil Sales",
-   "publisher": "IranWire",
-   "publishedAt": "2026-12-10T16:21:00Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU29ReEU0Mk1mV0NnQ0N6bFF0MHVXOG53N0lEYk5sUG5rN0pHV0JTaW5rNWVKNFJSUDUyeVlhQmdsRUFDT1FHdVBGLUtKRTFaUk10dlZjZHljdkpTU29nQ09sbjNlV1NnRzJVMHVwWEJLMnB4di0yMnNqVmhrTUkzWTNrd2NvaFFPNHkzRTlxUFZ3b3NpbWVzeXFkdVR4UnJkRllfUEdibm0xczhIZGNpcm4xbnZqQQ?oc=5",
+   "title": "Israel's Eisenkot set to oust Netanyahu after sealing deal with religious party",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-10T16:41:52Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPUkpWQ25TZExHanlPbHl1dlE4V3BIYnNwNEUwNTRucWxSN2V2VHdfYTMwSHNZQmlDWUw1YWdtajQ2UkhmSThzNVpYOGhNVkRkc0hEY20xM1ZtWE9INndkcUUwYXFHaGxDdGUtNzRXMTYzbkZCajdsUjNTVU5lT1pQY2lDY0N6X2ZxZTRvR2JiTXFib092Wlo5UFQ4UmNSMlRvX0pDOHNBeTRsdVVma2lsdWU2dHBJZl8zMDF6Nkx3VDlodGg1ckliRVE2ZGY1Q3VLQ0E0MmlISnBhTmIyUHM0VmN1QWZldnRXZUZkakt2UnJ1UlNpdnVWT2hxQWU5Ymc?oc=5",
-   "title": "COMMODITIES 2027: India to broaden crude supply options as Hormuz risks reshape oil diplomacy",
-   "publisher": "S&P Global (via Google News)",
-   "publishedAt": "2026-12-10T15:56:43Z"
+   "url": "https://gcaptain.com/oil-tanker-shuttling-shifts-toward-oman-as-fujairah-risks-mount/",
+   "title": "Oil Tanker Shuttling Shifts Toward Oman as Fujairah Risks Mount",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-10T16:37:56Z"
   },
   {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-budget-deficit-as-iran-war-hits-revenue?traffic_source=rss",
-   "title": "Qatar forecasts $5.4bn budget deficit as Iran war hits revenue",
+   "url": "https://www.aljazeera.com/news/2026/12/10/iran-closes-some-schools-to-save-energy-as-rubio-defends-us-pressure?traffic_source=rss",
+   "title": "Iran closes some schools to save energy as Rubio defends US pressure",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T15:36:52Z"
+   "publishedAt": "2026-12-10T16:34:04Z"
   }
  ]
 }
