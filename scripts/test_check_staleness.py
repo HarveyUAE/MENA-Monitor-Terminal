@@ -28,24 +28,85 @@ def test_fresh_stale_missing_and_future(tmp_path):
     assert "future" in cs.check("f", write(tmp_path / "d.json", {"lastSuccessfulCheck": stamp(-timedelta(hours=5))}), ("lastSuccessfulCheck",), limit, NOW)
 
 
+def write_all(root, **override):
+    """A complete, fresh data directory; keyword arguments replace one file's document."""
+    (root / "data").mkdir(exist_ok=True)
+    ago = lambda **kw: stamp(timedelta(**kw))
+    docs = {
+        "feed": {"lastSuccessfulCheck": ago(minutes=10)},
+        "desk": {"asOf": ago(hours=5), "cols": {
+            "snapshot": [["latest", {"asOf": ago(hours=5)}]],
+            "scenarios": [["iran", {"asOf": ago(hours=20)}], ["redsea", {"asOf": ago(hours=20)}]],
+        }},
+        "situation": {"checkedAt": ago(minutes=20)},
+        "research": {"checkedAt": ago(hours=1)},
+        "tv": {"updated": ago(hours=2)},
+        "calendar": {"checkedAt": ago(hours=3)},
+        "commodities": {"series": [{"id": "brent", "lastSuccessAt": ago(hours=4)}]},
+        "theatre-levels": {"generatedAt": ago(hours=5)},
+        "ai-brief": {"generatedAt": ago(hours=5)},
+    }
+    docs.update(override)
+    for name, doc in docs.items():
+        write(root / "data" / f"{name}.json", doc)
+    return docs
+
+
 def test_main_exit_codes(tmp_path, monkeypatch, capsys):
-    (tmp_path / "data").mkdir()
     monkeypatch.setattr(cs, "ROOT", tmp_path)
-    write(tmp_path / "data" / "feed.json", {"lastSuccessfulCheck": stamp(timedelta(minutes=10))})
-    write(tmp_path / "data" / "desk.json", {"asOf": stamp(timedelta(hours=5))})
+    docs = write_all(tmp_path)
     assert cs.main(NOW) == 0
-    write(tmp_path / "data" / "desk.json", {"asOf": stamp(timedelta(days=5))})
+    write_all(tmp_path, desk={"asOf": stamp(timedelta(days=5)), "cols": docs["desk"]["cols"]})
     assert cs.main(NOW) == 1
-    assert "data/desk.json" in capsys.readouterr().out
-    write(tmp_path / "data" / "desk.json", {"asOf": stamp(timedelta(hours=5))})
-    write(tmp_path / "data" / "feed.json", {"lastSuccessfulCheck": stamp(timedelta(hours=4))})
+    assert "data/desk.json:" in capsys.readouterr().out
+    write_all(tmp_path)
+    write_all(tmp_path, feed={"lastSuccessfulCheck": stamp(timedelta(hours=4))})
     assert cs.main(NOW) == 1
+
+
+def test_scenario_set_and_snapshot_dates_are_checked_on_their_own(tmp_path, monkeypatch, capsys):
+    """desk.json can look fresh (a new regional snapshot) while one scenario set keeps an old assessment date."""
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    cols = {
+        "snapshot": [["latest", {"asOf": stamp(timedelta(hours=2))}]],
+        "scenarios": [["iran", {"asOf": stamp(timedelta(hours=10))}], ["redsea", {"asOf": stamp(timedelta(days=4))}]],
+    }
+    write_all(tmp_path, desk={"asOf": stamp(timedelta(hours=1)), "cols": cols})
+    assert cs.main(NOW) == 1
+    out = capsys.readouterr().out
+    assert "scenarios.redsea" in out and "scenarios.iran" not in out
+    cols["scenarios"][1][1]["asOf"] = stamp(timedelta(hours=30))
+    cols["snapshot"][0][1]["asOf"] = stamp(timedelta(days=2))
+    write_all(tmp_path, desk={"asOf": stamp(timedelta(hours=1)), "cols": cols})
+    assert cs.main(NOW) == 1
+    assert "snapshot" in capsys.readouterr().out
+
+
+def test_other_collectors_are_covered(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    for name, doc in (("situation", {"checkedAt": stamp(timedelta(hours=9))}),
+                      ("commodities", {"series": [{"id": "brent", "lastSuccessAt": stamp(timedelta(days=4))}]}),
+                      ("theatre-levels", {"generatedAt": stamp(timedelta(days=3))})):
+        write_all(tmp_path, **{name: doc})
+        assert cs.main(NOW) == 1
+        assert f"data/{name}.json" in capsys.readouterr().out
+
+
+def test_date_only_values_count_to_the_end_of_the_day(tmp_path):
+    same_day = write(tmp_path / "a.json", {"asOf": "2026-12-06"})
+    assert cs.check("d", same_day, ("asOf",), timedelta(hours=48), NOW) is None
+    assert cs.parse_time("6 Dec 2026", NOW) == NOW.replace(hour=12)
+    old = write(tmp_path / "b.json", {"asOf": "3 Dec 2026"})
+    assert "limit 2880" in cs.check("d", old, ("asOf",), timedelta(hours=48), NOW)
 
 
 def test_real_data_files_have_a_parseable_timestamp():
     root = Path(cs.__file__).resolve().parent.parent / "data"
     assert newest_ok(root / "feed.json", ("lastSuccessfulCheck",))
     assert newest_ok(root / "desk.json", ("asOf", "updated"))
+    for name, keys in (("situation", ("checkedAt",)), ("research", ("checkedAt",)), ("tv", ("updated",)), ("calendar", ("checkedAt",)),
+                       ("theatre-levels", ("generatedAt",)), ("ai-brief", ("generatedAt",))):
+        assert newest_ok(root / f"{name}.json", keys), name
 
 
 def newest_ok(path, keys):

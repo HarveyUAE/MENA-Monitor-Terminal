@@ -441,6 +441,23 @@ class WireIntelligence(unittest.TestCase):
         self.assertTrue(all("_toks" not in r and "_ts" not in r for r in rows))
         self.assertEqual({"IR"}, set(top["countries"]))
 
+    def test_events_naming_a_gcc_state_rank_slightly_higher_without_changing_which_items_are_kept(self):
+        def score(title, factor):
+            with patch.object(F, "GCC_RANK_FACTOR", factor):
+                events = F.enrich(F.group_stories([item(title, "Gulf News", "https://a.example/x", minutes=30)]), NOW)
+            self.assertEqual(len(events), 1)
+            return events[0]["score"], events[0]["countries"]
+        kuwait, kuwait_countries = score("Missile attack hits oil facility in Kuwait", F.GCC_RANK_FACTOR)
+        kuwait_plain, _ = score("Missile attack hits oil facility in Kuwait", 1.0)
+        iraq, iraq_countries = score("Missile attack hits oil facility in Iraq", F.GCC_RANK_FACTOR)
+        iraq_plain, _ = score("Missile attack hits oil facility in Iraq", 1.0)
+        self.assertIn("KW", kuwait_countries)
+        self.assertNotIn("KW", iraq_countries)
+        self.assertAlmostEqual(kuwait / kuwait_plain, F.GCC_RANK_FACTOR, places=2)
+        self.assertEqual(iraq, iraq_plain)
+        self.assertTrue(F.GCC_STATES.issuperset({"AE", "SA", "QA", "KW", "OM", "BH"}))
+        self.assertLess(F.GCC_RANK_FACTOR, 1.25)
+
     def test_events_are_capped_and_serialisable(self):
         rows = [item(f"Houthi drone attack number {i} hits tanker near Aden port {i}", "Gulf News", f"https://a.example/n{i}",
                      minutes=i) for i in range(1, 90)]
