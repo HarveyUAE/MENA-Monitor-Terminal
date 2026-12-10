@@ -28,6 +28,10 @@
   // HOME is only the centre/zoom used to draw the static SVG fallback; the live map always fits MENA_BOUNDS.
   const HOME = {center:[26, 25], zoom:3.1};
   const MENA_BOUNDS = [[-17.5, 12], [63.5, 42]];
+  // The Today card opens on the Gulf-weighted frame (Levant, Egypt and the Red Sea to Oman and Iran) so the UAE and Oman are not cropped.
+  // The whole region stays one step away: Explore map opens the full map, whose Reset and "Whole region" jump use MENA_BOUNDS.
+  const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
+  const todayBounds = () => matchMedia("(max-width: 520px)").matches ? TODAY_BOUNDS_NARROW : TODAY_BOUNDS;
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
@@ -187,7 +191,7 @@
   const compact = () => view.parentElement?.id === "overviewMapMount";
   const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
   const scopeViews = {
-    all: {...HOME,bounds:MENA_BOUNDS,preset:"default"},
+    all: {center:[44, 25], zoom:3.9, get bounds() { return todayBounds(); }, preset:"default"},
     hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
     redsea: {center:[39.5,21],zoom:4.3,bounds:[[32,11],[45,30.5]],preset:"shipping"},
     sanctions: {center:[48,26],zoom:4.0,bounds:[[34,12],[63,40]],preset:"conflict"},
@@ -1027,11 +1031,23 @@
   }
 
   // ---------- legend ----------
-  let legendSig = "";
+  let legendSig = "", keySig = "";
+  // Always-visible key under the Today map: one dot per active layer, so the colours on the map are explained without opening the Legend.
+  function renderTodayKey(active) {
+    const key = $("todayMapKey");
+    if (!key || !compact()) return;
+    const sig = active.map(l => l[0]).join(",");
+    if (sig === keySig) return;
+    keySig = sig;
+    const items = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`);
+    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number: several reports</li>`);
+    key.innerHTML = items.join("");
+  }
   function renderLegend() {
     const body = $("mapLegendBody");
     if (!body) return;
     const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
+    renderTodayKey(active);
     const sig = active.map(l => l[0]).join(",") + "|" + data.scoresAsOf;
     if (sig === legendSig) return;
     legendSig = sig;

@@ -44,9 +44,9 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     check(L.sw <= L.iw, `${name} landing: no horizontal page scroll (${L.sw} <= ${L.iw})`);
     check(L.attrH < 30, `${name} landing: map attribution collapsed (height ${Math.round(L.attrH)}px)`);
     check(!/outages unavailable|satellite fires unavailable/.test(L.status), `${name} landing: no unconfigured-layer noise in status ("${L.status}")`);
-    // map must show the whole region: Morocco (-7,32) and Iran east (60,30) and Oman (57,21) inside the canvas
-    const fit = await page.evaluate(() => window.menaMapDebug?.inView?.([[-7,32],[60,31],[57,21],[44,15]]));
-    check(fit === true, `${name} landing: default view fits Morocco..Iran..Yemen (menaMapDebug.inView -> ${fit})`);
+    // The Today card opens Gulf-weighted: Cairo (31,30), Iran east (60,31), Oman (57,21) and Yemen (44,15) must be inside the canvas, including on mobile
+    const fit = await page.evaluate(() => window.menaMapDebug?.inView?.([[31,30],[60,31],[57,21],[44,15]]));
+    check(fit === true, `${name} landing: default view fits Cairo..Iran..Oman..Yemen (menaMapDebug.inView -> ${fit})`);
     // ---- full map ----
     await page.goto(BASE + '#map', {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.getElementById('mapCanvas')?.classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});

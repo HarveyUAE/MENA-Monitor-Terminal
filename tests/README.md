@@ -59,3 +59,9 @@ Strict-only checks:
 - Mobile touch targets of at least 44px for buttons, `a.btn`, summary and tabs.
 
 Once the type, colour and layout work lands, the contrast, `.prov` and lead-size checks are meant to become always-on.
+
+`landing_visuals_smoke.mjs` checks the Today risk-level strip (published levels only, number and word on every cell), market tiles and their source labels, scenario bars, the Gulf map frame and legend, and the absence of console errors, at desktop and mobile widths.
+
+```
+SERVE_ROOT=$PWD node tests/landing_visuals_smoke.mjs http://localhost:8765/ /tmp/o/lv
+```
