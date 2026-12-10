@@ -978,6 +978,20 @@ def news_url_allowed(item, holds):
     return not (titles and title_key(item.get("title")) in titles)
 
 
+def mentions_held(value, holds):
+    """True when any object with a "url" anywhere inside ``value`` is held. Used to withdraw published
+    documents (drafts, level checks, desk rows) that cite a story which was held after they were written."""
+    if not holds:
+        return False
+    if isinstance(value, dict):
+        if isinstance(value.get("url"), str) and not news_url_allowed(value, holds):
+            return True
+        return any(mentions_held(item, holds) for item in value.values())
+    if isinstance(value, list):
+        return any(mentions_held(item, holds) for item in value)
+    return False
+
+
 def reporting_origin(source, desc):
     name = source.replace(" (via Google News)", "")
     if name in {"AP News", "Associated Press"}:

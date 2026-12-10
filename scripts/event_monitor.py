@@ -425,11 +425,20 @@ def collect_snapshot(snapshot_path, *, now=None, broad=None):
     events = build_events(valid, before, now)
     snapshot = {
         "version": 1, "checkedAt": iso(now), "curatedOnly": bool(holds), "sources": source_data, "events": events,
-        "shadow": previous.get("shadow", {}) if holds else shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
+        "shadow": held_shadow(previous.get("shadow", {}), holds) if holds else shadow_run(previous.get("shadow", {}), events, source_data, now, broad),
     }
     write_json(snapshot_path, snapshot)
     print(f"{sum(x['status'] == 'ok' for x in source_data.values())}/{len(SOURCES)} sources reached, {len(events)} events")
     return snapshot
+
+
+def held_shadow(shadow, holds):
+    """The shadow run is not advanced during a hold, but it must not keep records that cite a held URL."""
+    records = shadow.get("priorityRecords")
+    if not isinstance(records, dict):
+        return shadow
+    kept = {key: row for key, row in records.items() if news_url_allowed(row, holds)}
+    return shadow if len(kept) == len(records) else {**shadow, "priorityRecords": kept}
 
 
 def source_link(url):

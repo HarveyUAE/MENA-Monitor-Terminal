@@ -23,7 +23,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
+from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS = (
@@ -739,6 +739,37 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
     return data, "written"
 
 
+EPOCH = "1970-01-01T00:00:00Z"
+
+
+def withdraw_held_drafts(data_dir, holds):
+    """Blank any published draft that cites a URL held after it was written.
+
+    The page ignores a stub (it is expired and carries no cards or brief) and the next run redrafts from
+    allowed sources, because the stub's generatedAt is long past. Returns the files withdrawn.
+    """
+    data_dir = Path(data_dir)
+    stubs = {"ai-insights.json": {"version": 1, "generatedAt": EPOCH, "expiresAt": EPOCH, "cards": {}, "sources": []},
+             "ai-brief.json": {"version": 2, "generatedAt": EPOCH,
+                               "note": "Withdrawn while a source is under review."}}
+    withdrawn = []
+    for name, stub in stubs.items():
+        doc = load_json(data_dir / name, {})
+        if holds and mentions_held(doc, holds):
+            write_json(data_dir / name, stub)
+            withdrawn.append(name)
+    path = data_dir / "situation-assessments.json"
+    store = load_json(path, {})
+    if holds and store.get("version") == 1:
+        allowed = {event["id"] for event in load_json(data_dir / "situation.json", {}).get("events", [])
+                   if all(news_url_allowed(row, holds) for row in event.get("reports", []))}
+        kept = {key: value for key, value in store.get("entries", {}).items() if key in allowed}
+        if kept != store.get("entries"):
+            write_json(path, {**store, "entries": kept})
+            withdrawn.append(path.name)
+    return withdrawn
+
+
 def exit_code(attempted, produced):
     """Non-zero only when drafts were attempted and none was usable (partial failure stays green)."""
     if attempted and not produced:
@@ -756,6 +787,9 @@ def main():
     parser.add_argument("--insights-only", action="store_true")
     args = parser.parse_args()
 
+    # A hold applies to what is already published, whether or not a model is available to redraft.
+    for name in withdraw_held_drafts(ROOT / "data", held_news_urls()):
+        print(f"Withdrew {name}: it cites a held URL.")
     models = Models()
     if not models.available:
         print("No OPENROUTER_API_KEY or GEMINI_API_KEY set; skipping open-model drafts.")

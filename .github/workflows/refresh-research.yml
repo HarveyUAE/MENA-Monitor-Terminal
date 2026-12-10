@@ -33,6 +33,8 @@ jobs:
       - name: Check the publication adapters
         run: python -m unittest discover -s scripts -p test_refresh_research.py
       - name: Collect research publications
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/refresh_research.py
       - name: Publish research snapshot
         run: |

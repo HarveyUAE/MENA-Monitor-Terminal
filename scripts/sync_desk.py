@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
+from fetch_feeds import held_news_urls, mentions_held, news_url_allowed  # noqa: E402
 
 MAIN_PATH = "data/desk.json"
 HISTORY_PATH = "data/level-history.json"
@@ -128,6 +129,34 @@ def _theatres_of(context):
     return {"theatres": theatres if isinstance(theatres, dict) else {}, "asOf": value.get("asOf") if isinstance(value, dict) else None}
 
 
+ITEM_COLLECTIONS = ("news", "research", "regwire")
+DOCUMENT_COLLECTIONS = ("briefs", "reports")
+
+
+def apply_holds(doc, holds):
+    """Remove rows that cite a held URL from the desk before it is published.
+
+    News, research and regulatory-wire rows are dropped one by one. A brief or deep dive that cites a held
+    URL anywhere is withheld whole, because its text may be built on the held story. Returns the rows removed.
+    """
+    removed = 0
+    cols = _cols(doc)
+    if not holds:
+        return removed
+    for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
+        rows = cols.get(key)
+        if not isinstance(rows, list):
+            continue
+        if key in ITEM_COLLECTIONS:
+            keep = [row for row in rows if not (isinstance(row, list) and len(row) == 2 and isinstance(row[1], dict)
+                                                and not news_url_allowed(row[1], holds))]
+        else:
+            keep = [row for row in rows if not mentions_held(row, holds)]
+        removed += len(rows) - len(keep)
+        cols[key] = keep
+    return removed
+
+
 def _snap_theatres(doc):
     rows = (doc.get("cols") or {}).get("snapshot") or []
     if rows and isinstance(rows[0], list) and len(rows[0]) > 1 and isinstance(rows[0][1], dict):
@@ -197,24 +226,42 @@ def report_review_dates(doc, now=None):
         print(f"{prefix}{title} assessment date: {value or 'unavailable'}")
 
 
+def enforce_holds_on_main(holds):
+    """Apply the holds to the already published desk, so a hold takes effect even when no candidate arrives."""
+    if not holds or not os.path.exists(MAIN_PATH):
+        return 0
+    with open(MAIN_PATH, encoding="utf8") as source:
+        cur = json.load(source)
+    removed = apply_holds(cur, holds) if isinstance(cur, dict) else 0
+    if removed:
+        write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)
+        print(f"Held URLs: removed {removed} row(s) from data/desk.json.")
+    return removed
+
+
 def main():
+    holds = held_news_urls()
     if len(sys.argv) < 2:
         print("Usage: sync_desk.py <candidate_desk_json>", file=sys.stderr)
         return 0
     cand_path = sys.argv[1]
     if not os.path.exists(cand_path) or os.path.getsize(cand_path) == 0:
         print("Candidate desk.json missing or empty; keeping main.")
+        enforce_holds_on_main(holds)
         return 0
     try:
         with open(cand_path, encoding="utf8") as source:
             cand = json.load(source)
     except Exception as e:
         print(f"Candidate desk.json invalid JSON ({e}); keeping main.")
+        enforce_holds_on_main(holds)
         return 0
     if not isinstance(cand, dict) or not isinstance(cand.get("cols"), dict):
         print("Candidate desk.json missing 'cols'; keeping main.")
+        enforce_holds_on_main(holds)
         return 0
     if not os.path.exists(MAIN_PATH):
+        apply_holds(cand, holds)
         write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)
         print("Initialized data/desk.json from candidate.")
         return 0
@@ -224,6 +271,7 @@ def main():
     if not isinstance(cur, dict):
         cur = {}
     merged = merge_desk(cur, cand)
+    apply_holds(merged, holds)
     moved = stamp_level_changes(cur, merged)
     report_review_dates(merged)
     record_level_history(merged)

@@ -38,6 +38,8 @@ jobs:
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
       - name: Pick up the latest desk analysis
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
           if git fetch --depth 1 origin claude/desk-data 2>/dev/null; then
             git show FETCH_HEAD:data/desk.json > /tmp/desk.json 2>/dev/null || true
