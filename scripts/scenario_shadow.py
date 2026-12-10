@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Shadow scenario review: a model re-weighs each published scenario set and code applies the rules.
+
+Nothing here changes the published scenarios. The result goes to data/scenario-shadow.json so the
+desk and the automated review can be compared on the Methodology page before any switch is made.
+
+Rules enforced in code:
+  - the case probabilities are whole numbers that add up to 100;
+  - no case moves more than MAX_STEP points from the published figure in one review;
+  - a case that moves MATERIAL points or more needs cited reports from this week that pass the
+    evidence rule (one source graded B3 or better, or two independent sources; partisan or state
+    media alone do not count);
+  - a signpost changes status only with cited reports that pass the same rule;
+  - numbers in a note must appear in the reports it cites.
+A set that breaks a rule is shown as not reviewed this run, with the reason.
+"""
+import argparse
+import json
+import sys
+from datetime import timedelta
+from pathlib import Path
+
+from ai_drafts import DraftError, Models, extract_json, iso, load_json, now_utc, parse_time, tidy, write_json
+from fetch_feeds import held_news_urls, mentions_held
+from theatre_levels import MODEL_TIMEOUT, cited, evidence_ok, gather_evidence, grounded
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = "scenario-shadow.json"
+METHOD = 1
+MIN_INTERVAL = timedelta(hours=5, minutes=30)
+MAX_STEP = 15
+MATERIAL = 5
+PER_SET = 24
+STATUSES = ("seen", "watch", "absent")
+# Theatres whose reports bear on each scenario set; an unknown set reads the Gulf theatres.
+SET_THEATRES = {
+    "iran": ("iran", "hormuz", "gulf", "opec"),
+    "redsea": ("redsea", "horn", "gulf", "opec"),
+}
+DEFAULT_THEATRES = ("gulf", "hormuz", "redsea")
+
+
+def published_sets(desk):
+    try:
+        rows = (desk.get("cols") or {}).get("scenarios") or []
+        return {key: value for key, value in rows if isinstance(value, dict) and value.get("cases")}
+    except (TypeError, ValueError):
+        return {}
+
+
+def evidence_for(key, buckets):
+    picked, seen = [], set()
+    for theatre in SET_THEATRES.get(key, DEFAULT_THEATRES):
+        for row in buckets.get(theatre, []):
+            if row["id"] not in seen:
+                seen.add(row["id"])
+                picked.append(row)
+    picked.sort(key=lambda r: r["publishedAt"], reverse=True)
+    return picked[:PER_SET]
+
+
+def signposts_of(scenario):
+    out = []
+    for case in scenario["cases"]:
+        for n, post in enumerate(case.get("signposts") or [], 1):
+            out.append({"case": case["id"], "n": n, "text": tidy(post.get("text"), 240),
+                        "published": post.get("status")})
+    return out
+
+
+def review(scenario, proposal, rows_by_id):
+    """Apply the rules to one set's proposal. Pure: no I/O and no model."""
+    proposal = proposal if isinstance(proposal, dict) else {}
+    published = {case["id"]: case.get("prob") for case in scenario["cases"]}
+    raw = proposal.get("cases") if isinstance(proposal.get("cases"), dict) else {}
+    result = {"published": published, "proposed": None, "reasons": [], "cases": {}, "signposts": []}
+
+    probs, reasons = {}, []
+    for cid, before in published.items():
+        entry = raw.get(cid) if isinstance(raw.get(cid), dict) else {}
+        prob = entry.get("prob")
+        if type(prob) is not int or not 0 <= prob <= 100:
+            reasons.append(f"no probability for {cid}")
+            continue
+        probs[cid] = prob
+        rows = cited(entry.get("refs"), rows_by_id)
+        note = tidy(entry.get("note"), 280)
+        if type(before) is int and abs(prob - before) > MAX_STEP:
+            reasons.append(f"{cid} moved {prob - before:+d} points, more than {MAX_STEP} in one review")
+        elif type(before) is int and abs(prob - before) >= MATERIAL and not evidence_ok(rows):
+            reasons.append(f"{cid} moved {prob - before:+d} points without reports that pass the evidence rule")
+        result["cases"][cid] = {"prob": prob, "note": note if note and rows and grounded(note, rows) else "",
+                                "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt", "grade")}
+                                         for r in rows[:3]]}
+    if not reasons and sum(probs.values()) != 100:
+        reasons.append(f"probabilities add up to {sum(probs.values())}, not 100")
+    if reasons:
+        result["reasons"] = reasons
+        result["cases"] = {}
+        return result
+    result["proposed"] = probs
+
+    asked = proposal.get("signposts") if isinstance(proposal.get("signposts"), list) else []
+    answers = {(a.get("case"), a.get("n")): a for a in asked if isinstance(a, dict)}
+    for post in signposts_of(scenario):
+        answer = answers.get((post["case"], post["n"]), {})
+        status, rows = answer.get("status"), cited(answer.get("refs"), rows_by_id)
+        if status in STATUSES and status != post["published"] and evidence_ok(rows):
+            result["signposts"].append({**post, "proposed": status,
+                                        "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt")}
+                                                 for r in rows[:3]]})
+    return result
+
+
+def build_prompt(key, scenario, rows):
+    cases = [{"id": c["id"], "name": c.get("name"), "threshold": tidy(c.get("threshold"), 300),
+              "published": c.get("prob")} for c in scenario["cases"]]
+    posts = [{k: p[k] for k in ("case", "n", "text", "published")} for p in signposts_of(scenario)]
+    reports = [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")} for r in rows]
+    return (
+        f"Review the scenario set '{tidy(scenario.get('title'), 160)}'.\n"
+        f"Question: {tidy(scenario.get('question'), 300)}\n"
+        f"Cases with their published probabilities: {json.dumps(cases, ensure_ascii=False)}\n"
+        f"Signposts with their published status (seen, watch or absent): {json.dumps(posts, ensure_ascii=False)}\n"
+        f"Reports from the last seven days: {json.dumps(reports, ensure_ascii=False)}\n\n"
+        "Using only these reports, give each case a probability as a whole number; the probabilities "
+        f"must add up to 100. Move a case by {MATERIAL} points or more only when the reports you cite "
+        "support it: one source graded B3 or better, or two independent sources. Partisan or state media "
+        f"alone do not count. No case may move more than {MAX_STEP} points. If the reports change nothing, "
+        "keep the published figures. For each case give refs (report ids) and a note of at most 240 "
+        "characters on what moved it, with no numbers that are not in the cited reports. List only the "
+        "signposts whose status the reports change, with refs.\n"
+        'Reply as {"cases":{"<id>":{"prob":50,"refs":[1],"note":"..."}},'
+        '"signposts":[{"case":"<id>","n":1,"status":"seen","refs":[1]}]}'
+    )
+
+
+def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=frozenset()):
+    data_dir = Path(data_dir)
+    path = data_dir / OUTPUT
+    current = load_json(path, {})
+    made = parse_time(current.get("generatedAt")) if current.get("method") == METHOD else None
+    if not force and made and now - made < MIN_INTERVAL:
+        return "fresh"
+    sets = published_sets(load_json(data_dir / "desk.json", {}))
+    if not sets:
+        return "no published scenarios"
+    buckets = gather_evidence(load_json(data_dir / "feed.json", {}), load_json(data_dir / "wire-archive.json", {}),
+                              load_json(data_dir / "situation.json", {}), holds, now)
+
+    results, used = {}, []
+    summary = {"agree": 0, "differ": 0, "unreviewed": 0}
+    for key, scenario in sets.items():
+        rows = evidence_for(key, buckets)
+        rows_by_id = {row["id"]: row for row in rows}
+        if not rows:
+            result = review(scenario, {}, rows_by_id)
+            result["reasons"] = ["no recent reports"]
+        else:
+            text, model = models.complete(build_prompt(key, scenario, rows), max_tokens=16000)
+            used.append(model)
+            try:
+                proposal = extract_json(text)
+            except DraftError:
+                proposal = {}
+            result = review(scenario, proposal, rows_by_id)
+        result["title"] = tidy(scenario.get("title"), 160)
+        result["names"] = {case["id"]: tidy(case.get("name"), 80) for case in scenario["cases"]}
+        results[key] = result
+        if result["proposed"] is None:
+            summary["unreviewed"] += 1
+        elif any(type(result["published"].get(c)) is int and abs(p - result["published"][c]) >= MATERIAL
+                 for c, p in result["proposed"].items()):
+            summary["differ"] += 1
+            print(f"::notice::{key}: automated {result['proposed']} vs published {result['published']}")
+        else:
+            summary["agree"] += 1
+    output = {"version": 1, "method": METHOD, "mode": "shadow", "generatedAt": iso(now),
+              "model": ", ".join(dict.fromkeys(used)), "summary": summary, "sets": results}
+    if dry_run:
+        print(json.dumps(output, ensure_ascii=False, indent=1))
+        return "dry run"
+    write_json(path, output)
+    return "written"
+
+
+def withdraw_held(data_dir, holds):
+    """Remove a published review whose references include a URL held after it was written."""
+    path = Path(data_dir) / OUTPUT
+    if holds and path.exists() and mentions_held(load_json(path, {}), holds):
+        write_json(path, {})
+        return True
+    return False
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    if not args.dry_run and withdraw_held(ROOT / "data", held_news_urls()):
+        print(f"Withdrew data/{OUTPUT}: it cites a held URL.")
+    models = Models()
+    models.timeout = MODEL_TIMEOUT
+    if not models.available:
+        print("No GEMINI_API_KEY or OPENROUTER_API_KEY set; skipping the shadow scenario review.")
+        return 0
+    try:
+        status = run(models, now_utc(), force=args.force, dry_run=args.dry_run, holds=held_news_urls())
+    except DraftError as error:
+        print(f"::warning::Shadow scenario review failed; keeping the previous result. {error}")
+        return 0
+    print(f"Shadow scenario review: {status}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -15,6 +15,7 @@ import event_monitor  # noqa: E402
 import fetch_feeds as F  # noqa: E402
 import refresh_research  # noqa: E402
 import sync_desk  # noqa: E402
+import scenario_shadow  # noqa: E402
 import theatre_levels  # noqa: E402
 
 HELD = "https://wire.example/held-story"
@@ -146,6 +147,15 @@ class LevelCheckHolds(unittest.TestCase):
             self.assertTrue(theatre_levels.withdraw_held(tmp, HOLDS))
             self.assertEqual(json.loads(path.read_text()), {})
             self.assertFalse(theatre_levels.withdraw_held(tmp, HOLDS))
+
+    def test_a_scenario_review_citing_a_held_url_is_withdrawn(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "scenario-shadow.json")
+            body = {"version": 1, "sets": {"iran": {"cases": {"esc": {"refs": [{"url": HELD}]}}}}}
+            path.write_text(json.dumps(body), encoding="utf-8")
+            self.assertFalse(scenario_shadow.withdraw_held(tmp, F.Holds()))
+            self.assertTrue(scenario_shadow.withdraw_held(tmp, HOLDS))
+            self.assertEqual(json.loads(path.read_text()), {})
 
 
 class ResearchAndShadowHolds(unittest.TestCase):
