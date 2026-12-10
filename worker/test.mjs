@@ -1,6 +1,7 @@
 // Run with: node --test worker/test.mjs   (no network or keys needed)
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 
 // Minimal stand-ins for the Workers runtime.
 const store = new Map();
@@ -13,7 +14,9 @@ let upstreamReply = () => new Response("{}");
 globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), init}); return upstreamReply(String(url), init); };
 
 const worker = (await import("./src/index.js")).default;
-const {firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
+const {firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
+// One Google News query for the fallback tests. The shipped WIRE_FEEDS no longer contain any.
+const GOOGLE_FEED = ["GN", "https://news.google.com/rss/search?q=(Saudi+OR+Iran)", "aggregator", null, "Reuters via Google News"];
 const ORIGIN = "https://harveyuae.github.io";
 const pending = [];
 const ctx = {waitUntil: p => { pending.push(p); }};
@@ -172,7 +175,8 @@ test("wire keeps open Google News results only from trusted outlets", () => {
 });
 
 test("wire route stays under the free plan request cap, rests failing feeds and caches", async () => {
-  assert.ok(WIRE_FEEDS.length <= 45);
+  assert.ok(WIRE_FEEDS.length <= 32, "stay well under the 50 subrequest cap and the 9.5 s deadline");
+  assert.ok(WIRE_FEEDS.every(([name]) => name !== "GN"), "every live-wire feed is a direct publisher feed");
   store.clear(); calls.length = 0;
   let failedBodyCancelled = false;
   upstreamReply = url => url.includes("bbci") ? new Response(new ReadableStream({
@@ -223,8 +227,7 @@ test("wire reports a full publisher outage and does not cache a false success", 
   assert.equal(data.sources.reachable, 0);
   assert.equal(data.sources.failures.length, WIRE_FEEDS.length);
   assert.ok(data.sources.failures.every(failure => failure.reason === "Invalid RSS or Atom response"));
-  assert.ok(data.sources.failures.some(failure => failure.displayName === "Reuters via Google News"));
-  assert.ok(data.sources.failures.some(failure => failure.displayName === "AP News via Google News"));
+  assert.ok(data.sources.failures.some(failure => failure.displayName === "Bloomberg Politics"));
   assert.equal(peakConnections, 6);
   await settle();
   assert.equal(store.size, 0);
@@ -232,7 +235,7 @@ test("wire reports a full publisher outage and does not cache a false success", 
 
 test("wire reuses recent Google News results during a timeout with accurate coverage", async t => {
   const {buildWire: collect} = await import("./src/index.js?google-fallback");
-  const feeds = [WIRE_FEEDS[0], WIRE_FEEDS.find(([name]) => name === "GN")];
+  const feeds = [WIRE_FEEDS[0], GOOGLE_FEED];
   let now = Date.now();
   t.mock.method(Date, "now", () => now);
   store.clear();
@@ -266,7 +269,7 @@ test("wire reuses recent Google News results during a timeout with accurate cove
 
 test("wire uses the scheduled full feed when Google News times out on a cold cache", async () => {
   const {buildWire: collect} = await import("./src/index.js?google-cold-cache");
-  const feeds = [WIRE_FEEDS[0], WIRE_FEEDS.find(([name]) => name === "GN")];
+  const feeds = [WIRE_FEEDS[0], GOOGLE_FEED];
   store.clear();
   const report = {title: "Saudi Arabia and Iran hold talks in Riyadh", source: "Reuters (via Google News)",
     url: "https://news.google.com/r/123", t: new Date(Date.now() - 60e3).toISOString()};
@@ -475,4 +478,73 @@ test("the /wire route applies holds and answers 503 when the hold list is invali
   assert.equal(hidden.count, hidden.items.length);
   assert.ok((await (await get("/wire", env)).json()).items.some(i => i.url === victim), "holds do not leak into the cache");
   assert.equal((await get("/wire", {...env, MENA_HELD_NEWS_URLS: "{bad"})).status, 503);
+});
+
+// ---- relevance gate parity with scripts/fetch_feeds.py (shared fixture) ----
+const FIXTURES = JSON.parse(readFileSync(new URL("../tests/fixtures/news-relevance.json", import.meta.url), "utf8"));
+const GULF_NEWS_UAE = ["Gulf News", "https://gulfnews.com/stories.rss?section=uae", "regional", "B3"];
+const fixtureFeed = r => r.source.endsWith(" (via Google News)")
+  ? ["GN", "https://news.google.com/rss/search?q=site:example.com", "aggregator", null]
+  : [r.source, GULF_NEWS_UAE[1], "regional", "B3"];
+const fixtureEntry = r => {
+  const gn = r.source.endsWith(" (via Google News)");
+  return {title: gn ? `${r.title} - ${r.source.replace(" (via Google News)", "")}` : r.title, link: r.url, desc: gn ? "" : r.summary,
+    date: new Date(Date.now() - 5 * 60e3).toUTCString(), source: gn ? r.source.replace(" (via Google News)", "") : ""};
+};
+
+test("relevance fixtures: the worker keeps and drops exactly what the collector does", () => {
+  assert.equal(FIXTURES.length, 61);
+  for (const r of FIXTURES) {
+    const kept = wireItems(fixtureFeed(r), [fixtureEntry(r)]).length === 1;
+    assert.equal(kept, r.expect === "keep", `${r.expect}: ${r.title} (${relevanceDecision(r.title, r.source, r.url, r.summary)[1]})`);
+  }
+});
+
+test("relevance: a Gulf city or a summary dateline is not relevance, exceptions beat hard exclusions", () => {
+  assert.equal(relevanceDecision("Dubai unveils first look at $5m horror-thriller", "Gulf News", "https://gulfnews.com/uae/dubai/x")[0], false);
+  assert.equal(relevanceDecision("Residents queue for new bakery opening", "Gulf News", "https://gulfnews.com/uae/x", "Dubai: The UAE central bank and investors.")[0], false);
+  assert.equal(relevanceDecision("Fireworks and burning tires: Hezbollah supporters protest in Beirut", "Al Jazeera English", "")[0], true);
+  assert.equal(relevanceDecision("Doha Tattoo returns with military music, fireworks and drones", "Gulf Times", "")[0], false);
+  assert.equal(relevanceDecision("Saudi road crash kills five", "Arab News", "")[0], false);
+});
+
+test("relevance: URL-path rules apply to publisher URLs only, and strict outlets need a higher score", () => {
+  assert.deepEqual(relevanceDecision("UAE mortgage lenders extend loan tenors", "Gulf News", "https://gulfnews.com/business/property/x-1.1"), [false, "path_deny"]);
+  assert.equal(relevanceDecision("UAE central bank raises base rate after US Fed hike", "Gulf News", "https://gulfnews.com/business/property/x-1.2")[0], true);
+  assert.equal(relevanceDecision("Qatar investment inflows rise", "Gulf Times")[0], false);
+  assert.equal(relevanceDecision("Qatar investment inflows rise", "Gulf News")[0], true);
+  for (const title of ["Arab League condemns attack on Gaza hospital", "Egypt treasury bill auction draws strong demand", "Marathon talks on Gaza ceasefire end in Cairo"]) {
+    assert.equal(relevanceDecision(title, "Gulf News")[0], true, title);
+  }
+});
+
+test("wire theatre and tag: title first, drone shows are not Conflict, a lone Gulf city is not the gulf theatre", () => {
+  const entry = (title, desc = "") => ({title, link: "https://a.example/" + encodeURIComponent(title), desc, date: new Date().toUTCString()});
+  const [strike] = wireItems(["X", "https://x", "regional", "B3"], [entry("Drone strike hits Saudi refinery")]);
+  assert.equal(strike.tag, "Conflict"); assert.equal(strike.theatre, "gulf");
+  const [rate] = wireItems(["Bloomberg", "https://x", "global", "B2"], [entry("ECB May Conclude December Rate Hike Is Warranted", "The ECB cited elevated prices and the Iran war.")]);
+  assert.equal(rate.theatre, "iran");
+  const [saudi] = wireItems(["X", "https://x", "regional", "B3"], [entry("Saudi Arabia raises oil output", "Iran war lifts crude.")]);
+  assert.equal(saudi.theatre, "gulf");
+  assert.deepEqual(wireItems(["Gulf News", GULF_NEWS_UAE[1], "regional", "B3"], [entry("Dubai light and drone shows return")]), []);
+});
+
+test("wire config: Gulf News is kept through section feeds and the live wire has no Google News queries", () => {
+  const urls = WIRE_FEEDS.filter(([name]) => name === "Gulf News").map(f => f[1]);
+  assert.deepEqual(urls, ["https://gulfnews.com/stories.rss?section=world", "https://gulfnews.com/stories.rss?section=business"]);
+  assert.ok(!WIRE_FEEDS.some(f => f[1].includes("gulfnews.com/feed") || f[1].includes("agbi.com") || f[1].includes("news.google.com")));
+  assert.ok(!WIRE_FEEDS.some(f => /alarabiya|sudantribune|timesofisrael/.test(f[1])));
+  assert.equal(WIRE_FEEDS[0][0], "BBC News");
+});
+
+test("with no Google News feeds the live wire takes Google News headlines from the scheduled full feed", async () => {
+  const {buildWire: collect} = await import("./src/index.js?no-google-feeds");
+  const report = {title: "Saudi Arabia and Iran hold talks in Riyadh", source: "Reuters (via Google News)",
+    url: "https://news.google.com/r/456", t: new Date(Date.now() - 60e3).toISOString()};
+  store.clear();
+  upstreamReply = url => url.includes("/data/feed.json")
+    ? Response.json({lastSuccessfulCheck: new Date().toISOString(), items: [report]}) : new Response(RSS([]));
+  const result = await collect([WIRE_FEEDS[0]], ctx);
+  assert.equal(result.sources.fullWireBackup, 1);
+  assert.deepEqual(result.items, [report]);
 });

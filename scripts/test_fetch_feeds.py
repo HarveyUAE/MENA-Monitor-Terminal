@@ -1,4 +1,5 @@
 """Tests for the headline collector's story grouping, feed cooldown and outlet filter (no network)."""
+import json
 import os
 import sys
 import unittest
@@ -9,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_feeds as F  # noqa: E402
 
 NOW = datetime(2026, 11, 29, 8, 0, tzinfo=timezone.utc)
+FIXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tests", "fixtures", "news-relevance.json")
 
 
 def item(title, source, url, grade="B3", minutes=10, **extra):
@@ -73,6 +75,166 @@ class GroupStories(unittest.TestCase):
             item("OPEC+ agrees to extend output cuts into 2027", "Bloomberg", "https://a.example/6"),
         ])
         self.assertNotEqual(rows[0]["story"], rows[1]["story"])
+
+
+class Relevance(unittest.TestCase):
+    """The relevance gate against 61 labelled real headlines (31 drop, 30 keep). worker/test.mjs runs the same file."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(FIXTURES, encoding="utf8") as f:
+            cls.records = json.load(f)
+
+    def test_fixture_file_is_the_expected_set(self):
+        self.assertEqual(len(self.records), 61)
+        self.assertEqual(sum(r["expect"] == "keep" for r in self.records), 30)
+        self.assertEqual(sum(r["expect"] == "drop" for r in self.records), 31)
+
+    def test_every_fixture_is_kept_or_dropped_as_labelled(self):
+        for r in self.records:
+            with self.subTest(title=r["title"]):
+                self.assertEqual(F.relevance_keep(r["title"], r["source"], r["url"], r["summary"], "regional"),
+                                 r["expect"] == "keep", F.relevance_decision(r["title"], r["source"], r["url"], r["summary"]))
+
+    def test_merge_applies_the_same_gate(self):
+        for r in self.records:
+            with self.subTest(title=r["title"]):
+                row = item(r["title"], r["source"], r["url"], summary=r["summary"])
+                kept = F.merge([row], [], NOW)
+                self.assertEqual(len(kept) == 1, r["expect"] == "keep")
+
+    def test_collector_applies_the_same_gate(self):
+        feed = ("Gulf News", "https://gulfnews.com/stories.rss?section=uae", "regional", "B3")
+        rows = [{"title": r["title"], "link": r["url"], "desc": r["summary"], "date": F.iso(NOW)}
+                for r in self.records if not r["source"].endswith("(via Google News)") and r["source"] == "Gulf News"]
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, rows, "")):
+            kept, _, _ = F.collect(NOW, {})
+        expected = {r["url"] for r in self.records if r["source"] == "Gulf News" and r["expect"] == "keep"}
+        self.assertEqual({x["url"] for x in kept}, expected)
+
+    def test_a_gulf_city_alone_is_not_relevance(self):
+        self.assertFalse(F.relevance_keep("Dubai unveils first look at $5m horror-thriller", "Gulf News",
+                                          "https://gulfnews.com/uae/dubai/x"))
+        self.assertFalse(F.relevance_keep("Sharjah crowd swells for weekend market", "Gulf News",
+                                          "https://gulfnews.com/uae/x", "Dubai: Interest rates and investors drive crowds."))
+
+    def test_summary_dateline_does_not_rescue_a_title_without_an_anchor(self):
+        self.assertFalse(F.relevance_keep("Residents queue for new bakery opening", "Gulf News", "https://gulfnews.com/uae/x",
+                                          "Dubai: The UAE central bank and investors were not mentioned."))
+
+    def test_exception_terms_beat_hard_exclusions_and_military_music_does_not(self):
+        self.assertTrue(F.relevance_keep("Fireworks and burning tires: Hezbollah supporters protest in Beirut", "Al Jazeera English", ""))
+        self.assertFalse(F.relevance_keep("Doha Tattoo returns with military music, fireworks and drones", "Gulf Times", ""))
+
+    def test_accidents_are_dropped_even_with_a_violent_word(self):
+        self.assertFalse(F.relevance_keep("Saudi road crash kills five", "Arab News", ""))
+
+    def test_path_deny_drops_sections_unless_the_title_has_an_exception_term(self):
+        self.assertFalse(F.relevance_keep("UAE firms back new partnership programme", "Gulf News",
+                                          "https://gulfnews.com/gn-focus/uae-firms-back-new-programme-1.1"))
+        self.assertEqual(F.relevance_decision("UAE mortgage lenders extend loan tenors", "Gulf News",
+                                              "https://gulfnews.com/business/property/uae-mortgage-lenders-1.1"),
+                         (False, "path_deny"))
+        self.assertTrue(F.relevance_keep("UAE central bank raises base rate after US Fed hike", "Gulf News",
+                                         "https://gulfnews.com/business/property/uae-central-bank-raises-base-rate-1.2"))
+        self.assertTrue(F.relevance_keep("UAE central bank raises base rate after US Fed hike", "Gulf News",
+                                         "https://gulfnews.com/business/uae-central-bank-raises-base-rate-1.2"))
+
+    def test_strictest_outlets_need_a_higher_score(self):
+        title = "Qatar Chamber meets counterpart to discuss trade"
+        self.assertEqual(F.relevance_decision("Qatar investment inflows rise", "Gulf Times")[0], False)
+        self.assertEqual(F.relevance_decision("Qatar investment inflows rise", "Gulf News")[0], True)
+        self.assertFalse(F.relevance_keep(title, "Gulf News"))
+
+    def test_hard_exclusion_words_do_not_catch_ordinary_news(self):
+        for title in ("Arab League condemns attack on Gaza hospital", "Egypt treasury bill auction draws strong demand",
+                      "Iran says state actors behind Hormuz attack", "Saudi central bank keeps discount rate unchanged",
+                      "Marathon talks on Gaza ceasefire end in Cairo"):
+            with self.subTest(title=title):
+                self.assertTrue(F.relevance_keep(title, "Gulf News"), F.relevance_decision(title, "Gulf News"))
+        # these are scored on topic, never caught by the hard-exclusion list
+        for title in ("ADNOC awards $2bn contract to Saudi firm", "Saudi firm completes sale of Italian bank stake"):
+            with self.subTest(title=title):
+                self.assertNotEqual(F.relevance_decision(title, "Gulf News")[1], "hard_exclude")
+
+    def test_theatre_is_scored_on_the_title_first(self):
+        rally = "Europe's Faltering Defense Stocks Rally Needs a New Year Spark"
+        summary = "A rally in defense stocks has stalled as the war in Iran drags on."
+        self.assertNotEqual(F.classify_theatre(rally, summary), "iran")  # a passing summary mention cannot move it
+        self.assertEqual(F.classify_theatre("Saudi Arabia raises oil output", "Iran war lifts crude."), "gulf")
+        self.assertEqual(F.classify_theatre("Dubai residents told to expect delays", ""), "gulf")
+        # the summary breaks a tie only when the headline has a region anchor but no theatre of its own
+        self.assertEqual(F.classify_theatre("Dubai airport adds flights", "Iran war"), "iran")
+        self.assertEqual(F.classify_theatre("ECB May Conclude December Rate Hike Is Warranted", "The ECB cited the Iran war."), "iran")
+
+    def test_dubai_or_gulf_alone_no_longer_selects_the_gulf_theatre(self):
+        gulf = dict(F.THEATRES)["gulf"]
+        self.assertIsNone(F.re.search(gulf, "Dubai property launch Abu Dhabi Gulf", F.re.I))
+        self.assertIsNotNone(F.re.search(gulf, "Saudi Arabia and the UAE", F.re.I))
+
+    def test_drone_shows_are_not_conflict_but_drone_strikes_are(self):
+        self.assertNotEqual(F.report_tag("Hatta Winter: light and drone shows", ""), "Conflict")
+        self.assertEqual(F.report_tag("Drone strike hits Saudi refinery", ""), "Conflict")
+
+    def test_fireworks_story_gets_no_conflict_weight(self):
+        row = item("Hezbollah drone hits border post as fireworks light Beirut", "Al Jazeera English", "https://a.example/w")
+        [kept] = F.merge([row], [], NOW)
+        self.assertEqual(kept["weight"], 1)
+        shows = item("Dubai light and drone shows", "Gulf News", "https://gulfnews.com/uae/dubai/x")
+        self.assertEqual(F.merge([shows], [], NOW), [])
+
+    def test_google_news_site_bundle_rejects_stray_outlets(self):
+        bundle = F.G + "(site:khaleejtimes.com+OR+site:saudigazette.com.sa)+when:1d"
+        self.assertTrue(F.site_bundle_stray(bundle, "Some Syndicator"))
+        self.assertFalse(F.site_bundle_stray(bundle, "Saudi Gazette"))
+        single = F.G + "site:zawya.com+sukuk+when:1d"
+        self.assertFalse(F.site_bundle_stray(single, "Anything"))
+
+    def test_enterprise_digests_are_scored_not_dropped_outright(self):
+        self.assertTrue(F.relevance_keep("THIS MORNING: Egypt raises fuel prices as IMF review nears", "EnterpriseAM Egypt", ""))
+
+    def test_ahram_section_suffix_is_stripped(self):
+        self.assertTrue(F.relevance_keep("Egypt's inflation slows to 11% in November - Business - Egypt", "Ahram Online (via Google News)", ""))
+
+
+class FeedConfig(unittest.TestCase):
+    def test_gulf_news_is_kept_through_section_feeds(self):
+        urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}
+        self.assertEqual(urls, {"https://gulfnews.com/stories.rss?section=" + s for s in ("world", "uae", "business")})
+        self.assertNotIn("https://gulfnews.com/feed", {f[1] for f in F.FEEDS})
+
+    def test_removed_and_forbidden_routes_are_absent(self):
+        names = {f[0] for f in F.FEEDS}
+        urls = [f[1] for f in F.FEEDS]
+        self.assertNotIn("AGBI", names)
+        self.assertFalse(any("alarabiya" in u and not u.startswith(F.G) for u in urls))
+        self.assertFalse(any("sudantribune.com" in u and not u.startswith(F.G) for u in urls))
+        self.assertFalse(any("timesofisrael.com" in u and not u.startswith(F.G) for u in urls))
+
+    def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
+        for f in F.FEEDS:
+            if f[0] != "GN":
+                self.assertIn(F.norm_src(f[0]), F.TRUSTED_OUTLETS | {"Bloomberg", "Radio Dabanga", "The Africa Report", "Semafor", "OFSI",
+                                                                       "UN News", "Gulf News", "CSIS", "The Cairo Review", "EnterpriseAM Egypt",
+                                                                       "EnterpriseAM UAE", "EnterpriseAM KSA", "OilPrice", "BBC News", "France 24",
+                                                                       "Middle East Economic Digest", "Amwaj.media", "Atlantic Council"}, f[0])
+        for dropped in ("english.aawsat.com", "middleeasteye.net", "iranwire.com", "hurriyetdailynews.com", "libyaherald.com", "english.enabbaladi.net"):
+            self.assertFalse(any(dropped in f[1] for f in F.FEEDS if f[0] == "GN"), dropped)
+
+    def test_new_direct_feeds_have_the_planned_grades(self):
+        grades = {f[0]: f[3] for f in F.FEEDS if f[0] != "GN"}
+        for name, grade in {"Asharq Al-Awsat": "B3", "Khaleej Times": "B3", "The Jerusalem Post": "B3", "Saudi Gazette": "C3",
+                            "Anadolu Agency": "C3", "IranWire": "C3", "Kurdistan24": "C3", "Hurriyet Daily News": "C3",
+                            "Libya Herald": "C3"}.items():
+            self.assertEqual(grades[name], grade, name)
+        self.assertIn("Anadolu Agency", F.STATE)
+        self.assertIn("IranWire", F.PARTISAN)
+
+    def test_source_aliases_fold_google_news_names_onto_direct_feed_names(self):
+        for alias, name in {"ASHARQ AL-AWSAT English": "Asharq Al-Awsat", "Anadolu Ajansı": "Anadolu Agency",
+                            "Hürriyet Daily News": "Hurriyet Daily News", "Jerusalem Post": "The Jerusalem Post"}.items():
+            self.assertEqual(F.norm_src(alias), name)
+            self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
 
 
 class Freshness(unittest.TestCase):

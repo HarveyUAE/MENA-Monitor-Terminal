@@ -40,33 +40,51 @@ FEEDS = [
     ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
     ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
     ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
+    ("Kurdistan24", "https://www.kurdistan24.net/en/rss.xml", "regional", "C3"),
+    ("IranWire", "https://iranwire.com/en/feed/", "partisan", "C3"),
+    ("Libya Herald", "https://libyaherald.com/feed/", "regional", "C3"),
+    ("Hurriyet Daily News", "https://www.hurriyetdailynews.com/rss/news", "regional", "C3"),
+    ("Hurriyet Daily News", "https://www.hurriyetdailynews.com/rss/economy", "regional", "C3"),
+    ("Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=middle-east", "state", "C3"),
+    ("Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=economy", "state", "C3"),
+    ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"),
     ("The Africa Report", "https://www.theafricareport.com/feed/", "regional", "B3"),
     ("MEED", "https://www.meed.com/countries/algeria/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/north-africa/morocco/rss/feed", "business", "B3", 168),
-    ("Gulf News", "https://gulfnews.com/feed", "regional", "B3"),
+    ("MEED", "https://www.meed.com/countries/gcc/saudi-arabia/rss/feed", "business", "B3", 168),
+    ("MEED", "https://www.meed.com/countries/gcc/uae/rss/feed", "business", "B3", 168),
+    # Gulf News stays a trusted B3 source. Its section feeds drop lifestyle, sport and technology at source;
+    # the relevance gate and URL-path rules do the rest. Section feeds return only the latest few items.
+    ("Gulf News", "https://gulfnews.com/stories.rss?section=world", "regional", "B3"),
+    ("Gulf News", "https://gulfnews.com/stories.rss?section=uae", "regional", "B3"),
+    ("Gulf News", "https://gulfnews.com/stories.rss?section=business", "business", "B3"),
+    ("Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=business", "business", "B3"),
+    ("Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=world", "regional", "B3"),
+    ("Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=uae", "regional", "B3"),
+    ("Saudi Gazette", "https://saudigazette.com.sa/rssFeed/74", "regional", "C3"),
+    ("Asharq Al-Awsat", "https://english.aawsat.com/feed", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", "regional", "B3"),
-    ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml", "regional", "B3"),
+    ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/economy/?outputType=xml", "business", "B3"),
+    ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/energy/?outputType=xml", "business", "B3"),
+    ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/markets/?outputType=xml", "business", "B3"),
     ("Daily News Egypt", "https://www.dailynewsegypt.com/feed/", "regional", "C3"),
-    ("AGBI", "https://www.agbi.com/feed/", "business", "B3"),
     ("EnterpriseAM Egypt", "https://enterpriseam.com/egypt/feed/", "business", "B3"),
     ("EnterpriseAM UAE", "https://enterpriseam.com/uae/feed/", "business", "B3"),
     ("EnterpriseAM KSA", "https://enterpriseam.com/ksa/feed/", "business", "B3"),
     ("Arabian Business", "https://www.arabianbusiness.com/feed", "business", "C3"),
     ("OilPrice", "https://oilprice.com/rss/main", "business", "C3"),
-    ("Splash247", "https://splash247.com/feed/", "business", "B3"),
-    ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/feed/", "business", "C3"),
+    ("Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"),
+    ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/category/shipping-news/oil-energy/feed/", "business", "C3"),
     ("gCaptain", "https://gcaptain.com/feed/", "business", "B3"),
     ("Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"),
     ("Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"),
     ("Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"),
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
-    ("GN", G + "site:english.aawsat.com+when:1d", "aggregator", None),
     ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
     ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
     ("GN", G + "site:mees.com+when:7d", "aggregator", None),
-    ("GN", G + "site:middleeasteye.net+when:1d", "aggregator", None),
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
     # --- Official and international bodies (primary sources) ---
@@ -100,10 +118,13 @@ FEEDS = [
     ("GN", G + "(PIF+OR+Mubadala+OR+ADIA+OR+ADQ+OR+%22Qatar+Investment+Authority%22+OR+%22Kuwait+Investment+Authority%22+OR+%22sovereign+wealth+fund%22)+(Saudi+OR+UAE+OR+Qatar+OR+Kuwait+OR+Abu+Dhabi)+when:2d", "aggregator", None, 120),
     ("GN", G + "(Tadawul+OR+%22Dubai+Financial+Market%22+OR+%22Abu+Dhabi+Securities+Exchange%22+OR+%22Gulf+bourses%22+OR+%22Gulf+stocks%22+OR+sukuk+OR+%22Gulf+IPO%22)+when:2d", "aggregator", None),
     # --- Country depth: national outlets the direct feeds miss ---
-    ("GN", G + "(site:khaleejtimes.com+OR+site:zawya.com+OR+site:english.alarabiya.net+OR+site:saudigazette.com.sa)+when:1d", "aggregator", None),
+    # Khaleej Times and Saudi Gazette now come direct. Al Arabiya English stays on Google News (no direct feed
+    # is fetched). Zawya has no feed, so it gets its own query and the strictest relevance threshold.
+    ("GN", G + "site:english.alarabiya.net+when:1d", "aggregator", None),
+    ("GN", G + "site:zawya.com+(sukuk+OR+%22central+bank%22+OR+IPO+OR+Tadawul+OR+ADX+OR+DFM+OR+sanctions+OR+oil)+when:1d", "aggregator", None),
     ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
-    ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:iranwire.com+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
-    ("GN", G + "(site:hurriyetdailynews.com+OR+site:libyaherald.com+OR+site:english.enabbaladi.net+OR+site:moroccoworldnews.com)+when:2d", "aggregator", None),
+    ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
+    ("GN", G + "site:moroccoworldnews.com+when:2d", "aggregator", None),
     # --- Defence and analysis (slower, deeper) ---
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
     ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "analysis", None),
@@ -137,6 +158,7 @@ TRUSTED_OUTLETS |= {
     "Middle East Economic Digest", "MEED", "Fitch Ratings", "Moody's", "S&P Global Ratings", "DW", "DW.com",
     "Oman Observer", "Naharnet", "Global Trade Review", "Upstream Online",
     "Gulf Times", "Arab News", "Al Bawaba", "Iraqi News Agency", "Kurdistan24", "Shafaq News", "Egypt Today",
+    "Hellenic Shipping News", "Maritime Executive",
 }
 OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
             "U.S. Department of State", "U.S. Central Command"}
@@ -146,7 +168,7 @@ RELIABLE = {
     "Lloyd's List": "B3", "S&P Global": "B3", "Bloomberg": "B3", "Bloomberg.com": "B3",
     "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3",
     "The National": "B3", "Al-Monitor": "B3", "MEES": "B3",
-    "The Times of Israel": "B3", "Times of Israel": "B3",
+    "The Times of Israel": "B3", "Times of Israel": "B3", "The Jerusalem Post": "B3",
     "Financial Times": "B3", "The Wall Street Journal": "B3", "The New York Times": "B3", "The Guardian": "B3",
     "The Washington Post": "B3", "AFP": "B3", "Khaleej Times": "B3", "Zawya": "B3", "L'Orient Today": "B3",
     "Argus Media": "B3", "Lloyd's List": "B3", "Crisis Group": "B3", "Middle East Institute": "B3",
@@ -179,6 +201,12 @@ SRC_ALIAS = {
     "fatf-gafi.org": "FATF", "IMF eLibrary": "IMF", "International Monetary Fund": "IMF", "UN News": "UN News",
     "Reuters.com": "Reuters", "The Guardian US": "The Guardian", "WSJ": "The Wall Street Journal",
     "Anadolu Ajansı": "Anadolu Agency", "Asharq Al-Awsat - English": "Asharq Al-Awsat",
+    "Asharq Al-Awsat English": "Asharq Al-Awsat", "english.aawsat.com": "Asharq Al-Awsat",
+    "khaleejtimes.com": "Khaleej Times", "gulfnews.com": "Gulf News", "zawya.com": "Zawya",
+    "Jerusalem Post": "The Jerusalem Post", "JPost": "The Jerusalem Post", "jpost.com": "The Jerusalem Post",
+    "Kurdistan24 English": "Kurdistan24", "IranWire | English": "IranWire", "Libya Herald (English)": "Libya Herald",
+    "Hurriyet Daily News (English)": "Hurriyet Daily News", "Hellenic Shipping News Worldwide": "Hellenic Shipping News",
+    "Saudi Gazette (English)": "Saudi Gazette", "Splash 247": "Splash247", "splash247.com": "Splash247",
     "Office of Foreign Assets Control": "OFAC", "Office of Financial Sanctions Implementation": "OFSI",
     "International Monetary Fund": "IMF", "Welcome to the United Nations": "UN News",
     "Qatar news agency": "QNA", "Qatar News Agency": "QNA", "Global Trade Review (GTR)": "Global Trade Review",
@@ -187,10 +215,14 @@ SRC_ALIAS = {
 }
 STATE = {
     "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Tasnim News Agency",
-    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency",
+    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency",
 }
-PARTISAN = {"Middle East Eye", "Iran International", "thecradle.co"}
-LOCAL_GENERAL = {"Gulf News", "The National", "Daily News Egypt", "Arabian Business", "Gulf Times"}
+PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co"}
+# Outlets whose headlines are mostly press releases, protocol and trade-press filler. They must clear a higher
+# relevance score (4 instead of 3). Gulf News and Khaleej Times are trusted and keep the default: their
+# noise is removed by section feeds and URL-path rules instead.
+STRICTEST = {"Gulf Times", "The Peninsula", "Daily News Egypt", "Hellenic Shipping News", "Splash247",
+             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya"}
 
 BLOCKED_SRC = re.compile(
     r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun|livetube\.tv|debuglies\.com|Cineuropa|Kursiv Media|WGAL|ABC27)\b|巴士的報|联合早报",
@@ -236,12 +268,10 @@ def reader_safe_title(title):
     return bool(title and not NON_ENGLISH_SCRIPT.search(title))
 
 
+# Country, institution and actor names only. A Gulf city name or the bare word "Gulf" is not relevance on its own
+# (see CITY_ANCHOR and relevance_keep). KW is still used for the supervisory and legacy path checks.
 KW = re.compile(
-    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Riyadh|Aramco|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|Qatar|QatarEnergy|Doha|Kuwait|Oman|Bahrain|Gulf|GCC|Egypt|Cairo|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel\w*|Gaza|Palestin\w*|Lebanon|Hezbollah|Syria|Iraq|Baghdad|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade|DFSA|FSRA|ADGM|DIFC|QFCRA|MENAFATF|Capital Market Authority|Mubadala|ADIA|ADQ|QIA)\b",
-    re.I,
-)
-RISK_KW = re.compile(
-    r"\b(strike\w*|attack\w*|missile\w*|drone\w*|killed|killing|war\b|military|clash\w*|troops|bomb\w*|raid\w*|nuclear|IRGC|Houthi\w*|Hezbollah|Hamas|RSF|IDF|CENTCOM|UKMTO|UNIFIL|ceasefire|truce|talks|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|president|king|crown prince|parliament|cabinet|election\w*|sanction\w*|OFAC|blockade|tariff\w*|embargo|Treasury|designat\w*|tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|maritime|container\w*|Hormuz|Bab el-Mandeb|Red Sea|Suez|\boil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|central bank|econom\w*|GDP|inflation|currency|devaluat\w*|peg|reserves|deficit|debt|CDS|rating\w*|Moody|Fitch|S&P|IMF|World Bank|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|ADQ|QIA|KIA|market\w*|budget|fiscal|deal\w*|billion|million|export\w*|import\w*|trade|security|intelligence|espionage|spy|cyber|arrest\w*|court|crackdown|smuggl\w*|protest\w*|unrest|refugee\w*|aid|famine|hunger|water|dam|GERD|regulat\w*|AML|money laundering|laundering|terrorist financing|FATF|grey list|gray list|compliance|enforcement|penalt\w*|fined|fines|licen[cs]\w*|fraud|bribery|corruption|asset freeze)\b",
+    r"\b(Iran|Iranian|Tehran|Hormuz|Houthi|Yemen|Red Sea|Saudi|Aramco|UAE|Emirat\w*|ADNOC|Qatar|QatarEnergy|Kuwait|Oman|Bahrain|GCC|Egypt|Suez|Misr|EGX|EGP|CBE|TASI|ADX|DFM|SAMA|QCB|CBUAE|SABIC|Israel\w*|Gaza|Palestin\w*|Lebanon|Hezbollah|Syria|Iraq|Kurd\w*|Turkey|Turkish|Erdogan|Libya|Sudan|Jordan|OPEC|Brent|LNG|tanker|PIF|Tadawul|sukuk|Morocco|Algeria|Tunisia|Somalia|Somaliland|Ethiopia|Eritrea|Djibouti|Mideast|Middle East|CENTCOM|UKMTO|blockade|DFSA|FSRA|ADGM|DIFC|QFCRA|MENAFATF|Capital Market Authority|Mubadala|ADIA|ADQ|QIA)\b",
     re.I,
 )
 INFRASTRUCTURE_ASSET = re.compile(r"\b(?:airport|railway|rail link|desalination|wastewater|power grid|solar plant)\b", re.I)
@@ -262,11 +292,14 @@ def report_tag(title, desc):
 # an aggregator or a changed publisher feed.
 NON_ENGLISH_SCRIPT = re.compile(r"[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]")
 GENERIC_HEADLINE = re.compile(
-    r"(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates)[.!]?",
+    r"(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?",
     re.I,
 )
+# Cheap title-only pre-filter. The real gate is relevance_keep(); this list is used by off_topic() for the
+# offline fallback and is overridden by EXCEPTION terms. Every term is word-bounded so ordinary news words
+# ("awarded", "filming", "sale of a stake", "discount rate") are not caught.
 NOISE = re.compile(
-    r"boat show|air ?show|award|festival|celebrat|fashion|recipe|football|soccer|cricket|tennis|golf|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|concert|film|movie|cinema|theatre review|movie review|film review|^Review:|Sherlock Holmes|mahjong|luxury|villa|penthouse|restaurant|Black Friday|White Friday|\bsale\b|discount|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|yacht|SailGP|sailing|regatta|Pro League|Premier League|Champions League|\bstriker\b|goalkeeper|f-bomb|entertainer|visits .{0,40}(show|exhibition|stand|pavilion)",
+    r"boat show|air ?show|\bfestivals?\b|celebrat\w*|fashion|recipe|football|soccer|cricket|tennis|\bgolf\b|basketball|\bFIBA\b|\bNBA\b|Gilas|halftime|playoffs|tournament|championship|World Cup qualifier|Formula 1|\bF1\b|Grand Prix|\bconcerts?\b|\bfilms?\b|\bmovies?\b|cinema|theatre review|^Review:|Sherlock Holmes|mahjong|luxury|\bvillas?\b|penthouse|restaurant|Black Friday|White Friday|\bsale\b(?! of)|\bdiscount(?:s|ed)?\b(?! rate)|wedding|horoscope|weather|lifestyle|celebrity|influencer|tourism campaign|perfume|real estate launch|property launch|lottery|raffle|black-point|safe driving|smoke-free|yacht|SailGP|sailing|regatta|Pro League|Premier League|Champions League|\bstriker\b|goalkeeper|entertainer|visits .{0,40}(show|exhibition|stand|pavilion)",
     re.I,
 )
 
@@ -286,16 +319,189 @@ THEATRES = [
     ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound)\b"),
     ("maghreb", r"\b(Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
     ("eastmed", r"\b(Cyprus|Eastern Mediterranean|Leviathan|Tamar|Karish|EastMed)\b"),
-    ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|Dubai|Abu Dhabi|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf)\b"),
+    # A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
+    ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
 ]
 TAGS = [
-    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone\w*|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
+    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
     ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transit\w*|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
     ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b"),
     ("Diplomacy", r"\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|accord|UN\b|United Nations|coalition|election\w*|parliament|court|ruling)\b"),
 ]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Relevance gate. A headline is kept only if its TITLE names the region or a global energy driver and it scores
+# high enough on topic. Summary datelines ("Dubai:") and a Gulf city name alone are not relevance. worker/src/index.js
+# carries the same rules (relevanceKeep); tests/fixtures/news-relevance.json is run against both.
+# ---------------------------------------------------------------------------------------------------------------
+def _rx(*alternatives):
+    return re.compile("|".join(alternatives), re.I)
+
+
+# Routine lifestyle, events, property, sport, entertainment, weather, retail, tourism, PR and human-interest items.
+# Dropped unless EXCEPTION matches the title.
+HARD_EXCLUDE = _rx(
+    r"firework", r"\bnew year\b", r"\bhatta winter\b", r"\bfestivals?\b", r"\bconcerts?\b", r"\bbrunch", r"\blifestyle\b",
+    r"weekend guide", r"things to do", r"where to (?:watch|eat|shop|go)", r"drone shows?", r"light shows?", r"\bparade\b",
+    r"march of the union", r"national day celebrat",
+    r"property (?:hotspots?|launch\w*|prices?|market|investment)", r"rental (?:market|court|index)", r"most popular areas",
+    r"holiday homes", r"\bvillas?\b", r"penthouse", r"\bapartments?\b", r"off-plan", r"\bhomebuyers?\b", r"tenancy",
+    r"corporate housing", r"real estate (?:fund|investment fund|launch|project|market|transactions|recovery)",
+    r"waterfront", r"mixed-use", r"megaproject", r"\d[\d,]* (?:homes|units)\b", r"\bdevelopments? (?:launch|signs)",
+    r"\bstadium", r"football", r"soccer", r"cricket", r"tennis", r"\bgolf\b(?! (?:of|coast))", r"basketball", r"\bFIFA\b",
+    r"(?<!Arab )\bleague\b", r"Manchester (?:United|City)", r"Man United", r"Formula 1", r"\bF1\b", r"Grand Prix", r"\bGP\b",
+    r"McLaren", r"\bmarathon\b(?! (?:talks|negotiations|session|meeting))", r"olympic", r"\bANOC\b", r"athlet", r"tournament",
+    r"championship", r"regatta", r"horse rac",
+    r"celebrity", r"(?<!state )\bactors?\b", r"actress", r"singer", r"\bfilm\b", r"movie", r"cinema", r"Bollywood", r"\balbum",
+    r"book fair", r"art (?:week|fair)", r"museum", r"Guggenheim", r"culture summit",
+    r"\b(?:art|charity|jewel\w*|cars?|vintage|plate)\s+auctions?\b", r"auction house", r"Sotheby", r"Christie's",
+    r"weather", r"rain(?:fall)? alert", r"\bfog\b", r"cloud-seeding", r"hottest year", r"horoscope", r"recipes?", r"restaurant",
+    r"dining", r"\bchef\b", r"perfume", r"fashion", r"luxury", r"jewel", r"gold (?:prices?|rate)",
+    r"shopping", r"smart buys", r"amazon deals", r"\bsale\b(?! of)", r"\bdiscount(?:s|ed)?\b(?! rate)", r"black friday",
+    r"\bmalls?\b", r"retail (?:market|demand)", r"premium economy", r"travel alert", r"passengers? expected",
+    r"flying (?:from|this)", r"AirTag", r"Apple Pay", r"WhatsApp",
+    r"\bschool\b", r"students?\b", r"university", r"teachers?\b", r"\bexams?\b", r"diploma programmes", r"jobs of the future",
+    r"cancer", r"patients", r"hospital beds", r"wellness", r"longevity", r"clinic\b", r"robotic surgery", r"trachoma",
+    r"tourism (?:campaign|revenue|promotion)", r"tourists?\b", r"\bhotels?\b", r"\bresorts?\b(?! to)", r"staycation", r"days off",
+    r"public holidays? (?:for|announced)", r"Isra Wal Miraj",
+    r"lottery", r"raffle", r"jackpot", r"Big Ticket", r"award ceremony", r"\bawards? (?:night|gala|winners?)\b", r"\b20\d\d awards\b",
+    r"\bwins? .{0,25}(?:prize|award|title)", r"named .{0,30}of the Year", r"influencer", r"wedding", r"crowned",
+    r"traffic (?:law|violation|fines)", r"black points", r"speed limit", r"road closures? for", r"parking", r"driving licen[cs]",
+    r"autonomous vehicles?", r"seaglider",
+    r"\bGTA\b", r"Grand Theft Auto", r"video game", r"esports",
+    r"\bGitex\b", r"showcases?", r"unveils .{0,30}(?:platform|assistant|initiatives?)", r"official partner", r"halal certif",
+    r"lab-grown", r"robots across",
+    r"road crash", r"car plunges", r"bus overturns", r"mauled", r"trampoline", r"stranded hiker",
+    r"kills (?:his|her) (?:wife|husband|daughter|son)", r"wife kills", r"mother kills", r"father for refusing",
+)
+# Accidents and human-interest crime are dropped even though they contain "killed". No exception applies.
+ACCIDENT = re.compile(
+    r"road crash|car plunges|bus overturns|traffic accident|mauled|trampoline|mispronounced|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|girl killed by father",
+    re.I)
+# Protocol and PR filler. It costs points unless the title also has a strong security term.
+SOFT_FILLER = re.compile(
+    r"\b(partners? (?:to|with)|island expansion|arrives? in|departs?|receives? (?:credentials|delegation)|meets? (?:with )?(?:counterpart|delegation|ambassador|former)|participates? in|partnership|MoU|memorandum|forum|business council|chamber|roundtable|conference|summit opens|exhibition|pavilion|launch(?:es|ed)? (?:a |its |new )?(?:platform|app|programme|initiative|service)|appoints?|signs? (?:agreement|deal) to (?:boost|enhance|explore)|explores? (?:ties|cooperation|opportunities))\b",
+    re.I)
+# A security, sanctions, market-moving, regulatory or safety term in the title lifts a hard exclusion.
+# "military" is deliberately absent: "military music" is not security news.
+EXCEPTION = re.compile(
+    r"\b(new (?:federal )?law|federal law|decree|regulation|illicit|scandal|probe|fraud|corruption|laundering|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit)|intercept\w*|killed|explosion\w*|blast|projectile|Houthi\w*|Hezbollah|Hamas|IRGC|protest\w*|riot\w*|security forces|army|troops|militia\w*|blockade|sanction\w*|OFAC|OFSI|designat\w*|seiz\w*|airspace|GPS jamming|evacuat\w*|curfew|war|ceasefire|central bank|rate (?:hike|cut)s?|OPEC\+?|Brent|oil prices?|capital controls|default|downgrad\w*|sovereign|boycott\w*|geopolit\w*|diplomat\w*)\b",
+    re.I)
+# Region anchors (title only). Countries, institutions and actors count fully; a city counts at a penalty.
+STATE_ANCHOR = re.compile(
+    r"\b(UNRWA|UNIFIL|Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Bab el-Mandeb|Bab al-Mandab|Saudi\w*|UAE|Emirat\w*|Qatar\w*|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|countries|markets|stocks|bourses|banks|economies|Arab|allies|airlines|shipping|oil|exports|of Oman|of Aden)|Arabian Gulf|Persian Gulf|Egypt\w*|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Kurd\w*|Turkey|Turkish|T[uü]rkiye|Libya\w*|Sudan\w*|Jordan\w*|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Middle East|Mideast|MENA|Arab League|OPEC|Aramco|ADNOC|QatarEnergy|PIF|Mubadala|ADIA|ADQ|QIA|ADGM|DIFC|DFSA|FSRA|CBUAE|SAMA|Hamas|IRGC|CENTCOM|UKMTO|Netanyahu|Eisenkot|Erdo[gğ]an|Araghchi|Khamenei|Pezeshkian|Sharaa|Aoun|Sisi|Haftar|Fujairah|Ras Laffan|Musandam|Jebel Ali)\b",
+    re.I)
+CITY_ANCHOR = re.compile(
+    r"\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b",
+    re.I)
+GLOBAL_ENERGY = re.compile(
+    r"\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b",
+    re.I)
+STRONG = re.compile(
+    r"\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b",
+    re.I)
+MEDIUM = re.compile(
+    r"\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:field|output|exports|shortage|supply)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b",
+    re.I)
+CONFLICT_ACTOR = re.compile(
+    r"\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Eisenkot|Araghchi|Khamenei|Pezeshkian|Sharaa)\b",
+    re.I)
+# Local stories that matter to a Dubai-based finance and compliance reader: regulation, markets, tax, the central
+# bank, aviation and airspace disruption, security and residents' safety. +2 when a Gulf state or city is named.
+LOCAL_MARKET = re.compile(
+    r"\b(ADX|DFM|Tadawul|QSE|Boursa|EGX|Abu Dhabi Securities Exchange|Dubai Financial Market|stock (?:market|exchange)|exchange|IPO\w*|listings?|ETFs?|24-hour trading|foreign investors?|investment inflows|borrowing costs|interest rates?|VAT|corporate tax|income tax|excise|customs|Jebel Ali|Khalifa Port|Cepas?|trade agreements?|new law|federal law|decree|regulat\w*|rules for|licen[cs]\w*|bankruptcy|DFSA|FSRA|SCA\b|CBUAE|central bank|airspace|flights? (?:resume|suspend\w*|cancel\w*|divert\w*)|resumes? .{0,30}flights|GPS jamming|civil defence|residents need to know)\b",
+    re.I)
+TIER1_GLOBAL = {"Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal", "AP News", "BBC News"}
+TRANSMISSION = re.compile(
+    r"\b(rate (?:hike|cut)s?|interest rates?|central bank|ECB|Fed\b|inflation|bond yields?|oil|crude|LNG|gas prices?|freight|shipping|tankers?|sanctions?|insurance premiums?|war-risk)\b",
+    re.I)
+# Section-level noise on a publisher's own URL (Gulf News, Khaleej Times and others). Overridden by EXCEPTION.
+PATH_DENY = re.compile(
+    r"/(?:sport|sports|entertainment|celebrity|lifestyle|life-and-living|living-in-uae|best-buys|gn-focus|ask-gulf-news|your-money|kt-smart-buys|business/property|business/corporate-news|business/company-releases|business/retail|uae/education|uae/health|world/asia|world/court-crime|offbeat|horoscope|food|travel|property)(?:/|$)",
+    re.I)
+AHRAM_SUFFIX = re.compile(r"\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$")
+
+
+def _title_score(title, summary=""):
+    s = 0
+    if STRONG.search(title):
+        s += 3
+    if MEDIUM.search(title):
+        s += 2
+    if CONFLICT_ACTOR.search(title):
+        s += 3
+    elif STATE_ANCHOR.search(title):
+        s += 1
+    if summary and (STRONG.search(summary) or MEDIUM.search(summary)):
+        s += 1
+    if SOFT_FILLER.search(title) and not STRONG.search(title):
+        s -= 3
+    return s
+
+
+def _path_denied(url):
+    if not url or "news.google.com" in url:
+        return False
+    try:
+        return bool(PATH_DENY.search(urlsplit(url).path))
+    except (TypeError, ValueError):
+        return False
+
+
+def relevance_decision(title, source="", url="", summary="", label=""):
+    """Return (keep, reason). Rules, in order: generic recap, accident, hard exclusion, URL-path deny, title anchor,
+    then a topic score against the source's threshold (3, or 4 for STRICTEST outlets)."""
+    base = norm_src((source or "").replace(" (via Google News)", ""))
+    t = AHRAM_SUFFIX.sub("", title or "").strip()
+    if GENERIC_HEADLINE.fullmatch(t):
+        return False, "generic"
+    if ACCIDENT.search(t):
+        return False, "accident"
+    exc = bool(EXCEPTION.search(t))
+    if HARD_EXCLUDE.search(t) and not exc:
+        return False, "hard_exclude"
+    if _path_denied(url) and not exc:
+        return False, "path_deny"
+    state, city, glob = bool(STATE_ANCHOR.search(t)), bool(CITY_ANCHOR.search(t)), bool(GLOBAL_ENERGY.search(t))
+    if not (state or city or glob):
+        # Market transmission: a tier-1 global outlet's macro, energy or shipping headline whose summary ties it to a theatre.
+        if base in TIER1_GLOBAL and TRANSMISSION.search(t) and summary and CONFLICT_ACTOR.search(summary):
+            return True, "transmission"
+        return False, "no_title_anchor"
+    sc = _title_score(t, summary)
+    if glob and not state:
+        sc += 1
+    if city and not state:
+        sc -= 2  # a Gulf city name alone is not relevance
+    if LOCAL_MARKET.search(t) and (state or city):
+        sc += 2
+    threshold = 4 if base in STRICTEST else 3
+    if sc >= threshold:
+        return True, f"score={sc}/thr={threshold}"
+    # Structural economic changes and infrastructure procurement decisions stay when a region or energy anchor is present.
+    if (state or glob) and (STRATEGIC_ECONOMICS.search(t) or infrastructure_decision(t)):
+        return True, "structural"
+    return False, f"score={sc}/thr={threshold}"
+
+
+def relevance_keep(title, source="", url="", summary="", label=""):
+    return relevance_decision(title, source, url, summary, label)[0]
+
+
+def classify_theatre(title, desc):
+    """Theatre from the headline first. The summary is consulted only when the headline names no theatre but
+    does carry a region anchor or a market-transmission term, so a passing mention in a summary cannot move an
+    unrelated story. With no match the fallback is the Gulf theatre (the front end has no generic theatre),
+    or opec for an oil headline."""
+    best = classify_scored(title, "", THEATRES, "")
+    if not best and (STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title)):
+        best = classify_scored("", desc, THEATRES, "")
+    if best:
+        return best
+    return "opec" if re.search(r"\b(oil|crude|LNG|OPEC\+?|Brent)\b", title, re.I) else "gulf"
 
 
 def fetch(url, timeout=25):
@@ -493,20 +699,19 @@ def collect(now, health):
                     src_base = norm_src(raw_src)
                     if BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS):
                         continue
+                    if site_bundle_stray(url, src_base):
+                        continue
                     desc = ""
                     gr = RELIABLE.get(src_base, "C3")
                     lab = "analysis" if label == "analysis" else gn_label(src_base)
                     src = src_base + " (via Google News)"
-                text = title + " " + desc
                 if not reader_safe_title(title) or not editorial_keep(title, src):
                     continue
-                # Think-tank coverage must name the region in its headline.
-                if off_topic(it.get("link", ""), title) or not KW.search(title if lab == "analysis" else text):
-                    continue
-                if lab != "analysis" and not (RISK_KW.search(text) or STRATEGIC_ECONOMICS.search(title) or infrastructure_decision(title)):
+                # The title must name the region (or a global energy driver) and clear the topic score.
+                if not relevance_keep(title, src, it.get("link", ""), desc, lab):
                     continue
                 tg = report_tag(title, desc)
-                th = classify_scored(title, desc, THEATRES, "gulf")
+                th = classify_theatre(title, desc)
                 items.append({
                     "t": iso(d),
                     "publishedAt": iso(d),
@@ -538,18 +743,36 @@ def title_tokens(title):
     return frozenset(w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words if len(w) > 2 and w not in STOP)
 
 
-SPORT_CULTURE_PATH = re.compile(r"/(?:sport|sports|entertainment|celebrity|lifestyle)(?:/|$)", re.I)
-SPORT_CULTURE_RELEVANCE = re.compile(r"\b(?:sovereign|sanction\w*|boycott\w*|invest\w*|ownership|war|geopolit\w*|diplomat\w*)\b", re.I)
+SITE_OUTLETS = {
+    "khaleejtimes.com": {"Khaleej Times"}, "zawya.com": {"Zawya"}, "english.alarabiya.net": {"Al Arabiya English", "Al Arabiya"},
+    "saudigazette.com.sa": {"Saudi Gazette"}, "thepeninsulaqatar.com": {"The Peninsula"}, "timesofoman.com": {"Times of Oman"},
+    "gdnonline.com": {"Gulf Daily News"}, "kuwaittimes.com": {"Kuwait Times"}, "dohanews.co": {"Doha News"},
+    "today.lorientlejour.com": {"L'Orient Today", "L'Orient-Le Jour"}, "jordantimes.com": {"Jordan Times"}, "rudaw.net": {"Rudaw"},
+    "english.ahram.org.eg": {"Ahram Online"}, "home.treasury.gov": {"U.S. Department of the Treasury", "Treasury"},
+    "ofac.treasury.gov": {"U.S. Department of the Treasury", "Treasury", "OFAC"},
+    "breakingdefense.com": {"Breaking Defense"}, "thedefensepost.com": {"The Defense Post"}, "defensenews.com": {"Defense News"},
+    "crisisgroup.org": {"Crisis Group"}, "mei.edu": {"Middle East Institute"}, "washingtoninstitute.org": {"The Washington Institute"},
+    "agsi.org": {"AGSIW"}, "carnegieendowment.org": {"Carnegie Endowment"}, "ecfr.eu": {"ECFR"}, "chathamhouse.org": {"Chatham House"},
+    "atlanticcouncil.org": {"Atlantic Council"},
+}
+
+
+def site_bundle_stray(url, src_base):
+    """A Google News query that bundles several site: terms may only return those sites' own outlets, so a
+    stray syndicated outlet cannot ride in. Bundles that name a site we do not map are not checked."""
+    sites = re.findall(r"site:([\w.-]+)", url)
+    if len(sites) < 2 or any(site not in SITE_OUTLETS for site in sites):
+        return False
+    return src_base not in set().union(*(SITE_OUTLETS[site] for site in sites))
 
 
 def off_topic(url, title):
-    try:
-        path = urlsplit(url).path
-    except (TypeError, ValueError):
-        path = ""
-    if SPORT_CULTURE_PATH.search(path):
-        return not (KW.search(title) and SPORT_CULTURE_RELEVANCE.search(title))
-    return bool(GENERIC_HEADLINE.fullmatch(title.strip()) or NOISE.search(title))
+    """Cheap title and URL-path screen used by the offline fallback. relevance_keep() is the full gate."""
+    if GENERIC_HEADLINE.fullmatch(title.strip()):
+        return True
+    if EXCEPTION.search(title):
+        return False
+    return _path_denied(url) or bool(NOISE.search(title))
 
 
 def grade_rank(x):
@@ -671,21 +894,17 @@ def merge(new, old, now):
         raw_source = raw.get("source", "")
         is_gn = raw_source.endswith(" (via Google News)")
         src_base = norm_src(raw_source[: -len(" (via Google News)")] if is_gn else raw_source)
-        if not reader_safe_title(title) or BLOCKED_SRC.search(src_base) or off_topic(url, title):
+        if not reader_safe_title(title) or BLOCKED_SRC.search(src_base):
             continue
         if not editorial_keep(title, src_base):
             continue
         if is_gn and not raw.get("gnSite") and src_base not in TRUSTED_OUTLETS:
             continue
         desc = "" if is_gn else clean_summary(raw.get("summary"), title, 300)
-        text = title + " " + desc
-        analysis = raw.get("label") == "analysis"
-        if not KW.search(title if analysis else text) or (
-            not analysis and not (RISK_KW.search(text) or STRATEGIC_ECONOMICS.search(title) or infrastructure_decision(title))
-        ):
+        if not relevance_keep(title, src_base, url, desc, raw.get("label") or ""):
             continue
         tg = report_tag(title, desc)
-        th = classify_scored(title, desc, THEATRES, "gulf")
+        th = classify_theatre(title, desc)
         if is_gn:
             gr = RELIABLE.get(src_base, "C3")
             lab = "analysis" if raw.get("label") == "analysis" else gn_label(src_base)
