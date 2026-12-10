@@ -33,7 +33,7 @@
   const ensureImplications = () => {
     if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
     const tag = document.createElement("script");
-    tag.src = "implications.js?v=20261202d";
+    tag.src = "implications.js?v=20261210d";
     tag.onerror = () => tag.remove();
     document.head.append(tag);
   };
@@ -84,6 +84,7 @@
       const url = safeUrl(row.url);
       return url ? `<a${button?' class="btn"':""} href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
     };
+    const shownPublisher = value => String(value || "").replace(/\s*\(via Google News\)\s*$/i, "");
     const origin = row => row.origin || (row.kind==="official" ? row.publisher : "");
     const originCount = rows => new Set(rows.map(origin).filter(Boolean)).size;
     function readRoute() {
@@ -145,7 +146,7 @@
     function renderTimeline(sources) {
       const sorted = [...sources].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
       return sorted.map(row=>`<li>${link(row,articleTitle(row))}
-        <div class="event-meta">${esc(row.publisher || "")}${row.publisher?" · ":""}${row.clockLabel==="Notice record created"?"Notice created ":""}${timeTag(row)}
+        <div class="event-meta">${esc(shownPublisher(row.publisher))}${row.publisher?" · ":""}${row.clockLabel==="Notice record created"?"Notice created ":""}${timeTag(row)}
         ${row.kind==="official"?" · Official record":row.origin && row.origin!==String(row.publisher||"").replace(/ \(via Google News\)$/i,"")?` · Origin ${esc(row.origin)}`:""}
         ${row.eventAt?` · Incident time ${esc(time(row.eventAt))}`:""}</div></li>`).join("");
     }
@@ -172,7 +173,7 @@
         <h3>Reporting timeline</h3><span class="event-meta">${esc(summaryBits)}</span></summary>
         ${unknown?`<p class="event-meta">${unknown} with origin unverified</p>`:""}
         ${model.official.length?`<h4>Primary records</h4><ul class="rel event-list">${model.official.map(row=>
-          `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(row.publisher)} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
+          `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(shownPublisher(row.publisher))} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
         ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
           ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
           </ul></details>`:""}

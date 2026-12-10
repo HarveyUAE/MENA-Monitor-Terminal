@@ -255,7 +255,6 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       ['theatre drawer', 'dialog#drawer[open]', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
       ['chart drawer', 'dialog#drawer[open]', async () => { await go('markets'); await page.locator('.view[data-view="markets"] [data-equity-chart]').first().click(); }],
       ['what is new drawer', 'dialog#drawer[open]', async () => { await go('overview'); await page.evaluate(() => openNewList('news')); }],
-      ['provenance popover', '.prov-pop', async () => { await go('brief'); await page.locator('.prov:visible').first().click(); }],
       ['toast', '.toast', async () => { await go('brief'); await page.locator('#bEmail').click(); }],
       ['theatre map card', '#mapinfo', async () => { await go('theatres'); await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700); await page.locator('#map svg g.mk').first().click({ force: true }); }],
       ['theatre map tooltip', '#mtip', async () => { await go('theatres'); await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700); const b = await page.locator('#map svg g.mk').first().boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); }],
@@ -473,36 +472,6 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     const leadPx = await page.evaluate(() => { const h = document.querySelector('.today-story-lead h3'); return h ? parseFloat(getComputedStyle(h).fontSize) : 0; });
     const leadMin = mobile ? 20 : 26;
     soft(leadPx >= leadMin, `${name} Today lead headline font-size ${leadPx}px >= ${leadMin}px`);
-
-    // .prov hit area: >=24px tall (vertical extension only) on coarse pointers (item 5).
-    if (mobile) {
-      for (const v of ['overview', 'scenarios', 'markets']) {
-        await page.evaluate(v => { location.hash = v; }, v);
-        await page.waitForTimeout(1000);
-        const res = await page.evaluate(v => {
-          const out = { n: 0, bad: [] };
-          for (const el of document.querySelectorAll(`.view[data-view="${v}"]:not([hidden]) .prov`)) {
-            const s0 = getComputedStyle(el);
-            if (s0.visibility === 'hidden' || s0.display === 'none') continue;
-            el.scrollIntoView({ block: 'center' });
-            const r = el.getBoundingClientRect();
-            if (!r.width || !r.height || r.top < 0 || r.bottom > innerHeight) continue;
-            out.n++;
-            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-            const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && (e === el || el.contains(e)); };
-            const why = [];
-            if (!hit(cx, cy - 11)) why.push('top');
-            if (!hit(cx, cy + 11)) why.push('bottom');
-            if (hit(r.left - 1, cy)) why.push('left-overlap');
-            if (hit(r.right + 1, cy)) why.push('right-overlap');
-            if (why.length) out.bad.push(`${(el.textContent || '').trim().slice(0, 16)} (${Math.round(r.height)}px: ${why.join(',')})`);
-          }
-          return out;
-        }, v);
-        if (!res.n) info(`mobile view ${v}: no visible .prov chips to check`);
-        else soft(res.bad.length === 0, `mobile view ${v}: .prov hit area >= 24px tall, no horizontal overlap (${res.n} checked)${res.bad.length ? ' | ' + res.bad.slice(0, 6).join('; ') : ''}`);
-      }
-    }
 
     // Contrast of --ink/--mute/--data over --panel and --bg in Light, Dark and Terminal
     await page.evaluate(() => { location.hash = 'overview'; });

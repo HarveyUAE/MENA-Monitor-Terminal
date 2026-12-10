@@ -41,11 +41,11 @@ for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mo
     const m = document.getElementById('exposureMount');
     return {rows:[...m.querySelectorAll('.ex-table tbody tr')].map(r => r.textContent.replace(/\s+/g,' ')), cases:m.querySelectorAll('.ex-cases > li').length,
       bankTexts:[...m.querySelectorAll('.ex-cases > li')].every(li => { const l = [...li.querySelectorAll(':scope > div:not(.ex-case) > b')].map(b => b.textContent); return l.length === 1 && l[0] === 'Banks'; }),
-      prov:[...m.querySelectorAll('[data-prov="automated"]')].length, provText:[...m.querySelectorAll('.ex-prov')].map(e => e.textContent).slice(0,3), sw:document.documentElement.scrollWidth, iw:innerWidth};
+      prov:[...m.querySelectorAll('[data-prov="automated"]')].length, provCount:m.querySelectorAll('.ex-prov').length, provText:m.textContent, sw:document.documentElement.scrollWidth, iw:innerWidth};
   });
   check(R.rows.length === 2 && R.rows.some(r => /Kuwait/.test(r)) && R.rows.some(r => /Bahrain/.test(r)), `${name}: KW and BH rows with scores (${R.rows[0]?.slice(0,60)})`);
   check(R.cases >= 3 && R.bankTexts, `${name}: per-case Banks impacts only (${R.cases} cases)`);
-  check(R.prov >= 2 && R.provText.every(t => /^Automated · /.test(t)), `${name}: Automated provenance (${R.provText.join(' | ')})`);
+  check(R.prov >= 2 && R.provCount === 0 && !/Automated ·/.test(R.provText), `${name}: sections carry data-prov but show no chips (${R.prov} sections, ${R.provCount} chips)`);
   await page.locator('#exposureMount').screenshot({path:OUT+`exposure-${name}.png`});
   // Map watchlist highlight: the risk-watch layer exists and filters to watched countries.
   await page.evaluate(() => { location.hash = '#map'; });

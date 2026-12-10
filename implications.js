@@ -39,14 +39,8 @@
   };
   const shortDay = value => { const t = Date.parse(value); return Number.isFinite(t) ? dayFmt.format(t) : ""; };
 
-  // Provenance chip: the shared helper when A has landed, else plain text with the same data attribute.
-  const chip = (asOf, extra = {}) => {
-    const iso = isoDay(asOf);
-    try {
-      if (window.MenaProv?.chip) return window.MenaProv.chip({kind:"automated", asOf:iso || asOf, pipeline:"Automated desk routine", ...extra});
-    } catch {}
-    return `<span class="impl-chip" data-prov="automated" title="Generated automatically from cited sources; not reviewed by a person.">Automated${iso ? " · " + esc(shortDay(iso)) : ""}</span>`;
-  };
+  // Visible provenance chips are retired (see Methodology, Provenance); the section keeps data-prov.
+  const chip = () => "";
 
   /* ---------- data ---------- */
   const loadJson = async path => {
@@ -302,7 +296,7 @@
     if (m.model?.countries?.length) exp.push(`<div class="mute">Model note also names ${m.model.countries.map(esc).join(", ")}</div>`);
     const foldRows = [];
     const addFold = r => (fold ? foldRows : rows).push(r);
-    if (exp.length) addFold(row("Exposed", exp.join("") + (m.profilesAsOf ? `<div class="impl-src">Exposure from country profiles, assessed ${esc(m.profilesAsOf)}</div>` : ""), "exposed"));
+    if (exp.length) addFold(row("Exposed", exp.join(""), "exposed"));
 
     if (m.markets) {
       const body = m.markets.rows.map(r => {
@@ -312,7 +306,7 @@
       }).join("");
       const impact = m.markets.impact ? `<details class="impl-more"><summary>If ${esc(m.markets.escName || "escalation")}${Number.isFinite(m.markets.escProb) ? ` (${esc(m.markets.escProb)}%)` : ""}: sector impacts</summary><ul>${
         Object.entries(m.markets.impact).map(([k, v]) => `<li><strong>${esc(k)}</strong> ${esc(v)}</li>`).join("")}</ul></details>` : "";
-      addFold(row("Markets", body + `<div class="impl-src">${esc(voice(m.markets.note || ""))}</div>` + (compact ? "" : impact), "markets"));
+      addFold(row("Markets", body + (compact ? "" : impact), "markets"));
     }
 
     if (m.triggers.length) {
@@ -325,7 +319,7 @@
 
     const note = m.model?.note;
     const reports = m.input?.reports || {};
-    const noteHtml = note ? `<p class="impl-note"><strong>Model-drafted note</strong> ${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
+    const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
     const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets (${foldRows.length})</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
     return `<section class="impl" data-implications="ready" data-prov="automated">${heading}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
   }

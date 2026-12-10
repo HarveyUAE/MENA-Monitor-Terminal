@@ -48,7 +48,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await page.locator('#todayLead h3 a').first().waitFor();
     await page.locator('#watchOpenMap').waitFor();
     await page.waitForFunction(() =>
-      [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.querySelector('.prov')?.textContent || ''))
+      [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.dataset.asof || ''))
     );
     await page.screenshot({ path: OUT + `today-${name}.png` });
     // Mount points and fold
@@ -56,7 +56,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
       const links = [...document.querySelectorAll('#todayLead h3 a, #todayLeadMore h3 a')];
       return {
-        mounts: ['todayStatus','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','eventImplications','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
+        mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','eventImplications','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
         leadTop: top('#todayLead h3'), mapTop: top('#watchOpenMap'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
         left: document.querySelector('.today-briefing').getBoundingClientRect().left,
         mapLeft: document.querySelector('.today-map').getBoundingClientRect().left,
@@ -65,7 +65,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
         period: document.getElementById('todayPeriod').textContent,
         unlabelled: document.querySelectorAll('[data-desk]:not([data-prov])').length,
         desk: document.querySelectorAll('[data-desk]').length,
-        noDate: [...document.querySelectorAll('[data-desk][data-prov]')].filter(e => !/\d/.test(e.querySelector('.prov')?.textContent || '')).length,
+        noDate: [...document.querySelectorAll('[data-desk][data-prov]')].filter(e => !/\d/.test(e.dataset.asof || '')).length,
         tabs: document.querySelectorAll('#mtabs a').length,
         sw: document.documentElement.scrollWidth, iw: innerWidth,
         stale: window.MenaProv?.stale('scores', '27 Nov 2026', Date.parse('2026-12-02T16:00:00Z')),
@@ -78,7 +78,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(T.mapTop < T.ih && (mobile ? T.mapTop > T.leadTop && T.mapTop < T.moreTop : T.mapLeft > T.left), `${name}: map is discoverable in the responsive layout`);
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
-    check(T.noDate === 0, `${name}: every automated chip carries a date`);
+    check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
     check(T.tabs <= 6, `${name}: <=6 primary nav items (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
@@ -130,11 +130,11 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.screenshot({ path: OUT + 'terminal-desktop.png' });
       await page.evaluate(() => document.querySelector('[data-cs="light dark"]').click());
     }
-    // Provenance popover
+    // Footnote: one quiet Updated time, no visible provenance chips
     await page.evaluate(() => { location.hash = 'overview/changes'; });
     await page.locator('#todayDesk[open]').waitFor();
-    await page.locator('#todayStatus .prov').first().click();
-    check(await page.evaluate(() => !!document.querySelector('.prov-pop')), `${name}: provenance chip opens a popover`);
+    check(await page.evaluate(() => /^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
+    check(await page.evaluate(() => document.querySelectorAll('main .prov').length === 0), `${name}: no visible provenance chips`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);
     await ctx.close();
   }

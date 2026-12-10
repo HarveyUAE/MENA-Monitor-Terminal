@@ -28,16 +28,7 @@
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 60 ? `${m}m` : m < 2880 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
   // ----- provenance (shared helper when present, plain text otherwise) -----
-  function prov(asOf, section) {
-    const ms = parseDate(asOf), label = short(ms) || String(asOf || "date n/a");
-    let state = "";
-    try { state = window.MenaProv?.stale?.(section, asOf) || ""; } catch {}
-    if (!state && Number.isFinite(ms)) { const lim = {scenarios:48, scores:72, events:168}[section] || 72; state = Date.now() - ms > lim * 3600e3 ? "dated" : "fresh"; }
-    try {
-      if (window.MenaProv?.chip) return window.MenaProv.chip({kind:"automated", asOf, pipeline:"desk routine via sync_desk.py"});
-    } catch {}
-    return `<span class="ex-prov${state === "dated" ? " dated" : ""}" data-prov="automated" title="Produced by an automated pipeline from cited sources; not human-reviewed.">Automated · ${esc(label)}${state === "dated" ? " · dated" : ""}</span>`;
-  }
+  function prov() { return ""; } // visible provenance chips are retired; sections keep data-prov
 
   // ----- data -----
   const siteJson = (path, maxAgeMs) => {
@@ -114,8 +105,7 @@
         <td>${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">n/a in source</span>'}</div>`).join("")}</td></tr>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Scores and profile exposure ${prov(sc?.asOf, "scores")}</h3>
-      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th><th>Change</th><th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="ex-note">Score: weighted mean of six dimensions (1 low, 10 severe). Change compares with the previous dated observation in the score history.</p></section>`;
+      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th><th>Change</th><th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
   function caseDelta(set, c) {
     const h = (set.history || []).filter(x => x?.p && num(x.p[c.id]) != null).sort((a, b) => String(a.d).localeCompare(String(b.d)));
@@ -144,7 +134,7 @@
       return `<div class="ex-set"><h4>${esc(set.title || set.id)} <span class="mute">${esc(set.horizon || "")}</span> ${prov(set.asOf, "scenarios")}</h4><ol class="ex-cases">${rows}</ol></div>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scenarios" data-prov="automated"><h3>Scenario impacts by sector</h3>${html}
-      <p class="ex-note">Cases are ordered by probability. Impact text is regional, not country-specific, so "names" flags only where the text mentions a selected country (${esc(names.join(", ") || "none")}). It is not a numeric forecast.</p></section>`;
+      <p class="ex-note">Regional impact text, not a forecast.</p></section>`;
   }
   function feedItems(cs, profs) {
     const items = Array.isArray(feed?.items) ? feed.items : [];
@@ -163,10 +153,9 @@
   function eventSection(cs, profs) {
     if (!feed?.items) return `<section class="ex-sec"><h3>Wire, last 72 h</h3><p class="mute">Wire unavailable.</p></section>`;
     const list = feedItems(cs, profs);
-    const rows = list.slice(0, 10).map(({it, t, hit}) => `<li><span class="n">${esc(ago(t))}</span> <span class="g">${esc(it.grade || "")}</span>
+    const rows = list.slice(0, 10).map(({it, t, hit}) => `<li><span class="n">${esc(ago(t))}</span>
       <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a> <span class="mute">${esc(it.source || "")} · ${hit.map(h => esc(h.id)).join(", ")}</span></li>`).join("");
-    return `<section class="ex-sec"><h3>Wire, last 72 h <span class="mute">${list.length} matching</span></h3>${rows ? `<ul class="ex-list">${rows}</ul>` : `<p class="mute">No wire items name the selected countries in the last 72 hours.</p>`}
-      <p class="ex-note">Matched on country tags when present, otherwise on country names and profile keywords. Source grades are the wire's Admiralty grades.</p></section>`;
+    return `<section class="ex-sec"><h3>Wire, last 72 h <span class="mute">${list.length} matching</span></h3>${rows ? `<ul class="ex-list">${rows}</ul>` : `<p class="mute">No wire items name the selected countries in the last 72 hours.</p>`}</section>`;
   }
   function triggers(cs, profs) {
     const now = Date.now(), out = [];
@@ -211,7 +200,7 @@
     const body = chosen.length ? countryTable(chosen, sc, profs) + scenarioSection(chosen, profs) + eventSection(chosen, profs) + triggerSection(chosen, profs)
       : `<p class="mute ex-empty">Select one or more countries${wc.length ? ", or use your watchlist," : ""} to see exposure.</p>`;
     mount.innerHTML = `<div class="ex" data-ex-root>
-      <div class="ex-head"><h2>Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>${sel.isDefault ? `<span class="mute ex-default">Showing GCC by default ·</span>` : ""}
+      <div class="ex-head"><h2 class="watch-sr">Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>
         <button type="button" class="ex-chip" data-ex-act="watch"${wc.length ? "" : " disabled"} title="${wc.length ? "Replace the selection with your watchlist countries" : "Your watchlist has no countries"}">Use my watchlist</button>
         <button type="button" class="ex-chip" data-ex-act="clear"${chosen.length ? "" : " disabled"}>Clear</button></div>
       ${chips("Countries", "countries", all.map(c => [c.id, c.name]), sel.countries)}
