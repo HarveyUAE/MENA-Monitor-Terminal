@@ -1,46 +1,93 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T12:00:51Z",
- "expiresAt": "2026-12-10T15:00:51Z",
+ "generatedAt": "2026-12-10T13:01:02Z",
+ "expiresAt": "2026-12-10T16:01:02Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Persian Gulf Tanker Attacks Disrupt Oil Trade Routes",
+  "watch": {
+   "headline": "Israeli Leadership Vote and Regional Security Pressures",
    "what": {
-    "text": "Hellenic Shipping News reports projectile strikes on tankers off the UAE east coast, while Bloomberg reports Chinese teapot refiners are swapping Iraqi crude cargoes amid transit disruptions.",
+    "text": "Al Jazeera reports Israel's parliament faces a vote to confirm a Gadi Eisenkot government, while The National reports Hezbollah protests in Beirut over the seizure of explosives.",
     "refs": [
      0,
-     1
+     4
     ]
    },
    "why": {
-    "text": "Continued strikes beyond the Strait of Hormuz could elevate tanker chartering risks and prompt Asian refiners to alter crude delivery routes or modify procurement contracts.",
+    "text": "If a new Israeli government is confirmed, Tehran may evaluate Israel's threshold for military conflict, though Al Jazeera notes Iran does not anticipate a strategic shift.",
     "refs": [
-     0,
-     1
+     5
     ]
    },
    "watch": {
-    "text": "Future incident notices from maritime security agencies and cargo arrival records at Chinese ports will show whether Gulf shipping disruptions continue to alter trade flows.",
+    "text": "The outcome of the Knesset confidence vote on the proposed minority government will determine whether Eisenkot takes office, as reported by Al Jazeera and Reuters.",
     "refs": [
      0,
-     1
+     3
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz Shipping Security and Asian Energy Sourcing",
+   "what": {
+    "text": "Asharq Al-Awsat reports 100 nations seek to secure Hormuz shipping as Iran hints at deterrent weapons, while The Arab Weekly reports Japan is deepening Gulf oil ties to bypass the strait.",
+    "refs": [
+     1,
+     2
+    ]
+   },
+   "why": {
+    "text": "If maritime risks around Hormuz escalate, crude delivery security could deteriorate, potentially pushing major Asian importers to accelerate supply diversification away from the corridor.",
+    "refs": [
+     1,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Subsequent diplomatic measures to safeguard Hormuz navigation or Japanese initiatives to bypass the waterway will test the resilience of Gulf energy transit, per Asharq Al-Awsat and The Arab Weekly.",
+    "refs": [
+     1,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.hellenicshippingnews.com/tanker-attacks-spread-beyond-the-strait-of-hormuz-to-uae-anchorages/",
-   "title": "Tanker Attacks Spread Beyond the Strait of Hormuz to UAE Anchorages",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-10T11:00:55Z"
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/israel-live-eisenkot-faces-knesset-vote-to-form-new-government?traffic_source=rss",
+   "title": "Israel live: Eisenkot faces Knesset vote to form new government",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T12:30:00Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-10/china-s-teapot-refiners-swap-iraqi-crude-to-beat-quota-cutoff",
-   "title": "China’s Teapot Refiners Swap Iraqi Crude to Beat Quota Cutoff",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-10T10:50:43Z"
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSnNYN2VVR3BjaGhPQjNxNDZvZVJPLUs5cnZxekdNbFlQNDc4SWFMRVF1VW1IQmgzVjAzOVlWdVZSejNvVlRfc3ZqelZzXzI3dENPeGlyYnJvVThSTFdtRml2MUt0d2dxZDBtcUk2eGNybjBDX3FmdmxQN2dCUTNxU3czY0V5TUV1UmxiTE1hTWdZYkV6ME1HZDlFelFrMENjVHVZdVpXdzl0QUxPa3UxUjN5M0R2TkRrVFpLZ1VjYmh1SG5JTGNOQ2ZjOWV5Y3hK?oc=5",
+   "title": "100 Nations Seek to Safeguard Shipping in Hormuz as Tehran Hints at Developing ‘Deterrent’ Weapons",
+   "publisher": "Asharq Al-Awsat (via Google News)",
+   "publishedAt": "2026-12-10T12:27:33Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQc01OdHRoaUpVNGstWXRtcXp6eEZJM0pTX2pmWk8xN0Fub0d6YmF4aGdLMV9uUkJxNmlVaU5XSlJELWhVOV9fUEdObzJXTmVsVlJUMkpiY29kSjZLWVYzWFpqTXVfZ1ZnSDhXUThUSl81LWZDbVU0RWhGWW1mZ3dKc2dvOFN2VW9M?oc=5",
+   "title": "Japan deepens Gulf oil ties while seeking to bypass Hormuz",
+   "publisher": "The Arab Weekly (via Google News)",
+   "publishedAt": "2026-12-10T12:25:17Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOU9jSkxVakxGTjZZSmllRTRHSEpYcFNtZU1VTlc4d3VJSEVObURDenA1OV9lRUdwVm1EakYzRDFTZTRERUEtamdsNXV5LUY4dU9NWGVkLVhHOHpfZmtXRGJ3OUtzbUFCVlVGZ3p3dFB0dlZGem1jb0k4VlF4czJ3OENkQXhqLXdVLWhmTzFQc2FlcFVnY2k5d2ZqRFdjQlpCSkRzQ2VweWNRWFVyRTBmYUh0R0R4Y2JV?oc=5",
+   "title": "Netanyahu on the brink with Israeli parliament set to vote in new government",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-10T12:16:50Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/10/hezbollah-protesters-assemble-in-beirut-before-cabinet-meeting/",
+   "title": "Hezbollah protesters assemble in Beirut before cabinet meeting",
+   "publisher": "The National",
+   "publishedAt": "2026-12-10T12:14:35Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/10/netanyahu-out-eisenkot-in-what-changes-for-iran?traffic_source=rss",
+   "title": "Netanyahu out, Eisenkot in: What changes for Iran?",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T12:05:35Z"
   }
  ]
 }
