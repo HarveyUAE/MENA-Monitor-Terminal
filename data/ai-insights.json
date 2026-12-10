@@ -1,61 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T00:30:42Z",
- "expiresAt": "2026-12-10T03:30:42Z",
+ "generatedAt": "2026-12-10T01:45:55Z",
+ "expiresAt": "2026-12-10T04:45:55Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Expands Ahead of Vote Amid West Bank Tensions",
+   "headline": "Israeli leadership transition coincides with escalating Beirut unrest",
    "what": {
-    "text": "BBC News reported that Gadi Eisenkot agreed to a deal with an ultra-Orthodox party to expand his coalition ahead of a parliamentary vote.",
-    "refs": [
-     5
-    ]
-   },
-   "why": {
-    "text": "If confirmed, Eisenkot's pledged crackdown on settler groups could test coalition stability and impact security across the West Bank, per Bloomberg.",
-    "refs": [
-     4,
-     5
-    ]
-   },
-   "watch": {
-    "text": "The parliamentary confidence vote scheduled for Thursday to succeed Benjamin Netanyahu, reported by BBC News.",
-    "refs": [
-     5
-    ]
-   }
-  },
-  "markets": {
-   "headline": "US Engages Commodity Traders to Protect Gulf Oil Outflows",
-   "what": {
-    "text": "OilPrice reported the US is seeking trader assistance to maintain Middle East crude flows amid tanker strikes in the Strait of Hormuz cited by Bloomberg.",
+    "text": "Al-Monitor reports Gadi Eisenkot is set to become Israel's prime minister, while Al Jazeera reports Hezbollah supporters clashed with riot police near the government headquarters in Beirut.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "If commercial logistics adapt, supply flows may stabilize even as persistent US economic pressure on Iran risks further maritime friction, per Al Jazeera.",
+    "text": "If a shift in Israeli leadership alters regional military posture while Lebanon faces rising internal unrest, border tensions and broader domestic security strains could intensify.",
     "refs": [
-     0,
-     2
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Official statements from Iran's oil ministry regarding Gulf shipments and US export enforcement, as monitored by Middle East Eye.",
+    "text": "The scheduled convening of the Israeli parliament on Thursday afternoon and further official statements from Lebanese authorities regarding civil unrest.",
     "refs": [
-     3
+     0,
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Mideast tanker attacks prompt US outreach to traders over crude flows",
+   "what": {
+    "text": "Bloomberg reports oil held steady as supply outweighed tanker attacks, while OilPrice reports the US is turning to commodity traders to help maintain Middle East crude outflows via Hormuz.",
+    "refs": [
+     5,
+     6
+    ]
+   },
+   "why": {
+    "text": "If persistent tanker attacks in the Strait of Hormuz disrupt shipping, global crude supply chains may face renewed transit delays and higher maritime logistics costs.",
+    "refs": [
+     3,
+     5
+    ]
+   },
+   "watch": {
+    "text": "Policy announcements from the US Department of Energy and subsequent maritime reports tracking commercial vessel traffic through the Strait of Hormuz.",
+    "refs": [
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue?traffic_source=rss",
-   "title": "Iran war live: Rubio says economic pressure against Iran will continue",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd2FXV0FXVFZtd0g5OVZhUkNvUGNKVlNSWXFtRzB1UFJ2eGItQm00TlVVZ3g4eF9kOFVLWEtSYjZDOExsNm9oY1B4UW13TzN4ZUNDR1F0emUwWk9wVDJmUmplZzdqX0JjYy02M2FJRzh0MXg3aVkwOURTM1pIVWt0NE93NVB0MnJTWVkzbkJFOWVUY1hoNkxFT2pOb3J5dTlVWXM5WjIxQ2VUb09YcjBuNUdPbUdTMEx6c0ZLNTV3WQ?oc=5",
+   "title": "Fresh clashes erupt between Hezbollah supporters and security forces in Beirut",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-10T01:40:10Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/eisenkot-course-become-israel-pm-ousting-netanyahu",
+   "title": "Eisenkot on course to become Israel PM, ousting Netanyahu",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-10T01:30:33Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/aje-onl-nf_hezbollah-supporters-clash-with-riot-police-day-9-091226?traffic_source=rss",
+   "title": "Hezbollah supporters clash with riot police on ninth day of protests",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T00:00:00Z"
+   "publishedAt": "2026-12-10T01:16:11Z"
+  },
+  {
+   "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
+   "title": "China’s Crude Buying Spree May Be Short-Lived",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-10T01:00:00Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612093328",
+   "title": "Is Lebanon heading toward civil war?",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-10T00:58:44Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-09/latest-oil-market-news-and-analysis-for-dec-10",
@@ -68,24 +95,6 @@
    "title": "U.S. Turns to Oil Traders to Keep Middle East Crude Flowing",
    "publisher": "OilPrice",
    "publishedAt": "2026-12-09T23:00:00Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-oil-chief-dismisses-us-remarks-irans-oil-fantasies",
-   "title": "Iranian oil minister calls US remarks on Iran’s oil ‘fantasies’",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-09T22:13:18Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/graphics/2026-israeli-settlers-west-bank/",
-   "title": "Israel’s Eisenkot Faces West Bank Crisis Amid Settler Attacks On Palestinians",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-09T22:00:18Z"
-  },
-  {
-   "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo",
-   "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-09T21:41:34Z"
   }
  ]
 }
