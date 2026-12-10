@@ -1745,6 +1745,72 @@
     "text": "Watch for official confirmations or policy announcements from US, Turkish, or Iraqi authorities regarding an S-400 deal or sanctions waiver.",
     "refs": []
    }
+  },
+  "7d56da02bf4eab63f196": {
+   "evidenceVersion": "48630a82c28dca190b58",
+   "generatedAt": "2026-12-10T18:02:00Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, US officials pressed shipping companies and oil traders to increase traffic through the Strait of Hormuz, but offered no additional military support despite security risks.",
+    "refs": [
+     "2fe08cd78efd385b8e4b"
+    ]
+   },
+   "why": {
+    "text": "Without added military backing, commercial operators may remain cautious about expanding sailings, which could limit traffic growth through the waterway.",
+    "refs": [
+     "2fe08cd78efd385b8e4b"
+    ]
+   },
+   "watch": {
+    "text": "Responses from shipping companies and oil traders regarding whether they will increase Strait of Hormuz transits without additional security guarantees.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "10 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "US pressure on commercial operators to boost traffic without providing further military support directly bears on tanker transit levels through the strait [2fe08cd78efd385b8e4b].",
+     "refs": [
+      "2fe08cd78efd385b8e4b"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
+   }
+  },
+  "b96accfcc1e62c1446f6": {
+   "evidenceVersion": "6ef3872463d5ed6edd80",
+   "generatedAt": "2026-12-10T18:02:00Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, an increasing number of oil tankers are moving ship-to-ship cargo transfers away from the UAE port of Fujairah toward Oman amid risks from recent attacks on vessels.",
+    "refs": [
+     "512fab324dcb236196d4"
+    ]
+   },
+   "why": {
+    "text": "The shift away from Fujairah may strain a vital workaround for transporting Middle East oil supplies and could alter maritime traffic patterns and operational risks around the Gulf of Oman.",
+    "refs": [
+     "512fab324dcb236196d4"
+    ]
+   },
+   "watch": {
+    "text": "Monitor tanker tracking data off Oman to assess the scale of relocated ship-to-ship transfer activity and any subsequent security incidents in Omani waters.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "10 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Disruptions to ship-to-ship transfers at Fujairah could affect logistical workarounds supporting Gulf crude exports, according to gCaptain [512fab324dcb236196d4].",
+     "refs": [
+      "512fab324dcb236196d4"
+     ]
+    },
+    "indicator": "Gulf crude exports (Kpler)"
+   }
   }
  }
 }
