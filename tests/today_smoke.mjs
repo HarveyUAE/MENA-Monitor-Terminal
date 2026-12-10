@@ -151,9 +151,9 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.screenshot({ path: OUT + 'terminal-desktop.png' });
       await page.evaluate(() => document.querySelector('[data-cs="light dark"]').click());
     }
-    // Footnote: one quiet Updated time, no visible provenance chips
+    // Change log link lands on the What changed block (no longer inside the collapsed desk panels); footnote: one quiet Updated time, no visible provenance chips
     await page.evaluate(() => { location.hash = 'overview/changes'; });
-    await page.locator('#todayDesk[open]').waitFor();
+    await page.locator('#todayChanges').waitFor();
     check(await page.evaluate(() => /^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
     check(await page.evaluate(() => document.querySelectorAll('main .prov').length === 0), `${name}: no visible provenance chips`);
     // The live page survives a mismatched RSS excerpt even if retained feed data bypasses normalisation.

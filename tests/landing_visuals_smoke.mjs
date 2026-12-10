@@ -60,15 +60,30 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(M.length === 6, `${name}: six market tiles (${M.length})`);
     check(M.every(t => t.basisEl === 0), `${name}: tiles show no visible basis line`);
     const brent = M.find(t => t.id === 'brent');
-    check(brent?.spark && /desk mark/i.test(brent.basis) && /\b\d{1,2} [A-Z][a-z]{2}\b/.test(brent.basis) && /·\s*\S.{2,}$/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
-    check(!M.some(t => /98\.28/.test(t.aria + t.basis)), `${name}: Brent spot value is not mixed into the Today tile`);
+    check(brent?.spark && /EIA via FRED/.test(brent.basis) && /\b\d{1,2} [A-Z][a-z]{2}\b/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
+    check(!M.some(t => /desk mark|futures/i.test(t.aria + t.basis)), `${name}: no second, desk-mark Brent figure on Today`);
     check(M.filter(t => t.spark).length >= 3 && M.filter(t => !t.spark).map(t => t.id).sort().join() === 'hormuz,strikes', `${name}: sparklines only where 3 or more readings exist (${M.filter(t => t.spark).map(t => t.id)})`);
     check(M.every(t => t.color === t.ink), `${name}: price change uses neutral ink, not green or red`);
     // 4. scenarios
     await page.locator('#scMini .scm').first().waitFor();
-    const S = await page.evaluate(() => ({ rows: document.querySelectorAll('#scMini .plegend > div').length, wep: [...document.querySelectorAll('#scMini .wep')].map(e => e.textContent), drift: document.querySelectorAll('#scMini .drift svg').length, vis: [...document.querySelectorAll('#scMini .wep')].every(e => e.offsetParent !== null) }));
+    const S = await page.evaluate(() => ({ rows: document.querySelectorAll('#scMini .plegend > div').length, wep: [...document.querySelectorAll('#scMini .wep')].map(e => e.textContent), pct: [...document.querySelectorAll('#scMini .pp-pct')].map(e => e.textContent), vis: [...document.querySelectorAll('#scMini .wep')].every(e => e.offsetParent !== null), drift: document.querySelectorAll('#scMini .drift').length, barText: [...document.querySelectorAll('#scMini .pbar div')].map(e => e.textContent).join('') }));
     check(S.rows >= 6 && S.vis && S.wep.every(w => /chance|likely|certain|Unlikely/i.test(w)), `${name}: scenario rows show ICD 203 words (${S.wep.slice(0, 3)})`);
-    check(S.drift >= 1, `${name}: scenario trend lines drawn (${S.drift})`);
+    check(S.pct.length === S.wep.length && S.pct.every(p => /^\d+%$/.test(p)) && S.drift === 0 && S.barText === '', `${name}: the number is secondary and there is no precision-implying trend line (${S.pct.slice(0, 3)})`);
+    // The movement indicator fires only when a case changes band, never for a 1 or 2 point drift.
+    const BM = await page.evaluate(() => {
+      const d = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), b = window.MenaScenarioBands;
+      return {
+        drift: b.move([{ d: d(3), p: { x: 36 } }, { d: d(1), p: { x: 35 } }], 'x', 37),
+        up: b.move([{ d: d(6), p: { x: 40 } }, { d: d(2), p: { x: 44 } }], 'x', 46),
+        down: b.move([{ d: d(5), p: { x: 56 } }], 'x', 50),
+        old: b.move([{ d: d(40), p: { x: 10 } }], 'x', 30),
+        word: [b.word(48), b.word(55), b.word(44), b.word(19), b.word(95)],
+      };
+    });
+    check(BM.drift === null && BM.old === null && BM.up?.dir === 'up' && BM.up.from === 'Unlikely' && BM.down?.dir === 'down' && BM.down.from === 'Likely', `${name}: band-move indicator ignores in-band drift and flags a change of band (${JSON.stringify([BM.up?.from, BM.down?.from])})`);
+    check(BM.word.join() === 'Roughly even chance,Likely,Unlikely,Very unlikely,Almost certain', `${name}: ICD 203 bands (${BM.word})`);
+    const lead = await page.evaluate(() => document.querySelector('#scMini .scm-change')?.textContent || '');
+    check(/What would change this assessment/.test(lead) && /More likely if/.test(lead), `${name}: lead scenario shows what would change the assessment`);
     // map key + frame
     const key = await page.locator('#todayMapKey li').allTextContents();
     check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key visible with ${key.length} entries`);
@@ -97,6 +112,43 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#mkBeChart .be-row').first().waitFor();
     const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBeChart .be-row').length, key: document.querySelector('.be-key')?.textContent }));
     check(B.rows >= 8 && /Brent spot/.test(B.key) && /EIA/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent spot line (${B.rows} rows)`);
+    // Status strip and order: strip, then what changed, then the lead story and map
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await page.locator('#tsLights a.ts-light').first().waitFor();
+    await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
+    await page.locator('#todayMk').scrollIntoViewIfNeeded();
+    await page.locator('#todayMk [data-kpi="brent"] .num').waitFor();
+    const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
+    const [obsDate, obsValue] = brentSeries.observations.at(-1);
+    const brentText = '$' + obsValue.toFixed(2);
+    const ST = await page.evaluate(() => {
+      const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
+      return {
+        order: [top('#todayStrip'), top('.today-changes-lead'), top('.today-briefing')],
+        heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
+        lights: [...document.querySelectorAll('#tsLights a.ts-light')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: a.textContent.replace(/\s+/g, ' ').trim() })),
+        brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
+        change: document.getElementById('tsChange').textContent.replace(/\s+/g, ' ').trim(),
+        tile: document.querySelector('#todayMk [data-kpi="brent"] .num')?.textContent.trim(),
+        tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
+        em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
+      };
+    });
+    check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2], `${name}: strip, then What changed, then the lead story`);
+    check(ST.heads.join('|') === 'What changed|Lead story', `${name}: headings (${ST.heads})`);
+    const strip = ['hormuz', 'iran', 'redsea', 'gulf'];
+    check(ST.lights.map(l => l.id).join() === strip.join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
+      `${name}: four theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
+    const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    check(ST.brent.includes(brentText) && /EIA via FRED/.test(ST.brent) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
+    check(/Last material change/.test(ST.change) && !ST.em, `${name}: strip has one last-material-change line (${ST.change})`);
+    check(ST.tile?.includes(obsValue.toFixed(2)) && ST.tape?.includes(obsValue.toFixed(2)), `${name}: tile and tape show the same Brent value as the strip (${ST.tile}, ${ST.tape})`);
+    await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
+    await page.locator('#ranges .row').first().waitFor();
+    await page.waitForFunction(v => [...document.querySelectorAll('#ranges .row')].some(r => /Brent/.test(r.textContent) && r.textContent.includes(v)), obsValue.toFixed(2));
+    check(true, `${name}: scenario ranges Brent "now" is the same figure`);
+    const casesTop = await page.evaluate(() => ({ words: [...document.querySelectorAll('#scCases .pp-w')].map(e => e.textContent), small: [...document.querySelectorAll('#scCases .pp-pct')].map(e => e.textContent) }));
+    check(casesTop.words.length >= 3 && casesTop.words.every(w => /chance|likely|certain|Unlikely/i.test(w)) && casesTop.small.every(p => /%$/.test(p)), `${name}: Scenarios leads with the ICD 203 word, number second (${casesTop.words})`);
     check(errors.length === 0, `${name}: no console errors${errors.length ? ' ' + errors[0] : ''}`);
     await ctx.close();
   }

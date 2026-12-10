@@ -13,7 +13,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
 
 const ROOT_DIR = process.env.SERVE_ROOT || process.env.ROOT || process.cwd();
 const CUR_ESC = (() => { try { const d = JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')); const row = d.cols.scenarios.find(r => r[0] === 'iran'); return Number(row[1].cases.find(c => c.id === 'esc').prob); } catch { return 32; } })();
-const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, settle: 22 } }, scores: { KW: { o: 5.0, security: 5 } },
+const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, settle: 22 }, redsea: { base: 50, esc: 36, settle: 14 } }, scores: { KW: { o: 5.0, security: 5 } },
   theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
 const LAST_DAY_RECORDS = [
   { id: '11111111111111111111', title: 'Recent UKMTO advisory', hours: 2 },
@@ -79,7 +79,7 @@ async function openDesk(page) {
         window.__review = null;
         document.addEventListener('mena:changes', e => { window.__review = e.detail.reviewedAt; });
       });
-      await page.click('#todayChanges [data-chg-action="reviewed"]');
+      await page.click('[data-chg-action="reviewed"]');
       check(await page.evaluate(() => window.__review > 0 && window.__review === window.MenaChanges.reviewedAt() &&
         /since your last review/i.test(document.getElementById('todayChanges').textContent) &&
         document.activeElement.dataset.chgAction === 'reviewed'), 'desktop: review updates the visible baseline and keeps button focus');
@@ -101,6 +101,11 @@ async function openDesk(page) {
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
+    check(!rows.some(r => r.type === 'scen' && /Red Sea/.test(r.t)), `${name}: a 1 point move inside the same ICD 203 band is not a change`);
+    const graded = await page.$$eval('#todayChanges .chg-row[data-type="scen"]', els => els.map(e => e.querySelector('.chg-grade')?.textContent || ''));
+    check(graded.length > 0 && graded.every(g => /^[A-F][1-6]$/.test(g)), `${name}: scenario rows carry their evidence grade (${graded.join(',')})`);
+    const tagged = await page.$$eval('#todayChanges .chg-row[data-type="score"], #todayChanges .chg-row[data-type="scen"]', els => els.every(e => /\(.+\)|Kuwait|Egypt|Iran|Saudi|UAE|Qatar|Oman|Bahrain|Iraq/.test(e.textContent)));
+    check(tagged, `${name}: scenario and country rows name their theatre or country`);
     check(rows.filter(r => r.type === 'scen' || r.type === 'score').every(r => r.prov === 'automated') && !/Automated/.test(rows.find(r => r.type === 'score')?.t || ''), `${name}: desk-derived rows keep data-prov but show no Automated chip`);
     const chipCount = await page.$$eval('#todayChanges .chg-row[data-prov="automated"]', els => els.filter(e => /Automated/.test(e.textContent)).length);
     check(chipCount === 0, `${name}: no Automated chips on change rows`);
@@ -125,7 +130,7 @@ async function openDesk(page) {
     const events = [];
     await openDesk(page);
     await page.evaluate(() => { window.__chg = []; document.addEventListener('mena:changes', e => window.__chg.push(e.detail.count)); });
-    await page.click('#todayChanges [data-chg-action="reviewed"]');
+    await page.click('[data-chg-action="reviewed"]');
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ n: document.querySelectorAll('#todayChanges .chg-row').length, count: window.MenaChanges.count(), ev: window.__chg, empty: document.querySelector('#todayChanges .chg-empty')?.textContent || '', seen: JSON.parse(localStorage.getItem('menaSeen.v1')) }));
     check(after.n === 0 && after.count === 0 && /No material change/.test(after.empty), `${name}: after Mark all reviewed the log is empty`);
