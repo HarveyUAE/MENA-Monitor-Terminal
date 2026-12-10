@@ -1,82 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T15:31:01Z",
- "expiresAt": "2026-12-10T18:31:01Z",
+ "generatedAt": "2026-12-10T16:31:09Z",
+ "expiresAt": "2026-12-10T19:31:09Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US-Turkey talks on air defense systems and regional posture",
+   "headline": "Israel and Lebanon Face Rising Security and Political Strains",
    "what": {
-    "text": "Anadolu Agency and The Jerusalem Post report Donald Trump plans to meet Recep Tayyip Erdogan in Miami, discussing Turkish F-35 requests and whether Iraq could acquire Turkey's S-400 system.",
+    "text": "Middle East Eye reported Eisenkot vowed to stop Iran acquiring nuclear capabilities, while The Times of Israel reported Hezbollah protests forced Lebanon's cabinet to postpone its session.",
     "refs": [
-     1,
-     2
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If Washington grants sanctions waivers or defense approvals, regional air defense alignments could shift and bilateral security ties among the United States, Turkey, and Iraq could adjust.",
+    "text": "An intensifying power struggle in Beirut reported by AP News, alongside Israeli warnings over Iran, could undermine governance in Lebanon and increase risks of regional military confrontation.",
     "refs": [
-     1,
-     2
+     0,
+     4
     ]
    },
    "watch": {
-    "text": "Diplomatic readouts or formal statements from the planned Miami meeting between Trump and Erdogan will test whether sanctions waivers or military equipment agreements advance.",
+    "text": "Decisions on reconvening Lebanon's cabinet and formal policy actions on Iran by Israel's incoming government would test whether regional friction escalates.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz shipping disruptions and tanker transfer delays",
+   "headline": "Hormuz Blockade Pressures Gulf Fiscal Balances and Shipping",
    "what": {
-    "text": "OilPrice reports several oil tankers are idling offshore Oman and the UAE amid transfer concerns, while Anadolu Agency reports a UN analysis warns Hormuz disruptions raise shipping costs.",
+    "text": "Al Jazeera reported Qatar expects a $5.4bn 2027 deficit tied to the Hormuz blockade, while IranWire cited CENTCOM stating a naval blockade has halted $35 billion in Iranian oil sales.",
     "refs": [
-     0,
-     3
+     1,
+     5
     ]
    },
    "why": {
-    "text": "If vessel hesitations and transit disruptions persist outside Hormuz, elevated maritime freight and transfer expenses could increase shipping costs for regional trade and food supplies.",
+    "text": "Anadolu Agency cited UN findings that Hormuz disruptions raise shipping costs, which could compound regional trade friction and widen sovereign revenue shortfalls.",
     "refs": [
-     0,
-     3
+     5,
+     6
     ]
    },
    "watch": {
-    "text": "Future shipping movements outside the Strait of Hormuz and updates to UN maritime cost reporting will show whether cargo transfer delays and elevated transport costs continue.",
+    "text": "Upcoming trade volume notices and sovereign fiscal disclosures from Gulf producers could clarify the enduring economic impact of the maritime blockade.",
     "refs": [
-     0,
-     3
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eisenkot-vows-stop-iran-acquiring-nuclear-capabilities",
+   "title": "Eisenkot vows to stop Iran from acquiring nuclear capabilities",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-10T16:21:56Z"
+  },
+  {
+   "url": "https://iranwire.com/en/news/161407-centcom-us-blockade-has-halted-35-billion-in-iranian-oil-sales/",
+   "title": "CENTCOM: US Blockade Has Halted $35 Billion in Iranian Oil Sales",
+   "publisher": "IranWire",
+   "publishedAt": "2026-12-10T16:21:00Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/eisenkot-s-government-faces-5-urgent-challenges-after-swearing-in/4154890",
+   "title": "Eisenkot’s government faces 5 urgent challenges after swearing-in",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-10T16:12:53Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVVp4amJ6QmJsR2FWNmNsOFRGT25ZSWduV3J5QlhnTGJ5dFZwV3dTX1RIbDNVSnVNdGVRbl9FdEtSMkpuVFEwU0tQOUx1T05USXllOHFJMkpWcmFMT1RPR2RNcktZY3dWVjR4ZXQ2N0o4cjNkVUQtNC1yaHFKVU1YcG5vZElrdmJIU0o4Sl9ldzlyX0NWRTVFc1FVQldQMzNpMHlDbm9Keld3UlNyWktnS1NYQmHSAboBQVVfeXFMTXVMLXh0dlBLZWlQOWQyM0R3cEIxdnljTkpaN0dpTFpUX2ZzbUgweHpVZWhNaEppVHlBTE1RM19zRmpONmN5VWtpbk5FSFZtY05sSVl5RDhhMlVpaWg5NDBXQkV6WEpIN1pQdDBydllNTWdjRlpra25RNjZyWDkyVVhuMTVNd2psOWZUb2NCeVJoSjFFUHRHVDRUeV94WUJDQzZGcllxTU9qcnhNcWlEQ3pNRmo2bk5iOHBR?oc=5",
+   "title": "Hezbollah supporters riot for 10th straight day, forcing cabinet to push off session",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-10T15:54:25Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMGxXZGxjUVZhYVdkdVJrZWhEaHNmekFYNmZaZ2R1UTliUDZwaE5jZ19NN21LdHQweWdCLW95Q2QzSlZqdFJUMWNpQk9ZYjdaZml3WTFFcnNfYTlUY0ZiVFBmYWRqZy00M1daNzl4b2c4ZXV4anJZVnBjQzgtemJWWGt5RldfSEhEUGZURGE3ZnhzeWxiZlJEYndn?oc=5",
+   "title": "Why the power struggle between Lebanon’s government and Hezbollah is intensifying",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-10T15:53:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-budget-deficit-as-iran-war-hits-revenue?traffic_source=rss",
+   "title": "Qatar forecasts $5.4bn budget deficit as Iran war hits revenue",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T15:36:52Z"
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQm9qTllHN0hfWkpibE1jdXVOcHNudGMwdy04dEhQeVpGcFh5ei1aNWtUMlJDOWNVNHZRd3k3WThROTVxR3BEdmkxLUdNa3JLaHUzc3Y1TGYyV2NETk50WnNtMndQYVd3M1RZRWM3TUk4UFc4N1NpdmJNVERmZldwS3J1V2FtYVRINEJqSE1XaHZpNjR3dEZnbEFobmVIQUotdzcyRmFVMUVlNTdmeWN4eFZyY1hFTUNlTHRGdTZRclhkQ1RMbEY4cWlUbnhWSGtKZDJVTFNVZ2FSaWtrOGc?oc=5",
    "title": "Strait of Hormuz disruptions threaten global food security as shipping costs rise: UN analysis",
    "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-10T15:23:42Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/economy/trump-says-he-will-meet-erdogan-on-sidelines-of-g20-summit-in-miami/4154769",
-   "title": "Trump says he will meet Erdogan on sidelines of G20 summit in Miami",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-10T15:09:31Z"
-  },
-  {
-   "url": "https://www.jpost.com/middle-east/article-917799",
-   "title": "Trump criticizes Kurds, says he’ll meet Erdogan in Miami as Turkey presses for F-35s",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-10T15:08:24Z"
-  },
-  {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
-   "title": "Tanker Owners Grow Increasingly Wary of Transfers Outside Hormuz",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-10T14:30:00Z"
+   "publishedAt": "2026-12-10T15:24:20Z"
   }
  ]
 }
