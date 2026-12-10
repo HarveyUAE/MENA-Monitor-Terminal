@@ -1,0 +1,26 @@
+name: Data staleness check
+
+# Fails (and so emails the repository watchers) when the published data stops refreshing.
+# Limits live in scripts/check_staleness.py: feed.json 90 minutes, desk.json 72 hours.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staleness
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check data freshness
+        run: python3 scripts/check_staleness.py

@@ -33,6 +33,14 @@ try {
     await page.route(url=>url.origin!==base.origin, route=>route.abort());
     await page.route(url=>url.hostname==="allorigins.hexlet.app" && url.searchParams.get("url")==="https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
       route=>route.fulfill({contentType:"application/rss+xml",body:publisherFeed}));
+    // The page merges desk.json's own news rows into the wire. Live rows are newer than this fixture and fill the
+    // country profile's seven-row "Latest coverage", pushing the fixed headlines out, so the test pins desk news to none.
+    await page.route("**/data/desk.json", async route=>{
+      const response = await route.fetch();
+      const desk = await response.json();
+      if (desk?.cols) desk.cols.news = [];
+      await route.fulfill({json:desk});
+    });
     await page.route("**/data/feed.json", route=>route.fulfill({json:{
       items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
@@ -73,6 +81,11 @@ try {
     await page.locator("#nReset").click();
     await page.locator('[data-view="wires"] [data-check-wire]').click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
+    // Rows fetched through the public relay are unverified copies: labelled as such, no publisher grade, with a visible note.
+    const relayRow = page.locator("#feed .item").filter({hasText:"Oman announces ceasefire talks"});
+    assert.match(await relayRow.locator(".meta").textContent(),/unverified relay copy/);
+    assert.equal(await relayRow.locator(".grade").count(),0);
+    assert.match(await page.locator("#wireFeedNote").textContent(),/unverified copies fetched through a public relay/);
     for (const [url,title,credit] of [
       ["https://example.test/publisher-credit","Oman announces ceasefire talks",true],
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],

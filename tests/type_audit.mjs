@@ -4,6 +4,10 @@
 // Set AUDIT_STRICT=1 to also fail on off-scale sizes/weights and more than 12 combos per view (target once the inline px sizes in index.html are tokenised).
 // AUDIT_STRICT=1 also enforces: rendered text contrast (WCAG AA) per view in Light/Dark/Terminal (Light only on mobile),
 // the .prov 24px touch-target extension on mobile, and the Today lead headline size (>=26px desktop, >=20px mobile).
+// Overlays: the command bar, shortcuts, export dialog, country / theatre / chart / what's new drawers, provenance popover, toast, theatre map card and tooltip
+// are opened and audited like views, with role-parity checks against the page (body, .bl, citation markers, uppercase labels, compact popups, toast),
+// zero inline font styles in the brief and in every open dialog, no typography change while a chart is exported, and the Terminal date register.
+// The maplibre popup needs the CDN script, which is blocked offline, so it is reported as INFO only.
 // Set AUDIT_ONLY=desktop|mobile to run one viewport.
 // Set AUDIT_REPORT=1 to print each view's distinct size/line-height/weight combinations.
 // Exit code = number of failed checks. Lines starting INFO are layout observations owned by other packages and do not fail.
@@ -101,7 +105,7 @@ const collect = root => {
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
     const nm = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + (e.id ? '#' + e.id : '');
     const sel = nm(el) + (typeof el.className === 'string' && el.className.trim() ? '' : ' < ' + (el.parentElement ? nm(el.parentElement) : ''));
-    if (/^h[123]$/i.test(el.tagName) && cs.textTransform === 'uppercase') uc.push(sel);
+    if (/^h[123]$/i.test(el.tagName) && cs.textTransform === 'uppercase' && !el.matches('.kd-g')) uc.push(sel); // .kd-g is the shortcuts group label (label role), not a heading
     if ((el.matches('time, td, .num, .kpi .val')) && !cs.fontVariantNumeric.includes('tabular-nums')) tnum.push(sel);
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     const fam = cs.fontFamily.split(',')[0].replace(/"/g, '').trim();
@@ -131,7 +135,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ignoreHTTPSErrors: true });
     if (process.env.SERVE_ROOT) {
       await ctx.route(url => url.origin !== new URL(BASE).origin, route => route.abort());
-      await ctx.route(/^http:\/\/localhost:8765\//, r => {
+      await ctx.route(url => url.origin === new URL(BASE).origin, r => {
         let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
         const f = process.env.SERVE_ROOT + p;
         if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
@@ -208,6 +212,215 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       check(small.length === 0, `mobile reader drawer: all controls >= 44px${small.length ? ' | ' + small.join(', ') : ''}`);
     }
     await page.keyboard.press('Escape');
+
+
+    // ---------- Overlays: every popup and dialog is audited like a view, and compared with the page roles ----------
+    const closeAll = async () => {
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.querySelectorAll('.prov-pop, .toast').forEach(e => e.remove()); });
+      await page.waitForTimeout(150);
+    };
+    const go = async h => { await closeAll(); await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(1100); };
+    const SIG = el => { const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize); return `${fs}px/${cs.lineHeight === 'normal' ? 'normal' : (parseFloat(cs.lineHeight) / fs).toFixed(2)}/${cs.fontWeight}/${cs.letterSpacing}/${cs.textTransform}`; };
+    const sigOf = (sel, filter) => page.evaluate(([sel, filter, sigSrc]) => {
+      const SIG = new Function('el', sigSrc);
+      const els = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length && (!filter || e.matches(filter)));
+      return els.length ? { sig: SIG(els[0]), n: els.length, text: els[0].textContent.trim().slice(0, 30) } : null;
+    }, [sel, filter || '', 'const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);return `${fs}px/${cs.lineHeight==="normal"?"normal":(parseFloat(cs.lineHeight)/fs).toFixed(2)}/${cs.fontWeight}/${cs.letterSpacing}/${cs.textTransform}`']);
+    // Uppercase text must use the label role (11px, weight 600, tracking .66px; chips keep their own tracking but still 11px/600).
+    const labelScan = rootSel => page.evaluate(rootSel => {
+      const CHIP = /pill|grade|stance|flag|badge|conf|chg|prov|stale|status|tier|dchip|sev|sens|own-flag|ev-|new/;
+      const out = [];
+      for (const root of document.querySelectorAll(rootSel)) for (const el of [root, ...root.querySelectorAll('*')]) {
+        if (el.closest('svg, canvas, .maplibregl-map, [hidden]')) continue;
+        if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+        if (!el.getClientRects().length) continue;
+        const cs = getComputedStyle(el);
+        if (cs.textTransform !== 'uppercase' || cs.visibility === 'hidden') continue;
+        const chip = CHIP.test(typeof el.className === 'string' ? el.className : '');
+        const fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0;
+        const ok = fs === 11 && cs.fontWeight === '600' && (chip || Math.abs(ls - 0.66) < 0.02);
+        if (!ok) out.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''} "${el.textContent.trim().slice(0, 18)}" ${fs}px/${cs.fontWeight}/${cs.letterSpacing}`);
+      }
+      return [...new Set(out)];
+    }, rootSel);
+    const inlineFont = rootSel => page.evaluate(rootSel => [...document.querySelectorAll(rootSel)].reduce((n, r) => n + (r.matches('[style*="font"]') ? 1 : 0) + r.querySelectorAll('[style*="font"]').length, 0), rootSel);
+    const opened = [];
+
+    const OVERLAYS = [
+      ['command bar', 'dialog#cmd[open]', async () => { await page.evaluate(() => openCmd()); await page.fill('#cmdIn', 'iran'); await page.waitForTimeout(400); }],
+      ['shortcuts', 'dialog#kbdDlg[open]', async () => { await page.evaluate(() => openKbd()); }],
+      ['export dialog', 'dialog#exportDialog[open]', async () => { await go('brief'); await page.locator('.view[data-view="brief"] .exp').click(); }],
+      ['country drawer', 'dialog#drawer[open]', async () => { await page.evaluate(() => openCountry('AE')); }],
+      ['theatre drawer', 'dialog#drawer[open]', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
+      ['chart drawer', 'dialog#drawer[open]', async () => { await go('markets'); await page.locator('.view[data-view="markets"] [data-equity-chart]').first().click(); }],
+      ['what is new drawer', 'dialog#drawer[open]', async () => { await go('overview'); await page.evaluate(() => openNewList('news')); }],
+      ['provenance popover', '.prov-pop', async () => { await go('brief'); await page.locator('.prov:visible').first().click(); }],
+      ['toast', '.toast', async () => { await go('brief'); await page.locator('#bEmail').click(); }],
+      ['theatre map card', '#mapinfo', async () => { await go('theatres'); await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700); await page.locator('#map svg g.mk').first().click({ force: true }); }],
+      ['theatre map tooltip', '#mtip', async () => { await go('theatres'); await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700); const b = await page.locator('#map svg g.mk').first().boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); }],
+    ];
+    for (const [label, root, open] of OVERLAYS) {
+      if (mobile && label === 'theatre map tooltip') { info(`${name} overlay ${label}: hover only, not exercised on touch`); continue; }
+      let ok = true;
+      try { await closeAll(); await open(); await page.waitForSelector(root, { state: 'visible', timeout: 4000 }); await page.waitForTimeout(350); } catch (e) { ok = false; check(false, `${name} overlay ${label}: could not be opened (${String(e.message).split('\n')[0].slice(0, 80)})`); }
+      if (!ok) continue;
+      opened.push(label);
+      await audit(`overlay ${label}`, root);
+      const inl = await inlineFont(root);
+      check(inl === 0, `${name} overlay ${label}: no inline font styles in the rendered DOM (${inl})`);
+      const lab = await labelScan(root);
+      check(lab.length === 0, `${name} overlay ${label}: uppercase text is the 11px/600 label role${lab.length ? ' | ' + lab.slice(0, 5).join('; ') : ''}`);
+      await page.screenshot({ path: `${OUT}${name}-overlay-${label.replace(/\W+/g, '-')}.png` }).catch(() => {});
+    }
+    await closeAll();
+    const maplibre = await page.evaluate(() => !!document.querySelector('.maplibregl-popup'));
+    if (!maplibre) info(`${name} maplibre popup: not covered (map library is loaded from a CDN that is blocked offline)`);
+
+    // Command input: 16px on touch so iOS does not zoom, 14px with a fine pointer.
+    await page.evaluate(() => openCmd());
+    const cmdPx = await page.evaluate(() => parseFloat(getComputedStyle(document.getElementById('cmdIn')).fontSize));
+    check(cmdPx === (mobile ? 16 : 14), `${name} command input font-size ${cmdPx}px (${mobile ? '16px on touch, no iOS zoom' : '14px with a fine pointer'})`);
+    await closeAll();
+
+    // Shortcuts dialog: group labels are the amber 11px label role; commands never break mid-word.
+    await page.evaluate(() => openKbd()); await page.waitForTimeout(300);
+    const kbd = await page.evaluate(() => {
+      const g = [...document.querySelectorAll('dialog#kbdDlg h3.kd-g')].map(e => { const cs = getComputedStyle(e); return `${cs.fontSize}/${cs.fontWeight}/${cs.textTransform}`; });
+      const broken = [...document.querySelectorAll('dialog#kbdDlg .kd-r code, dialog#kbdDlg .kd-r kbd')].filter(e => {
+        const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.35;
+        return cs.whiteSpace !== 'nowrap' || r.height > lh + 8 || e.scrollWidth > e.clientWidth + 1;
+      }).map(e => e.textContent);
+      return { g: [...new Set(g)], broken };
+    });
+    check(kbd.g.length === 1 && kbd.g[0] === '11px/600/uppercase', `${name} shortcuts: group labels are 11px/600 uppercase (${kbd.g.join(', ')})`);
+    check(kbd.broken.length === 0, `${name} shortcuts: commands do not wrap or clip mid-word${kbd.broken.length ? ' | ' + kbd.broken.join(', ') : ''}`);
+    await closeAll();
+
+    // ---------- Role parity: the same role renders identically in the page and in a popup ----------
+    await go('brief');
+    const pageBody = await sigOf('#bBody .bsec li');
+    const pageBl = await sigOf('#bBody .bl');
+    const pageFn = await sigOf('#bBody button.fn:not(.fn-link):not(.srclink)');
+    const pageH3 = await page.evaluate(() => [...document.querySelectorAll('#bBody h3')].filter(e => e.getClientRects().length).map(e => { const cs = getComputedStyle(e); return `${cs.fontSize}/${cs.fontWeight}/${cs.color}/${cs.textTransform}`; }));
+    const briefLabels = await labelScan('#bBody, .view[data-view="brief"] aside');
+    check(briefLabels.length === 0, `${name} brief: uppercase text is the 11px/600 label role${briefLabels.length ? ' | ' + briefLabels.slice(0, 5).join('; ') : ''}`);
+    check(pageBody && pageBl && pageFn, `${name} brief: body list item, bottom line and citation marker are present`);
+    await page.evaluate(() => openCountry('AE')); await page.waitForTimeout(600);
+    const dlgBody = await sigOf('dialog#drawer[open] .overlay-body p:not(.mute):not(.prov-line):not(.bl):not(.note):not(.eyebrow)');
+    const dlgLi = await sigOf('dialog#drawer[open] .overlay-body li');
+    const dlgBl = await sigOf('dialog#drawer[open] .bl');
+    const dlgFn = await sigOf('dialog#drawer[open] button.fn:not(.fn-link):not(.srclink)');
+    const dlgLink = await sigOf('dialog#drawer[open] button.fn.fn-link');
+    const same = (a, b, what) => check(!!a && !!b && a.sig === b.sig, `${name} role parity ${what}: page ${a ? a.sig : 'missing'} = dialog ${b ? b.sig : 'missing'}`);
+    same(pageBody, dlgBody, 'body text (brief list item vs country drawer paragraph)');
+    same(pageBody, dlgLi, 'body text (brief list item vs country drawer list item)');
+    same(pageBl, dlgBl, '.bl bottom line (brief vs country drawer)');
+    same(pageFn, dlgFn, 'citation marker');
+    check(!!pageFn && pageFn.sig.startsWith('11px/') && (!dlgFn || dlgFn.sig.startsWith('11px/')), `${name} citation marker is 11px in the brief and the country drawer`);
+    const mk = await page.evaluate(() => [...document.querySelectorAll('#bBody button.fn:not(.fn-link):not(.srclink), dialog[open] button.fn:not(.fn-link):not(.srclink)')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).verticalAlign));
+    check(mobile ? mk.length > 0 : (mk.length > 0 && mk.every(v => v === 'super')), `${name} citation markers are superscript${mobile ? ' (middle on touch so the 44px target stays inline)' : ''} (${[...new Set(mk)].join(', ')})`);
+    check(!dlgLink || /^14px\//.test(dlgLink.sig), `${name} source-title link (.fn-link) is 14px body size, not a marker${dlgLink ? ' (' + dlgLink.sig + ')' : ''}`);
+    const lb = await page.evaluate(() => { const l = document.querySelector('dialog#drawer[open] button.fn.fn-link'); return l ? getComputedStyle(l).verticalAlign : 'baseline'; });
+    check(lb === 'baseline', `${name} source-title link sits on the baseline (${lb})`);
+    await closeAll();
+
+    // The brief: one heading style, list measure capped like paragraphs, judgments leaded like other lists, no inline type.
+    await go('brief');
+    check(new Set(pageH3).size === 1, `${name} brief: every section heading (h3) shares one size, weight and colour (${[...new Set(pageH3)].length} styles)`);
+    const brief = await page.evaluate(() => {
+      // 72ch is measured in each element's own font, with an absolutely positioned probe, and compared with the element's content width.
+      let over = 0, w72 = 0, widest = 0;
+      for (const e of document.querySelectorAll('#bBody .bsec li, #bBody .kj li, #bBody .bl, #bBody .bsec p')) {
+        if (!e.getClientRects().length) continue;
+        const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;width:72ch;height:0;visibility:hidden'; e.appendChild(probe);
+        const m = probe.getBoundingClientRect().width; probe.remove();
+        const cs = getComputedStyle(e), content = e.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+        if (content > m + 1) over++;
+        if (content > widest) { widest = content; w72 = m; }
+      }
+      const lhr = e => { const cs = getComputedStyle(e); return (parseFloat(cs.lineHeight) / parseFloat(cs.fontSize)).toFixed(2); };
+      const kj = document.querySelector('#bBody .kj li'), bl = document.querySelector('#bBody .bsec li');
+      return { over, w72: Math.round(w72), widest: Math.round(widest), kj: kj ? lhr(kj) : null, li: lhr(bl), time: document.getElementById('bDate').tagName, dt: document.getElementById('bDate').getAttribute('datetime') };
+    });
+    check(brief.over === 0, `${name} brief: list items, judgments, bottom line and paragraphs stay within 72ch (widest ${brief.widest}px, 72ch = ${brief.w72}px, ${brief.over} over)`);
+    check(brief.kj === brief.li, `${name} brief: key judgments (${brief.kj}) are leaded like list items (${brief.li})`);
+    check(brief.time === 'TIME' && /^\d{4}-\d{2}-\d{2}$/.test(brief.dt || ''), `${name} brief: the date is a <time datetime> element (${brief.time} ${brief.dt})`);
+    for (const rs of ['#bBody', '.view[data-view="brief"] aside']) {
+      const n = await inlineFont(rs);
+      check(n === 0, `${name} brief: no inline font styles in ${rs} (${n})`);
+    }
+    const srcInline = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').match(/style="[^"]*font/g) || []).length;
+    check(srcInline === 0, `${name} index.html source: inline font styles at the ratchet of 0 (${srcInline})`);
+
+    // Toast owns its font: identical on the page and over a dialog.
+    await go('brief');
+    // toast() appends a div.toast to the open dialog or to the body; the same markup is built here.
+    const makeToast = () => page.evaluate(() => { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = 'Type parity check'; (document.querySelector('.desk-dialog[open]') || document.body).appendChild(t); });
+    await makeToast();
+    const toastPage = await sigOf('.toast');
+    await page.evaluate(() => document.querySelectorAll('.toast').forEach(e => e.remove()));
+    await page.evaluate(() => openCountry('AE')); await page.waitForTimeout(500);
+    await makeToast();
+    await page.waitForTimeout(200);
+    const toastDlg = await page.evaluate(() => { const t = [...document.querySelectorAll('.toast')].pop(); const cs = getComputedStyle(t), fs = parseFloat(cs.fontSize); return `${fs}px/${(parseFloat(cs.lineHeight) / fs).toFixed(2)}/${cs.fontWeight}/${cs.letterSpacing}/${cs.textTransform}`; });
+    check(!!toastPage && toastPage.sig === toastDlg && /^14px\/1\.35\/400\//.test(toastDlg), `${name} toast: 14px/1.35/400 on the page (${toastPage && toastPage.sig}) and over a dialog (${toastDlg})`);
+    await closeAll();
+
+    // Compact popups (theatre map card and tooltip): 12px/1.35/400 base, 14px/650 title, no off-scale weight.
+    for (const [label, sel] of [['theatre map card', '#mapinfo'], ['theatre map tooltip', '#mtip']]) {
+      if (mobile && label.endsWith('tooltip')) continue; // hover only
+      await go('theatres');
+      await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700);
+      const b = await page.locator('#map svg g.mk').first().boundingBox();
+      if (label.endsWith('card')) await page.locator('#map svg g.mk').first().click({ force: true }); else await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await page.waitForTimeout(400);
+      const pop = await page.evaluate(sel => {
+        const r = document.querySelector(sel); if (!r || !r.getClientRects().length) return null;
+        const f = e => { const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize); return `${fs}/${(parseFloat(cs.lineHeight) / fs).toFixed(2)}/${cs.fontWeight}`; };
+        const t = r.querySelector('b, h3'), p = r.querySelector('p');
+        return { base: f(r), title: t ? f(t) : null, p: p ? f(p) : null };
+      }, sel);
+      check(!!pop && pop.base === '12/1.35/400', `${name} ${label}: compact base 12px/1.35/400 (${pop && pop.base})`);
+      check(!!pop && (!pop.title || /^14\/1\.2\d?\/650$/.test(pop.title)), `${name} ${label}: title 14px/650 (${pop && pop.title})`);
+      check(!!pop && (!pop.p || pop.p === '12/1.35/400'), `${name} ${label}: paragraph stays on the compact size (${pop && pop.p})`);
+    }
+    await closeAll();
+
+    // Export: the page keeps every type rule while a chart is exported (no flash back to the legacy typography).
+    await go('theatres');
+    await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700);
+    // chartPng is not global, so the real button drives it; observers record the page typography at every class change and animation frame.
+    await page.evaluate(() => {
+      const root = document.documentElement, probe = () => { const b = document.querySelector('#bBody .bl'), p = document.querySelector('.view[data-view="theatres"] td'); const f = e => { const cs = getComputedStyle(e); return `${cs.fontSize}/${cs.lineHeight}/${cs.fontWeight}/${cs.fontFamily}`; }; return { term: root.classList.contains('term'), exporting: root.classList.contains('exporting'), bl: f(b), td: f(p) }; };
+      const X = window.__exp = { before: probe(), samples: [], on: true };
+      X.mo = new MutationObserver(() => X.samples.push(probe())); X.mo.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      (function tick() { if (X.on) { X.samples.push(probe()); requestAnimationFrame(tick); } })();
+      window.__probe = probe;
+    });
+    await page.locator('#theatreMap [data-png="map"]').click();
+    await page.waitForTimeout(1500);
+    const exp = await page.evaluate(() => { const X = window.__exp; X.on = false; X.mo.disconnect(); return { before: X.before, samples: X.samples, after: window.__probe() }; });
+    const during = exp.samples.filter(s => s.exporting);
+    check(during.length > 0, `${name} export: the exporting state was observed (${during.length} samples of ${exp.samples.length})`);
+    check(exp.samples.every(s => s.term && s.bl === exp.before.bl && s.td === exp.before.td), `${name} export: html.term and the brief and table type never change while exporting (${exp.before.bl.split('/').slice(0, 3).join('/')})`);
+    check(!exp.after.exporting && exp.after.term, `${name} export: the page is restored afterwards (exporting ${exp.after.exporting}, term ${exp.after.term})`);
+    check(!/classList\.remove\("term"\)/.test(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8')), `${name} index.html: no export path removes the term class`);
+    await closeAll();
+
+    // Terminal: the brief date is in the data register like the Today date, and key-number labels stay sans.
+    if (!mobile) {
+      await go('brief');
+      // The fixture brief has no key numbers; the block renderBrief() builds is inserted so its type roles are exercised.
+      await page.evaluate(() => { document.querySelector('#bBody').insertAdjacentHTML('afterbegin', '<div class="knum"><div><small>Brent</small><b>91</b><span>+1.2% d/d</span></div></div>'); document.querySelector('meta[name="color-scheme"]').content = 'dark'; document.documentElement.dataset.skin = 'terminal'; });
+      await page.waitForTimeout(300);
+      const term = await page.evaluate(() => { const ff = id => getComputedStyle(document.getElementById(id)).fontFamily; const k = document.querySelector('#bBody .knum small'); return { b: ff('bDate'), t: ff('todayDate'), small: k ? getComputedStyle(k).fontFamily : null, big: document.querySelector('#bBody .knum b') ? getComputedStyle(document.querySelector('#bBody .knum b')).fontFamily : null }; });
+      const isMono = f => /ui-monospace|SF Mono|Consolas|Liberation Mono|monospace/.test(f || '');
+      check(isMono(term.b) && term.b === term.t, `${name} terminal: #bDate uses the data face like #todayDate (${(term.b || '').split(',')[0]})`);
+      check(!!term.small && !isMono(term.small), `${name} terminal: .knum labels stay sans (${(term.small || 'missing').split(',')[0]})`);
+      check(isMono(term.big), `${name} terminal: .knum values use the data face (${(term.big || 'missing').split(',')[0]})`);
+      await page.evaluate(() => { delete document.documentElement.dataset.skin; document.querySelector('meta[name="color-scheme"]').content = 'light'; });
+    }
 
     // Touch targets on the main views (mobile only)
     if (mobile) {

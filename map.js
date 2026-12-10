@@ -10,6 +10,8 @@
   if (!D || !view) return;
 
   const LIB = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/";
+  // sha384 of the exact pinned files above (Subresource Integrity).
+  const LIB_SRI = {js:"sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY", css:"sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg"};
   const STYLE = {dark:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
                  light:"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"};
   const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
@@ -26,6 +28,10 @@
   // HOME is only the centre/zoom used to draw the static SVG fallback; the live map always fits MENA_BOUNDS.
   const HOME = {center:[26, 25], zoom:3.1};
   const MENA_BOUNDS = [[-17.5, 12], [63.5, 42]];
+  // The Today card opens on the Gulf-weighted frame (Levant, Egypt and the Red Sea to Oman and Iran) so the UAE and Oman are not cropped.
+  // The whole region stays one step away: Explore map opens the full map, whose Reset and "Whole region" jump use MENA_BOUNDS.
+  const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
+  const todayBounds = () => matchMedia("(max-width: 520px)").matches ? TODAY_BOUNDS_NARROW : TODAY_BOUNDS;
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
@@ -185,7 +191,7 @@
   const compact = () => view.parentElement?.id === "overviewMapMount";
   const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
   const scopeViews = {
-    all: {...HOME,bounds:MENA_BOUNDS,preset:"default"},
+    all: {center:[44, 25], zoom:3.9, get bounds() { return todayBounds(); }, preset:"default"},
     hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
     redsea: {center:[39.5,21],zoom:4.3,bounds:[[32,11],[45,30.5]],preset:"shipping"},
     sanctions: {center:[48,26],zoom:4.0,bounds:[[34,12],[63,40]],preset:"conflict"},
@@ -512,6 +518,8 @@
       const css = document.createElement("link");
       css.rel = "stylesheet";
       css.href = LIB + "maplibre-gl.min.css";
+      css.integrity = LIB_SRI.css;
+      css.crossOrigin = "anonymous";
       css.dataset.mapLibrary = "";
       document.head.append(css);
     }
@@ -524,6 +532,8 @@
       };
       const timeout = setTimeout(fail, 10000);
       script.src = LIB + "maplibre-gl.min.js";
+      script.integrity = LIB_SRI.js;
+      script.crossOrigin = "anonymous";
       script.async = true;
       script.onerror = fail;
       script.onload = () => {
@@ -684,7 +694,7 @@
     if (item?.live) {
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)} aircraft · live</div><b>${esc(item.title)}</b>
         <div class="mp-meta">${esc(item.where)}${item.reg ? " · " + esc(item.reg) : ""}${item.type ? " · " + esc(item.type) : ""}</div>
-        <div class="mp-meta">Position ${esc(ago(item.time))} · ADS-B via adsb.lol. Many military aircraft do not broadcast, so this is a partial picture.</div>
+        <div class="mp-meta">Position ${esc(ago(item.time))} · ADS-B via adsb.lol${WORKER ? "" : ", fetched through a public relay (unverified copy)"}. Many military aircraft do not broadcast, so this is a partial picture.</div>
         <div class="mp-acts"><a class="btn sm pri" href="${esc(item.url)}" target="_blank" rel="noopener">Track on adsb.lol ↗</a></div>`;
     }
     if (item) {
@@ -1021,11 +1031,23 @@
   }
 
   // ---------- legend ----------
-  let legendSig = "";
+  let legendSig = "", keySig = "";
+  // Always-visible key under the Today map: one dot per active layer, so the colours on the map are explained without opening the Legend.
+  function renderTodayKey(active) {
+    const key = $("todayMapKey");
+    if (!key || !compact()) return;
+    const sig = active.map(l => l[0]).join(",");
+    if (sig === keySig) return;
+    keySig = sig;
+    const items = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`);
+    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number: several reports</li>`);
+    key.innerHTML = items.join("");
+  }
   function renderLegend() {
     const body = $("mapLegendBody");
     if (!body) return;
     const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
+    renderTodayKey(active);
     const sig = active.map(l => l[0]).join(",") + "|" + data.scoresAsOf;
     if (sig === legendSig) return;
     legendSig = sig;

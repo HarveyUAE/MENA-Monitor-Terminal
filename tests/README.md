@@ -42,9 +42,15 @@ SERVE_ROOT=$PWD AUDIT_STRICT=1 node tests/type_audit.mjs http://localhost:8765/ 
 
 ## Type audit and `AUDIT_STRICT`
 
-`type_audit.mjs` checks typography, contrast and touch targets on every view, the event page and the Quick read drawer. By default the target checks are reported as `INFO (target, enforced with AUDIT_STRICT=1)` and do not change the exit code. With `AUDIT_STRICT=1` they fail, and the exit code is the number of failed checks. Other env vars: `SERVE_ROOT`, `AUDIT_ONLY=desktop|mobile`, `AUDIT_REPORT=1`.
+`type_audit.mjs` checks typography, contrast and touch targets on every view, the event page and the Quick read drawer. It also opens every overlay (command bar, shortcuts, export dialog, country, theatre, chart and what's new drawers, provenance popover, toast, theatre map card and tooltip) and audits it like a view. The maplibre popup is not covered offline because its library comes from a CDN. By default the target checks are reported as `INFO (target, enforced with AUDIT_STRICT=1)` and do not change the exit code. With `AUDIT_STRICT=1` they fail, and the exit code is the number of failed checks. Other env vars: `SERVE_ROOT`, `AUDIT_ONLY=desktop|mobile`, `AUDIT_REPORT=1`.
 
 Strict-only checks:
+
+- Overlays: the same size, weight, combo, family and uppercase checks as views, zero inline `font` styles in each open dialog and in the brief (and an index.html source ratchet of 0), and every uppercase label at 11px, weight 600.
+- Role parity: body text, `.bl`, and the citation marker (11px superscript, `.fn-link` source titles at 14px) render the same in the brief and in the country drawer; the toast has one style over a page or a dialog; the theatre map card and tooltip use the compact 12px/1.35 register with a 14px/650 title.
+- Brief: one heading style, lists and paragraphs within 72ch, key judgments leaded like lists, the date is a `<time>`; in Terminal the date uses the data face and `.knum` labels stay sans.
+- Export: while a chart is exported (real `data-png` button) the page keeps `html.term` and its type does not change.
+- Shortcuts and command bar: group labels are 11px/600 uppercase, commands never wrap mid-word, and the command input is 16px on touch.
 
 - Sizes in {11,12,14,16,20,26}, weights in {400,500,600,650}, and at most 12 size/line-height/weight combos per view.
 - Rendered text contrast: for every visible text element on each view, the event page and the drawer (pressed states included), the text colour is blended over the nearest opaque ancestor background and must reach 4.5, or 3 for text of at least 24px or 18.66px at weight 600 or more. Run in Light, Dark and Terminal at desktop and in Light at mobile. SVG, canvas, the map, `[disabled]` and `[hidden]` are skipped, as is anything under a gradient or image background. Offenders are listed by selector with their ratio.
@@ -53,3 +59,9 @@ Strict-only checks:
 - Mobile touch targets of at least 44px for buttons, `a.btn`, summary and tabs.
 
 Once the type, colour and layout work lands, the contrast, `.prov` and lead-size checks are meant to become always-on.
+
+`landing_visuals_smoke.mjs` checks the Today risk-level strip (published levels only, number and word on every cell), market tiles and their source labels, scenario bars, the Gulf map frame and legend, and the absence of console errors, at desktop and mobile widths.
+
+```
+SERVE_ROOT=$PWD node tests/landing_visuals_smoke.mjs http://localhost:8765/ /tmp/o/lv
+```

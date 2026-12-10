@@ -69,7 +69,7 @@ class Build(unittest.TestCase):
         ch = self.build()["channels"]
         with_hls = {n for n, e in ch.items() if e.get("hls")}
         self.assertEqual(with_hls, set(r.HLS_ALLOWLIST))
-        self.assertEqual(with_hls, {"Al Jazeera English", "Al Jazeera Arabic", "France 24 English", "DW News"})
+        self.assertEqual(with_hls, {"Al Jazeera English", "Al Jazeera Arabic", "DW News"})
         blob = json.dumps(ch)
         for bad in ("bloomberg.com/media-manifest", "akamaized.net/x=4", "skycdp.com", "cnbc-live", "edgenextcdn"):
             self.assertNotIn(bad, blob)
@@ -81,6 +81,30 @@ class Build(unittest.TestCase):
             self.assertFalse(ch[n]["embeddable"])
             self.assertNotIn("video", ch[n])
             self.assertNotIn("hls", ch[n])
+
+    def test_channel_swap(self):
+        ch = self.build()["channels"]
+        for gone in ("France 24 English", "Al Arabiya", "Asharq News"):
+            self.assertNotIn(gone, ch)
+            self.assertNotIn(gone, r.HLS_ALLOWLIST)
+        ab = ch["Asharq Bloomberg"]
+        self.assertEqual(r.CHANNELS["Asharq Bloomberg"]["channel"], "UCRJUVYt9gjg8MnlGacySUdg")
+        self.assertEqual(ab["handle"], "AsharqNews")
+        self.assertNotIn("hls", ab)
+        self.assertFalse(ab.get("linkOnly"))
+        cn = ch["CNBC Arabia"]
+        self.assertIn("CNBC Arabia", r.CHANNELS)
+        self.assertNotIn("CNBC Arabia", r.LINK_OUT)
+        self.assertEqual(r.CHANNELS["CNBC Arabia"]["handle"], "cnbcarabiaTV")
+        self.assertEqual(r.CHANNELS["CNBC Arabia"]["channel"], "UCsHdPPJXT-yKVTLGkn3DSvQ")
+        self.assertFalse(cn.get("linkOnly"))
+        self.assertNotIn("hls", cn)
+        self.assertEqual(cn["funding"], "Commercial; CNBC franchise (Middle East Business News, Dubai)")
+
+    def test_catalogue_counts(self):
+        self.assertEqual(len(r.CHANNELS), 12)
+        self.assertEqual(len(r.LINK_OUT), 3)
+        self.assertEqual(len(self.build()["channels"]), 15)
 
     def test_embedding_disabled_is_recorded(self):
         e = self.build(embed=lambda v: (False, None))["channels"]["Bloomberg TV"]

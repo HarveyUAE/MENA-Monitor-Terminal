@@ -286,7 +286,7 @@
     const get = window.menaSiteJson
       ? () => window.menaSiteJson("data/feed.json", { maxAgeMs: 60000 })
       : () => fetch("data/feed.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
-    try { ingest(await get()); }
+    try { const feed = await get(); if (!feed || typeof feed !== "object") throw new Error("feed unavailable"); ingest(feed); }
     catch {
       if (!loaded && !failed) {
         failed = true;

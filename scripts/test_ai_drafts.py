@@ -280,3 +280,41 @@ def test_assessment_keeps_working_when_the_optional_implications_are_bad():
     # Old callers without a desk still work and store no implications.
     result, written, _, _ = update_assessments({"events": [event()]}, {}, FakeModels([GOOD]), NOW, 8)
     assert written == 1 and "implications" not in result["entries"]["e1"]
+
+
+def run_main(monkeypatch, tmp_path, insights, assessments, brief, argv=("ai_drafts.py",)):
+    (tmp_path / "data").mkdir(exist_ok=True)
+    monkeypatch.setattr(ai_drafts, "ROOT", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setattr(sys, "argv", list(argv))
+    monkeypatch.setattr(ai_drafts, "held_news_urls", lambda: set())
+
+    def step(result):
+        def run(*args, **kwargs):
+            if isinstance(result, Exception):
+                raise result
+            return result
+        return run
+
+    monkeypatch.setattr(ai_drafts, "update_insights", step(insights))
+    monkeypatch.setattr(ai_drafts, "update_assessments", step(assessments))
+    monkeypatch.setattr(ai_drafts, "update_brief", step(brief))
+    return ai_drafts.main()
+
+
+def test_exit_is_nonzero_only_when_nothing_attempted_was_usable(monkeypatch, tmp_path):
+    ok_store = ({"version": 1, "entries": {}}, 2, 2, [])
+    none_store = ({"version": 1, "entries": {}}, 0, 3, ["e1: Draft failed validation"])
+    idle_store = ({"version": 1, "entries": {}}, 0, 0, [])
+    fail = DraftError("Brief failed validation")
+    # Everything attempted failed: red.
+    assert run_main(monkeypatch, tmp_path, DraftError("x"), none_store, fail) == 1
+    # Partial failure: green, so the usable drafts are still published.
+    assert run_main(monkeypatch, tmp_path, DraftError("x"), ok_store, fail) == 0
+    assert run_main(monkeypatch, tmp_path, "written", none_store, fail) == 0
+    # Nothing was due: green.
+    assert run_main(monkeypatch, tmp_path, "fresh", idle_store, ({}, "fresh")) == 0
+    # Insights-only run that fails is red; one that is fresh is green.
+    assert run_main(monkeypatch, tmp_path, DraftError("x"), idle_store, ({}, "fresh"), ("ai_drafts.py", "--insights-only")) == 1
+    assert run_main(monkeypatch, tmp_path, "fresh", idle_store, ({}, "fresh"), ("ai_drafts.py", "--insights-only")) == 0

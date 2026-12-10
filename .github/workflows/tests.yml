@@ -7,6 +7,7 @@ on:
       - "scripts/**"
       - "worker/**"
       - "*.js"
+      - "index.html"
       - ".github/workflows/tests.yml"
 
 permissions:
@@ -32,3 +33,5 @@ jobs:
         run: node --test worker/test.mjs
       - name: Syntax check scripts
         run: for f in *.js; do node --check "$f"; done
+      - name: Syntax check inline scripts in index.html
+        run: python3 scripts/check_inline_scripts.py index.html
