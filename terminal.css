@@ -892,3 +892,4 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--font-data); white-space: nowrap; }
 .be-row { grid-template-columns: 7.5rem minmax(0, 1fr) 11rem; }
 @media (max-width: 760px) { .today-status.today-trust { block-size: 28px; min-block-size: 28px; align-items: center; overflow-y: hidden; } }
+.ts-box { position: fixed; inset: auto 12px 12px auto; z-index: 60; }
