@@ -1,88 +1,75 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T01:45:55Z",
- "expiresAt": "2026-12-10T04:45:55Z",
+ "generatedAt": "2026-12-10T03:01:27Z",
+ "expiresAt": "2026-12-10T06:01:27Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli leadership transition coincides with escalating Beirut unrest",
+   "headline": "Israeli Knesset prepares for confidence vote on potential Eisenkot government",
    "what": {
-    "text": "Al-Monitor reports Gadi Eisenkot is set to become Israel's prime minister, while Al Jazeera reports Hezbollah supporters clashed with riot police near the government headquarters in Beirut.",
+    "text": "Al-Monitor and The National report Gadi Eisenkot is poised to replace Benjamin Netanyahu as prime minister, subject to an Israeli parliamentary vote.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "why": {
-    "text": "If a shift in Israeli leadership alters regional military posture while Lebanon faces rising internal unrest, border tensions and broader domestic security strains could intensify.",
-    "refs": [
-     1,
-     4
-    ]
-   },
-   "watch": {
-    "text": "The scheduled convening of the Israeli parliament on Thursday afternoon and further official statements from Lebanese authorities regarding civil unrest.",
+    "text": "A transition could alter Gaza war policy and the implementation of coalition agreements on military draft exemptions and judicial reform.",
     "refs": [
      0,
      1
     ]
+   },
+   "watch": {
+    "text": "The parliamentary vote scheduled for Thursday afternoon will determine if Eisenkot secures confirmation to enter office.",
+    "refs": [
+     0,
+     2
+    ]
    }
   },
   "markets": {
-   "headline": "Mideast tanker attacks prompt US outreach to traders over crude flows",
+   "headline": "Mideast tanker attacks test crude transit amid steady global oil supply",
    "what": {
-    "text": "Bloomberg reports oil held steady as supply outweighed tanker attacks, while OilPrice reports the US is turning to commodity traders to help maintain Middle East crude outflows via Hormuz.",
+    "text": "Bloomberg reports oil fell as robust supply outweighed Middle East tanker attacks, while OilPrice notes shipping strikes persist in the Strait of Hormuz.",
     "refs": [
-     5,
-     6
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If persistent tanker attacks in the Strait of Hormuz disrupt shipping, global crude supply chains may face renewed transit delays and higher maritime logistics costs.",
+    "text": "Continued tanker attacks could disrupt crude export transit, even as broader supply availability currently tempers price reactions.",
     "refs": [
      3,
-     5
+     4
     ]
    },
    "watch": {
-    "text": "Policy announcements from the US Department of Energy and subsequent maritime reports tracking commercial vessel traffic through the Strait of Hormuz.",
+    "text": "Reported moves by the US Department of Energy to enlist commodity traders will show whether external support can sustain regional crude outflows.",
     "refs": [
-     5,
-     6
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd2FXV0FXVFZtd0g5OVZhUkNvUGNKVlNSWXFtRzB1UFJ2eGItQm00TlVVZ3g4eF9kOFVLWEtSYjZDOExsNm9oY1B4UW13TzN4ZUNDR1F0emUwWk9wVDJmUmplZzdqX0JjYy02M2FJRzh0MXg3aVkwOURTM1pIVWt0NE93NVB0MnJTWVkzbkJFOWVUY1hoNkxFT2pOb3J5dTlVWXM5WjIxQ2VUb09YcjBuNUdPbUdTMEx6c0ZLNTV3WQ?oc=5",
-   "title": "Fresh clashes erupt between Hezbollah supporters and security forces in Beirut",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-10T01:40:10Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/10/how-might-a-gadi-eisenkot-government-handle-israels-wars/",
+   "title": "How might a Gadi Eisenkot government handle Israel’s wars?",
+   "publisher": "The National",
+   "publishedAt": "2026-12-10T02:00:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5aQ2pObzd1ODFqYU9fVmFYY3Jqd0RJZElQbWhVa19CeWtOUDdWVnVteS1HWjNManNXZWphZkh3Y3V4dDd0bldNVkdYVFBFOEpJakRrcnNB?oc=5",
+   "title": "Israel coalition deals: Ultra-Orthodox draft exemptions, Gaza policy and judicial reform",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-10T01:37:54Z"
   },
   {
    "url": "https://www.al-monitor.com/originals/2026/12/eisenkot-course-become-israel-pm-ousting-netanyahu",
    "title": "Eisenkot on course to become Israel PM, ousting Netanyahu",
    "publisher": "Al-Monitor",
    "publishedAt": "2026-12-10T01:30:33Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/aje-onl-nf_hezbollah-supporters-clash-with-riot-police-day-9-091226?traffic_source=rss",
-   "title": "Hezbollah supporters clash with riot police on ninth day of protests",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T01:16:11Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
-   "title": "China’s Crude Buying Spree May Be Short-Lived",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-10T01:00:00Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612093328",
-   "title": "Is Lebanon heading toward civil war?",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-10T00:58:44Z"
   },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-09/latest-oil-market-news-and-analysis-for-dec-10",
