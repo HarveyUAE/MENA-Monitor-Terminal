@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T14:30:51Z",
- "expiresAt": "2026-12-10T17:30:51Z",
+ "generatedAt": "2026-12-10T15:31:01Z",
+ "expiresAt": "2026-12-10T18:31:01Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Hezbollah protests stall Lebanon cabinet as southern strikes continue",
+   "headline": "US-Turkey talks on air defense systems and regional posture",
    "what": {
-    "text": "Hezbollah supporters blocked Beirut roads, forcing the postponement of a cabinet session, per Middle East Eye, while Al Jazeera reported protesters framed the dispute as an existential fight.",
+    "text": "Anadolu Agency and The Jerusalem Post report Donald Trump plans to meet Recep Tayyip Erdogan in Miami, discussing Turkish F-35 requests and whether Iraq could acquire Turkey's S-400 system.",
     "refs": [
      1,
      2
     ]
    },
    "why": {
-    "text": "Prolonged political gridlock could paralyze executive decisions just as ongoing Israeli airstrikes in southern Lebanon near the Litani river raise broader escalation risks, per Middle East Eye.",
+    "text": "If Washington grants sanctions waivers or defense approvals, regional air defense alignments could shift and bilateral security ties among the United States, Turkey, and Iraq could adjust.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Follow-up reports on whether Lebanon's prime minister reschedules the delayed cabinet meeting will test whether the government can navigate street opposition, per Middle East Eye and Al Jazeera.",
+    "text": "Diplomatic readouts or formal statements from the planned Miami meeting between Trump and Erdogan will test whether sanctions waivers or military equipment agreements advance.",
     "refs": [
      1,
      2
@@ -29,72 +29,54 @@
    }
   },
   "markets": {
-   "headline": "War on Iran disrupts Qatari LNG trade and widens sovereign deficit",
+   "headline": "Strait of Hormuz shipping disruptions and tanker transfer delays",
    "what": {
-    "text": "The New Arab and Al Jazeera report Qatar faces an expanding budget deficit through 2027 because the war on Iran has disrupted liquefied natural gas exports, straining state finances.",
+    "text": "OilPrice reports several oil tankers are idling offshore Oman and the UAE amid transfer concerns, while Anadolu Agency reports a UN analysis warns Hormuz disruptions raise shipping costs.",
     "refs": [
-     3,
-     4
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If trade routes remain compromised, Gulf hydrocarbon exporters could suffer extended revenue losses while regional energy strains deepen, per Asharq Al-Awsat and The New Arab.",
+    "text": "If vessel hesitations and transit disruptions persist outside Hormuz, elevated maritime freight and transfer expenses could increase shipping costs for regional trade and food supplies.",
     "refs": [
-     3,
-     6
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Briefings by US officials to shippers and steps by nations to protect Hormuz transit will show whether LNG and tanker corridors can stabilize, per The National and Asharq Al-Awsat.",
+    "text": "Future shipping movements outside the Strait of Hormuz and updates to UN maritime cost reporting will show whether cargo transfer delays and elevated transport costs continue.",
     "refs": [
-     5,
-     6
+     0,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-bombing-zawar-al-sharqiyah-southern-lebanon",
-   "title": "Israel bombing Zawar al-Sharqiyah in southern Lebanon",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-10T14:10:51Z"
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQm9qTllHN0hfWkpibE1jdXVOcHNudGMwdy04dEhQeVpGcFh5ei1aNWtUMlJDOWNVNHZRd3k3WThROTVxR3BEdmkxLUdNa3JLaHUzc3Y1TGYyV2NETk50WnNtMndQYVd3M1RZRWM3TUk4UFc4N1NpdmJNVERmZldwS3J1V2FtYVRINEJqSE1XaHZpNjR3dEZnbEFobmVIQUotdzcyRmFVMUVlNTdmeWN4eFZyY1hFTUNlTHRGdTZRclhkQ1RMbEY4cWlUbnhWSGtKZDJVTFNVZ2FSaWtrOGc?oc=5",
+   "title": "Strait of Hormuz disruptions threaten global food security as shipping costs rise: UN analysis",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-10T15:23:42Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-cabinet-meeting-postponed-after-hezbollah-supporters-block",
-   "title": "Lebanese cabinet meeting postponed after Hezbollah supporters block roads",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-10T14:05:33Z"
+   "url": "https://www.aa.com.tr/en/economy/trump-says-he-will-meet-erdogan-on-sidelines-of-g20-summit-in-miami/4154769",
+   "title": "Trump says he will meet Erdogan on sidelines of G20 summit in Miami",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-10T15:09:31Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/lebanon-protests-live-hezbollah-supporters-take-to-the-streets-of-beirut?traffic_source=rss",
-   "title": "Lebanon protests live: Hezbollah supporters take to the streets of Beirut",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T14:04:49Z"
+   "url": "https://www.jpost.com/middle-east/article-917799",
+   "title": "Trump criticizes Kurds, says he’ll meet Erdogan in Miami as Turkey presses for F-35s",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-10T15:08:24Z"
   },
   {
-   "url": "https://www.newarab.com/news/qatar-budget-deficit-balloons-iran-war-weighs-finances",
-   "title": "Qatar budget deficit balloons as Iran war weighs on finances",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-10T14:03:43Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/10/qatar-targets-expanded-budget-deficit-in-2027-as-iran-war-hits-revenue?traffic_source=rss",
-   "title": "Qatar targets expanded budget deficit in 2027 as Iran war hits revenue",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T13:43:41Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPempVbU1pd3RORG00elVBMGpWSW8wcGwtT0JkTDd2OWt6cEhFNWZERzBHUl9rbC1Jamp4TnFpdUhLa3FiUjRlWGNnejRyNzFJUTZzMmpJRlBkRzNielZSbDh6dHg5UWRTbDFCSk1vTGVpeUR6M2xMbG5zcW9pRmtSQ2t1anMwQ3M3dW5ody1qTy12YmV2eEp3a0M0V04tcUFaWGNxMFZKUUtPQkFCU0k4NnlmdXloYTE2TkFRQg?oc=5",
-   "title": "US officials brief shipping industry on security in Strait of Hormuz",
-   "publisher": "The National (via Google News)",
-   "publishedAt": "2026-12-10T13:41:15Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSnNYN2VVR3BjaGhPQjNxNDZvZVJPLUs5cnZxekdNbFlQNDc4SWFMRVF1VW1IQmgzVjAzOVlWdVZSejNvVlRfc3ZqelZzXzI3dENPeGlyYnJvVThSTFdtRml2MUt0d2dxZDBtcUk2eGNybjBDX3FmdmxQN2dCUTNxU3czY0V5TUV1UmxiTE1hTWdZYkV6ME1HZDlFelFrMENjVHVZdVpXdzl0QUxPa3UxUjN5M0R2TkRrVFpLZ1VjYmh1SG5JTGNOQ2ZjOWV5Y3hK?oc=5",
-   "title": "100 Nations Seek to Safeguard Shipping in Hormuz as Tehran Hints at Developing ‘Deterrent’ Weapons",
-   "publisher": "Asharq Al-Awsat (via Google News)",
-   "publishedAt": "2026-12-10T12:27:33Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+   "title": "Tanker Owners Grow Increasingly Wary of Transfers Outside Hormuz",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-10T14:30:00Z"
   }
  ]
 }
