@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - scripts/fetch_feeds.py
+      - scripts/developments.py
+      - scripts/gazetteer.json
       - scripts/archive_briefings.py
       - scripts/sync_desk.py
       - .github/workflows/refresh-headlines.yml

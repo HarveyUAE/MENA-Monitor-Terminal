@@ -131,6 +131,7 @@
         analysis:lead.summary?.trim() && lead.summary.trim()!==lead.title.trim() ?
           `<h2>Publisher summary</h2><p class="story-summary">${esc(lead.summary)}</p>` : "",
         significance:lead.why,
+        development:group.development,
       };
     }
     function situationModel(event, archived, published) {
@@ -184,6 +185,22 @@
       const related = findReports(model);
       return related.length?`<section class="event-related"><h3>Related deep dives</h3><ul class="rel event-list">
         ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"";
+    }
+    function renderConsequences(development) {
+      if (!Array.isArray(development?.paths) || !development.paths.length) return "";
+      const paths = development.paths.map(path => {
+        const url = canonicalUrl(path?.source?.url);
+        if (!url || !path.title || !path.watch || !path.consequence) return "";
+        const source = {...path.source, url};
+        const scenario = window.menaScenarioSnapshot?.()?.[path.scenario];
+        const scenarioLink = scenario?.title ? ` · <a href="#scenarios" data-scs="${esc(path.scenario)}">${esc(scenario.title)}</a>` : "";
+        return `<li><strong>${esc(path.title)}</strong>
+          <p>${esc(path.watch)} ${esc(path.consequence)}</p>
+          <div class="event-meta">${link(source, esc(shownPublisher(source.source) || "Source report"))}
+          <span> · ${esc(source.title)}</span>${scenarioLink}</div></li>`;
+      }).filter(Boolean);
+      return paths.length ? `<section class="event-related"><h3>What to watch across theatres</h3>
+        <ul class="rel event-list">${paths.join("")}</ul></section>` : "";
     }
     // The So what slot lives inside the "Context and scenario links" details that paint() writes into the article.
     // index.html still ships an empty #eventImplications between header and article; paint() removes it so the id stays unique.
@@ -248,10 +265,11 @@
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       const lead=model.sources.find(row=>row.url===model.leadUrl)||model.official[0]||model.sources[0];
       const openUrl=lead && safeUrl(lead.url);
+      const developmentStage = {pending:"Pending", underway:"Under way", "reported-result":"Result reported"}[model.development?.stage];
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();
       body.innerHTML=`<article class="card event-paper">
-        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
+        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${model.provChip||""}</div>
         <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
         ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
         <div class="story-actions event-actions-row">${openUrl?link(lead,"Open original",true):""}
@@ -259,6 +277,7 @@
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
         ${renderSources(model)}
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
+          ${renderConsequences(model.development)}
           <div id="eventImplications" data-mount="implications"></div>
           <div id="eventScenarioFallback" class="event-scn" hidden>${model.context || ""}</div>
           ${model.market?'<div id="eventMarket" class="event-market"><span class="mute">Loading benchmark data…</span></div>':'<div id="eventMarket" class="event-market"></div>'}
@@ -278,10 +297,10 @@
         }
       } else if (model.market) document.getElementById("eventMarket")?.replaceChildren();
     }
-    async function getWire(groupUrl, curatedOnly, published) {
+    async function getWire(groupUrl, curatedOnly, published, events) {
       const ranked = publishedGroup([groupUrl], published);
       const lead = ranked.find(row=>canonicalUrl(row.url)===groupUrl);
-      if (lead) return {group:{items:ranked,lead}};
+      if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey)?.development}};
       const group = curatedOnly ? null : wireGroup(groupUrl);
       if (group) return {group};
       const current = [...(curatedOnly ? [] : liveNews()),...published];
@@ -292,6 +311,8 @@
         const available=archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.items) ? archive.items : [];
         reference=find(available);
         if (reference) {
+          const archivedGroup = publishedGroup([groupUrl], available);
+          if (archivedGroup.length) return {group:{items:archivedGroup,lead:reference},archived:true};
           current.unshift(...available);
           archived=true;
         } else if (!curatedOnly) {
@@ -344,7 +365,7 @@
         const situationReady=situation.load();
         const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire()]);
         const published = Array.isArray(feed?.items) ? feed.items : [];
-        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly,published):null,situationReady]);
+        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly,published,feed?.events):null,situationReady]);
         if (revision!==generation || hash!==location.hash) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
