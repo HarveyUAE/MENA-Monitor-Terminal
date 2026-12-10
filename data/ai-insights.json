@@ -1,51 +1,29 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T11:00:55Z",
- "expiresAt": "2026-12-10T14:00:55Z",
+ "generatedAt": "2026-12-10T12:00:51Z",
+ "expiresAt": "2026-12-10T15:00:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "watch": {
-   "headline": "Israeli Leadership Change and Planned Gaza Security Force",
-   "what": {
-    "text": "Al-Monitor reports Gadi Eisenkot is poised to become Israel's prime minister, while The New Arab reports Egypt is preparing a vetted 16,500-strong Gaza police force.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "why": {
-    "text": "If a new government assumes power in Israel, coordination over border deadlocks and the deployment of Egyptian-trained personnel in Gaza could see revised bilateral negotiations.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "watch": {
-    "text": "The Defense Post reports the incoming government plans to raise the defense budget to $56 billion, a decision that would test whether military spending priorities shift.",
-    "refs": [
-     4
-    ]
-   }
-  },
   "markets": {
-   "headline": "Gulf Oil STS Transfers Shift Toward Indian Waters",
+   "headline": "Persian Gulf Tanker Attacks Disrupt Oil Trade Routes",
    "what": {
-    "text": "OilPrice reports India seeks to offer waters for Gulf oil ship-to-ship transfers, while Splash247 reports tanker operators securing strong period employment on bumper rates.",
+    "text": "Hellenic Shipping News reports projectile strikes on tankers off the UAE east coast, while Bloomberg reports Chinese teapot refiners are swapping Iraqi crude cargoes amid transit disruptions.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If threats to Gulf of Oman navigation persist, shifting cargo transfers to Indian waters could adjust tanker operating costs, transit patterns, and regional maritime logistics.",
+    "text": "Continued strikes beyond the Strait of Hormuz could elevate tanker chartering risks and prompt Asian refiners to alter crude delivery routes or modify procurement contracts.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Port Authority decisions or notices on cargo transfers would test whether Indian waters formally absorb offshore ship-to-ship operations from the Gulf.",
+    "text": "Future incident notices from maritime security agencies and cargo arrival records at Chinese ports will show whether Gulf shipping disruptions continue to alter trade flows.",
     "refs": [
+     0,
      1
     ]
    }
@@ -53,34 +31,16 @@
  },
  "sources": [
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/eisenkot-unassuming-israeli-ex-general-ready-unseat-netanyahu",
-   "title": "Eisenkot, unassuming Israeli ex-general ready to unseat Netanyahu",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-10T10:30:23Z"
+   "url": "https://www.hellenicshippingnews.com/tanker-attacks-spread-beyond-the-strait-of-hormuz-to-uae-anchorages/",
+   "title": "Tanker Attacks Spread Beyond the Strait of Hormuz to UAE Anchorages",
+   "publisher": "Hellenic Shipping News",
+   "publishedAt": "2026-12-10T11:00:55Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
-   "title": "India Seeks to Become a Safe Haven for Gulf Oil Transfers",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-10T10:15:00Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/egypt-prepares-gaza-force-amid-border-deadlock-israel",
-   "title": "Egypt prepares Gaza force amid border deadlock with Israel",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-10T10:03:20Z"
-  },
-  {
-   "url": "https://splash247.com/damico-fixes-tanker-pair-on-bumper-rates/",
-   "title": "d’Amico fixes tanker pair on bumper rates",
-   "publisher": "Splash247",
-   "publishedAt": "2026-12-10T09:45:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ma2VqcjQzd2RpSVpfT3N5Y0RZemo5bzFfVDdsdld5WnN2cXNacVl6dkhJUzFPR2QtZmtDNy1DdG1vWWl6dnE4NHpoZFk2dHRlSkFiTFBha05FcHFieGtkSTA5WG9RUUY1emFXZFUycnNuRTFqYkE?oc=5",
-   "title": "Israel’s Incoming Government Plans to Raise Defense Budget to $56 Billion",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-10T09:33:55Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-10/china-s-teapot-refiners-swap-iraqi-crude-to-beat-quota-cutoff",
+   "title": "China’s Teapot Refiners Swap Iraqi Crude to Beat Quota Cutoff",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-10T10:50:43Z"
   }
  ]
 }
