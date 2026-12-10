@@ -1018,6 +1018,56 @@ MAX_COUNTRIES = 6
 # so the relevance filter and the source grades are unchanged.
 GCC_STATES = frozenset({"AE", "SA", "QA", "KW", "OM", "BH"})
 GCC_RANK_FACTOR = 1.15
+# The terminal's readers follow what moves Gulf and MENA risk and markets: deal teams, risk analysts, energy and
+# shipping desks. An event is "material" for them when it is one of the kinds below and is well sourced. Material
+# events rank higher on Today and are listed in "What changed". Like the GCC nudge, this never admits an item.
+MATERIAL_RANK_FACTOR = 1.3
+# Rate decisions that move Gulf funding costs: GCC banks, the Fed (the anchor for the pegs) and the larger regional banks.
+RATE_SUBJECTS = GCC_STATES | {"US", "EG", "JO", "TR", "IL", "MA"}
+MATERIAL_KINDS = {
+    "gcc-security": "GCC security",
+    "shipping-energy": "Shipping and energy",
+    "rate-decision": "Rate decision",
+    "sanctions": "Sanctions",
+}
+DESIGNATION = re.compile(r"\b(?:sanctions|sanctioned|imposes? (?:new )?sanctions|designat(?:es|ed|ion|ions)|blacklist(?:s|ed)|asset freeze|OFAC|OFSI)\b", re.I)
+FORWARD_LOOKING = re.compile(r"\b(?:to sanction|to designate|plans?|considers?|weighs?|could|would|may|might|threatens?|calls? for|urges?)\b", re.I)
+
+
+def material_kind(members, countries, theatre, tag_, sev, profile):
+    """Classify a clustered event as material for the terminal's readers, or return None.
+    A material event needs an A or B grade report, or two independent newsrooms."""
+    if profile and profile.get("type") == "rate-decision":
+        if profile.get("stage") == "reported-result" and profile.get("subject") in RATE_SUBJECTS:
+            return "rate-decision"
+        return None
+    reported = [m for m in members if m.get("label") != "analysis" and not ANALYSIS_TITLE.search(m.get("title", ""))]
+    titles = [m.get("title", "") for m in reported]
+    if not titles:
+        return None
+    gcc = bool(GCC_STATES.intersection(countries))
+    kinetic = any(re.search(r"\b" + KINETIC + r"\b", t, re.I) for t in titles)
+    if gcc and sev >= 3 and kinetic and tag_ == "Conflict":
+        return "gcc-security"
+    if sev >= 4 and (theatre in {"hormuz", "redsea", "opec"} or tag_ in {"Shipping", "Energy"}):
+        return "shipping-energy"
+    if tag_ == "Sanctions" and sev >= 3 and (gcc or "IR" in countries) and any(
+            DESIGNATION.search(t) and not FORWARD_LOOKING.search(t) for t in titles):
+        return "sanctions"
+    return None
+
+
+GULF_THEATRES = {"gulf", "hormuz", "redsea", "opec"}
+
+
+def touches_gulf(kind, countries, theatre, profile=None):
+    """True when a material event lands on the Gulf itself: a GCC state, Gulf waters and energy, or a rate decision
+    that sets Gulf funding costs. Today leads with the best such event."""
+    if kind == "rate-decision":
+        return (profile or {}).get("subject") in GCC_STATES | {"US"}
+    return bool(GCC_STATES.intersection(countries)) or theatre in GULF_THEATRES
+
+
 MAX_ENTITIES = 8
 _GAZ_CACHE = {}
 
@@ -1132,6 +1182,10 @@ SEVERITY_RULES = [
     (2, re.compile(r"\b(?:talks|ceasefire|truce|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|agreement|deal|accord|treaty|visit|meets?|meeting|election\w*|parliament|budget|oil prices?|crude|Brent|OPEC\+?|IMF|sukuk|IPO|stocks?|bonds?|GDP|inflation|investment|trade|tariffs?|exports?|imports?|output|production|quota|loan|funding|aid)\b", re.I)),
 ]
 CASUALTY_COUNT = re.compile(r"\b(?:killed|kills?|dead|dies|deaths?|martyred|slain)\s+(?:at least |over |more than |nearly |about |around |some )?(\d[\d,]*)\b|\b(\d[\d,]*)\s+(?:\w+\s+){0,2}(?:killed|dead|dying|martyred|slain)\b|\btoll\b\W+(?:\w+\s+){0,3}?(\d[\d,]*)", re.I)
+# Central bank decisions are named in many ways: "hikes base rate", "raises repo and reverse repo rates", "25 bps hike".
+RATE_MOVE = re.compile(r"\b(?:cuts?|raises?|hikes?|holds?|keeps?|slashes?|lowers?|leaves?)\b.{0,30}\b(?:base|repo|policy|key|benchmark|interest|lending|deposit|overnight)(?: and reverse repo)? rates?\b|\b\d+\s*(?:bps|basis[- ]points?) (?:hike|cut|rise|increase|reduction)\b", re.I)
+# A government's statement about an event elsewhere is not the event. "UAE condemns assassination attempt" stays low.
+STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welcomes?|welcomed|congratulates?|hails?|praises?|offers? condolences|expresses? (?:solidarity|condolences|concern|support))\b", re.I)
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
@@ -1164,7 +1218,9 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = max(level, 4)
     elif n >= 1:
         level = max(level, 3)
-    if label == "analysis" or ANALYSIS_TITLE.search(text):
+    if RATE_MOVE.search(text):
+        level = max(level, 3)
+    if label == "analysis" or ANALYSIS_TITLE.search(text) or (STATEMENT_ONLY.search(text) and not casualty_count(text)):
         level = min(level, 2)
     return max(1, min(5, level))
 
@@ -1313,11 +1369,17 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
              for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
             key=lambda kv: (-kv[1], kv[0]))]
         countries = tally("countries")[:MAX_COUNTRIES]
-        if GCC_STATES.intersection(countries):
-            score *= GCC_RANK_FACTOR
         entities = tally("entities")[:MAX_ENTITIES]
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
         tag_ = (tally("tag") or [lead.get("tag") or ""])[0]
+        material = material_kind(members, countries, theatre, tag_, sev, profile)
+        # Rate decisions are official and checkable, so a C grade local report is enough for them.
+        if material and not (best <= (2 if material == "rate-decision" else 1) or diversity >= 2):
+            material = None
+        if material:
+            score *= MATERIAL_RANK_FACTOR
+        elif GCC_STATES.intersection(countries):
+            score *= GCC_RANK_FACTOR
         mix = grade_mix(members)
         timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile else members[:6]
         event = {
@@ -1339,6 +1401,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
                           "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
             "score": round(score, 3),
         }
+        if material:
+            event["material"] = {"kind": material, "label": MATERIAL_KINDS[material],
+                                 "gulf": touches_gulf(material, countries, theatre, profile)}
         if profile:
             event["development"] = {**profile, "title": TITLES[profile["type"]]}
             clusters_by_key[event["key"]] = members

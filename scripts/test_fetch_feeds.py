@@ -458,6 +458,55 @@ class WireIntelligence(unittest.TestCase):
         self.assertTrue(F.GCC_STATES.issuperset({"AE", "SA", "QA", "KW", "OM", "BH"}))
         self.assertLess(F.GCC_RANK_FACTOR, 1.25)
 
+    def test_regional_rate_decisions_are_recognised_however_they_are_named(self):
+        def profile(title):
+            countries, _ = F.tag_geo(title, "")
+            return F.recognise(title, countries, "regional")
+        uae = profile("UAE central bank hikes base rate by 25 basis points")
+        self.assertEqual((uae["type"], uae["subject"], uae["stage"]), ("rate-decision", "AE", "reported-result"))
+        saudi = profile("Saudi Arabia raises repo and reverse repo rates by 25 basis points")
+        self.assertEqual((saudi["type"], saudi["subject"]), ("rate-decision", "SA"))
+        fed = profile("Egypt: Federal Reserve raises interest rates in final meeting of 2026")
+        self.assertEqual((fed["type"], fed["subject"]), ("rate-decision", "US"))
+        self.assertIsNone(profile("Thousands fed in Gaza as rates of hunger climb"))
+        self.assertGreaterEqual(F.severity_of("UAE central bank hikes base rate by 25 basis points"), 3)
+        self.assertGreaterEqual(F.severity_of("CBUAE moves in step with the Fed with a 25 bps hike"), 3)
+
+    def test_statements_about_events_elsewhere_are_not_the_event(self):
+        self.assertLessEqual(F.severity_of("UAE strongly condemns assassination attempt on Colombian President"), 2)
+        self.assertLessEqual(F.severity_of("Qatar welcomes ceasefire agreement in Sudan"), 2)
+        self.assertGreaterEqual(F.severity_of("Saudi Arabia condemns attack that killed 12 in Riyadh"), 3)
+
+    def test_material_events_for_gulf_readers_rank_higher_and_are_marked(self):
+        rows = [
+            item("Houthi drone attack hits gas station in Saudi Arabia's Khamis Mushait", "Reuters",
+                 "https://a.example/1", "B2", minutes=30, theatre="redsea", tag="Conflict"),
+            item("Lebanon postpones cabinet meeting after protests", "Reuters", "https://a.example/2", "B2",
+                 minutes=30, theatre="lebanon", tag="Diplomacy"),
+            item("Saudi Arabia raises repo and reverse repo rates by 25 basis points", "Saudi Gazette",
+                 "https://a.example/3", "C3", minutes=30, theatre="gulf", tag="Markets"),
+            item("Clashes reported near Kuwait border post", "Unknown Blog", "https://a.example/4", "C3",
+                 minutes=30, theatre="gulf", tag="Conflict"),
+            item("EU to sanction Iran over cyber attacks", "Arab News", "https://a.example/5", "B3",
+                 minutes=30, theatre="iran", tag="Sanctions"),
+            item("US Treasury sanctions Iran oil shipping network", "Reuters", "https://a.example/6", "B2",
+                 minutes=30, theatre="iran", tag="Sanctions"),
+        ]
+        events = {e["title"]: e for e in F.enrich(rows, NOW)}
+        attack = events[rows[0]["title"]]
+        self.assertEqual(attack["material"], {"kind": "gcc-security", "label": "GCC security", "gulf": True})
+        self.assertNotIn("material", events[rows[1]["title"]])
+        self.assertEqual(events[rows[2]["title"]]["material"]["kind"], "rate-decision")
+        self.assertTrue(events[rows[2]["title"]]["material"]["gulf"])
+        # A single weakly graded report is not enough to call an event material.
+        self.assertNotIn("material", events[rows[3]["title"]])
+        self.assertNotIn("material", events[rows[4]["title"]])
+        designation = events[rows[5]["title"]]["material"]
+        self.assertEqual((designation["kind"], designation["gulf"]), ("sanctions", False))
+        with patch.object(F, "MATERIAL_RANK_FACTOR", 1.0):
+            plain = {e["title"]: e for e in F.enrich([dict(r) for r in rows[:1]], NOW)}
+        self.assertAlmostEqual(attack["score"] / plain[rows[0]["title"]]["score"], F.MATERIAL_RANK_FACTOR, places=2)
+
     def test_developments_follow_vote_lifecycle_without_crossing_countries_or_repeating_wires(self):
         rows = [
             item("Iraq parliament to vote on installing a new government", "Reuters", "https://a.example/1",

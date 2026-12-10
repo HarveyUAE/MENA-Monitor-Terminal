@@ -3401,7 +3401,8 @@ function renderTodayLead(){
   const source=window.MenaEvents;
   if(!source?.ready()&&!news.length)return;
   const cutoff=reviewedAt||now.getTime()-DAY_MS;
-  const candidates=source?.latest().filter(row=>Date.parse(row.last)>=cutoff&&source.coverageHref(row))||[];
+  const fresh=source?.latest().filter(row=>Date.parse(row.last)>=cutoff&&source.coverageHref(row))||[];
+  const candidates=source?.gulfFirst?source.gulfFirst(fresh):fresh;
   const rows=source?.distinctRows(candidates,3)||[];
   const fallback=(!source||source.failed())&&news.length?overviewEvents(wireEvents(),+now).slice(0,3).map(({lead,items})=>({
     title:lead.title,theatre:lead.theatre,last:lead.t,key:itemKey(lead),size:items.length,report:lead,href:window.MenaBriefings.wireHref(lead.url)

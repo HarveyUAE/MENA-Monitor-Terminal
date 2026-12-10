@@ -14,6 +14,8 @@
   const REFRESH_MS = 5 * 60 * 1000;
   const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
   const COLLAPSED_ROWS = 6;
+  const MAX_WIRE_CHANGES = 5;
+  const GCC = new Set(["AE", "SA", "QA", "KW", "OM", "BH"]);
   const collapsedRows = () => (window.matchMedia?.("(max-width: 760px)").matches ? 4 : COLLAPSED_ROWS);
 
   const arr = v => (Array.isArray(v) ? v : []);
@@ -105,7 +107,7 @@
   }
 
   function buildCurrent(desk, situation, feed) {
-    const cur = { scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [], meta: {}, desk: !!desk };
+    const cur = { scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], wire: [], alerts: [], cal: [], meta: {}, desk: !!desk };
     cur.meta.deskAsOf = desk?.asOf || "";
     for (const [id, set] of deskRows(desk, "scenarios")) {
       const cases = {};
@@ -138,6 +140,19 @@
     cur.meta.regAsOf = desk?.asOf || "";
     cur.records = arr(situation?.events).filter(e => e?.status === "official" && e.id)
       .map(e => ({ id: e.id, title: e.title || "", scope: e.scope || "", at: e.firstSeenAt || e.updatedAt || e.publishedAt || "", origins: arr(e.origins) }));
+    /* Material wire events, as ranked and classified by the headline refresh: attacks on GCC states, Gulf shipping
+       and energy, regional and Fed rate decisions, and new sanctions designations. */
+    cur.wire = arr(feed?.events).filter(e => e?.material?.kind && e.key).slice(0, MAX_WIRE_CHANGES).map(e => {
+      const lead = arr(e.timeline).find(r => r.title === e.title) || arr(e.timeline)[0] || {};
+      const url = safeExt(lead.url) || safeExt(arr(e.items)[0]);
+      return {
+        key: e.key, title: e.title || "", kind: e.material.kind, label: e.material.label || "", gulf: !!e.material.gulf,
+        first: e.first || "", at: e.last || e.first || "", theatre: e.theatre || "", countries: arr(e.countries),
+        href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
+        grade: gradeOf(lead.grade),
+      };
+    });
+    cur.meta.wireAsOf = feed?.latestPublishedAt || feed?.updated || "";
     const upcoming = deskRow(desk, "events", "upcoming");
     cur.meta.calAsOf = upcoming?.asOf || "";
     cur.cal = arr(upcoming?.items).map(i => ({ key: (i.date || "") + "|" + (i.title || ""), ...i }));
@@ -192,6 +207,7 @@
       choke: Object.fromEntries(Object.entries(cur.choke).map(([id, c]) => [id, c.ladder || c.status])),
       regwire: cur.regwire.map(r => r.id),
       records: cur.records.map(r => r.id),
+      wire: cur.wire.map(w => w.key),
       alerts: cur.alerts.map(a => a.id),
       cal: cur.cal.map(c => c.key),
     };
@@ -316,6 +332,19 @@
       });
     }
 
+    /* material wire events: new since the last review, or first reported in the last 24 hours */
+    const seenWire = Array.isArray(seen?.wire) ? new Set(seen.wire) : null;
+    for (const w of cur.wire) {
+      const fresh = seenWire ? !seenWire.has(w.key) : ts(w.first) > cutoff;
+      if (!fresh) continue;
+      const hard = w.kind === "gcc-security" || w.kind === "shipping-energy";
+      add({
+        type: "wire", key: "wire:" + w.key, severity: hard ? 4 : w.gulf ? 4 : 3, title: w.title, label: w.title,
+        href: w.href, external: w.external, at: w.at, prov: { kind: "automated", asOf: cur.meta.wireAsOf },
+        theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade,
+      });
+    }
+
     /* regulatory wire */
     const seenReg = seen ? new Set(arr(seen.regwire)) : null;
     for (const r of cur.regwire) {
@@ -352,7 +381,7 @@
 
     /* watchlist boost */
     for (const item of items) item.watch = watchHit(item);
-    const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, reg: 6, cal: 7 };
+    const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
     items.sort((a, b) => b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs));
     return { items, cutoff, reviewedAt };
   }
@@ -433,7 +462,7 @@
   }
 
   /* ---------- change log render ---------- */
-  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Theatre", choke: "Chokepoint", record: "Record", reg: "Regwire", alert: "Alert", cal: "Date" };
+  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Theatre", choke: "Chokepoint", record: "Record", wire: "Wire", reg: "Regwire", alert: "Alert", cal: "Date" };
   const DIR_WORD = { worse: "risk up", better: "risk down", neutral: "" };
   const ARROW = { worse: "▲", better: "▼", neutral: "→" };
 
