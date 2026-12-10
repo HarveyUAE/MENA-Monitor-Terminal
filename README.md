@@ -8,7 +8,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 | Layer | What | How often | How |
 |---|---|---|---|
-| Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes (`:07, :22, :37, :52`) | GitHub Actions runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
+| Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes | The Cloudflare Worker cron dispatches the workflow every 15 minutes; GitHub's own schedule is an hourly fallback (`:07`). The workflow runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Regional and scenario assessments | Regional snapshot, scenario probabilities and theatre context | Regional snapshot intraday; scenario assessment targeted daily | Sourced releases are pulled from `claude/desk-data` by [`scripts/sync_desk.py`](scripts/sync_desk.py). A new regional snapshot does not change the assessment date of retained analysis. |
 | Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
 | Country risk | 20-country, six-dimension scorecards and country profiles | Target a full scorecard assessment weekly; review profiles as evidence changes | Compare complete releases. A partial candidate leaves the prior scorecard and its date in place. |
@@ -41,7 +41,7 @@ Use **Save briefing** on a Full coverage page to return to it under **Watchlist 
 
 Open **Full coverage** from a News card or reader, or open a development from Watch, Situation or the map. The page puts primary records before the reporting timeline and distinguishes syndicated reporting from additional reporting origins. If a News report matches a Situation record, both links open the same evidence page. Situation briefings also show the current evidence-matched analysis, linked scenarios and relevant market context. A copyable evidence note includes the source URLs and reporting dates.
 
-The scheduled collectors retain seven days of published wire metadata and 30 days of Situation events for shared links. These rolling archives honor the same source holds as the active feeds. Existing Situation deep links redirect to the new briefing pages.
+The scheduled collectors retain seven days of published wire metadata and 30 days of Situation events for shared links. These rolling archives honor the same source holds as the active feeds. A hold (`MENA_HELD_NEWS_URLS`) is also applied to what is already published: the desk sync, the AI insights, brief and event assessments, the automated level check, research rows and the situation shadow record drop or withdraw anything that cites a held URL. Existing Situation deep links redirect to the new briefing pages.
 
 **Markets** pairs equity and commodity performance panels with the calendar, followed by fiscal and credit data and chokepoint evidence. Commodity groups cover energy, food, metals and fertiliser. Select an equity, commodity or indicator to open its chart and customize the period, scale or display. CSV and PNG downloads use the selected observations. Older commodity and calendar links resolve within Markets.
 
@@ -67,6 +67,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 - `data/layers/cables.geojson` — undersea cables clipped to the region
 - `data/layers/gps.json` — rolling six-hour GPS interference estimate (`scripts/gps_scan.py`)
 - `scripts/fetch_feeds.py` — RSS headline collector; `scripts/refresh_tv.py` is the TV channel refresher (Python standard library only)
+- `scripts/safe_http.py` is the one HTTP path for the collectors: public http(s) hosts only (private, loopback, link-local and multicast addresses are refused, checked when the connection opens and again on every redirect), no proxies, and response sizes capped before and after decompression
 - `scripts/sync_desk.py` — timestamp- and coverage-preserving `desk.json` synchroniser
 
 ## Standards & disclaimer
