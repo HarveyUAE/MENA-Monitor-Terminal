@@ -32,6 +32,18 @@ class Moderation(unittest.TestCase):
 
 
 class GroupStories(unittest.TestCase):
+    def test_merge_omits_blog_description_but_keeps_the_headline(self):
+        headline = "Hezbollah calls for day of protest in Lebanon to coincide with cabinet meeting"
+        unrelated = "US Central Command officer says main routes through Strait of Hormuz mine-free"
+        rolling = item(headline, "Khaleej Times", "https://www.khaleejtimes.com/world/mena/war-live-updates-december-10-2026",
+                       summary=unrelated)
+        standalone = item("Lebanese cabinet meets in Beirut", "The National", "https://example.test/cabinet",
+                          summary="Ministers meet to review a proposed measure.")
+        rows = {row["title"]: row for row in F.merge([], [rolling, standalone], NOW)}
+        self.assertEqual(rows[headline]["summary"], "")
+        self.assertEqual(rows[headline]["theatre"], "lebanon")
+        self.assertEqual(rows[standalone["title"]]["summary"], standalone["summary"])
+
     def test_google_news_mirror_folds_into_direct_report(self):
         rows = F.group_stories([
             item("Iran used Starlink in attacks on US forces, report says", "Middle East Eye", "https://a.example/1", "C3"),

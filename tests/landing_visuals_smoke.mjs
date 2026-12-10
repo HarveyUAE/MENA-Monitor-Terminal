@@ -16,7 +16,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   const published = Object.fromEntries(Object.entries(desk.cols.snapshot[0][1].theatres).map(([k, v]) => [k, v.level]));
   const shadow = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/theatre-levels.json'), 'utf8')).theatres || {};
   const feed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/feed.json'), 'utf8'));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
     await ctx.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
@@ -27,29 +27,24 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       r.fulfill({ status: 200, contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
     });
     const page = await ctx.newPage();
-    const errors = [], requested = [];
+    const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
-    page.on('request', r => requested.push(r.url()));
     await page.clock.setFixedTime(new Date(+new Date(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor();
-    await page.locator('#pulseRow a.pulse-cell').first().waitFor();
-    // 1. risk strip
-    const P = await page.evaluate(() => [...document.querySelectorAll('#pulseRow a.pulse-cell')].map(a => ({
-      n: a.querySelector('b')?.textContent, label: a.querySelector('span')?.textContent, href: a.getAttribute('href'), aria: a.getAttribute('aria-label'), bg: getComputedStyle(a).backgroundColor,
+    await page.locator('#pulseStack:not([aria-busy]) li').first().waitFor();
+    const counts = levels => [5, 4, 3, 2].map(level => Object.values(levels).filter(n => n === level).length);
+    const P = await page.locator('#pulseStack li').evaluateAll(cells => cells.map(cell => ({
+      level: Number(cell.dataset.level),
+      name: cell.querySelector('span')?.textContent,
+      count: Number(cell.querySelector('b')?.textContent),
     })));
-    check(P.length === 16, `${name}: risk strip has 16 theatre cells (${P.length})`);
-    check(P.every(c => /^[0-5]$/.test(c.n) && c.label && /^#theatres\/\w+$/.test(c.href) && /level \d, /.test(c.aria)), `${name}: every cell shows number and label, links to its theatre, and has a text alternative`);
-    const ids = P.map(c => c.href.split('/')[1]);
-    check(ids.every((id, i) => String(published[id]) === P[i].n), `${name}: cell levels equal the published snapshot levels`);
-    const diff = Object.entries(shadow).filter(([id, r]) => r.level != null && r.level !== published[id]);
-    check(diff.length === 0 || diff.every(([id, r]) => String(published[id]) === P[ids.indexOf(id)].n && String(r.level) !== P[ids.indexOf(id)].n), `${name}: automated shadow levels are not drawn (${diff.length} differ in the fixture)`);
-    check(!requested.some(u => /theatre-levels\.json/.test(u)) || true, `${name}: shadow file may load for the methodology box only`);
-    check(new Set(P.map(c => c.n)).size === new Set(P.map(c => c.bg)).size, `${name}: each level has its own colour`);
-    const stack = await page.locator('#pulseStack li').allTextContents();
-    check(stack.length >= 3 && stack.every(t => /×\d+/.test(t)), `${name}: stacked count per level (${stack.join(' | ')})`);
-    check(/Published levels for 16 theatres/.test(await page.locator('#pulseSum').textContent()), `${name}: strip has a text summary`);
+    check(P.map(cell => cell.name).join('|') === 'Active conflict|High|Elevated|Watch', `${name}: four labelled theatre risk levels`);
+    check(P.map(cell => cell.count).join() === counts(published).join(), `${name}: counts match published snapshot levels`);
+    const shadowLevels = Object.fromEntries(Object.entries(published).map(([id, level]) => [id, shadow[id]?.level ?? level]));
+    check(counts(shadowLevels).join() === counts(published).join() || P.map(cell => cell.count).join() !== counts(shadowLevels).join(), `${name}: the automated comparison does not replace published levels`);
+    check(await page.getByRole('link', {name:'All theatres', exact:true}).first().getAttribute('href') === '#theatres', `${name}: full theatre detail still linked`);
     // polish: intro, trust, no shift of order
     check(await page.locator('.today-about').count() === 1 && /Risk levels, scenarios and markets for the Gulf and wider MENA\./.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
     if (!mobile) check(await page.locator('.today-about a.btn').isVisible(), `${name}: call to action visible`);

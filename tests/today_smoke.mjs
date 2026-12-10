@@ -50,6 +50,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await page.waitForFunction(() =>
       [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.dataset.asof || ''))
     );
+    if (process.env.SERVE_ROOT) await page.locator('#mapFallback svg').waitFor();
     await page.screenshot({ path: OUT + `today-${name}.png` });
     // Mount points and fold
     const T = await page.evaluate(() => {
@@ -58,6 +59,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       return {
         mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','eventImplications','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
         leadTop: top('#todayLead h3'), mapTop: top('#watchOpenMap'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
+        pulseTop: top('#todayPulse'), mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
         left: document.querySelector('.today-briefing').getBoundingClientRect().left,
         mapLeft: document.querySelector('.today-map').getBoundingClientRect().left,
         links: links.map(link => link.getAttribute('href')), ih: innerHeight,
@@ -76,6 +78,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(T.leadTop < T.ih && T.leadTop < T.nextTop, `${name}: lead is above the fold and before calendar`);
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
     check(T.mapTop < T.ih && (mobile ? T.mapTop > T.leadTop && T.mapTop < T.moreTop : T.mapLeft > T.left), `${name}: map is discoverable in the responsive layout`);
+    check(T.pulseTop > T.mapBottom, `${name}: lead and map precede the theatre summary`);
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
@@ -90,6 +93,24 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await page.locator('[data-watch-scope="hormuz"]').click();
     check((await page.locator('#watchOpenMap').getAttribute('href')).startsWith('#map/'), `${name}: map preview has a shareable focused view`);
     await page.locator('[data-watch-scope="all"]').click();
+    await page.locator('#watchOpenMap').click();
+    await page.locator('#mapPresetSel').waitFor();
+    if (process.env.SERVE_ROOT) {
+      const fallback = page.locator('#mapFallback svg');
+      await fallback.waitFor();
+      check(await fallback.getAttribute('preserveAspectRatio') === 'xMidYMid meet', `${name}: static map keeps the full visible extent`);
+    }
+    check(await page.locator('.map-bar').evaluate(bar => bar.scrollWidth <= bar.clientWidth + 1), `${name}: map toolbar fits its container`);
+    check(await page.locator('#mapLayerToggle').getAttribute('aria-expanded') === 'false', `${name}: map initially leaves layers collapsed`);
+    await page.locator('#mapLayerToggle').click();
+    const layer = page.locator('#mapLayers [data-map-layer]').first();
+    await layer.focus();
+    await page.keyboard.press('Escape');
+    check(await page.locator('#mapLayerToggle').evaluate(button => button.getAttribute('aria-expanded') === 'false' && document.activeElement === button), `${name}: closing layers restores focus`);
+    await page.locator('#mapPresetSel').selectOption('shipping');
+    await page.locator('#mapWindowSel').selectOption('7d');
+    await page.waitForFunction(() => location.hash.startsWith('#map/7d/shipping'));
+    check(await page.evaluate(() => location.hash.startsWith('#map/7d/shipping')), `${name}: map toolbar updates the shareable preset and time window`);
     // Old hashes route
     let bad = [];
     for (const v of VIEWS) {
@@ -135,6 +156,24 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await page.locator('#todayDesk[open]').waitFor();
     check(await page.evaluate(() => /^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
     check(await page.evaluate(() => document.querySelectorAll('main .prov').length === 0), `${name}: no visible provenance chips`);
+    // The live page survives a mismatched RSS excerpt even if retained feed data bypasses normalisation.
+    await page.evaluate(() => { location.hash = 'overview'; });
+    await page.locator('.view[data-view="overview"]').waitFor();
+    await page.evaluate(() => {
+      const t = new Date().toISOString();
+      const excerpt = 'Naval forces say the Strait of Hormuz is free of mines.';
+      const items = [
+        {eventKey:'live-blog', title:'Hezbollah calls for protests before Lebanon cabinet meeting', summary:excerpt,
+          url:'https://example.org/region-war-live-updates-december-10', theatre:'lebanon', t},
+        {eventKey:'direct', title:'Hospitals reopen in Sudan after months of repairs', summary:'Doctors returned to two rebuilt hospitals in Sudan.',
+          url:'https://example.org/sudan-hospitals-reopen', theatre:'sudan', t},
+      ];
+      const events = items.map(report => ({key:report.eventKey, title:report.title, theatre:report.theatre, last:t, items:[report.url]}));
+      document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:{events, items}}));
+    });
+    await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
+    check(await page.locator('#todayLead .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
+    check(await page.locator('#todayLeadMore .today-context').textContent() === 'Doctors returned to two rebuilt hospitals in Sudan.', `${name}: a single-report excerpt still displays`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);
     await ctx.close();
   }

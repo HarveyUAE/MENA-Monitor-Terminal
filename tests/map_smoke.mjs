@@ -12,7 +12,10 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
 (async () => {
   (await import('node:fs')).mkdirSync(OUT, {recursive:true});
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const browser = await chromium.launch(proxy ? {proxy:{server:proxy, bypass:'localhost,127.0.0.1'}} : {});
+  const browser = await chromium.launch({
+    ...(proxy ? {proxy:{server:proxy, bypass:'localhost,127.0.0.1'}} : {}),
+    ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}),
+  });
   for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mobile',{width:390,height:844},true]]) {
     const ctx = await browser.newContext({viewport:vp, deviceScaleFactor:1, isMobile:mobile, hasTouch:mobile});
     // The worker pins CORS to the production origin; mirror it so localhost runs see real worker data.
@@ -56,9 +59,12 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     check(fitFull === true, `${name} full map: default view fits the region (${fitFull})`);
     if (!mobile) {
       // layer toggle keeps keyboard focus
+      await page.locator('#mapLayerToggle').click();
       await page.focus('[data-map-layer="pipelines"]'); await page.keyboard.press('Space'); await page.waitForTimeout(300);
       const f = await page.evaluate(() => document.activeElement?.dataset?.mapLayer);
       check(f === 'pipelines', `desktop full map: focus stays on toggled layer checkbox (got ${f})`);
+      await page.keyboard.press('Escape');
+      check(await page.locator('#mapLayerToggle').getAttribute('aria-expanded') === 'false', 'desktop full map: Escape closes layers');
       // no permanently-empty layers listed
       const rows = await page.$$eval('[data-map-layer]', b => b.map(x => x.dataset.mapLayer));
       check(!rows.includes('w-regulation'), 'desktop full map: empty Regulation wire layer removed');
@@ -81,8 +87,8 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
         check(c && Math.abs(c[0]-47.5) < 2.5 && Math.abs(c[1]-29.3) < 2.5, `desktop full map: search "Kuwait" centres map on Kuwait (${c})`); }
       // deep link round-trip
       await page.goto(BASE + '#map/7d/shipping/26.50,56.20,6.0'); await page.waitForTimeout(5000);
-      const dl = await page.evaluate(() => ({h:location.hash, p:[...document.querySelectorAll('[data-map-preset][aria-pressed=true]')].map(x=>x.dataset.mapPreset), c:window.menaMapDebug?.center?.()}));
-      check(dl.p.includes('shipping') && dl.c && Math.abs(dl.c[0]-56.2) < 0.3, `desktop deep link restores preset + view (${JSON.stringify(dl)})`);
+      const dl = await page.evaluate(() => ({h:location.hash, p:document.getElementById('mapPresetSel')?.value, c:window.menaMapDebug?.center?.()}));
+      check(dl.p === 'shipping' && dl.c && Math.abs(dl.c[0]-56.2) < 0.3, `desktop deep link restores preset + view (${JSON.stringify(dl)})`);
     }
     check(errors.length === 0, `${name}: no page errors (${errors.slice(0,3).join(' | ')})`);
     await ctx.close();

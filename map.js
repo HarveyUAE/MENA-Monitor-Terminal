@@ -698,13 +698,13 @@
         <div class="mp-acts"><a class="btn sm pri" href="${esc(item.url)}" target="_blank" rel="noopener">Track on adsb.lol ↗</a></div>`;
     }
     if (item) {
-      const url = safeUrl(item.url);
+      const url = safeUrl(item.url), coverage = coverageHref(item);
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}</div>
         <b>${esc(item.title)}</b>
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
         <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
-        <div class="mp-acts">${url ? `<a class="btn sm pri" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
-        ${coverageHref(item) ? `<a class="btn sm" href="${esc(coverageHref(item))}">Full coverage</a>` : ""}</div>`;
+        <div class="mp-acts">${coverage ? `<a class="btn sm pri" href="${esc(coverage)}">Full coverage</a>` : ""}
+        ${url ? `<a class="btn sm${coverage ? "" : " pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}</div>`;
     }
     const kind = {chokepoints:"Chokepoint", energy:"Energy terminal", bases:"Military base", nuclear:"Nuclear site", pipelines:"Pipeline", cables:"Undersea cable"}[layer] || "";
     return `<div class="mp-tag">${esc(kind)}</div><b>${esc(p.title || p.name)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ""}
@@ -828,7 +828,7 @@
       const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid ${compact() ? "meet" : "slice"}"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
     $("mapHome").hidden = false;
   }
 
@@ -913,8 +913,6 @@
       age?.classList.toggle("ml-warn", !!st.warn);
     }
     setText($("mapNote"), `Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open. Earthquakes and natural events show the last 7 days whatever the time window.${data.gpsCoverage ? ` GPS layer: ${data.gpsAircraft} aircraft observations, ${data.gpsCoverage}.` : ""}`);
-    view.querySelectorAll("[data-map-window]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapWindow === state.window)));
-    view.querySelectorAll("[data-map-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mapPreset === state.preset)));
     const ws = $("mapWindowSel"), ps = $("mapPresetSel");
     if (ws && ws.value !== state.window) ws.value = state.window;
     if (ps && ps.value !== (state.preset || "custom")) ps.value = state.preset || "custom";
@@ -1026,6 +1024,7 @@
     keySig = sig;
     const items = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`);
     if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = reports</li>`);
+    if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
     key.innerHTML = items.join("");
   }
   function renderLegend() {
@@ -1108,10 +1107,6 @@
     activeMap.once("moveend", run);
   }
   view.addEventListener("click", e => {
-    const w = e.target.closest("[data-map-window]");
-    if (w) { state.window = w.dataset.mapWindow; render(); saveHash(); return; }
-    const p = e.target.closest("[data-map-preset]");
-    if (p) { setLayers(presetIds(p.dataset.mapPreset), p.dataset.mapPreset); return; }
     if (e.target.closest("#mapLayerToggle")) {
       $("mapLayerToggle").setAttribute("aria-expanded",String(view.classList.toggle("ml-open")));
       return;
@@ -1449,13 +1444,23 @@
     if (e.key === "/" && fullMapActive() && !typing && $("mapSearch")) {
       e.preventDefault(); e.stopImmediatePropagation(); $("mapSearch").focus(); return;
     }
+    if(e.key==="Escape" && view.classList.contains("ml-open") && e.target.closest?.(".map-layers")){
+      e.preventDefault();
+      $("mapLayerToggle").click();
+      $("mapLayerToggle").focus();
+      return;
+    }
     if (typing || !view.contains(e.target) || !e.target.closest?.("#mapCanvas")) return;
     const k = e.key.toLowerCase();
     if (k === "r") { e.preventDefault(); resetView(); }
     else if (k === "l") {
       e.preventDefault();
       const toggle = $("mapLayerToggle");
-      if (toggle.offsetParent) toggle.click(); else view.querySelector("[data-map-layer]")?.focus();
+      if (toggle.offsetParent) {
+        toggle.click();
+        if(toggle.getAttribute("aria-expanded")==="true")view.querySelector("[data-map-layer]")?.focus();
+        else toggle.focus();
+      }
     } else if (k === "f" && compact()) { e.preventDefault(); location.hash = $("watchOpenMap").getAttribute("href").slice(1); }
   }, true);
 

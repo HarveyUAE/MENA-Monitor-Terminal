@@ -585,6 +585,17 @@ function classifyTheatre(title, desc) {
   return best || (/\b(oil|crude|LNG|OPEC\+?|Brent)\b/i.test(title) ? "opec" : "gulf");
 }
 
+const LIVE_COVERAGE_PATH = /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i;
+
+function wireSummary(entry) {
+  try {
+    if (LIVE_COVERAGE_PATH.test(new URL(entry.link).pathname)) return "";
+  } catch {
+    return "";
+  }
+  return decode(entry.desc).slice(0, 300);
+}
+
 export function wireItems(feed, entries, now = Date.now()) {
   const [name, url, label = "aggregator", grade = null] = feed;
   const open = name === "GN" && !url.includes("site:");
@@ -600,7 +611,7 @@ export function wireItems(feed, entries, now = Date.now()) {
       if (!base || (open && !TRUSTED.has(base))) continue;
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
-    const summary = name === "GN" ? "" : decode(e.desc).slice(0, 300);
+    const summary = name === "GN" ? "" : wireSummary(e);
     if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || !relevanceKeep(title, source, e.link, summary)) continue;
     const tag = classify(title, TAGS, "Diplomacy");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",

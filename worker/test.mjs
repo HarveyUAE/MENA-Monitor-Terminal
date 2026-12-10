@@ -140,6 +140,20 @@ test("wire excludes unlabeled live-blog recaps", () => {
   assert.deepEqual(items, []);
 });
 
+test("wire keeps live-blog headlines without the shared page description", () => {
+  const rows = wireItems(["Khaleej Times", "https://example.test/rss", "regional", "B3"], [
+    {title: "Hezbollah calls for day of protest in Lebanon to coincide with cabinet meeting",
+      desc: "US Central Command officer says main routes through Strait of Hormuz mine-free",
+      date: iso(5), link: "https://www.khaleejtimes.com/world/mena/war-live-updates-december-10-2026"},
+    {title: "Lebanese cabinet meets in Beirut", desc: "Ministers meet to review a proposed measure.",
+      date: iso(5), link: "https://example.test/cabinet?ref=live-updates"},
+  ]);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].theatre, "lebanon");
+  assert.equal(rows[0].summary, "");
+  assert.equal(rows[1].summary, "Ministers meet to review a proposed measure.");
+});
+
 test("wire preserves and grades official sanctions from open search", () => {
   const rows = wireItems(["GN", "https://news.google.com/rss/search?q=(Iran+sanctions)"], [
     {title: "OFAC targets Iranian shadow banking and money laundering network", link: "https://a.example/1",
