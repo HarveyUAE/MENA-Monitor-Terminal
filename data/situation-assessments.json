@@ -1748,6 +1748,45 @@
     "text": "Watch for official US or UK enforcement notices and sanctions designations naming the specific front companies and vessels involved.",
     "refs": []
    }
+  },
+  "090c543f738113dc3b93": {
+   "evidenceVersion": "ed632ac251872c4a837f",
+   "generatedAt": "2026-12-10T14:01:50Z",
+   "model": "google/gemini-3.5-flash-lite",
+   "what": {
+    "text": "According to gCaptain, more oil tankers planning to load cargo just outside the Strait of Hormuz are staying away from the area.",
+    "refs": [
+     "5670c2e20549aac975b5"
+    ]
+   },
+   "why": {
+    "text": "This reluctance may indicate that an increase in attacks on ships is rattling owners and disrupting the shuttle trade.",
+    "refs": [
+     "5670c2e20549aac975b5"
+    ]
+   },
+   "watch": {
+    "text": "Monitor tanker traffic trends and shipowner behavior near the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "10 Dec 2026",
+    "countries": [
+     "KW"
+    ],
+    "note": {
+     "text": "This event bears on the indicator tracking tanker incidents as heightened security concerns disrupt shuttle trades near Hormuz, according to gCaptain.",
+     "refs": [
+      "5670c2e20549aac975b5"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-10",
+     "label": "Knesset confidence vote on Eisenkot's government (17:30 Israel time); caretaker Netanyahu meanwhile; Trump links Israeli strikes to a new government"
+    }
+   }
   }
  }
 }
