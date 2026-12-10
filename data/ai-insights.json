@@ -1,93 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T13:01:02Z",
- "expiresAt": "2026-12-10T16:01:02Z",
+ "generatedAt": "2026-12-10T14:30:51Z",
+ "expiresAt": "2026-12-10T17:30:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Leadership Vote and Regional Security Pressures",
+   "headline": "Hezbollah protests stall Lebanon cabinet as southern strikes continue",
    "what": {
-    "text": "Al Jazeera reports Israel's parliament faces a vote to confirm a Gadi Eisenkot government, while The National reports Hezbollah protests in Beirut over the seizure of explosives.",
+    "text": "Hezbollah supporters blocked Beirut roads, forcing the postponement of a cabinet session, per Middle East Eye, while Al Jazeera reported protesters framed the dispute as an existential fight.",
     "refs": [
-     0,
-     4
+     1,
+     2
     ]
    },
    "why": {
-    "text": "If a new Israeli government is confirmed, Tehran may evaluate Israel's threshold for military conflict, though Al Jazeera notes Iran does not anticipate a strategic shift.",
+    "text": "Prolonged political gridlock could paralyze executive decisions just as ongoing Israeli airstrikes in southern Lebanon near the Litani river raise broader escalation risks, per Middle East Eye.",
     "refs": [
-     5
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "The outcome of the Knesset confidence vote on the proposed minority government will determine whether Eisenkot takes office, as reported by Al Jazeera and Reuters.",
+    "text": "Follow-up reports on whether Lebanon's prime minister reschedules the delayed cabinet meeting will test whether the government can navigate street opposition, per Middle East Eye and Al Jazeera.",
     "refs": [
-     0,
-     3
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz Shipping Security and Asian Energy Sourcing",
+   "headline": "War on Iran disrupts Qatari LNG trade and widens sovereign deficit",
    "what": {
-    "text": "Asharq Al-Awsat reports 100 nations seek to secure Hormuz shipping as Iran hints at deterrent weapons, while The Arab Weekly reports Japan is deepening Gulf oil ties to bypass the strait.",
+    "text": "The New Arab and Al Jazeera report Qatar faces an expanding budget deficit through 2027 because the war on Iran has disrupted liquefied natural gas exports, straining state finances.",
     "refs": [
-     1,
-     2
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If maritime risks around Hormuz escalate, crude delivery security could deteriorate, potentially pushing major Asian importers to accelerate supply diversification away from the corridor.",
+    "text": "If trade routes remain compromised, Gulf hydrocarbon exporters could suffer extended revenue losses while regional energy strains deepen, per Asharq Al-Awsat and The New Arab.",
     "refs": [
-     1,
-     2
+     3,
+     6
     ]
    },
    "watch": {
-    "text": "Subsequent diplomatic measures to safeguard Hormuz navigation or Japanese initiatives to bypass the waterway will test the resilience of Gulf energy transit, per Asharq Al-Awsat and The Arab Weekly.",
+    "text": "Briefings by US officials to shippers and steps by nations to protect Hormuz transit will show whether LNG and tanker corridors can stabilize, per The National and Asharq Al-Awsat.",
     "refs": [
-     1,
-     2
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/israel-live-eisenkot-faces-knesset-vote-to-form-new-government?traffic_source=rss",
-   "title": "Israel live: Eisenkot faces Knesset vote to form new government",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-bombing-zawar-al-sharqiyah-southern-lebanon",
+   "title": "Israel bombing Zawar al-Sharqiyah in southern Lebanon",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-10T14:10:51Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-cabinet-meeting-postponed-after-hezbollah-supporters-block",
+   "title": "Lebanese cabinet meeting postponed after Hezbollah supporters block roads",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-10T14:05:33Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/lebanon-protests-live-hezbollah-supporters-take-to-the-streets-of-beirut?traffic_source=rss",
+   "title": "Lebanon protests live: Hezbollah supporters take to the streets of Beirut",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T12:30:00Z"
+   "publishedAt": "2026-12-10T14:04:49Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/qatar-budget-deficit-balloons-iran-war-weighs-finances",
+   "title": "Qatar budget deficit balloons as Iran war weighs on finances",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-10T14:03:43Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/10/qatar-targets-expanded-budget-deficit-in-2027-as-iran-war-hits-revenue?traffic_source=rss",
+   "title": "Qatar targets expanded budget deficit in 2027 as Iran war hits revenue",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T13:43:41Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPempVbU1pd3RORG00elVBMGpWSW8wcGwtT0JkTDd2OWt6cEhFNWZERzBHUl9rbC1Jamp4TnFpdUhLa3FiUjRlWGNnejRyNzFJUTZzMmpJRlBkRzNielZSbDh6dHg5UWRTbDFCSk1vTGVpeUR6M2xMbG5zcW9pRmtSQ2t1anMwQ3M3dW5ody1qTy12YmV2eEp3a0M0V04tcUFaWGNxMFZKUUtPQkFCU0k4NnlmdXloYTE2TkFRQg?oc=5",
+   "title": "US officials brief shipping industry on security in Strait of Hormuz",
+   "publisher": "The National (via Google News)",
+   "publishedAt": "2026-12-10T13:41:15Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSnNYN2VVR3BjaGhPQjNxNDZvZVJPLUs5cnZxekdNbFlQNDc4SWFMRVF1VW1IQmgzVjAzOVlWdVZSejNvVlRfc3ZqelZzXzI3dENPeGlyYnJvVThSTFdtRml2MUt0d2dxZDBtcUk2eGNybjBDX3FmdmxQN2dCUTNxU3czY0V5TUV1UmxiTE1hTWdZYkV6ME1HZDlFelFrMENjVHVZdVpXdzl0QUxPa3UxUjN5M0R2TkRrVFpLZ1VjYmh1SG5JTGNOQ2ZjOWV5Y3hK?oc=5",
    "title": "100 Nations Seek to Safeguard Shipping in Hormuz as Tehran Hints at Developing ‘Deterrent’ Weapons",
    "publisher": "Asharq Al-Awsat (via Google News)",
    "publishedAt": "2026-12-10T12:27:33Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQc01OdHRoaUpVNGstWXRtcXp6eEZJM0pTX2pmWk8xN0Fub0d6YmF4aGdLMV9uUkJxNmlVaU5XSlJELWhVOV9fUEdObzJXTmVsVlJUMkpiY29kSjZLWVYzWFpqTXVfZ1ZnSDhXUThUSl81LWZDbVU0RWhGWW1mZ3dKc2dvOFN2VW9M?oc=5",
-   "title": "Japan deepens Gulf oil ties while seeking to bypass Hormuz",
-   "publisher": "The Arab Weekly (via Google News)",
-   "publishedAt": "2026-12-10T12:25:17Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOU9jSkxVakxGTjZZSmllRTRHSEpYcFNtZU1VTlc4d3VJSEVObURDenA1OV9lRUdwVm1EakYzRDFTZTRERUEtamdsNXV5LUY4dU9NWGVkLVhHOHpfZmtXRGJ3OUtzbUFCVlVGZ3p3dFB0dlZGem1jb0k4VlF4czJ3OENkQXhqLXdVLWhmTzFQc2FlcFVnY2k5d2ZqRFdjQlpCSkRzQ2VweWNRWFVyRTBmYUh0R0R4Y2JV?oc=5",
-   "title": "Netanyahu on the brink with Israeli parliament set to vote in new government",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-10T12:16:50Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/10/hezbollah-protesters-assemble-in-beirut-before-cabinet-meeting/",
-   "title": "Hezbollah protesters assemble in Beirut before cabinet meeting",
-   "publisher": "The National",
-   "publishedAt": "2026-12-10T12:14:35Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/10/netanyahu-out-eisenkot-in-what-changes-for-iran?traffic_source=rss",
-   "title": "Netanyahu out, Eisenkot in: What changes for Iran?",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-10T12:05:35Z"
   }
  ]
 }
