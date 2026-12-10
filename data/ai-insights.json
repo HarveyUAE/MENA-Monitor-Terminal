@@ -1,64 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T16:31:09Z",
- "expiresAt": "2026-12-10T19:31:09Z",
+ "generatedAt": "2026-12-10T17:30:56Z",
+ "expiresAt": "2026-12-10T20:30:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel and Lebanon Face Rising Security and Political Strains",
+   "headline": "Knesset votes on Eisenkot coalition to replace Netanyahu",
    "what": {
-    "text": "Middle East Eye reported Eisenkot vowed to stop Iran acquiring nuclear capabilities, while The Times of Israel reported Hezbollah protests forced Lebanon's cabinet to postpone its session.",
-    "refs": [
-     0,
-     3
-    ]
-   },
-   "why": {
-    "text": "An intensifying power struggle in Beirut reported by AP News, alongside Israeli warnings over Iran, could undermine governance in Lebanon and increase risks of regional military confrontation.",
-    "refs": [
-     0,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Decisions on reconvening Lebanon's cabinet and formal policy actions on Iran by Israel's incoming government would test whether regional friction escalates.",
+    "text": "Gadi Eisenkot addressed the Knesset ahead of a confidence vote to unseat Netanyahu, with Donald Trump endorsing Eisenkot's bid, Bloomberg and Al Jazeera report.",
     "refs": [
      2,
      3
     ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz Blockade Pressures Gulf Fiscal Balances and Shipping",
-   "what": {
-    "text": "Al Jazeera reported Qatar expects a $5.4bn 2027 deficit tied to the Hormuz blockade, while IranWire cited CENTCOM stating a naval blockade has halted $35 billion in Iranian oil sales.",
+   },
+   "why": {
+    "text": "If approved, a new administration could face immediate diplomatic tests after Eisenkot warned of foreign crises and Italy called for peace over conflict.",
     "refs": [
-     1,
+     0,
      5
     ]
    },
-   "why": {
-    "text": "Anadolu Agency cited UN findings that Hormuz disruptions raise shipping costs, which could compound regional trade friction and widen sovereign revenue shortfalls.",
+   "watch": {
+    "text": "The Knesset confidence vote result and ensuing parliamentary notices will test whether Netanyahu's government is officially unseated.",
     "refs": [
-     5,
-     6
+     1,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "US blockade cuts Iran oil sales as Hormuz risks hit Qatar",
+   "what": {
+    "text": "CENTCOM said a US naval blockade halted over $35 billion in Iranian oil sales, while Qatar forecast a $5.4 billion deficit due to Hormuz disruptions, IranWire and Al Jazeera report.",
+    "refs": [
+     6,
+     8
+    ]
+   },
+   "why": {
+    "text": "If naval blockades and Hormuz transit hazards persist, regional fiscal deficits could widen while buyers like India may diversify crude options.",
+    "refs": [
+     7,
+     8
     ]
    },
    "watch": {
-    "text": "Upcoming trade volume notices and sovereign fiscal disclosures from Gulf producers could clarify the enduring economic impact of the maritime blockade.",
+    "text": "Future crude sourcing decisions by India and further CENTCOM announcements on naval blockade operations would test market impacts.",
     "refs": [
-     5,
-     6
+     6,
+     7
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eisenkot-vows-stop-iran-acquiring-nuclear-capabilities",
-   "title": "Eisenkot vows to stop Iran from acquiring nuclear capabilities",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-10T16:21:56Z"
+   "url": "https://www.aa.com.tr/en/europe/italian-premier-urges-israel-s-new-government-to-choose-peace-over-conflict/4154937",
+   "title": "Italian premier urges Israel’s new government to choose peace over conflict",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-10T17:05:22Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
+   "title": "Israel will have a new prime minister if parliament backs Eisenkot’s government",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-10T17:02:00Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-10/eisenkot-is-one-vote-away-from-ending-netanyahu-s-longtime-rule-in-israel",
+   "title": "Eisenkot Is One Vote Away from Ending Netanyahu’s Longtime Rule in Israel",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-10T17:01:17Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-eisenkot-will-be-excellent-shortly-before-israeli-govt-vote?traffic_source=rss",
+   "title": "Trump says Eisenkot will ‘be excellent’ shortly before Israeli govt vote",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T16:52:20Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOU9jSkxVakxGTjZZSmllRTRHSEpYcFNtZU1VTlc4d3VJSEVObURDenA1OV9lRUdwVm1EakYzRDFTZTRERUEtamdsNXV5LUY4dU9NWGVkLVhHOHpfZmtXRGJ3OUtzbUFCVlVGZ3p3dFB0dlZGem1jb0k4VlF4czJ3OENkQXhqLXdVLWhmTzFQc2FlcFVnY2k5d2ZqRFdjQlpCSkRzQ2VweWNRWFVyRTBmYUh0R0R4Y2JV?oc=5",
+   "title": "Netanyahu on brink as parliament meets for vote on new government",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-10T16:44:09Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/israel-faces-severe-international-crisis-eisenkot-says/4154907",
+   "title": "Israel faces severe international crisis, Eisenkot says",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-10T16:26:47Z"
   },
   {
    "url": "https://iranwire.com/en/news/161407-centcom-us-blockade-has-halted-35-billion-in-iranian-oil-sales/",
@@ -67,34 +97,16 @@
    "publishedAt": "2026-12-10T16:21:00Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/eisenkot-s-government-faces-5-urgent-challenges-after-swearing-in/4154890",
-   "title": "Eisenkot’s government faces 5 urgent challenges after swearing-in",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-10T16:12:53Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVVp4amJ6QmJsR2FWNmNsOFRGT25ZSWduV3J5QlhnTGJ5dFZwV3dTX1RIbDNVSnVNdGVRbl9FdEtSMkpuVFEwU0tQOUx1T05USXllOHFJMkpWcmFMT1RPR2RNcktZY3dWVjR4ZXQ2N0o4cjNkVUQtNC1yaHFKVU1YcG5vZElrdmJIU0o4Sl9ldzlyX0NWRTVFc1FVQldQMzNpMHlDbm9Keld3UlNyWktnS1NYQmHSAboBQVVfeXFMTXVMLXh0dlBLZWlQOWQyM0R3cEIxdnljTkpaN0dpTFpUX2ZzbUgweHpVZWhNaEppVHlBTE1RM19zRmpONmN5VWtpbk5FSFZtY05sSVl5RDhhMlVpaWg5NDBXQkV6WEpIN1pQdDBydllNTWdjRlpra25RNjZyWDkyVVhuMTVNd2psOWZUb2NCeVJoSjFFUHRHVDRUeV94WUJDQzZGcllxTU9qcnhNcWlEQ3pNRmo2bk5iOHBR?oc=5",
-   "title": "Hezbollah supporters riot for 10th straight day, forcing cabinet to push off session",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-10T15:54:25Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMGxXZGxjUVZhYVdkdVJrZWhEaHNmekFYNmZaZ2R1UTliUDZwaE5jZ19NN21LdHQweWdCLW95Q2QzSlZqdFJUMWNpQk9ZYjdaZml3WTFFcnNfYTlUY0ZiVFBmYWRqZy00M1daNzl4b2c4ZXV4anJZVnBjQzgtemJWWGt5RldfSEhEUGZURGE3ZnhzeWxiZlJEYndn?oc=5",
-   "title": "Why the power struggle between Lebanon’s government and Hezbollah is intensifying",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-10T15:53:00Z"
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPUkpWQ25TZExHanlPbHl1dlE4V3BIYnNwNEUwNTRucWxSN2V2VHdfYTMwSHNZQmlDWUw1YWdtajQ2UkhmSThzNVpYOGhNVkRkc0hEY20xM1ZtWE9INndkcUUwYXFHaGxDdGUtNzRXMTYzbkZCajdsUjNTVU5lT1pQY2lDY0N6X2ZxZTRvR2JiTXFib092Wlo5UFQ4UmNSMlRvX0pDOHNBeTRsdVVma2lsdWU2dHBJZl8zMDF6Nkx3VDlodGg1ckliRVE2ZGY1Q3VLQ0E0MmlISnBhTmIyUHM0VmN1QWZldnRXZUZkakt2UnJ1UlNpdnVWT2hxQWU5Ymc?oc=5",
+   "title": "COMMODITIES 2027: India to broaden crude supply options as Hormuz risks reshape oil diplomacy",
+   "publisher": "S&P Global (via Google News)",
+   "publishedAt": "2026-12-10T15:56:43Z"
   },
   {
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-budget-deficit-as-iran-war-hits-revenue?traffic_source=rss",
    "title": "Qatar forecasts $5.4bn budget deficit as Iran war hits revenue",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-10T15:36:52Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOQm9qTllHN0hfWkpibE1jdXVOcHNudGMwdy04dEhQeVpGcFh5ei1aNWtUMlJDOWNVNHZRd3k3WThROTVxR3BEdmkxLUdNa3JLaHUzc3Y1TGYyV2NETk50WnNtMndQYVd3M1RZRWM3TUk4UFc4N1NpdmJNVERmZldwS3J1V2FtYVRINEJqSE1XaHZpNjR3dEZnbEFobmVIQUotdzcyRmFVMUVlNTdmeWN4eFZyY1hFTUNlTHRGdTZRclhkQ1RMbEY4cWlUbnhWSGtKZDJVTFNVZ2FSaWtrOGc?oc=5",
-   "title": "Strait of Hormuz disruptions threaten global food security as shipping costs rise: UN analysis",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-10T15:24:20Z"
   }
  ]
 }
