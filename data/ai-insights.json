@@ -1,87 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T03:01:27Z",
- "expiresAt": "2026-12-10T06:01:27Z",
+ "generatedAt": "2026-12-10T04:00:49Z",
+ "expiresAt": "2026-12-10T07:00:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Knesset prepares for confidence vote on potential Eisenkot government",
+   "headline": "Escalating strikes in Yemen and Saudi Arabia strain Gulf security",
    "what": {
-    "text": "Al-Monitor and The National report Gadi Eisenkot is poised to replace Benjamin Netanyahu as prime minister, subject to an Israeli parliamentary vote.",
+    "text": "Al Jazeera reports 133 air strikes hit Sanaa in 24 hours amid Saudi-Houthi clashes, while Gulf News reports the UAE condemned a Houthi strike on Riyadh as the US vows sustained pressure on Iran.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "A transition could alter Gaza war policy and the implementation of coalition agreements on military draft exemptions and judicial reform.",
+    "text": "If air strikes on Sanaa and Houthi attacks on Riyadh multiply, regional security postures may harden, potentially widening conflict dynamics connected to the ongoing US-Iran war.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "The parliamentary vote scheduled for Thursday afternoon will determine if Eisenkot secures confirmation to enter office.",
+    "text": "Official announcements from Yemeni government forces, Saudi authorities, or the Houthis confirming further strikes on Sanaa or Riyadh.",
     "refs": [
      0,
-     2
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Mideast tanker attacks test crude transit amid steady global oil supply",
-   "what": {
-    "text": "Bloomberg reports oil fell as robust supply outweighed Middle East tanker attacks, while OilPrice notes shipping strikes persist in the Strait of Hormuz.",
-    "refs": [
-     3,
-     4
-    ]
-   },
-   "why": {
-    "text": "Continued tanker attacks could disrupt crude export transit, even as broader supply availability currently tempers price reactions.",
-    "refs": [
-     3,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Reported moves by the US Department of Energy to enlist commodity traders will show whether external support can sustain regional crude outflows.",
-    "refs": [
-     4
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/10/how-might-a-gadi-eisenkot-government-handle-israels-wars/",
-   "title": "How might a Gadi Eisenkot government handle Israel’s wars?",
-   "publisher": "The National",
-   "publishedAt": "2026-12-10T02:00:00Z"
+   "url": "https://www.aljazeera.com/news/2026/12/10/air-strikes-intensify-on-sanaa-as-saudi-arabia-houthis-trade-harsher-blows?traffic_source=rss",
+   "title": "Air strikes intensify on Sanaa as Saudi Arabia, Houthis trade harsher blows",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T03:42:56Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5aQ2pObzd1ODFqYU9fVmFYY3Jqd0RJZElQbWhVa19CeWtOUDdWVnVteS1HWjNManNXZWphZkh3Y3V4dDd0bldNVkdYVFBFOEpJakRrcnNB?oc=5",
-   "title": "Israel coalition deals: Ultra-Orthodox draft exemptions, Gaza policy and judicial reform",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2026-12-10T01:37:54Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/eisenkot-course-become-israel-pm-ousting-netanyahu",
-   "title": "Eisenkot on course to become Israel PM, ousting Netanyahu",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-10T01:30:33Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/latest-oil-market-news-and-analysis-for-dec-10",
-   "title": "Latest Oil Market News and Analysis for Dec. 10",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-09T23:02:18Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
-   "title": "U.S. Turns to Oil Traders to Keep Middle East Crude Flowing",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-09T23:00:00Z"
+   "url": "https://gulfnews.com/world/americas/middle-east-war-uae-condemns-houthi-attack-on-riyadh-as-us-vows-sustained-pressure-on-iran-1.500777908",
+   "title": "Middle East war: UAE condemns Houthi attack on Riyadh as US vows sustained pressure on Iran",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-10T02:47:34Z"
   }
  ]
 }
