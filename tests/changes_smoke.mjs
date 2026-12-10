@@ -67,7 +67,7 @@ async function openDesk(page) {
         text: document.getElementById('todayChanges').textContent,
         titles: window.MenaChanges.items().map(i => i.title), reviewedAt: window.MenaChanges.reviewedAt(),
       }));
-      check(/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
+      check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
       await page.locator('#todayWatchlist').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
@@ -101,9 +101,9 @@ async function openDesk(page) {
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
-    check(rows.filter(r => r.type === 'scen' || r.type === 'score').every(r => r.prov === 'automated') && /Automated/.test(rows.find(r => r.type === 'score')?.t || ''), `${name}: desk-derived rows carry Automated chip`);
-    const chipCount = await page.$$eval('#todayChanges .chg-row[data-prov="automated"]', els => els.filter(e => /Automated · \d/.test(e.textContent)).length);
-    check(chipCount > 0, `${name}: Automated chips show a date`);
+    check(rows.filter(r => r.type === 'scen' || r.type === 'score').every(r => r.prov === 'automated') && !/Automated/.test(rows.find(r => r.type === 'score')?.t || ''), `${name}: desk-derived rows keep data-prov but show no Automated chip`);
+    const chipCount = await page.$$eval('#todayChanges .chg-row[data-prov="automated"]', els => els.filter(e => /Automated/.test(e.textContent)).length);
+    check(chipCount === 0, `${name}: no Automated chips on change rows`);
     await page.screenshot({ path: OUT + `changes-${name}.png` });
     // watchlist persists and produces hits
     await page.evaluate(() => { window.MenaWatchlist.add('countries', 'KW'); window.MenaWatchlist.add('keywords', 'OFAC'); });

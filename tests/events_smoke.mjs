@@ -72,8 +72,8 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   check(rows.every(r => /^[1-5]$/.test(r.sev)), `${name}: every row carries a severity 1-5`);
   check(rows.some(r => r.hit), `${name}: watchlist country LB highlights a row`);
   if (!mobile) check(rows.slice(0, 8).every(r => r.h <= 34), `${name}: dense rows (<=34px)`);
-  const grade = await page.$eval('#todayEvents .ev .ev-mix', e => e.textContent).catch(() => '');
-  check(/\d×[A-C]\d/.test(grade), `${name}: grade mix shown (${grade})`);
+  const mixCount = await page.$$eval('#todayEvents .ev-mix', e => e.length);
+  check(mixCount === 0 && !rows.some(r => /\d×[A-F]\d/.test(r.text)), `${name}: no grade mix on event rows (${mixCount})`);
   await page.click('#todayEvents .ev .ev-tg');
   const tl = await page.$$eval('#todayEvents .ev.open .ev-tl li', e => e.length);
   check(tl >= 1, `${name}: expanding a row shows its timeline (${tl} entries)`);
@@ -103,7 +103,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   const n = await page.$$eval('#todayEvents .ev', e => e.length);
   const foot = await page.$eval('#todayEvents .ev-foot', e => e.textContent).catch(() => '');
   check(n >= 8, `${name}: degrades to the item list without events[] (${n} rows)`);
-  check(/not in this wire file/.test(foot), `${name}: degraded state is stated`);
+  check(/Showing latest reports/.test(foot), `${name}: degraded state is stated`);
   check(errors.length === 0, `${name}: no page errors without events[] ${errors.join(' | ')}`);
   await ctx.close();
   // 3. feed fetch fails: honest empty state

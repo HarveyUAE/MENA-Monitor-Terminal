@@ -166,8 +166,7 @@
       `<span class="ev-sev s${sev}" role="img" aria-label="${esc(sevName)}" title="${esc(sevName + " (rule-based)")}">${sevText}</span>` +
       `<time class="ev-age" datetime="${esc(ev.last)}" title="${esc("Latest report " + clock(ev.last))}">${esc(ago(ev.last))}</time>` +
       `${title}` +
-      `<span class="ev-meta">${hit ? '<span class="ev-watch" title="Matches your watchlist">Watching</span>' : ""}${th}${countries}` +
-      `<span class="ev-mix" title="${esc("Grades of the " + reportCount + " in this event")}">${esc(ev.gradeMix || "")}</span></span>` +
+      `<span class="ev-meta">${hit ? '<span class="ev-watch" title="Matches your watchlist">Watching</span>' : ""}${th}${countries}</span>` +
       `<button type="button" class="ev-tg" aria-expanded="${open}" aria-label="${esc((open ? "Hide " : "Show ") + reportCount + " for " + ev.title)}" title="Reporting timeline">${n}<span aria-hidden="true">${open ? "−" : "⌄"}</span></button>` +
       `</div>${open ? detailHtml(ev) : ""}</li>`;
   }
@@ -176,7 +175,7 @@
     const tl = (Array.isArray(ev.timeline) ? ev.timeline : []).map((t) => {
       const u = safeUrl(t.url);
       const head = u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a>` : esc(t.title);
-      return `<li><time datetime="${esc(t.t)}">${esc(clock(t.t))}</time> <span class="ev-g">${esc(t.grade)}</span> <b>${esc(t.source)}</b> ${head}</li>`;
+      return `<li><time datetime="${esc(t.t)}">${esc(clock(t.t))}</time> <b>${esc(t.source)}</b> ${head}</li>`;
     }).join("");
     const more = (Number(ev.size) || 0) > (ev.timeline || []).length ? `<p class="ev-more">${(Number(ev.size) || 0) - (ev.timeline || []).length} more reports in this event.</p>` : "";
     const ents = (ev.entities || []).length ? `<p class="ev-ents"><b>Named:</b> ${(ev.entities || []).map(esc).join(", ")}</p>` : "";
@@ -259,9 +258,7 @@
     const w = watchlist();
     const rows = showAll ? events : events.slice(0, VISIBLE);
     const foot = [];
-    if (degraded) foot.push("Event grouping is not in this wire file yet. Showing the latest graded reports.");
-    else foot.push(`${events.length} events ranked by severity, source diversity and recency`);
-    if (asOf) foot.push("wire " + ago(asOf) + " ago");
+    if (degraded) foot.push("Showing latest reports.");
     const toggle = events.length > VISIBLE ? `<button type="button" data-ev-more>${showAll ? "Show fewer" : "Show " + (events.length - VISIBLE) + " more"}</button>` : "";
     const html = `<ul class="ev-list" aria-label="Top events">${rows.map((ev) => rowHtml(ev, w)).join("")}</ul>` +
       `<div class="ev-foot"><span>${esc(foot.join(" \u00b7 "))}</span>${toggle}</div>`;

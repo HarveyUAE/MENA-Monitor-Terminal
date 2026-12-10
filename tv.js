@@ -21,7 +21,6 @@
   const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
   const HLS_SRI = "sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni"; // sha384 of the exact pinned file
   const STORE_KEY = "menaTv.v1";
-  const STALE_MS = 12 * 36e5; // stream check older than this is shown as "dated"
 
   // Scope -> preferred channels (first usable wins) and the wire headlines that go with it.
   const SCOPES = {
@@ -186,7 +185,7 @@
   function linkButtons(name) {
     const c = info(name) || {};
     const a = [];
-    if (safeUrl(c.site)) a.push(`<a class="btn sm" href="${esc(c.site)}" target="_blank" rel="noopener noreferrer">Broadcaster site</a>`);
+    if (safeUrl(c.site)) a.push(`<a class="btn sm" href="${esc(c.site)}" target="_blank" rel="noopener noreferrer">Website</a>`);
     const y = ytLive(name);
     if (y) a.push(`<a class="btn sm" href="${esc(y)}" target="_blank" rel="noopener noreferrer">YouTube</a>`);
     return a.join("");
@@ -200,7 +199,7 @@
       return;
     }
     const mode = st.mode === "direct" && canHls(name) ? "direct stream" : "YouTube";
-    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button class="btn tv-play" type="button" ${playAttr}>Play muted</button><p class="tv-cover-msg">${esc(note || `Starts muted. ${mode === "YouTube" ? "YouTube loads only when you press play." : "Direct stream from the broadcaster."}`)}</p></div>`;
+    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
   }
   function startStage(box, name, onFail) {
     const c = info(name);
@@ -221,15 +220,14 @@
   function checkedChip(name) {
     const c = info(name);
     if (!c || !c.checkedAt) return "";
-    const old = Date.now() - Date.parse(c.checkedAt) > STALE_MS || c.stale;
-    return `<span class="tv-checked${old ? " dated" : ""}" data-tv-checked title="${esc(fmtChecked(c.checkedAt))}">${old ? "Dated: checked " : "Checked "}${esc(age(c.checkedAt))} ago</span>`;
+    return ""; // per-channel check times are retired; the footnote carries the only freshness cue
   }
   function directTitle() {
     const n = names().filter(canHls);
     return n.length ? `Opt-in. Direct streams are offered only for ${n.join(", ")}.` : "Opt-in. No channel offers a direct stream right now.";
   }
   function modeToggle() {
-    return `<div class="tv-modes" role="group" aria-label="Playback source"><button class="btn sm" type="button" data-tv-mode="youtube" aria-pressed="${st.mode === "youtube"}">YouTube embed</button><button class="btn sm" type="button" data-tv-mode="direct" aria-pressed="${st.mode === "direct"}" title="${esc(directTitle())}">Direct stream (opt-in)</button></div>`;
+    return `<div class="tv-modes" role="group" aria-label="Playback source"><button class="btn sm" type="button" data-tv-mode="youtube" aria-pressed="${st.mode === "youtube"}">YouTube</button><button class="btn sm" type="button" data-tv-mode="direct" aria-pressed="${st.mode === "direct"}" title="${esc(directTitle())}">Direct</button></div>`;
   }
   function chanOptions(sel) {
     const by = {};
@@ -310,7 +308,7 @@
     if (!st.feed) { h.innerHTML = `<h3 class="tv-h">Latest ${esc(sc.label)} headlines</h3><p class="empty">Wire headlines are not available.</p>`; return; }
     const rows = itemsForScope();
     h.innerHTML = `<h3 class="tv-h">Latest ${esc(sc.label)} headlines</h3>` + (rows.length
-      ? `<ul class="tv-hl">${rows.map((x) => `<li><a href="${esc(safeUrl(x.url) ? x.url : "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))}${x.grade ? ` · ${esc(x.grade)}` : ""} · ${esc(age(x.t))}</span></li>`).join("")}</ul>`
+      ? `<ul class="tv-hl">${rows.map((x) => `<li><a href="${esc(safeUrl(x.url) ? x.url : "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))} · ${esc(age(x.t))}</span></li>`).join("")}</ul>`
       : `<p class="empty">No ${esc(sc.label)} headlines in the current wire.</p>`);
   }
   function renderCardLead() {
@@ -323,11 +321,8 @@
       el.innerHTML = `<h3 class="tv-h">Now leading</h3><p class="empty">No automated lead-story note for this channel.</p>`;
       return;
     }
-    const asOf = d.asOf || st.desk.asOf || "";
-    const chip = window.MenaProv?.chip ? window.MenaProv.chip({ kind: "automated", asOf, pipeline: "desk routine" })
-      : `<span data-prov="automated">Automated${asOf ? " · " + esc(String(asOf).slice(0, 10)) : ""}</span>`;
     const t = safeUrl(lead.url) ? `<a href="${esc(lead.url)}" target="_blank" rel="noopener noreferrer">${esc(lead.lead)}</a>` : esc(lead.lead);
-    el.innerHTML = `<h3 class="tv-h">Now leading ${chip}</h3><p>${t}</p>`;
+    el.innerHTML = `<h3 class="tv-h">Now leading</h3><p>${t}</p>`;
   }
   function setCardChannel(name, { manual = false } = {}) {
     if (!name) return;
@@ -365,7 +360,6 @@
         <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span></div>
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
-        <p class="note tv-note" id="tvWallNote"></p>
       </section>
       <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
         <div class="ch"><h2 id="tvDirTitle">Channel directory</h2><span class="tv-count" id="tvDirCount"></span></div>
@@ -378,11 +372,11 @@
   function renderWallBar() {
     const b = $("tvWallBar");
     if (!b) return;
-    b.innerHTML = `${modeToggle()}<button class="btn sm" type="button" id="tvPlayAll">Play all (muted)</button><button class="btn sm" type="button" id="tvStopAll">Stop all</button><button class="btn sm" type="button" id="tvResetSlots">Reset to default four</button>`;
+    b.innerHTML = `${modeToggle()}<button class="btn sm" type="button" id="tvPlayAll">Play all</button><button class="btn sm" type="button" id="tvStopAll">Stop all</button><button class="btn sm" type="button" id="tvResetSlots">Reset</button>`;
   }
   function renderWallScopeNote() {
     const s = $("tvWallScope");
-    if (s) s.textContent = `Scope: ${(SCOPES[st.scope] || SCOPES.all).label}`;
+    if (s) s.textContent = (SCOPES[st.scope] || SCOPES.all).label;
   }
   function renderSlotStage(i) {
     const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
@@ -411,7 +405,6 @@
       </div>`;
     }).join("");
     st.slots.forEach((_, i) => renderSlotStage(i));
-    $("tvWallNote").textContent = `Embeds use the official YouTube player (youtube-nocookie.com) and start muted, only after you press play. Direct streams are opt-in and available only for ${names().filter(canHls).join(", ") || "no channels right now"}. Stream status checked ${st.tv?.updated ? fmtChecked(st.tv.updated) : "n/a"}.`;
     renderDirectory();
   }
   function renderDirectory() {
@@ -421,7 +414,7 @@
     $("tvDirCount").textContent = all.length ? `${all.length} channels` : "";
     t.innerHTML = `<thead><tr><th scope="col">Channel</th><th scope="col">Language</th><th scope="col">Ownership / funding</th><th scope="col">Stream</th><th scope="col"></th></tr></thead><tbody>${all.map((n) => {
       const c = info(n);
-      const status = canEmbed(n) ? `Embeddable${c.live ? ", live" : ""}${canHls(n) ? ", direct stream available" : ""}` : c.linkOnly ? "Link-out only" : c.embeddable === false ? "Embedding disabled" : "No live embed verified";
+      const status = canEmbed(n) ? `Live${canHls(n) ? " · direct" : ""}` : c.linkOnly || c.embeddable === false ? "Link only" : "Not live";
       return `<tr><th scope="row">${esc(n)}<div class="tv-slotname">${esc(SLOT_LABEL[c.slot] || "")}</div></th><td>${esc(c.lang || "")}</td><td>${ownership(n)}<div class="tv-persp">${esc(c.perspective || "")}</div></td><td>${esc(status)}<div>${checkedChip(n)}</div></td><td class="tv-act">${canEmbed(n) ? `<button class="btn sm" type="button" data-tv-wallpick="${esc(n)}">Add to wall</button>` : ""}${linkButtons(n)}</td></tr>`;
     }).join("")}</tbody>`;
   }

@@ -11,14 +11,14 @@
   const ensureImplications = () => {
     if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
     const tag = document.createElement("script");
-    tag.src = "implications.js?v=20261202d";
+    tag.src = "implications.js?v=20261210d";
     tag.onerror = () => tag.remove();
     document.head.append(tag);
   };
   const voiceText = text => window.MenaImplications?.voice ? window.MenaImplications.voice(text) : String(text ?? "");
   const scopePositions = {hormuz:[56.3,26.3], redsea:[39.5,19], sanctions:[49.2,31]};
   const windows = {"24h":24, "72h":72, "7d":168};
-  const evidenceLabel = {official:"Official record", corroborated:"Multiple identified origins", multiple:"Multiple publications", single:"Single publication"};
+  const evidenceLabel = {official:"Official record"};
   const sourceLabels = {ok:"Checked", retained:"Previous data retained", unavailable:"Unavailable"};
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const dateFormat = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
@@ -113,15 +113,7 @@
         a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "",
       ].filter(Boolean).join(" · ");
     };
-    const provChip = a => {
-      const model = a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "";
-      const asOf = Number.isFinite(Date.parse(a.generatedAt)) ? a.generatedAt : "";
-      try {
-        if (window.MenaProv?.chip) return window.MenaProv.chip({kind:"automated", asOf, pipeline:methodLabel(a), model,
-          method:"Assessment drafted by an automated routine from the cited reports; not reviewed by a person."});
-      } catch {}
-      return `<span class="impl-chip" data-prov="automated" title="${esc(methodLabel(a)+(model?" ("+model+")":""))}">Automated</span>`;
-    };
+    const provChip = () => ""; // visible provenance chips are retired; see Methodology
     function eventClocks(event) {
       const material = Date.parse(event.materialReportAt);
       const leadTime = Date.parse(event.publishedAt);
@@ -243,13 +235,16 @@
         delayed ? `snapshot ${ageText(Math.round(age/6e4))} old` : "",
         loadFailed ? "latest check failed" : "",
       ].filter(Boolean);
-      return {relevant, limited, text:snapshot ?
+      return {relevant, limited, down:snapshot ? relevant.length>0 && healthy.length===0 : loadFailed, text:snapshot ?
         `${limited?"Limited coverage: "+reasons.join(", "):"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
         loadFailed ? "Coverage unavailable" : "Checking coverage…"};
     }
-    function showCoverage(element, {limited, text}) {
+    function showCoverage(element, {limited, down}) {
+      /* Feed counts and check times are not shown; only a total outage says anything. */
       element.dataset.level = limited ? "limited" : "normal";
-      element.textContent = text;
+      element.textContent = down ? "Developments unavailable" : "";
+      const wrap = element.parentElement;
+      if (wrap?.classList.contains("watch-feed-meta")) wrap.hidden = !element.textContent;
     }
     function renderHormuz() {
       const panel = byId("riskHormuz");
@@ -260,10 +255,8 @@
       const history = [...(corridor?.history || [])].sort((a,b) => String(b.d).localeCompare(String(a.d)));
       const latest = history[0];
       const transits = (snapshot?.transits?.sources || []).filter(row => row.value && row.unit && validUrl(row.url));
-      const assessed = snapshot?.updated || snapshot?.asOf;
-      const overdue = Date.now() - Date.parse(assessed) > 7 * 36e5;
       rendering(panel, corridor ? `
-        <p><strong>Automated status · ${esc(corridor.ladder || corridor.status || "Unavailable")}</strong> · Assessed ${esc(date(assessed, assessed?.length === 10 ? "day" : undefined))}${overdue ? " · assessment overdue" : ""}</p>
+        <p><strong>Status: ${esc(corridor.ladder || corridor.status || "Unavailable")}</strong></p>
         ${corridor.figure ? `<p>${esc(corridor.figure)}</p>` : ""}
         <details${expanded?" open":""}><summary>Transit observations and sources</summary>
         ${latest ? `<p>Latest status on record · ${esc(date(latest.d, "day"))} · ${esc(latest.level)}. ${esc(latest.why || "")} ${latest.url ? evidenceLink("Source", latest.url) : ""}</p>` : ""}
@@ -294,7 +287,7 @@
         const lead = primary(ev);
         return `<li><a href="${window.MenaBriefings.situationHref(ev.id)}" data-watch-event="${esc(ev.id)}" class="watch-event">
           <span class="watch-event-title">${sourceTitle(lead || ev)}</span>
-          <span class="watch-event-meta"><span class="watch-evidence" data-evidence="${esc(ev.status)}">${esc(evidenceLabel[ev.status] || "Report")}</span><span>${esc(lead?.publisher || scopeNames[ev.scope])}</span>
+          <span class="watch-event-meta">${evidenceLabel[ev.status] ? `<span class="watch-evidence" data-evidence="${esc(ev.status)}">${esc(evidenceLabel[ev.status])}</span>` : ""}<span>${esc(lead?.publisher || scopeNames[ev.scope])}</span>
           <time>${esc(date(ev.publishedAt,ev.precision))}</time></span></a></li>`;
       }).join("")}</ul>` : `<p class="empty">${snapshot ? health.limited ? "No matching developments in the available coverage." : "No developments found in the selected window." : loadFailed ? "Developments could not be loaded." : "Loading developments…"}</p>`);
     }
@@ -338,13 +331,12 @@
         return `<a class="sit-row" data-news-key="${esc(ev.id)}" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
           <span class="sit-row-title">${sourceTitle(lead || ev)}</span>
           <span class="sit-meta"><span>${esc(scopeNames[ev.scope])}</span><span>${ev.clockLabel==="Notice record created"?"Notice ":""}${esc(date(ev.publishedAt,ev.precision))}</span>
-          <span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span><span>${ev.reports.length} linked ${ev.reports.length===1?"record":"records"}</span></span>
+          ${evidenceLabel[ev.status] ? `<span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span>` : ""}${ev.reports.length>1 ? `<span>${ev.reports.length} records</span>` : ""}</span>
         </a>`;
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
       const a=current && insightFor(current);
-      byId("sitInsightAge").textContent = a ? methodLabel(a) : "";
-      rendering(byId("sitInsight"), current ? `<div class="sit-meta" style="margin:0 0 .55rem">${esc(preparedText(a))}</div>
-        ${assessmentText(current,false)}<div class="impl-slot" data-impl-event="${esc(current.id)}"></div><a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
+      byId("sitInsightAge").textContent = "";
+      rendering(byId("sitInsight"), current ? `${assessmentText(current,false)}<div class="impl-slot" data-impl-event="${esc(current.id)}"></div><a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
         '<p class="mute">Select a development to see its evidence and implications.</p>');
       const slot = current && byId("sitInsight").querySelector("[data-impl-event]");
       if (slot && !slot._implInput) {
@@ -488,7 +480,7 @@
             const material=event.reports.find(row=>row.publishedAt===event.materialReportAt);
             return {
               id:event.id, title:event.title, language:lead?.language, publisher:lead?.publisher,
-              evidence:evidenceLabel[event.status] || "Reporting",
+              evidence:evidenceLabel[event.status] || "",
               timeLabel:event.clockLabel==="Notice record created"?"Notice created":"Published",
               time:date(event.publishedAt,event.precision),
               firstSeenAt:event.firstSeenAt, updatedAt:event.updatedAt, materialReportAt:event.materialReportAt,

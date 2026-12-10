@@ -182,8 +182,7 @@
     manager.id="watchlistManager";
     manager.className="card wl-manager";
     manager.setAttribute("aria-labelledby","wlTitle");
-    manager.innerHTML=`<header class="wl-head"><h2 id="wlTitle">My watchlist</h2>
-        <p class="wl-note">Countries, theatres, chokepoints and keywords you follow. Saved on this browser. Hits show on Today and are highlighted in the wire.</p></header>
+    manager.innerHTML=`<header class="wl-head"><h2 id="wlTitle">My watchlist</h2></header>
       <div class="wl-body"><div id="wlChips" class="wl-chips"></div>
         <form class="wl-form" id="wlForm" autocomplete="off">
           <label class="wl-label" for="wlInput">Add to watchlist</label>
@@ -210,7 +209,7 @@
       const w=window.MenaWatchlist.get();
       const chips=window.MenaWatchlist.groups.filter(g=>w[g].length).map(g=>`<div class="wl-group"><span class="wl-group-name">${window.MenaWatchlist.labels[g]}</span>
         <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><span>${esc(window.MenaWatchlist.label(g,v))}</span><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
-      const html=chips || '<p class="wl-empty">Nothing on your watchlist yet. Add a country, theatre, chokepoint or keyword to see matching developments on Today.</p>';
+      const html=chips || '<p class="wl-empty">Nothing followed yet.</p>';
       const box=manager.querySelector("#wlChips");
       if (box.innerHTML!==html) box.innerHTML=html;
     }
@@ -299,7 +298,7 @@
       const material=changed && !newEvent && row.material && row.material.title!==row.title ? row.material : null;
       const source=row.publisher ? `<span>${esc(row.publisher)}</span>` : "";
       return `<li><a href="${esc(href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(row.title)}</a>
-        <div class="following-meta"><span>${esc(row.evidence)}</span>${source}<span>${esc(row.timeLabel)} ${esc(row.time)}</span>${update}</div>
+        <div class="following-meta">${row.evidence?`<span>${esc(row.evidence)}</span>`:""}${source}<span>${esc(row.timeLabel)} ${esc(row.time)}</span>${update}</div>
         ${material?`<p class="following-material">Latest material report · ${esc(material.publisher)} <span dir="auto"${material.language==="ar"?' lang="ar"':''}>${esc(material.title)}</span></p>`:""}</li>`;
     }
 
@@ -310,11 +309,11 @@
       const visible=unreadOnly ? [...changes].sort((a,b)=>activityAt(b)-activityAt(a)) : rows;
       const showAll=expanded.has(id);
       const message=data.checkedAt ?
-        data.limited?"Recent results reflect limited source coverage.":"No developments in the tracked window." :
+        "No developments in the tracked window." :
         data.failed?"Source data is temporarily unavailable.":"Checking source coverage…";
       return `<section class="card following-topic" aria-labelledby="following-${id}">
         <header class="following-topic-head"><div><h2 id="following-${id}">${esc(topics[id].name)}</h2>
-          <p class="following-meta" data-level="${data.limited?"limited":"normal"}">${esc(data.coverage)}</p></div>
+          <p class="following-meta" data-level="${data.limited?"limited":"normal"}">${data.failed&&!data.checkedAt?"Developments unavailable":""}</p></div>
           ${followButton(id)}</header>
         <p class="following-review">${reviewed?`<strong>${changes.length} ${changes.length===1?"update":"updates"}</strong> since ${esc(clockText(reviewed))}`:
           "First review · showing the last seven days"}</p>
@@ -352,7 +351,7 @@
       let html;
       if (savedTab()) {
         html=`<section class="card following-saved"><div class="pad">
-          <h2>Saved briefings</h2><p class="note">Saved on this browser. Coverage links are available while the underlying event is retained.</p>
+          <h2>Saved briefings</h2>
           ${state.saved.length?`<ul class="following-events">${state.saved.map(row=>`<li class="following-saved-row">
             <div><a href="${esc(row.href)}" dir="auto"${row.language==="ar"?' lang="ar"':''}>${esc(row.title)}</a>
               <div class="following-meta"><span>${esc(row.scope)}</span><span>Saved ${esc(clockText(row.savedAt))}</span></div></div>
@@ -368,7 +367,7 @@
               <button type="button" class="btn sm" data-follow-filter="all" aria-pressed="${!unreadOnly}">Latest</button>
               <button type="button" class="btn sm" data-follow-filter="new" aria-pressed="${unreadOnly}">Since last review</button>
             </div>${selected.map(id=>topicCard(id,state.topics[id])).join("")}`:
-            '<p class="empty">Follow a topic to see its recent developments and track changes between visits.</p>'}
+            ''}
           </div>
           ${available.length?`<section class="card following-discover"><div class="pad"><h2>${selected.length?"More topics":"Topics to follow"}</h2>
             <ul class="following-events">${available.map(id=>`<li class="following-saved-row"><div><strong>${esc(topics[id].name)}</strong>

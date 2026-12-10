@@ -66,15 +66,8 @@
   const deskRow = (desk, name, id) => deskRows(desk, name).find(r => r?.[0] === id)?.[1];
 
   /* ---------- provenance ---------- */
-  function chip(kind, asOf) {
-    const iso = isoDay(asOf) || "";
-    const label = kind === "official" ? "Official record" : "Automated" + (iso ? " · " + dayText(iso) : "");
-    try {
-      const html = window.MenaProv?.chip?.({ kind, asOf: iso || asOf });
-      if (typeof html === "string" && html.trim()) return html;
-    } catch { /* fall through to plain text */ }
-    return `<span class="chg-prov" data-prov-chip="${kind}">${esc(label)}</span>`;
-  }
+  /* Visible "Automated · date" chips are retired; rows keep data-prov and the digest keeps plainProv(). */
+  function chip() { return ""; }
   const plainProv = (kind, asOf) => (kind === "official" ? "Official record" : "Automated" + (isoDay(asOf) ? " · " + dayText(asOf) : ""));
 
   /* ---------- current state ---------- */
@@ -478,7 +471,7 @@
         body = `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>${items.length > COLLAPSED_ROWS
           ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
-      const note = items.length ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
+      const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
       const gaps = S.cur.meta.situationLoaded ? "" : '<p class="chg-note chg-warn">Primary records (UKMTO, OFAC) did not load, so they are not in this comparison.</p>';
       html = headerHtml(items.length) + note + gaps + body;
     }
@@ -551,15 +544,15 @@
       const total = hits.wire.length + hits.reg.length + hits.moves.length + topicRows.length;
       const rows = topicRows.map(event => `<li class="wl-hit" data-kind="topic"><span class="chg-type">Topic</span>
         <a href="${esc(window.MenaBriefings?.situationHref(event.id) || "#following")}">${esc(event.title)}</a>
-        <span class="chg-meta">${esc(event.evidence)}</span></li>`);
+        ${event.evidence ? `<span class="chg-meta">${esc(event.evidence)}</span>` : ""}</li>`);
       for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
         ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);
       for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(safeExt(r.url) || "#brief")}"${safeExt(r.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
       for (const { x, hits: h } of hits.wire.slice(0, 8)) rows.push(`<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
-        <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t))}</span>${x.grade ? `<span class="chg-grade">${esc(x.grade)}</span>` : ""}</span></li>`);
+        <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t))}</span></span></li>`);
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
         <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
-        ${following ? `<div class="wl-starters">${initial ? '<p class="chg-note">Follow a topic to see matching updates here.</p>' : ""}
+        ${following ? `<div class="wl-starters">${initial ? '<p class="chg-note">Follow a topic:</p>' : ""}
           <ul class="wl-list wl-list-inline" aria-label="Topics to follow">${Object.entries(WATCH_TOPICS).map(([id, label]) =>
           `<li>${following.topicButton(id, label)}</li>`).join("")}</ul></div>` : ""}
         ${chips ? `<ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>` : ""}

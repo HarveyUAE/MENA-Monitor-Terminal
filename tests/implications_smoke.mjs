@@ -51,7 +51,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
       const root = document.querySelector('#eventImplications');
       const q = s => [...root.querySelectorAll(s)];
       return {
-        auto: root.querySelector('[data-prov="automated"]') && /Automated/.test(root.innerText),
+        auto: !!root.querySelector('[data-prov="automated"]') && !/Automated/.test(root.innerText),
         indicators: q('.impl-ind').length, indLinks: q('.impl-ind a[href^="https://"]').length,
         statuses: q('.impl-dot').map(d => d.dataset.status),
         exposed: q('[data-impl="exposed"] .impl-cc').length,
@@ -61,7 +61,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
         scrollW: document.documentElement.scrollWidth, innerW: innerWidth,
       };
     });
-    check(H.auto, `${name}: block carries an Automated provenance chip`);
+    check(H.auto, `${name}: block keeps data-prov and shows no Automated chip`);
     check(H.indicators >= 1 && H.indLinks >= 1, `${name}: >=1 linked scenario indicator with a source link (${H.indicators}/${H.indLinks})`);
     check(H.statuses.includes('red') || H.statuses.includes('amber'), `${name}: indicator status is shown (${H.statuses.join(',')})`);
     check(H.exposed >= 1, `${name}: exposed countries listed (${H.exposed})`);
@@ -76,7 +76,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
     await page.goto(BASE + 'index.html#situation/hormuz/7d', {waitUntil:'domcontentloaded'});
     await page.waitForSelector('#sitInsight [data-implications="ready"]', {timeout:30000}).catch(() => {});
     check(await page.locator('#sitInsight [data-implications="ready"] .impl-row').count() >= 3, `${name}: situation panel shows the compact block`);
-    check(/Automated/.test(await page.locator('#sitInsightAge').innerText()), `${name}: assessment is labelled Automated`);
+    check((await page.locator('#sitInsightAge').innerText()).trim() === '', `${name}: assessment age label is empty`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 2).join(' | ')}`);
     await ctx.close();
   }
