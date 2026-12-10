@@ -1,58 +1,62 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T23:30:51Z",
- "expiresAt": "2026-12-10T02:30:51Z",
+ "generatedAt": "2026-12-10T00:30:42Z",
+ "expiresAt": "2026-12-10T03:30:42Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Coalition Talks Advance Ahead of Confidence Vote",
+   "headline": "Israeli Coalition Expands Ahead of Vote Amid West Bank Tensions",
    "what": {
-    "text": "BBC News reports Gadi Eisenkot agreed on a coalition deal ahead of a scheduled vote to succeed Benjamin Netanyahu, while The Times of Israel reports the military bolstered forces along the Syria border.",
+    "text": "BBC News reported that Gadi Eisenkot agreed to a deal with an ultra-Orthodox party to expand his coalition ahead of a parliamentary vote.",
+    "refs": [
+     5
+    ]
+   },
+   "why": {
+    "text": "If confirmed, Eisenkot's pledged crackdown on settler groups could test coalition stability and impact security across the West Bank, per Bloomberg.",
     "refs": [
      4,
      5
     ]
    },
-   "why": {
-    "text": "A change in leadership could alter Israel's handling of West Bank settler violence and northern border security if the incoming government faces immediate regional frictions.",
-    "refs": [
-     3,
-     5
-    ]
-   },
    "watch": {
-    "text": "The parliamentary confidence vote scheduled for Thursday will test whether Eisenkot secures the simple majority required to form a new government.",
+    "text": "The parliamentary confidence vote scheduled for Thursday to succeed Benjamin Netanyahu, reported by BBC News.",
     "refs": [
-     4
+     5
     ]
    }
   },
   "markets": {
-   "headline": "US Moves to Secure Gulf Crude Shipments Amid Tanker Attacks",
+   "headline": "US Engages Commodity Traders to Protect Gulf Oil Outflows",
    "what": {
-    "text": "OilPrice reports Washington is asking commodity traders to boost crude outflow from the Middle East amid Strait of Hormuz attacks, as Bloomberg reports oil prices steadied on robust overall supply.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "why": {
-    "text": "If maritime attacks persist, commercial transit through the waterway could face rising freight and insurance burdens unless trader cooperation and security measures mitigate shipping risks.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Further US Department of Energy guidance on trader partnerships or additional shipping sanctions notices will test the feasibility of sustaining regional crude flows.",
+    "text": "OilPrice reported the US is seeking trader assistance to maintain Middle East crude flows amid tanker strikes in the Strait of Hormuz cited by Bloomberg.",
     "refs": [
      1,
      2
+    ]
+   },
+   "why": {
+    "text": "If commercial logistics adapt, supply flows may stabilize even as persistent US economic pressure on Iran risks further maritime friction, per Al Jazeera.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Official statements from Iran's oil ministry regarding Gulf shipments and US export enforcement, as monitored by Middle East Eye.",
+    "refs": [
+     3
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue?traffic_source=rss",
+   "title": "Iran war live: Rubio says economic pressure against Iran will continue",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-10T00:00:00Z"
+  },
   {
    "url": "https://www.bloomberg.com/news/articles/2026-12-09/latest-oil-market-news-and-analysis-for-dec-10",
    "title": "Latest Oil Market News and Analysis for Dec. 10",
@@ -66,10 +70,10 @@
    "publishedAt": "2026-12-09T23:00:00Z"
   },
   {
-   "url": "https://www.hellenicshippingnews.com/us-sanctions-iran-oil-shipping-network-in-ongoing-economic-pressure-campaign/",
-   "title": "US sanctions Iran oil shipping network in ongoing economic pressure campaign",
-   "publisher": "Hellenic Shipping News",
-   "publishedAt": "2026-12-09T22:00:49Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-oil-chief-dismisses-us-remarks-irans-oil-fantasies",
+   "title": "Iranian oil minister calls US remarks on Iran’s oil ‘fantasies’",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-09T22:13:18Z"
   },
   {
    "url": "https://www.bloomberg.com/graphics/2026-israeli-settlers-west-bank/",
@@ -82,12 +86,6 @@
    "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
    "publisher": "BBC News",
    "publishedAt": "2026-12-09T21:41:34Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONVdjbUxhM3ljcVpyZ0xVenJMbm53dXE3UGczUDd4cWo3Y3Vha2hjMFhORnFfR1JyMnBLUkJRRTRpYUQ2V2RGTWF4cVB4MFlrbHpkZEFralN4a2kzbVAxSTl6S2xhZ0dfaW5vbk52c2otdklQcnlHdVlrZUFpUnRXNjJCZVJBcFZqVVNBZHZYTTJyTU1CV3QyUVJiUVRZUTFqMFNqS2Rjbmg0THBYcXgwTmlvbFJiN09rVmZoSmFqUnZtYVZ0?oc=5",
-   "title": "IDF says bolstering forces on Syria border, searching to ‘rule out an infiltration’",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-09T21:04:16Z"
   }
  ]
 }
