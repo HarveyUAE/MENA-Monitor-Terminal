@@ -2,7 +2,7 @@ FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 MENA_SITUATION_STATE=/data
 RUN mkdir /data && chown 65532:65532 /data
-COPY scripts/atomic_io.py scripts/fetch_feeds.py scripts/event_monitor.py scripts/situation_service.py scripts/
+COPY scripts/atomic_io.py scripts/safe_http.py scripts/fetch_feeds.py scripts/event_monitor.py scripts/situation_service.py scripts/
 COPY scripts/gazetteer.json scripts/
 COPY data/situation*.json data/
 USER 65532:65532
