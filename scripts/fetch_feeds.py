@@ -1193,6 +1193,37 @@ def source_type(item):
 GENERIC_TOKENS = frozenset("""iran iranian israel israeli saudi gulf middle east yemen syria lebanon iraq egypt sudan libya turkey
 oil gas war says said""".split())
 
+ISRAELI_POLITICS = re.compile(r"\b(?:Israel(?:i)?|Knesset|Eisenkot|Netanyahu)\b", re.I)
+GOVERNMENT_VOTE = re.compile(
+    r"\bconfidence vote\b|\bvote of confidence\b|"
+    r"\bvote[sd]? (?:on|to (?:install|approve))\b.{0,70}\b(?:new |minority )?government\b|"
+    r"\b(?:parliament|Knesset) (?:backs?|approves?|rejects?)\b.{0,65}\bgovernment\b|"
+    r"\b(?:vote[sd]?|debates?)\b.{0,75}\b(?:replace|oust(?:ing)?|unseat)\w*\s+(?:Benjamin\s+)?Netanyahu\b|"
+    r"\b(?:replace|oust|unseat)\s+(?:Benjamin\s+)?Netanyahu\b.{0,45}\b(?:Knesset |parliamentary )vote\b|"
+    r"\b(?:Eisenkot|new (?:Israeli )?(?:government|prime minister))\b.{0,45}\b(?:sworn in|swearing-in)\b",
+    re.I,
+)
+VOTE_RESULT = re.compile(
+    r"\b(?:wins?|loses?|won|lost|passes?|fails?|passed|failed)\s+(?:(?:a|the|its|his)\s+)?(?:confidence vote|vote of confidence)\b|"
+    r"\b(?:parliament|Knesset) (?:approves?|approved|rejects?|rejected)\b.{0,65}\bgovernment\b|"
+    r"\b(?:Eisenkot|new (?:Israeli )?(?:government|prime minister)) (?:is |was )?sworn in\b",
+    re.I,
+)
+VOTE_PROSPECT = re.compile(
+    r"\b(?:if|could|would|may|might|expected|ahead of|set to|poised|seeks?|what happens|whether|before|when|not|never)\b|\?",
+    re.I,
+)
+
+
+def israeli_government_vote(item):
+    """Identify reporting on the investiture itself and distinguish a reported result."""
+    title = item.get("title", "")
+    if item.get("label") == "analysis" or ANALYSIS_TITLE.search(title):
+        return 0
+    if not (ISRAELI_POLITICS.search(title) and GOVERNMENT_VOTE.search(title)):
+        return 0
+    return 2 if VOTE_RESULT.search(title) and not VOTE_PROSPECT.search(title) else 1
+
 
 def _idf_table(items):
     df = {}
@@ -1213,11 +1244,16 @@ def cluster_events(items, window_hours=30):
     clusters, by_story = [], {}
     for x in sorted(items, key=grade_rank):
         sid = x.get("story")
-        cl = by_story.get(sid) if sid else None
-        if cl is None and len(x["_toks"]) >= 3:
+        vote = x["_government_vote"]
+        cl = by_story.get(sid) if sid and not vote else None
+        if vote:
+            cl = next((c for c in clusters if c["government_vote"]
+                       and all(abs((m["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600
+                               for m in c["members"])), None)
+        if not vote and cl is None and len(x["_toks"]) >= 3:
             best, best_sim = None, 0.0
             for c in clusters:
-                if not (x["_toks"] & c["toks"]):
+                if c["government_vote"] or not (x["_toks"] & c["toks"]):
                     continue
                 if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
                     continue
@@ -1234,12 +1270,13 @@ def cluster_events(items, window_hours=30):
                         best, best_sim = c, sim
             cl = best
         if cl is None:
-            cl = {"members": [], "toks": set(), "theatre": x.get("theatre"), "countries": set()}
+            cl = {"members": [], "toks": set(), "theatre": x.get("theatre"),
+                  "countries": set(), "government_vote": bool(vote)}
             clusters.append(cl)
         cl["members"].append(x)
         cl["toks"] |= x["_toks"]
         cl["countries"] |= set(x.get("countries") or [])
-        if sid:
+        if sid and not vote:
             by_story[sid] = cl
     for c in clusters:
         first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
@@ -1264,6 +1301,8 @@ def build_events(clusters, now, limit=MAX_EVENTS):
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
         lead = min(members, key=lambda m: (grade_rank(m), m["_ts"]))
+        if c["government_vote"]:
+            lead = min(members, key=lambda m: (-m["_government_vote"], grade_rank(m), -m["_ts"].timestamp()))
         sources = []
         for m in sorted(members, key=grade_rank):
             s = (m.get("source") or "").replace(gn, "")
@@ -1274,7 +1313,15 @@ def build_events(clusters, now, limit=MAX_EVENTS):
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
         grade_factor = {0: 1.2, 1: 1.0}.get(best, 0.85)
-        score = sev * (1 + 0.5 * math.log2(len(sources) or 1)) * (0.5 ** (age_h / 24)) * grade_factor
+        diversity = len(sources)
+        weight = sev
+        if c["government_vote"]:
+            # Investiture can change regional policy even before the result. Count syndication once.
+            origins = {m.get("reportingOrigin") or m.get("source", "").replace(gn, "") for m in members}
+            diversity = min(4, len(origins - {""}))
+            if diversity >= 2 and age_h < 12:
+                weight = max(weight, 4 if lead["_government_vote"] == 2 else 3.5)
+        score = weight * (1 + 0.5 * math.log2(diversity or 1)) * (0.5 ** (age_h / 24)) * grade_factor
         tally = lambda f: [k for k, _ in sorted(
             ((k, sum(1 for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v == k))
              for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
@@ -1302,7 +1349,8 @@ def build_events(clusters, now, limit=MAX_EVENTS):
             "sources": sources[:12],
             "items": [m["url"] for m in members][:20],
             "timeline": [{"t": m["t"], "source": m.get("source", "").replace(gn, ""), "grade": m.get("grade") or "C3",
-                          "title": m.get("title", ""), "url": m.get("url", "")} for m in members][:6],
+                          "title": m.get("title", ""), "url": m.get("url", "")}
+                         for m in (members[-6:] if c["government_vote"] else members[:6])],
             "score": round(score, 3),
         })
     events.sort(key=lambda e: (-e["score"], e["first"]))
@@ -1319,11 +1367,13 @@ def enrich(items, now, gaz=None):
         x["countries"], x["entities"] = countries, entities
         x["sourceType"] = source_type(x)
         x["severity"] = severity_of(title, summary, x.get("theatre", ""), x.get("label", ""), x.get("grade", ""))
+        x["_government_vote"] = israeli_government_vote(x)
     clusters = cluster_events(items)
     events = build_events(clusters, now)
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
+        x.pop("_government_vote", None)
     return events
 
 
