@@ -2,36 +2,39 @@
  "version": 1,
  "entries": {
   "294c5e193ef686586d18": {
-   "evidenceVersion": "009d744ea820f7e10c1d",
-   "generatedAt": "2026-12-05T10:44:07Z",
+   "evidenceVersion": "9a7faff866e5dd6c325e",
+   "generatedAt": "2026-12-11T10:26:28Z",
    "model": "google/gemini-flash-latest",
    "what": {
-    "text": "Iran's Revolutionary Guards navy stated that three oil tankers struck naval mines in the Strait of Hormuz since Thursday night, causing explosions and fires that halted their journeys, according to gCaptain and The National.",
+    "text": "The National reports that the IRGC stated three oil tankers hit naval mines in the Strait of Hormuz.",
     "refs": [
-     "7b8f571f74556f6a9717",
-     "120485f7f64432eb6caf"
+     "7b8f571f74556f6a9717"
     ]
    },
    "why": {
-    "text": "Reported mine strikes in the Strait of Hormuz could disrupt commercial navigation, raise maritime transit risks, and impact regional crude shipping flows.",
+    "text": "Reports of naval mines in the Strait of Hormuz could disrupt commercial maritime traffic, inflate war risk insurance rates, and heighten energy supply risks.",
     "refs": [
-     "120485f7f64432eb6caf"
+     "7b8f571f74556f6a9717"
     ]
    },
    "watch": {
-    "text": "Watch for independent confirmation of the affected vessels, damage assessments, or maritime security advisories for the Strait of Hormuz.",
+    "text": "Watch for independent verification from maritime security monitoring bodies or tanker operators regarding vessel damage.",
     "refs": []
    },
    "implications": {
     "scenario": "iran",
-    "deskAsOf": "5 Dec 2026",
+    "deskAsOf": "11 Dec 2026",
     "countries": [
-     "IR"
+     "IR",
+     "BH",
+     "IQ",
+     "KW",
+     "QA"
     ],
     "note": {
-     "text": "The report that three tankers were damaged by naval mines in the strait directly relates to tracking tanker strikes in Hormuz, as cited by gCaptain [120485f7f64432eb6caf].",
+     "text": "The IRGC's claim directly impacts the tally of tankers struck in the Strait of Hormuz [7b8f571f74556f6a9717].",
      "refs": [
-      "120485f7f64432eb6caf"
+      "7b8f571f74556f6a9717"
      ]
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
@@ -1715,6 +1718,41 @@
      ]
     },
     "indicator": "Gulf crude exports (Kpler)"
+   }
+  },
+  "21072dc5c2d71fbcd3b8": {
+   "evidenceVersion": "4a296aef5c369813411f",
+   "generatedAt": "2026-12-11T10:26:28Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported that a Company Security Officer stated a tanker was approached by a small skiff carrying five persons in the Gulf of Aden.",
+    "refs": [
+     "68f1a96fb0d4b892cd6a"
+    ]
+   },
+   "why": {
+    "text": "Small skiff approaches on commercial tankers in the Gulf of Aden could indicate security threats and may impact maritime risk assessments and shipping operations.",
+    "refs": [
+     "68f1a96fb0d4b892cd6a"
+    ]
+   },
+   "watch": {
+    "text": "Watch for further updates or advisories from UKMTO regarding the vessel's safety and incident details.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "11 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "Security incidents involving tankers in the Gulf of Aden could influence commercial transit volumes toward the Bab el-Mandeb (68f1a96fb0d4b892cd6a).",
+     "refs": [
+      "68f1a96fb0d4b892cd6a"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
    }
   }
  }
