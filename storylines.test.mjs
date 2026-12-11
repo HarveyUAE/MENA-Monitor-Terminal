@@ -49,3 +49,17 @@ test("near-identical headlines in one storyline fold into the more severe event"
 test("the ranked event's severity wins over item scores", () => {
   assert.equal(S.severity(ev("x", "iran", 2, { ranked: { severity: 4 } })), 4);
 });
+
+test("each event says why it belongs, and off-topic news from a storyline's area is not forced in", () => {
+  const war = S.explain(ev("Israeli strikes hit Iranian air defences near Isfahan", "iran", 4));
+  assert.equal(war.storyline.id, "iran-war");
+  assert.equal(war.reason, "Reported from this area and mentions Israeli");
+  const gas = S.explain(ev("Carbon monoxide poisoning kills 98 in Iran as cold snap grips country", "iran", 3));
+  assert.equal(gas.storyline.id, "other-news");
+  assert.match(gas.reason, /not about it/);
+  const named = S.explain(ev("Tanker struck off Fujairah", "hormuz", 4));
+  assert.equal(named.reason, "Names Fujairah");
+  const groups = S.group([ev("Carbon monoxide poisoning kills 98 in Iran", "iran", 3), ev("Vatican hosts summit", "", 2), ev("Tanker hit in Hormuz", "hormuz", 4)]);
+  assert.deepEqual(groups.map((g) => g.storyline.id), ["hormuz", "other-news", "unassigned"]);
+  assert.ok(groups[0].events[0].storylineReason);
+});

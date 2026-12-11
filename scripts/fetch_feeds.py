@@ -1203,20 +1203,91 @@ def exposure_of(countries, theatre, tag_, assigned=True, title=""):
     return "regional"
 
 
+# A headline that reports what someone said establishes the statement, not the underlying incident.
+ATTRIBUTION_VERB = r"(?:says?|said|claims?|claimed|alleges?|alleged|accuses?|accused|blames?|blamed|reports?|reported)"
+TRAILING_SPEAKER = re.compile(r"[,:]\s*([^,;:]{2,40}?)\s+" + ATTRIBUTION_VERB + r"\s*$", re.I)
+TRAILING_SAYS = re.compile(r"[,:]\s*(?:says?|said)\s+(?:a |an |the |new )?([^,;:]{2,40}?)\s*$", re.I)
+ACCORDING_TO = re.compile(r"\baccording to (?:the )?([A-Z][^,;:.]{1,40}?)(?=\s*(?:[,;:.]|$))")
+LEADING_VERB = re.compile(r"^" + ATTRIBUTION_VERB + r"$", re.I)
+# "Gaza storm claims more lives" and "UK-led Delegation Report Urges" use the verb's letters for something else.
+NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^Reports?\b", re.I)
+SPEAKER_JOINERS = {"of", "the", "and", "al", "el", "for"}
+UNNAMED_SPEAKERS = {"sources": "Unnamed sources", "source": "An unnamed source", "officials": "Unnamed officials",
+                    "diplomats": "Unnamed diplomats", "reports": "Media reports", "report": "A media report",
+                    "media": "Media reports"}
+
+
+def _speaker(text):
+    text = re.sub(r"\s+", " ", (text or "").strip(" '\"‘’“”"))
+    if not text or len(text) > 40 or re.search(r"\d", text) or re.search(r"\b" + ATTRIBUTION_VERB + r"\b", text, re.I) \
+            or REACTION.search(text):
+        return ""
+    return UNNAMED_SPEAKERS.get(text.casefold(), text)
+
+
+def attributed_speaker(title):
+    """The party a headline attributes its claim to ("Iran Says 2 Oil Tankers Hit Mines" -> "Iran"), or ""."""
+    title = re.sub(r"\s+", " ", title or "").strip()
+    if not title:
+        return ""
+    for pattern in (TRAILING_SAYS, TRAILING_SPEAKER):
+        m = pattern.search(title)
+        # A quoted tail ("..., says 'willing to work together'") is the statement, not the speaker.
+        if m and not re.match(r"['\"‘’“”]", m.group(1)) and (who := _speaker(m.group(1))):
+            return who
+    words = title.split(" ")
+    for i, word in enumerate(words[1:7], start=1):
+        if LEADING_VERB.match(word.strip(",:")):
+            if NOT_ATTRIBUTION.match(" ".join(words[i:])):
+                break
+            subject = " ".join(words[:i]).rsplit(",", 1)[-1].split()
+            # Only a short proper-noun subject is a speaker: "Iran", "Yemen's armed forces", "US military".
+            if subject and (all(w[:1].isupper() or w.casefold() in SPEAKER_JOINERS or re.match(r"^[\w.-]+['’]s$", w)
+                                for w in subject) or (len(subject) <= 3 and subject[0][:1].isupper())):
+                return _speaker(" ".join(subject))
+            break
+    if m := ACCORDING_TO.search(title):
+        return _speaker(m.group(1))
+    return ""
+
+
 def evidence_of(members, lead, newsrooms):
     """Plain-language evidence for readers: Confirmed (two or more independent newsrooms including a reliable
-    non-partisan one, or an official source), Claimed (the lead is a claim, or only partisan or state media carry it)
-    or Reported. The A-F grades stay internal; they still decide leads and theatre levels."""
+    non-partisan one, or an official source), Attributed (the lead reports what a named party says, so only the
+    statement is established), Claimed (the lead is a claim, or only partisan or state media carry it) or Reported.
+    "confirmers" names who stands behind the status; "outlets" and "origins" keep the coverage counts apart: many
+    outlets can carry one newsroom's report, and only identified reporting origins count as independent.
+    The A-F grades stay internal; they still decide leads and theatre levels."""
+    gn = " (via Google News)"
     credible = [m for m in members if m.get("label") not in {"partisan", "state"}]
     official = any(m.get("label") == "official" for m in members)
     reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible)
+    speaker = "" if official else attributed_speaker(lead.get("title", ""))
     if not credible or CLAIM.search(lead.get("title", "")):
         status = "claimed"
     elif official or (newsrooms >= 2 and reliable):
-        status = "confirmed"
+        status = "attributed" if speaker else "confirmed"
     else:
         status = "reported"
-    return {"status": status, "newsrooms": newsrooms, "partisanOnly": not credible, "official": official}
+
+    def newsroom(row):
+        name = (row.get("source") or "").replace(gn, "")
+        return row.get("reportingOrigin") or reporting_origin(row.get("source") or "", row.get("summary", "")) or name
+
+    confirmers = []
+    pool = [m for m in members if m.get("label") == "official"] if official else (credible or members)
+    for row in sorted(pool, key=lambda m: (grade_rank(m), str(m.get("t") or ""))):
+        name = newsroom(row)
+        if name and name not in confirmers:
+            confirmers.append(name)
+    outlets = len({(m.get("source") or "").replace(gn, "") for m in members} - {""})
+    origins = len({m.get("reportingOrigin") or reporting_origin(m.get("source") or "", m.get("summary", ""))
+                   for m in members if m.get("label") != "official"} - {""})
+    evidence = {"status": status, "newsrooms": newsrooms, "partisanOnly": not credible, "official": official,
+                "confirmers": confirmers[:2], "outlets": outlets, "origins": origins}
+    if speaker:
+        evidence["speaker"] = speaker
+    return evidence
 
 
 MAX_ENTITIES = 8
@@ -1664,6 +1735,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "key": members[0]["eventKey"],
             "title": lead.get("title", ""),
             "theatre": theatre,
+            # Where it happened, kept apart from "exposure" (who it affects): an Israeli vote can matter directly to
+            # the Gulf and still be an Israeli story.
+            "origin": theatre if assigned else "",
             "tag": tag_,
             "countries": countries,
             "entities": entities,
@@ -1681,6 +1755,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "exposure": exposure,
             "evidence": evidence_of(members, lead, diversity),
         }
+        if profile and profile.get("stage") == "reported-result" and event["evidence"]["status"] == "confirmed":
+            # The tracked development is what the reports establish: the vote or decision result itself.
+            event["evidence"]["claim"] = "result"
         if material:
             event["material"] = {"kind": material, "label": MATERIAL_KINDS[material],
                                  "gulf": touches_gulf(material, countries, theatre, profile) and (assigned or bool(

@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "method": 1,
+ "mode": "shadow",
+ "generatedAt": "2026-12-11T15:36:46Z",
+ "model": "google/gemini-flash-latest",
+ "summary": {
+  "agree": 1,
+  "differ": 1,
+  "unreviewed": 0
+ },
+ "sets": {
+  "iran": {
+   "published": {
+    "base": 48,
+    "esc": 35,
+    "settle": 17
+   },
+   "proposed": {
+    "base": 48,
+    "esc": 30,
+    "settle": 22
+   },
+   "reasons": [],
+   "cases": {
+    "base": {
+     "prob": 48,
+     "note": "Gulf exports are recovering and Egyptian crude loadings resumed, per Bloomberg and Gulf News, while the broader confrontation persists.",
+     "refs": [
+      {
+       "title": "Oil Loading Resumes at Key Mediterranean Port for Saudi Crude",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-11/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-11T13:43:00Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Oil prices plunge as Gulf exports recover despite tanker attacks",
+       "url": "https://gulfnews.com/business/oil-prices-plunge-as-gulf-exports-recover-despite-tanker-attacks-1.500780399",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-11T14:13:35Z",
+       "grade": "B3"
+      }
+     ]
+    },
+    "esc": {
+     "prob": 30,
+     "note": "Escalation risks eased after the ouster of Netanyahu and a US House resolution restricting military involvement, reported by FT, though WSJ reports Qatar blamed Iran for an LNG tanker attack.",
+     "refs": [
+      {
+       "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
+       "publisher": "The Wall Street Journal (via Google News)",
+       "publishedAt": "2026-12-11T14:06:10Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Oil tumbles to four-month low over Iran peace hopes",
+       "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-11T13:33:22Z",
+       "grade": "B2"
+      }
+     ]
+    },
+    "settle": {
+     "prob": 22,
+     "note": "According to FT and BBC, oil prices fell on peace hopes following the ouster of Israeli Prime Minister Netanyahu and a US House resolution to restrict US military involvement.",
+     "refs": [
+      {
+       "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+       "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o",
+       "publisher": "BBC News",
+       "publishedAt": "2026-12-11T13:53:36Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Oil tumbles to four-month low over Iran peace hopes",
+       "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-11T13:33:22Z",
+       "grade": "B2"
+      }
+     ]
+    }
+   },
+   "signposts": [
+    {
+     "case": "esc",
+     "n": 14,
+     "text": "Gulf News attributes the 7 Dec attack on Qatari LNG tanker Umm Slal to Iran; Iran rejects Qatar's accusations (unconfirmed beyond Gulf News)",
+     "published": "watch",
+     "proposed": "seen",
+     "refs": [
+      {
+       "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
+       "publisher": "The Wall Street Journal (via Google News)",
+       "publishedAt": "2026-12-11T14:06:10Z"
+      },
+      {
+       "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
+       "publisher": "The Wall Street Journal (via Google News)",
+       "publishedAt": "2026-12-11T14:06:10Z"
+      }
+     ]
+    }
+   ],
+   "title": "US–Iran war: the next three months",
+   "names": {
+    "base": "Armed stalemate",
+    "esc": "Renewed full-scale war",
+    "settle": "Negotiated de-escalation"
+   }
+  },
+  "redsea": {
+   "published": {
+    "base": 50,
+    "esc": 37,
+    "settle": 13
+   },
+   "proposed": {
+    "base": 50,
+    "esc": 37,
+    "settle": 13
+   },
+   "reasons": [],
+   "cases": {
+    "base": {
+     "prob": 50,
+     "note": "The coalition intercepted a Houthi drone towards the western region after threats to Jeddah port, per The Jerusalem Post, while crude loading resumed at Egypt's Sidi Kerir terminal for Saudi crude, per Bloomberg.",
+     "refs": [
+      {
+       "title": "Oil Loading Resumes at Key Mediterranean Port for Saudi Crude",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-11/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-11T13:43:00Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Yemen's Houthis threaten Saudi capital's towers, calls Jeddah port 'legitimate target'",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-917879",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-11T15:07:37Z",
+       "grade": "B3"
+      }
+     ]
+    },
+    "esc": {
+     "prob": 37,
+     "note": "The Jerusalem Post reported Houthi threats against Riyadh towers and Jeddah port, and UKMTO reported an approach on a tanker in the Gulf of Aden, but no seven-day Red Sea export halt has occurred.",
+     "refs": [
+      {
+       "title": "UKMTO #239 · Attack · Gulf of Aden",
+       "url": "https://www.ukmto.org/recent-incidents#f0b6467f-fee7-4406-8814-60073202e15b",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-11T14:25:45Z",
+       "grade": "A2"
+      },
+      {
+       "title": "Yemen's Houthis threaten Saudi capital's towers, calls Jeddah port 'legitimate target'",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-917879",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-11T15:07:37Z",
+       "grade": "B3"
+      }
+     ]
+    },
+    "settle": {
+     "prob": 13,
+     "note": "No truce has been announced, and Gulf News reported that the Saudi crown prince will skip the G20 summit amid regional tensions.",
+     "refs": [
+      {
+       "title": "Saudi crown prince to skip G20 summit amid rising regional tensions",
+       "url": "https://gulfnews.com/world/gulf/saudi/saudi-crown-prince-to-skip-g20-summit-amid-rising-regional-tensions-1.500780368",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-11T13:28:44Z",
+       "grade": "B3"
+      }
+     ]
+    }
+   },
+   "signposts": [],
+   "title": "Houthi–Saudi and the Red Sea: next three months",
+   "names": {
+    "base": "Contained attrition",
+    "esc": "Red Sea export crisis",
+    "settle": "Saudi–Houthi truce"
+   }
+  }
+ }
+}
