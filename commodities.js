@@ -46,6 +46,21 @@
       return loading;
     }
     const date=(day,row)=>shortDate(day,row.monthly);
+    // The latest move against the previous observation: one day for daily series, one month for monthly averages.
+    function step(row) {
+      const p=row.points, a=p.at(-2), b=p.at(-1);
+      if(!a||!b||!(a[1]>0)) return "";
+      const d=row.rate?Math.round((b[1]-a[1])*100):(b[1]/a[1]-1)*100;
+      if(!row.rate&&Math.abs(d)<0.05) return row.monthly?" · flat m/m":" · flat d/d";
+      const text=row.rate?(d>0?"+":"")+d+" bp":(d>0?"+":"\u2212")+Math.abs(d).toFixed(1)+"%";
+      return ` · <span class="step" data-direction="${d>0?"up":d<0?"down":""}">${text} ${row.monthly?"m/m":"d/d"}</span>`;
+    }
+    // A daily price more than three days old gets an amber badge, since readers take it as today's.
+    function stale(row,last) {
+      if(row.monthly||!last) return "";
+      const days=Math.floor((Date.now()-Date.parse(last[0]+"T00:00:00Z"))/864e5);
+      return days>3?` <span class="age-badge" title="Latest published observation">${days} days old</span>`:"";
+    }
     function render() {
       const keys=filter.value==="all"?ids:groups[filter.value] || ids;
       const list=keys.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
@@ -56,7 +71,7 @@
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)}</small></th>
-          <td class="num">${last?format.format(last[1]):"—"}${last?`<small>${esc(date(last[0],row))}${row.status==="retained"?" · retained":""}</small>`:""}</td>
+          <td class="num">${last?format.format(last[1]):"—"}${last?`<small>${esc(date(last[0],row))}${row.monthly?" avg":""}${row.status==="retained"?" · retained":""}${step(row)}${stale(row,last)}</small>`:""}</td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
           ${before?`<small>${esc(date(before[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';

@@ -17,7 +17,7 @@ globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), ini
 const mod = await import("./src/index.js");
 const worker = mod.default;
 const {ASK_SYSTEM, STORY_SYSTEM, askInput} = mod;
-const {firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
+const {wireNoise, firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 // One Google News query for the fallback tests. The shipped WIRE_FEEDS no longer contain any.
 const GOOGLE_FEED = ["GN", "https://news.google.com/rss/search?q=(Saudi+OR+Iran)", "aggregator", null, "Reuters via Google News"];
 const ORIGIN = "https://harveyuae.github.io";
@@ -623,4 +623,19 @@ test("worker system prompts match the copies the page uses for Claude Desktop an
 test("the page ships with Turnstile switched off", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<meta name="mena-turnstile" content="">/);
+});
+
+test("the fast wire drops features and paid posts like the collector, and untagged items are Other", () => {
+  for (const title of ["What is the Strait of Hormuz and why does it matter?", "FirstFT: Oil slips as traders weigh Gulf supply",
+    "Archaeologists unearthed a medieval mosque in Oman", "Will Iran close the Strait of Hormuz?", "Gulf banks boost lending - Sponsored",
+    "Former minister dies aged 82"]) assert.equal(wireNoise(title), true, title);
+  for (const title of ["Houthi drone attack hits Saudi oil facility", "Commander killed in strike on Beirut dies of wounds"])
+    assert.equal(wireNoise(title), false, title);
+  assert.equal(wireNoise("Can OPEC+ hold the line on output?", "analysis"), false);
+  const now = Date.parse("2026-12-11T08:00:00Z");
+  const rows = wireItems(["Khaleej Times", "https://example.test/rss", "regional", "B3"], [
+    {title: "Explainer: How the Hormuz insurance market works", link: "https://k.example/1", date: "2026-12-11T07:00:00Z", desc: ""},
+    {title: "Saudi crown prince to host Gulf leaders at Riyadh gathering", link: "https://k.example/2", date: "2026-12-11T07:00:00Z", desc: ""}], now);
+  assert.equal(rows.some(r => r.title.startsWith("Explainer")), false);
+  for (const r of rows) assert.notEqual(r.tag, "Diplomacy");
 });

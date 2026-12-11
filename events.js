@@ -173,7 +173,7 @@
       `<span class="ev-sev s${sev}" role="img" aria-label="${esc(sevName)}" title="${esc(sevName + " (rule-based)")}">${sevText}</span>` +
       `<time class="ev-age" datetime="${esc(ev.last)}" title="${esc("Latest report " + clock(ev.last))}">${esc(ago(ev.last))}</time>` +
       `${title}` +
-      `<span class="ev-meta">${hit ? '<span class="ev-watch" title="Matches your watchlist">Watching</span>' : ""}${th}${countries}</span>` +
+      `<span class="ev-meta">${hit ? '<span class="ev-watch" title="Matches your watchlist">Watching</span>' : ""}${th}${countries}${ev.evidence && window.MenaEvidenceChip ? window.MenaEvidenceChip(ev.evidence, n) : ""}</span>` +
       `<button type="button" class="ev-tg" aria-expanded="${open}" aria-label="${esc((open ? "Hide " : "Show ") + reportCount + " for " + ev.title)}" title="Reporting timeline">${n}<span aria-hidden="true">${open ? "−" : "⌄"}</span></button>` +
       `</div>${open ? detailHtml(ev) : ""}</li>`;
   }

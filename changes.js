@@ -149,7 +149,8 @@
         key: e.key, title: e.title || "", kind: e.material.kind, label: e.material.label || "", gulf: !!e.material.gulf,
         first: e.first || "", at: e.last || e.first || "", theatre: e.theatre || "", countries: arr(e.countries),
         href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
-        grade: gradeOf(lead.grade),
+        grade: gradeOf(lead.grade), severity: Math.min(5, Math.max(1, Number(e.severity) || 3)),
+        evidence: e.evidence && typeof e.evidence === "object" ? e.evidence : null,
       };
     });
     cur.meta.wireAsOf = feed?.latestPublishedAt || feed?.updated || "";
@@ -208,6 +209,7 @@
       regwire: cur.regwire.map(r => r.id),
       records: cur.records.map(r => r.id),
       wire: cur.wire.map(w => w.key),
+      wireState: Object.fromEntries(cur.wire.map(w => [w.key, [w.severity, w.evidence?.status || ""]])),
       alerts: cur.alerts.map(a => a.id),
       cal: cur.cal.map(c => c.key),
     };
@@ -333,13 +335,21 @@
     }
 
     /* material wire events: new since the last review, or first reported in the last 24 hours */
+    /* Each row says what changed: a new event, a higher severity, or newly confirmed reporting. Severity is the event's
+       own rule-based level, not a fixed number per category. */
     const seenWire = Array.isArray(seen?.wire) ? new Set(seen.wire) : null;
+    const seenState = obj(seen?.wireState);
     for (const w of cur.wire) {
-      const fresh = seenWire ? !seenWire.has(w.key) : ts(w.first) > cutoff;
-      if (!fresh) continue;
-      const hard = w.kind === "gcc-security" || w.kind === "shipping-energy";
+      let change = "";
+      if (seenWire ? !seenWire.has(w.key) : ts(w.first) > cutoff) change = "New";
+      else if (Array.isArray(seenState[w.key])) {
+        const [sev, status] = seenState[w.key];
+        if (w.severity > Number(sev || 0)) change = "Escalated";
+        else if (w.evidence?.status === "confirmed" && status && status !== "confirmed") change = "Confirmed";
+      }
+      if (!change) continue;
       add({
-        type: "wire", key: "wire:" + w.key, severity: hard ? 4 : w.gulf ? 4 : 3, title: w.title, label: w.title,
+        type: "wire", typeLabel: change, key: "wire:" + w.key, severity: w.severity, title: w.title, label: w.title, evidence: w.evidence,
         href: w.href, external: w.external, at: w.at, prov: { kind: "automated", asOf: cur.meta.wireAsOf },
         theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade,
       });
@@ -462,7 +472,7 @@
   }
 
   /* ---------- change log render ---------- */
-  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Theatre", choke: "Chokepoint", record: "Record", wire: "Wire", reg: "Regwire", alert: "Alert", cal: "Date" };
+  const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Level change", choke: "Chokepoint", record: "Official", wire: "New", reg: "Regulator", alert: "Alert", cal: "Date" };
   const DIR_WORD = { worse: "risk up", better: "risk down", neutral: "" };
   const ARROW = { worse: "▲", better: "▼", neutral: "→" };
 
@@ -484,10 +494,10 @@
     const when = item.at ? ago(item.at) : "";
     return `<li class="chg-row" data-type="${item.type}" data-key="${esc(item.key)}" data-sev="${item.severity}" data-prov="${prov}"${item.watch ? ' data-watch="1"' : ""}>
       <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}</span>
-      <span class="chg-type">${TYPE_LABEL[item.type] || item.type}</span>
+      <span class="chg-type">${esc(item.typeLabel || TYPE_LABEL[item.type] || item.type)}</span>
       <a class="chg-title" href="${esc(item.href || "#")}"${link}>${esc(item.title)}</a>
       ${change}
-      <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${item.tag && !item.title.includes(item.tag) ? `<span class="chg-tag">${esc(item.tag)}</span>` : ""}${item.grade ? `<span class="chg-grade" title="${esc(gradeTitle(item.grade))}">${esc(item.grade)}</span>` : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
+      <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${item.tag && !item.title.includes(item.tag) ? `<span class="chg-tag">${esc(item.tag)}</span>` : ""}${item.evidence && window.MenaEvidenceChip ? window.MenaEvidenceChip(item.evidence) : item.grade ? `<span class="chg-grade" title="${esc(gradeTitle(item.grade))}">${esc(item.grade)}</span>` : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
     </li>`;
   }
 

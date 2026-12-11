@@ -136,9 +136,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     });
     check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2], `${name}: strip, then What changed, then the lead story`);
     check(ST.heads.join('|') === 'What changed|Lead story', `${name}: headings (${ST.heads})`);
-    const strip = ['hormuz', 'iran', 'redsea', 'gulf'];
+    const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
     check(ST.lights.map(l => l.id).join() === strip.join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
-      `${name}: four theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
+      `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     check(ST.brent.includes(brentText) && /EIA via FRED/.test(ST.brent) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
     check(/Last material change/.test(ST.change) && !ST.em, `${name}: strip has one last-material-change line (${ST.change})`);

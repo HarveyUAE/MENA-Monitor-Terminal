@@ -382,7 +382,7 @@ class OutletFilter(unittest.TestCase):
             "https://a.example/2": "Markets",
             "https://a.example/3": "Sanctions",
             "https://a.example/4": "Markets",
-            "https://a.example/5": "Diplomacy",
+            "https://a.example/5": "Politics",
         })
 
     def test_generic_recap_is_hidden_but_titled_market_transmission_is_kept(self):
@@ -483,22 +483,83 @@ class WireIntelligence(unittest.TestCase):
         self.assertTrue(all("_toks" not in r and "_ts" not in r for r in rows))
         self.assertEqual({"IR"}, set(top["countries"]))
 
-    def test_events_naming_a_gcc_state_rank_slightly_higher_without_changing_which_items_are_kept(self):
-        def score(title, factor):
-            with patch.object(F, "GCC_RANK_FACTOR", factor):
-                events = F.enrich(F.group_stories([item(title, "Gulf News", "https://a.example/x", minutes=30)]), NOW)
+    def test_events_rank_by_gulf_exposure_without_changing_which_items_are_kept(self):
+        def event(title, factors=None):
+            with patch.dict(F.EXPOSURE_FACTOR, factors or {}):
+                row = item(title, "Gulf News", "https://a.example/x", minutes=30,
+                           theatre=F.classify_theatre(title, ""), tag=F.report_tag(title, ""))
+                events = F.enrich(F.group_stories([row]), NOW)
             self.assertEqual(len(events), 1)
-            return events[0]["score"], events[0]["countries"]
-        kuwait, kuwait_countries = score("Missile attack hits oil facility in Kuwait", F.GCC_RANK_FACTOR)
-        kuwait_plain, _ = score("Missile attack hits oil facility in Kuwait", 1.0)
-        iraq, iraq_countries = score("Missile attack hits oil facility in Iraq", F.GCC_RANK_FACTOR)
-        iraq_plain, _ = score("Missile attack hits oil facility in Iraq", 1.0)
-        self.assertIn("KW", kuwait_countries)
-        self.assertNotIn("KW", iraq_countries)
-        self.assertAlmostEqual(kuwait / kuwait_plain, F.GCC_RANK_FACTOR, places=2)
-        self.assertEqual(iraq, iraq_plain)
+            return events[0]
+        kuwait = event("Missile attack hits oil facility in Kuwait")
+        flat = event("Missile attack hits oil facility in Kuwait", {"gulf-direct": 1.0})
+        self.assertEqual(kuwait["exposure"], "gulf-direct")
+        self.assertAlmostEqual(kuwait["score"] / flat["score"], F.EXPOSURE_FACTOR["gulf-direct"], places=2)
+        self.assertEqual(event("Missile attack hits oil facility in Iraq")["exposure"], "gulf-transmission")
+        self.assertEqual(event("Israeli strike kills five in Gaza")["exposure"], "regional")
         self.assertTrue(F.GCC_STATES.issuperset({"AE", "SA", "QA", "KW", "OM", "BH"}))
-        self.assertLess(F.GCC_RANK_FACTOR, 1.25)
+        self.assertLess(F.EXPOSURE_FACTOR["gulf-direct"], 1.5)
+
+    def test_severity_follows_the_main_clause_and_the_consequence(self):
+        gold = {
+            "US ends Temporary Protected Status designation for Lebanese nationals despite war": (1, 2),
+            "Police seize smuggled cigarettes worth $2m at Jebel Ali": (1, 2),
+            "Coalition denies Houthi claim of attack on Saudi oil facility": (1, 2),
+            "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount": (4, 5),
+            "Saudi Air Defenses Destroy Two Drones Launched at Riyadh": (4, 5),
+            "Iran claims it shot down a US drone over the Gulf": (1, 3),
+            "AP finds traces of a massacre in Sudan": (1, 3),
+            "US blockade has deprived Iran of over $35 billion in oil revenue, CENTCOM chief says": (1, 3),
+            "Elbit Systems sells UK drone engine plant": (1, 2),
+            "Iran must be 'strangled economically' by US blockade, says former adviser": (1, 2),
+            "US Treasury designates Houthi procurement network": (3, 5),
+        }
+        for title, (lo, hi) in gold.items():
+            with self.subTest(title=title):
+                self.assertTrue(lo <= F.severity_of(title) <= hi, (title, F.severity_of(title)))
+
+    def test_noise_gate_drops_explainers_features_and_seasonal_items(self):
+        for title in ("What is the Strait of Hormuz and why does it matter?",
+                      "FirstFT: Oil prices slip as traders weigh Gulf supply",
+                      "Archaeologists uncover medieval mosque in Oman",
+                      "Hanukkah celebrations held in Abu Dhabi",
+                      "Everything you need to know about the Dubai air taxi",
+                      "Will Iran close the Strait of Hormuz?",
+                      "Former minister dies aged 82",
+                      "Gulf banks boost lending - Sponsored"):
+            with self.subTest(title=title):
+                self.assertTrue(F.wire_noise(title) or F.SPONSORED.search(title), title)
+        for title in ("Houthi drone attack hits Saudi oil facility",
+                      "UAE central bank raises base rate by 25 basis points",
+                      "Commander killed in Israeli strike on Beirut dies of wounds"):
+            with self.subTest(title=title):
+                self.assertFalse(F.wire_noise(title), title)
+        self.assertFalse(F.wire_noise("Can OPEC+ hold the line on output?", "analysis"))
+
+    def test_summaries_that_repeat_the_headline_or_are_junk_are_left_blank(self):
+        title = "Saudi air defences down Houthi drones targeting Riyadh"
+        self.assertEqual(F.usable_summary("Saudi air defences down Houthi drones targeting Riyadh.", title), "")
+        self.assertEqual(F.usable_summary("Read more.", title), "")
+        kept = "The coalition said two drones were intercepted before dawn and no damage was reported in the capital."
+        self.assertEqual(F.usable_summary(kept, title), kept)
+
+    def test_evidence_is_said_in_plain_words(self):
+        lead = {"title": "Missile hits tanker off Fujairah", "grade": "B2", "label": "regional"}
+        partisan = {"title": "Missile hits tanker off Fujairah", "grade": "D4", "label": "partisan"}
+        self.assertEqual(F.evidence_of([lead, dict(lead, grade="A1")], lead, 2)["status"], "confirmed")
+        self.assertEqual(F.evidence_of([lead], lead, 1)["status"], "reported")
+        self.assertEqual(F.evidence_of([partisan], partisan, 1)["status"], "claimed")
+        claim = dict(lead, title="Houthis claim missile hit tanker off Fujairah")
+        self.assertEqual(F.evidence_of([claim, lead], claim, 2)["status"], "claimed")
+        official = dict(lead, label="official")
+        self.assertTrue(F.evidence_of([official], official, 1)["official"])
+
+    def test_the_material_label_follows_the_lead_headline(self):
+        rows = [item("Saudi Crown Prince cancels G20 plans amid strife with Houthis", "Reuters",
+                     "https://a.example/g20", "B2", minutes=20, theatre="redsea", tag="Politics")]
+        events = F.enrich(F.group_stories(rows), NOW)
+        self.assertEqual(len(events), 1)
+        self.assertNotEqual((events[0].get("material") or {}).get("kind"), "gcc-security")
 
     def test_regional_rate_decisions_are_recognised_however_they_are_named(self):
         def profile(title):

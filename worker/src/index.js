@@ -533,12 +533,31 @@ const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["reds
   ["nile", /\b(Egypt\w*|Cairo|Nile|GERD)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
   // A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
   ["gulf", /\b(Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses)|DFSA|DIFC|ADGM)\b/gi]];
-const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|intercept\w*|shelling|navy|armed|hostage\w*)\b/gi],
-  ["Shipping", /\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|rerout\w*|convoy)\b/gi],
-  ["Sanctions", /\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e)\b/gi],
-  ["Energy", /\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|pipeline\w*|energy|petrochemical\w*|barrels)\b/gi],
-  ["Markets", /\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|reserves|deficit|debt|rating\w*|IMF|invest\w*|fund\w*|PIF|Mubadala|ADIA|QIA|Tadawul|market\w*|budget|deal\w*|billion|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?)\b/gi],
-  ["Diplomacy", /\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|UN\b|United Nations|election\w*|parliament|court)\b/gi]];
+// Same topics and order as TAGS in scripts/fetch_feeds.py. The front end shows Conflict as Security, Shipping as
+// Maritime and Markets as Macro and markets. A headline that matches none is "Other", not Diplomacy.
+const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|air defen[cs]e\w*)\b/gi],
+  ["Shipping", /\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transits?|transiting|rerout\w*|war-risk|convoy|escort)\b/gi],
+  ["Sanctions", /\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b/gi],
+  ["Energy", /\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb\/d|quota)\b/gi],
+  ["Markets", /\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b/gi],
+  ["Humanitarian", /\b(famine|hunger|starv\w*|displace\w*|refugee\w*|humanitarian|aid (?:trucks?|convoys?|access|agenc\w*)|flood\w*|cholera|malnutrition|evacuees)\b/gi],
+  ["Negotiations", /\b(talks|ceasefire|negotiat\w*|envoy|mediat\w*|truce|summit|accord|treaty|peace (?:plan|deal|process)|deal (?:on|with))\b/gi],
+  ["Politics", /\b(minister\w*|diplomat\w*|embassy|ambassador|UN\b|United Nations|coalition|election\w*|parliament|Knesset|court|ruling|cabinet|government|president|prime minister|crown prince|emir|king|protest\w*|confidence vote|legal status|deport\w*|visa\w*)\b/gi]];
+// Same as SPONSORED, WIRE_NOISE and wire_noise() in scripts/fetch_feeds.py: features, explainers and paid posts are not events.
+const SPONSORED = /\b(?:sponsored content|sponsored|advertorial|partner content|paid (?:post|content))\s*$|\s[-|–—:]\s*(?:sponsored|advertising|advertorial|partner content|paid (?:post|content))\b/i;
+const WIRE_NOISE = new RegExp(String.raw`^(?:what (?:is|are|was|we know)|who (?:is|are|was)|explainer|explained|profile|obituary|in (?:pictures|photos)|watch|video|listen|podcast|quiz|timeline)\b[:\s]` +
+  String.raw`|\b(?:what to know|all you need to know|everything (?:you need to|we) know|what we know(?: so far)?|explained)\s*[:?.]?\s*$` +
+  String.raw`|^FirstFT\b|\bnewsletter\b|^(?:world )?news in brief\b|^(?:morning|evening|weekend|daily) (?:brief|briefing|edition)\b` +
+  String.raw`|\b(?:unearthed|archaeolog\w*|excavat\w*|medieval|ancient (?:city|tomb|temple|church|site)|fossils?)\b` +
+  String.raw`|\b(?:hanukkah|christmas (?:tree|market|lights?|eve)|diwali|candle[- ]lightings?)\b` +
+  String.raw`|\b(?:flying taxis?|air taxis?)\b|\bmilitary spectacle\b`, "i");
+const OBITUARY = /\b(?:dies|died|passes away|passed away|laid to rest)\b/i;
+export function wireNoise(title, label = "") {
+  const t = String(title || "").trim();
+  if (!t || SPONSORED.test(t) || WIRE_NOISE.test(t)) return true;
+  if (OBITUARY.test(t) && !STRONG.test(t)) return true;
+  return t.endsWith("?") && label !== "analysis" && label !== "official";
+}
 
 const WIRE_CACHE_SECONDS = 150;
 const GOOGLE_CACHE_SECONDS = 900;
@@ -646,8 +665,8 @@ export function wireItems(feed, entries, now = Date.now()) {
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
     const summary = name === "GN" ? "" : wireSummary(e);
-    if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || !relevanceKeep(title, source, e.link, summary)) continue;
-    const tag = classify(title, TAGS, "Diplomacy");
+    if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || wireNoise(title, lab) || !relevanceKeep(title, source, e.link, summary)) continue;
+    const tag = classify(title, TAGS, "Other");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
       url: e.link, theatre: classifyTheatre(title, summary), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
       summary, alsoReportedBy: [], auto: true, edge: true});
