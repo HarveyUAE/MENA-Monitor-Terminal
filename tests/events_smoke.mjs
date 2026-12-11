@@ -56,7 +56,8 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
     await page.evaluate(() => { const d = document.createElement('div'); d.id = 'todayEvents'; d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;max-height:100vh;overflow:auto'; document.body.appendChild(d); window.MenaEvents && (window.MenaEvents.render()); });
   }
   await page.waitForFunction(() => !!document.querySelector('#todayEvents .ev'), null, { timeout: 15000 }).catch(() => {});
-  const lead = page.locator('#todayLead h3 a').first();
+  // The first development now sits in the three-item brief at the top of Today; the lead section lists the rest.
+  const lead = page.locator('#g60List a[href^="#event/"], #todayLead h3 a').first();
   await lead.waitFor();
   check((await lead.getAttribute('href')).startsWith('#event/'), `${name}: Today lead opens internal coverage in one click`);
   await lead.click();

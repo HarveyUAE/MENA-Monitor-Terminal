@@ -98,6 +98,9 @@ async function openDesk(page) {
     const mounts = await page.evaluate(() => !!document.getElementById('todayChanges'));
     if (!mounts) { check(false, `${name}: #todayChanges mount present`); await ctx.close(); continue; }
     await openDesk(page);
+    // The log is one chronological list, so older desk moves can sit below the fold of the collapsed list.
+    const more = page.locator('#todayChanges .chg-more[aria-expanded="false"]');
+    if (await more.count()) await more.click();
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);

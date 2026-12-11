@@ -112,9 +112,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#mkBeChart .be-row').first().waitFor();
     const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBeChart .be-row').length, key: document.querySelector('.be-key')?.textContent }));
     check(B.rows >= 8 && /Brent spot/.test(B.key) && /EIA/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent spot line (${B.rows} rows)`);
-    // Status strip and order: strip, then what changed, then the lead story and map
+    // Order: the brief beside the map, then what changed, then the levels that moved, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#tsLights a.ts-light').first().waitFor();
+    await page.locator('#tsLights :is(a.ts-light, a.ts-still)').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
     await page.locator('#todayMk').scrollIntoViewIfNeeded();
     await page.locator('#todayMk [data-kpi="brent"] .num').waitFor();
@@ -124,9 +124,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {
-        order: [top('#todayStrip'), top('.today-changes-lead'), top('.today-briefing')],
+        order: [top('#gulf60'), top('.today-changes-lead'), top('#todayStrip'), top('.today-briefing')],
+        mapBeside: Math.abs(top('#gulf60') - top('.today-map')) < 40 || innerWidth < 900,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
-        lights: [...document.querySelectorAll('#tsLights a.ts-light')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: a.textContent.replace(/\s+/g, ' ').trim() })),
+        lights: [...document.querySelectorAll('#tsLights :is(a.ts-light, a.ts-still)')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
         brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
         change: document.getElementById('tsChange').textContent.replace(/\s+/g, ' ').trim(),
         tile: document.querySelector('#todayMk [data-kpi="brent"] .num')?.textContent.trim(),
@@ -134,10 +135,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
       };
     });
-    check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2], `${name}: strip, then What changed, then the lead story`);
-    check(ST.heads.join('|') === 'What changed|Lead story', `${name}: headings (${ST.heads})`);
+    check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.order[2] < ST.order[3] && ST.mapBeside, `${name}: brief beside the map, then What changed, then levels, then more developments`);
+    check(ST.heads.join('|') === 'What changed|More developments', `${name}: headings (${ST.heads})`);
     const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
-    check(ST.lights.map(l => l.id).join() === strip.join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
+    check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
       `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     check(ST.brent.includes(brentText) && /EIA via FRED/.test(ST.brent) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
