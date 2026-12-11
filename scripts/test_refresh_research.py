@@ -12,6 +12,12 @@ FOREIGN_AFFAIRS, CFR, MEI, DOHA, CHATHAM, RUSI, CARNEGIE, *_ = PUBLISHERS
 
 
 class ResearchPublications(unittest.TestCase):
+    def test_advocacy_outlets_are_labelled_and_analysis_stays_the_default(self):
+        statecraft = next(p for p in PUBLISHERS if p.name == "Responsible Statecraft")
+        row = ("Gaza force", "https://responsiblestatecraft.org/gaza-force/", "2026-11-29", "Analysis", "")
+        self.assertEqual(publication(statecraft, row)["label"], "advocacy")
+        self.assertEqual(publication(MEI, ("Iraq oil", "https://mei.edu/iraq-oil", "2026-11-29", "Analysis", ""))["label"], "analysis")
+
     def test_verified_english_rss_publisher_keeps_its_first_party_link(self):
         publisher = next(p for p in PUBLISHERS if p.name == "World Politics Review")
         payload = b"""<rss><channel><item>

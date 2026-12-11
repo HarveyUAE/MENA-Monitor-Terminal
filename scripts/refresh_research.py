@@ -50,6 +50,7 @@ class Publisher:
     description: str
     adapter: str = ""
     feed: str = ""
+    label: str = "analysis"  # "advocacy" for outlets that campaign for a policy line
 
 
 PUBLISHERS = (
@@ -87,7 +88,7 @@ PUBLISHERS = (
               "rss", "https://www.geopoliticalmonitor.com/feed/"),
     Publisher("Responsible Statecraft", "https://responsiblestatecraft.org/",
               "Foreign-policy commentary and analysis from the Quincy Institute.",
-              "rss", "https://responsiblestatecraft.org/feeds/feed.rss"),
+              "rss", "https://responsiblestatecraft.org/feeds/feed.rss", label="advocacy"),
     Publisher("War on the Rocks", "https://warontherocks.com/",
               "Specialist analysis of strategy, defence and foreign policy.",
               "rss", "https://warontherocks.com/feed/"),
@@ -267,7 +268,7 @@ def publication(publisher, raw):
     return {
         "title": title, "org": publisher.name, "url": url, "date": day,
         **({"publishedAt": timestamp} if timestamp else {}),
-        "kind": kind or "Analysis", "label": "analysis", "topics": topics, "summary": "",
+        "kind": kind or "Analysis", "label": publisher.label, "topics": topics, "summary": "",
         **({"author": author} if author else {}),
     }
 

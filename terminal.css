@@ -2,34 +2,7 @@
   --terminal-height: 44px;
   --desk-gap: var(--gap, 8px);
   --desk-inset: var(--panel-pad-x, 12px);
-  /* Risk ramp (levels 0 to 5): one orange-to-brown hue, lightness ordered, checked for colour-vision separation.
-     Light: ink gets darker with the level. Dark: the ramp flips so that a higher level is brighter on near-black.
-     Light level 3 is nudged from #c8572a to #c4532a so that white text reaches 4.5:1. Level 0 is a neutral grey. */
-  --lv0: light-dark(#d9d4cb, #3a4046); --lv0-ink: light-dark(#1b1a18, #ffffff);
-  --lv1: light-dark(#e8a06a, #8a3a1c); --lv1-ink: light-dark(#1b1a18, #ffffff);
-  --lv2: light-dark(#dd7a3e, #b04a22); --lv2-ink: light-dark(#1b1a18, #ffffff);
-  --lv3: light-dark(#c4532a, #d2632f); --lv3-ink: light-dark(#ffffff, #1b1a18);
-  --lv4: light-dark(#a33b1f, #ec8f55); --lv4-ink: light-dark(#ffffff, #1b1a18);
-  --lv5: light-dark(#741f14, #f8c49a); --lv5-ink: light-dark(#ffffff, #1b1a18);
   --viz-gap: 2px;
-}
-html.term:where(:not(.exporting)) {
-  --bg: light-dark(#f3f3f1, #10100f);
-  --panel: light-dark(#fff, #171716);
-  --panel2: light-dark(#f7f7f5, #1d1d1c);
-  --line: light-dark(#d8d9d5, #323330);
-  --ink: light-dark(#20221f, #ebebe8);
-  --mute: light-dark(#555951, #a6aaa2);
-  --data: light-dark(#11683e, #58c98a);
-  --onData: light-dark(#fff, #101912);
-  --good: var(--data);
-  --amber: light-dark(#915000, #edaa5d);
-  --bad: light-dark(#b52c30, #f17a71);
-  --land: light-dark(#e4e6df, #292c28);
-  --landk: light-dark(#c9cec4, #454d43);
-  --sea: light-dark(#f4f6f4, #131715);
-  --scrollbar-track: var(--bg);
-  --scrollbar-thumb: light-dark(#898d85, #555a51);
 }
 html.term .grid, .workspace-grid { gap: var(--desk-gap); }
 .workspace-head {
@@ -156,7 +129,7 @@ html.term :is(.map-stage, .map-layers, .map-feed) { border-radius: var(--radius,
 html.term .map-chips button { border-radius: var(--radius, 3px); }
 html.term .map-chips button[aria-pressed="true"] { background: var(--panel2); color: var(--data); border-color: var(--data); }
 html.term .card, html.term .btn { border-radius: var(--radius, 3px); }
-html.term .card { border-top: 2px solid var(--rule-strong, var(--line)); }
+html.term .card { border-top: 1px solid var(--rule-strong, var(--line)); }
 html.term .card .card, html.term .card.dcard, html.term .today-utility .card, html.term .desk-panel { border-top-width: 1px; }
 html.term .ch { background: transparent; box-shadow: inset 0 -1px 0 var(--line); }
 html.term .ch h2, html.term .ch h3 { color: var(--ink); }
@@ -552,7 +525,7 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 .today-story:first-child { border-top: 0; }
 .today-story-lead {
   padding-block: var(--sp-3, 12px) var(--sp-2, 8px);
-  border-top: 2px solid var(--rule-strong, var(--ink));
+  border-top: 1px solid var(--rule-strong, var(--ink));
 }
 .today-story-meta {
   display: flex;
@@ -940,3 +913,14 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: var(--amber, #8a5a00); font-weight: 650; font-size: var(--fs-xs, 11px); }
 .today-map-row { margin-block-end: var(--desk-gap); }
 .today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
+/* News: storyline headers in the Signal view */
+#feed > .sl-head { display: flex; align-items: baseline; gap: 8px; padding: 10px var(--desk-inset) 4px; border-top: 1px solid var(--rule-strong, var(--ink)); list-style: none; }
+#feed > .sl-head:first-child { border-top: 0; }
+#feed > .sl-head h3 { margin: 0; font: 600 var(--fs-md)/1.3 var(--font-head, inherit); }
+#feed > .sl-head .mute { font: var(--fs-xs)/1.3 var(--font-data, inherit); }
+/* Research: the title, then one small line of date, outlet, label and topic */
+#rfeed > .res-line { padding: 5px var(--desk-inset); }
+#rfeed > .res-line .t { text-align: start; }
+#rfeed > .res-line .meta { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-xs); color: var(--mute); }
+.res-adv { font-size: var(--fs-xs); }
+#feed > .sl-more { list-style: none; padding: 4px var(--desk-inset) 8px; }

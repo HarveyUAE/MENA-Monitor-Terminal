@@ -45,6 +45,8 @@ try {
       items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
     await page.goto(new URL("#wires",base).href);
+    // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
+    await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
     const headline = wheat.locator("a.t");
     await headline.click();
@@ -79,6 +81,7 @@ try {
     assert.equal(await page.locator("#nSavedBriefings").getAttribute("href"),"#following/saved");
 
     await page.locator("#nReset").click();
+    await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal
     await page.locator('[data-view="wires"] [data-check-wire]').click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
     // Rows fetched through the public relay show only the publisher: no relay label, no grade chip, no relay note.
