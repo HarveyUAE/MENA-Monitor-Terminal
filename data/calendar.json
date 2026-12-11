@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-11T06:15:28Z",
+  "checkedAt": "2026-12-11T09:02:49Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-11T06:15:28Z",
+      "checkedAt": "2026-12-11T09:02:49Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
       "status": "ok",
-      "checkedAt": "2026-12-11T06:15:28Z",
+      "checkedAt": "2026-12-11T09:02:49Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-11T06:15:28Z",
+      "checkedAt": "2026-12-11T09:02:49Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -25,6 +25,17 @@
   },
   "items": [
     {
+      "id": "regional-unsc-libya-2026-12-15",
+      "date": "2026-12-15",
+      "status": "tentative",
+      "relevance": "medium",
+      "theatre": "libya",
+      "title": "UN Security Council: Libya briefing and consultations",
+      "source": "UN Security Council provisional programme",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/security-council-programme-of-work-for-december-2026.php",
+      "context": "Bimonthly briefing on the UN mission in Libya, which may cover the Libya sanctions committee. The date is from the provisional programme, which members had not formally adopted."
+    },
+    {
       "id": "eia-2026-12-16",
       "date": "2026-12-16",
       "title": "U.S. weekly petroleum inventories",
@@ -34,6 +45,28 @@
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
       "relevance": "medium"
+    },
+    {
+      "id": "regional-unsc-undof-2026-12-17",
+      "date": "2026-12-17",
+      "status": "tentative",
+      "relevance": "medium",
+      "theatre": "syria",
+      "title": "UN Security Council vote on the Golan observer force (UNDOF)",
+      "source": "UN Security Council provisional programme",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/security-council-programme-of-work-for-december-2026.php",
+      "context": "Renewal of the UN observer force between Israel and Syria, whose mandate runs to the end of December. The date is from the provisional programme."
+    },
+    {
+      "id": "regional-unsc-mideast-2026-12-17",
+      "date": "2026-12-17",
+      "status": "tentative",
+      "relevance": "medium",
+      "theatre": "levant",
+      "title": "UN Security Council: Middle East and the Palestinian question",
+      "source": "UN Security Council provisional programme",
+      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/security-council-programme-of-work-for-december-2026.php",
+      "context": "Monthly open meeting with the update on resolution 2334, followed by closed consultations. The date is from the provisional programme."
     },
     {
       "id": "eia-2026-12-23",
@@ -67,6 +100,17 @@
       "source": "UNIFIL",
       "url": "https://unifil.unmissions.org/en/unifil-mandate",
       "context": "The current Security Council resolution provides for drawdown and withdrawal during 2027."
+    },
+    {
+      "id": "aramco-osp-2027-02",
+      "date": "2027-01-05",
+      "title": "Saudi Aramco crude prices for February",
+      "source": "Saudi Aramco",
+      "url": "https://www.aramco.com/",
+      "theatre": "opec",
+      "context": "Aramco usually publishes next month's official selling prices for Asia, Europe and the US early in the month, often around the 5th; the exact day is not announced. A cut or rise shows how Riyadh reads demand.",
+      "status": "tentative",
+      "relevance": "high"
     },
     {
       "id": "eia-2027-01-06",
@@ -124,6 +168,17 @@
       "relevance": "high"
     },
     {
+      "id": "gccbanks-2027-01-27",
+      "date": "2027-01-27",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
+      "relevance": "high"
+    },
+    {
       "id": "eia-2027-01-27",
       "date": "2027-01-27",
       "title": "U.S. weekly petroleum inventories",
@@ -156,6 +211,17 @@
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
       "relevance": "medium"
+    },
+    {
+      "id": "aramco-osp-2027-03",
+      "date": "2027-02-05",
+      "title": "Saudi Aramco crude prices for March",
+      "source": "Saudi Aramco",
+      "url": "https://www.aramco.com/",
+      "theatre": "opec",
+      "context": "Aramco usually publishes next month's official selling prices for Asia, Europe and the US early in the month, often around the 5th; the exact day is not announced. A cut or rise shows how Riyadh reads demand.",
+      "status": "tentative",
+      "relevance": "high"
     },
     {
       "id": "eia-2027-02-10",
@@ -235,6 +301,17 @@
       "relevance": "high"
     },
     {
+      "id": "gccbanks-2027-03-17",
+      "date": "2027-03-17",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
+      "relevance": "high"
+    },
+    {
       "id": "tcmb-rates-2027-03",
       "date": "2027-03-18",
       "title": "Turkey central bank rate decision",
@@ -265,6 +342,17 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "gccbanks-2027-04-28",
+      "date": "2027-04-28",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
       "relevance": "high"
     },
     {
@@ -301,6 +389,17 @@
       "relevance": "high"
     },
     {
+      "id": "gccbanks-2027-06-09",
+      "date": "2027-06-09",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
+      "relevance": "high"
+    },
+    {
       "id": "tcmb-rates-2027-06",
       "date": "2027-06-10",
       "title": "Turkey central bank rate decision",
@@ -323,6 +422,17 @@
       "relevance": "high"
     },
     {
+      "id": "gccbanks-2027-07-28",
+      "date": "2027-07-28",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
+      "relevance": "high"
+    },
+    {
       "id": "fed-2027-09",
       "date": "2027-09-15",
       "title": "Federal Reserve rate decision",
@@ -331,6 +441,17 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "gccbanks-2027-09-15",
+      "date": "2027-09-15",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
       "relevance": "high"
     },
     {
@@ -353,6 +474,17 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "gccbanks-2027-11-17",
+      "date": "2027-11-17",
+      "title": "Gulf central bank rate decisions",
+      "source": "Central Bank of the UAE and Gulf peers",
+      "url": "https://www.centralbank.ae/en/",
+      "theatre": "gulf",
+      "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+      "status": "tentative",
       "relevance": "high"
     }
   ]
