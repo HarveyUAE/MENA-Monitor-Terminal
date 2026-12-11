@@ -41,6 +41,8 @@ try {
   const archived = page.locator("#bArch a").nth(1);
   await archived.click();
   await page.waitForFunction(() => location.hash.startsWith("#brief/"));
+  // The hash changes before the archived briefing renders, so wait for the title to change rather than read it at once.
+  await page.waitForFunction(title => document.getElementById("bTitle")?.textContent !== title, original.brief.title, {timeout:10000}).catch(() => {});
   assert.notEqual(await page.locator("#bTitle").textContent(), original.brief.title);
   await page.evaluate(() => { location.hash = "brief"; });
   await page.getByRole("heading",{name:original.brief.title,exact:true}).waitFor();
