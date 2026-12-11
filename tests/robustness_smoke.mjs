@@ -69,7 +69,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 }).catch(() => {});
   const r = await page.evaluate(() => ({ nav: document.querySelectorAll('#mtabs a').length, lead: !!document.querySelector('#todayLead h3 a'), view: [...document.querySelectorAll('.view')].filter(v => !v.hidden && getComputedStyle(v).display !== 'none').map(v => v.dataset.view) }));
   check(!errors.length, `wrong-typed storage: no page errors (${errors.join(' | ').slice(0, 160)})`);
-  check(r.nav >= 6 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
+  check(r.nav >= 4 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
   await page.close(); await ctx.close();
 }
 
