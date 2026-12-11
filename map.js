@@ -1418,8 +1418,12 @@
   window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
   // Today's brief highlights a development's geography on the compact map, without leaving the page.
   window.menaMapFocus = (pt, zoom = 5) => {
-    if (!Array.isArray(pt) || !mapReady || !isActive()) return false;
-    map.flyTo({center:pt, zoom, duration:durationFor(700)});
+    if (!Array.isArray(pt) || !isActive()) return false;
+    if (mapReady) { map.flyTo({center:pt, zoom, duration:durationFor(700)}); return true; }
+    // Browsers without WebGL show the drawn fallback map, which follows state.view: centre it on the place.
+    if (!data.geo) return false;
+    state.view = {center:pt, zoom};
+    fallbackMap();
     return true;
   };
   window.menaMapCommands = () => [
