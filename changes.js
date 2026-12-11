@@ -138,8 +138,25 @@
     }
     cur.regwire = arr(deskRows(desk, "regwire")).map(([id, r]) => ({ id, ...obj(r) }));
     cur.meta.regAsOf = desk?.asOf || "";
-    cur.records = arr(situation?.events).filter(e => e?.status === "official" && e.id)
-      .map(e => ({ id: e.id, title: e.title || "", scope: e.scope || "", at: e.firstSeenAt || e.updatedAt || e.publishedAt || "", origins: arr(e.origins) }));
+    /* One row per official notice. A notice reissued under the same number ("UKMTO #239") is one history, not two
+       identical rows: the newest issue leads and says what the later notice added. */
+    const notices = new Map();
+    for (const e of arr(situation?.events).filter(e => e?.status === "official" && e.id)) {
+      const revisions = arr(e.revisions);
+      const record = { id: e.id, title: e.title || "", scope: e.scope || "", at: e.firstSeenAt || e.updatedAt || e.publishedAt || "",
+        issuedAt: e.publishedAt || "", origins: arr(e.origins), revisions, eventAt: arr(e.reports).find(r => r?.eventAt)?.eventAt || "" };
+      const number = (record.title.match(/^UKMTO #(\d+)\b/) || [])[1];
+      const key = number ? "ukmto:" + number : "id:" + e.id;
+      const held = notices.get(key);
+      if (!held) { notices.set(key, record); continue; }
+      const [older, newer] = ts(held.issuedAt) <= ts(record.issuedAt) ? [held, record] : [record, held];
+      if (!newer.revisions.length) newer.revisions = [{ at: older.issuedAt, change: "First issued" },
+        { at: newer.issuedAt, change: older.title === newer.title && (!older.eventAt || older.eventAt === newer.eventAt)
+          ? "Reissued with no visible change to type, location or incident time" : "Revised" }];
+      newer.mergedIds = [...arr(older.mergedIds), older.id];
+      notices.set(key, newer);
+    }
+    cur.records = [...notices.values()];
     /* Material wire events, as ranked and classified by the headline refresh: attacks on GCC states, Gulf shipping
        and energy, regional and Fed rate decisions, and new sanctions designations. */
     cur.wire = arr(feed?.events).filter(e => e?.material?.kind && e.key).slice(0, MAX_WIRE_CHANGES).map(e => {
@@ -207,7 +224,7 @@
       theatres: Object.fromEntries(Object.entries(cur.theatres).map(([id, t]) => [id, { level: t.level, trend: t.trend }])),
       choke: Object.fromEntries(Object.entries(cur.choke).map(([id, c]) => [id, c.ladder || c.status])),
       regwire: cur.regwire.map(r => r.id),
-      records: cur.records.map(r => r.id),
+      records: cur.records.flatMap(r => [r.id, ...arr(r.mergedIds)]),
       wire: cur.wire.map(w => w.key),
       wireState: Object.fromEntries(cur.wire.map(w => [w.key, [w.severity, w.evidence?.status || ""]])),
       alerts: cur.alerts.map(a => a.id),
@@ -325,12 +342,18 @@
     /* primary records (UKMTO, OFAC and other official notices) */
     const seenRecords = seen ? new Set(arr(seen.records)) : null;
     for (const r of cur.records) {
-      const fresh = seenRecords ? !seenRecords.has(r.id) : ts(r.at) > cutoff;
+      const known = seenRecords && [r.id, ...arr(r.mergedIds)].some(id => seenRecords.has(id));
+      const latest = r.revisions.length > 1 ? r.revisions[r.revisions.length - 1] : null;
+      const revisedSince = known && latest && ts(latest.at) > ts(seen?.at);
+      const fresh = seenRecords ? !known || revisedSince : ts(r.at) > cutoff;
       if (!fresh) continue;
       const hard = /attack|strike|hit|seiz|explos|mine|incident|collision|fire|boarded/i.test(r.title);
       add({
-        type: "record", key: "record:" + r.id, severity: hard ? 4 : 3, title: r.title, label: r.title,
-        href: "#event/situation/" + r.id, at: r.at, prov: { kind: "official" }, scope: r.scope, origin: r.origins[0] || "", tag: WATCH_TOPICS[r.scope] || "",
+        type: "record", typeLabel: latest ? "Revised notice" : "", key: "record:" + r.id, severity: hard ? 4 : 3,
+        title: latest ? `${r.title}: ${latest.change.charAt(0).toLowerCase()}${latest.change.slice(1)}` : r.title, label: r.title,
+        detail: latest ? r.revisions.map(v => `${clockText(v.at)}: ${v.change}`).join(" · ") : "",
+        href: "#event/situation/" + r.id, at: latest ? latest.at : r.issuedAt || r.at, atWord: latest ? "Revised" : "Issued",
+        prov: { kind: "official" }, scope: r.scope, origin: r.origins[0] || "", tag: WATCH_TOPICS[r.scope] || "",
       });
     }
 
@@ -350,7 +373,8 @@
       if (!change) continue;
       add({
         type: "wire", typeLabel: change, key: "wire:" + w.key, severity: w.severity, title: w.title, label: w.title, evidence: w.evidence,
-        href: w.href, external: w.external, at: w.at, prov: { kind: "automated", asOf: cur.meta.wireAsOf },
+        href: w.href, external: w.external, at: w.at, atWord: ts(w.at) - ts(w.first) < 10 * 60e3 ? "First reported" : "Updated",
+        prov: { kind: "automated", asOf: cur.meta.wireAsOf },
         theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade,
       });
     }
@@ -392,7 +416,8 @@
     /* watchlist boost */
     for (const item of items) item.watch = watchHit(item);
     const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
-    items.sort((a, b) => b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs));
+    /* One chronological log: what became known, newest first. Severity and the watchlist break ties only. */
+    items.sort((a, b) => Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs) || b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9));
     return { items, cutoff, reviewedAt };
   }
 
@@ -491,11 +516,11 @@
       : "";
     const prov = item.prov?.kind === "official" ? "official" : item.prov?.kind === "local" ? "local" : "automated";
     const link = item.external ? ` target="_blank" rel="noopener noreferrer"` : "";
-    const when = item.at ? ago(item.at) : "";
+    const when = item.at ? (item.atWord ? item.atWord + " " : "") + ago(item.at) : "";
     return `<li class="chg-row" data-type="${item.type}" data-key="${esc(item.key)}" data-sev="${item.severity}" data-prov="${prov}"${item.watch ? ' data-watch="1"' : ""}>
       <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}</span>
       <span class="chg-type">${esc(item.typeLabel || TYPE_LABEL[item.type] || item.type)}</span>
-      <a class="chg-title" href="${esc(item.href || "#")}"${link}>${esc(item.title)}</a>
+      <a class="chg-title" href="${esc(item.href || "#")}"${link}${item.detail && !hasVals ? ` title="${esc(item.detail)}"` : ""}>${esc(item.title)}</a>
       ${change}
       <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${item.tag && !item.title.includes(item.tag) ? `<span class="chg-tag">${esc(item.tag)}</span>` : ""}${item.evidence && window.MenaEvidenceChip ? window.MenaEvidenceChip(item.evidence) : item.grade ? `<span class="chg-grade" title="${esc(gradeTitle(item.grade))}">${esc(item.grade)}</span>` : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
     </li>`;

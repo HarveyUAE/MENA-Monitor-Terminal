@@ -554,6 +554,60 @@ class WireIntelligence(unittest.TestCase):
         official = dict(lead, label="official")
         self.assertTrue(F.evidence_of([official], official, 1)["official"])
 
+    def test_a_serious_north_african_story_leads_a_quiet_gulf_day(self):
+        rows = [
+            item("Libya's NOC declares force majeure as armed group shuts Sharara oil field", "Reuters",
+                 "https://a.example/l1", "A2", minutes=30, theatre="libya", tag="Energy"),
+            item("Libya's Sharara oil field shut, force majeure declared", "Bloomberg",
+                 "https://b.example/l2", "A2", minutes=40, theatre="libya", tag="Energy"),
+            item("Dubai hosts fintech conference", "Gulf News", "https://d.example/g", "C3", minutes=20,
+                 theatre="gulf", tag="Markets"),
+            item("Saudi Arabia approves new tourism visa rules", "Arab News", "https://e.example/s", "C3",
+                 minutes=25, theatre="gulf", tag="Politics"),
+        ]
+        events = F.enrich(F.group_stories(rows), NOW)
+        self.assertEqual(events[0]["theatre"], "libya")
+        self.assertEqual(events[0]["origin"], "libya")
+
+    def test_an_event_keeps_where_it_happened_apart_from_who_it_affects(self):
+        rows = [item("Knesset votes in Eisenkot as prime minister; UAE and Saudi Arabia react", "Reuters",
+                     "https://a.example/k", "A2", minutes=20, theatre="levant", tag="Politics"),
+                item("Eisenkot sworn in as Israel's prime minister after Knesset vote", "Bloomberg",
+                     "https://b.example/k", "A2", minutes=25, theatre="levant", tag="Politics")]
+        [event] = F.enrich(F.group_stories(rows), NOW)
+        self.assertEqual(event["origin"], "levant")
+        self.assertEqual(event["exposure"], "gulf-direct")
+
+    def test_a_statement_carried_widely_confirms_the_statement_not_the_incident(self):
+        said = {"title": "Iran Says 2 Oil Tankers Hit Naval Mines in Strait of Hormuz", "grade": "B2",
+                "label": "regional", "source": "Reuters"}
+        other = dict(said, title="Iran says two oil tankers hit naval mines", source="Bloomberg", grade="A1")
+        evidence = F.evidence_of([said, other], said, 5)
+        self.assertEqual((evidence["status"], evidence["speaker"]), ("attributed", "Iran"))
+        plain = dict(said, title="Two oil tankers hit naval mines in Strait of Hormuz")
+        evidence = F.evidence_of([plain, other], plain, 2)
+        self.assertEqual(evidence["status"], "confirmed")
+        self.assertEqual(evidence["confirmers"], ["Bloomberg", "Reuters"])
+        self.assertEqual(evidence["outlets"], 2)
+        self.assertNotIn("speaker", evidence)
+
+    def test_only_a_named_speaker_counts_as_attribution(self):
+        cases = {
+            "Iran Says 2 Oil Tankers Hit Naval Mines in Strait of Hormuz": "Iran",
+            "Gulf attacks wipe out October's oil supply recovery, IEA says": "IEA",
+            "UN to delay poll on next leader, sources say": "Unnamed sources",
+            "Trump congratulates Israel's new PM Eisenkot, Axios reports": "Axios",
+            "Gaza floods claim child's life as UN raises alarm": "",
+            "Coalition rejects claims of strikes": "",
+            "DDoS attacks surge 173% in Q3, says new report": "",
+            "China congratulates new Israeli leader, says 'willing to work together'": "",
+            "UK-Led Delegation Report Urges Action": "",
+            "Knesset votes in Eisenkot as prime minister": "",
+        }
+        for title, speaker in cases.items():
+            with self.subTest(title=title):
+                self.assertEqual(F.attributed_speaker(title), speaker)
+
     def test_the_material_label_follows_the_lead_headline(self):
         rows = [item("Saudi Crown Prince cancels G20 plans amid strife with Houthis", "Reuters",
                      "https://a.example/g20", "B2", minutes=20, theatre="redsea", tag="Politics")]

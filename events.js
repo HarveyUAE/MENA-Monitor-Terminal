@@ -133,9 +133,14 @@
   }
   /* Today leads with the highest-ranked material event on the Gulf itself (an attack on a GCC state, Gulf shipping
      or energy, a Gulf or Fed rate decision), when one is in the window. The rest keep their rank order. */
+  /* A material Gulf event moves to the top, unless the top event is itself material and more severe: a Libyan
+     force majeure or an Egyptian devaluation can still lead a day when the Gulf news is smaller. */
   function gulfFirst(ranked) {
     const i = ranked.findIndex(event => event?.material?.gulf);
-    return i > 0 ? [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)] : ranked.slice();
+    if (i <= 0) return ranked.slice();
+    const top = ranked[0], sev = event => Number(event?.severity) || 0;
+    if (top?.material?.kind && sev(top) > sev(ranked[i])) return ranked.slice();
+    return [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];
   }
 
   function distinctRows(ranked, limit = ranked.length) {

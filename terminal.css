@@ -910,6 +910,8 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ev-chip.ev-confirmed { color: var(--ink); }
 .ev-chip.ev-confirmed::before { background: var(--good, #2f6b45); opacity: 1; }
 .ev-chip.ev-claimed { color: var(--amber, #8a5a00); }
+.ev-chip.ev-attributed { color: var(--amber, #8a5a00); }
+.ev-chip.ev-attributed::before { background: transparent; border: 1.5px solid currentColor; opacity: 1; }
 .age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: var(--amber, #8a5a00); font-weight: 650; font-size: var(--fs-xs, 11px); }
 .today-map-row { margin-block-end: var(--desk-gap); }
 .today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
@@ -933,6 +935,34 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 /* A standing alert has been breached for two weeks or more: amber, not red, and out of the badge */
 .pill.warn { background: color-mix(in srgb, var(--amber) 16%, transparent); color: color-mix(in srgb, var(--amber) 85%, var(--ink)); }
 .alrt.standing { opacity: .85; }
+
+/* First view: the three developments beside a compact map; selecting one highlights where it is. */
+.today-first { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--desk-gap); align-items: stretch; margin-block-end: var(--desk-gap); }
+.today-first > .card { margin: 0; min-width: 0; }
+.today-first .today-map { grid-area: auto; --watch-map-height: clamp(240px, 26vw, 320px); }
+@media (max-width: 900px) { .today-first { grid-template-columns: 1fr; } .today-first .today-map { --watch-map-height: 220px; } }
+.g60-hint { margin: 0; padding: 0 var(--desk-inset) 4px; color: var(--mute); font-size: var(--fs-sm, 12px); }
+.g60 .g60-t { font-size: 1.0625rem; line-height: 1.3; }
+.g60-dev.is-selected { box-shadow: inset 3px 0 0 var(--data); padding-inline-start: 8px; }
+.g60-pin { font: inherit; font-size: var(--fs-sm, 12px); color: var(--data); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; cursor: pointer; min-block-size: 24px; }
+.g60-pin[aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }
+.today-questions { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-block-end: var(--desk-gap); }
+.today-questions a { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-sm, 13px); background: var(--panel); }
+.today-questions a:hover, .today-questions a:focus-visible { border-color: var(--data); color: var(--data); }
+.ts-unchanged { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; color: var(--mute); font-size: var(--fs-sm, 12px); }
+.ts-unchanged a { color: var(--mute); text-decoration: none; }
+.ts-unchanged a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Where it happened and how it reaches the Gulf are shown apart. */
+.gulf-effect { display: inline-flex; align-items: center; font-size: var(--fs-sm, 12px); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+.g60-k + .gulf-effect { margin-inline-end: 6px; }
+.sl-why { font-style: italic; }
+.impl-verdict { margin: 0 0 8px; }
+.impl-verdict[data-change="none"] strong { color: var(--good, #2f6b45); }
+.impl-table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.impl-table { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-sm, 13px); }
+.impl-table th, .impl-table td { text-align: start; vertical-align: top; padding: 6px 8px; border-block-end: 1px solid var(--line); }
+.impl-table thead th { color: var(--mute); font-weight: var(--fw-bold, 650); }
 
 /* Market data clarity: the observation date, source and baseline sit on the face of each figure. */
 .today-markets .mk-note { margin: 0 0 6px; color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }

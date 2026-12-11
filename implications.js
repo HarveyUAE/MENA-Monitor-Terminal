@@ -319,11 +319,39 @@
       rows.push(row("Next trigger", `<div>${one(first)}</div>${compact ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
     } else rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
 
+    const table = compact ? "" : consequenceTable(m, th);
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
     const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets (${foldRows.length})</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
-    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
+    return `<section class="impl" data-implications="ready" data-prov="automated">${heading}${table}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
+  }
+
+  /* The event against the standing assessment: each affected issue, what a reader needs to know about it now, and
+     what would justify changing the assessment. "No assessment change" is a valid outcome and is said plainly. */
+  function consequenceTable(m, theatreLabel) {
+    const rows = [];
+    const specific = m.indicatorsSpecific !== false;
+    for (const i of (specific ? m.indicators || [] : [])) {
+      const status = ["red", "amber", "green"].includes(i.status) ? i.status : "";
+      rows.push([`${m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario"}: ${i.name}`,
+        status ? `The indicator stands at ${status}.` : "The indicator has no current status.",
+        i.threshold ? `It crosses its threshold: ${voice(i.threshold)}.` : "A confirmed move on this indicator."]);
+    }
+    for (const sp of m.signposts || []) rows.push([`${sp.case}${Number.isFinite(sp.prob) ? ` (${sp.prob}%)` : ""}`,
+      `This event bears on whether the case ${sp.dir === "raise" ? "becomes more" : "becomes less"} likely.`, `Confirmed: ${sp.line}`]);
+    if (theatreLabel && m.theatre !== "sanctions") rows.push([`${theatreLabel} theatre level`,
+      m.set ? "Whether the theatre's risk level moves." : "Whether the theatre's risk level moves. No scenario set covers this theatre yet.",
+      "Confirmed escalation or de-escalation beyond what the current level already assumes."]);
+    const next = (m.triggers || [])[0];
+    if (next) rows.push([next.label, `A dated decision point on ${shortDay(next.date)} (${when(next.date)}).`, "The decision itself, once announced."]);
+    if (!rows.length) return "";
+    const touched = specific ? (m.indicators || []).length + (m.signposts || []).length : 0;
+    const verdict = touched
+      ? `<p class="impl-verdict" data-change="watch"><strong>Assessment:</strong> under review. This event touches ${touched === 1 ? "one standing indicator or signpost" : "standing indicators or signposts"}; the assessment changes only if the right-hand column is met.</p>`
+      : `<p class="impl-verdict" data-change="none"><strong>Assessment:</strong> no change. This event does not meet any scenario indicator or signpost on its own.</p>`;
+    return `${verdict}<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
+      rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
 
   async function fill(el, input, opts) {
