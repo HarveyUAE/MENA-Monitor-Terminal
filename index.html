@@ -3658,8 +3658,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-g60-theatr
   if(on){b.setAttribute("aria-pressed","true");b.closest(".g60-dev")?.classList.add("is-selected")}
   const scope={hormuz:"hormuz",redsea:"redsea",horn:"redsea"}[t[0]]||"all";
   document.querySelector(`[data-watch-scope="${on?scope:"all"}"]`)?.click();
-  const shown=on&&window.menaMapFocus?.(t[3],t[0]==="hormuz"?6:5);
-  const hint=$("g60Hint");if(hint)hint.textContent=on?(shown?`Showing ${t[1]} on the map.`:`${t[1]}: the map is still loading.`):"Select a development to see where it is on the map.";
+  const hint=$("g60Hint"),say=m=>{if(hint)hint.textContent=m};
+  if(!on){say("Select a development to see where it is on the map.");return}
+  /* The scope change above can redraw the map, so keep trying for a few seconds before saying it is still loading. */
+  const focus=n=>{if(b.getAttribute("aria-pressed")!=="true")return;
+    if(window.menaMapFocus?.(t[3],t[0]==="hormuz"?6:5))say(`Showing ${t[1]} on the map.`);
+    else if(n<12){say(`Finding ${t[1]} on the map.`);setTimeout(()=>focus(n+1),250)}
+    else say(`${t[1]}: the map is still loading.`)};
+  focus(0);
 });
 /* Where an event happened and how it reaches the Gulf are two facts: an Israeli vote is an Israeli story with a
    direct Gulf effect, not a Gulf story. The place comes from the event's theatre; the effect from its exposure. */
