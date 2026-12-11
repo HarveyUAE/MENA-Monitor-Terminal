@@ -154,3 +154,9 @@ def test_a_weak_old_card_stays_up_until_a_better_one_is_written(tmp_path):
     path.write_text(json.dumps(store))
     D.update_stories(path, FEED, FakeModels("no card"), NOW, frozenset(), limit=8)
     assert len(json.loads(path.read_text())["entries"]["a"]["lines"]) == 2
+
+
+def test_drafted_prompt_never_lets_watch_be_null():
+    # Gemini's first runs on 11 Dec returned null for watch on 6 of 7 rejected cards.
+    assert "Never return null for watch" in D.DRAFT_STORY_SYSTEM
+    assert "always given" in D.DRAFT_STORY_SYSTEM
