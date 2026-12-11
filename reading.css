@@ -1,8 +1,18 @@
+/* Self-hosted faces (SIL Open Font Licence, see fonts/). Latin only; Arabic falls back to Noto Sans Arabic or the system face. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/source-serif-4-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* ---------- Design tokens (package A): the only place type, spacing and scheme values are defined ---------- */
 :root {
-  /* family: one sans for everything; mono only for the opt-in Terminal skin */
-  --font-reading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", sans-serif;
-  --font-data: var(--font-reading);
+  /* family: Plex Sans for reading, Plex Mono for figures and times, Source Serif 4 for headlines */
+  --font-reading: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
+  --font-head: "Source Serif 4", Georgia, "Times New Roman", "Noto Naskh Arabic", serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
   --font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
   /* six-step scale around a 14px body */
@@ -43,18 +53,52 @@ html.term {
 }
 /* One gutter token: every gap between panels is var(--desk-gap). Compact 6px, comfortable 8px. */
 html.term[data-density="compact"] { --gap: 6px; }
-/* Light "paper" / dark graphite scheme, in the same tokens. */
-html.term:where(:not(.exporting)) {
-  --bg: light-dark(#f5f2ec, #0f1112);
-  --panel: light-dark(#fffdf9, #16191b);
-  --panel2: light-dark(#f8f4ee, #1c2023);
-  --line: light-dark(#e3dccf, #2c3236);
-  --rule-strong: light-dark(#1a1a1a, #e6e6e3);
-  --ink: light-dark(#1b1a18, #ecebe7);
-  --mute: light-dark(#5c574f, #a7aba4);
-  --data: light-dark(#0f5f5c, #5cc6b8);
+/* The one palette. Warm paper / graphite, petrol accent, ink for market moves.
+   It sits on :root so chart export (which forces light) uses it too. Contrast checked: body text 15:1, muted 6.4:1, links 8:1. */
+:root {
+  --bg: light-dark(#f4efe6, #101314);
+  --panel: light-dark(#fffcf6, #171b1d);
+  --panel2: light-dark(#f8f3ea, #1d2225);
+  --line: light-dark(#e2d9c9, #2c3337);
+  --rule-strong: light-dark(#2a2723, #d9d7d1);
+  --ink: light-dark(#1c1b19, #ebe9e4);
+  --mute: light-dark(#5b554c, #a7aba4);
+  --data: light-dark(#0e4f58, #6cc3c9);
+  --accent: light-dark(#0e3b43, #8fd3d6);
+  --onData: light-dark(#ffffff, #0b1d20);
+  --good: light-dark(#2f6b4f, #7cc4a0);
+  --bad: light-dark(#9b2c1f, #f08a78);
+  --amber: light-dark(#8a5a00, #e9b45c);
+  --new: var(--data);
+  --rail: #0e3b43; --rail2: #134a54; --railink: #e6efef;
+  --land: light-dark(#e7e1d6, #262b2d);
+  --landk: light-dark(#cfc6b6, #3e464a);
+  --sea: light-dark(#f7f4ee, #131719);
+  --scrollbar-track: var(--bg);
+  --scrollbar-thumb: light-dark(#8f877a, #59605f);
   --radius: 2px;
+
+  /* Risk ramp, levels 0 to 5: neutral, then sand to oxblood. Lightness ordered; the number is always printed inside,
+     so colour is never the only cue. Light text pairs reach 4.8:1 or better; dark flips so higher is brighter. */
+  --lv0: light-dark(#ddd6c9, #3a4046); --lv0-ink: light-dark(#1c1b19, #ffffff);
+  --lv1: light-dark(#ead6a4, #5f4b2b); --lv1-ink: light-dark(#1c1b19, #ffffff);
+  --lv2: light-dark(#d6a057, #8c5a28); --lv2-ink: light-dark(#1c1b19, #ffffff);
+  --lv3: light-dark(#b0592c, #c9733f); --lv3-ink: light-dark(#ffffff, #16120f);
+  --lv4: light-dark(#8b3122, #e3967a); --lv4-ink: light-dark(#ffffff, #16120f);
+  --lv5: light-dark(#5a1717, #f3c2b2); --lv5-ink: light-dark(#ffffff, #16120f);
+
+  /* Scenario cases: neutral greys ordered by how bad the case is. Direction is shown by arrows, not colour. */
+  --sc1: light-dark(#e3dfd8, #3b3f41); --sc1-ink: light-dark(#1c1b19, #ffffff);
+  --sc2: light-dark(#c9c3b9, #50565a); --sc2-ink: light-dark(#1c1b19, #ffffff);
+  --sc3: light-dark(#a39c91, #6c7276); --sc3-ink: light-dark(#1c1b19, #ffffff);
+  --sc4: light-dark(#6f695f, #9aa0a3); --sc4-ink: light-dark(#ffffff, #16120f);
+  --sc5: light-dark(#3d3933, #cfd3d4); --sc5-ink: light-dark(#ffffff, #16120f);
 }
+/* Headlines: the serif carries the page title and story headlines; panel labels stay in the sans. */
+html.term :is(.today-head h1, .workspace-head h1, .today-story h3, #g60Title, .rbody h2.ttl, .drawer h2.rt) {
+  font-family: var(--font-head); font-weight: 600; letter-spacing: -.005em;
+}
+html.term .today-story-lead h3 { font-size: var(--fs-2xl); line-height: 1.18; }
 html.term[data-skin="terminal"] { --font-data: var(--font-mono); --radius: 0; --rule-strong: var(--amber); }
 
 html.term :is(.num, .clock b, .terminal-actions kbd, .meta time, .event-meta time, .price-meta time,

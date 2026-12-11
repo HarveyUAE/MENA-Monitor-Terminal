@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const S = createRequire(import.meta.url)("./storylines.js");
+
+const now = Date.parse("2026-12-11T06:00:00Z");
+const iso = (h) => new Date(now - h * 3600e3).toISOString();
+const ev = (title, theatre, severity, extra = {}) => ({ lead: { title, theatre, t: iso(1) }, items: [{ title, theatre, t: iso(1), severity, label: extra.label || "national" }], ranked: extra.ranked });
+
+test("a Houthi strike on Riyadh is a Gulf story, other Houthi news stays with the Red Sea", () => {
+  assert.equal(S.assign(ev("Houthi drones hit landmark tower in Riyadh", "redsea", 4)).id, "gulf-security");
+  assert.equal(S.assign(ev("Houthis vow retaliation after coalition strikes in Sanaa", "redsea", 3)).id, "red-sea");
+});
+
+test("events with no theatre and no keyword land in Unassigned, shown last", () => {
+  const groups = S.group([ev("Vatican hosts interfaith summit", "", 2), ev("Tanker struck off Fujairah", "hormuz", 4)]);
+  assert.equal(groups.at(-1).storyline.id, "unassigned");
+  assert.equal(groups[0].storyline.id, "gulf-security");
+});
+
+test("signal keeps severity 2 and up, and relay-only events need severity 3", () => {
+  const kept = S.signal([
+    ev("Minor opinion piece", "iran", 1),
+    ev("Iran parliament debates budget", "iran", 2),
+    ev("Relay only, routine", "iran", 2, { label: "aggregator" }),
+    ev("Relay only, serious", "iran", 3, { label: "aggregator" })
+  ]).map((e) => e.lead.title);
+  assert.deepEqual(kept, ["Iran parliament debates budget", "Relay only, serious"]);
+});
+
+test("near-identical headlines in one storyline fold into the more severe event", () => {
+  const groups = S.group([
+    ev("Saudi air defences destroy two drones launched at Riyadh", "gulf", 3),
+    ev("Saudi air defences destroy drones launched at Riyadh and south", "gulf", 4)
+  ]);
+  assert.equal(groups[0].events.length, 1);
+  assert.equal(S.severity(groups[0].events[0]), 4);
+  assert.equal(groups[0].events[0].items.length, 2);
+});
+
+test("the ranked event's severity wins over item scores", () => {
+  assert.equal(S.severity(ev("x", "iran", 2, { ranked: { severity: 4 } })), 4);
+});
