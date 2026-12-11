@@ -547,6 +547,8 @@ STORY_SYSTEM = (
 )
 STORY_FIELDS = ("what", "why", "watch")
 STORY_TOP = 30
+# Reasoning models spend part of max_tokens on thinking, so a short card still needs room, as the assessments do.
+STORY_MAX_TOKENS = 4000
 STORY_NUMBERS = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -610,7 +612,7 @@ def update_stories(path, feed, models, now, holds, limit):
     written, failures = 0, []
     for event, sources, version in todo[:limit]:
         try:
-            text, model = models.complete(story_prompt(sources), max_tokens=800)
+            text, model = models.complete(story_prompt(sources), max_tokens=STORY_MAX_TOKENS)
             lines = valid_story(extract_json(text), sources)
             if not lines:
                 raise DraftError("Story context failed validation")

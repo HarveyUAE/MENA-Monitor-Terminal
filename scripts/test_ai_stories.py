@@ -25,10 +25,11 @@ FEED = {
 
 class FakeModels:
     def __init__(self, reply):
-        self.reply, self.prompts = reply, []
+        self.reply, self.prompts, self.limits = reply, [], []
 
     def complete(self, prompt, max_tokens):
         self.prompts.append(prompt)
+        self.limits.append(max_tokens)
         return self.reply, "google/test"
 
 
@@ -68,3 +69,10 @@ def test_update_stories_writes_once_and_reuses_the_entry_while_the_evidence_is_u
 def test_held_reports_keep_a_story_out():
     holds = frozenset({D.moderation_url("https://example.com/a2")})
     assert D.story_sources(FEED["events"][0], {}, holds) == []
+
+
+def test_story_calls_leave_room_for_model_reasoning(tmp_path):
+    # Gemini counts its thinking toward max_tokens; at 800 the replies were cut off before any JSON.
+    models = FakeModels(GOOD)
+    D.update_stories(tmp_path / "ai-stories.json", FEED, models, NOW, frozenset(), limit=8)
+    assert models.limits and min(models.limits) >= 4000
