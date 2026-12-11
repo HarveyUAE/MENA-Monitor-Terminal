@@ -1,84 +1,6 @@
 {
  "version": 1,
  "entries": {
-  "294c5e193ef686586d18": {
-   "evidenceVersion": "9a7faff866e5dd6c325e",
-   "generatedAt": "2026-12-11T10:26:28Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "The National reports that the IRGC stated three oil tankers hit naval mines in the Strait of Hormuz.",
-    "refs": [
-     "7b8f571f74556f6a9717"
-    ]
-   },
-   "why": {
-    "text": "Reports of naval mines in the Strait of Hormuz could disrupt commercial maritime traffic, inflate war risk insurance rates, and heighten energy supply risks.",
-    "refs": [
-     "7b8f571f74556f6a9717"
-    ]
-   },
-   "watch": {
-    "text": "Watch for independent verification from maritime security monitoring bodies or tanker operators regarding vessel damage.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "11 Dec 2026",
-    "countries": [
-     "IR",
-     "BH",
-     "IQ",
-     "KW",
-     "QA"
-    ],
-    "note": {
-     "text": "The IRGC's claim directly impacts the tally of tankers struck in the Strait of Hormuz [7b8f571f74556f6a9717].",
-     "refs": [
-      "7b8f571f74556f6a9717"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)"
-   }
-  },
-  "9f3d9e1f1bcf451ba0cc": {
-   "evidenceVersion": "f77e0e71400b31e5d40b",
-   "generatedAt": "2026-12-04T12:31:03Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "Al Jazeera English reported that escalating attacks in the Strait of Hormuz reflect Iranian efforts to break the United States blockade.",
-    "refs": [
-     "b81a5a865b6a9a7b172b"
-    ]
-   },
-   "why": {
-    "text": "Heightened tensions and attacks in the waterway could disrupt commercial shipping lanes and raise operational risks for energy transport.",
-    "refs": [
-     "b81a5a865b6a9a7b172b"
-    ]
-   },
-   "watch": {
-    "text": "Watch for official responses or naval posture changes from Iran and the United States regarding passage through the strait.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "4 Dec 2026",
-    "countries": [
-     "IR"
-    ],
-    "note": {
-     "text": "Reported escalation in the Strait of Hormuz aimed at breaking the US blockade may affect tanker transits in the passage [b81a5a865b6a9a7b172b].",
-     "refs": [
-      "b81a5a865b6a9a7b172b"
-     ]
-    },
-    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)",
-    "trigger": {
-     "date": "2026-12-11",
-     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
-    }
-   }
-  },
   "707eaf672b0c0953a3ce": {
    "evidenceVersion": "49613c4f96275c5c82f5",
    "generatedAt": "2026-12-04T20:31:05Z",
@@ -1753,6 +1675,80 @@
      ]
     },
     "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
+   }
+  },
+  "25ea23a1cf02e5915174": {
+   "evidenceVersion": "d06f4ee7c1858ab85bc2",
+   "generatedAt": "2026-12-11T12:20:19Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that Iran has introduced a 24-month ban in the Strait of Hormuz covering ships that visit Israeli ports, adding to its existing restrictions on Israel-linked vessels.",
+    "refs": [
+     "da38bf18827516145339"
+    ]
+   },
+   "why": {
+    "text": "The reported measure could complicate compliance screening and heighten maritime transit risks for commercial shipping in the Strait of Hormuz.",
+    "refs": [
+     "da38bf18827516145339"
+    ]
+   },
+   "watch": {
+    "text": "Watch for formal enforcement actions or maritime security alerts regarding vessels transiting the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "11 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The reported 24-month ban on ships visiting Israeli ports could influence vessel transit patterns through the Strait of Hormuz (da38bf18827516145339).",
+     "refs": [
+      "da38bf18827516145339"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
+   }
+  },
+  "7f770c2e801d7188241e": {
+   "evidenceVersion": "5e76c809968caccc11f2",
+   "generatedAt": "2026-12-11T12:20:19Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "gCaptain reports that Goldman Sachs expects Persian Gulf energy exports to rise this month despite escalating attacks on tankers, as shipowners adapt to persistent threats.",
+    "refs": [
+     "0bd8e55626e0c0e7358a"
+    ]
+   },
+   "why": {
+    "text": "Sustained or higher export volumes could indicate maritime shipping resilience and may affect regional energy supply projections and maritime insurance assessments.",
+    "refs": [
+     "0bd8e55626e0c0e7358a"
+    ]
+   },
+   "watch": {
+    "text": "Check regional tanker tracking data and export flow monitors to verify whether Persian Gulf energy shipments increase as projected.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "11 Dec 2026",
+    "countries": [
+     "BH",
+     "KW",
+     "IR",
+     "IQ",
+     "QA"
+    ],
+    "note": {
+     "text": "The projection bears on regional energy flow indicators as shipowners reportedly adapt to attacks to sustain Persian Gulf exports, according to Goldman Sachs cited by gCaptain.",
+     "refs": [
+      "0bd8e55626e0c0e7358a"
+     ]
+    },
+    "indicator": "Gulf crude exports (Kpler)"
    }
   }
  }
