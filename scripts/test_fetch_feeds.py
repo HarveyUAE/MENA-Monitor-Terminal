@@ -249,6 +249,48 @@ class FeedConfig(unittest.TestCase):
             self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
 
 
+class DirectFirst(unittest.TestCase):
+    def test_google_news_fallback_runs_only_while_the_direct_feed_fails(self):
+        [fallback] = [f for f in F.FEEDS if F.GN_FALLBACK.get(f[1]) == "Arab News"]
+        [direct] = [f for f in F.FEEDS if f[0] == "Arab News"]
+        healthy = {F.feed_key(direct): {"fails": 0, "lastOk": F.iso(NOW)}}
+        failing = {F.feed_key(direct): {"fails": 3, "lastOk": F.iso(NOW - timedelta(days=2))}}
+        self.assertFalse(F.wanted(fallback, healthy, NOW))
+        self.assertTrue(F.wanted(fallback, failing, NOW))
+        self.assertTrue(F.wanted(fallback, {}, NOW))
+        self.assertTrue(F.wanted(direct, healthy, NOW))
+        for url, name in F.GN_FALLBACK.items():
+            self.assertIn(url, [f[1] for f in F.FEEDS])
+            self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
+
+    def test_google_news_copies_of_a_working_direct_outlet_are_dropped(self):
+        rows = [
+            item("Houthis claim drone attack", "Asharq Al-Awsat", "https://english.aawsat.com/1"),
+            item("Houthis claim drone attack", "Asharq Al-Awsat (via Google News)", "https://news.google.com/rss/articles/a"),
+            item("Gulf markets mixed", "Reuters (via Google News)", "https://news.google.com/rss/articles/b"),
+        ]
+        kept = F.prefer_direct(rows, {"Asharq Al-Awsat"})
+        self.assertEqual([r["url"] for r in kept], ["https://english.aawsat.com/1", "https://news.google.com/rss/articles/b"])
+
+    def test_a_report_published_page_by_page_is_listed_once(self):
+        rows = [
+            item("A new security strategy for the Gulf Arab states | Conclusion", "Chatham House (via Google News)", "https://g/1"),
+            item("A new security strategy for the Gulf Arab states | Acknowledgments", "Chatham House (via Google News)", "https://g/2"),
+            item("A new security strategy for the Gulf Arab states | Summary", "Chatham House (via Google News)", "https://g/3"),
+            item("Iran talks resume | Reuters", "Reuters", "https://r/1"),
+        ]
+        kept = F.collapse_report_sections(rows)
+        self.assertEqual([r["title"] for r in kept], ["A new security strategy for the Gulf Arab states", "Iran talks resume | Reuters"])
+
+    def test_paid_placements_and_publisher_promos_are_removed(self):
+        self.assertFalse(F.reader_safe_title("No Torah on Christmas Eve. Here's why. - Sponsored Content"))
+        self.assertTrue(F.reader_safe_title("Saudi sponsored talks resume in Jeddah"))
+        summary = F.clean_summary("The IMF said exports were at zero. For all the latest headlines, follow our Google News "
+                                  "channel online or via the app. Inflation is above 80 percent.", "IMF on Iran")
+        self.assertNotIn("Google News", summary)
+        self.assertIn("Inflation is above 80 percent", summary)
+
+
 class Freshness(unittest.TestCase):
     def test_atom_uses_original_publication_and_article_url(self):
         [row] = F.parse(b'''<feed xmlns="http://www.w3.org/2005/Atom">
@@ -457,6 +499,55 @@ class WireIntelligence(unittest.TestCase):
         self.assertEqual(iraq, iraq_plain)
         self.assertTrue(F.GCC_STATES.issuperset({"AE", "SA", "QA", "KW", "OM", "BH"}))
         self.assertLess(F.GCC_RANK_FACTOR, 1.25)
+
+    def test_regional_rate_decisions_are_recognised_however_they_are_named(self):
+        def profile(title):
+            countries, _ = F.tag_geo(title, "")
+            return F.recognise(title, countries, "regional")
+        uae = profile("UAE central bank hikes base rate by 25 basis points")
+        self.assertEqual((uae["type"], uae["subject"], uae["stage"]), ("rate-decision", "AE", "reported-result"))
+        saudi = profile("Saudi Arabia raises repo and reverse repo rates by 25 basis points")
+        self.assertEqual((saudi["type"], saudi["subject"]), ("rate-decision", "SA"))
+        fed = profile("Egypt: Federal Reserve raises interest rates in final meeting of 2026")
+        self.assertEqual((fed["type"], fed["subject"]), ("rate-decision", "US"))
+        self.assertIsNone(profile("Thousands fed in Gaza as rates of hunger climb"))
+        self.assertGreaterEqual(F.severity_of("UAE central bank hikes base rate by 25 basis points"), 3)
+        self.assertGreaterEqual(F.severity_of("CBUAE moves in step with the Fed with a 25 bps hike"), 3)
+
+    def test_statements_about_events_elsewhere_are_not_the_event(self):
+        self.assertLessEqual(F.severity_of("UAE strongly condemns assassination attempt on Colombian President"), 2)
+        self.assertLessEqual(F.severity_of("Qatar welcomes ceasefire agreement in Sudan"), 2)
+        self.assertGreaterEqual(F.severity_of("Saudi Arabia condemns attack that killed 12 in Riyadh"), 3)
+
+    def test_material_events_for_gulf_readers_rank_higher_and_are_marked(self):
+        rows = [
+            item("Houthi drone attack hits gas station in Saudi Arabia's Khamis Mushait", "Reuters",
+                 "https://a.example/1", "B2", minutes=30, theatre="redsea", tag="Conflict"),
+            item("Lebanon postpones cabinet meeting after protests", "Reuters", "https://a.example/2", "B2",
+                 minutes=30, theatre="lebanon", tag="Diplomacy"),
+            item("Saudi Arabia raises repo and reverse repo rates by 25 basis points", "Saudi Gazette",
+                 "https://a.example/3", "C3", minutes=30, theatre="gulf", tag="Markets"),
+            item("Clashes reported near Kuwait border post", "Unknown Blog", "https://a.example/4", "C3",
+                 minutes=30, theatre="gulf", tag="Conflict"),
+            item("EU to sanction Iran over cyber attacks", "Arab News", "https://a.example/5", "B3",
+                 minutes=30, theatre="iran", tag="Sanctions"),
+            item("US Treasury sanctions Iran oil shipping network", "Reuters", "https://a.example/6", "B2",
+                 minutes=30, theatre="iran", tag="Sanctions"),
+        ]
+        events = {e["title"]: e for e in F.enrich(rows, NOW)}
+        attack = events[rows[0]["title"]]
+        self.assertEqual(attack["material"], {"kind": "gcc-security", "label": "GCC security", "gulf": True})
+        self.assertNotIn("material", events[rows[1]["title"]])
+        self.assertEqual(events[rows[2]["title"]]["material"]["kind"], "rate-decision")
+        self.assertTrue(events[rows[2]["title"]]["material"]["gulf"])
+        # A single weakly graded report is not enough to call an event material.
+        self.assertNotIn("material", events[rows[3]["title"]])
+        self.assertNotIn("material", events[rows[4]["title"]])
+        designation = events[rows[5]["title"]]["material"]
+        self.assertEqual((designation["kind"], designation["gulf"]), ("sanctions", False))
+        with patch.object(F, "MATERIAL_RANK_FACTOR", 1.0):
+            plain = {e["title"]: e for e in F.enrich([dict(r) for r in rows[:1]], NOW)}
+        self.assertAlmostEqual(attack["score"] / plain[rows[0]["title"]]["score"], F.MATERIAL_RANK_FACTOR, places=2)
 
     def test_developments_follow_vote_lifecycle_without_crossing_countries_or_repeating_wires(self):
         rows = [

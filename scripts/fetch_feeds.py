@@ -87,7 +87,7 @@ FEEDS = [
     ("Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"),
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
-    ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),
+    ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
     ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
     ("GN", G + "site:mees.com+when:7d", "aggregator", None),
@@ -135,6 +135,11 @@ FEEDS = [
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
     ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "analysis", None),
 ]
+# Google News site: searches that only stand in for a direct feed. They run while the direct feed is failing, and
+# while it works the outlet's Google News copies are dropped, so readers land on the publisher's own link.
+GN_FALLBACK = {
+    G + "site:arabnews.com+when:1d": "Arab News",
+}
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
 TRUSTED_OUTLETS = {
@@ -271,8 +276,11 @@ def editorial_keep(title, source=""):
 
 
 def reader_safe_title(title):
-    """Whether a headline is safe to present verbatim to an English reader."""
-    return bool(title and not NON_ENGLISH_SCRIPT.search(title))
+    """Whether a headline is safe to present verbatim to an English reader. Paid placements are never news."""
+    return bool(title and not NON_ENGLISH_SCRIPT.search(title) and not SPONSORED.search(title))
+
+
+SPONSORED = re.compile(r"\b(?:sponsored content|sponsored|advertorial|partner content)\s*$", re.I)
 
 
 # Country, institution and actor names only. A Gulf city name or the bare word "Gulf" is not relevance on its own
@@ -593,6 +601,10 @@ def clean(s, n, ellipsis=False):
     return cut.rstrip(" ,;:-") + "…"
 
 
+# Publisher promos inside RSS descriptions, for example Al Arabiya's "follow our Google News channel" line.
+FEED_BOILERPLATE = re.compile(r"For (?:all )?the latest (?:headlines|updates)[^.]{0,80}?(?:follow our|visit our)[^.]{0,80}\.", re.I)
+
+
 def clean_summary(raw, title, n=300):
     s = clean(raw, 1200)
     if not s:
@@ -612,6 +624,7 @@ def clean_summary(raw, title, n=300):
     )
     if title and s.lower().startswith(title.lower()):
         s = s[len(title) :].lstrip(" :-–—")
+    s = FEED_BOILERPLATE.sub(" ", s).strip()
     return clean(s, n, ellipsis=True)
 
 
@@ -681,9 +694,49 @@ def gn_label(src_base):
             else "partisan" if src_base in PARTISAN else "aggregator")
 
 
+def direct_healthy(name, health):
+    """True when every direct feed of this outlet worked on its last attempt."""
+    rows = [health.get(feed_key(f)) or {} for f in FEEDS if f[0] == name]
+    return bool(rows) and all(h.get("lastOk") and not h.get("fails") for h in rows)
+
+
+def wanted(f, health, now):
+    """A Google News fallback is skipped while the outlet's own feed is healthy."""
+    stands_in_for = GN_FALLBACK.get(f[1])
+    return due(f, health, now) and not (stands_in_for and direct_healthy(stands_in_for, health))
+
+
+# Think-tank reports are indexed page by page ("A new security strategy for the Gulf | Conclusion").
+REPORT_SECTION = re.compile(r"\s+\|\s+(?:summary|executive summary|introduction|conclusions?|recommendations|acknowledge?ments|"
+                            r"about the authors?|endnotes|notes|references|bibliography|annex\w*|appendix\w*|foreword|methodology)\s*$", re.I)
+
+
+def prefer_direct(items, direct_ok):
+    """Drop Google News copies of outlets whose own feed delivered in this run."""
+    gn = " (via Google News)"
+    return [x for x in items if not (x["source"].endswith(gn) and x["source"][: -len(gn)] in direct_ok)]
+
+
+def collapse_report_sections(items):
+    """Keep one entry per report when an outlet's report arrives as several section pages."""
+    kept, seen = [], set()
+    for x in items:
+        title = x.get("title") or ""
+        base = REPORT_SECTION.sub("", title)
+        if base == title:
+            kept.append(x)
+            continue
+        key = (norm_src(x.get("source", "").replace(" (via Google News)", "")), title_key(base) or base)
+        if key not in seen:
+            seen.add(key)
+            kept.append({**x, "title": base})
+    return kept
+
+
 def collect(now, health):
     items, reachable = [], 0
-    active = [f for f in FEEDS if due(f, health, now)]
+    direct_ok = set()
+    active = [f for f in FEEDS if wanted(f, health, now)]
     with ThreadPoolExecutor(16) as ex:
         for f, entries, error in ex.map(get, active):
             name, url, label, grade = f[:4]
@@ -692,6 +745,8 @@ def collect(now, health):
             if entries is None:
                 continue
             reachable += 1
+            if name != "GN":
+                direct_ok.add(name)
             open_query = name == "GN" and "site:" not in url
             keep = keep or (ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
             cut = now - timedelta(hours=keep)
@@ -740,7 +795,7 @@ def collect(now, health):
                     **({"gnSite": True} if name == "GN" and not open_query else {}),
                     **({"keepHours": keep} if keep != KEEP_HOURS else {}),
                 })
-    return items, reachable, len(active)
+    return prefer_direct(items, direct_ok), reachable, len(active)
 
 
 STOP = set("""a an the and or of to in on for with by at from as is are was were be been has have had will would
@@ -1018,6 +1073,56 @@ MAX_COUNTRIES = 6
 # so the relevance filter and the source grades are unchanged.
 GCC_STATES = frozenset({"AE", "SA", "QA", "KW", "OM", "BH"})
 GCC_RANK_FACTOR = 1.15
+# The terminal's readers follow what moves Gulf and MENA risk and markets: deal teams, risk analysts, energy and
+# shipping desks. An event is "material" for them when it is one of the kinds below and is well sourced. Material
+# events rank higher on Today and are listed in "What changed". Like the GCC nudge, this never admits an item.
+MATERIAL_RANK_FACTOR = 1.3
+# Rate decisions that move Gulf funding costs: GCC banks, the Fed (the anchor for the pegs) and the larger regional banks.
+RATE_SUBJECTS = GCC_STATES | {"US", "EG", "JO", "TR", "IL", "MA"}
+MATERIAL_KINDS = {
+    "gcc-security": "GCC security",
+    "shipping-energy": "Shipping and energy",
+    "rate-decision": "Rate decision",
+    "sanctions": "Sanctions",
+}
+DESIGNATION = re.compile(r"\b(?:sanctions|sanctioned|imposes? (?:new )?sanctions|designat(?:es|ed|ion|ions)|blacklist(?:s|ed)|asset freeze|OFAC|OFSI)\b", re.I)
+FORWARD_LOOKING = re.compile(r"\b(?:to sanction|to designate|plans?|considers?|weighs?|could|would|may|might|threatens?|calls? for|urges?)\b", re.I)
+
+
+def material_kind(members, countries, theatre, tag_, sev, profile):
+    """Classify a clustered event as material for the terminal's readers, or return None.
+    A material event needs an A or B grade report, or two independent newsrooms."""
+    if profile and profile.get("type") == "rate-decision":
+        if profile.get("stage") == "reported-result" and profile.get("subject") in RATE_SUBJECTS:
+            return "rate-decision"
+        return None
+    reported = [m for m in members if m.get("label") != "analysis" and not ANALYSIS_TITLE.search(m.get("title", ""))]
+    titles = [m.get("title", "") for m in reported]
+    if not titles:
+        return None
+    gcc = bool(GCC_STATES.intersection(countries))
+    kinetic = any(re.search(r"\b" + KINETIC + r"\b", t, re.I) for t in titles)
+    if gcc and sev >= 3 and kinetic and tag_ == "Conflict":
+        return "gcc-security"
+    if sev >= 4 and (theatre in {"hormuz", "redsea", "opec"} or tag_ in {"Shipping", "Energy"}):
+        return "shipping-energy"
+    if tag_ == "Sanctions" and sev >= 3 and (gcc or "IR" in countries) and any(
+            DESIGNATION.search(t) and not FORWARD_LOOKING.search(t) for t in titles):
+        return "sanctions"
+    return None
+
+
+GULF_THEATRES = {"gulf", "hormuz", "redsea", "opec"}
+
+
+def touches_gulf(kind, countries, theatre, profile=None):
+    """True when a material event lands on the Gulf itself: a GCC state, Gulf waters and energy, or a rate decision
+    that sets Gulf funding costs. Today leads with the best such event."""
+    if kind == "rate-decision":
+        return (profile or {}).get("subject") in GCC_STATES | {"US"}
+    return bool(GCC_STATES.intersection(countries)) or theatre in GULF_THEATRES
+
+
 MAX_ENTITIES = 8
 _GAZ_CACHE = {}
 
@@ -1132,6 +1237,10 @@ SEVERITY_RULES = [
     (2, re.compile(r"\b(?:talks|ceasefire|truce|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|agreement|deal|accord|treaty|visit|meets?|meeting|election\w*|parliament|budget|oil prices?|crude|Brent|OPEC\+?|IMF|sukuk|IPO|stocks?|bonds?|GDP|inflation|investment|trade|tariffs?|exports?|imports?|output|production|quota|loan|funding|aid)\b", re.I)),
 ]
 CASUALTY_COUNT = re.compile(r"\b(?:killed|kills?|dead|dies|deaths?|martyred|slain)\s+(?:at least |over |more than |nearly |about |around |some )?(\d[\d,]*)\b|\b(\d[\d,]*)\s+(?:\w+\s+){0,2}(?:killed|dead|dying|martyred|slain)\b|\btoll\b\W+(?:\w+\s+){0,3}?(\d[\d,]*)", re.I)
+# Central bank decisions are named in many ways: "hikes base rate", "raises repo and reverse repo rates", "25 bps hike".
+RATE_MOVE = re.compile(r"\b(?:cuts?|raises?|hikes?|holds?|keeps?|slashes?|lowers?|leaves?)\b.{0,30}\b(?:base|repo|policy|key|benchmark|interest|lending|deposit|overnight)(?: and reverse repo)? rates?\b|\b\d+\s*(?:bps|basis[- ]points?) (?:hike|cut|rise|increase|reduction)\b", re.I)
+# A government's statement about an event elsewhere is not the event. "UAE condemns assassination attempt" stays low.
+STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welcomes?|welcomed|congratulates?|hails?|praises?|offers? condolences|expresses? (?:solidarity|condolences|concern|support))\b", re.I)
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
@@ -1164,7 +1273,9 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = max(level, 4)
     elif n >= 1:
         level = max(level, 3)
-    if label == "analysis" or ANALYSIS_TITLE.search(text):
+    if RATE_MOVE.search(text):
+        level = max(level, 3)
+    if label == "analysis" or ANALYSIS_TITLE.search(text) or (STATEMENT_ONLY.search(text) and not casualty_count(text)):
         level = min(level, 2)
     return max(1, min(5, level))
 
@@ -1313,11 +1424,17 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
              for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
             key=lambda kv: (-kv[1], kv[0]))]
         countries = tally("countries")[:MAX_COUNTRIES]
-        if GCC_STATES.intersection(countries):
-            score *= GCC_RANK_FACTOR
         entities = tally("entities")[:MAX_ENTITIES]
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
         tag_ = (tally("tag") or [lead.get("tag") or ""])[0]
+        material = material_kind(members, countries, theatre, tag_, sev, profile)
+        # Rate decisions are official and checkable, so a C grade local report is enough for them.
+        if material and not (best <= (2 if material == "rate-decision" else 1) or diversity >= 2):
+            material = None
+        if material:
+            score *= MATERIAL_RANK_FACTOR
+        elif GCC_STATES.intersection(countries):
+            score *= GCC_RANK_FACTOR
         mix = grade_mix(members)
         timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile else members[:6]
         event = {
@@ -1339,6 +1456,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
                           "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
             "score": round(score, 3),
         }
+        if material:
+            event["material"] = {"kind": material, "label": MATERIAL_KINDS[material],
+                                 "gulf": touches_gulf(material, countries, theatre, profile)}
         if profile:
             event["development"] = {**profile, "title": TITLES[profile["type"]]}
             clusters_by_key[event["key"]] = members
@@ -1392,7 +1512,7 @@ def refresh_headlines():
     new, reachable, attempted = collect(now, health)
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
-    items = merge(allowed_new, allowed_old, now) if reachable else [
+    items = collapse_report_sections(merge(allowed_new, allowed_old, now)) if reachable else [
         item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
         and not off_topic(item.get("url", ""), item.get("title", ""))
     ]

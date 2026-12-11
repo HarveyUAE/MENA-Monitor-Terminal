@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish EIA daily spot and World Bank monthly benchmark histories."""
+"""Publish EIA daily spot, U.S. dollar rate and World Bank monthly benchmark histories."""
 import csv
 import io
 import math
@@ -16,6 +16,15 @@ OUTPUT = ROOT / "data/commodities.json"
 BENCHMARKS = {
     "brent": ("Brent crude", "DCOILBRENTEU", "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"),
     "wti": ("WTI crude", "DCOILWTICO", "https://www.eia.gov/dnav/pet/hist/RWTCd.htm"),
+    # Dollar rates: the peg anchor for the UAE, Saudi, Qatari, Bahraini and Omani central banks.
+    "fed-upper": ("Fed funds target (upper)", "DFEDTARU", "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"),
+    "iorb": ("Interest on reserve balances", "IORB", "https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm"),
+    "sofr": ("SOFR", "SOFR", "https://www.newyorkfed.org/markets/reference-rates/sofr"),
+}
+RATE_SOURCES = {
+    "fed-upper": ("Board of Governors of the Federal Reserve System via FRED", "Federal Reserve via FRED", "Policy rate"),
+    "iorb": ("Board of Governors of the Federal Reserve System via FRED", "Federal Reserve via FRED", "Policy rate"),
+    "sofr": ("Federal Reserve Bank of New York via FRED", "New York Fed via FRED", "Overnight rate"),
 }
 
 
@@ -47,9 +56,10 @@ def collect(key, previous, now):
     today = now.date()
     start = today - timedelta(days=3 * 366)
     download = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
+    source, label, kind = RATE_SOURCES.get(key, ("U.S. Energy Information Administration via FRED", "EIA via FRED", "Spot"))
     info = {
-        "id": key, "title": title, "type": "Spot", "frequency": "Daily", "unit": "USD/bbl",
-        "source": "U.S. Energy Information Administration via FRED", "sourceLabel": "EIA via FRED", "sourceUrl": source_url,
+        "id": key, "title": title, "type": kind, "frequency": "Daily", "unit": "%" if key in RATE_SOURCES else "USD/bbl",
+        "source": source, "sourceLabel": label, "sourceUrl": source_url,
         "seriesUrl": f"https://fred.stlouisfed.org/series/{series}", "checkedAt": iso(now),
     }
     prior = previous.get("observations", [])

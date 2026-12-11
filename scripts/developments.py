@@ -22,8 +22,11 @@ CONVENED = pattern(r"\b(?:convenes?|gathers?|debates?|under way|underway|begins?
 ELECTION = pattern(r"\b(?:presidential|parliamentary|national|legislative|general) elections?\b|\b(?:presidential|parliamentary) (?:vote|runoff|run-off)\b")
 ELECTION_RESULT = pattern(r"\b(?:wins?|won|results? (?:announced|confirmed|certified)|declared (?:the )?winner|concedes? defeat)\b")
 ELECTION_ROUND = pattern(r"\b(?:run[- ]?off|second round)\b")
-RATES = pattern(r"\b(?:interest|policy|benchmark|key) rates?\b")
-CENTRAL_BANK = pattern(r"\b(?:central bank|monetary authority|rate[- ]setting committee)\b")
+RATES = pattern(r"\b(?:interest|policy|benchmark|key|base|repo|lending|deposit|overnight) rates?\b|\b\d+\s*(?:bps|basis points?)\b")
+# Regional banks are often named by acronym. The Fed sets the anchor rate for the Gulf currency pegs.
+FED = re.compile(r"\b(?:Federal Reserve|Fed)\b")  # case-sensitive: "fed" is also an ordinary verb
+REGIONAL_BANK = pattern(r"\b(?:central bank|monetary authority|rate[- ]setting committee|CBUAE|SAMA|Saudi Central Bank|QCB|CBK|CBO|CBB|CBE|CBRT|Bank Al-Maghrib)\b")
+REPO = pattern(r"\b(?:reverse )?repo (?:and reverse repo )?rates?\b")
 RATE_RESULT = pattern(r"\b(?:cuts?|raises?|hikes?|holds?|keeps?|slashes?|leaves? .{0,24}unchanged|lowered|raised|held)\b")
 CEASEFIRE = pattern(r"\b(?:ceasefire|cease-fire|truce)\b")
 CEASEFIRE_STEP = pattern(r"\b(?:talks|mediat\w*|negotiat\w*|propos\w*|agre\w*|sign\w*|enters? into force|takes? effect|announc\w*)\b")
@@ -42,8 +45,11 @@ def recognise(title, title_countries, label):
     elif ELECTION.search(title):
         kind = "election-runoff" if ELECTION_ROUND.search(title) else "election"
         result = ELECTION_RESULT
-    elif CENTRAL_BANK.search(title) and RATES.search(title):
+    elif ((REGIONAL_BANK.search(title) or FED.search(title)) and RATES.search(title)) or (REPO.search(title) and RATE_RESULT.search(title)):
         kind, result = "rate-decision", RATE_RESULT
+        if FED.search(title) and not REGIONAL_BANK.search(title):
+            # "Egypt: Federal Reserve raises rates" is a Fed decision reported from Cairo.
+            primary = "US"
     elif CEASEFIRE.search(title) and CEASEFIRE_STEP.search(title) and not CEASEFIRE_BREACH.search(title):
         # Negotiations in two theatres should never coincide just because the same mediator is named.
         primary = "+".join(sorted(set(title_countries)))

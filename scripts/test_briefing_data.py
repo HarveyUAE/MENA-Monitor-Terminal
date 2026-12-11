@@ -23,6 +23,21 @@ class PriceSeries(unittest.TestCase):
         self.assertEqual(data["observations"], previous["observations"])
         self.assertEqual(data["lastSuccessAt"], previous["lastSuccessAt"])
 
+    def test_dollar_rates_are_published_in_percent_with_their_own_source(self):
+        start = date(2023, 12, 2)
+        rows = "".join(f"{date.fromordinal(start.toordinal() + i)},{4.5 if i < 900 else 3.75}\n" for i in range(1000))
+        with patch("refresh_commodities.fetch", return_value=("observation_date,IORB\n" + rows).encode()):
+            data = collect("iorb", {}, NOW)
+        self.assertEqual((data["status"], data["unit"], data["type"]), ("ok", "%", "Policy rate"))
+        self.assertEqual(data["sourceLabel"], "Federal Reserve via FRED")
+        self.assertEqual(data["seriesUrl"], "https://fred.stlouisfed.org/series/IORB")
+        self.assertEqual(data["observations"][-1][1], 3.75)
+
+    def test_oil_keeps_its_unit_and_source(self):
+        with patch("refresh_commodities.fetch", side_effect=OSError("unavailable")):
+            data = collect("wti", {}, NOW)
+        self.assertEqual((data["unit"], data["sourceLabel"], data["status"]), ("USD/bbl", "EIA via FRED", "unavailable"))
+
 
 class BriefingArchives(unittest.TestCase):
     def test_wire_retains_an_article_after_rotation_and_removes_held_items(self):

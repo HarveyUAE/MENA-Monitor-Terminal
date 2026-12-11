@@ -131,6 +131,13 @@
       .match(/[\p{L}]{3,}/gu) || [];
     return new Set(words.filter(word => !rankingStopWords.has(word)).map(word => word.replace(/s$/, "")));
   }
+  /* Today leads with the highest-ranked material event on the Gulf itself (an attack on a GCC state, Gulf shipping
+     or energy, a Gulf or Fed rate decision), when one is in the window. The rest keep their rank order. */
+  function gulfFirst(ranked) {
+    const i = ranked.findIndex(event => event?.material?.gulf);
+    return i > 0 ? [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)] : ranked.slice();
+  }
+
   function distinctRows(ranked, limit = ranked.length) {
     const selected = [];
     for (const event of ranked) {
@@ -331,7 +338,7 @@
     timer = setInterval(() => { if (!document.hidden) { load(); } }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, distinctRows, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, distinctRows, gulfFirst, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

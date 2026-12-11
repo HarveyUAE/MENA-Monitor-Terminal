@@ -939,12 +939,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </div>
     </div>
     <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
-      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
+      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities and dollar rates</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
         <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead>
         <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
       </div>
-      <p class="note market-basis">Pre-war: 27 Feb 2026 (daily), Jan 2026 (monthly).</p>
+      <p class="note market-basis">Pre-war: 27 Feb 2026 (daily), Jan 2026 (monthly). Rates show the change in basis points.</p>
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
     <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="be-chart" id="mkBeChart"></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div></div>
@@ -1113,7 +1113,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 14 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of travel · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: no fresh reporting this cycle, reassessed weekly · Change badge: the level moved.</li>
-</ul><div id="lvShadow" style="padding:0 16px 14px" hidden></div></div>
+</ul><div id="lvShadow" style="padding:0 16px 14px" hidden></div><div id="scShadow" style="padding:0 16px 14px" hidden></div></div>
     <div class="card"><div class="ch"><h2>Words of estimative probability</h2><p>ICD 203; lower bound inclusive</p></div><table class="mtable"><thead><tr><th>Term</th><th>Range</th></tr></thead><tbody id="wepT"></tbody></table></div>
     <div class="card"><div class="ch"><h2>Analytic confidence</h2></div><table class="mtable"><tbody>
       <tr><td><span class="conf high"><i><b></b><b></b><b></b></i>High</span></td><td>High-quality, corroborated information from several independent sources; little room for a reasonable alternative view.</td></tr>
@@ -1228,8 +1228,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261204b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261211b" defer onerror="this.remove()"></script>
-<script src="events.js?v=20261210d" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261211c" defer onerror="this.remove()"></script>
+<script src="events.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
@@ -1237,7 +1237,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="briefings.js?v=20261211b"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
-<script src="commodities.js?v=20261211a"></script>
+<script src="commodities.js?v=20261211b"></script>
 <script src="situation.js?v=20261210e"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261211a"></script>
@@ -1572,6 +1572,9 @@ const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
 function renderLevelLog(){const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
 function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===2&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const diff=Object.entries(d.theatres||{}).filter(([,r])=>r.published!=null&&r.level!=null&&r.level!==r.published),s=d.summary||{};
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated level check (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.higher||0)} higher, ${esc(s.lower||0)} lower, ${esc(s.unassessed||0)} not rated</p>${diff.length?`<ul class="note" style="padding:0 0 0 18px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${diff.map(([id,r])=>`<li><b>${esc(thName(id))}</b>: published ${esc(r.published)}, automated ${esc(r.level)}<br>${esc(arr(r.reasons)[0]||"")}${arr(r.refs).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`})}
+/* Scenario review on the open model: shown beside the level check, comparison only. Lists the sets where a case would move 5 points or more. */
+function renderScenarioShadow(){const box=$("scShadow");if(!box)return;window.menaSiteJson("data/scenario-shadow.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===1&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const s=d.summary||{},moved=Object.values(d.sets||{}).filter(r=>r.proposed&&Object.entries(r.proposed).some(([c,p])=>Number.isInteger(r.published?.[c])&&Math.abs(p-r.published[c])>=5));
+  box.innerHTML=`<h3 style="margin:0 0 4px">Automated scenario review (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.differ||0)} differ, ${esc(s.unreviewed||0)} not reviewed</p>${moved.length?`<ul class="note" style="padding:0 0 0 18px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${moved.map(r=>`<li><b>${esc(r.title)}</b>: ${Object.entries(r.proposed).map(([c,p])=>`${esc(r.names?.[c]||c)} ${esc(r.published?.[c])}% to ${esc(p)}%`).join(", ")}${Object.values(r.cases||{}).flatMap(c=>arr(c.refs)).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`}).catch(()=>{box.hidden=true})}
 const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)return "";return h<1?"under 1h ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+"d ago"};
 function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.theatres){$("sevSum").textContent="Theatre levels unavailable right now.";grid.innerHTML="";$("sevMore").hidden=true;return}
   const L=[...T].sort((a,b)=>(lv(b[0])-lv(a[0]))||((lvl(b[0]).trend==="up")-(lvl(a[0]).trend==="up")));
@@ -1637,7 +1640,7 @@ let volArmed=false;
 function armVolume(){if(volArmed)return;volArmed=true;lazyViz($("volMount"),()=>{volReady=true;renderVolume()})}
 let volReady=false;
 document.addEventListener("mena:feed-updated",()=>{if(volReady)renderVolume()});
-renderShadow();
+renderShadow();renderScenarioShadow();
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
 function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}" class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0&&x.summary?`<p class="s">${esc(x.summary)}</p>`:""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""))}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(x.tag)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:#e0a21b">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:#4fc3cf">New</span>':""}${coverage?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
@@ -2288,12 +2291,14 @@ function latestEquityDate(){
 }
 function renderMarkets(){
   const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);
+  /* A close more than four days behind the newest one is marked, so a reader never compares a stale index with a fresh one unawares. */
+  const newestClose=Date.parse(latestEquityDate()||"");
   $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody>`+
     (I.length?I.map(row=>{
       const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
       const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button></th>
-        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}</small>`:""}</td>
+        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?" · older close":""}</small>`:""}</td>
         <td class="num">${pct(move)}${base?`<small>${esc(fmtP(base[0]))}</small>`:""}</td></tr>`;
     }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
@@ -3401,7 +3406,8 @@ function renderTodayLead(){
   const source=window.MenaEvents;
   if(!source?.ready()&&!news.length)return;
   const cutoff=reviewedAt||now.getTime()-DAY_MS;
-  const candidates=source?.latest().filter(row=>Date.parse(row.last)>=cutoff&&source.coverageHref(row))||[];
+  const fresh=source?.latest().filter(row=>Date.parse(row.last)>=cutoff&&source.coverageHref(row))||[];
+  const candidates=source?.gulfFirst?source.gulfFirst(fresh):fresh;
   const rows=source?.distinctRows(candidates,3)||[];
   const fallback=(!source||source.failed())&&news.length?overviewEvents(wireEvents(),+now).slice(0,3).map(({lead,items})=>({
     title:lead.title,theatre:lead.theatre,last:lead.t,key:itemKey(lead),size:items.length,report:lead,href:window.MenaBriefings.wireHref(lead.url)
