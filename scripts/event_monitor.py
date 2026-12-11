@@ -192,6 +192,10 @@ def ukmto_rows():
             row["clockLabel"] = "Notice record created"
             observed = to_utc(record.get("utcDateOfIncident"))
             row["eventAt"] = iso(observed) if observed else None
+            if shown_number:
+                # UKMTO reissues a notice under the same number when it adds detail; each issue gets a new record key.
+                row["notice"] = f"ukmto:{shown_number.strip(' #')}:{created.year}"
+                row["noticeFacts"] = {"type": kind, "place": place, "incidentAt": row["eventAt"], "text": details}
             rows.append(row)
     return rows
 
@@ -227,6 +231,8 @@ def report_matches(a, b):
         return False
     if a["id"] == b["id"]:
         return True
+    if a.get("notice") and a.get("notice") == b.get("notice"):
+        return True
     if a.get("recordId") and b.get("recordId"):
         return a["recordId"] == b["recordId"]
     if abs(to_utc(a["publishedAt"]) - to_utc(b["publishedAt"])) > CLUSTER_WINDOW:
@@ -257,6 +263,29 @@ def assessment(scope, lead, evidence_key):
         "why": {"text": copy["impact"], "refs": [lead["id"]]},
         "watch": {"text": copy["watch"], "refs": []},
     }
+
+
+NOTICE_FIELDS = (("type", "incident type"), ("place", "location"), ("incidentAt", "incident time"), ("text", "notice text"))
+
+
+def notice_revisions(rows):
+    """One history for a notice reissued under the same number: each later issue says what it added or changed."""
+    issues = sorted((row for row in rows if row.get("notice") and row.get("noticeFacts")),
+                    key=lambda row: to_utc(row["publishedAt"]))
+    if len({row["recordId"] for row in issues}) < 2:
+        return []
+    history, before = [], None
+    for row in issues:
+        facts = row["noticeFacts"]
+        if before is None:
+            history.append({"id": row["id"], "at": row["publishedAt"], "change": "First issued", "changed": []})
+        else:
+            changed = [label for key, label in NOTICE_FIELDS if (facts.get(key) or "") != (before.get(key) or "")]
+            history.append({"id": row["id"], "at": row["publishedAt"], "changed": changed,
+                            "change": ("Revised: " + ", ".join(changed) + " updated") if changed
+                            else "Reissued with no visible change to type, location, incident time or text"})
+        before = facts
+    return history
 
 
 def build_events(articles, previous, now):
@@ -344,6 +373,8 @@ def build_events(articles, previous, now):
                       "multiple" if len(publishers) >= 2 else "single",
             "insight": prior["insight"] if same else {**assessment(scope, lead, evidence_key), "generatedAt": moment},
         }
+        if revisions := notice_revisions(rows):
+            event["revisions"] = revisions
         # A replaced lead can cite a different report from the same origin.
         # Preserve the prior brief only while all of its source refs still resolve.
         available = {row["id"] for row in rows}

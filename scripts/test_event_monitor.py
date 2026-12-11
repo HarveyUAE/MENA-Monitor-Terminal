@@ -82,6 +82,26 @@ class EventMonitorTests(unittest.TestCase):
         self.assertEqual([row["id"] for event in events for row in event["reports"] if row["kind"] == "official"],
                          [second["id"], first["id"]])
 
+    def test_a_reissued_notice_is_one_event_with_its_revision_history(self):
+        def issue(key, created, text, place="Gulf of Aden"):
+            row = article("ukmto", f"UKMTO #239 · Attack · {place}", UKMTO + "#" + key, created, text,
+                          record="ukmto:" + key)
+            row["notice"] = "ukmto:239:2026"
+            row["noticeFacts"] = {"type": "Attack", "place": place, "incidentAt": "2026-12-11T07:30:00Z", "text": text}
+            return row
+        first = issue("cf2261fe", "2026-12-11T09:40:00Z", "A vessel reported an explosion nearby.")
+        same = issue("f0b6467f", "2026-12-11T14:25:00Z", "A vessel reported an explosion nearby.")
+        [event] = build_events([first, same], [], NOW)
+        self.assertEqual(len(event["reports"]), 2)
+        self.assertEqual([r["change"] for r in event["revisions"]],
+                         ["First issued", "Reissued with no visible change to type, location, incident time or text"])
+        later = issue("f0b6467f", "2026-12-11T14:25:00Z", "Crew safe; vessel proceeding to next port.")
+        [event] = build_events([first, later], [], NOW)
+        self.assertEqual(event["revisions"][1]["changed"], ["notice text"])
+        self.assertEqual(event["revisions"][1]["change"], "Revised: notice text updated")
+        [single] = build_events([first], [], NOW)
+        self.assertNotIn("revisions", single)
+
     def test_reviewed_mine_claim_preserves_material_clock_and_checks_live_headline(self):
         wire = article("gcap", "Iran’s Revolutionary Guards Say Three Oil Tankers Hit Naval Mines in Strait of Hormuz",
                        MINE_WIRE, "2026-12-04T09:40:35Z")
