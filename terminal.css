@@ -804,7 +804,7 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 @media (max-width: 520px) { .pulse-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mk-strip { list-style: none; margin: 0; padding: var(--sp-1) var(--desk-inset) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-4); min-block-size: 284px; align-content: start; }
 .mk-strip > li { min-width: 0; }
-.mk-tile { display: grid; grid-template-rows: auto auto 26px auto auto; gap: 3px; inline-size: 100%; min-block-size: 136px; padding: 8px 0; border: 0; border-block-start: 1px solid var(--line); background: none; color: var(--ink); text-align: start; cursor: pointer; font: inherit; }
+.mk-tile { display: grid; grid-template-rows: auto auto 26px auto auto auto; gap: 3px; inline-size: 100%; min-block-size: 136px; padding: 8px 0; border: 0; border-block-start: 1px solid var(--line); background: none; color: var(--ink); text-align: start; cursor: pointer; font: inherit; }
 .mk-tile:hover .num { text-decoration: underline; text-underline-offset: .18em; }
 .mk-tile:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
 .mk-tile .lab { font: var(--label-weight) var(--label-size)/var(--lh-snug) var(--font-reading); letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--mute); }
@@ -963,3 +963,9 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .impl-table { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-sm, 13px); }
 .impl-table th, .impl-table td { text-align: start; vertical-align: top; padding: 6px 8px; border-block-end: 1px solid var(--line); }
 .impl-table thead th { color: var(--mute); font-weight: var(--fw-bold, 650); }
+
+/* Market data clarity: the observation date, source and baseline sit on the face of each figure. */
+.today-markets .mk-note { margin: 0 0 6px; color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
+.mk-tile .mk-lag { color: var(--amber, #8a5a00); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
+.kpi .kpi-obs { display: block; margin-block-start: 2px; color: var(--mute); font: var(--fw-regular) var(--fs-xs, .72rem)/var(--lh-snug) var(--font-reading); white-space: normal; }
+.kpi .kpi-lag { color: var(--amber, #8a5a00); }
