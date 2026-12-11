@@ -561,9 +561,11 @@ DRAFT_STORY_SYSTEM = (
     "could or may for effects the records do not confirm. "
     "watch: one specific, checkable next signal: a named actor's decision or reply, a meeting, vote or deadline, a "
     "threat in the records being carried out, or a named market or shipping indicator. Never a generic line such as "
-    "further escalation or developments. "
-    "Each line is one sentence of at most 24 words and 220 characters, and does not start with a publisher's name. Use null only when "
-    "the records give nothing for that line. JSON only: "
+    "further escalation or developments. watch is a forward-looking signal, not a reported fact, so it is always "
+    "given: when the records name no date or meeting, name the reply, decision or follow-through the records point "
+    "to, such as a named government's response to what happened. "
+    "Each line is one sentence of at most 24 words and 220 characters, and does not start with a publisher's name. "
+    "Never return null for watch; use null for what or why only when the records give nothing for that line. JSON only: "
     '{"what":{"text":"…","refs":[1]},"why":{"text":"…","refs":[1]},"watch":{"text":"…","refs":[1]}}. '
 )
 STORY_TOP = 30
