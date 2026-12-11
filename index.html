@@ -3660,7 +3660,10 @@ function renderGulf60(){
   if(b){const age=daysSince(b.date),pct=Math.abs(b.pct)<0.05?"unchanged":`${b.pct>0?"up":"down"} ${Math.abs(b.pct).toFixed(1)}% on the previous day`;
     lines.push(`<li><span class="g60-k">Oil</span><button type="button" class="ts-btn" data-kpi="brent">Brent spot $${b.value.toFixed(2)}, ${esc(pct)}</button> <span class="g60-m">EIA dated price for ${esc(fmtD(b.date))}${age>3?` <span class="age-badge" title="The EIA publishes this series with a lag">${age} days old</span>`:""}</span></li>`)}
   const html=lines.length?lines.join(""):`<li class="empty">${source?.failed?.()?"The ranked feed is unavailable right now.":"Loading…"}</li>`;
-  if(list.dataset.h!==html){list.innerHTML=html;list.dataset.h=html}
+  /* A refresh rewrites the list; keep keyboard focus on the same link so returning from a briefing does not lose it. */
+  if(list.dataset.h!==html){const had=list.contains(document.activeElement)?document.activeElement.getAttribute("href"):null;
+    list.innerHTML=html;list.dataset.h=html;
+    if(had)[...list.querySelectorAll("a[href]")].find(a=>a.getAttribute("href")===had)?.focus({preventScroll:true})}
   list.toggleAttribute("aria-busy",!lines.length);
   const asof=$("g60AsOf");if(asof)asof.textContent=lines.length?"Updated "+fmtT(new Date().toISOString()):"";
 }
