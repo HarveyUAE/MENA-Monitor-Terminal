@@ -168,6 +168,36 @@ def opec_schedule(html, today, loader=fetch):
                   "opec", "Production policy and baselines across participating exporters.")]
 
 
+GULF_BANKS = "https://www.centralbank.ae/en/"
+ARAMCO = "https://www.aramco.com/"
+
+
+def gulf_banks_after_fed(rows):
+    """The dollar-pegged Gulf central banks move with the Fed, so each Fed rate decision is also a Gulf decision day."""
+    return [event(f"gccbanks-{row['date']}", date.fromisoformat(row["date"]), "Gulf central bank rate decisions",
+                  "Central Bank of the UAE and Gulf peers", GULF_BANKS, "gulf",
+                  "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, "
+                  "late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
+                  status="tentative")
+            for row in rows if row.get("title") == "Federal Reserve rate decision"]
+
+
+def aramco_osp(today, months=2):
+    """Aramco sets next month's official selling prices early each month. The day is not announced, so these rows are tentative."""
+    rows, year, month = [], today.year, today.month
+    for _ in range(months + 1):
+        day = date(year, month, 5)
+        nxt_year, nxt_month = (year + 1, 1) if month == 12 else (year, month + 1)
+        if day >= today and len(rows) < months:
+            rows.append(event(f"aramco-osp-{nxt_year}-{nxt_month:02d}", day,
+                              f"Saudi Aramco crude prices for {calendar.month_name[nxt_month]}", "Saudi Aramco", ARAMCO, "opec",
+                              "Aramco usually publishes next month's official selling prices for Asia, Europe and the US early in the month, "
+                              "often around the 5th; the exact day is not announced. A cut or rise shows how Riyadh reads demand.",
+                              status="tentative"))
+        year, month = nxt_year, nxt_month
+    return rows
+
+
 def collect(now, previous, regional, loader=fetch):
     today = now.astimezone(DUBAI).date()
     checked = now.isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -191,6 +221,9 @@ def collect(now, previous, regional, loader=fetch):
         results = list(pool.map(update, specs))
     sources = {key: info for key, info, _ in results}
     items.extend(row for _, _, rows in results for row in rows if date.fromisoformat(row["date"]) >= today)
+    fed_rows = next((rows for key, _, rows in results if key == "fed"), [])
+    items.extend(row for row in gulf_banks_after_fed(fed_rows) if date.fromisoformat(row["date"]) >= today)
+    items.extend(aramco_osp(today))
     items = sorted(items, key=lambda row: (row["date"], row["title"]))
     return {"version": 1, "checkedAt": checked, "sources": sources, "items": items}
 

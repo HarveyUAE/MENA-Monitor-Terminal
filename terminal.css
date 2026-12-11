@@ -924,3 +924,12 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 #rfeed > .res-line .meta { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-xs); color: var(--mute); }
 .res-adv { font-size: var(--fs-xs); }
 #feed > .sl-more { list-style: none; padding: 4px var(--desk-inset) 8px; }
+
+/* Status strip links to the method, and the About card on Methodology */
+.today-strip .ts-method { font-size: var(--fs-xs); color: var(--mute); margin-inline-start: auto; }
+.about-card .about-body { padding: 4px var(--desk-inset, 16px) 14px; display: grid; gap: 8px; max-width: 72ch; }
+.about-card .about-body p { margin: 0; line-height: 1.55; }
+#deskMenu > summary[data-current] { box-shadow: inset 0 -2px 0 var(--accent); }
+/* A standing alert has been breached for two weeks or more: amber, not red, and out of the badge */
+.pill.warn { background: color-mix(in srgb, var(--amber) 16%, transparent); color: color-mix(in srgb, var(--amber) 85%, var(--ink)); }
+.alrt.standing { opacity: .85; }

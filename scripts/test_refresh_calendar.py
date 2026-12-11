@@ -71,7 +71,19 @@ class CalendarTest(unittest.TestCase):
                       {"id": "fed-2026-11", "date": "2026-11-29", "title": "Expired"}],
         }
         result = cal.collect(datetime(2026, 11, 29, 22, tzinfo=timezone.utc), previous, [], fail)
-        self.assertEqual([row["id"] for row in result["items"]], ["fed-2027-01"])
+        self.assertEqual([row["id"] for row in result["items"] if not row["id"].startswith("aramco-")],
+                         ["fed-2027-01", "gccbanks-2027-01-27"])
         self.assertEqual(result["sources"]["fed"]["status"], "retained")
         self.assertEqual(result["sources"]["fed"]["checkedAt"], "2026-11-29T10:00:00Z")
         self.assertEqual(result["sources"]["opec"]["status"], "unavailable")
+
+    def test_each_fed_decision_adds_a_tentative_gulf_decision_and_strategy_meetings_do_not(self):
+        rows = [{"date": "2027-01-27", "title": "Federal Reserve rate decision"}, {"date": "2027-10-27", "title": "Federal Reserve strategy meeting"}]
+        gulf, = cal.gulf_banks_after_fed(rows)
+        self.assertEqual((gulf["id"], gulf["date"], gulf["status"], gulf["theatre"]), ("gccbanks-2027-01-27", "2027-01-27", "tentative", "gulf"))
+
+    def test_aramco_prices_are_tentative_rows_on_the_fifth_for_the_next_month(self):
+        rows = cal.aramco_osp(date(2026, 12, 11))
+        self.assertEqual([(r["id"], r["date"]) for r in rows], [("aramco-osp-2027-02", "2027-01-05"), ("aramco-osp-2027-03", "2027-02-05")])
+        self.assertTrue(all(r["status"] == "tentative" for r in rows))
+        self.assertEqual(cal.aramco_osp(date(2026, 12, 5))[0]["title"], "Saudi Aramco crude prices for January")
