@@ -445,6 +445,8 @@ html.term :is(.num, time, .kpi .val, .pp, .heat td, .pbar div, .watch-market-val
   font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums;
 }
 html.term :is(td, th) { font-variant-numeric: tabular-nums lining-nums; }
+/* The quick-read dialog keeps one reading face throughout. */
+html.term :is(.story-reader, .event-paper) .story-meta time { font-family: var(--font-reading); }
 html.term :is(.kpi .val, .case .pp) { font-size: var(--fs-2xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 html.term table.t :is(th, td) { font-size: var(--fs-md); }
 html.term table.t th { font-size: var(--label-size); }
