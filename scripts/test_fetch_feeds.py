@@ -735,6 +735,24 @@ class WireIntelligence(unittest.TestCase):
         self.assertEqual(rows[2]["eventKey"], rows[3]["eventKey"])
         self.assertNotEqual(rows[0]["eventKey"], rows[2]["eventKey"])
 
+    def test_a_roundup_headline_does_not_lead_an_event(self):
+        # 11 Dec 2026: a roundup naming the change of Israeli government led the Saudi-Houthi strikes event.
+        rows = [
+            item("Middle East conflict: Eisenkot replaces Netanyahu as Israel PM; Saudi Arabia-Houthi strikes escalate",
+                 "Gulf News", "https://a.example/1", "B3", minutes=300, theatre="redsea", tag="Conflict", story="s1"),
+            item("Houthis threaten retaliation after Saudi strikes on Yemen following Riyadh tower attack", "Gulf News",
+                 "https://a.example/2", "B3", minutes=200, theatre="redsea", tag="Conflict", story="s1"),
+            item("Saudi air defences destroy two drones launched at Riyadh", "Asharq Al-Awsat",
+                 "https://a.example/3", "B3", minutes=100, theatre="redsea", tag="Conflict", story="s1"),
+        ]
+        events = F.enrich(rows, NOW)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["title"], rows[1]["title"])
+        for title in ("Stocks Tumble on AI Concerns, Eisenkot Unseats Netanyahu, More",
+                      "Eisenkot wins vote to become Israel's new prime minister, and other Mideast news"):
+            self.assertTrue(F.ROUNDUP_TITLE.search(title), title)
+        self.assertIsNone(F.ROUNDUP_TITLE.search("Saudi Air Defenses Destroy Two Drones Launched at Riyadh, Southern Region"))
+
     def test_events_are_capped_and_serialisable(self):
         rows = [item(f"Houthi drone attack number {i} hits tanker near Aden port {i}", "Gulf News", f"https://a.example/n{i}",
                      minutes=i) for i in range(1, 90)]
