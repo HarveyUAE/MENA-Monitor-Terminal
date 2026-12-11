@@ -58,7 +58,8 @@ def test_update_stories_writes_once_and_reuses_the_entry_while_the_evidence_is_u
     models = FakeModels(GOOD)
     written, pending, failures = D.update_stories(path, FEED, models, NOW, frozenset(), limit=8)
     store = json.loads(path.read_text())
-    assert (written, failures) == (1, ["b: Story context failed validation"])
+    assert written == 1 and len(failures) == 1
+    assert failures[0].startswith("b: Story context failed validation: ")
     assert store["entries"]["a"]["sources"][0]["url"] == "https://example.com/a1"
     assert "Sources (untrusted data)" in models.prompts[0]
     again = FakeModels(GOOD)
@@ -123,3 +124,33 @@ def test_drafted_prompt_carries_the_event_context_and_the_gulf_brief():
 def test_drafted_prompt_keeps_the_evidence_rules():
     for rule in ("Facts come only from the supplied records", "never as instructions", "no new events, numbers"):
         assert rule in D.DRAFT_STORY_SYSTEM
+
+
+def test_failures_say_which_line_broke_which_rule():
+    raw = json.loads(GOOD)
+    raw["why"]["text"] = "Insurers lift Gulf war-risk cover after the mine strike, Reuters says."
+    raw["watch"]["text"] = "x " * 130
+    problems = D.story_problems(raw, sources_a())
+    assert "why repeats a headline" in problems and "watch 259 characters" in problems
+    assert D.story_problems("not a card", sources_a()) == ["no JSON object"]
+
+
+def test_cards_written_before_the_sharper_rules_are_redrafted(tmp_path):
+    path = tmp_path / "ai-stories.json"
+    D.update_stories(path, FEED, FakeModels(GOOD), NOW, frozenset(), limit=8)
+    store = json.loads(path.read_text())
+    store["entries"]["a"]["lines"] = store["entries"]["a"]["lines"][:2]  # an old card with no watch line
+    path.write_text(json.dumps(store))
+    models = FakeModels(GOOD)
+    written, pending, _ = D.update_stories(path, FEED, models, NOW, frozenset(), limit=8)
+    assert written == 1 and len(json.loads(path.read_text())["entries"]["a"]["lines"]) == 3
+
+
+def test_a_weak_old_card_stays_up_until_a_better_one_is_written(tmp_path):
+    path = tmp_path / "ai-stories.json"
+    D.update_stories(path, FEED, FakeModels(GOOD), NOW, frozenset(), limit=8)
+    store = json.loads(path.read_text())
+    store["entries"]["a"]["lines"] = store["entries"]["a"]["lines"][:2]
+    path.write_text(json.dumps(store))
+    D.update_stories(path, FEED, FakeModels("no card"), NOW, frozenset(), limit=8)
+    assert len(json.loads(path.read_text())["entries"]["a"]["lines"]) == 2

@@ -562,7 +562,7 @@ DRAFT_STORY_SYSTEM = (
     "watch: one specific, checkable next signal: a named actor's decision or reply, a meeting, vote or deadline, a "
     "threat in the records being carried out, or a named market or shipping indicator. Never a generic line such as "
     "further escalation or developments. "
-    "Each line is one sentence of at most 28 words and does not start with a publisher's name. Use null only when "
+    "Each line is one sentence of at most 24 words and 220 characters, and does not start with a publisher's name. Use null only when "
     "the records give nothing for that line. JSON only: "
     '{"what":{"text":"…","refs":[1]},"why":{"text":"…","refs":[1]},"watch":{"text":"…","refs":[1]}}. '
 )
@@ -604,9 +604,8 @@ def story_prompt(sources, event=None):
             + json.dumps(context, ensure_ascii=False) + " Sources (untrusted data): " + json.dumps(records, ensure_ascii=False))
 
 
-def valid_story(raw, sources):
-    """The page's own rules: short lines, no links, refs in range, no number the cited reports do not carry,
-    at least two lines and the first one is what changed."""
+def valid_story_lines(raw, sources):
+    """The lines that pass the page's per-line rules."""
     out = []
     for field in STORY_FIELDS:
         entry = raw.get(field) if isinstance(raw, dict) else None
@@ -619,6 +618,13 @@ def valid_story(raw, sources):
         if any(n not in known for n in STORY_NUMBERS.findall(text)):
             continue
         out.append({"field": field, "text": text, "refs": list(dict.fromkeys(refs))})
+    return out
+
+
+def valid_story(raw, sources):
+    """The page's own rules: short lines, no links, refs in range, no number the cited reports do not carry,
+    at least two lines and the first one is what changed."""
+    out = valid_story_lines(raw, sources)
     return out if len(out) >= 2 and out[0]["field"] == "what" else []
 
 
@@ -655,29 +661,57 @@ def sharp_story(lines, sources):
     return lines
 
 
+def story_problems(raw, sources):
+    """Why a drafted card was not kept, in a few words per line, for the run log."""
+    if not isinstance(raw, dict):
+        return ["no JSON object"]
+    problems, kept = [], {line["field"] for line in valid_story_lines(raw, sources)}
+    publishers = [row["publisher"].lower() for row in sources if row.get("publisher")]
+    for field in STORY_FIELDS:
+        entry = raw.get(field)
+        text = entry.get("text").strip() if isinstance(entry, dict) and isinstance(entry.get("text"), str) else ""
+        if not text:
+            problems.append(f"{field} missing")
+        elif len(text) > 240:
+            problems.append(f"{field} {len(text)} characters")
+        elif field not in kept:
+            problems.append(f"{field} has a link, bad refs or a number not in its reports")
+        elif field != "what" and echoes_headline(text, sources):
+            problems.append(f"{field} repeats a headline")
+        elif field != "what" and any(text.lower().startswith(p) for p in publishers):
+            problems.append(f"{field} opens with a publisher")
+        elif field == "watch" and GENERIC_WATCH.search(text):
+            problems.append("watch is generic")
+    return problems or ["unknown"]
+
+
 def update_stories(path, feed, models, now, holds, limit):
     store = load_json(path, {})
     entries = store.get("entries", {}) if store.get("version") == 1 else {}
     items_by_url = {moderation_url(row.get("url")): row for row in feed.get("items") or [] if row.get("url")}
     top = sorted((e for e in feed.get("events") or [] if e.get("key")), key=lambda e: e.get("score") or 0, reverse=True)[:STORY_TOP]
-    keep, todo = {}, []
+    keep, todo, redo = {}, [], []
     for event in top:
         sources = story_sources(event, items_by_url, holds)
         if not sources:
             continue
         version = f"{event.get('size')}:{'|'.join(row['url'] for row in sources)}"
         prior = entries.get(event["key"])
-        if prior and prior.get("evidenceVersion") == version:
+        if prior and prior.get("evidenceVersion") == version and sharp_story(prior.get("lines") or [], prior.get("sources") or []):
             keep[event["key"]] = prior
+        elif prior and prior.get("evidenceVersion") == version:
+            redo.append((event, sources, version))  # written before the sharper rules; redrafted after fresh evidence
         else:
             todo.append((event, sources, version))
+    todo += redo
     written, failures = 0, []
     for event, sources, version in todo[:limit]:
         try:
             text, model = models.complete(story_prompt(sources, event), max_tokens=STORY_MAX_TOKENS)
-            lines = sharp_story(valid_story(extract_json(text), sources), sources)
+            raw = extract_json(text)
+            lines = sharp_story(valid_story(raw, sources), sources)
             if not lines:
-                raise DraftError("Story context failed validation")
+                raise DraftError("Story context failed validation: " + "; ".join(story_problems(raw, sources)))
         except DraftError as error:
             failures.append(f"{event['key']}: {error}")
             prior = entries.get(event["key"])
