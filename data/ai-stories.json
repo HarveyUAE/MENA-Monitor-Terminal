@@ -1,112 +1,60 @@
 {
  "version": 1,
- "generatedAt": "2026-12-11T10:26:28Z",
+ "generatedAt": "2026-12-11T10:37:19Z",
  "entries": {
-  "45c9b446f8": {
-   "evidenceVersion": "4:https://saudigazette.com.sa/article/666882/saudi-arabia/prince-alwaleed-mocks-houthi-attack-your-missile-destroyed-work-goes-on|https://www.al-monitor.com/originals/2026/12/saudi-crown-prince-cancels-trip-miami-g20-along-visits-italy-greece|https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5|https://www.bloomberg.com/news/articles/2026-12-11/saudi-crown-prince-cancels-g20-plans-amid-strife-with-houthis",
-   "generatedAt": "2026-12-11T09:25:46Z",
+  "20784a5b04": {
+   "evidenceVersion": "4:https://news.google.com/rss/articles/CBMipwFBVV95cUxOZWkxNmlxMnl1SWJfSTBfcjU5UlBBbmJBVExoWFUwMG1PWi1FVG1uTG9Zako4c0JCOEpYYzJNZlBzMmp6aEFEU1FhUE83NkIxLUY2SExVaFZVazdJRDZ4VkJqNi0yOU5JVGFfczNJMEZ0VUZydTI5eWtURDZldWNGc05GNDNjOUVGSTJhUWRwMlp2TG13cEowOUppMjZyYWduT3RraE1fUQ?oc=5|https://news.google.com/rss/articles/CBMiWEFVX3lxTE55Z2NOOTVPcnpFNFhIZnV1dHl4SlVsZm5CQ0ZtT29XNEtiTkFzVVpVM2g2V1ItRHdycTVQckNTcGhXdlVXQmpKY2VnMGhLbHJGUHVac2VjMno?oc=5|https://english.aawsat.com/node/5351468|https://www.aa.com.tr/en/world/iran-closes-schools-in-more-than-half-of-provinces-to-save-energy/4155312",
+   "generatedAt": "2026-12-11T10:26:28Z",
    "model": "google/gemini-flash-latest",
    "lines": [
     {
      "field": "what",
-     "text": "The Saudi Gazette reported Prince Alwaleed dismissed a Houthi attack, stating their missile was destroyed and work continues.",
+     "text": "Authorities across more than half of Iran's provinces have closed educational institutions to conserve power, shifting Tehran students to online instruction, according to Iranian media reports.",
      "refs": [
-      1
+      1,
+      2,
+      3,
+      4
      ]
     },
     {
      "field": "why",
-     "text": "Al-Monitor, AP News, and Bloomberg reported the crown prince canceled foreign travel as Houthi attacks on the kingdom escalated.",
+     "text": "Deepening domestic energy shortages in Iran could disrupt regional natural gas exports and force higher fuel burning, potentially impacting broader Gulf energy markets and oil supply balances.",
      "refs": [
+      1,
       2,
       3,
+      4
+     ]
+    },
+    {
+     "field": "watch",
+     "text": "Whether Iranian officials extend online learning in Tehran and nationwide institutional closures beyond the Dec. 21 deadline amid ongoing winter energy pressures.",
+     "refs": [
       4
      ]
     }
    ],
    "sources": [
     {
-     "url": "https://saudigazette.com.sa/article/666882/saudi-arabia/prince-alwaleed-mocks-houthi-attack-your-missile-destroyed-work-goes-on",
-     "title": "Prince Alwaleed mocks Houthi attack: “Your missile destroyed, work goes on”",
-     "publisher": "Saudi Gazette"
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZWkxNmlxMnl1SWJfSTBfcjU5UlBBbmJBVExoWFUwMG1PWi1FVG1uTG9Zako4c0JCOEpYYzJNZlBzMmp6aEFEU1FhUE83NkIxLUY2SExVaFZVazdJRDZ4VkJqNi0yOU5JVGFfczNJMEZ0VUZydTI5eWtURDZldWNGc05GNDNjOUVGSTJhUWRwMlp2TG13cEowOUppMjZyYWduT3RraE1fUQ?oc=5",
+     "title": "Iranian provinces close schools, universities to save energy",
+     "publisher": "Arab News"
     },
     {
-     "url": "https://www.al-monitor.com/originals/2026/12/saudi-crown-prince-cancels-trip-miami-g20-along-visits-italy-greece",
-     "title": "Saudi crown prince cancels trip to Miami for G20 along with visits to Italy, Greece",
-     "publisher": "Al-Monitor"
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE55Z2NOOTVPcnpFNFhIZnV1dHl4SlVsZm5CQ0ZtT29XNEtiTkFzVVpVM2g2V1ItRHdycTVQckNTcGhXdlVXQmpKY2VnMGhLbHJGUHVac2VjMno?oc=5",
+     "title": "Iranian province closes schools, universities to save energy - Region - World",
+     "publisher": "Ahram Online"
     },
     {
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5",
-     "title": "Saudi crown prince will skip G20 summit in Florida as Houthi attacks on kingdom escalate",
-     "publisher": "AP News"
+     "url": "https://english.aawsat.com/node/5351468",
+     "title": "Iranian Provinces Close Schools, Universities to Save Energy",
+     "publisher": "Asharq Al-Awsat"
     },
     {
-     "url": "https://www.bloomberg.com/news/articles/2026-12-11/saudi-crown-prince-cancels-g20-plans-amid-strife-with-houthis",
-     "title": "Saudi Crown Prince MBS to Skip G20 as Houthi Threat Escalates",
-     "publisher": "Bloomberg"
-    }
-   ]
-  },
-  "162de49dde": {
-   "evidenceVersion": "1:https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
-   "generatedAt": "2026-12-11T09:25:46Z",
-   "model": "google/gemini-flash-latest",
-   "lines": [
-    {
-     "field": "what",
-     "text": "The Wall Street Journal reported that Qatar blamed Iran for an LNG tanker attack.",
-     "refs": [
-      1
-     ]
-    },
-    {
-     "field": "why",
-     "text": "According to The Wall Street Journal, risks to Gulf shipping are mounting.",
-     "refs": [
-      1
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
-     "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
-     "publisher": "The Wall Street Journal"
-    }
-   ]
-  },
-  "8c9c9feb08": {
-   "evidenceVersion": "1:https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
-   "generatedAt": "2026-12-11T09:25:46Z",
-   "model": "google/gemini-flash-latest",
-   "lines": [
-    {
-     "field": "what",
-     "text": "The National reported the IEA stated Gulf attacks wiped out oil supply recovery as Saudi and UAE output slumped.",
-     "refs": [
-      1
-     ]
-    },
-    {
-     "field": "why",
-     "text": "The agency cut its 2027 supply forecast by 1.3 million barrels per day, according to The National.",
-     "refs": [
-      1
-     ]
-    },
-    {
-     "field": "watch",
-     "text": "The National reported that the IEA warned any surplus hinges on Gulf flows.",
-     "refs": [
-      1
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "url": "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
-     "title": "Gulf attacks wipe out oil supply recovery as Saudi and UAE output slumps, IEA says",
-     "publisher": "The National"
+     "url": "https://www.aa.com.tr/en/world/iran-closes-schools-in-more-than-half-of-provinces-to-save-energy/4155312",
+     "title": "Iran closes schools in more than half of provinces to save energy",
+     "publisher": "Anadolu Agency"
     }
    ]
   },
@@ -196,113 +144,45 @@
     }
    ]
   },
-  "20784a5b04": {
-   "evidenceVersion": "4:https://news.google.com/rss/articles/CBMipwFBVV95cUxOZWkxNmlxMnl1SWJfSTBfcjU5UlBBbmJBVExoWFUwMG1PWi1FVG1uTG9Zako4c0JCOEpYYzJNZlBzMmp6aEFEU1FhUE83NkIxLUY2SExVaFZVazdJRDZ4VkJqNi0yOU5JVGFfczNJMEZ0VUZydTI5eWtURDZldWNGc05GNDNjOUVGSTJhUWRwMlp2TG13cEowOUppMjZyYWduT3RraE1fUQ?oc=5|https://news.google.com/rss/articles/CBMiWEFVX3lxTE55Z2NOOTVPcnpFNFhIZnV1dHl4SlVsZm5CQ0ZtT29XNEtiTkFzVVpVM2g2V1ItRHdycTVQckNTcGhXdlVXQmpKY2VnMGhLbHJGUHVac2VjMno?oc=5|https://english.aawsat.com/node/5351468|https://www.aa.com.tr/en/world/iran-closes-schools-in-more-than-half-of-provinces-to-save-energy/4155312",
-   "generatedAt": "2026-12-11T10:26:28Z",
+  "6a955102ca": {
+   "evidenceVersion": "2:https://www.aa.com.tr/en/americas/canada-imposes-new-sanctions-on-iranian-officials-entities-over-alleged-human-rights-abuses/4155239|https://www.iranintl.com/en/202612118334",
+   "generatedAt": "2026-12-11T10:37:19Z",
    "model": "google/gemini-flash-latest",
    "lines": [
     {
      "field": "what",
-     "text": "Authorities across more than half of Iran's provinces have closed educational institutions to conserve power, shifting Tehran students to online instruction, according to Iranian media reports.",
+     "text": "Five Iranian officials and two state-directed detention and judicial entities face new Canadian measures over alleged human rights violations.",
      "refs": [
       1,
-      2,
-      3,
-      4
+      2
      ]
     },
     {
      "field": "why",
-     "text": "Deepening domestic energy shortages in Iran could disrupt regional natural gas exports and force higher fuel burning, potentially impacting broader Gulf energy markets and oil supply balances.",
+     "text": "Expanded Western restrictions on Iran's state apparatus may elevate compliance scrutiny for UAE banks managing cross-border regional financial flows.",
      "refs": [
-      1,
-      2,
-      3,
-      4
+      1
      ]
     },
     {
      "field": "watch",
-     "text": "Whether Iranian officials extend online learning in Tehran and nationwide institutional closures beyond the Dec. 21 deadline amid ongoing winter energy pressures.",
+     "text": "An official response or retaliatory diplomatic measures announced by Tehran addressing the latest Canadian designations.",
      "refs": [
-      4
+      1,
+      2
      ]
     }
    ],
    "sources": [
     {
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZWkxNmlxMnl1SWJfSTBfcjU5UlBBbmJBVExoWFUwMG1PWi1FVG1uTG9Zako4c0JCOEpYYzJNZlBzMmp6aEFEU1FhUE83NkIxLUY2SExVaFZVazdJRDZ4VkJqNi0yOU5JVGFfczNJMEZ0VUZydTI5eWtURDZldWNGc05GNDNjOUVGSTJhUWRwMlp2TG13cEowOUppMjZyYWduT3RraE1fUQ?oc=5",
-     "title": "Iranian provinces close schools, universities to save energy",
-     "publisher": "Arab News"
-    },
-    {
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE55Z2NOOTVPcnpFNFhIZnV1dHl4SlVsZm5CQ0ZtT29XNEtiTkFzVVpVM2g2V1ItRHdycTVQckNTcGhXdlVXQmpKY2VnMGhLbHJGUHVac2VjMno?oc=5",
-     "title": "Iranian province closes schools, universities to save energy - Region - World",
-     "publisher": "Ahram Online"
-    },
-    {
-     "url": "https://english.aawsat.com/node/5351468",
-     "title": "Iranian Provinces Close Schools, Universities to Save Energy",
-     "publisher": "Asharq Al-Awsat"
-    },
-    {
-     "url": "https://www.aa.com.tr/en/world/iran-closes-schools-in-more-than-half-of-provinces-to-save-energy/4155312",
-     "title": "Iran closes schools in more than half of provinces to save energy",
+     "url": "https://www.aa.com.tr/en/americas/canada-imposes-new-sanctions-on-iranian-officials-entities-over-alleged-human-rights-abuses/4155239",
+     "title": "Canada imposes new sanctions on Iranian officials, entities over alleged human rights abuses",
      "publisher": "Anadolu Agency"
-    }
-   ]
-  },
-  "ca8ad6352d": {
-   "evidenceVersion": "5:https://news.google.com/rss/articles/CBMipwFBVV95cUxQYWJRc2ctbXg4SXRJSDNXbk16NEc2RXk4X0lpa1ZuNXRHYXhuVXdsRUFSSnZqc1h2STdXNzYxYmpZNkJMTmM1SXU1bmxoOUhTa1hsZEpoRGxrdDhTNDZYZzc5NjUzTGNEMHltWlN0WGthT1JaOWtLdDdTekpucEMwdXZGLXdxOGY1RzhWV2tzVTB2OHFGRkJLTkVrck1FakVSWFFlQm5qRQ?oc=5|https://news.google.com/rss/articles/CBMiygFBVV95cUxPTjJpejlWa1VwSmNKc255YUUwVzB3Zml2ZF9WLUI3VjZBU1R4d1FDREE2Z2twOFNNSWJnbF9pWktmcHRvS2w1dFJnMVhyN0I0bGJYNE1yRGRENTc5aXVNVFVBNnpPeE1EdzMteU1rUlB1dWNYaFZXVmJtN1NUanpPLVVPbTMxV0lOWmdZTFRuMFI4MERzeHU1R2ZKTlZFMTZVTWYzeThKQ2FZeENfSDgya2U4b0JJUTBnb3ZLeWVYMGdITjZHdjFqbjlR?oc=5|https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWklfdmFvUUZqcHViM2ZSaDZTNEJ3V1BPYUdsYXV3X1lYQUE2dE1wZ1N0X0tTa3FiQVdqcEpRb3N2VVhQSXVXZ1hNWXNRTDhQdmJINGdoLWFZTmtMMFItR3lMU096VUNyWW1ycHA1OGRLNHNJdGdEMmw0UWtYQU0tR2ZnV2NhQUFZaWJ4NWFyRWNkc3Z4VGpMa1VaUS1pa04yNEt1RWt6aU9Ud181RlUzWEVKOXNHVHQ1?oc=5|https://www.newarab.com/news/beirut-airport-cancels-two-flights-amid-hezbollah-protests",
-   "generatedAt": "2026-12-11T10:26:28Z",
-   "model": "google/gemini-flash-latest",
-   "lines": [
-    {
-     "field": "what",
-     "text": "Demonstrations by Hezbollah supporters entered their tenth day in Beirut, forcing the prime minister to cancel a cabinet meeting and disrupting flights at the commercial airport.",
-     "refs": [
-      2,
-      3,
-      4
-     ]
     },
     {
-     "field": "why",
-     "text": "Escalating unrest tied to Iran-backed Hezbollah could derail Saudi diplomatic re-engagement in Beirut while threatening commercial aviation links connecting Lebanon to Gulf markets.",
-     "refs": [
-      3,
-      4
-     ]
-    },
-    {
-     "field": "watch",
-     "text": "Announcements from Lebanon's prime minister on rescheduling the postponed cabinet session, or notices from Beirut airport regarding additional flight cancellations.",
-     "refs": [
-      3,
-      4
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYWJRc2ctbXg4SXRJSDNXbk16NEc2RXk4X0lpa1ZuNXRHYXhuVXdsRUFSSnZqc1h2STdXNzYxYmpZNkJMTmM1SXU1bmxoOUhTa1hsZEpoRGxrdDhTNDZYZzc5NjUzTGNEMHltWlN0WGthT1JaOWtLdDdTekpucEMwdXZGLXdxOGY1RzhWV2tzVTB2OHFGRkJLTkVrck1FakVSWFFlQm5qRQ?oc=5",
-     "title": "Photos show masked Hezbollah supporters at protests in Beirut",
-     "publisher": "AP News"
-    },
-    {
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTjJpejlWa1VwSmNKc255YUUwVzB3Zml2ZF9WLUI3VjZBU1R4d1FDREE2Z2twOFNNSWJnbF9pWktmcHRvS2w1dFJnMVhyN0I0bGJYNE1yRGRENTc5aXVNVFVBNnpPeE1EdzMteU1rUlB1dWNYaFZXVmJtN1NUanpPLVVPbTMxV0lOWmdZTFRuMFI4MERzeHU1R2ZKTlZFMTZVTWYzeThKQ2FZeENfSDgya2U4b0JJUTBnb3ZLeWVYMGdITjZHdjFqbjlR?oc=5",
-     "title": "Hezbollah supporters burn tires in Beirut as anti-government protests enter 10th day",
-     "publisher": "The Times of Israel"
-    },
-    {
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWklfdmFvUUZqcHViM2ZSaDZTNEJ3V1BPYUdsYXV3X1lYQUE2dE1wZ1N0X0tTa3FiQVdqcEpRb3N2VVhQSXVXZ1hNWXNRTDhQdmJINGdoLWFZTmtMMFItR3lMU096VUNyWW1ycHA1OGRLNHNJdGdEMmw0UWtYQU0tR2ZnV2NhQUFZaWJ4NWFyRWNkc3Z4VGpMa1VaUS1pa04yNEt1RWt6aU9Ud181RlUzWEVKOXNHVHQ1?oc=5",
-     "title": "Lebanese PM calls off cabinet meeting amid fiery pro-Hezbollah protests",
-     "publisher": "The Times of Israel"
-    },
-    {
-     "url": "https://www.newarab.com/news/beirut-airport-cancels-two-flights-amid-hezbollah-protests",
-     "title": "Beirut airport cancels two flights amid Hezbollah protests",
-     "publisher": "The New Arab"
+     "url": "https://www.iranintl.com/en/202612118334",
+     "title": "Canada sanctions five Iranian individuals, two entities over human rights violations",
+     "publisher": "Iran International"
     }
    ]
   }
