@@ -440,10 +440,11 @@ html.term :is(.meta, .note, .muted, .mute, .story-meta, .event-meta, .sit-meta, 
 }
 html.term :is(.meta, .note, .muted, .story-meta, .event-meta, .sit-meta, .wep, .ch > p) { color: var(--mute); }
 html.term :is(.view, .desk-dialog) :is(.kdates b) { font-size: var(--fs-sm); }
-/* Data: sans tabular lining numerals (mono only in the Terminal skin via --font-data) */
-html.term :is(.num, time, td, th, .kpi .val, .pp, .heat td, .pbar div, .watch-market-value, .today-count, .knum b) {
+/* Data: figures use the data face; table cells keep the reading face so prose in tables stays easy to read. */
+html.term :is(.num, time, .kpi .val, .pp, .heat td, .pbar div, .watch-market-value, .today-count, .knum b) {
   font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums;
 }
+html.term :is(td, th) { font-variant-numeric: tabular-nums lining-nums; }
 html.term :is(.kpi .val, .case .pp) { font-size: var(--fs-2xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 html.term table.t :is(th, td) { font-size: var(--fs-md); }
 html.term table.t th { font-size: var(--label-size); }
