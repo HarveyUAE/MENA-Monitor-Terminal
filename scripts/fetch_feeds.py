@@ -1735,6 +1735,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "key": members[0]["eventKey"],
             "title": lead.get("title", ""),
             "theatre": theatre,
+            # Where it happened, kept apart from "exposure" (who it affects): an Israeli vote can matter directly to
+            # the Gulf and still be an Israeli story.
+            "origin": theatre if assigned else "",
             "tag": tag_,
             "countries": countries,
             "entities": entities,
