@@ -518,6 +518,49 @@ class WireIntelligence(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertTrue(lo <= F.severity_of(title) <= hi, (title, F.severity_of(title)))
 
+    def test_severity_gold_set(self):
+        """About 100 headlines, mostly real ones from the feed, each with the range a reader would expect."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "severity_gold.json")
+        with open(path, encoding="utf8") as f:
+            rows = json.load(f)["headlines"]
+        self.assertGreaterEqual(len(rows), 100)
+        misses = [(r["title"], F.severity_of(r["title"]), r["min"], r["max"]) for r in rows
+                  if not r["min"] <= F.severity_of(r["title"]) <= r["max"]]
+        self.assertEqual(misses, [])
+
+    def test_topic_typology_leaves_little_in_other(self):
+        cases = {
+            "Eisenkot promises new chapter for Israel after ousting PM": "Politics",
+            "European leaders congratulate Israel's new premier": "Politics",
+            "Lawmakers approve budget transition plan": "Politics",
+            "Liberman says will reinstate orders to curb West Bank settler violence": "Conflict",
+            "Arms smuggled into Sudan through mercenary networks": "Conflict",
+            "France and China call for unconditional reopening of Strait of Hormuz": "Shipping",
+            "$150 million fuel grant to support power plants in Yemen": "Energy",
+            "Dozens still missing after flooding in Kurdistan": "Humanitarian",
+        }
+        for title, want in cases.items():
+            with self.subTest(title=title):
+                self.assertEqual(F.report_tag(title, ""), want)
+
+    def test_explainers_go_to_research_not_the_bin(self):
+        for title in ("What is the Strait of Hormuz and why does it matter?", "Will Iran close the Strait of Hormuz?",
+                      "Who is Gadi Eisenkot, Israel's new prime minister?", "Hormuz shipping: what we know so far"):
+            with self.subTest(title=title):
+                self.assertTrue(F.wire_noise(title))
+                self.assertTrue(F.wire_background(title))
+        for title in ("Former minister dies aged 82", "Hanukkah celebrations held in Abu Dhabi",
+                      "FirstFT: Oil prices slip as traders weigh Gulf supply", "Saudi Arabia raises oil output"):
+            with self.subTest(title=title):
+                self.assertFalse(F.wire_background(title))
+        self.assertFalse(F.wire_background("Will Iran close the Strait of Hormuz?", "analysis"))
+        now = datetime(2026, 12, 11, 12, tzinfo=timezone.utc)
+        row = F.background_row({"title": "What is the Strait of Hormuz?", "source": "Reuters (via Google News)",
+                                "url": "https://example.com/a", "publishedAt": "2026-12-11T08:00:00Z", "tag": "Shipping"})
+        self.assertEqual((row["org"], row["label"], row["topics"]), ("Reuters", "background", ["Shipping"]))
+        old = dict(row, title="What is OPEC+?", publishedAt="2026-12-01T08:00:00Z")
+        self.assertEqual([r["title"] for r in F.merge_background([row, dict(row)], [old], now)], [row["title"]])
+
     def test_noise_gate_drops_explainers_features_and_seasonal_items(self):
         for title in ("What is the Strait of Hormuz and why does it matter?",
                       "FirstFT: Oil prices slip as traders weigh Gulf supply",

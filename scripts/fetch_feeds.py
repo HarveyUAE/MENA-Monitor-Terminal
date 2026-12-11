@@ -298,6 +298,51 @@ WIRE_NOISE = re.compile(
 OBITUARY = re.compile(r"\b(?:dies|died|passes away|passed away|laid to rest)\b", re.I)
 
 
+# Explainers, profiles, timelines and question headlines are not events, but they are useful background. They leave the
+# wire and go to Research under "Explainers and background" instead of being dropped.
+BACKGROUND = re.compile(
+    r"^(?:what (?:is|are|was|we know)|who (?:is|are|was)|explainer|explained|profile|timeline)\b[:\s]"
+    r"|\b(?:what to know|all you need to know|everything (?:you need to|we) know|what we know(?: so far)?|explained)\s*[:?.]?\s*$",
+    re.I)
+BACKGROUND_HOURS = 72
+BACKGROUND_MAX = 30
+
+
+def wire_background(title, label=""):
+    """True for a headline that is background rather than news: an explainer, a profile, a timeline or a question
+    from a news outlet. Obituaries, holiday features, newsletters and heritage pieces are not background."""
+    t = (title or "").strip()
+    if not t or not wire_noise(t, label):
+        return False
+    if BACKGROUND.search(t):
+        return True
+    hard = WIRE_NOISE.search(t) or (OBITUARY.search(t) and not STRONG.search(t))
+    return not hard and t.endswith("?") and label not in ("analysis", "official")
+
+
+def background_row(item):
+    """A Research row for an explainer taken off the wire."""
+    published = item.get("publishedAt") or item.get("t") or ""
+    return {"title": item.get("title", ""), "org": re.sub(r"\s*\(via Google News\)$", "", item.get("source", "")),
+            "url": item.get("url", ""), "date": published[:10], "publishedAt": published,
+            "kind": "Explainer", "label": "background", "theatre": item.get("theatre", ""),
+            "topics": [item["tag"]] if item.get("tag") and item.get("tag") != "Other" else [], "summary": ""}
+
+
+def merge_background(new, old, now):
+    """Keep explainers for BACKGROUND_HOURS, newest first, one row per title, at most BACKGROUND_MAX rows."""
+    cut = now - timedelta(hours=BACKGROUND_HOURS)
+    seen, out = set(), []
+    for row in sorted(list(new) + list(old), key=lambda r: r.get("publishedAt", ""), reverse=True):
+        key = title_key(row.get("title", ""))
+        stamp = to_utc(row.get("publishedAt"))
+        if not key or key in seen or not stamp or stamp < cut or not wire_background(row.get("title", "")):
+            continue
+        seen.add(key)
+        out.append(row)
+    return out[:BACKGROUND_MAX]
+
+
 def wire_noise(title, label=""):
     """True for a headline that is a feature rather than an event: explainers, profiles, obituaries, heritage,
     holiday pieces and newsletters. Question headlines are dropped too, except from analysis and official sources."""
@@ -369,14 +414,14 @@ THEATRES = [
 # Maritime and Markets as Macro and markets. There is no catch-all: an item that fits no topic is "Other" and the
 # Signal view leaves it out.
 TAGS = [
-    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|air defen[cs]e\w*)\b"),
-    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transits?|transiting|rerout\w*|war-risk|convoy|escort)\b"),
+    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|air defen[cs]e\w*|offensive\w*|heavy losses|mercenar\w*|militia\w*|settlers?|settler violence|smuggl\w*|security forces|Gaza force|stabili[sz]ation force|ISF|scorched earth|insurgency|ambush\w*)\b"),
+    ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transits?|transiting|rerout\w*|war-risk|convoy|escort|Hormuz|Bab el-Mandeb|Suez|strait)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
-    ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
+    ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota|fuel\w*|electricity|power (?:plant|grid|station)s?|West Qurna|oilfields?)\b"),
     ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b"),
-    ("Humanitarian", r"\b(famine|hunger|starv\w*|displace\w*|refugee\w*|humanitarian|aid (?:trucks?|convoys?|access|agenc\w*)|flood\w*|cholera|malnutrition|evacuees)\b"),
+    ("Humanitarian", r"\b(famine|hunger|starv\w*|displace\w*|refugee\w*|humanitarian|aid (?:trucks?|convoys?|access|agenc\w*)|flood\w*|cholera|malnutrition|evacuees|missing\b|genocide|aid\b)\b"),
     ("Negotiations", r"\b(talks|ceasefire|negotiat\w*|envoy|mediat\w*|truce|summit|accord|treaty|peace (?:plan|deal|process)|deal (?:on|with))\b"),
-    ("Politics", r"\b(minister\w*|diplomat\w*|embassy|ambassador|UN\b|United Nations|coalition|election\w*|parliament|Knesset|court|ruling|cabinet|government|president|prime minister|crown prince|emir|king|protest\w*|confidence vote|legal status|deport\w*|visa\w*)\b"),
+    ("Politics", r"\b(minister\w*|diplomat\w*|embassy|ambassador|UN\b|United Nations|coalition|election\w*|parliament|Knesset|court|ruling|cabinet|government|president|prime minister|crown prince|emir|king|protest\w*|confidence vote|legal status|deport\w*|visa\w*|PM\b|premier|leader\w*|presidents?|presidential|foreign minister|FM\b|handover|takes power|in office|appointment|mayors?|congratulat\w*|Security Council|state (?:probe|inquiry)|ouster|ousts?|unseat\w*|topples?|regime|transition|Hezbollah|lawmakers|Congress|midterms?|delegation|reinstat\w*|administrative detention|rights\b|annex\w*|sovereignty|White House)\b"),
 ]
 
 
@@ -792,7 +837,8 @@ def collapse_report_sections(items):
     return kept
 
 
-def collect(now, health):
+def collect(now, health, background=None):
+    """Read every feed. Explainers that leave the wire are added to `background` when a list is given."""
     items, reachable = [], 0
     direct_ok = set()
     active = [f for f in FEEDS if wanted(f, health, now)]
@@ -829,7 +875,13 @@ def collect(now, health):
                     gr = RELIABLE.get(src_base, "C3")
                     lab = "analysis" if label == "analysis" else gn_label(src_base)
                     src = src_base + " (via Google News)"
-                if not reader_safe_title(title) or not editorial_keep(title, src) or wire_noise(title, lab):
+                if not reader_safe_title(title) or not editorial_keep(title, src):
+                    continue
+                if wire_noise(title, lab):
+                    if background is not None and wire_background(title, lab) and relevance_keep(title, src, it.get("link", ""), desc, lab):
+                        background.append(background_row({"title": title, "source": src, "url": it.get("link", ""),
+                                                          "publishedAt": iso(d), "theatre": classify_theatre(title, desc),
+                                                          "tag": report_tag(title, desc)}))
                     continue
                 # The title must name the region (or a global energy driver) and clear the topic score.
                 if not relevance_keep(title, src, it.get("link", ""), desc, lab):
@@ -1396,14 +1448,14 @@ def tag_geo(title, summary="", gaz=None):
 #  5 mass-casualty or regime-level event, 4 strike on shipping or energy or infrastructure, 3 kinetic action,
 #  casualties, sanctions action or closure, 2 diplomacy and market news, 1 routine.
 KINETIC = r"(?:strike[sd]?|struck|attack(?:s|ed|ing)?|missiles?|drones?|bomb(?:s|ed|ing)?|shell(?:s|ed|ing)|raid(?:s|ed)?|airstrikes?|rockets?|intercept(?:s|ed)?|ambush|clash(?:es|ed)?|explosions?|blasts?|torpedo\w*|hit)"
-TARGET = r"(?:tankers?|vessels?|ships?|freighters?|refiner(?:y|ies)|ports?|terminals?|pipelines?|airports?|bases?|embass(?:y|ies)|oil|LNG|gas|facilit(?:y|ies)|plants?|fields?|infrastructure|power station|desalination|hospitals?|convoys?|oilfields?|rig)"
+TARGET = r"(?:tankers?|vessels?|ships?|freighters?|refiner(?:y|ies)|ports?|terminals?|pipelines?|airports?|bases?|embass(?:y|ies)|oil(?!\s+(?:prices?|demand|output|supply|revenue|income|markets?|exports?|shares|stocks|majors?|futures))|LNG|gas(?!\s+(?:prices?|demand|markets?))|facilit(?:y|ies)|plants?|fields?|infrastructure|power station|desalination|hospitals?|convoys?|oilfields?|rig)"
 SEVERITY_RULES = [
     (5, re.compile(r"\b(?:declares? war|declaration of war|nuclear (?:strike|weapon|test|detonat\w*)|mass[- ]casualt\w*|massacre|full[- ]scale (?:war|invasion|offensive)|invasion|coup|assassinat\w*|ceasefire (?:collapse[sd]?|breaks? down|shatter\w*)|collapse of (?:the )?(?:ceasefire|truce)|(?:strait of )?hormuz (?:closed|closure|shut)|closes? (?:the )?strait|shut(?:s|ting)? (?:the )?strait)\b", re.I)),
-    (4, re.compile(r"\b" + KINETIC + r"\b.{0,70}\b" + TARGET + r"\b|\b" + TARGET + r"\b.{0,60}\b(?:struck|hit|attacked|targeted|ablaze|on fire|sunk|sinks?|explod\w*)\b|\b(?:naval )?mines?\b|\b(?:seiz(?:es|ed|ure)|hijack\w*|boarded|detained) (?:a |an |the )?(?:\w+ ){0,2}(?:tankers?|vessels?|ships?)|\b(?:closure|closes|closed|shut|shuts|halts?|halted|suspends?|suspended)\b.{0,40}\b(?:airspace|strait|canal|port|ports|terminal|pipeline|border|crossing|embassy)\b|\b(?:ceasefire|truce) (?:violat\w*|broken|breach\w*)|\bblockad\w+|\bstate of emergency\b|\bmartial law\b|\bsovereign default\b|\bdefaults? on\b|\bdevalu\w+|\bUKMTO\b.{0,60}\b(?:incident|reports?|advis\w+)\b|\bexecut(?:es|ed|ion)\b|\bdowned? (?:a |an )?(?:drone|aircraft|jet|plane|helicopter)\b|\bnuclear (?:site|facilit\w+|enrichment|programme|program)\b.{0,40}\b(?:strike|attack|hit)\b", re.I)),
-    (3, re.compile(r"\b" + KINETIC + r"\b|\b(?:killed|kills|dead|death toll|casualt\w*|wounded|injured|hostages?|abduct\w*|kidnap\w*|massacr\w*)\b|\b(?:sanctions?|sanctioned|(?<!status )designat(?:es|ed|ion|ions)|blacklist\w*|asset freeze|OFAC|OFSI)\b|\b(?:closed|closes|closure|shut|shuts|halted|halts|suspended|suspends|suspension|embargo|ban(?:s|ned)?)\b|\b(?:arrests?|arrested|detain\w*|crackdown|protests?|protesters|unrest|riots?|strikes? (?:by|of) workers)\b|\b(?:cuts?|raises?|hikes?|holds?|slashes?) (?:key |benchmark |policy )?(?:interest )?rates?\b|\b(?:downgrad\w+|upgrad\w+|credit rating)\b|\b(?:escalat\w+|threatens?|warns? of|retaliat\w*|incursion|offensive|evacuat\w+|mobili[sz]\w+)\b", re.I)),
-    (2, re.compile(r"\b(?:talks|ceasefire|truce|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|agreement|deal|accord|treaty|visit|meets?|meeting|election\w*|parliament|budget|oil prices?|crude|Brent|OPEC\+?|IMF|sukuk|IPO|stocks?|bonds?|GDP|inflation|investment|trade|tariffs?|exports?|imports?|output|production|quota|loan|funding|aid)\b", re.I)),
+    (4, re.compile(r"\b" + KINETIC + r"\b.{0,70}\b" + TARGET + r"\b|\b" + TARGET + r"\b.{0,60}\b(?:struck|hit|attacked|targeted|ablaze|on fire|sunk|sinks?|explod\w*)\b|\b(?:naval|sea|limpet) mines?\b|\b(?:hit|hits|hitting|struck|strikes?|striking)\s+(?:a\s+|\w+\s+)?mines?\b|\bmines?\b.{0,30}\b(?:strait|gulf|red sea|hormuz|waters|shipping lane)\b|\b(?:tankers?|vessels?|ships?|freighters?)\b.{0,40}\b(?:under fire|came under|fired (?:on|at|upon)|shot at|gunfire)\b|\b(?:seiz(?:e|es|ed|ure|ing)|hijack\w*|boarded|detained) (?:a |an |the )?(?:\w+ ){0,2}(?:tankers?|vessels?|ships?)|\b(?:closure|closes|closed|shut|shuts|halts?|halted|suspends?|suspended)\b.{0,40}\b(?:airspace|strait|canal|port|ports|terminal|pipeline|border|crossing|embassy)\b|\b(?:ceasefire|truce) (?:violat\w*|broken|breach\w*)|\bblockad\w+|\bstate of emergency\b|\bmartial law\b|\bsovereign default\b|\bdefaults? on\b|\bdevalu\w+|\bUKMTO\b.{0,60}\b(?:incident|reports?|advis\w+)\b|\bexecut(?:es|ed|ion)\b|\bdowned? (?:a |an )?(?:drone|aircraft|jet|plane|helicopter)\b|\bnuclear (?:site|facilit\w+|enrichment|programme|program)\b.{0,40}\b(?:strike|attack|hit)\b", re.I)),
+    (3, re.compile(r"\b" + KINETIC + r"\b|\b(?:killed|kills|dead|death toll|casualt\w*|wounded|injured|hostages?|abduct\w*|kidnap\w*|massacr\w*)\b|\b(?:sanctions?|sanctioned|(?<!status )designat(?:es|ed|ion|ions)|blacklist\w*|asset freeze|OFAC|OFSI)\b|\b(?:closed|closes|closure|shut|shuts|halted|halts|suspended|suspends|suspension|embargo|ban(?:s|ned)?)\b|\b(?:arrests?|arrested|detain\w*|crackdown|protests?|protesters|unrest|riots?|strikes? (?:by|of) workers)\b|\b(?:cuts?|raises?|hikes?|holds?|slashes?) (?:key |benchmark |policy )?(?:interest )?rates?\b|\b(?:downgrad\w+|upgrad\w+|credit rating)\b|\b(?:escalat\w+|threatens?|warns? of|retaliat\w*|incursion|offensive|evacuat\w+|mobili[sz]\w+)\b|\b(?:House|Senate|Congress|Knesset|Majlis|parliament)\b.{0,25}\b(?:votes?|voted|passes|passed|approves?|approved|rejects?|rejected)\b|\bwar powers\b", re.I)),
+    (2, re.compile(r"\b(?:shortages?|rationing|blackouts?|power cuts|talks|ceasefire|truce|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|agreement|deal|accord|treaty|visit|meets?|meeting|election\w*|parliament|budget|oil prices?|crude|Brent|OPEC\+?|IMF|sukuk|IPO|stocks?|bonds?|GDP|inflation|investment|trade|tariffs?|exports?|imports?|output|production|quota|loan|funding|aid)\b", re.I)),
 ]
-CASUALTY_COUNT = re.compile(r"\b(?:killed|kills?|dead|dies|deaths?|martyred|slain)\s+(?:at least |over |more than |nearly |about |around |some )?(\d[\d,]*)\b|\b(\d[\d,]*)\s+(?:\w+\s+){0,2}(?:killed|dead|dying|martyred|slain)\b|\btoll\b\W+(?:\w+\s+){0,3}?(\d[\d,]*)", re.I)
+CASUALTY_COUNT = re.compile(r"\b(?:killed|kills?|dead|dies|deaths?|martyred|slain)\s+(?:at least |over |more than |nearly |about |around |some )?(\d[\d,]*)\b|\b(\d[\d,]*)\s+(?:\w+\s+){0,2}(?:killed|dead|die|dies|died|dying|martyred|slain)\b|\btoll\b\W+(?:\w+\s+){0,3}?(\d[\d,]*)", re.I)
 # Central bank decisions are named in many ways: "hikes base rate", "raises repo and reverse repo rates", "25 bps hike".
 RATE_MOVE = re.compile(r"\b(?:cuts?|raises?|hikes?|holds?|keeps?|slashes?|lowers?|leaves?)\b.{0,30}\b(?:base|repo|policy|key|benchmark|interest|lending|deposit|overnight)(?: and reverse repo)? rates?\b|\b\d+\s*(?:bps|basis[- ]points?) (?:hike|cut|rise|increase|reduction)\b", re.I)
 # A government's statement about an event elsewhere is not the event. "UAE condemns assassination attempt" stays low.
@@ -1411,8 +1463,21 @@ STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welc
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
+# Spelled-out tolls ("Thirteen people die", "dozens killed") count like figures.
+WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+                "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+                "dozens": 24, "dozen": 12, "scores": 40, "hundreds": 200}
+WORD_TOLL = re.compile(r"\b(" + "|".join(WORD_NUMBERS) + r")\s+(?:\w+\s+){0,2}(?:killed|dead|die|dies|died|dying|martyred|slain)\b", re.I)
+LIVES_LOST = re.compile(r"\b(?:claims?|claimed|costs?|cost)\s+(?:a |an |the )?(?:\w+(?:'s|’s)?\s+){0,2}(?:life|lives)\b", re.I)
+
+
 def casualty_count(text):
     best = 0
+    for m in WORD_TOLL.finditer(text or ""):
+        best = max(best, WORD_NUMBERS[m.group(1).lower()])
+    if LIVES_LOST.search(text or ""):
+        best = max(best, 1)
     for m in CASUALTY_COUNT.finditer(text or ""):
         raw = m.group(1) or m.group(2) or m.group(3) or ""
         # A number that is an age or part of a list of ages ("aged 35, 25 and 19 were killed") is not a toll.
@@ -1435,12 +1500,14 @@ REACTION = re.compile(
     r"urges?|calls? (?:for|on)|demands?)\b", re.I)
 COMPLETED_ACT = re.compile(
     r"\b(?:after|following)\s+(?:\w+\s+){0,3}(?:hitting|striking|attacking|attacks?|strikes?|bombing|shelling|downing|killing)\b", re.I)
-CLAIM = re.compile(r"\b(?:claims?|claimed|alleges?|alleged|purportedly)\b", re.I)
+CLAIM = re.compile(r"\b(?:claims?|claimed|alleges?|alleged|purportedly|accus(?:es|ed|ing|e)|accusations?)\b", re.I)
+# Deaths from an accident, a disaster or a disease are a humanitarian story, not a security event, and stay at 3 or below.
+DISASTER = re.compile(r"\b(?:crash(?:es|ed)?|poisoning|floods?|flooding|earthquake|quake|landslide|storm|fire breaks out|blaze|collapse[sd]?|drown\w*|stampede|road accident|traffic accident|outbreak|cholera|epidemic|heatwave)\b", re.I)
 RETROSPECTIVE = re.compile(r"\b(?:grill\w*|hearing|inquiry|probe into|review into|anniversary|lawsuit|sues|sued|trial|sentenced|jailed|years? (?:in prison|for))\b", re.I)
 # Investigations of past events, revenue and cost tallies, corporate deals and opinion quotes are context, not events.
 INVESTIGATION = re.compile(r"\b(?:finds traces|investigation (?:finds|reveals)|traces of|evidence of)\b", re.I)
 TALLY = re.compile(r"\b(?:cost|deprived|cut off|halted|lost)\b.{0,40}\b(?:revenue|sales|income|exports?)\b", re.I)
-CORPORATE = re.compile(r"\b(?:sells?|sold|buys?|acquires?|acquisition|stake in|merger|IPO|listing)\b", re.I)
+CORPORATE = re.compile(r"\b(?:sells?|sold|buys?|acquires?|acquisition|stake in|merger|IPO|listing|to manage|closes? (?:on |at )?(?:USD|US\$|\$|AED|SAR|QAR)\s?\d|\w+ fund\b)", re.I)
 OPINION = re.compile(r"\b(?:must|should|needs? to) be\b.{0,80}\bsays\b|\bsays\b.{0,80}\b(?:must|should) be\b", re.I)
 # Smuggling of goods is law enforcement; smuggling of weapons is a security story.
 GOODS_SMUGGLING = re.compile(r"\bsmuggl\w*", re.I)
@@ -1451,17 +1518,30 @@ GULF_TARGET = re.compile(
     r"Qatar\w*|Doha|Ras Laffan|Kuwait\w*|Bahrain\w*|Manama|Oman\w*|Muscat|Duqm|Aramco|ADNOC|GCC|Gulf (?:states|shipping|waters))\b", re.I)
 
 
+AS_CLAUSE = re.compile(
+    r"\s*,?\s+as\s+(?!well as\b|many as\b|much as\b|part of\b|of\b|soon as\b|long as\b|far as\b|a result\b|expected\b|planned\b)"
+    r"(?=(?:\S+\s+){2,}\S).*$", re.I)
+
+
+def rule_level(text):
+    for lv, rx in SEVERITY_RULES:
+        if rx.search(text):
+            return lv
+    return 1
+
+
 def severity_of(title, summary="", theatre="", label="", gr=""):
     """Rule-table severity 1-5 by consequence. The headline's main clause sets the level. Reactions (denials, vows,
     warnings) are capped at 2, unconfirmed claims at 3, goods smuggling at 2, retrospective pieces at 3, and
     commentary and think-tank pieces at 2. A strike on Gulf territory or Gulf energy assets is at least 4."""
     full = title or ""
     text = SUBORDINATE.sub("", full) or full
-    level = 1
-    for lv, rx in SEVERITY_RULES:
-        if rx.search(text):
-            level = lv
-            break
+    # "Stocks decline as lower oil prices hit energy shares": an "as" clause is background when the main clause is an
+    # event of its own. A main clause that matches no rule ("Eisenkot replaces Netanyahu as Israel PM") keeps it all.
+    main = AS_CLAUSE.sub("", text)
+    if main != text and len(main.split()) >= 3 and rule_level(main) >= 2:
+        text = main
+    level = rule_level(text)
     n = casualty_count(text) or casualty_count(summary)
     if n >= 50:
         level = max(level, 5)
@@ -1486,6 +1566,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if (CORPORATE.search(text) or OPINION.search(text)) and not casualty_count(text):
         level = min(level, 2)
+    if DISASTER.search(text) and not kinetic:
+        level = min(level, 3)
     if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
         level = min(level, 2)
     if label == "analysis" or ANALYSIS_TITLE.search(text) or (STATEMENT_ONLY.search(text) and not casualty_count(text)):
@@ -1830,7 +1912,9 @@ def refresh_headlines():
     keys = {feed_key(f) for f in FEEDS}
     health = {k: v for k, v in (previous.get("health") or {}).items() if k in keys}
     holds = held_news_urls()
-    new, reachable, attempted = collect(now, health)
+    fresh_background = []
+    new, reachable, attempted = collect(now, health, fresh_background)
+    background = merge_background(fresh_background, previous.get("background") or [], now)
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
     items = collapse_report_sections(merge(allowed_new, allowed_old, now)) if reachable else [
@@ -1866,6 +1950,7 @@ def refresh_headlines():
         "health": health,
         "events": events,
         "items": items,
+        "background": background,
     }
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "

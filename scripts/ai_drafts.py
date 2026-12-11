@@ -568,7 +568,7 @@ DRAFT_STORY_SYSTEM = (
     "Never return null for watch; use null for what or why only when the records give nothing for that line. JSON only: "
     '{"what":{"text":"…","refs":[1]},"why":{"text":"…","refs":[1]},"watch":{"text":"…","refs":[1]}}. '
 )
-STORY_TOP = 30
+STORY_TOP = 40
 # Reasoning models spend part of max_tokens on thinking, so a short card still needs room, as the assessments do.
 STORY_MAX_TOKENS = 4000
 STORY_NUMBERS = re.compile(r"\d+(?:[.,]\d+)*")
