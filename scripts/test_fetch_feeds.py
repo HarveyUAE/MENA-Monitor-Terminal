@@ -578,6 +578,36 @@ class WireIntelligence(unittest.TestCase):
         self.assertEqual(event["origin"], "levant")
         self.assertEqual(event["exposure"], "gulf-direct")
 
+    def test_a_statement_carried_widely_confirms_the_statement_not_the_incident(self):
+        said = {"title": "Iran Says 2 Oil Tankers Hit Naval Mines in Strait of Hormuz", "grade": "B2",
+                "label": "regional", "source": "Reuters"}
+        other = dict(said, title="Iran says two oil tankers hit naval mines", source="Bloomberg", grade="A1")
+        evidence = F.evidence_of([said, other], said, 5)
+        self.assertEqual((evidence["status"], evidence["speaker"]), ("attributed", "Iran"))
+        plain = dict(said, title="Two oil tankers hit naval mines in Strait of Hormuz")
+        evidence = F.evidence_of([plain, other], plain, 2)
+        self.assertEqual(evidence["status"], "confirmed")
+        self.assertEqual(evidence["confirmers"], ["Bloomberg", "Reuters"])
+        self.assertEqual(evidence["outlets"], 2)
+        self.assertNotIn("speaker", evidence)
+
+    def test_only_a_named_speaker_counts_as_attribution(self):
+        cases = {
+            "Iran Says 2 Oil Tankers Hit Naval Mines in Strait of Hormuz": "Iran",
+            "Gulf attacks wipe out October's oil supply recovery, IEA says": "IEA",
+            "UN to delay poll on next leader, sources say": "Unnamed sources",
+            "Trump congratulates Israel's new PM Eisenkot, Axios reports": "Axios",
+            "Gaza floods claim child's life as UN raises alarm": "",
+            "Coalition rejects claims of strikes": "",
+            "DDoS attacks surge 173% in Q3, says new report": "",
+            "China congratulates new Israeli leader, says 'willing to work together'": "",
+            "UK-Led Delegation Report Urges Action": "",
+            "Knesset votes in Eisenkot as prime minister": "",
+        }
+        for title, speaker in cases.items():
+            with self.subTest(title=title):
+                self.assertEqual(F.attributed_speaker(title), speaker)
+
     def test_the_material_label_follows_the_lead_headline(self):
         rows = [item("Saudi Crown Prince cancels G20 plans amid strife with Houthis", "Reuters",
                      "https://a.example/g20", "B2", minutes=20, theatre="redsea", tag="Politics")]

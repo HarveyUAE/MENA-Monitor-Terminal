@@ -606,7 +606,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261211k">
+<link rel="stylesheet" href="terminal.css?v=20261211o">
 <link rel="stylesheet" href="overlays.css?v=20261210d">
 <link rel="stylesheet" href="reading.css?v=20261211d">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
@@ -1248,14 +1248,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261204b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261211c" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261211j" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
-<script src="briefings.js?v=20261211c"></script>
+<script src="briefings.js?v=20261211j"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261211b"></script>
@@ -2536,9 +2536,28 @@ function renderAnchors(){const a=score?.anchors||{};$("anchorT").innerHTML=Objec
 /* ---------- wires ---------- */
 /* Stored topic names stay stable for the collector and the worker; readers see the plain labels. "Diplomacy" is the old default and reads as Politics. */
 const TOPIC_LABEL={Conflict:"Security",Shipping:"Maritime",Markets:"Macro and markets",Energy:"Energy",Sanctions:"Sanctions",Negotiations:"Negotiations",Politics:"Politics",Humanitarian:"Humanitarian",Other:"Other",Diplomacy:"Politics"};
-/* Evidence in plain words: Confirmed (two or more independent newsrooms with a reliable one, or an official record), Reported, or Claimed. The A-F grades stay in the methodology. */
-const EVIDENCE_WORD={confirmed:"Confirmed",reported:"Reported",claimed:"Claimed"};
-function evidenceChip(ev,n){if(!ev||!EVIDENCE_WORD[ev.status]){const k=Number(n)||1;return `<span>${k} ${k===1?"report":"reports"}</span>`}const nr=Number(ev.newsrooms)||1;const tip=ev.status==="confirmed"?(ev.official?"Confirmed by an official record":"Confirmed by "+nr+" independent newsrooms"):ev.status==="claimed"?(ev.partisanOnly?"Only partisan or state media carry this":"The lead report is a claim, not yet confirmed"):"Reported by "+nr+" newsroom"+(nr===1?"":"s")+", not yet confirmed";return `<span class="ev-chip ev-${esc(ev.status)}" title="${esc(tip)}">${EVIDENCE_WORD[ev.status]} · ${nr} ${nr===1?"newsroom":"newsrooms"}</span>`}
+/* Evidence in plain words, saying who stands behind it and what is established: Confirmed (with whom), a named party's account (the statement is established, the incident is not), Reported or Claimed. Coverage counts stay in the tooltip and the evidence drawer; the A-F grades stay in the methodology. */
+const EVIDENCE_WORD={confirmed:"Confirmed",attributed:"Attributed",reported:"Reported",claimed:"Claimed"};
+const joinNames=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function evidenceText(ev){const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
+  if(ev.status==="attributed")return (ev.speaker?ev.speaker+"'s account":"A party's account")+" · independent confirmation pending";
+  if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const what=ev.claim==="result"?"Result confirmed":"Confirmed";return who.length?what+" by "+joinNames(who):what}
+  if(ev.status==="reported")return who[0]?"Reported by "+who[0]+" · not yet confirmed":"Reported · not yet confirmed";
+  return ev.partisanOnly?"Claimed · partisan or state media only":"Claimed · not yet confirmed"}
+function evidenceTip(ev){const nr=Number(ev.newsrooms)||1,out=Number(ev.outlets)||0,org=Number(ev.origins)||0;
+  const what=ev.status==="attributed"?"The headline reports what "+(ev.speaker||"one party")+" says. Coverage establishes that the statement was made, not that the incident happened as described."
+    :ev.status==="confirmed"?(ev.official?"An official record confirms this.":ev.claim==="result"?"The reported result is confirmed by independent newsrooms.":"Independent newsrooms confirm the event.")
+    :ev.status==="claimed"?(ev.partisanOnly?"Only partisan or state media carry this.":"The lead report is a claim, not yet confirmed."):"One newsroom reports this. Nothing independent confirms it yet.";
+  const counts=out?" Carried by "+out+" outlet"+(out===1?"":"s")+"; "+(org?org+" distinct reporting origin"+(org===1?"":"s")+" identified.":"no reporting origin identified, so the outlets may share one source."):" "+nr+" newsroom"+(nr===1?"":"s")+" carry it.";
+  return what+counts}
+function evidenceChip(ev,n){if(!ev||!EVIDENCE_WORD[ev.status]){const k=Number(n)||1;return `<span>${k} ${k===1?"report":"reports"}</span>`}return `<span class="ev-chip ev-${esc(ev.status)}" title="${esc(evidenceTip(ev))}">${esc(evidenceText(ev))}</span>`}
+window.MenaEvidenceText=evidenceText;window.MenaEvidenceTip=evidenceTip;
+/* Every age on the page says which time it is: the latest update to the event, or when it was first reported. */
+function whenTag(first,last){const f=Date.parse(first),l=Date.parse(last);if(!Number.isFinite(l)&&!Number.isFinite(f))return "";
+  const latest=Number.isFinite(l)?l:f,start=Number.isFinite(f)?f:latest,iso=new Date(latest).toISOString();
+  if(latest-start<10*60e3)return `<time datetime="${esc(iso)}" title="${esc("First reported "+gulfTime(start))}">First reported ${esc(fmtAgo(iso))}</time>`;
+  return `<time datetime="${esc(iso)}" title="${esc("Latest update "+gulfTime(latest)+" · first reported "+gulfTime(start)+" ("+fmtAgo(new Date(start).toISOString())+")")}">Updated ${esc(fmtAgo(iso))}</time>`}
+window.MenaWhenTag=whenTag;
 window.MenaEvidenceChip=evidenceChip;
 const topicOf=t=>t==="Diplomacy"?"Politics":(t||"Other"),topicLabel=t=>TOPIC_LABEL[topicOf(t)]||t;window.MenaTopicLabel=topicLabel;
 const TAGS=["All","Conflict","Shipping","Energy","Sanctions","Markets","Negotiations","Politics","Humanitarian"];let ntag="All",nth="all",nlab="all",nctry="all",ntriage="signal",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
@@ -3507,7 +3526,7 @@ function renderTodayLead(){
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
     const topic=fact?.scope||(row.tag==="Sanctions"&&row.theatre==="gulf"?"sanctions":row.theatre);
-    const time=`<time datetime="${esc(published)}" title="${esc(gulfTime(Date.parse(published)))}">${esc(fmtAgo(published))}</time>`;
+    const time=row.first?whenTag(row.first,row.last):`<time datetime="${esc(published)}" title="${esc("First reported "+gulfTime(Date.parse(published)))}">First reported ${esc(fmtAgo(published))}</time>`;
     return `<li class="today-story${lead?" today-story-lead":""}" data-news-key="${esc(row.key)}">
       <div class="today-story-meta"><span>${esc(label)}</span>${gulfEffect(row)}${time}${evidenceChip(row.evidence,n)}</div>
       <h3><a href="${esc(href)}">${esc(row.title)}</a></h3>
@@ -3599,7 +3618,7 @@ function renderGulf60(){
   const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
   for(const row of (source?.distinctRows?source.distinctRows(recent,3):recent.slice(0,3))){
     const href=source.coverageHref(row)||"#wires";const topic=topicLabel(row.tag);
-    lines.push(`<li><span class="g60-k">${esc([placeOf(row),topic].filter(Boolean).join(" · "))}</span>${gulfEffect(row)}<a href="${esc(href)}">${esc(row.title)}</a> <span class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}<time datetime="${esc(row.last)}">${esc(fmtAgo(row.last))}</time></span></li>`);
+    lines.push(`<li><span class="g60-k">${esc([placeOf(row),topic].filter(Boolean).join(" · "))}</span>${gulfEffect(row)}<a href="${esc(href)}">${esc(row.title)}</a> <span class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}${whenTag(row.first,row.last)}</span></li>`);
   }
   if(snap?.theatres){
     const moved=STRIP_THEATRES.map(([id,name])=>({id,name,n:lv(id),prev:Number(lvl(id).prev)||0,at:lvl(id).changedAt})).filter(x=>x.prev&&x.prev!==x.n&&daysSince(x.at)!=null&&daysSince(x.at)<=7);
@@ -4495,6 +4514,7 @@ window.MenaBriefings.start({
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,addStoryContext,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
+  feedEvent:key=>key?arr(siteFeed?.events).find(event=>event.key===key):null,
   wireGroup:url=>wireEvents().find(group=>group.items.some(row=>canonicalWireUrl(row.url)===url)),
   findReports:model=>reports.filter(report=>model.sources.some(row=>arr(report.evidence).some(e=>
     canonicalWireUrl(e.url) && canonicalWireUrl(e.url)===canonicalWireUrl(row.url))) ||

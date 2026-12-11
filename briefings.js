@@ -39,7 +39,7 @@
   };
 
   window.MenaBriefings = {wireHref,situationHref,start};
-  function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews,
+  function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
     loadFastWire, theatreName, addStoryContext, onEvent, terminalFlow}) {
     const title = document.getElementById("eventBriefTitle");
@@ -132,6 +132,7 @@
           `<h2>Publisher summary</h2><p class="story-summary">${esc(lead.summary)}</p>` : "",
         significance:lead.why,
         development:group.development,
+        evidence:(feedEvent?.(lead.eventKey) || group.items.map(row=>feedEvent?.(row.eventKey)).find(Boolean))?.evidence,
       };
     }
     function situationModel(event, archived, published) {
@@ -142,7 +143,7 @@
       ].map(row => [canonicalUrl(row.url) || row.url, row])).values()];
       return {...info, archived, topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
-        impl:info.implInput};
+        revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
     }
     function renderTimeline(sources) {
       const sorted = [...sources].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
@@ -150,6 +151,12 @@
         <div class="event-meta">${esc(shownPublisher(row.publisher))}${row.publisher?" · ":""}${row.clockLabel==="Notice record created"?"Notice created ":""}${timeTag(row)}
         ${row.kind==="official"?" · Official record":row.origin && row.origin!==String(row.publisher||"").replace(/ \(via Google News\)$/i,"")?` · Origin ${esc(row.origin)}`:""}
         ${row.eventAt?` · Incident time ${esc(time(row.eventAt))}`:""}</div></li>`).join("");
+    }
+    // One line on what the coverage establishes, so a confidence label never stands without saying whose and what.
+    function established(model) {
+      const ev=model.evidence;
+      if (!ev || !window.MenaEvidenceText) return "";
+      return `<p class="event-established"><strong>What is established:</strong> ${esc(window.MenaEvidenceText(ev))}. ${esc(window.MenaEvidenceTip(ev))}</p>`;
     }
     function renderSources(model) {
       const reporting=model.sources.filter(row=>row.kind!=="official");
@@ -172,9 +179,12 @@
       const open = window.matchMedia?.("(min-width:1181px)").matches ? " open" : "";
       return `<details class="event-block event-evidence"${open}><summary><span class="event-kicker">Coverage and evidence</span>
         <h3>Reporting timeline</h3><span class="event-meta">${esc(summaryBits)}</span></summary>
-        ${unknown?`<p class="event-meta">${unknown} with origin unverified</p>`:""}
+        ${established(model)}
+        ${unknown?`<p class="event-meta">${unknown} of ${count} ${count===1?"report has":"reports have"} no identified reporting origin, so ${origins===1?"one origin is":`${origins} origins are`} the independent count</p>`:""}
         ${model.official.length?`<h4>Primary records</h4><ul class="rel event-list">${model.official.map(row=>
           `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(shownPublisher(row.publisher))} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
+        ${model.revisions?.length>1?`<h4>Notice history</h4><ol class="rel event-list event-revisions">${model.revisions.map(rev=>
+          `<li>${esc(rev.change)}<div class="event-meta">${timeTag({publishedAt:rev.at,precision:"minute"})}</div></li>`).join("")}</ol>`:""}
         ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
           ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
           </ul></details>`:""}

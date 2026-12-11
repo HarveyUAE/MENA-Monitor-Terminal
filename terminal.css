@@ -910,6 +910,8 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ev-chip.ev-confirmed { color: var(--ink); }
 .ev-chip.ev-confirmed::before { background: var(--good, #2f6b45); opacity: 1; }
 .ev-chip.ev-claimed { color: var(--amber, #8a5a00); }
+.ev-chip.ev-attributed { color: var(--amber, #8a5a00); }
+.ev-chip.ev-attributed::before { background: transparent; border: 1.5px solid currentColor; opacity: 1; }
 .age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: var(--amber, #8a5a00); font-weight: 650; font-size: var(--fs-xs, 11px); }
 .today-map-row { margin-block-end: var(--desk-gap); }
 .today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
