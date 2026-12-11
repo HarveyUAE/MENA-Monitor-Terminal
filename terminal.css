@@ -933,3 +933,14 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 /* A standing alert has been breached for two weeks or more: amber, not red, and out of the badge */
 .pill.warn { background: color-mix(in srgb, var(--amber) 16%, transparent); color: color-mix(in srgb, var(--amber) 85%, var(--ink)); }
 .alrt.standing { opacity: .85; }
+
+/* Where it happened and how it reaches the Gulf are shown apart. */
+.gulf-effect { display: inline-flex; align-items: center; font-size: var(--fs-sm, 12px); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+.g60-k + .gulf-effect { margin-inline-end: 6px; }
+.sl-why { font-style: italic; }
+.impl-verdict { margin: 0 0 8px; }
+.impl-verdict[data-change="none"] strong { color: var(--good, #2f6b45); }
+.impl-table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.impl-table { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-sm, 13px); }
+.impl-table th, .impl-table td { text-align: start; vertical-align: top; padding: 6px 8px; border-block-end: 1px solid var(--line); }
+.impl-table thead th { color: var(--mute); font-weight: var(--fw-bold, 650); }

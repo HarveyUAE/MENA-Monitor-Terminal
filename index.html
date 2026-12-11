@@ -606,7 +606,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261211i">
+<link rel="stylesheet" href="terminal.css?v=20261211k">
 <link rel="stylesheet" href="overlays.css?v=20261210d">
 <link rel="stylesheet" href="reading.css?v=20261211d">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
@@ -1249,11 +1249,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="terminal-flow.js?v=20261204b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
 <script src="changes.js?v=20261211c" defer onerror="this.remove()"></script>
-<script src="events.js?v=20261211a" defer onerror="this.remove()"></script>
-<script src="implications.js?v=20261211a" defer onerror="this.remove()"></script>
+<script src="events.js?v=20261211k" defer onerror="this.remove()"></script>
+<script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
-<script src="storylines.js?v=20261211a"></script>
+<script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="briefings.js?v=20261211c"></script>
 <script src="following.js?v=20261210d"></script>
@@ -3509,7 +3509,7 @@ function renderTodayLead(){
     const topic=fact?.scope||(row.tag==="Sanctions"&&row.theatre==="gulf"?"sanctions":row.theatre);
     const time=`<time datetime="${esc(published)}" title="${esc(gulfTime(Date.parse(published)))}">${esc(fmtAgo(published))}</time>`;
     return `<li class="today-story${lead?" today-story-lead":""}" data-news-key="${esc(row.key)}">
-      <div class="today-story-meta"><span>${esc(label)}</span>${time}${evidenceChip(row.evidence,n)}</div>
+      <div class="today-story-meta"><span>${esc(label)}</span>${gulfEffect(row)}${time}${evidenceChip(row.evidence,n)}</div>
       <h3><a href="${esc(href)}">${esc(row.title)}</a></h3>
       ${context?`<p class="today-context">${analysis?'<strong class="today-context-label">Why it matters</strong>':""}${esc(clip(context,lead?260:145))}</p>`:""}
       ${paths.length?`<p class="today-context">Watch ${esc(paths.join(" · "))}</p>`:""}
@@ -3586,6 +3586,12 @@ function renderTodayStrip(){
 /* The Gulf in 60 seconds: the three most consequential developments for Gulf readers (by the collector's ranking, which
    weighs severity, Gulf exposure and corroboration), the risk-level picture, and the oil price, in five plain lines. */
 function brentMove(){const pts=arr(fiscalBrent?.points);if(pts.length<2)return null;const [d1,v1]=pts[pts.length-1],[,v0]=pts[pts.length-2];if(!Number.isFinite(v1)||!Number.isFinite(v0)||!v0)return null;return {date:d1,value:v1,pct:(v1-v0)/v0*100}}
+/* Where an event happened and how it reaches the Gulf are two facts: an Israeli vote is an Israeli story with a
+   direct Gulf effect, not a Gulf story. The place comes from the event's theatre; the effect from its exposure. */
+const placeOf=row=>TM[row.origin||row.theatre]?.[1]||"";
+const GULF_EFFECT={"gulf-direct":["Direct Gulf effect","Touches GCC territory, waters, assets or governments"],"gulf-transmission":["Gulf knock-on","Reaches the Gulf through oil, shipping, Iran or the Red Sea route"]};
+const isGulfPlace=row=>["gulf","hormuz"].includes(row.origin||row.theatre);
+function gulfEffect(row){const e=GULF_EFFECT[row.exposure];if(!e||(row.exposure==="gulf-direct"&&isGulfPlace(row)))return "";return `<span class="gulf-effect" title="${esc(e[1])}">${esc(e[0])}</span>`}
 function renderGulf60(){
   const list=$("g60List");if(!list)return;
   const source=window.MenaEvents;const lines=[];
@@ -3593,8 +3599,7 @@ function renderGulf60(){
   const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
   for(const row of (source?.distinctRows?source.distinctRows(recent,3):recent.slice(0,3))){
     const href=source.coverageHref(row)||"#wires";const topic=topicLabel(row.tag);
-    const exp=row.exposure==="gulf-direct"?"Gulf":row.exposure==="gulf-transmission"?"Knock-on":"";
-    lines.push(`<li><span class="g60-k">${esc(exp?exp+" · "+topic:topic)}</span><a href="${esc(href)}">${esc(row.title)}</a> <span class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}<time datetime="${esc(row.last)}">${esc(fmtAgo(row.last))}</time></span></li>`);
+    lines.push(`<li><span class="g60-k">${esc([placeOf(row),topic].filter(Boolean).join(" · "))}</span>${gulfEffect(row)}<a href="${esc(href)}">${esc(row.title)}</a> <span class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}<time datetime="${esc(row.last)}">${esc(fmtAgo(row.last))}</time></span></li>`);
   }
   if(snap?.theatres){
     const moved=STRIP_THEATRES.map(([id,name])=>({id,name,n:lv(id),prev:Number(lvl(id).prev)||0,at:lvl(id).changedAt})).filter(x=>x.prev&&x.prev!==x.n&&daysSince(x.at)!=null&&daysSince(x.at)<=7);
@@ -3894,7 +3899,8 @@ function newsC(c,ws){
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
   const tags=theatres.length>1?`<span class="mute">${esc(theatres.join(" · "))}</span>`:"";
   const related=c.items.length>1?`<span class="mute">${c.items.length} reports</span>`:"";
-  return card.replace(/<\/div><\/li>$/,`${tags}${records}${related}</div></li>`);
+  const why=c.storylineReason?`<span class="mute sl-why" title="Why this event is in this storyline">${esc(c.storylineReason)}</span>`:"";
+  return card.replace(/<\/div><\/li>$/,`${tags}${records}${related}${why}</div></li>`);
 }
 function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b==="iran"?1:0);if(!ids.length)return `<p class="mute">No scenario set yet.</p>`;const S0=scenSel;const out=ids.slice(0,2).map((id,n)=>{scenSel=id;return withScen(()=>{const s=scen;if(!s)return "";const {cs}=normCases();
   /* The lead scenario is the most likely case of the first set; its raise and lower conditions say what would change the assessment. */
