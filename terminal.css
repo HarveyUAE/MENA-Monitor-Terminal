@@ -919,12 +919,12 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ts-held, .ts-driver { color: var(--mute); font-size: var(--fs-sm, 12px); line-height: 1.35; padding-inline-start: 16px; }
 /* Fixed grid and reserved heights so the strip and the 60-second list do not push the page down as data arrives. */
 .today-strip .ts-lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1 1 100%; min-inline-size: 0; }
-.ts-th { max-inline-size: none; min-block-size: 4.75rem; }
+.today-strip .ts-lights li.ts-th { max-inline-size: none; min-block-size: 4.75rem; }
 .g60 { min-block-size: 15.5rem; }
 @media (max-width: 760px) {
   .today-strip .ts-lights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
   .today-strip .ts-light span.ts-name, .today-strip .ts-light span.ts-word { display: inline; }
-  .ts-th { min-block-size: 2.75rem; }
+  .today-strip .ts-lights li.ts-th { min-block-size: 2.75rem; }
   .ts-th .ts-driver { display: none; }
   .ts-held { padding-inline-start: 16px; }
 }
