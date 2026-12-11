@@ -1,38 +1,38 @@
 {
  "version": 2,
- "generatedAt": "2026-12-11T09:25:46Z",
+ "generatedAt": "2026-12-11T20:44:13Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-11",
-  "title": "Eisenkot Replaces Netanyahu; US House Votes to Curb Iran War",
-  "bottomLine": "Gadi Eisenkot has taken office as Israel's prime minister after unseating Benjamin Netanyahu in a parliamentary vote, while the US House moved to curb the Trump administration's Iran war and derailed a major defense policy bill. Concurrently, regional maritime risks near the Strait of Hormuz continue to re-route tanker operations despite US pressure to maintain transit volumes. Cross-border strikes between Saudi Arabia and Yemen's Houthis persist, prompting Riyadh's air defense interceptions.",
-  "onePara": "",
+  "date": "2026-12-12",
+  "title": "Eisenkot Takes Office as US House Votes to Curb Iran War and Oil Tumbles",
+  "bottomLine": "Gadi Eisenkot has assumed office as Israel's prime minister, signaling military expansion but composure regarding Iran. Meanwhile, crude prices dropped up to six percent after the US House backed a resolution to constrain military operations against Tehran. Regional maritime and infrastructure risks remain elevated amid renewed Houthi threats against Jeddah and skiff approaches in the Gulf of Aden.",
+  "onePara": "Israel's new prime minister, Gadi Eisenkot, has taken office promising to reinforce the military while reportedly showing little inclination to push Washington for an immediate resumption of strikes against Iran. In Washington, the House of Representatives approved a resolution to halt unauthorized military action against Tehran, contributing to a sharp plunge in oil prices. Regional maritime friction persists, marked by Houthi threats designating Saudi Arabia's Jeddah port as a target and a suspicious skiff approach on a tanker in the Gulf of Aden. At the same time, the US warned Baghdad that planned troop deployments to the Kurdistan Region could trigger economic sanctions.",
   "keyJudgments": [
    {
-    "t": "An armed US-Iran stalemate remains the most probable baseline (48%, roughly even chance), as congressional resolutions rebuking military action face procedural limits while US economic pressure and naval blockade enforcement persist.",
+    "t": "An armed stalemate between the US and Iran remains the most likely trajectory through February 2027 (48%, roughly even chance), reinforced by congressional pushback in Washington and Eisenkot's reported composure toward immediate conflict.",
     "conf": "moderate"
    },
    {
-    "t": "Israeli unilateral strikes against Iran remain unlikely in the immediate term following the ouster of Netanyahu and the accession of Eisenkot, whose transitional focus leans toward domestic consolidation and state probes into past security failures.",
+    "t": "Israel is unlikely to lobby the United States to immediately reopen offensive strikes against Iran under Eisenkot's incoming cabinet.",
     "conf": "moderate"
    },
    {
-    "t": "Ongoing Houthi-Saudi cross-border drone and missile engagements are very likely to persist, undermining regional air security and disrupting high-level diplomatic travel.",
-    "conf": "high"
+    "t": "Houthi targeting of Saudi infrastructure and Red Sea shipping is very likely to continue, with Jeddah port and Riyadh towers remaining identified targets.",
+    "conf": "moderate"
    },
    {
-    "t": "Operational disruptions to Gulf tanker logistics are likely to continue redistributing ship-to-ship transfer activity toward Oman, though aggregate export volumes are likely to prove resilient as operators adapt to elevated threat environments.",
+    "t": "US legislative efforts to constrain Iran war funding are unlikely to derail the stopgap funding bill, as Congress appears set to advance the measure without war restrictions.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Broader Security Developments",
+    "h": "What changed since yesterday",
     "points": [
      {
-      "t": "A United Nations proposal confirmed the planned withdrawal of peacekeepers from southern Lebanon, deferring subsequent determinations regarding security architecture as Lebanese Prime Minister Salam resisted calls to drop Hezbollah disarmament plans.",
+      "t": "Gadi Eisenkot assumed office as Israeli prime minister following a parliamentary vote unseating Benjamin Netanyahu, met with his predecessor, and pledged to expand regular and reservist military ranks, according to France 24, Reuters, and Gulf News.",
       "s": [
        0,
        1,
@@ -41,15 +41,77 @@
       ]
      },
      {
-      "t": "Donald Trump suggested a possible sanctions waiver for buyers of Turkey's Russian S-400 surface-to-air missile systems, naming Iraq as a potential candidate as Ankara works to rejoin the F-35 fighter program.",
+      "t": "Israeli political sources reported by Al-Monitor indicated that Eisenkot is not expected to lobby Washington to resume the war against Tehran at this time.",
       "s": [
        4
       ]
      },
      {
-      "t": "France 24 reported satellite imagery confirming the presence of Elon Musk's Starlink terminals within Iran's Islamic Revolutionary Guard Corps, despite previous operator denials.",
+      "t": "The US House of Representatives passed a resolution demanding an end to unauthorized US military operations against Iran, as reported by Reuters and Khaleej Times.",
       "s": [
-       5
+       5,
+       6,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional security and conflict",
+    "points": [
+     {
+      "t": "Yemen's Houthis threatened Saudi Arabia's capital towers and declared Jeddah port a legitimate target, while the Saudi-led coalition intercepted a Houthi drone in the western region, according to The National and The Jerusalem Post.",
+      "s": [
+       8,
+       9
+      ]
+     },
+     {
+      "t": "UKMTO reported that a tanker in the Gulf of Aden was approached by a skiff carrying five individuals, alongside broader reporting by AP News of an attack on a tanker in the area.",
+      "s": [
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "t": "Washington warned Iraqi Prime Minister Ali al-Zaidi that deploying troops to the Kurdistan Region could trigger US sanctions, pressing Baghdad to disarm militias and advance US oil agreements, according to Al-Monitor.",
+      "s": [
+       13
+      ]
+     },
+     {
+      "t": "Israeli strikes killed eight Palestinians in Gaza, and Israeli forces killed a Palestinian during a West Bank raid, while the new Israeli cabinet reinstated military detention for violent settlers, according to Asharq Al-Awsat and Khaleej Times.",
+      "s": [
+       14,
+       15,
+       16,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Energy, shipping, and diplomacy",
+    "points": [
+     {
+      "t": "Goldman Sachs projected that Persian Gulf energy exports will rise this month as shipowners adapt to persistent threats, while MEES noted ship-to-ship trade continues despite Gulf of Oman strikes.",
+      "s": [
+       18,
+       19
+      ]
+     },
+     {
+      "t": "Iran implemented a 24-month ban through the Strait of Hormuz for vessels that visit Israeli ports, reported Al Jazeera English.",
+      "s": [
+       20
+      ]
+     },
+     {
+      "t": "The UN Security Council extended Sudan sanctions for two months after Russia blocked a tougher US proposal regarding drone attacks, according to Arab News.",
+      "s": [
+       21,
+       22
       ]
      }
     ]
@@ -57,115 +119,157 @@
   ],
   "gulf": [
    {
-    "channel": "shipping",
-    "t": "Tanker operations around Fujairah may continue to face logistical diversion toward Omani anchorages as owners mitigate risks from maritime attacks.",
+    "channel": "energy",
+    "t": "Persian Gulf oil exports and ship-to-ship operations may continue expanding if commercial operators successfully adapt to persistent regional security threats.",
     "s": [
-     6,
-     7,
+     18,
+     19
+    ]
+   },
+   {
+    "channel": "shipping",
+    "t": "Commercial maritime traffic transiting the Gulf of Aden and Strait of Hormuz could face operational disruption from Houthi skiff activity and Iran's 24-month ban on Israel-bound traffic.",
+    "s": [
+     10,
+     20,
+     11
+    ]
+   },
+   {
+    "channel": "security",
+    "t": "Saudi infrastructure, particularly Jeddah port and western regional installations, could face renewed drone and missile targeting from Yemen's Houthis.",
+    "s": [
      8,
      9
     ]
    },
    {
-    "channel": "security",
-    "t": "Saudi infrastructure and urban centers could remain exposed to retaliatory Houthi drone and missile strikes following renewed coalition operations in Yemen.",
+    "channel": "capital",
+    "t": "Gulf sovereign funds may continue leveraging their capital position over international institutions as regional markets demonstrate resilience to the Iran conflict.",
     "s": [
-     10,
-     11,
-     12
-    ]
-   },
-   {
-    "channel": "energy",
-    "t": "Gulf energy export flows may maintain upward momentum this month if operators successfully utilize alternative shuttle procedures and adapt to Hormuz threats.",
-    "s": [
-     13,
-     14
+     23
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Elevated war risk insurance premiums and shifting ship-to-ship transfer locations near Oman may introduce frictional costs to regional crude liftings.",
-    "Oil benchmark volatility is likely to remain heightened as energy markets weigh US legislative moves against physical shipping risks in the Persian Gulf."
+    "Energy markets face acute price downward volatility as traders weigh congressional moves against Iran strikes alongside leadership changes in Israel.",
+    "Gulf sovereign entities continue to expand financial leverage over Wall Street despite ongoing regional conflicts, according to Semafor."
    ],
    "policy": [
-    "Congressional opposition to executive military action in Iran could complicate ongoing US naval blockade logistics and funding mechanisms.",
-    "The transition to Prime Minister Eisenkot in Israel may alter diplomatic engagement on regional operations and domestic defense enlistment priorities."
+    "Washington faces complex negotiations with Baghdad, where threats of sanctions over Kurdistan troop deployments risk destabilizing relations with Prime Minister al-Zaidi.",
+    "The incoming Israeli administration may prioritize a Gaza stabilization force, with countries such as Liberia exploring troop contributions under US leadership."
    ]
   },
   "watch": [
-   "US Senate legislative responses to the House-approved Iran war resolution and the blocked defense policy measure.",
-   "Official policy announcements from Israeli Prime Minister Gadi Eisenkot regarding the Gaza conflict and regional strike posture.",
-   "Retaliatory drone or missile salvos by Houthi forces targeting Saudi commercial or energy installations.",
-   "Implementation of European Union sanctions against Iranian personnel over cyber actions.",
-   "Logistical developments in Omani and Emirati territorial waters concerning tanker lightering and transit flows."
+   "Senate handling of stopgap government funding language concerning Iran war restrictions.",
+   "Timing and agenda of Prime Minister Eisenkot's White House visit following Donald Trump's invitation.",
+   "Launch of the IDF's large-scale military drill scheduled for Sunday in northern Israel and southern Lebanon.",
+   "Houthi operational attempts against Jeddah port and Saudi air defense activity in the western region.",
+   "Enforcement mechanisms applied by Iranian authorities regarding the Hormuz transit ban on ships calling at Israeli ports.",
+   "Iraqi government response to US warnings regarding troop movements into the Kurdistan Region."
   ],
   "questions": [
-   "Will the newly formed Israeli administration alter operational cooperation with US forces in the Gulf and Levant?",
-   "Can Omani maritime infrastructure absorb extended ship-to-ship transfers if Fujairah risks persist long term?",
-   "How will US naval blockade operations be funded if Congress maintains its impasse over defense authorization bills?"
+   "Will the US Senate pass the stopgap funding bill without Iran war restrictions before the funding deadline?",
+   "How does Prime Minister Eisenkot plan to structure Palestinian Authority involvement in Gaza governance?",
+   "Will Houthi forces follow up their public threats against Jeddah port with maritime or aerial strikes?"
   ],
   "sources": [
    {
-    "t": "Arab News (via Google News): UN proposal confirms exit of Lebanon peacekeepers, puts off decision on future support",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZzlzNzM2SDFONVdXNm90Y1lWSGFCZmgxX0dPV3Bocll3ZC00d09UN0lmR0ttemFXM2twX3k5dXFXY1B2X3FGNENlcWJodTIyVmhxTEJ4RnR6WXNiZXFGQnR2ekZKSzB6NmdJRXdHa0ZhZUJVV293c2xxdDFJNGZ0dkdINy1MYWJnQlpYNHZ2WEFfXzYzZlpHLXdsUXRtWlVaSGJtOUNlRi1lc2UtUUV3NVFUVmRjdW9rZHR3d3RkbUNBSlcwMnlmdUlB?oc=5"
+    "t": "France 24: Israel's Eisenkot vows to boost military, meets Netanyahu on first day in office",
+    "url": "https://www.france24.com/en/middle-east/20261211-israel-s-new-pm-eisenkot-vows-to-boost-military-meets-netanyahu-on-first-day-in-office"
    },
    {
-    "t": "Arab News (via Google News): Lebanon’s Salam rejects Hezbollah supporters’ pressure to reverse course on disarmament",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYjh3WFYzckh5N0NaanM1ZXBhS2NzZkFpalNJT0Z1MUFMZms3TFBXam5MaHY1YW9TQ3pxYlUzdS1jU0o3WnhjVlZBZXdEMUdOblQ2MDROZHRYc200TkZYZXU4dTQ5YUNfbG1KLS1XMDdtTFpEdjVmRVpxeF9pUE5nUWJuN3hCOGlWZlU1R2xJM1c5OHN4VG5ZaGpKTVZreEttc2FHaFBudHZzWFViOTV6Mmd6Q2ZMcEN3M2V4TDdhZzNnU0VjUDhsLUZ3?oc=5"
+    "t": "Al-Monitor: Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
+    "url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power"
    },
    {
-    "t": "The Washington Post (via Google News): UN proposal confirms exit of Lebanon peacekeepers, puts off decision on future support",
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQY1ZBbm5zZFlzSVZiYzU5bjJlc01fTlZiMEJqYnlKVFZfY1RKVllWNFQ0cHA4SW1ZUjVnSlJ2R3VVUmFaZDVaVUtGRlE1b1EzZU45V2dDMm1mVkRzeTVtNDUxTWdGN0N0YmlhQV85aElPODZheEdmTFJ0MXNocnpzMTB0S3RSaTQ1eFNWYTl4X2t2TmhnV05WQjFDcnEyVkhVb1dvczczM2FQYjlfMGNrRGphdzJhX1RNNGxHcGEzU0Jpanc1QUVPMjhUNTBWUjRtM2NsRE9adkpmWkZhZEE?oc=5"
+    "t": "Reuters (via Google News): Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVU9taWplSHBxMXZoMDlxeVNoX1dBNk1PNFBFNl9Fd2RYendlem9uczBERzl0UUlPdE1lSTYyMjdmeWhGeXA3V09zNEdSZ01IRlN5dTRQU2M4VG53NG0zenlqUy1GZWl1OXY0UHZENUIzNkpSNGhWWVJPWFJ5d1dXaWJUaThuZUVESHJZRXlXVF84QnRuVzhvdXc4MG1QQU5Ba2R2Ums1QW56ZFR6WnVR?oc=5"
    },
    {
-    "t": "AP News (via Google News): UN proposal confirms exit of Lebanon peacekeepers, puts off decision on future support",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQWctRWpieU5fXzhDUC1NaWl1bFZUS1ZuOHhKcThqQkNZZVhQOUdkLWtqQmtuTl9TS0dpYjhCaW5iRjRxTy14WGtST18wYnp6YUJiTU1IaEJTVUdIbG9Va0c5dEk2M09GbUtjaWFZX2lQamdQSkRUd0NyUWtCZXlGN1BiOFpHMHVacVZtRlpuN091NVY5d0hxU0ZBOVlfSGtQMzl6bi1YVl9JNHBTclE?oc=5"
+    "t": "Asharq Al-Awsat: Israel’s Eisenkot Vows to Boost Military, Meets Netanyahu on First Day in Power",
+    "url": "https://english.aawsat.com/node/5351561"
    },
    {
-    "t": "Al-Monitor: Trump floats sanctions waiver for buyer of Turkey's Russian S-400s",
-    "url": "https://www.al-monitor.com/originals/2026/12/trump-floats-sanctions-waiver-buyer-turkeys-russian-s-400s"
+    "t": "Al-Monitor: Eisenkot's reset: PA role in Gaza, composure on Iran, fresh start with Trump",
+    "url": "https://www.al-monitor.com/originals/2026/12/eisenkots-reset-pa-role-gaza-composure-iran-fresh-start-trump"
    },
    {
-    "t": "France 24: Elon Musk’s Starlink found in Iranian military hands, FRANCE 24 reveals",
-    "url": "https://www.france24.com/en/tv-shows/truth-or-fake/20261210-iran-war-elon-musk-s-starlink-found-in-iranian-military-hands-france-24-reveals"
+    "t": "Al-Monitor: Oil plunges nearly 6% after Iran war powers vote, Netanyahu ouster",
+    "url": "https://www.al-monitor.com/originals/2026/12/oil-plunges-nearly-6-after-iran-war-powers-vote-netanyahu-ouster"
    },
    {
-    "t": "gCaptain: Oil Tanker Shuttling Shifts Toward Oman as Fujairah Risks Mount",
-    "url": "https://gcaptain.com/oil-tanker-shuttling-shifts-toward-oman-as-fujairah-risks-mount/"
+    "t": "Reuters (via Google News): US House backs resolution seeking to end Iran war",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRTU1b1FsbnFMd0tGWk1XQ3RQem1yR0hyQ3BmOUZlX04ybXk1MURkbzVqbk1VLTFYSENlM29yOGtZWVR5Q0VwVDFQQ19mUnlaTk9JRlZvc1NKZ3hMVFZZN3lkY0JHOVFaaFMyUEJpTlJMOEtKY3RIcW5jdFROVnBpbkN1Y1hpcVotQXc4UE5fLTRxM3RSeUE?oc=5"
    },
    {
-    "t": "gCaptain: More Oil Tankers Appear Reluctant to Pick Up Cargoes Near Hormuz",
-    "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/"
+    "t": "Khaleej Times: US House demands end to Iran war in fresh rebuke to Trump",
+    "url": "https://www.khaleejtimes.com/world/americas/us-house-demands-end-to-iran-war-in-fresh-rebuke-to-trump-2"
    },
    {
-    "t": "Argus Media (via Google News): Middle East shuttle fleet logistics shift on attacks",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaDhqY2xZcXlFeVpUa2Y1VEpmOTMtNkFqYjIzNENGdDh6S0llaU5UekpiNl9Kd043NTVBVE5GbEZiamM0Q2VnbUFJaW8yR24xbVFvQWNZMTdUNTdaUXlMaExVM0VrT3NxUWhQYzhrQ29naU9oWHJJZHZhQlNUSno2dGRNV3diMC1zbzFiVGFMYl9UNHNfSHREcGRPUkZhcFFXODFQaDhOdGVoaFVBREdJQ3dJYVpac2JmWlo3M29tRDg0MklHQXc?oc=5"
+    "t": "The National: Middle East latest: Yemen's Houthis threaten Saudi Arabia's Jeddah port",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/09/live-latest-images-saudi-arabia-kingdom-tower-riyadh-houthi-attack/"
    },
    {
-    "t": "Argus Media (via Google News): War risk premiums rise for Gulf of Oman, Hormuz transit",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOEFwem9DV0ZBd01oLXVPbXFkcTZjVThfeXdmdGpyekpjMEgxNHpkTXVyRVFQN29DbndqeGF1NGVxZW1oSHlnQ0JvWHgtSVNncVdSTWk4aG1IZVB0VXFabzl2ZDR1S3pveldxWlFXNnZzdDJlQmhkM016Nlg4MnU4bW9RNUMzbWo4Sm4wU3J5dzNpNi1NeFI1OHRUaDgyZS1ua1dGYXRDUUVuckx3VkNINmJNcFprc0NnTkcyTXlxTHl4X2JHa04wZg?oc=5"
+    "t": "The Jerusalem Post: Yemen's Houthis threaten Saudi capital's towers, calls Jeddah port 'legitimate target'",
+    "url": "https://www.jpost.com/middle-east/iran-news/article-917879"
    },
    {
-    "t": "Asharq Al-Awsat: Saudi Air Defenses Destroy Two Drones Launched at Riyadh, Southern Region",
-    "url": "https://english.aawsat.com/node/5351481"
+    "t": "UKMTO: UKMTO #239 · Attack · Gulf of Aden",
+    "url": "https://www.ukmto.org/recent-incidents#f0b6467f-fee7-4406-8814-60073202e15b"
    },
    {
-    "t": "Gulf News: Houthis threaten retaliation after Saudi strikes on Yemen following Riyadh tower attack",
-    "url": "https://gulfnews.com/world/mena/houthis-threaten-retaliation-after-saudi-strikes-on-yemen-following-riyadh-tower-attack-1.500779639"
+    "t": "UKMTO: UKMTO #239 · Attack · Gulf of Aden",
+    "url": "https://www.ukmto.org/recent-incidents#cf2261fe-f3bc-44c0-bbd8-d738def8e454"
    },
    {
-    "t": "AP News (via Google News): Saudi crown prince will skip G20 summit in Florida as Houthi attacks on kingdom escalate",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5"
+    "t": "AP News (via Google News): A tanker attacked in Gulf of Aden, Trump invites Eisenkot to the White House, and more Mideast news",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVExQaFRMVTRlUWdjbUVJa0RWTDhOTTZURGxGdC1rRXVBa2VySmNkY0RHdXA4UnlrOFlaa3VndHhnal9fbTlIZ0VVenU0dlV6ZEtZU0ZLMTNiNzBBWi1tQjNLQnpNNlhmcTBKbTd0ZzNxVmtBMkhiOHN3UlVsMFc3SE1vbTlMNVdCOThiTw?oc=5"
    },
    {
-    "t": "gCaptain: U.S. Presses for More Hormuz Transits But Offers No Additional Military Support, Sources Say",
-    "url": "https://gcaptain.com/u-s-presses-for-more-hormuz-transits-but-offers-no-additional-military-support-sources-say/"
+    "t": "Al-Monitor: US warns Iraq deployment to Kurdistan Region could trigger sanctions",
+    "url": "https://www.al-monitor.com/originals/2026/12/us-warns-iraq-deployment-kurdistan-region-could-trigger-sanctions"
    },
    {
-    "t": "Bloomberg: Gulf Oil Exports to Rise Despite Tanker Attacks, Goldman Says",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-11/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says"
+    "t": "L'Orient Today (via Google News): Evening recap: Israel's new govt outlines policy on south Lebanon; Israel kills 8 Palestinians in strikes on Gaza; Dahr al-Baidar case judge appointed",
+    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNZUJ1ZWVrdERSdVo0VllUbjFPbExwX2VTYWs4WXNUazE1Zk1aeGlselhGUFVuaTQ1TVZPME9PSlBLZUhQc0ZWLWpHNzJTZF9wNC1YQjNISVJjdjFvaWNlaVdzSUxFdHk1NW00OEYxYldBU3lyc3VmZVF1WXJNd0d5MXgyR2UtdHp0b3ZGdWxkM0UwMkJqdHZlN18xTTg1TFpoNGQ0bmtveGstNWo4NU5jX0lZeWJlaWpLbUlFdzVieElGZF9QVmtySmNsbGY4WVhXYnZiLThUelNCcG4tN3JHUHhUWFVHdEZsdms0N3dBWUFsaktJS2tVOXU2TXBtSUxCSnpMXzVLNXBYeU1GcGtzRW5oSmcwWE1vbjFwS21QQ0htczk2eFE?oc=5"
+   },
+   {
+    "t": "Khaleej Times: New Israel government reinstates military detention for settlers who carry out violence",
+    "url": "https://www.khaleejtimes.com/world/mena/israel-gov-military-detention-settlers-violence"
+   },
+   {
+    "t": "Asharq Al-Awsat: Israeli Strikes Kill 8 in Gaza",
+    "url": "https://english.aawsat.com/node/5351669"
+   },
+   {
+    "t": "Gulf News: Israel brings back military detention for violent settlers",
+    "url": "https://gulfnews.com/world/mena/israel-brings-back-military-detention-for-violent-settlers-1.500780343"
+   },
+   {
+    "t": "gCaptain: Gulf Oil Exports to Rise Despite Tanker Attacks, Goldman Says",
+    "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/"
+   },
+   {
+    "t": "MEES (via Google News): STS Trade Carries On Despite Gulf Of Oman Strikes",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOd0ZkSGNEaGJJRlJubGNJLVJqRHZKdWI2SHBaMDJGb25oS21YM3NCOGI0cE8wa2w4QXZuM3pIal9XQVA4YmV6V1hBZVBCTzJjQXFjWGhfMFhmZ3kwcGJTekdmNFQwRDVkZjdWc0xEc2Rkamw1Q3hFNVlsUm12T3NuNWxnVzlpUTRKV0MzMGVraUtiZ0JVTThLNkFVbjlERks2TWR4ekRjWEhGb1YyekZVX3lydHhfZFhRdWx1ZXk2YjdMeVppWEVvUHdJVTladndNbkE?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know",
+    "url": "https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know?traffic_source=rss"
+   },
+   {
+    "t": "Arab News (via Google News): UN extends Sudan sanctions for 2 months as Russia blocks tougher US action on drone attacks",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQUh6YzdnLXRZSVVkU1lLT2djTUdSaU5WaUdlaXZ1WkJ3dXVFN1IwOHFKWXpwRVJrVGxqZzZIcFI4ZGtHRGRaMVVCaTFuMlYzVDZ1Q0M1am9SUnNtVmdONEplMDFxN0hoTElqSmVyNXlUV3I2elpZZFZJOGx3OUpsVUlSeFdJbkJabGEwc0JqUmJ4UURFQVFuNERDYXRmNDZERXVqSldQYlNpSWlDVDFKTmlwcnBaRkxlSFFtUEpOUkNZTU9NdkFDWXlhT3JMRVFfckE?oc=5"
+   },
+   {
+    "t": "Semafor: Defense bill includes Sudan penalties",
+    "url": "https://www.semafor.com/article/12/11/2026/defense-bill-includes-sudan-penalties"
+   },
+   {
+    "t": "Semafor: Gulf sovereigns are gaining leverage over Wall Street despite the Iran war",
+    "url": "https://www.semafor.com/article/12/11/2026/gulf-sovereigns-are-gaining-leverage-over-wall-street-despite-the-iran-war"
    }
   ]
  },

@@ -1,39 +1,6 @@
 {
  "version": 1,
  "entries": {
-  "707eaf672b0c0953a3ce": {
-   "evidenceVersion": "49613c4f96275c5c82f5",
-   "generatedAt": "2026-12-04T20:31:05Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "UKMTO reported receiving an incident report 9 nautical miles east of Fujairah, UAE, where a Company Security Officer reported a tanker experiencing an incident.",
-    "refs": [
-     "537657b0f8be8e637c00"
-    ]
-   },
-   "why": {
-    "text": "Security incidents involving tankers in the Gulf of Oman could indicate operational risks for commercial shipping and energy transport operating near the Strait of Hormuz.",
-    "refs": [
-     "537657b0f8be8e637c00"
-    ]
-   },
-   "watch": {
-    "text": "Further updates from UKMTO clarifying the nature of the incident and the condition of the vessel.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "4 Dec 2026",
-    "countries": [],
-    "note": {
-     "text": "A reported incident involving a tanker off Fujairah may bear on tracking tanker attacks near the Strait of Hormuz [537657b0f8be8e637c00].",
-     "refs": [
-      "537657b0f8be8e637c00"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)"
-   }
-  },
   "65e3c543c2da585a0443": {
    "evidenceVersion": "05c808537dd593cf33d1",
    "generatedAt": "2026-12-05T08:31:39Z",
@@ -1749,6 +1716,102 @@
      ]
     },
     "indicator": "Gulf crude exports (Kpler)"
+   }
+  },
+  "a8bb9d1057e192544a58": {
+   "evidenceVersion": "3d49726dd4651d3407e9",
+   "generatedAt": "2026-12-11T20:44:13Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to Al-Monitor, the US warned Iraq that a proposed troop deployment to the Kurdistan Region could trigger sanctions, while urging Prime Minister Ali al-Zaidi to cancel the deployment, disarm Iran-backed militias, and advance US oil deals.",
+    "refs": [
+     "86a43cd8f6a7bb47e8a2"
+    ]
+   },
+   "why": {
+    "text": "The threat of sanctions and calls to prioritize US oil deals could impact energy investments in Iraq and alter sanctions screening considerations for Iraqi partners.",
+    "refs": [
+     "86a43cd8f6a7bb47e8a2"
+    ]
+   },
+   "watch": {
+    "text": "Watch for responses from Prime Minister Ali al-Zaidi concerning the troop deployment or the status of US oil agreements.",
+    "refs": []
+   }
+  },
+  "c7d3d23a695d308b965f": {
+   "evidenceVersion": "8f59bc6663d93724905d",
+   "generatedAt": "2026-12-11T20:44:13Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "The National reported that Yemen's Houthis have threatened Saudi Arabia's Jeddah port.",
+    "refs": [
+     "2a43b251acf7d1d0c637"
+    ]
+   },
+   "why": {
+    "text": "Threats targeting Jeddah port could elevate war-risk premiums for Saudi Red Sea terminals and disrupt regional maritime container traffic.",
+    "refs": [
+     "2a43b251acf7d1d0c637"
+    ]
+   },
+   "watch": {
+    "text": "Watch for official statements from Saudi authorities or updated maritime risk advisories concerning port calls at Jeddah.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "11 Dec 2026",
+    "countries": [
+     "SA",
+     "YE"
+    ],
+    "note": {
+     "text": "Houthi threats against Jeddah port directly bear on container services and war-risk cover for the terminal, as reported by The National.",
+     "refs": [
+      "2a43b251acf7d1d0c637"
+     ]
+    },
+    "indicator": "Jeddah container service and war-risk cover"
+   }
+  },
+  "f5c92473a78ca2f01f43": {
+   "evidenceVersion": "4a296aef5c369813411f",
+   "generatedAt": "2026-12-11T20:44:13Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported that a company security officer stated a tanker was approached in the Gulf of Aden by a small skiff carrying five persons.",
+    "refs": [
+     "7f37b1d02983a5ea9f49"
+    ]
+   },
+   "why": {
+    "text": "Approaches by small craft in the Gulf of Aden could heighten security alerts and influence war-risk considerations for commercial tankers.",
+    "refs": [
+     "7f37b1d02983a5ea9f49"
+    ]
+   },
+   "watch": {
+    "text": "Monitor subsequent UKMTO advisories to confirm vessel safety and further details on the incident.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "11 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "Approaches to tankers in the Gulf of Aden could affect risk assessments for commercial vessels transiting toward the Bab el-Mandeb strait.",
+     "refs": [
+      "7f37b1d02983a5ea9f49"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)",
+    "trigger": {
+     "date": "2026-12-11",
+     "label": "US funding deadline 11:59 pm; Senate cloture on the House stopgap today (no Iran language in the House bill)"
+    }
    }
   }
  }
