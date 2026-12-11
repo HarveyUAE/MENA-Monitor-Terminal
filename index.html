@@ -2539,7 +2539,7 @@ function resetNewsFilters(){
   ntag="All";nth="all";nlab="all";nctry="all";ntriage="signal";nhideAgg=false;nPrimaryOnly=false;nq="";
   if($("nq"))$("nq").value="";
 }
-let newsCap=60;const NEWS_PAGE=60;
+let newsCap=60;const NEWS_PAGE=60;const SL_SHOWN=6,slOpen=new Set();
 function renderNews({reset=false}={}){if(reset)newsCap=NEWS_PAGE;syncNewsFilters();const q=nq.trim().toLowerCase();
   const L=news.filter(x=>{
     if(ntriage==="tier1"&&!/^[AB]/.test(String(x.grade||"")))return false;
@@ -2562,7 +2562,9 @@ function renderNews({reset=false}={}){if(reset)newsCap=NEWS_PAGE;syncNewsFilters
   const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
   const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} events shown</span></li>`:"";
   const slHead=g=>`<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${g.events.length} ${g.events.length===1?"event":"events"}</span></li>`;
-  const body=groups?groups.map(g=>slHead(g)+g.events.map(c=>newsC(c)).join("")).join(""):shownEv.map(c=>newsC(c)).join("")+moreRow;
+  const slBody=g=>{const open=slOpen.has(g.storyline.id),rows=open?g.events:g.events.slice(0,SL_SHOWN),rest=g.events.length-rows.length;
+    return rows.map(c=>newsC(c)).join("")+(rest>0?`<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>`:"")};
+  const body=groups?groups.map(g=>slHead(g)+slBody(g)).join(""):shownEv.map(c=>newsC(c)).join("")+moreRow;
   terminalFlow.updateList($("feed"),cl.length?body:`<li class="empty">${empty}</li>`,{reset});
   const wk=Date.now()-7*864e5,cnt={};news.forEach(x=>{if(new Date(x.t)>wk)cnt[x.theatre]=(cnt[x.theatre]||0)+1});const mx=Math.max(1,...Object.values(cnt));
   $("vel").innerHTML=Object.keys(cnt).length?`<span class="vel-label">7-day activity</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button type="button" class="btn sm vchip" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}">${esc(TM[id]?.[1]||id)} <b>${c}</b></button>`).join("")}`:`<span class="vel-label">No items in the last 7 days</span>`;renderTopNews()}
@@ -2581,6 +2583,7 @@ $("nfil").addEventListener("click",e=>{
 });
 $("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews({reset:true})}});
 $("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews({reset:true})}if(e.target.id==="nlab"){nlab=e.target.value;renderNews({reset:true})}if(e.target.id==="nctry"){nctry=e.target.value;renderNews({reset:true})}});
+document.addEventListener("click",e=>{const sl=e.target.closest("[data-sl-more]");if(!sl)return;slOpen.add(sl.dataset.slMore);renderNews()});
 document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#newsMore")){newsCap+=NEWS_PAGE;renderNews()}else if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
 $("nfilToggle").addEventListener("click",e=>{const body=$("nfilBody"),open=!body.classList.contains("open");body.classList.toggle("open",open);e.currentTarget.setAttribute("aria-expanded",String(open))});
 $("vel").addEventListener("click",e=>{const b=e.target.closest("[data-velth]");if(!b)return;nth=nth===b.dataset.velth?"all":b.dataset.velth;renderNews({reset:true})});
@@ -2616,7 +2619,7 @@ function renderResearch({reset=false}={}){
   const resMore=shownRes.length<entries.length?`<li class="more-row"><button class="btn" id="resMore" type="button">Show ${Math.min(RES_PAGE,entries.length-shownRes.length)} more</button><span class="mute">${shownRes.length} of ${entries.length} shown</span></li>`:"";
   terminalFlow.updateList($("rfeed"),entries.length?shownRes.map(([x,i])=>{
     const theatre=TM[x.theatre],topics=arr(x.topics).filter(t=>typeof t==="string").slice(0,2);
-    return `<li data-news-key="${esc(itemKey(x))}" class="item res-line"><time datetime="${esc(x.date)}">${esc(fmtD(x.date))}</time><span class="res-org">${esc(x.org)}${resAdvocacy(x)?' <span class="pill res-adv" title="This outlet campaigns for a policy line">Advocacy</span>':""}</span><button class="t" data-rd="t:${i}" data-wire-url="${esc(x.url||"")}">${esc(x.title)}</button>${theatre||topics[0]?`<span class="res-topic mute">${esc(theatre?theatre[1]:topics[0])}</span>`:""}</li>`;
+    return `<li data-news-key="${esc(itemKey(x))}" class="item res-line"><button class="t" data-rd="t:${i}" data-wire-url="${esc(x.url||"")}">${esc(x.title)}</button><div class="meta"><time datetime="${esc(x.date)}">${esc(fmtD(x.date))}</time><span>${esc(x.org)}</span>${resAdvocacy(x)?'<span class="pill res-adv" title="This outlet campaigns for a policy line">Advocacy</span>':""}${theatre||topics[0]?`<span class="mute">${esc(theatre?theatre[1]:topics[0])}</span>`:""}</div></li>`;
   }).join("")+resMore:'<li class="empty">No matching publications.</li>',{reset});
   const sources=arr(siteResearch?.sources).filter(x=>x.name&&safeUrl(x.url));
   const list=$("researchSources");

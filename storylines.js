@@ -53,14 +53,16 @@
 
   const isRelay = (x) => lower(x.label) === "aggregator";
 
-  /* Signal keeps events at severity 2 and up. An event carried only by aggregator relays needs severity 3. */
-  function signal(events, { minSeverity = 2 } = {}) {
+  /* Signal keeps events at severity 3 and up, and severity 2 events only when two or more outlets carry them.
+     An event carried only by aggregator relays needs severity 3. */
+  const outlets = (event) => new Set((event.items || []).map((x) => lower(x.source || x.url))).size;
+  function signal(events) {
     return events.filter((event) => {
-      const sev = severity(event);
-      if (sev < minSeverity) return false;
-      const items = event.items || [];
-      if (items.length && items.every(isRelay) && sev < 3) return false;
-      return true;
+      const sev = severity(event), items = event.items || [];
+      if (sev >= 3) return true;
+      if (sev < 2) return false;
+      if (items.length && items.every(isRelay)) return false;
+      return outlets(event) >= 2;
     });
   }
 
@@ -75,8 +77,8 @@
   const time = (event) => Math.max(0, ...(event.items || []).map((x) => Date.parse(x.t) || 0));
 
   /* Group events by storyline. Inside a storyline, events whose headlines share most of their words within 24 hours
-     are folded into the stronger one, so the same development does not show twice. Storylines are ordered by their
-     most severe event, then by recency; Unassigned always goes last. */
+     are folded into the stronger one, so the same development does not show twice. Storylines keep the order of the
+     config (Gulf first), so readers find them in the same place every day; Unassigned always goes last. */
   function group(events, { storylines = STORYLINES, fold = 0.6 } = {}) {
     const by = new Map();
     for (const event of events) {
@@ -97,8 +99,8 @@
       g.top = g.events.length ? severity(g.events[0]) : 0;
       g.last = Math.max(0, ...g.events.map(time));
     }
-    return groups.sort((a, b) =>
-      (a.storyline.id === UNASSIGNED.id) - (b.storyline.id === UNASSIGNED.id) || b.top - a.top || b.last - a.last);
+    const rank = (g) => { const i = storylines.findIndex((s) => s.id === g.storyline.id); return i < 0 ? storylines.length : i; };
+    return groups.sort((a, b) => rank(a) - rank(b));
   }
 
   const api = { STORYLINES, UNASSIGNED, assign, severity, signal, group };

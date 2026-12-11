@@ -18,14 +18,22 @@ test("events with no theatre and no keyword land in Unassigned, shown last", () 
   assert.equal(groups[0].storyline.id, "gulf-security");
 });
 
-test("signal keeps severity 2 and up, and relay-only events need severity 3", () => {
+test("signal keeps severity 3 and up, severity 2 only with two outlets, and relay-only events need 3", () => {
+  const two = ev("Iran parliament debates budget", "iran", 2);
+  two.items.push({ ...two.items[0], source: "Second outlet" });
   const kept = S.signal([
     ev("Minor opinion piece", "iran", 1),
-    ev("Iran parliament debates budget", "iran", 2),
+    ev("Single-outlet routine story", "iran", 2),
+    two,
     ev("Relay only, routine", "iran", 2, { label: "aggregator" }),
     ev("Relay only, serious", "iran", 3, { label: "aggregator" })
   ]).map((e) => e.lead.title);
   assert.deepEqual(kept, ["Iran parliament debates budget", "Relay only, serious"]);
+});
+
+test("storylines keep the config order with the Gulf first", () => {
+  const ids = S.group([ev("Israeli strike in Gaza", "levant", 4), ev("Tanker struck off Fujairah", "hormuz", 3)]).map((g) => g.storyline.id);
+  assert.deepEqual(ids, ["gulf-security", "israel-gaza"]);
 });
 
 test("near-identical headlines in one storyline fold into the more severe event", () => {

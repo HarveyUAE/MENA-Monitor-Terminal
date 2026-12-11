@@ -918,11 +918,9 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 #feed > .sl-head:first-child { border-top: 0; }
 #feed > .sl-head h3 { margin: 0; font: 600 var(--fs-md)/1.3 var(--font-head, inherit); }
 #feed > .sl-head .mute { font: var(--fs-xs)/1.3 var(--font-data, inherit); }
-/* Research: one line per piece (date, outlet, title, topic) */
-#rfeed > .res-line { display: grid; grid-template-columns: 4.5rem minmax(8rem, 12rem) 1fr auto; gap: 0 10px; align-items: baseline; padding: 5px var(--desk-inset); }
-#rfeed > .res-line time { font: var(--fs-xs)/1.3 var(--font-data, inherit); color: var(--mute); }
-#rfeed > .res-line .res-org { font-size: var(--fs-sm); color: var(--mute); }
+/* Research: the title, then one small line of date, outlet, label and topic */
+#rfeed > .res-line { padding: 5px var(--desk-inset); }
 #rfeed > .res-line .t { text-align: start; }
-#rfeed > .res-line .res-topic { font-size: var(--fs-xs); white-space: nowrap; }
-.res-adv { margin-inline-start: 4px; font-size: var(--fs-xs); }
-@media (max-width: 760px) { #rfeed > .res-line { grid-template-columns: 4.5rem 1fr; } #rfeed > .res-line .t { grid-column: 1 / -1; } #rfeed > .res-line .res-topic { display: none; } }
+#rfeed > .res-line .meta { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-xs); color: var(--mute); }
+.res-adv { font-size: var(--fs-xs); }
+#feed > .sl-more { list-style: none; padding: 4px var(--desk-inset) 8px; }
