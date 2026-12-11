@@ -671,6 +671,70 @@ class WireIntelligence(unittest.TestCase):
         self.assertEqual(rows[0]["eventKey"], rows[1]["eventKey"])
         self.assertNotEqual(rows[0]["eventKey"], rows[2]["eventKey"])
 
+    def test_a_tracked_vote_and_plain_reports_of_its_outcome_are_one_event(self):
+        # 11 Dec 2026: the Knesset vote was tracked as a development while "Eisenkot replaces Netanyahu"
+        # reports formed their own event, so one story showed twice on Today.
+        rows = [
+            item("Israel's parliament set to vote to approve Eisenkot's new government", "Middle East Eye",
+                 "https://a.example/1", "B3", minutes=600, theatre="levant", tag="Politics"),
+            item("Israel's Eisenkot ousts Netanyahu, takes power with fragile new government", "Reuters",
+                 "https://a.example/2", "B2", minutes=500, theatre="levant", tag="Politics", label="global"),
+            item("Eisenkot ousts Netanyahu as prime minister, promising new chapter for Israel", "AFP",
+                 "https://a.example/3", "B2", minutes=300, theatre="levant", tag="Politics", label="global"),
+            item("Israel's Eisenkot unseats Netanyahu as prime minister after narrow vote", "Bloomberg",
+                 "https://a.example/4", "B2", minutes=200, theatre="levant", tag="Politics", label="global"),
+            item("Eisenkot ousts Netanyahu as Israel's prime minister", "Al Jazeera English",
+                 "https://a.example/5", "B3", minutes=100, theatre="levant", tag="Politics"),
+            item("Coalition destroys two Houthi drones targeting Riyadh", "Arab News", "https://a.example/6",
+                 "B3", minutes=50, theatre="redsea", tag="Conflict"),
+        ]
+        # The live feed holds hundreds of reports, which is what makes the names of this story's actors rare words.
+        topics = ["Oman port volumes", "Kuwait budget talks", "Bahrain bond sale", "Egypt wheat tender", "Iraq power grid",
+                  "Qatar LNG contract", "Jordan water deal", "Morocco rail link", "Turkey lira slide", "Syria aid convoy",
+                  "Lebanon bank audit", "Sudan refugee camp", "Libya oil field", "Tunisia IMF loan", "Algeria gas pipeline",
+                  "Dubai airport traffic", "Abu Dhabi fund stake", "Riyadh metro opening", "Doha stock index",
+                  "Muscat tourism push"]
+        filler = [item(f"{topic} update number {i}", "Gulf News", f"https://b.example/{i}", minutes=30 + i,
+                       theatre="gulf", tag="Markets") for i, topic in enumerate(topics)]
+        events = F.enrich(rows + filler, NOW)
+        keys = {r["eventKey"] for r in rows[:5]}
+        self.assertEqual(len(keys), 1, [(r["title"], r["eventKey"]) for r in rows])
+        self.assertNotEqual(rows[5]["eventKey"], rows[0]["eventKey"])
+        israel = next(e for e in events if e["key"] in keys)
+        self.assertEqual(israel["size"], 5)
+        # The outcome leads, not a headline from before the vote.
+        self.assertNotIn("set to vote", israel["title"])
+
+    def test_a_story_split_by_the_order_of_its_reports_is_joined(self):
+        # A story group whose lead headline is about something else opens its own event; its other report
+        # matches the event already open, so the two are one.
+        rows = [
+            item("Iran closes schools in more than half of provinces to save energy", "Reuters",
+                 "https://a.example/1", "B2", minutes=300, theatre="iran", tag="Energy", story="s1"),
+            item("Rubio defends US pressure on Tehran as winter shortages bite", "Al Arabiya English",
+                 "https://a.example/2", "B2", minutes=100, theatre="iran", tag="Energy", story="s2"),
+            item("Tehran closes schools in more than half of provinces to save energy", "Al Arabiya English",
+                 "https://a.example/3", "B3", minutes=90, theatre="iran", tag="Energy", story="s2"),
+        ]
+        F.enrich(rows, NOW)
+        self.assertEqual(len({r["eventKey"] for r in rows}), 1)
+
+    def test_neighbouring_stories_about_one_actor_stay_apart_when_joining(self):
+        rows = [
+            item("Saudi air defences destroy two Houthi drones launched at Riyadh", "Arab News",
+                 "https://a.example/1", "B3", minutes=120, theatre="redsea", tag="Conflict"),
+            item("Coalition destroys two Houthi drones targeting Riyadh, southern region", "Saudi Gazette",
+                 "https://a.example/2", "B3", minutes=100, theatre="redsea", tag="Conflict"),
+            item("Coalition rejects Houthi allegations over Sanaa University strike", "Arab News",
+                 "https://a.example/3", "B3", minutes=60, theatre="redsea", tag="Conflict"),
+            item("Saudi-led coalition denies Houthi claims of strikes on Sanaa University", "Gulf News",
+                 "https://a.example/4", "B3", minutes=40, theatre="redsea", tag="Conflict"),
+        ]
+        F.enrich(rows, NOW)
+        self.assertEqual(rows[0]["eventKey"], rows[1]["eventKey"])
+        self.assertEqual(rows[2]["eventKey"], rows[3]["eventKey"])
+        self.assertNotEqual(rows[0]["eventKey"], rows[2]["eventKey"])
+
     def test_events_are_capped_and_serialisable(self):
         rows = [item(f"Houthi drone attack number {i} hits tanker near Aden port {i}", "Gulf News", f"https://a.example/n{i}",
                      minutes=i) for i in range(1, 90)]

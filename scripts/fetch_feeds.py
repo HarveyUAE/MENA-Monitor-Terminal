@@ -1459,13 +1459,45 @@ def _idf_table(items):
 
 def cluster_events(items, window_hours=30):
     """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
-    same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country."""
+    same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country.
+    A second pass joins clusters that the first pass split only because of the order it met the reports in."""
     kinetic = re.compile(r"\b" + KINETIC + r"\b", re.I)
     for x in items:
         x["_toks"] = title_tokens(x.get("title", ""))
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
         x["_kin"] = bool(kinetic.search(x.get("title", "")))
     idf = _idf_table(items)
+
+    def similarity(x, m, strict=False):
+        """How strongly two reports read as one event, or 0.0 when they don't. Strict ignores the actor-and-place
+        bridges, which suit single reports but would let two neighbouring stories about one actor fuse."""
+        if abs((m["_ts"] - x["_ts"]).total_seconds()) > window_hours * 3600:
+            return 0.0
+        shared = x["_toks"] & m["_toks"]
+        same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
+        same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
+        # The same actor acting in the same country in the same window is one development told in
+        # different words ("Saudi air defences down Houthi drones over Riyadh" and "Coalition intercepts
+        # two Houthi drones launched at Riyadh"), even across theatres.
+        shared_place = any(GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t) for t in shared)
+        kinetic_bridge = not strict and bool(x["_kin"] and m["_kin"] and same_place and (same_actor or shared_place))
+        topic_bridge = not strict and bool(same_actor and same_place and x.get("tag") and x.get("tag") == m.get("tag"))
+        if len(shared) < (1 if kinetic_bridge else 2):
+            return 0.0
+        union = x["_toks"] | m["_toks"]
+        sim = sum(idf.get(t, 1.0) for t in shared) / max(sum(idf.get(t, 1.0) for t in union), 1e-9)
+        distinctive = [t for t in shared if t not in GENERIC_TOKENS]
+        # A gazetteer match bridges transliterations such as Hizbollah and Hezbollah
+        # only when the headline also shares several distinctive event terms.
+        threshold = 0.24 if same_actor and len(distinctive) >= 3 else 0.3
+        if kinetic_bridge:
+            threshold = min(threshold, 0.1)
+        elif topic_bridge:
+            threshold = min(threshold, 0.2)
+        if sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
+            return sim
+        return 0.0
+
     clusters, by_story = [], {}
     for x in sorted(items, key=grade_rank):
         sid = x.get("story")
@@ -1484,31 +1516,8 @@ def cluster_events(items, window_hours=30):
                 if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
                     continue
                 for m in c["members"]:
-                    if abs((m["_ts"] - x["_ts"]).total_seconds()) > window_hours * 3600:
-                        continue
-                    shared = x["_toks"] & m["_toks"]
-                    same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
-                    same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
-                    # The same actor acting in the same country in the same window is one development told in
-                    # different words ("Saudi air defences down Houthi drones over Riyadh" and "Coalition intercepts
-                    # two Houthi drones launched at Riyadh"), even across theatres.
-                    shared_place = any(GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t) for t in shared)
-                    kinetic_bridge = bool(x["_kin"] and m["_kin"] and same_place and (same_actor or shared_place))
-                    topic_bridge = bool(same_actor and same_place and x.get("tag") and x.get("tag") == m.get("tag"))
-                    bridge = kinetic_bridge or topic_bridge
-                    if len(shared) < (1 if kinetic_bridge else 2):
-                        continue
-                    union = x["_toks"] | m["_toks"]
-                    sim = sum(idf.get(t, 1.0) for t in shared) / max(sum(idf.get(t, 1.0) for t in union), 1e-9)
-                    distinctive = [t for t in shared if t not in GENERIC_TOKENS]
-                    # A gazetteer match bridges transliterations such as Hizbollah and Hezbollah
-                    # only when the headline also shares several distinctive event terms.
-                    threshold = 0.24 if same_actor and len(distinctive) >= 3 else 0.3
-                    if kinetic_bridge:
-                        threshold = min(threshold, 0.1)
-                    elif topic_bridge:
-                        threshold = min(threshold, 0.2)
-                    if sim > best_sim and sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
+                    sim = similarity(x, m)
+                    if sim > best_sim:
                         best, best_sim = c, sim
             cl = best
         if cl is None:
@@ -1519,11 +1528,55 @@ def cluster_events(items, window_hours=30):
         cl["countries"] |= set(x.get("countries") or [])
         if sid and not profile:
             by_story[sid] = cl
+    clusters = _join_split_clusters(clusters, similarity)
     for c in clusters:
         first = min(c["members"], key=lambda m: (m["_ts"], m.get("url", "")))
         key = hashlib.sha1(canonical_url(first.get("url", "")).encode()).hexdigest()[:10]
         for m in c["members"]:
             m["eventKey"] = key
+    return clusters
+
+
+SPLIT_JOIN_SHARE = 0.25  # share of a smaller cluster's reports that must match the larger cluster
+
+
+def _join_split_clusters(clusters, similarity):
+    """Join clusters that report one event. The first pass is greedy, so the same story can open two clusters when
+    its later wording arrives first, and a vote tracked as a development never takes in plain reports of its outcome
+    ("Parliament approves Eisenkot's government" and "Eisenkot replaces Netanyahu as prime minister"). Two clusters
+    join when a quarter of either one's multi-word reports match the other, they share a country, and
+    neither is a different tracked development. A one-off roundup that names two stories can't bridge them."""
+    def compatible(a, b):
+        if a["identity"] and b["identity"]:
+            return a["identity"] == b["identity"]
+        tracked = a["identity"] or b["identity"]
+        other = b if tracked is a["identity"] else a
+        return not tracked or tracked[1] in other["countries"]
+
+    def covers(a, b):
+        """Whether enough of b's multi-word reports match a report in a."""
+        probes = [x for x in b["members"] if len(x["_toks"]) >= 3]
+        hits = sum(1 for x in probes if any(similarity(x, m, strict=True) for m in a["members"]))
+        return bool(probes) and hits >= max(1, math.ceil(SPLIT_JOIN_SHARE * len(probes))) and hits >= min(2, len(probes))
+
+    joined = True
+    while joined:
+        joined = False
+        clusters.sort(key=lambda c: -len(c["members"]))
+        for i, big in enumerate(clusters):
+            for small in clusters[i + 1:]:
+                if not (big["countries"] & small["countries"]) or not compatible(big, small):
+                    continue
+                if covers(big, small) or covers(small, big):
+                    big["members"] += small["members"]
+                    big["toks"] |= small["toks"]
+                    big["countries"] |= small["countries"]
+                    big["identity"] = big["identity"] or small["identity"]
+                    clusters.remove(small)
+                    joined = True
+                    break
+            if joined:
+                break
     return clusters
 
 
@@ -1548,10 +1601,15 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             # A weakly sourced claim cannot replace credible live coverage on Today.
             eligible = [row for row in members if str(row.get("grade") or "")[:1] in {"A", "B"}
                         and row.get("label") not in {"partisan", "state"}]
-            lead = min(eligible or members, key=lambda m: (
+            profiled = [row for row in members if row.get("development")]
+            tracked = min([row for row in eligible if row.get("development")] or profiled, key=lambda m: (
                 -STAGE_RANK[m["development"]["stage"]], grade_rank(m), -m["_ts"].timestamp()
             ))
-            profile = lead["development"]
+            # Plain reports joined to a tracked vote usually report its outcome ("Eisenkot replaces Netanyahu"),
+            # so a profiled headline still at the pending stage must not lead the event over them.
+            if len(profiled) == len(members) or tracked["development"]["stage"] == "reported-result":
+                lead = tracked
+            profile = lead.get("development")
         sources = []
         for m in sorted(members, key=grade_rank):
             s = (m.get("source") or "").replace(gn, "")
@@ -1570,9 +1628,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
 
         diversity = len({newsroom(row) for row in members} - {""})
         weight = sev
-        if profile:
+        if profile and c["identity"]:
             origins = {newsroom(row) for row in eligible}
-            diversity = min(4, len(origins - {""}))
+            diversity = max(min(4, len(origins - {""})), diversity if len(members) > len(profiled) else 0)
             if diversity >= 2 and age_h < 18:
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
                 weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
