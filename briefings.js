@@ -275,7 +275,6 @@
         <div class="story-actions event-actions-row">${openUrl?link(lead,"Open original",true):""}
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
-        ${renderSources(model)}
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
           ${renderConsequences(model.development)}
           <div id="eventImplications" data-mount="implications"></div>
@@ -283,6 +282,7 @@
           ${model.market?'<div id="eventMarket" class="event-market"><span class="mute">Loading benchmark data…</span></div>':'<div id="eventMarket" class="event-market"></div>'}
           <div id="eventRelated">${renderRelated(model)}</div>
         </details>
+        ${renderSources(model)}
       </article>`;
       document.dispatchEvent(new Event("mena:event-actions"));
       fillImplications(model);

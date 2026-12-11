@@ -1,0 +1,44 @@
+import xml.etree.ElementTree as ET
+
+import build_atom as A
+
+NS = {"a": "http://www.w3.org/2005/Atom"}
+
+
+def ev(key, title, sev, material=None, last="2026-12-11T05:00:00Z"):
+    return {"key": key, "title": title, "theatre": "hormuz", "tag": "Maritime", "severity": sev, "first": "2026-12-11T04:00:00Z",
+            "last": last, "sources": ["Reuters", "Lloyd's List"], **({"material": material} if material else {})}
+
+
+def test_feed_keeps_material_events_and_the_brief_newest_first():
+    feed = {"updated": "2026-12-11T06:00:00Z", "events": [
+        ev("a1", "Tanker hits mine east of Hormuz", 4),
+        ev("b2", "Minor port notice", 2),
+        ev("c3", "Qatar blames Iran for LNG tanker attack", 3, {"kind": "gcc-security", "label": "GCC security", "gulf": True}, last="2026-12-11T06:00:00Z"),
+    ]}
+    brief = {"generatedAt": "2026-12-11T02:00:00Z", "brief": {"date": "2026-12-11", "title": "Hormuz risk mounts", "bottomLine": "Ship-to-ship transfers move toward Oman & premiums rise."}}
+    root = ET.fromstring(A.build(feed, brief))
+    entries = root.findall("a:entry", NS)
+    titles = [e.find("a:title", NS).text for e in entries]
+    assert titles == ["Qatar blames Iran for LNG tanker attack", "Tanker hits mine east of Hormuz", "Daily brief, 2026-12-11: Hormuz risk mounts"]
+    first = entries[0]
+    assert first.find("a:id", NS).text.endswith(":event:c3")
+    assert first.find("a:link", NS).get("href").endswith("#event/c3")
+    assert "GCC security · Strait of Hormuz · severity 3 · 2 newsrooms: Reuters, Lloyd's List" == first.find("a:summary", NS).text
+    assert "&" in entries[2].find("a:summary", NS).text
+    assert root.find("a:updated", NS).text == "2026-12-11T06:00:00Z"
+
+
+def test_entries_without_a_key_title_or_date_are_left_out():
+    feed = {"events": [ev("", "No key", 5), ev("k", "", 5), {"key": "z", "title": "No date", "severity": 5}]}
+    root = ET.fromstring(A.build(feed, {}))
+    assert root.findall("a:entry", NS) == []
+
+
+def test_main_leaves_the_file_alone_when_the_feed_is_empty(tmp_path, monkeypatch):
+    (tmp_path / "feed.json").write_text('{"events": []}')
+    out = tmp_path / "feed.xml"
+    out.write_text("old")
+    monkeypatch.setattr("sys.argv", ["build_atom", "--feed", str(tmp_path / "feed.json"), "--brief", str(tmp_path / "none.json"), "--out", str(out)])
+    assert A.main() == 0
+    assert out.read_text() == "old"

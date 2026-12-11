@@ -82,7 +82,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
-    check(T.tabs <= 6, `${name}: <=6 primary nav items (${T.tabs})`);
+    check(T.tabs <= 4, `${name}: <=4 primary nav items (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
     const headline = page.locator('#todayLead h3 a').first();

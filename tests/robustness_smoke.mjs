@@ -69,7 +69,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 }).catch(() => {});
   const r = await page.evaluate(() => ({ nav: document.querySelectorAll('#mtabs a').length, lead: !!document.querySelector('#todayLead h3 a'), view: [...document.querySelectorAll('.view')].filter(v => !v.hidden && getComputedStyle(v).display !== 'none').map(v => v.dataset.view) }));
   check(!errors.length, `wrong-typed storage: no page errors (${errors.join(' | ').slice(0, 160)})`);
-  check(r.nav >= 6 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
+  check(r.nav >= 4 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
   await page.close(); await ctx.close();
 }
 
@@ -307,11 +307,11 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const local = [...html.matchAll(/<script src="([^"]+\.js[^"]*)"/g)].map(m => m[1]).filter(s => !/^https?:/.test(s));
   check(local.length >= 12 && local.every(s => /\?v=/.test(s)), `cache busters: every local script has ?v= (${local.filter(s => !/\?v=/.test(s)).join(', ') || 'all ' + local.length})`);
   const navHtml = html.match(/<nav class="terminal-nav" id="mtabs"[^>]*>(.*?)<\/nav>/s)?.[1] || '';
-  check((navHtml.match(/<a /g) || []).length === 6, 'static nav: six primary links are in the HTML');
+  check((navHtml.match(/<a /g) || []).length === 4, 'static nav: four primary links are in the HTML');
   const ctx = await makeContext({ js: false });
   const page = await ctx.newPage();
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  check((await page.locator('#mtabs a').count()) === 6, 'static nav: the primary nav is present with JavaScript disabled');
+  check((await page.locator('#mtabs a').count()) === 4, 'static nav: the primary nav is present with JavaScript disabled');
   await page.close(); await ctx.close();
 }
 

@@ -31,6 +31,10 @@ Open a headline for the event briefing, linked evidence and the original publish
 
 Full coverage opens with a return link to the workspace that led to it. Back navigation restores the reading position and keyboard focus. Charts opened from an event return to the briefing when dismissed. The wire can render while secondary research, analysis and TV snapshots load. Headline, Situation and commodity refresh jobs run in independent queues and retry competing snapshot pushes.
 
+## Atom feed
+
+`feed.xml` lists the material events (a Gulf material label, or severity 4 and up) and the latest daily brief, newest first. The headline workflow rebuilds it with [`scripts/build_atom.py`](scripts/build_atom.py) on every run, so any feed reader can follow the site without opening it.
+
 ## Following
 
 Follow the Strait of Hormuz, the Red Sea and Suez, or Gulf sanctions from Today, a matching briefing, or **Watchlist**. Each topic shows its source coverage and the last seven days of developments. **Mark all reviewed** marks activity through the displayed source check. The next visit opens on **Since last review**, where new events and material changes to existing events appear. The **Latest** filter restores the seven-day list.
