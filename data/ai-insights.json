@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T23:33:45Z",
- "expiresAt": "2026-12-11T02:33:45Z",
+ "generatedAt": "2026-12-11T09:25:46Z",
+ "expiresAt": "2026-12-11T12:25:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Leadership Transition Meets Evolving Pressures Over Iran",
+   "headline": "Israel leadership transition spurs diplomacy amid stalled Iran nuclear talks",
    "what": {
-    "text": "AP News reports Gadi Eisenkot won the vote to unseat Benjamin Netanyahu as prime minister, while Middle East Eye reports the US House backed a resolution seeking to end the Iran war.",
+    "text": "Anadolu Agency reported new Israeli Foreign Minister Yair Lapid held calls with US, EU, and Gulf counterparts, while Iran International cited the IAEA as saying nuclear diplomacy with Tehran has stalled.",
     "refs": [
-     3,
-     0
+     1,
+     2
     ]
    },
    "why": {
-    "text": "Atlantic Council reports Israel's preventive posture on Iran is unlikely to reverse under a new government, suggesting regional military actions could endure despite US congressional pushback.",
+    "text": "If the incoming Israeli administration shifts foreign policy priorities, regional diplomatic outreach could resume, though unresolved uranium enrichment concerns may constrain negotiations.",
     "refs": [
      1,
-     0
+     2
     ]
    },
    "watch": {
-    "text": "Initial policy statements from Eisenkot's government and further actions in the US Congress will indicate whether Israeli and American approaches to Iran diverge.",
+    "text": "Subsequent diplomatic communiques from Israel's foreign ministry or formal IAEA reporting on Iranian enrichment diplomacy will test whether dialogue progresses.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Middle East Tanker Attacks Contrast With Broader Oil Supply Pressure",
+   "headline": "Iran Hormuz transit threat and Gulf output slumps pressure energy flows",
    "what": {
-    "text": "Bloomberg reports oil headed for a weekly drop as strong supply offset Middle East tanker attacks, while The National reports US officials briefed shipping firms on Strait of Hormuz security.",
+    "text": "Splash247 reported Iran announced a two-year Hormuz ban from January 1 for ships visiting Israel, while The National reported the IEA cut its 2027 supply forecast by 1.3 million barrels per day.",
     "refs": [
-     2,
-     4
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If maritime strikes persist, commercial shipping routes and transit operations through the Strait of Hormuz could face disruption even as global supply continues to dampen crude prices.",
+    "text": "If Iran enforces the Hormuz waterway ban, tanker shipping could face disruption, potentially tightening markets after the IEA warned that any oil surplus hinges on Gulf flows.",
     "refs": [
-     2,
-     4
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent security guidance from US officials and commercial shipping notices across the Strait of Hormuz will show whether transit practices shift.",
+    "text": "Maritime notices regarding the January 1 Hormuz transit restrictions or future IEA global oil supply updates would demonstrate the operational impact on Gulf trade.",
     "refs": [
-     4
+     0,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-house-backs-resolution-seeking-end-iran-war",
-   "title": "US House backs resolution seeking to end Iran war",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-10T23:19:49Z"
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
+   "title": "Gulf attacks wipe out oil supply recovery as Saudi and UAE output slumps, IEA says",
+   "publisher": "The National",
+   "publishedAt": "2026-12-11T09:00:00Z"
   },
   {
-   "url": "https://www.atlanticcouncil.org/blogs/menasource/israel-is-not-going-to-stop-pursuing-regime-change-in-iran/",
-   "title": "Israel is not going to stop pursuing regime change in Iran",
-   "publisher": "Atlantic Council",
-   "publishedAt": "2026-12-10T23:17:59Z"
+   "url": "https://www.iranintl.com/en/202612116150",
+   "title": "IAEA chief says Iran's nuclear program came through this year's war largely intact",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-11T08:44:15Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-10/latest-oil-market-news-and-analysis-for-dec-11",
-   "title": "Latest Oil Market News and Analysis for Dec. 11",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-10T23:04:47Z"
+   "url": "https://www.aa.com.tr/en/middle-east/israels-new-foreign-minister-holds-calls-with-us-eu-gulf-counterparts/4155437",
+   "title": "Israel's new foreign minister holds calls with US, EU, Gulf counterparts",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-11T08:15:39Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
-   "title": "Gadi Eisenkot wins vote to become Israel’s prime minister, unseating Benjamin Netanyahu",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-10T22:49:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPempVbU1pd3RORG00elVBMGpWSW8wcGwtT0JkTDd2OWt6cEhFNWZERzBHUl9rbC1Jamp4TnFpdUhLa3FiUjRlWGNnejRyNzFJUTZzMmpJRlBkRzNielZSbDh6dHg5UWRTbDFCSk1vTGVpeUR6M2xMbG5zcW9pRmtSQ2t1anMwQ3M3dW5ody1qTy12YmV2eEp3a0M0V04tcUFaWGNxMFZKUUtPQkFCU0k4NnlmdXloYTE2TkFRQg?oc=5",
-   "title": "US officials brief shipping industry on security in Strait of Hormuz",
-   "publisher": "The National (via Google News)",
-   "publishedAt": "2026-12-10T19:32:52Z"
+   "url": "https://splash247.com/iran-threatens-two-year-hormuz-ban-for-ships-calling-at-israel/",
+   "title": "Iran threatens two-year Hormuz ban for ships calling at Israel",
+   "publisher": "Splash247",
+   "publishedAt": "2026-12-11T07:00:11Z"
   }
  ]
 }

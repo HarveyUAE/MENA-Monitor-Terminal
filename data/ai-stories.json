@@ -1,5 +1,283 @@
 {
  "version": 1,
- "generatedAt": "2026-12-11T09:02:48Z",
- "entries": {}
+ "generatedAt": "2026-12-11T09:25:46Z",
+ "entries": {
+  "baa6f2e968": {
+   "evidenceVersion": "5:https://news.google.com/rss/articles/CBMirgFBVV95cUxPblJlS21MejNZT1Q3Q1czWGpDV2ExdUR1a1Vuc3B1UkpiV0Z6TnltWDA5eno1dFlJNUZlZzdiemFYUHFoZTdLM09mV19XbndJaUdPTkhyM2ZkTGE1U2Z1aHZRaERreWRYOUlfalhWN2pJbDRlaFFWWnpMR25pRGw5UnJNNFlfcmdBXzZNSDBqNXlYbGprMElmNjlHYnFVd1NFV1pMS2xUbkk5Yk96VXc?oc=5|https://www.middleeasteye.net/live-blog/live-blog-update/houthi-media-say-saudis-hit-yemen-after-riyadh-tower-attack|https://news.google.com/rss/articles/CBMiowFBVV95cUxPbUFuVVFuQU5pdDk3ZDBiQ3JWMmlxT2M3QXFCOEU3bEY2d0N0UDBkTkwySDNldHBqTlJlb090cjU0a0tEenRkSzZ1dUhUbXpkVHJSU3NBTkdMNVFKS0U1Wk9JdWR4N0tXNTh4VWc4WFAzUkhOeWdpQVFRSk5LcXBIME9QNlV6MUZxME55R3lleXJ5R011bkp1b1ZlRUlfMlFRMmNz?oc=5|https://news.google.com/rss/articles/CBMimwFBVV95cUxOenZ6Y25jYmhuSXhEX25tWWJHZzRqWWljelFhak5ycWxKWXVSX3VGM01EQlJacnh4Q3JaaGhoSVZDSDlXXzhhaHpqTGtPSWd1Q204Y2oxODQ5emVwRV92NHVTa21PUExJVHdrbGk3VWl4dUdQaVNiQ2hYZ0xqcF83TkxmY3liMWROMEttS2hMTkRGTktia1NrZDhGY9IBoAFBVV95cUxOX1QtTDgtRHpsdU5mdVdhQU5HYTlpSVhROThBaFZ3Ry1HYUw3OWRpeGhVdTU2SkFFaGhMdHdBV0JDdHFxR3MwdDlJQmF1dVl4T3JCdk9FY2paZkliQlh4X0FxeUdzdkdXTEdneWlLZTEtVnVLekpqUmRtU0NjVU0xbHhSejhpR01uRVg5MUtuaG9OTXU1aUZLYjJQU3pxWE9h?oc=5",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "L'Orient Today reported that the Houthis struck at the heart of Vision 2030 in Riyadh.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "why",
+     "text": "Middle East Eye reported that Houthi media said Saudis hit Yemen after a Riyadh tower attack.",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPblJlS21MejNZT1Q3Q1czWGpDV2ExdUR1a1Vuc3B1UkpiV0Z6TnltWDA5eno1dFlJNUZlZzdiemFYUHFoZTdLM09mV19XbndJaUdPTkhyM2ZkTGE1U2Z1aHZRaERreWRYOUlfalhWN2pJbDRlaFFWWnpMR25pRGw5UnJNNFlfcmdBXzZNSDBqNXlYbGprMElmNjlHYnFVd1NFV1pMS2xUbkk5Yk96VXc?oc=5",
+     "title": "In Riyadh, the Houthis strike at the heart of Vision 2030",
+     "publisher": "L'Orient Today"
+    },
+    {
+     "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthi-media-say-saudis-hit-yemen-after-riyadh-tower-attack",
+     "title": "Houthi media say Saudis hit Yemen after Riyadh tower attack",
+     "publisher": "Middle East Eye"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPbUFuVVFuQU5pdDk3ZDBiQ3JWMmlxT2M3QXFCOEU3bEY2d0N0UDBkTkwySDNldHBqTlJlb090cjU0a0tEenRkSzZ1dUhUbXpkVHJSU3NBTkdMNVFKS0U1Wk9JdWR4N0tXNTh4VWc4WFAzUkhOeWdpQVFRSk5LcXBIME9QNlV6MUZxME55R3lleXJ5R011bkp1b1ZlRUlfMlFRMmNz?oc=5",
+     "title": "Yemen’s armed forces say 900 strikes inflicted on Houthis",
+     "publisher": "Arab News"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOenZ6Y25jYmhuSXhEX25tWWJHZzRqWWljelFhak5ycWxKWXVSX3VGM01EQlJacnh4Q3JaaGhoSVZDSDlXXzhhaHpqTGtPSWd1Q204Y2oxODQ5emVwRV92NHVTa21PUExJVHdrbGk3VWl4dUdQaVNiQ2hYZ0xqcF83TkxmY3liMWROMEttS2hMTkRGTktia1NrZDhGY9IBoAFBVV95cUxOX1QtTDgtRHpsdU5mdVdhQU5HYTlpSVhROThBaFZ3Ry1HYUw3OWRpeGhVdTU2SkFFaGhMdHdBV0JDdHFxR3MwdDlJQmF1dVl4T3JCdk9FY2paZkliQlh4X0FxeUdzdkdXTEdneWlLZTEtVnVLekpqUmRtU0NjVU0xbHhSejhpR01uRVg5MUtuaG9OTXU1aUZLYjJQU3pxWE9h?oc=5",
+     "title": "‘Dawn of Yemen’: 900 Strikes Against Houthis",
+     "publisher": "Al Arabiya English"
+    }
+   ]
+  },
+  "ed87b2af57": {
+   "evidenceVersion": "3:https://gulfnews.com/world/mena/middle-east-conflict-saudi-air-defences-down-houthi-drones-targeting-riyadh-rubio-pledges-unwavering-us-support-as-eisenkots-new-israeli-government-takes-shape-1.500779570|https://english.aawsat.com/node/5351481|https://news.google.com/rss/articles/CBMi3wFBVV95cUxQaGxHcEtiY1VKRDdvSndjcHI2VWVKWHJzQ3hVc3NTWDN3YzBqSEdYYXI3emo0a0JFT09xb2FGQ1FsWENyM25kR3NmZXdYX0trXzRjMEV4aUlrbm9Zd3ZSNnFkc1VWZHR0b3NSZDJjRWRoWmp1S1dFb2lEX3oyQVZtMUtUYUpRaUVLY3FtZ2Vka0JmMVM4eUhSYjlYNWZtOGplQnpSdWV4a3NuNFMydWt4T2Y1QWdzdHdyRGNENGxfNy00cHpfa2c0U2NJRG8wX1FIUkpSTVpXbWFkNjBNQjBz?oc=5",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "Saudi air defences intercepted Houthi drones targeting Riyadh, according to Gulf News.",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "field": "why",
+     "text": "Gulf News reported that Rubio pledged unwavering US support as Eisenkot's new Israeli government takes shape.",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-air-defences-down-houthi-drones-targeting-riyadh-rubio-pledges-unwavering-us-support-as-eisenkots-new-israeli-government-takes-shape-1.500779570",
+     "title": "Middle East conflict: Saudi air defences down Houthi drones targeting Riyadh, Rubio pledges 'unwavering' US support as Eisenkot's new Israeli government takes shape",
+     "publisher": "Gulf News"
+    },
+    {
+     "url": "https://english.aawsat.com/node/5351481",
+     "title": "Saudi Air Defenses Destroy Two Drones Launched at Riyadh, Southern Region",
+     "publisher": "Asharq Al-Awsat"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQaGxHcEtiY1VKRDdvSndjcHI2VWVKWHJzQ3hVc3NTWDN3YzBqSEdYYXI3emo0a0JFT09xb2FGQ1FsWENyM25kR3NmZXdYX0trXzRjMEV4aUlrbm9Zd3ZSNnFkc1VWZHR0b3NSZDJjRWRoWmp1S1dFb2lEX3oyQVZtMUtUYUpRaUVLY3FtZ2Vka0JmMVM4eUhSYjlYNWZtOGplQnpSdWV4a3NuNFMydWt4T2Y1QWdzdHdyRGNENGxfNy00cHpfa2c0U2NJRG8wX1FIUkpSTVpXbWFkNjBNQjBz?oc=5",
+     "title": "Coalition announces interception, destruction of two drones launched by Houthi group toward Riyadh",
+     "publisher": "The Peninsula"
+    }
+   ]
+  },
+  "63f13379ef": {
+   "evidenceVersion": "12:https://www.ft.com/content/4c46e87e-b154-4bf3-a4cf-644e8532f421?syn-25a6b1a6=1|https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNDUyc0hlSjZpVk50YUlxX1N3bWVDYmJLV0tWdzZPT1ZZWUFmdkZyTWxWTjFxc1RxWWhlUmFqSE1vVTJZSkpROW04Y1NtWWVGOFVwZVhDUFFRR0k0LURUZkpfTGN4ODJ3N1ozR2lmaGR5YW5sMWRiQ0s3bU52SUdWV2VrN1pIelBuVE1uSEtpclFIMGpzRXB3aGVERXFiV3RxOUd5aDZRemEwUDVZM0ZYT2FJRldqYk9ZOHNoR3FuNjLSAcYBQVVfeXFMTmhZQWJBMVdSbXpfSkF4a1RYWDVLMnB5dThNeWNmOTRQUDJIazYyVGZ1d3F5Q29DYVN1dC0zVFJDM3VhSkpQMlpQcmRpSHlvdnRNUmRYdFFSRE41MXM5c0UxNlk2QXFxR1FaQm04WnFiSlRUb0RuV0c3Y1BwXzBGQThEZkFRSlZRQ2xwUC1WT3BSNGF4LUpqSDFCUjVtdG9pdEEzZ1NlcHN4RU5SREk5Zy1ZY04zRDh0WFpIZG9TaGNpQnhiUEZR?oc=5|https://www.iranintl.com/en/202612102950|https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vSEFCdjRyNGVUQ0UyQ2EtZTBPTVNvWThiYXRaYWxadVN5STAtem1pT1M5MV81VmU5SnlLMVpNUVZ6S19LcEYybVZvWElHZDkwREZrVGJmSm9Qdnc?oc=5",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "According to the Financial Times, Gadi Eisenkot won a confidence vote to form a new government in Israel.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "why",
+     "text": "The Financial Times reported lawmakers backed the former general to establish a coalition breaking Benjamin Netanyahu's grip on power.",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ft.com/content/4c46e87e-b154-4bf3-a4cf-644e8532f421?syn-25a6b1a6=1",
+     "title": "Gadi Eisenkot wins confidence vote to form new government in Israel",
+     "publisher": "Financial Times"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNDUyc0hlSjZpVk50YUlxX1N3bWVDYmJLV0tWdzZPT1ZZWUFmdkZyTWxWTjFxc1RxWWhlUmFqSE1vVTJZSkpROW04Y1NtWWVGOFVwZVhDUFFRR0k0LURUZkpfTGN4ODJ3N1ozR2lmaGR5YW5sMWRiQ0s3bU52SUdWV2VrN1pIelBuVE1uSEtpclFIMGpzRXB3aGVERXFiV3RxOUd5aDZRemEwUDVZM0ZYT2FJRldqYk9ZOHNoR3FuNjLSAcYBQVVfeXFMTmhZQWJBMVdSbXpfSkF4a1RYWDVLMnB5dThNeWNmOTRQUDJIazYyVGZ1d3F5Q29DYVN1dC0zVFJDM3VhSkpQMlpQcmRpSHlvdnRNUmRYdFFSRE41MXM5c0UxNlk2QXFxR1FaQm04WnFiSlRUb0RuV0c3Y1BwXzBGQThEZkFRSlZRQ2xwUC1WT3BSNGF4LUpqSDFCUjVtdG9pdEEzZ1NlcHN4RU5SREk5Zy1ZY04zRDh0WFpIZG9TaGNpQnhiUEZR?oc=5",
+     "title": "Israel's parliament approves Gadi Eisenkot's government with 58 votes in",
+     "publisher": "Al Arabiya English"
+    },
+    {
+     "url": "https://www.iranintl.com/en/202612102950",
+     "title": "Where Israel’s new government stands on Iran after Netanyahu’s ouster",
+     "publisher": "Iran International"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vSEFCdjRyNGVUQ0UyQ2EtZTBPTVNvWThiYXRaYWxadVN5STAtem1pT1M5MV81VmU5SnlLMVpNUVZ6S19LcEYybVZvWElHZDkwREZrVGJmSm9Qdnc?oc=5",
+     "title": "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote",
+     "publisher": "BBC"
+    }
+   ]
+  },
+  "45c9b446f8": {
+   "evidenceVersion": "4:https://saudigazette.com.sa/article/666882/saudi-arabia/prince-alwaleed-mocks-houthi-attack-your-missile-destroyed-work-goes-on|https://www.al-monitor.com/originals/2026/12/saudi-crown-prince-cancels-trip-miami-g20-along-visits-italy-greece|https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5|https://www.bloomberg.com/news/articles/2026-12-11/saudi-crown-prince-cancels-g20-plans-amid-strife-with-houthis",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "The Saudi Gazette reported Prince Alwaleed dismissed a Houthi attack, stating their missile was destroyed and work continues.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "why",
+     "text": "Al-Monitor, AP News, and Bloomberg reported the crown prince canceled foreign travel as Houthi attacks on the kingdom escalated.",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://saudigazette.com.sa/article/666882/saudi-arabia/prince-alwaleed-mocks-houthi-attack-your-missile-destroyed-work-goes-on",
+     "title": "Prince Alwaleed mocks Houthi attack: “Your missile destroyed, work goes on”",
+     "publisher": "Saudi Gazette"
+    },
+    {
+     "url": "https://www.al-monitor.com/originals/2026/12/saudi-crown-prince-cancels-trip-miami-g20-along-visits-italy-greece",
+     "title": "Saudi crown prince cancels trip to Miami for G20 along with visits to Italy, Greece",
+     "publisher": "Al-Monitor"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5",
+     "title": "Saudi crown prince will skip G20 summit in Florida as Houthi attacks on kingdom escalate",
+     "publisher": "AP News"
+    },
+    {
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/saudi-crown-prince-cancels-g20-plans-amid-strife-with-houthis",
+     "title": "Saudi Crown Prince MBS to Skip G20 as Houthi Threat Escalates",
+     "publisher": "Bloomberg"
+    }
+   ]
+  },
+  "8c9c9feb08": {
+   "evidenceVersion": "1:https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "The National reported the IEA stated Gulf attacks wiped out oil supply recovery as Saudi and UAE output slumped.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "why",
+     "text": "The agency cut its 2027 supply forecast by 1.3 million barrels per day, according to The National.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "watch",
+     "text": "The National reported that the IEA warned any surplus hinges on Gulf flows.",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
+     "title": "Gulf attacks wipe out oil supply recovery as Saudi and UAE output slumps, IEA says",
+     "publisher": "The National"
+    }
+   ]
+  },
+  "aff0a0e8f6": {
+   "evidenceVersion": "5:https://www.newarab.com/news/iranian-province-closes-schools-universities-save-energy|https://news.google.com/rss/articles/CBMipwFBVV95cUxOZWkxNmlxMnl1SWJfSTBfcjU5UlBBbmJBVExoWFUwMG1PWi1FVG1uTG9Zako4c0JCOEpYYzJNZlBzMmp6aEFEU1FhUE83NkIxLUY2SExVaFZVazdJRDZ4VkJqNi0yOU5JVGFfczNJMEZ0VUZydTI5eWtURDZldWNGc05GNDNjOUVGSTJhUWRwMlp2TG13cEowOUppMjZyYWduT3RraE1fUQ?oc=5|https://news.google.com/rss/articles/CBMiWEFVX3lxTE55Z2NOOTVPcnpFNFhIZnV1dHl4SlVsZm5CQ0ZtT29XNEtiTkFzVVpVM2g2V1ItRHdycTVQckNTcGhXdlVXQmpKY2VnMGhLbHJGUHVac2VjMno?oc=5|https://english.aawsat.com/node/5351468",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "West Azerbaijan province closed schools and universities to save energy, The New Arab reported.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "why",
+     "text": "The closures follow repeated warnings from officials regarding supply shortfalls after nine months, according to The New Arab.",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.newarab.com/news/iranian-province-closes-schools-universities-save-energy",
+     "title": "Iranian province closes schools, universities to save energy",
+     "publisher": "The New Arab"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZWkxNmlxMnl1SWJfSTBfcjU5UlBBbmJBVExoWFUwMG1PWi1FVG1uTG9Zako4c0JCOEpYYzJNZlBzMmp6aEFEU1FhUE83NkIxLUY2SExVaFZVazdJRDZ4VkJqNi0yOU5JVGFfczNJMEZ0VUZydTI5eWtURDZldWNGc05GNDNjOUVGSTJhUWRwMlp2TG13cEowOUppMjZyYWduT3RraE1fUQ?oc=5",
+     "title": "Iranian provinces close schools, universities to save energy",
+     "publisher": "Arab News"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE55Z2NOOTVPcnpFNFhIZnV1dHl4SlVsZm5CQ0ZtT29XNEtiTkFzVVpVM2g2V1ItRHdycTVQckNTcGhXdlVXQmpKY2VnMGhLbHJGUHVac2VjMno?oc=5",
+     "title": "Iranian province closes schools, universities to save energy - Region - World",
+     "publisher": "Ahram Online"
+    },
+    {
+     "url": "https://english.aawsat.com/node/5351468",
+     "title": "Iranian Provinces Close Schools, Universities to Save Energy",
+     "publisher": "Asharq Al-Awsat"
+    }
+   ]
+  },
+  "162de49dde": {
+   "evidenceVersion": "1:https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
+   "generatedAt": "2026-12-11T09:25:46Z",
+   "model": "google/gemini-flash-latest",
+   "lines": [
+    {
+     "field": "what",
+     "text": "The Wall Street Journal reported that Qatar blamed Iran for an LNG tanker attack.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "field": "why",
+     "text": "According to The Wall Street Journal, risks to Gulf shipping are mounting.",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
+     "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
+     "publisher": "The Wall Street Journal"
+    }
+   ]
+  }
+ }
 }
