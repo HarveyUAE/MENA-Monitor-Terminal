@@ -40,17 +40,20 @@
     ["maghreb", "Maghreb", [[-14, 26], [15, 38]]], ["horn", "Horn of Africa", [[34, -1], [53, 18]]],
   ];
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
-  const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Regulation:"#26a69a", Diplomacy:"#66bb6a", Politics:"#66bb6a", Negotiations:"#66bb6a", Humanitarian:"#8d6e63", Other:"#90a4ae", Markets:"#ffd54f"};
+  // Topic colours follow the site palette (reading.css: petrol, brick, ochre, sage, brass) at mid tones that read on
+  // both the light and the dark basemap. index.html #todayMapKey repeats them; scripts/test_site_palette.py keeps them in step.
+  const TAG_COLORS = {Conflict:"#b5462c", Shipping:"#2b7c87", Energy:"#c98a2b", Sanctions:"#7b5592", Regulation:"#3f7f74", Diplomacy:"#55805f", Politics:"#55805f", Negotiations:"#55805f", Humanitarian:"#8a6e5a", Other:"#8b918d", Markets:"#a99038"};
+  const MARITIME_COLOR = "#0e5f6a", MARITIME_UNOFFICIAL = "#7fb8bd", CHOKEPOINT_COLOR = "#d9a648";
 
   // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
   const LAYERS = [
     ["risk", "Intelligence", "Country risk score", "#e57373", "fill"],
-    ["maritime", "Intelligence", "Maritime incidents", "#00e5ff", "point"],
+    ["maritime", "Intelligence", "Maritime incidents", MARITIME_COLOR, "point"],
     // Regulation is excluded from the wire feed (see README), so it gets no layer of its own.
     // "Diplomacy" is the old default topic; its reports now draw on the Politics layer.
     ...Object.entries(TAG_COLORS).filter(([tag]) => tag !== "Regulation" && tag !== "Diplomacy").map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", window.MenaTopicLabel?.(tag) || tag, color, "wire"]),
     ["outages", "Infrastructure", "Internet outages (Cloudflare Radar)", "#7c4dff", "point", "worker"],
-    ["chokepoints", "Infrastructure", "Chokepoints", "#fdd835", "point"],
+    ["chokepoints", "Infrastructure", "Chokepoints", CHOKEPOINT_COLOR, "point"],
     ["energy", "Infrastructure", "Energy terminals", "#ff9800", "point"],
     ["pipelines", "Infrastructure", "Pipelines (approx.)", "#ff7043", "line"],
     ["cables", "Infrastructure", "Undersea cables", "#4dd0e1", "line"],
@@ -502,7 +505,7 @@
     const colorOf = id => LAYERS.find(l => l[0] === id)?.[3];
     return {
       wire:{type:"FeatureCollection", features:wire.map(i => point(i, {color:TAG_COLORS[i.tag], watch:watchHit(i) ? 1 : 0}))},
-      maritime:{type:"FeatureCollection", features:state.layers.has("maritime") ? data.maritime.filter(inWindow).map(i => point(i, {color:i.status === "official" ? "#00e5ff" : "#80deea", official:i.status === "official"})) : []},
+      maritime:{type:"FeatureCollection", features:state.layers.has("maritime") ? data.maritime.filter(inWindow).map(i => point(i, {color:i.status === "official" ? MARITIME_COLOR : MARITIME_UNOFFICIAL, official:i.status === "official"})) : []},
       quakes:{type:"FeatureCollection", features:state.layers.has("quakes") ? data.quakes.filter(inWindow).map(i => point(i, {color:colorOf("quakes"), mag:i.mag})) : []},
       natural:{type:"FeatureCollection", features:state.layers.has("natural") ? data.natural.filter(inWindow).map(i => point(i, {color:colorOf("natural")})) : []},
       aircraft:{type:"FeatureCollection", features:data.aircraft.filter(i => state.layers.has(i.layer)).map(i =>
@@ -564,7 +567,7 @@
     add("pipelines", {type:"geojson", data:{type:"FeatureCollection", features:D.pipelines.map(([name, note, coords]) => ({
       type:"Feature", properties:{id:"p" + name, title:name, note, layer:"pipelines"}, geometry:{type:"LineString", coordinates:coords}}))}});
     map.addLayer({id:"pipelines", type:"line", source:"pipelines", paint:{"line-color":"#ff7043", "line-width":2.2, "line-dasharray":[2, 1.2], "line-opacity":0.85}});
-    for (const [id, rows, color] of [["chokepoints", D.chokepoints, "#fdd835"], ["energy", D.energy, "#ff9800"], ["bases", D.bases, "#90a4ae"], ["nuclear", D.nuclear, "#c6ff00"]]) {
+    for (const [id, rows, color] of [["chokepoints", D.chokepoints, CHOKEPOINT_COLOR], ["energy", D.energy, "#ff9800"], ["bases", D.bases, "#90a4ae"], ["nuclear", D.nuclear, "#c6ff00"]]) {
       add(id, {type:"geojson", data:staticPoints(rows, id, color)});
       map.addLayer({id, type:"circle", source:id, paint:{
         "circle-radius":id === "chokepoints" ? 8 : 5, "circle-color":id === "chokepoints" ? "rgba(253,216,53,0.15)" : color,
@@ -589,7 +592,7 @@
     // Clusters count each tag so the bubble can take the colour of its dominant tag.
     const wireTags = Object.keys(TAG_COLORS).filter(t => t !== "Regulation" && t !== "Diplomacy");
     const clusterProperties = Object.fromEntries(wireTags.map(t => ["n_" + t, ["+", ["case", ["==", ["get", "tag"], t], 1, 0]]]));
-    const dominant = wireTags.reduce((expr, t) => [...expr, ["all", ...wireTags.filter(o => o !== t).map(o => [">=", ["get", "n_" + t], ["get", "n_" + o]])], TAG_COLORS[t]], ["case"]).concat(["#ef5350"]);
+    const dominant = wireTags.reduce((expr, t) => [...expr, ["all", ...wireTags.filter(o => o !== t).map(o => [">=", ["get", "n_" + t], ["get", "n_" + o]])], TAG_COLORS[t]], ["case"]).concat([TAG_COLORS.Conflict]);
     add("wire", {type:"geojson", data:{type:"FeatureCollection", features:[]}, cluster:true, clusterRadius:38, clusterMaxZoom:7, clusterProperties});
     map.addLayer({id:"wire-clusters", type:"circle", source:"wire", filter:["has", "point_count"], paint:{
       "circle-color":dominant, "circle-opacity":0.55, "circle-stroke-color":dominant, "circle-stroke-width":1.5,

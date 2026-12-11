@@ -943,6 +943,13 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 @media (max-width: 900px) { .today-first { grid-template-columns: 1fr; } .today-first .today-map { --watch-map-height: 220px; } }
 .g60-hint { margin: 0; padding: 0 var(--desk-inset) 4px; color: var(--mute); font-size: var(--fs-sm, 12px); }
 .g60 .g60-t { font-size: 1.0625rem; line-height: 1.3; }
+.g60-head { display: inline; }
+.g60-lv { display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 3px; font-size: var(--fs-sm, 12px); font-weight: 700; margin-inline-end: 6px; vertical-align: 1px; }
+.g60-chg { display: inline-block; margin-inline-end: 6px; font-size: var(--label-size, .6875rem); font-weight: 700; text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); color: var(--mute); }
+.g60-chg-new, .g60-chg-escalated { color: var(--bad); }
+.g60-chg-confirmed { color: var(--ink); }
+.g60-chg-eased { color: var(--good); }
+.g60-mk { border: 0; background: none; padding: 0; font: inherit; color: var(--data, var(--accent)); cursor: pointer; text-decoration: underline; text-underline-offset: .14em; }
 .g60-dev.is-selected { box-shadow: inset 3px 0 0 var(--data); padding-inline-start: 8px; }
 .g60-pin { font: inherit; font-size: var(--fs-sm, 12px); color: var(--data); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; cursor: pointer; min-block-size: 24px; }
 .g60-pin[aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }

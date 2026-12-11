@@ -1,7 +1,7 @@
 /* Live map view */
 .mapview .map-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
 .mapview .map-bar h1{margin:0 6px 0 0}
-.map-feed button:focus-visible,.map-feed a:focus-visible,#mapLayerToggle:focus-visible{outline:2px solid #29b6f6;outline-offset:2px}
+.map-feed button:focus-visible,.map-feed a:focus-visible,#mapLayerToggle:focus-visible{outline:2px solid #2b7c87;outline-offset:2px}
 #mapStatus{font-size:var(--desk-meta, .8125rem);color:var(--mute);margin-left:auto}
 #mapRefresh[aria-busy="true"]{opacity:.6;pointer-events:none}
 .map-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);gap:10px;height:max(480px,calc(100svh - 185px));position:relative}
@@ -108,7 +108,7 @@
 
 /* ---- injected controls ---- */
 .map-sel{min-height:32px;padding:0 6px;border:1px solid var(--line);border-radius:var(--radius,3px);background:var(--panel);color:var(--ink);font:inherit;font-size: var(--fs-md, 14px)}
-.map-sel:focus-visible,#mapInView:focus-visible,#mapSearch:focus-visible,#mapLegendToggle:focus-visible,.mp-popup button:focus-visible,.mp-popup a:focus-visible{outline:2px solid #29b6f6;outline-offset:2px}
+.map-sel:focus-visible,#mapInView:focus-visible,#mapSearch:focus-visible,#mapLegendToggle:focus-visible,.mp-popup button:focus-visible,.mp-popup a:focus-visible{outline:2px solid #2b7c87;outline-offset:2px}
 #mapInView[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .watch-map #mapInView,.watch-map .map-sel{display:none}
 .map-search{position:absolute;top:10px;left:104px;right:52px;max-width:300px;z-index:3}
@@ -134,7 +134,7 @@
 .ml-text{display:flex;flex-direction:column;min-width:0}
 .ml-age{font-style:normal;font-size:var(--desk-meta, .8125rem);line-height:1.25;color:var(--mute)}
 .ml-age:empty{display:none}
-.ml-age.ml-warn{color:#ffa726}
+.ml-age.ml-warn{color:#c98a2b}
 /* popups */
 .mp-dims{display:grid;gap:3px;margin:6px 0}
 .mp-dim{display:grid;grid-template-columns:62px 1fr 18px;gap:6px;align-items:center;font-size:var(--desk-meta, .8125rem);color:var(--mute)}
