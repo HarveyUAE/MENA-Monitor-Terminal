@@ -1416,6 +1416,12 @@
     onMap(() => map.flyTo({center:pt, zoom, duration:durationFor(700)}), `/${state.window}/${state.preset || [...state.layers].join(".") || "none"}/${pt[1]},${pt[0]},${zoom}`);
   }
   window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
+  // Today's brief highlights a development's geography on the compact map, without leaving the page.
+  window.menaMapFocus = (pt, zoom = 5) => {
+    if (!Array.isArray(pt) || !mapReady || !isActive()) return false;
+    map.flyTo({center:pt, zoom, duration:durationFor(700)});
+    return true;
+  };
   window.menaMapCommands = () => [
     ...Object.entries(PRESET_LABELS).map(([k, label]) => ({g:"Map", t:`Map preset: ${label}`, s:`${presetIds(k).length} layers`,
       run:() => onMap(() => setLayers(presetIds(k), k), `/${state.window}/${k}`)})),

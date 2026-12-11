@@ -606,7 +606,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261211i">
+<link rel="stylesheet" href="terminal.css?v=20261211m">
 <link rel="stylesheet" href="overlays.css?v=20261210d">
 <link rel="stylesheet" href="reading.css?v=20261211d">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
@@ -652,35 +652,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
     <p class="today-about">Risk levels, scenarios and markets for the Gulf and wider MENA.<span class="today-cta"><a class="btn sm pri" href="#brief">Read today's brief</a></span></p>
   </header>
+  <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title">The Gulf in 60 seconds</h2><span class="g60-asof" id="g60AsOf"></span></div>
+    <p class="g60-hint" id="g60Hint">Select a development to see where it is on the map.</p>
     <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
   </section>
-  <section class="card today-strip" id="todayStrip" aria-label="Status">
-    <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
-    <p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p>
-    <p class="ts-item ts-change" id="tsChange"><span class="ts-k">Last material change</span> <span class="ts-v">–</span></p>
-    <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#method/about">About</a></p>
-  </section>
-  <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
-    <div class="today-section-head"><h2 id="todayChangesTitle">What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
-    <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
-    <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
-  </section>
-  <div class="today-hero">
-    <section class="card today-briefing" aria-labelledby="todayLeadTitle">
-      <div class="today-section-head"><h2 id="todayLeadTitle">Lead story</h2></div>
-      <div id="todayLead" aria-busy="true">
-        <p class="empty">Loading the latest developments…</p>
-      </div>
-    </section>
-    <section class="card today-brief-more" aria-labelledby="todayMoreTitle">
-      <div class="today-section-head" id="todayMoreHeading" hidden><h2 id="todayMoreTitle">Other top stories</h2></div>
-      <div id="todayLeadMore"></div>
-      <div class="today-brief-footer"><a class="more" href="#wires">Browse all news</a><a class="more" href="#overview/changes">Change log</a></div>
-    </section>
-  </div>
-  <div class="today-map-row">
+
     <section class="card today-map" aria-label="Explore the regional map">
       <div class="watch-map" id="overviewMapMount"></div>
       <div class="today-map-filter">
@@ -695,6 +673,48 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <label for="watchWindow" class="watch-sr">Map and developments time window</label>
         <select class="btn sm" id="watchWindow"><option value="24h">24h</option><option value="72h">72h</option><option value="7d">7d</option></select>
       </div>
+    </section>
+  </div>
+  <nav class="today-questions" aria-label="Start with a question">
+    <a href="#overview/changes">What became known since I last looked?</a>
+    <a href="#markets/chokepoints">Is Hormuz open to shipping?</a>
+    <a href="#markets/calendar">What decision is due next?</a>
+    <a href="#theatres">Which risk levels moved?</a>
+    <a href="#markets">What do Gulf markets say?</a>
+  </nav>
+
+  <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
+    <div class="today-section-head"><h2 id="todayChangesTitle">What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
+    <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
+    <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
+  </section>
+  <section class="card today-strip" id="todayStrip" aria-label="Status">
+    <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
+    <p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p>
+    <p class="ts-item ts-change" id="tsChange"><span class="ts-k">Last material change</span> <span class="ts-v">–</span></p>
+    <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#method/about">About</a></p>
+  </section>
+  <div class="today-utility">
+    <section class="card" aria-labelledby="todayNextTitle">
+      <div class="today-section-head"><h2 id="todayNextTitle">Upcoming decisions</h2><a class="more" href="#markets/calendar">Full calendar</a></div>
+      <div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div>
+    </section>
+    <section class="card" aria-labelledby="todayWatchTitle">
+      <div class="today-section-head"><h2 id="todayWatchTitle">Situations you follow</h2><a class="more" href="#following">Manage</a></div>
+      <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
+    </section>
+  </div>
+  <div class="today-hero">
+    <section class="card today-briefing" aria-labelledby="todayLeadTitle">
+      <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2></div>
+      <div id="todayLead" aria-busy="true">
+        <p class="empty">Loading the latest developments…</p>
+      </div>
+    </section>
+    <section class="card today-brief-more" aria-labelledby="todayMoreTitle">
+      <div class="today-section-head" id="todayMoreHeading" hidden><h2 id="todayMoreTitle">Also reported</h2></div>
+      <div id="todayLeadMore"></div>
+      <div class="today-brief-footer"><a class="more" href="#wires">Browse all news</a><a class="more" href="#overview/changes">Change log</a></div>
     </section>
   </div>
   <section class="card today-pulse" id="todayPulse" data-desk="snapshot" aria-labelledby="pulseTitle">
@@ -714,16 +734,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <section class="card today-scen" data-desk="scenarios" aria-labelledby="todayScTitle">
       <div class="today-section-head"><h2 id="todayScTitle">Scenarios</h2><a class="more" href="#scenarios">All scenarios</a></div>
       <div class="pad" id="scMini"><p class="mute">Loading…</p></div>
-    </section>
-  </div>
-  <div class="today-utility">
-    <section class="card" aria-labelledby="todayNextTitle">
-      <div class="today-section-head"><h2 id="todayNextTitle">Next 7 days</h2><a class="more" href="#markets/calendar">Full calendar</a></div>
-      <div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div>
-    </section>
-    <section class="card" aria-labelledby="todayWatchTitle">
-      <div class="today-section-head"><h2 id="todayWatchTitle">Watchlist</h2><a class="more" href="#following">Manage</a></div>
-      <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
     </section>
   </div>
   <details class="card today-desk" id="todayDesk">
@@ -1248,7 +1258,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261204b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261211c" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261211m" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
@@ -1261,7 +1271,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=20261211b"></script>
 <script src="situation.js?v=20261210e"></script>
 <script src="map-data.js?v=20261211a"></script>
-<script src="map.js?v=20261211a"></script>
+<script src="map.js?v=20261211m"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -3495,7 +3505,8 @@ function renderTodayLead(){
   const fallback=(!source||source.failed())&&news.length?overviewEvents(wireEvents(),+now).slice(0,3).map(({lead,items})=>({
     title:lead.title,theatre:lead.theatre,last:lead.t,key:itemKey(lead),size:items.length,report:lead,href:window.MenaBriefings.wireHref(lead.url)
   })).filter(row=>Date.parse(row.last)>=cutoff&&row.href):[];
-  const leadRows=rows.length?rows:fallback;
+  const inBrief=new Set(g60Rows().map(row=>row.key));
+  const leadRows=(rows.length?source.distinctRows(candidates.filter(row=>!inBrief.has(row.key)),3):fallback);
   const story=(row,lead)=>{
     const href=row.href||source.coverageHref(row);
     const report=row.report||source?.leadReport(row);
@@ -3516,7 +3527,7 @@ function renderTodayLead(){
       ${lead&&topic?following.topicButton?.(topic)||"":""}
     </li>`;
   };
-  const empty=source?.failed()?"The ranked feed is temporarily unavailable.":reviewedAt?"No ranked developments since your last review.":"No ranked developments in the last 24 hours.";
+  const empty=source?.failed()?"The ranked feed is temporarily unavailable.":inBrief.size?"Nothing beyond the three developments above.":reviewedAt?"No ranked developments since your last review.":"No ranked developments in the last 24 hours.";
   const list=rows=>`<ul class="today-stories">${rows.join("")}</ul>`;
   mount.removeAttribute("aria-busy");
   terminalFlow.updateList(mount,leadRows.length?list([story(leadRows[0],true)]):`<p class="empty">${empty}</p>`);
@@ -3570,12 +3581,15 @@ function renderTodayStrip(){
   const lights=$("tsLights"),brent=$("tsBrent"),change=$("tsChange"),strip=$("todayStrip");if(!lights||!brent||!change)return;
   const have=Boolean(snap?.theatres),snapAsOf=snap?.updated||snap?.asOf,snapStale=have&&window.MenaProv?.stale("snapshot",snapAsOf)==="dated";
   const set=(el,html)=>{if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}};
-  set(lights,STRIP_THEATRES.map(([id,name])=>{const n=have?lv(id):0,t=lvl(id),prev=Number(t.prev)||0;
+  const movedRecently=id=>{const t=lvl(id),prev=Number(t.prev)||0,days=daysSince(t.changedAt||levelNotes?.[id]?.since);return have&&((prev&&prev!==lv(id)&&(days==null||days<=7))||(days!=null&&days<1))};
+  const shown=STRIP_THEATRES.filter(([id])=>!have||movedRecently(id)),still=have?STRIP_THEATRES.filter(([id])=>!movedRecently(id)):[];
+  const stillHtml=still.length?`<li class="ts-unchanged"><span class="ts-k">${shown.length?"Unchanged this week":"No Gulf-facing level moved this week"}</span> ${still.map(([id,name])=>`<a class="ts-still" href="#theatres/${id}" aria-label="${esc(name)}: level ${lv(id)}, ${esc(RN[lv(id)])}, unchanged">${esc(name)} <b>${lv(id)}</b></a>`).join(" · ")}</li>`:"";
+  set(lights,shown.map(([id,name])=>{const n=have?lv(id):0,t=lvl(id),prev=Number(t.prev)||0;
     const dir=prev&&prev!==n?(n>prev?"up":"down"):"";const days=daysSince(t.changedAt||levelNotes?.[id]?.since);const driver=have?stripDriver(id,n):"";
     const arrow=dir?`<span class="ts-dir ts-${dir}" aria-hidden="true">${dir==="up"?"▲":"▼"}</span>`:"";
     const held=days==null?"":days<1?"changed today":`${days} ${days===1?"day":"days"} at this level`;
     return `<li class="ts-th"><a class="ts-light" href="#theatres/${id}" aria-label="${esc(name)}: ${have?`level ${n}, ${RN[n]}${dir?`, ${dir==="up"?"up":"down"} from ${prev}`:""}${held?", "+held:""}`:"level unavailable"}"><i style="background:${have&&n?RC[n]:"var(--mute)"}"></i><span class="ts-name">${esc(name)}</span> <b>${have?n:"–"}</b>${have?` <span class="ts-word">${esc(RN[n])}</span>${arrow}`:""}</a>${held?`<small class="ts-held">${esc(held)}</small>`:""}${driver?`<small class="ts-driver">${esc(driver)}</small>`:""}</li>`}).join("")+
-    (snapStale?`<li class="ts-stale" role="status">Levels out of date, last updated ${esc(fmtD(snapAsOf))}</li>`:""));
+    stillHtml+(snapStale?`<li class="ts-stale" role="status">Levels out of date, last updated ${esc(fmtD(snapAsOf))}</li>`:""));
   const r=brentRef(),brentStale=r&&window.MenaProv?.stale("markets",r.date)==="dated";
   set(brent,`<button type="button" class="ts-btn" data-kpi="brent" aria-label="Brent spot${r?` ${r.text} per barrel, ${r.label}, ${fmtD(r.date)}`:" unavailable"}. Open chart."><span class="ts-k">Brent spot</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small></button>${brentStale?' <span class="ts-stale" role="status">Out of date</span>':""}`);
   const c=lastMaterialChange(),loaded=changeFeed!=null;
@@ -3586,15 +3600,31 @@ function renderTodayStrip(){
 /* The Gulf in 60 seconds: the three most consequential developments for Gulf readers (by the collector's ranking, which
    weighs severity, Gulf exposure and corroboration), the risk-level picture, and the oil price, in five plain lines. */
 function brentMove(){const pts=arr(fiscalBrent?.points);if(pts.length<2)return null;const [d1,v1]=pts[pts.length-1],[,v0]=pts[pts.length-2];if(!Number.isFinite(v1)||!Number.isFinite(v0)||!v0)return null;return {date:d1,value:v1,pct:(v1-v0)/v0*100}}
+/* The brief's three developments. Today's other sections leave these out, so no headline is shown twice. */
+function g60Rows(){
+  const source=window.MenaEvents;if(!source?.ready())return [];
+  const ranked=source.gulfFirst?source.gulfFirst(source.latest()):source.latest();
+  const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
+  return source.distinctRows?source.distinctRows(recent,3):recent.slice(0,3);
+}
+/* Selecting a development highlights its geography on the compact map beside the brief. */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-g60-theatre]");if(!b)return;
+  const t=TM[b.dataset.g60Theatre];if(!t)return;const on=b.getAttribute("aria-pressed")!=="true";
+  document.querySelectorAll("[data-g60-theatre]").forEach(x=>{x.setAttribute("aria-pressed","false");x.closest(".g60-dev")?.classList.remove("is-selected")});
+  if(on){b.setAttribute("aria-pressed","true");b.closest(".g60-dev")?.classList.add("is-selected")}
+  const scope={hormuz:"hormuz",redsea:"redsea",horn:"redsea"}[t[0]]||"all";
+  document.querySelector(`[data-watch-scope="${on?scope:"all"}"]`)?.click();
+  const shown=on&&window.menaMapFocus?.(t[3],t[0]==="hormuz"?6:5);
+  const hint=$("g60Hint");if(hint)hint.textContent=on?(shown?`Showing ${t[1]} on the map.`:`${t[1]}: the map is still loading.`):"Select a development to see where it is on the map.";
+});
 function renderGulf60(){
   const list=$("g60List");if(!list)return;
   const source=window.MenaEvents;const lines=[];
-  const ranked=source?.ready()?(source.gulfFirst?source.gulfFirst(source.latest()):source.latest()):[];
-  const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
-  for(const row of (source?.distinctRows?source.distinctRows(recent,3):recent.slice(0,3))){
+  for(const row of g60Rows()){
     const href=source.coverageHref(row)||"#wires";const topic=topicLabel(row.tag);
     const exp=row.exposure==="gulf-direct"?"Gulf":row.exposure==="gulf-transmission"?"Knock-on":"";
-    lines.push(`<li><span class="g60-k">${esc(exp?exp+" · "+topic:topic)}</span><a href="${esc(href)}">${esc(row.title)}</a> <span class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}<time datetime="${esc(row.last)}">${esc(fmtAgo(row.last))}</time></span></li>`);
+    const place=TM[row.theatre],pin=place?`<button type="button" class="g60-pin" data-g60-theatre="${esc(row.theatre)}" aria-pressed="false" aria-label="Show ${esc(place[1])} on the map">Map</button>`:"";
+    lines.push(`<li class="g60-dev" data-theatre="${esc(row.theatre||"")}"><span class="g60-k">${esc(exp?exp+" · "+topic:topic)}</span><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a> <span class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}<time datetime="${esc(row.last)}">${esc(fmtAgo(row.last))}</time>${pin}</span></li>`);
   }
   if(snap?.theatres){
     const moved=STRIP_THEATRES.map(([id,name])=>({id,name,n:lv(id),prev:Number(lvl(id).prev)||0,at:lvl(id).changedAt})).filter(x=>x.prev&&x.prev!==x.n&&daysSince(x.at)!=null&&daysSince(x.at)<=7);

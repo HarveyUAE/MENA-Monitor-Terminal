@@ -392,7 +392,8 @@
     /* watchlist boost */
     for (const item of items) item.watch = watchHit(item);
     const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
-    items.sort((a, b) => b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs));
+    /* One chronological log: what became known, newest first. Severity and the watchlist break ties only. */
+    items.sort((a, b) => Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs) || b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9));
     return { items, cutoff, reviewedAt };
   }
 
