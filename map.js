@@ -40,14 +40,15 @@
     ["maghreb", "Maghreb", [[-14, 26], [15, 38]]], ["horn", "Horn of Africa", [[34, -1], [53, 18]]],
   ];
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
-  const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Regulation:"#26a69a", Diplomacy:"#66bb6a", Markets:"#ffd54f"};
+  const TAG_COLORS = {Conflict:"#ef5350", Shipping:"#29b6f6", Energy:"#ffa726", Sanctions:"#ab47bc", Regulation:"#26a69a", Diplomacy:"#66bb6a", Politics:"#66bb6a", Negotiations:"#66bb6a", Humanitarian:"#8d6e63", Other:"#90a4ae", Markets:"#ffd54f"};
 
   // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
   const LAYERS = [
     ["risk", "Intelligence", "Country risk score", "#e57373", "fill"],
     ["maritime", "Intelligence", "Maritime incidents", "#00e5ff", "point"],
     // Regulation is excluded from the wire feed (see README), so it gets no layer of its own.
-    ...Object.entries(TAG_COLORS).filter(([tag]) => tag !== "Regulation").map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", tag, color, "wire"]),
+    // "Diplomacy" is the old default topic; its reports now draw on the Politics layer.
+    ...Object.entries(TAG_COLORS).filter(([tag]) => tag !== "Regulation" && tag !== "Diplomacy").map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", window.MenaTopicLabel?.(tag) || tag, color, "wire"]),
     ["outages", "Infrastructure", "Internet outages (Cloudflare Radar)", "#7c4dff", "point", "worker"],
     ["chokepoints", "Infrastructure", "Chokepoints", "#fdd835", "point"],
     ["energy", "Infrastructure", "Energy terminals", "#ff9800", "point"],
@@ -238,7 +239,8 @@
   }
   function groupWire(reports) {
     const groups = new Map();
-    for (const report of reports) {
+    for (let report of reports) {
+      if (report.tag === "Diplomacy" || !report.tag) report = {...report, tag: report.tag ? "Politics" : "Other"};
       if (!window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
       const time = Date.parse(report.publishedAt || report.t);
       if (!Number.isFinite(time)) continue;
@@ -258,7 +260,7 @@
         return [{
           id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
           source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
-          publishedAt:time, tag:report.tag, grade:report.grade,
+          publishedAt:time, tag:report.tag, grade:report.grade, severity:Math.max(...group.map(row => Number(row.report.severity) || 0)),
           where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
           reports:group.length, theatre:report.theatre, materialAt:Math.max(0, ...materialTimes),
           firstMaterialAt:Math.min(...materialTimes),
@@ -467,7 +469,8 @@
   // Aircraft are current positions, so the time window does not apply to them.
   const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
   function visibleWire() {
-    const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i));
+    // The small Today map shows severity 3 and up, so it carries consequences rather than every headline.
+    const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i) && (!compact() || !i.severity || i.severity >= 3));
     if (state.preset !== "default") return eligible;
     const picked = [], byTheatre = new Map();
     for (const item of eligible.filter(i => i.materialAt && inWindow({time:i.materialAt})).sort((a, b) => b.materialAt - a.materialAt)) {
@@ -584,7 +587,7 @@
     add("natural", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
     map.addLayer({id:"natural", type:"circle", source:"natural", paint:{"circle-radius":5, "circle-color":"#ff8a65", "circle-stroke-color":"#bf360c", "circle-stroke-width":1}});
     // Clusters count each tag so the bubble can take the colour of its dominant tag.
-    const wireTags = Object.keys(TAG_COLORS).filter(t => t !== "Regulation");
+    const wireTags = Object.keys(TAG_COLORS).filter(t => t !== "Regulation" && t !== "Diplomacy");
     const clusterProperties = Object.fromEntries(wireTags.map(t => ["n_" + t, ["+", ["case", ["==", ["get", "tag"], t], 1, 0]]]));
     const dominant = wireTags.reduce((expr, t) => [...expr, ["all", ...wireTags.filter(o => o !== t).map(o => [">=", ["get", "n_" + t], ["get", "n_" + o]])], TAG_COLORS[t]], ["case"]).concat(["#ef5350"]);
     add("wire", {type:"geojson", data:{type:"FeatureCollection", features:[]}, cluster:true, clusterRadius:38, clusterMaxZoom:7, clusterProperties});
@@ -699,7 +702,7 @@
     }
     if (item) {
       const url = safeUrl(item.url), coverage = coverageHref(item);
-      return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(item.tag)}</div>
+      return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(window.MenaTopicLabel?.(item.tag) || item.tag)}</div>
         <b>${esc(item.title)}</b>
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
         <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>

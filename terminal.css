@@ -529,7 +529,8 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
   align-items: stretch;
 }
 .today-utility { align-items: start; }
-.today-hero { grid-template-areas: "lead map" "more map"; grid-template-rows: auto 1fr; align-items: start; }
+/* The map sits below the stories and the levels, so the top of Today is reading, not a picture. */
+.today-hero { grid-template-areas: "lead more"; grid-template-rows: auto; align-items: start; }
 .today-hero > .card, .today-utility > .card { margin: 0; min-width: 0; }
 .today-briefing { grid-area: lead; }
 .today-map { grid-area: map; display: flex; flex-direction: column; }
@@ -720,7 +721,7 @@ li.ts-stale { align-self: center; }
 .my-menu > summary { display: inline-flex; align-items: center; gap: 5px; }
 @media (max-width: 760px) {
   .today-hero, .today-utility, .today-grid { grid-template-columns: minmax(0, 1fr); gap: var(--desk-gap); }
-  .today-hero { grid-template-areas: "lead" "map" "more"; grid-template-rows: auto; }
+  .today-hero { grid-template-areas: "lead" "more"; grid-template-rows: auto; }
   .today-head > div { display: grid; min-block-size: 46px; }
   .today-map { --watch-map-height: clamp(175px, 58vw, 260px); }
   .today-map-filter .watch-scopes { flex-basis: 220px; }
@@ -893,3 +894,37 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .be-row { grid-template-columns: 7.5rem minmax(0, 1fr) 11rem; }
 @media (max-width: 760px) { .today-status.today-trust { block-size: 28px; min-block-size: 28px; align-items: center; overflow-y: hidden; } }
 .ts-box { position: fixed; inset: auto 12px 12px auto; z-index: 60; }
+
+/* The Gulf in 60 seconds: five plain lines at the top of Today. */
+.today-g60 { padding-block-end: 6px; }
+.g60 { list-style: none; margin: 0; padding: 0 var(--desk-inset); counter-reset: g60; }
+.g60 li { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; gap: 2px 14px; align-items: baseline; padding: 7px 0; border-block-start: 1px solid var(--line); }
+.g60 li:first-child { border-block-start: 0; }
+.g60 li.empty { display: block; color: var(--mute); }
+.g60 a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.g60 a:hover { text-decoration: underline; text-underline-offset: .14em; }
+.g60-k { color: var(--mute); font-weight: 650; font-size: var(--label-size, .6875rem); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); }
+.g60-m { grid-column: 2; display: inline-flex; flex-wrap: wrap; gap: 0 10px; color: var(--mute); font-size: var(--fs-sm, 12px); }
+.g60-asof { margin-inline-start: auto; color: var(--mute); font-size: var(--fs-sm, 12px); }
+@media (max-width: 560px) { .g60 li { grid-template-columns: 1fr; } .g60-m { grid-column: 1; } }
+
+/* Named theatre strip: level word, direction, days at level and the driver. */
+.ts-lights { align-items: stretch; gap: 6px 22px; }
+.ts-th { display: flex; flex-direction: column; max-inline-size: 22rem; }
+.ts-th .ts-name { color: var(--ink); font-weight: 600; }
+.ts-th .ts-word { color: var(--ink2, var(--ink)); }
+.ts-dir { font-size: .75em; }
+.ts-dir.ts-up { color: var(--bad, #8c2d1e); }
+.ts-dir.ts-down { color: var(--good, #2f6b45); }
+.ts-held, .ts-driver { color: var(--mute); font-size: var(--fs-sm, 12px); line-height: 1.35; padding-inline-start: 16px; }
+.ts-driver { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Evidence in plain words, in place of the A-F grade codes. */
+.ev-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: var(--fs-sm, 12px); color: var(--mute); }
+.ev-chip::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; opacity: .55; }
+.ev-chip.ev-confirmed { color: var(--ink); }
+.ev-chip.ev-confirmed::before { background: var(--good, #2f6b45); opacity: 1; }
+.ev-chip.ev-claimed { color: var(--amber, #8a5a00); }
+.age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: var(--amber, #8a5a00); font-weight: 650; font-size: var(--fs-xs, 11px); }
+.today-map-row { margin-block-end: var(--desk-gap); }
+.today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
