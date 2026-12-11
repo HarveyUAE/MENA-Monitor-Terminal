@@ -606,7 +606,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261211i">
+<link rel="stylesheet" href="terminal.css?v=20261211n">
 <link rel="stylesheet" href="overlays.css?v=20261210d">
 <link rel="stylesheet" href="reading.css?v=20261211d">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
@@ -708,6 +708,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="today-viz">
     <section class="card today-markets" data-desk="snapshot" aria-labelledby="todayMkTitle">
       <div class="today-section-head"><h2 id="todayMkTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets</a></div>
+      <p class="mk-note" id="todayMkNote"></p>
       <ul class="mk-strip" id="todayMk" aria-busy="true"><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li></ul>
       <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
     </section>
@@ -1543,6 +1544,28 @@ function marketTiming(x){
   const dates=arr(x.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}(?:-\d{2})?$/.test(d)).sort();
   return dates.length?"Last chart point "+(dates.at(-1).length===7?fmtP(dates.at(-1)):fmtD(dates.at(-1))):"Observation date unavailable";
 }
+/* What a headline market figure rests on, shown on its face rather than in a tooltip: the day (or month) it was observed,
+   who published it, the reading its change is measured against, and, when it is older than the site's last refresh, that it
+   is the latest available and why. A monthly or weekly series is named as such so an old date does not read as a fault. */
+const MK_LAG_WHY={brent:"EIA posts the daily spot price a few days late",jkm:"Published as a weekly survey",hormuz:"Counted monthly",strikes:"Counted monthly",egp:"No newer rate reported",irr:"No newer open-market rate reported",warrisk:"No newer quotes reported"};
+const mkShortSource=s=>{let t=String(s||"").split(/[;(]/)[0].trim();if(t.length>30)t=t.replace(/\s+via\s+.*/i,"");return t.length>30?t.slice(0,30).replace(/\s+\S*$/,""):t};
+function mkFacts(x,refreshAt){
+  const pts=arr(x?.spark).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[p?.date,Number(p?.v)]).filter(p=>typeof p[0]==="string"&&isFinite(p[1])).sort((a,b)=>String(a[0]).localeCompare(b[0]));
+  const declared=x?.observedAt||x?.quoteDate||x?.asOf||x?.date;
+  const obs=String(declared||pts.at(-1)?.[0]||"").slice(0,10);
+  const monthly=/^\d{4}-\d{2}$/.test(obs);
+  const obsText=obs?(monthly?ptDate(obs)+" (monthly)":ptDate(obs)):"";
+  const prev=pts.length>=2?pts.at(-2):null;
+  const refreshed=refreshAt||snap?.updated;
+  const obsEnd=window.MenaProv?MenaProv.toMs(obs):Date.parse(obs.length===10?obs+"T23:59:59Z":obs);
+  const refMs=Date.parse(refreshed||"");
+  const lagDays=isFinite(obsEnd)&&isFinite(refMs)?Math.floor((refMs-obsEnd)/864e5):null;
+  const behind=lagDays!=null&&lagDays>=1;
+  const why=x?.id==="brent"&&!/EIA/.test(x?.source||"")?"No newer settle reported":MK_LAG_WHY[x?.id]||"No newer reading published";
+  const lag=behind?`Latest available. ${why}; the site refreshed ${ptDate(String(refreshed).slice(0,10))}.`:"";
+  return {pts,obs,obsText,monthly,prev,source:mkShortSource(x?.source),fullSource:x?.source||"",behind,lag,lagShort:behind?"latest available":"",
+    baseline:prev?`vs ${ptDate(prev[0])} reading`:"no earlier reading"};
+}
 function deskMark(x){
   const dates=arr(x?.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
   const value=parseFloat(String(x?.value).replace(/,/g,""));
@@ -1584,10 +1607,10 @@ function renderWatchMarkets(kpis){
   const stl=x=>window.MenaProv?MenaProv.stale("markets",obsDate(x)):"fresh";
   el.innerHTML=rows.length?rows.map(x=>`<li><button type="button" data-kpi="${esc(x.id)}" data-stale="${stl(x)}" title="${esc(x.label+" · "+(x.source||"")+" · "+marketTiming(x))}">
     <span>${esc(KSHORT[x.id])}</span><strong>${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
-    <small class="watch-observed">${esc(marketTiming(x))}${x.id==="brent"&&x.source?" · "+esc(x.source):""}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
+    <small class="watch-observed">${(f=>esc([f.obsText?"Observed "+f.obsText:marketTiming(x),f.source,f.lagShort].filter(Boolean).join(" · ")))(mkFacts(x))}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
 }
 
-function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);$('soWhat').innerHTML=arr(snap?.soWhat).slice(0,4).map(x=>`<li class="alrt"><span class="pill" style="--c:var(--data)">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" title="${esc(x.label+" · "+marketTiming(x)+(x.id==="brent"?" · "+x.source:""))}" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span></div>`).join(""):`<p class="empty">No indicators yet.</p>`}
+function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);$('soWhat').innerHTML=arr(snap?.soWhat).slice(0,4).map(x=>`<li class="alrt"><span class="pill" style="--c:var(--data)">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" title="${esc(x.label+" · "+marketTiming(x)+(x.id==="brent"?" · "+x.source:""))}" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span>${(f=>`<small class="kpi-obs">${esc([f.obsText||"Date unavailable",f.source].filter(Boolean).join(" · "))}${f.behind?`<span class="kpi-lag" title="${esc(f.lag)}"> · latest available</span>`:""}</small>`)(mkFacts(x))}</div>`).join(""):`<p class="empty">No indicators yet.</p>`}
 /* ---------- landing severity strip ---------- */
 const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
@@ -1638,15 +1661,17 @@ function renderTodayMarkets(){const el=$("todayMk");if(!el)return;
   el.innerHTML=rows.length?rows.map(x=>{
     const pts=arr(x.spark).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[p?.date,Number(p?.v)]).filter(p=>isFinite(p[1])),last=pts.at(-1),prev=pts.at(-2);
     const ch=last&&prev&&prev[1]?(last[1]-prev[1])/Math.abs(prev[1])*100:null,glyph=ch==null?"":ch>0.05?"▲":ch<-0.05?"▼":"■";
-    const when=ptDate(last?.[0])||marketTiming(x).replace(/^(Last chart point|Observed) /,"");
-    const basis=when+(x.source?" · "+x.source:"");
+    const f=mkFacts(x);
+    const basis=[f.obsText?"Observed "+f.obsText:"Observation date unavailable",f.source].filter(Boolean).join(" · ");
     const stl=window.MenaProv?MenaProv.stale("markets",String(x.observedAt||x.quoteDate||last?.[0]||"")):"fresh";
     const range=pts.length>=3?`, ${pts.length} readings from ${ptDate(pts[0][0])} to ${ptDate(last[0])}`:"";
-    const cl=ch==null?"":`${glyph} ${Math.abs(ch)<10?Math.abs(ch).toFixed(1):Math.round(Math.abs(ch))}% vs ${ptDate(prev[0])}`;
-    return `<li><button type="button" class="mk-tile" data-kpi="${esc(x.id)}" data-stale="${stl}" aria-label="${esc(`${MK_LAB[x.id]||x.label}: ${x.value} ${x.unit||""}. ${cl?cl+". ":""}${basis}${range}. Open chart.`)}" title="${esc(basis)}">
+    const cl=ch==null?"No earlier reading to compare":`${glyph} ${Math.abs(ch)<10?Math.abs(ch).toFixed(1):Math.round(Math.abs(ch))}% ${f.baseline}`;
+    return `<li><button type="button" class="mk-tile" data-kpi="${esc(x.id)}" data-stale="${stl}" aria-label="${esc(`${MK_LAB[x.id]||x.label}: ${x.value} ${x.unit||""}. ${cl}. ${basis}${range}. ${f.lag}Open chart.`)}" title="${esc([basis,f.fullSource!==f.source?f.fullSource:"",f.lag].filter(Boolean).join(" · "))}">
       <span class="lab">${esc(MK_LAB[x.id]||x.label)}</span><strong class="num">${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
       ${pts.length>=3?sparkSvg(pts,"neutral",x.id):'<span class="spark spark-na" aria-hidden="true"></span>'}
-      <small class="mk-chg">${esc(cl)}</small></button></li>`}).join(""):'<li class="empty">No indicators available.</li>';
+      <small class="mk-chg">${esc(cl)}</small>
+      <small class="mk-basis">${esc(basis)}</small>${f.behind?`<small class="mk-lag">${esc(f.lag)}</small>`:""}</button></li>`}).join(""):'<li class="empty">No indicators available.</li>';
+  const note=$("todayMkNote");if(note)note.textContent=snap?.updated?`Site refreshed ${ptDate(String(snap.updated).slice(0,10))}. Each figure shows the day it was observed and the reading its change is measured against.`:"";
   el.removeAttribute("aria-busy")}
 const LADDER_NAMES=[["hormuz","Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez"]];
 function renderLadder(){const el=$("todayLadder");if(!el)return;const C=snap?.chokepoints||{};
@@ -2324,7 +2349,7 @@ function renderMarkets(){
       const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
       const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button></th>
-        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?" · older close":""}</small>`:""}</td>
+        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?` · latest close available, newest in this table ${esc(fmtP(latestEquityDate()))}`:""}</small>`:""}</td>
         <td class="num">${pct(move)}${base?`<small>${esc(fmtP(base[0]))}</small>`:""}</td></tr>`;
     }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";

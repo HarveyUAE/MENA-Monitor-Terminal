@@ -58,7 +58,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       color: getComputedStyle(b.querySelector('.mk-chg')).color, ink: getComputedStyle(b).color, aria: b.getAttribute('aria-label'),
     })));
     check(M.length === 6, `${name}: six market tiles (${M.length})`);
-    check(M.every(t => t.basisEl === 0), `${name}: tiles show no visible basis line`);
+    check(M.every(t => t.basisEl === 1) && M.every(t => / vs .+ reading|No earlier reading/.test(t.chg)), `${name}: every tile shows its observation date, source and baseline on its face (${M.map(t => t.chg).join(' | ')})`);
     const brent = M.find(t => t.id === 'brent');
     check(brent?.spark && /EIA via FRED/.test(brent.basis) && /\b\d{1,2} [A-Z][a-z]{2}\b/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
     check(!M.some(t => /desk mark|futures/i.test(t.aria + t.basis)), `${name}: no second, desk-mark Brent figure on Today`);
