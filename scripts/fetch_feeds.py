@@ -280,7 +280,35 @@ def reader_safe_title(title):
     return bool(title and not NON_ENGLISH_SCRIPT.search(title) and not SPONSORED.search(title))
 
 
-SPONSORED = re.compile(r"\b(?:sponsored content|sponsored|advertorial|partner content)\s*$", re.I)
+SPONSORED = re.compile(
+    r"\b(?:sponsored content|sponsored|advertorial|partner content|paid (?:post|content))\s*$"
+    r"|\s[-|\u2013\u2014:]\s*(?:sponsored|advertising|advertorial|partner content|paid (?:post|content))\b", re.I)
+
+# Explainers, profiles, obituaries, heritage, holiday features and newsletters are not news events. They are dropped
+# from the wire (think-tank and analysis items keep their own question headlines; see wire_noise).
+WIRE_NOISE = re.compile(
+    r"^(?:what (?:is|are|was|we know)|who (?:is|are|was)|explainer|explained|profile|obituary|in (?:pictures|photos)|"
+    r"watch|video|listen|podcast|quiz|timeline)\b[:\s]"
+    r"|\b(?:what to know|all you need to know|everything (?:you need to|we) know|what we know(?: so far)?|explained)\s*[:?.]?\s*$"
+    r"|^FirstFT\b|\bnewsletter\b|^(?:world )?news in brief\b|^(?:morning|evening|weekend|daily) (?:brief|briefing|edition)\b"
+    r"|\b(?:unearthed|archaeolog\w*|excavat\w*|medieval|ancient (?:city|tomb|temple|church|site)|fossils?)\b"
+    r"|\b(?:hanukkah|christmas (?:tree|market|lights?|eve)|diwali|candle[- ]lightings?)\b"
+    r"|\b(?:flying taxis?|air taxis?)\b|\bmilitary spectacle\b",
+    re.I)
+OBITUARY = re.compile(r"\b(?:dies|died|passes away|passed away|laid to rest)\b", re.I)
+
+
+def wire_noise(title, label=""):
+    """True for a headline that is a feature rather than an event: explainers, profiles, obituaries, heritage,
+    holiday pieces and newsletters. Question headlines are dropped too, except from analysis and official sources."""
+    t = (title or "").strip()
+    if not t:
+        return True
+    if WIRE_NOISE.search(t):
+        return True
+    if OBITUARY.search(t) and not STRONG.search(t):
+        return True
+    return t.endswith("?") and label not in ("analysis", "official")
 
 
 # Country, institution and actor names only. A Gulf city name or the bare word "Gulf" is not relevance on its own
@@ -298,7 +326,7 @@ def infrastructure_decision(title):
 
 
 def report_tag(title, desc):
-    return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Diplomacy")
+    return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Other")
 
 
 # The terminal is English reader-facing. We do not machine-translate a headline:
@@ -337,13 +365,18 @@ THEATRES = [
     # A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
     ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
 ]
+# Topic tags. Internal keys stay stable for stored data; the front end shows Conflict as Security, Shipping as
+# Maritime and Markets as Macro and markets. There is no catch-all: an item that fits no topic is "Other" and the
+# Signal view leaves it out.
 TAGS = [
-    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|smuggl\w*|famine|hunger)\b"),
+    ("Conflict", r"\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|air defen[cs]e\w*)\b"),
     ("Shipping", r"\b(tanker\w*|shipping|vessel\w*|freight|port\b|ports\b|ships?\b|maritime|container\w*|transits?|transiting|rerout\w*|war-risk|convoy|escort)\b"),
     ("Sanctions", r"\b(sanction\w*|OFAC|OFSI|blockade|Treasury|designat\w*|embargo|export control\w*|blacklist\w*|asset freeze|shadow bank\w*|illicit financ\w*|general licen[cs]e|sanctions evasion)\b"),
     ("Energy", r"\b(oil\b|gas\b|LNG|refiner\w*|OPEC\+?|crude|Brent|Aramco|ADNOC|Sonatrach|pipeline\w*|energy|petrochemical\w*|barrels|mb/d|quota)\b"),
     ("Markets", r"\b(stock\w*|bond\w*|sukuk|IPO\w*|bank\w*|econom\w*|GDP|inflation|currency|devaluat\w*|reserves|deficit|debt|CDS|rating\w*|IMF|invest\w*|fund\w*|SWF|PIF|Mubadala|ADIA|QIA|Tadawul|ADX|DFM|market\w*|budget|fiscal|deal\w*|billion|million|capital controls?|trade agreement|tariffs?|foreign ownership|financial free zones?|interest rates?|rate (?:hikes?|cuts?)|borrowing costs)\b"),
-    ("Diplomacy", r"\b(talks|ceasefire|minister\w*|summit|negotiat\w*|envoy|mediat\w*|truce|diplomat\w*|embassy|ambassador|treaty|accord|UN\b|United Nations|coalition|election\w*|parliament|court|ruling)\b"),
+    ("Humanitarian", r"\b(famine|hunger|starv\w*|displace\w*|refugee\w*|humanitarian|aid (?:trucks?|convoys?|access|agenc\w*)|flood\w*|cholera|malnutrition|evacuees)\b"),
+    ("Negotiations", r"\b(talks|ceasefire|negotiat\w*|envoy|mediat\w*|truce|summit|accord|treaty|peace (?:plan|deal|process)|deal (?:on|with))\b"),
+    ("Politics", r"\b(minister\w*|diplomat\w*|embassy|ambassador|UN\b|United Nations|coalition|election\w*|parliament|Knesset|court|ruling|cabinet|government|president|prime minister|crown prince|emir|king|protest\w*|confidence vote|legal status|deport\w*|visa\w*)\b"),
 ]
 
 
@@ -519,6 +552,15 @@ def classify_theatre(title, desc):
     return "opec" if re.search(r"\b(oil|crude|LNG|OPEC\+?|Brent)\b", title, re.I) else "gulf"
 
 
+def theatre_matched(title, desc=""):
+    """True when a theatre rule matched the headline (or, as classify_theatre allows, the summary). False means the
+    theatre is the Gulf fallback and must not count as Gulf exposure."""
+    if classify_scored(title, "", THEATRES, ""):
+        return True
+    return bool(classify_scored("", desc, THEATRES, "")) and bool(
+        STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title))
+
+
 def fetch(url, timeout=25):
     """Download a feed or page: public http(s) hosts only (also across redirects), size capped before and after decompression."""
     return fetch_bytes(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip, deflate",
@@ -605,6 +647,23 @@ def clean(s, n, ellipsis=False):
 FEED_BOILERPLATE = re.compile(r"For (?:all )?the latest (?:headlines|updates)[^.]{0,80}?(?:follow our|visit our)[^.]{0,80}\.", re.I)
 
 
+# Publisher furniture that is not a summary: video timestamps, newsletter blurbs, sign-up prompts.
+JUNK_SUMMARY = re.compile(
+    r"^source:\s.{0,60}\b\d{1,2}:\d{2}\s*$|\bnewsletter\b|^also in today|\bsign up\b|\bget caught up\b|\bsubscribe\b|"
+    r"\bclick here\b|^read more\b|^(?:watch|listen)\b|\ball rights reserved\b|^\W*$", re.I)
+
+
+def usable_summary(text, title=""):
+    """Return the summary only when it adds something: not junk, at least six words, and not just the headline again."""
+    s = (text or "").strip()
+    if not s or JUNK_SUMMARY.search(s) or len(s.split()) < 6:
+        return ""
+    words, head = title_tokens(s), title_tokens(title or "")
+    if words and head and len(words - head) < 3:
+        return ""
+    return s
+
+
 def clean_summary(raw, title, n=300):
     s = clean(raw, 1200)
     if not s:
@@ -625,7 +684,7 @@ def clean_summary(raw, title, n=300):
     if title and s.lower().startswith(title.lower()):
         s = s[len(title) :].lstrip(" :-–—")
     s = FEED_BOILERPLATE.sub(" ", s).strip()
-    return clean(s, n, ellipsis=True)
+    return usable_summary(clean(s, n, ellipsis=True), title)
 
 
 LIVE_COVERAGE_PATH = re.compile(r"/live(?:/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)", re.I)
@@ -770,7 +829,7 @@ def collect(now, health):
                     gr = RELIABLE.get(src_base, "C3")
                     lab = "analysis" if label == "analysis" else gn_label(src_base)
                     src = src_base + " (via Google News)"
-                if not reader_safe_title(title) or not editorial_keep(title, src):
+                if not reader_safe_title(title) or not editorial_keep(title, src) or wire_noise(title, lab):
                     continue
                 # The title must name the region (or a global energy driver) and clear the topic score.
                 if not relevance_keep(title, src, it.get("link", ""), desc, lab):
@@ -1085,13 +1144,14 @@ MATERIAL_KINDS = {
     "rate-decision": "Rate decision",
     "sanctions": "Sanctions",
 }
-DESIGNATION = re.compile(r"\b(?:sanctions|sanctioned|imposes? (?:new )?sanctions|designat(?:es|ed|ion|ions)|blacklist(?:s|ed)|asset freeze|OFAC|OFSI)\b", re.I)
+DESIGNATION = re.compile(r"\b(?:sanctions|sanctioned|imposes? (?:new )?sanctions|(?<!status )designat(?:es|ed|ion|ions)|blacklist(?:s|ed)|asset freeze|OFAC|OFSI)\b", re.I)
 FORWARD_LOOKING = re.compile(r"\b(?:to sanction|to designate|plans?|considers?|weighs?|could|would|may|might|threatens?|calls? for|urges?)\b", re.I)
 
 
-def material_kind(members, countries, theatre, tag_, sev, profile):
+def material_kind(members, countries, theatre, tag_, sev, profile, lead=None):
     """Classify a clustered event as material for the terminal's readers, or return None.
-    A material event needs an A or B grade report, or two independent newsrooms."""
+    A material event needs an A or B grade report, or two independent newsrooms. The label describes the story the
+    reader sees, so the kinetic and designation tests read the lead headline when one is given."""
     if profile and profile.get("type") == "rate-decision":
         if profile.get("stage") == "reported-result" and profile.get("subject") in RATE_SUBJECTS:
             return "rate-decision"
@@ -1100,11 +1160,14 @@ def material_kind(members, countries, theatre, tag_, sev, profile):
     titles = [m.get("title", "") for m in reported]
     if not titles:
         return None
+    if lead is not None:
+        titles = [lead.get("title", "")]
     gcc = bool(GCC_STATES.intersection(countries))
     kinetic = any(re.search(r"\b" + KINETIC + r"\b", t, re.I) for t in titles)
     if gcc and sev >= 3 and kinetic and tag_ == "Conflict":
         return "gcc-security"
-    if sev >= 4 and (theatre in {"hormuz", "redsea", "opec"} or tag_ in {"Shipping", "Energy"}):
+    if sev >= 4 and (theatre in {"hormuz", "redsea", "opec"} or tag_ in {"Shipping", "Energy"}) and (
+            lead is None or ENERGY_OR_SHIPPING.search(titles[0]) or kinetic):
         return "shipping-energy"
     if tag_ == "Sanctions" and sev >= 3 and (gcc or "IR" in countries) and any(
             DESIGNATION.search(t) and not FORWARD_LOOKING.search(t) for t in titles):
@@ -1121,6 +1184,39 @@ def touches_gulf(kind, countries, theatre, profile=None):
     if kind == "rate-decision":
         return (profile or {}).get("subject") in GCC_STATES | {"US"}
     return bool(GCC_STATES.intersection(countries)) or theatre in GULF_THEATRES
+
+
+EXPOSURE_FACTOR = {"gulf-direct": 1.35, "gulf-transmission": 1.15, "regional": 1.0}
+
+
+ENERGY_OR_SHIPPING = re.compile(r"\b(?:oil|crude|Brent|LNG|gas field|refiner\w*|pipelines?|tankers?|shipping|vessels?|freight|OPEC\+?)\b", re.I)
+
+
+def exposure_of(countries, theatre, tag_, assigned=True, title=""):
+    """How directly a story touches the Gulf: gulf-direct (GCC territory, waters or assets), gulf-transmission
+    (oil, shipping, Iran, the Red Sea route) or regional. An unmatched story's Gulf fallback theatre does not count."""
+    if GCC_STATES.intersection(countries or ()) or (assigned and theatre in {"gulf", "hormuz"}):
+        return "gulf-direct"
+    if (assigned and theatre in {"redsea", "opec", "iran"}) or tag_ in {"Energy", "Shipping"} or "IR" in (countries or ()) \
+            or ENERGY_OR_SHIPPING.search(title or ""):
+        return "gulf-transmission"
+    return "regional"
+
+
+def evidence_of(members, lead, newsrooms):
+    """Plain-language evidence for readers: Confirmed (two or more independent newsrooms including a reliable
+    non-partisan one, or an official source), Claimed (the lead is a claim, or only partisan or state media carry it)
+    or Reported. The A-F grades stay internal; they still decide leads and theatre levels."""
+    credible = [m for m in members if m.get("label") not in {"partisan", "state"}]
+    official = any(m.get("label") == "official" for m in members)
+    reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible)
+    if not credible or CLAIM.search(lead.get("title", "")):
+        status = "claimed"
+    elif official or (newsrooms >= 2 and reliable):
+        status = "confirmed"
+    else:
+        status = "reported"
+    return {"status": status, "newsrooms": newsrooms, "partisanOnly": not credible, "official": official}
 
 
 MAX_ENTITIES = 8
@@ -1233,7 +1329,7 @@ TARGET = r"(?:tankers?|vessels?|ships?|freighters?|refiner(?:y|ies)|ports?|termi
 SEVERITY_RULES = [
     (5, re.compile(r"\b(?:declares? war|declaration of war|nuclear (?:strike|weapon|test|detonat\w*)|mass[- ]casualt\w*|massacre|full[- ]scale (?:war|invasion|offensive)|invasion|coup|assassinat\w*|ceasefire (?:collapse[sd]?|breaks? down|shatter\w*)|collapse of (?:the )?(?:ceasefire|truce)|(?:strait of )?hormuz (?:closed|closure|shut)|closes? (?:the )?strait|shut(?:s|ting)? (?:the )?strait)\b", re.I)),
     (4, re.compile(r"\b" + KINETIC + r"\b.{0,70}\b" + TARGET + r"\b|\b" + TARGET + r"\b.{0,60}\b(?:struck|hit|attacked|targeted|ablaze|on fire|sunk|sinks?|explod\w*)\b|\b(?:naval )?mines?\b|\b(?:seiz(?:es|ed|ure)|hijack\w*|boarded|detained) (?:a |an |the )?(?:\w+ ){0,2}(?:tankers?|vessels?|ships?)|\b(?:closure|closes|closed|shut|shuts|halts?|halted|suspends?|suspended)\b.{0,40}\b(?:airspace|strait|canal|port|ports|terminal|pipeline|border|crossing|embassy)\b|\b(?:ceasefire|truce) (?:violat\w*|broken|breach\w*)|\bblockad\w+|\bstate of emergency\b|\bmartial law\b|\bsovereign default\b|\bdefaults? on\b|\bdevalu\w+|\bUKMTO\b.{0,60}\b(?:incident|reports?|advis\w+)\b|\bexecut(?:es|ed|ion)\b|\bdowned? (?:a |an )?(?:drone|aircraft|jet|plane|helicopter)\b|\bnuclear (?:site|facilit\w+|enrichment|programme|program)\b.{0,40}\b(?:strike|attack|hit)\b", re.I)),
-    (3, re.compile(r"\b" + KINETIC + r"\b|\b(?:killed|kills|dead|death toll|casualt\w*|wounded|injured|hostages?|abduct\w*|kidnap\w*|massacr\w*)\b|\b(?:sanctions?|sanctioned|designat(?:es|ed|ion|ions)|blacklist\w*|asset freeze|OFAC|OFSI)\b|\b(?:closed|closes|closure|shut|shuts|halted|halts|suspended|suspends|suspension|embargo|ban(?:s|ned)?)\b|\b(?:arrests?|arrested|detain\w*|crackdown|protests?|protesters|unrest|riots?|strikes? (?:by|of) workers)\b|\b(?:cuts?|raises?|hikes?|holds?|slashes?) (?:key |benchmark |policy )?(?:interest )?rates?\b|\b(?:downgrad\w+|upgrad\w+|credit rating)\b|\b(?:escalat\w+|threatens?|warns? of|retaliat\w*|incursion|offensive|evacuat\w+|mobili[sz]\w+)\b", re.I)),
+    (3, re.compile(r"\b" + KINETIC + r"\b|\b(?:killed|kills|dead|death toll|casualt\w*|wounded|injured|hostages?|abduct\w*|kidnap\w*|massacr\w*)\b|\b(?:sanctions?|sanctioned|(?<!status )designat(?:es|ed|ion|ions)|blacklist\w*|asset freeze|OFAC|OFSI)\b|\b(?:closed|closes|closure|shut|shuts|halted|halts|suspended|suspends|suspension|embargo|ban(?:s|ned)?)\b|\b(?:arrests?|arrested|detain\w*|crackdown|protests?|protesters|unrest|riots?|strikes? (?:by|of) workers)\b|\b(?:cuts?|raises?|hikes?|holds?|slashes?) (?:key |benchmark |policy )?(?:interest )?rates?\b|\b(?:downgrad\w+|upgrad\w+|credit rating)\b|\b(?:escalat\w+|threatens?|warns? of|retaliat\w*|incursion|offensive|evacuat\w+|mobili[sz]\w+)\b", re.I)),
     (2, re.compile(r"\b(?:talks|ceasefire|truce|summit|negotiat\w*|envoy|mediat\w*|diplomat\w*|minister\w*|agreement|deal|accord|treaty|visit|meets?|meeting|election\w*|parliament|budget|oil prices?|crude|Brent|OPEC\+?|IMF|sukuk|IPO|stocks?|bonds?|GDP|inflation|investment|trade|tariffs?|exports?|imports?|output|production|quota|loan|funding|aid)\b", re.I)),
 ]
 CASUALTY_COUNT = re.compile(r"\b(?:killed|kills?|dead|dies|deaths?|martyred|slain)\s+(?:at least |over |more than |nearly |about |around |some )?(\d[\d,]*)\b|\b(\d[\d,]*)\s+(?:\w+\s+){0,2}(?:killed|dead|dying|martyred|slain)\b|\btoll\b\W+(?:\w+\s+){0,3}?(\d[\d,]*)", re.I)
@@ -1258,9 +1354,38 @@ def casualty_count(text):
     return best
 
 
+# Severity reads the main clause. A trailing "despite ..." or "amid ..." clause is background, not the event:
+# "US ends legal status for Lebanese nationals despite Israeli invasion" is not an invasion story.
+SUBORDINATE = re.compile(r"\s*,?\s+(?:despite|amid|amidst|in the wake of|even as|while)\s+.*$", re.I)
+# A denial, warning, vow or appeal is a reaction to an event, not the event. It is capped at 2 when the reaction verb
+# comes before any act, unless the headline also reports a completed act ("... day after hitting a tower").
+REACTION = re.compile(
+    r"\b(?:den(?:y|ies|ied)|rejects?|dismiss(?:es|ed)?|refutes?|vows?|vowed|pledges?|warns?|warned|threatens?|threatened|"
+    r"urges?|calls? (?:for|on)|demands?)\b", re.I)
+COMPLETED_ACT = re.compile(
+    r"\b(?:after|following)\s+(?:\w+\s+){0,3}(?:hitting|striking|attacking|attacks?|strikes?|bombing|shelling|downing|killing)\b", re.I)
+CLAIM = re.compile(r"\b(?:claims?|claimed|alleges?|alleged|purportedly)\b", re.I)
+RETROSPECTIVE = re.compile(r"\b(?:grill\w*|hearing|inquiry|probe into|review into|anniversary|lawsuit|sues|sued|trial|sentenced|jailed|years? (?:in prison|for))\b", re.I)
+# Investigations of past events, revenue and cost tallies, corporate deals and opinion quotes are context, not events.
+INVESTIGATION = re.compile(r"\b(?:finds traces|investigation (?:finds|reveals)|traces of|evidence of)\b", re.I)
+TALLY = re.compile(r"\b(?:cost|deprived|cut off|halted|lost)\b.{0,40}\b(?:revenue|sales|income|exports?)\b", re.I)
+CORPORATE = re.compile(r"\b(?:sells?|sold|buys?|acquires?|acquisition|stake in|merger|IPO|listing)\b", re.I)
+OPINION = re.compile(r"\b(?:must|should|needs? to) be\b.{0,80}\bsays\b|\bsays\b.{0,80}\b(?:must|should) be\b", re.I)
+# Smuggling of goods is law enforcement; smuggling of weapons is a security story.
+GOODS_SMUGGLING = re.compile(r"\bsmuggl\w*", re.I)
+ARMS = re.compile(r"\b(?:weapons?|arms|missiles?|drones?|rockets?|explosives?|ammunition)\b", re.I)
+# An attack on Gulf territory, waters or energy assets is the core risk for this site's readers.
+GULF_TARGET = re.compile(
+    r"\b(?:Saudi\w*|Riyadh|Jeddah|Jazan|Jizan|Yanbu|Abqaiq|Ras Tanura|Dhahran|UAE|Emirat\w*|Abu Dhabi|Dubai|Fujairah|Ruwais|"
+    r"Qatar\w*|Doha|Ras Laffan|Kuwait\w*|Bahrain\w*|Manama|Oman\w*|Muscat|Duqm|Aramco|ADNOC|GCC|Gulf (?:states|shipping|waters))\b", re.I)
+
+
 def severity_of(title, summary="", theatre="", label="", gr=""):
-    """Rule-table severity 1-5. The headline sets the level; commentary and think-tank pieces are capped at 2."""
-    text = title or ""
+    """Rule-table severity 1-5 by consequence. The headline's main clause sets the level. Reactions (denials, vows,
+    warnings) are capped at 2, unconfirmed claims at 3, goods smuggling at 2, retrospective pieces at 3, and
+    commentary and think-tank pieces at 2. A strike on Gulf territory or Gulf energy assets is at least 4."""
+    full = title or ""
+    text = SUBORDINATE.sub("", full) or full
     level = 1
     for lv, rx in SEVERITY_RULES:
         if rx.search(text):
@@ -1275,6 +1400,23 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = max(level, 3)
     if RATE_MOVE.search(text):
         level = max(level, 3)
+    kinetic = re.search(r"\b" + KINETIC + r"\b", text, re.I)
+    if kinetic and GULF_TARGET.search(text):
+        level = max(level, 4)
+    reaction = REACTION.search(text)
+    if reaction and (not kinetic or reaction.start() < kinetic.start()) and not COMPLETED_ACT.search(text) \
+            and not casualty_count(text):
+        level = min(level, 2)
+    if CLAIM.search(text) and not casualty_count(text):
+        level = min(level, 3)
+    if RETROSPECTIVE.search(text):
+        level = min(level, 3)
+    if (INVESTIGATION.search(text) or TALLY.search(text)) and not casualty_count(text):
+        level = min(level, 3)
+    if (CORPORATE.search(text) or OPINION.search(text)) and not casualty_count(text):
+        level = min(level, 2)
+    if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
+        level = min(level, 2)
     if label == "analysis" or ANALYSIS_TITLE.search(text) or (STATEMENT_ONLY.search(text) and not casualty_count(text)):
         level = min(level, 2)
     return max(1, min(5, level))
@@ -1318,9 +1460,11 @@ def _idf_table(items):
 def cluster_events(items, window_hours=30):
     """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
     same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country."""
+    kinetic = re.compile(r"\b" + KINETIC + r"\b", re.I)
     for x in items:
         x["_toks"] = title_tokens(x.get("title", ""))
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
+        x["_kin"] = bool(kinetic.search(x.get("title", "")))
     idf = _idf_table(items)
     clusters, by_story = [], {}
     for x in sorted(items, key=grade_rank):
@@ -1343,16 +1487,28 @@ def cluster_events(items, window_hours=30):
                     if abs((m["_ts"] - x["_ts"]).total_seconds()) > window_hours * 3600:
                         continue
                     shared = x["_toks"] & m["_toks"]
-                    if len(shared) < 2:
+                    same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
+                    same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
+                    # The same actor acting in the same country in the same window is one development told in
+                    # different words ("Saudi air defences down Houthi drones over Riyadh" and "Coalition intercepts
+                    # two Houthi drones launched at Riyadh"), even across theatres.
+                    shared_place = any(GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t) for t in shared)
+                    kinetic_bridge = bool(x["_kin"] and m["_kin"] and same_place and (same_actor or shared_place))
+                    topic_bridge = bool(same_actor and same_place and x.get("tag") and x.get("tag") == m.get("tag"))
+                    bridge = kinetic_bridge or topic_bridge
+                    if len(shared) < (1 if kinetic_bridge else 2):
                         continue
                     union = x["_toks"] | m["_toks"]
                     sim = sum(idf.get(t, 1.0) for t in shared) / max(sum(idf.get(t, 1.0) for t in union), 1e-9)
                     distinctive = [t for t in shared if t not in GENERIC_TOKENS]
                     # A gazetteer match bridges transliterations such as Hizbollah and Hezbollah
                     # only when the headline also shares several distinctive event terms.
-                    same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
                     threshold = 0.24 if same_actor and len(distinctive) >= 3 else 0.3
-                    if sim > best_sim and sim >= threshold and len(distinctive) >= 2:
+                    if kinetic_bridge:
+                        threshold = min(threshold, 0.1)
+                    elif topic_bridge:
+                        threshold = min(threshold, 0.2)
+                    if sim > best_sim and sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
                         best, best_sim = c, sim
             cl = best
         if cl is None:
@@ -1401,7 +1557,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             s = (m.get("source") or "").replace(gn, "")
             if s and s not in sources:
                 sources.append(s)
-        sev = max(int(m.get("severity") or 1) for m in members)
+        # Severity comes from credible reporting: a partisan, state or commentary headline cannot set it alone.
+        credible = [m for m in members if m.get("label") not in {"partisan", "state", "analysis"}] or members
+        sev = max(int(m.get("severity") or 1) for m in credible)
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
@@ -1427,14 +1585,15 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         entities = tally("entities")[:MAX_ENTITIES]
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
         tag_ = (tally("tag") or [lead.get("tag") or ""])[0]
-        material = material_kind(members, countries, theatre, tag_, sev, profile)
+        material = material_kind(members, countries, theatre, tag_, sev, profile, lead=lead)
+        assigned = any(m.get("theatreAssigned", True) for m in members)
+        exposure = exposure_of(countries, theatre, tag_, assigned, lead.get("title", ""))
         # Rate decisions are official and checkable, so a C grade local report is enough for them.
         if material and not (best <= (2 if material == "rate-decision" else 1) or diversity >= 2):
             material = None
         if material:
             score *= MATERIAL_RANK_FACTOR
-        elif GCC_STATES.intersection(countries):
-            score *= GCC_RANK_FACTOR
+        score *= EXPOSURE_FACTOR[exposure]
         mix = grade_mix(members)
         timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile else members[:6]
         event = {
@@ -1455,10 +1614,13 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "timeline": [{"t": m["t"], "source": m.get("source", "").replace(gn, ""), "grade": m.get("grade") or "C3",
                           "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
             "score": round(score, 3),
+            "exposure": exposure,
+            "evidence": evidence_of(members, lead, diversity),
         }
         if material:
             event["material"] = {"kind": material, "label": MATERIAL_KINDS[material],
-                                 "gulf": touches_gulf(material, countries, theatre, profile)}
+                                 "gulf": touches_gulf(material, countries, theatre, profile) and (assigned or bool(
+                                     GCC_STATES.intersection(countries)) or material == "rate-decision")}
         if profile:
             event["development"] = {**profile, "title": TITLES[profile["type"]]}
             clusters_by_key[event["key"]] = members
@@ -1481,6 +1643,8 @@ def enrich(items, now, gaz=None):
         x["countries"], x["entities"] = countries, entities
         x["sourceType"] = source_type(x)
         x["severity"] = severity_of(title, summary, x.get("theatre", ""), x.get("label", ""), x.get("grade", ""))
+        x["theatreAssigned"] = theatre_matched(title, summary)
+        x["exposure"] = exposure_of(countries, x.get("theatre", ""), x.get("tag", ""), x["theatreAssigned"], title)
         title_countries, _ = tag_geo(title, "", gaz)
         if profile := recognise(title, title_countries, x.get("label")):
             x["development"] = profile
@@ -1491,7 +1655,23 @@ def enrich(items, now, gaz=None):
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
+        x.pop("_kin", None)
     return events
+
+
+def tidy(items):
+    """Apply today's editorial rules to every item, including those kept from earlier runs: drop paid placements and
+    features, re-tag with the current topic rules, and blank summaries that are publisher furniture."""
+    out = []
+    for x in items:
+        title = x.get("title", "")
+        if not reader_safe_title(title) or wire_noise(title, x.get("label", "")):
+            continue
+        x["summary"] = usable_summary(x.get("summary", ""), title)
+        if x.get("auto", True):
+            x["tag"] = report_tag(title, x.get("summary", ""))
+        out.append(x)
+    return out
 
 
 def iso(now):
@@ -1516,6 +1696,7 @@ def refresh_headlines():
         item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
         and not off_topic(item.get("url", ""), item.get("title", ""))
     ]
+    items = tidy(items)
     try:
         events = enrich(items, now)
     except Exception as e:  # tagging is additive: never fail the wire because of it
@@ -1524,6 +1705,7 @@ def refresh_headlines():
         for x in items:
             x.pop("_toks", None)
             x.pop("_ts", None)
+            x.pop("_kin", None)
     checked = iso(datetime.now(timezone.utc))
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
