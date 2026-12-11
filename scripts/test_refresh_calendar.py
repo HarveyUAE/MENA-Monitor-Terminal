@@ -87,3 +87,25 @@ class CalendarTest(unittest.TestCase):
         self.assertEqual([(r["id"], r["date"]) for r in rows], [("aramco-osp-2027-02", "2027-01-05"), ("aramco-osp-2027-03", "2027-02-05")])
         self.assertTrue(all(r["status"] == "tentative" for r in rows))
         self.assertEqual(cal.aramco_osp(date(2026, 12, 5))[0]["title"], "Saudi Aramco crude prices for January")
+
+
+class RegionalFileTest(unittest.TestCase):
+    THEATRES = {"hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "syria", "opec", "iraq", "turkey", "horn",
+                "gulf", "libya", "eastmed", "nile", "maghreb"}
+
+    def test_every_hand_entered_row_is_dated_sourced_and_placed(self):
+        import json
+        rows = json.loads(cal.REGIONAL.read_text())
+        self.assertEqual(len({r["id"] for r in rows}), len(rows))
+        for row in rows:
+            with self.subTest(id=row["id"]):
+                date.fromisoformat(row["date"])
+                self.assertIn(row["status"], {"confirmed", "scheduled", "tentative"})
+                self.assertIn(row["theatre"], self.THEATRES)
+                self.assertTrue(row["url"].startswith("https://") and row["source"] and row["title"] and row["context"])
+
+    def test_sanctions_licence_expiries_are_listed(self):
+        import json
+        ids = {r["id"] for r in json.loads(cal.REGIONAL.read_text())}
+        self.assertIn("regional-ofac-gl131l-negotiations-2026-12-19", ids)
+        self.assertIn("regional-ofac-gl131l-wind-down-2027-02-20", ids)
