@@ -1588,6 +1588,12 @@ def grade_mix(members):
     return dict(sorted(counts.items()))
 
 
+# A headline that bundles several stories ("Middle East conflict: Eisenkot replaces Netanyahu as Israel PM;
+# Saudi Arabia-Houthi strikes escalate") can be filed with either story but should not be the one it leads.
+ROUNDUP_TITLE = re.compile(r";\s|\band other (?:middle east|mideast|regional|world|gulf) news\b|"
+                           r"\bnews (?:roundup|round-up|wrap)\b|,\s*(?:and\s+)?more\s*$", re.I)
+
+
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     """Top clusters by rank = severity x source diversity x recency x best grade."""
     gn = " (via Google News)"
@@ -1595,7 +1601,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     clusters_by_key = {}
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
-        lead = min(members, key=lambda m: (grade_rank(m), m["_ts"]))
+        lead = min(members, key=lambda m: (bool(ROUNDUP_TITLE.search(m.get("title", ""))), grade_rank(m), m["_ts"]))
         profile = None
         if c["identity"]:
             # A weakly sourced claim cannot replace credible live coverage on Today.
