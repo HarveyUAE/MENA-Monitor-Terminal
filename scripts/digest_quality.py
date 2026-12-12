@@ -51,6 +51,19 @@ def signatures(title):
             hits = [i for i, pat in enumerate(patterns) if re.search(r"\b(?:" + pat + r")\b", lower)]
             if len(hits) == 1:
                 facts[domain] = hits[0]
+    # Count the object of a report, not changing estimates of casualties or costs.
+    # A numbered fleet is distinct from one vessel even when every place name matches.
+    for number, unit in re.findall(
+            r"\b(\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten)\s+"
+            r"(?:(?:oil|military|commercial|cargo|passenger)\s+)?"
+            r"((?:super)?tankers?|vessels?|ships?|operations?|flights?|contracts?|agreements?)\b", lower):
+        digits = "zero one two three four five six seven eight nine ten".split()
+        quantity = str(digits.index(number)) if number in digits else number.replace(",", "")
+        kind = "vessel" if unit.endswith(("tanker","tankers","ship","ships")) else unit.rstrip("s")
+        facts["count:" + kind] = quantity
+    if re.search(r"\b(?:(?:super)?tanker|vessel|ship)\b", lower) and not re.search(
+            r"\b(?:(?:super)?tankers|vessels|ships)\b", lower):
+        facts.setdefault("count:vessel", "1")
     magnitude = re.search(r"\bmagnitude\s+(\d+(?:\.\d+)?)", lower)
     if magnitude:
         facts["magnitude"] = magnitude[1]
