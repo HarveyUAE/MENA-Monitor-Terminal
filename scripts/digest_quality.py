@@ -75,6 +75,8 @@ def signatures(title):
 
 def conflict(a, b):
     left, right = signatures(a), signatures(b)
+    if not left or not right:
+        return False
     return any(left[k] != right[k] for k in left.keys() & right.keys())
 
 
@@ -84,12 +86,19 @@ def words(text):
 
 
 def copy_signature(row):
-    head, lead = words(row["title"]), words(row.get("summary") or "")[:60]
+    return _copy_signature(row["title"], row.get("summary") or "")
+
+
+@lru_cache(maxsize=1024)
+def _copy_signature(title, summary):
+    if not summary:
+        return frozenset()
+    head, lead = words(title), words(summary)[:60]
     existing = set(head)
     if sum(w not in existing for w in lead) < 12:
-        return set()
+        return frozenset()
     tokens = head + lead
-    return set(zip(tokens, tokens[1:], tokens[2:]))
+    return frozenset(zip(tokens, tokens[1:], tokens[2:]))
 
 
 FAMILIES = {"AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",

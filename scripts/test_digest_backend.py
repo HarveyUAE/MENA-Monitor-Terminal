@@ -180,3 +180,14 @@ def test_fallback_rejects_held_or_mixed_revisions():
     assert wire_fallback(feed, NOW, {rows[0]["url"]}) is None
     rows[0]["evidenceRevision"]="wrong"
     assert wire_fallback(feed, NOW, set()) is None
+
+
+def test_large_batch_does_not_lose_matches_across_machine_word_boundaries():
+    rows = [dict(title=f"Repeated report on topic{i} subject{i} event{i}",
+                 source="First", t=f.iso(NOW), url=f"https://example.org/{i}",
+                 theatre="gulf", label="regional", grade="B2") for i in range(170)]
+    for i in (0, 63, 64, 127, 128, 169):
+        rows.append(dict(rows[i],url=f"https://example.org/copy{i}",source="Second"))
+    groups = f.cluster_events(f.group_stories(rows))
+    assert len(groups) == 170
+    assert sum(len(g["members"]) == 2 for g in groups) == 6
