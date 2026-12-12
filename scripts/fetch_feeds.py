@@ -907,6 +907,15 @@ def collapse_report_sections(items):
     return kept
 
 
+def publisher_entry(source, entry):
+    # This publisher emits legacy links even in its HTTPS feed.
+    if source == "Yemen Online" and re.fullmatch(
+            r"http://yemenonline\.info/[A-Za-z0-9%-]+/[0-9]+", entry.get("link") or ""):
+        return dict(entry, link="https:" + entry["link"][5:],
+                    title=(entry.get("title") or "").removeprefix("[").strip())
+    return entry
+
+
 def collect(now, health, background=None):
     """Read every feed. Explainers that leave the wire are added to `background` when a list is given."""
     items, reachable = [], 0
@@ -945,6 +954,7 @@ def collect(now, health, background=None):
                 continue
             before, invalid = len(items), 0
             for it in entries:
+                it = publisher_entry(name, it)
                 d = to_utc(it.get("date"))
                 if not d or d > now + PUBLICATION_SKEW:
                     invalid += 1
