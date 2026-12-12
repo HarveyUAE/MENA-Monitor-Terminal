@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
@@ -1951,10 +1952,23 @@ def refresh_headlines():
             x.pop("_kin", None)
     checked = iso(datetime.now(timezone.utc))
     from news_evidence import SCHEMA, prepare, scoped_updates
-    prepare(items, events, old, previous.get("events", []), checked)
-    cutoff = iso(now - timedelta(hours=24))
-    brief_claims = scoped_updates(items, events, cutoff, limit=8)
-    market_claims = scoped_updates(items, events, cutoff, limit=4, tags={"Energy", "Markets", "Shipping"})
+    try:
+        prepare(items, events, old, previous.get("events", []), checked)
+        cutoff = iso(now - timedelta(hours=24))
+        brief_claims = scoped_updates(items, events, cutoff, limit=8)
+        market_claims = scoped_updates(items, events, cutoff, limit=4, tags={"Energy", "Markets", "Shipping"})
+    except Exception as error:
+        print(f"wire evidence unavailable: {type(error).__name__}", file=sys.stderr)
+        brief_claims, market_claims = [], []
+        for row in items:
+            row.pop("approvedUpdate", None)
+        for event in events:
+            event.pop("evidenceRevision", None)
+    try:
+        guide_withdrawals = held_guide_sources(Path(FEED_OUT).parent / "guides", holds)
+    except (OSError, ValueError, TypeError, AttributeError):
+        # A missing withdrawal map causes the reader to suppress derived guide text under an active hold.
+        guide_withdrawals = None
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
     healthy = attempted and reachable * 2 >= attempted and reachable * 4 >= len(FEEDS)
@@ -1967,7 +1981,7 @@ def refresh_headlines():
         "curatedOnly": bool(holds),
         "heldTitleKeys": sorted(getattr(holds, "titles", ())),
         "moderationRevision": moderation_revision(holds),
-        "guideWithdrawals": held_guide_sources(Path(FEED_OUT).parent / "guides", holds),
+        "guideWithdrawals": guide_withdrawals,
         "newsEvidenceSchema": SCHEMA,
         "briefClaimIds": [row["approvedUpdate"]["claimId"] for row in brief_claims],
         "marketClaimIds": [row["approvedUpdate"]["claimId"] for row in market_claims],
