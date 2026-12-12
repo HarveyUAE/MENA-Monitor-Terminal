@@ -117,7 +117,7 @@
       "status": "disputed",
       "stage": "claim",
       "scope": "Gaza, separately scoped reports on 11 December",
-      "text": "WAFA reported nine deaths since dawn. The Guardian later reported ten killed in Friday’s strikes. Those reports have different stated scopes, so the figures should not be combined.",
+      "text": "WAFA’s English report gave nine deaths since dawn. Its updated Arabic report gave ten for the same window. The reports describe one evolving tally and should not be added together.",
       "sources": [
         {
           "url": "https://english.wafa.ps/Pages/Details/177751",
@@ -127,13 +127,24 @@
           "access": "public-report"
         },
         {
-          "url": "https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm",
-          "publisher": "The Guardian",
-          "title": "Friday strikes in Gaza",
-          "language": "en",
+          "url": "https://api.wafa.ps/news/2026/12/11/%D9%85%D8%AD%D8%AF%D8%AB-%D8%B4%D9%87%D9%8A%D8%AF%D8%A7%D9%86-%D8%AC%D8%B1%D8%A7%D8%A1-%D9%82%D8%B5%D9%81-%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%84%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D8%B3%D8%A9-%D9%88%D8%B3%D8%B7",
+          "publisher": "WAFA Arabic",
+          "title": "Updated Gaza City school strike and since-dawn toll",
+          "language": "ar",
           "access": "public-report"
         }
-      ]
+      ],
+      "translation": {
+        "decision": "checked",
+        "checks": [
+          "actor",
+          "number",
+          "unit",
+          "negation",
+          "modality",
+          "attribution"
+        ]
+      }
     },
     {
       "id": "20261212-6fd0d8499d",
