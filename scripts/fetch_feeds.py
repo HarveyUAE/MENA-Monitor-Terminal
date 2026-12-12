@@ -1238,7 +1238,7 @@ def reporting_origin(source, desc):
     return ""
 
 
-def merge(new, old, now):
+def merge(new, old, now, reviews=None):
     byurl = {}
     seen_urls = {canonical_url(row.get("url")): row for row in old}
     for raw in old + new:
@@ -1293,6 +1293,21 @@ def merge(new, old, now):
     # Reconcile retained aggregator copies with newly arrived originals as well.
     originals = {x["source"] for x in byurl.values() if not x["source"].endswith(" (via Google News)")}
     out = group_stories(prefer_direct(list(byurl.values()), originals))
+    if reviews:
+        from news_evidence import review_anchor_version, wire_source_version
+
+        def reviewed(row):
+            review = reviews.get(row["url"])
+            if not review:
+                return False
+            anchor = review["anchor"]
+            if "contentVersion" in anchor:
+                return review_anchor_version(row) == anchor["contentVersion"]
+            return wire_source_version(row) == anchor.get("version")
+
+        # Give exact, current anchors first access to the same bounded slots.
+        # The output stays chronological and prepare() still checks the final lead.
+        out.sort(key=reviewed, reverse=True)
     # Slower material (analysis and official notices) has its own allowance so a busy news day
     # cannot push it out of the file.
     is_slow = lambda x: x.get("keepHours") or x.get("label") in ("analysis", "official")
@@ -2311,7 +2326,13 @@ def refresh_headlines():
     usable = max(0, reachable - unusable)
     healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
     checked = iso(datetime.now(timezone.utc))
-    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now))) if reachable else []
+    from reviewed_evidence import load_reviews, select_reviews
+    try:
+        reviews, blocked = select_reviews(load_reviews(), now, lambda source: news_url_allowed(source, holds), to_utc)
+    except Exception as error:
+        print(f"review registry unavailable: {type(error).__name__}", file=sys.stderr)
+        reviews, blocked = None, set()
+    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now)
@@ -2321,9 +2342,9 @@ def refresh_headlines():
         events = [dict(event) for event in previous.get("events", [])] if items else []
     healthy = coverage_status["state"] == "fresh"
     from news_evidence import SCHEMA, prepare, scoped_updates
-    from reviewed_evidence import load_reviews, select_reviews
     try:
-        reviews, blocked = select_reviews(load_reviews(), now, lambda source: news_url_allowed(source, holds), to_utc)
+        if reviews is None:
+            raise ValueError("review registry unavailable")
         prepare(items, events, old, previous.get("events", []), checked, reviews, blocked)
         cutoff = iso(now - timedelta(hours=24))
         brief_claims = scoped_updates(items, events, cutoff, limit=8)
