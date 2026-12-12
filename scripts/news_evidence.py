@@ -198,6 +198,11 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         event["eventId"] = event_id
         event["aliases"] = sorted(({key} | (set((prior or {}).get("aliases", [])) - live_keys)) - {event_id})
         event["evidenceSources"] = sources
+        if event.get("firstSeenAt") and prior and prior.get("firstSeenAt"):
+            event["firstSeenAt"] = min(event["firstSeenAt"], prior["firstSeenAt"])
+        if "score" in event:
+            event["peakScore"] = max(event["score"], (prior or {}).get("peakScore", 0))
+            event["peakReports"] = max(len(sources), (prior or {}).get("peakReports", 0))
         stage = (event.get("development") or {}).get("stage", "")
         event["evidenceRevision"] = digest([SCHEMA, event_id, stage, event.get("origin"), sources])
         # Retain a bounded cursor so loss of an older rolling article is not a new development.
@@ -224,6 +229,8 @@ def scoped_updates(items, events, cutoff, limit=8, tags=None):
             by_key.setdefault(row.get("eventKey"), []).append(row)
     selected, statements = [], set()
     for event in events:
+        if event.get("digestEligible") is False:
+            continue
         for row in sorted(by_key.get(event.get("key"), []), key=lambda item: (item["approvedUpdate"]["kind"] == "reviewed-claim", item["t"]), reverse=True):
             claim = row["approvedUpdate"]
             if claim["text"] in statements:

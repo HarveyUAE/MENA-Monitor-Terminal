@@ -78,10 +78,11 @@
   function signal(events) {
     return events.filter((event) => {
       const sev = severity(event), items = event.items || [];
+      if (event.ranked?.digestEligible === false) return false;
       if (sev >= 3) return true;
       if (sev < 2) return false;
       if (items.length && items.every(isRelay)) return false;
-      return outlets(event) >= 2;
+      return (event.ranked?.evidence?.independentCount ?? outlets(event)) >= 2;
     });
   }
 

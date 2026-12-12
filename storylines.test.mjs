@@ -70,3 +70,10 @@ test("Gulf geography alone does not assign attacks", () => {
   assert.notEqual(S.assign(ev("Gulf sovereign funds increase investment", "gulf", 3)).id, "gulf-security");
   assert.notEqual(S.assign(ev("Somali military helicopter crash kills 13", "horn", 3)).id, "gulf-security");
 });
+
+test("Signal honours backend independence and excludes rolling teasers",()=>{
+  const copy=ev("Two newspaper copies", "gulf", 2, {ranked:{evidence:{independentCount:1}}});
+  copy.items.push({...copy.items[0],source:"Second outlet"});
+  const live=ev("Live updates", "gulf", 4, {ranked:{digestEligible:false}});
+  assert.equal(S.signal([live,copy]).length,0);
+});

@@ -1,0 +1,117 @@
+"""Article-level constraints and reporting independence for the regional digest."""
+from collections import defaultdict
+from functools import lru_cache
+import re
+import unicodedata
+
+# Distinguish comparable decisions, direction changes and named subjects before
+# computing similarity. Leave tracked legislative stages to the development model.
+ACTIONS = {
+    "sanctions": (r"impos\w*|introduc\w*|add(?:s|ed)?|expand\w*|tighten\w*", r"lift\w*|eas(?:e|es|ed|ing)|remov\w*|end(?:s|ed)?"),
+    "rates": (r"rais\w*|hik\w*|increas\w*", r"cut\w*|lower\w*|reduc\w*", r"hold\w*|keeps?|unchanged"),
+    "border": (r"clos\w*|shutdown|shut\w*|suspend\w*", r"reopen\w*|open\w*|resum\w*"),
+    "shipping": (r"seiz\w*|detain\w*|confiscat\w*", r"clos\w*|shut\w*|blockad\w*", r"releas\w*"),
+    "trade": (r"exports?", r"imports?"),
+    "decision": (r"approv\w*|accept\w*|adopt\w*|endors\w*", r"reject\w*|veto\w*|refus\w*"),
+    "transport": (r"suspend\w*|halt\w*|cancel\w*", r"resum\w*|restart\w*|restor\w*"),
+}
+CONTEXTS = {"decision":r"project|budget|proposal|agreement|plan|bill|treaty|resolution|deal|law|motion",
+            "transport":r"flights?|shipping|service|services|travel|traffic","sanctions":r"sanctions?|embargo", "rates":r"rates?|bps|basis points",
+            "border":r"border|crossing|airport|airspace", "shipping":r"strait|tanker|vessel|ship|shipping",
+            "trade":r"trade|exports?|imports?"}
+SUBJECT = re.compile(r"^(?:The )?([A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,3})\s+"
+                     r"(hikes?|cuts?|raises?|lowers?|holds?|announces?|unveils?|launches?|signs?|"
+                     r"approves?|rejects?|bans?|closes?|opens?|suspends?|resumes?|imposes?|lifts?)\b")
+NUMBER = re.compile(r"(\d+(?:\.\d+)?)\s*(%|percent\b|bps\b|basis points\b|[- ]?magnitude\b)", re.I)
+
+
+ACTOR_ALIASES = {"european union":"eu", "united states":"us", "united nations":"un",
+                 "united arab emirates":"uae", "united kingdom":"uk", "türkiye":"turkey",
+                 "tehran":"iran", "riyadh":"saudi arabia", "ankara":"turkey", "cairo":"egypt",
+                 "baghdad":"iraq", "beirut":"lebanon", "damascus":"syria", "doha":"qatar"}
+
+
+@lru_cache(maxsize=4096)
+def signatures(title):
+    facts = {}
+    subject = SUBJECT.match(title)
+    if subject:
+        name = subject[1].casefold()
+        facts["actor:" + subject[2]] = ACTOR_ALIASES.get(name, name)
+    partner = re.search(r"\b(?:agreement|deal|treaty|pact|talks) with ([A-Z][\w-]*(?: [A-Z][\w-]*){0,2})", title)
+    if partner:
+        name = partner[1].casefold()
+        facts["counterparty"] = ACTOR_ALIASES.get(name, name)
+    lower = title.casefold()
+    portfolio = re.search(r"\b(health|finance|energy|oil|foreign|interior|education|trade|defence|defense) ministers?\b", lower)
+    if portfolio:
+        facts["portfolio"] = portfolio[1].replace("defense","defence")
+    for domain, patterns in ACTIONS.items():
+        if re.search(r"\b(?:" + CONTEXTS[domain] + r")\b", lower):
+            hits = [i for i, pat in enumerate(patterns) if re.search(r"\b(?:" + pat + r")\b", lower)]
+            if len(hits) == 1:
+                facts[domain] = hits[0]
+    magnitude = re.search(r"\bmagnitude\s+(\d+(?:\.\d+)?)", lower)
+    if magnitude:
+        facts["magnitude"] = magnitude[1]
+    for n, unit in NUMBER.findall(lower):
+        unit = {"percent":"%", "basis points":"bps"}.get(unit, unit.lstrip("- "))
+        facts[unit] = n
+    return facts
+
+
+def conflict(a, b):
+    left, right = signatures(a), signatures(b)
+    return any(left[k] != right[k] for k in left.keys() & right.keys())
+
+
+def words(text):
+    return re.findall(r"[^\W_]+", "".join(c for c in unicodedata.normalize("NFKD", text.casefold())
+                                           if not unicodedata.combining(c)))
+
+
+def copy_signature(row):
+    head, lead = words(row["title"]), words(row.get("summary") or "")[:60]
+    existing = set(head)
+    if sum(w not in existing for w in lead) < 12:
+        return set()
+    tokens = head + lead
+    return set(zip(tokens, tokens[1:], tokens[2:]))
+
+
+FAMILIES = {"AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",
+            "Reuters Business":"Reuters", "EnterpriseAM Egypt":"EnterpriseAM",
+            "EnterpriseAM UAE":"EnterpriseAM", "EnterpriseAM KSA":"EnterpriseAM",
+            "Al Jazeera":"Al Jazeera English", "Al Arabiya":"Al Arabiya English"}
+
+
+def family(row):
+    name = (row.get("reportingOrigin") or row.get("source") or "").removesuffix(" (via Google News)")
+    return FAMILIES.get(name, name)
+
+
+def independent_sources(rows):
+    """A publisher carrying two separate stories must not join their original sources."""
+    groups = defaultdict(list)
+    for row in rows:
+        if family(row):
+            groups[family(row)].append(row)
+    if len(groups) < 2:
+        return list(groups)
+    retained, prior = [], []
+    for name, reports in groups.items():
+        sigs = [copy_signature(r) for r in reports]
+        # Require a single earlier origin to explain every item from this publisher.
+        if all(sigs) and any(all(any(len(a & b) >= .85 * min(len(a), len(b))
+                                    for b in source if b) for a in sigs) for source in prior):
+            continue
+        retained.append(name)
+        prior.append(sigs)
+    return retained
+
+
+LIVE = re.compile(r"\blive (?:updates?|blog|briefing|coverage)\b|\blive\s*[:|]|^watch live\b|^opinion\b|\bnews roundup\b", re.I)
+
+
+def digest_eligible(row):
+    return row.get("label") != "analysis" and not LIVE.search(row.get("title") or "")
