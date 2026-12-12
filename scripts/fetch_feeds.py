@@ -2192,6 +2192,68 @@ def held_guide_sources(path, holds):
     return withdrawn
 
 
+def digest_decision(meta, current, candidate, now, catalog):
+    """Compare (theatres, reports) with a bounded peak. A changed catalog starts a new baseline."""
+    def live(stamp):
+        date = to_utc(stamp)
+        return date is not None and timedelta(0) <= now - date <= timedelta(hours=6)
+
+    valid = (current[1] > 0 and live(meta.get("acceptedAt"))
+             and meta.get("catalog", catalog) == catalog)
+    peak, at = current[1], meta.get("acceptedAt")
+    if (valid and live(meta.get("peakAt")) and meta.get("count") == peak
+            and isinstance(meta.get("peak"), int) and meta["peak"] > peak):
+        peak, at = meta["peak"], meta["peakAt"]
+    if valid and (candidate[0] < current[0] or candidate[1] * 5 < peak * 4):
+        return False, meta
+    if not valid or candidate[1] >= peak:
+        peak, at = candidate[1], iso(now)
+    return True, dict(acceptedAt=iso(now), catalog=catalog, count=candidate[1], peak=peak, peakAt=at)
+
+
+def protect_digest(previous, items, healthy, checked, holds, health, failed=False):
+    """Reuse only an intact, allowed digest. Always re-evaluate evidence and review expiry."""
+    now = to_utc(checked)
+    old = previous.get("items", [])
+    meta = previous.get("digestGuard") or {"acceptedAt": previous.get("lastSuccessfulCheck")}
+    catalog = hashlib.sha256(json.dumps(sorted(feed_key(f) for f in FEEDS)).encode()).hexdigest()[:16]
+    # Never restore a withdrawn item or an old version of a corrected report.
+    versions = {r["url"]: (r.get("title"), r.get("summary")) for r in items}
+    safe = (old and not holds and not previous.get("curatedOnly")
+            and all(news_url_allowed(r, holds) and reader_safe_title(r["title"])
+                    and editorial_keep(r["title"], r.get("source", ""))
+                    and not wire_noise(r["title"], r.get("label", ""))
+                    and relevance_keep(r["title"], norm_src(r.get("source", "").removesuffix(" (via Google News)")),
+                                       r["url"], r.get("summary", ""), r.get("label", ""))
+                    and (r["url"] not in versions or versions[r["url"]] == (r.get("title"), r.get("summary")))
+                    for r in old))
+
+    def size(rows):
+        return len({r.get("theatre") for r in rows}), len(rows)
+
+    good = bool(healthy and items and not failed)
+    replace, guard = digest_decision(meta, size(old) if safe else (0, 0),
+                                     size(items) if good else (0, 0), now, catalog)
+    reason = "build-error" if failed or not healthy else "empty-rebuild" if not items else "gate-held"
+    if not replace or not good:
+        # Re-fetch changed documents next time, even if they returned validators this time.
+        for entry in health.values():
+            entry.pop("validator", None)
+    if not replace:
+        age = int((now - to_utc(meta["acceptedAt"])).total_seconds())
+        return [dict(r) for r in old], guard, dict(state="stale", servedStale=True,
+            staleAgeSeconds=age, staleReason=reason, attemptedAt=checked)
+    if not good:
+        guard = {"acceptedAt": None}
+        if not healthy and not failed:
+            old_urls = {x["url"] for x in old}
+            items = [r for r in items if r["url"] not in old_urls]
+        if failed:
+            items = []
+    return items, guard, dict(state="fresh" if good else "partial" if items else "unavailable",
+                              servedStale=False, staleAgeSeconds=0, staleReason="", attemptedAt=checked)
+
+
 def refresh_headlines():
     try:
         with open(FEED_OUT, encoding="utf8") as f:
@@ -2211,21 +2273,21 @@ def refresh_headlines():
     background = merge_background(fresh_background, previous.get("background") or [], now)
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
-    items = collapse_report_sections(merge(allowed_new, allowed_old, now)) if reachable else [
-        item for item in allowed_old if editorial_keep(item.get("title", ""), item.get("source", ""))
-        and not off_topic(item.get("url", ""), item.get("title", ""))
-    ]
-    items = tidy(items)
+    # A failed or heavily degraded pass should not reset the wire's freshness clock.
+    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated"}
+                   for h in health.values())
+    usable = max(0, reachable - unusable)
+    healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
+    checked = iso(datetime.now(timezone.utc))
+    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now))) if reachable else []
+    items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now)
-    except Exception as e:  # tagging is additive: never fail the wire because of it
+    except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
-        events = [] if holds else previous.get("events") or []  # never republish unfiltered events during a hold
-        for x in items:
-            x.pop("_toks", None)
-            x.pop("_ts", None)
-            x.pop("_kin", None)
-    checked = iso(datetime.now(timezone.utc))
+        items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
+        events = [dict(event) for event in previous.get("events", [])] if items else []
+    healthy = coverage_status["state"] == "fresh"
     from news_evidence import SCHEMA, prepare, scoped_updates
     from reviewed_evidence import load_reviews, select_reviews
     try:
@@ -2247,14 +2309,11 @@ def refresh_headlines():
         # A missing withdrawal map causes the reader to suppress derived guide text under an active hold.
         guide_withdrawals = None
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
-    # A failed or heavily degraded pass should not reset the wire's freshness clock.
-    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated"}
-                   for h in health.values())
-    usable = max(0, reachable - unusable)
-    healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
     unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
     feed = {
-        "updated": checked if items != old else previous.get("updated"),
+        "coverage": coverage_status,
+        "digestGuard": guard,
+        "updated": checked if not coverage_status["servedStale"] and items != old else previous.get("updated"),
         "checkedAt": checked,
         "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
         "sources": {"usable": usable, "unchanged": unchanged, "reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
