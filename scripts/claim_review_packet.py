@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ai_drafts import DraftError, Models
 from evidence_quality import claims_by_event, ranked
-from news_evidence import FEED_EXCERPT_HOSTS, wire_source_version
+from news_evidence import FEED_EXCERPT_HOSTS, review_anchor_version, wire_source_version
 from structured_evidence import catalogue
 
 from urllib.parse import urlsplit
@@ -34,7 +34,7 @@ def opportunities(feed, limit=10):
             eligible.append({"id": str(len(eligible) + 1), "url": report["url"], "title": report["title"],
                              "publisher": report["source"], "origin": origin,
                              "publishedAt": report.get("t"), "excerpt": report["summary"][:300],
-                             "anchorVersion": wire_source_version(report)})
+                             "anchorVersion": wire_source_version(report), "contentVersion": review_anchor_version(report)})
             if len(eligible) == 4:
                 break
         tasks.append({"rank": rank, "key": event["key"], "title": event["title"], "reports": eligible,

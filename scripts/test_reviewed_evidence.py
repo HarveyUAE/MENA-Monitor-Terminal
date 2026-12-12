@@ -134,3 +134,26 @@ def test_review_follows_same_lead_after_recluster_but_not_a_different_developmen
     moved = {**old}
     prepare([moved], [{**EVENT, "title": "President implements the measure"}], reviews=reviews)
     assert "approvedUpdate" not in moved
+
+
+def test_same_day_feed_restamp_preserves_review_without_marking_a_correction():
+    from news_evidence import review_anchor_version
+
+    checked = deepcopy(REVIEW)
+    checked["anchor"]["contentVersion"] = review_anchor_version(ROW)
+    approved, blocked = decision([checked])
+    first, original_event = deepcopy((ROW, EVENT))
+    prepare([first], [original_event], reviews=approved, blocked=blocked)
+    for date, summary, remains in (
+        ("2026-12-12T07:42:00Z", "", True),
+        ("2026-12-13T01:42:00Z", "", False),
+        ("2026-12-12T07:42:00Z", "Vote result corrected.", False),
+    ):
+        row, event = deepcopy((ROW, EVENT))
+        row.update(t=date, summary=summary)
+        prepare([row], [event], [first], [original_event], NOW.isoformat(), approved, blocked)
+        assert bool(row.get("approvedUpdate")) is remains
+        assert bool(row.get("correction")) is not remains
+        assert row["sourceVersion"] != first["sourceVersion"]
+        if remains:
+            assert event["materialRevision"] == original_event["materialRevision"]

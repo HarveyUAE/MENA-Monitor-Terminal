@@ -87,6 +87,14 @@ def wire_source_version(row):
     return digest([SCHEMA, digest(row["url"]), {k: row.get(k) for k in HASH_FIELDS}])
 
 
+def review_anchor_version(row):
+    # Publication date remains part of the claim scope. A same-day RSS clock
+    # bump alone does not change the editor's underlying evidence.
+    fields = {key: row.get(key) for key in HASH_FIELDS if key != "t"}
+    fields["publicationDay"] = str(row.get("t") or "")[:10]
+    return digest(["review-anchor-v2", row["url"], fields])
+
+
 def citations(row):
     return (row.get("approvedUpdate") or {}).get("citations") or [
         {"url": row["url"], "publisher": row.get("source", "Source"), "title": row.get("title", "")}]
@@ -107,18 +115,22 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
             continue
         source_id = digest(url)
         anchor_version = wire_source_version(row)
+        content_version = review_anchor_version(row)
         review = (reviews or {}).get(url)
         has_review = bool(review)
         if review:
             approved_leads = {lead_identity(title) for title in review["anchor"].get("leadTitles", [])}
-            if review["anchor"]["version"] != anchor_version or event_leads.get(row.get("eventKey")) not in approved_leads:
+            bound = review["anchor"]
+            correct_version = (bound["contentVersion"] == content_version if "contentVersion" in bound
+                               else bound.get("version") == anchor_version)
+            if not correct_version or event_leads.get(row.get("eventKey")) not in approved_leads:
                 review = None
         version = digest([anchor_version, review]) if review else anchor_version
         previous = old_sources.get(url)
         row["sourceVersion"] = version
         row["sourceId"] = source_id
         row.pop("approvedUpdate", None)
-        if previous and previous["sourceVersion"] != version:
+        if previous and review_anchor_version(previous) != content_version:
             row["correction"] = {"previousVersion": previous["sourceVersion"], "at": checked_at}
         elif previous and previous.get("correction"):
             row["correction"] = previous["correction"]

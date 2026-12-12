@@ -48,12 +48,13 @@ def select_reviews(reviews, now, allowed, parse_time):
         if expiry - approved > timedelta(days=7):
             continue
         text, sources = review.get("text"), review.get("sources")
+        version = anchor.get("contentVersion", anchor.get("version"))
         if (not isinstance(text, str) or not 25 <= len(text.strip()) <= 300
                 or review.get("status") not in STATUSES or review.get("stage") not in STAGES
                 or not isinstance(sources, list) or not 1 <= len(sources) <= 4
                 or not isinstance(review.get("id"), str) or not review["id"]
                 or not isinstance(review.get("scope"), str) or not review["scope"].strip()
-                or not isinstance(anchor.get("version"), str) or not re.fullmatch(r"[0-9a-f]{64}", anchor["version"])):
+                or not isinstance(version, str) or not re.fullmatch(r"[0-9a-f]{64}", version)):
             continue
         if not all(isinstance(source, dict) and https(source.get("url")) and allowed(source)
                    and isinstance(source.get("publisher"), str) and source["publisher"].strip()
