@@ -1,0 +1,105 @@
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+
+from archive_briefings import wire_archive
+from evidence_quality import audit_sample, record_day
+from fetch_feeds import news_url_allowed, to_utc
+from news_evidence import prepare, wire_source_version
+from reviewed_evidence import select_reviews
+
+NOW = datetime(2026, 12, 12, 7, 40, tzinfo=timezone.utc)
+URL = "https://example.org/report"
+DOC = "https://example.gov/vote"
+ROW = {"url": URL, "title": "House vote reported", "summary": "", "source": "Example",
+       "t": "2026-12-12T07:00:00Z", "eventKey": "event"}
+EVENT = {"key": "event", "title": ROW["title"], "theatre": "iran", "timeline": [{"url": URL}]}
+REVIEW = {
+    "id": "example", "decision": "approve",
+    "anchor": {"url": URL, "version": wire_source_version(ROW)},
+    "reviewedAt": NOW.isoformat(), "expiresAt": (NOW + timedelta(days=1)).isoformat(),
+    "status": "official-statement", "stage": "vote", "scope": "House vote",
+    "text": "The House passed the resolution on 12 December. This was a House vote.",
+    "sources": [{"url": DOC, "title": "Roll call", "publisher": "House Clerk",
+                 "language": "en", "access": "public-record"}],
+}
+
+
+def decision(reviews, now=NOW, holds=()):
+    return select_reviews(reviews, now, lambda ref: news_url_allowed(ref, holds), to_utc)
+
+
+def test_review_binds_to_original_record_and_keeps_separate_citation():
+    approved, blocked = decision([REVIEW])
+    row, event = deepcopy((ROW, EVENT))
+    prepare([row], [event], reviews=approved, blocked=blocked)
+    update = row["approvedUpdate"]
+    assert update["kind"] == "reviewed-claim"
+    assert update["citations"][0]["url"] == DOC
+    assert update["sourceVersion"] == row["sourceVersion"]
+    correction = {**row, "summary": "Source corrected the action."}
+    prepare([correction], [EVENT.copy()], [row], [event], reviews=approved)
+    assert "approvedUpdate" not in correction
+
+
+def test_hold_on_citation_suppresses_current_and_archive_claims():
+    approved, blocked = decision([REVIEW], holds={DOC})
+    assert not approved and blocked == {URL}
+    row = deepcopy(ROW)
+    prepare([row], [EVENT.copy()], reviews=decision([REVIEW])[0])
+    snapshot = wire_archive({}, {"items": [row]}, NOW, {DOC})
+    assert len(snapshot["items"]) == 1
+    assert "approvedUpdate" not in snapshot["items"][0]
+
+
+def test_expiry_duplicate_and_unreviewed_language_require_fallback():
+    assert not decision([REVIEW], NOW + timedelta(days=1))[0]
+    assert decision([REVIEW, REVIEW]) == ({}, {URL})
+    foreign = deepcopy(REVIEW)
+    foreign["sources"][0]["language"] = "ar"
+    assert not decision([foreign])[0]
+    foreign["translation"] = {"decision": "checked", "checks": ["actor", "number", "unit", "negation", "modality", "attribution"]}
+    assert URL in decision([foreign])[0]
+
+
+def test_daily_gate_counts_only_distinct_healthy_dubai_days_and_audit_deduplicates():
+    row, event = deepcopy((ROW, EVENT))
+    prepare([row], [event], reviews=decision([REVIEW])[0])
+    t = NOW.isoformat()
+    feed = {"items": [row], "events": [event], "newsEvidenceSchema": 2,
+            "checkedAt": t, "lastSuccessfulCheck": t}
+    ledger = record_day({}, feed)
+    assert ledger["days"]["2026-12-12"]["withReviewedUpdate"] == 1
+    assert not ledger["gate"]["complete"]
+    assert record_day(ledger, feed) == ledger
+    assert record_day({}, {**feed, "lastSuccessfulCheck": None}) == {}
+    assert len(audit_sample([feed, feed])) == 1
+
+
+def test_model_opinion_stays_a_proposal():
+    from claim_review_packet import assess
+
+    task = {"reports": [{"id": "1", "excerpt": "The House passed a vote."}]}
+    class Models:
+        responses = iter([('{"claim":"The House passed a vote.","refs":["1"]}', "draft"),
+                          ('{"support":"yes","reason":"Same stage."}', "check")])
+        def complete(self, prompt, max_tokens):
+            return next(self.responses)
+    result = assess(task, Models())
+    assert result["decision"] == "editorial-review-required"
+    assert "approvedUpdate" not in result
+
+
+def test_house_correction_guard_uses_acting_chamber_and_exact_roll():
+    from structured_evidence import house_vote
+
+    data = b"""<rollcall-vote><vote-metadata><chamber>U.S. House of Representatives</chamber>
+      <rollcall-num>354</rollcall-num><legis-num>H CON RES 126</legis-num><vote-result>Passed</vote-result>
+      <action-date>10-Dec-2026</action-date><action-time time-etz="17:38"/>
+      <vote-totals><totals-by-vote><yea-total>213</yea-total><nay-total>208</nay-total>
+      <present-total>0</present-total><not-voting-total>11</not-voting-total></totals-by-vote></vote-totals>
+      </vote-metadata></rollcall-vote>"""
+    row=house_vote({"year": 2026,"number": 354},lambda *a,**k:data)
+    assert row["stage"] == "vote" and row["totals"]["yea"] == 213
+    import pytest
+    with pytest.raises(ValueError, match="identity"):
+        house_vote({"year": 2026,"number": 355},lambda *a,**k:data)

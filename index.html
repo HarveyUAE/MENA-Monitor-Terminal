@@ -1269,9 +1269,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
-<script src="news-evidence.js?v=1"></script>
-<script src="briefings.js?v=20261212b"></script>
-<script src="theatre-guides.js?v=1"></script>
+<script src="news-evidence.js?v=2"></script>
+<script src="briefings.js?v=20261212c"></script>
+<script src="theatre-guides.js?v=2"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261211b"></script>
@@ -2862,7 +2862,7 @@ function approvedNews(item){
 function newsUpdate(item,withSource=true){
   const update=approvedNews(item);
   if(!update)return '<p class="s mute">Headline only</p>';
-  return `<p class="s" data-claim-id="${esc(update.claimId)}">${esc(update.text)}${withSource?` <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(String(item.source||item.publisher||"Source").replace(/\s*\(via Google News\)$/i,""))}</a>`:""}</p>`;
+  return `<p class="s" data-claim-id="${esc(update.claimId)}">${esc(update.text)}${withSource?window.MenaNewsEvidence.citations(item).map(source=>` <a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.publisher.replace(/\s*\(via Google News\)$/i,""))}</a>`).join(""):""}</p>`;
 }
 function citedIn(url){if(!safeUrl(url))return [];const out=[];briefs.slice(0,1).forEach(b=>{if(arr(b.sources).some(s=>s.url===url))out.push(["Daily brief · "+(b.title||b.date),"brief/"+b.date])});reports.forEach(r=>{if(arr(r.evidence).some(e=>e.url===url))out.push(["Deep dive · "+r.title,"reports/"+r.id])});if(scen)arr(scen.cases).forEach(c=>arr(c.signposts).forEach(s=>{if(s.url===url)out.push([`Signpost · ${c.name}: ${s.text}`,"scenarios"])}));arr(snap?.signals).forEach(s=>{if(s.url===url)out.push(["Signal · "+s.text,"overview"])});arr(snap?.kpis).forEach(k=>{if(k.url===url)out.push(["Market tape · "+k.label,"overview"])});arr(score?.countries).forEach(c=>Object.entries(c.src||{}).forEach(([k,u])=>{if(u===url)out.push([`Score rationale · ${c.name} ${DN[k]||k}`,"scorecards"])}));return out}
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
@@ -3495,7 +3495,9 @@ function renderTodayLead(){
     const fact=report?.title===row.title&&!isLiveBlogReport(report.url)?situation.whyForReport(report.url,Boolean(siteFeed?.curatedOnly)):null;
     const analysis=fact?.text;
     const paths=arr(row.development?.paths).map(path=>path.title).filter(Boolean);
-    const context=analysis||todayReportExcerpt(report,row.title);
+    const released=report?.eventKey&&siteFeed?.events?.find(event=>event.key===report.eventKey);
+    const match=released&&window.MenaNewsEvidence.eventUpdates((siteFeed?.items||[]).filter(item=>item.eventKey===released.key),released)[0];
+    const context=analysis||todayReportExcerpt(report,row.title)||approvedNews(match)?.text;
     const label=TM[row.theatre]?.[1]||row.tag||"Regional news";
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
@@ -4075,9 +4077,14 @@ function withWireBrief(D){
   const items=wireClaims(siteFeed.briefClaimIds);
   if(!items.length)return D;
   const date=calendarDate(new Date(from));
-  const sources=items.map(row=>({t:row.source+" · "+row.title,url:row.url,claimId:row.approvedUpdate.claimId}));
+  const sources=[];
+  const points=items.map(row=>({t:row.approvedUpdate.text,s:window.MenaNewsEvidence.citations(row).map(ref=>{
+    const idx=sources.length;
+    sources.push({t:ref.publisher+" · "+ref.title,url:ref.url,claimId:row.approvedUpdate.claimId});
+    return idx;
+  })}));
   const brief={date,title:"Regional wire brief",generatedAt:from,bottomLine:"Source-attributed developments from the past 24 hours.",
-    sections:[{h:"What changed",points:items.map((row,i)=>({t:row.approvedUpdate.text,s:[i]}))}],sources};
+    sections:[{h:"What changed",points}],sources};
   const rows=(D.cols.briefs||[]).filter(([id])=>id!==date);
   return {...D,cols:{...D.cols,briefs:[[date,brief],...rows]}};
 }

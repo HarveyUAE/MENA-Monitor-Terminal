@@ -82,7 +82,16 @@ def extract_update(row):
     return sentence, ""
 
 
-def prepare(items, events, previous_items=(), previous_events=(), checked_at=""):
+def wire_source_version(row):
+    return digest([SCHEMA, digest(row["url"]), {k: row.get(k) for k in HASH_FIELDS}])
+
+
+def citations(row):
+    return (row.get("approvedUpdate") or {}).get("citations") or [
+        {"url": row["url"], "publisher": row.get("source", "Source"), "title": row.get("title", "")}]
+
+
+def prepare(items, events, previous_items=(), previous_events=(), checked_at="", reviews=None, blocked=()):
     old_sources = {r.get("url"): r for r in previous_items if r.get("sourceVersion")}
     by_event = {}
     revisions = {r.get("key"): r for r in previous_events if r.get("evidenceRevision")}
@@ -91,7 +100,12 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="")
         if not url:
             continue
         source_id = digest(url)
-        version = digest([SCHEMA, source_id, {k: row.get(k) for k in HASH_FIELDS}])
+        anchor_version = wire_source_version(row)
+        review = (reviews or {}).get(url)
+        if review and (review["anchor"]["version"] != anchor_version
+                       or review["anchor"].get("eventKey", row.get("eventKey")) != row.get("eventKey")):
+            review = None
+        version = digest([anchor_version, review]) if review else anchor_version
         previous = old_sources.get(url)
         row["sourceVersion"] = version
         row["sourceId"] = source_id
@@ -102,8 +116,17 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="")
             row["correction"] = previous["correction"]
         else:
             row.pop("correction", None)
-        update, _ = extract_update(row)
-        if update:
+        update, _ = extract_update(row) if url not in blocked else ("", "review-withheld")
+        if review:
+            public_refs = [{key: source[key] for key in ("url", "publisher", "title", "language", "access")}
+                           for source in review["sources"]]
+            row["approvedUpdate"] = {
+                "version": SCHEMA, "claimId": digest([version, review["id"]]), "sourceId": source_id,
+                "sourceVersion": version, "kind": "reviewed-claim", "text": review["text"],
+                "status": review["status"], "stage": review["stage"], "scope": review["scope"],
+                "reviewedAt": review["reviewedAt"], "reviewId": review["id"], "citations": public_refs,
+            }
+        elif update:
             row["approvedUpdate"] = {
                 "version": SCHEMA, "claimId": digest([version, update]), "sourceId": source_id,
                 "sourceVersion": version, "kind": "publisher-excerpt", "text": update,
@@ -152,7 +175,7 @@ def scoped_updates(items, events, cutoff, limit=8, tags=None):
             by_key.setdefault(row.get("eventKey"), []).append(row)
     selected, statements = [], set()
     for event in events:
-        for row in sorted(by_key.get(event.get("key"), []), key=lambda item: item["t"], reverse=True):
+        for row in sorted(by_key.get(event.get("key"), []), key=lambda item: (item["approvedUpdate"]["kind"] == "reviewed-claim", item["t"]), reverse=True):
             claim = row["approvedUpdate"]
             if claim["text"] in statements:
                 continue

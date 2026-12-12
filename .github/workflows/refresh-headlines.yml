@@ -7,6 +7,10 @@ on:
     branches: [main]
     paths:
       - scripts/fetch_feeds.py
+      - scripts/news_evidence.py
+      - scripts/reviewed_evidence.py
+      - scripts/evidence_quality.py
+      - data/evidence-reviews.json
       - scripts/developments.py
       - scripts/gazetteer.json
       - scripts/archive_briefings.py
@@ -53,6 +57,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/build_atom.py
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
+          if [ -f data/evidence-quality.json ]; then git add data/evidence-quality.json; fi
           if [ -f data/level-history.json ]; then git add data/level-history.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"

@@ -1,27 +1,46 @@
 (() => {
   "use strict";
   const hash = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+  function validCitation(source) {
+    try {
+      const url = new URL(source.url);
+      return url.protocol === "https:" && !url.username && !url.password &&
+        typeof source.publisher === "string" && Boolean(source.publisher.trim()) &&
+        typeof source.title === "string";
+    } catch {
+      return false;
+    }
+  }
   function update(row) {
     const claim = row?.approvedUpdate;
-    if (claim?.version !== 2 || claim.kind !== "publisher-excerpt"
+    if (claim?.version !== 2 || !["publisher-excerpt","reviewed-claim"].includes(claim.kind)
         || !hash(claim.claimId) || !hash(row.sourceId) || !hash(row.sourceVersion)
         || claim.sourceId !== row.sourceId || claim.sourceVersion !== row.sourceVersion
         || typeof claim.text !== "string" || !claim.text.trim() || claim.text.length > 300) return null;
+    if (claim.kind === "reviewed-claim" && (!Array.isArray(claim.citations) ||
+        !claim.citations.length || claim.citations.length > 4 || !claim.citations.every(validCitation))) return null;
     return claim;
+  }
+
+  function citations(row) {
+    const claim = update(row);
+    return claim?.citations || (claim ? [{url:row.url,publisher:row.source || "Source",title:row.title || ""}]
+      .filter(validCitation) : []);
   }
 
   function eventUpdates(group, event) {
     if (!event?.eventId || !hash(event.evidenceRevision) || !Array.isArray(event.evidenceSources)) return [];
-    const versions = new Map(event.evidenceSources);
+    const versions = new Map(event.evidenceSources.filter(pair=>Array.isArray(pair)&&pair.length===2));
     const valid = group.filter(row => row.eventKey === event.key && row.eventId === event.eventId
       && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row));
     const seen = new Set();
-    return valid.sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).filter(row => {
-      const ids = [row.reportingOrigin || row.source || row.sourceId, update(row).text];
+    return valid.sort((a, b) => Number(update(b).kind==="reviewed-claim")-Number(update(a).kind==="reviewed-claim")
+      || Date.parse(b.t) - Date.parse(a.t)).filter(row => {
+      const ids = [row.reportingOrigin || row.source || row.sourceId, update(row).text, ...citations(row).map(source=>source.url)];
       if (ids.some(id => seen.has(id))) return false;
       ids.forEach(id => seen.add(id));
       return true;
     }).slice(0, 2);
   }
-  window.MenaNewsEvidence = {update, eventUpdates};
+  window.MenaNewsEvidence = {update, citations, eventUpdates};
 })();

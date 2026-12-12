@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from news_evidence import citations
+
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/"
 TAG = "tag:harveyuae.github.io,2026:mena-monitor"
 THEATRES = {
@@ -86,7 +88,7 @@ def build(feed: dict, brief: dict | None, now: datetime | None = None) -> str:
     if feed.get("newsEvidenceSchema") == 2:
         ids = feed.get("briefClaimIds", [])
         selected = {row["approvedUpdate"]["claimId"]:
-                    f"{row.get('source', 'Source')}: {row['approvedUpdate']['text']} ({row['url']})"
+                    f"{row['approvedUpdate']['text']} (" + "; ".join(f"{ref['publisher']}: {ref['url']}" for ref in citations(row)) + ")"
                     for row in feed.get("items", []) if row.get("approvedUpdate")}
         lines = [selected[key] for key in ids if key in selected][:3]
         stamp = _ts(feed.get("lastSuccessfulCheck"))

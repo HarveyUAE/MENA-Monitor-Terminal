@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "policies": {
+    "house-clerk": {
+      "hosts": ["clerk.house.gov"],
+      "retrieval": "official-roll-call-xml",
+      "translation": "none",
+      "retention": "structured fields and content hash",
+      "display": "attributed vote facts and original link",
+      "policy": "https://clerk.house.gov/Votes"
+    },
+    "publisher-feeds": {
+      "retrieval": "existing direct feeds only",
+      "translation": "original language, or separately checked by an editor",
+      "retention": "feed metadata and approved evidence only",
+      "display": "eligible short descriptions or independently written attributed summaries"
+    },
+    "restricted-or-unknown": {
+      "retrieval": "link and metadata only",
+      "translation": "none",
+      "retention": "public link and metadata only",
+      "display": "source link"
+    }
+  },
+  "structuredRecords": [
+    {"type": "house-roll-call", "year": 2026, "number": 354}
+  ]
+}
