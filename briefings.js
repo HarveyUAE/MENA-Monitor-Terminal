@@ -41,7 +41,7 @@
   window.MenaBriefings = {wireHref,situationHref,start};
   function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
-    loadFastWire, theatreName, addStoryContext, onEvent, terminalFlow}) {
+    loadFastWire, theatreName, onEvent, terminalFlow}) {
     const title = document.getElementById("eventBriefTitle");
     const body = document.getElementById("eventBriefBody");
     const scope = document.getElementById("eventBriefScope");
@@ -113,26 +113,30 @@
       if (!keys.size) return [];
       return items.filter(row => keys.has(row.eventKey)).flatMap(retainNews);
     }
-    function wireModel(group, archive, requestedUrl) {
+    function wireModel(group, archive, requestedUrl, events) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(wireSource);
       const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
       const official = [...new Map([...known,...sources.filter(row=>row.kind==="official")].map(row=>[row.url,row])).values()];
+      const event = events?.find(row=>row.key===lead.eventKey);
+      const updates = archive ? group.items.filter(row=>window.MenaNewsEvidence.update(row)).slice(0, 2)
+        : window.MenaNewsEvidence.eventUpdates(group.items, event);
+      if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
+        event, updates,
         title:lead.title, language:/[\u0600-\u06ff]/.test(lead.title)?"ar":"en",
         scope:theatreName(lead.theatre) || lead.tag || "Regional news", publishedAt:lead.t,
         archived:archive, sources, official, topic:lead.theatre, leadUrl:lead.url,
         impl:{kind:"wire", theatre:lead.theatre, title:lead.title,
-          text:group.items.map(row=>[row.title,row.summary].filter(Boolean).join(". ")).join(" ").slice(0,4000),
+          text:group.items.map(row=>row.title).join(". ").slice(0,4000),
           countries:[...new Set(group.items.flatMap(row=>Array.isArray(row.countries)?row.countries:[]))]},
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
-        analysis:lead.summary?.trim() && lead.summary.trim()!==lead.title.trim() ?
-          `<h2>Publisher summary</h2><p class="story-summary">${esc(lead.summary)}</p>` : "",
-        significance:lead.why,
+        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${esc(window.MenaNewsEvidence.update(row).text)} ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}`
+          : '<p class="mute">Headline only <span class="event-meta">See the reports below for the source accounts.</span></p>',
         development:group.development,
-        evidence:(feedEvent?.(lead.eventKey) || group.items.map(row=>feedEvent?.(row.eventKey)).find(Boolean))?.evidence,
+        evidence:event?.evidence,
       };
     }
     function situationModel(event, archived, published) {
@@ -296,9 +300,6 @@
       </article>`;
       document.dispatchEvent(new Event("mena:event-actions"));
       fillImplications(model);
-      if (lead && (lead.summary || model.official.length || model.sources.length>1)) {
-        addStoryContext([lead,...model.official,...model.sources],body.querySelector(".event-lead"));
-      }
       if (model.market && model.publishedAt) {
         const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash,model.market);
         if (revision===generation && hash===location.hash) {
@@ -321,7 +322,10 @@
         const available=archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.items) ? archive.items : [];
         reference=find(available);
         if (reference) {
-          const archivedGroup = publishedGroup([groupUrl], available);
+          const currentVersions = new Map(published.map(row=>[canonicalUrl(row.url),row.sourceVersion]));
+          const archivedGroup = publishedGroup([groupUrl], available).map(row=>
+            currentVersions.has(canonicalUrl(row.url)) && currentVersions.get(canonicalUrl(row.url)) !== row.sourceVersion
+              ? {...row,approvedUpdate:null} : row);
           if (archivedGroup.length) return {group:{items:archivedGroup,lead:reference},archived:true};
           current.unshift(...available);
           archived=true;
@@ -396,7 +400,7 @@
             const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
             if (older) return terminalFlow.replaceCoverage(situationHref(older.id));
           }
-          if (group) return paint(wireModel(group,archived,route.url),hash,revision);
+          if (group) return paint(wireModel(group,archived,route.url,feed?.events),hash,revision);
         }
       }
       if (revision===generation && hash===location.hash) {

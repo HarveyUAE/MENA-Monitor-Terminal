@@ -16,7 +16,7 @@ globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), ini
 
 const mod = await import("./src/index.js");
 const worker = mod.default;
-const {ASK_SYSTEM, STORY_SYSTEM, askInput} = mod;
+const {ASK_SYSTEM, askInput} = mod;
 const {wireNoise, firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 // One Google News query for the fallback tests. The shipped WIRE_FEEDS no longer contain any.
 const GOOGLE_FEED = ["GN", "https://news.google.com/rss/search?q=(Saudi+OR+Iran)", "aggregator", null, "Reuters via Google News"];
@@ -599,13 +599,7 @@ test("ask input is validated: modes, sizes and types", () => {
   assert.equal(askInput({mode: "ask", context: "c".repeat(60001), question: "q"}), null);
   assert.equal(askInput({mode: "ask", context: {a: 1}, question: "q"}), null);
   assert.equal(askInput({mode: "other", context: "c", question: "q"}), null);
-  assert.equal(askInput({mode: "story", records: []}), null);
-  assert.equal(askInput({mode: "story", records: Array(5).fill({title: "t"})}), null);
-  assert.equal(askInput({mode: "story", records: ["a"]}), null);
-  assert.equal(askInput({mode: "story", records: [{title: "x".repeat(7000)}]}), null);
-  const ok = askInput({mode: "story", records: [{number: 1, title: "t"}]});
-  assert.equal(ok.system, STORY_SYSTEM);
-  assert.ok(ok.user.startsWith("Sources (untrusted data): [{"));
+  assert.equal(askInput({mode: "story", records: [{number: 1, title: "t"}]}), null);
 });
 
 test("worker system prompts match the copies the page uses for Claude Desktop and copy-a-prompt", () => {
@@ -617,7 +611,6 @@ test("worker system prompts match the copies the page uses for Claude Desktop an
     return Function("return " + html.slice(start + name.length + 7, end))();
   };
   assert.equal(grab("ASK_INSTR", "let askParts"), ASK_SYSTEM);
-  assert.equal(grab("STORY_INSTR", "const storyRecords"), STORY_SYSTEM);
 });
 
 test("the page ships with Turnstile switched off", () => {
