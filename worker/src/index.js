@@ -432,6 +432,8 @@ export const WIRE_FEEDS = [
   ["Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"],
   ["Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=middle-east", "state", "C3"],
   ["The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"],
+  ["Doha News", "https://dohanews.co/feed/", "regional", "B3"],
+  ["The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3", "The National — all sections"],
   ["Amwaj.media", "https://amwaj.media/rss", "regional", "B3"],
   ["The New Arab", "https://www.newarab.com/rss", "regional", "C3"],
   ["Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"],
@@ -570,8 +572,15 @@ export function parseFeed(xml) {
     const block = m[0];
     const field = name => { const r = block.match(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, "i")); return r ? decode(r[1]) : ""; };
     let link = field("link");
-    if (!link) { const h = block.match(/<link\b[^>]*href="([^"]+)"/i); link = h ? h[1].replace(/&amp;/g, "&") : ""; }
-    out.push({title: field("title"), link, date: field("pubDate") || field("published") || field("updated") || field("dc:date"),
+    if (!link) {
+      for (const [tag] of block.matchAll(/<link\b[^>]*>/gi)) {
+        const rel = tag.match(/\brel=["']([^"']+)["']/i)?.[1];
+        if (rel && rel !== "alternate") continue;
+        link = tag.match(/\bhref=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g, "&") || "";
+        if (link) break;
+      }
+    }
+    out.push({title: field("title"), link, date: field("pubDate") || field("published") || field("dc:date") || field("dc:Date\\.Issued") || field("updated"),
       source: field("source"), desc: field("description") || field("summary")});
   }
   return out;
@@ -663,33 +672,72 @@ export function wireItems(feed, entries, now = Date.now()) {
   return rows;
 }
 
-async function readFeed(feed, deadline) {
+// One bounded batch per edge location. Never issue a cache subrequest per source.
+const DIRECT_CACHE = "https://mena-cache.internal/direct-rss-v1";
+const DIRECT_GRACE = 15 * 60e3;
+const MAX_RSS_BYTES = 2 * 1024 * 1024;
+async function feedText(response) {
+  if (Number(response.headers.get("Content-Length")) > MAX_RSS_BYTES) {
+    await response.body?.cancel();
+    throw new Error("Feed too large");
+  }
+  if (!response.body) return "";
+  const reader = response.body.getReader(), decoder = new TextDecoder();
+  let total = 0, text = "";
+  while (true) {
+    const {done, value} = await reader.read();
+    if (done) return text + decoder.decode();
+    total += value.byteLength;
+    if (total > MAX_RSS_BYTES) {
+      await reader.cancel();
+      throw new Error("Feed too large");
+    }
+    text += decoder.decode(value, {stream:true});
+  }
+}
+
+async function readFeed(feed, deadline, saved) {
   if (deadline.aborted) return {skipped: true, failure: "Refresh deadline"};
   const key = feed[1];
   const b = wireState.breaker.get(key);
   if (b && b.until > Date.now()) return {skipped: true, failure: b.failure, retryAt: new Date(b.until).toISOString()};
   let failure;
   try {
-    const r = await fetch(feed[1], {headers: {"User-Agent": "Mozilla/5.0 (compatible; MENARiskTerminal/1.0)", Accept: "application/rss+xml, application/xml, text/xml"},
-      signal: AbortSignal.any([deadline, AbortSignal.timeout(FEED_DEADLINE_MS)])});
+    const headers = {"User-Agent": "Mozilla/5.0 (compatible; MENARiskTerminal/1.0)", Accept: "application/rss+xml, application/xml, text/xml"};
+    const conditional = saved && Date.now() - saved.parsedAt < 3600e3 && (saved.etag || saved.modified);
+    if (conditional && saved.etag) headers["If-None-Match"] = saved.etag;
+    if (conditional && saved.modified) headers["If-Modified-Since"] = saved.modified;
+    const r = await fetch(feed[1], {headers, signal: AbortSignal.any([deadline, AbortSignal.timeout(FEED_DEADLINE_MS)])});
+    if (conditional && r.status === 304) {
+      wireState.breaker.delete(key);
+      const rows = saved.rows.filter(row => Date.now() - Date.parse(row.t) <= 24 * 36e5);
+      return {rows, unchanged:true, entry:{...saved, rows, at:Date.now()}};
+    }
     if (!r.ok) {
       failure = "HTTP " + r.status;
       await r.body?.cancel();
       throw new Error(failure);
     }
-    const xml = await r.text();
+    const xml = await feedText(r);
     // A publisher challenge or error page can return 200 and must not count as reachable RSS.
     const root = xml.trimStart().replace(/^(?:<\?[\s\S]*?\?>\s*|<!--[\s\S]*?-->\s*)*/, "");
     if (!/^(?:<!doctype\s+(?:rss|feed|rdf:rdf)\b[^>]*>\s*)?<(?:rss|feed|rdf:rdf)(?=[\s>])/i.test(root)) {
       failure = "Invalid RSS or Atom response";
       throw new Error(failure);
     }
-    const rows = wireItems(feed, parseFeed(xml));
+    const entries = parseFeed(xml);
+    const rows = wireItems(feed, entries);
+    const now = Date.now();
+    const validator = name => r.redirected ? "" : (r.headers.get(name) || "").slice(0, 256);
     wireState.breaker.delete(key);
-    return {rows};
+    const undated = entries.filter(e => !Number.isFinite(Date.parse(e.date)) || Date.parse(e.date) > now + 300e3).length;
+    const status = !entries.length ? "empty" : undated === entries.length ? "all-undated" :
+      undated ? "partial-undated" : !rows.length ? "filtered" : "";
+    return {rows, status, entry:rows.length ? {rows, at:now, parsedAt:now, etag:validator("etag"),
+      modified:validator("last-modified")} : null};
   } catch (error) {
     if (deadline.aborted) return {failure: failure || "Refresh deadline"};
-    failure ||= error?.name === "TimeoutError" ? "Feed timed out" : "Feed request failed";
+    failure ||= error?.message === "Feed too large" ? error.message : error?.name === "TimeoutError" ? "Feed timed out" : "Feed request failed";
     // Rest a failing feed for 5, 10, 20 ... up to 60 minutes.
     const fails = (b?.fails || 0) + 1;
     const until = Date.now() + Math.min(5 * 2 ** (fails - 1), 60) * 60e3;
@@ -751,15 +799,42 @@ async function fullWireGoogleHeadlines(now = Date.now()) {
 
 export async function buildWire(feeds = WIRE_FEEDS, ctx) {
   const deadline = AbortSignal.timeout(WIRE_DEADLINE_MS);
+  const key = new Request(DIRECT_CACHE);
+  const previous = ctx && feeds === WIRE_FEEDS
+    ? await caches.default.match(key).then(hit => hit?.json()).catch(() => null) : null;
+  const saved = feeds.map(feed => {
+    const entry = previous?.[feed[1]];
+    const age = Date.now() - entry?.at;
+    return age >= 0 && age < DIRECT_GRACE && Array.isArray(entry?.rows) ? entry : null;
+  });
   const results = new Array(feeds.length);
   let nextFeed = 0;
   const readQueue = async () => {
     while (nextFeed < feeds.length) {
       const index = nextFeed++;
-      results[index] = await readFeed(feeds[index], deadline);
+      results[index] = await readFeed(feeds[index], deadline, saved[index]);
     }
   };
   await Promise.all(Array.from({length: Math.min(WIRE_CONNECTIONS, feeds.length)}, readQueue));
+  if (ctx && feeds === WIRE_FEEDS) {
+    const batch = {};
+    for (const [i, result] of results.entries()) {
+      if (result.entry) batch[feeds[i][1]] = result.entry;
+      else if (result.failure && saved[i] && Date.now() - saved[i].at < DIRECT_GRACE) {
+        const previousRows = saved[i].rows.filter(row => Date.now() - Date.parse(row.t) <= 24 * 36e5);
+        if (previousRows.length) {
+          result.cachedAt = new Date(saved[i].at).toISOString();
+          result.cachedRows = previousRows.map(row => ({...row, cachedAt:result.cachedAt}));
+          batch[feeds[i][1]] = saved[i];
+        }
+      }
+    }
+    if (previous || Object.keys(batch).length) {
+      ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(batch), {
+        headers:{"Cache-Control":"public, max-age=900"}
+      })).catch(() => {}));
+    }
+  }
   if (ctx) await reuseGoogleFeeds(feeds, results, ctx);
   // With no Google News feeds configured (the default) or when every one failed, take Google News headlines
   // from the scheduled full wire instead.
@@ -781,8 +856,10 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
       reason: result.failure, attempted: !result.skipped,
       ...(result.retryAt && {retryAt: result.retryAt}), ...(result.cachedAt && {cachedAt: result.cachedAt})}];
   });
-  return {generatedAt: new Date().toISOString(), sources: {configured: feeds.length,
+  return {generatedAt: new Date(Date.now()).toISOString(), sources: {configured: feeds.length,
     attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length,
+    unchanged: results.filter(r => r.unchanged).length,
+    statuses: results.flatMap((r,i) => r.status ? [{feed:feeds[i][1],status:r.status}] : []),
     cached: results.filter(r => r.cachedAt).length, fullWireBackup: backup?.rows.length || 0,
     ...(backup && {fullWireBackupAt: backup.collectedAt}), failures},
     count: Math.min(items.length, 250), items: items.slice(0, 250)};
@@ -791,7 +868,7 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
 async function wire(ctx) {
   if (wireState.data && Date.now() - wireState.at < WIRE_CACHE_SECONDS * 1000) return wireState.data;
   if (!wireState.pending) {
-    wireState.pending = cached("wire-v8", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
+    wireState.pending = cached("wire-v9", WIRE_CACHE_SECONDS, ctx, () => buildWire(WIRE_FEEDS, ctx), data => data.sources.reachable > 0).then(data => {
       if (data.sources.reachable) {
         wireState.data = data;
         wireState.at = Date.parse(data.generatedAt) || Date.now();
