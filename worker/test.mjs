@@ -632,3 +632,44 @@ test("the fast wire drops features and paid posts like the collector, and untagg
   assert.equal(rows.some(r => r.title.startsWith("Explainer")), false);
   for (const r of rows) assert.notEqual(r.tag, "Diplomacy");
 });
+
+test("direct feed batch revalidates, survives a brief fault and expires without refreshing stale timestamps", async t => {
+  const edge = await import("./src/index.js?direct-cache");
+  let now = Date.now(), mode = "fresh";
+  t.mock.method(Date,"now",()=>now);
+  store.clear();
+  const first = edge.WIRE_FEEDS[0][1];
+  upstreamReply = (url,init) => {
+    if (url !== first) return new Response(RSS([]));
+    if (mode === "fault") return new Response(null,{status:503});
+    if (mode === "check") {
+      assert.equal(init.headers["If-None-Match"], '"version1"');
+      return new Response(null,{status:304});
+    }
+    return new Response(RSS([`<item><title>Saudi Arabia and Iran hold talks in Riyadh</title><link>https://example.org/a</link><pubDate>${iso(1)}</pubDate></item>`]),{headers:{ETag:'"version1"'}});
+  };
+  async function run() {
+    const data = await edge.buildWire(edge.WIRE_FEEDS,ctx);
+    await settle();
+    return data;
+  }
+  const original = await run();
+  assert.equal(original.items.length,1);
+  mode="check"; now+=180000;
+  const validated = await run();
+  assert.equal(validated.sources.unchanged,1);
+  assert.deepEqual(validated.items,original.items);
+  mode="fault"; now+=180000;
+  const degraded = await run();
+  assert.equal(degraded.sources.cached,1);
+  assert.equal(degraded.items[0].cachedAt,validated.generatedAt);
+  assert.equal(degraded.items[0].publishedAt,original.items[0].publishedAt);
+  now+=13*60000;
+  assert.equal((await run()).items.length,0);
+});
+
+test("Atom uses the article link and issue date ahead of the edit clock",()=>{
+  const [entry]=parseFeed("<feed><entry><link rel='self' href='https://x/feed'/><link href='https://x/story' rel='alternate'/><updated>2026-12-12</updated><dc:Date.Issued>2026-12-10</dc:Date.Issued></entry></feed>");
+  assert.equal(entry.link,"https://x/story");
+  assert.equal(entry.date,"2026-12-10");
+});
