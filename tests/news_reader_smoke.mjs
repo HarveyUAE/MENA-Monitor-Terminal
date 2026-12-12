@@ -61,7 +61,8 @@ try {
     assert.equal(await dialog.locator(".story-reports li").count(),1);
     assert.equal(await dialog.getByText(titles[2],{exact:true}).count(),0);
     assert.equal(await page.locator("#feed").getByText("Morning recap",{exact:true}).count(),0);
-    const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-summary",
+    assert.equal(await dialog.getByText("Headline only",{exact:true}).count(),1);
+    const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-reader > .s",
       ".story-actions .btn",".story-reports button"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
     assert.equal(new Set(fonts).size,1,fonts.join("\n"));
     await dialog.getByRole("button",{name:"Save",exact:true}).click();
