@@ -54,7 +54,7 @@ def main():
     path = DATA / output
     previous = load_json(path)
     args_extra = {}
-    if args.kind == "wire":
+    if kind == "wire":
         from reviewed_evidence import load_reviews
         try:
             args_extra["approved_reviews"] = {row["id"] for row in load_reviews()
