@@ -13,6 +13,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from digest_quality import conflict, digest_eligible, independent_sources
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
@@ -645,7 +646,7 @@ def parse(data):
                 link = (c.text or "").strip() or c.get("href", "")
                 if link:
                     d.setdefault("link", link)
-            elif ct in ("pubDate", "published", "date", "updated"):
+            elif ct in ("pubDate", "published", "date", "Date.Issued", "updated"):
                 timestamp = (c.text or "").strip()
                 if timestamp:
                     d[ct] = timestamp
@@ -664,7 +665,7 @@ def parse(data):
             d["contentOnly"] = True
         # In Atom feeds a revision is often listed first. Keep the publisher's
         # original time whenever it exists so editing does not make an old story new.
-        d["date"] = next((d[key] for key in ("published", "pubDate", "date", "updated") if d.get(key)), "")
+        d["date"] = next((d[key] for key in ("published", "pubDate", "date", "Date.Issued", "updated") if d.get(key)), "")
         out.append(d)
     return out
 
@@ -900,6 +901,7 @@ def collect(now, health, background=None):
             if not stats["unchanged"]:
                 stats["entries"] = len(entries or [])
             if entries is None:
+                stats.update(status="failed", candidates=0, invalidDates=0)
                 continue
             reachable += 1
             if name != "GN":
@@ -907,9 +909,15 @@ def collect(now, health, background=None):
             open_query = name == "GN" and "site:" not in url
             keep = keep or (ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
             cut = now - timedelta(hours=keep)
+            if stats["unchanged"]:
+                continue
+            before, invalid = len(items), 0
             for it in entries:
                 d = to_utc(it.get("date"))
-                if not d or d < cut or d > now + PUBLICATION_SKEW:
+                if not d or d > now + PUBLICATION_SKEW:
+                    invalid += 1
+                    continue
+                if d < cut:
                     continue
                 title = clean(it.get("title"), 300)
                 desc = report_summary(it.get("desc"), title, it.get("link", ""))
@@ -959,6 +967,12 @@ def collect(now, health, background=None):
                     **({"gnSite": True} if name == "GN" and not open_query else {}),
                     **({"keepHours": keep} if keep != KEEP_HOURS else {}),
                 })
+            stats["candidates"] = len(items) - before
+            stats["invalidDates"] = invalid
+            stats["status"] = ("empty" if not entries else "all-undated" if invalid == len(entries)
+                               else "partial-undated" if invalid else "filtered" if not stats["candidates"] else "ok")
+            if stats["status"] in {"all-undated", "partial-undated"}:
+                stats.pop("validator", None)
     return prefer_direct(items, direct_ok), reachable, len(active)
 
 
@@ -1032,7 +1046,7 @@ def group_stories(items, window_hours=36):
                 st = stories[pos]
                 if abs((st["t"] - t).total_seconds()) > window_hours * 3600:
                     continue
-                if not compatible_incidents(toks, st["toks"][0]):
+                if conflict(x["title"], st["lead"]["title"]) or not compatible_incidents(toks, st["toks"][0]):
                     continue
                 sim = max((len(toks & m) / len(toks | m) for m in st["toks"] if toks & m), default=0.0)
                 if sim > best:
@@ -1329,7 +1343,7 @@ def exposure_of(countries, theatre, tag_, assigned=True, title=""):
 
 
 # A headline that reports what someone said establishes the statement, not the underlying incident.
-ATTRIBUTION_VERB = r"(?:says?|said|claims?|claimed|alleges?|alleged|accuses?|accused|blames?|blamed|reports?|reported)"
+ATTRIBUTION_VERB = r"(?:says?|said|claims?|claimed|alleges?|alleged|accuses?|accused|blames?|blamed|reports?|reported|confirms?|confirmed|denies|denied)"
 TRAILING_SPEAKER = re.compile(r"[,:]\s*([^,;:]{2,40}?)\s+" + ATTRIBUTION_VERB + r"\s*$", re.I)
 TRAILING_SAYS = re.compile(r"[,:]\s*(?:says?|said)\s+(?:a |an |the |new )?([^,;:]{2,40}?)\s*$", re.I)
 ACCORDING_TO = re.compile(r"\baccording to (?:the )?([A-Z][^,;:.]{1,40}?)(?=\s*(?:[,;:.]|$))")
@@ -1390,6 +1404,8 @@ def evidence_of(members, lead, newsrooms):
     speaker = "" if official else attributed_speaker(lead.get("title", ""))
     if not credible or CLAIM.search(lead.get("title", "")):
         status = "claimed"
+    elif re.search(r"\b(?:reportedly|purportedly|allegedly|unconfirmed)\b", lead.get("title", ""), re.I):
+        status = "reported"
     elif official or (newsrooms >= 2 and reliable):
         status = "attributed" if speaker else "confirmed"
     else:
@@ -1724,7 +1740,7 @@ def cluster_events(items, window_hours=30):
         if abs((m["_ts"] - x["_ts"]).total_seconds()) > window_hours * 3600:
             return 0.0
         shared = x["_toks"] & m["_toks"]
-        if len(shared) < 2 or not compatible_incidents(x["_toks"], m["_toks"]):
+        if len(shared) < 2 or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
             return 0.0
         same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
         same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
@@ -1769,6 +1785,8 @@ def cluster_events(items, window_hours=30):
                 if c["identity"] or len(x["_toks"] & c["toks"]) < 2 or not compatible_incidents(x["_toks"], c["toks"]):
                     continue
                 if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
+                    continue
+                if any(conflict(x["title"], other["title"]) for other in c["members"]):
                     continue
                 for m in c["members"]:
                     sim = similarity(x, m)
@@ -1846,6 +1864,8 @@ def _join_split_clusters(clusters, similarity):
                     continue
                 if not (big["countries"] & small["countries"]) or not compatible(big, small):
                     continue
+                if any(conflict(x["title"], y["title"]) for x in big["members"] for y in small["members"]):
+                    continue
                 if compatible_incidents(big["toks"], small["toks"]) and (
                         covers(big, small) or covers(small, big) or same_incident(big, small)):
                     big["members"] += small["members"]
@@ -1879,7 +1899,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     clusters_by_key = {}
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
-        lead = min(members, key=lambda m: (bool(ROUNDUP_TITLE.search(m.get("title", ""))), grade_rank(m), m["_ts"]))
+        eligible_leads = [m for m in members if digest_eligible(m)]
+        lead = min(eligible_leads or members, key=lambda m: (bool(ROUNDUP_TITLE.search(m.get("title", ""))), grade_rank(m), m["_ts"]))
         profile = None
         if c["identity"]:
             # A weakly sourced claim cannot replace credible live coverage on Today.
@@ -1906,19 +1927,19 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
         grade_factor = {0: 1.2, 1: 1.0}.get(best, 0.85)
-        def newsroom(row):
-            name = row.get("source", "")
-            return row.get("reportingOrigin") or reporting_origin(name, row.get("summary", "")) or name.replace(gn, "")
-
-        diversity = len({newsroom(row) for row in members} - {""})
+        # Keep all URLs for comparison. A reprint must never manufacture corroboration.
+        families = independent_sources(sorted(members, key=grade_rank))
+        diversity = len(families)
         weight = sev
         if profile and c["identity"]:
-            origins = {newsroom(row) for row in eligible}
+            origins = set(independent_sources(eligible))
             diversity = max(min(4, len(origins - {""})), diversity if len(members) > len(profiled) else 0)
             if diversity >= 2 and age_h < 18:
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
                 weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
-        score = weight * (1 + 0.5 * math.log2(diversity or 1)) * (0.5 ** (age_h / 24)) * grade_factor
+        score = weight * (1 + 0.5 * math.log2(min(5, diversity or 1))) * (0.5 ** (age_h / 24)) * grade_factor
+        if not eligible_leads:
+            score *= 0.35
         tally = lambda f: [k for k, _ in sorted(
             ((k, sum(1 for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v == k))
              for k in {v for m in members for v in ([m.get(f)] if f in ("theatre", "tag") else (m.get(f) or [])) if v}),
@@ -1937,9 +1958,13 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             score *= MATERIAL_RANK_FACTOR
         score *= EXPOSURE_FACTOR[exposure]
         mix = grade_mix(members)
-        timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile else members[:6]
+        timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile or len(members) > 6 else members[:6]
         event = {
             "key": members[0]["eventKey"],
+            "digestEligible": bool(eligible_leads),
+            "firstSeenAt": min(m.get("firstSeenAt") or m["t"] for m in members),
+            "phase": "breaking" if len(members) == 1 and age_h < 2 else (
+                "developing" if len(members) > 1 and (now - members[0]["_ts"]) < timedelta(hours=2) else "sustained"),
             "title": lead.get("title", ""),
             "theatre": theatre,
             # Where it happened, kept apart from "exposure" (who it affects): an Israeli vote can matter directly to
@@ -1962,6 +1987,15 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "exposure": exposure,
             "evidence": evidence_of(members, lead, diversity),
         }
+        independent = independent_sources([m for m in sorted(members, key=grade_rank)
+                                           if m.get("label") not in {"partisan", "state", "analysis"}])
+        evidence = event["evidence"]
+        evidence["independentCount"] = len(independent)
+        if not evidence["official"]:
+            evidence["confirmers"] = independent[:2]
+            if evidence["status"] == "confirmed" and (len(independent) < 2 or not eligible_leads
+                    or lead.get("label") in {"state", "partisan", "analysis"}):
+                evidence["status"] = "reported"
         if profile and profile.get("stage") == "reported-result" and event["evidence"]["status"] == "confirmed":
             # The tracked development is what the reports establish: the vote or decision result itself.
             event["evidence"]["claim"] = "result"
@@ -1987,6 +2021,8 @@ def enrich(items, now, gaz=None):
     gaz = gaz or load_gazetteer()
     for x in items:
         title, summary = x.get("title", ""), x.get("summary", "")
+        if not x.get("reportingOrigin") and (wire := reporting_origin(x.get("source", ""), summary)):
+            x["reportingOrigin"] = wire
         countries, entities = tag_geo(title, summary, gaz)
         x["countries"], x["entities"] = countries, entities
         x["sourceType"] = source_type(x)
@@ -2095,12 +2131,16 @@ def refresh_headlines():
         guide_withdrawals = None
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
-    healthy = attempted and reachable * 2 >= attempted and reachable * 4 >= len(FEEDS)
+    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated"}
+                   for h in health.values())
+    usable = max(0, reachable - unusable)
+    healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
+    unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
     feed = {
         "updated": checked if items != old else previous.get("updated"),
         "checkedAt": checked,
         "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
-        "sources": {"reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
+        "sources": {"usable": usable, "unchanged": unchanged, "reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
                     "resting": [{"name": n, "until": u} for n, u in resting]},
         "curatedOnly": bool(holds),
         "heldTitleKeys": sorted(getattr(holds, "titles", ())),
@@ -2130,7 +2170,6 @@ def refresh_headlines():
                 write_json(quality_path, updated)
         except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
             print(f"wire quality measurement unavailable: {type(error).__name__}", file=sys.stderr)
-    unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
     print(f"feeds unchanged (304): {unchanged}, approved updates: {sum(bool(r.get('approvedUpdate')) for r in items)}")
     print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "
           f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")

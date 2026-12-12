@@ -14,7 +14,7 @@ def test_conditional_request_reuses_snapshot_then_forces_full_parse(monkeypatch)
     response.__enter__.return_value = response
     response.geturl.return_value = FEED[1]
     response.headers = {"ETag": '"123"'}
-    response.read.return_value = b"<rss><channel><item><title>Qatar</title></item></channel></rss>"
+    response.read.return_value = b"<rss><channel><item><title>Qatar</title><pubDate>2026-12-12T11:00:00Z</pubDate></item></channel></rss>"
     requests = []
 
     def serve(request, timeout):
@@ -83,3 +83,67 @@ def test_short_report_joins_on_shared_facility_actor_and_toll_only():
     assert merge_count("Houthis say 55 killed in prison strike") == 1
     assert merge_count("Houthis say 55 killed in hospital strike") == 2
     assert merge_count("Houthis say 35 killed in prison strike") == 2
+
+
+def test_digest_pairs():
+    import json
+    from benchmark_digest import grouped, FIXTURE
+    for a,b,expected in json.loads(FIXTURE.read_text()):
+        assert grouped(a,b) == expected, (a,b)
+
+
+def test_copy_without_wire_credit_does_not_confirm_itself():
+    base = dict(title="Oman confirms expansion of gas exports", t=f.iso(NOW), grade="B2",
+                label="regional", theatre="gulf", tag="Energy",
+                summary="The ministry said deliveries would start next summer after the new processing site opens in June.")
+    rows = [dict(base, source=name, url=f"https://example.org/{i}") for i,name in enumerate(["One","Two"])]
+    event, = f.enrich(f.group_stories(rows), NOW)
+    assert event["evidence"]["independentCount"] == 1
+    assert event["evidence"]["outlets"] == 2
+    assert event["evidence"]["status"] == "reported"
+    assert len(event["items"]) == 2
+    assert event["phase"] == "developing"
+
+
+def test_unusable_feed_dates_are_diagnosed(monkeypatch):
+    entries = [{"title":"Qatar", "date":""}, {"title":"Oman","date":"2099-01-01T00:00:00Z"}]
+    monkeypatch.setattr(f,"FEEDS",[FEED])
+    monkeypatch.setattr(f,"get",lambda feed,cache:(feed,entries,""))
+    health = {}
+    f.collect(NOW,health)
+    assert health[f.feed_key(FEED)]["status"] == "all-undated"
+    assert health[f.feed_key(FEED)]["invalidDates"] == 2
+
+
+def test_brief_uses_approved_text_once_and_checks_actual_citations():
+    from ai_drafts import brief_sources, grounded_point
+    base = dict(title="Oman confirms gas agreement", source="Reuters", t=f.iso(NOW),
+                url="https://example.org/a", eventKey="abc", summary="Unrelated raw feed text.")
+    other = dict(base, url="https://example.org/b", sourceId="a", sourceVersion="v",
+                 approvedUpdate=dict(sourceVersion="v", sourceId="a", kind="publisher-excerpt",
+                                     version=2, text="Oman plans 12 deliveries."))
+    live = dict(base, url="https://example.org/live", title="Live updates: Oman", eventKey="live")
+    sources = brief_sources({"items":[base,other,live]}, {}, NOW)
+    assert len(sources) == 1 and sources[0]["note"] == "Oman plans 12 deliveries."
+    assert grounded_point("Oman plans 12 deliveries.", [1], sources)
+    assert not grounded_point("Oman plans 120 deliveries.", [1], sources)
+    assert not grounded_point("Oman and Qatar plan 12 deliveries.", [1], sources)
+    other["sourceVersion"]="changed"
+    assert not brief_sources({"items":[other]}, {}, NOW)[0]["note"]
+
+
+def test_rolling_publication_retains_peak_and_first_observation():
+    row = dict(url="https://example.org/news", title="Oman", eventKey="one")
+    old = dict(key="one", score=7, firstSeenAt="2026-12-11T12:00:00Z")
+    prepare([row], [old])
+    new = dict(key="one", score=4, firstSeenAt="2026-12-12T12:00:00Z")
+    prepare([row], [new], previous_events=[old])
+    assert new["peakScore"] == 7 and new["firstSeenAt"] == old["firstSeenAt"]
+
+
+def test_reported_statement_keeps_speaker_even_with_multiple_publishers():
+    row = dict(title="Agreement is under discussion, Ministry confirms", source="Reuters", grade="B2")
+    evidence = f.evidence_of([row,dict(row,source="BBC News")], row, 2)
+    assert evidence["status"] == "attributed" and evidence["speaker"] == "Ministry"
+    uncertain = dict(row,title="Negotiations reportedly resume in Geneva")
+    assert f.evidence_of([uncertain], uncertain, 2)["status"] == "reported"
