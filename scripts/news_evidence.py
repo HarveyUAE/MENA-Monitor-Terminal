@@ -21,6 +21,7 @@ apnews.com reuters.com aljazeera.com thenationalnews.com arabnews.com
 middleeasteye.net middleeastmonitor.com jpost.com timesofisrael.com
 dohanews.co omannews.gov.om ukmto.org centcom.mil mofa.gov.ae wam.ae
 un.org unctad.org iaea.org imf.org eia.gov iea.org
+newarab.com gulfnews.com khaleejtimes.com dailynewsegypt.com libyaherald.com
 bbc.co.uk bbc.com france24.com maritime-executive.com gcaptain.com dabangasudan.org
 """.split())
 SENSITIVE = re.compile(
@@ -49,7 +50,10 @@ def terms_key(value):
 
 def extract_update(row):
     title, text = str(row.get("title") or ""), str(row.get("summary") or "").strip()
-    host = urlsplit(row["url"]).hostname or ""
+    link = urlsplit(row["url"])
+    if link.scheme != "https" or link.username or link.password or row.get("contentOnly"):
+        return "", "publisher-policy"
+    host = link.hostname or ""
     if not any(host == h or host.endswith("." + h) for h in FEED_EXCERPT_HOSTS):
         return "", "publisher-policy"
     if "via Google News" in row.get("source", "") or row.get("label") in {"aggregator", "state", "partisan", "analysis"}:
@@ -64,8 +68,16 @@ def extract_update(row):
         return "", "no-permitted-complete-span"
     anchors, span = terms(title), terms(sentence)
     shared = anchors & span
-    if len(shared) < 3 or len(shared) * 2 < len(anchors) or len(span - anchors) < 3:
+    # A short headline often omits the reporting detail. Require two specific anchors
+    # and at least three new terms even if the description uses different wording.
+    specific = shared - {"gulf", "middle", "east", "war", "regional", "minister", "president",
+                         "news", "latest", "day", "week", "year", "report", "amid", "country"}
+    aligned = len(shared) >= 3 and len(shared) * 3 >= len(anchors)
+    if len(specific) < 2 or not (aligned or len(shared) * 2 >= len(anchors)) or len(span - anchors) < 3:
         return "", "weak-alignment-or-repetition"
+    if re.search(r"\b(?:live|roundup)\b", title, re.I) or re.search(
+            r"\b(?:Mr|Ms|Mrs|Dr|Prof|Gen|Maj|Col|Capt|Sen|Rep|St|[A-Z])\.$", sentence):
+        return "", "rolling-or-boilerplate"
     if SENSITIVE.search(title + " " + sentence):
         return "", "scoped-review"
     # Identical quantitative phrases preserve units and precision. Require a period for market moves.
@@ -109,10 +121,17 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
     by_event = {}
     event_leads = {event.get("key"): lead_identity(event.get("title")) for event in events}
     revisions = {r.get("key"): r for r in previous_events if r.get("evidenceRevision")}
+    # Publishers sometimes reuse the live-blog introduction across unrelated headlines.
+    excerpt_titles = {}
+    for row in items:
+        if row.get("summary"):
+            excerpt_titles.setdefault(lead_identity(row["summary"]), set()).add(lead_identity(row.get("title")))
     for row in items:
         url = row.get("url")
         if not url:
             continue
+        row.pop("eventId", None)
+        row.pop("evidenceRevision", None)
         source_id = digest(url)
         anchor_version = wire_source_version(row)
         content_version = review_anchor_version(row)
@@ -137,6 +156,8 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         else:
             row.pop("correction", None)
         update, _ = extract_update(row) if url not in blocked and not has_review else ("", "review-withheld")
+        if update and len(excerpt_titles.get(lead_identity(row.get("summary")), ())) > 1:
+            update = ""
         if review:
             public_refs = [{key: source[key] for key in ("url", "publisher", "title", "language", "access")}
                            for source in review["sources"]]
@@ -154,6 +175,11 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         if row.get("eventKey"):
             by_event.setdefault(row["eventKey"], []).append(row)
 
+    # A split must not transfer a bookmark, read cursor or alias to multiple children.
+    live_keys = set(event_leads)
+    used_ids = set()
+    prior_sources = {key: {pair[0] for pair in prior.get("evidenceSources", [])}
+                     for key, prior in revisions.items()}
     for event in events:
         key = event["key"]
         rows = by_event.get(key, [])
@@ -162,12 +188,15 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         if not prior:
             # Re-clustering can change the root URL. Only inherit from a uniquely overlapping prior event.
             current = {source_id for source_id, _ in sources}
-            matches = [p for p in revisions.values()
-                       if len(current & {s[0] for s in p["evidenceSources"]}) * 2 > len(current)]
+            matches = [p for k, p in revisions.items() if k not in live_keys
+                       and len(current & prior_sources[k]) * 2 > max(len(current), len(prior_sources[k]))]
             prior = matches[0] if len(matches) == 1 else None
         event_id = (prior or {}).get("eventId", key)
+        if event_id in used_ids or (event_id != key and event_id in live_keys):
+            prior, event_id = None, key
+        used_ids.add(event_id)
         event["eventId"] = event_id
-        event["aliases"] = sorted(({key} | set((prior or {}).get("aliases", []))) - {event_id})
+        event["aliases"] = sorted(({key} | (set((prior or {}).get("aliases", [])) - live_keys)) - {event_id})
         event["evidenceSources"] = sources
         stage = (event.get("development") or {}).get("stage", "")
         event["evidenceRevision"] = digest([SCHEMA, event_id, stage, event.get("origin"), sources])

@@ -76,3 +76,13 @@ test("an article bookmark does not inherit evidence for a different report in it
   assert.equal(evidence.eventUpdates([lead,report],cluster,lead)[0],lead);
   assert.equal(evidence.eventUpdates([lead,report],cluster,report).length,0);
 });
+
+test("an unranked single report can only show its own active publisher excerpt",()=>{
+  const r=row(1,1,1);
+  delete r.eventId;
+  delete r.evidenceRevision;
+  assert.equal(evidence.visibleEventUpdate([r],null,()=>true),r);
+  assert.equal(evidence.visibleEventUpdate([r],null,()=>false),null);
+  assert.equal(evidence.visibleEventUpdate([r,r],null,()=>true),null);
+  assert.equal(evidence.visibleEventUpdate([r],event(2,[r]),()=>true),null);
+});

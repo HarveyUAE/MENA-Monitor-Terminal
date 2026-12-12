@@ -45,6 +45,13 @@
     }).slice(0, 2);
   }
   function visibleEventUpdate(group, event, activeUpdate) {
+    // Outside the ranked digest, a single report can show its own current excerpt.
+    // Never attach it to another headline or bypass a mismatched event manifest.
+    if (!event && group.length === 1) {
+      const row = group[0];
+      if (row.eventKey && !row.eventId && !row.evidenceRevision &&
+          update(row)?.kind === "publisher-excerpt" && activeUpdate(row)) return row;
+    }
     return eventUpdates(group, event).find(activeUpdate) || null;
   }
 
