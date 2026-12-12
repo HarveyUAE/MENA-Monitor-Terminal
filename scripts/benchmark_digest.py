@@ -5,6 +5,9 @@ Usage: python scripts/benchmark_digest.py ../worldmonitor
 This measures pair decisions only. Both fixtures are development sets.
 """
 import ast
+from copy import deepcopy
+from statistics import median
+from time import perf_counter
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -49,5 +52,42 @@ console.log(JSON.stringify(pairs.map(([a,b])=>clusterTexts([a,b]).length===1)));
             print(f"{label} pairs / {name}: {len(pairs)-len(wrong)}/{len(pairs)}, missed indices {wrong}")
 
 
+def timings(world, snapshot, runs=31):
+    """Measure local story grouping only. Exclude network, JSON loading and input copying."""
+    rows = json.loads(snapshot.read_text())["items"]
+    code = """
+import {assignStoryIdentity} from './server/worldmonitor/news/v1/dedup.mjs';
+import {normalizeStoryText} from './shared/story-identity.js';
+import {createHash} from 'node:crypto';
+import fs from 'node:fs';
+const rows = JSON.parse(fs.readFileSync(0,'utf8')).map(r=>({...r,publishedAt:Date.parse(r.t),description:r.summary}));
+const times=[];
+for (let i=0; i<Number(process.argv[1]); i++) {
+  const start=performance.now();
+  const assignments=await assignStoryIdentity(rows,normalizeStoryText,
+    async s=>createHash('sha256').update(s).digest('hex'));
+  times.push(performance.now()-start);
+  if (assignments.size!==rows.length) throw Error("Missing assignments");
+}
+console.log(JSON.stringify(times));
+"""
+    reference = json.loads(subprocess.check_output(["node","--input-type=module","-e",code,str(runs)],
+                            cwd=world,input=json.dumps(rows),text=True))
+    local = []
+    for _ in range(runs):
+        batch = deepcopy(rows)
+        start = perf_counter()
+        groups = f.cluster_events(f.group_stories(batch))
+        for g in groups:
+            f.independent_sources(g["members"])
+        local.append(1000 * (perf_counter() - start))
+    print(f"{len(rows)} pre-tagged reports, {runs-6} timed iterations after six warm-ups")
+    for name, values in (("World Monitor",reference),("MENA",local)):
+        print(f"{name}: first call {values[0]:.1f} ms, warm median {median(values[6:]):.1f} ms")
+
+
 if __name__ == "__main__":
-    compare(Path(sys.argv[1]).resolve())
+    checkout = Path(sys.argv[1]).resolve()
+    compare(checkout)
+    if len(sys.argv) > 2:
+        timings(checkout, Path(sys.argv[2]))
