@@ -932,3 +932,52 @@ def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch)
     assert degraded["items"][0]["title"] == doc["items"][0]["title"]
     assert "approvedUpdate" not in degraded["items"][0]
     assert degraded["briefClaimIds"] == []
+
+
+def test_digest_peak_and_clock():
+    keep, meta = F.digest_decision({}, (0, 0), (4, 100), NOW, "a")
+    assert keep
+    later = NOW + timedelta(hours=1)
+    keep, meta = F.digest_decision(meta, (4, 100), (4, 80), later, "a")
+    assert keep and meta["peak"] == 100 and meta["peakAt"] == F.iso(NOW)
+    for breadth, count in [(4, 64), (3, 200), (5, 79)]:
+        assert not F.digest_decision(meta, (4, 80), (breadth, count), later, "a")[0]
+    assert F.digest_decision(meta, (4, 80), (4, 64), NOW + timedelta(hours=6, seconds=1), "a")[0]
+    assert F.digest_decision(meta, (4, 80), (1, 1), later, "b")[0]
+    assert F.digest_decision(meta, (4, 80), (1, 1), NOW, "a")[0]
+
+
+def test_digest_outage_rollback_and_expiration(tmp_path, monkeypatch):
+    target = tmp_path / "feed.json"
+    monkeypatch.setattr(F, "FEED_OUT", str(target))
+    monkeypatch.setattr(F, "held_news_urls", lambda: F.Holds())
+    now = datetime.now(timezone.utc)
+    previous = item("Libya election commission extends voter registration", "Associated Press",
+                    "https://apnews.com/article/polling", t=F.iso(now), theatre="libya")
+    stamp = F.iso(now - timedelta(minutes=20))
+    doc = dict(lastSuccessfulCheck=stamp, updated=stamp, items=[previous],
+               health={F.feed_key(F.FEEDS[0]): {"validator": "a"}})
+    target.write_text(json.dumps(doc))
+    monkeypatch.setattr(F, "collect", lambda *_: ([], 0, len(F.FEEDS)))
+    F.refresh_headlines()
+    stale = json.loads(target.read_text())
+    assert stale["coverage"]["servedStale"] and stale["count"] == 1
+    assert stale["updated"] == stale["lastSuccessfulCheck"] == stamp
+    assert stale["coverage"]["staleAgeSeconds"] >= 1200
+    assert "validator" not in stale["health"][F.feed_key(F.FEEDS[0])]
+    stale["digestGuard"]["acceptedAt"] = F.iso(now - timedelta(hours=7))
+    target.write_text(json.dumps(stale))
+    F.refresh_headlines()
+    expired = json.loads(target.read_text())
+    assert expired["coverage"]["state"] == "unavailable"
+    assert not expired["items"] and not expired["events"]
+
+
+def test_digest_no_restoration_after_hold_or_correction():
+    row = item("Libya election commission extends voter registration", "Associated Press",
+               "https://apnews.com/article/polling", theatre="libya")
+    doc = dict(lastSuccessfulCheck=F.iso(NOW), items=[row])
+    assert not F.protect_digest(doc, [], False, F.iso(NOW), F.Holds([row["url"]]), {})[0]
+    fixed = dict(row, title="Libya election commission cancels voter registration")
+    assert F.protect_digest(doc, [fixed], True, F.iso(NOW), F.Holds(), {})[0] == [fixed]
+    assert not F.protect_digest(doc, [fixed], True, F.iso(NOW), F.Holds(), {}, failed=True)[0]
