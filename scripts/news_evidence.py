@@ -4,6 +4,7 @@ import hashlib
 from collections import Counter
 import json
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
 SCHEMA = 2
@@ -91,9 +92,14 @@ def citations(row):
         {"url": row["url"], "publisher": row.get("source", "Source"), "title": row.get("title", "")}]
 
 
+def lead_identity(value):
+    return " ".join(unicodedata.normalize("NFC", value or "").replace("’", "'").split()).casefold()
+
+
 def prepare(items, events, previous_items=(), previous_events=(), checked_at="", reviews=None, blocked=()):
     old_sources = {r.get("url"): r for r in previous_items if r.get("sourceVersion")}
     by_event = {}
+    event_leads = {event.get("key"): lead_identity(event.get("title")) for event in events}
     revisions = {r.get("key"): r for r in previous_events if r.get("evidenceRevision")}
     for row in items:
         url = row.get("url")
@@ -102,9 +108,11 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         source_id = digest(url)
         anchor_version = wire_source_version(row)
         review = (reviews or {}).get(url)
-        if review and (review["anchor"]["version"] != anchor_version
-                       or review["anchor"].get("eventKey", row.get("eventKey")) != row.get("eventKey")):
-            review = None
+        has_review = bool(review)
+        if review:
+            approved_leads = {lead_identity(title) for title in review["anchor"].get("leadTitles", [])}
+            if review["anchor"]["version"] != anchor_version or event_leads.get(row.get("eventKey")) not in approved_leads:
+                review = None
         version = digest([anchor_version, review]) if review else anchor_version
         previous = old_sources.get(url)
         row["sourceVersion"] = version
@@ -116,7 +124,7 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
             row["correction"] = previous["correction"]
         else:
             row.pop("correction", None)
-        update, _ = extract_update(row) if url not in blocked else ("", "review-withheld")
+        update, _ = extract_update(row) if url not in blocked and not has_review else ("", "review-withheld")
         if review:
             public_refs = [{key: source[key] for key in ("url", "publisher", "title", "language", "access")}
                            for source in review["sources"]]

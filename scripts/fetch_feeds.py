@@ -2003,7 +2003,7 @@ def refresh_headlines():
         quality_path = Path(FEED_OUT).with_name("evidence-quality.json")
         try:
             existing = json.loads(quality_path.read_text(encoding="utf-8")) if quality_path.exists() else {}
-            updated = record_day(existing, feed)
+            updated = record_day(record_day(existing, previous), feed)
             if updated != existing:
                 write_json(quality_path, updated)
         except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
