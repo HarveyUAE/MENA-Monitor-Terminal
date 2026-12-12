@@ -9,6 +9,20 @@
       "display": "attributed vote facts and original link",
       "policy": "https://clerk.house.gov/Votes"
     },
+    "ukmto": {
+      "hosts": ["www.ukmto.org"],
+      "retrieval": "official reports from the existing Situation snapshot",
+      "translation": "none",
+      "retention": "notice identity, clocks, source reference and content hash",
+      "display": "attributed notice facts after editorial review"
+    },
+    "oman-foreign-ministry": {
+      "hosts": ["www.fm.gov.om"],
+      "retrieval": "registered English pages with explicit official Arabic attribution",
+      "translation": "publisher's unofficial English version shares the Arabic original's reporting origin",
+      "retention": "language, publisher and original and translation links",
+      "display": "facts reviewed against the Arabic original"
+    },
     "publisher-feeds": {
       "retrieval": "existing direct feeds only",
       "translation": "original language, or separately checked by an editor",
@@ -23,6 +37,9 @@
     }
   },
   "structuredRecords": [
-    {"type": "house-roll-call", "year": 2026, "number": 354}
+    {"type": "house-roll-call", "year": 2026, "number": 354},
+    {"type": "ukmto-situation"},
+    {"type": "oman-ministry-pair", "english": 37967, "arabic": 37957},
+    {"type": "oman-ministry-pair", "english": 67330, "arabic": 67326}
   ]
 }

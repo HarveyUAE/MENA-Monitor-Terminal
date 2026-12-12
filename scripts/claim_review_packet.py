@@ -8,23 +8,29 @@ from pathlib import Path
 from ai_drafts import DraftError, Models
 from evidence_quality import claims_by_event, ranked
 from news_evidence import FEED_EXCERPT_HOSTS, review_anchor_version, wire_source_version
-from structured_evidence import catalogue
+from structured_evidence import SITUATION, catalogue
 
 from urllib.parse import urlsplit
 
 
-def opportunities(feed, limit=10):
+def opportunities(feed, limit=10, structured_records=()):
     rows = defaultdict(list)
     for report in feed.get("items", []):
         rows[report.get("eventKey")].append(report)
+    record_ids = defaultdict(set)
+    for record in structured_records:
+        for url in (record["url"], *record.get("aliases", []), *(r["url"] for r in record.get("translations", []))):
+            record_ids[url].add(record["id"])
     approvals = claims_by_event(feed)
     tasks = []
     for rank, event in enumerate(ranked(feed), 1):
         if approvals[event["key"]]:
             continue
+        event_reports = rows[event["key"]]
+        primary = sorted({identity for report in event_reports for identity in record_ids.get(report["url"], ())})
         # Only direct publisher feed metadata already available in the wire may be sent to the model.
         eligible = []
-        for report in rows[event["key"]]:
+        for report in event_reports:
             host = urlsplit(report["url"]).hostname or ""
             if not any(host == value or host.endswith("." + value) for value in FEED_EXCERPT_HOSTS):
                 continue
@@ -38,7 +44,8 @@ def opportunities(feed, limit=10):
             if len(eligible) == 4:
                 break
         tasks.append({"rank": rank, "key": event["key"], "title": event["title"], "reports": eligible,
-                      "next": "check underlying passage" if eligible else "find direct reporting or an issuer record"})
+                      "primaryRecordIds": primary,
+                      "next": "check underlying passage" if eligible or primary else "find direct reporting or an issuer record"})
         if len(tasks) == limit:
             break
     return tasks
@@ -77,7 +84,7 @@ def assess(task, models):
 
 
 def build(feed, *, models=None, structured=None, limit=10):
-    tasks = opportunities(feed, limit)
+    tasks = opportunities(feed, limit, (structured or {}).get("records", []))
     if models and models.available:
         for task in [row for row in tasks if row["reports"]][:5]:
             try:
@@ -92,7 +99,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feed", type=Path)
     parser.add_argument("--retrieve", action="store_true", help="fetch registered structured sources")
+    parser.add_argument("--situation", type=Path, default=SITUATION, help="Situation snapshot for the UKMTO adapter")
     parser.add_argument("--model-review", action="store_true", help="run bounded drafting and source checking for the desk")
     args = parser.parse_args()
     print(json.dumps(build(json.loads(args.feed.read_text()), models=Models() if args.model_review else None,
-                           structured=catalogue() if args.retrieve else None), indent=2, ensure_ascii=False))
+                           structured=catalogue(situation=args.situation) if args.retrieve else None), indent=2, ensure_ascii=False))
