@@ -67,3 +67,19 @@ def test_shared_blog_deck_fails_closed_and_split_preserves_unique_ids():
     assert [e["eventId"] for e in events] == ["b", "a"]
     prepare([first, second], [])
     assert "eventId" not in first and "evidenceRevision" not in second
+
+
+def test_short_report_joins_on_shared_facility_actor_and_toll_only():
+    def group(title):
+        return {"identity": None, "toks": f.title_tokens(title), "countries": {"YE"},
+                "members": [{"_ts": NOW, "title": title, "_toks": f.title_tokens(title),
+                             "countries": ["YE"], "entities": ["Houthis"], "theatre": "redsea"}]}
+
+    def merge_count(other):
+        a = group("Houthi news agency reports 55 killed in Yemen strike")
+        a["toks"] |= {"prison"}  # another report in the first group names the facility
+        return len(f._join_split_clusters([a, group(other)], lambda *args, **kwargs: 0))
+
+    assert merge_count("Houthis say 55 killed in prison strike") == 1
+    assert merge_count("Houthis say 55 killed in hospital strike") == 2
+    assert merge_count("Houthis say 35 killed in prison strike") == 2
