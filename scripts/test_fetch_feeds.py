@@ -1023,3 +1023,13 @@ def test_review_slot_requires_exact_content_and_still_respects_cap(monkeypatch):
     changed = dict(older, title="Egypt government rejects fuel subsidies")
     assert [r["url"] for r in F.merge([newer, changed], [anchor], NOW, reviews)] == [newer["url"]]
     assert [r["url"] for r in F.merge([newer], [anchor], NOW)] == [newer["url"]]
+
+
+def test_legacy_link_upgrade_only_for_verified_publisher():
+    entry = dict(link="http://yemenonline.info/middle-east/14824", title="[Yemen news")
+    fixed = F.publisher_entry("Yemen Online", entry)
+    assert fixed == dict(link="https://yemenonline.info/middle-east/14824", title="Yemen news")
+    assert not F.canonical_url(F.publisher_entry("Other", entry)["link"])
+    for host in ("yemenonline.info.example.com", "yemenonline.info@evil.example"):
+        bad = dict(entry, link=f"http://{host}/middle-east/14824")
+        assert not F.canonical_url(F.publisher_entry("Yemen Online", bad)["link"])
