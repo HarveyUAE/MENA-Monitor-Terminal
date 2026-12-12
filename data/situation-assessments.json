@@ -1849,6 +1849,45 @@
     },
     "indicator": "Jeddah container service and war-risk cover"
    }
+  },
+  "ace258fff9f1b01c4b2d": {
+   "evidenceVersion": "de0bb322d30196820983",
+   "generatedAt": "2026-12-12T07:19:33Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported an attack incident in the Strait of Hormuz that occurred on 11 December 2026 at 1535 UTC.",
+    "refs": [
+     "aac05afb9ba13ec64ebf"
+    ]
+   },
+   "why": {
+    "text": "Security incidents in the Strait of Hormuz could disrupt commercial navigation and elevate maritime risk for regional shipping.",
+    "refs": [
+     "aac05afb9ba13ec64ebf"
+    ]
+   },
+   "watch": {
+    "text": "Check for follow-up advisories from UKMTO providing further details on the involved vessel and incident outcome.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "12 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The attack reported by UKMTO in the Strait of Hormuz bears on assessments of potential vessel strikes in the waterway (aac05afb9ba13ec64ebf).",
+     "refs": [
+      "aac05afb9ba13ec64ebf"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)",
+    "trigger": {
+     "date": "2026-12-12",
+     "label": "Iran's second energy-saving closure of offices and schools; Senate outcome on the House stopgap (deadline passed 11 Dec 11:59 pm; vote not confirmed)"
+    }
+   }
   }
  }
 }

@@ -1,52 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T06:09:58Z",
- "expiresAt": "2026-12-12T09:09:58Z",
+ "generatedAt": "2026-12-12T07:19:33Z",
+ "expiresAt": "2026-12-12T10:19:33Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Hezbollah Standoff Grows Over Disarmament Plan",
+   "headline": "US-Israel Diplomatic Shift and Regional Security",
    "what": {
-    "text": "The Financial Times and Arab News report Hezbollah staged street standoffs over disarmament while Washington distributed a draft initiative to limit weapons.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If protests expand beyond traditional strongholds, street standoffs could weaken Lebanese state authority and hamper moves to restrict factional arms.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Lebanese government decisions regarding disarmament or regional diplomatic responses to the US draft sovereignty initiative.",
+    "text": "Kurdistan24 reported Donald Trump invited new Israeli Prime Minister Gadi Eisenkot to Washington, while Middle East Eye reported Hamas accused Israel's new government of escalating Gaza attacks.",
     "refs": [
      0,
      1
+    ]
+   },
+   "why": {
+    "text": "If bilateral White House consultations deepen coordination on Iran and Gaza, regional security alignments and diplomatic efforts surrounding the conflict could shift conditionally.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "watch": {
+    "text": "Official diplomatic statements from Washington or regional actors concerning White House discussions or changes in Gaza hostilities will test bilateral alignment.",
+    "refs": [
+     0,
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Strait of Hormuz Tanker Strike and Shipping Security",
+   "what": {
+    "text": "Anadolu Agency and The Jerusalem Post reported an oil tanker was struck by an unidentified projectile near the Strait of Hormuz, citing maritime agency UKMTO.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "If projectile attacks against merchant vessels recur, commercial shipping transit conditions, marine insurance terms, and crude transport flows through the strait could face disruption.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Further UKMTO maritime incident warnings or official naval advisories assessing merchant shipping security at the entrance of the strait.",
+    "refs": [
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5351783",
-   "title": "Hezbollah Protesters Hold Rallies Beyond Group's Main Strongholds",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-12T05:50:31Z"
+   "url": "https://www.kurdistan24.net/en/story/959478/trump-invites-israeli-prime-minister-eisenkot-to-white-house",
+   "title": "Trump Invites Israeli Prime Minister Eisenkot To White House",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-12T06:50:34Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNbV9KQXNzT2dWTjYtMmV5V3paQ1hBb3ktVGtCNjJMZ2E2dk5rQ0FpYmtFbXZtdEhWazVrd1Z4Q2szakQ0SHRGT053bTdMNXptUDY2alhxZUlaQmt6NXZzUHhndXc3WFRPQVh3UVVLeklJcmFGRWs0XzVybmd1T1Z4b0NNX1lacjhXNFFOblo3ZTdxeEdyYU5wM1hFUmNOQ1hjeWZheGFNUUpqaUZITmxKYW5MR2ZmaEt5bk5IZ2c0ZmdTRVd2VTIwVnBaTnJoR2gyZFFEX2JNZXpjSkw4LWxz?oc=5",
-   "title": "Washington distributes draft of ‘Lebanon Sovereignty Initiative’ to garner support for limiting weapons",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-12T05:36:13Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hamas-accuses-new-israeli-government-escalating-gaza-attacks",
+   "title": "Hamas accuses new Israeli government of escalating Gaza attacks 'significantly'",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-12T06:42:46Z"
   },
   {
-   "url": "https://www.ft.com/content/6c1f0bef-53fa-4193-9b29-06bb7b6ef760?syn-25a6b1a6=1",
-   "title": "Hizbollah confronts Lebanon’s government in the streets of Beirut",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-12T05:00:28Z"
+   "url": "https://www.jpost.com/middle-east/article-917911",
+   "title": "Oil tanker struck by unknown projectile near entrance to Strait of Hormuz, UKMTO says",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-12T06:16:08Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
+   "title": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-12T01:54:49Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871",
+   "title": "UKMTO #240 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-12T00:22:16Z"
   }
  ]
 }
