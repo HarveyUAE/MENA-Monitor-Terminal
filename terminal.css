@@ -868,18 +868,20 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 @media (max-width: 760px) { .today-status.today-trust { block-size: 28px; min-block-size: 28px; align-items: center; overflow-y: hidden; } }
 .ts-box { position: fixed; inset: auto 12px 12px auto; z-index: 60; }
 
-/* The Gulf in 60 seconds: five plain lines at the top of Today. */
+/* The Gulf in 60 seconds. */
 .today-g60 { padding-block-end: 6px; }
-.g60 { list-style: none; margin: 0; padding: 0 var(--desk-inset); counter-reset: g60; }
-.g60 li { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; gap: 2px 14px; align-items: baseline; padding: 7px 0; border-block-start: 1px solid var(--line); }
-.g60 li:first-child { border-block-start: 0; }
-.g60 li.empty { display: block; color: var(--mute); }
+.g60 { list-style: none; margin: 0; padding: 0 var(--desk-inset); }
+.g60 .g60-dev { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-items: start; padding: 9px 0; border-block-start: 1px solid var(--line); }
+.g60 .g60-dev:first-child { border-block-start: 0; }
+.g60 .empty { color: var(--mute); }
 .g60 a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .g60 a:hover { text-decoration: underline; text-underline-offset: .14em; }
-.g60-k { color: var(--mute); font-weight: 650; font-size: var(--label-size, .6875rem); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); }
-.g60-m { grid-column: 2; display: inline-flex; flex-wrap: wrap; gap: 0 10px; color: var(--mute); font-size: var(--fs-sm, 12px); }
+.g60-k { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; color: var(--mute); font-weight: 650; font-size: var(--label-size, .6875rem); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); }
+.g60-m { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--mute); font-size: var(--fs-sm, 12px); }
+.g60-m .ev-chip { display: inline; white-space: normal; }
+.g60-m .ev-chip::before { display: inline-block; margin-inline-end: 4px; }
+.g60 .s { margin: 0; font-size: var(--fs-sm, 12px); }
 .g60-asof { margin-inline-start: auto; color: var(--mute); font-size: var(--fs-sm, 12px); }
-@media (max-width: 560px) { .g60 li { grid-template-columns: 1fr; } .g60-m { grid-column: 1; } }
 
 /* Named theatre strip: level word, direction, days at level and the driver. */
 .ts-lights { align-items: stretch; gap: 6px 22px; }
@@ -890,10 +892,9 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ts-dir.ts-up { color: var(--bad, #8c2d1e); }
 .ts-dir.ts-down { color: var(--good, #2f6b45); }
 .ts-held, .ts-driver { color: var(--mute); font-size: var(--fs-sm, 12px); line-height: 1.35; padding-inline-start: 16px; }
-/* Fixed grid and reserved heights so the strip and the 60-second list do not push the page down as data arrives. */
+/* Reserve space for the risk-level grid while it loads. */
 .today-strip .ts-lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1 1 100%; min-inline-size: 0; }
 .today-strip .ts-lights li.ts-th { max-inline-size: none; min-block-size: 4.75rem; }
-.g60 { min-block-size: 15.5rem; }
 @media (max-width: 760px) {
   .today-strip .ts-lights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
   .today-strip .ts-light span.ts-name, .today-strip .ts-light span.ts-word { display: inline; }
@@ -901,7 +902,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
   .ts-th .ts-driver { display: none; }
   .ts-held { padding-inline-start: 16px; }
 }
-@media (max-width: 560px) { .g60 { min-block-size: 27.5rem; } }
 .ts-driver { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Evidence in plain words, in place of the A-F grade codes. */
@@ -937,21 +937,19 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .alrt.standing { opacity: .85; }
 
 /* First view: the three developments beside a compact map; selecting one highlights where it is. */
-.today-first { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--desk-gap); align-items: stretch; margin-block-end: var(--desk-gap); }
+.today-first { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--desk-gap); align-items: start; margin-block-end: var(--desk-gap); }
 .today-first > .card { margin: 0; min-width: 0; }
-.today-first .today-map { grid-area: auto; --watch-map-height: clamp(240px, 26vw, 320px); }
+.today-first .today-map { grid-area: auto; --watch-map-height: clamp(240px, 24vw, 340px); }
 @media (max-width: 900px) { .today-first { grid-template-columns: 1fr; } .today-first .today-map { --watch-map-height: 220px; } }
 .g60-hint { margin: 0; padding: 0 var(--desk-inset) 4px; color: var(--mute); font-size: var(--fs-sm, 12px); }
-.g60 .g60-t { font-size: 1.0625rem; line-height: 1.3; }
-.g60-head { display: inline; }
+.g60-head { margin: 0; min-width: 0; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: anywhere; }
 .g60-lv { display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 3px; font-size: var(--fs-sm, 12px); font-weight: 700; margin-inline-end: 6px; vertical-align: 1px; }
 .g60-chg { display: inline-block; margin-inline-end: 6px; font-size: var(--label-size, .6875rem); font-weight: 700; text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); color: var(--mute); }
 .g60-chg-new, .g60-chg-escalated { color: var(--bad); }
 .g60-chg-confirmed { color: var(--ink); }
 .g60-chg-eased { color: var(--good); }
-.g60-mk { border: 0; background: none; padding: 0; font: inherit; color: var(--data, var(--accent)); cursor: pointer; text-decoration: underline; text-underline-offset: .14em; }
-.g60-dev.is-selected { box-shadow: inset 3px 0 0 var(--data); padding-inline-start: 8px; }
-.g60-pin { font: inherit; font-size: var(--fs-sm, 12px); color: var(--data); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; cursor: pointer; min-block-size: 24px; }
+.g60 .g60-dev.is-selected { box-shadow: inset 3px 0 0 var(--data); padding-inline-start: 8px; }
+.g60-pin { justify-self: start; font: inherit; font-size: var(--fs-sm, 12px); color: var(--data); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; cursor: pointer; min-block-size: 32px; }
 .g60-pin[aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }
 .today-questions { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-block-end: var(--desk-gap); }
 .today-questions a { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-sm, 13px); background: var(--panel); }
@@ -962,7 +960,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 
 /* Where it happened and how it reaches the Gulf are shown apart. */
 .gulf-effect { display: inline-flex; align-items: center; font-size: var(--fs-sm, 12px); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
-.g60-k + .gulf-effect { margin-inline-end: 6px; }
+.g60-k .gulf-effect { text-transform: none; letter-spacing: normal; }
 .sl-why { font-style: italic; }
 .impl-verdict { margin: 0 0 8px; }
 .impl-verdict[data-change="none"] strong { color: var(--good, #2f6b45); }

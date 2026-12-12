@@ -63,19 +63,10 @@ def score(review, ledger):
     if review.get("version") != 1:
         raise ValueError("Unsupported editorial result format")
     audit = editorial(review.get("cases"))
-    stats = ledger.get("gate") or {}
-    opening = list(sorted((ledger.get("days") or {}).items()))[-7:]
-    days = len(opening)
-    observations = sum(row["topEvents"] for _, row in opening)
-    count = sum(row["withUpdate"] for _, row in opening)
-    complete = days == 7 and observations == 70 and stats.get("complete") is True
-    coverage = {
-        "days": days, "complete": complete, "eventsWithUpdate": count, "rankedEvents": observations,
-        "coverage": count / observations if observations else None,
-        "daysMeetingTarget": sum(row["topEvents"] == 10 and row["withUpdate"] >= 8 for _, row in opening),
-        "passed": complete and count >= 56,
+    coverage = ledger.get("gate", {}) if ledger.get("version") == 2 else {
+        "complete": False, "passed": False, "reason": "Timestamped observations are required",
     }
-    return {"editorial": audit, "coverage": coverage, "passed": audit["passed"] and coverage["passed"]}
+    return {"editorial": audit, "coverage": coverage, "passed": audit["passed"] and coverage.get("passed", False)}
 
 
 def main():

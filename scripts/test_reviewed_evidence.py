@@ -68,15 +68,15 @@ def test_daily_gate_counts_only_distinct_healthy_dubai_days_and_audit_deduplicat
     feed = {"items": [row], "events": [event], "newsEvidenceSchema": 2,
             "checkedAt": t, "lastSuccessfulCheck": t}
     ledger = record_day({}, feed)
-    assert ledger["days"]["2026-12-12"]["withReviewedUpdate"] == 1
+    assert ledger["days"]["2026-12-12"]["latest"]["withReviewedUpdate"] == 1
     assert not ledger["gate"]["complete"]
     assert record_day(ledger, feed) == ledger
     later = (NOW + timedelta(hours=1)).isoformat()
     weaker = {**feed, "items": [], "checkedAt": later, "lastSuccessfulCheck": later}
     day = record_day(ledger, weaker)["days"]["2026-12-12"]
-    assert day["withUpdate"] == 1 and day["latest"]["withUpdate"] == 0
-    assert day["observations"] == 2 and day["lowest"]["withUpdate"] == 0
-    assert record_day({}, {**feed, "lastSuccessfulCheck": None}) == {}
+    assert day["latest"]["withUpdate"] == 0
+    assert day["sampleCount"] == 2 and day["lowest"]["withUpdate"] == 0
+    assert record_day({}, {**feed, "lastSuccessfulCheck": None})["days"]["2026-12-12"]["sampleCount"] == 0
     assert len(audit_sample([feed, feed])) == 1
 
 

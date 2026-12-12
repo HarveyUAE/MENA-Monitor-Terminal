@@ -1,12 +1,13 @@
-"""Record one fresh production measurement per Dubai day and assemble a deterministic review sample."""
+"""Track scheduled production coverage and assemble a deterministic editorial review sample."""
 from collections import defaultdict
-from datetime import date, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 
 from fetch_feeds import to_utc
 from news_evidence import citations
 
 DUBAI = timezone(timedelta(hours=4))
-RECORD_AFTER_HOUR = 11
+INTERVAL = timedelta(minutes=15)
+OBSERVATIONS_PER_DAY = int(timedelta(days=1) / INTERVAL)
 TARGET = 0.8
 
 
@@ -35,37 +36,83 @@ def coverage(feed):
     }
 
 
-def record_day(ledger, feed):
-    rows = dict((ledger or {}).get("days", {}))
-    stamp = to_utc(feed.get("checkedAt"))
-    if (not stamp or feed.get("checkedAt") != feed.get("lastSuccessfulCheck")
-            or feed.get("newsEvidenceSchema") != 2):
-        return ledger
-    local = stamp.astimezone(DUBAI)
-    day = local.date().isoformat()
-    if local.hour < RECORD_AFTER_HOUR or not ranked(feed):
-        return ledger
-    measured = {"checkedAt": feed["checkedAt"], **coverage(feed)}
-    existing = rows.get(day)
-    if existing and measured["checkedAt"] <= (existing.get("latest") or existing)["checkedAt"]:
-        return ledger
-    if existing:
-        minimum = existing.get("lowest") or {key: existing[key] for key in measured}
-        if measured["withUpdate"] < minimum["withUpdate"]:
-            minimum = measured
-        rows[day] = {**existing, "latest": measured, "lowest": minimum,
-                     "observations": existing.get("observations", 1) + 1}
+def meets_target(reading):
+    return bool(reading and reading["topEvents"] == 10
+                and reading["withUpdate"] / reading["topEvents"] >= TARGET)
+
+
+def summarize_day(readings, day, as_of):
+    start = datetime.combine(day, time.min, DUBAI)
+    elapsed = min(OBSERVATIONS_PER_DAY, max(0, int((as_of - start) // INTERVAL)))
+    samples = list(readings.values())
+    latest = max(samples, key=lambda row: to_utc(row["checkedAt"]), default=None)
+    lowest = min(samples, key=lambda row: row["withUpdate"] / row["topEvents"]
+                 if row["topEvents"] else 0, default=None)
+    passing = sum(map(meets_target, samples))
+    overdue = sum(to_utc(slot) < start + elapsed * INTERVAL for slot in readings)
+    return {
+        "latest": latest, "lowest": lowest, "sampleCount": len(readings),
+        "observationsMeetingTarget": passing, "scheduledObservations": OBSERVATIONS_PER_DAY,
+        "missingObservations": elapsed - overdue,
+        "pendingObservations": OBSERVATIONS_PER_DAY - elapsed - (len(readings) - overdue),
+        "shareMeetingTarget": passing / OBSERVATIONS_PER_DAY,
+        "meetsTarget": elapsed == OBSERVATIONS_PER_DAY and meets_target(latest)
+        and passing / OBSERVATIONS_PER_DAY >= TARGET,
+    }
+
+
+def score_window(days, as_of):
+    today = as_of.astimezone(DUBAI).date()
+    if days:
+        start = datetime.fromisoformat(min(days)).date()
     else:
-        rows[day] = {**measured, "latest": measured, "lowest": measured, "observations": 1}
+        start = today
+    end = max(today, start + timedelta(days=7))
+    window = [end - timedelta(days=offset) for offset in range(7, 0, -1)]
+    report = {
+        day.isoformat(): summarize_day(days.get(day.isoformat(), {}).get("readings", {}), day, as_of)
+        for day in window
+    }
+    accrued = sum(day < today for day in window)
+    observed = sum(bool(row["sampleCount"]) for row in report.values())
+    passing = sum(row["observationsMeetingTarget"] for row in report.values())
+    scheduled = len(window) * OBSERVATIONS_PER_DAY
+    complete = accrued == 7 and observed == 7
+    return {
+        "asOf": as_of.isoformat(), "accruedDays": accrued, "pendingDays": 7 - accrued,
+        "daysWithObservations": observed, "complete": complete, "dailyTarget": TARGET,
+        "scheduledObservations": scheduled, "observationsMeetingTarget": passing,
+        "shareMeetingTarget": passing / scheduled,
+        "daysMeetingTarget": sum(row["meetsTarget"] for row in report.values()),
+        "passed": complete and passing / scheduled >= TARGET,
+        "daily": report,
+    }
+
+
+def record_day(ledger, feed):
+    ledger = ledger or {}
+    stamp = to_utc(feed.get("checkedAt"))
+    if not stamp or feed.get("newsEvidenceSchema") != 2:
+        return ledger
+    version = ledger.get("version")
+    rows = dict(ledger.get("days", {})) if version == 2 else {}
+    legacy = ledger.get("legacyDays", {}) if version == 2 else ledger.get("days", {})
+    previous = to_utc((ledger.get("gate") or {}).get("asOf"))
+    as_of = max(stamp, previous) if previous else stamp
+    day = stamp.astimezone(DUBAI).date().isoformat()
+    readings = dict(rows.get(day, {}).get("readings", {}))
+    slot = stamp.replace(minute=(stamp.minute // 15) * 15, second=0, microsecond=0).isoformat()
+    if feed["checkedAt"] == feed.get("lastSuccessfulCheck"):
+        existing = readings.get(slot)
+        if not existing or stamp > to_utc(existing["checkedAt"]):
+            readings[slot] = {"checkedAt": feed["checkedAt"], **coverage(feed)}
+    # Keep empty days so failed collections count as missing rather than delaying the window.
+    rows[day] = {"readings": readings}
     rows = dict(sorted(rows.items())[-30:])
-    last_seven = list(rows.items())[-7:]
-    contiguous = (len(last_seven) == 7
-        and (local.date() - date.fromisoformat(last_seven[0][0])).days == 6)
-    return {"version": 1, "days": rows, "gate": {
-        "days": len(last_seven), "complete": contiguous and all(row["topEvents"] == 10 for _, row in last_seven),
-        "dailyTarget": TARGET,
-        "daysMeetingTarget": sum(row["topEvents"] == 10 and row["withUpdate"] >= 10 * TARGET for _, row in last_seven),
-    }}
+    for key, row in rows.items():
+        local_day = datetime.fromisoformat(key).date()
+        rows[key] = {**row, **summarize_day(row["readings"], local_day, as_of)}
+    return {"version": 2, "days": rows, "legacyDays": legacy, "gate": score_window(rows, as_of)}
 
 
 def audit_sample(feeds, limit=100):
