@@ -173,7 +173,7 @@
     const sevText = sev ? `${sev}` : "\u2013";
     const sevName = sev ? `Severity ${sev} of 5, ${SEV_LABEL[sev]}` : "Severity not rated";
     const reportCount = n + (n === 1 ? " report" : " reports");
-    return `<li class="ev${open ? " open" : ""}${hit ? " hit" : ""}" data-key="${esc(ev.key)}" data-news-key="${esc(ev.key)}" data-sev="${sev}">` +
+    return `<li class="ev${open ? " open" : ""}${hit ? " hit" : ""}" data-key="${esc(ev.key)}" data-event-id="${esc(ev.eventId||ev.key)}" data-news-key="${esc(ev.key)}" data-sev="${sev}">` +
       `<div class="ev-row">` +
       `<span class="ev-sev s${sev}" role="img" aria-label="${esc(sevName)}" title="${esc(sevName + " (rule-based)")}">${sevText}</span>` +
       `<time class="ev-age" datetime="${esc(ev.last)}" title="${esc("Latest report " + clock(ev.last))}">${esc(ago(ev.last))}</time>` +

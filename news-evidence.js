@@ -44,6 +44,10 @@
       return true;
     }).slice(0, 2);
   }
+  function visibleEventUpdate(group, event, activeUpdate) {
+    return eventUpdates(group, event).find(activeUpdate) || null;
+  }
+
   function recordUrl(value) {
     try {
       const url = new URL(value);
@@ -76,5 +80,5 @@
     return status==="disputed" ? "Disputed or differing accounts" : status==="official-statement" ? "Official statement" : "";
   }
 
-  window.MenaNewsEvidence = {update, citations, eventUpdates, fromReports, statusLabel};
+  window.MenaNewsEvidence = {update, citations, eventUpdates, visibleEventUpdate, fromReports, statusLabel};
 })();

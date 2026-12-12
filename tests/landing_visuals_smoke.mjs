@@ -57,12 +57,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       id: b.dataset.kpi, lab: b.querySelector('.lab')?.textContent, spark: !!b.querySelector('svg.spark'), basis: b.getAttribute('title'), basisEl: b.querySelectorAll('.mk-basis').length, chg: b.querySelector('.mk-chg')?.textContent,
       color: getComputedStyle(b.querySelector('.mk-chg')).color, ink: getComputedStyle(b).color, aria: b.getAttribute('aria-label'),
     })));
-    check(M.length === 6, `${name}: six market tiles (${M.length})`);
+    check(M.length === 5, `${name}: five market tiles (${M.length})`);
     check(M.every(t => t.basisEl === 1) && M.every(t => / vs .+ reading|No earlier reading/.test(t.chg)), `${name}: every tile shows its observation date, source and baseline on its face (${M.map(t => t.chg).join(' | ')})`);
-    const brent = M.find(t => t.id === 'brent');
-    check(brent?.spark && /EIA via FRED/.test(brent.basis) && /\b\d{1,2} [A-Z][a-z]{2}\b/.test(brent.basis), `${name}: Brent tile states series, date and source (${brent?.basis})`);
-    check(!M.some(t => /desk mark|futures/i.test(t.aria + t.basis)), `${name}: no second, desk-mark Brent figure on Today`);
-    check(M.filter(t => t.spark).length >= 3 && M.filter(t => !t.spark).map(t => t.id).sort().join() === 'hormuz,strikes', `${name}: sparklines only where 3 or more readings exist (${M.filter(t => t.spark).map(t => t.id)})`);
+    check(!M.some(t => t.id === 'brent'), `${name}: Brent is shown in the status strip`);
+    check(M.filter(t => t.spark).length === 3 && M.filter(t => !t.spark).map(t => t.id).sort().join() === 'hormuz,strikes', `${name}: sparklines only where 3 or more readings exist (${M.filter(t => t.spark).map(t => t.id)})`);
     check(M.every(t => t.color === t.ink), `${name}: price change uses neutral ink, not green or red`);
     // 4. scenarios
     await page.locator('#scMini .scm').first().waitFor();
@@ -117,7 +115,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#tsLights :is(a.ts-light, a.ts-still)').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
     await page.locator('#todayMk').scrollIntoViewIfNeeded();
-    await page.locator('#todayMk [data-kpi="brent"] .num').waitFor();
+    await page.locator('#todayMk [data-kpi] .num').first().waitFor();
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
     const brentText = '$' + obsValue.toFixed(2);
@@ -130,7 +128,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         lights: [...document.querySelectorAll('#tsLights :is(a.ts-light, a.ts-still)')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
         brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
         change: document.getElementById('tsChange').textContent.replace(/\s+/g, ' ').trim(),
-        tile: document.querySelector('#todayMk [data-kpi="brent"] .num')?.textContent.trim(),
+        brentCount: document.querySelectorAll('[data-view="overview"] [data-kpi="brent"]').length,
         tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
         em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
       };
@@ -143,7 +141,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     check(ST.brent.includes(brentText) && /EIA via FRED/.test(ST.brent) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
     check(/Last material change/.test(ST.change) && !ST.em, `${name}: strip has one last-material-change line (${ST.change})`);
-    check(ST.tile?.includes(obsValue.toFixed(2)) && ST.tape?.includes(obsValue.toFixed(2)), `${name}: tile and tape show the same Brent value as the strip (${ST.tile}, ${ST.tape})`);
+    check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     await page.locator('#ranges .row').first().waitFor();
     await page.waitForFunction(v => [...document.querySelectorAll('#ranges .row')].some(r => /Brent/.test(r.textContent) && r.textContent.includes(v)), obsValue.toFixed(2));

@@ -1,7 +1,7 @@
 /* Storylines: the config that groups News into the running stories a Gulf reader follows.
  *
  * Edit STORYLINES to add, rename or retire a storyline. Order matters. A storyline marked first claims any headline
- * that names one of its keywords (so a Houthi strike on Riyadh reads as a Gulf story). Otherwise an event goes to the
+ * that matches its subject and names one of its keywords (so a Houthi strike on Riyadh reads as a Gulf story). Otherwise an event goes to the
  * first storyline whose theatres include the event's theatre, then to the first whose keywords appear in its headline. Anything else lands in Unassigned,
  * which is shown last so nothing is hidden.
  * Inputs: events shaped like the News clusters in index.html ({items, lead, ranked}).
@@ -10,6 +10,7 @@
   "use strict";
   const STORYLINES = [
     { id: "gulf-security", name: "Attacks on Gulf states", theatres: ["gulf"], first: true,
+      about: /\b(?:struck|airstrikes?|air defen[cs]e\w*|missile\w*|drones?|bomb(?:ing|ed|s)|shell(?:ing|ed)|intercept\w*|(?:houthi|iranian|military) attacks?|strikes? (?:on|against|hit)|security threat\w*)\b/i,
       keywords: ["riyadh", "jeddah", "abu dhabi", "dubai", "doha", "kuwait", "manama", "muscat", "fujairah", "ras tanura", "aramco", "khor fakkan"] },
     { id: "hormuz", name: "Hormuz and Gulf shipping", theatres: ["hormuz"],
       keywords: ["hormuz", "tanker", "ukmto", "strait", "lng carrier"] },
@@ -45,7 +46,7 @@
     const title = (event.ranked && event.ranked.title) || lead.title;
     const text = lower(title);
     const keyword = (s) => s.keywords.find((k) => text.includes(k));
-    for (const s of storylines) if (s.first && keyword(s)) return { storyline: s, reason: `Names ${titleCase(keyword(s))}` };
+    for (const s of storylines) if (s.first && keyword(s) && (!s.about || s.about.test(title))) return { storyline: s, reason: `Names ${titleCase(keyword(s))} and a security development` };
     let offTopic = null;
     for (const s of storylines) {
       if (!theatre || !s.theatres.includes(theatre)) continue;
@@ -55,7 +56,7 @@
       offTopic = s;
       break;
     }
-    for (const s of storylines) if (s !== offTopic && keyword(s)) return { storyline: s, reason: `Names ${titleCase(keyword(s))}` };
+    for (const s of storylines) if (s !== offTopic && keyword(s) && (!s.about || s.about.test(title))) return { storyline: s, reason: `Names ${titleCase(keyword(s))}` };
     if (offTopic) return { storyline: ELSEWHERE, reason: `From the ${offTopic.name} area, but not about it` };
     return { storyline: UNASSIGNED, reason: "No storyline matched" };
   }

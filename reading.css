@@ -579,3 +579,46 @@ html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-m
   content: "+"; margin-inline-start: auto; padding-inline-start: var(--sp-2); flex: none; color: var(--data); font-weight: var(--fw-bold);
 }
 html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold)[open] > summary::after { content: "\2212"; }
+
+/* Briefing text is controlled by the News view, independently of terminal density. */
+html.term #feed[data-news-mode="briefings"] > .item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 12px var(--desk-inset);
+}
+html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .t,
+html.term #feed[data-news-mode="briefings"] > .item .t {
+  font-size: var(--fs-lg, 1.0625rem);
+  font-weight: var(--fw-bold, 650);
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.term #feed[data-news-mode="briefings"] > .item p.s {
+  display: block;
+  max-inline-size: 78ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-md, .875rem);
+  line-height: 1.5;
+}
+html.term #feed[data-news-mode="briefings"] > .item p.s.mute { color: var(--mute); }
+html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .meta,
+html.term #feed[data-news-mode="briefings"] > .item .meta {
+  flex-wrap: wrap;
+  white-space: normal;
+  overflow: visible;
+}
+html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .meta [data-save] {
+  display: inline-flex;
+}
+#feed[data-news-mode="briefings"] .meta :is(a, button) { min-block-size: 32px; }
+html.term #feed[data-news-mode="live"] > .item { padding-block: 3px; }
+.news-modes { display: flex; flex-wrap: wrap; gap: 4px; }
+.news-controls .news-modes .btn { min-block-size: 40px; }
+.research-library { margin-block-start: var(--desk-gap); }
+@media (max-width: 760px) {
+  [data-view="wires"] .news-controls .news-modes { grid-column: 1 / -1; padding-block: 4px; }
+  [data-view="wires"] .news-controls > .nfil-toggle { grid-row: 2; }
+}

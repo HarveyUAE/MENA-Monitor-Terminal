@@ -1,6 +1,9 @@
+from datetime import datetime, timedelta, timezone
+
 import pytest
 
 from editorial_gate import editorial, score
+from evidence_quality import DUBAI, INTERVAL, OBSERVATIONS_PER_DAY, record_day, score_window
 
 
 def accepted(n=100):
@@ -37,10 +40,49 @@ def test_exact_citation_resolution_and_unique_cases():
         editorial([cases[0], cases[0]])
 
 
-def test_seven_day_coverage_passes_only_when_complete():
-    data = {"version": 1, "cases": accepted()}
-    rows = {f"2026-12-{i}": {"topEvents": 10, "withUpdate": 8} for i in range(12, 19)}
-    assert score(data, {"gate": {"complete": True}, "days": rows})["passed"]
-    assert not score(data, {"gate": {"complete": False}, "days": rows})["passed"]
-    rows["2026-12-12"]["withUpdate"] = 7
-    assert not score(data, {"gate": {"complete": True}, "days": rows})["passed"]
+def reading(stamp, with_update):
+    return {"checkedAt": stamp.isoformat(), "lastSuccessfulCheck": stamp.isoformat(),
+            "newsEvidenceSchema": 2, "events": [{"key": str(i)} for i in range(10)],
+            "items": [{"eventKey": str(i), "sourceVersion": str(i),
+                       "approvedUpdate": {"sourceVersion": str(i)}} for i in range(with_update)]}
+
+
+def test_a_strong_opening_cannot_mask_low_latest_and_minimum():
+    stamp = datetime(2026, 12, 12, 7, 47, tzinfo=timezone.utc)
+    ledger = {}
+    for i, count in enumerate((10, 4, 6)):
+        ledger = record_day(ledger, reading(stamp + i * INTERVAL, count))
+    day = ledger["gate"]["daily"]["2026-12-12"]
+    assert day["latest"]["withUpdate"] == 6 and day["latest"]["topEvents"] == 10
+    assert day["lowest"]["withUpdate"] == 4 and day["lowest"]["topEvents"] == 10
+    assert day["sampleCount"] == 3 and day["observationsMeetingTarget"] == 1
+    assert day["missingObservations"] + day["pendingObservations"] + 3 == OBSERVATIONS_PER_DAY
+    assert not day["meetsTarget"]
+    next_day = score_window(ledger["days"], stamp + timedelta(days=1))
+    assert next_day["accruedDays"] == 1 and next_day["pendingDays"] == 6
+    assert not next_day["daily"]["2026-12-12"]["meetsTarget"]
+
+
+def test_seven_day_coverage_counts_scheduled_slots_and_requires_accrued_days():
+    results = {"version": 1, "cases": accepted()}
+    start = datetime(2026, 12, 12, tzinfo=DUBAI)
+    close = start + timedelta(days=7)
+    days = {}
+    for day_index in range(7):
+        day = start + timedelta(days=day_index)
+        daily_readings = {}
+        for slot in range(77):
+            stamp = (day + slot * INTERVAL).isoformat()
+            daily_readings[stamp] = {"checkedAt": stamp, "topEvents": 10, "withUpdate": 8}
+        days[day.date().isoformat()] = {"readings": daily_readings}
+    assert not score(results, {"version": 1, "gate": {"complete": True}, "days": days})["passed"]
+    assert not score(results, {"version": 2, "gate": score_window(days, close - INTERVAL)})["passed"]
+    assert score(results, {"version": 2, "gate": score_window(days, close)})["passed"]
+    last_day = days["2026-12-18"]["readings"]
+    for _ in range(2):
+        last_day.popitem()
+    gate = score_window(days, close)
+    assert gate["complete"] and not gate["passed"]
+    assert len(gate["daily"]) == 7 and gate["daysMeetingTarget"] == 6
+    assert gate["daily"]["2026-12-18"]["missingObservations"] == 21
+    assert not score(results, {"version": 2, "gate": gate})["passed"]

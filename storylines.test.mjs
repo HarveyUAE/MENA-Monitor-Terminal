@@ -58,8 +58,15 @@ test("each event says why it belongs, and off-topic news from a storyline's area
   assert.equal(gas.storyline.id, "other-news");
   assert.match(gas.reason, /not about it/);
   const named = S.explain(ev("Tanker struck off Fujairah", "hormuz", 4));
-  assert.equal(named.reason, "Names Fujairah");
+  assert.equal(named.reason, "Names Fujairah and a security development");
   const groups = S.group([ev("Carbon monoxide poisoning kills 98 in Iran", "iran", 3), ev("Vatican hosts summit", "", 2), ev("Tanker hit in Hormuz", "hormuz", 4)]);
   assert.deepEqual(groups.map((g) => g.storyline.id), ["hormuz", "other-news", "unassigned"]);
   assert.ok(groups[0].events[0].storylineReason);
+});
+
+test("Gulf geography alone does not assign attacks", () => {
+  assert.notEqual(S.assign(ev("Dubai airport reports record passenger traffic", "gulf", 3)).id, "gulf-security");
+  assert.equal(S.assign(ev("Doha hosts talks on Gaza ceasefire", "levant", 3)).id, "israel-gaza");
+  assert.notEqual(S.assign(ev("Gulf sovereign funds increase investment", "gulf", 3)).id, "gulf-security");
+  assert.notEqual(S.assign(ev("Somali military helicopter crash kills 13", "horn", 3)).id, "gulf-security");
 });
