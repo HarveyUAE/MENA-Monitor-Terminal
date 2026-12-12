@@ -103,3 +103,18 @@ def test_house_correction_guard_uses_acting_chamber_and_exact_roll():
     import pytest
     with pytest.raises(ValueError, match="identity"):
         house_vote({"year": 2026,"number": 355},lambda *a,**k:data)
+
+
+def test_archive_command_entrypoints(tmp_path, monkeypatch):
+    import json
+    import sys
+    import archive_briefings as archive
+    monkeypatch.setattr(archive, "DATA", tmp_path)
+    monkeypatch.setattr(archive, "held_news_urls", lambda: frozenset())
+    for kind, source in (("wire","feed"), ("situation","situation")):
+        (tmp_path / f"{source}.json").write_text("{}")
+        monkeypatch.setattr(sys, "argv", ["archive_briefings.py", kind])
+        archive.main()
+        result=json.loads((tmp_path / f"{kind}-archive.json").read_text())
+        assert result["version"] == 1
+        assert result["items" if kind=="wire" else "events"] == []
