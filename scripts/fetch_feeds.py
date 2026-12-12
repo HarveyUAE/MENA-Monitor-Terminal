@@ -2,6 +2,8 @@
 """Collect MENA headlines from public RSS feeds into data/feed.json (run every 15 minutes by GitHub Actions).
 Also refreshes data/tv.json (YouTube channel ids and active live video ids for the live TV wall).
 Standard library only. Usage: python scripts/fetch_feeds.py"""
+import urllib.error, urllib.request
+from collections import defaultdict
 import argparse, hashlib, html, json, math, os, re, sys
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -14,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
-                       _public_host, bounded_decompress, fetch_bytes)
+                       _public_host, bounded_decompress, fetch_bytes, open_url, read_capped)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_OUT = os.path.join(ROOT, "data", "feed.json")
@@ -31,6 +33,11 @@ G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 
 # (source name, url, label, grade[, hours to keep for slower topics])
 FEEDS = [
+    ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
+    ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
+    ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
+    ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsheadlines.aspx", "regional", "B3"),
+    ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3"),
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/economics/news.rss", "global", "B2"),
@@ -654,6 +661,7 @@ def parse(data):
                 d["src"] = (c.text or "").strip()
         if not d.get("desc") and d.get("content"):
             d["desc"] = d["content"]
+            d["contentOnly"] = True
         # In Atom feeds a revision is often listed first. Keep the publisher's
         # original time whenever it exists so editing does not make an old story new.
         d["date"] = next((d[key] for key in ("published", "pubDate", "date", "updated") if d.get(key)), "")
@@ -786,10 +794,36 @@ def note_health(f, health, now, ok, error=""):
     health[k] = h
 
 
-def get(f):
+def get(f, cache=None):
+    """Use a short-lived publisher validator. On 304 merge() rechecks the retained rows."""
+    cache = cache if cache is not None else {}
+    headers = {"User-Agent": UA, "Accept-Encoding": "gzip, deflate", "Accept-Language": "en-US,en;q=0.9"}
+    for header in ("ETag", "Last-Modified"):
+        value = cache.get(header)
+        if value and re.fullmatch(r"[ -~]{1,160}", value):
+            headers["If-None-Match" if header == "ETag" else "If-Modified-Since"] = value
     try:
-        return f, parse(fetch(f[1])), ""
+        try:
+            response = open_url(urllib.request.Request(f[1], headers=headers), timeout=15)
+        except urllib.error.HTTPError as exc:
+            exc.close()
+            if exc.code == 304 and ("If-None-Match" in headers or "If-Modified-Since" in headers):
+                cache["unchanged"] = True
+                return f, [], ""
+            raise
+        with response:
+            body = bounded_decompress(read_capped(response, MAX_BODY_BYTES),
+                                      response.headers.get("Content-Encoding", "").lower())
+            entries = parse(body)
+            cache.clear()
+            if entries and f[0] != "GN" and response.geturl() == f[1]:
+                for header in ("ETag", "Last-Modified"):
+                    value = response.headers.get(header, "")
+                    if re.fullmatch(r"[ -~]{1,160}", value):
+                        cache[header] = value
+        return f, entries, ""
     except Exception as e:
+        cache.clear()
         print("feed failed:", f[0], f[1][:60], repr(e)[:80], file=sys.stderr)
         return f, None, repr(e)
 
@@ -817,9 +851,11 @@ REPORT_SECTION = re.compile(r"\s+\|\s+(?:summary|executive summary|introduction|
 
 
 def prefer_direct(items, direct_ok):
-    """Drop Google News copies of outlets whose own feed delivered in this run."""
+    """A working section feed does not imply complete publisher coverage."""
     gn = " (via Google News)"
-    return [x for x in items if not (x["source"].endswith(gn) and x["source"][: -len(gn)] in direct_ok)]
+    originals = {(x["source"], x["title"].casefold()) for x in items if x["source"] in direct_ok}
+    return [x for x in items if not (x["source"].endswith(gn) and
+            (x["source"][:-len(gn)], x["title"].casefold()) in originals)]
 
 
 def collapse_report_sections(items):
@@ -844,10 +880,25 @@ def collect(now, health, background=None):
     direct_ok = set()
     active = [f for f in FEEDS if wanted(f, health, now)]
     with ThreadPoolExecutor(16) as ex:
-        for f, entries, error in ex.map(get, active):
+        caches = {}
+        for feed in active:
+            prior = (health.get(feed_key(feed)) or {}).get("validator") or {}
+            at = to_utc(prior.get("at"))
+            caches[feed] = dict(prior) if at and timedelta(0) <= now - at < timedelta(hours=1) else {}
+        for f, entries, error in ex.map(get, active, (caches[v] for v in active)):
             name, url, label, grade = f[:4]
             keep = f[4] if len(f) > 4 else None
             note_health(f, health, now, entries is not None, error)
+            stats = health[feed_key(f)]
+            cache = caches[f]
+            stats["unchanged"] = cache.pop("unchanged", False)
+            if cache:
+                cache.setdefault("at", iso(now))
+                stats["validator"] = cache
+            else:
+                stats.pop("validator", None)
+            if not stats["unchanged"]:
+                stats["entries"] = len(entries or [])
             if entries is None:
                 continue
             reachable += 1
@@ -904,6 +955,7 @@ def collect(now, health, background=None):
                     "alsoReportedBy": [],
                     "reportingOrigin": reporting_origin(src, it.get("desc") or ""),
                     "auto": True,
+                    **({"contentOnly": True} if it.get("contentOnly") else {}),
                     **({"gnSite": True} if name == "GN" and not open_query else {}),
                     **({"keepHours": keep} if keep != KEEP_HOURS else {}),
                 })
@@ -964,14 +1016,23 @@ def group_stories(items, window_hours=36):
     already have directly) are dropped; every other outlet's report is kept intact."""
     gn = " (via Google News)"
     stories, out = [], []
+    index = defaultdict(set)
     newest_first = sorted(items, key=lambda item: item["t"], reverse=True)
     for x in sorted(newest_first, key=grade_rank):
         toks, t = title_tokens(x["title"]), to_utc(x["t"])
         base = x["source"].replace(gn, "")
         story, best = None, 0.0
         if len(toks) >= 3:
-            for st in stories:
+            # A Jaccard score of .45 requires at least two shared words for a 3+ word title.
+            candidates = defaultdict(int)
+            for word in toks:
+                for pos in index[word]:
+                    candidates[pos] += 1
+            for pos in sorted(k for k, count in candidates.items() if count >= 2):
+                st = stories[pos]
                 if abs((st["t"] - t).total_seconds()) > window_hours * 3600:
+                    continue
+                if not compatible_incidents(toks, st["toks"][0]):
                     continue
                 sim = max((len(toks & m) / len(toks | m) for m in st["toks"] if toks & m), default=0.0)
                 if sim > best:
@@ -991,11 +1052,15 @@ def group_stories(items, window_hours=36):
                 continue
             x["story"] = lead["story"]
             x["alsoReportedBy"] = [s for s in x.get("alsoReportedBy", []) if s != base]
+            for word in toks:
+                index[word].add(story["pos"])
             story["toks"].append(toks); story["bases"].append(base); story["sources"].append(x["source"])
             out.append(x)
             continue
         x["story"] = hashlib.sha1(canonical_url(x.get("url", "")).encode()).hexdigest()[:10]
-        stories.append({"lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
+        for word in toks:
+            index[word].add(len(stories))
+        stories.append({"pos": len(stories), "lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
         out.append(x)
     sizes = {}
     for x in out:
@@ -1160,7 +1225,9 @@ def merge(new, old, now):
         byurl[url] = x
     # Keep each article intact. The event view can group reports without
     # overwriting publication dates or discarding the original URLs.
-    out = group_stories(list(byurl.values()))
+    # Reconcile retained aggregator copies with newly arrived originals as well.
+    originals = {x["source"] for x in byurl.values() if not x["source"].endswith(" (via Google News)")}
+    out = group_stories(prefer_direct(list(byurl.values()), originals))
     # Slower material (analysis and official notices) has its own allowance so a busy news day
     # cannot push it out of the file.
     is_slow = lambda x: x.get("keepHours") or x.get("label") in ("analysis", "official")
@@ -1172,7 +1239,7 @@ def merge(new, old, now):
             if gn_c3 >= MAX_GN_C3:
                 continue
             gn_c3 += 1
-        k = x["source"]
+        k = x["source"].removesuffix(" (via Google News)")
         per[k] = per.get(k, 0) + 1
         if per[k] <= PER_SOURCE:
             capped.append(x)
@@ -1607,6 +1674,30 @@ GENERIC_TOKENS = frozenset("""iran iranian israel israeli saudi gulf middle east
 oil gas war says said""".split())
 
 
+INCIDENT_COMMON = frozenset("""
+gaza palestinian houthi yemeni arabia army force military killed kill dead death strike
+airstrike air attack hit struck missile wounded injure injured people official media
+""".split())
+
+
+# A stronger, conflicting detail beats a shared country or recurring actor.
+INCIDENT_FACETS = (
+    ({"mine"}, {"projectile"}, {"collision"}, {"grounding"}),
+    ({"prison", "prisoner", "detention"}, {"coastguard", "guard"}, {"hospital"},
+     {"school"}, {"university"}, {"refinery"}, {"airport"}, {"embassy"}),
+    ({"baby", "newborn", "womb", "infant"}, {"player", "athlete"}, {"journalist", "reporter"},
+     {"paramedic", "medic"}, {"teacher"}, {"diplomat"}),
+)
+
+
+def compatible_incidents(left, right):
+    for facet in INCIDENT_FACETS:
+        a = {i for i, group in enumerate(facet) if group & left}
+        if a and any(group & right for group in facet) and not any(facet[i] & right for i in a):
+            return False
+    return True
+
+
 def _idf_table(items):
     df = {}
     for x in items:
@@ -1633,6 +1724,8 @@ def cluster_events(items, window_hours=30):
         if abs((m["_ts"] - x["_ts"]).total_seconds()) > window_hours * 3600:
             return 0.0
         shared = x["_toks"] & m["_toks"]
+        if len(shared) < 2 or not compatible_incidents(x["_toks"], m["_toks"]):
+            return 0.0
         same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
         same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
         # The same actor acting in the same country in the same window is one development told in
@@ -1641,16 +1734,19 @@ def cluster_events(items, window_hours=30):
         shared_place = any(GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t) for t in shared)
         kinetic_bridge = not strict and bool(x["_kin"] and m["_kin"] and same_place and (same_actor or shared_place))
         topic_bridge = not strict and bool(same_actor and same_place and x.get("tag") and x.get("tag") == m.get("tag"))
-        if len(shared) < (1 if kinetic_bridge else 2):
-            return 0.0
         union = x["_toks"] | m["_toks"]
         sim = sum(idf.get(t, 1.0) for t in shared) / max(sum(idf.get(t, 1.0) for t in union), 1e-9)
         distinctive = [t for t in shared if t not in GENERIC_TOKENS]
         # A gazetteer match bridges transliterations such as Hizbollah and Hezbollah
         # only when the headline also shares several distinctive event terms.
         threshold = 0.24 if same_actor and len(distinctive) >= 3 else 0.3
+        if x["_kin"] or m["_kin"]:
+            # Place, actor and generic action alone can span many different incidents.
+            detail = set(distinctive) - INCIDENT_COMMON
+            if not detail or (len(detail) < 2 and sim < 0.32 and not shared_place):
+                return 0.0
         if kinetic_bridge:
-            threshold = min(threshold, 0.1)
+            threshold = min(threshold, 0.18)
         elif topic_bridge:
             threshold = min(threshold, 0.2)
         if sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
@@ -1670,7 +1766,7 @@ def cluster_events(items, window_hours=30):
         if not profile and cl is None and len(x["_toks"]) >= 3:
             best, best_sim = None, 0.0
             for c in clusters:
-                if c["identity"] or not (x["_toks"] & c["toks"]):
+                if c["identity"] or len(x["_toks"] & c["toks"]) < 2 or not compatible_incidents(x["_toks"], c["toks"]):
                     continue
                 if x.get("theatre") != c["theatre"] and not (set(x.get("countries") or []) & c["countries"]):
                     continue
@@ -1724,9 +1820,11 @@ def _join_split_clusters(clusters, similarity):
         clusters.sort(key=lambda c: -len(c["members"]))
         for i, big in enumerate(clusters):
             for small in clusters[i + 1:]:
+                if len(big["toks"] & small["toks"]) < 2:
+                    continue
                 if not (big["countries"] & small["countries"]) or not compatible(big, small):
                     continue
-                if covers(big, small) or covers(small, big):
+                if compatible_incidents(big["toks"], small["toks"]) and (covers(big, small) or covers(small, big)):
                     big["members"] += small["members"]
                     big["toks"] |= small["toks"]
                     big["countries"] |= small["countries"]
@@ -1734,8 +1832,6 @@ def _join_split_clusters(clusters, similarity):
                     clusters.remove(small)
                     joined = True
                     break
-            if joined:
-                break
     return clusters
 
 
@@ -1931,6 +2027,9 @@ def refresh_headlines():
     keys = {feed_key(f) for f in FEEDS}
     health = {k: v for k, v in (previous.get("health") or {}).items() if k in keys}
     holds = held_news_urls()
+    if not old or holds or previous.get("curatedOnly"):
+        for h in health.values():
+            h.pop("validator", None)
     fresh_background = []
     new, reachable, attempted = collect(now, health, fresh_background)
     background = merge_background(fresh_background, previous.get("background") or [], now)
@@ -2008,6 +2107,8 @@ def refresh_headlines():
                 write_json(quality_path, updated)
         except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
             print(f"wire quality measurement unavailable: {type(error).__name__}", file=sys.stderr)
+    unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
+    print(f"feeds unchanged (304): {unchanged}, approved updates: {sum(bool(r.get('approvedUpdate')) for r in items)}")
     print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "
           f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")
     for n, u in resting:
