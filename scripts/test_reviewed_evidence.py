@@ -15,7 +15,7 @@ ROW = {"url": URL, "title": "House vote reported", "summary": "", "source": "Exa
 EVENT = {"key": "event", "title": ROW["title"], "theatre": "iran", "timeline": [{"url": URL}]}
 REVIEW = {
     "id": "example", "decision": "approve",
-    "anchor": {"url": URL, "version": wire_source_version(ROW)},
+    "anchor": {"url": URL, "version": wire_source_version(ROW), "leadTitles": [EVENT["title"]]},
     "reviewedAt": NOW.isoformat(), "expiresAt": (NOW + timedelta(days=1)).isoformat(),
     "status": "official-statement", "stage": "vote", "scope": "House vote",
     "text": "The House passed the resolution on 12 December. This was a House vote.",
@@ -71,6 +71,11 @@ def test_daily_gate_counts_only_distinct_healthy_dubai_days_and_audit_deduplicat
     assert ledger["days"]["2026-12-12"]["withReviewedUpdate"] == 1
     assert not ledger["gate"]["complete"]
     assert record_day(ledger, feed) == ledger
+    later = (NOW + timedelta(hours=1)).isoformat()
+    weaker = {**feed, "items": [], "checkedAt": later, "lastSuccessfulCheck": later}
+    day = record_day(ledger, weaker)["days"]["2026-12-12"]
+    assert day["withUpdate"] == 1 and day["latest"]["withUpdate"] == 0
+    assert day["observations"] == 2 and day["lowest"]["withUpdate"] == 0
     assert record_day({}, {**feed, "lastSuccessfulCheck": None}) == {}
     assert len(audit_sample([feed, feed])) == 1
 
@@ -118,3 +123,14 @@ def test_archive_command_entrypoints(tmp_path, monkeypatch):
         result=json.loads((tmp_path / f"{kind}-archive.json").read_text())
         assert result["version"] == 1
         assert result["items" if kind=="wire" else "events"] == []
+
+
+def test_review_follows_same_lead_after_recluster_but_not_a_different_development():
+    reviews, blocked = decision([REVIEW])
+    old = deepcopy(ROW)
+    renamed = {**old, "eventKey": "new-cluster"}
+    prepare([renamed], [{**EVENT, "key": "new-cluster"}], reviews=reviews, blocked=blocked)
+    assert renamed["approvedUpdate"]["kind"] == "reviewed-claim"
+    moved = {**old}
+    prepare([moved], [{**EVENT, "title": "President implements the measure"}], reviews=reviews)
+    assert "approvedUpdate" not in moved

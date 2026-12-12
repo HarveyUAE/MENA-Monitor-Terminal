@@ -43,9 +43,20 @@ def record_day(ledger, feed):
         return ledger
     local = stamp.astimezone(DUBAI)
     day = local.date().isoformat()
-    if local.hour < RECORD_AFTER_HOUR or day in rows or not ranked(feed):
+    if local.hour < RECORD_AFTER_HOUR or not ranked(feed):
         return ledger
-    rows[day] = {"checkedAt": feed["checkedAt"], **coverage(feed)}
+    measured = {"checkedAt": feed["checkedAt"], **coverage(feed)}
+    existing = rows.get(day)
+    if existing and measured["checkedAt"] <= (existing.get("latest") or existing)["checkedAt"]:
+        return ledger
+    if existing:
+        minimum = existing.get("lowest") or {key: existing[key] for key in measured}
+        if measured["withUpdate"] < minimum["withUpdate"]:
+            minimum = measured
+        rows[day] = {**existing, "latest": measured, "lowest": minimum,
+                     "observations": existing.get("observations", 1) + 1}
+    else:
+        rows[day] = {**measured, "latest": measured, "lowest": measured, "observations": 1}
     rows = dict(sorted(rows.items())[-30:])
     last_seven = list(rows.items())[-7:]
     contiguous = (len(last_seven) == 7

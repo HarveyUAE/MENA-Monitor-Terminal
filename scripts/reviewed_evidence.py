@@ -62,6 +62,10 @@ def select_reviews(reviews, now, allowed, parse_time):
                    and source.get("access") in {"public-record", "public-report", "licensed"} for source in sources):
             blocked.add(url)
             continue
+        titles = anchor.get("leadTitles")
+        if (not isinstance(titles, list) or not 1 <= len(titles) <= 4
+                or not all(isinstance(title, str) and 1 <= len(title.strip()) <= 400 for title in titles)):
+            continue
         if any(source["language"] != "en" for source in sources):
             translation = review.get("translation")
             if not isinstance(translation, dict) or translation.get("decision") != "checked":
