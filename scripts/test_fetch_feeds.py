@@ -224,9 +224,12 @@ class FeedConfig(unittest.TestCase):
         self.assertFalse(any("timesofisrael.com" in u and not u.startswith(F.G) for u in urls))
 
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
+        direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
+                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source"}
+        self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
-                self.assertIn(F.norm_src(f[0]), F.TRUSTED_OUTLETS | {"Bloomberg", "Radio Dabanga", "The Africa Report", "Semafor", "OFSI",
+                self.assertIn(F.norm_src(f[0]), F.TRUSTED_OUTLETS | direct_only | {"Bloomberg", "Radio Dabanga", "The Africa Report", "Semafor", "OFSI",
                                                                        "UN News", "Gulf News", "CSIS", "The Cairo Review", "EnterpriseAM Egypt",
                                                                        "EnterpriseAM UAE", "EnterpriseAM KSA", "OilPrice", "BBC News", "France 24",
                                                                        "Middle East Economic Digest", "Amwaj.media", "Atlantic Council"}, f[0])
@@ -981,3 +984,29 @@ def test_digest_no_restoration_after_hold_or_correction():
     fixed = dict(row, title="Libya election commission cancels voter registration")
     assert F.protect_digest(doc, [fixed], True, F.iso(NOW), F.Holds(), {})[0] == [fixed]
     assert not F.protect_digest(doc, [fixed], True, F.iso(NOW), F.Holds(), {}, failed=True)[0]
+
+
+def test_news_sitemap_uses_news_metadata_only():
+    body = """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:n="http://www.google.com/schemas/sitemap-news/0.9" xmlns:i="urn:image">
+        <url><loc>https://example.com/story</loc><lastmod>2026-12-12</lastmod>
+        <i:image><i:loc>https://example.com/image</i:loc><i:title>Picture</i:title></i:image>
+        <n:news><n:publication><n:language>en</n:language></n:publication>
+        <n:publication_date>2026-12-10T10:00:00Z</n:publication_date>
+        <n:title>Jordan &amp; Egypt sign agreement</n:title></n:news></url>
+        <url><loc>https://example.com/other</loc></url></urlset>"""
+    assert F.parse(body) == [{"title": "Jordan & Egypt sign agreement", "link": "https://example.com/story",
+                              "date": "2026-12-10T10:00:00Z"}]
+    for bad in (body.replace(">en<", ">ar<"), body.replace("n:publication_date", "lastmod"),
+                body.replace("/story", "/opinion/article"), body.replace("https://", "javascript:")):
+        assert F.parse(bad) == []
+
+
+def test_state_feeds_cannot_displace_regional_selection():
+    topics = ["fuel exports", "water tariffs", "shipping insurance", "border crossings", "power cuts",
+              "trade talks", "bank transfers", "uranium enrichment", "gas prices", "tax reform",
+              "state loans", "budget cuts"]
+    rows = [item(f"Iran parliament debates {topic}", "IRNA",
+                 f"https://en.irna.ir/news/{n}", label="state") for n, topic in enumerate(topics)]
+    merged = F.merge(rows, [], NOW)
+    assert len(merged) == 8 and all(r["label"] == "state" for r in merged)

@@ -17,6 +17,7 @@ there these they this through under was were what when which while who will with
 # Use only publisher-provided description fields from known direct feed domains. Permissions
 # here cover short feed excerpts, never full-article collection, translation or republication.
 FEED_EXCERPT_HOSTS = frozenset("""
+theguardian.com naharnet.com egyptindependent.com jordannews.jo syriadirect.org
 apnews.com reuters.com aljazeera.com thenationalnews.com arabnews.com
 middleeasteye.net middleeastmonitor.com jpost.com timesofisrael.com
 dohanews.co omannews.gov.om ukmto.org centcom.mil mofa.gov.ae wam.ae

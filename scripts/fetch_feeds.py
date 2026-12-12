@@ -35,6 +35,20 @@ G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 
 # (source name, url, label, grade[, hours to keep for slower topics])
 FEEDS = [
+    ("The Guardian", "https://www.theguardian.com/world/middleeast/rss", "global", "B3"),
+    ("Haaretz", "https://www.haaretz.com/news-sitemap-content.xml", "regional", "B3"),
+    ("Naharnet", "https://www.naharnet.com/tags/lebanon/en/feed.atom", "regional", "C3"),
+    ("Egypt Independent", "https://www.egyptindependent.com/feed/", "regional", "C3"),
+    ("Jordan News", "https://www.jordannews.jo/rss", "regional", "C3"),
+    ("Syria Direct", "https://syriadirect.org/feed/", "regional", "C3"),
+    ("The Syrian Observer", "https://syrianobserver.com/feed", "regional", "C3"),
+    ("Palestine News Network", "https://english.pnn.ps/feed", "regional", "C3"),
+    ("IRNA", "https://en.irna.ir/rss", "state", "C3"),
+    ("Mehr News", "https://en.mehrnews.com/rss", "state", "C3"),
+    ("Yemen Online", "https://yemenonline.info/feed", "regional", "C3"),
+    ("Sana'a Center", "https://sanaacenter.org/feed/", "analysis", "C3"),
+    ("+972 Magazine", "https://www.972mag.com/feed/", "analysis", "C3"),
+    ("The Public Source", "https://thepublicsource.org/feed/", "analysis", "C3"),
     ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
     ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
     ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
@@ -236,7 +250,7 @@ SRC_ALIAS = {
     "The Banker": "TheBanker.com", "Gulf Business Magazine": "Gulf Business", "Forbes Middle East English": "Forbes Middle East",
 }
 STATE = {
-    "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Tasnim News Agency",
+    "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Mehr News", "Tasnim News Agency",
     "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency",
 }
 PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co"}
@@ -631,6 +645,23 @@ def parse(data):
     if b"<!doctype" in head or b"<!entity" in head:
         raise ValueError("DTD and entity declarations are not accepted in feeds")
     root = ET.fromstring(data)
+    if root.tag == "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
+        ns = {"map": "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "n": "http://www.google.com/schemas/sitemap-news/0.9"}
+        rows = []
+        for page in root.findall("map:url", ns):
+            article = page.find("n:news", ns)
+            if article is None:
+                continue
+            link = page.findtext("map:loc", "", ns).strip()
+            title = article.findtext("n:title", "", ns).strip()
+            date = article.findtext("n:publication_date", "", ns).strip()
+            language = article.findtext("n:publication/n:language", "", ns).lower().strip()
+            if language and language.split("-")[0] != "en":
+                continue
+            if link.startswith("https://") and title and date and "/opinion/" not in link:
+                rows.append({"link": link, "title": title, "date": date})
+        return rows
     if tag(root.tag).lower() not in {"rss", "feed", "rdf"}:
         raise ValueError("Not an RSS or Atom feed")
     out = []
@@ -1275,7 +1306,8 @@ def merge(new, old, now):
             gn_c3 += 1
         k = x["source"].removesuffix(" (via Google News)")
         per[k] = per.get(k, 0) + 1
-        if per[k] <= PER_SOURCE:
+        # Limit high-volume state feeds so they cannot crowd out local reporting.
+        if per[k] <= (8 if x.get("label") == "state" else PER_SOURCE):
             capped.append(x)
     return sorted(capped[:MAX_ITEMS] + slow, key=lambda x: x["t"], reverse=True)
 
