@@ -55,7 +55,7 @@
     el.innerHTML = html;
   };
 
-  window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson}) => {
+  window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson, publishedWire=()=>null}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
@@ -92,7 +92,14 @@
     const primary = ev => ev.reports.find(row => row.id === ev.leadId);
     const refLinks = (ids, ev) => (ids || []).map(id => ev.reports.find(row=>row.id===id))
       .filter(Boolean).map(row => evidenceLink(row.publisher, row.url)).join(" · ");
-    const insightFor = ev => {
+    const insightFor = (ev, wire=publishedWire()) => {
+      const approved = window.MenaNewsEvidence?.fromReports?.(wire,ev.reports);
+      if (approved) {
+        const evidence = window.MenaNewsEvidence;
+        return {...ev.insight, method:"approved-wire", what:{
+          text:evidence.update(approved).text, citations:evidence.citations(approved), refs:[],
+        }};
+      }
       const cached = assessments[ev.id];
       const available = new Set(ev.reports.map(row=>row.id));
       const fields = [cached?.what,cached?.why,cached?.watch];
@@ -105,7 +112,8 @@
     };
     // Drafts written by the open-model workflow carry the model that answered; curated ones do not.
     // Everything here is machine-made; say so rather than leaving the reader to infer a human desk.
-    const methodLabel = a => a?.method!=="ai-assisted" ? "Automated source brief" : "Automated · AI-assisted analysis";
+    const methodLabel = a => a?.method==="approved-wire" ? "Reviewed source update" :
+      a?.method!=="ai-assisted" ? "Automated source brief" : "Automated · AI-assisted analysis";
     const preparedText = a => {
       if (!a) return "";
       return [
@@ -150,13 +158,17 @@
           <div class="sit-meta">${evidenceLink("Indicator source",row.source)}</div>
         </li>`).join("")}</ul></section>`;
     }
-    const assessmentText = (ev, full) => {
-      const a = insightFor(ev);
+    const assessmentText = (ev, full, wire) => {
+      const a = insightFor(ev,wire);
       if (!a?.what) return '<p class="mute">Assessment unavailable for this event.</p>';
       const lead = primary(ev), observation = ev.scope === "hormuz" && desk()?.transits?.sources || [];
-      const refsFor = line => { const refs = refLinks(line.refs,ev); return refs ? ` <small>${refs}</small>` : ""; };
+      const refsFor = line => {
+        const refs = Array.isArray(line.citations) ? line.citations.map(source=>evidenceLink(source.publisher,source.url)).join(" · ")
+          : refLinks(line.refs,ev);
+        return refs ? ` <small>${refs}</small>` : "";
+      };
       const para = (label, line) => {
-        const language = label === "What changed" && lead?.language === "ar" && a.method !== "ai-assisted" ? ' lang="ar" dir="rtl"' : "";
+        const language = label === "What changed" && lead?.language === "ar" && a.method === "source-brief" ? ' lang="ar" dir="rtl"' : "";
         return `<p><strong class="sit-label">${label}</strong><span${language}>${esc(line.text)}</span>${refsFor(line)}</p>`;
       };
       let html;
@@ -351,24 +363,24 @@
         String(button.dataset.sitMap === (state.scope === "all" ? current?.scope : state.scope))));
       if (state.id) location.replace(window.MenaBriefings.situationHref(state.id));
     }
-    function implInput(event) {
+    function implInput(event, wire) {
       return {
         kind:"situation", scope:event.scope, title:event.title,
         text:event.reports.map(row=>[row.title,row.excerpt].filter(Boolean).join(". ")).join(" ").slice(0,4000),
         reports:Object.fromEntries(event.reports.map(row=>[row.id,{publisher:row.publisher,url:row.url}])),
-        assessment:insightFor(event),
+        assessment:insightFor(event,wire),
       };
     }
-    function describe(event) {
-      const a=insightFor(event);
+    function describe(event, wire) {
+      const a=insightFor(event,wire);
       return {
         title:event.title, language:primary(event)?.language, scope:scopeNames[event.scope],
         clocks:eventClocks(event),
         // One provenance chip; the method label, preparation date and model id live in its tooltip.
         provChip:a ? provChip(a) : "",
-        analysis:`<div class="sit-assessment">${assessmentText(event,true)}</div>`,
+        analysis:`<div class="sit-assessment">${assessmentText(event,true,wire)}</div>`,
         context:scenarioWatch(event),
-        implInput:implInput(event),
+        implInput:implInput(event,wire),
       };
     }
     async function refresh() {
@@ -441,6 +453,7 @@
       filterWatch(true);
     });
     document.addEventListener("mena:desk-updated",renderHormuz);
+    document.addEventListener("mena:feed-updated",()=>{if(locationState().active)render()});
     document.addEventListener("mena:implications-ready",()=>{if (locationState().active) render();});
     $map.addEventListener("click",e=>{
       const marker=e.target.closest("[data-sit-map]");

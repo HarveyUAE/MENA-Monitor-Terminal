@@ -58,3 +58,12 @@ test("reviewed updates prefer direct citations over the wire anchor",()=>{
   reviewed.approvedUpdate.citations[0].url="javascript:throw 0";
   assert.equal(evidence.update(reviewed),null);
 });
+
+test("Situation only joins approved context to the matching report revision and headline",()=>{
+  const r={...row(1,1,1), title:"Official notice reports ship incident"};
+  const feed={newsEvidenceSchema:2,items:[r],events:[event(1,[r])]};
+  const report={url:r.url+"?utm_campaign=test",title:r.title};
+  assert.equal(evidence.fromReports(feed,[report]),r);
+  assert.equal(evidence.fromReports(feed,[{...report,title:"A separate incident at the same URL"}]),null);
+  assert.equal(evidence.fromReports({...feed,events:[event(2,[r])]},[report]),null);
+});

@@ -140,8 +140,8 @@
         evidence:event?.evidence,
       };
     }
-    function situationModel(event, archived, published) {
-      const info = situation.describe(event);
+    function situationModel(event, archived, published, wire) {
+      const info = situation.describe(event,archived?null:wire);
       const urls = event.reports.map(row => row.url);
       const sources = [...new Map([
         ...publishedGroup(urls, published).map(wireSource), ...event.reports
@@ -417,7 +417,7 @@
         if (revision!==generation || hash!==location.hash) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
-          if (event) return paint(situationModel(event,false,published),hash,revision);
+          if (event) return paint(situationModel(event,false,published,feed),hash,revision);
           const archive=archivedPilot(await getArchive("situation"),curatedOnly,feed?.moderationRevision);
           const match=archive.find(item=>item.id===route.id);
           if (match) return paint(situationModel(match,true,published),hash,revision);

@@ -1269,13 +1269,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
-<script src="news-evidence.js?v=2"></script>
-<script src="briefings.js?v=20261212c"></script>
+<script src="news-evidence.js?v=3"></script>
+<script src="briefings.js?v=20261212d"></script>
 <script src="theatre-guides.js?v=2"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261211b"></script>
-<script src="situation.js?v=20261210e"></script>
+<script src="situation.js?v=20261212a"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261212b"></script>
 <script>
@@ -3493,11 +3493,12 @@ function renderTodayLead(){
     const href=row.href||source.coverageHref(row);
     const report=row.report||source?.leadReport(row);
     const fact=report?.title===row.title&&!isLiveBlogReport(report.url)?situation.whyForReport(report.url,Boolean(siteFeed?.curatedOnly)):null;
-    const analysis=fact?.text;
     const paths=arr(row.development?.paths).map(path=>path.title).filter(Boolean);
     const released=report?.eventKey&&siteFeed?.events?.find(event=>event.key===report.eventKey);
     const match=released&&window.MenaNewsEvidence.eventUpdates((siteFeed?.items||[]).filter(item=>item.eventKey===released.key),released)[0];
-    const context=analysis||todayReportExcerpt(report,row.title)||approvedNews(match)?.text;
+    const cited=todayReportExcerpt(report,row.title)||approvedNews(match)?.text;
+    const analysis=cited?"":fact?.text;
+    const context=cited||analysis;
     const label=TM[row.theatre]?.[1]||row.tag||"Regional news";
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
@@ -4535,7 +4536,7 @@ if(SITE){
   });
 }
 window.menaScenarioSnapshot=()=>scenSets;
-const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews,getSiteJson});
+const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews,getSiteJson,publishedWire:()=>siteFeed});
 const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
 const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,chart:marketChart});
 getSiteJson("data/fiscal-breakevens.json").then(data=>{

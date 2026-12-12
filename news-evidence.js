@@ -42,5 +42,32 @@
       return true;
     }).slice(0, 2);
   }
-  window.MenaNewsEvidence = {update, citations, eventUpdates};
+  function recordUrl(value) {
+    try {
+      const url = new URL(value);
+      for (const key of [...url.searchParams.keys()]) {
+        if (/^(utm_|at_)/i.test(key) || key==="traffic_source") url.searchParams.delete(key);
+      }
+      return url.protocol==="https:" && !url.username && !url.password ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function recordTitle(value) {
+    return String(value || "").normalize("NFC").replace(/[‘’]/g,"'").replace(/\s+/g," ").trim().toLowerCase();
+  }
+
+  function fromReports(feed, reports) {
+    if (feed?.newsEvidenceSchema!==2 || !Array.isArray(reports)) return null;
+    const records = new Set(reports.map(report=>[recordUrl(report.url),recordTitle(report.title)].join("\n")));
+    const matching = (feed.items||[]).filter(row=>recordUrl(row.url) && records.has([recordUrl(row.url),recordTitle(row.title)].join("\n")));
+    for (const event of feed.events||[]) {
+      const row = eventUpdates(matching,event)[0];
+      if (row) return row;
+    }
+    return null;
+  }
+
+  window.MenaNewsEvidence = {update, citations, eventUpdates, fromReports};
 })();
