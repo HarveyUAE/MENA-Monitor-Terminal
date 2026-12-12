@@ -902,3 +902,33 @@ class Hardening(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch):
+    import news_evidence
+
+    target = tmp_path / "feed.json"
+    monkeypatch.setattr(F, "FEED_OUT", str(target))
+    monkeypatch.setattr(F, "held_news_urls", lambda: F.Holds())
+    now = F.iso(datetime.now(timezone.utc))
+    report = item(
+        "Libya election commission extends voter registration", "Associated Press",
+        "https://apnews.com/article/polling", t=now, publishedAt=now,
+        summary="Libya's election commission extended voter registration through Sunday after receiving requests from several municipalities.",
+    )
+    monkeypatch.setattr(F, "collect", lambda *_: ([report], len(F.FEEDS), len(F.FEEDS)))
+    F.refresh_headlines()
+    doc = json.loads(target.read_text())
+    assert doc["newsEvidenceSchema"] == 2
+    assert doc["guideWithdrawals"] == {}
+    assert doc["items"][0]["approvedUpdate"]["claimId"] in doc["briefClaimIds"]
+
+    def fail(*_):
+        raise ValueError("bad evidence")
+
+    monkeypatch.setattr(news_evidence, "prepare", fail)
+    F.refresh_headlines()
+    degraded = json.loads(target.read_text())
+    assert degraded["items"][0]["title"] == doc["items"][0]["title"]
+    assert "approvedUpdate" not in degraded["items"][0]
+    assert degraded["briefClaimIds"] == []
