@@ -1046,7 +1046,7 @@ def group_stories(items, window_hours=36):
                 st = stories[pos]
                 if abs((st["t"] - t).total_seconds()) > window_hours * 3600:
                     continue
-                if conflict(x["title"], st["lead"]["title"]) or not compatible_incidents(toks, st["toks"][0]):
+                if any(conflict(x["title"], title) for title in st["titles"]) or not compatible_incidents(toks, st["toks"][0]):
                     continue
                 sim = max((len(toks & m) / len(toks | m) for m in st["toks"] if toks & m), default=0.0)
                 if sim > best:
@@ -1068,13 +1068,14 @@ def group_stories(items, window_hours=36):
             x["alsoReportedBy"] = [s for s in x.get("alsoReportedBy", []) if s != base]
             for word in toks:
                 index[word].add(story["pos"])
+            story["titles"].append(x["title"])
             story["toks"].append(toks); story["bases"].append(base); story["sources"].append(x["source"])
             out.append(x)
             continue
         x["story"] = hashlib.sha1(canonical_url(x.get("url", "")).encode()).hexdigest()[:10]
         for word in toks:
             index[word].add(len(stories))
-        stories.append({"pos": len(stories), "lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
+        stories.append({"pos": len(stories), "titles": [x["title"]], "lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
         out.append(x)
     sizes = {}
     for x in out:
@@ -1775,6 +1776,8 @@ def cluster_events(items, window_hours=30):
         profile = x.get("development")
         identity = (profile["type"], profile["subject"]) if profile else None
         cl = by_story.get(sid) if sid and not profile else None
+        if cl and any(conflict(x["title"], m["title"]) for m in cl["members"]):
+            cl = None
         if profile:
             cl = next((c for c in clusters if c["identity"] == identity
                        and all(abs((m["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600

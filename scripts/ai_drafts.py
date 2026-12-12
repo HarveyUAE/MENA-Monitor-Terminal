@@ -23,7 +23,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from digest_quality import digest_eligible
+from digest_quality import digest_eligible, family
 from safe_http import open_url, read_capped
 from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed
 
@@ -565,9 +565,9 @@ def brief_sources(feed, situation, now, holds=frozenset()):
         if any(not news_url_allowed(r, holds) for r in row.get("reports", [])):
             continue
         lead = next((r for r in row["reports"] if r["id"] == row["leadId"]), row["reports"][0])
-        if cutoff < (parse_time(row["latestReportAt"]) or cutoff) <= now and digest_eligible(row):
+        if cutoff < (parse_time(lead.get("publishedAt") or row["latestReportAt"]) or cutoff) <= now and digest_eligible(row):
             items.append({"title": row["title"], "url": lead["url"], "publisher": lead["publisher"],
-                          "time": row["latestReportAt"], "note": lead.get("excerpt", ""), "weight": 3})
+                          "time": lead.get("publishedAt") or row["latestReportAt"], "note": lead.get("excerpt", ""), "weight": 3})
     events = {e["key"]: e for e in feed.get("events", []) if e.get("key")}
     blocked = {r.get("eventKey") for r in feed.get("items", []) if r.get("eventKey") and not news_url_allowed(r, holds)}
     for row in feed.get("items", []):
@@ -582,13 +582,17 @@ def brief_sources(feed, situation, now, holds=frozenset()):
         items.append({"title": row.get("title", ""), "url": row["url"],
                       "publisher": row.get("source", ""), "time": iso(when),
                       "note": note, "weight": row.get("weight", 1), "_story": key,
-                      "_score": event.get("score", 0)})
-    seen, stories, unique = set(), set(), []
+                      "_score": event.get("score", 0), "_pair": (family(row), row.get("tag"))})
+    seen, stories, unique, counts = set(), set(), [], {}
     for item in sorted(items, key=lambda x: (x["weight"] == 3, x.get("_score", 0), bool(x["note"]),
                                              x["weight"], x["time"]), reverse=True):
         link = moderation_url(item["url"])
         story = item.get("_story") or link
+        pair = item.get("_pair")
+        if pair and counts.get(pair, 0) >= 2:
+            continue
         if link not in seen and story not in stories and item["title"]:
+            counts[pair] = counts.get(pair, 0) + 1
             seen.add(link)
             stories.add(story)
             unique.append({k:v for k,v in item.items() if not k.startswith("_")})
@@ -618,7 +622,8 @@ def brief_prompt(sources, scenarios, judgments):
         f"Previous desk key judgments: {json.dumps(judgments, ensure_ascii=False)}\n\n"
         "Write today's desk brief in the style of an intelligence daily: lead with the conclusion.\n"
         "- title: a headline under 90 characters.\n"
-        "- bottomLine: two or three sentences on what matters most today.\n"
+        "- bottomLine: start with the most important cited point. Preserve allegations, denials, proposals and who said what.\n"
+        "Never join separate incidents with meanwhile, concurrently, while or this comes as. One event per point.\n"
         "- onePara: one paragraph (at most 5 sentences) summary for email.\n"
         "- keyJudgments: 3 to 5 judgments using ICD 203 words (almost certainly, very likely, likely, "
         "roughly even chance, unlikely, very unlikely), each with conf low, moderate or high. Only use a "
@@ -675,6 +680,15 @@ def grounded_point(text, refs, sources):
         return False
     evidence = " ".join(f"{sources[r-1]['title']} {sources[r-1].get('note') or ''} {sources[r-1]['publisher']}"
                         for r in refs)
+    if re.search(r"\b(?:meanwhile|concurrently|this comes as|this occurs as)\b", text, re.I):
+        return False
+    # Redirect uncertain accounts to the original speaker. Suppress an unsupported
+    # jump from a proposal or allegation to a completed event.
+    for pattern in (r"\b(?:alleg\w*|claims?|claimed|reportedly|unconfirmed|purported\w*)\b",
+                    r"\b(?:propos\w*|consider\w*|weigh\w*|plans? to|could|may)\b",
+                    r"\b(?:denies|denied|denial|rejects?|rejected|disputes?|disputed)\b"):
+        if re.search(pattern, evidence, re.I) and not re.search(pattern, text, re.I):
+            return False
     known = {n.replace(",", "") for n in NUMBERS.findall(evidence)}
     if any(n.replace(",", "") not in known for n in NUMBERS.findall(text)):
         return False
@@ -752,9 +766,18 @@ def valid_brief(raw, sources, allowed_probs=()):
     for group in [point for section in sections for point in section["points"]] + gulf:
         group["s"] = [renumber[index] for index in group["s"]]
     cited = [cited[index] for index in used]
+    # The model's uncited overview can contain claims removed during point validation.
+    # Compose it only from retained points and preserve the corresponding source indexes.
+    leads = [s["points"][0] for s in sections if s["points"]][:2]
+    bottom = " ".join(p["t"] for p in leads)
+    one = bottom
+    title = tidy(raw.get("title"), 120)
+    if title and not grounded_point(title, cited, sources):
+        title = ""
     return {
+        "leadRefs": list(dict.fromkeys(i for p in leads for i in p["s"])),
         "title": ("" if unknown_percentages(raw.get("title"), allowed) or leaks_ids(raw.get("title"))
-                  else tidy(raw.get("title"), 120)) or "Daily brief",
+                  else title) or "Daily brief",
         "bottomLine": bottom,
         "onePara": "" if unknown_percentages(one, allowed) else one,
         "keyJudgments": judgments[:5],
@@ -769,23 +792,59 @@ def valid_brief(raw, sources, allowed_probs=()):
     }
 
 
+def wire_fallback(feed, now, holds):
+    """If synthesis fails, retain only current, attributed claims with their exact references."""
+    from news_evidence import citations, scoped_updates
+    cutoff = iso(now - timedelta(hours=24))
+    revisions = {e["key"]:e for e in feed.get("events", []) if e.get("evidenceRevision")}
+    candidates = [r for r in feed.get("items", []) if r.get("approvedUpdate")
+                  and (event := revisions.get(r.get("eventKey"))) and event.get("eventId") == r.get("eventId")
+                  and event["evidenceRevision"] == r.get("evidenceRevision")
+                  and dict(event.get("evidenceSources", [])).get(r.get("sourceId")) == r.get("sourceVersion")
+                  and r["approvedUpdate"].get("kind") in {"reviewed-claim","publisher-excerpt"}
+                  and r.get("sourceVersion") and r["sourceVersion"] == r["approvedUpdate"].get("sourceVersion")
+                  and r.get("sourceId") and r["sourceId"] == r["approvedUpdate"].get("sourceId")
+                  and r["approvedUpdate"].get("version") == 2 and r.get("t","") <= iso(now)
+                  and news_url_allowed(r, holds) and not mentions_held(r["approvedUpdate"], holds)]
+    rows = scoped_updates(candidates, feed.get("events", []), cutoff, 6)
+    sources, points = [], []
+    for r in rows:
+        refs = []
+        for ref in citations(r):
+            refs.append(len(sources))
+            sources.append({"t": ref["publisher"] + " · " + ref["title"], "url": ref["url"]})
+        if refs:
+            points.append({"t":r["approvedUpdate"]["text"], "s":refs})
+    if len(points) < 3:
+        return None
+    return {"title":"Regional wire brief", "bottomLine":points[0]["t"], "leadRefs":points[0]["s"],
+            "sections":[{"h":"What changed", "points":points}], "sources":sources,
+            "onePara":"", "gulf":[], "watch":[], "questions":[], "keyJudgments":[], "implications":{}}
+
+
 def update_brief(path, feed, situation, models, now, every_hours, force=False, desk=None, holds=frozenset()):
     current = load_json(path, {})
     made = parse_time(current.get("generatedAt"))
-    if not force and current.get("version") == 2 and made and now - made < timedelta(hours=every_hours):
+    reusable = (not current.get("brief") or current.get("groundingVersion") == 1) and not mentions_held(current, holds)
+    if not force and reusable and current.get("version") == 2 and made and timedelta(0) <= now - made < timedelta(hours=every_hours):
         return current, "fresh"
     sources = brief_sources(feed, situation, now, holds)
     if len(sources) < 5:
         return current, "too few sources"
     scenarios, judgments = desk_context(desk or {})
-    text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000)
-    brief = valid_brief(extract_json(text), sources, [s["prob"] for s in scenarios])
+    try:
+        text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000)
+        brief = valid_brief(extract_json(text), sources, [s["prob"] for s in scenarios])
+    except (DraftError, ValueError, OSError):
+        brief = None
     if not brief:
-        raise DraftError("Brief failed validation")
-    data = {"version": 2, "generatedAt": iso(now), "model": model, "window": "24h",
+        brief, model = wire_fallback(feed, now, holds), ""
+        if not brief:
+            raise DraftError("Brief failed validation and the wire lacked sufficient verified references")
+    data = {"version": 2, "groundingVersion": 1, "generatedAt": iso(now), "model": model, "window": "24h",
             "sourceCount": len(sources),
             "brief": {"date": now.astimezone(DUBAI).date().isoformat(), **brief},
-            "note": "AI-drafted from public headlines. Unreviewed: verify against the sources."}
+            "note": "AI-drafted from public reporting. Check the linked sources." if model else "Source-attributed wire updates."}
     write_json(path, data)
     return data, "written"
 

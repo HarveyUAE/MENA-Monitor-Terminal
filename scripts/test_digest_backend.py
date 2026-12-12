@@ -147,3 +147,36 @@ def test_reported_statement_keeps_speaker_even_with_multiple_publishers():
     assert evidence["status"] == "attributed" and evidence["speaker"] == "Ministry"
     uncertain = dict(row,title="Negotiations reportedly resume in Geneva")
     assert f.evidence_of([uncertain], uncertain, 2)["status"] == "reported"
+
+
+def test_rolling_counts_and_changed_subjects():
+    from digest_quality import conflict
+    assert conflict("Tanker delayed outside port", "Two tankers delayed outside port")
+    assert not conflict("2 oil tankers delayed", "Two tankers delayed outside port")
+    assert conflict("Agency reports 90 operations", "Agency reports 130 operations")
+    assert not conflict("Storm leaves 10 injured", "Storm leaves 12 injured")
+
+
+def test_qualified_claims_cannot_be_upgraded_by_brief():
+    from ai_drafts import grounded_point, valid_brief
+    sources = [{"title":"Oman reportedly signs agreement", "publisher":"Example","url":"https://example.org/news"}]
+    assert not grounded_point("Oman signs agreement.",[1],sources)
+    point = {"t":"Oman reportedly signs agreement.", "s":[1]}
+    result = valid_brief({"bottomLine":"A different uncited claim.",
+                          "sections":[{"h":"Regional", "points":[point]*3}]}, sources)
+    assert result["bottomLine"] == point["t"] and result["leadRefs"] == [0]
+
+
+def test_fallback_rejects_held_or_mixed_revisions():
+    from ai_drafts import wire_fallback
+    rows = [dict(url=f"https://apnews.com/{i}",source="Associated Press",t=f.iso(NOW),eventKey=str(i),
+                 title=f"{place} election commission extends voter registration",
+                 summary=f"{place} election commission extended voter registration through Sunday after requests from local councils.")
+            for i,place in enumerate(("Libya","Egypt","Tunisia"))]
+    events = [{"key":r["eventKey"]} for r in rows]
+    prepare(rows, events)
+    feed = {"items":rows, "events":events}
+    assert len(wire_fallback(feed, NOW, set())["sources"]) == 3
+    assert wire_fallback(feed, NOW, {rows[0]["url"]}) is None
+    rows[0]["evidenceRevision"]="wrong"
+    assert wire_fallback(feed, NOW, set()) is None
