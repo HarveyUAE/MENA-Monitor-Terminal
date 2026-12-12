@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-11T15:36:46Z",
+ "generatedAt": "2026-12-12T09:54:50Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 1,
-  "differ": 1,
+  "agree": 2,
+  "differ": 0,
   "unreviewed": 0
  },
  "sets": {
@@ -18,95 +18,94 @@
    },
    "proposed": {
     "base": 48,
-    "esc": 30,
-    "settle": 22
+    "esc": 35,
+    "settle": 17
    },
    "reasons": [],
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Gulf exports are recovering and Egyptian crude loadings resumed, per Bloomberg and Gulf News, while the broader confrontation persists.",
+     "note": "UKMTO and The Jerusalem Post report a tanker hit near Hormuz while Trump touts the blockade, and Bloomberg reports the Senate delayed a clash over the war, keeping stalemate intact.",
      "refs": [
       {
-       "title": "Oil Loading Resumes at Key Mediterranean Port for Saudi Crude",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-11/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-11T13:43:00Z",
-       "grade": "B2"
+       "title": "UKMTO #240 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-12T00:22:16Z",
+       "grade": "A2"
       },
       {
-       "title": "Oil prices plunge as Gulf exports recover despite tanker attacks",
-       "url": "https://gulfnews.com/business/oil-prices-plunge-as-gulf-exports-recover-despite-tanker-attacks-1.500780399",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-11T14:13:35Z",
+       "title": "Oil tanker struck by unknown projectile near entrance to Strait of Hormuz, UKMTO says",
+       "url": "https://www.jpost.com/middle-east/article-917911",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-12T06:16:08Z",
        "grade": "B3"
+      },
+      {
+       "title": "Senate Passes Bill to Avert Shutdown, Delaying Fight on Iran War",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-12/senate-passes-bill-to-avert-shutdown-delaying-fight-on-iran-war",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-12T01:58:21Z",
+       "grade": "B2"
       }
      ]
     },
     "esc": {
-     "prob": 30,
-     "note": "Escalation risks eased after the ouster of Netanyahu and a US House resolution restricting military involvement, reported by FT, though WSJ reports Qatar blamed Iran for an LNG tanker attack.",
+     "prob": 35,
+     "note": "UKMTO and The Jerusalem Post report a projectile struck a tanker near Hormuz, while Asharq Al-Awsat and Khaleej Times report intercepted Houthi projectiles targeting Riyadh, showing persistent risk but no full-scale war.",
      "refs": [
       {
-       "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
-       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
-       "publisher": "The Wall Street Journal (via Google News)",
-       "publishedAt": "2026-12-11T14:06:10Z",
+       "title": "Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
+       "url": "https://english.aawsat.com/node/5351779",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-12T05:22:12Z",
        "grade": "B3"
       },
       {
-       "title": "Oil tumbles to four-month low over Iran peace hopes",
-       "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
-       "publisher": "Financial Times",
-       "publishedAt": "2026-12-11T13:33:22Z",
-       "grade": "B2"
+       "title": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-12T03:28:17Z",
+       "grade": "B3"
+      },
+      {
+       "title": "UKMTO #240 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-12T00:22:16Z",
+       "grade": "A2"
       }
      ]
     },
     "settle": {
-     "prob": 22,
-     "note": "According to FT and BBC, oil prices fell on peace hopes following the ouster of Israeli Prime Minister Netanyahu and a US House resolution to restrict US military involvement.",
+     "prob": 17,
+     "note": "The Jerusalem Post reports Iran rejected an American medical aid offer and Trump confirmed the naval blockade continues, showing de-escalation remains stalled.",
      "refs": [
       {
-       "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
-       "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-11T13:53:36Z",
-       "grade": "B2"
+       "title": "Iran rejects $300m US medical aid offer as drug prices soar up to 500% amid flu outbreak - report",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-917910",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-12T04:36:14Z",
+       "grade": "B3"
       },
       {
-       "title": "Oil tumbles to four-month low over Iran peace hopes",
-       "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
-       "publisher": "Financial Times",
-       "publishedAt": "2026-12-11T13:33:22Z",
-       "grade": "B2"
+       "title": "Oil tanker struck by unknown projectile near entrance to Strait of Hormuz, UKMTO says",
+       "url": "https://www.jpost.com/middle-east/article-917911",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-12T06:16:08Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Iran rejects $300m US medical aid offer as drug prices soar up to 500% amid flu outbreak - report",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-917910",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-12T04:36:14Z",
+       "grade": "B3"
       }
      ]
     }
    },
-   "signposts": [
-    {
-     "case": "esc",
-     "n": 14,
-     "text": "Gulf News attributes the 7 Dec attack on Qatari LNG tanker Umm Slal to Iran; Iran rejects Qatar's accusations (unconfirmed beyond Gulf News)",
-     "published": "watch",
-     "proposed": "seen",
-     "refs": [
-      {
-       "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
-       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
-       "publisher": "The Wall Street Journal (via Google News)",
-       "publishedAt": "2026-12-11T14:06:10Z"
-      },
-      {
-       "title": "Qatar Blames Iran for LNG Tanker Attack as Gulf Shipping Risks Mount",
-       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaVRqY09mRE90SU5sVFV4OTdwakVvUlA4dkIwRUtzaXlTTkZqX3pYaFVycjV1RFFMS2lXSUJTaVc1cloxV0daN05GaFo3QS1uWE1Mcm9KZG1OSlN2WUxTaHdrbUx2Vk9jNTYzbWNNQ3VSS3RJWXBZVTE1UTNxaVJOMzdtWDQ1YkxzOVJodVJkSlZPYzhvd2J0aGZURUdSdG1OVnQ5dDVUZlhjdWY5QW1TcTlvQWplZw?oc=5",
-       "publisher": "The Wall Street Journal (via Google News)",
-       "publishedAt": "2026-12-11T14:06:10Z"
-      }
-     ]
-    }
-   ],
+   "signposts": [],
    "title": "US–Iran war: the next three months",
    "names": {
     "base": "Armed stalemate",
@@ -129,59 +128,102 @@
    "cases": {
     "base": {
      "prob": 50,
-     "note": "The coalition intercepted a Houthi drone towards the western region after threats to Jeddah port, per The Jerusalem Post, while crude loading resumed at Egypt's Sidi Kerir terminal for Saudi crude, per Bloomberg.",
+     "note": "Coalition air defences intercepted two drones and two missiles targeting Riyadh and western Saudi Arabia, per Asharq Al-Awsat and Khaleej Times, sustaining contained attrition.",
      "refs": [
       {
-       "title": "Oil Loading Resumes at Key Mediterranean Port for Saudi Crude",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-11/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-11T13:43:00Z",
-       "grade": "B2"
+       "title": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-12T06:08:36Z",
+       "grade": "B3"
       },
       {
-       "title": "Yemen's Houthis threaten Saudi capital's towers, calls Jeddah port 'legitimate target'",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-917879",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-11T15:07:37Z",
+       "title": "Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
+       "url": "https://english.aawsat.com/node/5351779",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-12T05:22:12Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-12T03:28:17Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 37,
-     "note": "The Jerusalem Post reported Houthi threats against Riyadh towers and Jeddah port, and UKMTO reported an approach on a tanker in the Gulf of Aden, but no seven-day Red Sea export halt has occurred.",
+     "note": "Gulf News reports Houthis threatened Jeddah port, Riyadh towers, and fresh Saudi attacks, while a tanker was fired upon in the Gulf of Aden, but no export outage threshold is met.",
      "refs": [
       {
-       "title": "UKMTO #239 · Attack · Gulf of Aden",
-       "url": "https://www.ukmto.org/recent-incidents#f0b6467f-fee7-4406-8814-60073202e15b",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-11T14:25:45Z",
-       "grade": "A2"
+       "title": "Middle East war: 5 things UAE residents need to know today",
+       "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-12T04:34:23Z",
+       "grade": "B3"
       },
       {
-       "title": "Yemen's Houthis threaten Saudi capital's towers, calls Jeddah port 'legitimate target'",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-917879",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-11T15:07:37Z",
+       "title": "Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10",
+       "url": "https://gulfnews.com/world/gulf/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-12T02:42:30Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 13,
-     "note": "No truce has been announced, and Gulf News reported that the Saudi crown prince will skip the G20 summit amid regional tensions.",
+     "note": "Ongoing missile and drone launches toward Saudi territory and renewed Houthi threats show cross-border hostilities continue without an announced truce.",
      "refs": [
       {
-       "title": "Saudi crown prince to skip G20 summit amid rising regional tensions",
-       "url": "https://gulfnews.com/world/gulf/saudi/saudi-crown-prince-to-skip-g20-summit-amid-rising-regional-tensions-1.500780368",
+       "title": "Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
+       "url": "https://english.aawsat.com/node/5351779",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-12T05:22:12Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Middle East war: 5 things UAE residents need to know today",
+       "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975",
        "publisher": "Gulf News",
-       "publishedAt": "2026-12-11T13:28:44Z",
+       "publishedAt": "2026-12-12T04:34:23Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-12T03:28:17Z",
        "grade": "B3"
       }
      ]
     }
    },
-   "signposts": [],
+   "signposts": [
+    {
+     "case": "esc",
+     "n": 13,
+     "text": "Houthis renew threats to Jeddah port and claim five operations in Saudi Arabia (11 Dec; unverified)",
+     "published": "watch",
+     "proposed": "seen",
+     "refs": [
+      {
+       "title": "Middle East war: 5 things UAE residents need to know today",
+       "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-12T04:34:23Z"
+      },
+      {
+       "title": "Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10",
+       "url": "https://gulfnews.com/world/gulf/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-12T02:42:30Z"
+      }
+     ]
+    }
+   ],
    "title": "Houthi–Saudi and the Red Sea: next three months",
    "names": {
     "base": "Contained attrition",
