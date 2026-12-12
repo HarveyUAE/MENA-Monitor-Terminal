@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "id": "syria",
+  "title": "Syria's transition and reconstruction",
+  "question": "Who governs and what makes recovery possible?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "transition": {
+      "title": "Syria after Assad",
+      "publisher": "UK House of Commons Library",
+      "date": "2025",
+      "kind": "Analysis",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/CBP-10161/",
+      "language": "en"
+    },
+    "eu": {
+      "title": "EU sanctions on Syria, November 2025 FAQ",
+      "publisher": "European Commission",
+      "date": "2025-11",
+      "kind": "Document",
+      "url": "https://finance.ec.europa.eu/document/download/beeb3003-1268-499c-8101-3db164098cd6_en?filename=251117-faqs-sanctions-syria_en.pdf",
+      "language": "en"
+    },
+    "power": {
+      "title": "Electricity Emergency Project",
+      "publisher": "World Bank",
+      "date": "2025-06-25",
+      "kind": "Document",
+      "url": "https://www.worldbank.org/en/news/press-release/2025/06/25/syria-world-bank-us-146-million-grant-to-improve-electricity-supply-and-support-sector-development",
+      "language": "en"
+    },
+    "status": {
+      "title": "Electricity project implementation update",
+      "publisher": "World Bank",
+      "date": "2026-06-28",
+      "kind": "Dataset",
+      "url": "https://documents1.worldbank.org/curated/en/099072126072521661/pdf/P511407-cd229084-4bea-48c7-83cc-3fbab08e5725.pdf",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "After Assad's fall, interim authorities published a constitutional declaration and donors started targeted support. Legal authority, local acceptance and practical capacity determine whether that support becomes reliable services. The electricity project gives readers one measurable example.",
+          "sources": [
+            "transition",
+            "power",
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The Assad government fell in December 2024 and an interim administration emerged under Ahmed al-Sharaa. A constitutional declaration followed in March 2025. The change in government opened discussions about economic sanctions, political inclusion and rebuilding damaged infrastructure.",
+          "sources": [
+            "transition",
+            "eu",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Interim authorities have responsibility for setting the transition's rules. The EU lifted almost all sectoral economic sanctions in May 2025, citing support for a peaceful transition. The World Bank approved an electricity grant, providing a distinct channel of external support.",
+          "sources": [
+            "transition",
+            "eu",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A published transition timetable can coexist with disputes over representation and accountability. Sanctions relief concerns a particular legal regime and does not itself show that all restrictions are gone or that banks and investors have resumed services.",
+          "sources": [
+            "transition",
+            "eu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Read legal changes alongside procurement, financing and electricity service data. Procurement milestones indicate implementation progress. More reliable supply at connected sites would establish results more directly.",
+          "sources": [
+            "power",
+            "status"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "syria-2024-12-1",
+      "date": "2024-12",
+      "title": "Assad government falls",
+      "text": "An interim governing structure follows.",
+      "sources": [
+        "transition"
+      ]
+    },
+    {
+      "id": "syria-2025-03-2",
+      "date": "2025-03",
+      "title": "Constitutional declaration",
+      "text": "Interim authorities publish a framework for the transition.",
+      "sources": [
+        "transition"
+      ]
+    },
+    {
+      "id": "syria-2025-05-28-3",
+      "date": "2025-05-28",
+      "title": "EU sectoral relief",
+      "text": "The EU removes most sectoral economic sanctions.",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "id": "syria-2025-06-25-4",
+      "date": "2025-06-25",
+      "title": "Power financing approved",
+      "text": "The World Bank announces a grant for emergency electricity work.",
+      "sources": [
+        "power"
+      ]
+    }
+  ],
+  "related": [
+    "lebanon",
+    "turkey",
+    "iraq"
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "id": "libya",
+  "title": "Libya's divided institutions",
+  "question": "Why can an oil recovery coexist with political deadlock?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "ceasefire": {
+      "title": "Countrywide ceasefire signed",
+      "publisher": "UN Support Mission in Libya",
+      "date": "2020-10-23",
+      "kind": "Document",
+      "url": "https://unsmil.unmissions.org/en/node/55734",
+      "language": "en"
+    },
+    "transition": {
+      "title": "Key developments in 2021",
+      "publisher": "UN Country Team in Libya",
+      "date": "2022",
+      "kind": "Analysis",
+      "url": "https://unsmil.unmissions.org/sites/default/files/unct_2021_annual_report_final_1.pdf",
+      "language": "en"
+    },
+    "bank": {
+      "title": "Central-bank leadership crisis and output",
+      "publisher": "World Bank",
+      "date": "2024-12-17",
+      "kind": "Dataset",
+      "url": "https://www.worldbank.org/en/news/press-release/2024/12/17/libya-s-economic-outlook-pathways-to-sustainable-growth-and-increased-productivity",
+      "language": "en"
+    },
+    "roadmap": {
+      "title": "Political roadmap",
+      "publisher": "UN Support Mission in Libya",
+      "date": "2025-08-21",
+      "kind": "Document",
+      "url": "https://unsmil.unmissions.org/en/political-roadmap",
+      "language": "en"
+    },
+    "mandate": {
+      "title": "UNSMIL mandate renewed",
+      "publisher": "UN Support Mission in Libya",
+      "date": "2026-10-30",
+      "kind": "Document",
+      "url": "https://unsmil.unmissions.org/en/unsmil-mandate",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Libya's ceasefire lowered nationwide fighting without unifying political authority. The UN roadmap ties elections to steps on electoral institutions and an executive authority. Past oil recovery after a central-bank agreement shows that a sector-specific bargain can produce real gains while the constitutional dispute stays open.",
+          "sources": [
+            "ceasefire",
+            "mandate",
+            "bank"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The October 2020 agreement was signed by military delegations from opposing sides. A subsequent interim Government of National Unity was charged with taking Libya to national elections in December 2021. The UN records the failure of earlier election efforts as a reason for redesigning the pathway.",
+          "sources": [
+            "ceasefire",
+            "transition",
+            "roadmap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Libyan institutions have different roles: the rival military delegations negotiated security, the interim authority was tasked with elections, and the central bank sits at the centre of public finance. UNSMIL can facilitate agreements and coordinate international backing, while implementation depends on Libyan institutions.",
+          "sources": [
+            "ceasefire",
+            "transition",
+            "mandate",
+            "bank"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Can elections precede a unified executive? The UN's sequenced roadmap makes electoral rules, institutional unification and guarantees separate steps. An election date alone offers weaker evidence than adopted legal changes, funded implementation and broad acceptance of how challenges are resolved.",
+          "sources": [
+            "roadmap",
+            "mandate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spillovers",
+      "title": "Regional effects",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The World Bank recorded sharp oil-production losses during the 2024 central-bank crisis and a rebound after the crisis eased. This is observed evidence of a financial-governance channel into oil output. When evaluating a later outage, also check whether the disruption comes from maintenance, weather or a different political dispute.",
+          "sources": [
+            "bank"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Look for executable electoral laws and a jointly recognised timetable. A joint budget or bank arrangement could reduce one source of economic disruption without resolving which executive has nationwide authority.",
+          "sources": [
+            "roadmap",
+            "mandate",
+            "bank"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "libya-2020-10-23-1",
+      "date": "2020-10-23",
+      "title": "Nationwide ceasefire",
+      "text": "The 5+5 Joint Military Commission delegates sign at Geneva.",
+      "sources": [
+        "ceasefire"
+      ]
+    },
+    {
+      "id": "libya-2021-03-2",
+      "date": "2021-03",
+      "title": "Interim unity government",
+      "text": "A transition authority takes office with a December election mandate.",
+      "sources": [
+        "transition"
+      ]
+    },
+    {
+      "id": "libya-2024-09-3",
+      "date": "2024-09",
+      "title": "Central-bank crisis eases",
+      "text": "A leadership agreement precedes a rebound in oil output according to the World Bank.",
+      "sources": [
+        "bank"
+      ]
+    },
+    {
+      "id": "libya-2025-08-21-4",
+      "date": "2025-08-21",
+      "title": "New sequence",
+      "text": "UNSMIL outlines a roadmap focused on elections and unifying institutions.",
+      "sources": [
+        "roadmap"
+      ]
+    },
+    {
+      "id": "libya-2026-10-30-5",
+      "date": "2026-10-30",
+      "title": "UN mandate renewed",
+      "text": "The Security Council renews the mission and backs an inclusive political process.",
+      "sources": [
+        "mandate"
+      ]
+    }
+  ],
+  "related": [
+    "opec",
+    "maghreb",
+    "eastmed"
+  ]
+}

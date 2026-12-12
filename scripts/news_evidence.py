@@ -20,6 +20,7 @@ apnews.com reuters.com aljazeera.com thenationalnews.com arabnews.com
 middleeasteye.net middleeastmonitor.com jpost.com timesofisrael.com
 dohanews.co omannews.gov.om ukmto.org centcom.mil mofa.gov.ae wam.ae
 un.org unctad.org iaea.org imf.org eia.gov iea.org
+bbc.co.uk bbc.com france24.com maritime-executive.com gcaptain.com dabangasudan.org
 """.split())
 SENSITIVE = re.compile(
     r"\b(?:den(?:y|ies|ied|ial)|not|never|no|killed|death(?:s| toll)?|casualt\w*|injur\w*|"
@@ -39,6 +40,10 @@ def digest(value):
 def terms(value):
     return {re.sub(r"(?:ed|s)$", "", w) if len(w) > 5 else w
             for w in WORDS.findall(value.lower()) if len(w) > 2 and w not in STOP and not w.isdecimal()}
+
+
+def terms_key(value):
+    return " ".join(sorted(terms(value)))
 
 
 def extract_update(row):
@@ -67,7 +72,12 @@ def extract_update(row):
     if DIGITS.search(title + " " + sentence):
         market = re.search(r"\b(?:brent|wti|crude oil)\b", title, re.I)
         period = re.search(r"\b(?:session|settlement|close|week|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", sentence, re.I)
-        if not (market and market.group().lower() in sentence.lower() and period and quantities(title) == quantities(sentence)):
+        rising = r"\b(?:rose|ris(?:e|es|ing)|gain\w*|climb\w*|jump\w*|up)\b"
+        falling = r"\b(?:fell|fall\w*|drops?|dropped|down|slid|slips?|slipped|declin\w*)\b"
+        direction = lambda value: [pattern for pattern in (rising, falling) if re.search(pattern, value, re.I)]
+        if not (market and market.group().lower() in sentence.lower() and period
+                and quantities(title) == quantities(sentence) and len(direction(title)) == 1
+                and direction(title) == direction(sentence)):
             return "", "numeric-review"
     return sentence, ""
 
@@ -118,17 +128,37 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="")
         event["evidenceSources"] = sources
         stage = (event.get("development") or {}).get("stage", "")
         event["evidenceRevision"] = digest([SCHEMA, event_id, stage, event.get("origin"), sources])
-        # Syndicated copies and disappearing rolling reports do not advance reading state.
-        claims = [r for r in rows if r.get("approvedUpdate") or r.get("correction")]
-        contributions = {}
-        for row in claims:
-            origin = row.get("reportingOrigin") or row.get("source") or row["url"]
-            key = (origin, row.get("title"))
-            contributions.setdefault(key, row)
-        material = [max(contributions.values(), key=lambda r: r.get("t", ""))] if contributions else []
-        event["materialRevision"] = digest([stage, sorted(
-            (r.get("reportingOrigin") or r.get("source"), r["title"],
-             (r.get("approvedUpdate") or {}).get("text"), r.get("correction")) for r in material)])
+        # Retain a bounded cursor so loss of an older rolling article is not a new development.
+        current_markers = set()
+        for row in rows:
+            claim = row.get("approvedUpdate")
+            if claim or row.get("correction"):
+                current_markers.add(digest([terms_key(row.get("title", "")),
+                    claim["text"] if claim else "", (row.get("correction") or {}).get("at")]))
+        previous_markers = list((prior or {}).get("materialMarkers", ()))
+        markers = [*previous_markers, *sorted(current_markers - set(previous_markers))][-24:]
+        event["materialMarkers"] = markers
+        event["materialRevision"] = digest([stage, markers])
         for row in rows:
             row["eventId"] = event_id
             row["evidenceRevision"] = event["evidenceRevision"]
+
+
+def scoped_updates(items, events, cutoff, limit=8, tags=None):
+    """Select one attributable update per event and drop exact repeated statements."""
+    by_key = {}
+    for row in items:
+        if row.get("approvedUpdate") and row.get("t", "") >= cutoff and (tags is None or row.get("tag") in tags):
+            by_key.setdefault(row.get("eventKey"), []).append(row)
+    selected, statements = [], set()
+    for event in events:
+        for row in sorted(by_key.get(event.get("key"), []), key=lambda item: item["t"], reverse=True):
+            claim = row["approvedUpdate"]
+            if claim["text"] in statements:
+                continue
+            selected.append(row)
+            statements.add(claim["text"])
+            break
+        if len(selected) == limit:
+            break
+    return selected

@@ -70,3 +70,22 @@ def test_reject_unrelated_and_scoped_evidence():
         dict(DIRECT, summary="Libya election commission extended voter registration through Sunday after an earlier announcement…"),
     ]
     assert all(not extract_update(row)[0] for row in examples)
+
+
+def test_market_excerpt_retains_direction_number_unit_and_period():
+    report = dict(DIRECT, title="Brent crude oil rises 2% on supply concerns",
+                  summary="Brent crude oil rose 2% on supply concerns in Friday's session as traders assessed shipments.")
+    assert extract_update(report)[0] == report["summary"]
+    assert not extract_update(dict(report, summary=report["summary"].replace("rose", "fell")))[0]
+    assert not extract_update(dict(report, summary=report["summary"].replace("2%", "2 million")))[0]
+
+
+def test_rolling_expiry_and_duplicate_wire_copy_do_not_create_material_updates():
+    first, event = deepcopy((DIRECT, EVENT))
+    prepare([first], [event])
+    copy = dict(DIRECT, url="https://apnews.com/article/another-syndication")
+    refreshed = dict(EVENT)
+    prepare([first, copy], [refreshed], [first], [event])
+    assert refreshed["materialRevision"] == event["materialRevision"]
+    prepare([copy], [refreshed], [first, copy], [event])
+    assert refreshed["materialRevision"] == event["materialRevision"]

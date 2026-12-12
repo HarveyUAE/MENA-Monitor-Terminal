@@ -32,7 +32,7 @@ jobs:
           python -m pip install --quiet pytest==8.3.4
           python -m pytest -q scripts
       - name: Worker tests
-        run: node --test worker/test.mjs storylines.test.mjs
+        run: node --test worker/test.mjs storylines.test.mjs tests/news_evidence.test.mjs
       - name: Syntax check scripts
         run: for f in *.js; do node --check "$f"; done
       - name: Syntax check inline scripts in index.html

@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "id": "hormuz",
+  "title": "Strait of Hormuz",
+  "question": "What has been announced, what is enforceable and what is moving?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "energy": {
+      "title": "Strait of Hormuz oil and LNG trade facts",
+      "publisher": "International Energy Agency",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://www.iea.org/about/oil-safety-and-emergency-response/strait-of-hormuz",
+      "language": "en"
+    },
+    "trade": {
+      "title": "Review of Maritime Transport 2026",
+      "publisher": "UN Trade and Development",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://unctad.org/system/files/official-document/rmt2026overview_en.pdf",
+      "language": "en"
+    },
+    "notice": {
+      "title": "Advisory 035-26",
+      "publisher": "UK Maritime Trade Operations",
+      "date": "2026-04-13",
+      "kind": "Document",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/20260413_ukmto_advisory_035-26.pdf",
+      "language": "en"
+    },
+    "war": {
+      "title": "U.S. Conflict with Iran, R48887",
+      "publisher": "Congressional Research Service",
+      "date": "2026-09-18",
+      "kind": "Analysis",
+      "url": "https://www.everycrsreport.com/files/2026-09-18_R48887_bfd76010a42a6c04dd7691ebd96d44b2dcb54418.pdf",
+      "language": "en"
+    },
+    "law": {
+      "title": "UNCLOS Part III, straits used for international navigation",
+      "publisher": "United Nations",
+      "date": "1982",
+      "kind": "Document",
+      "url": "https://www.un.org/depts/los/convention_agreements/texts/unclos/part3.htm",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Read a restriction, an incident report and a transit count separately. In 2025 the IEA estimates about 20 million barrels per day of oil and oil products crossed Hormuz. UNCTAD found a near halt after the February 2026 outbreak and traffic below normal through September. Those dates are benchmarks. Use the live transit panel for current counts.",
+          "sources": [
+            "energy",
+            "trade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "UNCLOS Part III sets out a transit-passage regime for straits used for international navigation. The legal text, a state's interpretation, and wartime enforcement answer different questions. At the commercial level, routes around Hormuz can replace only part of the flow, especially for countries lacking an alternative outlet.",
+          "sources": [
+            "law",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Iran used pressure on shipping as leverage in the conflict. The United States and Gulf exporters have an interest in predictable passage. Owners, cargo buyers and insurers then make separate decisions about whether a voyage is commercially possible.",
+          "sources": [
+            "war",
+            "trade",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "An April UKMTO advisory distinguished restrictions affecting Iranian ports from passage to or from other destinations. Match an incident to its identifier, location and time before attaching it to a particular restriction. A notice about one destination cannot establish a strait-wide closure.",
+          "sources": [
+            "notice",
+            "law"
+          ]
+        },
+        {
+          "text": "Tracking estimates depend on what counts as a transit, which vessel classes are covered and which observations are available. Compare observations for the same dates and separate vessel counts from oil or LNG volumes.",
+          "sources": [
+            "trade",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spillovers",
+      "title": "Regional effects",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Export volumes and prices can move in different directions. A country able to load at an alternate terminal can see a different outcome from a country whose LNG or crude is normally routed through Hormuz. Compare actual loadings before inferring a revenue effect.",
+          "sources": [
+            "energy",
+            "trade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A durable recovery would show up across official navigation notices, repeated commercial voyages, cargo loadings and insurance terms. An isolated ship movement is compatible with continued disruption.",
+          "sources": [
+            "trade",
+            "notice"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "hormuz-1982-1",
+      "date": "1982",
+      "title": "Transit passage codified",
+      "text": "The UN Convention on the Law of the Sea sets out the straits regime.",
+      "sources": [
+        "law"
+      ]
+    },
+    {
+      "id": "hormuz-2025-2",
+      "date": "2025",
+      "title": "Pre-war export benchmark",
+      "text": "The IEA measures oil and LNG flows before the war, including dependence by exporter.",
+      "sources": [
+        "energy"
+      ]
+    },
+    {
+      "id": "hormuz-2026-03-3",
+      "date": "2026-03",
+      "title": "Traffic falls sharply",
+      "text": "UNCTAD's series records a marked fall in early March from the pre-conflict daily level.",
+      "sources": [
+        "trade"
+      ]
+    },
+    {
+      "id": "hormuz-2026-04-13-4",
+      "date": "2026-04-13",
+      "title": "Advisory distinguishes destinations",
+      "text": "UKMTO reports maritime access measures affecting Iranian ports and notes the different position for other voyages.",
+      "sources": [
+        "notice"
+      ]
+    }
+  ],
+  "related": [
+    "iran",
+    "gulf",
+    "opec",
+    "redsea"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "id": "gulf",
+  "title": "GCC economic spillovers",
+  "question": "How does the same shock affect Gulf public finances, business and households differently?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "imf": {
+      "title": "GCC: Enhancing Resilience to Global Shocks",
+      "publisher": "International Monetary Fund",
+      "date": "2025-12-06",
+      "kind": "Analysis",
+      "url": "https://www.imf.org/en/publications/policy-papers/issues/2025/12/05/gulf-cooperation-council-gcc-enhancing-resilience-to-global-shocks-economic-prospects-and-572372",
+      "language": "en"
+    },
+    "energy": {
+      "title": "Strait of Hormuz oil and LNG trade facts",
+      "publisher": "International Energy Agency",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://www.iea.org/about/oil-safety-and-emergency-response/strait-of-hormuz",
+      "language": "en"
+    },
+    "transits": {
+      "title": "Review of Maritime Transport 2026",
+      "publisher": "UN Trade and Development",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://unctad.org/system/files/official-document/rmt2026overview_en.pdf",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A Gulf-wide shock can bring higher oil prices, lower export volumes and higher costs to importers at the same time. The balance differs across countries because their energy products, export routes, non-oil sectors and fiscal buffers differ.",
+          "sources": [
+            "imf",
+            "energy",
+            "transits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The IMF's 2025 baseline describes robust non-hydrocarbon activity with external balances affected by oil production cuts and imports. The IEA gives a separate pre-war map of oil and LNG export dependencies that helps translate a maritime shock into individual country risks.",
+          "sources": [
+            "imf",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Treasuries manage fiscal receipts and spending. National companies decide where they can load and move cargo. Importers and households feel transport and financing changes on a different timetable. A balance-sheet buffer can absorb a disruption before public services or investment change.",
+          "sources": [
+            "imf",
+            "energy",
+            "transits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A higher benchmark price is not enough to establish a fiscal windfall. Apply prices to actual cargo and contract exposure. Non-oil activity can remain resilient even during a reduction in energy exports, so compare both components before describing an economy-wide contraction.",
+          "sources": [
+            "imf",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Check price and volume together, then compare fiscal execution, inward freight, credit conditions and non-oil activity. The same transit recovery can affect two Gulf countries differently if their cargo mix or alternative outlets differ.",
+          "sources": [
+            "imf",
+            "energy",
+            "transits"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "gulf-2025-12-06-1",
+      "date": "2025-12-06",
+      "title": "Pre-war macro baseline",
+      "text": "The IMF publishes a cross-country assessment of buffers and economic activity.",
+      "sources": [
+        "imf"
+      ]
+    },
+    {
+      "id": "gulf-2026-03-2",
+      "date": "2026-03",
+      "title": "Shipping disruption",
+      "text": "UNCTAD records a major fall in Hormuz traffic after the outbreak of war.",
+      "sources": [
+        "transits"
+      ]
+    }
+  ],
+  "related": [
+    "hormuz",
+    "iran",
+    "opec",
+    "eastmed"
+  ]
+}

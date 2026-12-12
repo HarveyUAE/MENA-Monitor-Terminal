@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "id": "iraq",
+  "title": "Iraq's public finances and regional exposure",
+  "question": "How do Baghdad, the Kurdistan region and external pressures shape decisions?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "imf": {
+      "title": "Iraq Article IV staff report",
+      "publisher": "International Monetary Fund",
+      "date": "2025-07-11",
+      "kind": "Analysis",
+      "url": "https://www.imf.org/en/publications/cr/issues/2025/07/11/iraq-2025-article-iv-consultation-press-release-staff-report-and-informational-annex-568569",
+      "language": "en"
+    },
+    "war": {
+      "title": "U.S. Conflict with Iran, R48887",
+      "publisher": "Congressional Research Service",
+      "date": "2026-09-18",
+      "kind": "Analysis",
+      "url": "https://www.everycrsreport.com/files/2026-09-18_R48887_bfd76010a42a6c04dd7691ebd96d44b2dcb54418.pdf",
+      "language": "en"
+    },
+    "energy": {
+      "title": "Strait of Hormuz oil and LNG trade facts",
+      "publisher": "International Energy Agency",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://www.iea.org/about/oil-safety-and-emergency-response/strait-of-hormuz",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Iraq's federal budget is exposed to oil receipts, while many exports depend on Hormuz. Fiscal decisions and security shocks can therefore amplify one another. An IMF baseline should be read alongside current government decisions and observed cargo loadings.",
+          "sources": [
+            "imf",
+            "energy",
+            "war"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The IMF's 2025 consultation describes the effect of production and oil prices on growth and public finances. Federal–Kurdistan budget and oil arrangements matter because export proceeds and transfers are allocated through institutions with different responsibilities.",
+          "sources": [
+            "imf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Baghdad sets federal budget policy and administers federal oil revenue. Kurdistan Regional Government decisions interact with fiscal transfers and the terms governing northern production and exports. External actors can affect security and the route used for southern exports.",
+          "sources": [
+            "imf",
+            "war",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "An agreement over transfers or exports needs to be distinguished from actual payments, delivery at the export point and sustained flows. Oil revenue can fall even as the benchmark price rises if the disruption cuts enough volume.",
+          "sources": [
+            "imf",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Track published fiscal execution and transfers, then compare northern and southern loading records. A partial northern workaround can ease a specific constraint while fiscal arrears or delays continue elsewhere.",
+          "sources": [
+            "imf",
+            "energy"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "iraq-2025-07-11-1",
+      "date": "2025-07-11",
+      "title": "IMF baseline",
+      "text": "Article IV identifies oil-price exposure and financing pressures.",
+      "sources": [
+        "imf"
+      ]
+    },
+    {
+      "id": "iraq-2026-02-2",
+      "date": "2026-02",
+      "title": "Regional conflict broadens",
+      "text": "CRS describes the spillover of the Iran conflict into Iraq.",
+      "sources": [
+        "war"
+      ]
+    }
+  ],
+  "related": [
+    "iran",
+    "hormuz",
+    "gulf",
+    "turkey"
+  ]
+}

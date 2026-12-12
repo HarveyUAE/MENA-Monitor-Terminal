@@ -173,7 +173,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     });
     await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
     check(await page.locator('#todayLead .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
-    check(await page.locator('#todayLeadMore .today-context').textContent() === 'Doctors returned to two rebuilt hospitals in Sudan.', `${name}: a single-report excerpt still displays`);
+    check(await page.locator('#todayLeadMore .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);
     await ctx.close();
   }

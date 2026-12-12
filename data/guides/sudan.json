@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "id": "sudan",
+  "title": "Sudan's war and failed transition",
+  "question": "How did a civilian transition unravel into war between the SAF and RSF?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "history": {
+      "title": "Sudan humanitarian needs and response plan",
+      "publisher": "United Nations",
+      "date": "2024",
+      "kind": "Analysis",
+      "url": "https://digitallibrary.un.org/record/4042761",
+      "language": "en"
+    },
+    "food": {
+      "title": "GIEWS Sudan country brief",
+      "publisher": "Food and Agriculture Organization",
+      "date": "2026-09-24",
+      "kind": "Dataset",
+      "url": "https://cb.apps.fao.org/country.jsp?code=SDN&lang=en",
+      "language": "en"
+    },
+    "jeddah": {
+      "title": "Jeddah Declaration of Commitment to Protect Civilians",
+      "publisher": "US Department of State",
+      "date": "2023-05-11",
+      "kind": "Document",
+      "url": "https://2021-2025.state.gov/jeddah-declaration-of-commitment-to-protect-the-civilians-of-sudan/",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Two armed institutions fought for power after Sudan's post-Bashir transition broke down. Civilian protection commitments have their own published text and are best assessed using evidence of access and conduct. FAO's September brief documents major gaps in national food-security projections.",
+          "sources": [
+            "history",
+            "jeddah",
+            "food"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The 2019 overthrow of Omar al-Bashir led to a transition under Prime Minister Abdalla Hamdok. An October 2021 military takeover derailed the civil–military arrangement. The Sudanese Armed Forces and Rapid Support Forces began fighting in April 2023 amid an unresolved struggle over command and integration.",
+          "sources": [
+            "history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The SAF and RSF signed the Jeddah declaration, which commits each to protecting civilians and facilitating humanitarian relief. Civilian organisations and affected communities have interests distinct from each military party. Saudi and US mediation produced the protection text.",
+          "sources": [
+            "jeddah",
+            "history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Who enabled or obstructed aid at a specific location requires a dated account of the movement, checkpoint or authority responsible. FAO distinguishes observed or projected nationwide conditions from areas where assessment is incomplete. Use the stated geography and period of each estimate.",
+          "sources": [
+            "food",
+            "jeddah"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Compare publicly agreed access routes with confirmed aid deliveries and repeated safe passage. A temporary local access arrangement can help civilians while negotiations over nationwide command or a political transition remain unresolved.",
+          "sources": [
+            "jeddah",
+            "food"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "sudan-2019-04-1",
+      "date": "2019-04",
+      "title": "Bashir overthrown",
+      "text": "Power passes into a contested transition.",
+      "sources": [
+        "history"
+      ]
+    },
+    {
+      "id": "sudan-2021-10-2",
+      "date": "2021-10",
+      "title": "Military takeover",
+      "text": "The military interrupts the political transition.",
+      "sources": [
+        "history"
+      ]
+    },
+    {
+      "id": "sudan-2023-04-3",
+      "date": "2023-04",
+      "title": "SAF–RSF war begins",
+      "text": "Fighting spreads after a breakdown between the two forces.",
+      "sources": [
+        "history"
+      ]
+    },
+    {
+      "id": "sudan-2023-05-11-4",
+      "date": "2023-05-11",
+      "title": "Civilian protection declaration",
+      "text": "SAF and RSF make written commitments at Jeddah.",
+      "sources": [
+        "jeddah"
+      ]
+    }
+  ],
+  "related": [
+    "horn",
+    "nile",
+    "gulf"
+  ]
+}

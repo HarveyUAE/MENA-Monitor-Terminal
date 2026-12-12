@@ -11,7 +11,7 @@ import argparse
 import json
 import os
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -44,7 +44,7 @@ def is_material(event: dict) -> bool:
 
 
 def event_entry(event: dict) -> dict | None:
-    key, title, updated = event.get("key"), str(event.get("title") or "").strip(), _ts(event.get("last") or event.get("first"))
+    key, title, updated = event.get("eventId") or event.get("key"), str(event.get("title") or "").strip(), _ts(event.get("last") or event.get("first"))
     if not key or not title or not updated:
         return None
     theatre = THEATRES.get(event.get("theatre"), "")
@@ -83,6 +83,17 @@ def brief_entry(doc: dict) -> dict | None:
 
 def build(feed: dict, brief: dict | None, now: datetime | None = None) -> str:
     entries = [e for e in (event_entry(ev) for ev in feed.get("events") or [] if is_material(ev)) if e]
+    if feed.get("newsEvidenceSchema") == 2:
+        ids = feed.get("briefClaimIds", [])
+        selected = {row["approvedUpdate"]["claimId"]:
+                    f"{row.get('source', 'Source')}: {row['approvedUpdate']['text']} ({row['url']})"
+                    for row in feed.get("items", []) if row.get("approvedUpdate")}
+        lines = [selected[key] for key in ids if key in selected][:3]
+        stamp = _ts(feed.get("lastSuccessfulCheck"))
+        brief = ({"generatedAt": stamp.isoformat(), "brief": {
+            "date": stamp.astimezone(timezone(timedelta(hours=4))).date().isoformat(),
+            "title": "Regional wire brief", "bottomLine": " ".join(lines),
+        }} if lines and stamp else {})
     b = brief_entry(brief or {})
     if b:
         entries.append(b)

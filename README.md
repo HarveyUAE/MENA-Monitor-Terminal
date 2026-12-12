@@ -119,9 +119,21 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 
 [`worker/`](worker/) is a free Cloudflare Worker that dispatches News and Situation every 15 minutes and schedules research, calendar and commodities on their respective cadences alongside the GitHub schedules, answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
 
+## News evidence and theatre guides
+
+Signal shows short attributed updates when a direct feed supplies usable evidence. Everything is the timestamped wire. Excerpts appear only when their source and evidence versions match the wire snapshot. The same approved excerpts supply the event page, Quick read, Today, the market panel, the wire brief and its Atom entry. “Headline only” means the wire has a title but lacks an approved excerpt. The separate Situation and scenario assessments keep their existing evidence rules.
+
+The collector hashes source text and event membership. A new source version supersedes an old excerpt at the same URL. The event's material reading cursor persists across rolling expiry and identical copies. Approved source references are stable IDs. The current snapshot contains the event's evidence manifest and published claims together. A degraded collector keeps the latest safe wire available. Use the published clocks to tell a failed collection from a quiet reporting window.
+
+Guide data lives under `data/guides/`. Keep the index small and in sync with the chapter IDs. The browser fetches each dossier only when opened. Each dated chapter and milestone references a source ID defined in that dossier. A withdrawal in the headline refresh withholds the affected paragraphs and milestones. The authored timeline remains independent of the rolling wire, the AI job and `sync_desk.py`.
+
+To review an updated chapter, check each linked document directly, including period, attribution and legal stage. Record a dated correction when a material assertion changes, and keep the stable guide and chapter IDs. Live update windows attach the linked approved feed evidence and do not rewrite the guide text. Historical chapter review dates are separate from the live wire check.
+
+`python scripts/wire_coverage.py data/feed.json` measures how many ranked events have eligible additive excerpts. Reason counts describe omissions. They do not measure factual accuracy. Run the Python, Node and browser suites before release, then check the next published refresh and open an old event bookmark and a direct guide chapter. To roll back guide rendering, revert the interface commit while retaining the reviewed dossier data and previous URLs. To roll back the claim schema, leave the reader on the headline fallback until the corresponding publisher is restored.
+
 ## AI drafts (Gemini first)
 
-[`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The AI brief is the main brief: it replaces the desk brief for the same date on the Brief page, labelled with the model and "unreviewed". Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs after each data refresh and hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
+[`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The old headline-only workflow remains available during transition for independent Situation assessments and older snapshots. On evidence-versioned snapshots, the public wire brief and market updates consume only approved source excerpts. Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs after each data refresh and hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
 
 | Setting | Where | Default |
 |---|---|---|
