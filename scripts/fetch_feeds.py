@@ -1932,6 +1932,8 @@ def refresh_headlines():
             x.pop("_ts", None)
             x.pop("_kin", None)
     checked = iso(datetime.now(timezone.utc))
+    from news_evidence import prepare
+    prepare(items, events, old, previous.get("events", []), checked)
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
     healthy = attempted and reachable * 2 >= attempted and reachable * 4 >= len(FEEDS)

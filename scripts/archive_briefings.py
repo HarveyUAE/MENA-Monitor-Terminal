@@ -8,7 +8,7 @@ from fetch_feeds import canonical_url, held_news_urls, news_url_allowed, to_utc
 
 DATA = ROOT / "data"
 WIRE_FIELDS = ("title", "t", "source", "url", "reportingOrigin", "theatre", "tag", "label",
-               "grade", "story", "eventKey", "weight", "why", "summary", "firstSeenAt")
+               "grade", "story", "eventKey", "weight", "firstSeenAt", "sourceId", "sourceVersion", "approvedUpdate", "correction")
 
 
 def wire_archive(feed, previous, now, holds):
