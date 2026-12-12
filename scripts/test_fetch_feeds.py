@@ -1010,3 +1010,16 @@ def test_state_feeds_cannot_displace_regional_selection():
                  f"https://en.irna.ir/news/{n}", label="state") for n, topic in enumerate(topics)]
     merged = F.merge(rows, [], NOW)
     assert len(merged) == 8 and all(r["label"] == "state" for r in merged)
+
+
+def test_review_slot_requires_exact_content_and_still_respects_cap(monkeypatch):
+    from news_evidence import review_anchor_version
+    monkeypatch.setattr(F, "PER_SOURCE", 1)
+    newer = item("Iran parliament debates water tariffs", "Jordan News", "https://example.org/new")
+    older = item("Egypt government approves fuel subsidies", "Jordan News", "https://example.org/old", minutes=90)
+    anchor = F.merge([older], [], NOW)[0]
+    reviews = {older["url"]: {"anchor": {"contentVersion": review_anchor_version(anchor)}}}
+    assert [r["url"] for r in F.merge([newer], [anchor], NOW, reviews)] == [older["url"]]
+    changed = dict(older, title="Egypt government rejects fuel subsidies")
+    assert [r["url"] for r in F.merge([newer, changed], [anchor], NOW, reviews)] == [newer["url"]]
+    assert [r["url"] for r in F.merge([newer], [anchor], NOW)] == [newer["url"]]
