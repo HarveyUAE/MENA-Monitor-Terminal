@@ -67,3 +67,12 @@ test("Situation only joins approved context to the matching report revision and 
   assert.equal(evidence.fromReports(feed,[{...report,title:"A separate incident at the same URL"}]),null);
   assert.equal(evidence.fromReports({...feed,events:[event(2,[r])]},[report]),null);
 });
+
+test("an article bookmark does not inherit evidence for a different report in its group",()=>{
+  const lead={...row(1,1,1),title:"Navy alleges mines struck two ships"};
+  const report={...row(2,1,2),title:"Agency reports unidentified projectile"};
+  delete report.approvedUpdate;
+  const cluster={...event(1,[lead,report]),title:lead.title};
+  assert.equal(evidence.eventUpdates([lead,report],cluster,lead)[0],lead);
+  assert.equal(evidence.eventUpdates([lead,report],cluster,report).length,0);
+});

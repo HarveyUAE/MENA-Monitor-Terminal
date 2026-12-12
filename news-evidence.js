@@ -28,11 +28,13 @@
       .filter(validCitation) : []);
   }
 
-  function eventUpdates(group, event) {
+  function eventUpdates(group, event, focusedReport) {
     if (!event?.eventId || !hash(event.evidenceRevision) || !Array.isArray(event.evidenceSources)) return [];
     const versions = new Map(event.evidenceSources.filter(pair=>Array.isArray(pair)&&pair.length===2));
+    const focused = focusedReport && recordTitle(focusedReport.title)!==recordTitle(event.title);
     const valid = group.filter(row => row.eventKey === event.key && row.eventId === event.eventId
-      && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row));
+      && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row)
+      && (!focused || row.sourceId===focusedReport.sourceId && recordUrl(row.url)===recordUrl(focusedReport.url)));
     const seen = new Set();
     return valid.sort((a, b) => Number(update(b).kind==="reviewed-claim")-Number(update(a).kind==="reviewed-claim")
       || Date.parse(b.t) - Date.parse(a.t)).filter(row => {
@@ -69,5 +71,10 @@
     return null;
   }
 
-  window.MenaNewsEvidence = {update, citations, eventUpdates, fromReports};
+  function statusLabel(row) {
+    const status=update(row)?.status;
+    return status==="disputed" ? "Disputed or differing accounts" : status==="official-statement" ? "Official statement" : "";
+  }
+
+  window.MenaNewsEvidence = {update, citations, eventUpdates, fromReports, statusLabel};
 })();

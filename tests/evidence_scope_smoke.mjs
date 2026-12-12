@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+
+const base = new URL(process.argv[2] || "http://localhost:8765/");
+const stamp = "2026-12-12T12:30:00Z";
+const value = n => String(n).repeat(64);
+const exact = "The shipping report attributes the mine allegation to the issuing office.";
+const lead = {
+  title:"Navy alleges mines struck two ships", url:"https://example.test/mine-report",
+  source:"Example wire", t:stamp, theatre:"hormuz", tag:"Shipping", eventKey:"scope", eventId:"scope",
+  sourceId:value(1), sourceVersion:value(2), evidenceRevision:value(3),
+  approvedUpdate:{
+    version:2, kind:"reviewed-claim", status:"disputed", text:exact,
+    claimId:value(4), sourceId:value(1), sourceVersion:value(2),
+    citations:[{url:"https://example.test/primary",publisher:"Primary record",title:"Attributed allegation"}],
+  },
+};
+const focused = {
+  ...lead, title:"Maritime agency reports unidentified projectile",
+  url:"https://example.test/projectile-report", sourceId:value(5), sourceVersion:value(6),
+};
+delete focused.approvedUpdate;
+const event = {
+  key:"scope", eventId:"scope", title:lead.title, theatre:"hormuz", score:10, last:stamp,
+  evidenceRevision:value(3), evidenceSources:[[lead.sourceId,lead.sourceVersion],[focused.sourceId,focused.sourceVersion]],
+};
+const feed = {
+  newsEvidenceSchema:2, items:[lead,focused], events:[event],
+  checkedAt:stamp, lastSuccessfulCheck:stamp, briefClaimIds:[lead.approvedUpdate.claimId],
+};
+
+const chromiumArgs = process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {};
+const browser = await chromium.launch(chromiumArgs);
+try {
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  await page.clock.setFixedTime(new Date(stamp));
+  await page.route(url=>url.origin!==base.origin, route=>route.abort());
+  await page.route("**/data/feed.json", route=>route.fulfill({json:feed}));
+
+  const route = item => new URL("#event/wire/"+encodeURIComponent(item.url),base).href;
+  await page.goto(route(lead));
+  const claim = page.locator(".event-lead .story-summary").filter({hasText:exact});
+  await claim.waitFor();
+  assert.equal(await claim.getByRole("link",{name:"Primary record"}).getAttribute("href"),"https://example.test/primary");
+
+  await page.goto(route(focused));
+  await page.locator(".event-lead").getByText("Headline only",{exact:false}).waitFor();
+  assert.doesNotMatch(await page.locator(".event-lead").textContent(),/mine allegation/);
+
+  await page.goto(new URL("#brief",base).href);
+  await page.getByRole("heading",{name:"Regional wire brief",exact:true}).waitFor();
+  assert((await page.locator("#bBody").textContent()).includes(exact));
+  console.log("Versioned brief and article-specific evidence scope passed.");
+} finally {
+  await browser.close();
+}

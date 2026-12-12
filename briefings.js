@@ -120,8 +120,8 @@
       const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
       const official = [...new Map([...known,...sources.filter(row=>row.kind==="official")].map(row=>[row.url,row])).values()];
       const event = events?.find(row=>row.key===lead.eventKey);
-      const updates = archive ? group.items.filter(row=>window.MenaNewsEvidence.update(row)).slice(0, 2)
-        : window.MenaNewsEvidence.eventUpdates(group.items, event);
+      const updates = archive ? [lead].filter(row=>window.MenaNewsEvidence.update(row))
+        : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
         event, updates,
@@ -134,7 +134,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
-        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
+        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : '<p class="mute">Headline only <span class="event-meta">See the reports below for the source accounts.</span></p>',
         development:group.development,
         evidence:event?.evidence,
