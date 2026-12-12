@@ -77,7 +77,7 @@
         const update = window.MenaNewsEvidence.update(row);
         return `<li><time datetime="${esc(row.t)}">${esc(labelDate(row.correction?.at || row.t))}</time><div>
           <h3><a href="${esc(window.MenaBriefings.wireHref(row.url))}">${esc(event.title)}</a></h3>
-          <p>${esc(update.text)} <a class="guide-ref" href="${esc(config.safeUrl(row.url))}" target="_blank" rel="noopener">${esc(row.source)}</a></p>
+          <p>${esc(update.text)} ${window.MenaNewsEvidence.citations(row).map(ref=>`<a class="guide-ref" href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.publisher)}</a>`).join(" ")}</p>
           ${row.correction?`<p class="note">Source revised on ${esc(labelDate(row.correction.at))}.</p>`:""}</div></li>`;
       }).join("")}${history.map(row=>milestone(row,guide)).join("")}</ol>` :
       '<p class="guide-empty">No sourced updates in this window. Check the theatre profile for the latest wire headlines.</p>'}`;

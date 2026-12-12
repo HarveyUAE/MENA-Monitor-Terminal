@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from news_evidence import extract_update
+from evidence_quality import coverage
 
 
 def measure(feed):
@@ -26,6 +27,8 @@ def measure(feed):
         "candidateExcerpts": sum(map(len, candidates.values())),
         "topEvents": len(top),
         "topEventsWithCandidateExcerpt": sum(bool(candidates[row["key"]]) for row in top),
+        "topEventsWithPublishedUpdate": coverage(feed)["withUpdate"],
+        "topEventsWithReviewedUpdate": coverage(feed)["withReviewedUpdate"],
         "eventsWithCandidateExcerpt": sum(bool(candidates[row["key"]]) for row in events),
         "rankedEvents": len(events),
         "withheldByReason": dict(sorted(reasons.items())),

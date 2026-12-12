@@ -145,3 +145,12 @@ To review an updated chapter, check each linked document directly, including per
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
 
 Every draft is checked before it is written. Each brief point and assessment line must cite a real source, or it is dropped. A percentage is allowed only if it matches a desk scenario probability, so the model cannot invent one. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
+
+
+### Editorial evidence review
+
+The scheduled headlines refresh accepts explicit desk records in `data/evidence-reviews.json`. Each record binds to the exact article version and event key, has a bounded live review window, and has separately identified citations. A reviewed claim can describe a reported allegation or disputed scope without upgrading it to an established fact. Use distinct sources for the observations being compared. A source hold withholds the derived claim from the current wire and refreshed archives. The event page and brief link to the supporting sources directly.
+
+Use `python scripts/claim_review_packet.py data/feed.json --retrieve` to prepare work for the highest-ranked missing stories and pull registered structured evidence. The registered U.S. House roll-call adapter records the chamber vote, time, totals and content hash. It does not infer enactment or implementation. Other publisher pages remain link-only unless the available source and reuse permissions support more. The feed collects no full articles. With a configured provider, `--model-review` runs up to five proposals through separately prompted source checks and leaves every result awaiting a desk decision. Its output is for editorial work outside the public data directory.
+
+The refresh records the first successful measurement after 11:00 Dubai each day in `data/evidence-quality.json`. The seven-day window requires seven distinct, contiguous Dubai days and ten ranked events on each day. `python scripts/evidence_quality.py SNAPSHOT [SNAPSHOT ...]` selects up to 100 unique event revisions across theatre and publication outcome for manual scoring. The ledger measures published coverage, while the sampled clauses need independent editorial scoring.

@@ -4,7 +4,7 @@ import test from "node:test";
 import {runInNewContext} from "node:vm";
 
 const window = {};
-runInNewContext(readFileSync(new URL("../news-evidence.js",import.meta.url),"utf8"),{window});
+runInNewContext(readFileSync(new URL("../news-evidence.js",import.meta.url),"utf8"),{window,URL});
 const evidence=window.MenaNewsEvidence;
 const hash=n=>n.toString(16).padStart(64,"0");
 
@@ -46,4 +46,15 @@ test("adding a syndication leaves one reporting origin",()=>{
 test("legacy drafts and malformed approvals have no display record",()=>{
   assert.equal(evidence.update({sourceId:hash(1),sourceVersion:hash(1),approvedUpdate:{version:1,text:"old"}}),null);
   assert.equal(evidence.update({summary:"Mismatched metadata."}),null);
+});
+
+test("reviewed updates prefer direct citations over the wire anchor",()=>{
+  const wire=row(1,1,1);
+  const reviewed=row(2,1,2);
+  reviewed.approvedUpdate.kind="reviewed-claim";
+  reviewed.approvedUpdate.citations=[{url:"https://example.gov/votes/14",publisher:"Clerk",title:"Roll call"}];
+  assert.equal(evidence.eventUpdates([wire,reviewed],event(1,[wire,reviewed]))[0],reviewed);
+  assert.equal(evidence.citations(reviewed)[0].url,"https://example.gov/votes/14");
+  reviewed.approvedUpdate.citations[0].url="javascript:throw 0";
+  assert.equal(evidence.update(reviewed),null);
 });

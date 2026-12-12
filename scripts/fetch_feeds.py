@@ -1952,8 +1952,10 @@ def refresh_headlines():
             x.pop("_kin", None)
     checked = iso(datetime.now(timezone.utc))
     from news_evidence import SCHEMA, prepare, scoped_updates
+    from reviewed_evidence import load_reviews, select_reviews
     try:
-        prepare(items, events, old, previous.get("events", []), checked)
+        reviews, blocked = select_reviews(load_reviews(), now, lambda source: news_url_allowed(source, holds), to_utc)
+        prepare(items, events, old, previous.get("events", []), checked, reviews, blocked)
         cutoff = iso(now - timedelta(hours=24))
         brief_claims = scoped_updates(items, events, cutoff, limit=8)
         market_claims = scoped_updates(items, events, cutoff, limit=4, tags={"Energy", "Markets", "Shipping"})
@@ -1995,6 +1997,17 @@ def refresh_headlines():
         "background": background,
     }
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
+    # A measurement failure does not interrupt the wire.
+    if Path(FEED_OUT).parent == Path(ROOT) / "data":
+        from evidence_quality import record_day
+        quality_path = Path(FEED_OUT).with_name("evidence-quality.json")
+        try:
+            existing = json.loads(quality_path.read_text(encoding="utf-8")) if quality_path.exists() else {}
+            updated = record_day(existing, feed)
+            if updated != existing:
+                write_json(quality_path, updated)
+        except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
+            print(f"wire quality measurement unavailable: {type(error).__name__}", file=sys.stderr)
     print(f"feed: {reachable}/{attempted} attempted sources reachable ({len(FEEDS)} configured, {len(resting)} resting), "
           f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")
     for n, u in resting:

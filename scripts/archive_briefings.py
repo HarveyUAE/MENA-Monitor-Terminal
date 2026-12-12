@@ -4,14 +4,14 @@ import argparse
 from datetime import datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
-from fetch_feeds import canonical_url, held_news_urls, moderation_revision, news_url_allowed, to_utc
+from fetch_feeds import canonical_url, held_news_urls, mentions_held, moderation_revision, news_url_allowed, to_utc
 
 DATA = ROOT / "data"
 WIRE_FIELDS = ("title", "t", "source", "url", "reportingOrigin", "theatre", "tag", "label",
                "grade", "story", "eventKey", "eventId", "weight", "firstSeenAt", "sourceId", "sourceVersion", "approvedUpdate", "correction")
 
 
-def wire_archive(feed, previous, now, holds):
+def wire_archive(feed, previous, now, holds, approved_reviews=None):
     cutoff = now - timedelta(days=7)
     rows = {}
     for raw in [*previous.get("items", []), *feed.get("items", [])]:
@@ -20,7 +20,13 @@ def wire_archive(feed, previous, now, holds):
         if not url or not published or not cutoff <= published <= now + timedelta(hours=1):
             continue
         if raw.get("title") and news_url_allowed(raw, holds):
-            rows[url] = {key: raw[key] for key in WIRE_FIELDS if key in raw}
+            row = {key: raw[key] for key in WIRE_FIELDS if key in raw}
+            claim = row.get("approvedUpdate") or {}
+            withdrawn = (approved_reviews is not None and claim.get("kind") == "reviewed-claim"
+                         and claim.get("reviewId") not in approved_reviews)
+            if withdrawn or mentions_held(claim, holds):
+                row.pop("approvedUpdate", None)
+            rows[url] = row
     return {"version": 1, "curatedOnly": bool(holds), "moderationRevision": moderation_revision(holds), "items": sorted(rows.values(), key=lambda row: row["t"], reverse=True)}
 
 
@@ -47,7 +53,15 @@ def main():
     }[kind]
     path = DATA / output
     previous = load_json(path)
-    data = build(load_json(DATA / source), previous, now, holds)
+    args_extra = {}
+    if args.kind == "wire":
+        from reviewed_evidence import load_reviews
+        try:
+            args_extra["approved_reviews"] = {row["id"] for row in load_reviews()
+                if isinstance(row, dict) and row.get("decision") == "approve" and isinstance(row.get("id"), str)}
+        except (OSError, ValueError, AttributeError):
+            args_extra["approved_reviews"] = set()
+    data = build(load_json(DATA / source), previous, now, holds, **args_extra)
     if data != previous:
         write_json(path, data)
 

@@ -134,7 +134,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
-        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${esc(window.MenaNewsEvidence.update(row).text)} ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}`
+        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : '<p class="mute">Headline only <span class="event-meta">See the reports below for the source accounts.</span></p>',
         development:group.development,
         evidence:event?.evidence,
@@ -306,7 +306,7 @@
         <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
         ${changes}
         ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
-        ${model.updates?.length?`<details class="event-origins"><summary>Explain this update</summary><p class="event-meta">These excerpts come directly from the linked reports. The timeline below shows what each report adds.</p></details>`:""}
+        ${model.updates?.length?`<details class="event-origins"><summary>Explain this update</summary><p class="event-meta">Each update links to its supporting reports or primary records. The timeline below shows how coverage developed.</p></details>`:""}
         ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
         <div class="story-actions event-actions-row">${openUrl?link(lead,"Open original",true):""}
           ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
