@@ -6,6 +6,7 @@ import { chromium } from "playwright";
 const base = new URL(process.argv[2] || "http://localhost:8765/");
 const fixture = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 const desk = fixture("desk");
+const legacyFeed = {...fixture("feed"), newsEvidenceSchema:1};
 const brief = fixture("ai-brief");
 const scenarios = Object.fromEntries(desk.cols.scenarios);
 const midnight = Date.parse(brief.brief.date + "T00:00:00Z");
@@ -26,6 +27,8 @@ try {
   await page.clock.install({time:firstTime});
   await page.route(url => url.origin !== base.origin, route => route.abort());
   let deskDown = false, draftDown = false, draft = original;
+  // Exercise the legacy daily-brief outage independently of the production feed schema.
+  await page.route("**/data/feed.json", route => route.fulfill({json:legacyFeed}));
   await page.route("**/data/desk.json", route => deskDown ? route.fulfill({status:503}) : route.fulfill({json:desk}));
   await page.route("**/data/ai-brief.json", route => draftDown ? route.fulfill({status:503}) : route.fulfill({json:draft}));
 
