@@ -1814,6 +1814,28 @@ def _join_split_clusters(clusters, similarity):
         hits = sum(1 for x in probes if any(similarity(x, m, strict=True) for m in a["members"]))
         return bool(probes) and hits >= max(1, math.ceil(SPLIT_JOIN_SHARE * len(probes))) and hits >= min(2, len(probes))
 
+    def same_incident(a, b):
+        # Short titles can omit the location described by a longer report in their group.
+        # Never merge on a number alone, or treat matching totals as verification.
+        if a["identity"] or b["identity"]:
+            return False
+        shared = a["toks"] & b["toks"]
+        if not any(shared & group for group in INCIDENT_FACETS[1]):
+            return False
+        for x in a["members"]:
+            count = casualty_count(x["title"])
+            if count < 10 or not x.get("entities"):
+                continue
+            for y in b["members"]:
+                if (abs((x["_ts"] - y["_ts"]).total_seconds()) <= 12 * 3600
+                        and x.get("theatre") == y.get("theatre")
+                        and set(x["entities"]).intersection(y.get("entities") or [])
+                        and set(x.get("countries") or []).intersection(y.get("countries") or [])
+                        and len(x["_toks"] & y["_toks"]) >= 3
+                        and count == casualty_count(y["title"])):
+                    return True
+        return False
+
     joined = True
     while joined:
         joined = False
@@ -1824,7 +1846,8 @@ def _join_split_clusters(clusters, similarity):
                     continue
                 if not (big["countries"] & small["countries"]) or not compatible(big, small):
                     continue
-                if compatible_incidents(big["toks"], small["toks"]) and (covers(big, small) or covers(small, big)):
+                if compatible_incidents(big["toks"], small["toks"]) and (
+                        covers(big, small) or covers(small, big) or same_incident(big, small)):
                     big["members"] += small["members"]
                     big["toks"] |= small["toks"]
                     big["countries"] |= small["countries"]
