@@ -48,14 +48,15 @@ try {
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
-    const headline = wheat.locator("a.t");
+    const lead = wheat.first();
+    const headline = lead.locator("a.t");
     await headline.click();
     await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
     assert.equal(await page.locator(".event-list li").count(),2);
     await page.getByRole("link",{name:"Back to News"}).click();
     await headline.waitFor();
     assert(await headline.evaluate(link=>document.activeElement===link));
-    await wheat.getByRole("button",{name:/Quick read/}).click();
+    await lead.getByRole("button",{name:/Quick read/}).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("heading",{name:"Other reporting on this story"}).waitFor();
     assert.equal(await dialog.locator(".story-reports li").count(),1);

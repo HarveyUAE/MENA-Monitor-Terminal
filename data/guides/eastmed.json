@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "eastmed",
+  "title": "Eastern Mediterranean gas",
+  "question": "How do contracts, pipeline flows and import options interact?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "eia": {
+      "title": "Eastern Mediterranean energy market brief",
+      "publisher": "US Energy Information Administration",
+      "date": "2025-09-03",
+      "kind": "Dataset",
+      "url": "https://www.eia.gov/international/analysis/regions-of-interest/Eastern_Mediterranean",
+      "language": "en"
+    },
+    "eu": {
+      "title": "EU–Egypt–Israel gas memorandum",
+      "publisher": "European Commission",
+      "date": "2022-06-17",
+      "kind": "Document",
+      "url": "https://energy.ec.europa.eu/publications/eu-egypt-israel-memorandum-understanding_en",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Gas from offshore fields, Egyptian domestic demand, pipeline capacity and LNG terminals form a connected market. Disruption at one field can alter flows without changing the underlying contract. European interest in supplies is documented in the 2022 trilateral memorandum.",
+          "sources": [
+            "eia",
+            "eu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Israeli gas fields developed alongside pipeline links to regional customers. Egypt has domestic gas demand and LNG facilities. The 2022 memorandum set out EU cooperation with Egypt and Israel on gas exports to Europe, providing a commercial pathway distinct from local electricity supply.",
+          "sources": [
+            "eia",
+            "eu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Field operators and buyers manage physical delivery under contracts. Egypt can receive pipeline gas and use imports or LNG infrastructure depending on conditions. European governments and buyers have different roles in facilitating trade and taking volumes.",
+          "sources": [
+            "eia",
+            "eu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A contracted volume is an obligation under specified terms. Actual supply depends on operational flows, field availability and the destination's demand. Separate prospective capacity from current delivery before estimating any shortage or export surplus.",
+          "sources": [
+            "eia",
+            "eu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Compare field and pipeline availability, Egypt's LNG arrivals and export-terminal use over matching dates. A new memorandum or planned connection warrants tracking as a future option until usable capacity and cargoes are recorded.",
+          "sources": [
+            "eia",
+            "eu"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "eastmed-2022-06-17-1",
+      "date": "2022-06-17",
+      "title": "Trilateral memorandum",
+      "text": "The EU, Egypt and Israel outline cooperation on exports to Europe.",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "id": "eastmed-2025-09-03-2",
+      "date": "2025-09-03",
+      "title": "Regional infrastructure assessment",
+      "text": "EIA maps producing fields, consuming markets and transport options.",
+      "sources": [
+        "eia"
+      ]
+    }
+  ],
+  "related": [
+    "levant",
+    "gulf",
+    "redsea"
+  ]
+}

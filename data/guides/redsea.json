@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "id": "redsea",
+  "title": "Red Sea and Yemen",
+  "question": "How did Yemen's conflict and an international shipping disruption become connected?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "stockholm": {
+      "title": "The Stockholm Agreement",
+      "publisher": "UN Yemen Special Envoy",
+      "date": "2019-12",
+      "kind": "Document",
+      "url": "https://osesgy.unmissions.org/en/node/15877",
+      "language": "en"
+    },
+    "un": {
+      "title": "Resolution 2722",
+      "publisher": "UN Security Council",
+      "date": "2024-01-10",
+      "kind": "Document",
+      "url": "https://digitallibrary.un.org/record/4033392/files/S_RES_2722_%282024%29-EN.pdf",
+      "language": "en"
+    },
+    "oman": {
+      "title": "US–Sana'a ceasefire announcement",
+      "publisher": "Oman Foreign Ministry",
+      "date": "2025-05-06",
+      "kind": "Document",
+      "url": "https://www.fm.gov.om/en/24568/",
+      "language": "en (unofficial rendering of Arabic)"
+    },
+    "trade": {
+      "title": "Navigating troubled waters",
+      "publisher": "UN Trade and Development",
+      "date": "2024",
+      "kind": "Dataset",
+      "url": "https://unctad.org/system/files/official-document/osginf2024d2_en.pdf",
+      "language": "en"
+    },
+    "eia": {
+      "title": "World Oil Transit Chokepoints",
+      "publisher": "US Energy Information Administration",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A port arrangement within Yemen, maritime attacks in the Red Sea and an agreement between Washington and Sana'a cover different parties. To assess commercial risk, check which ships or destinations a statement actually addresses and whether carriers are using the route.",
+          "sources": [
+            "stockholm",
+            "un",
+            "oman",
+            "trade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Yemen's parties agreed in Stockholm in 2018 on Hudaydah and related ports, prisoner exchange and Taïz. The UN intended these steps to build confidence toward a wider settlement. Houthi attacks on commercial shipping started in November 2023, adding a distinct international navigation issue.",
+          "sources": [
+            "stockholm",
+            "eia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The Stockholm process concerned Yemen's parties and domestic confidence-building. UN Security Council resolution 2722 demanded that the Houthis cease attacks on merchant and commercial vessels. Oman later mediated a narrower undertaking between Washington and the authorities in Sana'a.",
+          "sources": [
+            "stockholm",
+            "un",
+            "oman"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "How widely does the May 2025 de-escalation apply? Oman's published wording identifies the two parties and explicitly includes American vessels. It does not commit every belligerent or cover every dispute connected to Gaza. For each incident, check the ship, date, actor and scope against the original statement.",
+          "sources": [
+            "oman",
+            "un"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spillovers",
+      "title": "Regional effects",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "UNCTAD observed carriers rerouting around the Cape of Good Hope, increasing sailing distance and altering Suez volumes. A carrier's isolated return may reflect its own insurance or service schedule. Look for a sustained change across carriers and cargo types before projecting canal receipts or freight costs.",
+          "sources": [
+            "trade",
+            "eia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Compare new carrier schedules and actual transits with recent advisories, then look for separate movement in UN-led Yemen talks. A maritime pause and progress on Yemen's domestic settlement are distinct milestones.",
+          "sources": [
+            "stockholm",
+            "oman",
+            "trade"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "redsea-2018-12-13-1",
+      "date": "2018-12-13",
+      "title": "Stockholm Agreement",
+      "text": "Yemeni parties accept limited confidence-building measures including arrangements for Hudaydah.",
+      "sources": [
+        "stockholm"
+      ]
+    },
+    {
+      "id": "redsea-2023-11-2",
+      "date": "2023-11",
+      "title": "Commercial attacks begin",
+      "text": "EIA dates the start of the Houthi maritime campaign to November.",
+      "sources": [
+        "eia"
+      ]
+    },
+    {
+      "id": "redsea-2024-01-10-3",
+      "date": "2024-01-10",
+      "title": "UN demand to cease attacks",
+      "text": "Resolution 2722 demands an end to attacks and release of the Galaxy Leader and its crew.",
+      "sources": [
+        "un"
+      ]
+    },
+    {
+      "id": "redsea-2025-05-06-4",
+      "date": "2025-05-06",
+      "title": "Oman announces limited ceasefire",
+      "text": "Washington and Sana'a undertake to stop targeting one another, including American vessels.",
+      "sources": [
+        "oman"
+      ]
+    }
+  ],
+  "related": [
+    "levant",
+    "hormuz",
+    "horn"
+  ]
+}

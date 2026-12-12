@@ -1068,6 +1068,11 @@ def moderation_url(url):
     return key + "#" + fragment if fragment else key
 
 
+def moderation_revision(holds):
+    """An opaque compatibility token for snapshots filtered under the same URL policy."""
+    return hashlib.sha256(json.dumps(sorted(holds), separators=(",", ":")).encode()).hexdigest() if holds else ""
+
+
 def news_url_allowed(item, holds):
     key = moderation_url(item.get("url"))
     if key in holds or key.split("#", 1)[0] in holds:
@@ -1901,6 +1906,19 @@ def iso(now):
     return now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def held_guide_sources(path, holds):
+    """Publish only guide-local reference IDs for withheld records."""
+    if not holds:
+        return {}
+    withdrawn = {}
+    for guide in path.glob("*.json"):
+        doc = json.loads(guide.read_text(encoding="utf-8"))
+        blocked = [key for key, row in (doc.get("sources") or {}).items() if not news_url_allowed(row, holds)]
+        if blocked:
+            withdrawn[guide.stem] = sorted(blocked)
+    return withdrawn
+
+
 def refresh_headlines():
     try:
         with open(FEED_OUT, encoding="utf8") as f:
@@ -1932,8 +1950,11 @@ def refresh_headlines():
             x.pop("_ts", None)
             x.pop("_kin", None)
     checked = iso(datetime.now(timezone.utc))
-    from news_evidence import prepare
+    from news_evidence import SCHEMA, prepare, scoped_updates
     prepare(items, events, old, previous.get("events", []), checked)
+    cutoff = iso(now - timedelta(hours=24))
+    brief_claims = scoped_updates(items, events, cutoff, limit=8)
+    market_claims = scoped_updates(items, events, cutoff, limit=4, tags={"Energy", "Markets", "Shipping"})
     resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
     healthy = attempted and reachable * 2 >= attempted and reachable * 4 >= len(FEEDS)
@@ -1945,6 +1966,11 @@ def refresh_headlines():
                     "resting": [{"name": n, "until": u} for n, u in resting]},
         "curatedOnly": bool(holds),
         "heldTitleKeys": sorted(getattr(holds, "titles", ())),
+        "moderationRevision": moderation_revision(holds),
+        "guideWithdrawals": held_guide_sources(Path(FEED_OUT).parent / "guides", holds),
+        "newsEvidenceSchema": SCHEMA,
+        "briefClaimIds": [row["approvedUpdate"]["claimId"] for row in brief_claims],
+        "marketClaimIds": [row["approvedUpdate"]["claimId"] for row in market_claims],
         "latestPublishedAt": max((x["t"] for x in items if (published := to_utc(x.get("t"))) and published <= now), default=None),
         "latestFirstSeenAt": max((x["firstSeenAt"] for x in items if x.get("firstSeenAt")), default=None),
         "stories": len({x.get("story") for x in items}),

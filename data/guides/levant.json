@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "id": "levant",
+  "title": "Israel and Gaza",
+  "question": "Which political, military and humanitarian changes altered the negotiating position?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "vote": {
+      "title": "Eisenkot wins vote and is sworn in",
+      "publisher": "Associated Press",
+      "date": "2026-12-10",
+      "kind": "Reporting",
+      "url": "https://apnews.com/article/1c3b9f1c064a12c1201854726bd83789",
+      "language": "en"
+    },
+    "before": {
+      "title": "Eisenkot still needs a confidence vote",
+      "publisher": "Reuters via Investing.com",
+      "date": "2026-12-07",
+      "kind": "Reporting",
+      "url": "https://www.investing.com/news/world-news/explainerisraels-netanyahu-closer-to-losing-power-but-rival-eisenkot-still-faces-hurdles-5070710",
+      "language": "en"
+    },
+    "phase": {
+      "title": "Resolution 2735",
+      "publisher": "UN Security Council",
+      "date": "2024-06-10",
+      "kind": "Document",
+      "url": "https://mandates.un.org/mandate/S/RES/2735%282024%29",
+      "language": "en"
+    },
+    "plan": {
+      "title": "Resolution 2803 and annexed plan",
+      "publisher": "UN Security Council",
+      "date": "2025-11-17",
+      "kind": "Document",
+      "url": "https://digitallibrary.un.org/record/4093207/files/S_RES_2803_%282025%29-EN.pdf",
+      "language": "en"
+    },
+    "aid": {
+      "title": "Occupied Palestinian Territory humanitarian updates",
+      "publisher": "UN OCHA",
+      "date": "Rolling",
+      "kind": "Dataset",
+      "url": "https://www.ochaopt.org/",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "AP reported that Israel's Knesset approved Gadi Eisenkot's government on 10 December and he was sworn in after the confidence vote. Earlier reporting described a proposal still awaiting approval. The succession is a dated political event. The next evidence of a policy change would be a published decision or a concrete shift in implementation.",
+          "sources": [
+            "vote",
+            "before"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The Hamas-led attacks of 7 October 2023 and the ensuing war frame the ceasefire and hostage negotiations. In 2024 the UN Security Council backed a phased proposal. A later resolution welcomed the September 2025 plan and the October ceasefire, which had been facilitated by several governments.",
+          "sources": [
+            "vote",
+            "phase",
+            "plan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Eisenkot gained support outside his coalition in the confidence vote, according to AP. Qatar, Egypt, Türkiye and the US were identified by the Security Council as facilitators of the 2025 ceasefire. A parliamentary coalition and the set of parties able to implement a Gaza agreement should be tracked separately.",
+          "sources": [
+            "vote",
+            "plan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A reported toll from one operation and a since-dawn total describe different potential scopes. Before comparing accounts, align time window, geography, definition and source revision. OCHA's dated updates provide humanitarian context and may explicitly attribute operational data to other bodies.",
+          "sources": [
+            "aid"
+          ]
+        },
+        {
+          "text": "A phased agreement can leave serious disagreement about sequencing, guarantees and what actually happened on the ground. Compare the relevant provision with the parties' statements and observed deliveries or releases.",
+          "sources": [
+            "phase",
+            "plan",
+            "aid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Track cabinet decisions, published orders, implementation by the relevant authorities and dated evidence on aid access. A confidence vote and swearing-in settle who takes office. Policy implications need their own evidence in Gaza, Iran and Lebanon.",
+          "sources": [
+            "vote",
+            "plan",
+            "aid"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "levant-2023-10-07-1",
+      "date": "2023-10-07",
+      "title": "Hamas-led attacks",
+      "text": "The attacks and ensuing war transformed the regional security and humanitarian picture.",
+      "sources": [
+        "vote"
+      ]
+    },
+    {
+      "id": "levant-2024-06-10-2",
+      "date": "2024-06-10",
+      "title": "UN backs phased proposal",
+      "text": "The Council supported a proposal that tied steps to phases rather than one decision.",
+      "sources": [
+        "phase"
+      ]
+    },
+    {
+      "id": "levant-2025-11-17-3",
+      "date": "2025-11-17",
+      "title": "UN endorses later framework",
+      "text": "Resolution 2803 welcomes the plan and the work of the ceasefire facilitators.",
+      "sources": [
+        "plan"
+      ]
+    },
+    {
+      "id": "levant-2026-12-06-4",
+      "date": "2026-12-06",
+      "title": "Proposed government announced",
+      "text": "Eisenkot's announcement preceded the actual confidence vote.",
+      "sources": [
+        "before"
+      ]
+    },
+    {
+      "id": "levant-2026-12-10-5",
+      "date": "2026-12-10",
+      "title": "Confidence vote and swearing-in",
+      "text": "AP reports both completed steps and distinguishes them from policy decisions.",
+      "sources": [
+        "vote"
+      ]
+    }
+  ],
+  "related": [
+    "iran",
+    "lebanon",
+    "redsea",
+    "eastmed"
+  ]
+}

@@ -47,7 +47,7 @@
     const scope = document.getElementById("eventBriefScope");
     const back = document.getElementById("eventBriefBack");
     const copyLink = document.getElementById("eventBriefCopy");
-    let activeRoute = "", rendered, generation = 0, marketHtml = "";
+    let activeRoute = "", rendered, generation = 0, marketHtml = "", feedIdentity;
     const cache = new Map();
     const getArchive = path => {
       const prior = cache.get(path);
@@ -91,6 +91,7 @@
       const [view, kind, raw] = location.hash.slice(1).split("/");
       if (view!=="event") return null;
       if (kind==="situation" && situationHref(raw)) return {kind,id:raw};
+      if (!raw && /^[a-f0-9]{10}$/.test(kind || "")) return {kind:"legacy",id:kind};
       if (kind==="wire" && raw?.length<=6000) {
         try {
           const url = canonicalUrl(decodeURIComponent(raw));
@@ -263,6 +264,21 @@
         market.classList.add("event-market-ready");
       }
     }
+    function changeSinceRead(model) {
+      const event = model.event;
+      if (!event?.materialRevision) return "";
+      let previous;
+      const key = "menaEventRevisions";
+      try {
+        const states = JSON.parse(localStorage.getItem(key) || "{}");
+        previous = states[event.eventId];
+        const next = {...states,[event.eventId]:{revision:event.materialRevision,at:new Date().toISOString()}};
+        localStorage.setItem(key,JSON.stringify(Object.fromEntries(Object.entries(next).slice(-150))));
+      } catch {}
+      if (!previous) return `<p class="event-meta">Coverage as of ${esc(time(event.last,"minute"))}</p>`;
+      if (previous.revision===event.materialRevision) return "";
+      return `<p class="event-meta">Material update since ${esc(time(previous.at,"minute"))}. Compare the source records below.</p>`;
+    }
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
       rendered={model,hash};
@@ -279,14 +295,21 @@
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       const lead=model.sources.find(row=>row.url===model.leadUrl)||model.official[0]||model.sources[0];
       const openUrl=lead && safeUrl(lead.url);
+      const changes=changeSinceRead(model);
+      const corrections=model.updates?.filter(row=>row.correction?.at)||[];
+      const guide = window.MenaTheatreGuides?.guideHref(model.topic,"origins");
       const developmentStage = {pending:"Pending", underway:"Under way", "reported-result":"Result reported"}[model.development?.stage];
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();
       body.innerHTML=`<article class="card event-paper">
         <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${model.provChip||""}</div>
         <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
+        ${changes}
+        ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
+        ${model.updates?.length?`<details class="event-origins"><summary>Explain this update</summary><p class="event-meta">These excerpts come directly from the linked reports. The timeline below shows what each report adds.</p></details>`:""}
         ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
         <div class="story-actions event-actions-row">${openUrl?link(lead,"Open original",true):""}
+          ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
@@ -308,7 +331,9 @@
         }
       } else if (model.market) document.getElementById("eventMarket")?.replaceChildren();
     }
-    async function getWire(groupUrl, curatedOnly, published, events) {
+    const allowedArchive = (archive, curatedOnly, policy) => archive?.version===1 &&
+      (!curatedOnly || Boolean(policy) && archive.curatedOnly && archive.moderationRevision===policy);
+    async function getWire(groupUrl, curatedOnly, published, events, policy) {
       const ranked = publishedGroup([groupUrl], published);
       const lead = ranked.find(row=>canonicalUrl(row.url)===groupUrl);
       if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey)?.development}};
@@ -319,7 +344,7 @@
       let reference = find(current), archived = false;
       if (!reference) {
         const archive=await getArchive("wire");
-        const available=archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.items) ? archive.items : [];
+        const available=allowedArchive(archive,curatedOnly,policy) && Array.isArray(archive.items) ? archive.items : [];
         reference=find(available);
         if (reference) {
           const currentVersions = new Map(published.map(row=>[canonicalUrl(row.url),row.sourceVersion]));
@@ -349,8 +374,8 @@
         .find(event=>event.items.some(row=>canonicalUrl(row.url)===groupUrl));
       return {group:candidate, archived};
     }
-    function archivedPilot(archive, curatedOnly) {
-      return archive?.version===1 && (!curatedOnly || archive.curatedOnly) && Array.isArray(archive.events) ? archive.events.flatMap(window.MenaEnglish.event) : [];
+    function archivedPilot(archive, curatedOnly, policy) {
+      return allowedArchive(archive,curatedOnly,policy) && Array.isArray(archive.events) ? archive.events.flatMap(window.MenaEnglish.event) : [];
     }
     async function enter({force=false}={}) {
       const route=readRoute(), hash=location.hash;
@@ -379,22 +404,31 @@
         const situationReady=situation.load();
         const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire()]);
         const published = Array.isArray(feed?.items) ? feed.items : [];
-        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly,published,feed?.events):null,situationReady]);
+        if (route.kind==="legacy") {
+          const event=feed?.events?.find(row=>row.key===route.id||row.eventId===route.id||row.aliases?.includes(route.id));
+          const archived=event?null:await getArchive("wire");
+          if(revision!==generation||hash!==location.hash)return;
+          const reports=allowedArchive(archived,curatedOnly,feed?.moderationRevision)?archived.items:[];
+          const url=event?.timeline?.find(row=>row.title===event.title)?.url||event?.timeline?.[0]?.url||
+            reports?.find(row=>row.eventId===route.id||row.eventKey===route.id)?.url;
+          if(url&&wireHref(url))return terminalFlow.replaceCoverage(wireHref(url));
+        }
+        const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly,published,feed?.events,feed?.moderationRevision):null,situationReady]);
         if (revision!==generation || hash!==location.hash) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
           if (event) return paint(situationModel(event,false,published),hash,revision);
-          const archive=archivedPilot(await getArchive("situation"),curatedOnly);
+          const archive=archivedPilot(await getArchive("situation"),curatedOnly,feed?.moderationRevision);
           const match=archive.find(item=>item.id===route.id);
           if (match) return paint(situationModel(match,true,published),hash,revision);
-        } else {
+        } else if (wire) {
           const {group, archived}=wire;
           if (revision!==generation || hash!==location.hash) return;
           const urls=group?.items.map(row=>row.url) || [route.url];
           const match=situation.byUrls(urls,curatedOnly);
           if (match) return terminalFlow.replaceCoverage(situationHref(match.id));
           if (archived) {
-            const archive=archivedPilot(await getArchive("situation"),curatedOnly);
+            const archive=archivedPilot(await getArchive("situation"),curatedOnly,feed?.moderationRevision);
             if (revision!==generation || hash!==location.hash) return;
             const keys=new Set(urls.map(canonicalUrl));
             const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
@@ -435,6 +469,17 @@
       if (event.detail?.el?.id==="eventImplications") applyContext();
     });
     document.addEventListener("mena:view",()=>enter());
+    document.addEventListener("mena:feed-updated",event=>{
+      const next = event.detail?.items;
+      if (next && feedIdentity!==next) {
+        const was=feedIdentity;
+        feedIdentity=next;
+        if (was && rendered?.hash===location.hash) {
+          cache.clear();
+          enter({force:true});
+        }
+      }
+    });
     document.addEventListener("mena:implications-ready",()=>{
       const slot = document.getElementById("eventImplications");
       if (slot?._implModel && !slot.dataset.implFilled) fillImplications(slot._implModel);

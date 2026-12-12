@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "id": "nile",
+  "title": "Nile Basin and the GERD",
+  "question": "What do Ethiopia, Egypt and Sudan need from operating rules?",
+  "reviewed": "2026-12-12",
+  "sources": {
+    "un": {
+      "title": "Security Council presidential statement",
+      "publisher": "United Nations",
+      "date": "2021-09-15",
+      "kind": "Document",
+      "url": "https://documents.un.org/doc/undoc/gen/n21/254/83/pdf/n2125483.pdf?OpenElement",
+      "language": "en"
+    },
+    "egypt": {
+      "title": "Egypt's letter on the GERD",
+      "publisher": "Egypt at the United Nations",
+      "date": "2021-06-11",
+      "kind": "Document",
+      "url": "https://digitallibrary.un.org/record/3931750/files/S_2021_565-EN.pdf",
+      "language": "en"
+    },
+    "iea": {
+      "title": "Ethiopia energy policy review",
+      "publisher": "International Energy Agency",
+      "date": "2026",
+      "kind": "Dataset",
+      "url": "https://www.iea.org/files/f3f69cfa-c695-48db-b4c4-e32746add950/Ethiopia2026.pdf",
+      "language": "en"
+    }
+  },
+  "chapters": [
+    {
+      "id": "summary",
+      "title": "At a glance",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The dam generates electricity. The unresolved operating question is how its releases, filling and data sharing interact with downstream needs, especially in a drought. Inauguration is a dated infrastructure milestone. A negotiated protocol would answer a separate question.",
+          "sources": [
+            "un",
+            "egypt",
+            "iea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "How we got here",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Egypt, Ethiopia and Sudan signed a Declaration of Principles in March 2015. In 2021 the Security Council encouraged AU-led talks for a mutually acceptable agreement. The IEA dates the start of power generation to 2022 and inauguration to September 2025.",
+          "sources": [
+            "un",
+            "iea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actors",
+      "title": "Who wants what",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Ethiopia's energy policy treats large hydropower as an electricity resource. Egypt's UN correspondence stresses downstream water security and objects to unilateral filling. Sudan is a downstream riparian and a signatory to the principles, with a direct interest in coordination and operating data.",
+          "sources": [
+            "un",
+            "egypt",
+            "iea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disagreements",
+      "title": "Where accounts diverge",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Electricity production and water security can be compatible under some flow and operating patterns. Disagreement matters most where drought or uncoordinated releases strain downstream planning. Verify the reservoir and release period and compare it with measured inflow before attributing a shortage.",
+          "sources": [
+            "un",
+            "egypt",
+            "iea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "title": "What could change next",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "A detailed protocol covering drought, release data and dispute handling, backed by regular data exchange, would be stronger evidence of cooperation than a new round of talks alone.",
+          "sources": [
+            "un",
+            "egypt"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "nile-2015-03-23-1",
+      "date": "2015-03-23",
+      "title": "Declaration of Principles",
+      "text": "The three states agree principles for the project.",
+      "sources": [
+        "un"
+      ]
+    },
+    {
+      "id": "nile-2021-09-15-2",
+      "date": "2021-09-15",
+      "title": "Security Council encourages talks",
+      "text": "The Council supports the AU-led route to agreement.",
+      "sources": [
+        "un"
+      ]
+    },
+    {
+      "id": "nile-2022-02-3",
+      "date": "2022-02",
+      "title": "Generation begins",
+      "text": "The IEA dates early electricity generation to February 2022.",
+      "sources": [
+        "iea"
+      ]
+    },
+    {
+      "id": "nile-2025-09-09-4",
+      "date": "2025-09-09",
+      "title": "GERD inaugurated",
+      "text": "Ethiopia inaugurates the facility after it had begun generating.",
+      "sources": [
+        "iea"
+      ]
+    }
+  ],
+  "related": [
+    "horn",
+    "sudan",
+    "eastmed"
+  ]
+}
