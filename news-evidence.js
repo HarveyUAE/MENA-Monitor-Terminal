@@ -28,11 +28,13 @@
       .filter(validCitation) : []);
   }
 
-  function eventUpdates(group, event) {
+  function eventUpdates(group, event, focusedReport) {
     if (!event?.eventId || !hash(event.evidenceRevision) || !Array.isArray(event.evidenceSources)) return [];
     const versions = new Map(event.evidenceSources.filter(pair=>Array.isArray(pair)&&pair.length===2));
+    const focused = focusedReport && recordTitle(focusedReport.title)!==recordTitle(event.title);
     const valid = group.filter(row => row.eventKey === event.key && row.eventId === event.eventId
-      && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row));
+      && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row)
+      && (!focused || row.sourceId===focusedReport.sourceId && recordUrl(row.url)===recordUrl(focusedReport.url)));
     const seen = new Set();
     return valid.sort((a, b) => Number(update(b).kind==="reviewed-claim")-Number(update(a).kind==="reviewed-claim")
       || Date.parse(b.t) - Date.parse(a.t)).filter(row => {
@@ -42,5 +44,37 @@
       return true;
     }).slice(0, 2);
   }
-  window.MenaNewsEvidence = {update, citations, eventUpdates};
+  function recordUrl(value) {
+    try {
+      const url = new URL(value);
+      for (const key of [...url.searchParams.keys()]) {
+        if (/^(utm_|at_)/i.test(key) || key==="traffic_source") url.searchParams.delete(key);
+      }
+      return url.protocol==="https:" && !url.username && !url.password ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function recordTitle(value) {
+    return String(value || "").normalize("NFC").replace(/[‘’]/g,"'").replace(/\s+/g," ").trim().toLowerCase();
+  }
+
+  function fromReports(feed, reports) {
+    if (feed?.newsEvidenceSchema!==2 || !Array.isArray(reports)) return null;
+    const records = new Set(reports.map(report=>[recordUrl(report.url),recordTitle(report.title)].join("\n")));
+    const matching = (feed.items||[]).filter(row=>recordUrl(row.url) && records.has([recordUrl(row.url),recordTitle(row.title)].join("\n")));
+    for (const event of feed.events||[]) {
+      const row = eventUpdates(matching,event)[0];
+      if (row) return row;
+    }
+    return null;
+  }
+
+  function statusLabel(row) {
+    const status=update(row)?.status;
+    return status==="disputed" ? "Disputed or differing accounts" : status==="official-statement" ? "Official statement" : "";
+  }
+
+  window.MenaNewsEvidence = {update, citations, eventUpdates, fromReports, statusLabel};
 })();

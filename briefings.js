@@ -120,8 +120,8 @@
       const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
       const official = [...new Map([...known,...sources.filter(row=>row.kind==="official")].map(row=>[row.url,row])).values()];
       const event = events?.find(row=>row.key===lead.eventKey);
-      const updates = archive ? group.items.filter(row=>window.MenaNewsEvidence.update(row)).slice(0, 2)
-        : window.MenaNewsEvidence.eventUpdates(group.items, event);
+      const updates = archive ? [lead].filter(row=>window.MenaNewsEvidence.update(row))
+        : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
         event, updates,
@@ -134,14 +134,14 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
-        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
+        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : '<p class="mute">Headline only <span class="event-meta">See the reports below for the source accounts.</span></p>',
         development:group.development,
         evidence:event?.evidence,
       };
     }
-    function situationModel(event, archived, published) {
-      const info = situation.describe(event);
+    function situationModel(event, archived, published, wire) {
+      const info = situation.describe(event,archived?null:wire);
       const urls = event.reports.map(row => row.url);
       const sources = [...new Map([
         ...publishedGroup(urls, published).map(wireSource), ...event.reports
@@ -417,7 +417,7 @@
         if (revision!==generation || hash!==location.hash) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
-          if (event) return paint(situationModel(event,false,published),hash,revision);
+          if (event) return paint(situationModel(event,false,published,feed),hash,revision);
           const archive=archivedPilot(await getArchive("situation"),curatedOnly,feed?.moderationRevision);
           const match=archive.find(item=>item.id===route.id);
           if (match) return paint(situationModel(match,true,published),hash,revision);

@@ -180,15 +180,18 @@
   function start(options) {
     config=options;
     getIndex();
-    let moderation;
+    const moderationKey=()=>JSON.stringify([Boolean(config.feed()?.curatedOnly),config.feed()?.guideWithdrawals||{}]);
+    let moderation=moderationKey();
     document.addEventListener("mena:feed-updated",()=>{
-      const policy=JSON.stringify(config.feed()?.guideWithdrawals);
+      const policy=moderationKey();
       if(current&&moderation!==policy){
         const {guide,chapter}=current;
         const latest=cached.get(guide.id);
         if(latest){
+          const focusId=sheet.contains(document.activeElement)?document.activeElement.id:"";
           paintGuide(latest,chapter,false);
           current.chapter=chapter;
+          if(focusId)document.getElementById(focusId)?.focus({preventScroll:true});
         }
       }else paintRecent();
       moderation=policy;

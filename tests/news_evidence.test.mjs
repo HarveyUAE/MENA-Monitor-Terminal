@@ -58,3 +58,21 @@ test("reviewed updates prefer direct citations over the wire anchor",()=>{
   reviewed.approvedUpdate.citations[0].url="javascript:throw 0";
   assert.equal(evidence.update(reviewed),null);
 });
+
+test("Situation only joins approved context to the matching report revision and headline",()=>{
+  const r={...row(1,1,1), title:"Official notice reports ship incident"};
+  const feed={newsEvidenceSchema:2,items:[r],events:[event(1,[r])]};
+  const report={url:r.url+"?utm_campaign=test",title:r.title};
+  assert.equal(evidence.fromReports(feed,[report]),r);
+  assert.equal(evidence.fromReports(feed,[{...report,title:"A separate incident at the same URL"}]),null);
+  assert.equal(evidence.fromReports({...feed,events:[event(2,[r])]},[report]),null);
+});
+
+test("an article bookmark does not inherit evidence for a different report in its group",()=>{
+  const lead={...row(1,1,1),title:"Navy alleges mines struck two ships"};
+  const report={...row(2,1,2),title:"Agency reports unidentified projectile"};
+  delete report.approvedUpdate;
+  const cluster={...event(1,[lead,report]),title:lead.title};
+  assert.equal(evidence.eventUpdates([lead,report],cluster,lead)[0],lead);
+  assert.equal(evidence.eventUpdates([lead,report],cluster,report).length,0);
+});
