@@ -1813,6 +1813,42 @@
      "label": "US funding deadline 11:59 pm; Senate cloture on the House stopgap today (no Iran language in the House bill)"
     }
    }
+  },
+  "220bbee3eb7347e6d6f7": {
+   "evidenceVersion": "61bd440e5f542314cf13",
+   "generatedAt": "2026-12-12T06:09:58Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that Yemen's Houthis called for the immediate evacuation of towers in Riyadh's financial district and the Red Sea port of Jeddah ahead of threatened military operations.",
+    "refs": [
+     "b738d1c6ea139c1b0331"
+    ]
+   },
+   "why": {
+    "text": "Threatened military actions targeting Jeddah's port could jeopardize Red Sea maritime logistics, drive up war-risk insurance premiums, and disrupt regional commercial activities.",
+    "refs": [
+     "b738d1c6ea139c1b0331"
+    ]
+   },
+   "watch": {
+    "text": "Monitor reports of Houthi missile or drone launches toward Saudi territory, air defense activity, and advisories issued to vessels calling at Jeddah.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "12 Dec 2026",
+    "countries": [
+     "SA",
+     "YE"
+    ],
+    "note": {
+     "text": "The Houthi evacuation warning directly targets Jeddah port ahead of threatened military operations, which could impact container handling and war-risk cover [b738d1c6ea139c1b0331].",
+     "refs": [
+      "b738d1c6ea139c1b0331"
+     ]
+    },
+    "indicator": "Jeddah container service and war-risk cover"
+   }
   }
  }
 }
