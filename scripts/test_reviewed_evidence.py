@@ -110,6 +110,48 @@ def test_house_correction_guard_uses_acting_chamber_and_exact_roll():
         house_vote({"year": 2026,"number": 355},lambda *a,**k:data)
 
 
+def test_oman_ministry_requires_explicit_link_to_the_original():
+    import pytest
+    from structured_evidence import oman_pair
+
+    entry = {"english": 67330, "arabic": 67326}
+    html = b'<p class="ar-translation-link"><a href="/ar/67326/">Arabic</a></p>'
+    record = oman_pair(entry, lambda *args, **kwargs: html)
+    assert record["language"] == "ar"
+    assert record["publisher"] == record["origin"]
+    assert record["translations"][0]["status"] == "unofficial-publisher-translation"
+    for mismatch in (html.replace(b"67326", b"67325"), html.replace(b"ar-translation-link", b"related")):
+        with pytest.raises(ValueError, match="registered original"):
+            oman_pair(entry, lambda *args, **kwargs: mismatch)
+
+
+def test_ukmto_records_keep_updates_and_match_only_exact_wire_references():
+    from claim_review_packet import build
+    from structured_evidence import ukmto_notices
+
+    guid = "c0669d58-b4c1-401c-bfbe-b4bd876b4871"
+    link = "https://www.ukmto.org/recent-incidents#" + guid
+    report = {
+        "source": "ukmto", "kind": "official", "url": link, "recordId": "ukmto:" + guid,
+        "notice": "ukmto:240:2026", "publishedAt": "2026-12-12T00:22:16Z",
+        "eventAt": "2026-12-11T15:35:00Z", "noticeFacts": {"type": "Attack", "text": "A report was received."},
+    }
+    update = {**report, "recordId": report["recordId"][:-1] + "2", "url": link[:-1] + "2"}
+    unrelated = {**report, "url": "https://www.example.org/#" + guid}
+    records = ukmto_notices({"events": [{"reports": [report, unrelated]}, {"reports": [report, update]}]})
+    assert len(records) == 2
+    assert records[0]["publishedAt"] != records[0]["eventAt"]
+    assert all("noticeFacts" not in record for record in records)
+    feed = {
+        "events": [{"key": "exact", "title": "Maritime alert"}, {"key": "other", "title": "Maritime alert"}],
+        "items": [{"eventKey": "exact", "url": "https://www.ukmto.org/#" + guid},
+                  {"eventKey": "other", "url": "https://www.ukmto.org/recent-incidents"}],
+    }
+    tasks = build(feed, structured={"records": records})["tasks"]
+    assert tasks[0]["primaryRecordIds"] == ["ukmto:" + guid]
+    assert tasks[1]["primaryRecordIds"] == []
+
+
 def test_archive_command_entrypoints(tmp_path, monkeypatch):
     import json
     import sys
