@@ -1,88 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T07:19:33Z",
- "expiresAt": "2026-12-12T10:19:33Z",
+ "generatedAt": "2026-12-12T18:49:05Z",
+ "expiresAt": "2026-12-12T21:49:05Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US-Israel Diplomatic Shift and Regional Security",
+   "headline": "Diplomatic pressure mounts on new Israeli government",
    "what": {
-    "text": "Kurdistan24 reported Donald Trump invited new Israeli Prime Minister Gadi Eisenkot to Washington, while Middle East Eye reported Hamas accused Israel's new government of escalating Gaza attacks.",
+    "text": "The New Arab reported Egypt urged PM Eisenkot to implement a Gaza peace plan, while Ynetnews reported Germany welcomed the government but demanded immediate improvements in Gaza and the West Bank.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If bilateral White House consultations deepen coordination on Iran and Gaza, regional security alignments and diplomatic efforts surrounding the conflict could shift conditionally.",
+    "text": "If Eisenkot's cabinet does not adopt ceasefire and relief steps, diplomatic friction with regional mediators and European partners could complicate broader normalization or cooperation efforts.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Official diplomatic statements from Washington or regional actors concerning White House discussions or changes in Gaza hostilities will test bilateral alignment.",
+    "text": "Official statements or policy decisions from the Israeli government regarding Gaza truce proposals and West Bank policy.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Strike and Shipping Security",
+   "headline": "Shipping attacks expand across Strait of Hormuz to Fujairah",
    "what": {
-    "text": "Anadolu Agency and The Jerusalem Post reported an oil tanker was struck by an unidentified projectile near the Strait of Hormuz, citing maritime agency UKMTO.",
+    "text": "Anadolu Agency reported a tanker was hit by an unidentified projectile in the Strait of Hormuz, while Investing.com reported Iran widened attacks on shipping to the Fujairah anchorage.",
     "refs": [
      2,
      3
     ]
    },
    "why": {
-    "text": "If projectile attacks against merchant vessels recur, commercial shipping transit conditions, marine insurance terms, and crude transport flows through the strait could face disruption.",
+    "text": "If maritime strikes expand beyond the strait into UAE waters, Gulf tanker routes could face broader operational disruptions and elevated security risks for commercial trade.",
     "refs": [
      2,
      3
     ]
    },
    "watch": {
-    "text": "Further UKMTO maritime incident warnings or official naval advisories assessing merchant shipping security at the entrance of the strait.",
+    "text": "Further maritime security advisories or official damage assessments regarding vessel attacks in Hormuz and Fujairah waters.",
     "refs": [
-     3,
-     4
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.kurdistan24.net/en/story/959478/trump-invites-israeli-prime-minister-eisenkot-to-white-house",
-   "title": "Trump Invites Israeli Prime Minister Eisenkot To White House",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-12T06:50:34Z"
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBfZ25zaURSbnlnTFJ1bHNBcWZ4bkRTNW9xbHEzYUtjbGJOMTBYTDNqenNlXzJ5MXR3REpCMk1uMjR1NE5waDJVam9pbkUxb1RrMHhpNm5kQQ?oc=5",
+   "title": "Germany welcomes Eisenkot’s government but demands immediate improvements in Gaza and West Bank",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-12T18:38:48Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hamas-accuses-new-israeli-government-escalating-gaza-attacks",
-   "title": "Hamas accuses new Israeli government of escalating Gaza attacks 'significantly'",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-12T06:42:46Z"
+   "url": "https://www.newarab.com/news/egypt-urges-israels-eisenkot-implement-gaza-peace-plan",
+   "title": "Egypt urges Israel's Eisenkot to implement Gaza peace plan",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-12T17:52:44Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/article-917911",
-   "title": "Oil tanker struck by unknown projectile near entrance to Strait of Hormuz, UKMTO says",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-12T06:16:08Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-in-strait-of-hormuz-uk-maritime-agency/4156437",
-   "title": "Tanker struck by unidentified projectile in Strait of Hormuz: UK maritime agency",
+   "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-carrying-19-indian-crew-members-targeted-in-strait-of-hormuz-india/4157030",
+   "title": "Oil tanker carrying 19 Indian crew members targeted in Strait of Hormuz: India",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-12T01:54:49Z"
+   "publishedAt": "2026-12-12T17:49:55Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871",
-   "title": "UKMTO #240 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-12T00:22:16Z"
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQURDZFBaR1VObGlqYmRJOElGZkdUdU1LZ3FhSmE0WXE4VUExdUhrWGJ3c3FwUVFfNzhwVWVQd2VSbWg0cDZuX3gxY3ZDTjNGY3hRUXBEZzN6dTdpQTFiTEotWTBzMzVNRUZpVExVeWdFM1lheFJkcjdVN0ZXb3Q5RUdkY1c2M2M1NlB4MlkxSVpyUmpabU9YX1JjTzh6ZWp4bl9WYTZ0RDE4a21vMGdsZ1B4ZjBWRkZnNmJ6dERQUnA?oc=5",
+   "title": "Iran widens shipping attacks beyond Hormuz to Fujairah anchorage",
+   "publisher": "Investing.com (via Google News)",
+   "publishedAt": "2026-12-12T17:11:59Z"
   }
  ]
 }

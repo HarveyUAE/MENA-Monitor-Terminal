@@ -1,42 +1,51 @@
 {
  "version": 2,
- "generatedAt": "2026-12-12T06:09:58Z",
+ "generatedAt": "2026-12-12T18:49:05Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-12",
-  "title": "Houthi Strikes on Riyadh and Hormuz Tanker Attack Escalate Gulf Security Risks",
-  "bottomLine": "Cross-border attacks intensified after Yemen's Houthis targeted Riyadh with ballistic missiles and drones following evacuation warnings against Saudi commercial hubs. Concurrently, commercial shipping reported attacks across both the Strait of Hormuz and the Gulf of Aden. In Washington, the Senate passed a temporary spending package that avoids a government shutdown and postpones limits on Iran war operations.",
-  "onePara": "Regional conflict escalated across multiple fronts as the Saudi-led coalition intercepted Houthi ballistic missiles and drones directed at Riyadh, following Houthi evacuation warnings aimed at the capital's financial district and Jeddah port. At sea, UKMTO confirmed a tanker was struck by a projectile northeast of Khasab, Oman, while another vessel was approached by a skiff in the Gulf of Aden; nevertheless, Goldman Sachs projected Persian Gulf energy exports will rise as shippers adapt. Regional air travel between the UAE and Saudi Arabia saw selective flight resumptions alongside continued cancellations. Meanwhile, the US Senate averted a government shutdown by passing a funding bill without Iran war restrictions, and newly appointed Israeli Prime Minister Gadi Eisenkot took office amid ongoing Gaza airstrikes.",
+  "title": "Gulf Shipping Targeted as Houthi-Saudi Strikes Escalate",
+  "bottomLine": "Maritime security risks in the Gulf have intensified following mine and projectile strikes on tankers near the Strait of Hormuz and Fujairah, alongside expanding US blockade enforcement. Concurrently, cross-border strikes between Saudi forces and Yemeni Houthis have surged, with missile threats against Riyadh and deadly strikes in Yemen threatening regional stability. Political transitions in Israel and continued domestic energy strain in Iran further complicate regional diplomatic engagement.",
+  "onePara": "Regional escalation deepened over the last 24 hours as maritime attacks hit commercial tankers in the Strait of Hormuz and extended toward Fujairah, while CENTCOM and the US Treasury intensified blockade measures against Iranian shipping. In Yemen, Houthi forces launched missiles and drones toward Riyadh and threatened Jeddah, met by deadly coalition airstrikes reported in Saada and Sanaa. Internally, Iran instituted broad administrative and educational closures to cope with deepening fuel deficits. Meanwhile, Israeli strikes continued in Gaza as incoming Prime Minister Gadi Eisenkot received an invitation to Washington amid international calls to implement a ceasefire framework.",
   "keyJudgments": [
    {
-    "t": "Houthi cross-border strikes against Saudi urban and logistical centers are very likely to persist following threatened operations against Riyadh and Jeddah.",
-    "conf": "high"
-   },
-   {
-    "t": "Persian Gulf energy exports are likely to maintain outward flows despite escalating tanker attacks as shipowners adapt to operating threats.",
+    "t": "Maritime attacks on commercial shipping in the Strait of Hormuz and adjacent anchorages are very likely to persist in the near term as Iran expands operations to throttle Gulf oil exports.",
     "conf": "moderate"
    },
    {
-    "t": "Unilateral Israeli strikes against Iran remain unlikely in the immediate term under Prime Minister Eisenkot's new administration.",
+    "t": "Direct Houthi missile and drone targeting of Saudi urban and infrastructure centers is likely to continue following explicit threats against Riyadh and Jeddah port.",
     "conf": "moderate"
+   },
+   {
+    "t": "An armed US-Iran stalemate remains the most probable regional environment at a 48% probability, while renewed full-scale war remains an elevated risk at 35%.",
+    "conf": "moderate"
+   },
+   {
+    "t": "A formal Saudi-Houthi truce remains unlikely in the short term, holding at a 13% probability amid active combat in Taiz, Aden, and Saada.",
+    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Houthi Cross-Border Escalation and Saudi Interceptions",
+    "h": "Gulf Maritime Security and US Blockade",
     "points": [
      {
-      "t": "Yemen's Houthis warned residents to evacuate towers in Riyadh's financial district and Jeddah port ahead of threatened military operations, according to Al-Monitor and Reuters.",
+      "t": "UKMTO and Al Arabiya reported that a commercial tanker was struck by an unknown projectile near the Strait of Hormuz, while Khaleej Times noted a targeted vessel carrying 19 Indian sailors reported all crew safe.",
       "s": [
        0,
        1,
        2
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Yemen Conflict and Saudi Cross-Border Escalation",
+    "points": [
      {
-      "t": "The Saudi-led coalition announced its air defenses intercepted and destroyed two ballistic missiles and two drones launched by the Houthis toward Riyadh and western Saudi Arabia, as reported by Asharq Al-Awsat, Gulf News, Khaleej Times, and Al-Monitor.",
+      "t": "Al-Monitor reported that the Houthis warned civilians to evacuate towers in Riyadh's financial district and the port of Jeddah before launching missiles and drones toward Riyadh, which the Saudi-led coalition intercepted.",
       "s": [
        3,
        4,
@@ -45,71 +54,32 @@
       ]
      },
      {
-      "t": "Ground fighting inside Yemen escalated significantly, with military sources reporting 100 dead in clashes at a besieged city and the Yemeni army repelling a major offensive in Taiz, according to Gulf News and Asharq Al-Awsat.",
+      "t": "Houthi-run media cited by Reuters stated that Saudi strikes killed at least 55 people and injured 27 at a Saada detention facility, while Ahram Online reported 57 dead in a Sanaa prison strike.",
       "s": [
-       5,
        7,
        8
       ]
-     }
-    ]
-   },
-   {
-    "h": "Maritime Incidents in Hormuz and Gulf of Aden",
-    "points": [
+     },
      {
-      "t": "A commercial tanker was struck by an unknown projectile 15 nautical miles northeast of Khasab, Oman, in the Strait of Hormuz, leaving all crew safe, according to UKMTO and Gulf News.",
+      "t": "Al Jazeera and Arab News reported lethal drone attacks on a coastguard headquarters in Aden and clashes around Al-Arish and Taiz that resulted in dozens of casualties.",
       "s": [
        9,
-       10
-      ]
-     },
-     {
-      "t": "In the Gulf of Aden, UKMTO reported a tanker was approached by a skiff carrying five persons, while Gulf News noted a commercial tanker came under fire in the area.",
-      "s": [
-       11,
-       12,
-       13
-      ]
-     },
-     {
-      "t": "Goldman Sachs estimated that Persian Gulf energy exports will rise this month despite heightened attacks as shipowners adapt to maritime risks, according to gCaptain.",
-      "s": [
-       14
-      ]
-     },
-     {
-      "t": "Al Jazeera English reported on Iran's 24-month ban on vessels visiting Israeli ports from transiting the Strait of Hormuz.",
-      "s": [
-       15
+       10,
+       6,
+       11
       ]
      }
     ]
    },
    {
-    "h": "Regional Diplomacy and US Politics",
+    "h": "Regional Diplomacy and Israeli Political Transition",
     "points": [
      {
-      "t": "The US Senate passed a stopgap spending bill to avert a midnight shutdown, delaying a confrontation over funding for the Iran War, according to Bloomberg and Al Jazeera English.",
+      "t": "Donald Trump invited incoming Israeli Prime Minister Gadi Eisenkot to the White House, while Arab News noted Eisenkot authorized the continuation of targeted operations in Gaza.",
       "s": [
-       16,
-       17
-      ]
-     },
-     {
-      "t": "Washington warned Iraqi Prime Minister Ali al-Zaidi that deploying federal troops to the Kurdistan Region could trigger sanctions, while pressing Baghdad to disarm militias, according to Al-Monitor.",
-      "s": [
-       18,
-       19
-      ]
-     },
-     {
-      "t": "Israeli airstrikes killed at least 10 people in Gaza on Gadi Eisenkot's first day as Prime Minister, while his cabinet reinstated military detention for settlers involved in violence, according to Reuters, The Jerusalem Post, and Khaleej Times.",
-      "s": [
-       20,
-       21,
-       22,
-       23
+       12,
+       13,
+       14
       ]
      }
     ]
@@ -118,164 +88,96 @@
   "gulf": [
    {
     "channel": "security",
-    "t": "Interceptions over Riyadh and explicit threats against Jeddah port indicate Saudi critical infrastructure may remain direct targets for Houthi drone and missile salvos.",
+    "t": "Saudi logistics and commercial hubs in Riyadh and Jeddah may face direct drone and missile hazards following public Houthi evacuation warnings.",
     "s": [
-     0,
      3,
      4,
-     5
-    ]
-   },
-   {
-    "channel": "shipping",
-    "t": "The projectile strike on a tanker off Oman and skiff approaches in the Gulf of Aden suggest commercial vessels could encounter active hazards across both regional maritime gateways.",
-    "s": [
-     9,
-     11,
-     12,
-     10
-    ]
-   },
-   {
-    "channel": "energy",
-    "t": "Persian Gulf oil outflows may continue expanding if shipowners successfully adjust transit operations to persistent chokepoint threats, as projected by Goldman Sachs.",
-    "s": [
-     14
-    ]
-   },
-   {
-    "channel": "capital",
-    "t": "Direct evacuation threats to Riyadh's financial hub and ongoing UAE-Saudi flight cancellations could affect regional business mobility and commercial activity.",
-    "s": [
-     0,
-     24
+     5,
+     6
     ]
    }
   ],
   "implications": {
    "investors": [
-    "Heightened maritime projectile strikes and skiff approaches in Hormuz and the Gulf of Aden may elevate maritime war risk insurance premiums.",
-    "Threats to Riyadh's financial district and ongoing regional airline flight cancellations could disrupt cross-border corporate travel between the UAE and Saudi Arabia.",
-    "Crude markets face competing pressures from US legislative votes to curb war funding and Goldman Sachs projections of resilient Gulf export volumes."
+    "Heightened tanker targeting near Hormuz and Fujairah raises marine war risk insurance premiums and threatens Gulf transit schedules.",
+    "Threats targeting commercial infrastructure in Riyadh and Jeddah port introduce disruption risks for foreign enterprises in Saudi Arabia."
    ],
    "policy": [
-    "Saudi and coalition air defense forces will remain under high operational demand to defend administrative and maritime infrastructure around Riyadh and Jeddah.",
-    "Washington may leverage sanctions threats against Baghdad to dissuade internal troop deployments toward the Kurdistan Region.",
-    "Regional states will monitor whether Israeli Prime Minister Eisenkot maintains military focus on Gaza while exercising restraint toward Iran."
+    "Washington's enforcement of the naval blockade and conditional nuclear diplomacy will test coordination with regional Gulf partners.",
+    "Eisenkot's government faces immediate pressure from Egypt and Turkey regarding Gaza operations and Syria policies."
    ]
   },
   "watch": [
-   "Houthi follow-through on threatened attacks against Jeddah port or Riyadh commercial buildings.",
-   "Shipowner operational routing and security posture following the projectile strike off Khasab, Oman.",
-   "Baghdad's response to US sanctions warnings regarding Iraqi troop deployments to the Kurdistan Region.",
-   "Regional flight schedules between the UAE and Saudi Arabia amid ongoing security alerts.",
-   "Enforcement of Iran's 24-month ban on ships linked to Israeli ports transiting Hormuz."
+   "Retaliatory Houthi missile launches against Saudi Red Sea ports or Riyadh infrastructure.",
+   "Further naval incidents or vessel seizures by Iran near Hormuz and Fujairah.",
+   "US and international naval responses to mine warfare in the Strait of Hormuz.",
+   "Meetings and policy alignments during Eisenkot's upcoming transition and visit to Washington.",
+   "Public protests organized by Hezbollah supporters in central Beirut."
   ],
   "questions": [
-   "Will Houthi forces attempt to disrupt maritime traffic into Jeddah port following evacuation demands?",
-   "What specific countermeasures are Gulf energy exporters adopting to sustain export growth amid active projectile attacks?",
-   "Will Iraqi Prime Minister Ali al-Zaidi alter troop movements to the Kurdistan Region under the threat of US sanctions?"
+   "Will mine deployment near Hormuz prompt escort operations by CENTCOM or allied navies?",
+   "How will Saudi air defenses adjust if Houthi strikes expand toward Jeddah port facilities?"
   ],
   "sources": [
    {
-    "t": "Al-Monitor: Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port",
-    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port"
+    "t": "UKMTO: UKMTO #240 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871"
    },
    {
-    "t": "The National: Middle East latest: Yemen's Houthis threaten Saudi Arabia's Jeddah port",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/09/live-latest-images-saudi-arabia-kingdom-tower-riyadh-houthi-attack/"
+    "t": "Al Arabiya English (via Google News): Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdlZ1c0dLZlhfZDFpOERDNjBKRF8zRWZkZFYxdzZxaXpQWERETEdKdFduMVFwTVlIQTRSdGw1NWFRSkJ5ZEw1WWFLLU13WlVlZW44NS1KalEwQmZOdGlUWlhLZUN0RmxoU2JqbDlDaDkycDk2ejI3VzlOcDJZQ3RmNUV5bFFyRzYzZU8tUEQtbU9iSlZzdHg5MWxiMzJhUC1sR2dPbTV1VFkycnNvbGlhbGJpb2xuZW00V3FR0gHAAUFVX3lxTE1zd3hMUlJaZ25Kd2JCU0xzM3VXUGd3RnBsRVRVdnhaQVF4Z3FQcFVMVEU1Y0NTVzFvY0dmN29kSzMyQzZyb2llTTdydEJKSExQZXZ0clhKMHhyY1B1S3lZVm83Rk53VG9XdWxPTTM5TlVXLURCb0dWYmRLd0RaV2dXNEw3cmVMS2k4SmpoZkt4MzNmcjFIYnV3LUxVRTY5WS1FcVFMMXhXLWpCNnMxMnowVjRYYUcwMXVnU2duNDJVdw?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlSc1VxNUZod1FSNVZtY2F0SkhSbU1yRWpfLTRTSjBaWS1Sd0R5VHN6ZjFaaEx0SEJZako2ODdVeU1UaWF4OHNmT2h1MEJsV2FHcTZyTE1oYXUyUUNseEVFZV9QbW5odU56LXI2eF9naEg3WUxmcHYzUExLaTlxTEljNkl6YXNMT2dGOG80V2xxMlYzQmRvd1V0UHVzUjNYUTFQTmFPOERVcFpjdFRIeg?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat: Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
-    "url": "https://english.aawsat.com/node/5351779"
-   },
-   {
-    "t": "Khaleej Times: Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
+    "t": "Khaleej Times: Tanker carrying 19 Indian sailors targeted in Hormuz, all crew safe, says Indian minister",
     "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026"
    },
    {
-    "t": "Gulf News: Saudi-led coalition intercepts two missiles fired at Riyadh",
-    "url": "https://gulfnews.com/world/gulf/saudi/saudi-led-coalition-intercepts-two-missiles-fired-at-riyadh-1.500780238"
+    "t": "Al-Monitor: Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port",
+    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port"
    },
    {
     "t": "Al-Monitor: Saudi-led coalition intercepts two Houthi missiles fired at Riyadh",
     "url": "https://www.al-monitor.com/originals/2026/12/saudi-led-coalition-intercepts-two-houthi-missiles-fired-riyadh"
    },
    {
-    "t": "Asharq Al-Awsat: Houthis Suffer Heavy Losses as Yemen Govt Repels Major Taiz Offensive",
-    "url": "https://english.aawsat.com/node/5351678"
+    "t": "The National: Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/"
    },
    {
-    "t": "Arab News (via Google News): Yemeni army reports 872 operations against Houthis, claims 468 fighters killed",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUlRHSzM2ZXE1VkVvZEhuS0tzeC1xYXRtcXo4Q05STVpLSUdpZVVkMm11SFI1ZlNMMURFbEhtQU1tczFwR3ZoclB2d3hRQ1UxdHJfVVhmZzluRnVWcTNwY0NtS2tXZ192b3Vnb2o5bEdXTXF6OVRKOEQ4MktKbTVFM2xKdW5GdGtCSi1GeDdnbGhMN0Q4SzV0WEpybG85bFJadENwa0MtWnJSSTItRDNDRHVRZGc5SnRpOG8xcTlIOA?oc=5"
+    "t": "The New Arab: Houthi drones target Riyadh, fighting rages in Taiz",
+    "url": "https://www.newarab.com/news/houthi-drones-target-riyadh-fighting-rages-taiz"
    },
    {
-    "t": "UKMTO: UKMTO #240 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871"
+    "t": "Al-Monitor: Houthi-run news agency reports 55 killed in Saudi strikes on Yemen",
+    "url": "https://www.al-monitor.com/originals/2026/12/houthi-run-news-agency-reports-55-killed-saudi-strikes-yemen"
    },
    {
-    "t": "Gulf News: Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10",
-    "url": "https://gulfnews.com/world/gulf/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930"
+    "t": "Ahram Online (via Google News): UPDATED: Three strong blasts heard in Yemen's Aden, 57 killed in prison strike in Sanaa - Region - World",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBnOHBpSGZqcHlxVm9Qbm1vYk5mcXRTeTktUFRkN01EYkJBQzF6NnVQa19BVW5jUG1DN3ktQzBRSURXM0VzRTZsZDJiVG9IZFlqRUp1NVlUSWw?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #239 · Attack · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#f0b6467f-fee7-4406-8814-60073202e15b"
+    "t": "Arab News (via Google News): Yemeni military repels Houthi assault on Al-Arish, reports 854 operations against militia",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPY1hramNoVEM5bjZzelJfSmdfOE1rQ0hZczZpTlhydS1iZjdkRm9venRJR0F6ak1JV1NSdzVtMU9ud0VLaGZkMjJ5RVV5aGRla3FoYW5WTkFEclhaWWU2LU4zckdIdVE0dUlmSFpDY2ZzSjc2cmhFb3dGS0thMlduNUZHTFNsV2ZzWTg3dGk0cGtMVzYtUlpsakVWZzRITk9LVkR4cjhZZENQMWpSYXQ1UHVDWTUwXy1lVDRfNDVwZFNiVkxrRGU4TW5yelpBdw?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #239 · Attack · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#cf2261fe-f3bc-44c0-bbd8-d738def8e454"
+    "t": "Al Jazeera English: Four killed in drone attack on coastguard HQ in Yemen’s Aden: Authorities",
+    "url": "https://www.aljazeera.com/news/2026/12/12/four-killed-in-drone-attack-on-coastguard-hq-in-yemens-aden-authorities?traffic_source=rss"
    },
    {
-    "t": "Gulf News: Middle East war: 5 things UAE residents need to know today",
-    "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975"
+    "t": "Jordan Times (via Google News): 100 dead in clashes at besieged Yemeni city: military sources",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOVJ3a0FLc2IyTHNGY0p5OWM2UjZjUlMzTXJMelExWTJybTJQRlR0M041ZWhUVkNRTmRlamdKQXh4UXMxbWRUTHp5NERtMy15NEx4enJMU1lZUTZTS3NLXzBPOXNyUWtLZXZaQ1NlMDRCOUtDLWIzdmZURUNqdWpyYXhnRGYyUUpNX1YtYjNROFY0U2tRVG53X244SFI?oc=5"
    },
    {
-    "t": "gCaptain: Gulf Oil Exports to Rise Despite Tanker Attacks, Goldman Says",
-    "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/"
+    "t": "Arab News (via Google News): Eisenkot reportedly authorizes Israeli military to continue Gaza assassinations",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT1pqLS1VM0Vqbk5DMXFfZVBSeElPQkJON1ZlNFJ5OXZqSGxYMklLc200NFdaSWgzaHA5OXdVNGozbUFKMVp4aURHNl8xZEdJTDkxNUVmeVNaVmRPUUtVc2c3UC1YQjhlWk9rSDhjekNLVXotcTltSG1ubWlPUWljOVVXcmRJX0FmaHR2em1kLU1RR1JjcFcwY243c1N0SzMyOEEtRkx3bXA3dmpvb09IRGh1WDJmSkwzTGJiRVNGVFdoZw?oc=5"
    },
    {
-    "t": "Al Jazeera English: Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know",
-    "url": "https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know?traffic_source=rss"
+    "t": "Gulf News: Donald Trump invites Israel's new PM Gadi Eisenkot to White House",
+    "url": "https://gulfnews.com/world/americas/donald-trump-invites-israels-new-pm-gadi-eisenkot-to-white-house-1.500781359"
    },
    {
-    "t": "Bloomberg: Senate Passes Bill to Avert Shutdown, Delaying Fight on Iran War",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-12/senate-passes-bill-to-avert-shutdown-delaying-fight-on-iran-war"
-   },
-   {
-    "t": "Al Jazeera English: US Dems make last-minute push to stop Iran war funding in shutdown standoff",
-    "url": "https://www.aljazeera.com/news/2026/12/11/us-dems-make-last-minute-push-to-stop-iran-war-funding-in-shutdown-standoff?traffic_source=rss"
-   },
-   {
-    "t": "Al-Monitor: US warns Iraq deployment to Kurdistan Region could trigger sanctions",
-    "url": "https://www.al-monitor.com/originals/2026/12/us-warns-iraq-deployment-kurdistan-region-could-trigger-sanctions"
-   },
-   {
-    "t": "Al-Monitor: Barzani says Kurdish support critical to US-backed Iraqi reforms",
-    "url": "https://www.al-monitor.com/originals/2026/12/barzani-says-kurdish-support-critical-us-backed-iraqi-reforms"
-   },
-   {
-    "t": "The Guardian (via Google News): Israeli strikes kill 10 in Gaza on Gadi Eisenkot’s first day as PM",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdDhIb0g2SjFrY1hSbUxvYVVKMW5mSl9aMXNKLTVLTmRHVGlSSlN0X1Nkc3JzbzRmUXpoak1hMjFFM2lfa0RPQjVZUkhfY0YzWWRrNHpkSjN4X3drQ1UwTHVLOUNhbmtWZEJRVVFQTWNYbll6VFlOcXEzRmJQUWZHT2ZaTksyQVk2bTRFcjh3QkhjTHFRV2VhdzNfRUZnNHcwS1RPMWExeWVSZw?oc=5"
-   },
-   {
-    "t": "Reuters (via Google News): Palestinian basketball player among 10 killed in Israeli strikes in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPejM5ZXEweEVCZTQtQXhlZ2o0ZmpjeUhSUlZWeGh6aGtjLVJKTldZeWdWZE9yTGE3T0lVOE54UC00WlkwbThzRFhyNENnb29kODFuT1NraXJUZzkyRGtxZGNTbHZlWmdhZ3djN1dmWkxKQ2pod0M0d0tuWUZoYVB1NndPck1nNlctQWpPcGtNU2hMLUZSNDE1NTE1Rmdnb0Mwb29lb0cxU1hwb2xjZWRwTXF0RkY0Y0J3LTVORw?oc=5"
-   },
-   {
-    "t": "The Jerusalem Post: Israeli airstrikes kill at least 10 across Gaza Strip, Hamas health officials say",
-    "url": "https://www.jpost.com/middle-east/article-917894"
-   },
-   {
-    "t": "Khaleej Times: New Israel government reinstates military detention for settlers who carry out violence",
-    "url": "https://www.khaleejtimes.com/world/mena/israel-gov-military-detention-settlers-violence"
-   },
-   {
-    "t": "Khaleej Times: UAE-Saudi flights: Some airlines resume services as cancellations continue",
-    "url": "https://www.khaleejtimes.com/world/mena/uae-saudi-flights-some-airlines-resume-services-as-cancellations-continue"
+    "t": "The New York Times (via Google News): 5 Things to Know About Gadi Eisenkot, Israel’s Next Prime Minister",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQX3V6TmMydHJIQUpQNjhNOE8tX0JjOEVEeV9GZUpWWkVQYXpDN2hTVENhY2h3MUJMTjk0eUZwcXBsWTFteV80QURIM0E3aklSVl9lRTNscWhpbFo0M0NVZm5rTkhZSGxOYmdQbnpMSGNhUnhrUjduekFpcjI0TTJ0SENMVWVHMnEx?oc=5"
    }
   ]
  },
