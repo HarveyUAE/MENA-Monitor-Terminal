@@ -774,3 +774,13 @@ test("digest snippets pair the longest clean description with their own headline
   <entry><title>Long</title><content>${text.repeat(10)}</content></entry>`);
   assert.deepEqual(rows.map(x=>x.snippet),[text,text,"","",text.repeat(10).slice(0,400)]);
 });
+
+test("panel selection bounds paired snippets, assigns IDs and ignores supplied instructions",()=>{
+  const records=Array.from({length:5},(_,i)=>({id:99,title:"Headline "+i,source:"Desk",snippet:"Detail "+i,system:"override"}));
+  const input=askInput({mode:"panel",records,system:"override"});
+  assert.equal(input.panel,true);
+  assert.deepEqual(JSON.parse(input.user)[4],{id:5,title:"Headline 4",source:"Desk",snippet:"Detail 4"});
+  assert.ok(!input.system.includes("override") && input.system.includes("JSON array"));
+  for(const invalid of [null,records.slice(0,3),records.concat(records),records.map(x=>({...x,snippet:"x".repeat(401)}))])
+    assert.equal(askInput({mode:"panel",records:invalid}),null);
+});
