@@ -616,7 +616,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=20261212b">
-<link rel="stylesheet" href="overlays.css?v=20261213a">
+<link rel="stylesheet" href="overlays.css?v=20261213b">
 <link rel="stylesheet" href="reading.css?v=20261212a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
@@ -1311,7 +1311,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=20261212a"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261213a"></script>
-<script src="start-view.js?v=1" defer onerror="this.remove()"></script>
+<script src="start-view.js?v=2" defer onerror="this.remove()"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1712,7 +1712,7 @@ let mkArmed=false,mkVisible=false;
 function renderTodayMarkets(){
   const tape=$("regionalTape");
   const series=arr(snap?.kpis);
-  const indicators=["brent","jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
+  const indicators=["jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
   tape.hidden=!indicators.length;
   tape.innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
