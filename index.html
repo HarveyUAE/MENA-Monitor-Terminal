@@ -6,6 +6,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MENA Monitor</title>
+<script>
+/* Start the two shared snapshots before blocking UI scripts. The ordinary
+   loader adopts each response once and keeps its normal revalidation policy. */
+if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && window.AbortSignal?.timeout){
+  window.menaBootRequests=new Map(["data/feed.json","data/desk.json"].map(path=>[
+    path,{at:Date.now(),response:fetch(path,{cache:"no-cache",priority:"high",signal:AbortSignal.timeout(8000)}).catch(()=>null)}
+  ]));
+}
+</script>
 <meta name="description" content="MENA Monitor: what changed in MENA, what it shifts, what is next. Graded, sourced, dated. Automated scenarios, country risk and a graded wire.">
 <meta property="og:title" content="MENA Risk Terminal: Gulf and MENA risk levels, scenarios and markets">
 <meta property="og:description" content="Graded, sourced risk monitor for the Gulf and wider MENA: theatre levels, scenarios, a graded wire and market indicators.">
@@ -1283,7 +1292,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="terminal-flow.js?v=20261204b"></script>
+<script src="terminal-flow.js?v=20261213a"></script>
 <script src="english-coverage.js?v=20261206b"></script>
 <script src="changes.js?v=20261211p" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261212a" defer onerror="this.remove()"></script>
@@ -1662,7 +1671,7 @@ const sevSeen=store.get("menaSeenLevels",null);let sevOpen=store.get("menaSevOpe
 (()=>{const d=$("sevStrip");if(!d)return;d.open=store.get("menaSevStripOpen",true)!==false;d.addEventListener("toggle",()=>store.set("menaSevStripOpen",d.open))})();
 /* Level change log (published) and the automated shadow check. Both stay hidden if the file is absent. */
 const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
-function renderLevelLog(){const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
+function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
 function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===2&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const diff=Object.entries(d.theatres||{}).filter(([,r])=>r.published!=null&&r.level!=null&&r.level!==r.published),s=d.summary||{};
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated level check (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.higher||0)} higher, ${esc(s.lower||0)} lower, ${esc(s.unassessed||0)} not rated</p>${diff.length?`<ul class="note" style="padding:0 0 0 18px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${diff.map(([id,r])=>`<li><b>${esc(thName(id))}</b>: published ${esc(r.published)}, automated ${esc(r.level)}<br>${esc(arr(r.reasons)[0]||"")}${arr(r.refs).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`})}
 /* Scenario review on the open model: shown beside the level check, comparison only. Lists the sets where a case would move 5 points or more. */
@@ -1744,7 +1753,10 @@ let volArmed=false;
 function armVolume(){if(volArmed)return;volArmed=true;lazyViz($("volMount"),()=>{volReady=true;renderVolume()})}
 let volReady=false;
 document.addEventListener("mena:feed-updated",()=>{if(volReady)renderVolume()});
-renderShadow();renderScenarioShadow();
+document.addEventListener("mena:view",()=>{
+  if(curView()==="method"){renderShadow();renderScenarioShadow()}
+  if(curView()==="theatres")renderLevelLog();
+});
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
 function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"No verified summary available":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""))}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
@@ -3681,13 +3693,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.querySelector(".prov-pop");if(p){p.remove();e.stopPropagation()}}},true);
 
 /* ---------- Today ---------- */
-let todayChanges=null,sitChecked=null,sitAssessAsOf=null;
-if(window.menaSiteJson)window.menaSiteJson("data/situation-assessments.json",{maxAgeMs:300e3}).then(j=>{const t=Object.values(j?.entries||{}).map(e=>e.generatedAt).filter(Boolean).sort().at(-1);if(t){sitAssessAsOf=t;stampSoon()}}).catch(()=>{});
+let todayChanges=null,sitAssessAsOf=null;
 const compactAge=ms=>{const m=Math.max(0,(Date.now()-ms)/6e4);return m<1?"now":m<60?Math.round(m)+"m":m<2880?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
-function loadSitChecked(){
-  if(!window.menaSiteJson)return;
-  window.menaSiteJson("data/situation.json",{maxAgeMs:120e3}).then(j=>{const c=j?.checkedAt;if(c&&c!==sitChecked){sitChecked=c;renderTodayStatus()}}).catch(()=>{});
-}
 function renderTodayStatus(){
   /* The single freshness cue: one quiet "Updated" time in the footnote. */
   const el=$("footUpdated");if(!el)return;
@@ -3897,7 +3904,7 @@ for(const event of ["mena:desk-updated","mena:events-updated","mena:situation-up
 document.addEventListener("mena:view",stampSoon);
 
 setInterval(()=>{if(!document.hidden)stampSoon()},60e3);
-setInterval(()=>{if(!document.hidden)loadSitChecked()},5*60e3);loadSitChecked();
+
 /* Honest fallbacks if a deferred module did not land. */
 setTimeout(()=>{
   if(!window.MenaChanges)document.querySelectorAll("#todayChanges [data-a-fallback]").forEach(p=>p.textContent="The change log module is not available in this build.");
@@ -4782,10 +4789,10 @@ renderNotes();
 setInterval(()=>{if(!document.hidden&&(siteInsights||siteResearch)){renderOverviewChanges({notify:false});renderMarketInsights()}},60e3);
 if(SITE){
   renderEvents();
-  refreshCalendar();
   const checkCalendar=()=>{
-    if(!document.hidden&&Date.now()-calendarLastFetch>=15*60e3)refreshCalendar();
+    if(!document.hidden&&["overview","markets"].includes(curView())&&Date.now()-calendarLastFetch>=15*60e3)refreshCalendar();
   };
+  checkCalendar();
   setInterval(checkCalendar,15*60e3);
   document.addEventListener("visibilitychange",checkCalendar);
   document.addEventListener("mena:view",()=>{
@@ -4793,7 +4800,15 @@ if(SITE){
   });
 }
 window.menaScenarioSnapshot=()=>scenSets;
-const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews,getSiteJson,publishedWire:()=>siteFeed});
+async function situationJson(path,revalidate){
+  const data=await getSiteJson(path,revalidate);
+  if(path==="data/situation-assessments.json"){
+    sitAssessAsOf=Object.values(data?.entries||{}).map(e=>e?.generatedAt).filter(Boolean).sort().at(-1)||null;
+    stampSoon();
+  }
+  return data;
+}
+const situation = window.startMenaSituation({desk:()=>snap,preferPublishedNews,getSiteJson:situationJson,publishedWire:()=>siteFeed});
 const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
 const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,chart:marketChart});
 getSiteJson("data/fiscal-breakevens.json").then(data=>{
