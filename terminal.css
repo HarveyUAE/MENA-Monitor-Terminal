@@ -992,3 +992,14 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 @media (max-width: 700px) {
   #openViews, .threat-chip { display: none !important; }
 }
+
+/* Mobile quick-navigation bar */
+.mobile-nav { display: none; }
+@media (max-width: 700px) {
+  .mobile-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--panel, #0e1a2a); border-top: 1px solid var(--line, #24344a); padding-bottom: env(safe-area-inset-bottom); }
+  .mobile-nav a, .mobile-nav button { display: grid; justify-items: center; gap: 2px; padding: 7px 2px 6px; min-height: 48px; font-family: inherit; font-weight: 600; font-size: 11px; line-height: 1.1; align-content: center; color: var(--mute, #8aa0b5); background: none; border: 0; text-decoration: none; cursor: pointer; }
+  .mobile-nav span { font-size: 16px; line-height: 1; }
+  .mobile-nav .on { color: #19d3a2; }
+  .mobile-nav :focus-visible { outline: 2px solid #19d3a2; outline-offset: -2px; }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
