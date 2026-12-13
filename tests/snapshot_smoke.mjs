@@ -8,6 +8,8 @@ const fixture = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, 
 const desk = fixture("desk");
 const legacyFeed = {...fixture("feed"), newsEvidenceSchema:1};
 const brief = fixture("ai-brief");
+// Simulate the desk archive as of the original draft, before the next edition.
+desk.cols.briefs=desk.cols.briefs.filter(([date])=>date<=brief.brief.date);
 const scenarios = Object.fromEntries(desk.cols.scenarios);
 const midnight = Date.parse(brief.brief.date + "T00:00:00Z");
 const firstTime = new Date(Math.max(midnight, Date.parse(brief.generatedAt)) + 1e3);
