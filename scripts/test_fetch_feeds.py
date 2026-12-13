@@ -1046,3 +1046,20 @@ def test_low_volume_regional_feed_retains_one_slot_without_reviving_expired_rows
     assert [x["url"][-1] for x in F.merge(reports, [], NOW)] == ["1", "3"]
     reports[2]["label"] = "state"
     assert [x["url"][-1] for x in F.merge(reports, [], NOW)] == ["1", "2"]
+
+
+class ContextOrdering(unittest.TestCase):
+    def test_rate_uses_unique_direct_unblocked_articles(self):
+        rows = [item("Story", "Desk", str(i)) for i in range(6)]
+        rows += [rows[0], item("Relay", "Desk (via Google News)", "relay")]
+        with patch("news_evidence.extract_update", side_effect=lambda r: (r["url"] if r["url"] != "4" else "", "")):
+            scores = F.context_priority(rows, {"5"})
+            self.assertEqual(scores, {str(i): 4/15 for i in range(4)})
+            self.assertEqual(F.context_priority(rows[:1], set()), {"0": 0})
+
+    def test_only_equivalent_slots_move(self):
+        rows = [item("Report", src, str(i)) for i, src in enumerate("ABABABA")]
+        rows[4]["grade"] = "A1"
+        rows[5]["t"] = F.iso(NOW - timedelta(hours=3))
+        actual = F.prefer_context(rows, {"3": .1, "4": .5, "5": .6, "6": .2})
+        self.assertEqual([r["url"] for r in actual], list("0163452"))

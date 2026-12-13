@@ -1277,7 +1277,50 @@ def reporting_origin(source, desc):
     return ""
 
 
-def merge(new, old, now, reviews=None):
+def context_priority(rows, excluded):
+    """Measure unique direct reports in this edition, before outlet caps."""
+    from news_evidence import extract_update
+    totals, usable, eligible = defaultdict(int), defaultdict(int), set()
+    seen = set()
+    for row in rows:
+        url, source = row["url"], row["source"]
+        if url in seen or url in excluded or source.endswith(" (via Google News)"):
+            continue
+        seen.add(url)
+        totals[source] += 1
+        try:
+            excerpt, _ = extract_update(row)
+        except ValueError:
+            continue
+        if excerpt:
+            eligible.add(url)
+            usable[source] += 1
+    # A small sample cannot win on rate alone. Never boost a bare headline.
+    return {r["url"]: (usable[r["source"]] / (totals[r["source"]] + 10)
+                       if totals[r["source"]] >= 5 else 0)
+            for r in rows if r["url"] in eligible}
+
+
+def prefer_context(rows, priority):
+    """Reorder only comparable slots. Preserve newest direct report per outlet."""
+    result, slots, seen = list(rows), defaultdict(list), set()
+    for i, row in enumerate(rows):
+        source = row["source"]
+        if source not in seen:
+            seen.add(source)
+            continue
+        if row.get("label") != "regional":
+            continue
+        slots[row["t"][:13], grade_rank(row), row.get("weight")].append(i)
+    for indices in slots.values():
+        ordered = sorted((rows[i] for i in indices),
+                         key=lambda r: priority.get(r["url"], -1), reverse=True)
+        for i, row in zip(indices, ordered):
+            result[i] = row
+    return result
+
+
+def merge(new, old, now, reviews=None, blocked=()):
     byurl = {}
     seen_urls = {canonical_url(row.get("url")): row for row in old}
     for raw in old + new:
@@ -1332,6 +1375,8 @@ def merge(new, old, now, reviews=None):
     # Reconcile retained aggregator copies with newly arrived originals as well.
     originals = {x["source"] for x in byurl.values() if not x["source"].endswith(" (via Google News)")}
     out = group_stories(prefer_direct(list(byurl.values()), originals))
+    if reviews is not None:
+        out = prefer_context(out, context_priority(out, set(blocked) | set(reviews)))
     if reviews:
         from news_evidence import review_anchor_version, wire_source_version
 
@@ -2438,7 +2483,7 @@ def refresh_headlines():
     except Exception as error:
         print(f"review registry unavailable: {type(error).__name__}", file=sys.stderr)
         reviews, blocked = None, set()
-    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews))) if reachable else []
+    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now)

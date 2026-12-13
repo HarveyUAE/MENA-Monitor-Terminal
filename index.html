@@ -1035,7 +1035,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <button type="button" class="btn sm" id="newsBriefingMode" aria-pressed="true">Briefings</button>
           <button type="button" class="btn sm" id="newsHeadlineMode" aria-pressed="false">Live wire</button>
         </div>
-        <select id="wireOrder" class="btn sm" aria-label="Sort briefings"><option value="priority">Relevance</option><option value="latest">Newest</option></select>
+        <select id="wireOrder" class="btn sm" aria-label="Briefing view"><option value="priority">Relevance</option><option value="updates">With updates</option><option value="latest">Newest</option></select>
         <button id="breadthFilter" type="button" class="btn sm" aria-pressed="false" title="Show events with at least two reporting families in the published digest">Multiple families</button>
         <p id="newsCount" role="status"></p>
         <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
@@ -2676,7 +2676,7 @@ $("breadthFilter").addEventListener("click",e=>{
   button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
   renderNews({reset:true});
 });
-wireOrder.value=store.get("menaWireOrder","priority")==="latest"?"latest":"priority";
+wireOrder.value=["updates","latest"].includes(store.get("menaWireOrder","priority"))?store.get("menaWireOrder"):"priority";
 wireOrder.addEventListener("change",()=>{store.set("menaWireOrder",wireOrder.value);renderNews({reset:true})});
 wireRegions.addEventListener("click",e=>{
   const b=e.target.closest("[data-region]");
@@ -2712,7 +2712,9 @@ function renderNews({reset=false}={}){
   wireOrder.hidden=live;
   const breadth=$("breadthFilter").getAttribute("aria-pressed")==="true";
   const broadEvents=new Set(arr(siteFeed?.events).filter(e=>e.publisherCoverage?.label==="Multiple families").map(e=>e.eventId).filter(Boolean));
+  const updatesOnly=!live&&wireOrder.value==="updates";
   const pool=news.filter(x=>{
+    if(updatesOnly&&!reportUpdate(x))return false;
     if(breadth&&!broadEvents.has(x.eventId))return false;
     if(ntriage==="tier1"&&!/^[AB]/.test(String(x.grade||"")))return false;
     if(ntriage==="unread"&&isRead(x))return false;
@@ -2726,8 +2728,8 @@ function renderNews({reset=false}={}){
     return true});
   regionMenu(pool);
   const L=nth==="all"?pool:pool.filter(x=>x.theatre===nth);
-  const SL=window.MenaStorylines,signalOn=ntriage==="signal"&&!live&&!!SL;
-  const byReport=live&&["signal","all"].includes(ntriage);
+  const SL=window.MenaStorylines,signalOn=ntriage==="signal"&&!live&&!updatesOnly&&!!SL;
+  const byReport=updatesOnly||live&&["signal","all"].includes(ntriage);
   const rows=byReport?L.slice().sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)).map(lead=>({lead,items:[lead]})):filteredEvents(L);
   let cl=rows.filter(c=>!nPrimaryOnly||eventPrimaryRecords(c).length);kbdWireIdx=-1;
   const latestFirst=!live&&wireOrder.value==="latest";
@@ -2739,12 +2741,13 @@ function renderNews({reset=false}={}){
   const groups=signalOn&&!latestFirst?SL.group(cl):null;
   if(groups)cl=groups.flatMap(g=>g.events);
   $("newsCount").textContent=news.length?`${cl.length} ${byReport?"reports":"events"}`:"";
-  const empty=breadth?"No matching multi-family events. Turn off Multiple families to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
+  const empty=updatesOnly?"No current updates match. Choose Relevance for all matching stories.":breadth?"No matching multi-family events. Turn off Multiple families to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
     news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Open the Live wire to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
   const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
   const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} ${byReport?"reports":"events"} shown</span></li>`:"";
   const score=c=>Number(c.ranked?.score)||SL.severity(c);
-  const leadRows=groups?[...cl].sort((a,b)=>score(b)-score(a)||Date.parse(b.lead.t)-Date.parse(a.lead.t)).slice(0,5):[];
+  const hasUpdate=c=>Number(!!window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead));
+  const leadRows=groups?[...cl].sort((a,b)=>score(b)-score(a)||hasUpdate(b)-hasUpdate(a)||Date.parse(b.lead.t)-Date.parse(a.lead.t)).slice(0,5):[];
   const slBody=g=>{
     const remaining=g.events.filter(event=>!leadRows.includes(event));
     if(!remaining.length)return "";
@@ -4114,6 +4117,9 @@ function publishedPair(c){
   if(refs?.length!==2||!refs.every(ref=>c.items.some(x=>x.sourceId===ref.sourceId&&x.sourceVersion===ref.version)))return "";
   return `<button type="button" class="btn sm" data-compare="${esc(c.ranked.eventId)}" data-revision="${esc(c.ranked.evidenceRevision)}">Compare reports</button>`;
 }
+function reportUpdate(row){
+  return approvedNews(row)&&window.MenaNewsEvidence.visibleEventUpdate([row],feedEvent(row.eventKey),approvedNews,row);
+}
 function newsC(c,ws,briefing=false){
   const latest=c.items.reduce((m,x)=>Date.parse(x.t)>Date.parse(m)?x.t:m,c.lead.t);
   const update=ws===0?null:window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead);
@@ -4126,15 +4132,16 @@ function newsC(c,ws,briefing=false){
     const research=reports.find(report=>arr(report.evidence).some(record=>related.has(record.url)));
     const compare=publishedPair(c);
     const researchLink=research?`<a class="btn sm" href="#reports/${esc(research.id)}">Related research</a>`:"";
-    const sourcesByTime=c.items.slice().sort((a,b)=>Date.parse(b.t)-Date.parse(a.t));
+    const enriched=new Set(c.items.filter(reportUpdate));
+    const sourcesByTime=c.items.slice().sort((a,b)=>Number(enriched.has(b))-Number(enriched.has(a))||Date.parse(b.t)-Date.parse(a.t));
     const publishers=new Set(sourcesByTime.map(r=>r.source?.replace(/\s*\(via Google News\)$/i,"")).filter(Boolean));
     const published=c.ranked?.publisherCoverage;
     const familyNote=published?.families?.length&&related.size===c.ranked.items?.length&&c.ranked.items.every(url=>related.has(url))
       ?`<p class="family-note">Reporting families · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
     const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
     const trail=lastChange?`<span class="coverage-shift">${esc(lastChange.from)} → ${esc(lastChange.to)} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
-    const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}</summary>
-      <div>${familyNote}${sourcesByTime.map(r=>`<button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}"><small>${esc(r.source)} · ${esc(fmtT(r.t))}</small>${esc(r.title)}</button>`).join("")}</div></details>`:"";
+    const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports${enriched.size?" · "+enriched.size+" with updates":""} · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}</summary>
+      <div>${familyNote}${sourcesByTime.map(r=>`<button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}"><small>${esc(r.source)} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${esc(r.title)}</button>`).join("")}</div></details>`:"";
     const preview=window.MenaBriefings.wireHref(c.lead.url)?`<button type="button" class="quick-story" data-rd="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url)}">Quick read</button>`:"";
     const context=TM[c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
     return card.replace(/<\/div><\/li>$/,()=>`${trail}${attribution}${compare}${preview}${guide}${researchLink}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
