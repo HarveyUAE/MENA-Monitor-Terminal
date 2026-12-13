@@ -140,7 +140,7 @@
         : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
-        event, updates,
+        event, updates, neighbours: archive ? [] : neighbours(feed,sources),
         comparison: archive ? "" : comparisonPanel(event,group.items),
         background: archive ? "" : storyBackground(lead,feed),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
@@ -167,7 +167,7 @@
       const sources = [...new Map([
         ...publishedGroup(urls, published).map(wireSource), ...event.reports
       ].map(row => [canonicalUrl(row.url) || row.url, row])).values()];
-      return {...info, archived, topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
+      return {...info, archived, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
     }
@@ -219,10 +219,23 @@
         <ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources,model.scores)}</ol>
       </details>`;
     }
+    function neighbours(feed,sources) {
+      if(!feed?.storyLinks || feed.curatedOnly || !Array.isArray(feed.events) || !Array.isArray(feed.items))return [];
+      const urls=new Set(sources.map(s=>canonicalUrl(s.url)).filter(Boolean));
+      const here=feed.events.filter(e=>e.items?.some(url=>urls.has(canonicalUrl(url))));
+      const keys=new Set(here.flatMap(e=>e.relatedEvents||[]));
+      return feed.events.filter(e=>keys.has(e.key)&&!here.includes(e)).flatMap(e=>{
+        const lead=feed.items.find(x=>x.eventKey===e.key&&x.title===e.title&&e.items.includes(x.url));
+        return lead&&wireHref(lead.url)?[lead]:[];
+      }).slice(0,3);
+    }
     function renderRelated(model) {
       const related = findReports(model);
-      return related.length?`<section class="event-related"><h3>Related deep dives</h3><ul class="rel event-list">
-        ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"";
+      const adjacent=model.neighbours?.length?`<section class="event-related"><h3>Related developments</h3><ul class="rel event-list">
+        ${model.neighbours.map(row=>`<li><a href="${esc(wireHref(row.url))}">${esc(row.title)}</a>
+          <div class="event-meta">${esc(theatreName(row.theatre)||"Regional")} · ${esc(shownPublisher(row.source))} · ${timeTag(wireSource(row))}</div></li>`).join("")}</ul></section>`:"";
+      return adjacent+(related.length?`<section class="event-related"><h3>Related deep dives</h3><ul class="rel event-list">
+        ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"");
     }
     function renderConsequences(development) {
       if (!Array.isArray(development?.paths) || !development.paths.length) return "";
