@@ -49,3 +49,12 @@ html.term .wire-stream #feed .quick-story{display:inline-flex;align-items:center
  html.term .news-desk .news-controls .btn{padding-inline:5px;font-size:12px}
  html.term .news-desk .news-controls{padding-inline:5px}
 }
+.source-detail{margin:10px 0;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);font-size:var(--fs-sm)}
+.source-detail summary{cursor:pointer;overflow-wrap:anywhere}
+.source-detail b,.coverage-shift{color:var(--data);font:500 var(--fs-sm) var(--font-data)}
+.source-detail p,.coverage-shifts{color:var(--mute);line-height:1.55}
+.coverage-shifts{padding-left:20px}
+@media(max-width:760px){
+ html.term .news-desk #breadthFilter{grid-area:2/1;justify-self:start}
+ html.term .news-desk #newsCount{grid-area:3/1/4/3;padding-bottom:4px}
+}

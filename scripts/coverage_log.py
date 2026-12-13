@@ -46,3 +46,43 @@ def coverage_log(feed, previous):
         last[key] = {"at": at, "label": label}
     return {"asOf": old.get("asOf") if stale else at, "counts": {k: counts[k] for k in LABELS},
             "changes": changes, "last": last}
+
+
+# Exact publisher matches in World Monitor's public RSS tier and provenance
+# tables at 4c15ee7. Only include publishers with both inputs. A delivery
+# channel never substitutes for the named outlet.
+PROFILES = {
+    "Reuters": (1, "low"), "AP News": (1, "low"), "AFP": (1, "low"),
+    "BBC News": (2, "low"), "Financial Times": (2, "low"),
+    "Al Jazeera": (2, "medium"), "France 24": (2, "medium"),
+    "Daily Sabah": (2, "medium"), "Egypt Independent": (2, "medium"),
+    "Libya Herald": (2, "medium"), "Yemen Online": (2, "medium"),
+    "Mehr News": (3, "high"),
+}
+ALIASES = {"Al Jazeera English": "Al Jazeera", "Associated Press": "AP News",
+           "Reuters World": "Reuters", "Reuters Business": "Reuters"}
+
+
+def credibility(tier, risk, families):
+    # Work in tenths to match JavaScript's upward rounding of positive halves.
+    points = (125 - 25 * tier) * 3 + {"low": 100, "medium": 50, "high": 12, "unknown": 35}[risk] * 5
+    points += 40 * min(5, max(0, families))
+    return min(40 if risk == "high" else 100, (points + 5) // 10)
+
+
+def source_scores(feed):
+    scores = {}
+    events = {e["eventId"]: e for e in feed["events"] if e.get("eventId")}
+    for row in feed["items"]:
+        key = row.get("sourceId")
+        name = (row.get("source") or "").removesuffix(" (via Google News)")
+        profile = PROFILES.get(ALIASES.get(name, name))
+        if not key or not profile:
+            continue
+        event = events.get(row.get("eventId"))
+        count = 1
+        if event and row.get("url") in event.get("items", []):
+            count = max(1, len(event["publisherCoverage"]["families"]))
+        tier, risk = profile
+        scores[key] = dict(score=credibility(tier, risk, count), tier=tier, risk=risk, families=count)
+    return scores

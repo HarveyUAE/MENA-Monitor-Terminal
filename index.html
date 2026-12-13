@@ -613,7 +613,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=1">
-<link rel="stylesheet" href="news-nav.css?v=1">
+<link rel="stylesheet" href="news-nav.css?v=2">
 </head>
 <body>
 
@@ -1036,6 +1036,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <button type="button" class="btn sm" id="newsHeadlineMode" aria-pressed="false">Live wire</button>
         </div>
         <select id="wireOrder" class="btn sm" aria-label="Sort briefings"><option value="priority">Relevance</option><option value="latest">Newest</option></select>
+        <button id="breadthFilter" type="button" class="btn sm" aria-pressed="false" title="Show events with at least two reporting families in the published digest">Multiple families</button>
         <p id="newsCount" role="status"></p>
         <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
       </div>
@@ -1288,7 +1289,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=6"></script>
-<script src="briefings.js?v=20261212e"></script>
+<script src="briefings.js?v=20261213f"></script>
 <script src="theatre-guides.js?v=3"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
@@ -2655,6 +2656,7 @@ function syncNewsFilters(){initNewsFilters();const box=$("nfil");if(!box)return;
   const activeN=[ntag!=="All",nth!=="all",nlab!=="all",nctry!=="all",ntriage!=="signal",nhideAgg,nPrimaryOnly,nq.trim().length>0].filter(Boolean).length;
   const ft=$("nfilToggle");if(ft)ft.textContent=activeN?`Filters (${activeN} active)`:"Filters"}
 function resetNewsFilters(){
+  $("breadthFilter").setAttribute("aria-pressed","false");
   ntag="All";nth="all";nlab="all";nctry="all";ntriage="signal";nhideAgg=false;nPrimaryOnly=false;nq="";
   if($("nq"))$("nq").value="";
 }
@@ -2669,6 +2671,11 @@ function selectNewsMode(live){
 $("newsBriefingMode").addEventListener("click",()=>selectNewsMode(false));
 $("newsHeadlineMode").addEventListener("click",()=>selectNewsMode(true));
 const wireOrder=$("wireOrder"),wireRegions=$("wireRegions");
+$("breadthFilter").addEventListener("click",e=>{
+  const button=e.currentTarget;
+  button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
+  renderNews({reset:true});
+});
 wireOrder.value=store.get("menaWireOrder","priority")==="latest"?"latest":"priority";
 wireOrder.addEventListener("change",()=>{store.set("menaWireOrder",wireOrder.value);renderNews({reset:true})});
 wireRegions.addEventListener("click",e=>{
@@ -2703,7 +2710,10 @@ function renderNews({reset=false}={}){
   $("newsHeadlineMode").setAttribute("aria-pressed",String(live));
   $("feed").dataset.newsMode=live?"live":"briefings";
   wireOrder.hidden=live;
+  const breadth=$("breadthFilter").getAttribute("aria-pressed")==="true";
+  const broadEvents=new Set(arr(siteFeed?.events).filter(e=>e.publisherCoverage?.label==="Multiple families").map(e=>e.eventId).filter(Boolean));
   const pool=news.filter(x=>{
+    if(breadth&&!broadEvents.has(x.eventId))return false;
     if(ntriage==="tier1"&&!/^[AB]/.test(String(x.grade||"")))return false;
     if(ntriage==="unread"&&isRead(x))return false;
     if(ntriage==="saved"&&!isSaved(x))return false;
@@ -2729,7 +2739,7 @@ function renderNews({reset=false}={}){
   const groups=signalOn&&!latestFirst?SL.group(cl):null;
   if(groups)cl=groups.flatMap(g=>g.events);
   $("newsCount").textContent=news.length?`${cl.length} ${byReport?"reports":"events"}`:"";
-  const empty=ntriage==="saved"?"No saved headlines match these filters.":
+  const empty=breadth?"No matching multi-family events. Turn off Multiple families to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
     news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Open the Live wire to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
   const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
   const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} ${byReport?"reports":"events"} shown</span></li>`:"";
@@ -2987,6 +2997,14 @@ function openUrl(url,title){
   openDrawer("Source",`<h2 id="drT">${esc(item.title)}</h2><article class="story-reader">
     ${storyMeta(item)}${storyActions(item)}${ev?.claim?`<p class="story-summary">${esc(ev.claim)}</p>`:""}${storyReferences(url)}</article>`);
 }
+function sourceDetail(item,feed=siteFeed){
+  const profile=feed?.sourceScores?.[item?.sourceId];
+  if(!Number.isInteger(profile?.score))return '<p class="event-meta">Source score unavailable · <a href="trust/#method">Scoring criteria</a></p>';
+  const {score,tier,risk,families}=profile;
+  return `<details class="source-detail"><summary>Source score <b>${score}/100</b> · ${esc(item.source)}</summary>
+    <p>Publisher tier ${esc(tier)} of 4 · Propaganda risk ${esc(risk)} · ${esc(families)} reporting ${families===1?"family":"families"}</p>
+    <p>This measures source characteristics and breadth of reporting. It cannot verify the claim. <a href="trust/#method">Calculation</a></p></details>`;
+}
 function openReader(key){
   const [kind,i]=key.split(":");
   const x=(kind==="n"?news:research)[+i];
@@ -3006,6 +3024,7 @@ function openReader(key){
     ${storyMeta(x)}${kind==="n"?newsUpdate(x):summary?`<p class="story-summary">${esc(summary)}</p>`:""}
     ${kind!=="n"&&x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
+    ${kind==="n"?sourceDetail(x):""}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
     ${related.length?`<details class="story-section story-related"${related.length<=3?" open":""}><summary><h3>Other reporting on this story</h3><span class="mute">${related.length} ${related.length===1?"report":"reports"}</span></summary>${storyReportRows(related.map(row=>["n",row,news.indexOf(row)]))}</details>`:""}
     ${theatre?`<details class="story-section"${!summary&&!x.why&&!related.length&&!primary?" open":""}><summary>${esc(theatre[1])} context</summary>
@@ -4088,11 +4107,13 @@ function newsC(c,ws,briefing=false){
     const published=c.ranked?.publisherCoverage;
     const familyNote=published?.families?.length&&related.size===c.ranked.items?.length&&c.ranked.items.every(url=>related.has(url))
       ?`<p class="family-note">Reporting families · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
+    const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
+    const trail=lastChange?`<span class="coverage-shift">${esc(lastChange.from)} → ${esc(lastChange.to)} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
     const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}</summary>
       <div>${familyNote}${sourcesByTime.map(r=>`<button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}"><small>${esc(r.source)} · ${esc(fmtT(r.t))}</small>${esc(r.title)}</button>`).join("")}</div></details>`:"";
     const preview=window.MenaBriefings.wireHref(c.lead.url)?`<button type="button" class="quick-story" data-rd="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url)}">Quick read</button>`:"";
     const context=TM[c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
-    return card.replace(/<\/div><\/li>$/,()=>`${attribution}${preview}${guide}${researchLink}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
+    return card.replace(/<\/div><\/li>$/,()=>`${trail}${attribution}${preview}${guide}${researchLink}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
   }
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
@@ -4711,7 +4732,7 @@ setInterval(()=>{
 },60e3);
 const following=window.startMenaFollowing({esc,situation,toast});
 window.MenaBriefings.start({
-  onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
+  sourceDetail,onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
