@@ -1,3 +1,4 @@
+import {recordEdition,searchHistory} from "./history.js";
 // MENA Risk Terminal edge worker (Cloudflare Workers, no dependencies).
 //
 // Routes (all GET unless noted; every response carries CORS for ALLOWED_ORIGIN):
@@ -60,6 +61,15 @@ export default {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
           adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.NEWS_WIRE && {wireMode:"shared"}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
+      }
+      if (path === "/wire/search" && request.method === "GET" && env.NEWS_WIRE) {
+        const query = (url.searchParams.get("q") || "").trim();
+        if (query.length < 3 || query.length > 100 || query.split(/\s+/).length > 8)
+          return json({error:"Use 3 to 100 characters and up to eight terms"},cors,0,400);
+        const stub = env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
+        const res = await stub.fetch("https://wire.internal/search?q=" + encodeURIComponent(query));
+        if (!res.ok) return json({error:"History unavailable"},cors,0,503);
+        return json(applyHolds(await res.json(),env),cors,0);
       }
       if (path === "/wire" && request.method === "GET") {
         let data;
@@ -899,6 +909,15 @@ export class NewsWire {
     const keys = Array.from({length:n}, (_, i) => "wire-" + i);
     const parts = await this.state.storage.get(keys);
     this.snapshot = await new Response(new Blob(keys.map(key => parts.get(key)))).json();
+    if (this.snapshot.accepted && this.state.storage.sql &&
+        Date.now() - Date.parse(this.snapshot.accepted.generatedAt) < DIRECT_GRACE) {
+      this.archive(this.snapshot.accepted);
+    }
+  }
+
+  archive(edition) {
+    try { recordEdition(this.state.storage.sql,edition.items,Date.parse(edition.generatedAt)); }
+    catch (err) { console.warn("Headline history write failed",err.message); }
   }
 
   async rebuild() {
@@ -928,6 +947,9 @@ export class NewsWire {
     }
     await this.state.storage.put(record);
     this.snapshot = next;
+    if (accepted === candidate && this.state.storage.sql) {
+      this.archive(accepted);
+    }
   }
 
   refresh() {
@@ -939,7 +961,12 @@ export class NewsWire {
 
   async fetch(request) {
     await this.ready;
-    const scheduled = new URL(request.url).pathname === "/refresh";
+    const url = new URL(request.url);
+    if (url.pathname === "/search") {
+      const items = searchHistory(this.state.storage.sql,url.searchParams.get("q"),Date.now());
+      return Response.json({windowHours:168,count:items.length,items});
+    }
+    const scheduled = url.pathname === "/refresh";
     const elapsed = Date.now() - (this.snapshot.attemptedAt || 0);
     const age = Date.now() - Date.parse(this.snapshot.accepted?.generatedAt);
     const valid = age >= 0 && age < DIRECT_GRACE;

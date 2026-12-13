@@ -737,3 +737,30 @@ test("three minute collector schedule preserves quarter-hour dispatch", async ()
   }
   assert.equal(runs,5);
 });
+
+test("SQLite headline history retains earlier wording, bounds writes, expires and enforces holds", {skip: Number(process.versions.node.split(".")[0]) < 22 && "SQLite runs in the Node 22 deployment suite"}, async () => {
+  const {DatabaseSync} = await import("node:sqlite");
+  const {recordEdition} = await import("./src/history.js");
+  const db = new DatabaseSync(":memory:");
+  const sql = {exec:(stmt,...args) => {
+    const rows = db.prepare(stmt).all(...args);
+    return {toArray:()=>rows};
+  }};
+  const obj = new mod.NewsWire({storage:{get:async()=>undefined,sql}});
+  const cfg = {...env,NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:url=>obj.fetch(new Request(url))})}};
+  const x = {url:"https://example.org/test",title:"Coalition schedules confidence vote",source:"Example",t:iso(2),theatre:"Israel"};
+  const now = Date.now();
+  const search = async (q,e=cfg) => (await get("/wire/search?q="+encodeURIComponent(q),e)).json();
+  assert.equal((await search("vote")).count,0);
+  recordEdition(sql,[x],now);
+  recordEdition(sql,[x],now);
+  assert.equal(db.prepare("SELECT changes() AS n").get().n,0);
+  recordEdition(sql,[{...x,title:"Coalition wins confidence vote"}],now);
+  assert.equal((await search("vote COALITION")).count,1);
+  assert.equal((await search("schedules")).items[0].title,x.title);
+  assert.equal((await search("vote",{...cfg,MENA_HELD_NEWS_URLS:JSON.stringify([x.url])})).count,0);
+  assert.equal((await get("/wire/search?q=a",cfg)).status,400);
+  recordEdition(sql,[],now+169*3600000);
+  assert.equal((await search("vote")).count,0);
+  db.close();
+});
