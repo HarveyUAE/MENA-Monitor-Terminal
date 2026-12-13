@@ -1085,12 +1085,18 @@
     if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
+  document.addEventListener("fullscreenchange", () => { if (mapReady) setTimeout(() => map.resize(), 100); });
   const syncRange = () => view.querySelectorAll("#mapRange [data-range]").forEach(b => {
     const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on);
   });
   view.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("ml-i")) { e.preventDefault(); e.target.click(); } });
   view.addEventListener("click", e => { const i = e.target.closest(".ml-i"); if (i) { e.preventDefault(); e.stopPropagation(); const t = i.closest(".ml-text"), old = t.querySelector(".ml-tip"); if (old) { old.remove(); i.classList.remove("open"); } else { t.insertAdjacentHTML("beforeend", `<span class="ml-tip" role="note">${esc(i.dataset.tip)}</span>`); i.classList.add("open"); } } }, true);
   view.addEventListener("click", e => {
+    if (e.target.closest("#mapProj [data-fs]")) {
+      const st = view.querySelector(".map-stage");
+      if (document.fullscreenElement) document.exitFullscreen?.(); else st?.requestFullscreen?.().catch(() => {});
+      return;
+    }
     const pj = e.target.closest("#mapProj [data-proj]"); if (pj) { setGlobe(pj.dataset.proj === "3d"); return; }
     const b = e.target.closest("#mapRange [data-range]"); if (!b) return;
     const sel = $("mapWindowSel"); if (!sel) return;
@@ -1232,7 +1238,7 @@
     stage.insertAdjacentHTML("beforeend",
       `<div class="map-range" id="mapRange" role="group" aria-label="Time range"><span>Time range</span>${Object.keys(WINDOWS).map(w =>
         `<button type="button" data-range="${w}" aria-pressed="false">${w === "7d" ? "7D" : w.toUpperCase()}</button>`).join("")}</div>
-       <div class="map-proj" id="mapProj" role="group" aria-label="Map projection"><button type="button" data-proj="2d" aria-pressed="true" class="on">2D</button><button type="button" data-proj="3d" aria-pressed="false">3D</button></div>`);
+       <div class="map-proj" id="mapProj" role="group" aria-label="Map projection"><button type="button" data-proj="2d" aria-pressed="true" class="on">2D</button><button type="button" data-proj="3d" aria-pressed="false">3D</button><button type="button" data-fs aria-label="Full screen" title="Full screen">⛶</button></div>`);
     view.querySelector(".map-feed h2").insertAdjacentHTML("afterend",
       '<nav id="mapHighlights" class="map-highlights" aria-label="Jurisdictions with new developments" hidden></nav>');
     initSearch();

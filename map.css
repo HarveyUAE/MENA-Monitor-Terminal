@@ -196,3 +196,6 @@
 .map-proj button{font:600 11px/1 var(--mono,monospace);padding:5px 9px;background:transparent;color:inherit;border:1px solid transparent;border-radius:3px;cursor:pointer}
 .map-proj button.on{background:#19d3a2;color:#04130f}
 .map-proj button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
+.map-proj [data-fs]{font-size:13px;padding:4px 8px}
+.map-stage:fullscreen{background:var(--bg,#0a121d)}
+.map-stage:fullscreen #mapCanvas{height:100vh}
