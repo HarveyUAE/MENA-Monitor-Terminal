@@ -1033,3 +1033,16 @@ def test_legacy_link_upgrade_only_for_verified_publisher():
     for host in ("yemenonline.info.example.com", "yemenonline.info@evil.example"):
         bad = dict(entry, link=f"http://{host}/middle-east/14824")
         assert not F.canonical_url(F.publisher_entry("Yemen Online", bad)["link"])
+
+
+def test_low_volume_regional_feed_retains_one_slot_without_reviving_expired_rows(monkeypatch):
+    monkeypatch.setattr(F, "MAX_ITEMS", 2)
+    reports = [
+        item("Iran parliament debates fuel subsidies", "Jordan News", "https://example.org/1", minutes=2),
+        item("Egypt government approves water tariffs", "Jordan News", "https://example.org/2", minutes=20),
+        item("Syria government announces new election date", "The Syrian Observer", "https://example.org/3", minutes=3600),
+        item("Yemen cabinet approves national budget", "Yemen Online", "https://example.org/4", minutes=5000),
+    ]
+    assert [x["url"][-1] for x in F.merge(reports, [], NOW)] == ["1", "3"]
+    reports[2]["label"] = "state"
+    assert [x["url"][-1] for x in F.merge(reports, [], NOW)] == ["1", "2"]

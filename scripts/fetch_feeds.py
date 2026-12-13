@@ -1334,6 +1334,38 @@ def merge(new, old, now, reviews=None):
         # Limit high-volume state feeds so they cannot crowd out local reporting.
         if per[k] <= (8 if x.get("label") == "state" else PER_SOURCE):
             capped.append(x)
+    # A busy news cycle can otherwise evict every article from a lower-volume
+    # regional publisher. Redistribute at most 5% of slots in round-robin
+    # order, up to five reports per outlet. Keep current review anchors and
+    # the same age limits. Never displace a publisher's sole direct report.
+    if len(capped) > MAX_ITEMS:
+        selected = capped[:MAX_ITEMS]
+        def local(row):
+            return row.get("label") == "regional" and not row["source"].endswith(" (via Google News)")
+
+        counts = defaultdict(int)
+        for row in selected:
+            if local(row):
+                counts[row["source"]] += 1
+        reserve = []
+        for row in capped[MAX_ITEMS:]:
+            if local(row) and counts[row["source"]] < 5:
+                reserve.append((counts[row["source"]], row))
+                counts[row["source"]] += 1
+        replacements = iter(row for _, row in sorted(reserve, key=lambda pair: pair[0])[:max(1, MAX_ITEMS // 20)])
+        first = {}
+        for i, row in enumerate(selected):
+            if not row["source"].endswith(" (via Google News)"):
+                first.setdefault(row["source"], i)
+        for i in reversed(range(len(selected))):
+            row = selected[i]
+            if i == first.get(row["source"]) or (reviews and reviewed(row)):
+                continue
+            replacement = next(replacements, None)
+            if replacement is None:
+                break
+            selected[i] = replacement
+        capped = selected
     return sorted(capped[:MAX_ITEMS] + slow, key=lambda x: x["t"], reverse=True)
 
 
