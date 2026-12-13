@@ -1219,6 +1219,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <header class="overlay-head"><h2 id="cmdTitle">Command bar</h2><button class="btn sm" id="cmdClose" type="button">Close</button></header>
   <div class="overlay-body cmd-body">
     <input id="cmdIn" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cmdRes" aria-label="Command bar" placeholder="Search or type a command (? for help)" autocomplete="off">
+    <button id="archiveSearch" class="btn sm" type="button" hidden>Search headlines from the past 7 days</button>
+    <span id="archiveStatus" role="status" class="mute"></span>
     <ul id="cmdRes" role="listbox" aria-label="Search results"></ul>
   </div>
 </dialog>
@@ -3089,7 +3091,16 @@ function openCmd(){
   cmdInput.setAttribute("aria-expanded","true");
   showDeskDialog(cmdDialog,cmdInput);
 }
+let archiveRequest;
+function resetArchive(){
+  archiveRequest?.abort();
+  archiveRequest=null;
+  $("archiveStatus").textContent="";
+  $("archiveSearch").disabled=false;
+  $("archiveSearch").textContent="Search headlines from the past 7 days";
+}
 function closeCmd(){
+  resetArchive();
   cmdInput.setAttribute("aria-expanded","false");
   cmdInput.removeAttribute("aria-activedescendant");
   hideDeskDialog(cmdDialog);
@@ -3107,7 +3118,13 @@ function cmdRender(){
   cmdItems=(words.length?all.filter(x=>words.every(w=>(x.t+" "+x.s+" "+x.g).toLowerCase().includes(w))):all.filter(x=>x.g==="Go to")).slice(0,40);
   if(q==="?")cmdItems=COMMAND_HELP.map(([c,h])=>({g:"Commands",t:c,s:h,run:()=>setTimeout(()=>{openCmd();cmdInput.value=c.split("  /  ")[0];cmdRender()},0)}));
   else{const pc=parseCmd(cmdInput.value);if(pc)cmdItems.unshift({g:"Command",t:pc.label,s:pc.hint,run:pc.run})}
+  resetArchive();
+  $("archiveSearch").hidden=!ASK_WORKER||siteFeed?.curatedOnly||q.length<3||q.length>100||words.length>8;
+  renderCmdItems(q);
+}
+function renderCmdItems(q){
   cmdSel=0;
+  $("cmdRes").scrollTop=0;
   let lastGroup="";
   $("cmdRes").innerHTML=cmdItems.length?cmdItems.map((x,i)=>{
     const group=x.g!==lastGroup?`<li class="g" role="presentation">${esc(x.g)}</li>`:"";
@@ -3122,6 +3139,37 @@ function runCommand(i){
   closeCmd();
   item.run();
 }
+$("archiveSearch").addEventListener("click",async()=>{
+  const btn=$("archiveSearch"),status=$("archiveStatus"),query=cmdInput.value.trim();
+  if(btn.hidden||siteFeed?.curatedOnly)return;
+  if(archiveRequest){cmdRender();cmdInput.focus();return}
+  const request=archiveRequest=new AbortController();
+  const timer=setTimeout(()=>request.abort(),8000);
+  btn.disabled=true;
+  status.textContent="Searching headline history…";
+  try{
+    const response=await fetch(ASK_WORKER+"/wire/search?q="+encodeURIComponent(query),{credentials:"omit",signal:request.signal});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(request!==archiveRequest||siteFeed?.curatedOnly)return;
+    cmdItems=data.items.filter(x=>safeUrl(x.url)&&retainNews(x).length).map(x=>({
+      g:"Headline history · 7 days",t:x.title,s:x.source+" · "+fmtT(x.t)+" · Open publisher ↗",
+      run:()=>window.open(safeUrl(x.url),"_blank","noopener,noreferrer")
+    }));
+    renderCmdItems(query);
+    btn.textContent="Back to terminal results";
+    status.textContent=cmdItems.length+" matching "+(cmdItems.length===1?"headline":"headlines");
+    cmdInput.focus();
+  }catch{
+    if(request===archiveRequest){
+      archiveRequest=null;
+      status.textContent="Headline history unavailable. Try again.";
+    }
+  }finally{
+    clearTimeout(timer);
+    if(!archiveRequest||request===archiveRequest)btn.disabled=false;
+  }
+});
 cmdInput.addEventListener("input",cmdRender);
 cmdInput.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&!cmdInput.value){event.preventDefault();closeCmd();return}
