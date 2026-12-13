@@ -952,7 +952,12 @@ async function newsHealth(env) {
   const stub=env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
   const res=await stub.fetch("https://wire.internal/health");
   if (!res.ok) throw Error("No collector status");
-  return res.json();
+  // During rolling deployments the old object treats unknown paths as
+  // /read. Never include an edition (or held articles) in health output.
+  const data=await res.json();
+  if (!["warming","current","stale","degraded"].includes(data?.status)) return {status:"warming"};
+  const {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports}=data;
+  return {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports};
 }
 
 async function sharedWire(env, refresh = false) {

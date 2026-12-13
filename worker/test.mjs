@@ -838,3 +838,8 @@ test("quiet feed cache does not slide and health probes never start collection",
   assert.equal((await read("health")).status,"stale");
   assert.equal(calls.length,n);
 });
+
+test("health excludes news content while the collector is on a previous release",async()=>{
+  const cfg={...env,NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:async()=>Response.json({items:[{title:"held"}]})})}};
+  assert.deepEqual((await (await get("/health",cfg)).json()).news,{status:"warming"});
+});
