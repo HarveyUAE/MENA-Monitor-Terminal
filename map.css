@@ -175,3 +175,12 @@
 .map-highlights a span { font-variant-numeric: tabular-nums; }
 .map-outline-legend { border-inline-start: 2px solid #38bdf8; padding-inline-start: .5rem; }
 #mapFallback .fallback-land.country-new { stroke: #38bdf8; stroke-width: 2; }
+
+/* Segmented time-range bar (worldmonitor.app-style) */
+.map-range{position:absolute;top:8px;left:8px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px 6px;background:rgba(8,16,28,.82);border:1px solid var(--line,#24344a);border-radius:4px;backdrop-filter:blur(4px)}
+.map-range span{font:600 10px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-right:6px}
+.map-range button{font:600 11px/1 var(--mono,monospace);padding:5px 8px;background:transparent;color:inherit;border:1px solid transparent;border-radius:3px;cursor:pointer}
+.map-range button:hover{border-color:var(--line,#24344a)}
+.map-range button.on{background:#19d3a2;color:#04130f}
+.map-range button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
+@media (max-width:700px){.map-range span{display:none}.map-range{top:6px;left:6px}}

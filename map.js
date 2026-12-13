@@ -921,6 +921,7 @@
     setText($("mapNote"), `Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open. Earthquakes and natural events show the last 7 days whatever the time window.${data.gpsCoverage ? ` GPS layer: ${data.gpsAircraft} aircraft observations, ${data.gpsCoverage}.` : ""}`);
     const ws = $("mapWindowSel"), ps = $("mapPresetSel");
     if (ws && ws.value !== state.window) ws.value = state.window;
+    view.querySelectorAll("#mapRange [data-range]").forEach(b => { const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });
     if (ps && ps.value !== (state.preset || "custom")) ps.value = state.preset || "custom";
     $("mapInView")?.setAttribute("aria-pressed", String(state.inView));
     setText($("mapLayerCount"), String([...state.layers].filter(available).length));
@@ -1071,6 +1072,14 @@
     if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
+  const syncRange = () => view.querySelectorAll("#mapRange [data-range]").forEach(b => {
+    const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on);
+  });
+  view.addEventListener("click", e => {
+    const b = e.target.closest("#mapRange [data-range]"); if (!b) return;
+    const sel = $("mapWindowSel"); if (!sel) return;
+    sel.value = b.dataset.range; sel.dispatchEvent(new Event("change", {bubbles:true})); syncRange();
+  });
   view.addEventListener("change", e => {
     const box = e.target.closest("[data-map-layer]");
     if (box) {
@@ -1079,7 +1088,7 @@
       setLayers([...next], matchPreset(next));
       return;
     }
-    if (e.target.id === "mapWindowSel") { state.window = e.target.value; if (compact()) saveLayers(); render(); saveHash(); }
+    if (e.target.id === "mapWindowSel") { state.window = e.target.value; if (compact()) saveLayers(); render(); saveHash(); syncRange(); }
     else if (e.target.id === "mapPresetSel" && PRESETS[e.target.value]) setLayers(presetIds(e.target.value), e.target.value);
     else if (e.target.id === "mapRegion") {
       const r = REGIONS.find(x => x[0] === e.target.value);
@@ -1204,6 +1213,9 @@
       `<div class="map-search"><input id="mapSearch" type="search" role="combobox" aria-expanded="false" aria-controls="mapSearchList" aria-autocomplete="list" aria-label="Search the map: places, countries, aircraft, headlines" placeholder="Search map" autocomplete="off" spellcheck="false">
         <ul id="mapSearchList" role="listbox" aria-label="Map search results" hidden></ul></div>
        <div class="map-legend"><button class="btn sm" type="button" id="mapLegendToggle" aria-expanded="false" aria-controls="mapLegendBody">Legend</button><div id="mapLegendBody" hidden></div></div>`);
+    stage.insertAdjacentHTML("beforeend",
+      `<div class="map-range" id="mapRange" role="group" aria-label="Time range"><span>Time range</span>${Object.keys(WINDOWS).map(w =>
+        `<button type="button" data-range="${w}" aria-pressed="false">${w === "7d" ? "7D" : w.toUpperCase()}</button>`).join("")}</div>`);
     view.querySelector(".map-feed h2").insertAdjacentHTML("afterend",
       '<nav id="mapHighlights" class="map-highlights" aria-label="Jurisdictions with new developments" hidden></nav>');
     initSearch();
