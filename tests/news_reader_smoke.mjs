@@ -42,9 +42,13 @@ try {
       await route.fulfill({json:desk});
     });
     await page.route("**/data/feed.json", route=>route.fulfill({json:{
+      coverage:{state:"partial"}, sources:{attempted:10, reachable:7, usable:7, configured:10},
       items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
     await page.goto(new URL("#wires",base).href);
+    const warning=page.locator('[data-view="wires"] [data-wire-state]');
+    await warning.filter({hasText:"Limited coverage"}).waitFor({timeout:5000});
+    assert.match(await warning.getAttribute("title"), /7 of 10 feeds usable/);
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});

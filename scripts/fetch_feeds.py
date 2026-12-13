@@ -916,18 +916,47 @@ def publisher_entry(source, entry):
     return entry
 
 
+def fetch_batch(active, caches, direct, aggregator):
+    """Isolate the shared provider and consume results in stable catalog order."""
+    tasks = {feed: direct.submit(get, feed, caches[feed]) for feed in active if feed[0] != "GN"}
+    shared = [feed for feed in active if feed[0] == "GN"]
+    failures = 0
+    for offset in range(0, len(shared), 2):
+        pair = shared[offset:offset+2]
+        for feed in pair:
+            tasks[feed] = aggregator.submit(get, feed, caches[feed])
+        for feed in pair:
+            _, entries, error = tasks[feed].result()
+            if entries is None and re.search(r"HTTPError (?:429|503)\b", error):
+                failures += 1
+            else:
+                failures = 0
+        if failures >= 4:
+            break
+    for feed in active:
+        yield tasks[feed].result() if feed in tasks else (feed, None, "provider-deferred")
+
+
 def collect(now, health, background=None):
     """Read every feed. Explainers that leave the wire are added to `background` when a list is given."""
     items, reachable = [], 0
     direct_ok = set()
     active = [f for f in FEEDS if wanted(f, health, now)]
-    with ThreadPoolExecutor(16) as ex:
+    deferred = 0
+    with ThreadPoolExecutor(14) as direct, ThreadPoolExecutor(2) as aggregator:
         caches = {}
         for feed in active:
             prior = (health.get(feed_key(feed)) or {}).get("validator") or {}
             at = to_utc(prior.get("at"))
             caches[feed] = dict(prior) if at and timedelta(0) <= now - at < timedelta(hours=1) else {}
-        for f, entries, error in ex.map(get, active, (caches[v] for v in active)):
+        for f, entries, error in fetch_batch(active, caches, direct, aggregator):
+            if error == "provider-deferred":
+                deferred += 1
+                stats = health.setdefault(feed_key(f), {})
+                stats.update(name=stats.get("name", "Google News"), status="deferred",
+                             deferredAt=iso(now), unchanged=False, candidates=0, entries=0,
+                             error="Shared provider unavailable")
+                continue
             name, url, label, grade = f[:4]
             keep = f[4] if len(f) > 4 else None
             note_health(f, health, now, entries is not None, error)
@@ -1015,7 +1044,7 @@ def collect(now, health, background=None):
                                else "partial-undated" if invalid else "filtered" if not stats["candidates"] else "ok")
             if stats["status"] in {"all-undated", "partial-undated"}:
                 stats.pop("validator", None)
-    return prefer_direct(items, direct_ok), reachable, len(active)
+    return prefer_direct(items, direct_ok), reachable, len(active) - deferred
 
 
 STOP = set("""a an the and or of to in on for with by at from as is are was were be been has have had will would
@@ -2418,6 +2447,13 @@ def refresh_headlines():
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)
         events = [dict(event) for event in previous.get("events", [])] if items else []
     healthy = coverage_status["state"] == "fresh"
+    deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
+    # Freshness and provider availability are independent. Report both and
+    # keep the last successful collection clock for a usable partial build.
+    coverage_status["partialSources"] = usable < len(FEEDS)
+    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < len(FEEDS) * 4)
+    if healthy and coverage_status["providerDegraded"]:
+        coverage_status["state"] = "partial"
     from news_evidence import SCHEMA, prepare, scoped_updates
     try:
         if reviews is None:
@@ -2446,7 +2482,7 @@ def refresh_headlines():
         "updated": checked if not coverage_status["servedStale"] and items != old else previous.get("updated"),
         "checkedAt": checked,
         "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
-        "sources": {"usable": usable, "unchanged": unchanged, "reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
+        "sources": {"usable": usable, "deferred": deferred, "unchanged": unchanged, "reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
                     "resting": [{"name": n, "until": u} for n, u in resting]},
         "curatedOnly": bool(holds),
         "heldTitleKeys": sorted(getattr(holds, "titles", ())),

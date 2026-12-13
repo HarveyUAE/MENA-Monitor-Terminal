@@ -2126,10 +2126,15 @@ function renderWireStatus(){
     btn.hidden=!SITE;
     btn.disabled=siteChecking;
     btn.textContent=siteChecking?"Checking…":"Check now";
-    bar.dataset.state=state;
-    /* Healthy and delayed states show nothing; only a wire that cannot load says so. */
-    label.title="";
-    const shown=state==="offline"?"Wire unavailable":"";
+    const coverage=siteFeed?.coverage;
+    const shown=state==="offline"?"Wire unavailable":
+      coverage?.state==="unavailable"?"Full feed unavailable":
+      coverage?.servedStale?"Using saved coverage":
+      coverage?.state==="partial"?"Limited coverage":"";
+    bar.dataset.state=shown&&state!=="offline"?"delayed":state;
+    const counts=siteFeed?.sources;
+    label.title=shown&&counts?.configured?
+      `${counts.usable} of ${counts.configured} feeds usable · last successful check ${gulfTime(feedAt)}`:"";
     if(label.textContent!==shown)label.textContent=shown;
   });
   const details=$("wireFeedDetails");
