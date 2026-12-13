@@ -35,6 +35,12 @@ try {
   const page = await browser.newPage({viewport:{width:390,height:844}});
   await page.clock.setFixedTime(new Date(stamp));
   await page.route(url=>url.origin!==base.origin, route=>route.abort());
+  // Keep later daily editions out of this fixed-time evidence scenario.
+  await page.route("**/data/desk.json",async route=>{
+    const desk=await (await route.fetch()).json();
+    desk.cols.briefs=desk.cols.briefs.filter(([date])=>date<=stamp.slice(0,10));
+    await route.fulfill({json:desk});
+  });
   await page.route("**/data/feed.json", route=>route.fulfill({json:feed}));
 
   const route = item => new URL("#event/wire/"+encodeURIComponent(item.url),base).href;
