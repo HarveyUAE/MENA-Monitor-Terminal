@@ -43,6 +43,19 @@ def signatures(title):
         name = partner[1].casefold()
         facts["counterparty"] = ACTOR_ALIASES.get(name, name)
     lower = title.casefold()
+    if re.search(r"\b(?:tankers?|vessels?|ships?)\b", lower):
+        if re.search(r"\b(?:struck|hit|targeted|projectile|collision|attacked|damaged)\b", lower):
+            facts["shipping-context"] = "incident"
+        elif re.search(r"\b(?:traffic|transits?|flows?|more|fewer|capacity|throughput)\b", lower):
+            facts["shipping-context"] = "traffic"
+        crew = re.search(r"\b(\d{1,3}) (?:[a-z-]+ )?(?:sailors|crew(?: members)?|seafarers)\b", lower)
+        if crew:
+            facts["people-aboard"] = crew[1]
+    if re.search(r"\b(?:attacks?|strikes?|targets?|evacuate)\b", lower):
+        if re.search(r"\b(?:threatens?|threatened|vows?|warns?|evacuate)\b", lower):
+            facts["action-stage"] = "warning"
+        elif re.search(r"\b(?:claims?|claimed|reports?|reported|launched|carried out)\b", lower):
+            facts["action-stage"] = "reported"
     portfolio = re.search(r"\b(health|finance|energy|oil|foreign|interior|education|trade|defence|defense) ministers?\b", lower)
     if portfolio:
         facts["portfolio"] = portfolio[1].replace("defense","defence")

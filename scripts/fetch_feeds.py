@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digest_quality import conflict, digest_eligible, independent_sources
+from digest_quality import conflict, digest_eligible, independent_sources, signatures
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
@@ -1805,13 +1805,28 @@ def _idf_table(items):
     return {tkn: math.log(1 + n / c) for tkn, c in df.items()}
 
 
+def event_tokens(title):
+    # Normalize only for event comparison. Preserve titles and story IDs.
+    tokens = title_tokens(title)
+    if "detention" in tokens and tokens & {"centre", "center", "facility", "camp"}:
+        tokens = tokens | {"prison"}
+    if tokens & {"tanker", "ship", "vessel"} and tokens & {"crew", "sailor", "seafarer"}:
+        tokens = tokens | {"crew"}
+        number = signatures(title).get("people-aboard")
+        if number:
+            tokens = tokens | {"crew-count-" + number}
+        if tokens & {"hit", "struck", "targeted", "attacked"}:
+            tokens = tokens | {"struck"}
+    return tokens
+
+
 def cluster_events(items, window_hours=30):
     """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
     same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country.
     A second pass joins clusters that the first pass split only because of the order it met the reports in."""
     kinetic = re.compile(r"\b" + KINETIC + r"\b", re.I)
     for x in items:
-        x["_toks"] = title_tokens(x.get("title", ""))
+        x["_toks"] = event_tokens(x.get("title", ""))
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
         x["_kin"] = bool(kinetic.search(x.get("title", "")))
     idf = _idf_table(items)
@@ -1833,8 +1848,13 @@ def cluster_events(items, window_hours=30):
             return 0.0
         overlap = sum(map(idf.__getitem__, shared))
         sim = overlap / (masses[x["_toks"]] + masses[m["_toks"]] - overlap)
-        if sim < (0.24 if strict else 0.18) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
+        crew_match = ("crew" in shared and "struck" in shared and len(shared) >= 5
+                      and any(word.startswith("crew-count-") for word in shared)
+                      and bool(set(x.get("countries") or []) & set(m.get("countries") or [])))
+        if (not crew_match and sim < (0.24 if strict else 0.18)) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
             return 0.0
+        if crew_match:
+            return max(0.3, sim)
         same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
         same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
         # The same actor acting in the same country in the same window is one development told in
