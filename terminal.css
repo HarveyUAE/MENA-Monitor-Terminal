@@ -974,3 +974,10 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .mk-tile .mk-lag { color: var(--amber, #8a5a00); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .kpi .kpi-obs { display: block; margin-block-start: 2px; color: var(--mute); font: var(--fw-regular) var(--fs-xs, .72rem)/var(--lh-snug) var(--font-reading); white-space: normal; }
 .kpi .kpi-lag { color: var(--amber, #8a5a00); }
+
+/* Header threat chip: highest theatre level (worldmonitor.app DEFCON-style indicator) */
+.threat-chip{font-family:var(--font-data,monospace);font-weight:700;text-decoration:none;border-color:var(--lv3,#c98a2b)}
+.threat-chip[data-lv="1"],.threat-chip[data-lv="2"]{border-color:var(--lv2,#55805f)}
+.threat-chip[data-lv="4"]{border-color:var(--lv4,#e0702b);color:var(--lv4,#e0702b)}
+.threat-chip[data-lv="5"]{border-color:var(--lv5,#e5484d);color:var(--lv5,#e5484d)}
+.threat-chip[hidden]{display:none}
