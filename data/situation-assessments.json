@@ -1,95 +1,6 @@
 {
  "version": 1,
  "entries": {
-  "b6e819a03584fe20322e": {
-   "evidenceVersion": "bd99cfa2fe7edaa4652b",
-   "generatedAt": "2026-12-06T12:15:57Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "UKMTO reported an attack incident occurring 13 nautical miles east of Khor Fakkan, UAE, involving a tanker according to a Company Security Officer.",
-    "refs": [
-     "8b805f3b827b154f6af3"
-    ]
-   },
-   "why": {
-    "text": "Security incidents near the Gulf of Oman could disrupt maritime navigation and may lead to increased war risk insurance premiums for commercial tankers operating in the region.",
-    "refs": [
-     "8b805f3b827b154f6af3"
-    ]
-   },
-   "watch": {
-    "text": "Watch for follow-up advisories from UKMTO regarding the vessel's status, potential damage, and navigation warnings in the area.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "6 Dec 2026",
-    "countries": [],
-    "note": {
-     "text": "UKMTO's report of an attack involving a tanker near Khor Fakkan bears directly on tracking tanker incidents in the Hormuz approach (8b805f3b827b154f6af3).",
-     "refs": [
-      "8b805f3b827b154f6af3"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)"
-   }
-  },
-  "0447db5f66e5beeb93b5": {
-   "evidenceVersion": "ca06e58de84f8aaa107d",
-   "generatedAt": "2026-12-06T12:45:59Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "Al Jazeera English reports that attacks near Oman's Khasab have surged since October, with Iranian vessels reportedly concealing themselves among smugglers' speedboats.",
-    "refs": [
-     "af73fbe44b77bd4ba5d7"
-    ]
-   },
-   "why": {
-    "text": "The reported tactic could hinder maritime threat detection and elevate security risks for commercial vessels navigating the Strait of Hormuz.",
-    "refs": [
-     "af73fbe44b77bd4ba5d7"
-    ]
-   },
-   "watch": {
-    "text": "Watch for verified reports of shipping disruptions or naval responses near Khasab and the Musandam Peninsula.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "6 Dec 2026",
-    "countries": [
-     "IR"
-    ],
-    "note": {
-     "text": "Surging attacks around Khasab with Iranian craft using local boat traffic as cover directly bear on tanker strike tallies in Hormuz [af73fbe44b77bd4ba5d7].",
-     "refs": [
-      "af73fbe44b77bd4ba5d7"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)"
-   }
-  },
-  "b87d60e95335335cb623": {
-   "evidenceVersion": "5bb0334336d45dc2960c",
-   "generatedAt": "2026-12-06T16:01:19Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "Iranian Foreign Minister Abbas Araghchi stated that a blockade and sanctions are the cost to pay for sovereignty, and that the region cannot continue in a state of neither war nor peace, according to Al Jazeera English.",
-    "refs": [
-     "83f97d6f82ddbb1d9d2f"
-    ]
-   },
-   "why": {
-    "text": "Assertions that the regional status quo cannot continue amid blockades and sanctions may signal elevated geopolitical friction that could impact regional shipping routes and energy markets.",
-    "refs": [
-     "83f97d6f82ddbb1d9d2f"
-    ]
-   },
-   "watch": {
-    "text": "Watch for official Iranian statements or policy announcements regarding operational responses to the blockade.",
-    "refs": []
-   }
-  },
   "1dbeecd692bbe9efc049": {
    "evidenceVersion": "97922709f0199b53aed6",
    "generatedAt": "2026-12-06T21:16:47Z",
@@ -1590,6 +1501,747 @@
     },
     "indicator": "Houthi strikes on Saudi territory"
    }
+  },
+  "1b8f71712a3308153f5a": {
+   "evidenceVersion": "db6f4534d90563d4460c",
+   "generatedAt": "2026-12-13T18:23:20Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Iran's Revolutionary Guards navy stated that five tankers struck naval mines and caught fire in the Strait of Hormuz, according to reports by gCaptain and The National.",
+    "refs": [
+     "7b2fbdafec92b6f2249f",
+     "e4bddbbba5dcdbc6321f"
+    ]
+   },
+   "why": {
+    "text": "Reported mine strikes in the Strait of Hormuz could disrupt commercial maritime navigation, increase war-risk insurance premiums, and affect crude transit.",
+    "refs": [
+     "7b2fbdafec92b6f2249f"
+    ]
+   },
+   "watch": {
+    "text": "Watch for independent confirmation of vessel damage and alerts from international maritime security authorities.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "13 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "The claimed naval mine explosions directly bear on the tally of tankers struck in Hormuz this month.",
+     "refs": [
+      "7b2fbdafec92b6f2249f"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "5bd5bd2deefc0f64a894": {
+   "evidenceVersion": "30e78620d14318019bb5",
+   "generatedAt": "2026-12-13T18:23:20Z",
+   "model": "google/gemini-3.5-flash-lite",
+   "what": {
+    "text": "gCaptain reports that global merchandise trade is ending the year breaking records and straining freight networks as Suez transits near normal.",
+    "refs": [
+     "a68f580993bb75c64218"
+    ]
+   },
+   "why": {
+    "text": "The return toward normal Suez transits may impact regional shipping routes, trade flows, and freight network capacity as global demand shifts.",
+    "refs": [
+     "a68f580993bb75c64218"
+    ]
+   },
+   "watch": {
+    "text": "Monitor daily commercial transit volumes through the Bab el-Mandeb strait to assess whether transit normalization continues.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "13 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Suez transits nearing normal reported by gCaptain bear on Bab el-Mandeb commercial transits per day.",
+     "refs": [
+      "a68f580993bb75c64218"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)",
+    "trigger": {
+     "date": "2026-12-15",
+     "label": "Egypt IMF programme expires; final review (~$2.3bn) needs Board approval"
+    }
+   }
   }
+ },
+ "storySimilarity": {
+  "model": "gemini-embedding-2",
+  "at": 1797186200.171351,
+  "keys": [
+   "ae9dc55570c5985325d6d210f6ad687b379b492aae1ee4e97e98d104b4db292f",
+   "a4057f6a6b70fe79d8ba9a2d9f27d8f1eb2c7c493014ae3c07b536463929262d",
+   "f608da9cf7d827ca339af2ed6b103c9cc581af31cd5f8c3d5cf2aaf7423b4f90",
+   "0321115f20619f9237715f8c8921664cab026d25e9a05647a0333c9e7571e6a7",
+   "01fd210b5cbcf240cd00b7cd758e162cd5543e9483e7fa4679aa1ea556d6a772",
+   "bcc8b85381a494e0a65fca0d2dd33cfcc6eb56d48facae11c5af138974c0fa1e",
+   "6f90bd98f412f86791610f9de63d643dab97d5455c996e018c6cc6d070d8335f",
+   "829c084d7ee20d5f19a943a1643e44ccb05d6651b789393cb98d1d22a2bfd961",
+   "d402bf124dfe588a07985b34003500c6a92ce8df712749cb193d7924b870f978",
+   "16c9bc6375a3d325b28d3049af9af526dcb4c7270ad7e823705324c04f480a19",
+   "181e9bb1e4c12a0ae75d3efa226270b6d467a7765c08f82a6625d21b65e15b4f",
+   "5fdcce4e9ce17e84c6e78da028cd9682cc3a317f89325a266474e0ffd162384b",
+   "65bb5c894036cafa1bad5478dcc02bca6198f50c8126f53ad609f8866d10a70f",
+   "0cc7ca61be39be82392d503e8584f1f432c6fabd8fab1f777a02fe53badc32b2",
+   "58cf36995b4d1c38eeb33f0a0830a8ce33b4b4345daa6195a09f8badbeb5ec58",
+   "f7cc68d3ff49137f8d80d8e7c2d68f836fc885fead6fdf52293e1bb5cffea557",
+   "26d8329f233b1eacfd883429f7affe431785eae51a2c4664a6945d225246d507",
+   "3d5f17f7e07f2d5ac6390f2092bd0597903c3f1e2aa49341e211d34baa920048",
+   "4efdc8a6b6d4b5d4fe3aeda15bf32ffa28c4bd334fd9e0c4ab9e0f592e160aae",
+   "891ae345fb3db01907753b3a95f03196fa13ccb23e7c4f0a1d492d20494f923e",
+   "2a1e1d454d209aaa59d2609fcc60d4c1268915701312f81edd09fe3b438b4a37",
+   "2db28282448de500bb70027aeb97c62ca4ed50415b96ec52e1137b6650d6daaf",
+   "2d8137aee0a270b4decff14c39ee6bf9fd96ae63396c47d0c7c01bff98f67d1e",
+   "839e6ca4bd78a08c3d428f761e637a5bcff2bb16cd51df157ac69ffea1834509",
+   "3f64ac707b5ecaa8c310869e5986be4ffb893a889693585647b6906b548d7c09",
+   "197d05185f305a000e21e2c14ea9bfebb5ba4c254bd8324af13dd5f23d913a12",
+   "903539f4bc2e37a25ad51e20be8348dec1c3a6f847f08bf33d443f9c38bfba75",
+   "ba02a3058a10528fc5d92712dbbbc153f47fa635c37098565d61207fff75b9a8",
+   "8339e94ac06f25202dacc80ee583d25c65d04089fb5a1ea6b2ff423f6b1d5878",
+   "d4ed73647ba6976a6de74c71f5fda82b8344efcb58bc6c9a376d417abd70f5b9",
+   "00be24c2d2c63bba24655ab96872c1c49d4d8c77bb6e61ba113530092f4766c5",
+   "2cc9d0cda347cb343aa3f23962c82a4b34100028bcc5f3eb8837b12ba51010ec",
+   "48e7e3cefffa62a8073451fccc32f7860725555bd9d6cf02fd54f0211f44d560",
+   "702831bca0fffbf15e38b6cbc12222b7be28ca570884af825e9e5adbea01dd8a",
+   "754009ba626fd19ed3de92d161aeb384be240d2f7765a8db3e922e2d3d52bb65",
+   "82869f47013033603f79ddd22354fc36b846744fc9d44118049effd8eee200c9",
+   "f15432f9a4d7627e68b04a0fbbd2bf9065e90cff3cc1a19cf126a7bf16f76c5f",
+   "81e0b798484029ca5fb8ed5ff1524fc546c3f72709b7b6e9f8a62ef218217763",
+   "05b8ed6bf3c87ec4ab49428a389eae50284661d39d8911a06f6de2b38c4a5399",
+   "5e62b2bc8aa778e446ae8352cb0d62ed9bf74a2378ed49a16c5da6f388853291",
+   "02516ac7882927e1333ba2acc9db186aa6758b6ececf531d6b441510f83959be",
+   "de05ab8eba552d734b8aae7ac5f3cefcf995301667a22574a85c9d8f06fa0456",
+   "3b579c146d6ac309fcc06f9ae321753b8012ee31207a4b59b709b87945a4dfa8",
+   "5b6718cce9e5bb697444fdd1be1d884fd79e24520b2946a75e9b6e39c3ede59c",
+   "eb1636b77c4960000be1b11606644879b76389ccbf9fb1ed1cda5466945ca6e0",
+   "86a9187dadbd5a29c0d3e9d4d3993fa311309029aa6391a49e2955b215603af0",
+   "725874d122b0669677fdb13c61730e2cf9b0b9bc1034fd946b5939269086a59a",
+   "8f9c28b7864915aebf02f13277a30799140230f0c6b286ca2c4bb44f550651d7",
+   "179d237ccc6b96a4f8e82b0276e962e90e4281eaa68463f08ca55dce04903665",
+   "1dad93b75d6147fe97f4ceaca9982130913615761cfef019d5f81a61357f8d4a",
+   "d50dbd881debd0fb135ee0362aa05c752d6cb0498346e1dd34992ff821da1710",
+   "c8215327062c5dc8f9e6c0a4e1cc9e6707732a7b63cfdb0f572ee96c9f953cd6",
+   "47abaf4ce62384febe02c669c554d537d9f04b1179ec57bd80f42218aea031be",
+   "b52749a3fa039a0820ba42a0a9b3ed9d42293b2a8e6bc4655bf9ecf7cd9d4929",
+   "6ee5470012e346d876d88dda1bbf9eddcff6ac5b4f885984432086ec44381591",
+   "843012082780f05b5152b8490d1eb290feefd8cd29ce1ded5e4ed71ff06bb96f",
+   "e3c32cf1073b86bbe4010c050907fd49549c42578cc3c8e7b5fe80b017ab7162",
+   "17372ee109cb22a92b5594930f66c4879bf67a380cb299a2747ea6aed12a6211",
+   "ba58afc01ada728694b3d1261f614f2e4d374fae93b192ce993dbb785f8b499c",
+   "fbfd6e1b1ea0c53fbbfe15add83e41435dcf842e15a3ba3312a675ad681e9f01"
+  ],
+  "edges": [
+   [
+    46,
+    57,
+    0.9425
+   ],
+   [
+    6,
+    23,
+    0.9265
+   ],
+   [
+    0,
+    1,
+    0.9171
+   ],
+   [
+    55,
+    57,
+    0.9152
+   ],
+   [
+    21,
+    23,
+    0.9139
+   ],
+   [
+    1,
+    28,
+    0.9042
+   ],
+   [
+    3,
+    6,
+    0.9012
+   ],
+   [
+    22,
+    51,
+    0.9003
+   ],
+   [
+    21,
+    31,
+    0.8962
+   ],
+   [
+    40,
+    46,
+    0.8924
+   ],
+   [
+    46,
+    52,
+    0.8918
+   ],
+   [
+    46,
+    55,
+    0.8903
+   ],
+   [
+    3,
+    23,
+    0.8898
+   ],
+   [
+    4,
+    28,
+    0.8898
+   ],
+   [
+    33,
+    40,
+    0.8896
+   ],
+   [
+    29,
+    48,
+    0.8886
+   ],
+   [
+    40,
+    57,
+    0.8868
+   ],
+   [
+    25,
+    57,
+    0.8862
+   ],
+   [
+    40,
+    55,
+    0.8838
+   ],
+   [
+    1,
+    4,
+    0.8837
+   ],
+   [
+    11,
+    17,
+    0.8829
+   ],
+   [
+    6,
+    21,
+    0.8821
+   ],
+   [
+    52,
+    57,
+    0.8775
+   ],
+   [
+    1,
+    2,
+    0.8774
+   ],
+   [
+    0,
+    28,
+    0.8768
+   ],
+   [
+    25,
+    55,
+    0.8745
+   ],
+   [
+    3,
+    21,
+    0.873
+   ],
+   [
+    33,
+    46,
+    0.8709
+   ],
+   [
+    33,
+    57,
+    0.8705
+   ],
+   [
+    25,
+    46,
+    0.8635
+   ],
+   [
+    23,
+    31,
+    0.8634
+   ],
+   [
+    27,
+    32,
+    0.8625
+   ],
+   [
+    25,
+    33,
+    0.8621
+   ],
+   [
+    17,
+    50,
+    0.8607
+   ],
+   [
+    2,
+    28,
+    0.8563
+   ],
+   [
+    41,
+    47,
+    0.8555
+   ],
+   [
+    1,
+    7,
+    0.8554
+   ],
+   [
+    25,
+    40,
+    0.8541
+   ],
+   [
+    15,
+    53,
+    0.8509
+   ],
+   [
+    2,
+    4,
+    0.8507
+   ],
+   [
+    23,
+    36,
+    0.8456
+   ],
+   [
+    0,
+    2,
+    0.8454
+   ],
+   [
+    0,
+    7,
+    0.8433
+   ],
+   [
+    11,
+    50,
+    0.8419
+   ],
+   [
+    33,
+    55,
+    0.8406
+   ],
+   [
+    3,
+    36,
+    0.839
+   ],
+   [
+    6,
+    31,
+    0.8389
+   ],
+   [
+    40,
+    48,
+    0.8381
+   ],
+   [
+    33,
+    45,
+    0.8379
+   ],
+   [
+    2,
+    7,
+    0.8375
+   ],
+   [
+    7,
+    28,
+    0.8301
+   ],
+   [
+    32,
+    49,
+    0.8296
+   ],
+   [
+    24,
+    25,
+    0.8292
+   ],
+   [
+    23,
+    40,
+    0.8287
+   ],
+   [
+    3,
+    16,
+    0.8273
+   ],
+   [
+    3,
+    31,
+    0.8268
+   ],
+   [
+    6,
+    36,
+    0.8268
+   ],
+   [
+    15,
+    46,
+    0.8264
+   ],
+   [
+    10,
+    44,
+    0.826
+   ],
+   [
+    45,
+    48,
+    0.824
+   ],
+   [
+    20,
+    33,
+    0.8237
+   ],
+   [
+    40,
+    45,
+    0.8222
+   ],
+   [
+    0,
+    4,
+    0.822
+   ],
+   [
+    24,
+    46,
+    0.8204
+   ],
+   [
+    29,
+    55,
+    0.8187
+   ],
+   [
+    20,
+    40,
+    0.8181
+   ],
+   [
+    31,
+    36,
+    0.8173
+   ],
+   [
+    3,
+    8,
+    0.8167
+   ],
+   [
+    45,
+    46,
+    0.8159
+   ],
+   [
+    24,
+    57,
+    0.8151
+   ],
+   [
+    1,
+    42,
+    0.815
+   ],
+   [
+    45,
+    52,
+    0.8141
+   ],
+   [
+    14,
+    26,
+    0.8123
+   ],
+   [
+    12,
+    59,
+    0.8122
+   ],
+   [
+    33,
+    48,
+    0.8107
+   ],
+   [
+    40,
+    52,
+    0.8107
+   ],
+   [
+    33,
+    36,
+    0.8097
+   ],
+   [
+    2,
+    42,
+    0.8092
+   ],
+   [
+    48,
+    55,
+    0.8091
+   ],
+   [
+    4,
+    7,
+    0.809
+   ],
+   [
+    34,
+    42,
+    0.8088
+   ],
+   [
+    52,
+    55,
+    0.8087
+   ],
+   [
+    46,
+    48,
+    0.8081
+   ],
+   [
+    43,
+    53,
+    0.808
+   ],
+   [
+    21,
+    36,
+    0.8076
+   ],
+   [
+    33,
+    52,
+    0.8071
+   ],
+   [
+    15,
+    40,
+    0.8057
+   ],
+   [
+    45,
+    57,
+    0.8053
+   ],
+   [
+    7,
+    42,
+    0.8049
+   ],
+   [
+    29,
+    40,
+    0.8048
+   ],
+   [
+    15,
+    57,
+    0.8041
+   ],
+   [
+    24,
+    33,
+    0.8041
+   ],
+   [
+    29,
+    45,
+    0.8041
+   ],
+   [
+    5,
+    23,
+    0.8039
+   ],
+   [
+    23,
+    57,
+    0.8032
+   ],
+   [
+    29,
+    56,
+    0.8025
+   ],
+   [
+    25,
+    52,
+    0.8023
+   ],
+   [
+    23,
+    33,
+    0.802
+   ],
+   [
+    48,
+    53,
+    0.8018
+   ],
+   [
+    11,
+    14,
+    0.8016
+   ],
+   [
+    2,
+    3,
+    0.8015
+   ],
+   [
+    29,
+    46,
+    0.8012
+   ],
+   [
+    11,
+    13,
+    0.8002
+   ],
+   [
+    11,
+    40,
+    0.8002
+   ],
+   [
+    24,
+    40,
+    0.7999
+   ],
+   [
+    11,
+    12,
+    0.7995
+   ],
+   [
+    48,
+    56,
+    0.7978
+   ],
+   [
+    20,
+    25,
+    0.7972
+   ],
+   [
+    11,
+    53,
+    0.7962
+   ],
+   [
+    48,
+    57,
+    0.7951
+   ],
+   [
+    21,
+    40,
+    0.794
+   ],
+   [
+    20,
+    46,
+    0.7935
+   ],
+   [
+    25,
+    48,
+    0.7927
+   ],
+   [
+    11,
+    49,
+    0.7925
+   ],
+   [
+    9,
+    23,
+    0.7924
+   ],
+   [
+    23,
+    25,
+    0.7924
+   ],
+   [
+    46,
+    47,
+    0.7924
+   ],
+   [
+    15,
+    33,
+    0.792
+   ],
+   [
+    27,
+    49,
+    0.7918
+   ],
+   [
+    14,
+    53,
+    0.7914
+   ]
+  ]
  }
 }

@@ -1,204 +1,72 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-13T08:26:35Z",
- "model": "google/gemini-flash-latest",
+ "generatedAt": "2026-12-13T18:23:20Z",
+ "model": "",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
   "date": "2026-12-13",
+  "title": "Regional wire brief",
+  "bottomLine": "Reuters attributed the 12 December claim of five operations in Saudi Arabia to the Houthis’ military spokesperson. Reuters reported no immediate Saudi comment.",
   "leadRefs": [
-   0,
-   4,
-   5,
-   6,
-   7
-  ],
-  "title": "Daily brief",
-  "bottomLine": "US officials asked shipowners and commodity traders during a meeting to send more tankers through the Strait of Hormuz. The Saudi-led coalition reported intercepting a Houthi drone over Riyadh after Houthi forces claimed renewed strikes inside Saudi Arabia.",
-  "onePara": "US officials asked shipowners and commodity traders during a meeting to send more tankers through the Strait of Hormuz. The Saudi-led coalition reported intercepting a Houthi drone over Riyadh after Houthi forces claimed renewed strikes inside Saudi Arabia.",
-  "keyJudgments": [
-   {
-    "t": "An armed stalemate remains the most probable regional trajectory at 48% (roughly even chance), as neither shipping harassment nor US blockade pressure has prompted a decisive shift.",
-    "conf": "moderate"
-   },
-   {
-    "t": "Shipping disruptions across the Strait of Hormuz and Gulf approaches are very likely to persist in the near term following reported projectile and mine strikes.",
-    "conf": "high"
-   },
-   {
-    "t": "Houthi attacks targeting Saudi Arabia are likely to continue following mutual strikes and evacuation warnings, keeping the probability of a Saudi-Houthi truce at 13% (unlikely).",
-    "conf": "moderate"
-   },
-   {
-    "t": "Domestic political friction in Israel is likely to complicate governance under Prime Minister Gadi Eisenkot as rival street rallies challenge the new administration.",
-    "conf": "moderate"
-   }
+   0
   ],
   "sections": [
    {
-    "h": "Maritime and Energy Disruptions",
+    "h": "What changed",
     "points": [
      {
-      "t": "US officials asked shipowners and commodity traders during a meeting to send more tankers through the Strait of Hormuz.",
+      "t": "Reuters attributed the 12 December claim of five operations in Saudi Arabia to the Houthis’ military spokesperson. Reuters reported no immediate Saudi comment.",
       "s": [
        0
       ]
      },
      {
-      "t": "Authorities in Iran shut down schools and government offices for the second time in a week due to worsening energy shortages, sparking student protests.",
+      "t": "Israel's new Foreign Minister Yair Lapid pledged Sunday to address his country's “catastrophic” handling of diplomacy, with the goal of restoring Israel's image abroad.",
       "s": [
-       1,
-       2,
+       1
+      ]
+     },
+     {
+      "t": "LONDON: A Palestinian administrative detainee in Israel’s Ofer Prison was shackled to his hospital bed in intensive care, even while sedated and on a ventilator.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "t": "Iran has closed government offices and banks and suspended in-person education as authorities seek to curb energy consumption amid a worsening crisis.",
+      "s": [
        3
       ]
      }
     ]
-   },
-   {
-    "h": "Yemen and Gulf Security",
-    "points": [
-     {
-      "t": "The Saudi-led coalition reported intercepting a Houthi drone over Riyadh after Houthi forces claimed renewed strikes inside Saudi Arabia.",
-      "s": [
-       4,
-       5,
-       6,
-       7
-      ]
-     },
-     {
-      "t": "The Houthi-run Saba news agency reported that 55 people were killed and 27 injured in Saudi strikes on a detention facility in Saada.",
-      "s": [
-       8
-      ]
-     },
-     {
-      "t": "Yemeni authorities reported that four people were killed in a Houthi strike targeting coastguards in Aden following an arms seizure.",
-      "s": [
-       9
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Israeli Political Transition and Gaza Hostilities",
-    "points": [
-     {
-      "t": "Thousands gathered in Tel Aviv for demonstrations for and against the new government, resulting in 16 arrests by police and ex-minister Itamar Ben-Gvir being sprayed by a water cannon.",
-      "s": [
-       10,
-       11,
-       12
-      ]
-     },
-     {
-      "t": "Israeli military strikes in Gaza resulted in casualties reported by emergency workers, and the IDF stated it killed eight Hamas operatives for violating a ceasefire.",
-      "s": [
-       13,
-       14,
-       15,
-       16
-      ]
-     }
-    ]
    }
-  ],
-  "gulf": [],
-  "implications": {
-   "investors": [
-    "Broadening attacks near the Strait of Hormuz and Fujairah anchorage elevate maritime insurance premiums and transit costs for Gulf crude exports.",
-    "Iran's recurring domestic energy shutdowns highlight operational vulnerability and domestic economic strain resulting from sanctions and blockades.",
-    "Persistent security exchanges across the Red Sea and Saudi commercial hubs sustain supply-chain uncertainty for regional logistics operators."
-   ],
-   "policy": [
-    "US requests for expanded Hormuz commercial traffic will require credible naval escorts or security assurances to overcome shipowner risk aversion.",
-    "Houthi evacuation threats directed at Riyadh and Jeddah increase pressure on Saudi air defense systems and diplomatic frameworks.",
-    "Allied partners, including Washington and Cairo, are positioning to influence the policy agenda of Israel's new government under Prime Minister Eisenkot."
-   ]
-  },
-  "watch": [
-   "Commercial tanker traffic volumes through the Strait of Hormuz following US transit requests.",
-   "Potential Houthi missile and drone launches targeting Riyadh's financial district or Jeddah port.",
-   "Further coalition airstrikes in Yemen following the reported casualties at the Saada facility.",
-   "Protests and political mobilization in Tel Aviv regarding Prime Minister Eisenkot's governing coalition.",
-   "Naval security incidents or IRGC activity near the Fujairah anchorage."
-  ],
-  "questions": [
-   "Will commercial tanker operators increase transits through the Strait of Hormuz following US government requests?",
-   "How will Saudi defense forces reposition assets to counter threatened Houthi strikes on Riyadh and Jeddah?",
-   "What specific terms will Prime Minister Eisenkot's government establish for continuing operations or negotiating a truce in Gaza?"
   ],
   "sources": [
    {
-    "t": "gCaptain: US Wants More Oil Tankers Through Strait Of Hormuz",
-    "url": "https://gcaptain.com/us-wants-more-oil-tankers-through-strait-of-hormuz/"
+    "t": "Reuters via The Times of Israel · Houthi spokesperson claims operations in Saudi Arabia",
+    "url": "https://www.timesofisrael.com/liveblog_entry/yemens-houthis-claim-attacks-on-jeddah-port-saudi-oil-pipeline/"
    },
    {
-    "t": "The Arab Weekly (via Google News): Iran announces shutdown to face gas shortages, sparks student protests",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQODNDVWdxU2FNeHNXSUZOOFpOMHVDa3hFRjItWEVvb3VNeDhvQ1ZseVJQZmlsZVM4UkJyUnNEdUxpTEFTeG9Hd1R0dXVmVHdLbVJGMmM3VGZTa1d5TzhFY1JKZFhlbWNYazNSQzRMZFlTUTBwOExfazFWbjdNb1hKQnB5WTNmeDF3LVo5akJFRjVvX214cDA0?oc=5"
+    "t": "France 24 · New Israel FM vows to restore diplomatic relations and address Palestinian suffering",
+    "url": "https://www.france24.com/en/middle-east/20261213-new-israel-fm-vows-to-address-palestinian-suffering-and-restore-diplomatic-relations"
    },
    {
-    "t": "Gulf News: War-hit Iran battles worsening energy crisis as winter cold grips the country",
-    "url": "https://gulfnews.com/world/mena/war-hit-iran-battles-worsening-energy-crisis-as-winter-cold-grips-the-country-1.500781659"
+    "t": "Arab News · Palestinian detainee shackled to ICU bed despite doctors’ warnings, rights group says",
+    "url": "https://www.arabnews.com/middle-east/palestinian-detainee-shackled-to-icu-bed-despite-doctors-warnings-rights-group-says-3016342"
    },
    {
-    "t": "Al Jazeera English: Iran shuts down schools, offices as energy shortage bites",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites?traffic_source=rss"
-   },
-   {
-    "t": "Khaleej Times: Saudi-led coalition says intercepted Houthi drone in Riyadh",
-    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-13-2026"
-   },
-   {
-    "t": "France 24: Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen",
-    "url": "https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen"
-   },
-   {
-    "t": "Gulf News: Middle East conflict: IRGC warns US after downing another drone, Houthis claim Saudi attacks",
-    "url": "https://gulfnews.com/world/gulf/middle-east-conflict-irgc-warns-us-after-downing-another-drone-houthis-claim-saudi-attacks-1.500781835"
-   },
-   {
-    "t": "Gulf News: UAE residents' update: Houthi missiles at Riyadh, tanker hit near Hormuz and EU-GCC talks",
-    "url": "https://gulfnews.com/uae/uae-residents-update-houthi-missiles-at-riyadh-tanker-hit-near-hormuz-and-eu-gcc-talks-1.500781503"
-   },
-   {
-    "t": "Al-Monitor: Houthi-run news agency reports 55 killed in Saudi strikes on Yemen",
-    "url": "https://www.al-monitor.com/originals/2026/12/houthi-run-news-agency-reports-55-killed-saudi-strikes-yemen"
-   },
-   {
-    "t": "Al-Monitor: Yemeni authorities say four killed in Houthi strike on Aden coastguards after arms seizure",
-    "url": "https://www.al-monitor.com/originals/2026/12/yemeni-authorities-say-four-killed-houthi-strike-aden-coastguards-after-arms"
-   },
-   {
-    "t": "Al-Monitor: Thousands join Tel Aviv rallies for and against new Israeli government",
-    "url": "https://www.al-monitor.com/originals/2026/12/thousands-join-tel-aviv-rallies-and-against-new-israeli-government"
-   },
-   {
-    "t": "AP News (via Google News): Protest against Israel’s new government leads to arrests, and more Mideast news",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObVA0M21rakJyU2JJd3hyd093QWVMZGtTWmVldGxXbkIzNVl3blMyczhULXpWQkNDcW5fd3dwdWoyWkN1YXIxM2taLVVKNk1sNjMzZzltNWpFR0wyS1JLN2dfZVgtUVZlRWp5LWN6SkgtenVFMEtkUTNqSU54MHFvbXZ4QUgtTmI0LXFnQg?oc=5"
-   },
-   {
-    "t": "Al Jazeera English: Ben-Gvir sprayed by water cannon during anti-Eisenkot protest",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/ben-gvir-sprayed-by-water-cannon-during-anti-eisenkot-protest?traffic_source=rss"
-   },
-   {
-    "t": "Reuters (via Google News): Palestinian basketball player among 10 killed in Israeli strikes in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPejM5ZXEweEVCZTQtQXhlZ2o0ZmpjeUhSUlZWeGh6aGtjLVJKTldZeWdWZE9yTGE3T0lVOE54UC00WlkwbThzRFhyNENnb29kODFuT1NraXJUZzkyRGtxZGNTbHZlWmdhZ3djN1dmWkxKQ2pod0M0d0tuWUZoYVB1NndPck1nNlctQWpPcGtNU2hMLUZSNDE1NTE1Rmdnb0Mwb29lb0cxU1hwb2xjZWRwTXF0RkY0Y0J3LTVORw?oc=5"
-   },
-   {
-    "t": "The Guardian: Baby delivered by C-section in Gaza after mother killed in Israeli strike – video",
-    "url": "https://www.theguardian.com/world/video/2026/dec/12/baby-delivered-by-c-section-in-gaza-after-mother-killed-in-israeli-strike-video"
-   },
-   {
-    "t": "The Jerusalem Post (via Google News): IDF kills eight Hamas operatives in Gaza, accuses them of violating ceasefire",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE02bXBZYzlDQUUya1ZKMW5jVXBSeEF2aDJTNlhSOTkwekRCQXZmNWNWM3d1U0NuQUo3Z1BVOGh3YjE1ekZRTGNLcHlPVy1qajd6cW4xQTdyUE40VzJxcG14cktrRnJxYzNwMGpobGhB?oc=5"
-   },
-   {
-    "t": "Al-Monitor: Israeli strikes kill four in Gaza: emergency workers",
-    "url": "https://www.al-monitor.com/originals/2026/12/israeli-strikes-kill-four-gaza-emergency-workers"
+    "t": "The New Arab · Iran suspends classes, shuts offices as energy crisis worsens",
+    "url": "https://www.newarab.com/news/iran-suspends-classes-shuts-offices-energy-crisis-worsens"
    }
-  ]
+  ],
+  "onePara": "",
+  "gulf": [],
+  "watch": [],
+  "questions": [],
+  "keyJudgments": [],
+  "implications": {}
  },
- "note": "AI-drafted from public reporting. Check the linked sources."
+ "note": "Source-attributed wire updates."
 }
