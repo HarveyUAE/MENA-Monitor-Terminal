@@ -13,6 +13,18 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); };
   var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return "x"; } };
   var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  var SAVED = "menaSavedViews.v1", MAX_SAVED = 8;
+  var saved = function () {
+    try { var v = JSON.parse(localStorage.getItem(SAVED)); return Array.isArray(v) ? v.filter(function (x) { return x && typeof x.name === "string" && /^#[\w\-./,%]*$/.test(x.hash || ""); }).slice(0, MAX_SAVED) : []; } catch (e) { return []; }
+  };
+  var putSaved = function (list) { try { localStorage.setItem(SAVED, JSON.stringify(list.slice(0, MAX_SAVED))); } catch (e) {} };
+  var savedHtml = function () {
+    var list = saved();
+    return (list.length ? '<ul class="sv-saved">' + list.map(function (v, i) {
+      return '<li><a href="' + esc(v.hash) + '" data-sv="saved">' + esc(v.name) + '</a><button type="button" class="sv-del" data-del="' + i + '" aria-label="Delete saved view ' + esc(v.name) + '">✕</button></li>';
+    }).join("") + "</ul>" : '<p class="sv-empty">No saved views yet. Open any page, map view or country, then save it here.</p>') +
+      '<form class="sv-save" id="svSaveForm"><input id="svName" type="text" maxlength="40" placeholder="Name this view" aria-label="Name for the saved view" autocomplete="off"><button type="submit" class="btn sm"' + (list.length >= MAX_SAVED ? " disabled" : "") + '>Save current view</button></form>';
+  };
   var dlg;
   function build() {
     if (dlg) return dlg;
@@ -21,10 +33,24 @@
     dlg.setAttribute("aria-labelledby", "svTitle");
     dlg.innerHTML = '<p class="sv-kicker">Start with a view</p><h2 id="svTitle">What do you want to watch?</h2><ul class="sv-list">' +
       VIEWS.map(function (v) { return '<li><a href="' + v[2] + '" data-sv="' + esc(v[0]) + '"><b>' + esc(v[0]) + '</b><span>' + esc(v[1]) + '</span></a></li>'; }).join("") +
-      '</ul><p class="sv-kicker">Quick country brief</p><div class="sv-chips">' +
+      '</ul><p class="sv-kicker">Saved views</p><div id="svSaved"></div><p class="sv-kicker">Quick country brief</p><div class="sv-chips">' +
       CHIPS.map(function (c) { return '<a href="#scorecards/' + c[1] + '" data-sv="' + esc(c[0]) + '">' + esc(c[0]) + '</a>'; }).join("") +
       '</div><div class="sv-foot"><button type="button" class="btn sm" id="svArrange" title="Reorder, resize, add or remove the Today desk panels">Arrange panels</button><button type="button" class="btn sm" id="svKeep">Keep default view</button></div>';
     document.body.appendChild(dlg);
+    var refresh = function () { dlg.querySelector("#svSaved").innerHTML = savedHtml(); };
+    dlg.refreshSaved = refresh; refresh();
+    dlg.addEventListener("submit", function (e) {
+      if (e.target.id !== "svSaveForm") return;
+      e.preventDefault();
+      var name = dlg.querySelector("#svName").value.trim() || document.title.replace(/\s*[·|\-–].*$/, "") || "Saved view";
+      var list = saved().filter(function (v) { return v.hash !== location.hash; });
+      list.unshift({name: name.slice(0, 40), hash: location.hash || "#overview"});
+      putSaved(list); refresh();
+    });
+    dlg.addEventListener("click", function (e) {
+      var d = e.target.closest("[data-del]"); if (!d) return;
+      var list = saved(); list.splice(Number(d.dataset.del), 1); putSaved(list); refresh();
+    });
     dlg.addEventListener("click", function (e) {
       if (e.target.closest("#svArrange")) {
         set("default"); dlg.close(); location.hash = "overview";
@@ -37,11 +63,11 @@
       }
       if (e.target === dlg || e.target.closest("#svKeep")) { set("default"); dlg.close(); return; }
       var a = e.target.closest("[data-sv]");
-      if (a) { set(a.getAttribute("href")); dlg.close(); }
+      if (a) { if (a.dataset.sv !== "saved") set(a.getAttribute("href")); dlg.close(); }
     });
     return dlg;
   }
-  function open() { var d = build(); if (!d.open) d.showModal(); }
+  function open() { var d = build(); if (d.refreshSaved) d.refreshSaved(); if (!d.open) d.showModal(); }
   function addButton() {
     var host = document.querySelector(".terminal-actions");
     if (!host || document.getElementById("openViews")) return;

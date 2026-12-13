@@ -16,6 +16,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Cmd/Ctrl-K search | Cmd/Ctrl-K and `/` command bar, with a command language | Already had |
 | Footer news-coverage status | Footer line: coverage state, feeds usable, stories | Added |
 | Mobile bottom tab bar | Today, Map, Search, Alerts, More (phones only) | Added |
+| Workspace tabs ("Main +") | Saved views: name and keep up to eight pages, map views or countries in the Views dialog (stored in the browser, no account) | Added |
 | Rearrangeable panels | Arrange panels: reorder, resize, add, remove, drag; now reachable from **Views** | Already had, surfaced |
 | Shareable URL state | Map view, window and preset are in the URL hash | Already had |
 | AI world brief with citations | "The Gulf in 60 seconds" and the daily brief, with sources | Already had |
@@ -28,7 +29,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
   global layers would dilute it and the sources are not reviewed here.
 - **Sibling monitors** (tech, finance, commodity, energy, good news).
 - **Pro tier, sign-in, saved cloud layouts, email and Slack briefs, MCP/REST API.**
-- **Workspace tabs ("Main +"), Focus mode, Mission/Analyst:** not built. They depend on accounts or paid models.
+- **Focus mode and Mission/Analyst:** not built. They depend on accounts or paid models. Saved views stand in for workspace tabs and live only in the browser.
 
 ## Where this site goes further
 

@@ -557,3 +557,12 @@ html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--fon
 .sv-chips a{padding:5px 11px;border:1px solid var(--line,#24344a);border-radius:999px;color:inherit;text-decoration:none;font-size:.82rem}
 .sv-chips a:hover{border-color:#19d3a2}
 .sv-foot{display:flex;justify-content:flex-end;gap:8px}
+.sv-saved{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.sv-saved li{display:flex;align-items:center;gap:6px}
+.sv-saved a{flex:1;padding:7px 10px;border:1px solid var(--line,#24344a);border-radius:4px;color:inherit;text-decoration:none;font-size:.85rem}
+.sv-saved a:hover{border-color:#19d3a2}
+.sv-del{background:none;border:0;color:var(--mute,#8aa0b5);cursor:pointer;padding:6px}
+.sv-del:hover,.sv-del:focus-visible{color:#e5484d;outline:none}
+.sv-empty{margin:8px 0;font-size:.8rem;color:var(--mute,#8aa0b5)}
+.sv-save{display:flex;gap:6px;margin:8px 0 14px}
+.sv-save input{flex:1;min-width:0;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line,#24344a);border-radius:4px;font:inherit}
