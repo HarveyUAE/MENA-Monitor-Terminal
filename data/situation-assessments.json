@@ -1554,6 +1554,42 @@
     },
     "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
    }
+  },
+  "12ffbb0f5185d98845d5": {
+   "evidenceVersion": "eafc48a1840fcf2e5957",
+   "generatedAt": "2026-12-13T10:18:26Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reported that more tankers hit mines, a Houthi drone was downed near Riyadh, and fighting in Yemen killed two people in Houthi-held Hodeidah and four in government-held Aden.",
+    "refs": [
+     "226965629a558cf9b8ab"
+    ]
+   },
+   "why": {
+    "text": "Reports of tankers striking mines and aerial threats near Riyadh could indicate elevated operational hazards for commercial navigation and energy infrastructure in the region.",
+    "refs": [
+     "226965629a558cf9b8ab"
+    ]
+   },
+   "watch": {
+    "text": "Watch for verified maritime security advisories regarding naval mine locations and official confirmations concerning drone intercepts over Saudi territory.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "13 Dec 2026",
+    "countries": [
+     "SA",
+     "YE"
+    ],
+    "note": {
+     "text": "The reported downing of a Houthi drone near Riyadh relates directly to monitoring Houthi strikes on Saudi territory (226965629a558cf9b8ab).",
+     "refs": [
+      "226965629a558cf9b8ab"
+     ]
+    },
+    "indicator": "Houthi strikes on Saudi territory"
+   }
   }
  }
 }

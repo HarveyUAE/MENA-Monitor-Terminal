@@ -1,87 +1,93 @@
 {
  "version": 1,
- "generatedAt": "2026-12-13T08:26:35Z",
- "expiresAt": "2026-12-13T11:26:35Z",
+ "generatedAt": "2026-12-13T10:18:26Z",
+ "expiresAt": "2026-12-13T13:18:26Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Leadership Change and Regional Security Outreach",
+   "headline": "Iran Pursues Libya Ties to Access Regional Markets Amid Economic Pressure",
    "what": {
-    "text": "Middle East Eye reports the Palestinian Authority is ready to discuss security with Israel's new Eisenkot government, while Jordan News reports 11 Palestinians died in Gaza on the cabinet's second day.",
+    "text": "Iran's Araghchi visited Libya to strengthen ties, with Tehran eyeing the country as a gateway to Mediterranean and African markets, per The National and IRNA.",
     "refs": [
      2,
-     1
+     0
     ]
    },
    "why": {
-    "text": "If direct security contacts occur, diplomatic engagement could shift, though ongoing casualties in Gaza and domestic protests reported by Egypt Independent could limit the scope of dialogue.",
+    "text": "If diplomatic efforts expand trade corridors, new Mediterranean links could mitigate domestic pressures stemming from US economic blockade measures noted by Iran International.",
     "refs": [
      2,
-     0
+     5
     ]
    },
    "watch": {
-    "text": "Statements from Israeli and Palestinian officials confirming bilateral talks, alongside public assembly counts or political opposition rallies in Tel Aviv.",
+    "text": "Bilateral trade pacts or official communiqués released by Iranian and Libyan authorities following ministerial talks, as reported by IRNA and The National.",
     "refs": [
-     2,
-     0
+     0,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Iraq and Turkey Reach 750,000 bpd Ceyhan Oil Export Deal",
+   "headline": "Strait of Hormuz Tanker Mine Incidents Threaten Gulf Maritime Transit",
    "what": {
-    "text": "Rudaw reports Iraq and Turkey signed an accord to transport 750,000 bpd of oil via Ceyhan Port, while Hurriyet Daily News reports international crude oil prices fell as wider conflict fears eased.",
+    "text": "Iran reported that three tankers struck naval mines in the Strait of Hormuz and three more were on fire, according to Arab News and Anadolu Agency.",
     "refs": [
-     4,
-     3
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If northern pipeline operations resume at reported volumes, crude availability at Mediterranean terminals could expand, potentially easing regional supply bottlenecks despite security volatility.",
+    "text": "If shipping routes through the strait remain vulnerable to mine detonations, commercial vessel transit could face operational halts and increased maritime insurance costs.",
     "refs": [
-     4,
-     3
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Notices from Iraqi and Turkish energy authorities confirming pumping resumption schedules and operational flow rates at Ceyhan terminal.",
+    "text": "Security advisories or measures emerging from IMO talks in London on counter-drone tools, piracy and maritime security, reported by Ahram Online.",
     "refs": [
-     4
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.egyptindependent.com/israelis-hail-miracle-at-hostages-square-rally-after-eisenkot-unseats-netanyahu/",
-   "title": "Israelis hail ‘miracle’ at Hostages Square rally after Eisenkot unseats Netanyahu",
-   "publisher": "Egypt Independent",
-   "publishedAt": "2026-12-13T08:03:30Z"
+   "url": "https://en.irna.ir/news/86348493/Iran-eyes-Libya-as-gateway-to-Mediterranean-African-markets",
+   "title": "Iran eyes Libya as gateway to Mediterranean, African markets: Ambassador",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-13T10:07:12Z"
   },
   {
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/11-Palestinians-Martyred-in-Gaza-on-Second-Day-of-Eisenkot-Government-59989",
-   "title": "11 Palestinians Martyred in Gaza on Second Day of Eisenkot Government",
-   "publisher": "Jordan News",
-   "publishedAt": "2026-12-13T07:50:26Z"
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcEdOZzVRTFFLeVNscmJnWG1LV2w3Y2h6cXBjaThNT0tBOS1jb0hVRVUyaFVtVTU0bjdWYnNDQzRmS2R1ZFl0bm9GNEpXb2JmWWdYSGN5alR5Y0R6ckJHT0ZRVXROOGgxSEJEaGh4MHhYNUtMbUpPZ0tLemtrRzMwbjlRZnRBWDBReVFjN290WnpWeU5GS09VMlNNbHN6OEhtTUptVkJTYw?oc=5",
+   "title": "Iran says three tankers hit naval mines in Strait of Hormuz",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-13T09:55:17Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pa-ready-discuss-security-stability-eisenkot-government-official-says",
-   "title": "PA ready to discuss security, stability with Eisenkot government, official says",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-13T07:38:19Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/13/irans-araghchi-visits-libya-to-boost-ties-amid-mounting-economic-pressure/",
+   "title": "Iran's Araghchi visits Libya to boost ties amid mounting economic pressure",
+   "publisher": "The National",
+   "publishedAt": "2026-12-13T09:25:10Z"
   },
   {
-   "url": "https://www.hurriyetdailynews.com/oil-prices-fall-as-fears-of-wider-war-ease-230478",
-   "title": "Oil prices fall as fears of wider war ease",
-   "publisher": "Hurriyet Daily News",
-   "publishedAt": "2026-12-13T07:13:07Z"
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMkFhdDJfOGxMLWw4bTlNQkRuXzVLTjJfbDY2UXJzelRRRHhFY2R3MUJ5R3NVTjZTT25QdjU1SFJicjZlVjRyTldTd1lUWE5pQy1ObWZZOExIV3RhWTd1bF9vSG1JTlVzRDlobFVkZkVPMlJZMmNiak16Z0l5anNKMjJtWVRqY0xKX0Q1WkUwd3ptdzhwWmNOMWJ1aGJ4b3ByQmNFa3FWZ3JUWHhCc0xJYXlfOGR1MHhhNFN1bHhaRlhKZ01KQWRXTDVLc2tVQQ?oc=5",
+   "title": "Egypt to join IMO talks on counter-drone technologies, piracy and maritime security in London",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-13T08:59:50Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYV9sLWNJSk5fNE9UNTluTkdjMUZhVXdiSjJJWjBFdVphM1A1cGlIdk45WlVTZEx1bkVYVWVTcExFWnloQjRCOF9zVFZQaEFreHUwZzdIclV4QkZodlpsVFMwMk9tTW1xSUVHSUMxd2JOTU1CTXZfeGlZck9qQnJtd2hpWllXNlVQWkxaT182Uy1ScEktZFZmbUtqWUgwLWxRbnFLQU10WXhLdUxQNVpXZkVqUEdPS2FXWWUybDNpX1RneEQxN2xhbGZ5WQ?oc=5",
-   "title": "Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-13T03:56:39Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-3-oil-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz/4157283",
+   "title": "Iran says 3 more tankers on fire after hitting mines in Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-13T08:45:38Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612110878",
+   "title": "China offers Iran a lifeline but no escape from US blockade",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-13T08:32:02Z"
   }
  ]
 }
