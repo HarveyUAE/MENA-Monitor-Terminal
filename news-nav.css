@@ -70,3 +70,16 @@ html.term .wire-stream #feed .quick-story{display:inline-flex;align-items:center
 .report-background small{color:var(--mute);display:block;overflow-wrap:anywhere}
 .report-background>a{display:inline-block;margin:8px 0 2px;font-size:var(--fs-sm)}
 @media(max-width:760px){.report-background summary{padding-block:6px}}
+html.term .meta a:is(.publisher-link,.wire-full),.wire-report button,.publisher-link [aria-hidden]{color:var(--data)}
+html.term a:is(.publisher-link,.wire-full):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.wire-report{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px;font:500 13px/1.45 var(--font-reading);overflow-wrap:anywhere}
+.wire-report a{color:var(--ink)}
+.wire-report button{border:0;padding:8px}
+html.term #feed .wire-sources summary{line-height:1.55;padding-block:6px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .wire-report{padding:8px}
+ .wire-report button{min-height:44px}
+ html.term .meta a:is(.publisher-link,.wire-full){display:inline-flex;gap:3px;align-items:center;min-height:32px}
+}
+html.term #feed[data-news-mode=live]>.item a.t.publisher-link{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+html.term .publisher-link svg{display:inline-block;vertical-align:baseline;flex-shrink:0}
