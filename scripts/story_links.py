@@ -61,7 +61,11 @@ def link_events(events, items, now, cache=None):
     groups, edges = [], {}
     if cache and 0 <= now.timestamp()-cache["at"] < 7200:
         keys = cache["keys"]
-        edges = {frozenset((keys[i],keys[j])):s for i,j,s in cache["edges"]}
+        cutoff = .78 if cache["model"] == "gemini-embedding-2" else .60
+        for i,j,score in cache["edges"]:
+            if not (0 <= i < j < len(keys) and cutoff <= score <= 1):
+                raise ValueError("Invalid saved similarity")
+            edges[frozenset((keys[i],keys[j]))] = score
     gaz = load_gazetteer()
     candidates = []
     for e in events:
@@ -95,7 +99,7 @@ def link_events(events, items, now, cache=None):
         details = common - GENERIC_TOKENS - {
             "for","his","her","its","near","latest","minister","foreign","first","years",
             "claim","say","hit","strike","attack","kill","deadly","gaza","strait","hormuz",
-            "houthi","arabia","palestine","new","dead","continue","report","following"
+            "houthi","arabia","palestine","new","dead","continue","report","following","detainee","prisoner","civilian","victim","people"
         }
         if not details:
             return False
@@ -121,5 +125,6 @@ def link_events(events, items, now, cache=None):
         if len(group)>1:
             for e,*_ in group:
                 e["relatedEvents"]=[peer[0]["key"] for peer in group if peer[0] is not e]
-    return {"method":cache["model"] if edges else "lexical",
+    linked_pairs = sum(frozenset((a[-1],b[-1])) in edges for g in groups for a,b in combinations(g,2))
+    return {"method":cache["model"] if linked_pairs else "lexical", "modelPairs":linked_pairs,
             "groups":sum(len(g)>1 for g in groups), "linked":sum(len(g) for g in groups if len(g)>1)}
