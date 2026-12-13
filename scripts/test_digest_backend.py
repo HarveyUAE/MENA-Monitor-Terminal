@@ -241,3 +241,23 @@ def test_survivor_features_are_not_new_incidents():
         assert f.severity_of(title, "Hundreds killed in the original incident") <= 2
     assert f.digest_eligible({"title": "Beirut theatre evacuated after explosion"})
     assert f.digest_eligible({"title": "Survivors tell their stories as rescue operations continue"})
+
+
+def test_shared_provider_outage_stops_fanout_without_losing_direct_feeds(monkeypatch):
+    feeds = [("GN", f.G + str(i), "aggregator", None) for i in range(10)]
+    monkeypatch.setattr(f, "FEEDS", [*feeds, FEED])
+    hits = []
+    def outage(feed, cache):
+        hits.append(feed)
+        return (feed, [], "") if feed == FEED else (feed, None, "<HTTPError 503: 'Service Unavailable'>")
+    monkeypatch.setattr(f, "get", outage)
+    health = {}
+    _, reached, tried = f.collect(NOW, health)
+    assert (reached, tried) == (1, 5)
+    assert len(hits) == 5 and FEED in hits
+    skipped = [h for h in health.values() if h["status"] == "deferred"]
+    assert len(skipped) == 6 and all(not h.get("fails") for h in skipped)
+    monkeypatch.setattr(f, "get", lambda feed, cache: (feed, [], ""))
+    _, reached, tried = f.collect(NOW + timedelta(minutes=15), health)
+    assert reached == tried == 11
+    assert all(h["status"] == "empty" for h in health.values())
