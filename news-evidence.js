@@ -35,10 +35,17 @@
   function eventUpdates(group, event, focusedReport) {
     if (!event?.eventId || !hash(event.evidenceRevision) || !Array.isArray(event.evidenceSources)) return [];
     const versions = new Map(event.evidenceSources.filter(pair=>Array.isArray(pair)&&pair.length===2));
-    const focused = focusedReport && recordTitle(focusedReport.title)!==recordTitle(event.title);
+    const displayed = recordTitle(focusedReport?.title || event.title);
+    const eventLead = displayed === recordTitle(event.title);
+    function matchesDisplay(row) {
+      if (update(row).kind==="reviewed-claim" && eventLead) return true;
+      if (displayed && recordTitle(row.title)!==displayed) return false;
+      if (!focusedReport?.url) return true;
+      return row.sourceId===focusedReport.sourceId && recordUrl(row.url)===recordUrl(focusedReport.url);
+    }
     const valid = group.filter(row => row.eventKey === event.key && row.eventId === event.eventId
       && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row)
-      && (!focused || row.sourceId===focusedReport.sourceId && recordUrl(row.url)===recordUrl(focusedReport.url)));
+      && matchesDisplay(row));
     const seen = new Set();
     return valid.sort((a, b) => Number(update(b).kind==="reviewed-claim")-Number(update(a).kind==="reviewed-claim")
       || Date.parse(b.t) - Date.parse(a.t)).filter(row => {
@@ -48,7 +55,7 @@
       return true;
     }).slice(0, 2);
   }
-  function visibleEventUpdate(group, event, activeUpdate) {
+  function visibleEventUpdate(group, event, activeUpdate, lead) {
     // Outside the ranked digest, a single report can show its own current excerpt.
     // Never attach it to another headline or bypass a mismatched event manifest.
     if (!event && group.length === 1) {
@@ -56,7 +63,7 @@
       if (row.eventKey && !row.eventId && !row.evidenceRevision &&
           update(row)?.kind === "publisher-excerpt" && activeUpdate(row)) return row;
     }
-    return eventUpdates(group, event).find(activeUpdate) || null;
+    return eventUpdates(group, event, lead).find(activeUpdate) || null;
   }
 
   function recordUrl(value) {

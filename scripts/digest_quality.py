@@ -43,6 +43,14 @@ def signatures(title):
         name = partner[1].casefold()
         facts["counterparty"] = ACTOR_ALIASES.get(name, name)
     lower = title.casefold()
+    # Split differently described incidents even when the location, actors
+    # and timing match. Mixed headlines do not establish either subtype.
+    incident_types = [key for key, pattern in (
+        ("drone", r"\b(?:drones?|uavs?)\b"),
+        ("missile", r"\bmissiles?\b"),
+    ) if re.search(pattern, lower)]
+    if len(incident_types) == 1 and re.search(r"\b(?:intercept\w*|down(?:s|ed)?|shoots? down|shot down|attacks?|strikes?|fires?|fired)\b", lower):
+        facts["incident-type"] = incident_types[0]
     if re.search(r"\b(?:tankers?|vessels?|ships?)\b", lower):
         if re.search(r"\b(?:struck|hit|targeted|projectile|collision|attacked|damaged)\b", lower):
             facts["shipping-context"] = "incident"

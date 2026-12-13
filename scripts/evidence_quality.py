@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import datetime, time, timedelta, timezone
 
 from fetch_feeds import to_utc
-from news_evidence import citations
+from news_evidence import citations, lead_identity
 
 DUBAI = timezone(timedelta(hours=4))
 INTERVAL = timedelta(minutes=15)
@@ -17,10 +17,14 @@ def ranked(feed):
 
 def claims_by_event(feed):
     claims = defaultdict(list)
+    titles = {e["key"]: e.get("title") for e in feed.get("events", [])}
     for row in feed.get("items", []):
         claim = row.get("approvedUpdate")
         key = row.get("eventKey")
         if isinstance(claim, dict) and key and claim.get("sourceVersion") == row.get("sourceVersion"):
+            if (claim.get("kind") == "publisher-excerpt" and titles.get(key)
+                    and lead_identity(row.get("title")) != lead_identity(titles[key])):
+                continue
             claims[key].append(claim)
     return claims
 
