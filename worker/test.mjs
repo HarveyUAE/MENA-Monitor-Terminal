@@ -673,3 +673,67 @@ test("Atom uses the article link and issue date ahead of the edit clock",()=>{
   assert.equal(entry.link,"https://x/story");
   assert.equal(entry.date,"2026-12-10");
 });
+
+test("shared collector coordinates cold reads, persists across restarts and expires failed editions", async t => {
+  await settle();
+  store.clear(); calls.length = 0;
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  const disk = new Map();
+  const state = {waitUntil:ctx.waitUntil, storage:{
+    get: async key => Array.isArray(key) ? new Map(key.map(k => [k,disk.get(k)])) : disk.get(key),
+    put: async record => Object.entries(structuredClone(record)).forEach(([k,v]) => disk.set(k,v)),
+  }};
+  let obj = new mod.NewsWire(state);
+  const read = (path = "read") => obj.fetch(new Request("https://wire.internal/" + path));
+  const healthy = url => url.includes("feed.json") ? Response.json({items:[]}) :
+    new Response(RSS(Array.from({length:12},(_,i) =>
+      `<item><title>Saudi Arabia and Iran hold talks in Riyadh</title><link>https://example.org/${calls.length}/${i}</link><pubDate>${iso(1)}</pubDate></item>`)),{headers:{etag:'"v1"'}});
+  upstreamReply = healthy;
+  const editions = await Promise.all(Array.from({length:10},async () => (await read()).json()));
+  assert.equal(calls.length,WIRE_FEEDS.length + 1);
+  assert.ok(editions.every(x => x.collection.sequence === 1 && !x.collection.stale && x.count));
+  assert.ok(disk.get("parts") > 1);
+  obj = new mod.NewsWire(state);
+  assert.deepEqual(await (await read()).json(), editions[0]);
+  assert.equal(calls.length,WIRE_FEEDS.length + 1);
+  const shared = {...env, NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:url=>obj.fetch(new Request(url))})}};
+  await get("/wire",shared);
+  await settle();
+  const url = editions[0].items[0].url;
+  const held = await (await get("/wire",{...shared,MENA_HELD_NEWS_URLS:JSON.stringify([url])})).json();
+  assert.ok(!held.items.some(x => x.url === url));
+  now += 180000;
+  upstreamReply = () => new Response("",{status:503});
+  const stale = await (await read("refresh")).json();
+  assert.equal(stale.generatedAt,editions[0].generatedAt);
+  assert.equal(stale.collection.stale,true);
+  assert.equal(stale.collection.attemptedReachable,0);
+  obj = new mod.NewsWire(state);
+  now += 180000;
+  calls.length = 0;
+  await read("refresh");
+  assert.equal(calls.length,1,"failed publishers stay on cooldown after restart");
+  now += 600000;
+  assert.equal((await read("refresh")).status,503);
+  now += 3600001;
+  upstreamReply = healthy;
+  assert.equal((await (await read("refresh")).json()).collection.stale,false);
+});
+
+test("three minute collector schedule preserves quarter-hour dispatch", async () => {
+  calls.length = 0;
+  let runs = 0;
+  const cfg = {...env,REFRESH_WORKFLOWS:"a.yml,b.yml",NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:async url=>{
+    assert.equal(url,"https://wire.internal/refresh");
+    runs++;
+    return Response.json({});
+  }})}};
+  upstreamReply = () => new Response(null,{status:204});
+  for (const minute of [3,6,9,12,15]) {
+    await worker.scheduled({scheduledTime:Date.UTC(2026,11,13,12,minute)},cfg,ctx);
+    await settle();
+    assert.equal(calls.length,minute === 15 ? 3 : 0);
+  }
+  assert.equal(runs,5);
+});

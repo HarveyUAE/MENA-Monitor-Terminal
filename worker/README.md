@@ -1,12 +1,16 @@
 # MENA desk edge worker
 
-One free Cloudflare Worker that does four jobs for the terminal:
+Production uses the Worker and one SQLite-backed NewsWire Durable Object. Deploy with Wrangler or the repository workflow to apply the binding and migration. The dashboard-only setup below uses the older per-location cache.
+
+Every three minutes the scheduler wakes the same collector for all regions. It saves feed validators, retry deadlines and the accepted edition together. Concurrent readers share one run. Reads can also trigger refresh after 150 seconds. The edge caches stable results for 30 seconds. A failed collection keeps the previous edition for up to 15 minutes from generation, then returns 503. Check /wire collection.sequence, attemptedReachable and stale alongside the original generatedAt. A sequence counts attempts, including unsuccessful ones.
+
+Worker routes
 
 | Job | Route | Needs |
 |---|---|---|
 | Runs the headline and situation refreshes every 15 minutes, because GitHub's own scheduler skips many runs | cron | `GITHUB_TOKEN` |
 | Live **Ask the desk** on the public site, answered by Gemini and streamed | `POST /ask` | `GEMINI_API_KEY` |
-| Live headlines between the 15-minute full checks: ~30 fast feeds, filtered like the main wire, cached 150 seconds; failing feeds rest 5 to 60 minutes | `/wire` | nothing |
+| Live headlines between the 15-minute full checks: ~30 fast feeds, filtered like the main wire, shared across regions; failing feeds rest 5 to 60 minutes | `/wire` | NEWS_WIRE in production |
 | Flight data for the map without the public relay | `/adsb/...` | nothing |
 | Satellite fire detections layer | `/firms` | `FIRMS_MAP_KEY` (optional) |
 | Internet outages layer | `/outages` | `RADAR_TOKEN` (optional) |

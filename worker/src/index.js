@@ -59,14 +59,23 @@ export default {
     try {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
+          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.NEWS_WIRE && {wireMode:"shared"}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
       if (path === "/wire" && request.method === "GET") {
-        let data = await wire(ctx);
+        let data;
+        if (env.NEWS_WIRE) {
+          try {
+            data = await cached("wire-shared-v1", 30, ctx, () => sharedWire(env),
+              result => !result.collection.stale && !result.collection.refreshing);
+          } catch {
+            return json({error:"Shared wire temporarily unavailable"}, cors, 0, 503);
+          }
+        } else data = await wire(ctx);
         try { data = applyHolds(data, env); }
         catch { return json({error: "holds misconfigured"}, cors, 0, 503); }
         const available = data.sources.reachable > 0;
-        return json(data, cors, available ? 60 : 0, available ? 200 : 503);
+        const ttl = !available || env.MENA_HELD_NEWS_URLS || data.collection?.stale ? 0 : env.NEWS_WIRE ? 30 : 60;
+        return json(data, cors, ttl, available ? 200 : 503);
       }
       if (path.startsWith("/adsb/") && request.method === "GET") return await adsb(path, cors, ctx);
       if (path === "/firms" && request.method === "GET") return await firms(env, cors, ctx);
@@ -80,7 +89,9 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(dispatchRefresh(env, new Date(event.scheduledTime)));
+    const at = new Date(event.scheduledTime);
+    if (at.getUTCMinutes() % 15 === 0) ctx.waitUntil(dispatchRefresh(env, at));
+    if (env.NEWS_WIRE) ctx.waitUntil(sharedWire(env, true));
   },
 };
 
@@ -696,10 +707,10 @@ async function feedText(response) {
   }
 }
 
-async function readFeed(feed, deadline, saved) {
+async function readFeed(feed, deadline, saved, breaker = wireState.breaker) {
   if (deadline.aborted) return {skipped: true, failure: "Refresh deadline"};
   const key = feed[1];
-  const b = wireState.breaker.get(key);
+  const b = breaker.get(key);
   if (b && b.until > Date.now()) return {skipped: true, failure: b.failure, retryAt: new Date(b.until).toISOString()};
   let failure;
   try {
@@ -709,7 +720,7 @@ async function readFeed(feed, deadline, saved) {
     if (conditional && saved.modified) headers["If-Modified-Since"] = saved.modified;
     const r = await fetch(feed[1], {headers, signal: AbortSignal.any([deadline, AbortSignal.timeout(FEED_DEADLINE_MS)])});
     if (conditional && r.status === 304) {
-      wireState.breaker.delete(key);
+      breaker.delete(key);
       const rows = saved.rows.filter(row => Date.now() - Date.parse(row.t) <= 24 * 36e5);
       return {rows, unchanged:true, entry:{...saved, rows, at:Date.now()}};
     }
@@ -729,7 +740,7 @@ async function readFeed(feed, deadline, saved) {
     const rows = wireItems(feed, entries);
     const now = Date.now();
     const validator = name => r.redirected ? "" : (r.headers.get(name) || "").slice(0, 256);
-    wireState.breaker.delete(key);
+    breaker.delete(key);
     const undated = entries.filter(e => !Number.isFinite(Date.parse(e.date)) || Date.parse(e.date) > now + 300e3).length;
     const status = !entries.length ? "empty" : undated === entries.length ? "all-undated" :
       undated ? "partial-undated" : !rows.length ? "filtered" : "";
@@ -741,7 +752,7 @@ async function readFeed(feed, deadline, saved) {
     // Rest a failing feed for 5, 10, 20 ... up to 60 minutes.
     const fails = (b?.fails || 0) + 1;
     const until = Date.now() + Math.min(5 * 2 ** (fails - 1), 60) * 60e3;
-    wireState.breaker.set(key, {fails, until, failure});
+    breaker.set(key, {fails, until, failure});
     return {failure, retryAt: new Date(until).toISOString()};
   }
 }
@@ -797,10 +808,10 @@ async function fullWireGoogleHeadlines(now = Date.now()) {
   }
 }
 
-export async function buildWire(feeds = WIRE_FEEDS, ctx) {
+export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
   const deadline = AbortSignal.timeout(WIRE_DEADLINE_MS);
   const key = new Request(DIRECT_CACHE);
-  const previous = ctx && feeds === WIRE_FEEDS
+  const previous = shared ? shared.previous : ctx && feeds === WIRE_FEEDS
     ? await caches.default.match(key).then(hit => hit?.json()).catch(() => null) : null;
   const saved = feeds.map(feed => {
     const entry = previous?.[feed[1]];
@@ -812,7 +823,7 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
   const readQueue = async () => {
     while (nextFeed < feeds.length) {
       const index = nextFeed++;
-      results[index] = await readFeed(feeds[index], deadline, saved[index]);
+      results[index] = await readFeed(feeds[index], deadline, saved[index], shared?.breaker);
     }
   };
   await Promise.all(Array.from({length: Math.min(WIRE_CONNECTIONS, feeds.length)}, readQueue));
@@ -829,13 +840,14 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
         }
       }
     }
-    if (previous || Object.keys(batch).length) {
+    if (shared) shared.next = batch;
+    else if (previous || Object.keys(batch).length) {
       ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(batch), {
         headers:{"Cache-Control":"public, max-age=900"}
       })).catch(() => {}));
     }
   }
-  if (ctx) await reuseGoogleFeeds(feeds, results, ctx);
+  if (ctx && !shared) await reuseGoogleFeeds(feeds, results, ctx);
   // With no Google News feeds configured (the default) or when every one failed, take Google News headlines
   // from the scheduled full wire instead.
   const missingGoogle = ctx && (!feeds.some(f => f[0] === "GN") || results.some((r, i) => feeds[i][0] === "GN" && r.failure)) &&
@@ -863,6 +875,89 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx) {
     cached: results.filter(r => r.cachedAt).length, fullWireBackup: backup?.rows.length || 0,
     ...(backup && {fullWireBackupAt: backup.collectedAt}), failures},
     count: Math.min(items.length, 250), items: items.slice(0, 250)};
+}
+
+// One named, SQLite-backed object coordinates all regions. Never proxy a
+// caller-provided path or headers to the internal refresh endpoint.
+async function sharedWire(env, refresh = false) {
+  const stub = env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
+  const response = await stub.fetch("https://wire.internal/" + (refresh ? "refresh" : "read"));
+  if (!response.ok) throw new Error("Shared news unavailable");
+  return response.json();
+}
+
+export class NewsWire {
+  constructor(state) {
+    this.state = state;
+    this.ready = this.restore();
+  }
+
+  async restore() {
+    const n = await this.state.storage.get("parts");
+    this.snapshot = {};
+    if (!n) return;
+    const keys = Array.from({length:n}, (_, i) => "wire-" + i);
+    const parts = await this.state.storage.get(keys);
+    this.snapshot = await new Response(new Blob(keys.map(key => parts.get(key)))).json();
+  }
+
+  async rebuild() {
+    const saved = this.snapshot;
+    const batch = {previous:saved.batch, breaker:new Map(saved.failures || [])};
+    const candidate = await buildWire(WIRE_FEEDS, this.state, batch);
+    const at = Date.now();
+    const previous = saved.accepted;
+    const age = at - Date.parse(previous?.generatedAt);
+    const recent = age >= 0 && age < DIRECT_GRACE;
+    const usable = candidate.sources.reachable > 0 && candidate.items.length > 0;
+    const collapse = recent && candidate.sources.reachable * 2 < previous.sources.reachable &&
+      candidate.count * 5 < previous.count * 4;
+    const accepted = usable && !collapse ? candidate : recent ? previous : null;
+    const next = {
+      accepted, lastAttemptAccepted:accepted === candidate, attemptedAt:at, attemptedReachable:candidate.sources.reachable,
+      batch:batch.next, failures:[...batch.breaker],
+      sequence:(saved.sequence || 0) + 1,
+    };
+    // Commit the body, validators, and retry deadlines as a single snapshot.
+    // Leave the previous generation intact on storage errors.
+    const bytes = new TextEncoder().encode(JSON.stringify(next));
+    const size = 96 * 1024;
+    const record = {parts:Math.ceil(bytes.length / size)};
+    for (let i = 0; i < record.parts; i++) {
+      record["wire-" + i] = bytes.slice(i * size, (i + 1) * size);
+    }
+    await this.state.storage.put(record);
+    this.snapshot = next;
+  }
+
+  refresh() {
+    if (!this.pending) {
+      this.pending = this.rebuild().finally(() => { this.pending = null; });
+    }
+    return this.pending;
+  }
+
+  async fetch(request) {
+    await this.ready;
+    const scheduled = new URL(request.url).pathname === "/refresh";
+    const elapsed = Date.now() - (this.snapshot.attemptedAt || 0);
+    const age = Date.now() - Date.parse(this.snapshot.accepted?.generatedAt);
+    const valid = age >= 0 && age < DIRECT_GRACE;
+    if (elapsed >= WIRE_CACHE_SECONDS * 1000 || elapsed < 0) {
+      if (scheduled || !valid) await this.refresh();
+      else this.state.waitUntil(this.refresh().catch(() => console.warn("Wire refresh failed")));
+    }
+    const {accepted, sequence, attemptedAt, attemptedReachable} = this.snapshot;
+    const ageMs = Date.now() - Date.parse(accepted?.generatedAt);
+    if (!(ageMs >= 0 && ageMs < DIRECT_GRACE)) {
+      return Response.json({error:"No recent shared news"}, {status:503});
+    }
+    const stale = !this.snapshot.lastAttemptAccepted || ageMs > 300000;
+    return Response.json({...accepted, collection:{
+      mode:"shared", sequence, attemptedAt:new Date(attemptedAt).toISOString(),
+      attemptedReachable, stale, refreshing:!!this.pending,
+    }});
+  }
 }
 
 async function wire(ctx) {
