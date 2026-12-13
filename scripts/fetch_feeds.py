@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digest_quality import conflict, digest_eligible, independent_sources, signatures
+from digest_quality import conflict, digest_eligible, independent_sources, signatures, retrospective_feature
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
@@ -1758,6 +1758,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 2)
     if CLAIM.search(text) and not casualty_count(text):
         level = min(level, 3)
+    if retrospective_feature(full):
+        level = min(level, 2)
     if RETROSPECTIVE.search(text):
         level = min(level, 3)
     if (INVESTIGATION.search(text) or TALLY.search(text)) and not casualty_count(text):

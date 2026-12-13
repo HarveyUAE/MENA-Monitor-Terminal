@@ -24,7 +24,10 @@ def wire_archive(feed, previous, now, holds, approved_reviews=None):
             claim = row.get("approvedUpdate") or {}
             withdrawn = (approved_reviews is not None and claim.get("kind") == "reviewed-claim"
                          and claim.get("reviewId") not in approved_reviews)
-            if withdrawn or mentions_held(claim, holds):
+            expired = ("expiresAt" in claim and not (
+                (start := to_utc(claim.get("reviewedAt"))) and (end := to_utc(claim.get("expiresAt")))
+                and start <= now < end and end - start <= timedelta(days=7)))
+            if withdrawn or expired or mentions_held(claim, holds):
                 row.pop("approvedUpdate", None)
             rows[url] = row
     return {"version": 1, "curatedOnly": bool(holds), "moderationRevision": moderation_revision(holds), "items": sorted(rows.values(), key=lambda row: row["t"], reverse=True)}
@@ -55,10 +58,10 @@ def main():
     previous = load_json(path)
     args_extra = {}
     if kind == "wire":
-        from reviewed_evidence import load_reviews
+        from reviewed_evidence import load_reviews, select_reviews
         try:
-            args_extra["approved_reviews"] = {row["id"] for row in load_reviews()
-                if isinstance(row, dict) and row.get("decision") == "approve" and isinstance(row.get("id"), str)}
+            current, _ = select_reviews(load_reviews(), now, lambda ref: news_url_allowed(ref, holds), to_utc)
+            args_extra["approved_reviews"] = {row["id"] for row in current.values()}
         except (OSError, ValueError, AttributeError):
             args_extra["approved_reviews"] = set()
     data = build(load_json(DATA / source), previous, now, holds, **args_extra)
