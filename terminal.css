@@ -987,3 +987,8 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .foot-coverage[data-state="full"]::before{background:#19d3a2}
 .foot-coverage[data-state="partial"]::before{background:#e0a21b}
 .foot-coverage[data-state="limited"]::before{background:#e5484d}
+
+/* Narrow screens: keep the brand readable; Views and the peak chip are desktop extras. */
+@media (max-width: 700px) {
+  #openViews, .threat-chip { display: none !important; }
+}
