@@ -936,6 +936,15 @@ def main():
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events,
         desk=load_json(ROOT / "data" / "desk.json", {}), holds=holds)
+    if not holds and not feed.get("curatedOnly"):
+        try:
+            from story_links import batch
+            scores = batch(feed.get("events", []), post_json, now)
+            if scores:
+                store["storySimilarity"] = scores
+                print(f"Story similarity: {scores['model']} / {len(scores['edges'])} candidate pairs")
+        except Exception as error:
+            print(f"Story similarity skipped: {type(error).__name__}", file=sys.stderr)
     write_json(store_path, store)
     print(f"Assessments: {written} written, {pending} needed, {len(store['entries'])} kept")
     attempted += min(pending, args.max_events)
