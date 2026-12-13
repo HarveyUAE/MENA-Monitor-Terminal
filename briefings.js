@@ -140,6 +140,7 @@
         : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
+        history: archive ? "" : coverageHistory(feed,event),
         event, updates, neighbours: archive ? [] : neighbours(feed,sources),
         comparison: archive ? "" : comparisonPanel(event,group.items),
         background: archive ? "" : storyBackground(lead,feed),
@@ -167,9 +168,33 @@
       const sources = [...new Map([
         ...publishedGroup(urls, published).map(wireSource), ...event.reports
       ].map(row => [canonicalUrl(row.url) || row.url, row])).values()];
-      return {...info, archived, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
+      const ids = new Set(sources.map(row=>canonicalUrl(row.url)).filter(Boolean));
+      const matches = wire?.events?.filter(e=>e.items?.some(url=>ids.has(canonicalUrl(url))))||[];
+      const history = !archived && matches.length===1 ? coverageHistory(wire,matches[0]) : "";
+      return {...info, archived, history, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
+    }
+    function coverageHistory(feed,event) {
+      if(!event?.eventId || feed?.curatedOnly)return "";
+      const trail=feed?.storyHistory?.[event.eventId];
+      if(!Array.isArray(trail?.reports))return "";
+      const reports=trail.reports.flatMap(ref=>{
+        const row=ref.sourceId?feed.items.find(x=>x.sourceId===ref.sourceId&&x.eventId===event.eventId):ref;
+        if(!row?.title||!safeUrl(row.url)||!Number.isFinite(Date.parse(row.t)))return [];
+        return [{...wireSource(row),years:ref.years,archived:!ref.sourceId}];
+      });
+      if(reports.length<2)return "";
+      const differing=reports.filter(r=>r.years);
+      const note=differing.length===2?`<p class="event-meta"><strong>Reported intervals differ.</strong>
+        ${differing.map(r=>link(r,esc(shownPublisher(r.publisher)+" · "+r.years+" years"))).join(" / ")}.
+        The reports may use different starting dates.</p>`:"";
+      return `<section class="event-block coverage-history">${note}
+        <details${note?" open":""}><summary>How coverage evolved · ${reports.length} of ${esc(trail.distinct)} distinct headlines</summary>
+          <p class="event-meta">Selected reports from the past seven days, ordered by publication time. Coverage may include syndicated reports.</p>
+          <ol class="rel event-list">${reports.map(r=>`<li>${link(r,articleTitle(r))}
+            <div class="event-meta">${esc(shownPublisher(r.publisher))} · ${timeTag(r)}${r.archived?" · From the archive":""}</div></li>`).join("")}</ol>
+        </details></section>`;
     }
     function renderTimeline(sources,scores) {
       const sorted = [...sources].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
@@ -348,6 +373,7 @@
           ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
+        ${model.history||""}
         ${model.background||""}
         ${model.comparison||""}
         ${model.sourceDetail||""}

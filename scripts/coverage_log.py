@@ -112,3 +112,82 @@ def source_scores(feed):
         tier, risk = profile
         scores[key] = dict(score=credibility(tier, risk, count), tier=tier, risk=risk, families=count)
     return scores
+
+
+def story_history(feed, archive, now, holds):
+    """Select dated reporting milestones without carrying old claims into the live feed."""
+    from fetch_feeds import canonical_url, to_utc, title_key, news_url_allowed
+    from fetch_feeds import GENERIC_TOKENS, INCIDENT_COMMON
+    from news_evidence import alignment_terms
+    from collections import defaultdict
+
+    if (holds or feed.get("curatedOnly") or archive.get("curatedOnly") or archive.get("version") != 1
+            or archive.get("moderationRevision", "") != feed.get("moderationRevision", "")):
+        return {}
+    live = {canonical_url(x["url"]): x for x in feed["items"]}
+    by_id = defaultdict(dict)
+    for row in archive.get("items", []):
+        url = canonical_url(row.get("url"))
+        if url and url not in live and row.get("eventId"):
+            by_id[row["eventId"]][url] = row
+    result = {}
+    # Numbers are compared only for a specific reporting interval. A different
+    # interval may reflect different definitions, dates or sources.
+    interval = re.compile(r"\b(?:visit\w*|first time)\b.{0,50}?\b(?:in|after|for) (\d{1,3}) years\b", re.I)
+    for event in feed["events"]:
+        eid = event.get("eventId")
+        if not eid or not event.get("digestEligible", True):
+            continue
+        current = [live.get(canonical_url(u)) for u in event["items"]]
+        current = [x for x in current if x and x.get("eventId") == eid]
+        if not current:
+            continue
+        anchor = alignment_terms(event["title"])
+        rows = []
+        for row in [*current, *by_id[eid].values()]:
+            date = to_utc(row.get("t"))
+            title = row.get("title", "")
+            if (not date or not now - timedelta(days=7) <= date <= now or not row.get("source")
+                    or not title_key(title) or not news_url_allowed(row, holds)
+                    or conflict(event["title"], title) or len(anchor & alignment_terms(title)) < 2):
+                continue
+            if canonical_url(row["url"]) not in live:
+                detail = (anchor & alignment_terms(title)) - GENERIC_TOKENS - INCIDENT_COMMON
+                if len(detail - {"palestine", "strike", "kill", "war", "force", "new", "for"}) < 2:
+                    continue
+            rows.append(row)
+        rows.sort(key=lambda x: (x["t"], "via Google News" in x["source"]))
+        distinct = {}
+        for row in rows:
+            distinct.setdefault(title_key(row["title"]), row)
+        rows = list(distinct.values())
+        if len(rows) < 2:
+            continue
+        numbers = {}
+        for i, row in enumerate(rows):
+            match = interval.search(row["title"])
+            if match:
+                numbers.setdefault(match[1], i)
+        compare = list(numbers.values())[:2] if len(numbers) > 1 else []
+        chosen = {0, len(rows)-1, *compare}
+        # Prefer distinct reporting days before filling remaining slots by recency.
+        days = {rows[i]["t"][:10] for i in chosen}
+        for i in reversed(range(len(rows))):
+            if len(chosen) < 5 and rows[i]["t"][:10] not in days:
+                chosen.add(i)
+                days.add(rows[i]["t"][:10])
+        for i in reversed(range(len(rows))):
+            if len(chosen) < 5:
+                chosen.add(i)
+        selected = []
+        for i in sorted(chosen):
+            row = rows[i]
+            if canonical_url(row["url"]) in live:
+                ref = {"sourceId": row["sourceId"]}
+            else:
+                ref = {k: row[k] for k in ("url", "title", "source", "t")}
+            if i in compare:
+                ref["years"] = interval.search(row["title"])[1]
+            selected.append(ref)
+        result[eid] = {"distinct": len(rows), "reports": selected}
+    return result
