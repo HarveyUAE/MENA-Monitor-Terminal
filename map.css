@@ -184,3 +184,8 @@
 .map-range button.on{background:#19d3a2;color:#04130f}
 .map-range button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
 @media (max-width:700px){.map-range span{display:none}.map-range{top:6px;left:6px}}
+
+/* Layer info buttons */
+.ml-i{box-sizing:border-box;flex:none;padding:0;min-width:14px;max-width:14px;min-height:14px;max-height:14px;display:inline-grid;place-items:center;width:14px;height:14px;margin-left:6px;border:1px solid var(--mute,#8aa0b5);border-radius:50%;font:italic 700 9px/1 serif;color:var(--mute,#8aa0b5);cursor:help;position:relative;vertical-align:middle}
+.ml-i:hover,.ml-i:focus-visible,.ml-i.open{color:#19d3a2;border-color:#19d3a2;outline:none}
+.ml-tip{display:block;margin:4px 0 2px;font:400 11px/1.4 system-ui,sans-serif;color:var(--mute,#8aa0b5);white-space:normal}

@@ -66,6 +66,24 @@
     ["natural", "Natural", "Fires, storms & dust (NASA, 7 d)", "#ff8a65", "point"],
     ["fires", "Natural", "Satellite fire detections (NASA FIRMS, 24 h)", "#ff3d00", "point", "worker"],
   ];
+  // One-line source/meaning for each layer, shown from the (i) button next to it.
+  const LAYER_INFO = {
+    risk:"Shades each country by its overall 1–10 risk score from the MENA scorecards.",
+    maritime:"Warnings and incident reports from UKMTO and other maritime authorities.",
+    outages:"Internet disruptions detected by Cloudflare Radar; a proxy for power cuts, shutdowns and conflict damage.",
+    chokepoints:"Hormuz, Bab el-Mandeb, Suez and other maritime chokepoints with current status.",
+    energy:"Oil and LNG terminals and refineries (approximate positions).",
+    pipelines:"Major oil and gas pipelines; routes are approximate.",
+    cables:"Subsea telecom cables landing in the region.",
+    bases:"Known military bases; positions are approximate.",
+    nuclear:"Nuclear power and research sites.",
+    "aircraft-mil":"Military aircraft seen on public ADS-B, refreshed every 5 minutes while the map is open.",
+    "aircraft-emg":"Aircraft squawking 7500, 7600 or 7700 (hijack, radio failure, emergency).",
+    gps:"Share of aircraft reporting degraded GPS accuracy over the last 6 hours, a jamming indicator.",
+    quakes:"USGS earthquakes of magnitude 4.5 and above in the last 7 days.",
+    natural:"NASA EONET fires, storms and dust events from the last 7 days.",
+    fires:"NASA FIRMS satellite fire detections from the last 24 hours."
+  };
   const WIRE = LAYERS.filter(l => l[4] === "wire").map(l => l[0]);
   // Natural-hazard feeds are weekly, so the 1h..72h time window does not apply to them.
   const NATURAL = new Set(["quakes", "natural"]);
@@ -882,7 +900,7 @@
       const rows = LAYERS.filter(l => l[1] === g && available(l[0]));
       return rows.length ? `<fieldset><legend>${esc(g)}</legend>${rows.map(([id,, label, color]) =>
         `<label class="ml-row"><input type="checkbox" data-map-layer="${id}">
-        <i style="--c:${color}"></i><span class="ml-text"><span>${esc(label)}</span><em class="ml-age" data-ml-age="${id}"></em></span><small data-ml-count="${id}">0</small></label>`).join("")}</fieldset>` : "";
+        <i style="--c:${color}"></i><span class="ml-text"><span>${esc(label)}${LAYER_INFO[id] || id.startsWith("w-") ? `<span class="ml-i" role="button" tabindex="0" title="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label)}" data-tip="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label + ", placed from place names in the headline.")}" aria-label="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label)}">i</span>` : ""}</span><em class="ml-age" data-ml-age="${id}"></em></span><small data-ml-count="${id}">0</small></label>`).join("")}</fieldset>` : "";
     }).join("") +
       `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
        <div class="ml-legend ml-gps"><span>GPS interference (share of aircraft with degraded accuracy)</span><i style="--c:#ffea00"></i><small>2–10%</small><i style="--c:#ff1744"></i><small>over 10%</small></div>
@@ -1075,6 +1093,8 @@
   const syncRange = () => view.querySelectorAll("#mapRange [data-range]").forEach(b => {
     const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on);
   });
+  view.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("ml-i")) { e.preventDefault(); e.target.click(); } });
+  view.addEventListener("click", e => { const i = e.target.closest(".ml-i"); if (i) { e.preventDefault(); e.stopPropagation(); const t = i.closest(".ml-text"), old = t.querySelector(".ml-tip"); if (old) { old.remove(); i.classList.remove("open"); } else { t.insertAdjacentHTML("beforeend", `<span class="ml-tip" role="note">${esc(i.dataset.tip)}</span>`); i.classList.add("open"); } } }, true);
   view.addEventListener("click", e => {
     const b = e.target.closest("#mapRange [data-range]"); if (!b) return;
     const sel = $("mapWindowSel"); if (!sel) return;
