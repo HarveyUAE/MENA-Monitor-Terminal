@@ -40,3 +40,17 @@ def test_source_scores():
     assert "Unknown" not in result
     event["items"] = []
     assert source_scores({"items": rows, "events": [event]})["Reuters"]["families"] == 1
+
+
+def test_comparison_requires_distinct_families_and_versions():
+    from coverage_log import comparison
+    a = dict(source="Reuters", title="Egypt approves regional transport agreement with Jordan",
+             t="2026-12-01T01:00:00Z",sourceId="a",sourceVersion="v1")
+    b = dict(a,source="BBC News",title="Egypt approves transport agreement for rail and road investments",
+             t="2026-12-01T02:00:00Z",sourceId="b",sourceVersion="v2")
+    names = ["Reuters","BBC News"]
+    assert [r["version"] for r in comparison([b,a],names)] == ["v1","v2"]
+    assert not comparison([a,dict(b,reportingOrigin="Reuters")],names)
+    assert not comparison([a,dict(b,title=a["title"])],names)
+    assert not comparison([a,dict(b,title=b["title"].replace("approves","rejects"))],names)
+    assert not comparison([a,dict(b,sourceVersion="")],names)

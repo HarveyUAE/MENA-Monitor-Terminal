@@ -70,6 +70,12 @@ def extract_update(row):
     sentence = re.split(r"(?<=[!?])\s+|(?<=\.)\s+(?=[A-Z])", text, maxsplit=1)[0]
     if not sentence.endswith((".", "!", "?")) or sentence.endswith(("...", "…")) or len(sentence.split()) not in range(8, 26):
         return "", "no-permitted-complete-span"
+    if re.search(r"(?:^|\s)=[a-z]|[<>]|\ufffd", sentence, re.I):
+        return "", "broken-text"
+    # Some RSS leads concatenate several unrelated updates in one sentence.
+    other = re.split(r"\b(?:as|while|meanwhile|and)\s+(?=[A-Z])", sentence)
+    if len(other) >= 3 and sum(bool(terms(title) & terms(part)) for part in other[1:]) == 0:
+        return "", "multiple-subjects"
     anchors, span = terms(title), terms(sentence)
     shared = anchors & span
     # A short headline often omits the reporting detail. Require two specific anchors
@@ -242,6 +248,9 @@ def scoped_updates(items, events, cutoff, limit=8, tags=None):
             continue
         for row in sorted(by_key.get(event.get("key"), []), key=lambda item: (item["approvedUpdate"]["kind"] == "reviewed-claim", item["t"]), reverse=True):
             claim = row["approvedUpdate"]
+            if (claim["kind"] == "publisher-excerpt" and event.get("title")
+                    and lead_identity(row["title"]) != lead_identity(event["title"])):
+                continue
             if claim["text"] in statements:
                 continue
             selected.append(row)

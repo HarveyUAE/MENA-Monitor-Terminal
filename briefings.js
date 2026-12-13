@@ -114,6 +114,22 @@
       if (!keys.size) return [];
       return items.filter(row => keys.has(row.eventKey)).flatMap(retainNews);
     }
+    window.MenaBriefings.comparisonPanel=comparisonPanel;
+    function comparisonPanel(event,items){
+      const refs=event?.publisherCoverage?.comparison;
+      if(!Array.isArray(refs)||refs.length!==2||refs[0].family===refs[1].family)return "";
+      const sources=refs.map(ref=>items.find(row=>row.sourceId===ref.sourceId&&row.sourceVersion===ref.version&&
+        row.eventId===event.eventId&&row.evidenceRevision===event.evidenceRevision&&safeUrl(row.url)));
+      if(sources.some(row=>!row)||sources[0].url===sources[1].url)return "";
+      return `<section class="event-block comparison-panel"><h3>Compare reporting</h3><div class="report-pair">${sources.map((row,i)=>{
+        const report=wireSource(row),claim=window.MenaNewsEvidence.update(row);
+        const excerpt=claim?.kind==="publisher-excerpt"?`<p>${esc(claim.text)}</p>`:"";
+        const publisher=shownPublisher(report.publisher);
+        return `<article><small>${i?"Later":"Earlier"} · ${timeTag(report)}</small><strong>${esc(publisher)}</strong>
+          ${link(report,articleTitle(report))}${excerpt}
+          ${refs[i].family!==publisher?`<small>Reporting family · ${esc(refs[i].family)}</small>`:""}</article>`;
+      }).join("")}</div></section>`;
+    }
     function wireModel(group, archive, requestedUrl, events, feed) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(wireSource);
@@ -125,6 +141,7 @@
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
         event, updates,
+        comparison: archive ? "" : comparisonPanel(event,group.items),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
         coverageChanges: !archive && event?.eventId ? (feed?.publisherCoverage?.changes || []).filter(row=>row.eventId===event.eventId) : [],
         scores: archive ? {} : new Map(group.items.map(row=>[row.url,feed?.sourceScores?.[row.sourceId]?.score])),
@@ -317,6 +334,7 @@
           ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
+        ${model.comparison||""}
         ${model.sourceDetail||""}
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
           ${renderConsequences(model.development)}

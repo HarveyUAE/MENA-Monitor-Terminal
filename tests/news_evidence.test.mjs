@@ -100,3 +100,16 @@ test("cached reviews expire without waiting for another wire refresh",()=>{
     assert.equal(evidence.eventUpdates([r],event(1,[r])).length,0);
   }
 });
+
+test("event membership cannot transfer an automatic excerpt to the lead or a filtered sibling",()=>{
+  const a={...row(1,1,1),title:"Port reopens for passenger traffic"};
+  const b={...row(2,1,2),title:"Cargo services resume at the port"};
+  const group=[a,b], e={...event(1,group),title:a.title};
+  assert.equal(evidence.visibleEventUpdate(group,e,()=>true,b),b);
+  delete a.approvedUpdate;
+  assert.equal(evidence.visibleEventUpdate(group,e,()=>true,a),null);
+  assert.equal(evidence.eventUpdates(group,e).length,0);
+  Object.assign(b.approvedUpdate,{kind:"reviewed-claim",citations:[{url:b.url,publisher:b.source,title:b.title}]});
+  assert.equal(evidence.visibleEventUpdate(group,e,()=>true,a),b);
+  assert.equal(evidence.eventUpdates(group,e,{title:"Different headline"}).length,0);
+});

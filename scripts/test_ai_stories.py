@@ -102,3 +102,18 @@ def test_direct_regional_excerpt_requires_same_action_and_publisher_host():
         assert not extract_update(dict(direct, contentOnly=True))[0]
         opposite = dict(direct, summary=report["summary"].replace("approves", "rejects"))
         assert extract_update(opposite) == ("", "conflicting-action")
+
+
+def test_story_excerpt_scope_and_mixed_roundups():
+    from digest_quality import conflict
+    from news_evidence import scoped_updates
+    assert conflict("Saudi coalition downs drone near Riyadh", "Saudi coalition intercepts missiles near Riyadh")
+    assert not conflict("Saudi coalition downs drone near Riyadh", "Saudi coalition intercepts UAV near Riyadh")
+    assert not extract_update(dict(DIRECT, summary=DIRECT["summary"].replace("extended", "=extended")))[0]
+    assert not extract_update(dict(DIRECT, summary="Libya election commission extends voter registration as Spain faces flooding and Canada announces tariff changes."))[0]
+    row = dict(DIRECT)
+    event = dict(EVENT, title="Libya commission opens candidate nominations")
+    prepare([row], [event])
+    assert row["approvedUpdate"]
+    assert not scoped_updates([row], [event], "")
+    assert scoped_updates([row], [dict(event,title=row["title"])], "") == [row]

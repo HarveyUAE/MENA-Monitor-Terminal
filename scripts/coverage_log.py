@@ -1,7 +1,9 @@
 """Record changes in publisher breadth separately from claim verification."""
+import re
 from collections import Counter
 from datetime import datetime, timedelta
-from digest_quality import independent_sources, family
+from digest_quality import independent_sources, family, conflict, digest_eligible
+from news_evidence import terms
 
 LABELS = ("Multiple families", "Single family", "Aggregators only", "Insufficient evidence")
 
@@ -20,6 +22,28 @@ def classify(rows):
     return {"label": label, "families": names}
 
 
+def comparison(reports, families):
+    """Return references only. The browser resolves the same current revision."""
+    eligible = [r for r in reports if r.get("sourceId") and r.get("sourceVersion")
+                and r.get("title") and r.get("t") and family(r) in families and digest_eligible(r)
+                and not re.search(r"\blive\b|\band other\b|\broundup\b|;", r["title"], re.I)]
+    eligible.sort(key=lambda r: (r["t"], r["sourceId"]))
+    for first in eligible:
+        base = terms(first["title"])
+        for last in reversed(eligible):
+            if first["t"] >= last["t"]:
+                break
+            if family(first) == family(last) or conflict(first["title"], last["title"]):
+                continue
+            other = terms(last["title"])
+            # Suppress retitles and copies with only small changes.
+            if len(base & other) < max(3, .4 * min(len(base), len(other))) or len(other - base) < 3 or len(base - other) < 2:
+                continue
+            return [{"sourceId": r["sourceId"], "version": r["sourceVersion"], "family": family(r)}
+                    for r in (first, last)]
+    return []
+
+
 def coverage_log(feed, previous):
     at = feed["checkedAt"]
     cutoff = (datetime.fromisoformat(at.replace("Z", "+00:00")) - timedelta(days=7)).isoformat().replace("+00:00", "Z")
@@ -36,6 +60,8 @@ def coverage_log(feed, previous):
         reports = [rows[u] for u in event.get("items", []) if u in rows]
         reports.sort(key=lambda x: (x.get("grade") or "Z", x["url"]))
         event["publisherCoverage"] = result = classify(reports)
+        if result["label"] == LABELS[0]:
+            result["comparison"] = comparison(reports, result["families"])
         label = result["label"]
         counts[label] += 1
         if not key or stale:
