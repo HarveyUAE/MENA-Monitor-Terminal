@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publisher coverage · MENA Monitor</title>
+<style>
+*{box-sizing:border-box}body{background:#09121b;color:#edf5fa;font:16px/1.5 system-ui;margin:4vh auto;padding:0 5vw 6vh;max-width:1050px}a{color:#71dccc}h1{font-size:clamp(28px,5vw,44px);margin-bottom:0}p,small{color:#b3c4d2}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px}article,details{background:#101f2d;border:1px solid #263a4c;padding:14px}strong{display:block;color:#71dccc;font:32px monospace}details{margin:6px 0}summary{cursor:pointer}small{display:block;margin-top:6px}li{margin-bottom:12px}ol{padding-left:22px}
+</style>
+<a href="../">← MENA Monitor</a>
+<h1>Publisher coverage</h1>
+<p>How widely are the events in the current digest being reported? Multiple publishers can repeat the same claim. Coverage alone cannot establish whether it is true.</p>
+<p id="stamp" role="status">Checking the latest digest…</p>
+<section id="counts"></section>
+<h2>Changes over seven days</h2>
+<ol id="changes"></ol>
+<h2>Current events</h2>
+<p>Open an event to see the reporting families counted. Known publisher aliases, attributed wire copies and detected syndication count once. Google News is a distribution channel. Aggregator-only coverage requires multiple families all labelled as aggregators. Missing publisher identities count as insufficient evidence when no family can be identified.</p>
+<div id="events"></div>
+<script>
+const byId=id=>document.getElementById(id);
+function add(parent,tag,text){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ parent.append(el);
+ return el;
+}
+async function load(){
+ const response=await fetch("../data/feed.json",{cache:"no-store"});
+ if(!response.ok)throw Error();
+ const feed=await response.json(),log=feed.publisherCoverage;
+ if(!log)throw Error();
+ const titles=new Map(feed.events.map(e=>[e.eventId,e.title]));
+ const delayed=feed.coverage.servedStale||!log.asOf||Date.now()-Date.parse(log.asOf)>1800000;
+ byId("stamp").textContent=(delayed?"Delayed coverage":"Coverage")+" · "+(log.asOf||"Time unavailable")+" · "+feed.events.length+" events · "+feed.sources.usable+"/"+feed.sources.configured+" usable feeds";
+ for(const [label,n] of Object.entries(log.counts)){
+   const card=add(byId("counts"),"article","");
+   add(card,"strong",n);add(card,"small",label);
+ }
+ for(const x of log.changes){
+   const row=add(byId("changes"),"li",titles.get(x.eventId)||"Archived event "+x.eventId);
+   add(row,"small",x.at+" · "+x.from+" → "+x.to);
+ }
+ if(!log.changes.length)add(byId("changes"),"li","No transitions recorded yet. Tracking began with the first published coverage report.");
+ for(const e of feed.events){
+   const box=add(byId("events"),"details","");
+   const summary=add(box,"summary",e.title);
+   add(summary,"small",e.publisherCoverage.label+" · "+e.publisherCoverage.families.length+" families");
+   add(box,"p",e.publisherCoverage.families.join(" · ")||"No identified family");
+ }
+}
+load().catch(()=>byId("stamp").textContent="Coverage report unavailable. Please check again after the next digest.");
+</script></html>
