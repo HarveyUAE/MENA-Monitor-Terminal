@@ -601,7 +601,12 @@ export function parseFeed(xml) {
         if (link) break;
       }
     }
-    out.push({title: field("title"), link, date: field("pubDate") || field("published") || field("dc:date") || field("dc:Date\\.Issued") || field("updated"),
+    const title = field("title");
+    const tags = m[1].toLowerCase()==="entry" ? ["summary","content"] : ["description","content:encoded"];
+    const best = tags.map(tag=>field(tag).replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim())
+      .reduce((a,b)=>b.length>a.length?b:a,"");
+    const snippet = best.length>=40 && best.toLowerCase()!==title.toLowerCase() ? best.slice(0,400) : "";
+    out.push({title, snippet, link, date: field("pubDate") || field("published") || field("dc:date") || field("dc:Date\\.Issued") || field("updated"),
       source: field("source"), desc: field("description") || field("summary")});
   }
   return out;
@@ -659,13 +664,13 @@ function classifyTheatre(title, desc) {
 
 const LIVE_COVERAGE_PATH = /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i;
 
-function wireSummary(entry) {
+function wireSummary(entry, limit=300) {
   try {
     if (LIVE_COVERAGE_PATH.test(new URL(entry.link).pathname)) return "";
   } catch {
     return "";
   }
-  return decode(entry.desc).slice(0, 300);
+  return decode(entry.desc).slice(0, limit);
 }
 
 export function wireItems(feed, entries, now = Date.now()) {
@@ -684,11 +689,12 @@ export function wireItems(feed, entries, now = Date.now()) {
       source = base + " (via Google News)"; gr = RELIABLE[base] || "C3"; lab = OFFICIAL_WIRE.has(base) ? "official" : "aggregator";
     }
     const summary = name === "GN" ? "" : wireSummary(e);
+    const snippet = name === "GN" || !e.snippet ? "" : wireSummary({...e,desc:e.snippet},400);
     if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || wireNoise(title, lab) || !relevanceKeep(title, source, e.link, summary)) continue;
     const tag = classify(title, TAGS, "Other");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
       url: e.link, theatre: classifyTheatre(title, summary), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
-      summary, alsoReportedBy: [], auto: true, edge: true});
+      summary, ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
   }
   return rows;
 }

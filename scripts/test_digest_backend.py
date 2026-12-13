@@ -273,3 +273,28 @@ def test_matched_variants_preserve_publisher_wording_and_review_boundaries():
     assert not extract_update(dict(row, title="Israeli rallies over regional trade policy"))[0]
     assert not extract_update(dict(row, title="Israel rallies protesters",
                                    summary="Israeli police rallied a protester during a local demonstration."))[0]
+
+
+def test_digest_snippet_uses_longer_clean_field_without_replacing_evidence():
+    text = "Jordan and Egypt are expanding economic cooperation through new port agreements."
+    for body in (f'<rss xmlns:content="urn:rss"><item><description>Short</description><content:encoded><![CDATA[<p>{text}</p>]]></content:encoded></item></rss>',
+                 f'<feed><entry><summary>Short</summary><content>&lt;p&gt;{text}&lt;/p&gt;</content></entry></feed>'):
+        [row] = f.parse(body.encode())
+        assert row["snippet"] == text and row["desc"] == "Short"
+    assert not f.feed_snippet(text.upper(), text)
+    assert not f.feed_snippet("News", "Short")
+    assert len(f.feed_snippet("News", text * 10)) == 400
+
+
+def test_preview_separate_from_updates_and_withdrawals():
+    from news_evidence import publisher_previews
+    row = dict(title="Jordan and Egypt expand port cooperation", sourceId="id", sourceVersion="v",
+               url="https://example.org/report", snippet="Jordan and Egypt are expanding economic cooperation through new port agreements.")
+    assert publisher_previews([row], set())["id"] == ["v", row["title"], row["snippet"]]
+    assert not publisher_previews([row], {row["url"]})
+    for changes in (dict(approvedUpdate={"kind":"reviewed-claim"}), dict(label="aggregator"),
+                    dict(url="https://example.org/live/1"), dict(contentOnly=True),
+                    dict(snippet="European leaders discussed the proposed agreement during a summit."),
+                    dict(snippet=row["snippet"] * 3 + " but this was denied.")):
+        assert not publisher_previews([dict(row, **changes)], set())
+    assert not publisher_previews([row, dict(row, title="Another story")], set())

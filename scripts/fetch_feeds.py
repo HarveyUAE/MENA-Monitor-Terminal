@@ -640,6 +640,17 @@ def tag(e):
     return e.split("}", 1)[-1]
 
 
+def feed_snippet(title, *fields):
+    """World Monitor digest contract, kept separate from the evidence path."""
+    def plain(raw):
+        text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", raw or "", flags=re.S)
+        return " ".join(re.sub(r"<[^>]+>", " ", html.unescape(text)).split())
+    best = max(map(plain, fields), key=len, default="")
+    if len(best) < 40 or best.casefold() == plain(title).casefold():
+        return ""
+    return best[:400]
+
+
 def parse(data):
     head = data[:4096].lower() if isinstance(data, (bytes, bytearray)) else str(data)[:4096].lower().encode()
     if b"<!doctype" in head or b"<!entity" in head:
@@ -692,6 +703,7 @@ def parse(data):
                     d.setdefault("content", val)
             elif ct == "source":
                 d["src"] = (c.text or "").strip()
+        d["snippet"] = feed_snippet(d.get("title"), d.get("desc"), d.get("content"))
         if not d.get("desc") and d.get("content"):
             d["desc"] = d["content"]
             d["contentOnly"] = True
@@ -1030,6 +1042,8 @@ def collect(now, health, background=None):
                     "tag": tg,
                     "weight": 2 if (tg == "Conflict" and gr and gr[0] in "AB") else 1,
                     "summary": desc,
+                    **({"snippet": it["snippet"]} if name != "GN" and it.get("snippet")
+                       and not LIVE_COVERAGE_PATH.search(urlsplit(it.get("link", "")).path) else {}),
                     "grade": gr or "C3",
                     "alsoReportedBy": [],
                     "reportingOrigin": reporting_origin(src, it.get("desc") or ""),
@@ -2509,6 +2523,7 @@ def refresh_headlines():
         market_claims = scoped_updates(items, events, cutoff, limit=4, tags={"Energy", "Markets", "Shipping"})
     except Exception as error:
         print(f"wire evidence unavailable: {type(error).__name__}", file=sys.stderr)
+        reviews = None
         brief_claims, market_claims = [], []
         for row in items:
             row.pop("approvedUpdate", None)
@@ -2545,6 +2560,9 @@ def refresh_headlines():
         "items": items,
         "background": background,
     }
+    from news_evidence import publisher_previews
+    if reviews is not None and not holds:
+        feed["publisherPreviews"] = publisher_previews(items, set(reviews) | set(blocked))
     from coverage_log import coverage_log, source_scores
     feed["publisherCoverage"] = coverage_log(feed, previous)
     feed["sourceScores"] = source_scores(feed)
