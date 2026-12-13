@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-12T09:54:50Z",
+ "generatedAt": "2026-12-13T04:50:34Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,81 +25,60 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "UKMTO and The Jerusalem Post report a tanker hit near Hormuz while Trump touts the blockade, and Bloomberg reports the Senate delayed a clash over the war, keeping stalemate intact.",
+     "note": "S&P notes the war is dragging on. US officials asked shippers to send more tankers through Hormuz, while a tanker was reported hit near Oman and intermittent hostilities persist.",
      "refs": [
       {
-       "title": "UKMTO #240 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-12T00:22:16Z",
-       "grade": "A2"
-      },
-      {
-       "title": "Oil tanker struck by unknown projectile near entrance to Strait of Hormuz, UKMTO says",
-       "url": "https://www.jpost.com/middle-east/article-917911",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-12T06:16:08Z",
+       "title": "S&P sees GCC rebounding from 5% contraction to 9%+ growth in 2027 despite war dragging on",
+       "url": "https://enterpriseam.com/ksa/2026/12/13/sp-sees-gcc-rebounding-from-5-contraction-to-9-growth-in-2027-despite-war-dragging-on/",
+       "publisher": "EnterpriseAM KSA",
+       "publishedAt": "2026-12-12T22:00:00Z",
        "grade": "B3"
       },
       {
-       "title": "Senate Passes Bill to Avert Shutdown, Delaying Fight on Iran War",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-12/senate-passes-bill-to-avert-shutdown-delaying-fight-on-iran-war",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-12T01:58:21Z",
-       "grade": "B2"
+       "title": "US Wants More Oil Tankers Through Strait Of Hormuz",
+       "url": "https://gcaptain.com/us-wants-more-oil-tankers-through-strait-of-hormuz/",
+       "publisher": "gCaptain",
+       "publishedAt": "2026-12-13T01:32:28Z",
+       "grade": "B3"
+      },
+      {
+       "title": "UAE residents' update: Houthi missiles at Riyadh, tanker hit near Hormuz and EU-GCC talks",
+       "url": "https://gulfnews.com/uae/uae-residents-update-houthi-missiles-at-riyadh-tanker-hit-near-hormuz-and-eu-gcc-talks-1.500781503",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-12T15:05:34Z",
+       "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 35,
-     "note": "UKMTO and The Jerusalem Post report a projectile struck a tanker near Hormuz, while Asharq Al-Awsat and Khaleej Times report intercepted Houthi projectiles targeting Riyadh, showing persistent risk but no full-scale war.",
+     "note": "",
      "refs": [
       {
-       "title": "Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5351779",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-12T05:22:12Z",
-       "grade": "B3"
+       "title": "Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen",
+       "url": "https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen",
+       "publisher": "France 24",
+       "publishedAt": "2026-12-12T21:59:37Z",
+       "grade": "B2"
       },
       {
-       "title": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-12T03:28:17Z",
+       "title": "Middle East conflict: IRGC warns US after downing another drone, Houthis claim Saudi attacks",
+       "url": "https://gulfnews.com/world/gulf/middle-east-conflict-irgc-warns-us-after-downing-another-drone-houthis-claim-saudi-attacks-1.500781835",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-13T03:36:22Z",
        "grade": "B3"
-      },
-      {
-       "title": "UKMTO #240 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#c0669d58-b4c1-401c-bfbe-b4bd876b4871",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-12T00:22:16Z",
-       "grade": "A2"
       }
      ]
     },
     "settle": {
      "prob": 17,
-     "note": "The Jerusalem Post reports Iran rejected an American medical aid offer and Trump confirmed the naval blockade continues, showing de-escalation remains stalled.",
+     "note": "No talks or framework easing the blockade were reported. Coverage indicates the conflict continues to drag on without diplomatic momentum toward reopening Hormuz.",
      "refs": [
       {
-       "title": "Iran rejects $300m US medical aid offer as drug prices soar up to 500% amid flu outbreak - report",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-917910",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-12T04:36:14Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Oil tanker struck by unknown projectile near entrance to Strait of Hormuz, UKMTO says",
-       "url": "https://www.jpost.com/middle-east/article-917911",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-12T06:16:08Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Iran rejects $300m US medical aid offer as drug prices soar up to 500% amid flu outbreak - report",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-917910",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-12T04:36:14Z",
+       "title": "S&P sees GCC rebounding from 5% contraction to 9%+ growth in 2027 despite war dragging on",
+       "url": "https://enterpriseam.com/ksa/2026/12/13/sp-sees-gcc-rebounding-from-5-contraction-to-9-growth-in-2027-despite-war-dragging-on/",
+       "publisher": "EnterpriseAM KSA",
+       "publishedAt": "2026-12-12T22:00:00Z",
        "grade": "B3"
       }
      ]
@@ -115,115 +94,93 @@
   },
   "redsea": {
    "published": {
-    "base": 50,
-    "esc": 37,
+    "base": 49,
+    "esc": 38,
     "settle": 13
    },
    "proposed": {
-    "base": 50,
-    "esc": 37,
+    "base": 49,
+    "esc": 38,
     "settle": 13
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 50,
-     "note": "Coalition air defences intercepted two drones and two missiles targeting Riyadh and western Saudi Arabia, per Asharq Al-Awsat and Khaleej Times, sustaining contained attrition.",
+     "prob": 49,
+     "note": "",
      "refs": [
       {
-       "title": "Middle East latest: Houthi drones fired towards Saudi Arabia intercepted",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/12/live-latest-saudi-arabia-houthis-yemen/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-12T06:08:36Z",
+       "title": "Middle East conflict: IRGC warns US after downing another drone, Houthis claim Saudi attacks",
+       "url": "https://gulfnews.com/world/gulf/middle-east-conflict-irgc-warns-us-after-downing-another-drone-houthis-claim-saudi-attacks-1.500781835",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-13T03:36:22Z",
        "grade": "B3"
       },
       {
-       "title": "Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5351779",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-12T05:22:12Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-12T03:28:17Z",
-       "grade": "B3"
+       "title": "Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen",
+       "url": "https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen",
+       "publisher": "France 24",
+       "publishedAt": "2026-12-12T21:59:37Z",
+       "grade": "B2"
       }
      ]
     },
     "esc": {
-     "prob": 37,
-     "note": "Gulf News reports Houthis threatened Jeddah port, Riyadh towers, and fresh Saudi attacks, while a tanker was fired upon in the Gulf of Aden, but no export outage threshold is met.",
+     "prob": 38,
+     "note": "",
      "refs": [
       {
-       "title": "Middle East war: 5 things UAE residents need to know today",
-       "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-12T04:34:23Z",
+       "title": "Yemeni authorities say four killed in Houthi strike on Aden coastguards after arms seizure",
+       "url": "https://www.al-monitor.com/originals/2026/12/yemeni-authorities-say-four-killed-houthi-strike-aden-coastguards-after-arms",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-12T22:30:24Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10",
-       "url": "https://gulfnews.com/world/gulf/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-12T02:42:30Z",
+       "title": "Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen",
+       "url": "https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen",
+       "publisher": "France 24",
+       "publishedAt": "2026-12-12T21:59:37Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline",
+       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZEg1YVNyOFJfMjJSbEZFaHZtb2JLV0txOFUxVFFHOGNKR1cwemt4ZjBCWWt5d1hTaEtkcHlUZUxzQTZMc3FzOWE1b0FGaTBSS1RHSXplSzU0VGhCTkxmd1lFTzBmZGpEanlVbXlFQkhxRWZTWjNRdEJSY0t0QndnMUNtckY5d0haUGptVnV3cWdCYTBWQ2FZb0E0M3Myb2NOaXFiTFdobC01Mm1nNThQeFBQNA?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-12T20:54:19Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 13,
-     "note": "Ongoing missile and drone launches toward Saudi territory and renewed Houthi threats show cross-border hostilities continue without an announced truce.",
+     "note": "Reuters and The Jerusalem Post report dozens killed in coalition airstrikes on a Saada detention facility, while Al Jazeera reports fighting rages, keeping truce prospects distant.",
      "refs": [
       {
-       "title": "Coalition: Air Defenses Destroy Two Houthi-Launched Drones Targeting Riyadh Region, Western Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5351779",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-12T05:22:12Z",
+       "title": "Iran war live: Tehran says air defences rebuilt; fighting rages in Yemen",
+       "url": "https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-13T00:00:00Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East war: 5 things UAE residents need to know today",
-       "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-12T04:34:23Z",
+       "title": "At least 55 killed in Saudi airstrikes on Yemen detention center, Houthis say",
+       "url": "https://www.jpost.com/middle-east/article-917953",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-12T19:44:39Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-led coalition destroys 2 drones, 2 missiles launched by Houthis towards Riyadh",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-12-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-12T03:28:17Z",
+       "title": "Dozens killed in Saudi strike on detention facility in Yemen, Houthi-run agency says",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOeXhENGNzdFZ6dDI0X0VRdk5fNTdFRS12Xzd3a3RUMmpLc2NBOThfWUpqWmVNRzBBa0g1cVBGa2JjcEdnM1BMa25HeW5IVE03UVRGRmMzN3NKZksxUW1UaFZkV2ZzUVVjTEtfZVV6QXVYZnRQcHBzNnRralIzb19zbE9TMDNTT21wY3dCVzgzN002M0E2TnRfUTRNQVBCMUN6ckh4bWxjOE9Mdk5hdG5ONVFn?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-12T18:34:20Z",
        "grade": "B3"
       }
      ]
     }
    },
-   "signposts": [
-    {
-     "case": "esc",
-     "n": 13,
-     "text": "Houthis renew threats to Jeddah port and claim five operations in Saudi Arabia (11 Dec; unverified)",
-     "published": "watch",
-     "proposed": "seen",
-     "refs": [
-      {
-       "title": "Middle East war: 5 things UAE residents need to know today",
-       "url": "https://gulfnews.com/uae/middle-east-war-5-things-uae-residents-need-to-know-today-1.500780975",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-12T04:34:23Z"
-      },
-      {
-       "title": "Middle East War: Houthis threaten Jeddah port and Riyadh towers; Gaza strikes kill 10",
-       "url": "https://gulfnews.com/world/gulf/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-12T02:42:30Z"
-      }
-     ]
-    }
-   ],
+   "signposts": [],
    "title": "Houthi–Saudi and the Red Sea: next three months",
    "names": {
     "base": "Contained attrition",
