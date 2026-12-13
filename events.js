@@ -334,6 +334,9 @@
     mount().addEventListener("click", onClick);
     document.addEventListener("mena:feed-updated", (e) => {
       const d = e.detail || {};
+      // An empty snapshot from another source must not turn a failed ranked-feed load into "no developments".
+      const hasRows = (Array.isArray(d.events) && d.events.length) || (Array.isArray(d.items) && d.items.length);
+      if (failed && !loaded && !hasRows) return;
       if (Array.isArray(d.events) || Array.isArray(d.items)) ingest({ events: d.events, items: d.items, updated: d.updated, latestPublishedAt: d.latestPublishedAt });
       else load();
     });
