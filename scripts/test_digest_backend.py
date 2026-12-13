@@ -261,3 +261,15 @@ def test_shared_provider_outage_stops_fanout_without_losing_direct_feeds(monkeyp
     _, reached, tried = f.collect(NOW + timedelta(minutes=15), health)
     assert reached == tried == 11
     assert all(h["status"] == "empty" for h in health.values())
+
+
+def test_matched_variants_preserve_publisher_wording_and_review_boundaries():
+    row = dict(title="Protest against Israel’s new government leads to arrests in Tel Aviv",
+               url="https://www.aljazeera.com/news/local",
+               summary="Israeli police arrested protesters in Tel Aviv opposing the new government during a weekend demonstration.")
+    assert extract_update(row)[0] == row["summary"]
+    assert not extract_update(dict(row, summary=row["summary"].replace("arrested", "never arrested")))[0]
+    assert not extract_update(dict(row, title=row["title"] + " on 13th day"))[0]
+    assert not extract_update(dict(row, title="Israeli rallies over regional trade policy"))[0]
+    assert not extract_update(dict(row, title="Israel rallies protesters",
+                                   summary="Israeli police rallied a protester during a local demonstration."))[0]
