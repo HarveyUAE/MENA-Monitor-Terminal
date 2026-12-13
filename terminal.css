@@ -981,3 +981,9 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .threat-chip[data-lv="4"]{border-color:var(--lv4,#e0702b);color:var(--lv4,#e0702b)}
 .threat-chip[data-lv="5"]{border-color:var(--lv5,#e5484d);color:var(--lv5,#e5484d)}
 .threat-chip[hidden]{display:none}
+
+/* Footer news-coverage line */
+.foot-coverage::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--mute,#8aa0b5);vertical-align:baseline}
+.foot-coverage[data-state="full"]::before{background:#19d3a2}
+.foot-coverage[data-state="partial"]::before{background:#e0a21b}
+.foot-coverage[data-state="limited"]::before{background:#e5484d}

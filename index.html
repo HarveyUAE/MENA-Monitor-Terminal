@@ -615,7 +615,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261212b">
+<link rel="stylesheet" href="terminal.css?v=20261213b">
 <link rel="stylesheet" href="overlays.css?v=20261213b">
 <link rel="stylesheet" href="reading.css?v=20261212a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
@@ -1223,6 +1223,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <footer class="note terminal-foot">
   <span>For information only. Public sources; not investment advice or credit ratings.</span>
   <span id="footUpdated"></span>
+  <span id="footCoverage" class="foot-coverage" hidden></span>
   <span><a href="#method">Methodology</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=Site%20feedback" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
 </footer>
 </div></main>
@@ -3713,6 +3714,17 @@ function renderTodayStatus(){
   const wm=siteFeed?wireChecked(siteFeed):0;
   const txt=wm?`Updated ${gulfTime(wm)}`:"";
   if(el.textContent!==txt)el.textContent=txt;
+  /* News coverage line (worldmonitor.app-style): feeds usable, stories reviewed, and a state dot. */
+  const cv=$("footCoverage"),src=siteFeed?.sources;
+  if(cv){
+    const u=Number(src?.usable),c=Number(src?.configured);
+    if(!(c>0&&u>=0)){cv.hidden=true}
+    else{
+      const share=u/c,state=siteFeed?.coverage?.state==="fresh"&&share>=.9?"full":share>=.6?"partial":"limited";
+      const n=Number(siteFeed?.stories)||0;
+      const ctext=`News coverage: ${state} · ${u} of ${c} feeds usable${n?` · ${n.toLocaleString("en-GB")} stories`:""}`;
+      cv.dataset.state=state;if(cv.textContent!==ctext)cv.textContent=ctext;cv.hidden=false}
+  }
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
 const todayDateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Dubai"});
