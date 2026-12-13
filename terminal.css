@@ -990,7 +990,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 
 /* Narrow screens: keep the brand readable; Views and the peak chip are desktop extras. */
 @media (max-width: 700px) {
-  #openViews, .threat-chip { display: none !important; }
+  #openViews, #toggleFocus, .threat-chip { display: none !important; }
 }
 
 /* Mobile quick-navigation bar */
