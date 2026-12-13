@@ -60,7 +60,7 @@ export default {
     try {
       if (path === "/health") {
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.NEWS_WIRE && {wireMode:"shared"}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
+          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.NEWS_WIRE && {wireMode:"shared", news:await newsHealth(env).catch(()=>({status:"unavailable"}))}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
       if (path === "/wire/search" && request.method === "GET" && env.NEWS_WIRE) {
         const query = (url.searchParams.get("q") || "").trim();
@@ -772,6 +772,8 @@ async function readFeed(feed, deadline, saved, breaker = wireState.breaker) {
     const undated = entries.filter(e => !Number.isFinite(Date.parse(e.date)) || Date.parse(e.date) > now + 300e3).length;
     const status = !entries.length ? "empty" : undated === entries.length ? "all-undated" :
       undated ? "partial-undated" : !rows.length ? "filtered" : "";
+    if (status==="filtered" || status==="empty")
+      return {rows,status,entry:{rows,at:now,parsedAt:now,quiet:status}};
     return {rows, status, entry:rows.length ? {rows, at:now, parsedAt:now, etag:validator("etag"),
       modified:validator("last-modified")} : null};
   } catch (error) {
@@ -812,7 +814,32 @@ async function reuseGoogleFeeds(feeds, results, ctx) {
   }
 }
 
-async function fullWireGoogleHeadlines(now = Date.now()) {
+// Same 12-digit URL lookup as the scheduled collector's feed_key. This
+// identifies a specific feed even when an outlet has several sections.
+async function scheduledRows(feed, failed, now) {
+  const recovered = [];
+  if (!feed.health || feed.curatedOnly || feed.coverage?.servedStale) return recovered;
+  for (const [name,url] of failed) {
+    const bytes = await crypto.subtle.digest("SHA-1",new TextEncoder().encode(url));
+    const key = Array.from(new Uint8Array(bytes,0,6),v=>v.toString(16).padStart(2,"0")).join("");
+    const h = feed.health[key], age = now - Date.parse(h?.lastOk);
+    if (h?.name!==name || h.fails || !(age>=-60000 && age<=1800000)) continue;
+    const host = new URL(url).hostname.replace(/^(?:www|feeds?)\./,"");
+    for (const row of feed.items) {
+      if (row.source!==name || !row.title || !row.url || !row.t) continue;
+      const age = now-Date.parse(row.publishedAt || row.t);
+      if (!(age>=-300000 && age<86400000)) continue;
+      let link;
+      try { link=new URL(row.url); } catch { continue; }
+      if (link.protocol!=="https:" || link.username || link.password ||
+          (link.hostname!==host && !link.hostname.endsWith("."+host))) continue;
+      recovered.push({...row, delivery:"scheduled", collectedAt:h.lastOk});
+    }
+  }
+  return recovered;
+}
+
+async function fullWireBackup(failed, includeGoogle, now = Date.now()) {
   try {
     const response = await fetch(FULL_WIRE_URL, {signal: AbortSignal.timeout(1500)});
     if (!response.ok) {
@@ -822,7 +849,9 @@ async function fullWireGoogleHeadlines(now = Date.now()) {
     const feed = await response.json();
     const age = now - Date.parse(feed.lastSuccessfulCheck);
     if (!(age >= -60e3 && age <= 30 * 60e3) || !Array.isArray(feed.items)) return null;
+    const direct = await scheduledRows(feed, failed, now);
     const rows = feed.items.filter(item => {
+      if (!includeGoogle) return false;
       const match = item.source?.match(/^(.+) \(via Google News\)$/);
       const base = match && (ALIAS[match[1]] || match[1]);
       const publishedAge = now - Date.parse(item.publishedAt || item.t);
@@ -830,7 +859,7 @@ async function fullWireGoogleHeadlines(now = Date.now()) {
         publishedAge >= -5 * 60e3 && publishedAge <= 24 * 36e5 &&
         /^https:\/\/news\.google\.com\//.test(item.url);
     }).slice(0, 60);
-    return rows.length ? {rows, collectedAt: feed.lastSuccessfulCheck} : null;
+    return rows.length || direct.length ? {rows, direct, collectedAt: feed.lastSuccessfulCheck} : null;
   } catch {
     return null;
   }
@@ -851,7 +880,12 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
   const readQueue = async () => {
     while (nextFeed < feeds.length) {
       const index = nextFeed++;
-      results[index] = await readFeed(feeds[index], deadline, saved[index], shared?.breaker);
+      const prior=saved[index];
+      // Five-minute negative cache for valid but quiet feeds. Active feeds
+      // retain the three-minute schedule. Do not slide the expiry on hits.
+      if (shared && prior?.quiet && Date.now()-prior.at<300000) {
+        results[index]={quiet:true,skipped:true,status:prior.quiet,entry:prior};
+      } else results[index] = await readFeed(feeds[index], deadline, prior, shared?.breaker);
     }
   };
   await Promise.all(Array.from({length: Math.min(WIRE_CONNECTIONS, feeds.length)}, readQueue));
@@ -880,9 +914,12 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
   // from the scheduled full wire instead.
   const missingGoogle = ctx && (!feeds.some(f => f[0] === "GN") || results.some((r, i) => feeds[i][0] === "GN" && r.failure)) &&
     !results.some((r, i) => feeds[i][0] === "GN" && (r.rows?.length || r.cachedAt));
-  const backup = missingGoogle ? await fullWireGoogleHeadlines() : null;
+  // One existing full-feed fetch serves all unavailable publishers, including
+  // cooldowns. Keep these rows out of the direct publisher validator cache.
+  const failed = feeds.filter(([name],i)=>name!=="GN" && results[i].failure);
+  const backup = ctx && (missingGoogle || failed.length) ? await fullWireBackup(failed,missingGoogle) : null;
   const seen = new Set(), items = [];
-  for (const rows of [...results.map(r => r.rows || r.cachedRows || []), backup?.rows || []]) for (const x of rows) {
+  for (const rows of [...results.map(r => r.rows || r.cachedRows || []), backup?.direct || [], backup?.rows || []]) for (const x of rows) {
     const k = x.url.split("#")[0] + "|" + x.title.toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k); items.push(x);
@@ -896,17 +933,28 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
       reason: result.failure, attempted: !result.skipped,
       ...(result.retryAt && {retryAt: result.retryAt}), ...(result.cachedAt && {cachedAt: result.cachedAt})}];
   });
+  const visible = items.slice(0,250);
+  const recovered = visible.filter(row=>row.delivery==="scheduled");
   return {generatedAt: new Date(Date.now()).toISOString(), sources: {configured: feeds.length,
     attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length,
+    scheduledReports:recovered.length, scheduledPublishers:[...new Set(recovered.map(r=>r.source))],
+    quiet:results.filter(r=>r.quiet).length,
     unchanged: results.filter(r => r.unchanged).length,
     statuses: results.flatMap((r,i) => r.status ? [{feed:feeds[i][1],status:r.status}] : []),
     cached: results.filter(r => r.cachedAt).length, fullWireBackup: backup?.rows.length || 0,
     ...(backup && {fullWireBackupAt: backup.collectedAt}), failures},
-    count: Math.min(items.length, 250), items: items.slice(0, 250)};
+    count: visible.length, items: visible};
 }
 
 // One named, SQLite-backed object coordinates all regions. Never proxy a
 // caller-provided path or headers to the internal refresh endpoint.
+async function newsHealth(env) {
+  const stub=env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
+  const res=await stub.fetch("https://wire.internal/health");
+  if (!res.ok) throw Error("No collector status");
+  return res.json();
+}
+
 async function sharedWire(env, refresh = false) {
   const stub = env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
   const response = await stub.fetch("https://wire.internal/" + (refresh ? "refresh" : "read"));
@@ -947,11 +995,13 @@ export class NewsWire {
     const age = at - Date.parse(previous?.generatedAt);
     const recent = age >= 0 && age < DIRECT_GRACE;
     const usable = candidate.sources.reachable > 0 && candidate.items.length > 0;
-    const collapse = recent && candidate.sources.reachable * 2 < previous.sources.reachable &&
+    const covered = candidate.sources.reachable + candidate.sources.quiet;
+    const collapse = recent && covered * 2 < previous.sources.reachable + (previous.sources.quiet || 0) &&
       candidate.count * 5 < previous.count * 4;
     const accepted = usable && !collapse ? candidate : recent ? previous : null;
     const next = {
       accepted, lastAttemptAccepted:accepted === candidate, attemptedAt:at, attemptedReachable:candidate.sources.reachable,
+      healthyAt:accepted===candidate && covered*2>=candidate.sources.configured && candidate.items.some(r=>!r.cachedAt && !r.delivery && !r.source.endsWith(" (via Google News)")) ? at : saved.healthyAt,
       batch:batch.next, failures:[...batch.breaker],
       sequence:(saved.sequence || 0) + 1,
     };
@@ -980,6 +1030,19 @@ export class NewsWire {
   async fetch(request) {
     await this.ready;
     const url = new URL(request.url);
+    if (url.pathname === "/health") {
+      // Read only persisted state. A health probe must never trigger collection.
+      const {accepted,attemptedAt,healthyAt,sequence,lastAttemptAccepted}=this.snapshot;
+      const age=healthyAt ? Math.floor((Date.now()-healthyAt)/1000) : null;
+      const s=accepted?.sources;
+      return Response.json({
+        status:age===null?(attemptedAt?"degraded":"warming"):age>=540?"stale":!lastAttemptAccepted?"degraded":"current",
+        healthyAgeSeconds:age, lastAttempt:attemptedAt?new Date(attemptedAt).toISOString():null,
+        editionAt:accepted?.generatedAt || null, sequence:sequence||0,
+        reports:accepted?.count||0, configured:s?.configured||0, direct:s?.reachable||0,
+        quiet:s?.quiet||0, failed:s?.failures?.length||0, scheduledReports:s?.scheduledReports||0
+      });
+    }
     if (url.pathname === "/search") {
       const items = searchHistory(this.state.storage.sql,url.searchParams.get("q"),Date.now());
       return Response.json({windowHours:168,count:items.length,items});

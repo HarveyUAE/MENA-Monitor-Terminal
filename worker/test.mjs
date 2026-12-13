@@ -784,3 +784,57 @@ test("panel selection bounds paired snippets, assigns IDs and ignores supplied i
   for(const invalid of [null,records.slice(0,3),records.concat(records),records.map(x=>({...x,snippet:"x".repeat(401)}))])
     assert.equal(askInput({mode:"panel",records:invalid}),null);
 });
+
+test("scheduled collector recovers only fresh, same-host reports for failed feeds in one batch",async t=>{
+  const now=Date.now();
+  t.mock.method(Date,"now",()=>now);
+  const arab=WIRE_FEEDS.find(f=>f[0]==="Arab News");
+  const row={source:arab[0], title:"Riyadh talks resume", t:iso(15), url:"https://www.arabnews.com/news/report"};
+  const health={name:arab[0],lastOk:iso(5),fails:0};
+  const edition={health:{abec76d8f0c7:health}, lastSuccessfulCheck:iso(5),items:[
+    row,{...row,url:"https://arabnews.com.example.com/report"},
+    {...row,url:"https://arabnews.com/old",t:iso(1500)},{...row,source:"Another publisher"}
+  ]};
+  upstreamReply=url=>url.includes("feed.json")?Response.json(edition):new Response(null,{status:403});
+  const batch={breaker:new Map()};
+  const run=()=>buildWire([arab],ctx,batch);
+  calls.length=0;
+  const out=await run();
+  assert.equal(calls.length,2);
+  assert.equal(out.sources.reachable,0);
+  assert.equal(out.sources.scheduledReports,1);
+  assert.equal(out.sources.failures[0].reason,"HTTP 403");
+  assert.deepEqual(out.items,[{...row,delivery:"scheduled",collectedAt:health.lastOk}]);
+  assert.equal(applyHolds(out,{MENA_HELD_NEWS_URLS:JSON.stringify([row.url])}).items.length,0);
+  health.lastOk=iso(31);
+  assert.equal((await run()).count,0);
+  health.lastOk=iso(5);edition.curatedOnly=true;
+  assert.equal((await run()).count,0);
+  edition.curatedOnly=false;health.fails=1;
+  assert.equal((await run()).count,0);
+});
+
+test("quiet feed cache does not slide and health probes never start collection",async t=>{
+  let now=Date.now();
+  t.mock.method(Date,"now",()=>now);
+  const state={waitUntil:ctx.waitUntil,storage:{get:async()=>undefined,put:async()=>{}}};
+  const obj=new mod.NewsWire(state);
+  const read=async path=>(await obj.fetch(new Request("https://wire.internal/"+path))).json();
+  calls.length=0;
+  assert.equal((await read("health")).status,"warming");
+  assert.equal(calls.length,0);
+  upstreamReply=url=>url.includes("feed.json")?Response.json({items:[]}):new Response(RSS(
+    url===WIRE_FEEDS[0][1]?[]:[`<item><title>Saudi Arabia and Iran hold talks in Riyadh</title><link>https://example.org/test</link><pubDate>${iso(1)}</pubDate></item>`]));
+  await read("refresh");
+  assert.equal((await read("health")).status,"current");
+  now+=180000;
+  const next=await read("refresh");
+  assert.equal(next.sources.quiet,1);
+  assert.equal(next.sources.attempted,WIRE_FEEDS.length-1);
+  now+=180000;
+  assert.equal((await read("refresh")).sources.quiet,0);
+  const n=calls.length;
+  now+=541000;
+  assert.equal((await read("health")).status,"stale");
+  assert.equal(calls.length,n);
+});
