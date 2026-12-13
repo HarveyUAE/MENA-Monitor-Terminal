@@ -2503,6 +2503,11 @@ def refresh_headlines():
     from coverage_log import coverage_log, source_scores
     feed["publisherCoverage"] = coverage_log(feed, previous)
     feed["sourceScores"] = source_scores(feed)
+    try:
+        from story_background import background
+        feed["storyBackground"] = background(feed, Path(FEED_OUT).parent / "guides")
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        print(f"Guide background unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     # A measurement failure does not interrupt the wire.
     if Path(FEED_OUT).parent == Path(ROOT) / "data":
