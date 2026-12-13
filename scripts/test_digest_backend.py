@@ -219,3 +219,16 @@ def test_event_synonyms_are_contextual():
     assert "prison" in f.event_tokens("Detention facility in Yemen")
     assert "prison" not in f.event_tokens("Court extends detention of opposition leader")
     assert "crew" not in f.event_tokens("Sailor wins marathon in Jordan")
+
+
+def test_conditional_fetch_requires_retained_regional_source(monkeypatch):
+    monkeypatch.setattr(f, "FEEDS", [FEED])
+    key = f.feed_key(FEED)
+    health = {key: {"candidates": 5, "status": "ok", "validator": {"ETag": "v1"}}}
+    f.invalidate_missing_publishers(health, [{"source": FEED[0]}])
+    assert health[key]["validator"]["ETag"] == "v1"
+    f.invalidate_missing_publishers(health, [{"source": FEED[0] + " (via Google News)"}])
+    assert "validator" not in health[key]
+    health[key].update(validator={"ETag": "v2"}, candidates=0)
+    f.invalidate_missing_publishers(health, [])
+    assert health[key]["validator"]["ETag"] == "v2"

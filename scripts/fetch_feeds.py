@@ -2363,6 +2363,18 @@ def protect_digest(previous, items, healthy, checked, holds, health, failed=Fals
                               servedStale=False, staleAgeSeconds=0, staleReason="", attemptedAt=checked)
 
 
+def invalidate_missing_publishers(health, old):
+    """A 304 cannot restore a publisher whose entire selection was evicted."""
+    retained = {row.get("source") for row in old}
+    for feed in FEEDS:
+        name, _, label = feed[:3]
+        if name == "GN" or label != "regional" or norm_src(name) in retained:
+            continue
+        status = health.get(feed_key(feed), {})
+        if status.get("candidates", 0) and status.get("status") in {"ok", "partial-undated"}:
+            status.pop("validator", None)
+
+
 def refresh_headlines():
     try:
         with open(FEED_OUT, encoding="utf8") as f:
@@ -2377,6 +2389,7 @@ def refresh_headlines():
     if not old or holds or previous.get("curatedOnly"):
         for h in health.values():
             h.pop("validator", None)
+    invalidate_missing_publishers(health, old)
     fresh_background = []
     new, reachable, attempted = collect(now, health, fresh_background)
     background = merge_background(fresh_background, previous.get("background") or [], now)
