@@ -39,7 +39,7 @@
   };
 
   window.MenaBriefings = {wireHref,situationHref,start};
-  function start({esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
+  function start({sourceDetail=()=>"",esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
     loadFastWire, theatreName, onEvent, terminalFlow}) {
     const title = document.getElementById("eventBriefTitle");
@@ -114,7 +114,7 @@
       if (!keys.size) return [];
       return items.filter(row => keys.has(row.eventKey)).flatMap(retainNews);
     }
-    function wireModel(group, archive, requestedUrl, events) {
+    function wireModel(group, archive, requestedUrl, events, feed) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(wireSource);
       const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
@@ -125,6 +125,9 @@
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
         event, updates,
+        sourceDetail: archive ? "" : sourceDetail(lead,feed),
+        coverageChanges: !archive && event?.eventId ? (feed?.publisherCoverage?.changes || []).filter(row=>row.eventId===event.eventId) : [],
+        scores: archive ? {} : new Map(group.items.map(row=>[row.url,feed?.sourceScores?.[row.sourceId]?.score])),
         title:lead.title, language:/[\u0600-\u06ff]/.test(lead.title)?"ar":"en",
         scope:theatreName(lead.theatre) || lead.tag || "Regional news", publishedAt:lead.t,
         archived:archive, sources, official, topic:lead.theatre, leadUrl:lead.url,
@@ -150,11 +153,12 @@
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
     }
-    function renderTimeline(sources) {
+    function renderTimeline(sources,scores) {
       const sorted = [...sources].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
       return sorted.map(row=>`<li>${link(row,articleTitle(row))}
         <div class="event-meta">${esc(shownPublisher(row.publisher))}${row.publisher?" · ":""}${row.clockLabel==="Notice record created"?"Notice created ":""}${timeTag(row)}
         ${row.kind==="official"?" · Official record":row.origin && row.origin!==String(row.publisher||"").replace(/ \(via Google News\)$/i,"")?` · Origin ${esc(row.origin)}`:""}
+        ${Number.isInteger(scores?.get?.(row.url))?` · Source score ${scores.get(row.url)}/100`:""}
         ${row.eventAt?` · Incident time ${esc(time(row.eventAt))}`:""}</div></li>`).join("");
     }
     // One line on what the coverage establishes, so a confidence label never stands without saying whose and what.
@@ -185,6 +189,7 @@
       return `<details class="event-block event-evidence"${open}><summary><span class="event-kicker">Coverage and evidence</span>
         <h3>Reporting timeline</h3><span class="event-meta">${esc(summaryBits)}</span></summary>
         ${established(model)}
+        ${model.coverageChanges?.length?`<h4>Coverage changes · 7 days</h4><ol class="coverage-shifts">${model.coverageChanges.map(row=>`<li>${esc(time(row.at,"minute"))} · ${esc(row.from)} → ${esc(row.to)}</li>`).join("")}</ol>`:""}
         ${unknown?`<p class="event-meta">${unknown} of ${count} ${count===1?"report has":"reports have"} no identified reporting origin, so ${origins===1?"one origin is":`${origins} origins are`} the independent count</p>`:""}
         ${model.official.length?`<h4>Primary records</h4><ul class="rel event-list">${model.official.map(row=>
           `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(shownPublisher(row.publisher))} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
@@ -193,7 +198,7 @@
         ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
           ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
           </ul></details>`:""}
-        <ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources)}</ol>
+        <ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources,model.scores)}</ol>
       </details>`;
     }
     function renderRelated(model) {
@@ -312,6 +317,7 @@
           ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
+        ${model.sourceDetail||""}
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
           ${renderConsequences(model.development)}
           <div id="eventImplications" data-mount="implications"></div>
@@ -434,7 +440,7 @@
             const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
             if (older) return terminalFlow.replaceCoverage(situationHref(older.id));
           }
-          if (group) return paint(wireModel(group,archived,route.url,feed?.events),hash,revision);
+          if (group) return paint(wireModel(group,archived,route.url,feed?.events,feed),hash,revision);
         }
       }
       if (revision===generation && hash===location.hash) {

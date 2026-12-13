@@ -22,3 +22,21 @@ def test_transitions():
     assert run(3,1,b)["publisherCoverage"]["changes"][0]["to"] == LABELS[1]
     assert not run(4,1,b,rev="held")["publisherCoverage"]["changes"]
     assert not run(10,2,b)["publisherCoverage"]["changes"]
+
+
+def test_source_scores():
+    from coverage_log import source_scores, credibility
+    assert credibility(1, "low", 1) == 84
+    assert credibility(1, "low", 99) == 100
+    assert credibility(2, "medium", 1) == 52
+    assert credibility(1, "high", 5) == 40
+    rows = [{"source": name, "sourceId": name, "url": name, "eventId": "a"}
+            for name in ["Reuters", "Reuters (via Google News)", "BBC News", "Unknown"]]
+    event = {"eventId": "a", "items": [r["url"] for r in rows[:3]],
+             "publisherCoverage": classify(rows[:3])}
+    result = source_scores({"items": rows, "events": [event]})
+    assert result["Reuters"] == result["Reuters (via Google News)"]
+    assert result["Reuters"]["families"] == 2
+    assert "Unknown" not in result
+    event["items"] = []
+    assert source_scores({"items": rows, "events": [event]})["Reuters"]["families"] == 1

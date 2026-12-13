@@ -9,6 +9,10 @@
 <p>How widely are the events in the current digest being reported? Multiple publishers can repeat the same claim. Coverage alone cannot establish whether it is true.</p>
 <p id="stamp" role="status">Checking the latest digest…</p>
 <section id="counts"></section>
+<details id="method"><summary>How source scores work</summary>
+<p id="rated"></p>
+<p>We use <a href="https://github.com/koala73/worldmonitor/blob/4c15ee7525ee5eb0e5f3fd49b4a1eee1f39cc4d1/docs/methodology/news-credibility.mdx">World Monitor’s published formula</a>. The publisher’s tier contributes up to 30 points, its propaganda risk rating up to 50, and coverage up to 20. Each counted reporting family adds four points, including the first. High-risk publishers are capped at 40.</p>
+<p>Tier and risk inputs come from a subset of World Monitor’s December 2026 public tables. We use MENA event families for coverage. A standalone report receives one family. We withhold scores if either publisher input is missing. Scores do not change editorial approval, ranking or alert severity.</p></details>
 <h2>Changes over seven days</h2>
 <ol id="changes"></ol>
 <h2>Current events</h2>
@@ -22,11 +26,20 @@ function add(parent,tag,text){
  parent.append(el);
  return el;
 }
+function showMethod(){if(location.hash==="#method")byId("method").open=true}
+showMethod();
+window.addEventListener("hashchange",showMethod);
 async function load(){
  const response=await fetch("../data/feed.json",{cache:"no-store"});
  if(!response.ok)throw Error();
  const feed=await response.json(),log=feed.publisherCoverage;
  if(!log)throw Error();
+ byId("rated").textContent=Object.keys(feed.sourceScores||{}).length+" of "+feed.items.length+" current reports have a score.";
+ const current=new Map(feed.events.map(e=>[e.eventId,e]));
+ function coverageLink(parent,event){
+   const url=event?.items?.find(u=>typeof u==="string"&&u.startsWith("https://")&&u.length<=2000);
+   if(url)add(parent,"a","Open reporting timeline ↗").href="../#event/wire/"+encodeURIComponent(url);
+ }
  const titles=new Map(feed.events.map(e=>[e.eventId,e.title]));
  const delayed=feed.coverage.servedStale||!log.asOf||Date.now()-Date.parse(log.asOf)>1800000;
  byId("stamp").textContent=(delayed?"Delayed coverage":"Coverage")+" · "+(log.asOf||"Time unavailable")+" · "+feed.events.length+" events · "+feed.sources.usable+"/"+feed.sources.configured+" usable feeds";
@@ -37,12 +50,14 @@ async function load(){
  for(const x of log.changes){
    const row=add(byId("changes"),"li",titles.get(x.eventId)||"Archived event "+x.eventId);
    add(row,"small",x.at+" · "+x.from+" → "+x.to);
+   coverageLink(row,current.get(x.eventId));
  }
  if(!log.changes.length)add(byId("changes"),"li","No transitions recorded yet. Tracking began with the first published coverage report.");
  for(const e of feed.events){
    const box=add(byId("events"),"details","");
    const summary=add(box,"summary",e.title);
    add(summary,"small",e.publisherCoverage.label+" · "+e.publisherCoverage.families.length+" families");
+   coverageLink(box,e);
    add(box,"p",e.publisherCoverage.families.join(" · ")||"No identified family");
  }
 }
