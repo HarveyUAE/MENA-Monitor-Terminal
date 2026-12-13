@@ -9,9 +9,8 @@
   const view = document.getElementById("mapWorkspace");
   if (!D || !view) return;
 
-  const LIB = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/";
-  // sha384 of the exact pinned files above (Subresource Integrity).
-  const LIB_SRI = {js:"sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY", css:"sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg"};
+  // MapLibre GL JS 5.24.1, vendored unmodified from the npm package (see vendor/maplibre-gl/README.txt): same origin, no CDN.
+  const LIB = "vendor/maplibre-gl/";
   const STYLE = {dark:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
                  light:"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"};
   const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
@@ -143,7 +142,7 @@
   };
 
   // ---------- state ----------
-  const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
+  const state = {globe:(() => { try { return localStorage.getItem("menaMapGlobe") === "1"; } catch { return false; } })(), window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
   // Which worker features are configured, from WORKER/health (null until known; null/failed hides the worker layers).
   let features = null, healthPromise = null;
   let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false, restoredLayers = false;
@@ -541,9 +540,7 @@
     if (!document.querySelector('link[data-map-library]')) {
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = LIB + "maplibre-gl.min.css";
-      css.integrity = LIB_SRI.css;
-      css.crossOrigin = "anonymous";
+      css.href = LIB + "maplibre-gl.css";
       css.dataset.mapLibrary = "";
       document.head.append(css);
     }
@@ -555,9 +552,7 @@
         reject(Error("Map library unavailable"));
       };
       const timeout = setTimeout(fail, 10000);
-      script.src = LIB + "maplibre-gl.min.js";
-      script.integrity = LIB_SRI.js;
-      script.crossOrigin = "anonymous";
+      script.src = LIB + "maplibre-gl.js";
       script.async = true;
       script.onerror = fail;
       script.onload = () => {
@@ -1096,6 +1091,7 @@
   view.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("ml-i")) { e.preventDefault(); e.target.click(); } });
   view.addEventListener("click", e => { const i = e.target.closest(".ml-i"); if (i) { e.preventDefault(); e.stopPropagation(); const t = i.closest(".ml-text"), old = t.querySelector(".ml-tip"); if (old) { old.remove(); i.classList.remove("open"); } else { t.insertAdjacentHTML("beforeend", `<span class="ml-tip" role="note">${esc(i.dataset.tip)}</span>`); i.classList.add("open"); } } }, true);
   view.addEventListener("click", e => {
+    const pj = e.target.closest("#mapProj [data-proj]"); if (pj) { setGlobe(pj.dataset.proj === "3d"); return; }
     const b = e.target.closest("#mapRange [data-range]"); if (!b) return;
     const sel = $("mapWindowSel"); if (!sel) return;
     sel.value = b.dataset.range; sel.dispatchEvent(new Event("change", {bubbles:true})); syncRange();
@@ -1235,7 +1231,8 @@
        <div class="map-legend"><button class="btn sm" type="button" id="mapLegendToggle" aria-expanded="false" aria-controls="mapLegendBody">Legend</button><div id="mapLegendBody" hidden></div></div>`);
     stage.insertAdjacentHTML("beforeend",
       `<div class="map-range" id="mapRange" role="group" aria-label="Time range"><span>Time range</span>${Object.keys(WINDOWS).map(w =>
-        `<button type="button" data-range="${w}" aria-pressed="false">${w === "7d" ? "7D" : w.toUpperCase()}</button>`).join("")}</div>`);
+        `<button type="button" data-range="${w}" aria-pressed="false">${w === "7d" ? "7D" : w.toUpperCase()}</button>`).join("")}</div>
+       <div class="map-proj" id="mapProj" role="group" aria-label="Map projection"><button type="button" data-proj="2d" aria-pressed="true" class="on">2D</button><button type="button" data-proj="3d" aria-pressed="false">3D</button></div>`);
     view.querySelector(".map-feed h2").insertAdjacentHTML("afterend",
       '<nav id="mapHighlights" class="map-highlights" aria-label="Jurisdictions with new developments" hidden></nav>');
     initSearch();
@@ -1306,7 +1303,10 @@
     styleDark = isDark();
     const opts = state.view ? {center:state.view.center, zoom:state.view.zoom} : {bounds:fitTarget, fitBoundsOptions:{padding:8, maxZoom:9}};
     if (state.view) userMoved = true;
-    map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
+    // Fetch the basemap style ourselves so an unreachable style gives the normal "map unavailable" fallback instead of an uncaught library error.
+    const style = await getJson(styleDark ? STYLE.dark : STYLE.light, 10000);
+    if (!style?.layers || !isActive()) throw Error("Map style unavailable");
+    map = new maplibregl.Map({container:"mapCanvas", style,
       ...opts, minZoom:1.5, maxZoom:12,
       cooperativeGestures:compact(),
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
@@ -1348,10 +1348,28 @@
       resizeObs.observe(view.querySelector(".map-stage"));
     }
     map.on("style.load", () => {
+      applyProjection();
       addLayers();
       render();
     });
     syncMapTheme();
+  }
+  // 2D (Mercator) or 3D (globe), remembered between visits. Globe needs MapLibre 5; if it is refused the map stays flat.
+  function applyProjection() {
+    if (!map?.setProjection) return;
+    try { map.setProjection({type: state.globe ? "globe" : "mercator"}); } catch { /* keep the current projection */ }
+  }
+  function setGlobe(on) {
+    state.globe = !!on;
+    try { localStorage.setItem("menaMapGlobe", on ? "1" : "0"); } catch { /* storage unavailable */ }
+    if (mapReady) applyProjection();
+    syncProjectionButtons();
+  }
+  function syncProjectionButtons() {
+    view.querySelectorAll("#mapProj [data-proj]").forEach(b => {
+      const on = (b.dataset.proj === "3d") === !!state.globe;
+      b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on);
+    });
   }
   async function syncMapTheme() {
     const dark = isDark(), activeMap = map;

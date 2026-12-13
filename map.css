@@ -190,3 +190,9 @@
 .ml-i:hover,.ml-i:focus-visible,.ml-i.open{color:#19d3a2;border-color:#19d3a2;outline:none}
 .ml-tip{display:block;margin:4px 0 2px;font:400 11px/1.4 system-ui,sans-serif;color:var(--mute,#8aa0b5);white-space:normal}
 @media (max-width:700px){.map-range{padding:2px 3px;gap:0;top:4px;left:4px}.map-range button{font-size:10px;padding:4px 5px}}
+
+/* 2D / 3D projection toggle */
+.map-proj{position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:2px;padding:3px;background:rgba(8,16,28,.82);border:1px solid var(--line,#24344a);border-radius:4px;backdrop-filter:blur(4px)}
+.map-proj button{font:600 11px/1 var(--mono,monospace);padding:5px 9px;background:transparent;color:inherit;border:1px solid transparent;border-radius:3px;cursor:pointer}
+.map-proj button.on{background:#19d3a2;color:#04130f}
+.map-proj button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
