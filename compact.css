@@ -1,0 +1,60 @@
+/* Regional dashboard */
+html.term:not([data-skin]) {
+  --bg:light-dark(#edf1f3,#090d10); --panel:light-dark(#fff,#10161b);
+  --panel2:light-dark(#f4f7f8,#171f26); --line:light-dark(#ccd6dc,#29343d);
+  --ink:light-dark(#142029,#edf3f5); --mute:light-dark(#506371,#a4b3be);
+  --data:light-dark(#006458,#53e2b3); --accent:var(--data);
+  --rule-strong:var(--line);
+}
+html.term { --font-head:var(--font-reading); --desk-gap:6px }
+html.term .terminal-brand {font-weight:650;letter-spacing:.02em}
+html.term .today-head {display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px;padding:0;min-height:36px}
+html.term .today-head>div {display:flex;align-items:baseline;gap:12px;min-block-size:0}
+html.term .today-head .today-about {display:flex;flex:0 0 auto}
+html.term .today-head h1,html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2 {
+ font:600 13px/1.35 var(--font-data);letter-spacing:.065em;text-transform:uppercase
+}
+html.term .today-section-head {background:var(--panel2);padding-block:6px;border-bottom:1px solid var(--line);min-height:34px}
+html.term .today-first {align-items:stretch;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
+html.term .today-first .today-map {grid-area:1/1;--watch-map-height:clamp(300px,26vw,440px)}
+html.term .today-first .today-g60 {grid-area:1/2}
+html.term .today-map .map-bar{background:var(--panel2)}
+html.term .today-first .map-stage{flex:1 1 auto}
+html.term .g60 .g60-dev{position:relative;padding:10px 0;gap:5px}
+html.term .g60 .g60-dev.is-selected{padding-left:10px}
+html.term .g60-k{padding-right:54px}
+html.term .g60-pin{position:absolute;top:6px;right:0;border-radius:3px;min-height:25px}
+html.term .g60-head a{color:var(--ink);font-size:16px}
+html.term .g60-head a:hover{color:var(--data)}
+html.term .g60-hint{padding-top:6px}
+html.term .today-questions{background:var(--panel);border:1px solid var(--line);gap:0;flex-wrap:nowrap;overflow:auto}
+html.term .today-questions a{flex:1 0 auto;justify-content:center;border:0;border-right:1px solid var(--line);border-radius:0;font-weight:500}
+html.term .today-questions a:hover{background:var(--panel2)}
+#regionalTape:not([hidden]){display:flex;overflow-x:auto;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
+#regionalTape button{flex:1 0 auto;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);font:12px var(--font-reading);padding:8px 12px;cursor:pointer;white-space:nowrap}
+#regionalTape button:hover{background:var(--panel2)}
+#regionalTape b{font:500 13px var(--font-data);color:var(--data);margin:0 8px}
+#regionalTape small{font-size:11px}
+@media(max-width:900px){
+ html.term .today-first{grid-template-columns:minmax(0,1fr)}
+ html.term .today-first .today-g60{grid-area:2/1}
+ html.term .today-first .today-map{--watch-map-height:clamp(205px,54vw,295px)}
+ html.term .today-head>div{flex-wrap:wrap;gap:2px 8px}
+ html.term .today-head h1{display:none}
+ html.term .today-head .today-cta{gap:10px}
+ html.term .today-head time{font-size:12px}
+ html.term .g60-pin{min-height:34px}
+ html.term .today-questions a,#regionalTape button{min-height:40px}
+}
+html.term .today-first .watch-map .map-shell{flex:1 0 var(--watch-map-height)}
+html.term .today-first .watch-map #mapStatus{flex:1 1 auto}
+html.term .today-first .watch-map .map-open-full{order:3}
+html.term .today-first .g60-head a{color:var(--ink)}
+@media(max-width:900px){
+ .today-map-filter #todayMapKey{overflow-x:auto;flex-wrap:nowrap;padding-block:4px;scrollbar-width:thin}
+ #todayMapKey li{flex:none}
+ html.term .today-map-filter #watchScopes{display:grid;grid-template-columns:auto auto;gap:4px}
+ html.term .today-map-filter #watchScopes button{min-height:34px}
+ html.term .today-head h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ html.term .today-head .today-cta a{min-height:36px;display:inline-flex;align-items:center}
+}
