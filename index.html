@@ -32,7 +32,7 @@
 <meta name="color-scheme" content="light dark">
 <script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split("/")[0];if(r&&r!=="overview"&&/^(map|following|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
 <style>html[data-boot-view] .view[data-view="overview"]{display:none}</style>
-<script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
 (function(){
@@ -612,6 +612,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
+<link rel="stylesheet" href="compact.css?v=1">
 </head>
 <body>
 
@@ -651,8 +652,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="overview">
   <header class="today-head">
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
-    <p class="today-about">Risk levels, scenarios and markets for the Gulf and wider MENA.<span class="today-cta"><a class="btn sm pri" href="#brief">Read today's brief</a></span></p>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="more" href="trust/">Trust</a><a class="more" href="#tv">Live TV</a><a class="btn sm pri" href="#brief">Daily brief ↗</a></span></p>
   </header>
+  <nav id="regionalTape" aria-label="Regional indicators" hidden></nav>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title">The Gulf in 60 seconds</h2><span class="g60-asof" id="g60AsOf"></span></div>
@@ -664,7 +666,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="watch-map" id="overviewMapMount"></div>
       <div class="today-map-filter">
         <span id="todayMapFocus" class="watch-sr">Map and developments</span>
-        <ul class="map-key" id="todayMapKey" aria-label="Map key"><li><i style="--c:#0e5f6a"></i>Maritime incidents</li><li><i style="--c:#b5462c"></i>Security</li><li><i style="--c:#2b7c87"></i>Maritime</li><li><i style="--c:#c98a2b"></i>Energy</li><li><i style="--c:#7b5592"></i>Sanctions</li><li><i style="--c:#55805f"></i>Politics and talks</li><li><i style="--c:#a99038"></i>Macro and markets</li><li><i style="--c:#d9a648"></i>Chokepoints</li><li class="mk-more">Number = reports</li><li class="mk-more">Select a marker for details</li></ul>
+        <ul class="map-key" id="todayMapKey" tabindex="0" aria-label="Map key"><li><i style="--c:#0e5f6a"></i>Maritime incidents</li><li><i style="--c:#b5462c"></i>Security</li><li><i style="--c:#2b7c87"></i>Maritime</li><li><i style="--c:#c98a2b"></i>Energy</li><li><i style="--c:#7b5592"></i>Sanctions</li><li><i style="--c:#55805f"></i>Politics and talks</li><li><i style="--c:#a99038"></i>Macro and markets</li><li><i style="--c:#d9a648"></i>Chokepoints</li><li class="mk-more">Number = reports</li><li class="mk-more">Select a marker for details</li></ul>
         <div class="watch-scopes" role="group" aria-labelledby="todayMapFocus" id="watchScopes">
           <button class="btn sm" type="button" data-watch-scope="all" aria-pressed="true">Region</button>
           <button class="btn sm" type="button" data-watch-scope="hormuz" aria-pressed="false">Hormuz</button>
@@ -676,12 +678,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </div>
     </section>
   </div>
-  <nav class="today-questions" aria-label="Start with a question">
-    <a href="#overview/changes">What became known since I last looked?</a>
-    <a href="#markets/chokepoints">Is Hormuz open to shipping?</a>
-    <a href="#markets/calendar">What decision is due next?</a>
-    <a href="#theatres">Which risk levels moved?</a>
-    <a href="#markets">What do Gulf markets say?</a>
+  <nav class="today-questions" aria-label="Regional shortcuts">
+    <a href="#wires">News wire</a><a href="#overview/changes">Change log</a><a href="#markets/chokepoints">Shipping routes</a><a href="#markets/calendar">Calendar</a><a href="#theatres">Theatre risks</a><a href="#markets">Markets</a>
   </nav>
 
   <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
@@ -1380,13 +1378,13 @@ let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"pri
 let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
-let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme");return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
+let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme")||"dark";return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
 const applyScheme=()=>{const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=cscheme==="terminal"?"dark":cscheme;if(cscheme==="terminal")document.documentElement.dataset.skin="terminal";else delete document.documentElement.dataset.skin;document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cs===cscheme)));document.dispatchEvent(new Event("mena:scheme"))};
 let density=store.get("menaDensity","compact");
 const applyDensity=()=>{if(density==="compact")document.documentElement.dataset.density="compact";else delete document.documentElement.dataset.density;document.querySelectorAll("[data-den]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.den===density)))};
 applyScheme();applyDensity();
 addEventListener("storage",e=>{if(e.key==="color-scheme"){cscheme=e.newValue==="light"||e.newValue==="dark"||e.newValue==="terminal"?e.newValue:"light dark";applyScheme();drawMap();if(scen)renderScenarios();if(score)renderScore()}});
-document.addEventListener("click",e=>{const cs=e.target.closest("[data-cs]");if(cs){cscheme=cs.dataset.cs;try{if(cscheme==="light dark")localStorage.removeItem("color-scheme");else localStorage.setItem("color-scheme",cscheme)}catch(err){}applyScheme();drawMap();if(scen)renderScenarios();if(score)renderScore();return}const dn=e.target.closest("[data-den]");if(dn){density=dn.dataset.den;store.set("menaDensity",density);applyDensity();drawMap()}});
+document.addEventListener("click",e=>{const cs=e.target.closest("[data-cs]");if(cs){cscheme=cs.dataset.cs;try{localStorage.setItem("color-scheme",cscheme)}catch(err){}applyScheme();drawMap();if(scen)renderScenarios();if(score)renderScore();return}const dn=e.target.closest("[data-den]");if(dn){density=dn.dataset.den;store.set("menaDensity",density);applyDensity();drawMap()}});
 let prevVisit=store.get("menaLastVisit",null);
 if(!prevVisit){prevVisit=Date.now()-12*3600e3;store.set("menaLastVisit",prevVisit)}
 const isNew=t=>prevVisit&&new Date(t).getTime()>prevVisit;
@@ -1689,7 +1687,16 @@ const MK_IDS=["jkm","hormuz","strikes","egp","irr"];
 const MK_LAB={jkm:"Asia LNG (JKM)",hormuz:"Hormuz transits",strikes:"Tankers struck",egp:"EGP per USD",irr:"Iran rial (open)"};
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 let mkArmed=false,mkVisible=false;
-function renderTodayMarkets(){const el=$("todayMk");if(!el)return;
+function renderTodayMarkets(){
+  const tape=$("regionalTape");
+  const series=arr(snap?.kpis);
+  const indicators=["brent","jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
+  tape.hidden=!indicators.length;
+  tape.innerHTML=indicators.map(x=>{
+    const f=mkFacts(x);
+    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}</small></button>`;
+  }).join("");
+  const el=$("todayMk");if(!el)return;
   if(!mkVisible){if(!mkArmed){mkArmed=true;lazyViz(el,()=>{mkVisible=true;renderTodayMarkets()})}return}
   const k=arr(snap?.kpis),rows=MK_IDS.map(id=>k.find(x=>x.id===id)).filter(Boolean);
   if(!snap){el.innerHTML='<li class="empty">Market indicators are unavailable right now.</li>';el.removeAttribute("aria-busy");return}
@@ -2329,7 +2336,7 @@ function openChartCard(id){
   marketChart.open([{name:row.label,unit:row.unit,points:row.spark,sparse:true,source:row.source,url:row.url,note:[row.delta,row.note].filter(Boolean).join(" · ")}]);
 }
 document.addEventListener("click",event=>{
-  const tile=event.target.closest(".kpi[data-kpi], #watchMarket [data-kpi], #todayMk [data-kpi], #tsBrent [data-kpi]");
+  const tile=event.target.closest(".kpi[data-kpi], #watchMarket [data-kpi], #todayMk [data-kpi], #regionalTape [data-kpi], #tsBrent [data-kpi]");
   if(tile&&!event.target.closest("a"))openChartCard(tile.dataset.kpi);
 });
 document.addEventListener("keydown",event=>{
@@ -3680,6 +3687,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-g60-theatr
   document.querySelector(`[data-watch-scope="${on?scope:"all"}"]`)?.click();
   const hint=$("g60Hint"),say=m=>{if(hint)hint.textContent=m};
   if(!on){say("Select a development to see where it is on the map.");return}
+  if(matchMedia("(max-width:900px)").matches)$("overviewMapMount").scrollIntoView({block:"center"});
   /* The scope change above can redraw the map, so keep trying for a few seconds before saying it is still loading. */
   const focus=n=>{if(b.getAttribute("aria-pressed")!=="true")return;
     if(window.menaMapFocus?.(t[3],t[0]==="hormuz"?6:5))say(`Showing ${t[1]} on the map.`);
