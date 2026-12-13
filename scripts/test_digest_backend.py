@@ -191,3 +191,31 @@ def test_large_batch_does_not_lose_matches_across_machine_word_boundaries():
     groups = f.cluster_events(f.group_stories(rows))
     assert len(groups) == 170
     assert sum(len(g["members"]) == 2 for g in groups) == 6
+
+
+def test_news_context_conflicts_do_not_bridge_via_generic_reports():
+    from digest_quality import conflict
+    assert conflict("Ministry wants more ships through the canal", "Ship hit in the canal")
+    assert conflict("Union warns of strikes at port", "Union reports strikes at port")
+    assert conflict("Tanker carrying 12 Indian crew members", "Tanker carrying 19 Indian sailors")
+    assert not conflict("Tanker carrying 19 Indian crew members", "Tanker had 19 Indian sailors aboard")
+
+
+def test_competing_shipping_reports_stay_separate():
+    titles = [
+        "US wants more oil tankers through Strait of Hormuz",
+        "Oil tanker carrying 19 Indian crew members targeted in Strait of Hormuz: India",
+        "Tanker hit in Hormuz had 19 Indian sailors aboard, ministry says",
+        "Tanker hit in Hormuz had 12 Indian sailors aboard, ministry says",
+    ]
+    rows = [dict(title=title, t=f.iso(NOW), grade="B3", source=str(i), url=f"https://example.org/{i}",
+                 theatre="hormuz", tag="Shipping", countries=["IN"]) for i, title in enumerate(titles)]
+    f.cluster_events(rows)
+    a, b, c, d = [row["eventKey"] for row in rows]
+    assert b == c and len({a, b, d}) == 3
+
+
+def test_event_synonyms_are_contextual():
+    assert "prison" in f.event_tokens("Detention facility in Yemen")
+    assert "prison" not in f.event_tokens("Court extends detention of opposition leader")
+    assert "crew" not in f.event_tokens("Sailor wins marathon in Jordan")
