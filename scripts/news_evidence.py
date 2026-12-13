@@ -310,3 +310,34 @@ def scoped_updates(items, events, cutoff, limit=8, tags=None):
         if len(selected) == limit:
             break
     return selected
+
+
+def publisher_previews(items, excluded):
+    """Short attributed feed text only. These are never claims or AI inputs."""
+    titles = {}
+    for row in items:
+        text = row.get("snippet") or row.get("summary")
+        if text:
+            titles.setdefault(lead_identity(text[:200]), set()).add(lead_identity(row["title"]))
+    output = {}
+    for row in items:
+        text = row.get("snippet") or row.get("summary") or ""
+        title = row["title"]
+        if (not row.get("sourceId") or not row.get("sourceVersion") or row.get("approvedUpdate")
+                or row.get("contentOnly") or row.get("url") in excluded
+                or row.get("label") in {"aggregator", "state", "partisan"}
+                or "via Google News" in row.get("source", "") or not row["url"].startswith("https://")
+                or LIVE.search(urlsplit(row["url"]).path) or len(text) < 40
+                or len(titles[lead_identity(text[:200])]) != 1 or FURNITURE.search(text)
+                or re.search(r"[<>\ufffd\u0590-\u08ff]|^\[|\b(?:read full|the post .* appeared first)\b", text, re.I)):
+            continue
+        preview = text if len(text) <= 200 else text[:199].rsplit(" ", 1)[0] + "…"
+        if len(text) > 200:
+            tail = text[len(preview)-1:]
+            if SENSITIVE.search(tail) or re.search(r"\b(?:but|unless|however|according|allegedly|reportedly|except|despite|though|disputed|unconfirmed|instead|said|says)\b", tail, re.I):
+                continue
+        anchors, detail = alignment_terms(title), alignment_terms(preview)
+        if (len(anchors & detail) < 2 or len(detail - anchors) < 3 or conflict(title, text)):
+            continue
+        output[row["sourceId"]] = [row["sourceVersion"], title, preview]
+    return output

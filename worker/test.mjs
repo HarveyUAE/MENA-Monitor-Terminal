@@ -764,3 +764,13 @@ test("SQLite headline history retains earlier wording, bounds writes, expires an
   assert.equal((await search("vote")).count,0);
   db.close();
 });
+
+test("digest snippets pair the longest clean description with their own headline",()=>{
+  const text="Jordan and Egypt are expanding economic cooperation through new port agreements.";
+  const rows=parseFeed(`<item><title>Egypt ports</title><description>Short</description><content:encoded><![CDATA[<b>${text}</b>]]></content:encoded></item>
+  <entry><title>Jordan ports</title><summary>Short</summary><content>&lt;p&gt;${text}&lt;/p&gt;</content></entry>
+  <item><title>${text}</title><description>${text}</description></item>
+  <item><title>Short</title><description>Small</description></item>
+  <entry><title>Long</title><content>${text.repeat(10)}</content></entry>`);
+  assert.deepEqual(rows.map(x=>x.snippet),[text,text,"","",text.repeat(10).slice(0,400)]);
+});
