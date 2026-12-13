@@ -52,6 +52,32 @@ def terms_key(value):
     return " ".join(sorted(terms(value)))
 
 
+# Match grammatical variants only in the alignment check. Keep original
+# wording for conflict checks, review bindings, displayed text and citations.
+_VARIANTS = {
+    form: base for base, forms in {
+        "protest": "protests protesting protested protesters protester",
+        "arrest": "arrests arrested arresting",
+        "inherit": "inherits inheriting inherited",
+        "inspect": "inspections inspection inspecting inspected",
+        "rally": "rallies rallied rallying",
+        "israel": "israelis israeli",
+        "syria": "syrian syrians",
+        "iran": "iranian iranians",
+        "palestine": "palestinian palestinians",
+        "gaza": "gazans gazan",
+        "pessimism": "pessimistic",
+        "houthi": "houthis",
+    }.items() for form in forms.split()
+}
+
+
+def alignment_terms(value):
+    value = re.sub(r"\bFM\b", "foreign minister", value)
+    value = re.sub(r"\bPM\b", "prime minister", value)
+    return terms(WORDS.sub(lambda m: _VARIANTS.get(m[0].lower(), m[0]), value))
+
+
 def extract_update(row):
     title, text = str(row.get("title") or ""), str(row.get("summary") or "").strip()
     link = urlsplit(row["url"])
@@ -92,6 +118,14 @@ def extract_update(row):
     if len(other) >= 3 and sum(bool(terms(title) & terms(part)) for part in other[1:]) == 0:
         return "", "multiple-subjects"
     anchors, span = terms(title), terms(sentence)
+    original = anchors & span
+    # Variant-only overlap can conflate unrelated demonstrations or officials.
+    # Require literal corroboration and exclude numeric claims from expansion.
+    literal = original & set(WORDS.findall(title.lower())) & set(WORDS.findall(sentence.lower()))
+    if literal and not re.search(r"\d", title + sentence):
+        expanded, detail = alignment_terms(title), alignment_terms(sentence)
+        if len(expanded & detail) >= 3 and len(expanded & detail) > len(original):
+            anchors, span = expanded, detail
     shared = anchors & span
     # A short headline often omits the reporting detail. Require two specific anchors
     # and at least three new terms even if the description uses different wording.
@@ -110,6 +144,8 @@ def extract_update(row):
         return "", "scoped-review"
     # Identical quantitative phrases preserve units and precision. Require a period for market moves.
     quantities = lambda value: Counter(re.findall(r"\d+(?:[.,]\d+)*(?:%|\s+(?:percent|million|billion|barrels?|USD))?", value, re.I))
+    if re.search(r"\b\d+(?:st|nd|rd|th)\b", title + " " + sentence, re.I):
+        return "", "numeric-review"
     if DIGITS.search(title + " " + sentence):
         market = re.search(r"\b(?:brent|wti|crude oil)\b", title, re.I)
         period = re.search(r"\b(?:session|settlement|close|week|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", sentence, re.I)
