@@ -232,3 +232,12 @@ def test_conditional_fetch_requires_retained_regional_source(monkeypatch):
     health[key].update(validator={"ETag": "v2"}, candidates=0)
     f.invalidate_missing_publishers(health, [])
     assert health[key]["validator"]["ETag"] == "v2"
+
+
+def test_survivor_features_are_not_new_incidents():
+    for title in ["Survivors tell stories in Beirut theatre", "At the theater, survivors recount the blasts",
+                  "Documentary looks back at the Beirut explosion"]:
+        assert not f.digest_eligible({"title": title})
+        assert f.severity_of(title, "Hundreds killed in the original incident") <= 2
+    assert f.digest_eligible({"title": "Beirut theatre evacuated after explosion"})
+    assert f.digest_eligible({"title": "Survivors tell their stories as rescue operations continue"})

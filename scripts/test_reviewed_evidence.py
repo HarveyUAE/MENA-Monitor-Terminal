@@ -199,3 +199,14 @@ def test_same_day_feed_restamp_preserves_review_without_marking_a_correction():
         assert row["sourceVersion"] != first["sourceVersion"]
         if remains:
             assert event["materialRevision"] == original_event["materialRevision"]
+
+
+def test_expiry_is_carried_to_archive_and_removed_at_cutoff():
+    row = deepcopy(ROW)
+    prepare([row], [EVENT.copy()], reviews=decision([REVIEW])[0])
+    assert row["approvedUpdate"]["expiresAt"] == REVIEW["expiresAt"]
+    prior = wire_archive({"items": [row]}, {}, NOW, set())
+    assert prior["items"][0]["approvedUpdate"]["reviewId"] == REVIEW["id"]
+    expired = wire_archive({}, prior, to_utc(REVIEW["expiresAt"]), set())
+    assert "approvedUpdate" not in expired["items"][0]
+    assert expired["items"][0]["url"] == URL

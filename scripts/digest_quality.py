@@ -148,5 +148,11 @@ def independent_sources(rows):
 LIVE = re.compile(r"\blive (?:updates?|blog|briefing|coverage)\b|\blive\s*[:|]|^watch live\b|^opinion\b|\bnews roundup\b", re.I)
 
 
+def retrospective_feature(title):
+    return bool(re.search(r"\b(?:theat(?:re|er)|documentary|memoir|exhibition|stage play)\b", title, re.I)
+                and re.search(r"\b(?:tell(?:s|ing)? (?:(?:their|her|his) )?stor(?:y|ies)|recount\w*|recall\w*|look(?:s)? back)\b", title, re.I))
+
+
 def digest_eligible(row):
-    return row.get("label") != "analysis" and not LIVE.search(row.get("title") or "")
+    title = row.get("title") or ""
+    return row.get("label") != "analysis" and not LIVE.search(title) and not retrospective_feature(title)

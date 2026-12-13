@@ -19,6 +19,10 @@
         || typeof claim.text !== "string" || !claim.text.trim() || claim.text.length > 300) return null;
     if (claim.kind === "reviewed-claim" && (!Array.isArray(claim.citations) ||
         !claim.citations.length || claim.citations.length > 4 || !claim.citations.every(validCitation))) return null;
+    if (claim.kind === "reviewed-claim" && "expiresAt" in claim) {
+      const now = Date.now(), start = Date.parse(claim.reviewedAt), end = Date.parse(claim.expiresAt);
+      if (!(start <= now && now < end && end - start <= 7 * 86400000)) return null;
+    }
     return claim;
   }
 

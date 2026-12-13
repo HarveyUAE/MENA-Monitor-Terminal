@@ -167,6 +167,8 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
                 "sourceVersion": version, "kind": "reviewed-claim", "text": review["text"],
                 "status": review["status"], "stage": review["stage"], "scope": review["scope"],
                 "reviewedAt": review["reviewedAt"], "reviewId": review["id"], "citations": public_refs,
+                "expiresAt": review["expiresAt"],
+                **({"reviewMethod": review["reviewMethod"]} if review.get("reviewMethod") else {}),
             }
         elif update:
             row["approvedUpdate"] = {

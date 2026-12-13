@@ -86,3 +86,17 @@ test("an unranked single report can only show its own active publisher excerpt",
   assert.equal(evidence.visibleEventUpdate([r,r],null,()=>true),null);
   assert.equal(evidence.visibleEventUpdate([r],event(2,[r]),()=>true),null);
 });
+
+test("cached reviews expire without waiting for another wire refresh",()=>{
+  const r=row(1,1,1);
+  const stamp=ms=>new Date(Date.now()+ms).toISOString();
+  const claim=Object.assign(r.approvedUpdate,{kind:"reviewed-claim",
+    citations:[{url:r.url,publisher:r.source,title:"Source report"}],
+    reviewedAt:stamp(-60000),expiresAt:stamp(60000)});
+  assert.equal(evidence.update(r),claim);
+  for(const until of [stamp(-1000),stamp(8*86400000),"not-a-date"]){
+    claim.expiresAt=until;
+    assert.equal(evidence.update(r),null);
+    assert.equal(evidence.eventUpdates([r],event(1,[r])).length,0);
+  }
+});
