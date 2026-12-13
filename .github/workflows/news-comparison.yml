@@ -1,0 +1,53 @@
+name: News comparison
+on:
+  schedule:
+    - cron: '38 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/news-comparison.yml
+      - scripts/compare_news.py
+      - scripts/sample_news.py
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: koala73/worldmonitor
+          ref: 4c15ee7525ee5eb0e5f3fd49b4a1eee1f39cc4d1
+          path: reference
+          persist-credentials: false
+      - name: Run paired publisher replay and snapshot policy tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/deps"
+          npm install --prefix "$RUNNER_TEMP/deps" --ignore-scripts --no-audit --no-fund tsx@4.23.15 @upstash/ratelimit@2.2.4 @noble/hashes@1.4.0
+          ln -s "$RUNNER_TEMP/deps/node_modules" reference/node_modules
+          python3 scripts/benchmark_guard.py reference
+          python3 scripts/sample_news.py reference | tee comparison.jsonl
+          echo '### Public code replay and MENA production sample' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Exact link overlap across the captured feeds. Missing feeds are excluded from both builders.' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' comparison.jsonl >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+  live:
+    if: vars.ENABLE_WORLDMONITOR_COMPARISON == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare authenticated live services
+        env:
+          WORLDMONITOR_API_KEY: ${{ secrets.WORLDMONITOR_API_KEY }}
+        run: python3 scripts/compare_news.py live

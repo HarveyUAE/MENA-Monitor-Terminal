@@ -62,7 +62,7 @@ def compare(reference, mena):
                 menaSuccessful=mena.get("lastSuccessfulCheck"))
 
 
-def replay(world, directory):
+def replay(world, directory, published=None):
     paths = {x[1]: directory.resolve() / (f.feed_key(x) + ".xml") for x in f.FEEDS}
     available = {url: str(path) for url, path in paths.items() if path.is_file()}
     if not available:
@@ -86,7 +86,8 @@ def replay(world, directory):
             raise ValueError("MENA did not complete the matched feeds")
         items = f.tidy(f.collapse_report_sections(f.merge(new, [], now)))
         events = f.enrich(items, now)
-    return dict(feeds=reached, events=len(events), **compare(run["result"], {
+    extra = {"publishedMatchedLinks": compare(run["result"], published)["matchedLinks"]} if published else {}
+    return dict(feeds=reached, events=len(events), **extra, **compare(run["result"], {
         "items": items, "coverage": {"state": "replay"}, "checkedAt": f.iso(now)}))
 
 
