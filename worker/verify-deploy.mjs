@@ -24,6 +24,9 @@ async function verify() {
   assert.equal(health.wire, true, "Worker advertises the live wire");
 
   const wire = await get("/wire");
+  assert.equal(health.wireMode, "shared");
+  assert.equal(wire.collection?.mode, "shared");
+  assert.ok(wire.collection.sequence >= 1, "Shared snapshot committed");
   const age = Date.now() - Date.parse(wire.generatedAt);
   assert.ok(age >= -60000 && age <= 300000, "/wire generation timestamp is recent");
   assert.ok(wire.sources?.reachable > 0, "/wire reached at least one publisher");
