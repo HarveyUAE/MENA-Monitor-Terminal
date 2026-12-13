@@ -58,3 +58,10 @@ html.term .today-first .g60-head a{color:var(--ink)}
  html.term .today-head h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  html.term .today-head .today-cta a{min-height:36px;display:inline-flex;align-items:center}
 }
+@media(max-width:370px){
+ html.term .terminal-brand span:last-child{font-size:0}
+ html.term .terminal-brand span:last-child::after{content:"MENA";font:600 13px var(--font-reading)}
+ html.term .terminal-actions .btn.sm{padding-inline:6px}
+ html.term .today-map-filter #watchScopes{grid-template-columns:1fr 1fr;flex-basis:100%}
+ html.term .today-map-filter #watchWindow{width:100%;min-height:34px}
+}
