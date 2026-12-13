@@ -62,3 +62,7 @@ To turn it off again, delete the secret. Never put the secret key in the reposit
 ## Test
 
 `node --test worker/test.mjs` runs the routes against stand-in services (no network or keys).
+
+### Headline history
+
+GET `/wire/search?q=confidence%20vote` searches the last seven days of accepted live headlines. All terms must appear in the title. Queries accept 3–100 characters and up to eight terms. Results include up to 50 distinct URLs with the latest matching wording. The archive starts on deployment, tracks hours in UTC and excludes per-feed fallback rows. Current editorial holds apply at read time. The endpoint is independent of the full editorial archive.
