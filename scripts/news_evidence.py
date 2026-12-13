@@ -7,6 +7,8 @@ import re
 import unicodedata
 from urllib.parse import urlsplit
 
+from digest_quality import conflict
+
 SCHEMA = 2
 WORDS = re.compile(r"[a-z0-9]+", re.I)
 STOP = frozenset("""
@@ -17,6 +19,7 @@ there these they this through under was were what when which while who will with
 # Use only publisher-provided description fields from known direct feed domains. Permissions
 # here cover short feed excerpts, never full-article collection, translation or republication.
 FEED_EXCERPT_HOSTS = frozenset("""
+saudigazette.com.sa syrianobserver.com kurdistan24.net
 theguardian.com naharnet.com egyptindependent.com jordannews.jo syriadirect.org
 apnews.com reuters.com aljazeera.com thenationalnews.com arabnews.com
 middleeasteye.net middleeastmonitor.com jpost.com timesofisrael.com
@@ -79,6 +82,9 @@ def extract_update(row):
     if re.search(r"\b(?:live|roundup)\b", title, re.I) or re.search(
             r"\b(?:Mr|Ms|Mrs|Dr|Prof|Gen|Maj|Col|Capt|Sen|Rep|St|[A-Z])\.$", sentence):
         return "", "rolling-or-boilerplate"
+    # An overlapping subject cannot rescue a contradictory action or timeframe.
+    if conflict(title, sentence):
+        return "", "conflicting-action"
     if SENSITIVE.search(title + " " + sentence):
         return "", "scoped-review"
     # Identical quantitative phrases preserve units and precision. Require a period for market moves.

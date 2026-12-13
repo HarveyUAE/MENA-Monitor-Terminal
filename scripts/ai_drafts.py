@@ -366,13 +366,20 @@ INSIGHT_FIELDS = ("what", "why", "watch")
 NUMBERS = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 
 
-def wire_note(row, holds):
+def claim_current(claim, now):
+    if "expiresAt" not in claim:
+        return True
+    start, end = parse_time(claim.get("reviewedAt")), parse_time(claim["expiresAt"])
+    return bool(start and end and start <= now < end and end - start <= timedelta(days=7))
+
+
+def wire_note(row, holds, now):
     """Use the exact publication decision. Never feed an unrelated raw RSS deck to a brief."""
     claim = row.get("approvedUpdate") or {}
     if (claim.get("version") != 2 or not row.get("sourceVersion")
             or claim.get("sourceVersion") != row["sourceVersion"]
             or not row.get("sourceId") or claim.get("sourceId") != row["sourceId"]
-            or mentions_held(claim, holds)):
+            or not claim_current(claim, now) or mentions_held(claim, holds)):
         return ""
     if claim.get("kind") == "reviewed-claim":
         # Multi-source statements cannot safely be credited to just the anchor URL.
@@ -394,7 +401,7 @@ def insight_sources(feed, situation, now, holds):
             "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
             "publishedAt": row.get("publishedAt") or row.get("t"),
             "origin": row.get("reportingOrigin"), "tag": row.get("tag") or "Regional",
-            "story": row.get("eventKey") or row.get("story"), "note": wire_note(row, holds), "grade": row.get("grade"),
+            "story": row.get("eventKey") or row.get("story"), "note": wire_note(row, holds, now), "grade": row.get("grade"),
         })
     for event in situation.get("events", []):
         reports = event.get("reports", [])
@@ -578,7 +585,7 @@ def brief_sources(feed, situation, now, holds=frozenset()):
                 or not news_url_allowed(row, holds) or not digest_eligible(row)
                 or event.get("digestEligible") is False or row.get("label") in {"state", "partisan"}):
             continue
-        note = wire_note(row, holds)
+        note = wire_note(row, holds, now)
         items.append({"title": row.get("title", ""), "url": row["url"],
                       "publisher": row.get("source", ""), "time": iso(when),
                       "note": note, "weight": row.get("weight", 1), "_story": key,
@@ -805,6 +812,7 @@ def wire_fallback(feed, now, holds):
                   and r.get("sourceVersion") and r["sourceVersion"] == r["approvedUpdate"].get("sourceVersion")
                   and r.get("sourceId") and r["sourceId"] == r["approvedUpdate"].get("sourceId")
                   and r["approvedUpdate"].get("version") == 2 and r.get("t","") <= iso(now)
+                  and claim_current(r["approvedUpdate"], now)
                   and news_url_allowed(r, holds) and not mentions_held(r["approvedUpdate"], holds)]
     rows = scoped_updates(candidates, feed.get("events", []), cutoff, 6)
     sources, points = [], []

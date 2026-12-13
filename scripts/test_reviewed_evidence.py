@@ -210,3 +210,15 @@ def test_expiry_is_carried_to_archive_and_removed_at_cutoff():
     expired = wire_archive({}, prior, to_utc(REVIEW["expiresAt"]), set())
     assert "approvedUpdate" not in expired["items"][0]
     assert expired["items"][0]["url"] == URL
+
+
+def test_expired_note_does_not_enter_new_draft():
+    from ai_drafts import wire_note
+    review = deepcopy(REVIEW)
+    review["sources"][0]["url"] = URL
+    row = deepcopy(ROW)
+    prepare([row], [EVENT.copy()], reviews=decision([review])[0])
+    assert wire_note(row, set(), NOW) == review["text"]
+    assert wire_note(row, set(), to_utc(review["expiresAt"])) == ""
+    row["approvedUpdate"]["expiresAt"] = "invalid"
+    assert wire_note(row, set(), NOW) == ""

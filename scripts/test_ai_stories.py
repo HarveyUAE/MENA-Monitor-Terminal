@@ -89,3 +89,16 @@ def test_rolling_expiry_and_duplicate_wire_copy_do_not_create_material_updates()
     assert refreshed["materialRevision"] == event["materialRevision"]
     prepare([copy], [refreshed], [first, copy], [event])
     assert refreshed["materialRevision"] == event["materialRevision"]
+
+
+def test_direct_regional_excerpt_requires_same_action_and_publisher_host():
+    report = dict(DIRECT, title="Iraq approves new investment agreement",
+                  summary="Iraq approves a new investment agreement with Jordan covering transport and electricity exports.")
+    for host in ("www.kurdistan24.net", "saudigazette.com.sa", "syrianobserver.com"):
+        direct = dict(report, url=f"https://{host}/article")
+        assert extract_update(direct)[0] == report["summary"]
+        assert not extract_update(dict(direct, url=f"https://{host}.example.org/article"))[0]
+        assert not extract_update(dict(direct, label="state"))[0]
+        assert not extract_update(dict(direct, contentOnly=True))[0]
+        opposite = dict(direct, summary=report["summary"].replace("approves", "rejects"))
+        assert extract_update(opposite) == ("", "conflicting-action")
