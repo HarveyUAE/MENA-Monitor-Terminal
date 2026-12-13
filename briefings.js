@@ -39,7 +39,7 @@
   };
 
   window.MenaBriefings = {wireHref,situationHref,start};
-  function start({sourceDetail=()=>"",esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
+  function start({storyBackground=()=>"",sourceDetail=()=>"",esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
     loadFastWire, theatreName, onEvent, terminalFlow}) {
     const title = document.getElementById("eventBriefTitle");
@@ -142,6 +142,7 @@
       return {
         event, updates,
         comparison: archive ? "" : comparisonPanel(event,group.items),
+        background: archive ? "" : storyBackground(lead,feed),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
         coverageChanges: !archive && event?.eventId ? (feed?.publisherCoverage?.changes || []).filter(row=>row.eventId===event.eventId) : [],
         scores: archive ? {} : new Map(group.items.map(row=>[row.url,feed?.sourceScores?.[row.sourceId]?.score])),
@@ -334,6 +335,7 @@
           ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
+        ${model.background||""}
         ${model.comparison||""}
         ${model.sourceDetail||""}
         <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>

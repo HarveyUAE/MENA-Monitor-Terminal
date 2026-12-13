@@ -66,8 +66,23 @@ def extract_update(row):
         return "", "rolling-or-boilerplate"
     if re.search(r"[\u0590-\u08ff]", title + text) or row.get("language", "en") not in ("en", ""):
         return "", "translation-review"
-    # Select a complete sentence, keeping its wording and attribution intact.
+    # Prefer a complete sentence. A narrower opening-clause rule follows.
     sentence = re.split(r"(?<=[!?])\s+|(?<=\.)\s+(?=[A-Z])", text, maxsplit=1)[0]
+    # A short exact opening clause may precede supplementary detail. Never
+    # remove qualifications, competing accounts or a trailing attribution.
+    if len(sentence.split()) > 25 and sentence.endswith(".") and not sentence.endswith("..."):
+        parts = re.split(r", (?=which |including |on the \d+(?:st|nd|rd|th) day |demanding )", sentence, maxsplit=1)
+        if len(parts) == 2 and len(parts[0].split()) <= 25:
+            prefix, tail = parts
+            if (not re.search(r"""["“”‘’()\[\]]""", tail)
+                    and not re.search(r"\b(?:but|unless|except|however|if|despite|although|according|said|says|reported|denied|could|might|would|may|instead|pending|subject to|only|yet|allegedly|reportedly|false|unverified|incorrect|unconfirmed|disput\w*|retract\w*|refut\w*|reject\w*|cancel\w*|withdraw\w*|wrong|mislead\w*|contradict\w*|qualif\w*|warn\w*|clarif\w*|revers\w*|deni\w*|says|told|announced|insist\w*|contested|proposed|suggest\w*|plan\w*|seem\w*)\b", tail, re.I)
+                    and not SENSITIVE.search(tail) and not DIGITS.search(tail)
+                    and not conflict(title, sentence) and not conflict(prefix, tail)
+                    and re.search(r"\b(?:has|have|had|was|were|is|are|[a-z]{4,}ed)\b", prefix, re.I)
+                    and prefix.count("(") == prefix.count(")") and not re.search('[“”"]',prefix)):
+                result, reason = extract_update(dict(row, summary=prefix + "."))
+                if result and result == prefix + ".":
+                    return prefix + "…", ""
     if not sentence.endswith((".", "!", "?")) or sentence.endswith(("...", "…")) or len(sentence.split()) not in range(8, 26):
         return "", "no-permitted-complete-span"
     if re.search(r"(?:^|\s)=[a-z]|[<>]|\ufffd", sentence, re.I):

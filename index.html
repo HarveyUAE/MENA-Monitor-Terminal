@@ -613,7 +613,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=1">
-<link rel="stylesheet" href="news-nav.css?v=3">
+<link rel="stylesheet" href="news-nav.css?v=4">
 </head>
 <body>
 
@@ -1289,7 +1289,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
-<script src="briefings.js?v=20261213g"></script>
+<script src="briefings.js?v=20261213h"></script>
 <script src="theatre-guides.js?v=3"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
@@ -1743,7 +1743,7 @@ document.addEventListener("mena:feed-updated",()=>{if(volReady)renderVolume()});
 renderShadow();renderScenarioShadow();
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
-function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"No verified summary available":"Headline only"):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""))}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&storyBackground(x,siteFeed,true)||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"No verified summary available":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""))}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups,eventSnapshot;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -2997,6 +2997,16 @@ function openUrl(url,title){
   openDrawer("Source",`<h2 id="drT">${esc(item.title)}</h2><article class="story-reader">
     ${storyMeta(item)}${storyActions(item)}${ev?.claim?`<p class="story-summary">${esc(ev.claim)}</p>`:""}${storyReferences(url)}</article>`);
 }
+function storyBackground(item,feed=siteFeed,compact=false){
+  const data=feed?.storyBackground, match=data?.matches?.[item?.sourceId];
+  if(!match||!item.sourceVersion||match[0]!==item.sourceVersion)return "";
+  const entry=data.entries?.[match[1]];
+  if(!entry||entry.guide!==item.theatre||!entry.text||!entry.refs?.length||!entry.refs.every(ref=>safeUrl(ref.url)))return "";
+  const href=window.MenaTheatreGuides.guideHref(entry.guide,entry.chapter);
+  if(!href)return "";
+  const links=entry.refs.map(ref=>`<a href="${esc(ref.url)}" title="${esc(ref.title)}" target="_blank" rel="noopener">${esc(ref.publisher)} ↗</a>`).join(" · ");
+  return `<details class="report-background"${compact?"":" open"}><summary>Background · ${esc(entry.title)}</summary><p>${esc(entry.text)}</p><small>Guide reviewed ${esc(entry.reviewed)} · ${links}</small><a href="${esc(href)}">Read the chapter →</a></details>`;
+}
 function sourceDetail(item,feed=siteFeed){
   const profile=feed?.sourceScores?.[item?.sourceId];
   if(!Number.isInteger(profile?.score))return '<p class="event-meta">Source score unavailable · <a href="trust/#method">Scoring criteria</a></p>';
@@ -3024,7 +3034,7 @@ function openReader(key){
     ${storyMeta(x)}${kind==="n"?newsUpdate(x):summary?`<p class="story-summary">${esc(summary)}</p>`:""}
     ${kind!=="n"&&x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
-    ${kind==="n"?sourceDetail(x):""}
+    ${kind==="n"?storyBackground(x)+sourceDetail(x):""}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
     ${related.length?`<details class="story-section story-related"${related.length<=3?" open":""}><summary><h3>Other reporting on this story</h3><span class="mute">${related.length} ${related.length===1?"report":"reports"}</span></summary>${storyReportRows(related.map(row=>["n",row,news.indexOf(row)]))}</details>`:""}
     ${theatre?`<details class="story-section"${!summary&&!x.why&&!related.length&&!primary?" open":""}><summary>${esc(theatre[1])} context</summary>
@@ -4746,7 +4756,7 @@ setInterval(()=>{
 },60e3);
 const following=window.startMenaFollowing({esc,situation,toast});
 window.MenaBriefings.start({
-  sourceDetail,onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
+  storyBackground,sourceDetail,onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
