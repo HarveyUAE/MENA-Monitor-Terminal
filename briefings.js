@@ -231,7 +231,7 @@
     }
     function renderRelated(model) {
       const related = findReports(model);
-      const adjacent=model.neighbours?.length?`<section class="event-related"><h3>Related developments</h3><ul class="rel event-list">
+      const adjacent=model.neighbours?.length?`<section class="event-related"><h3>Related developments</h3><p class="event-meta">Matched by topic. Each story has its own sources and timeline.</p><ul class="rel event-list">
         ${model.neighbours.map(row=>`<li><a href="${esc(wireHref(row.url))}">${esc(row.title)}</a>
           <div class="event-meta">${esc(theatreName(row.theatre)||"Regional")} · ${esc(shownPublisher(row.source))} · ${timeTag(wireSource(row))}</div></li>`).join("")}</ul></section>`:"";
       return adjacent+(related.length?`<section class="event-related"><h3>Related deep dives</h3><ul class="rel event-list">
