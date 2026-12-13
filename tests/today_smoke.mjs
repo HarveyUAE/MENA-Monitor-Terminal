@@ -123,10 +123,20 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(!bad.length, `${name}: all 18 old hashes route (${bad.join(', ') || 'ok'})`);
     await page.evaluate(() => { location.hash = 'exposure'; }); await page.waitForTimeout(150);
     check(await page.evaluate(() => !document.querySelector('.view[data-view="exposure"]').hidden), `${name}: exposure view routes`);
+    await page.evaluate(() => { location.hash = 'wires'; });
+    await page.click('#newsBriefingMode');
+    await page.waitForSelector('#feed > .item a.t[href^="#event/"]');
+    const publisherReady = link => link.getAttribute('href') === link.dataset.wireUrl &&
+      link.protocol === 'https:' && link.target === '_blank' && link.relList.contains('noopener');
+    check(await page.locator('#feed .meta a.publisher-link').first().evaluate(publisherReady),
+      name + ' briefing links directly to publisher alongside internal headline');
+    await page.click('#newsHeadlineMode');
+    check(await page.locator('#feed a.t.publisher-link').first().evaluate(publisherReady),
+      name + ' live headlines open original reports');
+    check(await page.locator('#feed a.wire-full[href^="#event/"]').first().isVisible(),
+      name + ' live reports retain full coverage');
+    await page.click('#newsBriefingMode');
     if (!mobile) {
-      // Wire density
-      await page.evaluate(() => { location.hash = 'wires'; }); await page.waitForTimeout(800);
-      check(await page.locator('#feed > .item a.t[href^="#event/"]').count() > 0, 'desktop: wire headlines use internal briefings');
       await page.screenshot({ path: OUT + 'wires-desktop.png' });
       // Command line
       const cmd = async text => {

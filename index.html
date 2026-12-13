@@ -622,7 +622,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=1">
-<link rel="stylesheet" href="news-nav.css?v=4">
+<link rel="stylesheet" href="news-nav.css?v=5">
 </head>
 <body>
 
@@ -1759,7 +1759,15 @@ document.addEventListener("mena:view",()=>{
 });
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
 document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
-function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"No verified summary available":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time><span>${esc(String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,""))}</span>${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function outletName(report){
+  return String(report.source||"").replace(/\s*\(via Google News\)\s*$/i,"").trim()||"Source";
+}
+function publisherAnchor(report,label,cls=""){
+  if(!window.MenaBriefings.wireHref(report.url))return `<span>${label}</span>`;
+  const url=esc(report.url);
+  return `<a class="publisher-link ${cls}" href="${url}" data-wire-url="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(outletName(report)+": "+report.title+" (opens in new tab)")}">${label} <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M3 2h7v7"/></svg></a>`;
+}
+function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"No verified summary available":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups,eventSnapshot;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -1835,10 +1843,10 @@ function renderTopNews(){
       record?evidenceLink(record.url,"Primary record"):"";
     const evidence=origins>1?`${origins} reporting origins`:items.length>1?`${items.length} reports`:"";
     const jurisdictions=priority?[...new Set(items.flatMap(wireCountries))].slice(0,3).map(id=>CNAME[id]):[];
-    const meta=[String(lead.source||"").replace(/\s*\(via Google News\)\s*$/i,""),lead.tag,evidence||(!primaryLink&&primary?"Primary record linked":"")].filter(Boolean).join(" · ");
+    const meta=[lead.tag,evidence||(!primaryLink&&primary?"Primary record linked":"")].filter(Boolean).join(" · ");
     const update=priority&&window.MenaNewsEvidence.eventUpdates(items,feedEvent(lead.eventKey),lead)[0];
     const context=update?newsUpdate(update):"";
-    return `<li class="item" data-news-key="${esc(itemKey(lead))}">${jurisdictions.length?`<div class="wire-jurisdiction">${esc(jurisdictions.join(" · "))}</div>`:""}<a class="t" href="${esc(window.MenaBriefings.wireHref(lead.url)||"#wires")}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</a>${context}<div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time><span>${esc(meta)}</span>${primaryLink}</div></li>`;
+    return `<li class="item" data-news-key="${esc(itemKey(lead))}">${jurisdictions.length?`<div class="wire-jurisdiction">${esc(jurisdictions.join(" · "))}</div>`:""}<a class="t" href="${esc(window.MenaBriefings.wireHref(lead.url)||"#wires")}" data-wire-url="${esc(lead.url)}">${esc(lead.title)}</a>${context}<div class="meta"><time datetime="${esc(lead.t)}" title="${esc(gulfTime(Date.parse(lead.t)))}">${esc(fmtAgo(lead.t))}</time>${publisherAnchor(lead,esc(outletName(lead)))}<span>${esc(meta)}</span>${primaryLink}</div></li>`;
   }).join("")||`<li class="empty">${siteFeed||news.length?(priority?"No priority developments in 12 hours. Use Latest for the full wire.":"No headlines in 24 hours."):"Waiting for headlines."}</li>`;
   terminalFlow.updateList($("topNews"),html);
 }
@@ -2826,7 +2834,7 @@ function renderNews({reset=false}={}){
       +rows.map(c=>newsC(c,1,true)).join("")+(rest>0?`<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>`:"");
   };
   const lead=leadRows.length?`<li class="sl-head"><h3>Top developments</h3></li>${leadRows.map(c=>newsC(c,1,true)).join("")}`:"";
-  const body=groups?lead+groups.map(slBody).join(""):shownEv.map(c=>newsC(c,live?0:1,!live)).join("")+moreRow;
+  const body=groups?lead+groups.map(slBody).join(""):shownEv.map(c=>newsC(c,live?0:1,!live,live)).join("")+moreRow;
   const opened=reset?new Set():new Set([...$("feed").querySelectorAll("details.wire-sources[open]")].map(d=>d.closest("li").dataset.newsKey));
   terminalFlow.updateList($("feed"),cl.length?body:`<li class="empty">${empty}</li>`,{reset});
   for(const d of $("feed").querySelectorAll("details.wire-sources"))d.open=opened.has(d.closest("li").dataset.newsKey);
@@ -3189,7 +3197,7 @@ function openChallenge(target,label){const mine=challenges.filter(c=>c.target===
   $("chGh").addEventListener("click",()=>{const text=$("chText").value.trim();const u=safeUrl($("chUrl").value.trim())||"";const title=`Challenge: ${label}`;const body=`**Target:** \`${target}\` (${label})\n\n${text||"(Enter your challenge rationale)"}${u?"\n\n**Source:** "+u:""}`;window.open(`https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,"_blank","noopener")});
   $("chForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("chText").value.trim();const u=$("chUrl").value.trim();if(!text)return;const item={id:"c"+Date.now().toString(36),target,label,text,url:safeUrl(u)||"",ts:new Date().toISOString(),status:"open"};if(!canRemote){const loc=store.get("menaLocalChallenges",[]);loc.push({...item,local:true});store.set("menaLocalChallenges",loc.slice(-50));challenges=[...challenges,{...item,local:true}];renderReview();if(scen)renderScenarios();if(score)renderScore();toast("Challenge saved in this browser");closeDrawer();return}try{const ref=dbRef.doc("challenges/"+myId);const snapD=await ref.get();const items=arr(snapD.exists?snapD.data().items:[]);items.push(item);await ref.set({items:items.slice(-100)});toast("Challenge submitted");closeDrawer()}catch(err){toast("Could not submit the challenge.")}})}
 document.addEventListener("click",e=>{
-  const headline=e.target.closest('a.t[data-wire-url][href^="#event/"]');
+  const headline=e.target.closest('a[data-wire-url][href^="#event/"],a.publisher-link[data-wire-url]');
   if(headline&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
     const report=news.find(x=>x.url===headline.dataset.wireUrl);
     if(report){markRead(report);headline.closest(".item")?.classList.add("read")}
@@ -4191,10 +4199,10 @@ function publishedPair(c){
 function reportUpdate(row){
   return approvedNews(row)&&window.MenaNewsEvidence.visibleEventUpdate([row],feedEvent(row.eventKey),approvedNews,row);
 }
-function newsC(c,ws,briefing=false){
+function newsC(c,ws,briefing=false,live=false){
   const latest=c.items.reduce((m,x)=>Date.parse(x.t)>Date.parse(m)?x.t:m,c.lead.t);
   const update=ws===0?null:window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead);
-  const card=newsItem(c.lead,ws,{t:latest,update,briefing});
+  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live});
   if(briefing){
     const guide=theatreGuideLink(c.lead.theatre);
     const sources=update?window.MenaNewsEvidence.citations(update):[];
@@ -4205,14 +4213,16 @@ function newsC(c,ws,briefing=false){
     const researchLink=research?`<a class="btn sm" href="#reports/${esc(research.id)}">Related research</a>`:"";
     const enriched=new Set(c.items.filter(reportUpdate));
     const sourcesByTime=c.items.slice().sort((a,b)=>Number(enriched.has(b))-Number(enriched.has(a))||Date.parse(b.t)-Date.parse(a.t));
-    const publishers=new Set(sourcesByTime.map(r=>r.source?.replace(/\s*\(via Google News\)$/i,"")).filter(Boolean));
+    const publishers=new Set(sourcesByTime.map(outletName));
     const published=c.ranked?.publisherCoverage;
     const familyNote=published?.families?.length&&related.size===c.ranked.items?.length&&c.ranked.items.every(url=>related.has(url))
       ?`<p class="family-note">Reporting families · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
     const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
     const trail=lastChange?`<span class="coverage-shift">${esc(lastChange.from)} → ${esc(lastChange.to)} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
-    const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports${enriched.size?" · "+enriched.size+" with updates":""} · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}</summary>
-      <div>${familyNote}${sourcesByTime.map(r=>`<button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}"><small>${esc(r.source)} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${esc(r.title)}</button>`).join("")}</div></details>`:"";
+    const others=[...publishers].filter(name=>name!==outletName(c.lead));
+    const roster=others.length?" · Also "+others.slice(0,2).join(", ")+(others.length>2?" +"+(others.length-2):""):"";
+    const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports${enriched.size?" · "+enriched.size+" with updates":""} · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}${esc(roster)}</summary>
+      <div>${familyNote}${sourcesByTime.map(r=>`<div class="wire-report"><div><small>${esc(outletName(r))} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${publisherAnchor(r,esc(r.title))}</div><button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}" aria-label="Quick read: ${esc(r.title)}">Quick read</button></div>`).join("")}</div></details>`:"";
     const preview=window.MenaBriefings.wireHref(c.lead.url)?`<button type="button" class="quick-story" data-rd="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url)}">Quick read</button>`:"";
     const context=TM[c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
     return card.replace(/<\/div><\/li>$/,()=>`${trail}${attribution}${compare}${preview}${guide}${researchLink}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
