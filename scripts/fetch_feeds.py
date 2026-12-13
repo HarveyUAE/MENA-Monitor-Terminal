@@ -2581,6 +2581,12 @@ def refresh_headlines():
     feed["publisherCoverage"] = coverage_log(feed, previous)
     feed["sourceScores"] = source_scores(feed)
     try:
+        from coverage_log import story_history
+        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
+        feed["storyHistory"] = story_history(feed, archive, now, holds)
+    except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
+        print(f"Story history unavailable: {type(error).__name__}", file=sys.stderr)
+    try:
         from story_background import background
         feed["storyBackground"] = background(feed, Path(FEED_OUT).parent / "guides")
     except (KeyError, TypeError, ValueError, AttributeError) as error:

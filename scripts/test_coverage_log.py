@@ -54,3 +54,25 @@ def test_comparison_requires_distinct_families_and_versions():
     assert not comparison([a,dict(b,title=a["title"])],names)
     assert not comparison([a,dict(b,title=b["title"].replace("approves","rejects"))],names)
     assert not comparison([a,dict(b,sourceVersion="")],names)
+
+
+def test_history_anchors_archive_and_keeps_differences_separate():
+    from coverage_log import story_history
+    from datetime import datetime, timezone
+    now = datetime(2026,12,13,18,tzinfo=timezone.utc)
+    a = dict(t="2026-12-13T10:00:00Z", title="Iran foreign minister visits Libya for first time in 15 years",
+             eventId="a", sourceId="current", source="A", url="https://a.example/item")
+    b = dict(a, url="https://b.example/story", source="B", t="2026-12-12T12:00:00Z",
+             title="Iran foreign minister visits Libya after 17 years", approvedUpdate={"text":"old claim"})
+    feed = {"items":[a],"events":[dict(title=a["title"],eventId="a",items=[a["url"]])]}
+    archive = {"version":1,"items":[b]}
+    history = story_history(feed, archive, now, set())["a"]
+    assert [x["years"] for x in history["reports"]] == ["17","15"]
+    assert "approvedUpdate" not in history["reports"][0]
+    assert history["reports"][1]["sourceId"] == "current"
+    for change in (dict(eventId="b"),dict(t="2026-12-05T00:00:00Z"),dict(url=a["url"]),
+                   dict(title=a["title"]),dict(title="Iran and Libya observe a holiday")):
+        assert not story_history(feed,dict(archive,items=[dict(b,**change)]),now,set())
+    assert not story_history(feed,archive,now,{b["url"]})
+    assert not story_history(feed,dict(archive,curatedOnly=True),now,set())
+    assert not story_history(feed,dict(archive,moderationRevision="other"),now,set())
