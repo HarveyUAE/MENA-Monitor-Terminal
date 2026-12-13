@@ -1,82 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T18:49:05Z",
- "expiresAt": "2026-12-12T21:49:05Z",
+ "generatedAt": "2026-12-13T08:26:35Z",
+ "expiresAt": "2026-12-13T11:26:35Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Diplomatic pressure mounts on new Israeli government",
+   "headline": "Israeli Leadership Change and Regional Security Outreach",
    "what": {
-    "text": "The New Arab reported Egypt urged PM Eisenkot to implement a Gaza peace plan, while Ynetnews reported Germany welcomed the government but demanded immediate improvements in Gaza and the West Bank.",
+    "text": "Middle East Eye reports the Palestinian Authority is ready to discuss security with Israel's new Eisenkot government, while Jordan News reports 11 Palestinians died in Gaza on the cabinet's second day.",
     "refs": [
-     1,
-     0
+     2,
+     1
     ]
    },
    "why": {
-    "text": "If Eisenkot's cabinet does not adopt ceasefire and relief steps, diplomatic friction with regional mediators and European partners could complicate broader normalization or cooperation efforts.",
+    "text": "If direct security contacts occur, diplomatic engagement could shift, though ongoing casualties in Gaza and domestic protests reported by Egypt Independent could limit the scope of dialogue.",
     "refs": [
-     1,
+     2,
      0
     ]
    },
    "watch": {
-    "text": "Official statements or policy decisions from the Israeli government regarding Gaza truce proposals and West Bank policy.",
+    "text": "Statements from Israeli and Palestinian officials confirming bilateral talks, alongside public assembly counts or political opposition rallies in Tel Aviv.",
     "refs": [
-     1,
+     2,
      0
     ]
    }
   },
   "markets": {
-   "headline": "Shipping attacks expand across Strait of Hormuz to Fujairah",
+   "headline": "Iraq and Turkey Reach 750,000 bpd Ceyhan Oil Export Deal",
    "what": {
-    "text": "Anadolu Agency reported a tanker was hit by an unidentified projectile in the Strait of Hormuz, while Investing.com reported Iran widened attacks on shipping to the Fujairah anchorage.",
+    "text": "Rudaw reports Iraq and Turkey signed an accord to transport 750,000 bpd of oil via Ceyhan Port, while Hurriyet Daily News reports international crude oil prices fell as wider conflict fears eased.",
     "refs": [
-     2,
+     4,
      3
     ]
    },
    "why": {
-    "text": "If maritime strikes expand beyond the strait into UAE waters, Gulf tanker routes could face broader operational disruptions and elevated security risks for commercial trade.",
+    "text": "If northern pipeline operations resume at reported volumes, crude availability at Mediterranean terminals could expand, potentially easing regional supply bottlenecks despite security volatility.",
     "refs": [
-     2,
+     4,
      3
     ]
    },
    "watch": {
-    "text": "Further maritime security advisories or official damage assessments regarding vessel attacks in Hormuz and Fujairah waters.",
+    "text": "Notices from Iraqi and Turkish energy authorities confirming pumping resumption schedules and operational flow rates at Ceyhan terminal.",
     "refs": [
-     2,
-     3
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBfZ25zaURSbnlnTFJ1bHNBcWZ4bkRTNW9xbHEzYUtjbGJOMTBYTDNqenNlXzJ5MXR3REpCMk1uMjR1NE5waDJVam9pbkUxb1RrMHhpNm5kQQ?oc=5",
-   "title": "Germany welcomes Eisenkot’s government but demands immediate improvements in Gaza and West Bank",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2026-12-12T18:38:48Z"
+   "url": "https://www.egyptindependent.com/israelis-hail-miracle-at-hostages-square-rally-after-eisenkot-unseats-netanyahu/",
+   "title": "Israelis hail ‘miracle’ at Hostages Square rally after Eisenkot unseats Netanyahu",
+   "publisher": "Egypt Independent",
+   "publishedAt": "2026-12-13T08:03:30Z"
   },
   {
-   "url": "https://www.newarab.com/news/egypt-urges-israels-eisenkot-implement-gaza-peace-plan",
-   "title": "Egypt urges Israel's Eisenkot to implement Gaza peace plan",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-12T17:52:44Z"
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/11-Palestinians-Martyred-in-Gaza-on-Second-Day-of-Eisenkot-Government-59989",
+   "title": "11 Palestinians Martyred in Gaza on Second Day of Eisenkot Government",
+   "publisher": "Jordan News",
+   "publishedAt": "2026-12-13T07:50:26Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-carrying-19-indian-crew-members-targeted-in-strait-of-hormuz-india/4157030",
-   "title": "Oil tanker carrying 19 Indian crew members targeted in Strait of Hormuz: India",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-12T17:49:55Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/pa-ready-discuss-security-stability-eisenkot-government-official-says",
+   "title": "PA ready to discuss security, stability with Eisenkot government, official says",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-13T07:38:19Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQURDZFBaR1VObGlqYmRJOElGZkdUdU1LZ3FhSmE0WXE4VUExdUhrWGJ3c3FwUVFfNzhwVWVQd2VSbWg0cDZuX3gxY3ZDTjNGY3hRUXBEZzN6dTdpQTFiTEotWTBzMzVNRUZpVExVeWdFM1lheFJkcjdVN0ZXb3Q5RUdkY1c2M2M1NlB4MlkxSVpyUmpabU9YX1JjTzh6ZWp4bl9WYTZ0RDE4a21vMGdsZ1B4ZjBWRkZnNmJ6dERQUnA?oc=5",
-   "title": "Iran widens shipping attacks beyond Hormuz to Fujairah anchorage",
-   "publisher": "Investing.com (via Google News)",
-   "publishedAt": "2026-12-12T17:11:59Z"
+   "url": "https://www.hurriyetdailynews.com/oil-prices-fall-as-fears-of-wider-war-ease-230478",
+   "title": "Oil prices fall as fears of wider war ease",
+   "publisher": "Hurriyet Daily News",
+   "publishedAt": "2026-12-13T07:13:07Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYV9sLWNJSk5fNE9UNTluTkdjMUZhVXdiSjJJWjBFdVphM1A1cGlIdk45WlVTZEx1bkVYVWVTcExFWnloQjRCOF9zVFZQaEFreHUwZzdIclV4QkZodlpsVFMwMk9tTW1xSUVHSUMxd2JOTU1CTXZfeGlZck9qQnJtd2hpWllXNlVQWkxaT182Uy1ScEktZFZmbUtqWUgwLWxRbnFLQU10WXhLdUxQNVpXZkVqUEdPS2FXWWUybDNpX1RneEQxN2xhbGZ5WQ?oc=5",
+   "title": "Iraq, Turkey sign deal to transport 750,000 bpd of oil through Ceyhan Port",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2026-12-13T03:56:39Z"
   }
  ]
 }
