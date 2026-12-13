@@ -47,3 +47,10 @@ def test_provider_order_dimension_and_no_text_persisted(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY","test")
     with pytest.raises(ValueError):
         links.batch(events,lambda *a,**kw:{"embeddings":[{"values":[1]}]*3},NOW)
+
+
+def test_different_people_are_not_connected_by_generic_role_alone():
+    assert run(["Palestinian detainee in Israel transferred to hospital",
+                "Palestinian detainee dies in Israeli prison"],[[0,1,.89]])==[[],[]]
+    with pytest.raises(ValueError):
+        run(["Egypt trade talks open","Egypt trade talks end"],[[-1,1,.99]])

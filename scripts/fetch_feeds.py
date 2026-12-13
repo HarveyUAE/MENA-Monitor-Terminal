@@ -2561,13 +2561,19 @@ def refresh_headlines():
         "background": background,
     }
     if not holds and not feed.get("curatedOnly"):
-        from story_links import link_events
         try:
             path = Path(FEED_OUT).with_name("situation-assessments.json")
             cache = json.loads(path.read_text(encoding="utf-8")).get("storySimilarity")
-            feed["storyLinks"] = link_events(events, items, now, cache)
-        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
-            feed["storyLinks"] = link_events(events, items, now)
+        except (OSError, ValueError, AttributeError):
+            cache = None
+        try:
+            from story_links import link_events
+            try:
+                feed["storyLinks"] = link_events(events, items, now, cache)
+            except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+                feed["storyLinks"] = link_events(events, items, now)
+        except Exception as error:
+            print(f"Related coverage unavailable: {type(error).__name__}", file=sys.stderr)
     from news_evidence import publisher_previews
     if reviews is not None and not holds:
         feed["publisherPreviews"] = publisher_previews(items, set(reviews) | set(blocked))
