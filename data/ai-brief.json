@@ -1,72 +1,252 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-13T18:23:20Z",
- "model": "",
+ "generatedAt": "2026-12-14T17:59:45Z",
+ "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-13",
-  "title": "Regional wire brief",
-  "bottomLine": "Reuters attributed the 12 December claim of five operations in Saudi Arabia to the Houthis’ military spokesperson. Reuters reported no immediate Saudi comment.",
+  "date": "2026-12-14",
   "leadRefs": [
-   0
+   0,
+   1,
+   2,
+   3,
+   12,
+   13
+  ],
+  "title": "Daily brief",
+  "bottomLine": "Iran's military and state outlets claimed between three and five tankers caught fire from naval mines in the Strait of Hormuz. US Central Command denied that any ships were struck. Houthi sources claimed a Saudi strike on a hospital in Hodeidah killed seven people, as separate strikes hit Houthi positions south of Taiz.",
+  "onePara": "Iran's military and state outlets claimed between three and five tankers caught fire from naval mines in the Strait of Hormuz. US Central Command denied that any ships were struck. Houthi sources claimed a Saudi strike on a hospital in Hodeidah killed seven people, as separate strikes hit Houthi positions south of Taiz.",
+  "keyJudgments": [
+   {
+    "t": "An armed stalemate remains at a roughly even chance of 48%, though escalation into renewed full-scale war sits at 35%.",
+    "conf": "moderate"
+   },
+   {
+    "t": "Continued maritime attacks and disruptions in the Strait of Hormuz are very likely to threaten regional commercial transit in the coming days.",
+    "conf": "moderate"
+   },
+   {
+    "t": "A formal Saudi-Houthi truce remains unlikely at 13% as cross-border drone launches and airstrikes persist.",
+    "conf": "moderate"
+   },
+   {
+    "t": "Near-term negotiated de-escalation between regional adversaries remains unlikely at 17%.",
+    "conf": "low"
+   }
   ],
   "sections": [
    {
-    "h": "What changed",
+    "h": "Shipping and maritime security",
     "points": [
      {
-      "t": "Reuters attributed the 12 December claim of five operations in Saudi Arabia to the Houthis’ military spokesperson. Reuters reported no immediate Saudi comment.",
+      "t": "Iran's military and state outlets claimed between three and five tankers caught fire from naval mines in the Strait of Hormuz. US Central Command denied that any ships were struck.",
       "s": [
-       0
-      ]
-     },
-     {
-      "t": "Israel's new Foreign Minister Yair Lapid pledged Sunday to address his country's “catastrophic” handling of diplomacy, with the goal of restoring Israel's image abroad.",
-      "s": [
-       1
-      ]
-     },
-     {
-      "t": "LONDON: A Palestinian administrative detainee in Israel’s Ofer Prison was shackled to his hospital bed in intensive care, even while sedated and on a ventilator.",
-      "s": [
-       2
-      ]
-     },
-     {
-      "t": "Iran has closed government offices and banks and suspended in-person education as authorities seek to curb energy consumption amid a worsening crisis.",
-      "s": [
+       0,
+       1,
+       2,
        3
+      ]
+     },
+     {
+      "t": "UKMTO issued alerts for incidents in the Strait of Hormuz and near Khasab, Oman, including an attack on a tanker and an incident involving a motor sailing vessel.",
+      "s": [
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "t": "India's foreign ministry reported that an attack on a UAE-flagged vessel off Oman left three Indian crew members injured and two missing.",
+      "s": [
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Yemen and Gulf hostilities",
+    "points": [
+     {
+      "t": "Houthi sources claimed a Saudi strike on a hospital in Hodeidah killed seven people, as separate strikes hit Houthi positions south of Taiz.",
+      "s": [
+       12,
+       13
+      ]
+     },
+     {
+      "t": "Jordan condemned repeated Iranian attacks against Kuwait, describing them as blatant aggression.",
+      "s": [
+       14
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Levant and broader regional unrest",
+    "points": [
+     {
+      "t": "Protesters supporting Hezbollah blocked roads near Lebanon's central bank to protest a state ban on the group's armed wing, with 150 security personnel reported injured.",
+      "s": [
+       15,
+       16
+      ]
+     },
+     {
+      "t": "Lebanon's Judge Tarek Bitar summoned former prime minister Hassan Diab and other officials regarding the Beirut port explosion.",
+      "s": [
+       17
+      ]
+     },
+     {
+      "t": "Israeli forces arrested 116 Palestinians in West Bank raids, and Israel's cabinet approved an inquiry into the 7 October 2023 attack.",
+      "s": [
+       18,
+       19,
+       20
       ]
      }
     ]
    }
   ],
-  "sources": [
+  "gulf": [
    {
-    "t": "Reuters via The Times of Israel · Houthi spokesperson claims operations in Saudi Arabia",
-    "url": "https://www.timesofisrael.com/liveblog_entry/yemens-houthis-claim-attacks-on-jeddah-port-saudi-oil-pipeline/"
-   },
-   {
-    "t": "France 24 · New Israel FM vows to restore diplomatic relations and address Palestinian suffering",
-    "url": "https://www.france24.com/en/middle-east/20261213-new-israel-fm-vows-to-address-palestinian-suffering-and-restore-diplomatic-relations"
-   },
-   {
-    "t": "Arab News · Palestinian detainee shackled to ICU bed despite doctors’ warnings, rights group says",
-    "url": "https://www.arabnews.com/middle-east/palestinian-detainee-shackled-to-icu-bed-despite-doctors-warnings-rights-group-says-3016342"
-   },
-   {
-    "t": "The New Arab · Iran suspends classes, shuts offices as energy crisis worsens",
-    "url": "https://www.newarab.com/news/iran-suspends-classes-shuts-offices-energy-crisis-worsens"
+    "channel": "security",
+    "t": "Civilian infrastructure in Saudi Arabia and Kuwait may remain vulnerable to repeated drone and missile strikes. Coalition defenses could be required to maintain high alert against cross-border attacks.",
+    "s": [
+     21,
+     14,
+     22,
+     23
+    ]
    }
   ],
-  "onePara": "",
-  "gulf": [],
-  "watch": [],
-  "questions": [],
-  "keyJudgments": [],
-  "implications": {}
+  "implications": {
+   "investors": [
+    "Heightened threats to maritime navigation in the Strait of Hormuz may increase war risk insurance premiums and freight rates for Gulf crude transit.",
+    "Renewed volatility in global oil benchmarks is likely to persist as contradictory reports of tanker damage emerge."
+   ],
+   "policy": [
+    "Western and regional governments will likely intensify naval patrols around the Strait of Hormuz and Gulf of Oman to safeguard commercial vessels.",
+    "The European Union and partner states may expand targeted sanctions against Iranian entities linked to maritime harassment and cyber actions."
+   ]
+  },
+  "watch": [
+   "Official verification or vessel tracking data regarding claimed tanker damage in the Strait of Hormuz.",
+   "Further statements or retaliatory military moves from US Central Command or Washington regarding Kuwait attacks.",
+   "Search and rescue updates on the missing Indian seafarers off the coast of Oman.",
+   "Potential retaliatory Houthi drone or missile launches aimed at Saudi urban centers.",
+   "Developments regarding the United Nations vote on the peacekeeping mandate in Lebanon.",
+   "Street unrest and security force clashes in Beirut over the armed wing ban."
+  ],
+  "questions": [
+   "Can commercial tracking confirm physical hull damage on any of the five tankers Iran claimed were mined?",
+   "What kinetic or sanctions response will Washington deploy following Trump's warning regarding Kuwait?",
+   "Will the Lebanese cabinet maintain its ban on Hezbollah's armed wing despite escalating domestic street protests?"
+  ],
+  "sources": [
+   {
+    "t": "Al-Monitor: Oil rebounds from four-month low amid Hormuz, Kuwait attacks",
+    "url": "https://www.al-monitor.com/originals/2026/12/oil-rebounds-four-month-low-amid-hormuz-kuwait-attacks"
+   },
+   {
+    "t": "Al-Monitor: Four tankers ablaze in Strait of Hormuz, Iran says, blaming mines",
+    "url": "https://www.al-monitor.com/originals/2026/12/four-tankers-ablaze-strait-hormuz-iran-says-blaming-mines"
+   },
+   {
+    "t": "Argus Media (via Google News): Iran claims four tankers hit mines near Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUmRsN1R1TVp4UUlOSzdRbTdLOG5WZ3I4eXA5WUlsbzg1Z0RfS0FKTTU2a0lEZXktYjAwTXJlQkNQcXl0amdsNGdCV0t3ckFqNjZWbTRpeWwwTU1TaWllMzRJUjQ3bFZiV2RIcTNLOUV2TGlkb1prc0dtSXZ3OGNLR0M0bVBYTWRxWUdRN1NDQUpXbWZSMGE0LTBMVmNudVU1eDJONS1Cc3ZNY2kyQ3ZheWxVS2VJMm5NSVE?oc=5"
+   },
+   {
+    "t": "Asharq Al-Awsat: Five Tankers Ablaze in Strait of Hormuz, Iran Says, Blaming Mines",
+    "url": "https://english.aawsat.com/node/5352649"
+   },
+   {
+    "t": "UKMTO: UKMTO #243 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#586fc0bb-636a-465f-ae99-a1971441bf84"
+   },
+   {
+    "t": "UKMTO: UKMTO #242 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#4f11bb76-b865-4605-9d83-15870adbd8d3"
+   },
+   {
+    "t": "UKMTO: UKMTO #241 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#f5d6ce0c-c771-42b1-9a68-a3a60920da22"
+   },
+   {
+    "t": "Yemen Online: UKMTO: Oil Tanker Hit by Projectile in Strait of Hormuz",
+    "url": "https://yemenonline.info/gulf-news/14839"
+   },
+   {
+    "t": "The Jerusalem Post: Two Indian seafarers missing after ship attacked off coast of Oman",
+    "url": "https://www.jpost.com/middle-east/article-918158"
+   },
+   {
+    "t": "Al Jazeera English: India says sailors missing after attack on UAE boat near Oman",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/india-says-sailors-missing-after-attack-on-uae-boat-near-oman?traffic_source=rss"
+   },
+   {
+    "t": "Kurdistan24: Emirati Vessel Attacked in Strait of Hormuz, Three Indians Injured and Two Missing",
+    "url": "https://www.kurdistan24.net/en/story/960164/emirati-vessel-attacked-in-strait-of-hormuz-three-indians-injured-and-two-missing"
+   },
+   {
+    "t": "Naharnet (via Google News): Attack on cargo ship in Strait of Hormuz injures 3 Indian crew members",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeVhWbjN1YVJzLU8wblpkYnFwTWxKZ1hHZExWeEY2cXNwU1FYNVI2RGpTa1pLWGl2RXBhdWJJR2g2ZDVFYWZtQktCMlQ5MWxpVnJENWJlTTZBVjhibnp5Z0JXRFhkeG1GUldkSHlQWTFFMzFKZTI4VGpWMk02dGJFdzAzOEU4SVU1Q3dtdW5zeHdPajc4RVNIazlBRVpvS1hFbnNUcHNzcHZKTER3T1padWh3VQ?oc=5"
+   },
+   {
+    "t": "Reuters (via Google News): Yemen's Houthis say Saudi strike on Hodeidah hospital kills seven people",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNl8yck5IT3JpTWh2MWJCRXI5NFhvUVVSbzlGYkxfU2QwdWJNQzNCU0trYzFBa3daWGZ1S1dxdjNsbEF6dWp1eEkyWWhQTTdoOHhMWHUzUlJYWXZJeDByX2tzcVVvM2RMN0dUUkNyNzQyMDFIczd4QnI1Y005MkVnZWhKM2tXbm9MeTJ6b2xVSzBPcldWQmxwTGVSVmlNRGQ5a3ZTckNsRzNvU2RWcHZYa25ZSGkxdXRUMVE5bHBnUEZIcDg?oc=5"
+   },
+   {
+    "t": "Yemen Online: Yemen : Airstrikes , Artillery Strikes Target Houthi Positions South of Taiz",
+    "url": "https://yemenonline.info/special-reports/14843"
+   },
+   {
+    "t": "Jordan News: Jordan Condemns Repeated Iranian Attacks on Kuwait",
+    "url": "https://www.jordannews.jo/Section-109/News/Jordan-Condemns-Repeated-Iranian-Attacks-on-Kuwait-60063"
+   },
+   {
+    "t": "The New Arab: Hezbollah protesters block roads near Lebanon's central bank",
+    "url": "https://www.newarab.com/news/hezbollah-protesters-block-roads-near-lebanons-central-bank"
+   },
+   {
+    "t": "i24NEWS (via Google News): Some 150 Lebanese Security Personnel Injured As Hezbollah Protests Enter Third Week",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNaHhlMko1Zk5BTXYySE42TEFFNE5nVGNJZy1tbUk3N3VXUmF6bE5qLXRlMkZhOWg2bTd6UVBjQ0tNb2g2c3I5NnNPR09odVM4T0xaNFpwU2lGYVoydTNGcE1BLWZMWjd4SnV5blVyU1FlRGtHZmRwV3JHUnQ5djhUdERwSGZMY3liU3pPTFZNa1RDS2J1WTVlbndPdzNtUzR2UHBfRWpLRmhlS1FnZEJQSUFORHl1OFBfTmNqUXRHYU0yTWRzVjFxMTFYS0N4ZnJMMFl3cDI5V0RDRGRiNnc?oc=5"
+   },
+   {
+    "t": "Al Jazeera English: Lebanon judge summons former PM, dozens others over Beirut port blast",
+    "url": "https://www.aljazeera.com/news/2026/12/14/lebanon-judge-summons-former-pm-dozens-others-over-beirut-port-blast?traffic_source=rss"
+   },
+   {
+    "t": "BBC News: Israel's new cabinet approves inquiry into 7 October 2023 attack",
+    "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "t": "BBC (via Google News): Israel's new cabinet approves inquiry into 7 October 2023 attack",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VMU1BSjVPSTRfRF9qVHpPTzlsNzNOM3F3b0xqRnNJQVVNakhwcmYwM053MXE3MjZsRU5fd1FFSTZrbDR4b1RIX0ZBTlZmcU8xTTF6a3ZaSmRGaFE?oc=5"
+   },
+   {
+    "t": "Jordan News: Israeli Forces Arrest 116 Palestinians in West Bank Raids",
+    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Israeli-Forces-Arrest-116-Palestinians-in-West-Bank-Raids-60073"
+   },
+   {
+    "t": "Asharq Al-Awsat: Coalition Thwarts Terrorist Houthi Drone Attack on Civilian Object in Riyadh",
+    "url": "https://english.aawsat.com/node/5352660"
+   },
+   {
+    "t": "The National: Trump 'not happy' about Houthi attacks on Saudi Arabia",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/12/14/trump-not-happy-about-houthi-attacks-on-saudi-arabia/"
+   },
+   {
+    "t": "The New Arab: After Iran hits Kuwait, Trump warns will 'finish' the war",
+    "url": "https://www.newarab.com/news/after-iran-hits-kuwait-trump-warns-will-finish-war"
+   }
+  ]
  },
- "note": "Source-attributed wire updates."
+ "note": "AI-drafted from public reporting. Check the linked sources."
 }
