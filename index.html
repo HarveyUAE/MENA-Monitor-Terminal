@@ -617,7 +617,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=20261213f">
 <link rel="stylesheet" href="overlays.css?v=20261213d">
-<link rel="stylesheet" href="reading.css?v=20261214a">
+<link rel="stylesheet" href="reading.css?v=20261214r">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
@@ -1309,7 +1309,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="story-summary.js?v=20261214b"></script>
 <script src="briefings.js?v=20261214a"></script>
 <script src="theatre-guides.js?v=3"></script>
-<script src="following.js?v=20261210d"></script>
+<script src="following.js?v=20261214r"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261211b"></script>
 <script src="situation.js?v=20261212a"></script>
@@ -1570,7 +1570,7 @@ const T=[
 ["iraq","Iraq","Balancing",[44.4,33.3],"Oil-funded budget, Hormuz-dependent exports, armed factions and US–Iran crossfire.",["Basra loadings","Kirkuk–Ceyhan pipeline","Militia strikes"]],
 ["turkey","Turkey","Mediator",[33,39.2],"A mediator with limited leverage; lira and reserves under pressure; stalled PKK process.",["Reserve levels","Mediation role","Syrian south posture"]],
 ["horn","Horn of Africa","Rivalry",[44.5,9.5],"Red Sea basing race: Somaliland, Eritrea–Ethiopia tensions, Turkish and Russian port deals.",["Basing agreements","Eritrea–Ethiopia border","Houthi–Horn links"]],
-["gulf","Gulf economies and markets","Geoeconomics",[51.6,22.8],"Gulf sovereign finance, capital markets and corporate activity under war conditions: issuance, IPOs, SWF moves and bank funding.",["Sukuk and bond issuance","IPO calendar and SWF activity","Equity indices and CDS"]],
+["gulf","Gulf states and markets","Geoeconomics",[51.6,22.8],"The Gulf states themselves: attacks and air-defence incidents on their territory, and their sovereign finance, capital markets and corporate activity under war conditions: issuance, IPOs, SWF moves and bank funding.",["Sukuk and bond issuance","IPO calendar and SWF activity","Equity indices and CDS"]],
 ["libya","Libya","Fragmentation",[17.5,27.5],"Rival governments; output swings with blockades and central-bank fights.",["NOC output","Central bank disputes","Russian presence"]],
 ["eastmed","Eastern Mediterranean gas","Energy",[33.2,33.0],"Israeli gas to Egypt and Jordan is shut in during escalations, pushing Egypt to costly LNG.",["Israeli export status","Egypt LNG cargoes","Cyprus fields"]],
 ["nile","Nile and GERD","Water",[35.1,11.2],"Ethiopia's dam against Egyptian and Sudanese water security.",["Release data","Mediation","Egyptian red lines"]],
@@ -1791,7 +1791,7 @@ function publisherAnchor(report,label,cls=""){
   const url=esc(report.url);
   return `<a class="publisher-link ${cls}" href="${url}" data-wire-url="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(outletName(report)+": "+report.title+" (opens in new tab)")}">${label} <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M3 2h7v7"/></svg></a>`;
 }
-function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||cardSummary(opts.summary)+storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${opts.briefing?`<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(opts.update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button>`:""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||cardSummary(opts.summary,coverage)+storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${opts.briefing?`<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(opts.update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button>`:""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups,eventSnapshot;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -1888,7 +1888,7 @@ function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").
   badges.wires=nN.length+nR.length||0;badges.brief=nb?1:0;
   const chip=(key,L,lab)=>L.length?`<button class="btn sm" type="button" data-newlist="${key}" aria-haspopup="dialog">${L.length} ${lab}</button>`:"";
   const parts=[chip("news",nN,"headlines"),chip("research",nR,"research"),chip("brief",nB,"curated"),nb?'<a class="t-body" href="#brief">New brief</a>':"",sc?`<a class="t-body" href="#scenarios">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
-  $("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit)):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}<button class="btn sm" id="markCaughtUp" style="margin-left:auto;min-block-size:max(var(--target-size),24px);padding:1px 8px">Mark caught up</button>`:"";renderNav()}
+  $("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit).replace(/^on /,"")):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}<button class="btn sm" id="markCaughtUp" style="margin-left:auto;min-block-size:max(var(--target-size),24px);padding:1px 8px">Mark caught up</button>`:"";renderNav()}
 function renderSinceBrief(){}
 function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():0;const L=kind==="brief"?news.map((x,i)=>[x,i]).filter(([x])=>!x.auto&&new Date(x.t).getTime()>bt):kind==="news"?news.map((x,i)=>[x,i]).filter(([x])=>isNew(x.t)):research.map((x,i)=>[x,i]).filter(([x])=>isNew(x.date+"T23:00:00"));if(kind==="brief")kind="news";openDrawer(kind==="news"?"What\u2019s new":"New research",`<h2 class="rt" id="drT">${L.length} new ${kind==="news"?"headline":"research piece"}${L.length===1?"":"s"}</h2><ul class="rel">${L.map(([x,i])=>`<li><button data-rd="${kind==="news"?"n":"t"}:${i}">${esc(x.title)}</button><div class="mute">${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))} ${gradeChip(x.grade)}</div></li>`).join("")||"<li>Nothing new.</li>"}</ul><div class="acts2"><a class="btn" href="#wires" data-go="wires">Open the full wire</a></div>`)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();renderTicker();toast("Caught up — baseline updated to now")}});
@@ -3066,16 +3066,20 @@ function approvedNews(item){
 }
 function cachedFeedEventId(row){return row.eventId||feedEvent(row.eventKey)?.eventId||""}
 /* A news card with no reviewed update shows the publisher's own short summary of the story (data/summaries.json), clipped to a few lines and named. */
-function cardSummary(story){
+/* Publisher text sometimes carries a space before punctuation ("Kuwait , using drones"). */
+const tidyText=s=>String(s??"").replace(/\s+([,.;:!?])(?=\s|$)/g,"$1");
+function cardSummary(story,href=""){
   if(!story)return "";
   const by=story.publisher+(story.note?` (${story.note})`:"");
-  return `<p class="s card-summary"><span class="card-summary-by">${esc(by)}</span> ${esc(story.text)}</p>`;
+  const age=story.t&&isFinite(new Date(story.t))?`<span class="card-summary-age"><time datetime="${esc(story.t)}" title="When ${esc(story.publisher)} published the report this summary comes from">${esc(fmtAgo(story.t))}</time></span>`:"";
+  const more=href?`<a class="card-summary-more" href="${esc(href)}" data-wire-url="${esc(story.url||"")}" aria-label="${esc("Read more: "+(story.title||story.publisher))}">Read more</a>`:"";
+  return `<p class="s card-summary"><span class="card-summary-by">${esc(by)}</span>${age} ${esc(tidyText(story.text))}</p>${more}`;
 }
 function publisherPreview(row){
   if(!row?.sourceId||row.approvedUpdate||!safeUrl(row.url))return "";
   const preview=siteFeed?.publisherPreviews?.[row.sourceId];
   if(!preview||preview[0]!==row.sourceVersion||preview[1]!==row.title||typeof preview[2]!=="string")return "";
-  return `<p class="s publisher-preview"><strong>Publisher preview</strong> · ${esc(preview[2])}</p>`;
+  return `<p class="s publisher-preview"><strong>Publisher preview</strong> · ${esc(tidyText(preview[2]))}</p>`;
 }
 function newsUpdate(item,withSource=true,fallback="Headline only"){
   const update=approvedNews(item);
@@ -3126,7 +3130,7 @@ function readerSummary(x,group){
     if(!story)return "";
     const publisher=String(story.publisher||"").replace(/\s*\(via Google News\)\s*$/i,"")||"the publisher";
     const where=story.kind==="article"?"from its article page":"from its news feed";
-    return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}"><p class="story-summary">${esc(story.text)}</p><p class="story-attribution">Summary by <a href="${esc(story.url)}" target="_blank" rel="noopener">${esc(publisher)}</a>${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
+    return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}"><p class="story-summary">${esc(tidyText(story.text))}</p><p class="story-attribution">Summary by <a href="${esc(story.url)}" target="_blank" rel="noopener">${esc(publisher)}</a>${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
   };
   if(siteFeed?.curatedOnly)return publisherPreview(x)||newsUpdate(x);
   const ready=window.MenaStorySummary?.forRows(rows,x);
@@ -4293,7 +4297,7 @@ function newsC(c,ws,briefing=false,live=false){
     const familyNote=published?.families?.length&&related.size===c.ranked.items?.length&&c.ranked.items.every(url=>related.has(url))
       ?`<p class="family-note">Independent outlet groups · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
     const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
-    const trail=lastChange?`<span class="coverage-shift" title="${esc(lastChange.from+" → "+lastChange.to)}">Now reported by ${esc(menaCoverageWords(lastChange.to))}, was ${esc(menaCoverageWords(lastChange.from))} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
+    const trail=lastChange?`<span class="coverage-shift" title="${esc(lastChange.from+" → "+lastChange.to)}">Now ${esc(menaCoverageWords(lastChange.to))} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
     const others=[...publishers].filter(name=>name!==outletName(c.lead));
     const roster=others.length?" · Also "+others.slice(0,2).join(", ")+(others.length>2?" +"+(others.length-2):""):"";
     const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports${enriched.size?" · "+enriched.size+" with updates":""} · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}${esc(roster)}</summary>
@@ -4749,7 +4753,7 @@ const IST={green:1,amber:3,red:5};
 function renderScExtra(s){const ind=arr(s.indicators),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCard").hidden=!has;if(!has)return;
   const now=Date.now();
   $("scExtra").innerHTML=`${ind.length?`<h3 class="sub" style="margin-top:0">Indicators to watch</h3><div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>Now</th><th>Tripwire</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="Now">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the EIA dated spot price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}, a physical benchmark that is published with a lag and often differs from the front-month contract.</div>`:""}</td><td data-l="Tripwire">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
-  ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
+  ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd===1?"tomorrow":dd===-1?"yesterday":dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
   ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
 function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
 function briefTail(b){let o="";
