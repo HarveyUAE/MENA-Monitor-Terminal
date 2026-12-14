@@ -171,6 +171,8 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const ev = sit.events.find(e => e.scope === 'hormuz' && /^UKMTO/.test(e.title)) || sit.events.find(e => e.scope === 'hormuz');
   await page.goto(BASE + '#event/situation/' + ev.id, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#eventImplications [data-implications="ready"]', { timeout: 30000 }).catch(() => {});
+  // So what sits in the closed "Background and context" fold; open it so innerText reads the rendered text.
+  await page.evaluate(() => document.querySelector('#eventImplications')?.closest('details')?.setAttribute('open', ''));
   const t = await page.locator('#eventImplications').innerText().catch(() => '');
   check(/Dubai day check[^\n]*\(today\)/i.test(t.replace(/\n/g, ' ')) || /Dubai day check/.test(t) && /today/.test(t), 'dubai day: a calendar item dated 8 Dec reads "today" at 01:30 Dubai on 8 Dec');
   check(!/Past in Dubai check/.test(t), 'dubai day: an item that ended on 7 Dec is not offered as a next trigger');

@@ -1,0 +1,159 @@
+import json
+from datetime import datetime, timedelta, timezone
+
+import story_summaries as s
+
+NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
+
+
+def row(title, url, key="k1", source="The National", text="", label="regional", grade="B2", t="2026-12-14T10:00:00Z", **extra):
+    out = {"title": title, "url": url, "eventKey": key, "source": source, "label": label, "grade": grade, "t": t}
+    if text:
+        out["summary"] = text
+    out.update(extra)
+    return out
+
+
+def page(description, og=True):
+    prop = 'property="og:description"' if og else 'name="description"'
+    return f'<html><head><title>x</title><meta {prop} content="{description}"></head><body>body</body></html>'
+
+
+def no_fetch(url):
+    raise AssertionError(f"unexpected fetch of {url}")
+
+
+def test_clean_lede_strips_dateline_and_clipped_word():
+    text = ("[Beirut – Protesters affiliated with Hezbollah blocked roads near the Central Bank of Lebanon "
+            "and the Ministry of Interior on Monday, expandin")
+    assert s.clean_lede(text) == ("Protesters affiliated with Hezbollah blocked roads near the Central Bank of Lebanon "
+                                  "and the Ministry of Interior on Monday…")
+
+
+def test_clean_lede_keeps_complete_sentences_and_drops_markup():
+    text = "<p>Abu Dhabi: The UAE&#39;s central bank kept its base rate unchanged on Thursday. The decision follows the Fed.</p> Read more"
+    assert s.clean_lede(text) == "The UAE's central bank kept its base rate unchanged on Thursday. The decision follows the Fed."
+
+
+def test_clean_lede_cuts_back_to_last_sentence_when_clipped():
+    text = ("Saudi Arabia and Oman agreed on Sunday to open a second border crossing between the two countries. "
+            "Officials said the crossing would ease freight traffic and cut journey times for ...")
+    assert s.clean_lede(text) == "Saudi Arabia and Oman agreed on Sunday to open a second border crossing between the two countries."
+
+
+def test_clean_lede_rejects_headline_repeats_boilerplate_and_short_text():
+    title = "Kuwait's air defences repel drone attacks"
+    assert s.clean_lede("Kuwait's air defences repel drone attacks, the army says today", title) == ""
+    assert s.clean_lede("Subscribe to our newsletter for the latest updates from the Gulf region every day.") == ""
+    assert s.clean_lede("Too short to help.") == ""
+
+
+def test_our_own_cut_never_drops_a_qualifier():
+    text = ("Officials in Gaza said the strike hit a school sheltering families in the north of the enclave on Monday "
+            "morning, killing at least twelve people and wounding many more who had gathered there after the latest "
+            "evacuation orders were issued across the area by the army, which later said the target was a militant "
+            "command post hidden inside, a claim denied by local officials")
+    assert s.clean_lede(text) == ""
+
+
+def test_page_description_prefers_open_graph():
+    html_text = ('<head><meta name="description" content="Site blurb"><meta content="The story itself" '
+                 'property="og:description"></head>')
+    assert s.page_description(html_text) == "The story itself"
+    assert s.page_description('<head><meta name="description" content="Only this"></head>') == "Only this"
+    assert s.page_description("<head></head>") == ""
+
+
+def test_feed_text_is_used_first_and_attributed():
+    feed = {"items": [
+        row("Oman opens second border crossing with Saudi Arabia", "https://example.com/a", source="Times of Oman",
+            text="Oman and Saudi Arabia opened a second border crossing on Sunday to ease freight traffic between the two."),
+        row("Oman, Saudi open new crossing", "https://news.google.com/rss/articles/XYZ", source="Reuters (via Google News)"),
+    ], "events": [{"key": "k1", "title": "Oman opens second border crossing with Saudi Arabia"}]}
+    doc = s.build(feed, fetch=no_fetch, now=NOW)
+    story = doc["stories"]["k1"]
+    assert story["kind"] == "publisher" and story["publisher"] == "Times of Oman"
+    assert story["url"] == "https://example.com/a"
+    assert story["text"].startswith("Oman and Saudi Arabia opened")
+
+
+def test_article_page_fills_google_news_rows_and_is_cached():
+    gid = "CBMiABC"
+    feed = {"items": [row("Qatar signs LNG supply deal with Japan's JERA", f"https://news.google.com/rss/articles/{gid}?oc=5",
+                          source="Reuters (via Google News)")],
+            "events": [], "googleLinks": {gid: "https://www.reuters.com/business/energy/qatar-jera/"}}
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return page("QatarEnergy signed a 15-year deal to supply liquefied natural gas to Japan's JERA from 2028, the companies said.")
+    doc = s.build(feed, fetch=fetch, now=NOW)
+    assert calls == ["https://www.reuters.com/business/energy/qatar-jera/"]
+    assert doc["stories"]["k1"]["kind"] == "article"
+    assert doc["stories"]["k1"]["publisher"] == "Reuters"
+    assert "15-year deal" in doc["stories"]["k1"]["text"]
+    # The next run reads the cache and fetches nothing.
+    again = s.build(feed, json.loads(json.dumps(doc)), fetch=no_fetch, now=NOW + timedelta(minutes=15))
+    assert again["stories"]["k1"] == doc["stories"]["k1"]
+
+
+def test_failed_page_is_not_retried_until_later():
+    feed = {"items": [row("Bahrain court jails eight over Iran-linked cell", "https://example.org/bh")], "events": []}
+    first = s.build(feed, fetch=lambda url: (_ for _ in ()).throw(OSError("down")), now=NOW)
+    assert first["stories"] == {} and "https://example.org/bh" in first["pages"]
+    assert s.build(feed, first, fetch=no_fetch, now=NOW + timedelta(hours=1))["stories"] == {}
+    later = s.build(feed, first, fetch=lambda url: page("A Bahraini court jailed eight men on Monday over what prosecutors "
+                                                         "called an Iran-linked cell, state media reported."),
+                    now=NOW + timedelta(hours=13))
+    assert later["stories"]["k1"]["kind"] == "article"
+
+
+def test_one_blurb_on_many_pages_is_treated_as_the_site_description():
+    feed = {"items": [
+        row("Iraq budget passes parliament", "https://site.example/a", key="a"),
+        row("Iraq oil exports rise in November", "https://site.example/b", key="b"),
+    ], "events": []}
+    doc = s.build(feed, fetch=lambda url: page("Iraq news, business and analysis from our newsroom in Baghdad every day."), now=NOW)
+    assert doc["stories"] == {}
+
+
+def test_unrelated_description_is_rejected():
+    feed = {"items": [row("Yemen's Houthis claim strike on tanker in Red Sea", "https://example.net/y")], "events": []}
+    doc = s.build(feed, fetch=lambda url: page("Read the latest sports, weather and entertainment from across the country today."),
+                  now=NOW)
+    assert doc["stories"] == {}
+
+
+def test_excluded_and_live_pages_are_skipped():
+    feed = {"items": [
+        row("Withheld story about Kuwait", "https://example.com/withheld", key="w",
+            text="Kuwait's interior ministry said it had arrested a cell planning attacks on oil facilities."),
+        row("Gaza live updates", "https://example.com/live-blog/gaza", key="l"),
+    ], "events": []}
+    doc = s.build(feed, fetch=no_fetch, now=NOW, excluded={"https://example.com/withheld"})
+    assert doc["stories"] == {}
+
+
+def test_fetch_limit_bounds_page_reads():
+    items = [row(f"Story number {n} about Gulf shipping lanes", f"https://example.com/{n}", key=f"k{n}") for n in range(40)]
+    calls = []
+    s.build({"items": items, "events": []}, fetch=lambda url: calls.append(url) or "", now=NOW, limit=5)
+    assert len(calls) == 5
+
+
+def test_state_media_summary_carries_a_note():
+    feed = {"items": [row("Iran's foreign minister visits Tripoli", "https://irna.example/x", source="IRNA", label="state",
+                          text="Iran's foreign minister arrived in Tripoli on Sunday for talks on trade and security with Libyan officials.")],
+            "events": []}
+    assert s.build(feed, fetch=no_fetch, now=NOW)["stories"]["k1"]["note"] == "state media"
+
+
+def test_held_news_publishes_no_summaries(tmp_path):
+    feed = {"items": [row("Oman opens second border crossing", "https://example.com/a",
+                          text="Oman and Saudi Arabia opened a second border crossing on Sunday to ease freight traffic.")],
+            "events": []}
+    path = tmp_path / "summaries.json"
+    s.refresh(feed, path, held=True, fetch=no_fetch, now=NOW)
+    assert json.loads(path.read_text())["stories"] == {}
+    s.refresh(feed, path, fetch=no_fetch, now=NOW)
+    assert "k1" in json.loads(path.read_text())["stories"]

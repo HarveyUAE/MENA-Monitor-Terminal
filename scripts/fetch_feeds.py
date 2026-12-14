@@ -2596,6 +2596,14 @@ def refresh_headlines():
         feed["googleLinks"] = resolve(items, previous.get("googleLinks") if isinstance(previous, dict) else None)
     except Exception as error:  # A link lookup never stops the wire.
         print(f"Publisher links unavailable: {type(error).__name__}", file=sys.stderr)
+    try:
+        # One attributed publisher summary per story, read by the story view (data/summaries.json).
+        from story_summaries import refresh as refresh_summaries
+        excluded = set(reviews or ()) | set(blocked or ())   # withheld or editor-reviewed reports
+        refresh_summaries(feed, Path(FEED_OUT).with_name("summaries.json"), excluded=excluded,
+                          held=bool(holds) or bool(feed.get("curatedOnly")) or reviews is None)
+    except Exception as error:  # A missing summary never stops the wire.
+        print(f"Story summaries unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     # A measurement failure does not interrupt the wire.
     if Path(FEED_OUT).parent == Path(ROOT) / "data":

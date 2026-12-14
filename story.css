@@ -1,0 +1,100 @@
+/* Story view: the page a headline opens (#event/...) and the Quick read drawer.
+   One reading column. Summary first, one clear action row, the reports, then two quiet folds. */
+
+html.term .event-paper.story-view {
+  padding: clamp(14px, 3.2vw, 28px);
+  display: grid;
+  gap: 0;
+}
+html.term .story-view .story-byline { gap: 2px 0; font-size: var(--fs-sm); }
+html.term .story-view .story-byline > :is(span, time, strong, a):not(:first-child)::before {
+  content: "·"; margin-inline: 7px; color: var(--mute); font-weight: var(--fw-regular, 400);
+}
+html.term .story-view .story-byline > .prov::before,
+html.term .story-view .story-byline > :empty::before { content: none; }
+html.term .story-view .story-byline strong { color: var(--ink); }
+
+/* Lead: the summary reads like the first paragraph of the story. */
+html.term .story-view .story-lead { border-top: 0; margin-top: 14px; padding-top: 0; }
+html.term .story-view .story-lead .story-summary,
+html.term .story-reader .story-summary-block .story-summary {
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+  max-width: 66ch;
+}
+html.term .story-view .story-lead .story-summary + .story-summary { margin-top: 10px; }
+.story-attribution { margin: 8px 0 0; color: var(--mute); font-size: var(--fs-sm); line-height: var(--lh-snug, 1.4); max-width: 66ch; }
+.story-attribution a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.story-nosummary {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius, 4px);
+  color: var(--mute);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  max-width: 66ch;
+}
+html.term .story-view .story-lead .sit-assessment { margin-top: 12px; }
+html.term .story-view .story-lead h3 { margin: 16px 0 4px; }
+
+/* One row of actions: read the report, ask, save, more. */
+html.term .story-view .story-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+html.term .story-view .story-toolbar .btn { min-height: var(--target-size, 40px); display: inline-flex; align-items: center; }
+html.term .story-view .story-toolbar .btn.pri { background: var(--data); border-color: var(--data); color: var(--onData, #fff); }
+html.term .story-view .story-toolbar .event-save-mount:empty { display: none; }
+html.term .story-view .story-toolbar .event-more { margin-inline-start: auto; }
+html.term .story-view .story-toolbar :is(.btn, .event-save-mount .btn, .event-more > summary) {
+  min-height: 44px; font-size: var(--fs-md); padding-inline: 14px; justify-content: center;
+}
+html.term .story-view .story-toolbar .event-more-menu { inset-inline-start: auto; inset-inline-end: 0; }
+
+/* Reports: compact rows, newest first. */
+html.term .story-view .story-coverage { border-top: 0; margin-top: 18px; padding-top: 0; }
+.story-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+html.term .story-view .story-section-head h2 { margin: 0; font-size: var(--fs-md); }
+html.term .story-view .story-reports-list { list-style: none; padding: 0; margin: 8px 0 0; }
+html.term .story-view .story-reports-list li { margin: 0; padding: 9px 0; border-top: 1px solid var(--line); }
+html.term .story-view .story-reports-list li:first-child { border-top: 0; }
+html.term .story-view .story-reports-list a { font-weight: 600; font-size: var(--fs-md); line-height: 1.4; }
+html.term .story-view .story-reports-list .event-meta { margin-top: 2px; }
+.story-more-reports > summary { cursor: pointer; color: var(--data); font-size: var(--fs-sm); padding: 8px 0; min-height: 40px; display: flex; align-items: center; }
+
+/* Folds: closed by default, one line each. */
+html.term .story-view .story-fold { margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
+html.term .story-view .story-fold:first-of-type { margin-top: 18px; }
+html.term .story-view .story-fold > summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center;
+  column-gap: 12px; padding: 12px 0; min-height: 52px;
+}
+html.term .story-view .story-fold > summary::-webkit-details-marker { display: none; }
+html.term .story-view .story-fold > summary::after { content: "+"; grid-row: 1 / span 2; grid-column: 2; color: var(--data); font-size: 1.2rem; }
+html.term .story-view .story-fold[open] > summary::after { content: "\2212"; }
+html.term .story-view .story-fold > summary h2 { margin: 0; font-size: var(--fs-md); grid-column: 1; }
+html.term .story-view .story-fold > summary .event-meta { grid-column: 1; margin: 2px 0 0; }
+html.term .story-view .story-fold[open] { padding-bottom: 14px; }
+html.term .story-view .story-fold h4 { margin: 16px 0 4px; font-size: var(--fs-md); }
+html.term .story-view .story-fold > :is(.report-background, .comparison-panel, .coverage-history, .event-related, .source-detail) { margin-top: 12px; }
+html.term .story-view .story-fold .event-block { border-top: 0; padding-top: 0; margin-top: 12px; }
+html.term .story-view .story-fold:last-child { border-bottom: 1px solid var(--line); }
+
+/* Quick read drawer uses the same summary and action order. */
+html.term .story-reader .story-summary-block { display: grid; gap: 0; }
+html.term .story-reader .story-summary-block .story-attribution { margin-top: 6px; }
+html.term .story-reader .story-actions .btn.pri { background: var(--data); border-color: var(--data); color: var(--onData, #fff); }
+
+@media (max-width: 640px) {
+  html.term .event-paper.story-view { padding: 14px 14px 18px; border-inline: 0; border-radius: 0; }
+  html.term .story-view .story-lead .story-summary { font-size: var(--fs-lg); line-height: 1.55; }
+  html.term .story-view .story-toolbar { gap: 6px; }
+  html.term .story-view .story-toolbar .btn.pri { flex: 1 1 100%; justify-content: center; }
+  html.term .story-view .story-toolbar .event-more { margin-inline-start: 0; }
+  html.term .story-view .story-toolbar > :not(.pri) { flex: 1 1 0; display: flex; }
+  html.term .story-view .story-toolbar > :not(.pri) > :is(.btn, summary) { flex: 1 1 auto; }
+  html.term .story-view .story-toolbar .event-save-mount:empty { display: none; }
+}

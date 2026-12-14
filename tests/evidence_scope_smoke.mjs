@@ -50,7 +50,7 @@ try {
   assert.equal(await claim.getByRole("link",{name:"Primary record"}).getAttribute("href"),"https://example.test/primary");
 
   await page.goto(route(focused));
-  await page.locator(".event-lead").getByText("Headline only",{exact:false}).waitFor();
+  await page.locator(".event-lead").getByText("No summary is available",{exact:false}).waitFor();
   assert.doesNotMatch(await page.locator(".event-lead").textContent(),/mine allegation/);
 
   await page.goto(new URL("#brief",base).href);

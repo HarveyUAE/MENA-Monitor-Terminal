@@ -8,6 +8,7 @@ on:
     paths:
       - scripts/fetch_feeds.py
       - scripts/news_evidence.py
+      - scripts/story_summaries.py
       - scripts/reviewed_evidence.py
       - scripts/evidence_quality.py
       - data/evidence-reviews.json
@@ -61,6 +62,7 @@ jobs:
           python scripts/build_atom.py
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
+          if [ -f data/summaries.json ]; then git add data/summaries.json; fi
           if [ -f data/evidence-quality.json ]; then git add data/evidence-quality.json; fi
           if [ -f data/level-history.json ]; then git add data/level-history.json; fi
           if git diff --cached --quiet; then exit 0; fi

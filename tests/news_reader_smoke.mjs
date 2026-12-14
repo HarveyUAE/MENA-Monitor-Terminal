@@ -45,6 +45,10 @@ try {
       coverage:{state:"partial"}, sources:{attempted:10, reachable:7, usable:7, configured:10},
       items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
+    // One publisher summary for the wheat story, attached to its lead report (data/summaries.json).
+    const summaryText = "Morocco signed an agreement with Jordan on Tuesday to import wheat under a new trade framework.";
+    await page.route("**/data/summaries.json", route=>route.fulfill({json:{version:1, updated:now.toISOString(), pages:{},
+      stories:{wheat:{text:summaryText, kind:"publisher", publisher:"BBC News", url:"https://example.test/report-0", title:titles[0]}}}}));
     await page.goto(new URL("#wires",base).href);
     const warning=page.locator('[data-view="wires"] [data-wire-state]');
     await warning.filter({hasText:"Limited coverage"}).waitFor({timeout:5000});
@@ -67,8 +71,10 @@ try {
     assert.equal(await dialog.locator(".story-reports li").count(),1);
     assert.equal(await dialog.getByText(titles[2],{exact:true}).count(),0);
     assert.equal(await page.locator("#feed").getByText("Morning recap",{exact:true}).count(),0);
-    assert.equal(await dialog.getByText("Headline only",{exact:true}).count(),1);
-    const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-reader > .s",
+    await dialog.locator(".story-summary").filter({hasText:summaryText}).waitFor();
+    assert.match(await dialog.locator(".story-attribution").textContent(),/Summary by BBC News/);
+    assert.equal(await dialog.getByText("Headline only",{exact:true}).count(),0);
+    const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-reader .story-summary",
       ".story-actions .btn",".story-reports button"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
     assert.equal(new Set(fonts).size,1,fonts.join("\n"));
     await dialog.getByRole("button",{name:"Save",exact:true}).click();
@@ -76,6 +82,11 @@ try {
     await dialog.getByRole("link",{name:"Full coverage",exact:true}).click();
     await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
     assert.equal(await page.locator(".event-list li").count(),2);
+    // The story page leads with the same summary and its publisher, then one action row.
+    await page.locator(".event-lead .story-summary").filter({hasText:summaryText}).waitFor();
+    assert.match(await page.locator(".event-lead .story-attribution").textContent(),/Summary by BBC News, from its news feed/);
+    await page.getByRole("link",{name:"Read at BBC News"}).waitFor();
+    assert.equal(await page.locator(".story-view details.story-fold[open]").count(),0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.getByRole("link",{name:"Back to News"}).click();
     await page.waitForURL("**/#wires");

@@ -156,8 +156,9 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
-        analysis:updates.length ? `<h2>Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
-          : '<p class="mute">Headline only <span class="event-meta">See the reports below for the source accounts.</span></p>',
+        summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
+        analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
+          : "",
         development:group.development,
         evidence:event?.evidence,
       };
@@ -171,7 +172,8 @@
       const ids = new Set(sources.map(row=>canonicalUrl(row.url)).filter(Boolean));
       const matches = wire?.events?.filter(e=>e.items?.some(url=>ids.has(canonicalUrl(url))))||[];
       const history = !archived && matches.length===1 ? coverageHistory(wire,matches[0]) : "";
-      return {...info, archived, history, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
+      const summary = archived ? null : window.MenaStorySummary?.forRows(sources.map(row => ({url:row.url})), null) || null;
+      return {...info, summary, archived, history, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
     }
@@ -210,11 +212,32 @@
       if (!ev || !window.MenaEvidenceText) return "";
       return `<p class="event-established"><strong>What is established:</strong> ${esc(window.MenaEvidenceText(ev))}. ${esc(window.MenaEvidenceTip(ev))}</p>`;
     }
-    function renderSources(model) {
+    function coverageCounts(model) {
       const reporting=model.sources.filter(row=>row.kind!=="official");
+      const outlets=new Set(reporting.map(row=>shownPublisher(row.publisher)).filter(Boolean)).size;
+      return {reporting, count:reporting.length, outlets};
+    }
+    // The reports themselves, newest first. Always visible: this is the story's evidence.
+    function renderSources(model) {
+      const {reporting,count,outlets}=coverageCounts(model);
+      const rows=reporting.length?reporting:model.sources;
+      const meta=[count?`${count} ${count===1?"report":"reports"}`:"",
+        outlets>1?`${outlets} outlets`:"",
+        model.official.length?`${model.official.length} primary ${model.official.length===1?"record":"records"}`:""].filter(Boolean).join(" · ");
+      const sorted=[...rows].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+      const first=sorted.slice(0,6), rest=sorted.slice(6);
+      return `<section class="event-block story-coverage" aria-labelledby="storyCoverageTitle">
+        <div class="story-section-head"><h2 id="storyCoverageTitle">Reporting timeline</h2><span class="event-meta">${esc(meta)}</span></div>
+        <ol class="rel event-list story-reports-list">${renderTimeline(first,model.scores)}</ol>
+        ${rest.length?`<details class="story-more-reports"><summary>Show ${rest.length} earlier ${rest.length===1?"report":"reports"}</summary>
+          <ol class="rel event-list story-reports-list">${renderTimeline(rest,model.scores)}</ol></details>`:""}
+      </section>`;
+    }
+    // How the coverage was assessed: everything a careful reader may want, nothing the first read needs.
+    function renderSourcing(model) {
+      const {reporting,count}=coverageCounts(model);
       const origins = originCount(reporting);
       const unknown = reporting.filter(row=>!origin(row)).length;
-      const count = reporting.length;
       const byOrigin = new Map();
       for (const row of model.sources) {
         const key=origin(row);
@@ -224,25 +247,22 @@
         }
       }
       const syndicated = [...byOrigin].filter(([,outlets])=>outlets.size>1);
-      const summaryBits = [count?`${count} ${count===1?"report":"reports"}`:"",
-        origins?`${origins} ${origins===1?"origin":"origins"}`:"",
-        model.official.length?`${model.official.length} primary ${model.official.length===1?"record":"records"}`:""].filter(Boolean).join(" · ");
-      // Open on wide screens, closed on phones. The h3 sits in the summary so the heading resolves in both states.
-      const open = window.matchMedia?.("(min-width:1181px)").matches ? " open" : "";
-      return `<details class="event-block event-evidence"${open}><summary><span class="event-kicker">Coverage and evidence</span>
-        <h3>Reporting timeline</h3><span class="event-meta">${esc(summaryBits)}</span></summary>
-        ${established(model)}
+      // A missing source score is not news to the reader, so only a real score is shown.
+      const detail = /Source score unavailable/.test(model.sourceDetail||"") ? "" : (model.sourceDetail||"");
+      const inner = `${established(model)}
         ${model.coverageChanges?.length?`<h4>Coverage changes · 7 days</h4><ol class="coverage-shifts">${model.coverageChanges.map(row=>`<li>${esc(time(row.at,"minute"))} · now ${esc((window.menaCoverageWords||String)(row.to))}, was ${esc((window.menaCoverageWords||String)(row.from))}</li>`).join("")}</ol>`:""}
-        ${unknown?`<p class="event-meta">${unknown} of ${count} ${count===1?"report has":"reports have"} no identified reporting origin, so ${origins===1?"one origin is":`${origins} origins are`} the independent count</p>`:""}
+        ${count?`<p class="event-meta">${origins?`${origins} independent reporting ${origins===1?"origin":"origins"} across ${count} ${count===1?"report":"reports"}.`:""}${unknown?` ${unknown} ${unknown===1?"report has":"reports have"} no identified origin.`:""}</p>`:""}
         ${model.official.length?`<h4>Primary records</h4><ul class="rel event-list">${model.official.map(row=>
           `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(shownPublisher(row.publisher))} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}
         ${model.revisions?.length>1?`<h4>Notice history</h4><ol class="rel event-list event-revisions">${model.revisions.map(rev=>
           `<li>${esc(rev.change)}<div class="event-meta">${timeTag({publishedAt:rev.at,precision:"minute"})}</div></li>`).join("")}</ol>`:""}
-        ${syndicated.length?`<details class="event-origins"><summary>Syndicated reporting</summary><ul>
+        ${syndicated.length?`<h4>Syndicated reporting</h4><ul class="rel">
           ${syndicated.map(([name,outlets])=>`<li><strong>${esc(name)}</strong> · ${esc([...outlets].join(", "))}</li>`).join("")}
-          </ul></details>`:""}
-        <ol class="rel event-list">${renderTimeline(reporting.length?reporting:model.sources,model.scores)}</ol>
-      </details>`;
+          </ul>`:""}
+        ${model.comparison||""}
+        ${model.history||""}
+        ${detail}`;
+      return inner.replace(/\s/g,"") ? `<details class="event-block story-fold story-sourcing"><summary><h2>How we know</h2><span class="event-meta">Sources, origins and how coverage changed</span></summary>${inner}</details>` : "";
     }
     function neighbours(feed,sources) {
       if(!feed?.storyLinks || feed.curatedOnly || !Array.isArray(feed.events) || !Array.isArray(feed.items))return [];
@@ -340,6 +360,20 @@
       if (previous.revision===event.materialRevision) return "";
       return `<p class="event-meta">Material update since ${esc(time(previous.at,"minute"))}. Compare the source records below.</p>`;
     }
+    function summaryBlock(model, lead, openUrl) {
+      const story=model.summary;
+      if (story) {
+        const publisher=shownPublisher(story.publisher) || "the publisher";
+        const source=safeUrl(story.url) ? link({url:story.url},esc(publisher)) : esc(publisher);
+        const where=story.kind==="article" ? "from its article page" : "from its news feed";
+        return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
+          <p class="story-summary">${esc(story.text)}</p>
+          <p class="story-attribution">Summary by ${source}${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
+      }
+      if (model.analysis) return "";
+      const publisher=shownPublisher(lead?.publisher || model.sourceName) || "The publisher";
+      return `<p class="story-nosummary">No summary is available for this report. ${esc(publisher)} shared only the headline${openUrl?", so the full report is the place to read the details":""}.</p>`;
+    }
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
       rendered={model,hash};
@@ -360,31 +394,39 @@
       const corrections=model.updates?.filter(row=>row.correction?.at)||[];
       const guide = window.MenaTheatreGuides?.guideHref(model.topic,"origins");
       const developmentStage = {pending:"Pending", underway:"Under way", "reported-result":"Result reported"}[model.development?.stage];
+      const {count,outlets}=coverageCounts(model);
+      const reach=count>1?`<span>${count} reports${outlets>1?` from ${outlets} outlets`:""}</span>`:"";
+      const publisher=shownPublisher(lead?.publisher || model.sourceName);
+      const askText=(model.summary?.text || (model.updates?.[0] && window.MenaNewsEvidence.update(model.updates[0])?.text) || model.title).slice(0,600);
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();
-      body.innerHTML=`<article class="card event-paper">
-        <div class="event-clocks story-meta">${model.sourceName?`<strong>${esc(model.sourceName)}</strong>`:""}${model.clocks || timeTag(model)}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${model.provChip||""}</div>
-        <section class="event-block event-lead${model.analysis?"":" event-lead-empty"}">${model.analysis}
-        ${changes}
-        ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
-        ${model.updates?.length?`<details class="event-origins"><summary>Explain this update</summary><p class="event-meta">Each update links to its supporting reports or primary records. The timeline below shows how coverage developed.</p></details>`:""}
-        ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}</section>
-        <div class="story-actions event-actions-row">${openUrl?link(lead,"Open original",true):""}
-          ${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}
+      const consequences=renderConsequences(model.development);
+      body.innerHTML=`<article class="card event-paper story-view">
+        <div class="event-clocks story-meta story-byline">${model.sourceName?`<strong>${esc(shownPublisher(model.sourceName))}</strong>`:""}${model.clocks || timeTag(model)}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${reach}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
+        <section class="event-block event-lead story-lead">
+          ${summaryBlock(model, lead, openUrl)}
+          ${model.analysis||""}
+          ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
+          ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}
+          ${changes}
+          ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
+        </section>
+        <div class="story-actions event-actions-row story-toolbar">
+          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read at ${esc(publisher||"the publisher")}</a>`:""}
+          <button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>
           <span id="eventSaveMount" class="event-save-mount"></span>
-          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details></div>
-        ${model.history||""}
-        ${model.background||""}
-        ${model.comparison||""}
-        ${model.sourceDetail||""}
-        <details class="event-block event-context" open><summary><h2>Context and scenario links</h2></summary>
-          ${renderConsequences(model.development)}
+          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span>${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}<button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details>
+        </div>
+        ${renderSources(model)}
+        <details class="event-block story-fold story-background"><summary><h2>Background and context</h2><span class="event-meta">What it connects to: scenarios, markets and related stories</span></summary>
+          ${model.background||""}
+          ${consequences}
           <div id="eventImplications" data-mount="implications"></div>
           <div id="eventScenarioFallback" class="event-scn" hidden>${model.context || ""}</div>
           ${model.market?'<div id="eventMarket" class="event-market"><span class="mute">Loading benchmark data…</span></div>':'<div id="eventMarket" class="event-market"></div>'}
           <div id="eventRelated">${renderRelated(model)}</div>
         </details>
-        ${renderSources(model)}
+        ${renderSourcing(model)}
       </article>`;
       document.dispatchEvent(new Event("mena:event-actions"));
       fillImplications(model);
@@ -467,7 +509,8 @@
       body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';
       if (route.kind) {
         const situationReady=situation.load();
-        const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire()]);
+        const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire(),
+          window.MenaStorySummary?.load().catch(()=>null)]);
         const published = Array.isArray(feed?.items) ? feed.items : [];
         if (route.kind==="legacy") {
           const event=feed?.events?.find(row=>row.key===route.id||row.eventId===route.id||row.aliases?.includes(route.id));
