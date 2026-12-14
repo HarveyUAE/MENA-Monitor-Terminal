@@ -53,7 +53,8 @@ try {
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
     const lead = wheat.first();
-    const headline = lead.locator("a.t");
+    // Live wire headlines open the original report; "full coverage" opens the in-app reporting timeline.
+    const headline = lead.locator("a.wire-full");
     await headline.click();
     await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
     assert.equal(await page.locator(".event-list li").count(),2);
@@ -103,7 +104,7 @@ try {
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],
     ]) {
       const row = page.locator("#feed .item").filter({hasText:title});
-      await row.locator("a.t").click();
+      const fullHref = await row.locator("a.wire-full").getAttribute("href"); await page.evaluate(h => { location.hash = h; }, fullHref);
       await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
       const timeline = page.locator(".event-list");
       assert.match(await timeline.textContent(),/BBC News/);

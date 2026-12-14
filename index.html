@@ -78,7 +78,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=20261205a">
-<link rel="stylesheet" href="map.css?v=20261212a">
+<link rel="stylesheet" href="map.css?v=20261213d">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -615,8 +615,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261212b">
-<link rel="stylesheet" href="overlays.css?v=20261210d">
+<link rel="stylesheet" href="terminal.css?v=20261213f">
+<link rel="stylesheet" href="overlays.css?v=20261213d">
 <link rel="stylesheet" href="reading.css?v=20261212a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
@@ -635,6 +635,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </a>
   <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News</a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a></nav>
   <div class="terminal-actions">
+    <a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a>
     <button class="btn sm" id="openCmd" type="button">Search <kbd>/</kbd></button>
     <details class="terminal-menu my-menu" id="myMenu">
       <summary class="btn sm" aria-label="Watchlist and alerts">Watchlist<span class="nav-alert-mark" data-nav-badge="alerts" role="img" hidden></span></summary>
@@ -1222,6 +1223,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <footer class="note terminal-foot">
   <span>For information only. Public sources; not investment advice or credit ratings.</span>
   <span id="footUpdated"></span>
+  <span id="footCoverage" class="foot-coverage" hidden></span>
   <span><a href="#method">Methodology</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=Site%20feedback" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
 </footer>
 </div></main>
@@ -1295,7 +1297,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="terminal-flow.js?v=20261213a"></script>
 <script src="english-coverage.js?v=20261206b"></script>
 <script src="changes.js?v=20261211p" defer onerror="this.remove()"></script>
-<script src="events.js?v=20261212a" defer onerror="this.remove()"></script>
+<script src="events.js?v=20261213a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
@@ -1309,7 +1311,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=20261211b"></script>
 <script src="situation.js?v=20261212a"></script>
 <script src="map-data.js?v=20261211a"></script>
-<script src="map.js?v=20261212b"></script>
+<script src="map.js?v=20261213d"></script>
+<script src="start-view.js?v=4" defer onerror="this.remove()"></script>
+<script src="mobile-nav.js?v=1" defer onerror="this.remove()"></script>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1710,7 +1715,7 @@ let mkArmed=false,mkVisible=false;
 function renderTodayMarkets(){
   const tape=$("regionalTape");
   const series=arr(snap?.kpis);
-  const indicators=["brent","jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
+  const indicators=["jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
   tape.hidden=!indicators.length;
   tape.innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
@@ -3684,7 +3689,9 @@ function stampProv(root=document){
   }
 }
 let stampFrame=0;
-const stampSoon=()=>{if(stampFrame)return;stampFrame=requestAnimationFrame(()=>{stampFrame=0;try{stampProv();renderToday()}catch(e){console.warn(e)}})};
+function renderThreat(){const b=$("threatChip");if(!b||!snap?.theatres)return;let top=0,ids=[];for(const id of Object.keys(TM)){const n=Number(lvl(id).level)||0;if(n>top){top=n;ids=[id]}else if(n&&n===top)ids.push(id)}
+  if(!top){b.hidden=true;return}b.hidden=false;b.dataset.lv=top;b.textContent="Peak L"+top;b.title="Highest theatre level: "+RN[top]+" in "+ids.map(i=>TM[i][1]).join(", ");b.setAttribute("aria-label",b.title)}
+const stampSoon=()=>{if(stampFrame)return;stampFrame=requestAnimationFrame(()=>{stampFrame=0;try{stampProv();renderToday();renderThreat()}catch(e){console.warn(e)}})};
 /* chip popover */
 document.addEventListener("click",e=>{
   const b=e.target.closest(".prov"),old=document.querySelector(".prov-pop");
@@ -3709,6 +3716,17 @@ function renderTodayStatus(){
   const wm=siteFeed?wireChecked(siteFeed):0;
   const txt=wm?`Updated ${gulfTime(wm)}`:"";
   if(el.textContent!==txt)el.textContent=txt;
+  /* News coverage line (worldmonitor.app-style): feeds usable, stories reviewed, and a state dot. */
+  const cv=$("footCoverage"),src=siteFeed?.sources;
+  if(cv){
+    const u=Number(src?.usable),c=Number(src?.configured);
+    if(!(c>0&&u>=0)){cv.hidden=true}
+    else{
+      const share=u/c,state=siteFeed?.coverage?.state==="fresh"&&share>=.9?"full":share>=.6?"partial":"limited";
+      const n=Number(siteFeed?.stories)||0;
+      const ctext=`News coverage: ${state} · ${u} of ${c} feeds usable${n?` · ${n.toLocaleString("en-GB")} stories`:""}`;
+      cv.dataset.state=state;if(cv.textContent!==ctext)cv.textContent=ctext;cv.hidden=false}
+  }
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
 const todayDateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Dubai"});

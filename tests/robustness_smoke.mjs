@@ -344,9 +344,8 @@ if (process.env.SKIP_NETWORK) console.log('SKIP SRI: SKIP_NETWORK is set');
 else {
   const idx = read('index.html'), tv = read('tv.js'), mp = read('map.js');
   const pairs = [...idx.matchAll(/"(https:\/\/cdn[^"]+)":"(sha384-[^"]+)"/g)].map(m => [m[1], m[2]]);
-  const LIB = mp.match(/const LIB = "([^"]+)"/)[1];
-  const mapSri = mp.match(/LIB_SRI = \{js:"(sha384-[^"]+)", css:"(sha384-[^"]+)"\}/);
-  pairs.push([LIB + 'maplibre-gl.min.js', mapSri[1]], [LIB + 'maplibre-gl.min.css', mapSri[2]]);
+  // The map library is vendored (same origin), so it carries no SRI pin; check it really is local.
+  check(/const LIB = "vendor\/maplibre-gl\/"/.test(mp) && fs.existsSync(new URL('../vendor/maplibre-gl/maplibre-gl.js', import.meta.url)), 'map library is vendored, not loaded from a CDN');
   pairs.push([tv.match(/const HLS_JS = "([^"]+)"/)[1], tv.match(/const HLS_SRI = "([^"]+)"/)[1]]);
   const ctx = await makeContext({ external: true });
   const page = await ctx.newPage();
@@ -362,7 +361,7 @@ else {
     if (ok === null) console.log(`SKIP SRI ${url}: fetch failed (${info})`);
     else check(ok, `SRI: ${url.split('/').slice(-2).join('/')} hash matches the bytes served (${info} bytes)`);
   }
-  check(pairs.length === 6, `SRI: five library files plus the stylesheet are pinned (${pairs.length})`);
+  check(pairs.length === 4, `SRI: the CDN libraries are pinned (${pairs.length})`);
   await page.close(); await ctx.close();
 }
 

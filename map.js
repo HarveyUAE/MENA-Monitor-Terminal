@@ -9,9 +9,8 @@
   const view = document.getElementById("mapWorkspace");
   if (!D || !view) return;
 
-  const LIB = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/";
-  // sha384 of the exact pinned files above (Subresource Integrity).
-  const LIB_SRI = {js:"sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY", css:"sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg"};
+  // MapLibre GL JS 5.24.1, vendored unmodified from the npm package (see vendor/maplibre-gl/README.txt): same origin, no CDN.
+  const LIB = "vendor/maplibre-gl/";
   const STYLE = {dark:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
                  light:"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"};
   const USGS = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson";
@@ -66,6 +65,24 @@
     ["natural", "Natural", "Fires, storms & dust (NASA, 7 d)", "#ff8a65", "point"],
     ["fires", "Natural", "Satellite fire detections (NASA FIRMS, 24 h)", "#ff3d00", "point", "worker"],
   ];
+  // One-line source/meaning for each layer, shown from the (i) button next to it.
+  const LAYER_INFO = {
+    risk:"Shades each country by its overall 1–10 risk score from the MENA scorecards.",
+    maritime:"Warnings and incident reports from UKMTO and other maritime authorities.",
+    outages:"Internet disruptions detected by Cloudflare Radar; a proxy for power cuts, shutdowns and conflict damage.",
+    chokepoints:"Hormuz, Bab el-Mandeb, Suez and other maritime chokepoints with current status.",
+    energy:"Oil and LNG terminals and refineries (approximate positions).",
+    pipelines:"Major oil and gas pipelines; routes are approximate.",
+    cables:"Subsea telecom cables landing in the region.",
+    bases:"Known military bases; positions are approximate.",
+    nuclear:"Nuclear power and research sites.",
+    "aircraft-mil":"Military aircraft seen on public ADS-B, refreshed every 5 minutes while the map is open.",
+    "aircraft-emg":"Aircraft squawking 7500, 7600 or 7700 (hijack, radio failure, emergency).",
+    gps:"Share of aircraft reporting degraded GPS accuracy over the last 6 hours, a jamming indicator.",
+    quakes:"USGS earthquakes of magnitude 4.5 and above in the last 7 days.",
+    natural:"NASA EONET fires, storms and dust events from the last 7 days.",
+    fires:"NASA FIRMS satellite fire detections from the last 24 hours."
+  };
   const WIRE = LAYERS.filter(l => l[4] === "wire").map(l => l[0]);
   // Natural-hazard feeds are weekly, so the 1h..72h time window does not apply to them.
   const NATURAL = new Set(["quakes", "natural"]);
@@ -125,7 +142,7 @@
   };
 
   // ---------- state ----------
-  const state = {window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
+  const state = {globe:(() => { try { return localStorage.getItem("menaMapGlobe") === "1"; } catch { return false; } })(), window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
   // Which worker features are configured, from WORKER/health (null until known; null/failed hides the worker layers).
   let features = null, healthPromise = null;
   let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false, restoredLayers = false;
@@ -523,9 +540,7 @@
     if (!document.querySelector('link[data-map-library]')) {
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = LIB + "maplibre-gl.min.css";
-      css.integrity = LIB_SRI.css;
-      css.crossOrigin = "anonymous";
+      css.href = LIB + "maplibre-gl.css";
       css.dataset.mapLibrary = "";
       document.head.append(css);
     }
@@ -537,9 +552,7 @@
         reject(Error("Map library unavailable"));
       };
       const timeout = setTimeout(fail, 10000);
-      script.src = LIB + "maplibre-gl.min.js";
-      script.integrity = LIB_SRI.js;
-      script.crossOrigin = "anonymous";
+      script.src = LIB + "maplibre-gl.js";
       script.async = true;
       script.onerror = fail;
       script.onload = () => {
@@ -882,7 +895,7 @@
       const rows = LAYERS.filter(l => l[1] === g && available(l[0]));
       return rows.length ? `<fieldset><legend>${esc(g)}</legend>${rows.map(([id,, label, color]) =>
         `<label class="ml-row"><input type="checkbox" data-map-layer="${id}">
-        <i style="--c:${color}"></i><span class="ml-text"><span>${esc(label)}</span><em class="ml-age" data-ml-age="${id}"></em></span><small data-ml-count="${id}">0</small></label>`).join("")}</fieldset>` : "";
+        <i style="--c:${color}"></i><span class="ml-text"><span>${esc(label)}${LAYER_INFO[id] || id.startsWith("w-") ? `<span class="ml-i" role="button" tabindex="0" title="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label)}" data-tip="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label + ", placed from place names in the headline.")}" aria-label="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label)}">i</span>` : ""}</span><em class="ml-age" data-ml-age="${id}"></em></span><small data-ml-count="${id}">0</small></label>`).join("")}</fieldset>` : "";
     }).join("") +
       `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
        <div class="ml-legend ml-gps"><span>GPS interference (share of aircraft with degraded accuracy)</span><i style="--c:#ffea00"></i><small>2–10%</small><i style="--c:#ff1744"></i><small>over 10%</small></div>
@@ -921,6 +934,7 @@
     setText($("mapNote"), `Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open. Earthquakes and natural events show the last 7 days whatever the time window.${data.gpsCoverage ? ` GPS layer: ${data.gpsAircraft} aircraft observations, ${data.gpsCoverage}.` : ""}`);
     const ws = $("mapWindowSel"), ps = $("mapPresetSel");
     if (ws && ws.value !== state.window) ws.value = state.window;
+    view.querySelectorAll("#mapRange [data-range]").forEach(b => { const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });
     if (ps && ps.value !== (state.preset || "custom")) ps.value = state.preset || "custom";
     $("mapInView")?.setAttribute("aria-pressed", String(state.inView));
     setText($("mapLayerCount"), String([...state.layers].filter(available).length));
@@ -1071,6 +1085,23 @@
     if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
+  document.addEventListener("fullscreenchange", () => { if (mapReady) setTimeout(() => map.resize(), 100); });
+  const syncRange = () => view.querySelectorAll("#mapRange [data-range]").forEach(b => {
+    const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on);
+  });
+  view.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("ml-i")) { e.preventDefault(); e.target.click(); } });
+  view.addEventListener("click", e => { const i = e.target.closest(".ml-i"); if (i) { e.preventDefault(); e.stopPropagation(); const t = i.closest(".ml-text"), old = t.querySelector(".ml-tip"); if (old) { old.remove(); i.classList.remove("open"); } else { t.insertAdjacentHTML("beforeend", `<span class="ml-tip" role="note">${esc(i.dataset.tip)}</span>`); i.classList.add("open"); } } }, true);
+  view.addEventListener("click", e => {
+    if (e.target.closest("#mapProj [data-fs]")) {
+      const st = view.querySelector(".map-stage");
+      if (document.fullscreenElement) document.exitFullscreen?.(); else st?.requestFullscreen?.().catch(() => {});
+      return;
+    }
+    const pj = e.target.closest("#mapProj [data-proj]"); if (pj) { setGlobe(pj.dataset.proj === "3d"); return; }
+    const b = e.target.closest("#mapRange [data-range]"); if (!b) return;
+    const sel = $("mapWindowSel"); if (!sel) return;
+    sel.value = b.dataset.range; sel.dispatchEvent(new Event("change", {bubbles:true})); syncRange();
+  });
   view.addEventListener("change", e => {
     const box = e.target.closest("[data-map-layer]");
     if (box) {
@@ -1079,7 +1110,7 @@
       setLayers([...next], matchPreset(next));
       return;
     }
-    if (e.target.id === "mapWindowSel") { state.window = e.target.value; if (compact()) saveLayers(); render(); saveHash(); }
+    if (e.target.id === "mapWindowSel") { state.window = e.target.value; if (compact()) saveLayers(); render(); saveHash(); syncRange(); }
     else if (e.target.id === "mapPresetSel" && PRESETS[e.target.value]) setLayers(presetIds(e.target.value), e.target.value);
     else if (e.target.id === "mapRegion") {
       const r = REGIONS.find(x => x[0] === e.target.value);
@@ -1204,6 +1235,10 @@
       `<div class="map-search"><input id="mapSearch" type="search" role="combobox" aria-expanded="false" aria-controls="mapSearchList" aria-autocomplete="list" aria-label="Search the map: places, countries, aircraft, headlines" placeholder="Search map" autocomplete="off" spellcheck="false">
         <ul id="mapSearchList" role="listbox" aria-label="Map search results" hidden></ul></div>
        <div class="map-legend"><button class="btn sm" type="button" id="mapLegendToggle" aria-expanded="false" aria-controls="mapLegendBody">Legend</button><div id="mapLegendBody" hidden></div></div>`);
+    stage.insertAdjacentHTML("beforeend",
+      `<div class="map-range" id="mapRange" role="group" aria-label="Time range"><span>Time range</span>${Object.keys(WINDOWS).map(w =>
+        `<button type="button" data-range="${w}" aria-pressed="false">${w === "7d" ? "7D" : w.toUpperCase()}</button>`).join("")}</div>
+       <div class="map-proj" id="mapProj" role="group" aria-label="Map projection"><button type="button" data-proj="2d" aria-pressed="true" class="on">2D</button><button type="button" data-proj="3d" aria-pressed="false">3D</button><button type="button" data-fs aria-label="Full screen" title="Full screen">⛶</button></div>`);
     view.querySelector(".map-feed h2").insertAdjacentHTML("afterend",
       '<nav id="mapHighlights" class="map-highlights" aria-label="Jurisdictions with new developments" hidden></nav>');
     initSearch();
@@ -1274,7 +1309,10 @@
     styleDark = isDark();
     const opts = state.view ? {center:state.view.center, zoom:state.view.zoom} : {bounds:fitTarget, fitBoundsOptions:{padding:8, maxZoom:9}};
     if (state.view) userMoved = true;
-    map = new maplibregl.Map({container:"mapCanvas", style:styleDark ? STYLE.dark : STYLE.light,
+    // Fetch the basemap style ourselves so an unreachable style gives the normal "map unavailable" fallback instead of an uncaught library error.
+    const style = await getJson(styleDark ? STYLE.dark : STYLE.light, 10000);
+    if (!style?.layers || !isActive()) throw Error("Map style unavailable");
+    map = new maplibregl.Map({container:"mapCanvas", style,
       ...opts, minZoom:1.5, maxZoom:12,
       cooperativeGestures:compact(),
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
@@ -1316,10 +1354,28 @@
       resizeObs.observe(view.querySelector(".map-stage"));
     }
     map.on("style.load", () => {
+      applyProjection();
       addLayers();
       render();
     });
     syncMapTheme();
+  }
+  // 2D (Mercator) or 3D (globe), remembered between visits. Globe needs MapLibre 5; if it is refused the map stays flat.
+  function applyProjection() {
+    if (!map?.setProjection) return;
+    try { map.setProjection({type: state.globe ? "globe" : "mercator"}); } catch { /* keep the current projection */ }
+  }
+  function setGlobe(on) {
+    state.globe = !!on;
+    try { localStorage.setItem("menaMapGlobe", on ? "1" : "0"); } catch { /* storage unavailable */ }
+    if (mapReady) applyProjection();
+    syncProjectionButtons();
+  }
+  function syncProjectionButtons() {
+    view.querySelectorAll("#mapProj [data-proj]").forEach(b => {
+      const on = (b.dataset.proj === "3d") === !!state.globe;
+      b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on);
+    });
   }
   async function syncMapTheme() {
     const dark = isDark(), activeMap = map;

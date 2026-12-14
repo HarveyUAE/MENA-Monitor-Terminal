@@ -175,3 +175,27 @@
 .map-highlights a span { font-variant-numeric: tabular-nums; }
 .map-outline-legend { border-inline-start: 2px solid #38bdf8; padding-inline-start: .5rem; }
 #mapFallback .fallback-land.country-new { stroke: #38bdf8; stroke-width: 2; }
+
+/* Segmented time-range bar (worldmonitor.app-style) */
+.map-range{position:absolute;top:8px;left:8px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px 6px;background:rgba(8,16,28,.82);border:1px solid var(--line,#24344a);border-radius:4px;backdrop-filter:blur(4px)}
+.map-range span{font:600 10px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-right:6px}
+.map-range button{font:600 11px/1 var(--mono,monospace);padding:5px 8px;background:transparent;color:inherit;border:1px solid transparent;border-radius:3px;cursor:pointer}
+.map-range button:hover{border-color:var(--line,#24344a)}
+.map-range button.on{background:#19d3a2;color:#04130f}
+.map-range button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
+@media (max-width:700px){.map-range span{display:none}.map-range{top:6px;left:6px}}
+
+/* Layer info buttons */
+.ml-i{box-sizing:border-box;flex:none;padding:0;min-width:14px;max-width:14px;min-height:14px;max-height:14px;display:inline-grid;place-items:center;width:14px;height:14px;margin-left:6px;border:1px solid var(--mute,#8aa0b5);border-radius:50%;font:italic 700 9px/1 serif;color:var(--mute,#8aa0b5);cursor:help;position:relative;vertical-align:middle}
+.ml-i:hover,.ml-i:focus-visible,.ml-i.open{color:#19d3a2;border-color:#19d3a2;outline:none}
+.ml-tip{display:block;margin:4px 0 2px;font:400 11px/1.4 system-ui,sans-serif;color:var(--mute,#8aa0b5);white-space:normal}
+@media (max-width:700px){.map-range{padding:2px 3px;gap:0;top:4px;left:4px}.map-range button{font-size:10px;padding:4px 5px}}
+
+/* 2D / 3D projection toggle */
+.map-proj{position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:2px;padding:3px;background:rgba(8,16,28,.82);border:1px solid var(--line,#24344a);border-radius:4px;backdrop-filter:blur(4px)}
+.map-proj button{font:600 11px/1 var(--mono,monospace);padding:5px 9px;background:transparent;color:inherit;border:1px solid transparent;border-radius:3px;cursor:pointer}
+.map-proj button.on{background:#19d3a2;color:#04130f}
+.map-proj button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
+.map-proj [data-fs]{font-size:13px;padding:4px 8px}
+.map-stage:fullscreen{background:var(--bg,#0a121d)}
+.map-stage:fullscreen #mapCanvas{height:100vh}
