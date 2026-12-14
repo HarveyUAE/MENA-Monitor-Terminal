@@ -139,7 +139,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
       `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    check(ST.brent.includes(brentText) && /EIA via FRED/.test(ST.brent) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
+    // With a futures quote from the last four days the strip leads with it and keeps the EIA spot figure beside it.
+    const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
+    const liveQuote = Number.isFinite(bz?.price) && Date.now() - bz.at * 1000 < 4 * 864e5;
+    check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /EIA spot/.test(ST.brent) : /EIA via FRED/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
     check(/Last material change/.test(ST.change) && !ST.em, `${name}: strip has one last-material-change line (${ST.change})`);
     check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });

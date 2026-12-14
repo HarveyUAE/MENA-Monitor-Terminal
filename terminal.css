@@ -628,6 +628,8 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 .today-changes-lead .today-mount.chg-panel { border: 0; border-radius: 0; background: none; }
 .ts-btn { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; min-block-size: var(--target-size, 24px); align-content: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .ts-btn:hover { text-decoration: underline; }
+.ts-move { font-weight: 650; font-variant-numeric: tabular-nums; }
+.ts-ref { color: var(--mute); }
 li.ts-stale { align-self: center; }
 .ts-stale, .stale-flag { color: var(--amber); font-weight: 650; }
 .auto-note { margin: 0; color: var(--mute); font-size: var(--fs-sm, 12px); }

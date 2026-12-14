@@ -1709,6 +1709,8 @@ function renderPulse(){
   other.hidden=!other.textContent;
 }
 const MK_IDS=["jkm","hormuz","strikes","egp","irr"];
+/* An older date on a slow series is its normal publishing rhythm, not a fault; say which. */
+const MK_CADENCE={jkm:"weekly survey",hormuz:"counted monthly",strikes:"counted monthly",egp:"latest published",irr:"latest published"};
 const MK_LAB={jkm:"Asia LNG (JKM)",hormuz:"Hormuz transits",strikes:"Tankers struck",egp:"EGP per USD",irr:"Iran rial (open)"};
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 let mkArmed=false,mkVisible=false;
@@ -1719,7 +1721,7 @@ function renderTodayMarkets(){
   tape.hidden=!indicators.length;
   tape.innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
-    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}</small></button>`;
+    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
   }).join("");
   const el=$("todayMk");if(!el)return;
   if(!mkVisible){if(!mkArmed){mkArmed=true;lazyViz(el,()=>{mkVisible=true;renderTodayMarkets()})}return}
@@ -3837,8 +3839,12 @@ function renderTodayStrip(){
     const held=days==null?"":days<1?"changed today":`${days} ${days===1?"day":"days"} at this level`;
     return `<li class="ts-th"><a class="ts-light" href="#theatres/${id}" aria-label="${esc(name)}: ${have?`level ${n}, ${RN[n]}${dir?`, ${dir==="up"?"up":"down"} from ${prev}`:""}${held?", "+held:""}`:"level unavailable"}"><i style="background:${have&&n?RC[n]:"var(--mute)"}"></i><span class="ts-name">${esc(name)}</span> <b>${have?n:"–"}</b>${have?` <span class="ts-word">${esc(RN[n])}</span>${arrow}`:""}</a>${held?`<small class="ts-held">${esc(held)}</small>`:""}${driver?`<small class="ts-driver">${esc(driver)}</small>`:""}</li>`}).join("")+
     stillHtml+(snapStale?`<li class="ts-stale" role="status">Levels out of date, last updated ${esc(fmtD(snapAsOf))}</li>`:""));
-  const r=brentRef(),brentStale=r&&window.MenaProv?.stale("markets",r.date)==="dated";
-  set(brent,`<button type="button" class="ts-btn" data-kpi="brent" aria-label="Brent spot${r?` ${r.text} per barrel, ${r.label}, ${fmtD(r.date)}`:" unavailable"}. Open chart."><span class="ts-k">Brent spot</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small></button>${brentStale?' <span class="ts-stale" role="status">Out of date</span>':""}`);
+  const r=brentRef(),fut=liveBrentNow();
+  /* Lead with the live futures quote when there is one; the dated EIA spot figure stays beside it as the reference. */
+  const brentStale=fut?fut.late:r&&window.MenaProv?.stale("markets",r.date)==="dated";
+  const ref=r?`EIA spot ${r.text}, ${fmtD(r.date)}`:"";
+  set(brent,fut?`<button type="button" class="ts-btn" data-kpi="brent" aria-label="${esc(`Brent futures $${fut.value.toFixed(2)} per barrel${fut.move?", "+fut.moveWords+" on the session":""}, Yahoo Finance, delayed, ${fut.stamp}.${ref?" "+ref+" (EIA via FRED).":""} Open chart.`)}"><span class="ts-k">Brent futures</span> <b>$${fut.value.toFixed(2)}</b>${fut.move?` <span class="ts-move" data-move="${fut.dir}">${esc(fut.move)}</span>`:""} <small>Yahoo Finance, delayed · ${esc(fut.stamp)}</small>${ref?`<small class="ts-ref" title="EIA via FRED">${esc(ref)}</small>`:""}</button>${brentStale?' <span class="ts-stale" role="status">Last available</span>':""}`
+    :`<button type="button" class="ts-btn" data-kpi="brent" aria-label="Brent spot${r?` ${r.text} per barrel, ${r.label}, ${fmtD(r.date)}`:" unavailable"}. Open chart."><span class="ts-k">Brent spot</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small></button>${brentStale?' <span class="ts-stale" role="status">Out of date</span>':""}`);
   const c=lastMaterialChange(),loaded=changeFeed!=null;
   const none=changeFeed?.reviewedAt?"None since your last review":"None in the last 24 hours";
   set(change,`<span class="ts-k">Last material change</span> ${c?`<a href="${esc(c.href||"#overview/changes")}">${esc(c.title)}</a>${c.before||c.after?` <b>${esc(c.before)}${c.before?" → ":""}${esc(c.after)}</b>`:""} <small>${esc(agoT(new Date(c.at).toISOString()))}</small>`:`<span class="ts-v">${loaded?none:"–"}</span>`}`);
@@ -4853,6 +4859,25 @@ const refreshFiscalBrent=()=>commodities.latest("brent").then(observation=>{
   if($("dataUpdates").open)renderDataUpdates();
 });
 refreshFiscalBrent();
+/* Today's live Brent: the delayed front-month futures quote the Markets board shows (data/market-quotes.json, refreshed by the
+   headlines job). Without a quote from the last four days the strip falls back to the EIA spot figure. */
+var liveBrent=null;
+function liveBrentNow(){
+  const q=liveBrent;if(!q)return null;
+  const age=Date.now()-q.at;if(!(age>=0)||age>4*864e5)return null;
+  const stamp=new Date(q.at),ch=q.change;
+  const move=Number.isFinite(ch)?(ch>0?"+":ch<0?"\u2212":"")+Math.abs(ch).toFixed(2)+"%":"";
+  return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"",
+    stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:age>864e5};
+}
+const refreshLiveBrent=()=>{if(document.hidden)return;
+  window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).then(d=>{const q=d?.BZ;
+    if(Number.isFinite(q?.price)&&Number.isFinite(q?.at)){liveBrent={price:q.price,change:Number(q.change),at:q.at*1000};renderTodayStrip()}
+  }).catch(()=>{/* Keep the EIA spot figure on a network failure. */});
+};
+refreshLiveBrent();
+document.addEventListener("visibilitychange",refreshLiveBrent);
+setInterval(refreshLiveBrent,120000);
 const checkMarketData=()=>{if(!document.hidden&&curView()==="markets")refreshFiscalBrent()};
 document.addEventListener("mena:view",checkMarketData);
 document.addEventListener("visibilitychange",checkMarketData);
