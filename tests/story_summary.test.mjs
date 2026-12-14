@@ -34,3 +34,17 @@ test("bad documents and unsafe links are ignored", () => {
   const short = {version:1, stories:{k1:{text:"Too short", publisher:"X", url:"https://x.example/"}}};
   assert.equal(forRows([{url:"https://x.example/", eventKey:"k1"}], null, short), null);
 });
+
+test("new summaries tell the page to redraw its lists once", async () => {
+  const events = [];
+  const win = {};
+  const doc2 = {...doc, updated:"2026-12-14T12:00:00Z"};
+  runInNewContext(readFileSync(new URL("../story-summary.js",import.meta.url),"utf8"),
+    {window:win, document:{addEventListener(){}, dispatchEvent:e => events.push(e.type)}, URL, Event:class {constructor(type){this.type=type}},
+     fetch:async()=>({ok:true, json:async()=>doc2})});
+  await win.MenaStorySummary.load();
+  assert.deepEqual(events, ["mena:summaries"]);
+  await win.MenaStorySummary.load(true);
+  assert.deepEqual(events, ["mena:summaries"], "the same document does not redraw again");
+  assert.equal(win.MenaStorySummary.peek().updated, doc2.updated);
+});

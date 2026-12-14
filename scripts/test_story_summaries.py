@@ -157,3 +157,25 @@ def test_held_news_publishes_no_summaries(tmp_path):
     assert json.loads(path.read_text())["stories"] == {}
     s.refresh(feed, path, fetch=no_fetch, now=NOW)
     assert "k1" in json.loads(path.read_text())["stories"]
+
+
+def test_page_reads_are_spread_across_sites():
+    items = [row(f"Story number {n} about Gulf shipping lanes", f"https://busy.example/{n}", key=f"b{n}", t=f"2026-12-14T11:{n:02d}:00Z") for n in range(12)]
+    items += [row(f"Other story {n} about Red Sea routes", f"https://quiet.example/{n}", key=f"q{n}", t="2026-12-14T09:00:00Z") for n in range(3)]
+    calls = []
+    s.build({"items": items, "events": []}, fetch=lambda url: calls.append(url) or "", now=NOW, limit=60, per_host=4)
+    hosts = [url.split("/")[2] for url in calls]
+    assert hosts.count("busy.example") == 4 and hosts.count("quiet.example") == 3
+    # The newest stories on the busy site are the ones read.
+    assert {url.rsplit("/", 1)[1] for url in calls if "busy" in url} == {"11", "10", "9", "8"}
+
+
+def test_pages_not_started_within_the_budget_wait_for_the_next_run():
+    items = [row(f"Story number {n} about Gulf shipping lanes", f"https://site{n}.example/a", key=f"k{n}") for n in range(6)]
+    ticks = iter([0, 0, 0, 100, 100, 100, 100])
+    calls = []
+    doc = s.build({"items": items, "events": []}, fetch=lambda url: calls.append(url) or "", now=NOW,
+                  budget=10, clock=lambda: next(ticks, 100))
+    # The first reads ran and are cached as tried; the rest are not cached, so the next run tries them.
+    assert len(calls) == 2
+    assert set(doc["pages"]) == set(calls)
