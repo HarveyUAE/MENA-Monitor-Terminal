@@ -1,0 +1,288 @@
+"""One readable summary for every story on the wire, written to data/summaries.json.
+
+Why this exists: the story view used to show text only when an editor had reviewed a claim (about 20 of 580
+reports) or when the strict publisher-preview rule passed (about 110). Everything else said "Headline only".
+Two gaps caused most of the misses:
+
+* Google News search rows (about a third of the wire) carry no description at all.
+* Direct feeds often send a clipped teaser ("... expandin", "milit ...") or a dateline fragment ("[Beirut –").
+
+For each story (rows sharing an eventKey) this module picks, in order:
+
+1. ``publisher``: the cleanest description any report in the story carries in its own feed;
+2. ``article``: the description the publisher puts on its article page for link previews (og:description,
+   twitter:description or the meta description), fetched for a bounded number of stories per run and cached;
+
+and leaves the story out when neither exists, so the page can say plainly that no summary is available.
+Editor-reviewed claims stay in feed.json (approvedUpdate) and the page shows those first.
+
+Every summary is attributed to its publisher and linked to the report it came from. Text is never generated or
+rewritten beyond trimming a dateline, a clipped tail or markup, and it must share at least two specific terms
+with the story's headline so a site-wide boilerplate description cannot pass as the story.
+"""
+import html
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
+
+from news_evidence import FURNITURE, LIVE, alignment_terms
+
+VERSION = 1
+MAX_CHARS = 320
+MIN_CHARS = 60
+FETCH_LIMIT = 30           # article pages fetched per run
+FETCH_WORKERS = 6
+FETCH_TIMEOUT = 8
+PAGE_BYTES = 3_000_000
+RETRY_AFTER = timedelta(hours=12)   # a page that gave nothing is tried again after this
+UA = "Mozilla/5.0 (compatible; MENA-Monitor/1.0; +https://harveyuae.github.io/MENA-Monitor-Terminal/)"
+GENERIC = frozenset("""
+gulf middle east war regional minister president news latest day week year report reports amid country
+says said new world live update updates breaking
+""".split())
+# A source label that is shown next to its summary so a reader knows whose account it is.
+LABEL_NOTE = {"state": "state media", "partisan": "partisan outlet"}
+RANK_LABEL = {"wire": 0, "official": 0, "regional": 1, "analysis": 2, "aggregator": 3, "partisan": 4, "state": 4}
+DATELINE = re.compile(
+    r"^\s*\[?\s*(?:\(?[A-Z][A-Za-z.'’ -]{1,32}(?:,\s*[A-Z][A-Za-z.'’ -]{1,24})?\)?\s*(?:[–—-]|:)\s+)(?=[A-Z0-9\"“'‘(])")
+AGENCY = re.compile(r"^\s*\((?:Reuters|AP|AFP|WAM|KUNA|SPA|QNA|BNA|ONA|Xinhua|Anadolu|dpa)\)\s*[-–—:]?\s*")
+TAIL = re.compile(r"(?:\s*(?:\[\s*(?:…|\.\.\.)\s*\]|…|\.{3,}|\bRead (?:more|full)\b.*|\bContinue reading\b.*|"
+                  r"The post .* appeared first on .*))+\s*$", re.I | re.S)
+QUALIFIER = re.compile(r"\b(?:but|unless|however|according|allegedly|reportedly|except|despite|though|disputed|"
+                       r"unconfirmed|instead|said|says|denied|denies|not|never|no)\b", re.I)
+META = re.compile(r"<meta\b[^>]*>", re.I)
+ATTR = re.compile(r"""([a-zA-Z:_-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def iso(value):
+    return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_time(value):
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def plain(value):
+    text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", str(value or ""), flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return " ".join(text.replace(" ", " ").split())
+
+
+def complete(text):
+    """Cut a clipped description back to its last full sentence, or to its last whole word with an ellipsis."""
+    clipped = bool(TAIL.search(text))
+    text = TAIL.sub("", text).strip()
+    ends = text.endswith((".", "!", "?", ".\"", ".”", "?\"", "?”", ".’", ".'"))
+    if ends and not clipped and len(text) <= MAX_CHARS:
+        return text
+    window = text[:MAX_CHARS + 1]
+    stops = [m.end() for m in re.finditer(r"[.!?][\"”’']?(?=\s+[A-Z“\"(]|$)", window)
+             if not re.search(r"\b(?:Mr|Ms|Mrs|Dr|Prof|Gen|Maj|Col|Capt|Sen|Rep|St|Lt|No|U\.S|U\.N|[A-Z])\.$",
+                              window[:m.end()])]
+    stops = [end for end in stops if end >= MIN_CHARS]
+    if stops:
+        return window[:stops[-1]].strip()
+    if len(text) <= MAX_CHARS and not clipped and re.search(r"[)\"”’'!?.]$", text):
+        return text
+    cut = window[:MAX_CHARS] if len(text) > MAX_CHARS else text
+    # The last word of a clipped teaser is often cut mid-word ("expandin"), so drop it.
+    words = cut.rsplit(" ", 1)[0] if " " in cut else cut
+    words = words.rstrip(" ,;:–—-")
+    if len(text) > MAX_CHARS:
+        # Our own cut must not drop a qualifier that changes the meaning of the sentence it ends.
+        rest = re.split(r"(?<=[.!?])\s", text[len(words):], maxsplit=1)[0]
+        if QUALIFIER.search(rest):
+            return ""
+    return words + "…" if len(words) >= MIN_CHARS else ""
+
+
+def clean_lede(text, title=""):
+    """Readable publisher text, or "" when what is left is too short, boilerplate or only the headline again."""
+    text = plain(text)
+    text = re.sub(r"\s*(?:\bRead (?:more|full)\b|\bContinue reading\b|The post .* appeared first on ).*$", "", text,
+                  flags=re.I | re.S).strip()
+    if not text or FURNITURE.search(text) or re.search(r"[�֐-ࣿ]", text):
+        return ""
+    text = AGENCY.sub("", text)
+    text = DATELINE.sub("", text, count=1).lstrip("[ ")
+    text = complete(text)
+    if len(text) < MIN_CHARS:
+        return ""
+    if title:
+        headline, body = alignment_terms(title), alignment_terms(text)
+        if body <= headline or len(body - headline) < 3:
+            return ""        # the headline restated
+    return text
+
+
+def aligned(text, title, titles=()):
+    """The text names something specific from its own report's headline, or two things from the story's."""
+    body = alignment_terms(text)
+    if (alignment_terms(title or "") & body) - GENERIC:
+        return True
+    return any(len((alignment_terms(t) & body) - GENERIC) >= 2 for t in titles if t)
+
+
+def page_description(page):
+    """The publisher's own link-preview description: og:description, then twitter:description, then description."""
+    found = {}
+    head = page.split("</head>", 1)[0] if "</head>" in page[:400_000] else page[:400_000]
+    for tag in META.findall(head):
+        attrs = {m[0].lower(): m[1] or m[2] or m[3] for m in ATTR.findall(tag)}
+        key = (attrs.get("property") or attrs.get("name") or "").lower()
+        if key in ("og:description", "twitter:description", "description") and attrs.get("content"):
+            found.setdefault(key, attrs["content"])
+    for key in ("og:description", "twitter:description", "description"):
+        if found.get(key):
+            return plain(found[key])
+    return ""
+
+
+def publisher(row):
+    return re.sub(r"\s*\(via Google News\)\s*$", "", str(row.get("source") or ""), flags=re.I).strip()
+
+
+def resolved_url(row, google_links):
+    url = str(row.get("url") or "")
+    match = re.match(r"^https://news\.google\.com/(?:rss/)?articles/([A-Za-z0-9_-]+)", url)
+    if match:
+        return (google_links or {}).get(match.group(1), "")
+    return url
+
+
+def fetchable(url):
+    parts = urlsplit(url or "")
+    return parts.scheme == "https" and bool(parts.hostname) and not LIVE.search(parts.path) \
+        and not (parts.hostname or "").endswith("google.com")
+
+
+def rank(row, lead_title):
+    """Lead report first, then direct feeds over Google News, then stronger grades and newer reports."""
+    grade = str(row.get("grade") or "C3")
+    return (row.get("title") != lead_title,
+            RANK_LABEL.get(row.get("label"), 2),
+            "via Google News" in str(row.get("source") or ""),
+            grade[:1] or "C", -(parse_time(row.get("t")) or datetime.min.replace(tzinfo=timezone.utc)).timestamp())
+
+
+def entry(row, text, kind):
+    out = {"text": text, "kind": kind, "publisher": publisher(row), "url": row["url"], "title": row.get("title", "")}
+    note = LABEL_NOTE.get(row.get("label"))
+    if note:
+        out["note"] = note
+    return out
+
+
+def stories(items, events):
+    """eventKey -> (lead title, rows). The lead is the event's headline when the event is listed, else the newest."""
+    groups = {}
+    for row in items:
+        key = row.get("eventKey") or row.get("story")
+        if key and row.get("url"):
+            groups.setdefault(key, []).append(row)
+    titles = {event.get("key"): event.get("title") for event in events or () if event.get("key")}
+    out = {}
+    for key, rows in groups.items():
+        lead = titles.get(key) or max(rows, key=lambda r: str(r.get("t") or "")).get("title", "")
+        out[key] = (lead, rows)
+    return out
+
+
+def default_fetch(url):
+    from safe_http import fetch_bytes
+    return fetch_bytes(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml",
+                                     "Accept-Language": "en-US,en;q=0.9", "Accept-Encoding": "gzip, deflate"},
+                       timeout=FETCH_TIMEOUT, max_bytes=PAGE_BYTES).decode("utf-8", "replace")
+
+
+def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit=FETCH_LIMIT):
+    """Return the summaries document for this feed. ``previous`` is the last document (for the page cache)."""
+    now = now or now_utc()
+    excluded = set(excluded or ())
+    items = [row for row in feed.get("items") or () if row.get("url") not in excluded]
+    google = feed.get("googleLinks") or {}
+    cache = dict(((previous or {}).get("pages") or {}) if (previous or {}).get("version") == VERSION else {})
+    out, pending = {}, []
+    groups = stories(items, feed.get("events"))
+    for key, (lead_title, rows) in groups.items():
+        titles = {lead_title, *(row.get("title") for row in rows)}
+        ordered = sorted(rows, key=lambda row: rank(row, lead_title))
+        chosen = None
+        for row in ordered:
+            if row.get("contentOnly") and not row.get("snippet"):
+                continue
+            text = clean_lede(row.get("snippet") or row.get("summary"), row.get("title", ""))
+            if text and aligned(text, row.get("title", ""), titles):
+                chosen = entry(row, text, "publisher")
+                break
+        if not chosen:
+            for row in ordered:
+                cached = cache.get(resolved_url(row, google))
+                text = clean_lede((cached or {}).get("text"), row.get("title", "")) if cached else ""
+                if text and aligned(text, row.get("title", ""), titles):
+                    chosen = entry(row, text, "article")
+                    break
+        if chosen:
+            out[key] = chosen
+            continue
+        for row in ordered:
+            url = resolved_url(row, google)
+            seen = cache.get(url)
+            tried = parse_time((seen or {}).get("at"))
+            if fetchable(url) and not (seen and tried and now - tried < RETRY_AFTER):
+                pending.append((key, row, url))
+                break
+    # Bounded page reads: newest stories first, one page per story.
+    pending.sort(key=lambda job: str(job[1].get("t") or ""), reverse=True)
+    pending = pending[:max(0, limit)]
+
+    def read(job):
+        try:
+            return job, page_description(fetch(job[2]))
+        except Exception:      # a page that cannot be read leaves the story without a summary
+            return job, ""
+    if pending:
+        with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool:
+            results = list(pool.map(read, pending))
+        # One description shared by several different articles is the site's own blurb, not the story.
+        counts = {}
+        for _, text in results:
+            if text:
+                counts[text] = counts.get(text, 0) + 1
+        for (key, row, url), text in results:
+            text = "" if counts.get(text, 0) > 1 else text
+            cache[url] = {"text": text[:1000], "at": iso(now)}
+            lead_title, rows = groups[key]
+            cleaned = clean_lede(text, row.get("title", ""))
+            if cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}):
+                out[key] = entry(row, cleaned, "article")
+    live = {resolved_url(row, google) for row in items}
+    return {"version": VERSION, "updated": iso(now), "stories": out,
+            "pages": {url: value for url, value in sorted(cache.items()) if url in live}}
+
+
+def refresh(feed, path, excluded=(), held=False, fetch=default_fetch, now=None):
+    """Write summaries.json beside feed.json. With held news (curated-only mode) no summaries are published."""
+    import json
+    from pathlib import Path
+    from atomic_io import write_json
+    path = Path(path)
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = None
+    if held:
+        doc = {"version": VERSION, "updated": iso(now or now_utc()), "stories": {},
+               "pages": (previous or {}).get("pages", {}) if (previous or {}).get("version") == VERSION else {}}
+    else:
+        doc = build(feed, previous, fetch=fetch, now=now, excluded=excluded)
+    write_json(path, doc, separators=(",", ":"), newline=False)
+    return doc

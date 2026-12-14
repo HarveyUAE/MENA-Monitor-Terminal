@@ -623,6 +623,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=1">
 <link rel="stylesheet" href="news-nav.css?v=5">
+<link rel="stylesheet" href="story.css?v=20261214a">
 </head>
 <body>
 
@@ -1305,7 +1306,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
-<script src="briefings.js?v=20261213h"></script>
+<script src="story-summary.js?v=20261214a"></script>
+<script src="briefings.js?v=20261214a"></script>
 <script src="theatre-guides.js?v=3"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
@@ -3083,11 +3085,11 @@ function storyMeta(item,includeTheatre=true){
 function storyActions(item,{coverage="",bookmark="",citation=true}={}){
   const url=safeUrl(item.url);
   if(!url&&!coverage&&!bookmark)return "";
-  /* one primary, one secondary, the rest behind a single overflow menu */
+  /* the in-app story first, the original report beside it, the rest behind a single overflow menu */
   const original=url?`<a class="btn ${coverage?"":"pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open original</a>`:"";
   const copy=url&&citation?`<button class="btn" data-copyurl="${esc(url)}" data-copyt="${esc(item.title)}">Copy citation</button>`:"";
-  const menu=[coverage?original:"",copy].filter(Boolean).join("");
-  return `<div class="story-actions">${coverage||original}${bookmark}${menu?`<details class="story-more"><summary class="btn" aria-label="More actions"><span aria-hidden="true">\u22ef</span></summary><div class="story-more-menu">${menu}</div></details>`:""}</div>`;
+  const menu=[copy].filter(Boolean).join("");
+  return `<div class="story-actions">${coverage||original}${coverage?original:""}${bookmark}${menu?`<details class="story-more"><summary class="btn" aria-label="More actions"><span aria-hidden="true">\u22ef</span></summary><div class="story-more-menu">${menu}</div></details>`:""}</div>`;
 }
 function storyReferences(url){
   const citations=citedIn(url);
@@ -3106,6 +3108,27 @@ function openUrl(url,title){
   const item={url,title:title||ev?.source||hostOf(url),source:hostOf(url),grade:ev?.grade};
   openDrawer("Source",`<h2 id="drT">${esc(item.title)}</h2><article class="story-reader">
     ${storyMeta(item)}${storyActions(item)}${ev?.claim?`<p class="story-summary">${esc(ev.claim)}</p>`:""}${storyReferences(url)}</article>`);
+}
+/* The publisher's own summary of the story (data/summaries.json), or a plain note when there is none. */
+function readerSummary(x,group){
+  const rows=arr(group?.items).length?group.items:[x];
+  const block=story=>{
+    if(!story)return "";
+    const publisher=String(story.publisher||"").replace(/\s*\(via Google News\)\s*$/i,"")||"the publisher";
+    const where=story.kind==="article"?"from its article page":"from its news feed";
+    return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}"><p class="story-summary">${esc(story.text)}</p><p class="story-attribution">Summary by <a href="${esc(story.url)}" target="_blank" rel="noopener">${esc(publisher)}</a>${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
+  };
+  if(siteFeed?.curatedOnly)return publisherPreview(x)||newsUpdate(x);
+  const ready=window.MenaStorySummary?.forRows(rows,x);
+  if(ready)return block(ready);
+  const fallback=publisherPreview(x)||`<p class="story-nosummary">No summary is available for this report. The publisher shared only the headline${safeUrl(x.url)?", so the full report is the place to read the details":""}.</p>`;
+  if(!window.MenaStorySummary)return fallback;
+  const slot="rs"+Math.random().toString(36).slice(2,9);
+  window.MenaStorySummary.load().then(()=>{
+    const el=document.getElementById(slot),story=window.MenaStorySummary.forRows(rows,x);
+    if(el&&story)el.outerHTML=block(story);
+  });
+  return `<div id="${slot}" class="story-summary-slot">${fallback}</div>`;
 }
 function storyBackground(item,feed=siteFeed,compact=false){
   const data=feed?.storyBackground, match=data?.matches?.[item?.sourceId];
@@ -3140,11 +3163,12 @@ function openReader(key){
   const bookmark=kind==="n"?`<button class="btn" data-save="${i}" data-wire-url="${esc(x.url)}" aria-pressed="${isSaved(x)}">${isSaved(x)?"Saved":"Save"}</button>`:"";
   const summary=kind==="n"?approvedNews(x)?.text:(x.summary&&x.summary.trim()!==x.title.trim()?x.summary:"");
   const primary=primaryEvidence(x.url);
+  const lede=kind==="n"?(approvedNews(x)?newsUpdate(x):readerSummary(x,group)):summary?`<p class="story-summary">${esc(summary)}</p>`:"";
   openDrawer(kind==="n"?"News":"Research",`<h2 id="drT">${esc(x.title)}</h2><article class="story-reader">
-    ${storyMeta(x)}${kind==="n"?(publisherPreview(x)||newsUpdate(x)):summary?`<p class="story-summary">${esc(summary)}</p>`:""}
+    ${storyMeta(x)}${lede}
     ${kind!=="n"&&x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
-    ${kind==="n"?storyBackground(x)+sourceDetail(x):""}
+    ${kind==="n"?storyBackground(x,siteFeed,true)+(/Source score unavailable/.test(sourceDetail(x))?"":sourceDetail(x)):""}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
     ${related.length?`<details class="story-section story-related"${related.length<=3?" open":""}><summary><h3>Other reporting on this story</h3><span class="mute">${related.length} ${related.length===1?"report":"reports"}</span></summary>${storyReportRows(related.map(row=>["n",row,news.indexOf(row)]))}</details>`:""}
     ${theatre?`<details class="story-section"${!summary&&!x.why&&!related.length&&!primary?" open":""}><summary>${esc(theatre[1])} context</summary>

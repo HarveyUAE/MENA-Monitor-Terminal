@@ -43,6 +43,8 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
     const open = async (event, tag) => {
       await page.goto(BASE + 'index.html#event/situation/' + event.id, {waitUntil:'domcontentloaded'});
       await page.waitForSelector('#eventImplications [data-implications="ready"]', {timeout:30000}).catch(() => {});
+      // So what sits in the closed "Background and context" fold; open it as a reader would.
+      await page.evaluate(() => document.querySelector('#eventImplications')?.closest('details')?.setAttribute('open', ''));
       await page.locator('#eventImplications').scrollIntoViewIfNeeded().catch(() => {});
       await page.screenshot({path:OUT + `impl-${tag}-${name}.png`});
     };
