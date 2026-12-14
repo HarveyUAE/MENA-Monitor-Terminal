@@ -40,7 +40,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
 <script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split("/")[0];if(r&&r!=="overview"&&/^(map|following|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
-<style>html[data-boot-view] .view[data-view="overview"]{display:none}</style>
+<style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none}</style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
@@ -617,7 +617,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=20261214m">
 <link rel="stylesheet" href="overlays.css?v=20261213d">
-<link rel="stylesheet" href="reading.css?v=20261214s">
+<link rel="stylesheet" href="reading.css?v=20261214t">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
@@ -1060,7 +1060,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <button class="btn sm" type="button" id="summarizePanel" disabled aria-controls="panelReadout" aria-expanded="false">Summarise top stories</button>
         <div id="panelReadout" aria-live="polite" hidden style="line-height:1.55;overflow-wrap:anywhere"></div>
       </div>
-      <ul class="list feed" id="feed" data-news-mode="briefings"><li class="empty">Loading the wire…</li></ul>
+      <ul class="list feed" id="feed" data-news-mode="briefings"><li class="empty feed-loading">Loading the wire…</li></ul>
       </div></div>
     </section>
 
@@ -2764,7 +2764,8 @@ function bindPanelDigest(events){
     return {title:x.title,source:x.source,url:x.url,t:x.t,version:x.sourceVersion,
       text:update?.text||preview||"",kind:update?.kind==="reviewed-claim"?"Reviewed update":update?"Publisher excerpt":preview?"Publisher preview":"Headline"};
   }).filter(x=>safeUrl(x.url));
-  panel.hidden=rows.length<2;
+  /* The button keeps its place from the first paint; with fewer than two leads it is only disabled, so the list below never jumps. */
+  if(rows.length<2){panel.signature="";panel.controller?.abort();body.hidden=true;body.replaceChildren();button.disabled=true;button.setAttribute("aria-expanded","false");return;}
   const signature=JSON.stringify(rows);
   if(panel.signature===signature)return;
   panel.signature=signature;

@@ -147,6 +147,8 @@ html.term .event-brief .workspace-title h1 {
   grid-auto-columns: minmax(7.3rem, 1fr); overflow-x: auto; overscroll-behavior-x: contain;
 }
 [data-view="markets"] .market-tape .kpi { border-bottom: 0; border-inline-end: 1px solid var(--line); }
+/* While the wire loads, its list already reaches past the fold, so the page footer is never pulled into view and then pushed away. */
+#feed:has(> .feed-loading) { min-block-size: 100vh; }
 .market-panel .scroll { max-block-size: none; }
 /* The index table fills after the page has drawn, so its box is held at about its usual size and the calendar below it stays put. */
 .market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 9 * 2.75rem); }
