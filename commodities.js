@@ -8,7 +8,7 @@
     fertiliser:["urea","phosphate"],
     rates:["fed-upper","iorb","sofr"],
   };
-  const categories={all:"All",energy:"Energy",food:"Food",metals:"Metals",fertiliser:"Fertiliser",rates:"Dollar rates"};
+  const categories={all:"All",energy:"Energy",food:"Food",metals:"Metals",rates:"Dollar rates"};
   // Gulf pegs: the UAE central bank anchors its base rate to IORB; other pegged banks follow Fed decisions.
   const notes={"japan-lng":"Landed imports; latest two monthly figures are estimates.",
     "iorb":"The UAE central bank anchors its base rate to this rate.",
@@ -27,13 +27,56 @@
     const panel=document.getElementById("marketCommodities");
     let rows=[], loading, loadedAt=0, activeRoute="";
     const {observations,baseline}=window.MenaMarketChart;
+    document.getElementById("marketCommoditiesTitle").textContent="Spot, monthly averages & rates";
+    const board=document.createElement("section");
+    board.className="card c12 futures-board";
+    board.setAttribute("aria-label","Energy and gold futures");
+    document.querySelector(".market-tape").before(board);
+    const history=document.createElement("details");
+    history.innerHTML="<summary style=\"cursor:pointer;padding:10px;font-size:12px\">Dated snapshots · spot oil, shipping, FX and growth</summary>";
+    const tape=document.getElementById("tape");
+    tape.before(history);history.append(tape);
+    document.getElementById("marketEquitiesTitle").textContent="Regional indices · dated closes";
+    const contracts={BZ:"Brent",CL:"WTI",GC:"Gold"};
+    let quotes={};
+    function quoteTile(symbol) {
+      const q=quotes[symbol];
+      const url="https://finance.yahoo.com/quote/"+symbol+"%3DF/";
+      const name=contracts[symbol];
+      if(!Number.isFinite(q?.price)||!Number.isFinite(q.at))
+        return '<a href="'+url+'" target="_blank" rel="noopener">'+name+' · Check source ↗</a>';
+      const stamp=new Date(q.at*1000);
+      const delayed=Date.now()-stamp.getTime()>3600000;
+      const time=stamp.toISOString().slice(11,16)+" UTC";
+      const trend=Array.isArray(q.trend)?q.trend.filter(Number.isFinite):[];
+      const low=Math.min(...trend),span=Math.max(...trend)-low;
+      const points=trend.map((value,i)=>[100*i/Math.max(1,trend.length-1),span?29-26*(value-low)/span:16].join(",")).join(" ");
+      const move=Number.isFinite(q.change)?(q.change>0?"+":"")+q.change.toFixed(2)+"%":"—";
+      return `<a target="_blank" rel="noopener" href="${url}" data-move="${Math.sign(q.change)}">
+        <b>${name} <small>USD/${symbol==="GC"?"oz":"bbl"}</small></b>
+        <span class="num">${q.price.toFixed(2)} <strong>${move}</strong></span>
+        <svg viewBox="0 0 100 32" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <small>${delayed?"Last available · ":""}${esc(shortDate(stamp.toISOString().slice(0,10)))} · ${time} ↗</small></a>`;
+    }
+    async function refreshBoard() {
+      if(document.hidden||!location.hash.startsWith("#markets"))return;
+      try {
+        const data=await window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000});
+        if(data?.BZ||data?.CL||data?.GC)quotes=data;
+      } catch { /* Keep the dated snapshot on a network failure. */ }
+      board.innerHTML='<div class="ch"><h2>Futures</h2><small>Yahoo Finance · delayed · session change</small></div><div class="futures-strip">'+Object.keys(contracts).map(quoteTile).join("")+'</div>';
+    }
+    document.addEventListener("mena:view",refreshBoard);
+    document.addEventListener("visibilitychange",refreshBoard);
+    setInterval(refreshBoard,120000);
+    refreshBoard();
     function load() {
       if (loading) return loading;
       if (Date.now()-loadedAt<300000) return Promise.resolve(rows);
       loading=getJson("data/commodities.json",true).then(data=>{
         if(data?.version===1 && Array.isArray(data.series)) {
           rows=data.series.filter(row=>ids.includes(row?.id)).map(row=>({
-            ...row,name:row.title,monthly:row.frequency==="Monthly",
+            ...row,name:["brent","wti"].includes(row.id)?row.title+" spot":row.title,monthly:row.frequency==="Monthly",
             points:observations(row.observations),
             url:row.seriesUrl || row.sourceUrl,
             rate:row.unit==="%",
@@ -62,7 +105,8 @@
       return days>3?` <span class="age-badge" title="Latest published observation">${days} days old</span>`:"";
     }
     function render() {
-      const keys=filter.value==="all"?ids:groups[filter.value] || ids;
+      const focus=["brent","wti","dubai-crude","ttf","japan-lng","gold","wheat","fed-upper","sofr"];
+      const keys=focus.filter(id=>filter.value==="all" || groups[filter.value]?.includes(id));
       const list=keys.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
       const html=list.length?list.map(row=>{
         const last=row.points.at(-1), before=baseline(row);
