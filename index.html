@@ -938,7 +938,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
-<div class="card c12"><div class="ch"><h2>Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),26px);padding:1px 24px 1px 8px"></select><a class="more" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
+<div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),26px);padding:1px 24px 1px 8px"></select><a class="more" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scoreKac"></ul></div>
     <div class="card c5"><div class="ch"><h2>Confidence</h2></div><div class="pad" id="scoreConf"></div></div>
     <div class="card c12"><div class="ch"><h2>Overall risk over time</h2><div class="tools"><button class="ib" data-png="scoreHist" title="Download as PNG">↓ PNG</button></div></div><div id="scoreHistBox"></div></div>
@@ -1832,7 +1832,8 @@ function renderTopNews(){
   const filter=$("ovCtry");
   if(filter.value!==ovCtry||!filter.options.length)filter.innerHTML=ctryOpts(ovCtry);
   const byCountry=filteredEvents(news.filter(x=>inCtry(x,ovCtry)));
-  $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>newsC(c,0)).join(""):'<li class="empty">No headlines match this country.</li>';
+  const ctT=$("ctryNewsT");if(ctT)ctT.textContent=ovCtry!=="all"&&CNAME[ovCtry]?"Headlines: "+CNAME[ovCtry]:"Headlines by country";
+  $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>newsC(c,0)).join(""):`<li class="empty">No recent headlines for ${esc(CNAME[ovCtry]||"this country")}. Choose All countries in the menu to see the region.</li>`;
   const now=Date.now(),groups=wireEvents(),priority=watchWireMode==="priority";
   const picks=priority?diversePriority(groups,now):groups.flatMap(({items,lead,ranked})=>{
     const latest=items.find(x=>{
@@ -2613,7 +2614,10 @@ function renderScore(){const s=score;if(!s){$("rankMini").innerHTML=`<p class="m
   $("scoreKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("skac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
   $("scoreConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}</div><dl class="kv"><dt>Lowest confidence</dt><dd>${esc(cs.filter(c=>c.confidence==="low").map(c=>c.name).join(", ")||"None")}</dd><dt>Latest change</dt><dd>${esc(arr(s.changes).slice(-1)[0]?.text||"—")}</dd></dl>${reviewNoteHtml(s)}`;
   renderProfile();renderCompare();drawScoreHist();renderAnchors();renderC()}
-function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id===selC);if(!c)return;const D=dims();const avg=Object.fromEntries(D.map(k=>[k,cs.reduce((a,x)=>a+(Number(x[k])||0),0)/cs.length]));
+/* The headlines card under a country profile follows that country; the menu can still widen it to All countries. */
+let ovCtryFor=null;
+function followProfileCountry(id){if(id===ovCtryFor)return;ovCtryFor=id;if(!CNAME[id])return;ovCtry=id;renderTopNews()}
+function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id===selC);if(!c)return;followProfileCountry(c.id);const D=dims();const avg=Object.fromEntries(D.map(k=>[k,cs.reduce((a,x)=>a+(Number(x[k])||0),0)/cs.length]));
   $("profT").textContent=c.name;
   $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div><p>${esc(c.note)}</p>`;
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
