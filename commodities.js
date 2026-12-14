@@ -32,6 +32,11 @@
     board.className="card c12 futures-board";
     board.setAttribute("aria-label","Energy and gold futures");
     document.querySelector(".market-tape").before(board);
+    const history=document.createElement("details");
+    history.innerHTML="<summary style=\"cursor:pointer;padding:10px;font-size:12px\">Dated snapshots · spot oil, shipping, FX and growth</summary>";
+    const tape=document.getElementById("tape");
+    tape.before(history);history.append(tape);
+    document.getElementById("marketEquitiesTitle").textContent="Regional indices · dated closes";
     const contracts={BZ:"Brent",CL:"WTI",GC:"Gold"};
     let quotes={};
     function quoteTile(symbol) {
