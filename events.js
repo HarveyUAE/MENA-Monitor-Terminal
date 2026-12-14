@@ -143,13 +143,40 @@
     return [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];
   }
 
-  function distinctRows(ranked, limit = ranked.length) {
+  /* One incident, several headlines: "UAE condemns drone attack on Kuwait", "IRGC claims Kuwait strike" and "Kuwait's
+     air defences repel drones" are the same event to a reader. Two rows are one incident when they share a theatre,
+     fall within 24 hours of each other, and their headlines name the same specific place and the same kind of
+     incident. Broad country names such as Yemen or Iran are left out of the places, because they would join every
+     story in a theatre. Saudi and UAE are left out too, because headlines use them for the actor ("Saudi-backed",
+     "UAE condemns") as often as for the place; their cities stay in. */
+  const INCIDENT_PLACES = new Set(("kuwait qatar bahrain oman riyadh jeddah dhahran dubai dhabi fujairah " +
+    "ruwai tanura hormuz mandeb hodeidah taiz aden sanaa marib khartoum darfur fasher beirut gaza rafah baghdad erbil basra " +
+    "tehran isfahan natanz bandar haifa eilat suez sinai tripoli benghazi damascu aleppo golan").split(" "));
+  const INCIDENT_KINDS = { drone: "drone", missile: "missile", rocket: "missile", mine: "mine", tanker: "ship",
+    ship: "ship", vessel: "ship", freighter: "ship", seafarer: "ship", strike: "strike", airstrike: "strike",
+    bombing: "strike", explosion: "blast", blast: "blast", seized: "seizure", seizure: "seizure", hijack: "seizure" };
+  const rowTime = row => ms(row?.last || row?.at || row?.t);
+  function incidentMarks(title) {
+    const words = headlineWords(title);
+    return { places: new Set([...words].filter(word => INCIDENT_PLACES.has(word))),
+      kinds: new Set([...words].map(word => INCIDENT_KINDS[word]).filter(Boolean)) };
+  }
+  function sameIncident(a, b) {
+    if (!a || !b) return false;
+    if ((a.key && a.key === b.key) || a.items?.some(url => b.items?.includes(url))) return true;
+    if (!a.theatre || a.theatre !== b.theatre || Math.abs(rowTime(a) - rowTime(b)) > 24 * 3600e3) return false;
+    const x = incidentMarks(a.title), y = incidentMarks(b.title);
+    return [...x.places].some(place => y.places.has(place)) && [...x.kinds].some(kind => y.kinds.has(kind));
+  }
+
+  function distinctRows(ranked, limit = ranked.length, options = {}) {
     const selected = [];
     for (const event of ranked) {
       if (selected.length >= limit) break;
       const words = headlineWords(event.title);
       const same = selected.some(({event: prior, words: previous}) => {
         if ((event.key && event.key === prior.key) || event.items?.some(url => prior.items?.includes(url))) return true;
+        if (options.incidents && sameIncident(event, prior)) return true;
         if (event.theatre !== prior.theatre || Math.abs(ms(event.last) - ms(prior.last)) > 24 * 3600e3) return false;
         const shared = [...words].filter(word => previous.has(word)).length;
         return shared >= 4 && shared / Math.min(words.size, previous.size) >= .75;
@@ -346,7 +373,7 @@
     timer = setInterval(() => { if (!document.hidden) { load(); } }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, distinctRows, gulfFirst, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, gulfFirst, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
