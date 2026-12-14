@@ -179,3 +179,13 @@ def test_pages_not_started_within_the_budget_wait_for_the_next_run():
     # The first reads ran and are cached as tried; the rest are not cached, so the next run tries them.
     assert len(calls) == 2
     assert set(doc["pages"]) == set(calls)
+
+
+def test_summary_carries_report_time_and_tidies_space_before_punctuation():
+    feed = {"items": [
+        row("UAE condemns renewed attack on Kuwait", "https://example.com/k", t="2026-12-14T09:30:00Z",
+            text="Abu Dhabi: The UAE has condemned the renewed hostile attack targeting the State of Kuwait , using drones , in a statement."),
+    ], "events": [{"key": "k1", "title": "UAE condemns renewed attack on Kuwait"}]}
+    story = s.build(feed, fetch=no_fetch, now=NOW)["stories"]["k1"]
+    assert story["t"] == "2026-12-14T09:30:00Z"
+    assert "Kuwait, using drones, in" in story["text"] and " ," not in story["text"]

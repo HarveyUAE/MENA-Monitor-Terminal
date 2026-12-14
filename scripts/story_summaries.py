@@ -116,7 +116,7 @@ def clean_lede(text, title=""):
         return ""
     text = AGENCY.sub("", text)
     text = DATELINE.sub("", text, count=1).lstrip("[ ")
-    text = complete(text)
+    text = complete(re.sub(r"\s+([,.;:!?])(?=\s|$)", r"\1", text))
     if len(text) < MIN_CHARS:
         return ""
     if title:
@@ -178,6 +178,8 @@ def rank(row, lead_title):
 
 def entry(row, text, kind):
     out = {"text": text, "kind": kind, "publisher": publisher(row), "url": row["url"], "title": row.get("title", "")}
+    if row.get("t"):
+        out["t"] = row["t"]      # when the summarised report was published, so a card can say how old it is
     note = LABEL_NOTE.get(row.get("label"))
     if note:
         out["note"] = note

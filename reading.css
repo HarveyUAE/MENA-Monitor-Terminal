@@ -615,6 +615,22 @@ html.term #feed[data-news-mode="briefings"] > .item p.s.card-summary {
 }
 html.term #feed[data-news-mode="briefings"] > .item .card-summary-by { color: var(--mute); font-weight: var(--fw-bold, 650); }
 html.term #feed[data-news-mode="briefings"] > .item .card-summary-by::after { content: " ·"; font-weight: 400; }
+/* How old the summarised report is, and a link to the full story page, so a clipped summary is never a dead end. */
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-age { color: var(--mute); font-variant-numeric: tabular-nums; }
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-age::before { content: " "; }
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-age::after { content: " ·"; }
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-more {
+  display: inline-block;
+  justify-self: start;
+  margin-block-start: 2px;
+  min-block-size: 24px;
+  color: var(--data, var(--accent));
+  font-size: var(--fs-sm, .8125rem);
+  font-weight: var(--fw-bold, 650);
+  text-decoration: none;
+}
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-more:hover,
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-more:focus-visible { text-decoration: underline; }
 html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .meta,
 html.term #feed[data-news-mode="briefings"] > .item .meta {
   flex-wrap: wrap;
