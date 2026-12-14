@@ -232,7 +232,7 @@
       return `<details class="event-block event-evidence"${open}><summary><span class="event-kicker">Coverage and evidence</span>
         <h3>Reporting timeline</h3><span class="event-meta">${esc(summaryBits)}</span></summary>
         ${established(model)}
-        ${model.coverageChanges?.length?`<h4>Coverage changes · 7 days</h4><ol class="coverage-shifts">${model.coverageChanges.map(row=>`<li>${esc(time(row.at,"minute"))} · ${esc(row.from)} → ${esc(row.to)}</li>`).join("")}</ol>`:""}
+        ${model.coverageChanges?.length?`<h4>Coverage changes · 7 days</h4><ol class="coverage-shifts">${model.coverageChanges.map(row=>`<li>${esc(time(row.at,"minute"))} · now ${esc((window.menaCoverageWords||String)(row.to))}, was ${esc((window.menaCoverageWords||String)(row.from))}</li>`).join("")}</ol>`:""}
         ${unknown?`<p class="event-meta">${unknown} of ${count} ${count===1?"report has":"reports have"} no identified reporting origin, so ${origins===1?"one origin is":`${origins} origins are`} the independent count</p>`:""}
         ${model.official.length?`<h4>Primary records</h4><ul class="rel event-list">${model.official.map(row=>
           `<li>${link(row,articleTitle(row))}${row.publisher?`<div class="event-meta">${esc(shownPublisher(row.publisher))} ${timeTag(row)}</div>`:""}</li>`).join("")}</ul>`:""}

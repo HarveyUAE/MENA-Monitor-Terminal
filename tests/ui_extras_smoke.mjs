@@ -33,7 +33,7 @@ async function open(vp, mobile, hash = '') {
 {
   const { ctx, page, errors } = await open({ width: 1440, height: 900 }, false);
   const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title }));
-  check(!chip.hidden && /^Peak L[1-5]$/.test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
+  check(!chip.hidden && /^Highest risk [1-5]\/5$/.test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
   const cov = await page.locator('#footCoverage').evaluate(e => ({ hidden: e.hidden, text: e.textContent, state: e.dataset.state }));
   check(!cov.hidden && /^News coverage: (full|partial|limited) · \d+ of \d+ feeds usable/.test(cov.text), `desktop: footer coverage line (${cov.text})`);
   const upd = await page.evaluate(() => document.getElementById('footUpdated').textContent);
