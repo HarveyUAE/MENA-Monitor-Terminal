@@ -1,4 +1,4 @@
-/* Mobile quick-navigation bar (Today / Map / Search / Alerts / More), after worldmonitor.app's phone layout.
+/* Mobile quick-navigation bar (Today / Map / Search / Ask AI / Alerts / More), after worldmonitor.app's phone layout.
    Phones only; the top navigation stays, so no route depends on this bar. */
 (function () {
   "use strict";
@@ -6,6 +6,7 @@
     ["Today", "#overview", "overview", "◉"],
     ["Map", "#map", "map", "◎"],
     ["Search", "", "search", "⌕"],
+    ["Ask AI", "#ask", "ask", "✦"],
     ["Alerts", "#alerts", "alerts", "△"],
     ["More", "", "more", "⋯"]
   ];
