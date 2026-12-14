@@ -22,7 +22,9 @@ html.term .today-first .today-g60 {grid-area:1/2}
 @media(min-width:1280px){
  html.term .today-first{grid-template-columns:minmax(0,1.3fr) minmax(320px,.9fr) minmax(320px,.9fr)}
  html.term .today-first .today-changes-lead{grid-area:1/3;contain:size;overflow:hidden;display:flex;flex-direction:column}
- html.term .today-first .today-changes-lead .today-mount{flex:1 1 0;min-block-size:0 !important;max-block-size:none;overflow-y:auto}
+ html.term .today-first .today-changes-lead .today-mount{flex:1 1 0;min-block-size:0 !important;max-block-size:none;overflow-y:auto;overflow-x:hidden}
+ html.term .today-first .today-changes-lead .chg-row{grid-template-columns:22px 60px minmax(0,1fr)}
+ html.term .today-first .today-changes-lead .chg-row :is(.chg-delta,.chg-meta){grid-column:3;justify-content:flex-start;white-space:normal}
  html.term .today-first .today-map{--watch-map-height:clamp(300px,22vw,400px)}
  html.term[data-focus] .today-first{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
 }

@@ -119,6 +119,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
     const brentText = '$' + obsValue.toFixed(2);
+    await page.locator('.today-changes-lead :is(.chg-title, .chg-empty)').first().waitFor();
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {
@@ -126,6 +127,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         mapBeside: Math.abs(top('#gulf60') - top('.today-map')) < 40 || innerWidth < 900,
         changesBeside: innerWidth >= 1280 && Math.abs(top('#gulf60') - top('.today-changes-lead')) < 40,
         stripInView: innerWidth < 1280 || top('#todayStrip') < innerHeight,
+        changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
         lights: [...document.querySelectorAll('#tsLights :is(a.ts-light, a.ts-still)')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
         brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
@@ -137,6 +139,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     });
     check((ST.changesBeside || ST.order[0] < ST.order[1]) && ST.order[1] < ST.order[2] && ST.order[2] < ST.order[3] && ST.mapBeside && (name !== 'desktop' || ST.changesBeside), `${name}: brief beside the map${name === 'desktop' ? ' and What changed' : ', then What changed'}, then levels, then more developments`);
     check(ST.stripInView, `${name}: the risk lights and Brent are on the first screen`);
+    check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|More developments', `${name}: headings (${ST.heads})`);
     const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
     check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
