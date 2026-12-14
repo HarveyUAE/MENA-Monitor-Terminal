@@ -1772,6 +1772,14 @@ document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!
 function outletName(report){
   return String(report.source||"").replace(/\s*\(via Google News\)\s*$/i,"").trim()||"Source";
 }
+/* Google News redirect links: the headlines job resolves them to the publisher's own page (feed.googleLinks, keyed by
+   article id). The row keeps its Google address as its identity; any link to a resolved redirect is pointed at the
+   publisher as it is hovered, focused or used, wherever it was drawn. */
+const GN_ARTICLE=/^https:\/\/news\.google\.com\/(?:rss\/)?articles\/([A-Za-z0-9_-]+)/;
+const publisherFor=url=>{const m=GN_ARTICLE.exec(String(url||""));const to=m&&siteFeed?.googleLinks?.[m[1]];return to&&safeUrl(to)?String(to):""};
+window.menaPublisherUrl=url=>publisherFor(url)||url;
+for(const type of ["mouseover","focusin","pointerdown","contextmenu","click","auxclick"])document.addEventListener(type,e=>{
+  const a=e.target?.closest?.('a[href^="https://news.google.com/"]');if(!a)return;const to=publisherFor(a.href);if(to)a.href=to},true);
 function publisherAnchor(report,label,cls=""){
   if(!window.MenaBriefings.wireHref(report.url))return `<span>${label}</span>`;
   const url=esc(report.url);

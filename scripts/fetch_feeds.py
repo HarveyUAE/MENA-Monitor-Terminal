@@ -2591,6 +2591,11 @@ def refresh_headlines():
         feed["storyBackground"] = background(feed, Path(FEED_OUT).parent / "guides")
     except (KeyError, TypeError, ValueError, AttributeError) as error:
         print(f"Guide background unavailable: {type(error).__name__}", file=sys.stderr)
+    try:
+        from google_links import resolve
+        feed["googleLinks"] = resolve(items, previous.get("googleLinks") if isinstance(previous, dict) else None)
+    except Exception as error:  # A link lookup never stops the wire.
+        print(f"Publisher links unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     # A measurement failure does not interrupt the wire.
     if Path(FEED_OUT).parent == Path(ROOT) / "data":
