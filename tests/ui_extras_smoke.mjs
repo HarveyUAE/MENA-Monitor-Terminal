@@ -107,7 +107,7 @@ async function open(vp, mobile, hash = '') {
     const n = document.getElementById('mobileNav');
     return { shown: !!n && getComputedStyle(n).display !== 'none', items: n ? n.querySelectorAll('[data-mn]').length : 0 };
   });
-  check(nav.shown && nav.items === 5, 'phone: quick-navigation bar shows five items');
+  check(nav.shown && nav.items === 6, 'phone: quick-navigation bar shows six items');
   const hidden = await page.evaluate(() => ['openViews', 'toggleFocus', 'threatChip'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
   check(hidden, 'phone: Views, Focus and the peak chip are hidden to keep the header clear');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
