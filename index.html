@@ -1046,7 +1046,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <button type="button" class="btn sm" id="newsHeadlineMode" aria-pressed="false">Live wire</button>
         </div>
         <select id="wireOrder" class="btn sm" aria-label="Briefing view"><option value="priority">Relevance</option><option value="previews">Publisher previews</option><option value="updates">With updates</option><option value="latest">Newest</option></select>
-        <button id="breadthFilter" type="button" class="btn sm" aria-pressed="false" title="Show events with at least two reporting families in the published digest">Multiple families</button>
+        <button id="breadthFilter" type="button" class="btn sm" aria-pressed="false" title="Show stories reported by at least two independent groups of outlets">Several independent outlets</button>
         <p id="newsCount" role="status"></p>
         <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
       </div>
@@ -1357,6 +1357,9 @@ const arr=v=>Array.isArray(v)?v:[];
 const RC=[0,1,2,3,4,5].map(n=>`var(--lv${n})`);
 const RI=[0,1,2,3,4,5].map(n=>`var(--lv${n}-ink)`);
 const RN=["Not assessed","Calm","Watch","Elevated","High","Active conflict"];
+/* The digest labels how widely a story is reported by counting "families" of related outlets. Readers see plain words. */
+const COVERAGE_WORDS={"Multiple families":"several independent outlets","Single family":"one group of outlets","Aggregators only":"news aggregators only","Insufficient evidence":"too little reporting to judge"};
+window.menaCoverageWords=label=>COVERAGE_WORDS[label]||String(label||"");
 const sev=v=>{const x=Number(v)||0;return x<=2.5?1:x<=4?2:x<=5.5?3:x<=7?4:5};
 const heatBg=v=>Number(v)>=8?RC[5]:`color-mix(in srgb,${RC[sev(v)]} ${[0,30,32,34,34,40][sev(v)]}%,var(--panel))`;
 const heatInk=v=>Number(v)>=8?RI[5]:"var(--ink)";
@@ -2825,7 +2828,7 @@ function renderNews({reset=false}={}){
   const groups=signalOn&&!latestFirst?SL.group(cl):null;
   if(groups)cl=groups.flatMap(g=>g.events);
   $("newsCount").textContent=news.length?`${cl.length} ${byReport?"reports":"events"}`:"";
-  const empty=previewsOnly?"No publisher previews match. Choose Relevance for all matching stories.":updatesOnly?"No current updates match. Choose Relevance for all matching stories.":breadth?"No matching multi-family events. Turn off Multiple families to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
+  const empty=previewsOnly?"No publisher previews match. Choose Relevance for all matching stories.":updatesOnly?"No current updates match. Choose Relevance for all matching stories.":breadth?"No matching multi-family events. Turn off Several independent outlets to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
     news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Open the Live wire to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
   const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
   const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} ${byReport?"reports":"events"} shown</span></li>`:"";
@@ -3106,7 +3109,7 @@ function sourceDetail(item,feed=siteFeed){
   if(!Number.isInteger(profile?.score))return '<p class="event-meta">Source score unavailable · <a href="trust/#method">Scoring criteria</a></p>';
   const {score,tier,risk,families}=profile;
   return `<details class="source-detail"><summary>Source score <b>${score}/100</b> · ${esc(item.source)}</summary>
-    <p>Publisher tier ${esc(tier)} of 4 · Propaganda risk ${esc(risk)} · ${esc(families)} reporting ${families===1?"family":"families"}</p>
+    <p>Publisher tier ${esc(tier)} of 4 · Propaganda risk ${esc(risk)} · ${esc(families)} independent ${families===1?"outlet group":"outlet groups"}</p>
     <p>This measures source characteristics and breadth of reporting. It cannot verify the claim. <a href="trust/#method">Calculation</a></p></details>`;
 }
 function openReader(key){
@@ -3692,7 +3695,7 @@ function stampProv(root=document){
 }
 let stampFrame=0;
 function renderThreat(){const b=$("threatChip");if(!b||!snap?.theatres)return;let top=0,ids=[];for(const id of Object.keys(TM)){const n=Number(lvl(id).level)||0;if(n>top){top=n;ids=[id]}else if(n&&n===top)ids.push(id)}
-  if(!top){b.hidden=true;return}b.hidden=false;b.dataset.lv=top;b.textContent="Peak L"+top;b.title="Highest theatre level: "+RN[top]+" in "+ids.map(i=>TM[i][1]).join(", ");b.setAttribute("aria-label",b.title)}
+  if(!top){b.hidden=true;return}b.hidden=false;b.dataset.lv=top;b.textContent="Highest risk "+top+"/5";b.title="Highest theatre level: "+RN[top]+" in "+ids.map(i=>TM[i][1]).join(", ");b.setAttribute("aria-label",b.title)}
 const stampSoon=()=>{if(stampFrame)return;stampFrame=requestAnimationFrame(()=>{stampFrame=0;try{stampProv();renderToday();renderThreat()}catch(e){console.warn(e)}})};
 /* chip popover */
 document.addEventListener("click",e=>{
@@ -3824,7 +3827,7 @@ function lastMaterialChange(){
   /* After "Mark all reviewed" the change log is empty by design, so fall back to the newest published level move. */
   const moved=Object.entries(snap?.theatres||{}).filter(([,t])=>Number(t.prev)&&Number(t.prev)!==Number(t.level)&&Date.parse(t.changedAt)>0)
     .sort((a,b)=>Date.parse(b[1].changedAt)-Date.parse(a[1].changedAt))[0];
-  return moved?{title:thName(moved[0])+" risk level",before:"L"+moved[1].prev,after:"L"+moved[1].level,at:Date.parse(moved[1].changedAt),href:"#theatres/"+moved[0]}:null;
+  return moved?{title:thName(moved[0])+" risk level",before:String(moved[1].prev),after:String(moved[1].level),at:Date.parse(moved[1].changedAt),href:"#theatres/"+moved[0]}:null;
 }
 function renderTodayStrip(){
   const lights=$("tsLights"),brent=$("tsBrent"),change=$("tsChange"),strip=$("todayStrip");if(!lights||!brent||!change)return;
@@ -4240,9 +4243,9 @@ function newsC(c,ws,briefing=false,live=false){
     const publishers=new Set(sourcesByTime.map(outletName));
     const published=c.ranked?.publisherCoverage;
     const familyNote=published?.families?.length&&related.size===c.ranked.items?.length&&c.ranked.items.every(url=>related.has(url))
-      ?`<p class="family-note">Reporting families · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
+      ?`<p class="family-note">Independent outlet groups · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
     const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
-    const trail=lastChange?`<span class="coverage-shift">${esc(lastChange.from)} → ${esc(lastChange.to)} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
+    const trail=lastChange?`<span class="coverage-shift" title="${esc(lastChange.from+" → "+lastChange.to)}">Now reported by ${esc(menaCoverageWords(lastChange.to))}, was ${esc(menaCoverageWords(lastChange.from))} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
     const others=[...publishers].filter(name=>name!==outletName(c.lead));
     const roster=others.length?" · Also "+others.slice(0,2).join(", ")+(others.length>2?" +"+(others.length-2):""):"";
     const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports${enriched.size?" · "+enriched.size+" with updates":""} · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}${esc(roster)}</summary>
