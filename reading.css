@@ -148,7 +148,12 @@ html.term .event-brief .workspace-title h1 {
 }
 [data-view="markets"] .market-tape .kpi { border-bottom: 0; border-inline-end: 1px solid var(--line); }
 .market-panel .scroll { max-block-size: none; }
-@media (max-width: 1180px) { .market-panel .scroll { max-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); } }
+/* The index table fills after the page has drawn, so its box is held at about its usual size and the calendar below it stays put. */
+.market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 9 * 2.75rem); }
+@media (max-width: 1180px) {
+  .market-panel .scroll { max-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
+  .market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
+}
 .market-rows { min-width: 0; }
 .market-rows :is(th, td) { padding: 5px 8px; }
 .market-rows thead th { position: sticky; top: 0; background: var(--panel2); z-index: 1; }

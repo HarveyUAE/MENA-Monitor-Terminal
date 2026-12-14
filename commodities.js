@@ -39,6 +39,16 @@
     document.getElementById("marketEquitiesTitle").textContent="Regional indices · dated closes";
     const contracts={BZ:"Brent",CL:"WTI",GC:"Gold"};
     let quotes={};
+    const FUTURES_NOTE="Futures are traded contract prices. The Brent and WTI spot figures further down are dated EIA prices published several days later, so the two can differ by several dollars.";
+    const pendingTile=symbol=>`<a class="futures-pending" aria-disabled="true"><b>${contracts[symbol]} <small>USD/${symbol==="GC"?"oz":"bbl"}</small></b>
+        <span class="num">— <strong>&nbsp;</strong></span>
+        <svg viewBox="0 0 100 32" aria-hidden="true"></svg>
+        <small>Loading quote…</small></a>`;
+    /* The board draws at once with placeholder tiles of the same shape, so the quotes fill space that is already held and the cards below never jump. */
+    const drawBoard=(pending=false)=>{
+      board.innerHTML='<div class="ch"><h2>Futures</h2><small>Yahoo Finance · delayed · session change</small></div><div class="futures-strip"'+(pending?' aria-busy="true"':'')+'>'+Object.keys(contracts).map(symbol=>pending?pendingTile(symbol):quoteTile(symbol)).join("")+'</div><p class="futures-note">'+FUTURES_NOTE+'</p>';
+    };
+    drawBoard(true);
     function quoteTile(symbol) {
       const q=quotes[symbol];
       const url="https://finance.yahoo.com/quote/"+symbol+"%3DF/";
@@ -64,7 +74,7 @@
         const data=await window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000});
         if(data?.BZ||data?.CL||data?.GC)quotes=data;
       } catch { /* Keep the dated snapshot on a network failure. */ }
-      board.innerHTML='<div class="ch"><h2>Futures</h2><small>Yahoo Finance · delayed · session change</small></div><div class="futures-strip">'+Object.keys(contracts).map(quoteTile).join("")+'</div><p class="futures-note">Futures are traded contract prices. The Brent and WTI spot figures further down are dated EIA prices published several days later, so the two can differ by several dollars.</p>';
+      drawBoard();
     }
     document.addEventListener("mena:view",refreshBoard);
     document.addEventListener("visibilitychange",refreshBoard);

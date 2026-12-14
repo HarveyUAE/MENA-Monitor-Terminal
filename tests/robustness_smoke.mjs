@@ -321,7 +321,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 const CLS_PROBE = () => {
   window.__cls = 0; window.__shifts = [];
   const name = n => !n ? '?' : n.id ? '#' + n.id : n.nodeType === 1 ? n.tagName.toLowerCase() + (typeof n.className === 'string' && n.className ? '.' + n.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + (n.parentElement?.id ? ' in #' + n.parentElement.id : n.parentElement?.closest('[id]') ? ' in #' + n.parentElement.closest('[id]').id : '') : n.nodeName;
-  new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push([Math.round(e.startTime), e.value, (e.sources || []).slice(0, 3).map(s => name(s.node)).join(', ')]); } }).observe({ type: 'layout-shift', buffered: true });
+  new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push([Math.round(e.startTime), e.value, (e.sources || []).slice(0, 3).map(s => name(s.node) + ` y${Math.round(s.previousRect.y)}→${Math.round(s.currentRect.y)}` + (Math.round(s.previousRect.x) !== Math.round(s.currentRect.x) ? ` x${Math.round(s.previousRect.x)}→${Math.round(s.currentRect.x)}` : '')).join(', ')]); } }).observe({ type: 'layout-shift', buffered: true });
 };
 /* ---- 11. layout shift on cold load ---- */
 for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.25]]) {
