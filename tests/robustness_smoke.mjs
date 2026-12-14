@@ -317,17 +317,38 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.close(); await ctx.close();
 }
 
+/* Sums layout shifts and keeps the elements that moved, so a failure names what jumped. */
+const CLS_PROBE = () => {
+  window.__cls = 0; window.__shifts = [];
+  const name = n => !n ? '?' : n.id ? '#' + n.id : n.nodeType === 1 ? n.tagName.toLowerCase() + (typeof n.className === 'string' && n.className ? '.' + n.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + (n.parentElement?.id ? ' in #' + n.parentElement.id : n.parentElement?.closest('[id]') ? ' in #' + n.parentElement.closest('[id]').id : '') : n.nodeName;
+  new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push([Math.round(e.startTime), e.value, (e.sources || []).slice(0, 3).map(s => name(s.node)).join(', ')]); } }).observe({ type: 'layout-shift', buffered: true });
+};
 /* ---- 11. layout shift on cold load ---- */
 for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.25]]) {
   const ctx = await makeContext({ vp, mobile });
   const page = await ctx.newPage();
-  await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await page.addInitScript(CLS_PROBE);
   await page.goto(BASE, { waitUntil: 'load' });
   await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 });
   await page.waitForTimeout(3000);
-  const cls = await page.evaluate(() => window.__cls);
+  const { cls } = await page.evaluate(() => ({ cls: window.__cls }));
   check(cls < limit, `layout shift: ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})`);
   await page.close(); await ctx.close();
+}
+// News and Markets open steady too: their lists and tables draw into space that is already held for them.
+for (const [view, ready] of [['wires', '#feed .item'], ['markets', '#markets table, [data-view="markets"] table']]) {
+  for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.1]]) {
+    const ctx = await makeContext({ vp, mobile });
+    const page = await ctx.newPage();
+    await page.addInitScript(CLS_PROBE);
+    await page.goto(BASE + '#' + view, { waitUntil: 'load' });
+    await page.locator(ready).first().waitFor({ timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+    const { cls, shifts } = await page.evaluate(() => ({ cls: window.__cls, shifts: window.__shifts }));
+    const worst = shifts.sort((a, b) => b[1] - a[1]).slice(0, 4).map(s => `${s[1].toFixed(3)}@${s[0]}ms ${s[2]}`).join(' | ');
+    check(cls < limit, `layout shift: ${view} ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})${cls >= limit ? ' worst: ' + worst : ''}`);
+    await page.close(); await ctx.close();
+  }
 }
 {
   // A deep link to another view must not flash Today first.
