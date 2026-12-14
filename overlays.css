@@ -571,3 +571,4 @@ html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--fon
 html[data-focus] [data-view="overview"] > :not(.today-first):not(.today-head),
 html[data-focus] .terminal-foot { display: none !important; }
 html[data-focus] [data-view="overview"] .today-first { margin-block-start: 8px; }
+html[data-focus] [data-view="overview"] .today-first > .today-changes-lead { display: none !important; }

@@ -945,6 +945,15 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .today-first > .card { margin: 0; min-width: 0; }
 .today-first .today-map { grid-area: auto; --watch-map-height: clamp(240px, 24vw, 340px); }
 @media (max-width: 900px) { .today-first { grid-template-columns: 1fr; } .today-first .today-map { --watch-map-height: 220px; } }
+/* One screen on wide displays: the developments, the map and What changed sit side by side, so the risk lights and Brent
+   come straight after them. Narrower screens keep What changed full width under the first row. */
+.today-first > .today-changes-lead { grid-column: 1 / -1; }
+@media (min-width: 1280px) {
+  .today-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .95fr); }
+  .today-first > .today-changes-lead { grid-column: auto; align-self: stretch; display: flex; flex-direction: column; }
+  .today-first .today-map { --watch-map-height: clamp(260px, 21vw, 330px); }
+  .today-first .today-changes-lead .today-mount { flex: 1 1 auto; max-block-size: 480px; overflow-y: auto; overscroll-behavior: contain; }
+}
 .g60-hint { margin: 0; padding: 0 var(--desk-inset) 4px; color: var(--mute); font-size: var(--fs-sm, 12px); }
 .g60-head { margin: 0; min-width: 0; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: anywhere; }
 .g60-lv { display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 3px; font-size: var(--fs-sm, 12px); font-weight: 700; margin-inline-end: 6px; vertical-align: 1px; }

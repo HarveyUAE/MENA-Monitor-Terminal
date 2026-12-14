@@ -689,16 +689,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <select class="btn sm" id="watchWindow"><option value="24h">24h</option><option value="72h">72h</option><option value="7d">7d</option></select>
       </div>
     </section>
+    <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
+      <div class="today-section-head"><h2 id="todayChangesTitle">What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
+      <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
+      <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
+    </section>
   </div>
   <nav class="today-questions" aria-label="Regional shortcuts">
     <a href="#wires">News wire</a><a href="#overview/changes">Change log</a><a href="#markets/chokepoints">Shipping routes</a><a href="#markets/calendar">Calendar</a><a href="#theatres">Theatre risks</a><a href="#markets">Markets</a>
   </nav>
 
-  <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
-    <div class="today-section-head"><h2 id="todayChangesTitle">What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
-    <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
-    <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
-  </section>
   <section class="card today-strip" id="todayStrip" aria-label="Status">
     <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
     <p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p>
