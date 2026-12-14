@@ -617,11 +617,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=20261213f">
 <link rel="stylesheet" href="overlays.css?v=20261213d">
-<link rel="stylesheet" href="reading.css?v=20261212a">
+<link rel="stylesheet" href="reading.css?v=20261214a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=1">
+<link rel="stylesheet" href="compact.css?v=20261214a">
 <link rel="stylesheet" href="news-nav.css?v=5">
 <link rel="stylesheet" href="story.css?v=20261214a">
 </head>
@@ -667,7 +667,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
     <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="more" href="trust/">Trust</a><a class="more" href="#tv">Live TV</a><a class="btn sm pri" href="#brief">Daily brief ↗</a></span></p>
   </header>
-  <nav id="regionalTape" aria-label="Regional indicators" hidden></nav>
+  <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></nav>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title">The Gulf in 60 seconds</h2><span class="g60-asof" id="g60AsOf"></span></div>
@@ -1306,7 +1306,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
-<script src="story-summary.js?v=20261214a"></script>
+<script src="story-summary.js?v=20261214b"></script>
 <script src="briefings.js?v=20261214a"></script>
 <script src="theatre-guides.js?v=3"></script>
 <script src="following.js?v=20261210d"></script>
@@ -1724,11 +1724,14 @@ function renderTodayMarkets(){
   const tape=$("regionalTape");
   const series=arr(snap?.kpis);
   const indicators=["jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
-  tape.hidden=!indicators.length;
+  /* The strip holds its height from first paint (a placeholder row in the markup), so filling it never pushes Today down; it only collapses when there is nothing to show. */
+  if(snap){
+  tape.hidden=!indicators.length;tape.removeAttribute("aria-busy");
   tape.innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
     return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
   }).join("");
+  }
   const el=$("todayMk");if(!el)return;
   if(!mkVisible){if(!mkArmed){mkArmed=true;lazyViz(el,()=>{mkVisible=true;renderTodayMarkets()})}return}
   const k=arr(snap?.kpis),rows=MK_IDS.map(id=>k.find(x=>x.id===id)).filter(Boolean);
@@ -1788,7 +1791,7 @@ function publisherAnchor(report,label,cls=""){
   const url=esc(report.url);
   return `<a class="publisher-link ${cls}" href="${url}" data-wire-url="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(outletName(report)+": "+report.title+" (opens in new tab)")}">${label} <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M3 2h7v7"/></svg></a>`;
 }
-function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${opts.briefing?`<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(opts.update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button>`:""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||cardSummary(opts.summary)+storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${opts.briefing?`<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(opts.update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button>`:""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups,eventSnapshot;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -2880,6 +2883,7 @@ $("nfil").addEventListener("click",e=>{
 });
 $("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews({reset:true})}});
 $("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews({reset:true})}if(e.target.id==="nlab"){nlab=e.target.value;renderNews({reset:true})}if(e.target.id==="nctry"){nctry=e.target.value;renderNews({reset:true})}});
+document.addEventListener("mena:summaries",()=>renderNews());
 document.addEventListener("click",e=>{const sl=e.target.closest("[data-sl-more]");if(!sl)return;slOpen.add(sl.dataset.slMore);renderNews()});
 document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#newsMore")){newsCap+=NEWS_PAGE;renderNews()}else if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
 $("nfilToggle").addEventListener("click",e=>{const body=$("nfilBody"),open=!body.classList.contains("open");body.classList.toggle("open",open);e.currentTarget.setAttribute("aria-expanded",String(open))});
@@ -3061,6 +3065,12 @@ function approvedNews(item){
   return active?.sourceVersion===item.sourceVersion&&active?.approvedUpdate?.claimId===update.claimId?update:null;
 }
 function cachedFeedEventId(row){return row.eventId||feedEvent(row.eventKey)?.eventId||""}
+/* A news card with no reviewed update shows the publisher's own short summary of the story (data/summaries.json), clipped to a few lines and named. */
+function cardSummary(story){
+  if(!story)return "";
+  const by=story.publisher+(story.note?` (${story.note})`:"");
+  return `<p class="s card-summary"><span class="card-summary-by">${esc(by)}</span> ${esc(story.text)}</p>`;
+}
 function publisherPreview(row){
   if(!row?.sourceId||row.approvedUpdate||!safeUrl(row.url))return "";
   const preview=siteFeed?.publisherPreviews?.[row.sourceId];
@@ -4266,7 +4276,8 @@ function reportUpdate(row){
 function newsC(c,ws,briefing=false,live=false){
   const latest=c.items.reduce((m,x)=>Date.parse(x.t)>Date.parse(m)?x.t:m,c.lead.t);
   const update=ws===0?null:window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead);
-  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live});
+  const summary=briefing&&!update&&!siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,c.lead)||null:null;
+  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live,summary});
   if(briefing){
     const guide=theatreGuideLink(c.lead.theatre);
     const sources=update?window.MenaNewsEvidence.citations(update):[];

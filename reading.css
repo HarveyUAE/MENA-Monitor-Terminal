@@ -604,6 +604,17 @@ html.term #feed[data-news-mode="briefings"] > .item p.s {
   line-height: 1.5;
 }
 html.term #feed[data-news-mode="briefings"] > .item p.s.mute { color: var(--mute); }
+/* The publisher's own summary on a news card: named, clipped to three lines so cards stay even. The full text is on the story page. */
+html.term #feed[data-news-mode="briefings"] > .item p.s.card-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  color: var(--ink);
+}
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-by { color: var(--mute); font-weight: var(--fw-bold, 650); }
+html.term #feed[data-news-mode="briefings"] > .item .card-summary-by::after { content: " ·"; font-weight: 400; }
 html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .meta,
 html.term #feed[data-news-mode="briefings"] > .item .meta {
   flex-wrap: wrap;

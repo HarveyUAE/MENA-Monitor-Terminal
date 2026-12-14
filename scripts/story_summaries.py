@@ -22,6 +22,7 @@ with the story's headline so a site-wide boilerplate description cannot pass as 
 """
 import html
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
@@ -31,9 +32,11 @@ from news_evidence import FURNITURE, LIVE, alignment_terms
 VERSION = 1
 MAX_CHARS = 320
 MIN_CHARS = 60
-FETCH_LIMIT = 30           # article pages fetched per run
-FETCH_WORKERS = 6
+FETCH_LIMIT = 60           # article pages fetched per run (the wire refreshes about every 15 minutes)
+FETCH_PER_HOST = 5         # at most this many pages from one site per run, so no publisher is hammered
+FETCH_WORKERS = 8
 FETCH_TIMEOUT = 8
+FETCH_BUDGET = 90          # seconds; page reads not started by then wait for the next run
 PAGE_BYTES = 3_000_000
 RETRY_AFTER = timedelta(hours=12)   # a page that gave nothing is tried again after this
 UA = "Mozilla/5.0 (compatible; MENA-Monitor/1.0; +https://harveyuae.github.io/MENA-Monitor-Terminal/)"
@@ -203,7 +206,8 @@ def default_fetch(url):
                        timeout=FETCH_TIMEOUT, max_bytes=PAGE_BYTES).decode("utf-8", "replace")
 
 
-def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit=FETCH_LIMIT):
+def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit=FETCH_LIMIT,
+          per_host=FETCH_PER_HOST, budget=FETCH_BUDGET, clock=time.monotonic):
     """Return the summaries document for this feed. ``previous`` is the last document (for the page cache)."""
     now = now or now_utc()
     excluded = set(excluded or ())
@@ -240,11 +244,21 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             if fetchable(url) and not (seen and tried and now - tried < RETRY_AFTER):
                 pending.append((key, row, url))
                 break
-    # Bounded page reads: newest stories first, one page per story.
+    # Bounded page reads: newest stories first, one page per story, a few pages per site, within a time budget.
     pending.sort(key=lambda job: str(job[1].get("t") or ""), reverse=True)
-    pending = pending[:max(0, limit)]
+    hosts, chosen_jobs = {}, []
+    for job in pending:
+        host = (urlsplit(job[2]).hostname or "").lower()
+        if hosts.get(host, 0) >= max(0, per_host) or len(chosen_jobs) >= max(0, limit):
+            continue
+        hosts[host] = hosts.get(host, 0) + 1
+        chosen_jobs.append(job)
+    pending = chosen_jobs
+    deadline = clock() + budget
 
     def read(job):
+        if clock() > deadline:  # not started in time: not marked as tried, so the next run reads it
+            return job, None
         try:
             return job, page_description(fetch(job[2]))
         except Exception:      # a page that cannot be read leaves the story without a summary
@@ -254,6 +268,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             results = list(pool.map(read, pending))
         # One description shared by several different articles is the site's own blurb, not the story.
         counts = {}
+        results = [(job, text) for job, text in results if text is not None]
         for _, text in results:
             if text:
                 counts[text] = counts.get(text, 0) + 1

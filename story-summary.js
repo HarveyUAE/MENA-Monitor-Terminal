@@ -16,7 +16,13 @@
     loadedAt = Date.now();
     pending = fetch("data/summaries.json", {cache:"no-cache"})
       .then(response => response.ok ? response.json() : null)
-      .then(data => { doc = valid(data) || doc; return doc; })
+      .then(data => {
+        const next = valid(data) || doc, changed = next !== doc && next?.updated !== doc?.updated;
+        doc = next;
+        // Lists that show summaries (the news cards) redraw once when new summaries arrive.
+        if (changed) document.dispatchEvent(new Event("mena:summaries"));
+        return doc;
+      })
       .catch(() => doc);
     return pending;
   }
@@ -40,5 +46,8 @@
   }
   const peek = () => doc;
   window.MenaStorySummary = {load, forRows, peek};
-  document.addEventListener("mena:feed-updated", () => load(true));
+  // A refreshed wire may bring new summaries; the first feed update at start-up reuses the load already under way.
+  document.addEventListener("mena:feed-updated", () => load(Date.now()-loadedAt > 60e3));
+  // Start early so the news cards have their summaries when the News view first draws.
+  load();
 })();
