@@ -863,34 +863,6 @@
       }
     },
     {
-      "id": "20261214-eba307eb4a",
-      "decision": "approve",
-      "reviewedAt": "2026-12-14T06:13:11Z",
-      "expiresAt": "2026-12-16T06:13:11Z",
-      "scope": "Claim about the Kuwaiti air base on 14 December",
-      "status": "reported",
-      "stage": "claim",
-      "text": "The IRGC claimed on 14 December that it destroyed a communications centre at a Kuwaiti air base. Anadolu reported no immediate comment from Kuwait or the US on that claim.",
-      "sources": [
-        {
-          "url": "https://m.aa.com.tr/en/middle-east/iran-says-it-destroyed-us-drone-communications-center-at-kuwaiti-air-base/4157762",
-          "publisher": "Anadolu Agency",
-          "title": "IRGC claims destruction of a communications centre in Kuwait",
-          "language": "en",
-          "access": "public-report"
-        }
-      ],
-      "anchor": {
-        "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase?traffic_source=rss",
-        "version": "fea07817e85103dfe1f12783ec6640485289f09ae093eb4b4588e56d1f9bc366",
-        "contentVersion": "56f30d98f64c6d41013facc95d42bb5d204774aa3abef0321e46d6d7670840c5",
-        "eventKey": "eba307eb4a",
-        "leadTitles": [
-          "Iran's IRGC claims to have targeted US drone communication center in Kuwait - report"
-        ]
-      }
-    },
-    {
       "id": "20261214-90f1b96645",
       "decision": "approve",
       "reviewedAt": "2026-12-14T06:13:11Z",
@@ -1013,6 +985,41 @@
         "eventKey": "39640beb69",
         "leadTitles": [
           "UK-made munition apparently used in deadly Saudi airstrike on Yemen"
+        ]
+      }
+    },
+    {
+      "id": "20261214-eba307eb4a-r2",
+      "decision": "approve",
+      "reviewedAt": "2026-12-14T06:17:40Z",
+      "expiresAt": "2026-12-16T06:17:40Z",
+      "scope": "Claim about the Kuwaiti air base on 14 December",
+      "status": "reported",
+      "stage": "claim",
+      "text": "The IRGC claimed it destroyed a communications centre at Ali Al Salem air base on 14 December. Kuwait’s earlier statement described drone interceptions and gave no target or damage assessment.",
+      "sources": [
+        {
+          "url": "https://m.aa.com.tr/en/middle-east/iran-says-it-destroyed-us-drone-communications-center-at-kuwaiti-air-base/4157762",
+          "publisher": "Anadolu Agency",
+          "title": "IRGC claims destruction of a communications centre in Kuwait",
+          "language": "en",
+          "access": "public-report"
+        },
+        {
+          "url": "https://www.wam.ae/en/article/17koyap-kuwaits-air-defences-repel-drone-attacks",
+          "publisher": "Kuwait Army General Staff via KUNA and WAM",
+          "title": "Kuwait’s army statement on drone interceptions",
+          "language": "en",
+          "access": "public-report"
+        }
+      ],
+      "anchor": {
+        "url": "https://en.irna.ir/news/86349110/IRGC-destroys-US-drone-communications-center-in-Kuwait",
+        "version": "12f9aa775c4520e8afcd0cd19891ed2dc03e63f2347403708a76ffe34b631815",
+        "contentVersion": "043714c4a8a27bff7252daa6d38d7fd872741c0be7c77cf29c882515f5827f56",
+        "eventKey": "eba307eb4a",
+        "leadTitles": [
+          "Iran's IRGC claims to have targeted US drone communication center in Kuwait - report"
         ]
       }
     }
