@@ -615,7 +615,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261213f">
+<link rel="stylesheet" href="terminal.css?v=20261214m">
 <link rel="stylesheet" href="overlays.css?v=20261213d">
 <link rel="stylesheet" href="reading.css?v=20261214a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
@@ -952,7 +952,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="workspace-title"><h1 tabindex="-1">Markets</h1></div>
   </header>
   <div class="grid">
-    <div class="card c12 market-tape" data-desk="snapshot"><div class="ch"><h2>Energy, FX and shipping indicators</h2><div class="tools"><a class="more" href="#markets/commodities">Commodities</a><a class="more" href="#markets/calendar">Calendar</a></div></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
+    <div class="card c12 market-tape" data-desk="snapshot"><div class="ch"><h2>Energy, FX and shipping indicators</h2><div class="tools"><a class="more" href="#markets/commodities">Commodities</a><span class="mute" aria-hidden="true">·</span><a class="more" href="#markets/calendar">Calendar</a></div></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="c6 market-stack">
     <section class="card" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
       <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
@@ -1311,7 +1311,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="theatre-guides.js?v=3"></script>
 <script src="following.js?v=20261210d"></script>
 <script src="market-chart.js?v=20261211a"></script>
-<script src="commodities.js?v=20261211b"></script>
+<script src="commodities.js?v=20261214m"></script>
 <script src="situation.js?v=20261212a"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261213d"></script>
@@ -2451,7 +2451,7 @@ function renderMarkets(){
       const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
       const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button></th>
-        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?` · latest close available, newest in this table ${esc(fmtP(latestEquityDate()))}`:""}</small>`:""}</td>
+        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?` <span class="stale" title="${esc(`Latest close available. The newest close in this table is ${fmtP(latestEquityDate())}.`)}">${Math.round((newestClose-Date.parse(latest[0]))/86400000)} days behind</span>`:""}</small>`:""}</td>
         <td class="num">${pct(move)}${base?`<small>${esc(fmtP(base[0]))}</small>`:""}</td></tr>`;
     }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
