@@ -346,7 +346,7 @@ for (const [view, ready] of [['wires', '#feed .item'], ['markets', '#markets tab
     await page.waitForTimeout(4000);
     const { cls, shifts } = await page.evaluate(() => ({ cls: window.__cls, shifts: window.__shifts }));
     const worst = shifts.sort((a, b) => b[1] - a[1]).slice(0, 4).map(s => `${s[1].toFixed(3)}@${s[0]}ms ${s[2]}`).join(' | ');
-    check(cls < limit, `layout shift: ${view} ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})${cls >= limit ? ' worst: ' + worst : ''}`);
+    check(cls < limit, `layout shift: ${view} ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})${cls >= 0.02 ? ' worst: ' + worst : ''}`);
     await page.close(); await ctx.close();
   }
 }

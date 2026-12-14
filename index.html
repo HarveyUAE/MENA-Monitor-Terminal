@@ -40,7 +40,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
 <script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split("/")[0];if(r&&r!=="overview"&&/^(map|following|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
-<style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none}</style>
+<style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}</style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
