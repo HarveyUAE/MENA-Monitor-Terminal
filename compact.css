@@ -18,6 +18,13 @@ html.term .today-section-head {background:var(--panel2);padding-block:6px;border
 html.term .today-first {align-items:stretch;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
 html.term .today-first .today-map {grid-area:1/1;--watch-map-height:clamp(300px,26vw,440px)}
 html.term .today-first .today-g60 {grid-area:1/2}
+/* One screen on wide displays: map, the Gulf in 60 seconds and What changed share the first row. Focus mode hides What changed and keeps two columns. */
+@media(min-width:1280px){
+ html.term .today-first{grid-template-columns:minmax(0,1.3fr) minmax(320px,.9fr) minmax(320px,.9fr)}
+ html.term .today-first .today-changes-lead{grid-area:1/3}
+ html.term .today-first .today-map{--watch-map-height:clamp(300px,22vw,400px)}
+ html.term[data-focus] .today-first{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
+}
 html.term .today-map .map-bar{background:var(--panel2)}
 html.term .today-first .map-stage{flex:1 1 auto}
 html.term .g60 .g60-dev{position:relative;padding:10px 0;gap:5px}
