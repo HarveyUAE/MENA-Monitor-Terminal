@@ -567,7 +567,9 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
   line-height: 1.15;
 }
 .today-map .watch-map .map-stage { border-radius: 0; }
-.today-map .watch-map :is(#mapLayerToggle, .map-search, #mapLegendToggle, #mapRetry) { display: none; }
+.today-map .watch-map :is(.map-search, #mapLegendToggle, #mapRetry) { display: none; }
+/* Layers stays on the Today card so a reader can switch on risk, shipping or military layers without leaving the page. */
+.today-map .watch-map #mapLayerToggle { display: inline-flex; min-block-size: max(30px, var(--target-size)); }
 .today-map-filter {
   display: flex;
   align-items: center;

@@ -92,6 +92,8 @@
   const HIGHLIGHT_COLOR = "#38bdf8";
   const PRESETS = {
     default: ["maritime", ...WIRE, "chokepoints"],
+    // Today's card: the developments over countries shaded by their risk score, so hot spots read at a glance.
+    overview: ["risk", "maritime", ...WIRE, "chokepoints"],
     risk: ["risk", "chokepoints"],
     conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear", "outages", "fires"],
     shipping: ["maritime", "w-shipping", "chokepoints", "energy", "pipelines", "cables", "gps"],
@@ -100,7 +102,7 @@
     all: LAYERS.map(l => l[0]),
     minimal: ["risk", "maritime", "chokepoints"],
   };
-  const PRESET_LABELS = {default:"Developments", risk:"Country risk", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
+  const PRESET_LABELS = {default:"Developments", overview:"Developments and risk", risk:"Country risk", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username ? u.href : ""; } catch { return ""; } };
@@ -212,7 +214,7 @@
   const compact = () => view.parentElement?.id === "overviewMapMount";
   const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
   const scopeViews = {
-    all: {center:[44, 25], zoom:3.9, get bounds() { return todayBounds(); }, preset:"default"},
+    all: {center:[44, 25], zoom:3.9, get bounds() { return todayBounds(); }, preset:"overview"},
     hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
     redsea: {center:[39.5,21],zoom:4.3,bounds:[[32,11],[45,30.5]],preset:"shipping"},
     sanctions: {center:[48,26],zoom:4.0,bounds:[[34,12],[63,40]],preset:"conflict"},
@@ -1042,7 +1044,8 @@
     const sig = active.map(l => l[0]).join(",");
     if (sig === keySig) return;
     keySig = sig;
-    const items = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`);
+    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Shading = country risk, green low to red high</li>`] : [];
+    const items = risk.concat(active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`));
     if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = reports</li>`);
     if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
     key.innerHTML = items.join("");
