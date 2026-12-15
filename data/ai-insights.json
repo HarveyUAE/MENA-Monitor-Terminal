@@ -1,86 +1,106 @@
 {
  "version": 1,
- "generatedAt": "2026-12-14T17:59:45Z",
- "expiresAt": "2026-12-14T20:59:45Z",
+ "generatedAt": "2026-12-15T14:27:12Z",
+ "expiresAt": "2026-12-15T17:27:12Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Peacekeeper Mandate and Armed Wing Ban Threaten Security Stability",
+   "headline": "Levant and Arabian Peninsula Security Pressures Mount",
    "what": {
-    "text": "Asharq Al-Awsat reports France seeks a UN vote to reduce Lebanon peacekeepers, while The New Arab reports Hezbollah backers protested a state decision banning the group's armed wing.",
+    "text": "AP News reported Saudi Arabia intercepted a Houthi missile and drones targeting Riyadh, while Haaretz reported an Israeli military drill simulating a Hezbollah strike.",
     "refs": [
-     0,
-     2
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If international peacekeeper presence is reduced amid domestic pushback against the armed wing ban, internal stability and central authority in Lebanon could face renewed stress.",
+    "text": "Sustained regional strikes and elevated military drills may worsen Lebanon's domestic political rifts and elevate regional security friction.",
     "refs": [
      0,
-     2
+     3
     ]
    },
    "watch": {
-    "text": "Diplomats' progress on the UN vote sought by France this week will test whether the international community formally reduces the peacekeeper footprint in Lebanon.",
+    "text": "Upcoming public positions by Lebanese leaders regarding southern destruction or further reports on missile and drone interceptions.",
     "refs": [
-     0
+     1,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Blazes and Vessel Attacks Elevate Strait of Hormuz Transit Risks",
+   "headline": "Strait of Hormuz Tanker Attacks Stall OPEC+ Quota Talks",
    "what": {
-    "text": "Reuters reports Iran claimed five tankers were ablaze in the Strait of Hormuz from mines, while Kurdistan24 reported an Emirati vessel was attacked, injuring three and leaving two missing.",
+    "text": "Lloyd's List reported three ships were struck in the Strait of Hormuz, and Upstream reported a Saudi minister paused new OPEC+ quotas until tanker security is resolved.",
     "refs": [
-     3,
-     1
+     6,
+     7
     ]
    },
    "why": {
-    "text": "If attacks and mine detonations continue in the Strait of Hormuz, regional maritime shipping and oil tanker transit through the critical chokepoint could face severe disruption.",
+    "text": "Maritime transit threats in the strait could impede crude transport and extend downward pressure on Gulf energy shares.",
     "refs": [
-     3,
-     1
+     2,
+     7
     ]
    },
    "watch": {
-    "text": "Further incident assessments from the UKMTO following reports near Khasab, Oman, will help verify maritime conditions along the Strait of Hormuz corridor.",
+    "text": "Follow-up notices on missing seafarers and maritime security or subsequent OPEC announcements on stabilizing oil supply.",
     "refs": [
-     4
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5352665",
-   "title": "France Seeks UN Vote This Week on Reduced Lebanon Peacekeeper Role, Diplomats Say",
+   "url": "https://naharnet.com/stories/en/324451-aoun-accuses-hezbollah-of-burning-beirut-to-strengthen-iran-s-position-in-negotiations",
+   "title": "Aoun accuses Hezbollah of 'burning Beirut' to strengthen Iran's position in negotiations",
+   "publisher": "Naharnet",
+   "publishedAt": "2026-12-15T14:05:24Z"
+  },
+  {
+   "url": "https://www.naharnet.com/stories/en/324450-salam-says-he-didn-t-cause-south-destruction-hezbollah-s-unilateral-decisions-did",
+   "title": "Salam says he didn't cause south destruction, Hezbollah's unilateral decisions did",
+   "publisher": "Naharnet",
+   "publishedAt": "2026-12-15T13:52:05Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5352983",
+   "title": "Saudi Stock Market Closes 0.86% Lower, Dragged Down by Energy Sector",
    "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-14T17:16:25Z"
+   "publishedAt": "2026-12-15T13:44:47Z"
   },
   {
-   "url": "https://www.kurdistan24.net/en/story/960164/emirati-vessel-attacked-in-strait-of-hormuz-three-indians-injured-and-two-missing",
-   "title": "Emirati Vessel Attacked in Strait of Hormuz, Three Indians Injured and Two Missing",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-14T17:15:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQXQyM2dyazNxXzJiVk9lTS1hV3MxV3lrS1RVZ0dKOWJjMW5kekJjanZoOHdCaWk3NFgwQm50SkNuNS1ZY3Z0VTUyTUNPVTZwNV9PZ3ZBTHQyV0RpTS1uQXNJR1RfcGRLaVloRDJSemNYWmhsMXRtZzE0dUZUNEhzQnhjMllyd09rSnpFMWJwYm5IM2ZrOXVLZndpZE5RZjBPNGk3NFBrWGNZYzBnVVFjSVpObnprdWJX?oc=5",
+   "title": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast news",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-15T13:42:00Z"
   },
   {
-   "url": "https://www.newarab.com/news/hezbollah-protesters-block-roads-near-lebanons-central-bank",
-   "title": "Hezbollah protesters block roads near Lebanon's central bank",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-14T17:14:10Z"
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNalZzUEkzZm9yUEhJbFFuYlpZdlZwVGtoSW5PU3NQNTZteC1KMFl4SEtJTE5LUkk5UFBBMEpNMFVpU2VvYkVzbzJ1LUUxYlVheDNhMWF6dFhBMHVrS1NDN0Q1MzFXTnZxcW9XVXJlMHdWY2lOZ3RPbnhCanFKY3ZxSXlpamY5YzFpLWtQM21TcUtGc0MxZ2xWbHNQU1dtUUFFQ2FYYmRZOUF5YkdFY2VaVUpKRTNKS3pidWZmLTBkYVdWUXppbGo5OF9tbHprWk54ODh6V3ZXQkVLRFJPazE1X3d2eUM4RlBUNXFYMDM4UUszX1M3N0trZjV0eDRCanhiN0JoVldSRlRuOHM0X0o3blRaYjRoc0hQdDB0aUJxUUNhVjR5?oc=5",
+   "title": "IDF holds major drill in southern Lebanon simulating surprise Hezbollah attack",
+   "publisher": "Haaretz (via Google News)",
+   "publishedAt": "2026-12-15T13:38:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQjhLSDZOenMxQllQbDR0NEQ5ejlrMExBakYybEpkOTJieF9TMFNoQklkcXFEcS10SmphaVI5UkJzd29VMmhMcWxsMTJINFFvY3dobVFtazdRMzhjamR5b0tuUGV4d21vS2NJWkdabWUtdGItcEN1eHNqOTJqeHYwRUtiQk5KclM3MjBsR0p3clBmSmVXZk5QV3U1dklqcG9CSmJfQ09Md21RcDZxUzkxRg?oc=5",
-   "title": "Five tankers ablaze in Strait of Hormuz, Iran says, blaming mines",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-14T16:30:59Z"
+   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/15/opec-says-it-is-working-to-guarantee-stability-for-oil-producers-and-buyers?traffic_source=rss",
+   "title": "OPEC says it is working to guarantee stability for oil producers and buyers",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-15T13:35:13Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#586fc0bb-636a-465f-ae99-a1971441bf84",
-   "title": "UKMTO #243 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-14T15:55:08Z"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUGpfeXZxTkEwQU5Vd2lITm5oSU52amFXVVBDeWNYSW1VYTE5NGRuWkVldGhzSE0zUXFnYUhESHJqNk5xNEg0eXk3SDZjSXZaclZjUWU4dlZfb2Fob2RPVlJ2cFlycEd3ZEEwWUNDZjdoVFhCcjZLa0JhbGVhM2lKaUFiUDR6Sjc2dFFScC1ha01QY2REYnBYRlE2Y3R5YVZveVJ5ZmRLdGdYd0dnLUE?oc=5",
+   "title": "Three vessels struck in Strait of Hormuz as two seafarers remain missing",
+   "publisher": "Lloyd's List (via Google News)",
+   "publishedAt": "2026-12-15T13:15:36Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMlZ5alBiMS0tWUpBTlFObjZUdTRyYjV3emhTT1lyV19IYmNDXzExVk1vQjNJQUxWNldVRk5MekZUbGptQVdUUnJGNl9xU0FscDhreWZxUFVsV3phZ25JcDlib2FCcXZUZDljTkRYVkJCaTlnVm9rWHpRTnp0V0p2aGY2bkFvYmRQaGZ0eUJub192dkl4SHBiNnFJQkRMS2FtMnVZeXJYb1AtMXdXTUtvX1ZFYUljaEs3VDZMMUlUV1Q4MGVPd0E?oc=5",
+   "title": "Saudi minister: No new Opec+ quotas until tanker security problems resolved",
+   "publisher": "Upstream Online (via Google News)",
+   "publishedAt": "2026-12-15T13:05:55Z"
   }
  ]
 }
