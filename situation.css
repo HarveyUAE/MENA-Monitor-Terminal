@@ -161,3 +161,42 @@ html.watch-active .inner{max-width:1600px}
 /* Row titles read as ink like the wire; the accent shows on hover and focus only. */
 .sit-row .sit-row-title, html.term .view .sit-row .sit-row-title { color: var(--ink); }
 .sit-row:is(:hover, :focus-visible) .sit-row-title { color: var(--data); }
+
+/* Monitor controls and personal results */
+html.term .situation .sit-toolbar{margin:0;gap:5px}
+#sitSources{background:none;border:0;padding:4px;color:var(--mute);cursor:pointer;text-align:start}
+#sitSources:hover{text-decoration:underline}
+#sitStatus[data-level="limited"]{color:light-dark(#795200,#f1c169)}
+.situation .sit-coverage:not([open]){display:none}
+html.term .situation .sit-coverage[open]{margin:0 0 8px}
+#sitJump{display:none}
+#sitList .sit-row{padding:9px 12px}
+#followingView .wl-msg:empty{display:none}
+#followingView .wl-input{flex:1 1 0;width:0}
+#followingView .wl-body{padding:10px}
+#followingView .wl-empty{margin:0;color:var(--mute)}
+#followingView .wl-form{margin:0}
+#watchMatches{margin-bottom:10px}
+#watchMatches .wl-hits{max-height:42vh;overflow:auto}
+#watchMatches .wl-hit{padding:8px 12px}
+#watchMatches .chg-meta{white-space:normal;overflow-wrap:anywhere}
+#watchMatches .ch a{font-size:var(--fs-sm)}
+@media(min-width:900px){
+ #followingView .following-discover:only-child ul{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+ #followingView .following-discover:only-child li{border:0}
+}
+@media(max-width:760px){
+ #sitJump:not([hidden]){display:inline-flex}
+ html.term .situation .sit-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;width:100%;gap:3px}
+ #sitScope,#sitWindow,#sitCheck{min-width:0;width:100%;padding-inline:4px;font-size:12px}
+ #sitSources{grid-column:1/-1;padding-inline:0}
+ #sitList .sit-row{padding:8px}
+ #followingView .wl-select{max-width:36%;padding-inline:3px}
+ #followingView .wl-row{flex-wrap:nowrap}
+}
+#followingView .wl-group{grid-template-columns:90px minmax(0,1fr);align-items:center}
+#followingView .wl-chip{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#followingView .wl-group-name{padding:0;font-size:11px}
+#followingView .wl-x{flex-shrink:0}
+#sitSources::after{content:" ▾";color:var(--data)}
+#sitSources[aria-expanded="true"]::after{content:" ▴"}

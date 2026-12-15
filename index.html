@@ -77,8 +77,8 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
   window.MenaProv={chip:chip,plain:plain,stale:stale,THRESHOLDS:THRESHOLDS,fmtDate:fmtDate,fmtFull:fmtFull,age:ageText,toMs:toMs};
 })();
 </script>
-<link rel="stylesheet" href="situation.css?v=20261205a">
-<link rel="stylesheet" href="map.css?v=20261213d">
+<link rel="stylesheet" href="situation.css?v=20261215m">
+<link rel="stylesheet" href="map.css?v=20261215m">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -840,7 +840,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <button class="btn sm" type="button" id="mapRefresh">Refresh</button>
     <button class="btn sm" type="button" id="mapLayerToggle" aria-controls="mapLayers" aria-expanded="false">Layers <b id="mapLayerCount"></b></button>
     <span id="mapStatus" role="status">Loading map…</span>
-    <button class="btn sm" type="button" id="mapRetry" hidden>Retry interactive map</button>
+    <button class="btn sm" type="button" id="mapRetry" hidden aria-label="Retry interactive map">Retry map</button>
   </div>
   <div class="map-shell">
     <aside class="map-layers" aria-label="Map layers"><div id="mapLayers"></div></aside>
@@ -859,6 +859,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <a class="btn sm" id="followingTopicsTab" href="#following">Topics</a>
     <a class="btn sm" id="followingSavedTab" href="#following/saved">Saved briefings</a>
   </nav>
+  <section class="card" id="watchMatches" aria-label="Watchlist matches" hidden></section>
   <div id="followingContent"></div>
 </section>
 
@@ -871,12 +872,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <label for="sitWindow" class="watch-sr">Window</label>
     <select class="btn" id="sitWindow"><option value="24h">Past 24 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
     <button class="btn sm" id="sitCheck" type="button">Check now</button>
-    <span id="sitStatus" role="status"></span>
+    <button type="button" id="sitSources" aria-controls="sitCoverage" aria-expanded="false"><span id="sitStatus" role="status"></span></button>
   </div>
   </header>
+  <details class="card sit-coverage">
+    <summary><h2>Sources and coverage</h2></summary>
+    <div class="pad" id="sitCoverage"><p class="mute">Source status is loading…</p></div>
+  </details>
   <div class="sit-grid">
     <section class="card sit-developments" aria-labelledby="sitNewsTitle">
-      <div class="ch"><h2 id="sitNewsTitle">Developments</h2><span id="sitCount" class="mute"></span></div>
+      <div class="ch"><h2 id="sitNewsTitle">Developments</h2><button class="btn sm" id="sitJump">Assessment ↓</button><span id="sitCount" class="mute"></span></div>
       <div class="sit-news" id="sitList"><p class="empty">Loading developments…</p></div>
     </section>
     <section class="card sit-context" data-desk="sitassess" aria-labelledby="sitInsightTitle">
@@ -893,10 +898,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </div>
     </details>
   </div>
-  <details class="card sit-coverage" hidden>
-    <summary><h2>Sources and coverage</h2></summary>
-    <div class="pad" id="sitCoverage"><p class="mute">Source status is loading…</p></div>
-  </details>
+
 </section>
 
 <section class="view" data-view="alerts" hidden>
@@ -1321,7 +1323,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261213a"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261215d" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261215m" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261215d" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
@@ -1332,12 +1334,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="story-summary.js?v=20261215g"></script>
 <script src="briefings.js?v=20261215g"></script>
 <script src="theatre-guides.js?v=20261215h"></script>
-<script src="following.js?v=20261214r"></script>
+<script src="following.js?v=20261215m"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261215e"></script>
-<script src="situation.js?v=20261212a"></script>
+<script src="situation.js?v=20261215m"></script>
 <script src="map-data.js?v=20261211a"></script>
-<script src="map.js?v=20261213d"></script>
+<script src="map.js?v=20261215m"></script>
 <script src="start-view.js?v=5" defer onerror="this.remove()"></script>
 <script src="mobile-nav.js?v=2" defer onerror="this.remove()"></script>
 

@@ -205,10 +205,14 @@ def rss_rows(source, body):
     if not entries:
         raise ValueError("Feed contains no entries")
     rows = []
+    dated = False
     for entry in entries[:45]:
         title = clean(entry.get("title"), 280)
         published = to_utc(entry.get("date"))
-        if published is None or ROUNDUP.search(title):
+        if published is None:
+            continue
+        dated = True
+        if ROUNDUP.search(title):
             continue
         raw = entry.get("desc") or ""
         summary = clean_summary(raw, title, 300)
@@ -216,6 +220,8 @@ def rss_rows(source, body):
         if row:
             row["origin"] = reporting_origin(row["publisher"], clean(raw, 240)) or row["origin"]
             rows.append(row)
+    if not dated:
+        raise ValueError("Feed contains no usable publication dates")
     return rows
 
 

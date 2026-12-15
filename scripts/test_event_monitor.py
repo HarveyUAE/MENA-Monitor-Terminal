@@ -178,6 +178,11 @@ class EventMonitorTests(unittest.TestCase):
         rss = f'<rss version="2.0"><channel><item><title>{title}</title><link>https://www.bbc.com/arabic/test</link><pubDate>Sat, 28 Nov 2026 08:30:00 GMT</pubDate></item></channel></rss>'
         self.assertEqual(rss_rows("bbc", rss.encode()), [])
 
+    def test_undated_feed_is_a_failed_check(self):
+        with patch("event_monitor.parse", return_value=[{"title": TITLE, "date": "invalid"}]):
+            with self.assertRaisesRegex(ValueError, "publication dates"):
+                rss_rows("bbc", b"feed")
+
     def test_failed_check_retains_source_records(self):
         ofac = ofac_rows('<a href="/recent-actions/20261126">Iran-related Designations</a>')
         def initial(key, _):

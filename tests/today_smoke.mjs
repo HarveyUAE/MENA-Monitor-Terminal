@@ -108,7 +108,8 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await page.keyboard.press('Escape');
     check(await page.locator('#mapLayerToggle').evaluate(button => button.getAttribute('aria-expanded') === 'false' && document.activeElement === button), `${name}: closing layers restores focus`);
     await page.locator('#mapPresetSel').selectOption('shipping');
-    await page.locator('#mapWindowSel').selectOption('7d');
+    if (await page.isVisible('#mapWindowSel')) await page.locator('#mapWindowSel').selectOption('7d');
+    else await page.click('#mapRange [data-range="7d"]');
     await page.waitForFunction(() => location.hash.startsWith('#map/7d/shipping'));
     check(await page.evaluate(() => location.hash.startsWith('#map/7d/shipping')), `${name}: map toolbar updates the shareable preset and time window`);
     // Old hashes route

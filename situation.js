@@ -238,7 +238,7 @@
       const delayed = age>20*6e4;
       const missingPrimary = primaryFeeds.filter(info=>info.status!=="ok");
       const feedGap = healthy.length!==relevant.length;
-      const limited = delayed || loadFailed || feedGap;
+      const limited = delayed || loadFailed || feedGap || !relevant.length;
       // Say why coverage is limited: a stale snapshot and a failed feed need different responses.
       const ageText = mins => mins<90 ? `${mins} min` : `${Math.round(mins/60)} h`;
       const reasons = [
@@ -330,7 +330,10 @@
       $window.value=state.window;
       const health = coverage(state.scope);
       const {relevant, limited} = health;
-      showCoverage(byId("sitStatus"), health);
+      const status=byId("sitStatus");
+      status.dataset.level=limited?"limited":"normal";
+      status.textContent=snapshot && !relevant.length ? "No feeds for this scope" : health.text;
+      byId("sitSources").setAttribute("aria-expanded",String(byId("sitCoverage").parentElement.open));
       $check.disabled = Boolean(loading);
       $check.textContent = loading ? "Checking…" : "Check now";
 
@@ -346,7 +349,7 @@
           ${evidenceLabel[ev.status] ? `<span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span>` : ""}${ev.reports.length>1 ? `<span>${ev.reports.length} records</span>` : ""}</span>
         </a>`;
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
-      const a=current && insightFor(current);
+      byId("sitJump").hidden=!current;
       byId("sitInsightAge").textContent = "";
       rendering(byId("sitInsight"), current ? `${assessmentText(current,false)}<div class="impl-slot" data-impl-event="${esc(current.id)}"></div><a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :
         '<p class="mute">Select a development to see its evidence and implications.</p>');
@@ -394,12 +397,13 @@
         const publishedOnly=await preferPublishedNews();
         const results=await Promise.allSettled([local,...(!publishedOnly&&validUrl(target)?[dataRequest(target)]:[])]);
         const candidates=results.flatMap(result=>result.status==="fulfilled" && result.value?.version===1 &&
+          Number.isFinite(Date.parse(result.value.checkedAt)) &&
           Array.isArray(result.value.events) && result.value.sources && (!publishedOnly || result.value.curatedOnly) ? [result.value] : []);
         candidates.sort((a,b)=>Date.parse(b.checkedAt)-Date.parse(a.checkedAt));
         await cache;
         loadFailed=!candidates.length;
         if (publishedOnly&&!snapshot?.curatedOnly) snapshot=null;
-        if (candidates[0] && (publishedOnly || !snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot={...candidates[0],events:candidates[0].events.flatMap(window.MenaEnglish.event)};
+        if (candidates[0] && (!snapshot || Date.parse(candidates[0].checkedAt)>=Date.parse(snapshot.checkedAt))) snapshot={...candidates[0],events:candidates[0].events.flatMap(window.MenaEnglish.event)};
       })();
       render();
       try {await loading;} finally {
@@ -437,6 +441,15 @@
     $mapPanel.addEventListener("toggle",drawMap);
     $scope.addEventListener("change",filterChanged);
     $window.addEventListener("change",filterChanged);
+    const coveragePanel=byId("sitCoverage").parentElement;
+    byId("sitSources").addEventListener("click",()=>{coveragePanel.open=!coveragePanel.open;});
+    coveragePanel.addEventListener("toggle",()=>byId("sitSources").setAttribute("aria-expanded",String(coveragePanel.open)));
+    byId("sitJump").addEventListener("click",()=>{
+      const title=byId("sitInsightTitle");
+      title.tabIndex=-1;
+      title.focus({preventScroll:true});
+      title.scrollIntoView({block:"center"});
+    });
     $check.addEventListener("click",refresh);
     $riskCheck.addEventListener("click",()=>{
       refresh();

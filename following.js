@@ -182,12 +182,12 @@
     manager.id="watchlistManager";
     manager.className="card wl-manager";
     manager.setAttribute("aria-labelledby","wlTitle");
-    manager.innerHTML=`<header class="wl-head"><h2 id="wlTitle">My watchlist</h2></header>
+    manager.innerHTML=`<h2 class="watch-sr" id="wlTitle">My watchlist</h2>
       <div class="wl-body"><div id="wlChips" class="wl-chips"></div>
         <form class="wl-form" id="wlForm" autocomplete="off">
           <label class="wl-label" for="wlInput">Add to watchlist</label>
           <div class="wl-row">
-            <input id="wlInput" class="wl-input" type="text" list="wlOptions" maxlength="60" placeholder="Kuwait, KW, Hormuz, OFAC…" enterkeyhint="done">
+            <input id="wlInput" class="wl-input" type="text" list="wlOptions" maxlength="60" placeholder="Kuwait, Hormuz…" enterkeyhint="done">
             <select id="wlGroup" class="wl-select" aria-label="Type">
               <option value="">Auto-detect</option><option value="countries">Country</option><option value="theatres">Theatre</option>
               <option value="chokepoints">Chokepoint</option><option value="keywords">Keyword</option><option value="sectors">Sector</option>
@@ -197,7 +197,7 @@
           <datalist id="wlOptions"></datalist>
         </form>
         <p id="wlMsg" class="wl-msg" role="status" aria-live="polite"></p></div>`;
-    main.before(manager);
+    (document.getElementById("watchMatches") || main).before(manager);
     const wlOptions=manager.querySelector("#wlOptions");
     const names=window.MenaWatchlist.names;
     wlOptions.innerHTML=[...Object.values(names.countries).map(n=>[n,"Country"]),...Object.values(names.theatres).map(n=>[n,"Theatre"]),
@@ -209,7 +209,7 @@
       const w=window.MenaWatchlist.get();
       const chips=window.MenaWatchlist.groups.filter(g=>w[g].length).map(g=>`<div class="wl-group"><span class="wl-group-name">${window.MenaWatchlist.labels[g]}</span>
         <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><span>${esc(window.MenaWatchlist.label(g,v))}</span><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
-      const html=chips || '<p class="wl-empty">Nothing followed yet.</p>';
+      const html=chips || '<p class="wl-empty">Add a country, theatre or keyword to see matching headlines here.</p>';
       const box=manager.querySelector("#wlChips");
       if (box.innerHTML!==html) box.innerHTML=html;
     }
@@ -362,13 +362,11 @@
         </div></section>`;
       } else {
         html=`<div class="following-layout">
-          <div class="following-stream">
-          ${selected.length?`<div class="following-filter" role="group" aria-label="Show developments">
+          ${selected.length?`<div class="following-stream">
+          <div class="following-filter" role="group" aria-label="Show developments">
               <button type="button" class="btn sm" data-follow-filter="all" aria-pressed="${!unreadOnly}">Latest</button>
               <button type="button" class="btn sm" data-follow-filter="new" aria-pressed="${unreadOnly}">Since last review</button>
-            </div>${selected.map(id=>topicCard(id,state.topics[id])).join("")}`:
-            ''}
-          </div>
+            </div>${selected.map(id=>topicCard(id,state.topics[id])).join("")}</div>`:""}
           ${available.length?`<section class="card following-discover"><div class="pad"><h2>${selected.length?"More topics":"Topics to follow"}</h2>
             <ul class="following-events">${available.map(id=>`<li class="following-saved-row"><div><strong>${esc(topics[id].name)}</strong>
               <div class="following-meta">${esc(topics[id].detail)}</div></div>${followButton(id)}</li>`).join("")}</ul></div></section>`:""}

@@ -1244,6 +1244,7 @@
        <div class="map-proj" id="mapProj" role="group" aria-label="Map projection"><button type="button" data-proj="2d" aria-pressed="true" class="on">2D</button><button type="button" data-proj="3d" aria-pressed="false">3D</button><button type="button" data-fs aria-label="Full screen" title="Full screen">⛶</button></div>`);
     view.querySelector(".map-feed h2").insertAdjacentHTML("afterend",
       '<nav id="mapHighlights" class="map-highlights" aria-label="Jurisdictions with new developments" hidden></nav>');
+    bar.insertBefore($("mapRange"), $("mapWindowSel"));
     initSearch();
   }
 

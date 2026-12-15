@@ -619,7 +619,16 @@
       const hits = W.match(String(x.title || "") + " " + String(x.summary || ""), { theatre: x.theatre, countries: x.countries });
       if (hits.length) out.wire.push({ x, hits });
     }
-    out.wire.sort((a, b) => ts(b.x.t) - ts(a.x.t));
+    out.wire.sort((a, b) => ts(b.x.t || b.x.publishedAt) - ts(a.x.t || a.x.publishedAt));
+    // Keep the latest matching report per event, including matches from other outlets.
+    const grouped = new Map();
+    for (const item of out.wire) {
+      if (!wireHref(item.x.url)) continue;
+      const key = item.x.eventKey || item.x.url;
+      if (!grouped.has(key)) grouped.set(key, item);
+      else grouped.get(key).hits.push(...item.hits);
+    }
+    out.wire = [...grouped.values()];
     for (const r of S.cur?.regwire || []) {
       const hits = W.match(`${r.regulator || ""} ${r.title || ""} ${r.summary || ""}`, { countries: r.jur ? [r.jur] : [] });
       if (hits.length) out.reg.push({ r, hits });
@@ -655,8 +664,20 @@
       for (const i of hits.moves) rows.push(`<li class="wl-hit" data-kind="${i.type}"><span class="chg-type">${TYPE_LABEL[i.type]}</span><a href="${esc(i.href)}">${esc(i.title)}</a>
         ${i.before !== "" || i.after !== "" ? `<span class="chg-delta" data-dir="${i.dir}">${esc(i.before)}${i.before !== "" ? "→" : ""}${esc(i.after)}</span>` : ""}<span class="chg-meta">${provHtml(i)}</span></li>`);
       for (const { r } of hits.reg.slice(0, 4)) rows.push(`<li class="wl-hit" data-kind="reg"><span class="chg-type">Regwire</span><a href="${esc(safeExt(r.url) || "#brief")}"${safeExt(r.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc((r.regulator || "") + ": " + (r.title || ""))}</a><span class="chg-meta"><span class="chg-age">${esc(dayText(r.published))}</span>${chip("automated", S.cur?.meta.regAsOf)}</span></li>`);
-      for (const { x, hits: h } of hits.wire.slice(0, 8)) rows.push(`<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
-        <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t))}</span></span></li>`);
+      const wireRow = ({x, hits: h}) => `<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
+        <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t || x.publishedAt))}</span></span></li>`;
+      const panel = document.getElementById("watchMatches");
+      if (panel) panel.hidden = !chips || location.hash.split("/")[0] !== "#following" || location.hash.split("/")[1] === "saved";
+      if (panel && !panel.hidden) {
+        const results = [...hits.wire.map(wireRow), ...rows.slice(topicRows.length)];
+        const content = `<div class="ch"><h2>Matching updates${results.length ? " ("+results.length+")" : ""}</h2><a href="#wires">News wire</a></div>
+          ${!S.loaded ? '<p class="empty">Loading matches…</p>' : results.length ? `<ul class="wl-hits">${results.join("")}</ul>` : '<p class="empty">No recent matches.</p>'}`;
+        if (painted.get(panel) !== content) {
+          panel.innerHTML = content;
+          painted.set(panel, content);
+        }
+      }
+      rows.push(...hits.wire.slice(0,8).map(wireRow));
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
         <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
         ${following ? `<div class="wl-starters">${initial ? '<p class="chg-note">Follow a topic:</p>' : ""}

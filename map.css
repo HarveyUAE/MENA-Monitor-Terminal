@@ -199,3 +199,30 @@
 .map-proj [data-fs]{font-size:13px;padding:4px 8px}
 .map-stage:fullscreen{background:var(--bg,#0a121d)}
 .map-stage:fullscreen #mapCanvas{height:100vh}
+
+/* Keep the full-map time control outside the search and reset area. */
+#fullMapMount #watchOpenMap,#fullMapMount #mapWindowSel,#fullMapMount #mapRange span{display:none}
+#fullMapMount #mapRange{position:static;background:var(--panel);padding:2px;border-color:var(--line)}
+#fullMapMount #mapRange button{min-height:26px}
+#fullMapMount .map-search{right:134px}
+#mapFallback .fallback-map-note{left:auto;right:6px;bottom:30px}
+@media(max-width:1160px){
+ #fullMapMount #mapRange{display:none}
+ #fullMapMount #mapWindowSel{display:block}
+}
+@media(max-width:760px){
+ html.term #fullMapMount .map-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;padding:6px}
+ #fullMapMount .map-bar>*{min-width:0;width:100%;margin:0}
+ #mapPresetSel{grid-area:1/1}
+ #mapWindowSel{grid-area:1/2}
+ #mapLayerToggle{grid-area:1/3}
+ #mapRegion{grid-area:2/1}
+ #mapInView{grid-area:2/2}
+ #mapRefresh{grid-area:2/3}
+ #fullMapMount #mapStatus{grid-column:1/3}
+ #fullMapMount #mapRetry{grid-column:3;padding-inline:4px}
+ #fullMapMount .map-search{top:7px;left:7px;right:126px}
+ #fullMapMount #mapHome{top:47px;left:7px}
+ #fullMapMount .map-search ul{width:min(78vw,300px);background:var(--panel)}
+ #fullMapMount .map-search:focus-within{z-index:6}
+}
