@@ -114,7 +114,12 @@ def merge_desk(current, incoming):
     for key in KEYED_MERGE:
         if _rows(old.get(key)) or _rows(new.get(key)):
             rule = _complete_scorecard if key == "scorecards" else None
-            cols[key] = _merge_rows(_rows(old.get(key)), _rows(new.get(key)), envelope_newer, rule)
+            candidates = _rows(new.get(key))
+            if key == "profiles":
+                # A mismatched country or malformed economy must not replace a dated profile.
+                candidates = [(code, row) for code, row in candidates
+                              if row.get("id") == code and isinstance(row.get("economy", {}), dict)]
+            cols[key] = _merge_rows(_rows(old.get(key)), candidates, envelope_newer, rule)
     old_context, new_context = dict(_rows(old.get("context"))), dict(_rows(new.get("context")))
     if old_context or new_context:
         merged_context = _merge_context(_theatres_of(old_context), _theatres_of(new_context), envelope_newer)

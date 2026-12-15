@@ -621,7 +621,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261215t" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=20261215t">
+<link rel="stylesheet" href="compact.css?v=20261215u">
 <link rel="stylesheet" href="news-nav.css?v=7">
 <link rel="stylesheet" href="story.css?v=20261215g">
 </head>
@@ -1172,8 +1172,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
   </header>
-  <div class="card scroll" tabindex="0" role="region" aria-label="Structural matrix"><table class="t stack"><thead><tr><th>Country</th><th>Risk</th><th>Energy position</th><th>Currency regime</th><th>State capital</th><th>Fiscal breakeven</th><th>Key exposure</th></tr></thead><tbody id="cty"></tbody></table></div>
-  <p class="note"><span class="peg" style="background:var(--data)"></span>Pegged or basket currency &nbsp;<span class="peg" style="background:#e0a21b"></span>Floating or managed, parallel-market risk</p>
+  <div class="country-controls">
+    <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
+    <select class="btn sm" id="countryMode" aria-label="Compare indicators"><option value="structure">Structure</option><option value="economy">Economy</option></select>
+    <select class="btn sm" id="countrySort" aria-label="Sort countries"><option value="region">By region</option><option value="name">Name A–Z</option><option value="risk">Highest risk</option><option value="fiscal">Highest breakeven</option></select>
+    <span id="countryCount" role="status"></span>
+    <button class="btn sm" id="countryReset" hidden>Reset</button>
+  </div>
+  <div class="card scroll" tabindex="0" id="countryMatrix" role="region" aria-label="Country comparison"><table class="t"><thead id="countryHead"></thead><tbody id="cty"></tbody></table></div>
+  <p class="note" id="countryDates"></p>
 </section>
 
 <section class="view" data-view="method" hidden>
@@ -3824,12 +3831,47 @@ function renderTheatres(){
     <div class="card" id="lvLog" hidden></div>`;
   renderLevelLog();
 }
-const C=[["UAE","GCC","Oil and gas exporter","AED pegged to USD (3.6725)",1,"ADIA, Mubadala, ADQ, ICD","Fujairah outlet eases Hormuz exposure; trade hub","https://www.centralbank.ae"],["Saudi Arabia","GCC","Largest crude exporter","SAR pegged to USD (3.75)",1,"PIF","Exports rerouted to Red Sea; Houthi strikes","https://www.sama.gov.sa"],["Qatar","GCC","Major LNG exporter","QAR pegged to USD (3.64)",1,"QIA","LNG trapped behind Hormuz; lead mediator","https://www.qcb.gov.qa"],["Kuwait","GCC","Oil exporter","KWD pegged to a basket",1,"KIA","Fully Hormuz-dependent","https://www.cbk.gov.kw"],["Oman","GCC","Oil and gas exporter","OMR pegged to USD",1,"Oman Investment Authority","Ports outside Hormuz; growing","https://cbo.gov.om"],["Bahrain","GCC","Small oil producer","BHD pegged to USD",1,"Mumtalakat","High debt; breakeven ~$161","https://www.cbb.gov.bh"],["Iran","Gulf","Oil and gas, sanctioned","Multiple rates; parallel discount",0,"NDFI","War, US blockade, austerity","https://www.cbi.ir"],["Iraq","Gulf","Oil exporter","IQD managed peg",0,"None major","Basra exports via Hormuz","https://cbi.iq"],["Egypt","North Africa","Net energy importer","EGP floating since Mar 2024",0,"TSFE","Pound past 56/$; Suez recovering","https://www.cbe.org.eg"],["Libya","North Africa","Oil exporter","LYD pegged (SDR-linked)",1,"LIA","Split governments; windfall","https://cbl.gov.ly"],["Algeria","North Africa","Gas exporter to Europe","DZD managed; parallel gap",0,"None major","European gas demand; Sahel","https://www.bank-of-algeria.dz"],["Morocco","North Africa","Energy importer","MAD basket peg, band",1,"Ithmar Capital","Import bill; phosphates","https://www.bkam.ma"],["Tunisia","North Africa","Energy importer","TND managed float",0,"None major","Debt without IMF deal","https://www.bct.gov.tn"],["Israel","Levant","Gas exporter","ILS free float",0,"None major","Multi-front war; gas shut-ins","https://www.boi.org.il"],["Jordan","Levant","Energy importer","JOD pegged to USD (0.709)",1,"None major","IMF programme; spillover","https://www.cbj.gov.jo"],["Lebanon","Levant","Energy importer","LBP after 2019 collapse",0,"None","War damage, banking crisis","https://www.bdl.gov.lb"],["Turkey","Levant","Energy importer; transit hub","TRY managed float; high inflation",0,"TWF","Mediator role; lira & reserves under pressure","https://www.tcmb.gov.tr"],["Syria","Levant","Energy importer","SYP; sanctions easing",0,"None","Transition, reconstruction","https://cb.gov.sy"],["Yemen","Gulf","Exports halted","Split currency",0,"None","Houthi–Saudi hostilities","https://cby-ye.com"],["Sudan","Horn","Gold, oil transit","SDG collapsing",0,"None","SAF–RSF war; Red Sea ports","https://cbos.gov.sd"]];
+const C=[["UAE","GCC","Oil and gas exporter","AED pegged to USD (3.6725)",1,"ADIA, Mubadala, ADQ, ICD","Fujairah outlet eases Hormuz exposure; trade hub","https://www.centralbank.ae"],["Saudi Arabia","GCC","Largest crude exporter","SAR pegged to USD (3.75)",1,"PIF","Exports rerouted to Red Sea; Houthi strikes","https://www.sama.gov.sa"],["Qatar","GCC","Major LNG exporter","QAR pegged to USD (3.64)",1,"QIA","LNG trapped behind Hormuz; lead mediator","https://www.qcb.gov.qa"],["Kuwait","GCC","Oil exporter","KWD pegged to a basket",1,"KIA","Fully Hormuz-dependent","https://www.cbk.gov.kw"],["Oman","GCC","Oil and gas exporter","OMR pegged to USD",1,"Oman Investment Authority","Ports outside Hormuz; growing","https://cbo.gov.om"],["Bahrain","GCC","Small oil producer","BHD pegged to USD",1,"Mumtalakat","Public debt and oil revenue dependence","https://www.cbb.gov.bh"],["Iran","Gulf","Oil and gas, sanctioned","Multiple rates; parallel discount",0,"NDFI","War, US blockade, austerity","https://www.cbi.ir"],["Iraq","Gulf","Oil exporter","IQD managed peg",0,"None major","Basra exports via Hormuz","https://cbi.iq"],["Egypt","North Africa","Net energy importer","EGP floating since Mar 2024",0,"TSFE","Exchange rate and Suez Canal receipts","https://www.cbe.org.eg"],["Libya","North Africa","Oil exporter","LYD pegged (SDR-linked)",1,"LIA","Split governments; windfall","https://cbl.gov.ly"],["Algeria","North Africa","Gas exporter to Europe","DZD managed; parallel gap",0,"None major","European gas demand; Sahel","https://www.bank-of-algeria.dz"],["Morocco","North Africa","Energy importer","MAD basket peg, band",1,"Ithmar Capital","Import bill; phosphates","https://www.bkam.ma"],["Tunisia","North Africa","Energy importer","TND managed float",0,"None major","Debt without IMF deal","https://www.bct.gov.tn"],["Israel","Levant","Gas exporter","ILS free float",0,"None major","Multi-front war; gas shut-ins","https://www.boi.org.il"],["Jordan","Levant","Energy importer","JOD pegged to USD (0.709)",1,"None major","IMF programme; spillover","https://www.cbj.gov.jo"],["Lebanon","Levant","Energy importer","LBP after 2019 collapse",0,"None","War damage, banking crisis","https://www.bdl.gov.lb"],["Turkey","Levant","Energy importer; transit hub","TRY managed float; high inflation",0,"TWF","Mediator role; lira & reserves under pressure","https://www.tcmb.gov.tr"],["Syria","Levant","Energy importer","SYP; sanctions easing",0,"None","Transition, reconstruction","https://cb.gov.sy"],["Yemen","Gulf","Exports halted","Split currency",0,"None","Houthi–Saudi hostilities","https://cby-ye.com"],["Sudan","Horn","Gold, oil transit","SDG collapsing",0,"None","SAF–RSF war; Red Sea ports","https://cbos.gov.sd"]];
 const CID={"UAE":"AE","Saudi Arabia":"SA","Qatar":"QA","Kuwait":"KW","Oman":"OM","Bahrain":"BH","Iran":"IR","Iraq":"IQ","Egypt":"EG","Israel":"IL","Jordan":"JO","Lebanon":"LB","Turkey":"TR","Syria":"SY","Yemen":"YE","Libya":"LY","Sudan":"SD","Algeria":"DZ","Morocco":"MA","Tunisia":"TN"};
 let bloc="All";const blocs=["All","GCC","Gulf","Levant","North Africa","Horn"];
-function renderC(){$("blocs").innerHTML=blocs.map(b=>`<button class="btn sm" data-b="${b}" aria-pressed="${b===bloc}">${b}</button>`).join("");$("cty").innerHTML=C.filter(c=>bloc==="All"||c[1]===bloc).map(c=>{const id=CID[c[0]]||"";const sc=arr(score?.countries).find(x=>x.id===id);const o=sc?overall(sc):null;const be=id?citedBreakeven(id):null;const beCell=be?link(be.sourceUrl,`$${be.val.toFixed(1)}/bbl · ${be.year}`):(/importer|halted|transit/i.test(c[2])?'<span class="mute">importer / n/a</span>':'<span class="mute">n/a</span>');return `<tr><td data-l="Country"><button class="fn fn-link" data-prof="${id}">${c[0]}</button> <span class="pill">${c[1]}</span><div><a href="${c[7]}" target="_blank" rel="noopener" class="t-meta">Central bank ↗</a></div></td><td data-l="Risk">${sc?`<button class="btn sm" data-goc="${sc.id}" style="background:${heatBg(o)};color:${heatInk(o)};border:0">${o.toFixed(1)} · view</button>`:'<span class="mute">—</span>'}</td><td data-l="Energy">${c[2]}</td><td data-l="Currency"><span class="peg" style="background:${c[4]?"var(--data)":"#e0a21b"}"></span>${c[3]}</td><td data-l="State capital">${c[5]}</td><td data-l="Breakeven">${beCell}</td><td data-l="Exposure">${c[6]}</td></tr>`}).join("")}
-$("blocs").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;bloc=b.dataset.b;renderC()});
-$("cty").addEventListener("click",e=>{const b=e.target.closest("[data-goc]");if(b){openCountry(b.dataset.goc);return}const p=e.target.closest("[data-prof]");if(p)openCountry(p.dataset.prof)});
+const countryIndicators=[["GDP growth 2026","gdp2026"],["Inflation","inflation"],["Reserves","reserves"],["Public debt","debt"]];
+function renderC(){
+  const query=$("countryQuery").value.trim().toLowerCase(),sort=$("countrySort").value;
+  const economy=$("countryMode").value==="economy";
+  if(!$("blocs").children.length)$("blocs").innerHTML=blocs.map(b=>`<button class="btn sm" data-b="${b}">${b}</button>`).join("");
+  for(const b of $("blocs").children)b.setAttribute("aria-pressed",String(b.dataset.b===bloc));
+  const rows=C.map(c=>{
+    const id=CID[c[0]],sc=arr(score?.countries).find(x=>x.id===id);
+    return {c,id,risk:sc?overall(sc):null,be:citedBreakeven(id),profile:profiles[id]};
+  }).filter(({c,id,profile})=>(bloc==="All"||c[1]===bloc)&&[id,c[0],profile?.name,CNAME[id],c[3]].join(" ").toLowerCase().includes(query));
+  if(sort==="name")rows.sort((a,b)=>a.c[0].localeCompare(b.c[0]));
+  if(sort==="risk")rows.sort((a,b)=>(b.risk??-1)-(a.risk??-1));
+  if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
+  $("countryCount").textContent=rows.length+" of "+C.length;
+  $("countryReset").hidden=!query&&bloc==="All"&&sort==="region"&&!economy;
+  const headers=["Country","Risk / 10","Fiscal breakeven",...(economy?[...countryIndicators.map(([label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
+  $("countryHead").innerHTML="<tr>"+headers.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr>";
+  $("cty").innerHTML=rows.map(({c,id,risk,be,profile})=>{
+    const indicators=economy?[...countryIndicators.map(([,key])=>profile?.economy?.[key]),profile?.asOf]:[c[2],c[3],c[5],c[6]];
+    const cells=indicators.map((v,i)=>`<td data-l="${headers[i+3]}">${!v||/^n\/?a$/i.test(v)?'<span class="mute">—</span>':esc(v)}</td>`).join("");
+    return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small><a href="${esc(c[7])}" target="_blank" rel="noopener" class="t-meta">Central bank ↗</a></th>
+      <td data-l="Risk / 10">${risk==null?"—":`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} risk ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
+      <td data-l="Fiscal breakeven">${be?link(be.sourceUrl,"$"+be.val.toFixed(1)+"/bbl"):"—"}</td>${cells}</tr>`;
+  }).join("")||`<tr><td colspan="${headers.length}" class="empty">No matching countries.</td></tr>`;
+  $("countryDates").textContent=[score?.asOf&&"Risk scores · "+score.asOf,fiscalData&&"Fiscal breakevens · "+fiscalData.year+" estimates from IMF, "+fmtP(fiscalData.vintage),"— unavailable or not applicable"].filter(Boolean).join("   /   ");
+}
+function updateCountries(){renderC();$("countryMatrix").scrollTop=0}
+$("blocs").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){bloc=b.dataset.b;updateCountries()}});
+$("countryQuery").addEventListener("input",updateCountries);
+for(const id of ["countryMode","countrySort"])$(id).addEventListener("change",updateCountries);
+$("countryReset").addEventListener("click",()=>{
+  bloc="All";$("countryQuery").value="";$("countrySort").selectedIndex=$("countryMode").selectedIndex=0;
+  updateCountries();$("countryQuery").focus();
+});
+$("cty").addEventListener("click",e=>{
+  const b=e.target.closest("[data-goc]");
+  if(b)openCountry(b.dataset.goc);
+});
 const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www.reuters.com/world/middle-east/","Fastest reliable wire"],["Bloomberg Middle East","https://www.bloomberg.com/middleeast","Markets, deals, Gulf policy"],["Financial Times","https://www.ft.com/middle-east-north-africa","Analysis and Gulf finance"],["The Economist","https://www.economist.com/middle-east-and-africa","Weekly analysis"],["AP Middle East","https://apnews.com/hub/middle-east","Wire"],["Wall Street Journal","https://www.wsj.com/world/middle-east","US policy angle"],["BBC Middle East","https://www.bbc.com/news/world/middle_east","Broad coverage"]]],
 ["Reliable news: regional",[["The National","https://www.thenationalnews.com","UAE daily"],["Asharq Al-Awsat","https://english.aawsat.com","Pan-Arab, Saudi-owned"],["Al-Monitor","https://www.al-monitor.com","Regional politics"],["Al Jazeera English","https://www.aljazeera.com/middle-east/","Qatar-based"],["Semafor Gulf","https://www.semafor.com/vertical/gulf","Gulf power and money"],["AGBI","https://www.agbi.com","Gulf business"],["Amwaj.media","https://amwaj.media","Iran, Iraq, Gulf"],["Haaretz","https://www.haaretz.com","Israeli politics"],["Times of Israel","https://www.timesofisrael.com","Israeli politics"],["Ahram Online","https://english.ahram.org.eg","Egypt, state-owned"],["Sudan Tribune","https://sudantribune.com","Sudan"],["Radio Dabanga","https://www.dabangasudan.org/en","Sudan, Darfur"]]],
 ["Think tanks: global",[["IISS","https://www.iiss.org/research/middle-east-and-north-africa/","Military balance"],["International Crisis Group","https://www.crisisgroup.org/middle-east-north-africa","Field-based analysis"],["Chatham House","https://www.chathamhouse.org/regions/middle-east-and-north-africa","Strategy, governance"],["Carnegie Middle East","https://carnegieendowment.org/middle-east","Political economy"],["CSIS","https://www.csis.org/programs/middle-east-program","US policy, energy security"],["Brookings","https://www.brookings.edu/regions/middle-east-north-africa/","Policy research"],["RAND","https://www.rand.org/topics/middle-east.html","Defence analysis"],["CFR","https://www.cfr.org/middle-east-and-north-africa","Conflict tracker"],["ECFR","https://ecfr.eu/programme/middle-east-and-north-africa/","European view"],["Quincy Institute","https://quincyinst.org","Restraint perspective, for balance"]]],
@@ -5105,13 +5147,18 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
   const D=dims();const o=sc?overall(sc):null;
   const ec=p.economy||{};const be=citedBreakeven(id);
   const html=`<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h2 class="ttl" id="drT" style="margin:0">${esc(name)}</h2>${o!=null?`<span class="pill" style="background:${heatBg(o)};color:${heatInk(o)};border:0">Risk ${o.toFixed(1)}/10</span>`:""}${sc?confChip(sc.confidence):""}${be?`<span class="pill">${link(be.sourceUrl,`Fiscal breakeven $${be.val.toFixed(1)}/bbl · ${be.year}`)}</span>`:""}</div>
+  <div class="profile-tools">
+    <select class="btn sm" id="profileJump" aria-label="Jump to country section"><option value="">Jump to section</option></select>
+    <button type="button" class="btn sm" id="profileFollow" data-country="${esc(id)}">Watch</button>
+    <span class="mute">${p.asOf?"Profile · "+esc(p.asOf):""}</span>
+  </div>
   ${p.summary?`<p class="bl" style="margin-top:10px">${esc(p.summary)}</p>`:sc?.note?`<p class="bl" style="margin-top:10px">${esc(sc.note)}</p>`:`<p class="mute">A full country profile is unavailable. Recent reporting and nearby risk areas are shown below.</p>`}
   ${p.politics?`<p><b>Politics:</b> ${esc(p.politics)}</p>`:""}
   ${p.exposure?`<div class="cp-tiles">${exTile("Hormuz exposure",p.exposure.hormuz)}${exTile("Red Sea exposure",p.exposure.redsea)}${exTile("Oil price effect",p.exposure.oilPrice)}</div>`:""}
   ${arr(p.whatMoves).length?`<h3 class="sub">What moves it</h3><div class="scroll" tabindex="0" role="region" aria-label="What moves ${esc(name)}"><table class="t stack"><thead><tr><th>Driver</th><th>Channel</th><th>Sensitivity</th><th>Why it matters</th></tr></thead><tbody>${p.whatMoves.map(w=>`<tr><td data-l="Driver"><b>${esc(w.driver)}</b></td><td data-l="Channel">${esc(w.channel)}</td><td data-l="Sensitivity"><span class="sens" style="--c:${RC[SNS[w.sensitivity]||3]}">${esc(w.sensitivity||"")}</span></td><td data-l="Why">${esc(analysisLanguage(w.why))}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${px.length?`<h3 class="sub">Proximity to live conflicts</h3><p class="note" style="margin:0 0 8px">Great-circle distance from the capital to each theatre's reference point (approximate). Bars are longer for closer theatres; colour is the theatre's current level.</p><div class="prox">${px.map(x=>`<div><button class="fn fn-link" data-th="${x.t[0]}">${esc(x.t[1])}</button> ${lvBadge(x.t[0])}<div class="bw"><i style="--c:${RC[x.n]||"var(--mute)"};width:${Math.max(5,100-Math.min(x.km,4000)/40)}%"></i></div></div><div class="num" style="text-align:right">${x.km<50?"inside":x.km.toLocaleString()+" km"}</div><div class="rel">${esc(x.rel||x.t[4].split(/(?<=\.)\s/)[0])}</div>`).join("")}</div>`:""}
   ${sc?`<h3 class="sub">Risk scores <button class="fn fn-link" data-gosc="${esc(id)}">full scorecard →</button></h3><div class="scroll" tabindex="0" role="region" aria-label="${esc(name)} risk scores"><table class="t"><thead><tr>${D.map(k=>`<th>${DN[k]||k}</th>`).join("")}</tr></thead><tbody><tr>${D.map(k=>`<td class="hc" style="background:${heatBg(sc[k])};color:${heatInk(sc[k])};text-align:center" title="${esc(sc.why?.[k]||"")}">${esc(sc[k]??"—")}</td>`).join("")}</tr></tbody></table></div>`:""}
-  ${(()=>{const ok=v=>v&&!/^n\/?a\b/i.test(String(v).trim());const rows=[["GDP growth 2026",ec.gdp2026],["Inflation",ec.inflation],["Reserves",ec.reserves],["Public debt",ec.debt],["Notes",ec.notes]].filter(r=>ok(r[1]));const cn=[name,CNAME[id]].filter(Boolean);const mkI=arr(mk?.indices).filter(x=>cn.some(n=>String(x.country||"").includes(n))||String(x.country||"")===id);const mkC=arr(mk?.credit).filter(x=>String(x.country||"")===id||cn.some(n=>String(x.country||"").includes(n))).slice(0,6);return (rows.length?`<h3 class="sub">Economy</h3><dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:"")+((mkI.length||mkC.length)?`<h3 class="sub">Markets and credit</h3><ul class="tl">${mkI.map(x=>`<li><b>${esc(x.name)}</b> ${esc(x.value!=null?Number(x.value).toLocaleString("en-US"):"")} ${x.chg1d!=null?`(${Number(x.chg1d)>0?"+":""}${esc(x.chg1d)}% d/d${x.chgSinceWar!=null?`, ${esc(x.chgSinceWar)}% since the war`:""})`:""} <span class="mute">${esc(x.date?fmtD(x.date):"")}</span></li>`).join("")}${mkC.map(x=>`<li><b>${esc(x.metric||"")}</b> ${esc(x.value||x.note||"")} <span class="mute">${esc(x.date?fmtD(x.date):"")}</span>${safeUrl(x.url)?` <button class="fn" data-url="${esc(x.url)}" data-title="${esc((x.country||"")+" "+(x.metric||""))}">[src]</button>`:""}</li>`).join("")}</ul>`:"")})()}
+  ${(()=>{const ok=v=>v&&!/^n\/?a\b/i.test(String(v).trim());const rows=[...countryIndicators.map(([label,key])=>[label,ec[key]]),["Notes",ec.notes]].filter(r=>ok(r[1]));const cn=[name,CNAME[id]].filter(Boolean);const mkI=arr(mk?.indices).filter(x=>cn.some(n=>String(x.country||"").includes(n))||String(x.country||"")===id);const mkC=arr(mk?.credit).filter(x=>String(x.country||"")===id||cn.some(n=>String(x.country||"").includes(n))).slice(0,6);return (rows.length?`<h3 class="sub">Economy</h3><dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:"")+((mkI.length||mkC.length)?`<h3 class="sub">Markets and credit</h3><ul class="tl">${mkI.map(x=>`<li><b>${esc(x.name)}</b> ${esc(x.value!=null?Number(x.value).toLocaleString("en-US"):"")} ${x.chg1d!=null?`(${Number(x.chg1d)>0?"+":""}${esc(x.chg1d)}% d/d${x.chgSinceWar!=null?`, ${esc(x.chgSinceWar)}% since the war`:""})`:""} <span class="mute">${esc(x.date?fmtD(x.date):"")}</span></li>`).join("")}${mkC.map(x=>`<li><b>${esc(x.metric||"")}</b> ${esc(x.value||x.note||"")} <span class="mute">${esc(x.date?fmtD(x.date):"")}</span>${safeUrl(x.url)?` <button class="fn" data-url="${esc(x.url)}" data-title="${esc((x.country||"")+" "+(x.metric||""))}">[src]</button>`:""}</li>`).join("")}</ul>`:"")})()}
   ${arr(p.keyActors).length?`<h3 class="sub">Key actors</h3><div class="scroll" tabindex="0" role="region" aria-label="Key actors in ${esc(name)}"><table class="t stack"><tbody>${p.keyActors.map(a=>`<tr><td data-l="Actor"><b>${esc(a.name)}</b></td><td data-l="Role">${esc(a.role)}</td><td data-l="Stance" class="mute t-body">${esc(a.stance)}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${men.length?`<h3 class="sub">In the scenarios</h3><ul class="tl">${men.slice(0,5).map(m=>`<li><span class="sup" style="--c:${caseC(m.c)}"><i></i>${esc(m.set)} · ${esc(m.c.name)} ${esc(m.c.prob)}%</span> ${esc(m.sent)}</li>`).join("")}</ul>`:""}
   ${arr(p.watch).length?`<h3 class="sub">Watch</h3><ul class="tl">${p.watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
@@ -5119,7 +5166,31 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
   ${arr(p.sources).length?`<h3 class="sub">Profile sources</h3><ul class="tl">${p.sources.map(s=>`<li>${safeUrl(s.url)?`<button class="fn fn-link" data-url="${esc(s.url)}" data-title="${esc(s.t)}">${esc(s.t)}</button>`:esc(s.t)}</li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(p)}
   <p class="note">Country risk profile${p.asOf?" as of "+esc(p.asOf):""}. Judgments use ICD 203 terms; figures link to sources. Not investment advice.</p>`;
-  openDrawer("Country profile",html,true)}
+  openDrawer("Country profile",html,true);
+  const jump=$("profileJump");
+  if(!jump)return;
+  $("drB").querySelectorAll("h3.sub").forEach((h,i)=>jump.add(new Option(h.firstChild.textContent.trim(),i)));
+  syncProfileFollow();
+}
+function syncProfileFollow(){
+  const btn=$("profileFollow"),watch=window.MenaWatchlist;
+  if(!btn)return;
+  btn.hidden=!watch;
+  const active=watch?.has("countries",btn.dataset.country);
+  btn.setAttribute("aria-pressed",String(!!active));
+  btn.textContent=active?"Watching":"Watch";
+}
+$("drB").addEventListener("change",e=>{
+  if(e.target.id!=="profileJump"||!e.target.value)return;
+  const h=$("drB").querySelectorAll("h3.sub")[Number(e.target.value)];
+  e.target.selectedIndex=0;
+  jumpToReading(h);
+});
+$("drB").addEventListener("click",e=>{
+  const btn=e.target.closest("#profileFollow");
+  if(btn){window.MenaWatchlist.toggle("countries",btn.dataset.country);syncProfileFollow()}
+});
+document.addEventListener("mena:watchlist",syncProfileFollow);
 
 /* ---------- ask ---------- */
 const P=[["Hormuz: one more month","How would a further month of Hormuz restrictions transmit to GCC fiscal balances, Asian importers and Egypt?"],["Client briefing: GCC risk","Write a client briefing for an investment bank's deal team on GCC country risk over the next 12 months: base, upside and downside cases, using the scorecards, ranges and scenarios, with what would change the view."],["Red-team the scenarios","Challenge the published Iran war scenario probabilities: what are we over- or under-weighting, and which signposts matter most?"],["Gulf hedging","How are Saudi Arabia, the UAE and Qatar balancing the US, China and Russia during the Iran war, and what does it mean for regional order?"],["Egypt under pressure","Assess Egypt's external position: weaker pound, Suez recovery, Israeli gas, Gulf support and IMF options."],["Washington's constraint","What does the Democratic Congress from 3 January change for the Iran war, and what would a war-powers fight look like?"]];
