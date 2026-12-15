@@ -656,3 +656,11 @@ html.term #feed[data-news-mode="live"] > .item { padding-block: 3px; }
   [data-view="wires"] .news-controls .news-modes { grid-column: 1 / -1; padding-block: 4px; }
   [data-view="wires"] .news-controls > .nfil-toggle { grid-row: 2; }
 }
+
+/* Scenario cards: a likelihood word ("Roughly even chance") reads as a label, not a figure, so it stays one line at a smaller size. */
+html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }
+/* Theatre risk levels: the count is a number of theatres, with its unit beside it. */
+.pulse-stack .pulse-n { white-space: nowrap; }
+.pulse-stack .pulse-n small { color: var(--mute); font-size: var(--fs-sm, 12px); font-weight: 400; }
+/* Coming up: when the scenario trigger is the earliest date, it leads the list, ruled off below instead of above. */
+.trigger-first > .today-trigger { border-top: 0; border-bottom: 1px solid var(--line); }

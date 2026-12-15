@@ -39,7 +39,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       level: Number(cell.dataset.level),
       name: cell.querySelector('span')?.textContent,
       count: Number(cell.querySelector('b')?.textContent),
+      unit: cell.querySelector('.pulse-n small')?.textContent,
     })));
+    check(P.every(cell => cell.unit === (cell.count === 1 ? 'theatre' : 'theatres')), `${name}: each risk-level count says it counts theatres`);
     check(P.map(cell => cell.name).join('|') === 'Active conflict|High|Elevated|Watch', `${name}: four labelled theatre risk levels`);
     check(P.map(cell => cell.count).join() === counts(published).join(), `${name}: counts match published snapshot levels`);
     const shadowLevels = Object.fromEntries(Object.entries(published).map(([id, level]) => [id, shadow[id]?.level ?? level]));

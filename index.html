@@ -617,7 +617,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=20261214m">
 <link rel="stylesheet" href="overlays.css?v=20261213d">
-<link rel="stylesheet" href="reading.css?v=20261214t">
+<link rel="stylesheet" href="reading.css?v=20261215a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
@@ -730,9 +730,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
   <section class="card today-pulse" id="todayPulse" data-desk="snapshot" aria-labelledby="pulseTitle">
     <div class="today-section-head"><h2 id="pulseTitle">Theatre risk levels</h2><a class="more" href="#theatres">All theatres</a></div>
-    <ul class="pulse-stack" id="pulseStack" aria-label="Theatre counts by risk level" aria-busy="true">
-      <li>Active conflict <b class="num">–</b></li><li>High <b class="num">–</b></li>
-      <li>Elevated <b class="num">–</b></li><li>Watch <b class="num">–</b></li>
+    <ul class="pulse-stack" id="pulseStack" aria-label="Number of theatres at each risk level" aria-busy="true">
+      <li><span>Active conflict</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li><li><span>High</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li>
+      <li><span>Elevated</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li><li><span>Watch</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li>
     </ul>
     <p class="pulse-other" id="pulseOther" hidden></p>
   </section>
@@ -1366,7 +1366,7 @@ const sev=v=>{const x=Number(v)||0;return x<=2.5?1:x<=4?2:x<=5.5?3:x<=7?4:5};
 const heatBg=v=>Number(v)>=8?RC[5]:`color-mix(in srgb,${RC[sev(v)]} ${[0,30,32,34,34,40][sev(v)]}%,var(--panel))`;
 const heatInk=v=>Number(v)>=8?RI[5]:"var(--ink)";
 const fmtT=t=>{const d=new Date(t);if(!isFinite(d))return String(t||"");const m=(Date.now()-d)/6e4;if(m>=0&&m<60)return Math.max(1,Math.round(m))+"m";if(m>=0&&m<1440)return Math.round(m/60)+"h";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
-const fmtD=s=>{const str=String(s??"").trim();if(!str)return "";const m=str.match(/^(\d{4}-\d{2}-\d{2})(.*)$/);if(m){const d=new Date(m[1]+"T12:00:00");if(isFinite(d)){const base=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});return m[2]?base+m[2]:base}}const d=new Date(str);return isFinite(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):esc(str)};
+const fmtD=s=>{const str=String(s??"").trim();if(!str)return "";const m=str.match(/^(\d{4}-\d{2}-\d{2})(.*)$/);if(m){const d=new Date(m[1]+"T12:00:00");const span=m[2].match(/^\/(\d{1,2})$/);if(isFinite(d)&&span&&+span[1]>d.getDate()&&+span[1]<=31)return `${d.getDate()}–${+span[1]} ${d.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}`;if(isFinite(d)){const base=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});return m[2]?base+m[2]:base}}const d=new Date(str);return isFinite(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):esc(str)};
 const fmtP=s=>{s=String(s);if(/^\d{4}-\d{2}$/.test(s))return new Date(s+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"});return fmtD(s)};
 const fmtAgo=t=>{const s=fmtT(t);return /[a-z]{3}/i.test(s)?"on "+s:s+" ago"};
 const isoT=t=>{const d=new Date(t);return isFinite(d)?d.toISOString().replace("T"," ").slice(0,16)+" UTC":""};
@@ -1709,7 +1709,7 @@ function renderPulse(){
   stack.removeAttribute("aria-busy");
   const counts=[0,0,0,0,0,0];
   if(snap?.theatres)for(const [id] of T)counts[lv(id)]++;
-  stack.innerHTML=[5,4,3,2].map(n=>`<li data-level="${n}" style="--risk-color:${RC[n]}"><span>${esc(RN[n])}</span><b class="num">${snap?.theatres?counts[n]:"–"}</b></li>`).join("");
+  stack.innerHTML=[5,4,3,2].map(n=>`<li data-level="${n}" style="--risk-color:${RC[n]}"><span>${esc(RN[n])}</span><span class="pulse-n"><b class="num">${snap?.theatres?counts[n]:"–"}</b> <small>${snap?.theatres&&counts[n]===1?"theatre":"theatres"}</small></span></li>`).join("");
   other.textContent=snap?.theatres?[counts[1]&&`${counts[1]} calm`,counts[0]&&`${counts[0]} not assessed`].filter(Boolean).join(" · "):"Published levels are unavailable.";
   other.hidden=!other.textContent;
 }
@@ -3854,7 +3854,10 @@ function renderTodayNext(){
     .map(k=>({...k,id}))).sort((a,b)=>a.date.localeCompare(b.date))[0];
   const trigger=watched?`<div class="today-trigger" data-desk="scenarios"><h3>Scenario trigger <span class="prov-slot" data-prov-slot></span></h3>
     <p><time datetime="${esc(watched.date)}">${dayLab(watched.date)}</time> <a href="#scenarios" data-scs="${esc(watched.id)}">${esc(clip(watched.label,110))}</a></p></div>`:"";
-  const html=calHtml+trigger;
+  const firstCal=cal.slice(0,3).find(e=>e.date>=today)?.date;
+  const triggerFirst=watched&&firstCal&&watched.date<firstCal&&!cal.slice(0,3).some(e=>e.date<today);
+  const html=triggerFirst?trigger+calHtml:calHtml+trigger;
+  m.classList.toggle("trigger-first",!!triggerFirst);
   if(m.dataset.h!==html){m.innerHTML=html;m.dataset.h=html;stampProv(m)}
 }
 function renderEventsFallback(){
