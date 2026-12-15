@@ -740,7 +740,8 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   [data-view="wires"] .wire-status .wire-details { display: none; }
   [data-view="wires"] .wire-status { flex-wrap: nowrap; justify-content: space-between; }
   .wire-feed-note { display: block; }
-  [data-view="wires"] #since { margin-block: 4px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+  [data-view="wires"] #since { margin-block: 4px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  [data-view="wires"] #since::-webkit-scrollbar { display: none; }
   [data-view="wires"] #since > * { flex: 0 0 auto; }
   [data-view="wires"] #since { margin-block: 2px 0; padding-block: 2px; }
   [data-view="wires"] .workspace-head { padding-block-end: 2px; }
