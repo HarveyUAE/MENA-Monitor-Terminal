@@ -48,8 +48,9 @@ html.term .g60-hint{padding-top:6px}
 html.term .today-questions{background:var(--panel);border:1px solid var(--line);gap:0;flex-wrap:nowrap;overflow:auto}
 html.term .today-questions a{flex:1 0 auto;justify-content:center;border:0;border-right:1px solid var(--line);border-radius:0;font-weight:500}
 html.term .today-questions a:hover{background:var(--panel2)}
-#regionalTape:not([hidden]){display:flex;overflow-x:auto;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
+#regionalTape:not([hidden]){display:flex;overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
 #regionalTape button{flex:1 0 auto;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);font:12px var(--font-reading);padding:8px 12px;cursor:pointer;white-space:nowrap}
+#regionalTape::-webkit-scrollbar{display:none}
 #regionalTape button:hover{background:var(--panel2)}
 #regionalTape .tape-hold{cursor:default;pointer-events:none}
 #regionalTape b{font:500 13px var(--font-data);color:var(--data);margin:0 8px}

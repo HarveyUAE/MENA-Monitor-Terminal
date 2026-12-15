@@ -53,6 +53,14 @@ try {
     const warning=page.locator('[data-view="wires"] [data-wire-state]');
     await warning.filter({hasText:"Limited coverage"}).waitFor({timeout:5000});
     assert.match(await warning.getAttribute("title"), /7 of 10 feeds usable/);
+    if (width < 800) {
+      // Phone News rows scroll sideways by touch; native scrollbars would draw a grey bar under each row.
+      const bars = await page.evaluate(()=>["#since","#wireRegions"].map(selector=>{
+        const element=document.querySelector(selector);
+        return element ? `${selector}:${getComputedStyle(element).scrollbarWidth}` : `${selector}:missing`;
+      }));
+      assert.deepEqual(bars,["#since:none","#wireRegions:none"]);
+    }
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});

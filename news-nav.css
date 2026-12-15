@@ -25,7 +25,8 @@ html.term .wire-stream #feed .quick-story{display:inline-flex;align-items:center
 .wire-sources>div{border-left:2px solid var(--data)}
 @media(max-width:800px){
  .wire-layout{display:block}
- #wireRegions{position:static;flex-direction:row;border-bottom:1px solid var(--line)}
+ #wireRegions{position:static;flex-direction:row;border-bottom:1px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ #wireRegions::-webkit-scrollbar{display:none}
  #wireRegions>span{display:none}
  #wireRegions button{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
  .wire-stream{border:0}
