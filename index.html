@@ -616,12 +616,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=20261215a">
-<link rel="stylesheet" href="overlays.css?v=20261213d">
+<link rel="stylesheet" href="overlays.css?v=20261215t">
 <link rel="stylesheet" href="reading.css?v=20261215a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
-<link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=20261215f">
+<link rel="stylesheet" href="tv.css?v=20261215t" onerror="this.remove()">
+<link rel="stylesheet" href="compact.css?v=20261215t">
 <link rel="stylesheet" href="news-nav.css?v=7">
 <link rel="stylesheet" href="story.css?v=20261215g">
 </head>
@@ -906,8 +906,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="workspace-title"><h1 tabindex="-1">Alerts</h1></div><div class="acts workspace-actions"><button class="btn" id="alDigest">Copy digest</button><span id="notifyBox"></span></div>
   </header>
   <div class="grid">
-    <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><p id="alertCount"></p></div><ul class="list" id="alertList"></ul></div>
-    <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
+    <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><p id="alertCount" role="status"></p><select class="btn sm" id="alertFilter" aria-label="Filter rules"><option value="all">All rules</option><option value="on">Breached</option><option value="local">My rules</option><option value="missing">No data</option></select></div><ul class="list" id="alertList"></ul></div>
+    <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><span class="mute">24h</span></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
     <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:10px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute"></div><div class="af-row"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn pri" type="submit">Add rule</button><p class="note" id="afNote">Only editors can change shared rules.</p></form></div>
   </div>
 </section>
@@ -1266,6 +1266,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <header class="overlay-head"><h2 id="cmdTitle">Command bar</h2><button class="btn sm" id="cmdClose" type="button">Close</button></header>
   <div class="overlay-body cmd-body">
     <input id="cmdIn" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cmdRes" aria-label="Command bar" placeholder="Search or type a command (? for help)" autocomplete="off">
+    <div class="cmd-tools"><select id="cmdScope" class="btn sm" aria-label="Search within"><option value="all">All results</option><option>Headlines</option><option>Analysis</option><option>Markets</option><option>Navigation</option><option>Live TV</option></select><span id="cmdCount" role="status"></span><button type="button" class="btn sm" id="cmdMore" hidden>Show all</button></div>
     <button id="archiveSearch" class="btn sm" type="button" hidden>Search headlines from the past 7 days</button>
     <span id="archiveStatus" role="status" class="mute"></span>
     <ul id="cmdRes" role="listbox" aria-label="Search results"></ul>
@@ -1326,7 +1327,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="changes.js?v=20261215m" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261215d" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
-<script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
+<script src="tv.js?v=20261215t" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261215f" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
@@ -2522,7 +2523,13 @@ let kw=store.get("menaKw",[]).filter(x=>typeof x==="string");
 const kwRe=()=>kw.length?new RegExp("("+kw.map(k=>esc(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi"):null;
 const hl=t=>{const e=esc(t),r=kwRe();return r?e.replace(r,"<mark>$1</mark>"):e};
 const kwHit=x=>kw.length&&kw.some(k=>(x.title+" "+(x.summary||"")).toLowerCase().includes(k.toLowerCase()));
-function renderKw(){$("kwList").innerHTML=kw.length?kw.map((k,i)=>`<li class="alrt"><span class="pill" style="--c:var(--amber)">${news.filter(x=>(x.title+" "+(x.summary||"")).toLowerCase().includes(k.toLowerCase())).length}</span><span><mark>${esc(k)}</mark></span><button class="ib" data-delkw="${i}" aria-label="Remove ${esc(k)}">✕</button></li>`).join(""):`<li class="empty">No keywords yet.</li>`}
+function keywordReports(term){
+  if(!news.length&&!siteFeed?.items)return null;
+  const query=term.toLowerCase(),cutoff=Date.now()-864e5;
+  return news.filter(x=>Date.parse(x.t)>cutoff&&(x.title+" "+(x.summary||"")).toLowerCase().includes(query));
+}
+document.addEventListener("mena:feed-updated",renderKw);
+function renderKw(){$("kwList").innerHTML=kw.length?kw.map((k,i)=>`<li class="alrt"><span class="pill" style="--c:var(--amber)">${metricVal("kw:"+k)??"—"}</span><span><mark>${esc(k)}</mark></span><button class="ib" data-delkw="${i}" aria-label="Remove ${esc(k)}">✕</button></li>`).join(""):`<li class="empty">No keywords yet.</li>`}
 
 /* ---------- map ---------- */
 const MENA=new Set(["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Oman","Bahrain","Iran","Iraq","Egypt","Libya","Algeria","Morocco","Tunisia","Israel","Palestine","Jordan","Lebanon","Syria","Yemen","Sudan","W. Sahara"]);
@@ -2567,7 +2574,7 @@ $("layers").addEventListener("click",e=>{const b=e.target.closest("[data-ly]");i
 /* ---------- alerts ---------- */
 const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
 const numOf=s=>{if(s==null)return null;const raw=String(s).trim().replace(/[\u2212\u2014]/g,"-").replace(/,/g,"");if(!raw)return null;const parts=raw.split(/(?<=\d)[–-]/);const tail=parts[parts.length-1];const m=tail.match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);if(!m)return null;let x=parseFloat(m[0]);if(!isFinite(x))return null;const suf=(m[1]||"").toLowerCase();if(suf==="bn"||suf==="b")x*=1e9;else if(suf==="m")x*=1e6;else if(suf==="k")x*=1e3;return x};
-function metricVal(id){const p=String(id).split(":");if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);return k?numOf(k.value):null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5")return T.filter(t=>lv(t[0])>=5).length;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder?LAD.indexOf(c.ladder)+1:null}if(p[0]==="kw"){const k=p.slice(1).join(":").toLowerCase();const t0=Date.now()-864e5;return news.filter(x=>new Date(x.t).getTime()>t0&&(x.title+" "+(x.summary||"")).toLowerCase().includes(k)).length}return null}
+function metricVal(id){const p=String(id).split(":");if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);return k?numOf(k.value):null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5")return T.filter(t=>lv(t[0])>=5).length;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
   if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`<b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
@@ -2575,33 +2582,45 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
   else if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(c.narrative)].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios";goL="Scenarios"}
   else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards";goL="Scorecard"}
   else if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];if(c)drivers=arr(c.criteria).map(x=>esc(x.t));go="sources/chokepoints";goL="Chokepoints"}
-  else if(p[0]==="kw"){const k=p.slice(1).join(":").toLowerCase();drivers=news.filter(x=>(x.title+" "+(x.summary||"")).toLowerCase().includes(k)).slice(0,3).map(x=>esc(x.title));go="wires";goL="Wires"}
+  else if(p[0]==="kw"){const k=p.slice(1).join(":").toLowerCase();drivers=(keywordReports(k)||[]).slice(0,3).map(x=>esc(x.title));go="wires";goL="Wires"}
   const mean=a.meaning||"This threshold has been crossed; review the drivers below.";
   if(!full)return `<div class="actx"><b>What it means:</b> ${esc(mean)} <a href="#alerts">More →</a></div>`;
   return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${go}">Open ${goL} →</a></div>`:""}</div>`}
 let userAlerts=store.get("menaUserAlerts",[]);
 const webNotifyOk=()=>typeof Notification!=="undefined"&&Notification.permission==="granted";
-function evalAlerts(){const all=[...arr(alertsCfg?.rules),...arr(userAlerts).map(r=>({...r,local:true}))];return all.map(r=>{const v=metricVal(r.metric);return {...r,v,on:v!=null&&cmp(v,r.op,Number(r.value))}})}
-function syncAfCur(){const el=$("afCur");if(!el)return;const m=$("afMetric")?.value;if(!m){el.textContent="";return}const v=metricVal(m);el.textContent=v==null?"Current parsed value: —":"Current parsed value: "+v.toLocaleString("en-GB",{maximumFractionDigits:2})}
+function evalAlerts(){const all=[...arr(alertsCfg?.rules),...arr(userAlerts).map(r=>({...r,local:true}))];return all.map(r=>{const raw=metricVal(r.metric),v=Number.isFinite(raw)?raw:null;return {...r,v,on:v!=null&&cmp(v,r.op,Number(r.value))}})}
+function syncAfCur(){const el=$("afCur");if(!el)return;const m=$("afMetric")?.value;if(!m){el.textContent="";return}const v=metricVal(m);el.textContent=!Number.isFinite(v)?"Current value unavailable":"Current value · "+v.toLocaleString("en-GB",{maximumFractionDigits:2})}
 /* An alert that has stayed breached for two weeks is standing, not news: it keeps its row but leaves the badge and
    the Today list, so a rule that never turns off stops crowding out the ones that just did. */
 const STANDING_MS=14*864e5;
-function alertSince(A){const was=store.get("menaAlertSince",{}),now=new Date().toISOString(),next={};for(const a of A)if(a.on)next[a.id]=was[a.id]||now;
+function alertSince(A){const was=store.get("menaAlertSince",{}),now=new Date().toISOString(),next={};for(const a of A)if(a.on)next[a.id]=was[a.id]||now;else if(a.v==null&&was[a.id])next[a.id]=was[a.id];
   if(JSON.stringify(next)!==JSON.stringify(was))store.set("menaAlertSince",next);return next}
+const alertState=a=>a.v==null?"No data":a.on?(a.standing?"Standing":"Breached"):"OK";
+$("alertFilter").addEventListener("change",renderAlerts);
 function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a.since=since[a.id];a.standing=!!a.on&&!!a.since&&Date.now()-Date.parse(a.since)>=STANDING_MS});
   const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);badges.alerts=fresh.length;renderNav();
-  const row=(a,mgr)=>`<li class="alrt ${a.on?"on":""}${a.standing?" standing":""}" style="flex-wrap:wrap"><span class="pill ${a.on?(a.standing?"warn":"on"):"ok"}"${a.standing?` title="Breached since ${esc(fmtD(a.since))}"`:""}>${a.on?(a.standing?"Standing":"Breached"):"OK"}</span><span>${esc(a.label)}${a.local?' <span class="label">local</span>':""}</span><span style="display:flex;gap:6px;align-items:center"><span class="v">${a.v==null?"—":esc(a.v)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule">✕</button>`:""}</span>${a.on?alertCtx(a,mgr):""}</li>`;
+  const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
+  const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
+    <span class="pill ${a.v==null?"":a.on?(a.standing?"warn":"on"):"ok"}">${alertState(a)}</span>
+    <span>${esc(a.label)}${a.local?' <span class="label">local</span>':""}</span>
+    <span class="rule-value"><span class="v">${a.v==null?"—":esc(a.v)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule ${esc(a.label)}">✕</button>`:""}</span>
+    ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · since ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
+  </li>`;
   $("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?"No alert rules configured.":on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
-  $("alertList").innerHTML=A.length?A.map(a=>row(a,1)).join(""):`<li class="empty">No rules yet.</li>`;$("alertCount").textContent=`${on.length} breached of ${A.length}${on.length-fresh.length?`, ${on.length-fresh.length} standing for two weeks or more`:""}`;
+  const filter=$("alertFilter").value;
+  const priority=a=>a.on?(a.standing?1:0):a.v==null?2:3;
+  const visible=A.filter(a=>filter==="all"||(filter==="missing"?a.v==null:a[filter])).sort((a,b)=>priority(a)-priority(b));
+  $("alertList").innerHTML=visible.length?visible.map(a=>row(a,true)).join(""):'<li class="empty">No matching rules.</li>';
+  $("alertCount").textContent=`${on.length} of ${A.length} breached${on.length-fresh.length?` · ${on.length-fresh.length} standing`:""}`;
   const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser and checked on every 5-minute refresh.";
   const hasNotif=!!(desktop?.notification?.show||typeof Notification!=="undefined");const isNotifOn=notifyOk||webNotifyOk();
   $("notifyBox").innerHTML=hasNotif?(isNotifOn?'<span class="pill ok">Desktop alerts on</span>':'<button class="btn sm pri" id="notifyOn">Enable desktop alerts</button>'):"";
   /* One desktop notification per breach episode: the key is the rule id only, never the changing value. Cleared once the rule recovers. */
   if(isNotifOn){const was=store.get("menaAlerted",[]),seen=was.filter(id=>{const a=A.find(x=>x.id===id);return a&&(a.v==null||a.on)});const fresh=on.filter(a=>!seen.includes(a.id));fresh.forEach(a=>{const msg=`MENA Monitor alert: ${a.label} (now ${a.v})`;if(desktop?.notification?.show)desktop.notification.show({body:msg}).catch(()=>{});else if(webNotifyOk())try{new Notification("MENA Monitor",{body:msg})}catch(e){}});const next=[...seen,...fresh.map(a=>a.id)].slice(-200);if(next.length!==was.length||next.some((id,i)=>id!==was[i]))store.set("menaAlerted",next)}}
 document.addEventListener("click",e=>{if(e.target.closest("#notifyOn")){if(desktop?.notification?.show){desktop.notification.show({body:"MENA Monitor: desktop alerts are on"}).then(()=>{notifyOk=true;renderAlerts()}).catch(()=>toast("Notifications were not allowed"))}else if(typeof Notification!=="undefined"){Notification.requestPermission().then(p=>{if(p==="granted"){notifyOk=true;try{new Notification("MENA Monitor",{body:"MENA Monitor: desktop alerts are on"})}catch(e){}renderAlerts()}else toast("Notifications were not allowed")}).catch(()=>toast("Notifications were not allowed"))}}});
-document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${a.on?"BREACHED":"ok"} — ${a.label}: ${a.v??"n/a"}`).join("\n"))}});
-$("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v||kw.includes(v))return;kw=[...kw,v].slice(0,20);store.set("menaKw",kw);$("kwIn").value="";renderKw();renderNews();renderTicker()});
-$("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);renderKw();renderNews();renderTicker()});
+document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${alertState(a)} — ${a.label}: ${a.v??"n/a"}`).join("\n"))}});
+$("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v)return;if(kw.some(k=>k.toLowerCase()===v.toLowerCase()))return toast("Already watching this term");if(kw.length>=20)return toast("Remove a term before adding another");kw=[...kw,v];store.set("menaKw",kw);$("kwIn").value="";renderKw();renderAlerts();renderNews();renderTicker()});
+$("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);renderKw();renderAlerts();renderNews();renderTicker()});
 $("afMetric").addEventListener("change",syncAfCur);
 $("alertForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("afMetric").value,op=$("afOp").value,v=Number($("afVal").value);if(!isFinite(v))return;const lab=METRICS().find(x=>x[0]===m)?.[1]||m;const rule={id:"r"+Date.now().toString(36),label:`${lab} ${$("afOp").selectedOptions[0].text} ${v}`,metric:m,op,value:v};if(dbRef&&canEdit){const rules=[...arr(alertsCfg?.rules),rule];try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules});alertsCfg={...(alertsCfg||{}),rules};renderAlerts();toast("Rule added");$("afVal").value=""}catch(err){toast("Could not save the rule.")}}else{userAlerts=[...userAlerts,rule].slice(-40);store.set("menaUserAlerts",userAlerts);renderAlerts();toast("Rule saved in this browser");$("afVal").value=""}});
 $("alertList").addEventListener("click",async e=>{const b=e.target.closest("[data-delal]");if(!b)return;const id=b.dataset.delal;if(userAlerts.some(r=>r.id===id)){userAlerts=userAlerts.filter(r=>r.id!==id);store.set("menaUserAlerts",userAlerts);renderAlerts();toast("Rule deleted");return}if(!dbRef||!canEdit)return;try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules:arr(alertsCfg?.rules).filter(r=>r.id!==id)})}catch(err){toast("Could not delete the rule.")}});
@@ -3454,10 +3473,19 @@ function cmdIndex(){
   (window.menaMapCommands?.()||[]).forEach(x=>I.push(x));
   arr(snap?.kpis).forEach(k=>I.push({g:"Market tape",t:k.label+" · "+k.value+" "+(k.unit||""),s:k.delta+" ("+(k.source||"")+")",run:()=>openChartCard(k.id)}));
   CP.forEach(([id,n])=>{const st=cpSt(id),c=snap?.chokepoints?.[id];I.push({g:"Chokepoints",t:n+(st?" · "+st[0]:""),s:c?.figure||"Chokepoint status",run:()=>location.hash="sources/chokepoints"})});
-  evalAlerts().forEach(a=>I.push({g:"Alerts",t:a.label,s:(a.on?"BREACHED":"OK")+(a.v!=null?" · now "+a.v:""),run:()=>location.hash="alerts"}));
+  evalAlerts().forEach(a=>I.push({g:"Alerts",t:a.label,s:alertState(a)+(a.v!=null?" · now "+a.v:""),run:()=>{
+    $("alertFilter").value="all";renderAlerts();location.hash="alerts";
+    requestAnimationFrame(()=>{
+      const row=$("alertList").querySelector(`[data-alert-id="${CSS.escape(a.id)}"]`);
+      if(!row)return;
+      const details=row.querySelector("details");
+      if(details)details.open=true;
+      row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:"center"});
+    });
+  }}));
   T.forEach(t=>I.push({g:"Theatres",t:t[1],s:lvl(t[0]).line||t[4],run:()=>openTheatre(t[0])}));
   arr(score?.countries).forEach(c=>I.push({g:"Countries",t:c.name,s:"Overall "+overall(c).toFixed(1)+" · "+(c.note||""),run:()=>{selC=c.id;location.hash="scorecards";renderScore()}}));
-  news.forEach((x,i)=>I.push({g:"Headlines",t:x.title,s:x.source+" · "+fmtT(x.t)+(approvedNews(x)?" · "+approvedNews(x).text:""),run:()=>openReader("n:"+i)}));
+  news.forEach((x,i)=>I.push({g:"Headlines",t:x.title,s:x.source+" · "+fmtT(x.t)+(approvedNews(x)?" · "+approvedNews(x).text:""),run:()=>{const current=news.findIndex(item=>item.url===x.url);if(current>=0)openReader("n:"+current);else toast("Headline no longer available")}}));
   research.forEach((x,i)=>I.push({g:"Research",t:x.title,s:x.org+" · "+(x.summary||""),run:()=>openReader("t:"+i)}));
   briefs.slice(0,1).forEach(b=>arr(b.sections).forEach(s=>arr(s.points).forEach(p=>I.push({g:"Brief",t:(p.t||p),s:s.h,run:()=>location.hash="brief"}))));
   guides.forEach(g=>{
@@ -3468,7 +3496,9 @@ function cmdIndex(){
   reports.forEach(r=>{I.push({g:"Deep dives",t:r.title,s:r.summary,run:()=>location.hash="reports/"+r.id});arr(r.sections).forEach(s=>I.push({g:"Deep dives",t:s.h,s:r.title+" · "+s.body,run:()=>location.hash="reports/"+r.id}))});
   arr(scen?.cases).forEach(c=>I.push({g:"Scenarios",t:c.name+" · "+c.prob+"%",s:c.narrative,run:()=>location.hash="scenarios"}));
   Object.entries(CNAME).forEach(([id,n])=>I.push({g:"Countries",t:n+" · profile",s:String(profiles[id]?.summary||"Country profile").slice(0,120),run:()=>openCountry(id)}));
-  CH.forEach((c,i)=>I.push({g:"Live TV",t:c[0]+" ("+c[1]+")",s:c[2]+" · "+c[3],run:()=>location.hash="tv"}));
+  for(const [name,c] of Object.entries(window.MenaTV?.channels()||siteTV?.channels||{})){
+    I.push({g:"Live TV",t:name,s:[c.lang,c.funding].filter(Boolean).join(" · "),run:()=>{location.hash="tv";window.MenaTV?.findChannel(name)}});
+  }
   S.forEach(([g,L])=>L.forEach(x=>I.push({g:"Sources",t:x[0],s:x[2],run:()=>window.open(x[1],"_blank","noopener")})));
   cmdCache=I;cmdCacheSig=sig;return I
 }
@@ -3476,6 +3506,8 @@ const cmdDialog=$("cmd"),cmdInput=$("cmdIn");
 function openCmd(){
   if(activeModal())return;
   cmdInput.value="";
+  $("cmdScope").value="all";
+  cmdCacheSig="";
   cmdRender();
   cmdInput.setAttribute("aria-expanded","true");
   showDeskDialog(cmdDialog,cmdInput);
@@ -3502,13 +3534,41 @@ function cmdSelection(){
   else cmdInput.removeAttribute("aria-activedescendant");
   return selected;
 }
-function cmdRender(){
+const searchGroups={
+  Analysis:["Research","Theatre guides","Deep dives","Brief","Scenarios","Countries","Theatres"],
+  Markets:["Market tape","Chokepoints"],Navigation:["Go to","Map","Fly to"]
+};
+$("cmdScope").addEventListener("change",()=>{cmdRender();cmdInput.focus()});
+for(const event of ["mena:feed-updated","mena:desk-updated"])document.addEventListener(event,()=>{cmdCacheSig=""});
+$("cmdMore").addEventListener("click",()=>{cmdRender(true);cmdInput.focus()});
+function cmdRender(showAll=false){
   const q=cmdInput.value.trim().toLowerCase(),all=cmdIndex(),words=q.split(/\s+/).filter(Boolean);
-  cmdItems=(words.length?all.filter(x=>words.every(w=>(x.t+" "+x.s+" "+x.g).toLowerCase().includes(w))):all.filter(x=>x.g==="Go to")).slice(0,40);
+  const scope=$("cmdScope").value,groups=searchGroups[scope]||[scope];
+  const matches=all.filter(x=>{
+    if(scope!=="all"&&!groups.includes(x.g))return false;
+    if(!q)return scope!=="all"||x.g==="Go to";
+    const text=(x.t+" "+x.s+" "+x.g).toLowerCase();
+    return words.every(w=>text.includes(w));
+  });
+  // Rank title matches ahead of supporting text, then share the first page across groups.
+  const rank=x=>{const title=String(x.t).toLowerCase();return title===q?0:title.startsWith(q)?1:words.every(w=>title.includes(w))?2:3};
+  const buckets=new Map();
+  for(const item of matches.sort((a,b)=>rank(a)-rank(b))){
+    if(!buckets.has(item.g))buckets.set(item.g,[]);
+    buckets.get(item.g).push(item);
+  }
+  const limit=showAll===true?matches.length:Math.min(matches.length,40);
+  const selected=new Set();
+  for(let i=0;selected.size<limit;i++){
+    for(const rows of buckets.values())if(rows[i]&&selected.size<limit)selected.add(rows[i]);
+  }
+  cmdItems=[...buckets.values()].flat().filter(x=>selected.has(x));
+  $("cmdMore").hidden=q==="?"||matches.length<=limit;
+  $("cmdCount").textContent=q==="?"?"":matches.length>limit?limit+" of "+matches.length:matches.length+" result"+(matches.length===1?"":"s");
   if(q==="?")cmdItems=COMMAND_HELP.map(([c,h])=>({g:"Commands",t:c,s:h,run:()=>setTimeout(()=>{openCmd();cmdInput.value=c.split("  /  ")[0];cmdRender()},0)}));
-  else{const pc=parseCmd(cmdInput.value);if(pc)cmdItems.unshift({g:"Command",t:pc.label,s:pc.hint,run:pc.run})}
+  else if(scope==="all"){const pc=parseCmd(cmdInput.value);if(pc)cmdItems.unshift({g:"Command",t:pc.label,s:pc.hint,run:pc.run})}
   resetArchive();
-  $("archiveSearch").hidden=!ASK_WORKER||siteFeed?.curatedOnly||q.length<3||q.length>100||words.length>8;
+  $("archiveSearch").hidden=!["all","Headlines"].includes(scope)||!ASK_WORKER||siteFeed?.curatedOnly||q.length<3||q.length>100||words.length>8;
   renderCmdItems(q);
 }
 function renderCmdItems(q){
@@ -3545,6 +3605,8 @@ $("archiveSearch").addEventListener("click",async()=>{
       g:"Headline history · 7 days",t:x.title,s:x.source+" · "+fmtT(x.t)+" · Open publisher ↗",
       run:()=>window.open(safeUrl(x.url),"_blank","noopener,noreferrer")
     }));
+    $("cmdMore").hidden=true;
+    $("cmdCount").textContent="";
     renderCmdItems(query);
     btn.textContent="Back to terminal results";
     status.textContent=cmdItems.length+" matching "+(cmdItems.length===1?"headline":"headlines");
@@ -3602,8 +3664,9 @@ document.addEventListener("keydown",e=>{
     $("deskMenu").querySelector("summary").focus();
     return;
   }
+  if(e.key==="k"&&(e.metaKey||e.ctrlKey)){e.preventDefault();openCmd();return}
   const tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea"||tag==="select"||e.target.isContentEditable)return;
-  if(e.key==="/"||(e.key==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openCmd();return}
+  if(e.key==="/"){e.preventDefault();openCmd();return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==="?"){e.preventDefault();openKbd();return}
   if(!singleKeysOn())return;

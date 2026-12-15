@@ -124,6 +124,13 @@ class Build(unittest.TestCase):
         self.assertNotIn("video", e)
         self.assertIsNone(e["embeddable"])
 
+    def test_failed_lookup_rejects_future_or_invalid_cached_video(self):
+        for timestamp, video in [("2026-12-03T16:00:00Z", "AAAAAAAAAAA"), ("2026-12-02T15:00:00Z", "bad")]:
+            prev = {"checkedAt": timestamp, "video": video, "embeddable": True}
+            entry = r.check_channel("DW News", r.CHANNELS["DW News"], prev, NOW, lambda *_: (503, b""))
+            self.assertTrue(entry["checkFailed"])
+            self.assertNotIn("video", entry)
+
     def test_material_ignores_timestamps(self):
         a = self.build()
         b = r.build({}, NOW + timedelta(hours=1), self.fetch, self.embed)

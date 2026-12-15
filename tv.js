@@ -199,7 +199,7 @@
       return;
     }
     const mode = st.mode === "direct" && canHls(name) ? "direct stream" : "YouTube";
-    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
+    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play ${esc(name)} muted via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
   }
   function startStage(box, name, onFail) {
     const c = info(name);
@@ -220,7 +220,7 @@
   function checkedChip(name) {
     const c = info(name);
     if (!c || !c.checkedAt) return "";
-    return ""; // per-channel check times are retired; the footnote carries the only freshness cue
+    return c.stale ? `<span class="tv-checked dated" title="${esc(c.checkedAt)}">Last known stream</span>` : "";
   }
   function directTitle() {
     const n = names().filter(canHls);
@@ -357,12 +357,17 @@
     document.documentElement.classList.add("tv-modern");
     m.innerHTML = `
       <section class="card tv-wall-card" aria-labelledby="tvWallTitle">
-        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span></div>
+        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span><button type="button" class="btn sm" id="tvBrowse">Channels ↓</button></div>
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
       <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
-        <div class="ch"><h2 id="tvDirTitle">Channel directory</h2><span class="tv-count" id="tvDirCount"></span></div>
+        <div class="ch"><h2 id="tvDirTitle">Channel directory</h2><span class="tv-count" id="tvDirCount" role="status"></span></div>
+        <div class="tv-dir-tools">
+          <input type="search" id="tvQuery" aria-label="Find channel" placeholder="Find channel">
+          <select class="btn sm" id="tvLanguage" aria-label="Channel language"><option value="">All languages</option><option>English</option><option>Arabic</option></select>
+          <button class="btn sm" id="tvClear" type="button">Reset</button>
+        </div>
         <div class="scroll" tabindex="0" role="region" aria-label="Live TV channel directory"><table class="t tv-dir" id="tvDir"></table></div>
       </section>`;
     return m;
@@ -407,16 +412,37 @@
     st.slots.forEach((_, i) => renderSlotStage(i));
     renderDirectory();
   }
+  function filterDirectory() {
+    const q=$("tvQuery").value.trim().toLowerCase(),lang=$("tvLanguage").value;
+    const rows=$("tvDir").querySelectorAll("tbody tr");
+    let count=0;
+    for (const row of rows) {
+      row.hidden=Boolean((lang && row.cells[1].textContent!==lang) || !row.cells[0].firstChild.textContent.toLowerCase().includes(q));
+      if (!row.hidden) count++;
+    }
+    $("tvDirCount").textContent=!rows.length?"Directory unavailable":count?`${count} of ${rows.length}`:"No matches";
+  }
+  function findChannel(name) {
+    ensureWall();
+    $("tvQuery").value=name;
+    $("tvLanguage").value="";
+    filterDirectory();
+    requestAnimationFrame(()=>{
+      $("tvQuery").focus({preventScroll:true});
+      $("tvDirTitle").scrollIntoView({block:"center"});
+    });
+  }
   function renderDirectory() {
     const t = $("tvDir");
     if (!t) return;
     const all = names().sort((a, b) => SLOT_ORDER.indexOf(info(a).slot) - SLOT_ORDER.indexOf(info(b).slot));
-    $("tvDirCount").textContent = all.length ? `${all.length} channels` : "";
+
     t.innerHTML = `<thead><tr><th scope="col">Channel</th><th scope="col">Language</th><th scope="col">Ownership / funding</th><th scope="col">Stream</th><th scope="col"></th></tr></thead><tbody>${all.map((n) => {
       const c = info(n);
-      const status = canEmbed(n) ? `Live${canHls(n) ? " · direct" : ""}` : c.linkOnly || c.embeddable === false ? "Link only" : "Not live";
+      const status = c.stale ? "Unverified" : c.checkFailed ? "Check failed" : canEmbed(n) ? `Live${canHls(n) ? " · direct" : ""}` : c.linkOnly || c.embeddable === false ? "Link only" : "Not live";
       return `<tr><th scope="row">${esc(n)}<div class="tv-slotname">${esc(SLOT_LABEL[c.slot] || "")}</div></th><td>${esc(c.lang || "")}</td><td>${ownership(n)}<div class="tv-persp">${esc(c.perspective || "")}</div></td><td>${esc(status)}<div>${checkedChip(n)}</div></td><td class="tv-act">${canEmbed(n) ? `<button class="btn sm" type="button" data-tv-wallpick="${esc(n)}">Add to wall</button>` : ""}${linkButtons(n)}</td></tr>`;
     }).join("")}</tbody>`;
+    filterDirectory();
   }
 
   /* ---------- data ---------- */
@@ -458,7 +484,7 @@
       if (!st.cardPlaying) renderCardStage();
       renderCardMeta(); renderCardLead(); renderCardHeads();
     }
-    if (ensureWall() && !st.wallPlaying.some(Boolean)) renderWall();
+    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); }
   }
 
   function onClick(e) {
@@ -479,20 +505,32 @@
       if (ensureWall() && $("tvWallGrid")) renderWall();
       return;
     }
+    if (t.closest("#tvBrowse, #tvClear")) { findChannel(""); return; }
     if (t.closest("#tvPlayAll")) { st.slots.forEach((_, i) => playSlot(i)); return; }
     if (t.closest("#tvStopAll")) { st.slots.forEach((_, i) => renderSlotStage(i)); return; }
     if (t.closest("#tvResetSlots")) { st.slots = DEFAULT_SLOTS.slice(); savePrefs(); renderWall(); return; }
     const wp = t.closest("[data-tv-wallpick]");
     if (wp) {
-      const i = st.wallPlaying.findIndex((p) => !p);
-      const slot = i < 0 ? 0 : i;
-      st.slots[slot] = wp.dataset.tvWallpick; savePrefs(); renderWall();
-      document.getElementById("tvWallGrid")?.scrollIntoView({ block: "nearest" });
+      const name=wp.dataset.tvWallpick;
+      const existing=st.slots.indexOf(name);
+      const slot=existing>=0?existing:st.wallPlaying.findIndex(playing=>!playing);
+      if(slot<0){
+        $("tvDirCount").textContent="Wall full. Change a channel above.";
+        return;
+      }
+      const select=document.querySelector(`[data-tv-slotsel="${slot}"]`);
+      if(existing<0){
+        select.value=name;
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+      select.focus({preventScroll:true});
+      select.closest(".tv-slot").scrollIntoView({block:"center"});
     }
   }
   function onChange(e) {
     const t = e.target;
     if (!(t instanceof Element)) return;
+    if (t.id === "tvLanguage") { filterDirectory(); return; }
     if (t.id === "tvCardSel") { setCardChannel(t.value, { manual: true }); return; }
     if (t.id === "tvAuto") { st.auto = t.checked; savePrefs(); if (st.auto) applyScope(st.scope, { force: true }); return; }
     if (t.matches("[data-tv-slotsel]")) {
@@ -519,6 +557,7 @@
     if (pressed) st.scope = SCOPES[pressed.dataset.watchScope] ? pressed.dataset.watchScope : "all";
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
+    document.addEventListener("input",e=>{if(e.target.id==="tvQuery")filterDirectory()});
     const onScope = (e) => { const s = e.detail?.scope; if (s) applyScope(s); };
     document.addEventListener("mena:scope", onScope);
     document.addEventListener("mena:watch-filter", onScope);
@@ -534,6 +573,7 @@
   }
 
   window.MenaTV = {
+    findChannel,
     version: 1,
     state: () => ({ scope: st.scope, channel: st.cardName, mode: st.mode, slots: st.slots.slice(), auto: st.auto, playing: st.cardPlaying }),
     setScope: (s) => applyScope(s, { force: true }),

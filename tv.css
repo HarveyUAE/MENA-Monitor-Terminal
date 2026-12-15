@@ -62,3 +62,21 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
   .tv-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tv-wall .tv-stage { max-height: none; }
 }
+
+.tv-dir-tools{display:flex;align-items:center;gap:5px;padding:7px 10px}
+#tvQuery{flex:1;min-width:0;width:0;padding:5px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+#tvDir tr[hidden]{display:none}
+#tvBrowse{margin-left:auto}
+@media(max-width:760px){
+ #tvWallGrid .tv-stage:has(.tv-cover:not([data-tv-linkout])){aspect-ratio:auto;height:58px}
+ #tvWallGrid .tv-cover:not([data-tv-linkout]){display:flex;flex-direction:row;justify-content:space-between;padding:8px}
+ #tvWallGrid .tv-slot-head select{width:100%}
+ #tvWallGrid .tv-slot-head label{display:block}
+ #tvDir,#tvDir tbody{display:block;width:100%;min-width:0}
+ #tvDir thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #tvDir tbody tr:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 9px;border-bottom:1px solid var(--line)}
+ #tvDir :is(th,td){padding:3px;border:0;white-space:normal;overflow-wrap:anywhere}
+ #tvDir td:nth-child(n+3){grid-column:1/-1}
+ #tvDir .tv-slotname,#tvDir .tv-persp{display:none}
+ #tvLanguage{max-width:39%}
+}

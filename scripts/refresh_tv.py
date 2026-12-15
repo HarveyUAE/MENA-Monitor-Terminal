@@ -200,7 +200,8 @@ def check_channel(name, meta, prev, now, fetch=http, embed_check=oembed):
         print("tv lookup failed:", name, repr(e)[:80], file=sys.stderr)
         # Reuse the previous verified answer only while it is recent.
         pc = parse_ts(prev.get("checkedAt", ""))
-        if pc and now - pc < KEEP_PREVIOUS and prev.get("video"):
+        entry["checkFailed"] = True
+        if pc and timedelta(0) <= now - pc < KEEP_PREVIOUS and re.fullmatch(r"[\w-]{11}", str(prev.get("video") or ""), re.ASCII):
             video, embeddable, title, live = prev["video"], prev.get("embeddable"), prev.get("liveTitle"), True
             entry["checkedAt"] = prev["checkedAt"]
             entry["stale"] = True
