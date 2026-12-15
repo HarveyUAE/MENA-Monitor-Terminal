@@ -157,7 +157,8 @@
     bombing: "strike", explosion: "blast", blast: "blast", seized: "seizure", seizure: "seizure", hijack: "seizure" };
   const rowTime = row => ms(row?.last || row?.at || row?.t);
   function incidentMarks(title) {
-    const words = headlineWords(title);
+    // LNG carriers are vessels. A bare "carrier" can also mean an airline.
+    const words = headlineWords(String(title).replace(/\b(?:lng|gas|oil) carriers?\b/gi, "tanker"));
     return { places: new Set([...words].filter(word => INCIDENT_PLACES.has(word))),
       kinds: new Set([...words].map(word => INCIDENT_KINDS[word]).filter(Boolean)) };
   }

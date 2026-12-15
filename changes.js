@@ -531,7 +531,7 @@
     return d.reviewedAt ? "since your last review on " + clockText(d.reviewedAt) : "in the last 24 hours";
   }
 
-  /* Today shows each development once. A new wire event that The Gulf in 60 seconds already shows, or another report
+  /* Today shows each development once. A new wire event that The Gulf briefing already shows, or another report
      of the same incident, folds into one line under the collapsed log. Show all lists every change, folded ones too. */
   let above = [];
   const asEvent = item => ({ key: String(item.key || "").replace(/^wire:/, ""), title: item.title, theatre: item.theatre, at: item.at });
@@ -542,7 +542,7 @@
     above = next;
     render();
   }
-  const aboveNote = n => `<p class="chg-note chg-above">${n === 1 ? "1 more new development is" : n + " more new developments are"} in The Gulf in 60 seconds.</p>`;
+  const aboveNote = n => `<p class="chg-note chg-above">${n === 1 ? "1 more new development is" : n + " more new developments are"} in the Gulf briefing.</p>`;
 
   function renderChanges() {
     const mount = document.getElementById("todayChanges");

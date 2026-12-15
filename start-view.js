@@ -3,7 +3,7 @@
   "use strict";
   var KEY = "menaStartView.v1";
   var VIEWS = [
-    ["Today's developments", "What changed in the last 24 hours, the map and the Gulf in 60 seconds.", "#overview"],
+    ["Today's developments", "What changed in the last 24 hours, the map and the Gulf briefing.", "#overview"],
     ["Breaking news", "Live wire from publishers across the region, graded and de-duplicated.", "#wires"],
     ["Crisis & security", "Conflict, maritime incidents and military layers on the live map.", "#map/24h/conflict"],
     ["Markets & macro", "Brent, LNG, FX, Gulf equities and the calendar.", "#markets"],
@@ -76,7 +76,7 @@
     b.title = "Start with a view"; b.addEventListener("click", open);
     host.insertBefore(b, host.firstChild);
   }
-  /* Focus mode: Today shows only the map and the Gulf in 60 seconds. Stored in the browser; Esc or the button turns it off. */
+  /* Focus mode: Today shows only the map and the Gulf briefing. Stored in the browser; Esc or the button turns it off. */
   var FOCUS = "menaFocus.v1";
   function setFocus(on) {
     document.documentElement.toggleAttribute("data-focus", on);
@@ -85,11 +85,11 @@
     if (b) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Exit focus" : "Focus"; }
   }
   function addFocus() {
-    var host = document.querySelector(".terminal-actions");
+    var host = document.querySelector(".today-cta");
     if (!host || document.getElementById("toggleFocus")) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "btn sm"; b.id = "toggleFocus"; b.textContent = "Focus";
-    b.setAttribute("aria-pressed", "false"); b.title = "Show only the map and the Gulf in 60 seconds on Today";
+    b.setAttribute("aria-pressed", "false"); b.title = "Show only the map and the Gulf briefing on Today";
     b.addEventListener("click", function () { setFocus(!document.documentElement.hasAttribute("data-focus")); });
     host.insertBefore(b, host.firstChild);
     document.addEventListener("keydown", function (e) {

@@ -843,3 +843,12 @@ test("health excludes news content while the collector is on a previous release"
   const cfg={...env,NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:async()=>Response.json({items:[{title:"held"}]})})}};
   assert.deepEqual((await (await get("/health",cfg)).json()).news,{status:"warming"});
 });
+
+test("wire merge keeps the first fresh report and preserves distinct articles and updates", async () => {
+  const {mergeWireRows} = await import("./src/index.js");
+  const live = {url:"https://example.org/a?id=4&utm_source=rss", title:"Trade talks resume"};
+  const cached = {url:"https://example.org/a?id=4#top", title:"Trade  talks RESUME",cachedAt:"yesterday"};
+  const other = {...live,url:"https://example.org/a?id=5"};
+  const update = {...live,title:"Trade talks conclude"};
+  assert.deepEqual(mergeWireRows([[live],[cached,other,update]]),[live,other,update]);
+});

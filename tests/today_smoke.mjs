@@ -68,7 +68,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
         unlabelled: document.querySelectorAll('[data-desk]:not([data-prov])').length,
         desk: document.querySelectorAll('[data-desk]').length,
         noDate: [...document.querySelectorAll('[data-desk][data-prov]')].filter(e => !/\d/.test(e.dataset.asof || '')).length,
-        tabs: document.querySelectorAll('#mtabs a').length,
+        tabs: [...document.querySelectorAll('#mtabs a')].map(a=>a.dataset.v).join(','),
         sw: document.documentElement.scrollWidth, iw: innerWidth,
         stale: window.MenaProv?.stale('scores', '27 Nov 2026', Date.parse('2026-12-02T16:00:00Z')),
         fresh: window.MenaProv?.stale('snapshot', '2026-12-02T15:25:00Z', Date.parse('2026-12-02T16:00:00Z')),
@@ -82,7 +82,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
-    check(T.tabs <= 4, `${name}: <=4 primary nav items (${T.tabs})`);
+    check(T.tabs === 'overview,wires,map,scenarios,markets,tv', `${name}: direct primary routes (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
     const headline = page.locator('#todayLead h3 a').first();

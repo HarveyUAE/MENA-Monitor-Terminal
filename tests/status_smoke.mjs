@@ -15,6 +15,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
   });
   const feed = JSON.parse(fs.readFileSync(path.join(process.env.SERVE_ROOT, 'data/feed.json'), 'utf8'));
+  // Wire and risk snapshots publish independently. A new wire never resets risk age.
+  const desk = JSON.parse(fs.readFileSync(path.join(process.env.SERVE_ROOT, 'data/desk.json'), 'utf8'));
+  const snapshot = new Date(new Map(desk.cols.snapshot).get('latest').updated);
   const checked = new Date(feed.lastSuccessfulCheck || feed.checkedAt);
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     for (const [label, offset] of [['fresh', 15 * 60000], ['stale', 5 * 864e5]]) {
@@ -29,7 +32,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.clock.setFixedTime(new Date(+checked + offset));
+      await page.clock.setFixedTime(new Date(+snapshot + offset));
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
       await page.waitForFunction(() => document.querySelector('#scMini .wep'));

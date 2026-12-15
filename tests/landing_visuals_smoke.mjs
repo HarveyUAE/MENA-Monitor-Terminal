@@ -49,7 +49,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(await page.getByRole('link', {name:'All theatres', exact:true}).first().getAttribute('href') === '#theatres', `${name}: full theatre detail still linked`);
     // polish: intro, trust, no shift of order
     check(await page.locator('.today-about').count() === 1 && /Risk levels, scenarios and markets for the Gulf and wider MENA\./.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
-    if (!mobile) check(await page.locator('.today-about a.btn').isVisible(), `${name}: call to action visible`);
+    if (!mobile) check(await page.locator('.today-about a[href="#brief"]').isVisible(), `${name}: call to action visible`);
     const foot = (await page.locator('footer.terminal-foot').textContent()).replace(/\s+/g, ' ').trim();
     check(await page.locator('#todayTrust').count() === 0 && /^For information only\. Public sources; not investment advice or credit ratings\./.test(foot), `${name}: no trust line; footnote carries the disclaimer (${foot})`);
     // 3. markets

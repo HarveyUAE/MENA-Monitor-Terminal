@@ -865,6 +865,20 @@ async function fullWireBackup(failed, includeGoogle, now = Date.now()) {
   }
 }
 
+// Input batches are ordered by freshness. Keep the original URL for attribution.
+// Preserve distinct headlines on a rolling article and separate publisher URLs.
+export function mergeWireRows(batches) {
+  const seen = new Set(), items = [];
+  for (const rows of batches) for (const row of rows) {
+    const url = canonicalUrl(row.url) || row.url.split("#")[0];
+    const key = JSON.stringify([url, row.title.trim().replace(/\s+/g, " ").toLowerCase()]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push(row);
+  }
+  return items;
+}
+
 export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
   const deadline = AbortSignal.timeout(WIRE_DEADLINE_MS);
   const key = new Request(DIRECT_CACHE);
@@ -918,12 +932,11 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
   // cooldowns. Keep these rows out of the direct publisher validator cache.
   const failed = feeds.filter(([name],i)=>name!=="GN" && results[i].failure);
   const backup = ctx && (missingGoogle || failed.length) ? await fullWireBackup(failed,missingGoogle) : null;
-  const seen = new Set(), items = [];
-  for (const rows of [...results.map(r => r.rows || r.cachedRows || []), backup?.direct || [], backup?.rows || []]) for (const x of rows) {
-    const k = x.url.split("#")[0] + "|" + x.title.toLowerCase();
-    if (seen.has(k)) continue;
-    seen.add(k); items.push(x);
-  }
+  const items = mergeWireRows([
+    ...results.map(r => r.rows || []),
+    ...results.filter(r => !r.rows).map(r => r.cachedRows || []),
+    backup?.direct || [], backup?.rows || []
+  ]);
   items.sort((a, b) => b.t.localeCompare(a.t));
   const failures = results.flatMap((result, index) => {
     if (!result.failure) return [];

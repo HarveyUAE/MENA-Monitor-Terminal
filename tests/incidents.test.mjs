@@ -47,3 +47,9 @@ test("without the incidents option the News list keeps its own rule", () => {
 test("a change-log row and a feed event match on the event key", () => {
   assert.ok(sameIncident({ key: "a", title: "Anything", theatre: "gulf", at: Date.parse(t) }, condemns));
 });
+
+test("LNG carrier and tanker reports share one slot, airlines remain separate", () => {
+  const tanker = row("t", "Qatari LNG tanker damaged after attack in Strait of Hormuz", "hormuz");
+  assert.ok(sameIncident(tanker, row("u", "Qatar LNG carrier hit by unidentified object in Strait of Hormuz", "hormuz", later)));
+  assert.ok(!sameIncident(tanker, row("v", "Air carrier suspends flights over Hormuz", "hormuz", later)));
+});
