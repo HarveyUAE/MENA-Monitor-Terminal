@@ -667,7 +667,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
     <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="more" href="trust/">Trust</a><a class="more" href="#tv">Live TV</a><a class="btn sm pri" href="#brief">Daily brief ↗</a></span></p>
   </header>
-  <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></nav>
+  <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title">The Gulf in 60 seconds</h2><span class="g60-asof" id="g60AsOf"></span></div>
@@ -702,7 +702,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
   <section class="card today-strip" id="todayStrip" aria-label="Status">
     <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
-    <p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p>
     <p class="ts-item ts-change" id="tsChange"><span class="ts-k">Last material change</span> <span class="ts-v">–</span></p>
     <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#method/about">About</a></p>
   </section>
@@ -1726,10 +1725,10 @@ function renderTodayMarkets(){
   const indicators=["jkm","hormuz","egp","irr"].map(id=>series.find(x=>x.id===id)).filter(x=>x&&x.value!=null);
   /* The strip holds its height from first paint (a placeholder row in the markup), so filling it never pushes Today down; it only collapses when there is nothing to show. */
   if(snap){
-  tape.hidden=!indicators.length;tape.removeAttribute("aria-busy");
-  tape.innerHTML=indicators.map(x=>{
+  tape.hidden=!indicators.length&&!liveBrentNow()&&!brentRef();tape.removeAttribute("aria-busy");
+  $("tapeRest").innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
-    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
+    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
   }).join("");
   }
   const el=$("todayMk");if(!el)return;
@@ -3902,7 +3901,7 @@ function renderTodayStrip(){
   /* Lead with the live futures quote when there is one; the dated EIA spot figure stays beside it as the reference. */
   const brentStale=fut?fut.late:r&&window.MenaProv?.stale("markets",r.date)==="dated";
   const ref=r?`EIA spot ${r.text}, ${fmtD(r.date)}`:"";
-  set(brent,fut?`<button type="button" class="ts-btn" data-kpi="brent" aria-label="${esc(`Brent futures $${fut.value.toFixed(2)} per barrel${fut.move?", "+fut.moveWords+" on the session":""}, Yahoo Finance, delayed, ${fut.stamp}.${ref?" "+ref+" (EIA via FRED).":""} Open chart.`)}"><span class="ts-k">Brent futures</span> <b>$${fut.value.toFixed(2)}</b>${fut.move?` <span class="ts-move" data-move="${fut.dir}">${esc(fut.move)}</span>`:""} <small>Yahoo Finance, delayed · ${esc(fut.stamp)}</small>${ref?`<small class="ts-ref" title="EIA via FRED">${esc(ref)}</small>`:""}</button>${brentStale?' <span class="ts-stale" role="status">Last available</span>':""}`
+  set(brent,fut?`<button type="button" class="ts-btn" data-kpi="brent" title="${esc(`Yahoo Finance, delayed, ${fut.stamp}${ref?". "+ref+" (EIA via FRED)":""}`)}" aria-label="${esc(`Brent futures $${fut.value.toFixed(2)} per barrel${fut.move?", "+fut.moveWords+" on the session":""}, Yahoo Finance, delayed, ${fut.stamp}.${ref?" "+ref+" (EIA via FRED).":""} Open chart.`)}"><span class="ts-k">Brent futures</span> <b>$${fut.value.toFixed(2)}</b>${fut.move?` <span class="ts-move" data-move="${fut.dir}">${esc(fut.move)}</span>`:""} <small>${esc(fut.clock)} · delayed</small>${ref?`<small class="ts-ref sr-only">${esc(ref)}</small>`:""}</button>${brentStale?' <span class="ts-stale" role="status">Last available</span>':""}`
     :`<button type="button" class="ts-btn" data-kpi="brent" aria-label="Brent spot${r?` ${r.text} per barrel, ${r.label}, ${fmtD(r.date)}`:" unavailable"}. Open chart."><span class="ts-k">Brent spot</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small></button>${brentStale?' <span class="ts-stale" role="status">Out of date</span>':""}`);
   const c=lastMaterialChange(),loaded=changeFeed!=null;
   const none=changeFeed?.reviewedAt?"None since your last review":"None in the last 24 hours";
@@ -4929,7 +4928,8 @@ function liveBrentNow(){
   const stamp=new Date(q.at),ch=q.change;
   const move=Number.isFinite(ch)?(ch>0?"+":ch<0?"\u2212":"")+Math.abs(ch).toFixed(2)+"%":"";
   return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"",
-    stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:age>864e5};
+    stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:age>864e5,
+    clock:(age<864e5?"":ptDate(stamp.toISOString().slice(0,10))+" ")+stamp.toISOString().slice(11,16)+" UTC"};
 }
 const refreshLiveBrent=()=>{if(document.hidden)return;
   window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).then(d=>{const q=d?.BZ;

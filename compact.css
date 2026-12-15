@@ -55,6 +55,10 @@ html.term .today-questions a:hover{background:var(--panel2)}
 #regionalTape .tape-hold{cursor:default;pointer-events:none}
 #regionalTape b{font:500 13px var(--font-data);color:var(--data);margin:0 8px}
 #regionalTape small{font-size:11px}
+#regionalTape .tape-rest{display:contents}
+#regionalTape .ts-brent{flex:1 0 auto;min-inline-size:21rem;margin:0;display:flex;font:12px var(--font-reading);color:var(--mute);white-space:nowrap}
+#regionalTape .ts-brent .ts-btn{flex-wrap:nowrap;align-items:center;gap:0}
+#regionalTape .ts-brent .ts-move{margin-left:-2px}
 @media(max-width:900px){
  html.term .today-first{grid-template-columns:minmax(0,1fr)}
  html.term .today-first .today-g60{grid-area:2/1}
