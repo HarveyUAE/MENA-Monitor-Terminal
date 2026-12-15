@@ -12,7 +12,7 @@ const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
 fs.mkdirSync(OUT, { recursive: true });
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-const browser = await chromium.launch(proxy ? { proxy: { server: proxy, bypass: 'localhost,127.0.0.1' } } : {});
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,proxy:proxy ? {server:proxy,bypass:"localhost,127.0.0.1"} : undefined});
 
 // Saved state written before the catalogue change must be migrated, never shown as an empty slot.
 async function migrationChecks(name, vp, mobile) {

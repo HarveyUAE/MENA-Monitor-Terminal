@@ -261,3 +261,18 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
  html.term [data-view="scorecards"] .workspace-actions {flex:0 0 auto;margin:0}
  #exposureMount .ex-head>span {flex-basis:100%}
 }
+
+#alertList .alrt{gap:5px 10px;padding:9px 12px}
+#alertList details{grid-column:2/-1;min-width:0}
+#alertList summary{cursor:pointer;color:var(--mute);font-size:var(--fs-sm)}
+#alertList summary:hover{color:var(--data)}
+#alertList .actx ul{max-height:none;overflow:visible}
+#alertList .rule-value{display:flex;align-items:center;gap:6px}
+#alertCount{margin-left:auto}
+#kwIn,#afVal,#afMetric,.af-row label{min-width:0}
+#kwList mark{overflow-wrap:anywhere}
+@media(max-width:760px){
+ #alertList details{grid-column:1/-1}
+ #alertList .alrt{padding:8px;gap:5px}
+ [data-desk="alerts"] .ch{flex-wrap:wrap;gap:4px}
+}
