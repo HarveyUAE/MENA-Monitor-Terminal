@@ -133,6 +133,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
         change: document.getElementById('tsChange').textContent.replace(/\s+/g, ' ').trim(),
         brentCount: document.querySelectorAll('[data-view="overview"] [data-kpi="brent"]').length,
+        brentInTape: !!document.querySelector('#regionalTape > #tsBrent [data-kpi="brent"]') && document.querySelector('#regionalTape').firstElementChild?.id === 'tsBrent',
         tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
         em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
       };
@@ -150,6 +151,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const liveQuote = Number.isFinite(bz?.price) && Date.now() - bz.at * 1000 < 4 * 864e5;
     check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /EIA spot/.test(ST.brent) : /EIA via FRED/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
     check(/Last material change/.test(ST.change) && !ST.em, `${name}: strip has one last-material-change line (${ST.change})`);
+    check(ST.brentInTape, `${name}: Brent leads Today's top strip of indicators`);
     check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     await page.locator('#ranges .row').first().waitFor();
