@@ -23,12 +23,20 @@
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const short = ms => Number.isFinite(ms) ? `${new Date(ms).getUTCDate()} ${MONTHS[new Date(ms).getUTCMonth()]}` : "";
   // Desk dates arrive as "29 Nov 2026" or ISO strings.
-  const parseDate = s => { const t = Date.parse(String(s || "")); if (Number.isFinite(t)) return t; const m = String(s || "").match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/); return m ? Date.UTC(+m[3], MONTHS.findIndex(x => x.toLowerCase() === m[2].toLowerCase()), +m[1]) : NaN; };
+  const parseDate = value => {
+    const m=String(value||"").match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})$/);
+    if(!m)return Date.parse(value||"");
+    const month=MONTHS.findIndex(x=>x.toLowerCase()===m[2].toLowerCase());
+    return month<0?NaN:Date.UTC(+m[3],month,+m[1]);
+  };
   const sd = d => short(parseDate(d)) || String(d || "");
   const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 60 ? `${m}m` : m < 2880 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
   // ----- provenance (shared helper when present, plain text otherwise) -----
-  function prov() { return ""; } // visible provenance chips are retired; sections keep data-prov
+  function prov(date,key) {
+    const dated=window.MenaProv?.stale(key,date)==="dated";
+    return `<span class="assessment-date${dated?" dated":""}">${date?(dated?"Out of date · ":"Assessed ")+esc(date):"Date unavailable"}</span>`;
+  }
 
   // ----- data -----
   const siteJson = (path, maxAgeMs) => {
@@ -49,18 +57,22 @@
   const profiles = () => Object.fromEntries(col("profiles").map(([id, p]) => [id, p]));
   const scenarioSets = () => col("scenarios").map(([id, s]) => ({id, ...s}));
 
-  function weightedOverall(c, w) {
-    let s = 0, t = 0;
-    for (const d of DIMS) { const ww = Number(w?.[d]); if (!Number.isFinite(ww)) continue; const v = num(c[d]); if (v == null) continue; s += v * ww; t += ww; }
-    return t ? Math.round(s / t * 10) / 10 : null;
+  // Compare releases by assessment day. Rounding differences on the same day
+  // must never create a change or move the reference date.
+  function previous(set, read) {
+    const asOf=parseDate(set.asOf);
+    if(!Number.isFinite(asOf))return null;
+    const day=Math.floor(asOf/86400000);
+    let base=null;
+    for(const row of set.history||[]){
+      const at=parseDate(row.d),value=num(read(row));
+      if(value!=null&&Math.floor(at/86400000)<day&&(!base||at>base.at))base={at,value,since:row.d};
+    }
+    return base;
   }
-  // Latest weighted score, previous distinct observation (history, then current), and the date of that observation.
-  function scoreDelta(c, sc, now) {
-    const hist = (sc?.history || []).map(h => ({d: h.d, v: num(h.o?.[c.id])})).filter(h => h.v != null).sort((a, b) => String(a.d).localeCompare(String(b.d)));
-    if (!hist.length || now == null) return null;
-    const last = hist.at(-1);
-    const base = Math.abs(last.v - now) < 0.05 ? hist.at(-2) : last;
-    return base ? {delta: Math.round((now - base.v) * 10) / 10, since: base.d} : null;
+  function scoreDelta(c,sc,now){
+    const base=previous(sc,row=>row.o?.[c.id]);
+    return base&&now!=null?{delta:Math.round((now-base.value)*10)/10,since:base.since}:null;
   }
 
   // ----- selection -----
@@ -90,28 +102,26 @@
     return terms.some(t => re(t).test(text));
   }
   function countryTable(cs, sc, profs) {
-    const w = sc?.weights;
+    const hasHistory=cs.some(c=>previous(sc,row=>row.o?.[c.id]));
     const rows = cs.map(c => {
-      const p = profs[c.id], now = weightedOverall(c, w), d = scoreDelta(c, sc, now);
+      const p = profs[c.id], now = Number(window.menaRiskScore(sc,c).toFixed(1)), d = scoreDelta(c, sc, now);
       const dTxt = d == null ? `<span class="mute" title="Needs at least two dated observations">n/a</span>`
         : d.delta === 0 ? `<span class="mute">0.0 since ${esc(sd(d.since))}</span>`
         : `<span class="${d.delta > 0 ? "up" : "down"}" title="Higher score means more risk">${d.delta > 0 ? "▲ +" : "▼ "}${d.delta.toFixed(1)}</span> <span class="mute">since ${esc(sd(d.since))}</span>`;
       const exp = sel.chokes.map(k => [k, p?.exposure?.[k]]);
       const expTxt = [...exp, ...EXPOSURE_OTHER.map(([k]) => [k, p?.exposure?.[k]])];
       const dimTxt = DIMS.map(k => num(c[k]) == null ? "" : `<span title="${DIM_LABEL[k]}">${DIM_LABEL[k][0]}${esc(c[k])}</span>`).join(" ");
-      return `<tr><th scope="row"><a href="#country/${esc(c.id)}">${esc(c.name)}</a></th>
-        <td class="n">${now == null ? "n/a" : now.toFixed(1)}</td><td>${dTxt}</td>
-        <td>${esc(c.trend || "n/a")}</td><td class="dims">${dimTxt}</td>
-        <td>${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">n/a in source</span>'}</div>`).join("")}</td></tr>`;
+      return `<tr><th scope="row"><a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>
+        <td class="n">${now == null ? "n/a" : now.toFixed(1)}</td>${hasHistory?`<td class="ex-change">${dTxt}</td>`:""}
+        <td class="ex-trend">${esc(c.trend || "n/a")}</td><td class="dims">${dimTxt}</td>
+        <td class="ex-detail">${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">n/a in source</span>'}</div>`).join("")}</td></tr>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Scores and profile exposure ${prov(sc?.asOf, "scores")}</h3>
-      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th><th>Change</th><th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th>${hasHistory?"<th>Change</th>":""}<th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
   function caseDelta(set, c) {
-    const h = (set.history || []).filter(x => x?.p && num(x.p[c.id]) != null).sort((a, b) => String(a.d).localeCompare(String(b.d)));
-    if (!h.length) return null;
-    const last = h.at(-1), base = last.p[c.id] === c.prob ? h.at(-2) : last;
-    return base ? {delta: c.prob - base.p[c.id], since: base.d} : null;
+    const base=previous(set,row=>row.p?.[c.id]);
+    return base&&num(c.prob)!=null?{delta:c.prob-base.value,since:base.since}:null;
   }
   function scenarioSection(cs, profs) {
     const sectors = sel.sectors.length ? sel.sectors : SECTORS;
@@ -142,7 +152,7 @@
     const out = [];
     for (const it of items) {
       const t = Date.parse(it.publishedAt || it.t);
-      if (!Number.isFinite(t) || t < cut) continue;
+      if (!Number.isFinite(t) || t < cut || t > Date.now()) continue;
       const text = `${it.title || ""} ${it.summary || ""}`;
       const tagged = Array.isArray(it.countries) && it.countries.some(c => ids.has(String(c).toUpperCase()));
       const hit = tagged ? cs.filter(c => it.countries.map(String).map(s => s.toUpperCase()).includes(c.id)) : cs.filter(c => nameHit(text, c, profs[c.id]));
@@ -200,18 +210,20 @@
     const body = chosen.length ? countryTable(chosen, sc, profs) + scenarioSection(chosen, profs) + eventSection(chosen, profs) + triggerSection(chosen, profs)
       : `<p class="mute ex-empty">Select one or more countries${wc.length ? ", or use your watchlist," : ""} to see exposure.</p>`;
     mount.innerHTML = `<div class="ex" data-ex-root>
-      <div class="ex-head"><h2 class="watch-sr">Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>
+      <div class="ex-filters"><div class="ex-head"><h2 class="watch-sr">Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>
+        <button type="button" class="ex-chip" data-ex-act="gcc">GCC</button>
         <button type="button" class="ex-chip" data-ex-act="watch"${wc.length ? "" : " disabled"} title="${wc.length ? "Replace the selection with your watchlist countries" : "Your watchlist has no countries"}">Use my watchlist</button>
         <button type="button" class="ex-chip" data-ex-act="clear"${chosen.length ? "" : " disabled"}>Clear</button></div>
       ${chips("Countries", "countries", all.map(c => [c.id, c.name]), sel.countries)}
       ${chips("Sectors", "sectors", SECTORS.map(s => [s, s]), sel.sectors)}
-      ${chips("Chokepoints", "chokes", CHOKES, sel.chokes)}
+      ${chips("Chokepoints", "chokes", CHOKES, sel.chokes)}</div>
       ${body}</div>`;
   }
   function onClick(e) {
     const act = e.target.closest("[data-ex-act]");
     if (act && mount.contains(act)) {
-      if (act.dataset.exAct === "clear") sel = {countries: [], sectors: [], chokes: []};
+      if (act.dataset.exAct === "gcc") sel.countries=GCC.slice();
+      else if (act.dataset.exAct === "clear") sel = {countries: [], sectors: [], chokes: []};
       else if (act.dataset.exAct === "watch") { const w = watchlist(); sel = {countries: (w.countries || []).map(c => String(c).toUpperCase()), sectors: (w.sectors || []).filter(s => SECTORS.includes(s)), chokes: (w.chokepoints || []).filter(c => CHOKES.some(x => x[0] === c))}; }
       save(); render(); return;
     }
@@ -256,7 +268,7 @@
     if (!wired) {
       wired = true;
       mount.addEventListener("click", onClick);
-      document.addEventListener("mena:desk-updated", () => { if (mount?.isConnected) { loading = null; load().then(render); } });
+      document.addEventListener("mena:desk-updated", () => { if (mount?.isConnected && !hidden()) refresh(); });
       document.addEventListener("mena:watchlist", () => { if (mount?.isConnected && !lsGet(SEL_KEY)) { sel = null; render(); } else if (mount?.isConnected) render(); });
       document.addEventListener("mena:view", () => { const m = document.getElementById("exposureMount"); if (m && m !== mount) { mount = m; mount.addEventListener("click", onClick); } if (mount) refresh(); });
     }
@@ -264,11 +276,11 @@
     return true;
   }
   function refresh() {
-    if (!mount) return;
+    if (!mount || hidden()) return;
     render();
-    load().then(render);
+    load().then(()=>{if(!hidden())render()});
   }
-  window.MenaExposure = {refresh, select(ids) { ensureSel(); sel.countries = [...ids]; save(); render(); }};
+  window.MenaExposure = {refresh, select(ids) { ensureSel(); delete sel.pendingDefault; sel.countries = [...ids]; save(); if(!hidden())render(); }};
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   // The shell may inject the mount after this script runs.

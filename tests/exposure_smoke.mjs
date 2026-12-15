@@ -12,7 +12,7 @@ const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
 fs.mkdirSync(OUT, {recursive:true});
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-const browser = await chromium.launch(proxy ? {proxy:{server:proxy, bypass:'localhost,127.0.0.1'}} : {});
+const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}), ...(proxy ? {proxy:{server:proxy, bypass:'localhost,127.0.0.1'}} : {})});
 for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mobile',{width:390,height:844},true]]) {
   const ctx = await browser.newContext({viewport:vp, deviceScaleFactor:1, isMobile:mobile, hasTouch:mobile, ignoreHTTPSErrors:true});
   await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({response:res, headers:{...res.headers(), 'access-control-allow-origin':'*'}}); } catch { await r.abort(); } });
