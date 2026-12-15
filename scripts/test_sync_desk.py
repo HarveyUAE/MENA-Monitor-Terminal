@@ -15,6 +15,17 @@ def doc(updated, levels, extra=None):
     return {"asOf": updated, "cols": {"snapshot": [["latest", {"updated": updated, "theatres": th}]]}}
 
 
+class ProfileMerge(unittest.TestCase):
+    def test_invalid_country_does_not_replace_valid_profile(self):
+        old = {"id": "KW", "asOf": "2026-11-27", "economy": {"debt": "20%"}}
+        for patch in [{"id": "BH"}, {"economy": []}]:
+            new = {**old, "asOf": "2026-12-01", **patch}
+            def with_profile(row):
+                return {"cols": {"profiles": [["KW", row]]}}
+            merged = sync_desk.merge_desk(with_profile(old), with_profile(new))
+            self.assertEqual(merged["cols"]["profiles"], [["KW", old]])
+
+
 class StampLevelChanges(unittest.TestCase):
     def test_records_previous_level_and_time(self):
         cur = doc("2026-11-29T05:00:00Z", {"iraq": 3, "sudan": 5})
