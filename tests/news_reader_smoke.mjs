@@ -63,6 +63,12 @@ try {
     }
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
+    // The count names reports ("5 reports", or "3 events from 5 reports" when grouped), and the report figure
+    // matches "All MENA" in Reports by theatre.
+    const countText = await page.locator("#newsCount").textContent();
+    const allMena = await page.locator('#wireRegions [data-region="all"] b').textContent();
+    assert.match(countText, /^(?:\d+ events? from )?\d+ reports?$/, countText);
+    assert.equal(countText.match(/(\d+) reports?$/)[1], allMena, `${countText} vs All MENA ${allMena}`);
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
     const lead = wheat.first();
     // Live wire headlines open the original report; "full coverage" opens the in-app reporting timeline.

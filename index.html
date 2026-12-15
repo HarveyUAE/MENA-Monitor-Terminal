@@ -1886,10 +1886,10 @@ function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").
   const h0=arr(scen?.history);let sc="";if(h0.length>1){const a=h0[h0.length-2].p,b=h0[h0.length-1].p;sc=arr(scen.cases).map(c=>{const d=(b?.[c.id]??0)-(a?.[c.id]??0);return d?`${c.name} ${d>0?"+":""}${d}`:""}).filter(Boolean).join(", ")}
   badges.wires=nN.length+nR.length||0;badges.brief=nb?1:0;
   const chip=(key,L,lab)=>L.length?`<button class="btn sm" type="button" data-newlist="${key}" aria-haspopup="dialog">${L.length} ${lab}</button>`:"";
-  const parts=[chip("news",nN,"headlines"),chip("research",nR,"research"),chip("brief",nB,"curated"),nb?'<a class="t-body" href="#brief">New brief</a>':"",sc?`<a class="t-body" href="#scenarios">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
+  const parts=[chip("news",nN,"new reports"),chip("research",nR,"research"),chip("brief",nB,"curated"),nb?'<a class="t-body" href="#brief">New brief</a>':"",sc?`<a class="t-body" href="#scenarios">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
   $("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit).replace(/^on /,"")):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}<button class="btn sm" id="markCaughtUp" style="margin-left:auto;min-block-size:max(var(--target-size),24px);padding:1px 8px">Mark caught up</button>`:"";renderNav()}
 function renderSinceBrief(){}
-function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():0;const L=kind==="brief"?news.map((x,i)=>[x,i]).filter(([x])=>!x.auto&&new Date(x.t).getTime()>bt):kind==="news"?news.map((x,i)=>[x,i]).filter(([x])=>isNew(x.t)):research.map((x,i)=>[x,i]).filter(([x])=>isNew(x.date+"T23:00:00"));if(kind==="brief")kind="news";openDrawer(kind==="news"?"What\u2019s new":"New research",`<h2 class="rt" id="drT">${L.length} new ${kind==="news"?"headline":"research piece"}${L.length===1?"":"s"}</h2><ul class="rel">${L.map(([x,i])=>`<li><button data-rd="${kind==="news"?"n":"t"}:${i}">${esc(x.title)}</button><div class="mute">${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))} ${gradeChip(x.grade)}</div></li>`).join("")||"<li>Nothing new.</li>"}</ul><div class="acts2"><a class="btn" href="#wires" data-go="wires">Open the full wire</a></div>`)}
+function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():0;const L=kind==="brief"?news.map((x,i)=>[x,i]).filter(([x])=>!x.auto&&new Date(x.t).getTime()>bt):kind==="news"?news.map((x,i)=>[x,i]).filter(([x])=>isNew(x.t)):research.map((x,i)=>[x,i]).filter(([x])=>isNew(x.date+"T23:00:00"));if(kind==="brief")kind="news";openDrawer(kind==="news"?"What\u2019s new":"New research",`<h2 class="rt" id="drT">${L.length} new ${kind==="news"?"report":"research piece"}${L.length===1?"":"s"}</h2><ul class="rel">${L.map(([x,i])=>`<li><button data-rd="${kind==="news"?"n":"t"}:${i}">${esc(x.title)}</button><div class="mute">${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))} ${gradeChip(x.grade)}</div></li>`).join("")||"<li>Nothing new.</li>"}</ul><div class="acts2"><a class="btn" href="#wires" data-go="wires">Open the full wire</a></div>`)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();renderTicker();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
@@ -2845,7 +2845,9 @@ function renderNews({reset=false}={}){
   }
   const groups=signalOn&&!latestFirst?SL.group(cl):null;
   if(groups)cl=groups.flatMap(g=>g.events);
-  $("newsCount").textContent=news.length?`${cl.length} ${byReport?"reports":"events"}`:"";
+  const countOf=(n,word)=>`${n.toLocaleString("en-GB")} ${word}${n===1?"":"s"}`;
+  $("newsCount").textContent=news.length?(byReport?countOf(cl.length,"report"):`${countOf(cl.length,"event")} from ${countOf(L.length,"report")}`):"";
+  $("newsCount").title=byReport?"Each report is listed on its own.":"Reports about the same story are grouped into one event"+(signalOn?"; Signal hides lower-severity events.":".");
   const empty=previewsOnly?"No publisher previews match. Choose Relevance for all matching stories.":updatesOnly?"No current updates match. Choose Relevance for all matching stories.":breadth?"No matching multi-family events. Turn off Several independent outlets to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
     news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Open the Live wire to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
   const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
@@ -3779,8 +3781,9 @@ function renderTodayStatus(){
     if(!(c>0&&u>=0)){cv.hidden=true}
     else{
       const share=u/c,state=siteFeed?.coverage?.state==="fresh"&&share>=.9?"full":share>=.6?"partial":"limited";
-      const n=Number(siteFeed?.stories)||0;
-      const ctext=`News coverage: ${state} · ${u} of ${c} feeds usable${n?` · ${n.toLocaleString("en-GB")} stories`:""}`;
+      const n=Number(siteFeed?.count)||arr(siteFeed?.items).length;
+      const ctext=`News coverage: ${state} · ${u} of ${c} feeds usable${n?` · ${n.toLocaleString("en-GB")} reports in the last check`:""}`;
+      cv.title="Reports collected from news feeds at the last check. News also lists the desk's own items, so its totals can be higher.";
       cv.dataset.state=state;if(cv.textContent!==ctext)cv.textContent=ctext;cv.hidden=false}
   }
 }
