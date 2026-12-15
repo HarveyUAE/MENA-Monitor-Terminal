@@ -2592,8 +2592,16 @@ def refresh_headlines():
     except (KeyError, TypeError, ValueError, AttributeError) as error:
         print(f"Guide background unavailable: {type(error).__name__}", file=sys.stderr)
     try:
-        from google_links import resolve
-        feed["googleLinks"] = resolve(items, previous.get("googleLinks") if isinstance(previous, dict) else None)
+        from google_links import resolve, rows_in
+        # Wire rows first, so they get the lookup budget; then every other Google link the site draws.
+        others = []
+        for name in ("desk.json", "theatre-levels.json"):
+            try:
+                others.append(json.loads(Path(FEED_OUT).with_name(name).read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                pass
+        rows = items + rows_in(feed.get("background"), feed.get("storyHistory"), *others)
+        feed["googleLinks"] = resolve(rows, previous.get("googleLinks") if isinstance(previous, dict) else None)
     except Exception as error:  # A link lookup never stops the wire.
         print(f"Publisher links unavailable: {type(error).__name__}", file=sys.stderr)
     try:
