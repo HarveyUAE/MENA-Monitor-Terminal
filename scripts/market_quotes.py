@@ -4,6 +4,7 @@ import math
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from atomic_io import write_json
 from urllib.request import Request, urlopen
 
 OUTPUT = Path(__file__).resolve().parents[1] / "data" / "market-quotes.json"
@@ -43,12 +44,22 @@ def collect(symbol):
     return None
 
 
+def merge_quotes(previous, updates):
+    result = dict(previous)
+    for symbol, quote in updates.items():
+        last = previous.get(symbol)
+        if quote and (not last or quote["at"] >= last["at"]):
+            result[symbol] = quote
+        elif last:
+            result[symbol] = {**last, "retained": True}
+            print(f"::warning::Keeping last known {symbol} observation")
+        else:
+            print(f"::warning::No {symbol} observation available")
+    return result
+
+
 if __name__ == "__main__":
     quotes = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for symbol, quote in zip(SYMBOLS, pool.map(collect, SYMBOLS)):
-            if quote and quote["at"] >= quotes.get(symbol, {}).get("at", 0):
-                quotes[symbol] = quote
-            else:
-                print(f"::warning::Keeping last known {symbol} observation")
-    OUTPUT.write_text(json.dumps(quotes, indent=2) + "\n")
+        updates = dict(zip(SYMBOLS, pool.map(collect, SYMBOLS)))
+    write_json(OUTPUT, merge_quotes(quotes, updates), indent=2)

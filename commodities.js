@@ -39,7 +39,7 @@
     document.getElementById("marketEquitiesTitle").textContent="Regional indices · dated closes";
     const contracts={BZ:"Brent",CL:"WTI",GC:"Gold"};
     let quotes={};
-    const FUTURES_NOTE="Futures are traded contract prices. The Brent and WTI spot figures further down are dated EIA prices published several days later, so the two can differ by several dollars.";
+    const FUTURES_NOTE="Futures reflect traded contracts. EIA spot prices below are published several days later.";
     const pendingTile=symbol=>`<a class="futures-pending" aria-disabled="true"><b>${contracts[symbol]} <small>USD/${symbol==="GC"?"oz":"bbl"}</small></b>
         <span class="num">— <strong>&nbsp;</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true"></svg>
@@ -53,10 +53,10 @@
       const q=quotes[symbol];
       const url="https://finance.yahoo.com/quote/"+symbol+"%3DF/";
       const name=contracts[symbol];
-      if(!Number.isFinite(q?.price)||!Number.isFinite(q.at))
+      if(!Number.isFinite(q?.price)||!Number.isFinite(q.at)||q.at<=0||q.at*1000>Date.now()+120000)
         return '<a href="'+url+'" target="_blank" rel="noopener">'+name+' · Check source ↗</a>';
       const stamp=new Date(q.at*1000);
-      const delayed=Date.now()-stamp.getTime()>3600000;
+      const delayed=q.retained||Date.now()-stamp.getTime()>3600000;
       const time=stamp.toISOString().slice(11,16)+" UTC";
       const trend=Array.isArray(q.trend)?q.trend.filter(Number.isFinite):[];
       const low=Math.min(...trend),span=Math.max(...trend)-low;
@@ -72,8 +72,12 @@
       if(document.hidden||!location.hash.startsWith("#markets"))return;
       try {
         const data=await window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000});
-        if(data?.BZ||data?.CL||data?.GC)quotes=data;
-      } catch { /* Keep the dated snapshot on a network failure. */ }
+        for(const symbol of Object.keys(contracts)){
+          const next=data?.[symbol],last=quotes[symbol];
+          if(Number.isFinite(next?.price)&&next.price>0&&Number.isFinite(next.at)&&next.at>0&&next.at*1000<=Date.now()+120000&&(!last||next.at>=last.at))quotes[symbol]=next;
+          else if(last)quotes[symbol]={...last,retained:true};
+        }
+      } catch { for(const key of Object.keys(quotes))quotes[key]={...quotes[key],retained:true}; }
       drawBoard();
     }
     document.addEventListener("mena:view",refreshBoard);
