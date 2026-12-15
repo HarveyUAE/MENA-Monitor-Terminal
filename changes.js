@@ -531,6 +531,19 @@
     return d.reviewedAt ? "since your last review on " + clockText(d.reviewedAt) : "in the last 24 hours";
   }
 
+  /* Today shows each development once. A new wire event that The Gulf in 60 seconds already shows, or another report
+     of the same incident, folds into one line under the collapsed log. Show all lists every change, folded ones too. */
+  let above = [];
+  const asEvent = item => ({ key: String(item.key || "").replace(/^wire:/, ""), title: item.title, theatre: item.theatre, at: item.at });
+  const isAbove = item => item.type === "wire" && above.some(row => window.MenaEvents?.sameIncident?.(asEvent(item), row));
+  function setAbove(rows) {
+    const next = arr(rows).map(row => ({ key: row.key, title: row.title, theatre: row.theatre, last: row.last, items: arr(row.items) }));
+    if (JSON.stringify(next) === JSON.stringify(above)) return;
+    above = next;
+    render();
+  }
+  const aboveNote = n => `<p class="chg-note chg-above">${n === 1 ? "1 more new development is" : n + " more new developments are"} in The Gulf in 60 seconds.</p>`;
+
   function renderChanges() {
     const mount = document.getElementById("todayChanges");
     if (!mount) return false;
@@ -542,13 +555,15 @@
     } else if (!S.cur) {
       html = headerHtml(null) + '<p class="chg-empty">The change log is unavailable because the desk data did not load. It will retry automatically.</p>';
     } else {
-      const d = S.diff, items = d.items, rows = collapsedRows(), shown = S.expanded ? items : items.slice(0, rows);
+      const d = S.diff, items = d.items, rows = collapsedRows();
+      const folded = S.expanded ? [] : items.filter(isAbove);
+      const shown = S.expanded ? items : items.filter(item => !folded.includes(item)).slice(0, rows);
       const baseline = baselineText(d);
       let body;
       if (!items.length) {
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
-        body = `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>${items.length > rows
+        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : ""}${folded.length ? aboveNote(folded.length) : ""}${(S.expanded ? items.length > rows : shown.length < items.length)
           ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
@@ -844,7 +859,7 @@
 
   window.MenaChanges = {
     items: () => structuredClone(S.diff?.items || []), count: () => S.diff?.items.length || 0,
-    markReviewed, baseline, restoreBaseline, reviewedAt, refresh: load, digestText, isReady: () => S.loaded,
+    markReviewed, baseline, restoreBaseline, reviewedAt, refresh: load, digestText, isReady: () => S.loaded, setAbove,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

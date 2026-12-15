@@ -1,0 +1,49 @@
+// Today shows each incident once. Several headlines about one drone attack on Kuwait, or one round of tanker
+// strikes in Hormuz, count as one incident; different places or different kinds of incident stay apart.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const source = readFileSync(new URL("../events.js", import.meta.url), "utf8");
+const window = {};
+const document = { readyState: "loading", addEventListener() {} };
+vm.runInNewContext(source, { window, document, console, setInterval, clearInterval, setTimeout, clearTimeout });
+const { sameIncident, distinctRows } = window.MenaEvents;
+const t = "2026-12-14T12:00:00Z", later = "2026-12-14T15:00:00Z";
+const row = (key, title, theatre, last = t) => ({ key, title, theatre, last, items: ["https://example.org/" + key] });
+
+const condemns = row("a", "UAE strongly condemns renewed Iranian drone attack on Kuwait", "iran");
+const claims = row("b", "Iran's IRGC claims to have targeted US drone communication center in Kuwait - report", "iran", later);
+const repel = row("c", "Kuwait's air defences repel drone attacks", "iran");
+
+test("reports of one drone attack on Kuwait are one incident", () => {
+  assert.ok(sameIncident(condemns, claims));
+  assert.ok(sameIncident(condemns, repel));
+  assert.equal(distinctRows([condemns, claims, repel], 3, { incidents: true }).map(r => r.key).join(), "a");
+});
+
+test("tanker strikes in Hormuz group; the same words a day apart or in another theatre do not", () => {
+  const ablaze = row("d", "Three tankers ablaze after hitting naval mines in Strait of Hormuz, Iran's navy says", "hormuz");
+  const five = row("e", "Update: Iran Says Five Tankers Hit Naval Mines In Strait Of Hormuz, US Denies", "hormuz", later);
+  assert.ok(sameIncident(ablaze, five));
+  assert.ok(!sameIncident(ablaze, { ...five, last: "2026-12-16T12:00:00Z" }));
+  assert.ok(!sameIncident(ablaze, { ...five, theatre: "iran" }));
+});
+
+test("different places or different kinds of incident stay apart", () => {
+  const taiz = row("f", "Hospital struck in Taiz as fighting intensifies across Yemen", "redsea");
+  const hodeidah = row("g", "Yemen's Houthis say Saudi strike on Hodeidah hospital kills seven people", "redsea");
+  const protest = row("h", "Kuwait parliament debates budget as protests continue", "iran");
+  assert.ok(!sameIncident(taiz, hodeidah), "Yemen alone does not join two strikes in different cities");
+  assert.ok(!sameIncident(condemns, protest), "same place, no shared kind of incident");
+  assert.equal(distinctRows([condemns, taiz, hodeidah], 3, { incidents: true }).length, 3);
+});
+
+test("without the incidents option the News list keeps its own rule", () => {
+  assert.equal(distinctRows([condemns, claims, repel], 3).length, 3);
+});
+
+test("a change-log row and a feed event match on the event key", () => {
+  assert.ok(sameIncident({ key: "a", title: "Anything", theatre: "gulf", at: Date.parse(t) }, condemns));
+});

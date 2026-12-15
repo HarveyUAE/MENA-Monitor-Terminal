@@ -1298,8 +1298,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261213a"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261211p" defer onerror="this.remove()"></script>
-<script src="events.js?v=20261213a" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261214a" defer onerror="this.remove()"></script>
+<script src="events.js?v=20261214a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261211a" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261210d" defer onerror="this.remove()"></script>
@@ -3806,8 +3806,12 @@ function renderTodayLead(){
   const fallback=(!source||source.failed())&&news.length?overviewEvents(wireEvents(),+now).slice(0,3).map(({lead,items})=>({
     title:lead.title,theatre:lead.theatre,last:lead.t,key:itemKey(lead),size:items.length,report:lead,href:window.MenaBriefings.wireHref(lead.url)
   })).filter(row=>Date.parse(row.last)>=cutoff&&row.href):[];
-  const inBrief=new Set(g60Rows().map(row=>row.key));
-  const leadRows=(rows.length?source.distinctRows(candidates.filter(row=>!inBrief.has(row.key)),3):fallback);
+  /* Each incident shows once on Today: The Gulf in 60 seconds first, then What changed, then these stories. */
+  const inBrief=g60Rows();
+  const logged=(window.MenaChanges?.items()||[]).filter(item=>item.type==="wire").map(item=>({key:String(item.key||"").replace(/^wire:/,""),title:item.title,theatre:item.theatre,at:item.at}));
+  const shownAbove=[...inBrief,...logged];
+  const seenAbove=row=>shownAbove.some(prior=>source.sameIncident?source.sameIncident(row,prior):prior.key===row.key);
+  const leadRows=(rows.length?source.distinctRows(candidates.filter(row=>!seenAbove(row)),3,{incidents:true}):fallback);
   const story=(row,lead)=>{
     const href=row.href||source.coverageHref(row);
     const report=row.report||source?.leadReport(row);
@@ -3831,7 +3835,7 @@ function renderTodayLead(){
       ${lead&&topic?following.topicButton?.(topic)||"":""} ${lead?theatreGuideLink(row.theatre):""}
     </li>`;
   };
-  const empty=source?.failed()?"The ranked feed is temporarily unavailable.":inBrief.size?"Nothing beyond the three developments above.":reviewedAt?"No ranked developments since your last review.":"No ranked developments in the last 24 hours.";
+  const empty=source?.failed()?"The ranked feed is temporarily unavailable.":shownAbove.length?"Nothing beyond the developments above.":reviewedAt?"No ranked developments since your last review.":"No ranked developments in the last 24 hours.";
   const list=rows=>`<ul class="today-stories">${rows.join("")}</ul>`;
   mount.removeAttribute("aria-busy");
   terminalFlow.updateList(mount,leadRows.length?list([story(leadRows[0],true)]):`<p class="empty">${empty}</p>`);
@@ -3910,7 +3914,7 @@ function g60Rows(){
   const source=window.MenaEvents;if(!source?.ready())return [];
   const ranked=source.gulfFirst?source.gulfFirst(source.latest()):source.latest();
   const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
-  return source.distinctRows?source.distinctRows(recent,3):recent.slice(0,3);
+  return source.distinctRows?source.distinctRows(recent,3,{incidents:true}):recent.slice(0,3);
 }
 /* Selecting a development highlights its geography on the compact map beside the brief. */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g60-theatre]");if(!b)return;
@@ -3954,6 +3958,7 @@ function renderGulf60(){
   const list=$("g60List");if(!list)return;
   const source=window.MenaEvents;
   const rows=g60Rows();
+  window.MenaChanges?.setAbove?.(rows);
   const selected=list.querySelector(".g60-pin[aria-pressed=true]")?.closest(".g60-dev")?.dataset.eventId;
   const html=rows.map(row=>{
     const eventId=row.eventId||row.key,href=source.coverageHref(row)||"#wires";
