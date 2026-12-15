@@ -172,7 +172,7 @@
       const ids = new Set(sources.map(row=>canonicalUrl(row.url)).filter(Boolean));
       const matches = wire?.events?.filter(e=>e.items?.some(url=>ids.has(canonicalUrl(url))))||[];
       const history = !archived && matches.length===1 ? coverageHistory(wire,matches[0]) : "";
-      const summary = archived ? null : window.MenaStorySummary?.forRows(sources.map(row => ({url:row.url})), null) || null;
+      const summary = archived ? null : window.MenaStorySummary?.forRows(sources, null) || null;
       return {...info, summary, archived, history, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
@@ -367,12 +367,12 @@
         const source=safeUrl(story.url) ? link({url:story.url},esc(publisher)) : esc(publisher);
         const where=story.kind==="article" ? "from its article page" : "from its news feed";
         return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
+          ${story.url!==lead?.url?`<strong class="summary-origin">Related report · ${esc(publisher)}</strong>`:""}
           <p class="story-summary">${esc(story.text)}</p>
           <p class="story-attribution">Summary by ${source}${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
       }
       if (model.analysis) return "";
-      const publisher=shownPublisher(lead?.publisher || model.sourceName) || "The publisher";
-      return `<p class="story-nosummary">No summary is available for this report. ${esc(publisher)} shared only the headline${openUrl?", so the full report is the place to read the details":""}.</p>`;
+      return '<p class="story-nosummary">No summary is available for this report.</p>';
     }
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
@@ -404,9 +404,10 @@
       body.innerHTML=`<article class="card event-paper story-view">
         <div class="event-clocks story-meta story-byline">${model.sourceName?`<strong>${esc(shownPublisher(model.sourceName))}</strong>`:""}${model.clocks || timeTag(model)}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${reach}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
         <section class="event-block event-lead story-lead">
-          ${summaryBlock(model, lead, openUrl)}
+          ${model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead, openUrl)}
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
+          ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead,openUrl)}</details>`:""}
           ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}
           ${changes}
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}

@@ -28,19 +28,42 @@
   }
   const usable = story => story && typeof story.text==="string" && story.text.trim().length>=40 &&
     story.text.length<=600 && https(story.url) && typeof story.publisher==="string";
+  // Each refresh replaces the snapshot. Index it once for all visible cards.
+  const indexes=new WeakMap();
+  function byUrl(data,url){
+    if(!indexes.has(data)){
+      const index=new Map();
+      for(const story of Object.values(data.stories)){
+        if(!story?.url)continue;
+        if(!index.has(story.url))index.set(story.url,[]);
+        index.get(story.url).push(story);
+      }
+      indexes.set(data,index);
+    }
+    return indexes.get(data).get(url)||[];
+  }
   // rows: the reports on screen (feed items). lead: the report the reader opened, preferred when it has a summary.
   function forRows(rows, lead, data=doc) {
     if (!valid(data) || !Array.isArray(rows)) return null;
-    const urls = new Set(rows.map(row => row?.url).filter(Boolean));
-    if (lead?.url) urls.add(lead.url);
-    const keys = [lead?.eventKey, ...rows.map(row => row?.eventKey)].filter(Boolean);
-    for (const key of new Set(keys)) {
-      const story = data.stories[key];
-      if (usable(story) && urls.has(story.url)) return story;
+    const reports = [lead, ...rows].filter(row=>row?.url);
+    const keys = new Set(reports.map(row=>row.eventKey).filter(Boolean));
+    const headline = value => String(value||"").trim().toLowerCase().replace(/\s+/g," ");
+    const matches = (story,row) => story?.url===row.url && usable(story) &&
+      (!story.title || !row.title || headline(story.title)===headline(row.title)) &&
+      !/^follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(story.text.trim());
+    // Prefer the selected report even when another outlet supplied the event summary.
+    const preferred = [...keys].map(key=>data.stories[key]);
+    if (lead?.url) {
+      const direct=preferred.find(story=>matches(story,lead)) ||
+        byUrl(data,lead.url).find(story=>matches(story,lead));
+      if(direct)return direct;
     }
-    // Live rows may not carry an event key yet: match on the report itself.
-    for (const story of Object.values(data.stories)) {
-      if (usable(story) && urls.has(story.url)) return story;
+    const included=story=>reports.some(row=>matches(story,row));
+    const eventMatch=preferred.find(included);
+    if(eventMatch)return eventMatch;
+    for(const row of reports){
+      const match=byUrl(data,row.url).find(story=>matches(story,row));
+      if(match)return match;
     }
     return null;
   }

@@ -110,6 +110,8 @@ def complete(text):
 def clean_lede(text, title=""):
     """Readable publisher text, or "" when what is left is too short, boilerplate or only the headline again."""
     text = plain(text)
+    # A live-blog invitation is navigation, not a report.
+    text = re.sub(r"^Follow\b[^.!?]{0,90}\blive[ -]?blog\b[^.!?]*[.!?]\s*", "", text, flags=re.I)
     text = re.sub(r"\s*(?:\bRead (?:more|full)\b|\bContinue reading\b|The post .* appeared first on ).*$", "", text,
                   flags=re.I | re.S).strip()
     if not text or FURNITURE.search(text) or re.search(r"[�֐-ࣿ]", text):
@@ -232,6 +234,8 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
         if not chosen:
             for row in ordered:
                 cached = cache.get(resolved_url(row, google))
+                if not cached or cached.get("title") != row.get("title", ""):
+                    continue
                 text = clean_lede((cached or {}).get("text"), row.get("title", "")) if cached else ""
                 if text and aligned(text, row.get("title", ""), titles):
                     chosen = entry(row, text, "article")
@@ -242,7 +246,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
         for row in ordered:
             url = resolved_url(row, google)
             seen = cache.get(url)
-            tried = parse_time((seen or {}).get("at"))
+            tried = parse_time((seen or {}).get("at")) if (seen or {}).get("title") == row.get("title", "") else None
             if fetchable(url) and not (seen and tried and now - tried < RETRY_AFTER):
                 pending.append((key, row, url))
                 break
@@ -276,7 +280,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
                 counts[text] = counts.get(text, 0) + 1
         for (key, row, url), text in results:
             text = "" if counts.get(text, 0) > 1 else text
-            cache[url] = {"text": text[:1000], "at": iso(now)}
+            cache[url] = {"text": text[:1000], "at": iso(now), "title": row.get("title", "")}
             lead_title, rows = groups[key]
             cleaned = clean_lede(text, row.get("title", ""))
             if cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}):

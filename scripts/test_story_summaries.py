@@ -189,3 +189,19 @@ def test_summary_carries_report_time_and_tidies_space_before_punctuation():
     story = s.build(feed, fetch=no_fetch, now=NOW)["stories"]["k1"]
     assert story["t"] == "2026-12-14T09:30:00Z"
     assert "Kuwait, using drones, in" in story["text"] and " ," not in story["text"]
+
+
+def test_live_blog_promotion_removed_before_alignment():
+    text = "Oman and Saudi Arabia opened a border crossing on Sunday to ease freight traffic between the two countries."
+    assert s.clean_lede("Follow our live blog for the latest updates. " + text) == text
+
+
+def test_replaced_headline_does_not_reuse_article_text():
+    url = "https://example.org/bh"
+    feed = {"items": [row("Bahrain court jails eight over Iran-linked cell", url)], "events": []}
+    first = s.build(feed, fetch=lambda _: page("A Bahraini court jailed eight men on Monday over what prosecutors called an Iran-linked cell, state media reported."), now=NOW)
+    assert first["stories"]
+    feed["items"][0]["title"] = "Bahrain court overturns convictions in Iran-linked cell case"
+    calls = []
+    later = s.build(feed, first, fetch=lambda u: calls.append(u) or "", now=NOW + timedelta(minutes=10))
+    assert calls == [url] and not later["stories"]

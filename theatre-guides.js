@@ -153,13 +153,13 @@
     if (!showGuide) current = null;
     if (showLibrary) {
       const guides = index || await getIndex();
-      if (request!==token || library.hidden) return;
-      library.innerHTML = `<section aria-labelledby="guideLibraryTitle"><h2 id="guideLibraryTitle">Theatre guides</h2>
-        ${guides ? `<ul class="guide-grid">${guides.map(g=>`<li><a href="${guideHref(g.id)}"><strong>${esc(g.title)}</strong><span>${esc(g.question)}</span></a></li>`).join("")}</ul>`
-          : '<p role="status">Theatre guides are temporarily unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button></p>'}</section>
-        <section aria-labelledby="publishedResearch"><h2 id="publishedResearch">Published research</h2>
+      if (request!==token) return;
+      library.innerHTML = `<section aria-labelledby="publishedResearch"><h2 id="publishedResearch">Published research</h2>
         ${reports.length?`<ul class="guide-grid">${reports.map(r=>`<li><a href="#reports/${esc(r.id)}"><strong>${esc(r.title)}</strong><span>${esc(labelDate(r.date))}</span></a></li>`).join("")}</ul>`:
-        '<p class="mute">No published research available.</p>'}</section>`;
+        '<p class="mute">No published research available.</p>'}</section>
+        <section aria-labelledby="guideLibraryTitle"><h2 id="guideLibraryTitle">Theatre guides</h2>
+        ${guides ? `<ul class="guide-grid">${guides.map(g=>`<li><a href="${guideHref(g.id)}"><strong>${esc(g.title)}</strong><span>${esc(g.question)}</span></a></li>`).join("")}</ul>`
+          : '<p role="status">Theatre guides are temporarily unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button></p>'}</section>`;
     }
     if (showGuide) {
       const id = parts[2], chapter = parts[3];

@@ -623,7 +623,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=20261215f">
 <link rel="stylesheet" href="news-nav.css?v=7">
-<link rel="stylesheet" href="story.css?v=20261214a">
+<link rel="stylesheet" href="story.css?v=20261215g">
 </head>
 <body>
 
@@ -1075,8 +1075,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><time id="bDate"></time></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
+  <nav class="reading-tools" aria-label="Brief navigation">
+    <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
+    <select id="briefJump" class="btn sm" aria-label="Jump to brief section"></select>
+    <button type="button" class="btn sm" id="briefSources">Sources</button>
+  </nav>
   <div class="brief workspace-split">
     <article class="card workspace-reading" id="bBody"><p class="empty">Loading the latest brief…</p></article>
     <aside class="side">
@@ -1092,6 +1097,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Deep dives</h1></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
   </header>
+  <div class="reading-tools" id="libraryTools">
+    <input id="librarySearch" type="search" placeholder="Search titles, topics and publishers" aria-label="Search deep dives">
+    <select class="btn sm" id="libraryType" aria-label="Content type"><option value="all">All content</option><option value="reports">Published research</option><option value="guides">Theatre guides</option><option value="external">Other publications</option></select>
+    <button class="btn sm" id="resetLibrary" type="button" hidden>Reset</button>
+    <span id="libraryCount" role="status"></span>
+  </div>
   <div class="card guide-library" id="guideLibrary" hidden><p role="status">Loading Deep dives…</p></div>
     <section class="card research-library" id="researchLibrary" hidden aria-labelledby="researchTitle">
       <div class="ch"><h2 id="researchTitle">Research from other publications</h2><p id="researchCount"></p></div>
@@ -1318,9 +1329,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
-<script src="story-summary.js?v=20261214b"></script>
-<script src="briefings.js?v=20261214a"></script>
-<script src="theatre-guides.js?v=3"></script>
+<script src="story-summary.js?v=20261215g"></script>
+<script src="briefings.js?v=20261215g"></script>
+<script src="theatre-guides.js?v=20261215h"></script>
 <script src="following.js?v=20261214r"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261215e"></script>
@@ -1507,6 +1518,11 @@ function markNav(){
       anchor.closest("#nav")&&anchor.dataset.v==="method"&&view==="review"?"location":"";
     if(current)anchor.setAttribute("aria-current",current);
     else anchor.removeAttribute("aria-current");
+    if(current&&anchor.closest(".section-nav")&&anchor.offsetWidth){
+      const bar=anchor.parentElement;
+      const left=anchor.getBoundingClientRect().left-bar.getBoundingClientRect().left;
+      if(left<0||left+anchor.offsetWidth>bar.clientWidth)bar.scrollLeft+=left-(bar.clientWidth-anchor.offsetWidth)/2;
+    }
   }
 }
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
@@ -3007,6 +3023,40 @@ function curateResearch(rows){const seen=new Set(),kept=[];
     const recent=kept.filter(([y])=>y.org===x.org&&(y.label==="background")===(x.label==="background")&&Math.abs(Date.parse(y.date||y.publishedAt)-d)<7*864e5).length;
     if(recent>=RES_PER_WEEK)continue;kept.push(row)}
   return kept}
+const libraryQuery=()=>$("librarySearch").value.trim().toLowerCase();
+function matchesLibrary(text){
+  const value=text.toLowerCase();
+  return libraryQuery().split(/\s+/).every(term=>value.includes(term));
+}
+function filterLibrary(){
+  const type=$("libraryType").value, active=type!=="all"||!!libraryQuery();
+  let count=0;
+  for(const section of $("guideLibrary").querySelectorAll("section")){
+    const kind=section.querySelector("#publishedResearch")?"reports":"guides";
+    const rows=section.querySelectorAll("li");
+    let visible=0;
+    for(const row of rows){
+      row.hidden=!matchesLibrary(row.textContent);
+      if(!row.hidden)visible++;
+    }
+    section.hidden=(type!=="all"&&type!==kind)||(rows.length>0&&!visible);
+    if(!section.hidden)count+=visible;
+  }
+  $("guideLibrary").hidden=!Array.from($("guideLibrary").children).some(el=>!el.hidden);
+  const external=type==="all"||type==="external";
+  $("researchLibrary").hidden=!external;
+  if(external)count+=Number($("researchCount").dataset.count)||0;
+  $("resetLibrary").hidden=!active&&!$("researchPublisher").value;
+  $("libraryCount").textContent=active?(count?count+" result"+(count===1?"":"s"):"No matching items"):"";
+}
+$("librarySearch").addEventListener("input",()=>renderResearch({reset:true}));
+$("libraryType").addEventListener("change",filterLibrary);
+$("resetLibrary").addEventListener("click",()=>{
+  $("librarySearch").value=$("researchPublisher").value="";
+  $("libraryType").value="all";
+  renderResearch({reset:true});
+  $("librarySearch").focus();
+});
 function renderResearch({reset=false}={}){
   if(reset)resCap=RES_PAGE;
   const select=$("researchPublisher"),picked=select.value;
@@ -3017,11 +3067,14 @@ function renderResearch({reset=false}={}){
     select.innerHTML='<option value="">All publications</option><option value="__background">Explainers and background</option>'+institutions.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join("");
     if(institutions.includes(picked)||picked==="__background")select.value=picked;
   }
-  const entries=curateResearch(research.map((item,index)=>[item,index])).filter(([item])=>!select.value||(select.value==="__background"?item.label==="background":item.org===select.value));
+  const candidates=research.map((item,index)=>[item,index]).filter(([x])=>
+    matchesLibrary([x.title,x.org,TM[x.theatre]?.[1],...arr(x.topics)].join(" ")));
+  const entries=curateResearch(candidates).filter(([item])=>!select.value||(select.value==="__background"?item.label==="background":item.org===select.value));
+  $("researchCount").dataset.count=entries.length;
   $("researchCount").textContent=entries.length?`${entries.length} ${entries.length===1?"publication":"publications"}`:"";
   const checked=Date.parse(siteResearch?.checkedAt);
-  const age=Date.now()-checked;
-  $("researchChecked").textContent="";
+  $("researchChecked").textContent=Number.isFinite(checked)?"Checked "+gulfTime(checked):"";
+  if(location.hash==="#reports")filterLibrary();
   const narrowRes=window.matchMedia("(max-width:760px)").matches,shownRes=narrowRes?entries.slice(0,resCap):entries;
   const resMore=shownRes.length<entries.length?`<li class="more-row"><button class="btn" id="resMore" type="button">Show ${Math.min(RES_PAGE,entries.length-shownRes.length)} more</button><span class="mute">${shownRes.length} of ${entries.length} shown</span></li>`:"";
   terminalFlow.updateList($("rfeed"),entries.length?shownRes.map(([x,i])=>{
@@ -3236,12 +3289,12 @@ function readerSummary(x,group){
     if(!story)return "";
     const publisher=String(story.publisher||"").replace(/\s*\(via Google News\)\s*$/i,"")||"the publisher";
     const where=story.kind==="article"?"from its article page":"from its news feed";
-    return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}"><p class="story-summary">${esc(tidyText(story.text))}</p><p class="story-attribution">Summary by <a href="${esc(story.url)}" target="_blank" rel="noopener">${esc(publisher)}</a>${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
+    return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">${story.url!==x.url?`<strong class="summary-origin">Related report · ${esc(publisher)}</strong>`:""}<p class="story-summary">${esc(tidyText(story.text))}</p><p class="story-attribution">Summary by <a href="${esc(story.url)}" target="_blank" rel="noopener">${esc(publisher)}</a>${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
   };
   if(siteFeed?.curatedOnly)return publisherPreview(x)||newsUpdate(x);
   const ready=window.MenaStorySummary?.forRows(rows,x);
   if(ready)return block(ready);
-  const fallback=publisherPreview(x)||`<p class="story-nosummary">No summary is available for this report. The publisher shared only the headline${safeUrl(x.url)?", so the full report is the place to read the details":""}.</p>`;
+  const fallback=publisherPreview(x)||'<p class="story-nosummary">No summary is available for this report.</p>';
   if(!window.MenaStorySummary)return fallback;
   const slot="rs"+Math.random().toString(36).slice(2,9);
   window.MenaStorySummary.load().then(()=>{
@@ -3285,7 +3338,7 @@ function openReader(key){
   const primary=primaryEvidence(x.url);
   const lede=kind==="n"?(approvedNews(x)?newsUpdate(x):readerSummary(x,group)):summary?`<p class="story-summary">${esc(summary)}</p>`:"";
   openDrawer(kind==="n"?"News":"Research",`<h2 id="drT">${esc(x.title)}</h2><article class="story-reader">
-    ${storyMeta(x)}${lede}
+    ${storyMeta(x)}${lede||'<p class="story-nosummary">No summary is available for this report.</p>'}
     ${kind!=="n"&&x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
     ${kind==="n"?storyBackground(x,siteFeed,true)+(/Source score unavailable/.test(sourceDetail(x))?"":sourceDetail(x)):""}
@@ -3560,12 +3613,33 @@ document.addEventListener("keydown",e=>{
   }});
 
 /* ---------- brief and reports ---------- */
+function jumpToReading(node){
+  if(!node)return;
+  node.tabIndex=-1;
+  node.focus({preventScroll:true});
+  node.scrollIntoView({block:"start"});
+}
+$("briefEdition").addEventListener("change",e=>{location.hash=e.target.value});
+$("briefSources").addEventListener("click",()=>jumpToReading($("bSrcCard").querySelector("h3")));
+$("briefJump").addEventListener("change",e=>{
+  const heading=document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > h3")[Number(e.target.value)];
+  e.target.selectedIndex=0;
+  jumpToReading(heading);
+});
 function renderBrief(){const b=briefs.find(x=>x.date===selDate)||briefs[0];if(!b){$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
+  $("briefNotice").textContent=selDate&&selDate!==b.date?"Edition unavailable. Showing the latest brief.":"";
   $("bTitle").textContent=b.title||"Daily brief";{const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
-  const fns=s=>arr(s).map(i=>`<button class="fn" data-src="${+i}" aria-label="Source ${+i+1}">[${+i+1}]</button>`).join("");
+  const sources=arr(b.sources);
+  $("briefEdition").replaceChildren(...briefs.map((item,i)=>new Option((i?"":"Latest · ")+fmtD(item.date),i?"brief/"+item.date:"brief",false,item===b)));
+  $("briefSources").textContent="Sources ("+sources.length+")";
+  $("briefSources").disabled=!sources.length;
+  const fns=s=>arr(s).filter(i=>Number.isInteger(i)&&sources[i]&&safeUrl(sources[i].url)).map(i=>`<button class="fn" data-src="${+i}" title="${esc(sources[i].t)}" aria-label="Source ${i+1}, ${esc(sources[i].t)}">[${+i+1}]</button>`).join("");
   $("bBody").innerHTML=`<p class="bl">${esc(b.bottomLine)}</p>${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul></section>`:""}${soWhat(b)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map(p=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map(s=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map(p=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`).join("")+briefTail(b);
   $("bWatch").innerHTML=arr(b.watch).map(x=>`<li>${esc(x)}</li>`).join("")||`<li class="mute">—</li>`;{const srcRow=(x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn srclink" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?gradeChip(m.grade)+` <span class="mute">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`};const SRC=arr(b.sources),CAP=8;$("bSrc").innerHTML=SRC.length?SRC.slice(0,CAP).map(srcRow).join("")+(SRC.length>CAP?`<li class="src-more"><details><summary>All ${SRC.length} sources</summary><ol start="${CAP+1}">${SRC.slice(CAP).map((x,i)=>srcRow(x,i+CAP)).join("")}</ol></details></li>`:""):`<li class="mute">—</li>`}
-  renderRH(b);$("bArchCard").hidden=briefs.length<2;$("bArch").innerHTML=briefs.map(x=>`<a class="btn sm" href="#brief/${esc(x.date)}" aria-pressed="${x.date===b.date}">${esc(fmtD(x.date))}</a>`).join("")}
+  renderRH(b);$("bArchCard").hidden=briefs.length<2;$("bArch").innerHTML=briefs.map(x=>`<a class="btn sm" href="#brief/${esc(x.date)}" ${x.date===b.date?'aria-current="page"':""}>${esc(fmtD(x.date))}</a>`).join("");
+  const sections=document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > h3");
+  $("briefJump").replaceChildren(new Option("Jump to section",""),...Array.from(sections,(h,i)=>new Option(h.textContent.trim(),i)));
+}
 $("bCite").addEventListener("click",()=>{const b=briefs.find(x=>x.date===selDate)||briefs[0];if(b)copyText(`MENA Monitor, "${b.title}", daily brief, ${fmtD(b.date)}.`)});
 const theatreGuideHref=(id,chapter)=>TM[id]?window.MenaTheatreGuides.guideHref(id,chapter):"";
 function theatreGuideLink(id,label="Theatre guide",chapter){
@@ -3578,9 +3652,20 @@ function renderReports(){
   $("researchLibrary").hidden=parts.length!==1;
   $("repsBox").hidden=!published;
   $("rCite").hidden=!published;
-  if(parts.length)window.MenaTheatreGuides.render(parts,reports);
+  $("libraryTools").hidden=parts.length!==1;
+  if(parts.length)window.MenaTheatreGuides.render(parts,reports).then(()=>{
+    if(location.hash==="#reports")filterLibrary();
+  });
   if(!published)return;
-  if(!reports.length){$("rlist").innerHTML=`<p class="empty">No deep dives have been published.</p>`;return}const r=reports.find(x=>x.id===selRep)||reports[0];$("repsBox").classList.toggle("one",reports.length<2);$("rlist").hidden=reports.length<2;
+  if(!reports.length){$("rlist").innerHTML=`<p class="empty">No deep dives have been published.</p>`;return}const r=reports.find(x=>x.id===selRep);
+  if(!r){
+    $("rCite").hidden=true;
+    $("rbody").innerHTML='<p class="empty">Report unavailable. <a href="#reports">Return to Deep dives</a></p>';
+    $("rlist").hidden=true;
+    $("repsBox").classList.add("one");
+    return;
+  }
+  $("repsBox").classList.toggle("one",reports.length<2);$("rlist").hidden=reports.length<2;
   $("rlist").innerHTML=reports.map(x=>`<button class="rcard" data-rep="${esc(x.id)}" aria-pressed="${x.id===r.id}"><span class="mute">${esc(x.kind||"Deep dive")} · ${esc(fmtD(x.date))}</span><h3 style="margin:4px 0">${esc(x.title)}</h3><p class="mute t-body">${esc(String(x.summary||"").slice(0,130))}…</p></button>`).join("");
   $("rbody").innerHTML=`<a class="btn sm" href="#reports">Deep dives library</a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><span class="mute">${esc(r.kind||"Deep dive")} · ${esc(fmtD(r.date))}</span>${confChip(r.confidence)}</div><h2 class="ttl">${esc(r.title)}</h2><p class="bl">${esc(r.summary)}</p>
   <section class="bsec"><h3>Key findings</h3><ol class="kf">${arr(r.keyFindings).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></section>
@@ -3588,7 +3673,7 @@ function renderReports(){
   <section class="bsec"><h3>Evidence</h3><div class="scroll" tabindex="0" role="region" aria-label="Report evidence"><table class="t stack"><thead><tr><th>Claim</th><th>Source</th><th>Grade</th></tr></thead><tbody>${arr(r.evidence).map(x=>`<tr><td data-l="Claim">${esc(x.claim)}</td><td data-l="Source">${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}</td><td data-l="Grade">${gradeChip(x.grade)||"—"}</td></tr>`).join("")}</tbody></table></div></section>
   <div class="grid"><section class="bsec c6"><h3>Implications</h3><ul>${arr(r.implications).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="bsec c6"><h3>Indicators to watch</h3><ul>${arr(r.indicators).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`}
 $("rlist").addEventListener("click",e=>{const b=e.target.closest("[data-rep]");if(!b)return;location.hash="reports/"+b.dataset.rep});
-$("rCite").addEventListener("click",()=>{const r=reports.find(x=>x.id===selRep)||reports[0];if(r)copyText(`MENA Monitor, "${r.title}", deep dive, ${fmtD(r.date)}.`)});
+$("rCite").addEventListener("click",()=>{const r=reports.find(x=>x.id===selRep);if(r)copyText(`MENA Monitor, "${r.title}", deep dive, ${fmtD(r.date)}.`)});
 
 /* ---------- review queue ---------- */
 function renderReview(){const open=challenges.filter(c=>c.status!=="answered").length;badges.method=open;renderNav();$("revList").innerHTML=challenges.length?challenges.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).map(c=>`<li class="item"><div class="meta"><span class="pill ${c.status==="answered"?"ok":"on"}">${c.status==="answered"?"Answered":"Open"}</span><time>${esc(fmtD(c.ts))}</time><span>${esc(c.label)}</span></div><p style="margin-top:4px">${esc(c.text)} ${safeUrl(c.url)?`<button class="fn" data-url="${esc(c.url)}" data-title="Supporting link">[link]</button>`:""}</p>${c.response?`<div class="why" style="margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--data);background:var(--panel2)"><b>Analyst response:</b> ${esc(c.response)}</div>`:""}</li>`).join(""):`<li class="empty">No challenges yet. Use ⚑ Challenge on any scenario, assumption, trigger or score.</li>`}

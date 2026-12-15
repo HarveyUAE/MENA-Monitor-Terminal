@@ -48,3 +48,13 @@ test("new summaries tell the page to redraw its lists once", async () => {
   assert.deepEqual(events, ["mena:summaries"], "the same document does not redraw again");
   assert.equal(win.MenaStorySummary.peek().updated, doc2.updated);
 });
+
+test("prefer the selected outlet and reject replaced headlines or live blog promotions",()=>{
+  const lead={url:doc.stories.k2.url,eventKey:"k1",title:"Kuwait issues statement"};
+  const other={url:doc.stories.k1.url,eventKey:"k1"};
+  assert.equal(forRows([other,lead],lead,doc).publisher,"Reuters");
+  for(const change of [{title:"Earlier headline"},{text:"Follow our live blog for updates. "+text}]){
+    const data={version:1,stories:{k1:{...doc.stories.k2,...change}}};
+    assert.equal(forRows([lead],lead,data),null);
+  }
+});
