@@ -90,6 +90,27 @@ def parse_batch(text):
     return ""
 
 
+def rows_in(*docs):
+    """Every Google News link anywhere in the given JSON documents, as {"url": ...} rows in the order found.
+    The wire rows come first from the caller; this picks up the links drawn elsewhere on the site
+    (background reading, story history, the desk's briefs and news, theatre levels) so they resolve too."""
+    out = []
+
+    def walk(value):
+        if isinstance(value, dict):
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+        elif isinstance(value, str) and ARTICLE.match(value):
+            out.append({"url": value})
+
+    for doc in docs:
+        walk(doc)
+    return out
+
+
 def resolve(items, known=None, fetch=fetch_bytes, budget=40, seconds=60, clock=time.monotonic, pause=0.3, sleep=time.sleep):
     """Return {id: publisher URL} for the Google rows in items: earlier answers reused, at most `budget` new
     online lookups within `seconds`. Ids no longer in items are dropped so the map stays small."""

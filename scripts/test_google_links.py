@@ -72,3 +72,15 @@ def test_resolve_stops_after_repeated_errors():
 
     assert g.resolve(items, None, fetch=counting, budget=40, pause=0) == {}
     assert len(calls) == 3
+
+
+def test_rows_in_finds_links_anywhere_and_resolve_keeps_wire_first():
+    old = gid_for(b"https://www.lloydslist.com/LL1150000/story")
+    desk = {"cols": {"briefs": [[{"sources": [{"url": f"https://news.google.com/rss/articles/{old}?oc=5"}]}]],
+                     "news": [[{"url": "https://www.reuters.com/world/x/", "title": "not Google"}]]}}
+    history = {"abc": {"reports": [{"url": "https://news.google.com/articles/ZZZ", "title": "t"}]}}
+    rows = g.rows_in(history, None, desk)
+    assert [row["url"] for row in rows] == ["https://news.google.com/articles/ZZZ",
+                                            f"https://news.google.com/rss/articles/{old}?oc=5"]
+    resolved = g.resolve(rows, budget=0)
+    assert resolved == {old: "https://www.lloydslist.com/LL1150000/story"}
