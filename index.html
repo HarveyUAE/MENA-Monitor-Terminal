@@ -621,7 +621,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261205a" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=20261215d">
+<link rel="stylesheet" href="compact.css?v=20261215e">
 <link rel="stylesheet" href="news-nav.css?v=7">
 <link rel="stylesheet" href="story.css?v=20261214a">
 </head>
@@ -912,11 +912,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="scenarios" data-desk="scenarios" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1> <a class="btn sm" href="#reports" id="scGuide" hidden>Theatre guide</a><p id="scQ"></p></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1> <p id="scQ"></p></div><div class="acts workspace-actions"><a class="btn sm" href="#reports" id="scGuide" hidden>Theatre guide</a><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
     <nav class="workspace-subnav" aria-label="Scenario sets" id="scPick" hidden></nav>
   </header>
   <div class="grid">
-    <div class="card c12" id="scBarCard"><div class="pad"><div class="pbar" id="scBar"></div><div class="plegend" id="scLeg" style="margin-top:8px"></div><p class="stale-flag" id="scStale" role="status" hidden></p><p class="note" id="scChange"></p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div></div>
+    <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="stale-flag" id="scStale" role="status" hidden></p><p class="note" id="scChange"></p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div></div>
     <div class="c12 grid" id="scCases"></div>
     <div class="card c12" id="scExtraCard" hidden><div class="ch"><h2>Tripwires, dates and what to do</h2></div><div class="pad" id="scExtra"></div></div>
     <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
@@ -950,16 +950,19 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="markets" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Markets</h1></div>
+    <nav id="marketNav" class="workspace-subnav section-nav" aria-label="Market sections">
+      <a href="#markets">Overview</a><a href="#markets/indices">Indices</a><a href="#markets/commodities">Commodities</a><a href="#markets/calendar">Calendar</a><a href="#markets/breakevens">Fiscal &amp; credit</a><a href="#markets/chokepoints">Shipping</a>
+    </nav>
   </header>
   <div class="grid">
-    <div class="card c12 market-tape" data-desk="snapshot"><div class="ch"><h2>Energy, FX and shipping indicators</h2><div class="tools"><a class="more" href="#markets/commodities">Commodities</a><span class="mute" aria-hidden="true">·</span><a class="more" href="#markets/calendar">Calendar</a></div></div><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
+    <div class="card c12 market-tape" data-desk="snapshot"><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="c6 market-stack">
     <section class="card" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
       <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
       <div class="pad" id="marketInsightBody"></div>
     </section>
-    <section class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
-      <div class="ch"><h2 id="marketEquitiesTitle">Equity indices</h2></div>
+    <section id="marketIndices" class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
+      <div class="ch"><h2 id="marketEquitiesTitle">Equity indices</h2><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Default order</option><option value="gain">Top gainers</option><option value="loss">Top losers</option><option value="recent">Latest close</option></select></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"><thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody><tr><td class="empty" colspan="3">Loading index closes…</td></tr></tbody></table></div>
     </section>
     <div class="card" id="eventCalendar">
@@ -1312,7 +1315,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="theatre-guides.js?v=3"></script>
 <script src="following.js?v=20261214r"></script>
 <script src="market-chart.js?v=20261211a"></script>
-<script src="commodities.js?v=20261214s"></script>
+<script src="commodities.js?v=20261215e"></script>
 <script src="situation.js?v=20261212a"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261213d"></script>
@@ -1489,7 +1492,7 @@ function markNav(){
   const mine=view==="alerts"||view==="following";
   document.querySelector("#myMenu > summary")?.toggleAttribute("data-current",mine);
   document.querySelector("#deskMenu > summary")?.toggleAttribute("data-current",view==="method"||view==="review");
-  for(const anchor of document.querySelectorAll("#mtabs a, #nav a, .section-nav a, #myMenu a")){
+  for(const anchor of document.querySelectorAll("#mtabs a, #nav a, .section-nav a[data-v], #myMenu a")){
     const primary=anchor.closest("#mtabs");
     const current=anchor.dataset.v===view?"page":
       primary&&anchor.dataset.v===home?"location":
@@ -1524,16 +1527,23 @@ function route(){
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(v==="overview"&&parts[1]==="live-tv")$("todayDesk").open=true;
+  const marketTarget=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]||""):"";
+  if(v==="markets"){
+    for(const link of $("marketNav").children){
+      if(link.hash==="#markets"+(marketTarget?"/"+marketTarget:""))link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    }
+    if(marketTarget==="breakevens")$("marketFinance").open=true;
+    if(marketTarget==="chokepoints")$("marketChokepoints").open=true;
+  }
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)){
-    const target=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]):"";
-    if(target==="breakevens")$("marketFinance").open=true;
-    if(target==="chokepoints")$("marketChokepoints").open=true;
-    const targets={commodities:"marketCommodities",calendar:"eventCalendar",chokepoints:"chokepointDetails",breakevens:"mkBreakevenCard"};
+    const target=marketTarget;
+    const targets={indices:"marketIndices",commodities:"marketCommodities",calendar:"eventCalendar",chokepoints:"chokepointDetails",breakevens:"mkBreakevenCard"};
     const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges"):v==="overview"&&parts[1]==="next"?$("todayNext"):v==="method"&&parts[1]==="about"?$("aboutCard"):targets[target]?$(targets[target]):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
-    const heading=detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
+    const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
     if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
   }
   routedView=v
@@ -2443,18 +2453,32 @@ function equitySeries(row){
 function latestEquityDate(){
   return arr(mk?.indices).map(row=>row.date).filter(day=>/^\d{4}-\d{2}-\d{2}$/.test(day)).sort().at(-1);
 }
-function renderMarkets(){
-  const I=arr(mk?.indices),S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);
-  /* A close more than four days behind the newest one is marked, so a reader never compares a stale index with a fresh one unawares. */
-  const newestClose=Date.parse(latestEquityDate()||"");
+$("indexOrder").addEventListener("change",renderIndices);
+function renderIndices(){
+  const order=$("indexOrder").value;
+  const rows=arr(mk?.indices).map(row=>{
+    const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
+    const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
+    return {row,latest,base,move};
+  });
+  const newest=rows.map(r=>r.latest?.[0]).filter(Boolean).sort().at(-1);
+  const newestClose=Date.parse(newest||"");
+  if(order==="recent")rows.sort((a,b)=>(b.latest?.[0]||"").localeCompare(a.latest?.[0]||""));
+  if(order==="gain"||order==="loss")rows.sort((a,b)=>{
+    if(a.move==null||b.move==null)return Number(a.move==null)-Number(b.move==null);
+    return order==="gain"?b.move-a.move:a.move-b.move;
+  });
+
   $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody>`+
-    (I.length?I.map(row=>{
-      const model=equitySeries(row),latest=model.points.at(-1),base=window.MenaMarketChart.baseline(model);
-      const move=latest&&base&&base[1]>0?(latest[1]/base[1]-1)*100:null;
+    (rows.length?rows.map(({row,latest,base,move})=>{
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button></th>
-        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?` <span class="stale" title="${esc(`Latest close available. The newest close in this table is ${fmtP(latestEquityDate())}.`)}">${Math.round((newestClose-Date.parse(latest[0]))/86400000)} days behind</span>`:""}</small>`:""}</td>
+        <td class="num">${num(latest?.[1])}${latest?`<small>${esc(fmtP(latest[0]))}${newestClose-Date.parse(latest[0])>4*86400000?` <span class="stale" title="${esc(`Latest close available. The newest close in this table is ${fmtP(newest)}.`)}">${Math.round((newestClose-Date.parse(latest[0]))/86400000)} days behind</span>`:""}</small>`:""}</td>
         <td class="num">${pct(move)}${base?`<small>${esc(fmtP(base[0]))}</small>`:""}</td></tr>`;
     }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
+}
+function renderMarkets(){
+  const S=arr(mk?.issuance),Cr=arr(mk?.credit),A=arr(mk?.aggregates);
+  renderIndices();
   const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
   $("mkIss").innerHTML=S.length?`<thead><tr><th>Date</th><th>Issuer</th><th>Type</th><th>Size</th><th>Pricing</th><th>Tenor</th><th>Cover</th><th>Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td style="white-space:nowrap">${esc(fmtD(d.date))}</td><td><b>${esc(d.issuer)}</b> <span class="pill">${esc(d.country||"")}</span></td><td>${esc(d.type)}</td><td style="white-space:nowrap">${num(d.size)} ${esc(d.currency||"")}${Number(d.size)<100000?"m":""}</td><td>${esc(d.pricing||"—")}</td><td>${esc(d.tenor||"—")}</td><td>${esc(d.cover||"—")}</td><td>${safeUrl(d.url)?`<button class="fn fn-link" data-url="${esc(d.url)}" data-title="${esc(d.issuer)}" title="${esc(d.source||"")}">${esc(String(d.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(d.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No issuance logged yet.</td></tr></tbody>`;
   $("mkCredit").innerHTML=Cr.length?`<thead><tr><th>Country</th><th>Marker</th><th>Value</th><th>Date</th><th>Source</th></tr></thead><tbody>${Cr.map(c=>`<tr><td><b>${esc(c.country)}</b></td><td>${esc(c.metric)}</td><td>${esc(String(c.value??"").replace(/\s*\(stale\)/gi,""))}</td><td style="white-space:nowrap">${esc(c.date?fmtD(c.date):"—")}</td><td>${safeUrl(c.url)?`<button class="fn fn-link" data-url="${esc(c.url)}" data-title="${esc(c.country+" "+c.metric)}" title="${esc(c.source||"")}">${esc(String(c.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(c.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent CDS or rating actions logged.</td></tr></tbody>`;
@@ -2575,13 +2599,22 @@ function syncScenPct(text,set){
     return hit&&Number(hit.prob)!==Number(num)?before+Math.round(Number(hit.prob))+"%":m;
   });
 }
-function stateHtml(t){t=syncScenPct(t);const parts=String(t).trim().split(/(?<=[.!?])\s+(?=[A-Z0-9])/);const head=parts.slice(0,2).join(" "),rest=parts.slice(2).join(" ");return `<b>Where we are now:</b> ${esc(head)}${rest?`<details class="state-more"><summary>More</summary><p>${esc(rest)}</p></details>`:""}`}
+function stateHtml(t){t=syncScenPct(t);const parts=String(t).trim().split(/(?<=[.!?])\s+(?=[A-Z0-9])/);const head=parts[0],rest=parts.slice(1).join(" ");return `<b>Where we are now:</b> ${esc(head)}${rest?`<details class="state-more"><summary>More</summary><p>${esc(rest)}</p></details>`:""}`}
+$("scJump").addEventListener("click",event=>{
+  const button=event.target.closest("[data-case-index]");
+  if(!button)return;
+  const card=$("scCases").children[Number(button.dataset.caseIndex)];
+  card?.focus({preventScroll:true});
+  card?.scrollIntoView({block:"start"});
+});
 function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">No scenario set yet.</p>`;return}
   const {cs,sum}=normCases();
   $("scMini").innerHTML=scMiniAll();
   withScen(()=>{const s=scen;const {cs,sum}=normCases();renderScPick();$("scTitle").textContent=s.title||"Scenarios";const guide=$("scGuide");if(guide){guide.hidden=!theatreGuideHref(scenSel,"outlook");guide.href=theatreGuideHref(scenSel,"outlook")||"#reports"}$("scQ").textContent=(s.question||"")+(s.horizon?" Horizon: "+s.horizon+".":"");renderAnalysisDates();$("scChange").textContent=scenarioChange(s);{const f=staleFlag("scenarios",s.asOf),el=$("scStale");el.innerHTML=f;el.hidden=!f}
-  $("scBar").innerHTML=pbar();$("scLeg").innerHTML=cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${bandChip(bandMove(s.history,c.id,c.prob))} <span class="wep pp-word">${wep(c.prob)}</span> <span class="pp-pct" title="Desk estimate">${esc(c.prob)}%</span></b></div>`).join("");$("scMethod").textContent=sum!==100?`Warning: probabilities sum to ${sum}; bar normalised.`:"";$("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2><span class="pp pp-w">${wep(c.prob)}</span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:-4px"><span class="pp-pct" title="Desk estimate">${esc(c.prob)}%</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||'<span class="mute t-body">Same band</span>'):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence)}</div>${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p><div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=5;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>Show all ${sp.length} signposts</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scDate").textContent=s.asOf?"Assessed "+fmtD(s.asOf):"Assessment date unavailable";
+  $("scJump").innerHTML=cs.map((c,i)=>`<button type="button" data-case-index="${i}">${esc(c.name)} <b>${esc(c.prob)}%</b></button>`).join("");
+  $("scMethod").textContent=sum!==100?`Warning: probabilities sum to ${sum}; check the assessment.`:"";$("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div><div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Desk estimate">${esc(c.prob)}%</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p><div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signposts</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
@@ -4780,7 +4813,7 @@ function disCard(d,th){const sc=STC[d.stance]||"#8a96a6";const set=(th==="redsea
 function disRow(v,id){const set=(id==="redsea"&&scenSets.redsea)||scenSets.iran||scen;const V=arr(v.disagree).filter(d=>d.supports&&d.supports!=="none");const split=new Set(V.map(d=>d.supports)).size;
   return `<div class="dchips">${V.map(d=>{const c=arr(set?.cases).find(x=>x.id===d.supports);return `<span class="dchip" style="--sc:${STC[d.stance]||"#8a96a6"};--c:${c?caseC(c):"var(--mute)"}" title="${esc(d.view)}"><span class="stance">${esc(d.stance||"view")}</span>${esc(String(d.who||"").split(/,|\(| via /)[0].trim().slice(0,34))}<span class="to"><i></i>${esc(c?.name||"")}</span></span>`}).join("")}${split<2?'<span class="mute">Views broadly converge</span>':""}</div>${v.deskView?`<div class="deskv"><b>Assessment:</b> ${esc(v.deskView)}</div>`:""}<details class="dmore"><summary>Arguments and evidence (${arr(v.disagree).length})</summary><div class="grid" style="gap:10px;margin-top:8px">${arr(v.disagree).map(d=>`<div class="c6">${disCard(d,id)}</div>`).join("")}</div></details>`}
 function renderScPick(){const ids=Object.keys(scenSets);$("scPick").hidden=ids.length<2;$("scPick").innerHTML=ids.sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).map(id=>`<button class="btn sm" data-scs="${esc(id)}" aria-pressed="${id===scenSel}">${esc(SCSHORT[id]||scenSets[id].title||id)}</button>`).join("")}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-scs]");if(!b)return;scenSel=b.dataset.scs;store.set("menaScen",scenSel);renderScenarios()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-scs]");if(!b)return;const picker=b.closest("#scPick");scenSel=b.dataset.scs;store.set("menaScen",scenSel);renderScenarios();picker?.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})});
 const IST={green:1,amber:3,red:5};
 function renderScExtra(s){const ind=arr(s.indicators),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCard").hidden=!has;if(!has)return;
   const now=Date.now();
@@ -4954,14 +4987,19 @@ function liveBrentNow(){
   const age=Date.now()-q.at;if(!(age>=0)||age>4*864e5)return null;
   const stamp=new Date(q.at),ch=q.change;
   const move=Number.isFinite(ch)?(ch>0?"+":ch<0?"\u2212":"")+Math.abs(ch).toFixed(2)+"%":"";
-  return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"",
-    stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:age>864e5,
+  return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"change unavailable",
+    stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:q.retained||age>864e5,
     clock:(age<864e5?"":ptDate(stamp.toISOString().slice(0,10))+" ")+stamp.toISOString().slice(11,16)+" UTC"};
 }
 const refreshLiveBrent=()=>{if(document.hidden)return;
   window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).then(d=>{const q=d?.BZ;
-    if(Number.isFinite(q?.price)&&Number.isFinite(q?.at)){liveBrent={price:q.price,change:Number(q.change),at:q.at*1000};renderTodayStrip()}
-  }).catch(()=>{/* Keep the EIA spot figure on a network failure. */});
+    if(Number.isFinite(q?.price)&&q.price>0&&Number.isFinite(q.at)&&q.at>0&&q.at*1000<=Date.now()+120000&&(!liveBrent||q.at*1000>=liveBrent.at)){
+      liveBrent={price:q.price,change:q.change,retained:q.retained===true,at:q.at*1000};
+    }else if(liveBrent)liveBrent.retained=true;
+    renderTodayStrip();
+  }).catch(()=>{
+    if(liveBrent){liveBrent.retained=true;renderTodayStrip()}
+  });
 };
 refreshLiveBrent();
 document.addEventListener("visibilitychange",refreshLiveBrent);

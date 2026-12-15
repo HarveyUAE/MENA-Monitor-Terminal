@@ -1,0 +1,48 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+
+const base=new URL(process.argv[2]||'http://localhost:8765/');
+const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
+try {
+  for(const width of [1440,390,320]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    await page.route('**/data/market-quotes.json*',r=>r.fulfill({json:{
+      BZ:{at:Math.floor(Date.now()/1000)-120,price:80,change:null,retained:true}
+    }}));
+    await page.goto(new URL('#markets',base).href);
+    await page.locator('#mkIdx [data-equity-chart]').first().waitFor();
+    await page.locator('.futures-strip').getByText(/Last available/).first().waitFor();
+    assert.match(await page.locator('.futures-strip .num').first().textContent(),/—/);
+    assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
+    for(const order of ['gain','loss']){
+      await page.selectOption('#indexOrder',order);
+      const numbers=(await page.locator('#mkIdx tbody td:last-child > span').allTextContents()).map(x=>parseFloat(x)).filter(Number.isFinite);
+      assert.ok(numbers.length>1);
+      assert.deepEqual(numbers,[...numbers].sort((a,b)=>order==='gain'?b-a:a-b));
+    }
+    const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await fits();
+    for(const [target,id] of [['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','chokepointDetails']]){
+      await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
+      await page.locator('#'+id+' h2').first().waitFor();
+      await page.waitForFunction(id=>document.getElementById(id).getBoundingClientRect().top<innerHeight,id);
+      await fits();
+    }
+    await page.goto(new URL('#scenarios',base).href);
+    await page.locator('#scCases .case').first().waitFor();
+    assert.match(await page.locator('#scDate').textContent(),/Assessed.*\d/);
+    if(width<900){
+      await page.locator('#scJump button').last().click();
+      assert.equal(await page.locator('#scCases .case:last-child:focus').count(),1);
+    }
+    await page.locator('#scCases .sp-more summary').first().click();
+    assert.ok(await page.locator('#scCases .sp-more[open] li').count());
+    await fits();
+    assert.deepEqual(errors,[]);
+    console.log('Passed',width);
+    await page.close();
+  }
+} finally { await browser.close(); }
