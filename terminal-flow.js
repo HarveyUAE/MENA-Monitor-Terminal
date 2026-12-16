@@ -119,6 +119,9 @@
       current=saved;
     } else {
       let back=null;
+      if(viewName==="signals" && previous && ["event","overview"].includes(previous.view)){
+        back={hash:previous.hash||"#overview",label:previous.view==="event"?"coverage":"Today"};
+      }
       if(viewName==="event" && previous) {
         if(previous.view==="event")back=previous.back;
         else if(Object.hasOwn(routeLabels,previous.view))back={hash:previous.hash||"#overview",label:routeLabels[previous.view]};
@@ -144,6 +147,7 @@
     return true;
   }
 
+  function sourceReturn(){return current?.view==="signals"?current.back:null}
   function coverageReturn(){return current?.view==="event"?current.back:null}
   function isChartReturn(href){return current?.view==="markets" && current.back?.label==="Coverage" && current.back.hash===href}
   function replaceCurrent(hash){
@@ -178,5 +182,5 @@
     return pending;
   }
 
-  window.MenaTerminalFlow={enter,restore,coverageReturn,isChartReturn,replaceCurrent,replaceCoverage,updateList,json};
+  window.MenaTerminalFlow={enter,restore,sourceReturn,coverageReturn,isChartReturn,replaceCurrent,replaceCoverage,updateList,json};
 })();

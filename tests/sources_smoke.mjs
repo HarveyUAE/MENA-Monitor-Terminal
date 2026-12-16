@@ -22,7 +22,8 @@ try{
     assert.ok(await page.locator('#srcs a').count()>30);
     await fits();
     await nav.locator('[href="#method/freshness"]').click();
-    await page.waitForSelector('#dataUpdateRows tr');
+    await page.waitForSelector('#dataUpdateRows a[href="#signals"]');
+    await page.waitForSelector('#dataUpdateRows tr:has-text("Week ending")');
     await page.waitForSelector('#feedSum:text("Dubai")');
     await fits();
     await nav.locator('[href="#method/about"]').click();

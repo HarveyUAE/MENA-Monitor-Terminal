@@ -67,9 +67,17 @@ try {
     await fits();
     await page.click('#g60List h3 a');
     await page.waitForSelector('.event-actions-row a[href^="#signals"]');
+    const coverage = page.url();
     await page.click('.event-actions-row a[href^="#signals"]');
     await page.waitForSelector('#osRows li');
     await fits();
+    await page.fill('#osSearch','food');
+    await page.waitForURL(/q=food/);
+    await page.click('#osBack');
+    await page.waitForURL(coverage);
+    await page.waitForSelector('.event-actions-row');
+    await page.click('#eventBriefBack');
+    await page.waitForSelector('#g60List h3 a');
     assert.deepEqual(errors,[]);
     console.log('Public sources, retry, filters, event links and layout passed at',width);
     await page.close();

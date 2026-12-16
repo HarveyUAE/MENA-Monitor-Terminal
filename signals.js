@@ -24,6 +24,22 @@
     } catch {}
     return node("span", label);
   }
+  const flow=window.MenaTerminalFlow;
+  const back=byId("osBack");
+  function updateBack(){
+    const origin=flow.sourceReturn();
+    back.hidden=!origin;
+    if(!origin)return;
+    back.href=origin.hash;
+    back.textContent="Back to "+origin.label;
+  }
+  back.onclick=e=>{
+    if(!flow.sourceReturn()||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    history.back();
+  };
+  document.addEventListener("mena:view",updateBack);
+  updateBack();
   let data, pending, loadedAt = 0;
   const sources = new Map();
   const params = () => new URLSearchParams(location.hash.split("/")[1] || "");
@@ -31,7 +47,7 @@
     const q = params();
     if (value) q.set(key, value);
     else q.delete(key);
-    history.replaceState(history.state, "", "#signals"+(q.size ? "/"+q : ""));
+    flow.replaceCurrent("#signals"+(q.size ? "/"+q : ""));
     render();
   }
   const inWindow = row => {
@@ -93,7 +109,7 @@
       filter.append(node("b",String(current.filter(row=>row.source===s.id).length)));
       filter.onclick = () => {
         const active = filter.getAttribute("aria-pressed") === "true";
-        history.replaceState(history.state,"","#signals");
+        flow.replaceCurrent("#signals");
         update("source",active ? "" : s.id);
         if (matchMedia("(max-width:800px)").matches) byId("osSearch").focus({preventScroll:true});
         panel.scrollIntoView({block:"start"});
@@ -140,7 +156,7 @@
   search.oninput = () => update("q",search.value);
   area.onchange = () => update("area",area.value);
   byId("osReset").onclick = () => {
-    history.replaceState(history.state,"","#signals");
+    flow.replaceCurrent("#signals");
     render();
     search.focus();
   };
