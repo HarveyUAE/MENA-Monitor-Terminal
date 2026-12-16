@@ -1,4 +1,4 @@
-# MENA Risk Terminal
+# Astra · MENA Monitor
 
 **Live site:** [harveyuae.github.io/MENA-Monitor-Terminal](https://harveyuae.github.io/MENA-Monitor-Terminal/)
 
@@ -8,6 +8,7 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 | Layer | What | How often | How |
 |---|---|---|---|
+| [Open sources](https://harveyuae.github.io/MENA-Monitor-Terminal/#signals) | Original Bluesky posts from seven institutional accounts and four public web feeds. Separate from wire ranking, corroboration and scoring. | Hourly target | [Collector](scripts/refresh_signals.py) matches the account domain and stable ID, excludes replies and reposts, and keeps up to 15 regional items per source for 14 days. Source checks show failed attempts and the last successful check. |
 | Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes | The Cloudflare Worker cron dispatches the workflow every 15 minutes; GitHub's own schedule is an hourly fallback (`:07`). The workflow runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Regional and scenario assessments | Regional snapshot, scenario probabilities and theatre context | Regional snapshot intraday; scenario assessment targeted daily | Sourced releases are pulled from `claude/desk-data` by [`scripts/sync_desk.py`](scripts/sync_desk.py). A new regional snapshot does not change the assessment date of retained analysis. |
 | Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |

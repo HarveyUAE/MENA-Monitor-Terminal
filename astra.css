@@ -1,0 +1,89 @@
+/* Astra workspace identity and reading hierarchy */
+html.term .terminal-brand {gap:6px;letter-spacing:normal}
+.terminal-brand svg {color:var(--data)}
+.terminal-brand b {font:650 19px/1 var(--font-reading);letter-spacing:-.04em}
+.terminal-brand span:last-child {font:500 13px/1 var(--font-reading);color:var(--mute);border-left:1px solid var(--line);padding-left:9px;margin-left:3px}
+.astra-intro {font:400 14px/1.4 var(--font-reading);color:var(--mute);padding-left:12px;border-left:1px solid var(--line)}
+.astra-open {color:var(--data);font-weight:500;text-decoration:none}
+.astra-open:hover,.os-grid a:hover{text-decoration:underline}
+html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2{font:600 15px/1.35 var(--font-reading);letter-spacing:normal;text-transform:none}
+html.term .today-first .g60-k {font-weight:500;color:var(--mute)}
+html.term #mainc .today-first .g60-head a.g60-t {font:600 16px/1.35 var(--font-reading)}
+html.term .g60-dev .g60-m {font-size:12px;line-height:1.4}
+html.term .g60-dev .astra-lens {font:400 13px/1.45 var(--font-reading);color:var(--mute);margin:0}
+.astra-lens a {color:var(--data);text-decoration:none}
+.astra-lens a:hover {text-decoration:underline}
+@media(min-width:901px){
+ html.term .today-first, html.term[data-focus] .today-first {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
+ html.term .today-first .today-map {grid-area:1/2}
+ html.term .today-first .today-g60 {grid-area:1/1}
+}
+@media(min-width:1280px){
+ html.term .today-first {grid-template-columns:minmax(365px,1.1fr) minmax(380px,1.16fr) minmax(318px,.88fr)}
+}
+@media(max-width:1280px){.astra-intro{display:none}}
+@media(max-width:1160px) and (min-width:701px){.terminal-brand span:last-child{display:none}}
+@media(max-width:700px){
+ html.term .today-head time {font-size:12px}
+ html.term .today-head .today-cta {gap:8px}
+ html.term #g60List[aria-busy]{min-block-size:460px}
+ .astra-open {font-size:13px}
+}
+@media(max-width:370px){
+ html.term .terminal-brand span:last-child{display:none}
+ html.term .today-head .today-cta .btn{padding-inline:6px}
+}
+.os-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26%);gap:var(--desk-gap,8px);align-items:start}
+.os-grid>* {min-width:0}
+.os-feed,.os-side {font:400 14px/1.45 var(--font-reading)}
+.os-tools,.os-info,.os-meta,.os-links a,.os-source button {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.os-tools {padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+#osTypes {display:flex;gap:3px;flex-wrap:wrap}
+#osSearch {flex:1 1 180px;min-width:0;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:5px 10px;border-radius:3px}
+html.term .os-tools :is(.btn,input) {min-block-size:36px}
+#osTypes button[aria-pressed=true],.os-source button[aria-pressed=true]{color:var(--data);background:color-mix(in srgb,var(--data) 10%,var(--panel));border-color:var(--data)}
+.os-info {justify-content:space-between;padding:10px 15px 0;font-weight:600}
+.os-info a,.os-links a,.os-source a{color:var(--data);text-decoration:none;font-size:13px}
+.os-grid .os-policy,.os-grid #osHealth {color:var(--mute);font-size:13px;margin:4px 15px 10px;max-width:none}
+#osRows {margin:0;padding:0;list-style:none}
+#osRows li{padding:13px 15px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#osRows li:hover{background:var(--panel2)}
+.os-meta {color:var(--mute);font-size:13px}
+.os-meta strong{color:var(--data);font-weight:600}
+.os-meta time{margin-left:auto;font:400 12px/1.4 var(--font-data)}
+#osRows p {margin:4px 0;max-width:76ch;font:450 16px/1.45 var(--font-reading)}
+#osRows p a{color:var(--ink);text-decoration:none}
+#osRows p a:hover {color:var(--data);text-decoration:underline}
+.os-grid small,.os-links span {color:var(--mute);font-size:12px}
+.os-side {display:grid;gap:10px}
+html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4px;text-transform:none;letter-spacing:normal}
+.os-source,.os-links a{padding:7px 15px 10px;border-top:1px solid var(--line)}
+.os-source button {justify-content:space-between;width:100%;text-align:left;background:transparent;padding:4px 0;color:var(--ink);font:600 14px/1.3 var(--font-reading);border:0;cursor:pointer}
+.os-source button:hover {color:var(--data)}
+.os-source b {font:500 13px var(--font-data);color:var(--mute)}
+.os-source small {display:block}
+.os-links a {justify-content:space-between;padding-block:12px}
+.os-grid .os-warning,.os-grid #osHealth.os-warning {color:var(--amber)}
+@media(max-width:800px){
+ .os-grid {grid-template-columns:minmax(0,1fr)}
+ .os-tools{gap:6px;padding:8px}
+ #osTypes{width:100%}
+ #osTypes button{flex:1 0 auto}
+ #osSearch{flex-basis:100%}
+ #osArea{flex:1}
+ .os-meta time {margin-left:0}
+ .os-meta {gap:2px 8px}
+ #osRows li{padding:12px}
+ html.term .os-tools :is(.btn,input),.os-source button {min-block-size:44px}
+}
+#osHeading {scroll-margin-top:90px}
+#osJump {display:none}
+@media(max-width:800px){
+ #osJump{display:inline-flex;min-height:40px}
+ .os-info>a {display:none}
+}
+@media(max-width:370px){
+ html.term .today-head time {font-size:11px}
+ html.term .today-head .today-cta .astra-open {font-size:0}
+ html.term .today-head .today-cta .astra-open::before {content:"Sources";font-size:12px}
+}

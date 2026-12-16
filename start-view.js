@@ -5,6 +5,7 @@
   var VIEWS = [
     ["Today's developments", "What changed in the last 24 hours, the map and the Gulf briefing.", "#overview"],
     ["Breaking news", "Live wire from publishers across the region, graded and de-duplicated.", "#wires"],
+    ["Open sources", "Check public posts and original reports against regional developments.", "#signals"],
     ["Crisis & security", "Conflict, maritime incidents and military layers on the live map.", "#map/24h/conflict"],
     ["Markets & macro", "Brent, LNG, FX, Gulf equities and the calendar.", "#markets"],
     ["Track a country", "Six-dimension risk scorecards for 20 economies.", "#scorecards"]

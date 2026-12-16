@@ -1,0 +1,70 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+
+const base = new URL(process.argv[2]||'http://localhost:8765/');
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+const now = Date.now(), time = hours=>new Date(now-hours*3600000).toISOString();
+const snapshot = {
+  sources:[
+    {id:'unocha.org',name:'UN OCHA',home:'https://bsky.app/profile/unocha.org',kind:'social',ok:true,checked:time(0)},
+    {id:'un',name:'UN News',home:'https://news.un.org/',kind:'web',ok:false,checked:time(5)}
+  ],
+  items:[
+    {source:'unocha.org',title:'Regional food prices',areas:['Gulf'],at:time(2),url:'https://bsky.app/profile/test/post/1'},
+    {source:'un',title:'<b>Lebanon</b> update',areas:['Levant & Iraq'],at:time(8),url:'https://fake.example/'},
+    {source:'un',title:'Expired',areas:['Gulf'],at:time(400),url:'https://news.un.org/old'}
+  ]
+};
+try {
+  for(const width of [1440,390,320]){
+    const page=await browser.newPage({viewport:{width,height:860}});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.route(u=>u.origin!==base.origin,r=>r.abort());
+    let down=true;
+    await page.route('**/data/signals.json*',r=>down?r.abort():r.fulfill({json:snapshot}));
+    await page.goto(new URL('#signals',base).href);
+    await page.click('#osHealth button',{trial:true});
+    down=false;
+    await page.click('#osHealth button');
+    await page.waitForSelector('#osRows li');
+    const count=async n=>assert.equal(await page.locator('#osRows li').count(),n);
+    const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await count(2);
+    assert.equal(await page.locator('#osRows a').count(),1);
+    assert.equal(await page.locator('#osRows b').count(),0);
+    assert.match(await page.innerText('#osHealth'),/1 of 2/);
+    assert.match(await page.innerText('#osRows'),/Last available/);
+    await fits();
+    await page.click('#osTypes [data-kind=social]');
+    await count(1);
+    await page.fill('#osSearch','food');
+    await page.waitForURL(/q=food/, {timeout:5000});
+    await page.reload();
+    await page.waitForSelector('#osRows a');
+    await count(1);
+    await page.click('#osReset');
+    await page.selectOption('#osArea','Levant & Iraq');
+    await count(1);
+    assert.match(await page.innerText('#osRows'),/Lebanon/);
+    if(width<800) await page.click('#osJump');
+    await page.click('[data-source="unocha.org"]');
+    await page.waitForSelector('#osRows a');
+    await fits();
+    await page.click('[data-view=signals] a[href="#wires"]');
+    await page.waitForSelector('#feed .item');
+    await page.click('[data-view=wires] a[href="#signals"]');
+    await count(2);
+    await page.goto(new URL('#overview',base).href);
+    await page.waitForSelector('.astra-lens a');
+    await fits();
+    await page.click('#g60List h3 a');
+    await page.waitForSelector('.event-actions-row a[href^="#signals"]');
+    await page.click('.event-actions-row a[href^="#signals"]');
+    await page.waitForSelector('#osRows li');
+    await fits();
+    assert.deepEqual(errors,[]);
+    console.log('Public sources, retry, filters, event links and layout passed at',width);
+    await page.close();
+  }
+}finally{await browser.close()}
