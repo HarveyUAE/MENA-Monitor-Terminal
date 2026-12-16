@@ -56,7 +56,7 @@ try {
     await page.click('[data-source="unocha.org"]');
     await page.waitForSelector('#osRows a');
     await fits();
-    await page.click('[data-news-return=stories]');
+    await page.click('[data-view=signals] [data-news-return=stories]');
     await page.waitForSelector('#feed .item');
     await page.waitForSelector('#newsPublic a[target=_blank]');
     assert.match(await page.innerText('#newsPublic'),/Bluesky lead/);
@@ -64,8 +64,8 @@ try {
     assert.equal(await page.locator('#newsPublic b').count(),0);
     await page.click('#newsHeadlineMode');
     assert.equal(await page.locator('#newsPublic').count(),0);
-    await page.click('[data-view=wires] .news-modes a[href="#signals"]');
-    await count(2);
+    await page.click('[data-view=wires] .news-nav a[href="#signals"]');
+    await page.waitForFunction(()=>document.querySelectorAll('#osRows li').length===2,null,{timeout:5000}).catch(()=>{});await count(2);
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.waitForSelector("#chokepointDetails .portwatch tbody tr");

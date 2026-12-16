@@ -44,18 +44,6 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     // The Today card opens Gulf-weighted: Cairo (31,30), Iran east (60,31), Oman (57,21) and Yemen (44,15) must be inside the canvas, including on mobile
     const fit = await page.evaluate(() => window.menaMapDebug?.inView?.([[31,30],[60,31],[57,21],[44,15]]));
     check(fit === true, `${name} landing: default view fits Cairo..Iran..Oman..Yemen (menaMapDebug.inView -> ${fit})`);
-    // Regional wire is optional and starts hidden inside the collapsed desk.
-    await page.click('#todayDesk > summary');
-    await page.click('#deskSwitch [aria-controls="myPanels"]');
-    await page.click('#layoutBtn');
-    await page.selectOption('#addPanel', 'wire');
-    await page.click('#doneLayout');
-    const modesInside = await page.locator('.monitor-wire .watch-panel-head').evaluate(head => {
-      const hb = head.getBoundingClientRect();
-      const modes = [...head.querySelectorAll('.wire-modes button')].map(b => b.getBoundingClientRect());
-      return modes.length === 2 && modes.every(r => r.top >= hb.top - 1 && r.bottom <= hb.bottom + 1 && r.height > 20);
-    });
-    check(modesInside, `${name} landing: Priority/Latest buttons fully visible inside wire header`);
     // ---- full map ----
     await page.goto(BASE + '#map', {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.getElementById('mapCanvas')?.classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});

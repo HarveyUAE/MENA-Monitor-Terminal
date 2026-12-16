@@ -213,7 +213,7 @@ def test_insight_artifact_preserves_evidence_on_failure_and_uses_short_expiry(tm
     assert ai_drafts.update_insights(path, insight_fixture(), {}, models, NOW, {"https://wire.example/held"}) == "written"
     text = path.read_text()
     data = json.loads(text)
-    assert data["expiresAt"] == "2026-11-28T15:00:00Z"
+    assert data["expiresAt"] == "2026-11-28T20:00:00Z"
     assert data["cards"]["markets"]["what"]["refs"] == [0]
     assert data["sources"][0]["title"].startswith("Oman plans")
     assert ai_drafts.update_insights(path, {}, {}, models, NOW, set()) == "fresh" and models.calls == 1

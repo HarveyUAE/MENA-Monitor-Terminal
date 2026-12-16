@@ -5,7 +5,7 @@ Standard library only. Usage: python scripts/fetch_feeds.py"""
 import urllib.error, urllib.request
 from collections import defaultdict
 from functools import lru_cache
-import argparse, hashlib, html, json, math, os, re, sys
+import argparse, hashlib, html, json, math, os, re, sys, threading, time
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +16,8 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_quality import conflict, digest_eligible, independent_sources, signatures, retrospective_feature
 from atomic_io import write_json  # noqa: E402
+from taxonomy import (CITY_ANCHOR, STATE_ANCHOR, THEATRES, TRANSMISSION, classify_scored,  # noqa: E402,F401
+                      classify_theatre, theatre_matched, theatres_of)
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
                        _public_host, bounded_decompress, fetch_bytes, open_url, read_capped)
@@ -42,33 +44,32 @@ FEEDS = [
     ("Jordan News", "https://www.jordannews.jo/rss", "regional", "C3"),
     ("Syria Direct", "https://syriadirect.org/feed/", "regional", "C3"),
     ("The Syrian Observer", "https://syrianobserver.com/feed", "regional", "C3"),
-    ("Palestine News Network", "https://english.pnn.ps/feed", "regional", "C3"),
+    ("Palestine News Network", "https://english.pnn.ps/feed", "regional", "C3", 168),
     ("IRNA", "https://en.irna.ir/rss", "state", "C3"),
     ("Mehr News", "https://en.mehrnews.com/rss", "state", "C3"),
     ("Yemen Online", "https://yemenonline.info/feed", "regional", "C3"),
     ("Sana'a Center", "https://sanaacenter.org/feed/", "analysis", "C3"),
+    # scripts/sample_news.py pins these two in its publisher panel, so they stay listed. +972 answers 403 to our requests
+    # (its Google News site: search below is the working path) and The Public Source rarely names the region in a title.
     ("+972 Magazine", "https://www.972mag.com/feed/", "analysis", "C3"),
     ("The Public Source", "https://thepublicsource.org/feed/", "analysis", "C3"),
     ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
     ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
     ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
-    ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsheadlines.aspx", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3"),
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/economics/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/business/news.rss", "global", "B2"),
     ("BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"),
-    ("BBC News", "https://feeds.bbci.co.uk/news/business/rss.xml", "global", "B2"),
     ("Financial Times", "https://www.ft.com/middle-east-north-africa?format=rss", "global", "B2"),
     ("Financial Times", "https://www.ft.com/world/mideast?format=rss", "global", "B2"),
-    ("France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"),
     ("Semafor", "https://www.semafor.com/rss.xml", "global", "B3"),
     ("Al-Monitor", "https://www.al-monitor.com/rss", "regional", "B3"),
     ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"),
     ("Amwaj.media", "https://amwaj.media/rss", "regional", "B3"),
     ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
     ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
+    ("Sudans Post", "https://www.sudanspost.com/feed/", "regional", "C3"),
+    # Partisan: Palestinian-leaning commentary and news, graded and labelled like the other partisan outlets.
+    ("Middle East Monitor", "https://www.middleeastmonitor.com/feed/", "partisan", "C3"),
     ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
     ("Kurdistan24", "https://www.kurdistan24.net/en/rss.xml", "regional", "C3"),
     ("IranWire", "https://iranwire.com/en/feed/", "partisan", "C3"),
@@ -79,8 +80,6 @@ FEEDS = [
     ("Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=economy", "state", "C3"),
     ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"),
     ("The Africa Report", "https://www.theafricareport.com/feed/", "regional", "B3"),
-    ("MEED", "https://www.meed.com/countries/algeria/rss/feed", "business", "B3", 168),
-    ("MEED", "https://www.meed.com/countries/north-africa/morocco/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/gcc/saudi-arabia/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/gcc/uae/rss/feed", "business", "B3", 168),
     # Gulf News stays a trusted B3 source. Its section feeds drop lifestyle, sport and technology at source;
@@ -101,7 +100,6 @@ FEEDS = [
     ("EnterpriseAM Egypt", "https://enterpriseam.com/egypt/feed/", "business", "B3"),
     ("EnterpriseAM UAE", "https://enterpriseam.com/uae/feed/", "business", "B3"),
     ("EnterpriseAM KSA", "https://enterpriseam.com/ksa/feed/", "business", "B3"),
-    ("Arabian Business", "https://www.arabianbusiness.com/feed", "business", "C3"),
     ("OilPrice", "https://oilprice.com/rss/main", "business", "C3"),
     ("Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"),
     ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/category/shipping-news/oil-energy/feed/", "business", "C3"),
@@ -112,20 +110,18 @@ FEEDS = [
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
+    ("GN", G + "site:khaleejtimes.com+when:1d", "aggregator", None),  # fallback for Khaleej Times
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
-    ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
-    ("GN", G + "site:mees.com+when:7d", "aggregator", None),
+    ("GN", G + "site:mees.com+when:7d", "aggregator", None, 168),
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
     # --- Official and international bodies (primary sources) ---
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
-    ("OFSI", "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom", "official", "A1"),
     ("Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"),
     ("Gulf Times", "https://www.gulf-times.com/rssFeed/2", "regional", "C3"),
     ("Enab Baladi", "https://english.enabbaladi.net/feed/", "regional", "C3"),
     ("Atlantic Council", "https://www.atlanticcouncil.org/category/blogs/menasource/feed/", "analysis", "B3"),
     ("Crisis Group", "https://www.crisisgroup.org/rss.xml", "analysis", "B2"),
-    ("CSIS", "https://www.csis.org/rss.xml", "analysis", "B3"),
     ("The Cairo Review", "https://www.thecairoreview.com/feed/", "analysis", "B3"),
     # Verified, publisher-operated English RSS feeds for policy, political economy
     # and geopolitical analysis. They are labelled analysis rather than reporting.
@@ -136,11 +132,9 @@ FEEDS = [
     ("Responsible Statecraft", "https://responsiblestatecraft.org/feeds/feed.rss", "analysis", "C3"),
     ("War on the Rocks", "https://warontherocks.com/feed/", "analysis", "C3"),
     ("The Diplomat", "https://thediplomat.com/feed/", "analysis", "C3"),
-    ("GN", G + "(site:home.treasury.gov+OR+site:ofac.treasury.gov)+(Iran+OR+Houthi+OR+Hezbollah+OR+Hamas+OR+IRGC+OR+Syria+OR+Iraq+OR+Yemen+OR+UAE+OR+Lebanon+OR+Sudan)+when:7d", "aggregator", None, 168),
     ("GN", G + "site:imf.org+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None, 336),
     # --- Economic statecraft, trade and cross-border capital ---
     ("GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI+OR+%22asset+freeze%22)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+Sudan+OR+UAE+OR+Dubai)+when:1d", "aggregator", None),
-    ("GN", G + "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:2d", "aggregator", None),
     # --- Shipping, energy, Gulf money ---
     ("GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22+OR+Suez)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+seized+OR+attack)+when:1d", "aggregator", None),
     ("GN", G + "(OPEC%2B+OR+%22OPEC+Plus%22+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+%22Gulf+LNG%22)+when:1d", "aggregator", None),
@@ -150,6 +144,15 @@ FEEDS = [
     # --- Country depth: national outlets the direct feeds miss ---
     # Khaleej Times and Saudi Gazette now come direct. Al Arabiya English stays on Google News (no direct feed
     # is fetched). Zawya has no feed, so it gets its own query and the strictest relevance threshold.
+    # Outlets whose own feed blocks or breaks our requests, read through Google News site: searches instead.
+    ("GN", G + "site:972mag.com+when:3d", "analysis", None),
+    ("GN", G + "site:arabianbusiness.com+when:2d", "aggregator", None),
+    ("GN", G + "site:france24.com/en+(Iran+OR+Israel+OR+Gaza+OR+Lebanon+OR+Syria+OR+Yemen+OR+Iraq+OR+Gulf+OR+%22Middle+East%22)+when:1d", "aggregator", None),
+    # ReliefWeb (UN OCHA) humanitarian updates. Its RSS answers our client with an AWS WAF challenge (HTTP 202, empty
+    # body) although curl is served, so it is read through Google News. One search covers the six crisis countries.
+    ("GN", G + "site:reliefweb.int+(Sudan+OR+Yemen+OR+Syria+OR+Gaza+OR+%22occupied+Palestinian%22+OR+Lebanon+OR+Libya)+when:3d", "aggregator", None, 168),
+    # State news agencies: official statements, so they stay labelled state and must clear the strictest threshold.
+    ("GN", G + "(site:wam.ae+OR+site:spa.gov.sa+OR+site:qna.org.qa+OR+site:kuna.net.kw)+when:2d", "aggregator", None),
     ("GN", G + "site:english.alarabiya.net+when:1d", "aggregator", None),
     ("GN", G + "site:zawya.com+(sukuk+OR+%22central+bank%22+OR+IPO+OR+Tadawul+OR+ADX+OR+DFM+OR+sanctions+OR+oil)+when:1d", "aggregator", None),
     ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
@@ -163,6 +166,7 @@ FEEDS = [
 # while it works the outlet's Google News copies are dropped, so readers land on the publisher's own link.
 GN_FALLBACK = {
     G + "site:arabnews.com+when:1d": "Arab News",
+    G + "site:khaleejtimes.com+when:1d": "Khaleej Times",
 }
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
@@ -182,7 +186,7 @@ TRUSTED_OUTLETS = {
     "The Washington Institute", "Atlantic Council", "Carnegie Endowment", "ECFR", "Chatham House", "AGSIW",
     "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
     "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "IMF", "UN News", "OCCRP", "ICIJ",
-    "U.S. Department of State", "U.S. Central Command",
+    "U.S. Department of State", "U.S. Central Command", "ReliefWeb",
 }
 # Relevant official outlets and specialist trade press for open searches.
 TRUSTED_OUTLETS |= {
@@ -195,7 +199,7 @@ TRUSTED_OUTLETS |= {
     "Gulf Times", "Arab News", "Al Bawaba", "Iraqi News Agency", "Kurdistan24", "Shafaq News", "Egypt Today",
     "Hellenic Shipping News", "Maritime Executive",
 }
-OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
+OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI", "ReliefWeb",
             "U.S. Department of State", "U.S. Central Command"}
 # Headline-only Google News index links to Tier-1 outlets inherit B reliability but are credibility-capped at 3 (B3).
 RELIABLE = {
@@ -210,7 +214,7 @@ RELIABLE = {
     "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
     "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
     "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
-    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
+    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3", "France 24": "B3", "ReliefWeb": "B2",
     "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "IMF": "A2", "UN News": "A2",
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
@@ -219,7 +223,7 @@ SRC_ALIAS = {
     "Crude Oil Prices Today | OilPrice.com": "OilPrice",
     "www.thenationalnews.com": "The National",
     "Al Jazeera": "Al Jazeera English",
-    "www.mees.com": "MEES",
+    "www.mees.com": "MEES", "mees.com": "MEES",
     "ASHARQ AL-AWSAT English": "Asharq Al-Awsat",
     "Times of Israel": "The Times of Israel",
     "Associated Press": "AP News",
@@ -248,17 +252,35 @@ SRC_ALIAS = {
     "Qatar news agency": "QNA", "Qatar News Agency": "QNA", "Global Trade Review (GTR)": "Global Trade Review",
     "The Legal 500": "Legal 500", "www.wam.ae": "WAM", "Emirates News Agency - WAM": "WAM", "AFP.com": "AFP", "DW.com": "DW", "MEED": "Middle East Economic Digest",
     "The Banker": "TheBanker.com", "Gulf Business Magazine": "Gulf Business", "Forbes Middle East English": "Forbes Middle East",
+    # The same outlet is spelt differently by its own feed and by Google News. Folded here so a Google News copy is
+    # recognised as the same newsroom, not as a second source (see outlet() and prefer_direct()).
+    "BBC": "BBC News", "BBC.com": "BBC News", "bbc.com": "BBC News", "BBC News World": "BBC News",
+    "FRANCE 24": "France 24", "France 24 English": "France 24", "france24.com": "France 24",
+    "Haaretz.com": "Haaretz", "haaretz.com": "Haaretz", "timesofisrael.com": "The Times of Israel",
+    "The Financial Times": "Financial Times", "FT": "Financial Times", "ft.com": "Financial Times",
+    "middleeasteye.net": "Middle East Eye",
+    "al-monitor.com": "Al-Monitor", "The National News": "The National",
+    "Reuters.com": "Reuters", "reuters.com": "Reuters", "apnews.com": "AP News", "AP": "AP News",
+    "arabnews.com": "Arab News", "Arab News PK": "Arab News", "aljazeera.com": "Al Jazeera English",
+    "newarab.com": "The New Arab",
+    "972mag.com": "+972 Magazine", "Arabian Business": "Arabian Business",
+    "arabianbusiness.com": "Arabian Business", "middleeastmonitor.com": "Middle East Monitor", "sudanspost.com": "Sudans Post",
+    "wam.ae": "WAM", "spa.gov.sa": "Saudi Press Agency", "وكالة الأنباء السعودية": "Saudi Press Agency",
+    "qna.org.qa": "QNA", "كونا": "KUNA", "kuna.net.kw": "KUNA", "Kuwait News Agency": "KUNA", "Kuwait News Agency (KUNA)": "KUNA",
 }
+# Sources whose feed is mostly job notices, training offers and programme documents. An item must match a topic tag.
+TOPIC_REQUIRED = {"ReliefWeb"}
 STATE = {
     "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Mehr News", "Tasnim News Agency",
-    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency",
+    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency", "KUNA",
 }
-PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co"}
+PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co", "Middle East Monitor"}
 # Outlets whose headlines are mostly press releases, protocol and trade-press filler. They must clear a higher
 # relevance score (4 instead of 3). Gulf News and Khaleej Times are trusted and keep the default: their
 # noise is removed by section feeds and URL-path rules instead.
 STRICTEST = {"Gulf Times", "The Peninsula", "Daily News Egypt", "Hellenic Shipping News", "Splash247",
-             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya"}
+             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya",
+             "Saudi Press Agency", "QNA", "KUNA"}
 
 BLOCKED_SRC = re.compile(
     r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun|livetube\.tv|debuglies\.com|Cineuropa|Kursiv Media|WGAL|ABC27)\b|巴士的報|联合早报",
@@ -395,6 +417,8 @@ def infrastructure_decision(title):
 
 
 def report_tag(title, desc):
+    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+        return "Other"  # hosting a conference is neither a negotiation nor a conflict
     return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Other")
 
 
@@ -415,25 +439,6 @@ NOISE = re.compile(
     re.I,
 )
 
-THEATRES = [
-    ("hormuz", r"\b(Hormuz|UKMTO|JMIC|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
-    ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Jazan|Yanbu|Aden|Suez)\b"),
-    ("opec", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Aramco OSP)\b"),
-    ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Pezeshkian|Isfahan|Natanz|Fordow|nuclear)\b"),
-    ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Jerusalem|IDF|Knesset|Jordan\w*|Amman|Hamas|Palestin\w*)\b"),
-    ("lebanon", r"\b(Lebanon|Lebanese|Hezbollah|Beirut|UNIFIL|Litani)\b"),
-    ("syria", r"\b(Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
-    ("iraq", r"\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra|Kirkuk)\b"),
-    ("sudan", r"\b(Sudan\w*|Khartoum|RSF|SAF|Darfur|El Fasher|Port Sudan)\b"),
-    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara|PKK|lira)\b"),
-    ("horn", r"\b(Somalia|Somaliland|Ethiopia\w*|Eritrea\w*|Djibouti|Addis Ababa|Mogadishu)\b"),
-    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC)\b"),
-    ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound)\b"),
-    ("maghreb", r"\b(Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
-    ("eastmed", r"\b(Cyprus|Eastern Mediterranean|Leviathan|Tamar|Karish|EastMed)\b"),
-    # A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
-    ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
-]
 # Topic tags. Internal keys stay stable for stored data; the front end shows Conflict as Security, Shipping as
 # Maritime and Markets as Macro and markets. There is no catch-all: an item that fits no topic is "Other" and the
 # Signal view leaves it out.
@@ -508,12 +513,6 @@ EXCEPTION = re.compile(
     r"\b(new (?:federal )?law|federal law|decree|regulation|illicit|scandal|probe|fraud|corruption|laundering|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit)|intercept\w*|killed|explosion\w*|blast|projectile|Houthi\w*|Hezbollah|Hamas|IRGC|protest\w*|riot\w*|security forces|army|troops|militia\w*|blockade|sanction\w*|OFAC|OFSI|designat\w*|seiz\w*|airspace|GPS jamming|evacuat\w*|curfew|war|ceasefire|central bank|rate (?:hike|cut)s?|OPEC\+?|Brent|oil prices?|capital controls|default|downgrad\w*|sovereign|boycott\w*|geopolit\w*|diplomat\w*)\b",
     re.I)
 # Region anchors (title only). Countries, institutions and actors count fully; a city counts at a penalty.
-STATE_ANCHOR = re.compile(
-    r"\b(UNRWA|UNIFIL|Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Bab el-Mandeb|Bab al-Mandab|Saudi\w*|UAE|Emirat\w*|Qatar\w*|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|countries|markets|stocks|bourses|banks|economies|Arab|allies|airlines|shipping|oil|exports|of Oman|of Aden)|Arabian Gulf|Persian Gulf|Egypt\w*|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Kurd\w*|Turkey|Turkish|T[uü]rkiye|Libya\w*|Sudan\w*|Jordan\w*|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Middle East|Mideast|MENA|Arab League|OPEC|Aramco|ADNOC|QatarEnergy|PIF|Mubadala|ADIA|ADQ|QIA|ADGM|DIFC|DFSA|FSRA|CBUAE|SAMA|Hamas|IRGC|CENTCOM|UKMTO|Netanyahu|Eisenkot|Erdo[gğ]an|Araghchi|Khamenei|Pezeshkian|Sharaa|Aoun|Sisi|Haftar|Fujairah|Ras Laffan|Musandam|Jebel Ali)\b",
-    re.I)
-CITY_ANCHOR = re.compile(
-    r"\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b",
-    re.I)
 GLOBAL_ENERGY = re.compile(
     r"\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b",
     re.I)
@@ -532,14 +531,69 @@ LOCAL_MARKET = re.compile(
     r"\b(ADX|DFM|Tadawul|QSE|Boursa|EGX|Abu Dhabi Securities Exchange|Dubai Financial Market|stock (?:market|exchange)|exchange|IPO\w*|listings?|ETFs?|24-hour trading|foreign investors?|investment inflows|borrowing costs|interest rates?|VAT|corporate tax|income tax|excise|customs|Jebel Ali|Khalifa Port|Cepas?|trade agreements?|new law|federal law|decree|regulat\w*|rules for|licen[cs]\w*|bankruptcy|DFSA|FSRA|SCA\b|CBUAE|central bank|airspace|flights? (?:resume|suspend\w*|cancel\w*|divert\w*)|resumes? .{0,30}flights|GPS jamming|civil defence|residents need to know)\b",
     re.I)
 TIER1_GLOBAL = {"Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal", "AP News", "BBC News"}
-TRANSMISSION = re.compile(
-    r"\b(rate (?:hike|cut)s?|interest rates?|central bank|ECB|Fed\b|inflation|bond yields?|oil|crude|LNG|gas prices?|freight|shipping|tankers?|sanctions?|insurance premiums?|war-risk)\b",
-    re.I)
 # Section-level noise on a publisher's own URL (Gulf News, Khaleej Times and others). Overridden by EXCEPTION.
 PATH_DENY = re.compile(
     r"/(?:sport|sports|entertainment|celebrity|lifestyle|life-and-living|living-in-uae|best-buys|gn-focus|ask-gulf-news|your-money|kt-smart-buys|business/property|business/corporate-news|business/company-releases|business/retail|uae/education|uae/health|world/asia|world/court-crime|offbeat|horoscope|food|travel|property)(?:/|$)",
     re.I)
 AHRAM_SUFFIX = re.compile(r"\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$")
+
+
+# Places and parties outside the region. A statement about them, or a conflict story set in them, is not MENA news
+# unless the headline also carries a regional subject (a conflict actor, the oil market or a shipping locus).
+# Nationality adjectives for Indian, Chinese and similar crews stay out: a tanker with an Indian crew is a Gulf story.
+EXTRA_REGIONAL = re.compile(
+    r"\b(Pakistan\w*|Afghan\w*|Kabul|Islamabad|Karachi|Lahore|Peshawar|Taliban|India|Delhi|Mumbai|Kashmir|Bangladesh\w*|Sri Lanka\w*|"
+    r"Nepal\w*|Myanmar|Ukrain\w*|Kyiv|Kiev|Zelensk\w*|Russia\w*|Moscow|Kremlin|Putin|Belarus\w*|China|Beijing|Taiwan\w*|Japan|"
+    r"Tokyo|North Korea|South Korea|Seoul|Philippines|Venezuela\w*|Colombia\w*|Mexico|Nigeria\w*|Congo|Haiti|Cuba)\b", re.I)
+REGIONAL_SUBJECT = re.compile(
+    r"\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|"
+    r"Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|"
+    r"Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|"
+    r"QatarEnergy)\b", re.I)
+EXTRA_TRIGGER = re.compile(
+    r"\b(?:condemns?|condemned|denounces?|deplores?|condolences|solidarity|mourns?|expresses? (?:concern|support)|prisoners?\s+(?:swap|exchange)\w*|"
+    r"(?:swap|exchange)\w*\s+(?:\w+\s+){0,2}prisoners)\b",
+    re.I)
+# A conference or sporting event a state will host years from now is not a negotiation or a conflict.
+EVENT_FILLER = re.compile(
+    r"\b(?:(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to) host|hosts|hosting)\b.{0,50}?"
+    r"\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b", re.I)
+# Awards, culture and photo roundups.
+CULTURE_NOISE = re.compile(
+    r"\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|"
+    r"Grammys?|BAFTAs?|Emmys?|Cannes|Sundance|Venice Film|box office|(?:film|music|book|art) (?:festival|prize|award)s?|parkour)\b", re.I)
+# An expat or a named-nationality private person in a personal-interest story (found dead, wins a raffle).
+HUMAN_INTEREST_PERSON = re.compile(
+    r"\b(?:expats?|expatriates?|(?:Indian|Filipino|Pakistani|Bangladeshi|Nepali|Nepalese|Sri Lankan|Kenyan|Ugandan|Ethiopian|"
+    r"British|Irish|American|Canadian|Australian|Russian)\s+(?:nurse|teacher|man|woman|girl|boy|student|tourist|driver|worker|"
+    r"housemaid|maid|doctor|engineer|national|couple|family))\b", re.I)
+HUMAN_INTEREST_EVENT = re.compile(
+    r"\b(?:found dead|dies|died|dead|death|wins?|won|jackpot|crowned|stranded|reunited|celebrates?|fined|jailed|"
+    r"goes missing|missing|rescued)\b", re.I)
+
+
+# South Sudan is not part of the monitored region: Sudans Post and other outlets cover Juba politics, which the
+# "Sudan" anchors would otherwise pass as the Sudan theatre.
+SOUTH_SUDAN = re.compile(r"\b(?:south sudan\w*|Juba|SPLM(?:-IO)?|SPLA(?:-IO)?|Kiir|Machar)\b", re.I)
+
+
+def non_regional_reason(title):
+    """Why a headline is not MENA news even though it names a Gulf or regional state, or "" when it may stay."""
+    exc = EXCEPTION.search(title)
+    if not exc and CULTURE_NOISE.search(title):
+        return "culture"
+    if not exc and HUMAN_INTEREST_PERSON.search(title) and HUMAN_INTEREST_EVENT.search(title):
+        return "human_interest"
+    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+        return "event_filler"
+    if SOUTH_SUDAN.search(title):
+        rest = SOUTH_SUDAN.sub(" ", title)
+        if not (STATE_ANCHOR.search(rest) or CITY_ANCHOR.search(rest) or GLOBAL_ENERGY.search(rest)):
+            return "south_sudan"
+    if (EXTRA_REGIONAL.search(title) and not REGIONAL_SUBJECT.search(title)
+            and (EXTRA_TRIGGER.search(title) or STRONG.search(title))):
+        return "extra_regional"
+    return ""
 
 
 def _title_score(title, summary=""):
@@ -577,6 +631,9 @@ def relevance_decision(title, source="", url="", summary="", label=""):
         return False, "generic"
     if ACCIDENT.search(t):
         return False, "accident"
+    reason = non_regional_reason(t)
+    if reason:
+        return False, reason
     exc = bool(EXCEPTION.search(t))
     if HARD_EXCLUDE.search(t) and not exc:
         return False, "hard_exclude"
@@ -608,28 +665,6 @@ def relevance_keep(title, source="", url="", summary="", label=""):
     return relevance_decision(title, source, url, summary, label)[0]
 
 
-def classify_theatre(title, desc):
-    """Theatre from the headline first. The summary is consulted only when the headline names no theatre but
-    does carry a region anchor or a market-transmission term, so a passing mention in a summary cannot move an
-    unrelated story. With no match the fallback is the Gulf theatre (the front end has no generic theatre),
-    or opec for an oil headline."""
-    best = classify_scored(title, "", THEATRES, "")
-    if not best and (STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title)):
-        best = classify_scored("", desc, THEATRES, "")
-    if best:
-        return best
-    return "opec" if re.search(r"\b(oil|crude|LNG|OPEC\+?|Brent)\b", title, re.I) else "gulf"
-
-
-def theatre_matched(title, desc=""):
-    """True when a theatre rule matched the headline (or, as classify_theatre allows, the summary). False means the
-    theatre is the Gulf fallback and must not count as Gulf exposure."""
-    if classify_scored(title, "", THEATRES, ""):
-        return True
-    return bool(classify_scored("", desc, THEATRES, "")) and bool(
-        STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title))
-
-
 def fetch(url, timeout=25):
     """Download a feed or page: public http(s) hosts only (also across redirects), size capped before and after decompression."""
     return fetch_bytes(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip, deflate",
@@ -651,11 +686,28 @@ def feed_snippet(title, *fields):
     return best[:400]
 
 
+def repair_feed(data):
+    """Parse a feed whose tail is broken (a truncated body or an unclosed CDATA section, as Khaleej Times sends) by
+    cutting it back to the last item that parses and closing the document. Raises ParseError when nothing is left."""
+    raw = bytes(data) if isinstance(data, (bytes, bytearray)) else str(data).encode("utf8")
+    for closing, end, tail in ((b"</item>", b"</item>", b"</channel></rss>"), (b"</entry>", b"</entry>", b"</feed>")):
+        cuts = [m.end() for m in re.finditer(re.escape(closing), raw)]
+        for cut in reversed(cuts[-60:]):
+            try:
+                return ET.fromstring(raw[:cut] + tail)
+            except ET.ParseError:
+                continue
+    raise ET.ParseError("feed is not well formed and cannot be cut back to a complete item")
+
+
 def parse(data):
     head = data[:4096].lower() if isinstance(data, (bytes, bytearray)) else str(data)[:4096].lower().encode()
     if b"<!doctype" in head or b"<!entity" in head:
         raise ValueError("DTD and entity declarations are not accepted in feeds")
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        root = repair_feed(data)
     if root.tag == "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
         ns = {"map": "http://www.sitemaps.org/schemas/sitemap/0.9",
               "n": "http://www.google.com/schemas/sitemap-news/0.9"}
@@ -804,14 +856,91 @@ def norm_src(src):
     return SRC_ALIAS.get(s, s)
 
 
-def classify_scored(title, desc, rules, default):
-    """Score rules with 3x weight on headline matches and 1x on description matches."""
-    best, best_score = default, 0
-    for name, rx in rules:
-        score = 3 * len(re.findall(rx, title, re.I)) + len(re.findall(rx, desc, re.I))
-        if score > best_score:
-            best, best_score = name, score
-    return best
+GN_SUFFIX = " (via Google News)"
+
+
+def outlet(source):
+    """The newsroom behind a source label: Google News suffix removed and spelling variants folded, so
+    "BBC News" and "BBC (via Google News)" are one outlet."""
+    s = str(source or "")
+    return norm_src(s[:-len(GN_SUFFIX)] if s.endswith(GN_SUFFIX) else s)
+
+
+# Google News decorates a publisher's headline with a leading country or topic ("Lebanon: ...") and trailing
+# section and outlet crumbs ("... - Region - World"). They are not part of the story and must not decide whether
+# two reports are the same article.
+GN_PREFIX = re.compile(r"^[A-Z][\w.'\u2019 ]{1,24}:\s+(?=\S+(?:\s+\S+){3,})")
+GN_CRUMB = re.compile(r"\s+[-\u2013\u2014|]\s+[^-\u2013\u2014|]{2,32}$")
+
+
+def headline_core(title):
+    """The headline as the publisher wrote it: Google News country prefix and trailing section crumbs removed."""
+    t = str(title or "").strip()
+    t = GN_PREFIX.sub("", t)
+    for _ in range(3):
+        stripped = GN_CRUMB.sub("", t)
+        # Keep a dash that is part of the sentence: the head must still read as a headline of its own.
+        if stripped == t or len(stripped.split()) < 4 or len(t) - len(stripped) > 34:
+            break
+        t = stripped
+    return t.strip()
+
+
+@lru_cache(maxsize=4096)
+def core_tokens(title):
+    return title_tokens(headline_core(title))
+
+
+# Google News throttles by request rate, and one run issues a few dozen searches. Priority searches go first so a
+# rate limit cuts the tail, not the Red Sea and oil searches; requests are spaced out; and slow or low-value searches
+# run on a longer cadence than the 15-minute workflow (matched by URL fragment, minutes between successful reads).
+GN_FIRST = ("UKMTO", "OPEC%2B")
+GN_CADENCE = (
+    ("site:imf.org", 240), ("site:crisisgroup.org", 180), ("site:breakingdefense.com", 90), ("site:mees.com", 120),
+    ("site:argusmedia.com", 60), ("PIF+OR+Mubadala", 60), ("site:972mag.com", 60),
+    ("site:wam.ae", 60), ("site:moroccoworldnews.com", 60), ("site:zawya.com", 30), ("site:lloydslist.com", 30),
+    ("Tadawul+OR", 30), ("site:arabianbusiness.com", 30), ("site:france24.com", 30), ("sanctioned+OR+designated", 30),
+    ("site:reliefweb.int", 60), ("site:sudantribune.com", 30), ("alarabiya.net", 30),
+)
+GN_SPACING = 1.5  # seconds between Google News requests, shared by the two aggregator workers
+
+
+class Pacer:
+    """Hands out request slots at least `spacing` seconds apart across threads."""
+
+    def __init__(self, spacing):
+        self.spacing, self.at, self.lock = spacing, 0.0, threading.Lock()
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            slot = max(now, self.at)
+            self.at = slot + self.spacing
+        if slot > now:
+            time.sleep(slot - now)
+
+
+GN_PACER = Pacer(GN_SPACING)
+
+
+def cadence_minutes(f):
+    """Minutes a healthy feed rests between reads; 0 means every run."""
+    return next((minutes for part, minutes in GN_CADENCE if part in f[1]), 0)
+
+
+def gn_priority(f):
+    return 0 if any(part in f[1] for part in GN_FIRST) else 2 if cadence_minutes(f) else 1
+
+
+def cadence_resting(health, now):
+    """Healthy feeds resting between reads at the start of a run. They are not failures and not part of the
+    run's coverage denominator."""
+    count = 0
+    for f in FEEDS:
+        h = health.get(feed_key(f)) or {}
+        nxt = to_utc(h.get("next"))
+        count += bool(cadence_minutes(f) and not h.get("fails") and nxt and nxt > now)
+    return count
 
 
 def feed_key(f):
@@ -831,7 +960,8 @@ def note_health(f, health, now, ok, error=""):
     h = health.get(k) or {}
     h["name"] = f[0] if f[0] != "GN" else "Google News: " + re.sub(r"%[0-9A-F]{2}|\+", " ", f[1].split("q=", 1)[-1])[:70].strip()
     if ok:
-        h.update({"fails": 0, "lastOk": iso(now), "next": None, "error": ""})
+        rest = cadence_minutes(f)
+        h.update({"fails": 0, "lastOk": iso(now), "next": iso(now + timedelta(minutes=rest)) if rest else None, "error": ""})
     else:
         fails = int(h.get("fails") or 0) + 1
         rest = 0 if fails < 2 else min(15 * 2 ** (fails - 2), 360)
@@ -847,6 +977,8 @@ def get(f, cache=None):
         value = cache.get(header)
         if value and re.fullmatch(r"[ -~]{1,160}", value):
             headers["If-None-Match" if header == "ETag" else "If-Modified-Since"] = value
+    if f[0] == "GN":
+        GN_PACER.wait()
     try:
         try:
             response = open_url(urllib.request.Request(f[1], headers=headers), timeout=15)
@@ -895,12 +1027,30 @@ REPORT_SECTION = re.compile(r"\s+\|\s+(?:summary|executive summary|introduction|
                             r"about the authors?|endnotes|notes|references|bibliography|annex\w*|appendix\w*|foreword|methodology)\s*$", re.I)
 
 
+SAME_ARTICLE = 0.5      # headline overlap at which a Google News copy is the direct item
+SAME_ARTICLE_HOURS = 48
+
+
 def prefer_direct(items, direct_ok):
-    """A working section feed does not imply complete publisher coverage."""
-    gn = " (via Google News)"
-    originals = {(x["source"], x["title"].casefold()) for x in items if x["source"] in direct_ok}
-    return [x for x in items if not (x["source"].endswith(gn) and
-            (x["source"][:-len(gn)], x["title"].casefold()) in originals)]
+    """A working section feed does not imply complete publisher coverage, so a Google News copy is dropped only
+    when the outlet's own feed carries the same article: same newsroom (spelling variants folded) and a headline
+    overlap of at least 0.5 once Google News prefixes and section crumbs are removed."""
+    originals = defaultdict(list)
+    ok = {outlet(name) for name in direct_ok}
+    for x in items:
+        if not x["source"].endswith(GN_SUFFIX) and outlet(x["source"]) in ok:
+            originals[outlet(x["source"])].append((core_tokens(x["title"]), to_utc(x.get("t") or x.get("publishedAt"))))
+    kept = []
+    for x in items:
+        copies = originals.get(outlet(x["source"])) if x["source"].endswith(GN_SUFFIX) else None
+        if copies:
+            toks, stamp = core_tokens(x["title"]), to_utc(x.get("t") or x.get("publishedAt"))
+            if any(toks and other and len(toks & other) / len(toks | other) >= SAME_ARTICLE
+                   and (not stamp or not when or abs((stamp - when).total_seconds()) <= SAME_ARTICLE_HOURS * 3600)
+                   for other, when in copies):
+                continue
+        kept.append(x)
+    return kept
 
 
 def collapse_report_sections(items):
@@ -929,9 +1079,10 @@ def publisher_entry(source, entry):
 
 
 def fetch_batch(active, caches, direct, aggregator):
-    """Isolate the shared provider and consume results in stable catalog order."""
+    """Isolate the shared provider and consume results in stable catalog order. Google News searches run with at
+    most the aggregator pool's workers, spaced apart, priority searches first."""
     tasks = {feed: direct.submit(get, feed, caches[feed]) for feed in active if feed[0] != "GN"}
-    shared = [feed for feed in active if feed[0] == "GN"]
+    shared = sorted((feed for feed in active if feed[0] == "GN"), key=gn_priority)
     failures = 0
     for offset in range(0, len(shared), 2):
         pair = shared[offset:offset+2]
@@ -1030,6 +1181,8 @@ def collect(now, health, background=None):
                 if not relevance_keep(title, src, it.get("link", ""), desc, lab):
                     continue
                 tg = report_tag(title, desc)
+                if tg == "Other" and outlet(src) in TOPIC_REQUIRED:
+                    continue
                 th = classify_theatre(title, desc)
                 items.append({
                     "t": iso(d),
@@ -1083,6 +1236,8 @@ SITE_OUTLETS = {
     "crisisgroup.org": {"Crisis Group"}, "mei.edu": {"Middle East Institute"}, "washingtoninstitute.org": {"The Washington Institute"},
     "agsi.org": {"AGSIW"}, "carnegieendowment.org": {"Carnegie Endowment"}, "ecfr.eu": {"ECFR"}, "chathamhouse.org": {"Chatham House"},
     "atlanticcouncil.org": {"Atlantic Council"},
+    "wam.ae": {"WAM", "Emirates News Agency"}, "spa.gov.sa": {"Saudi Press Agency"}, "qna.org.qa": {"QNA"},
+    "kuna.net.kw": {"KUNA"}, "reliefweb.int": {"ReliefWeb"},
 }
 
 
@@ -1114,13 +1269,15 @@ def group_stories(items, window_hours=36):
     """Group reports of the same event under one story id. The strongest report lists the other outlets
     under alsoReportedBy. Copies from the same outlet (repeats, or a Google News mirror of an article we
     already have directly) are dropped; every other outlet's report is kept intact."""
-    gn = " (via Google News)"
+    gn = GN_SUFFIX
     stories, out = [], []
     index = defaultdict(int)
     newest_first = sorted(items, key=lambda item: item["t"], reverse=True)
     for x in sorted(newest_first, key=grade_rank):
-        toks, t = title_tokens(x["title"]), to_utc(x["t"])
-        base = x["source"].replace(gn, "")
+        # A Google News copy is grouped on the publisher's own headline, without Google's prefix and crumbs.
+        ctoks = core_tokens(x["title"])
+        toks, t = (ctoks if x["source"].endswith(gn) else title_tokens(x["title"])), to_utc(x["t"])
+        base = outlet(x["source"])
         story, best = None, 0.0
         if len(toks) >= 3:
             # A Jaccard score of .45 requires at least two shared words for a 3+ word title.
@@ -1151,12 +1308,13 @@ def group_stories(items, window_hours=36):
                     story, best = st, sim
         if story and best >= 0.45:
             lead = story["lead"]
-            lead_base = lead["source"].replace(gn, "")
+            lead_base = outlet(lead["source"])
             # Only true copies are folded: the same outlet twice, or its Google News mirror. Other outlets'
             # reports stay as separate articles so the event view can count them as evidence.
             dup = any(b == base and (len(toks & m) / len(toks | m) >= 0.75 or
-                                     (src.endswith(gn) != x["source"].endswith(gn) and len(toks & m) / len(toks | m) >= 0.5))
-                      for m, b, src in zip(story["toks"], story["bases"], story["sources"]))
+                                     (src.endswith(gn) != x["source"].endswith(gn)
+                                      and max(len(toks & m) / len(toks | m), len(ctoks & cm) / len(ctoks | cm)) >= SAME_ARTICLE))
+                      for m, cm, b, src in zip(story["toks"], story["ctoks"], story["bases"], story["sources"]))
             also = lead.setdefault("alsoReportedBy", [])
             if base != lead_base and base not in also:
                 also.append(base)
@@ -1167,13 +1325,15 @@ def group_stories(items, window_hours=36):
             for word in toks:
                 index[word] |= 1 << story["pos"]
             story["titles"].append(x["title"])
-            story["toks"].append(toks); story["bases"].append(base); story["sources"].append(x["source"])
+            story["toks"].append(toks); story["ctoks"].append(ctoks)
+            story["bases"].append(base); story["sources"].append(x["source"])
             out.append(x)
             continue
         x["story"] = hashlib.sha1(canonical_url(x.get("url", "")).encode()).hexdigest()[:10]
         for word in toks:
             index[word] |= 1 << len(stories)
-        stories.append({"pos": len(stories), "titles": [x["title"]], "lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
+        stories.append({"pos": len(stories), "titles": [x["title"]], "lead": x, "t": t, "toks": [toks], "ctoks": [ctoks],
+                        "bases": [base], "sources": [x["source"]]})
         out.append(x)
     sizes = {}
     for x in out:
@@ -1942,7 +2102,13 @@ def event_tokens(title):
     return tokens
 
 
-def cluster_events(items, window_hours=30):
+SALIENT_DF = 12      # a term is rare when it appears in at most this many reports, or 4% of the batch
+SALIENT_THRESHOLD = 0.15
+# Region words, institutions and generic actors share too many unrelated stories to make a development.
+SALIENT_COMMON = frozenset("strait hormuz iran saudi crown prince king president minister leaders leader national day talks meeting oil prices price fed rate rates hits message receives says".split())
+
+
+def cluster_events(items, window_hours=48):
     """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
     same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country.
     A second pass joins clusters that the first pass split only because of the order it met the reports in."""
@@ -1952,6 +2118,15 @@ def cluster_events(items, window_hours=30):
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
         x["_kin"] = bool(kinetic.search(x.get("title", "")))
     idf = _idf_table(items)
+    doc_freq = defaultdict(int)
+    for x in items:
+        for token in x["_toks"]:
+            doc_freq[token] += 1
+    rare_limit = max(SALIENT_DF, len(items) / 25)
+
+    def rare(token):
+        return doc_freq[token] <= rare_limit
+
     masses = {x["_toks"]: sum(map(idf.__getitem__, x["_toks"])) for x in items}
     places = {t for t in idf if GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t)}
 
@@ -1973,12 +2148,18 @@ def cluster_events(items, window_hours=30):
         crew_match = ("crew" in shared and "struck" in shared and len(shared) >= 5
                       and any(word.startswith("crew-count-") for word in shared)
                       and bool(set(x.get("countries") or []) & set(m.get("countries") or [])))
-        if (not crew_match and sim < (0.24 if strict else 0.18)) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
+        same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
+        # Headlines that share two rare action or object terms (blockade, F-35) and a country read as one development
+        # even when the rest of the wording differs ("Iran moves to challenge US blockade" / "Iran vows to break US
+        # naval blockade"). The kinetic and incident checks below still apply.
+        salient = {t for t in distinctive - INCIDENT_COMMON - SALIENT_COMMON if rare(t) and t not in places}
+        salient_bridge = len(salient) >= 2 and bool(same_place)
+        floor = (0.2 if strict else SALIENT_THRESHOLD) if salient_bridge else 0.24 if strict else 0.18
+        if (not crew_match and sim < floor) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
             return 0.0
         if crew_match:
             return max(0.3, sim)
         same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
-        same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
         # The same actor acting in the same country in the same window is one development told in
         # different words ("Saudi air defences down Houthi drones over Riyadh" and "Coalition intercepts
         # two Houthi drones launched at Riyadh"), even across theatres.
@@ -1997,6 +2178,8 @@ def cluster_events(items, window_hours=30):
             threshold = min(threshold, 0.18)
         elif topic_bridge:
             threshold = min(threshold, 0.2)
+        if salient_bridge:
+            threshold = min(threshold, 0.2 if strict else SALIENT_THRESHOLD)
         if sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
             return sim
         return 0.0
@@ -2481,6 +2664,8 @@ def refresh_headlines():
             h.pop("validator", None)
     invalidate_missing_publishers(health, old)
     fresh_background = []
+    # Feeds on a longer cadence are not failures while they rest, so they leave the coverage denominator.
+    scheduled = len(FEEDS) - cadence_resting(health, now)
     new, reachable, attempted = collect(now, health, fresh_background)
     background = merge_background(fresh_background, previous.get("background") or [], now)
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
@@ -2489,7 +2674,7 @@ def refresh_headlines():
     unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated"}
                    for h in health.values())
     usable = max(0, reachable - unusable)
-    healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
+    healthy = attempted and usable * 2 >= attempted and usable * 4 >= scheduled
     checked = iso(datetime.now(timezone.utc))
     from reviewed_evidence import load_reviews, select_reviews
     try:
@@ -2509,8 +2694,8 @@ def refresh_headlines():
     deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
     # Freshness and provider availability are independent. Report both and
     # keep the last successful collection clock for a usable partial build.
-    coverage_status["partialSources"] = usable < len(FEEDS)
-    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < len(FEEDS) * 4)
+    coverage_status["partialSources"] = usable < scheduled
+    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < scheduled * 4)
     if healthy and coverage_status["providerDegraded"]:
         coverage_status["state"] = "partial"
     from news_evidence import SCHEMA, prepare, scoped_updates
@@ -2534,7 +2719,7 @@ def refresh_headlines():
     except (OSError, ValueError, TypeError, AttributeError):
         # A missing withdrawal map causes the reader to suppress derived guide text under an active hold.
         guide_withdrawals = None
-    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
+    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next") and h.get("fails"))
     unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
     feed = {
         "coverage": coverage_status,

@@ -164,7 +164,7 @@
     const notice=document.getElementById("followingNotice");
     const refresh=document.getElementById("followingRefresh");
     const eventActions=document.getElementById("eventFollowActions");
-    const watchLink=document.querySelector('[data-view="overview"] .section-nav [data-v="following"]');
+    const watchLink=document.getElementById("myLink");
     const countBadge=document.createElement("span");
     countBadge.className="following-count";
     countBadge.hidden=true;
@@ -174,6 +174,8 @@
     const expanded=new Set();
     const active=()=>location.hash.split("/")[0]==="#following";
     const savedTab=()=>location.hash.split("/")[1]==="saved";
+    const rulesTab=()=>location.hash.split("/")[1]==="rules";
+    const rulesPane=document.getElementById("followingRules");
     const own=(obj,key)=>Object.hasOwn(obj,key);
     ensureCss();
 
@@ -204,7 +206,7 @@
       ...Object.values(names.chokepoints).map(n=>[n,"Chokepoint"]),...names.sectors.map(n=>[n,"Sector"])]
       .map(([n,t])=>`<option value="${esc(n)}" label="${t}"></option>`).join("");
     function renderManager() {
-      manager.hidden=!active() || savedTab();
+      manager.hidden=!active() || savedTab() || rulesTab();
       if (manager.hidden) return;
       const w=window.MenaWatchlist.get();
       const chips=window.MenaWatchlist.groups.filter(g=>w[g].length).map(g=>`<div class="wl-group"><span class="wl-group-name">${window.MenaWatchlist.labels[g]}</span>
@@ -336,10 +338,12 @@
       else watchLink?.removeAttribute("aria-label");
       renderManager();
       if (!active()) return;
-      refresh.hidden=savedTab();
+      refresh.hidden=savedTab() || rulesTab();
+      if (rulesPane) rulesPane.hidden=!rulesTab();
+      main.hidden=rulesTab();
       refresh.disabled=refreshing;
       refresh.textContent=refreshing?"Refreshing…":"Refresh";
-      for (const [id,selected] of [["followingTopicsTab",!savedTab()],["followingSavedTab",savedTab()]]) {
+      for (const [id,selected] of [["followingTopicsTab",!savedTab() && !rulesTab()],["followingRulesTab",rulesTab()],["followingSavedTab",savedTab()]]) {
         const tab=document.getElementById(id);
         if (selected) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current");
       }
@@ -349,7 +353,9 @@
       const key=focused?.getAttribute("data-follow-reviewed") || focused?.getAttribute("data-follow-topic") ||
         focused?.getAttribute("data-follow-expand") || focused?.getAttribute("data-follow-remove");
       let html;
-      if (savedTab()) {
+      if (rulesTab()) {
+        html="";
+      } else if (savedTab()) {
         html=`<section class="card following-saved"><div class="pad">
           <h2>Saved briefings</h2>
           ${state.saved.length?`<ul class="following-events">${state.saved.map(row=>`<li class="following-saved-row">
@@ -391,7 +397,7 @@
     async function enter(force=false) {
       if (!active()) return;
       render();
-      if (savedTab() || refreshing) return;
+      if (savedTab() || rulesTab() || refreshing) return;
       refreshing=true;
       render();
       try { await (force ? situation.refresh() : situation.load()); }
