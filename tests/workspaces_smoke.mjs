@@ -44,13 +44,20 @@ try {
     }
     await page.goto(new URL('#scenarios',base).href);
     await page.locator('#scCases .case').first().waitFor();
-    const section=page.locator(".view:visible .analysis-nav select");
-    assert.equal(await section.locator("option").count(),7);
-    await section.selectOption("scorecards");
+    const tabs=page.locator(".view:visible .analysis-tabs a");
+    assert.equal(await tabs.count(),3);
+    assert.equal(await page.locator(".view:visible .analysis-nav select").count(),0);
+    assert.equal(await page.locator(".view:visible .analysis-subtabs a").count(),2);
+    await tabs.filter({hasText:"Risk"}).click();
+    await page.waitForURL("**/#theatres");
+    await page.waitForFunction(()=>document.querySelectorAll(".view:not([hidden]) .analysis-subtabs a").length===3);
+    await page.locator(".view:visible .analysis-subtabs a",{hasText:"Countries"}).click();
     await page.waitForURL("**/#scorecards");
+    await page.waitForSelector('[data-view=scorecards]:not([hidden])');
     await fits();
-    await section.selectOption("scenarios");
+    await page.locator(".view:visible .analysis-tabs a",{hasText:"Scenarios"}).click();
     await page.waitForURL("**/#scenarios");
+    await page.waitForSelector('[data-view=scenarios]:not([hidden])');
     await page.click("#scExtraCard summary");
     await page.waitForSelector("#scExtra table");
     await fits();

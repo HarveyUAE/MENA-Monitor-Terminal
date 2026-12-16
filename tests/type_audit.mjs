@@ -150,7 +150,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     }
     await page.addInitScript(() => { try { localStorage.setItem('color-scheme', 'light'); } catch {} });
     await page.goto(BASE + '#overview', { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor();
+    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
     await page.waitForTimeout(800);
 
     const audit = async (label, root) => {
