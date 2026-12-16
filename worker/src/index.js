@@ -537,11 +537,18 @@ const EVENT_FILLER = new RegExp(String.raw`\b(?:(?:to|will|set to|selected to|ch
 const CULTURE_NOISE = new RegExp(String.raw`\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|Grammys?|BAFTAs?|Emmys?|Cannes|Sundance|Venice Film|box office|(?:film|music|book|art) (?:festival|prize|award)s?|parkour)\b`, "i");
 const HUMAN_INTEREST_PERSON = new RegExp(String.raw`\b(?:expats?|expatriates?|(?:Indian|Filipino|Pakistani|Bangladeshi|Nepali|Nepalese|Sri Lankan|Kenyan|Ugandan|Ethiopian|British|Irish|American|Canadian|Australian|Russian)\s+(?:nurse|teacher|man|woman|girl|boy|student|tourist|driver|worker|housemaid|maid|doctor|engineer|national|couple|family))\b`, "i");
 const HUMAN_INTEREST_EVENT = new RegExp(String.raw`\b(?:found dead|dies|died|dead|death|wins?|won|jackpot|crowned|stranded|reunited|celebrates?|fined|jailed|goes missing|missing|rescued)\b`, "i");
+const SOUTH_SUDAN = new RegExp(String.raw`\b(?:south sudan\w*|Juba|SPLM(?:-IO)?|SPLA(?:-IO)?|Kiir|Machar)\b`, "ig");
 function nonRegionalReason(t) {
   const exc = EXCEPTION.test(t);
   if (!exc && CULTURE_NOISE.test(t)) return "culture";
   if (!exc && HUMAN_INTEREST_PERSON.test(t) && HUMAN_INTEREST_EVENT.test(t)) return "human_interest";
   if (EVENT_FILLER.test(t) && !CONFLICT_ACTOR.test(t)) return "event_filler";
+  if (SOUTH_SUDAN.test(t)) {
+    SOUTH_SUDAN.lastIndex = 0;
+    const rest = t.replace(SOUTH_SUDAN, " ");
+    if (!(STATE_ANCHOR.test(rest) || CITY_ANCHOR.test(rest) || GLOBAL_ENERGY.test(rest))) return "south_sudan";
+  }
+  SOUTH_SUDAN.lastIndex = 0;
   if (EXTRA_REGIONAL.test(t) && !REGIONAL_SUBJECT.test(t) && (EXTRA_TRIGGER.test(t) || STRONG.test(t))) return "extra_regional";
   return "";
 }

@@ -540,11 +540,13 @@ test("relevance: extra-regional statements, hosting filler, awards and expat hum
     ["Giant cats in Seoul and parkour in Gaza: photos of the day", "culture"],
     ["Two Documentaries About Iran Make Oscar Shortlist", "culture"],
     ["Saudi Arabia and UAE condemn terrorist attack in Pakistan", "extra_regional"],
+    ["Oyet's SPLM-IO faction slams UK sanctions, accuses London of sparing Kiir", "south_sudan"],
+    ["Juba floods displace thousands", "south_sudan"],
   ];
   for (const [title, why] of drop) assert.deepEqual(relevanceDecision(title, "Gulf News", "https://gulfnews.com/world/x"), [false, why], title);
   for (const title of ["Iran, Russia hold naval drills in Gulf of Oman", "Saudi Arabia, Pakistan sign defence pact", "Oil prices rise as Russia sanctions bite",
     "Saudi Arabia hosts emergency Arab summit on Gaza", "India to buy more Saudi oil", "Houthi attack on ship leaves Indian crew stranded off Hodeidah",
-    "Indian worker killed in Kuwait warehouse fire", "Tanker with Russian crew attacked off Fujairah"]) {
+    "Indian worker killed in Kuwait warehouse fire", "Tanker with Russian crew attacked off Fujairah", "Sudan and South Sudan agree oil transit deal"]) {
     assert.equal(relevanceDecision(title, "Gulf News", "https://gulfnews.com/world/x")[0], true, title);
   }
   const entry = title => ({title, link: "https://gulfnews.com/world/" + encodeURIComponent(title), desc: "", date: new Date().toUTCString()});

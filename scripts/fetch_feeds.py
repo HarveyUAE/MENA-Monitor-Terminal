@@ -44,33 +44,41 @@ FEEDS = [
     ("Jordan News", "https://www.jordannews.jo/rss", "regional", "C3"),
     ("Syria Direct", "https://syriadirect.org/feed/", "regional", "C3"),
     ("The Syrian Observer", "https://syrianobserver.com/feed", "regional", "C3"),
-    ("Palestine News Network", "https://english.pnn.ps/feed", "regional", "C3"),
+    ("Palestine News Network", "https://english.pnn.ps/feed", "regional", "C3", 168),
     ("IRNA", "https://en.irna.ir/rss", "state", "C3"),
     ("Mehr News", "https://en.mehrnews.com/rss", "state", "C3"),
     ("Yemen Online", "https://yemenonline.info/feed", "regional", "C3"),
     ("Sana'a Center", "https://sanaacenter.org/feed/", "analysis", "C3"),
+    # scripts/sample_news.py pins these two in its publisher panel, so they stay listed. +972 answers 403 to our requests
+    # (its Google News site: search below is the working path) and The Public Source rarely names the region in a title.
     ("+972 Magazine", "https://www.972mag.com/feed/", "analysis", "C3"),
     ("The Public Source", "https://thepublicsource.org/feed/", "analysis", "C3"),
     ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
     ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
     ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
-    ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsheadlines.aspx", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3"),
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/economics/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/business/news.rss", "global", "B2"),
     ("BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"),
-    ("BBC News", "https://feeds.bbci.co.uk/news/business/rss.xml", "global", "B2"),
     ("Financial Times", "https://www.ft.com/middle-east-north-africa?format=rss", "global", "B2"),
     ("Financial Times", "https://www.ft.com/world/mideast?format=rss", "global", "B2"),
-    ("France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"),
     ("Semafor", "https://www.semafor.com/rss.xml", "global", "B3"),
     ("Al-Monitor", "https://www.al-monitor.com/rss", "regional", "B3"),
     ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"),
     ("Amwaj.media", "https://amwaj.media/rss", "regional", "B3"),
     ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
     ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
+    ("Sudans Post", "https://www.sudanspost.com/feed/", "regional", "C3"),
+    # Partisan: Palestinian-leaning commentary and news, graded and labelled like the other partisan outlets.
+    ("Middle East Monitor", "https://www.middleeastmonitor.com/feed/", "partisan", "C3"),
+    # ReliefWeb (UN OCHA) humanitarian updates per country. The advanced-search form ignores the country filter, so each
+    # feed uses the legacy-river country path, checked against the channel title. Kept a week, one request an hour.
+    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/sdn", "official", "B2", 168),
+    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/yem", "official", "B2", 168),
+    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/syr", "official", "B2", 168),
+    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/pse", "official", "B2", 168),
+    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/lbn", "official", "B2", 168),
+    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/lby", "official", "B2", 168),
     ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
     ("Kurdistan24", "https://www.kurdistan24.net/en/rss.xml", "regional", "C3"),
     ("IranWire", "https://iranwire.com/en/feed/", "partisan", "C3"),
@@ -81,8 +89,6 @@ FEEDS = [
     ("Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=economy", "state", "C3"),
     ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"),
     ("The Africa Report", "https://www.theafricareport.com/feed/", "regional", "B3"),
-    ("MEED", "https://www.meed.com/countries/algeria/rss/feed", "business", "B3", 168),
-    ("MEED", "https://www.meed.com/countries/north-africa/morocco/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/gcc/saudi-arabia/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/gcc/uae/rss/feed", "business", "B3", 168),
     # Gulf News stays a trusted B3 source. Its section feeds drop lifestyle, sport and technology at source;
@@ -103,7 +109,6 @@ FEEDS = [
     ("EnterpriseAM Egypt", "https://enterpriseam.com/egypt/feed/", "business", "B3"),
     ("EnterpriseAM UAE", "https://enterpriseam.com/uae/feed/", "business", "B3"),
     ("EnterpriseAM KSA", "https://enterpriseam.com/ksa/feed/", "business", "B3"),
-    ("Arabian Business", "https://www.arabianbusiness.com/feed", "business", "C3"),
     ("OilPrice", "https://oilprice.com/rss/main", "business", "C3"),
     ("Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"),
     ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/category/shipping-news/oil-energy/feed/", "business", "C3"),
@@ -114,20 +119,19 @@ FEEDS = [
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
+    ("GN", G + "site:khaleejtimes.com+when:1d", "aggregator", None),  # fallback for Khaleej Times
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
-    ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
-    ("GN", G + "site:mees.com+when:7d", "aggregator", None),
+    ("GN", G + "site:spglobal.com+(Hormuz+OR+OPEC+OR+Gulf+OR+Saudi+OR+Iran+OR+Qatar+OR+UAE+OR+Iraq+OR+Kuwait)+when:2d", "aggregator", None),
+    ("GN", G + "site:mees.com+when:7d", "aggregator", None, 168),
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
     # --- Official and international bodies (primary sources) ---
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
-    ("OFSI", "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom", "official", "A1"),
     ("Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"),
     ("Gulf Times", "https://www.gulf-times.com/rssFeed/2", "regional", "C3"),
     ("Enab Baladi", "https://english.enabbaladi.net/feed/", "regional", "C3"),
     ("Atlantic Council", "https://www.atlanticcouncil.org/category/blogs/menasource/feed/", "analysis", "B3"),
     ("Crisis Group", "https://www.crisisgroup.org/rss.xml", "analysis", "B2"),
-    ("CSIS", "https://www.csis.org/rss.xml", "analysis", "B3"),
     ("The Cairo Review", "https://www.thecairoreview.com/feed/", "analysis", "B3"),
     # Verified, publisher-operated English RSS feeds for policy, political economy
     # and geopolitical analysis. They are labelled analysis rather than reporting.
@@ -138,11 +142,9 @@ FEEDS = [
     ("Responsible Statecraft", "https://responsiblestatecraft.org/feeds/feed.rss", "analysis", "C3"),
     ("War on the Rocks", "https://warontherocks.com/feed/", "analysis", "C3"),
     ("The Diplomat", "https://thediplomat.com/feed/", "analysis", "C3"),
-    ("GN", G + "(site:home.treasury.gov+OR+site:ofac.treasury.gov)+(Iran+OR+Houthi+OR+Hezbollah+OR+Hamas+OR+IRGC+OR+Syria+OR+Iraq+OR+Yemen+OR+UAE+OR+Lebanon+OR+Sudan)+when:7d", "aggregator", None, 168),
     ("GN", G + "site:imf.org+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None, 336),
     # --- Economic statecraft, trade and cross-border capital ---
     ("GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI+OR+%22asset+freeze%22)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+Sudan+OR+UAE+OR+Dubai)+when:1d", "aggregator", None),
-    ("GN", G + "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:2d", "aggregator", None),
     # --- Shipping, energy, Gulf money ---
     ("GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22+OR+Suez)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+seized+OR+attack)+when:1d", "aggregator", None),
     ("GN", G + "(OPEC%2B+OR+%22OPEC+Plus%22+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+%22Gulf+LNG%22)+when:1d", "aggregator", None),
@@ -152,6 +154,12 @@ FEEDS = [
     # --- Country depth: national outlets the direct feeds miss ---
     # Khaleej Times and Saudi Gazette now come direct. Al Arabiya English stays on Google News (no direct feed
     # is fetched). Zawya has no feed, so it gets its own query and the strictest relevance threshold.
+    # Outlets whose own feed blocks or breaks our requests, read through Google News site: searches instead.
+    ("GN", G + "site:972mag.com+when:3d", "analysis", None),
+    ("GN", G + "site:arabianbusiness.com+when:2d", "aggregator", None),
+    ("GN", G + "site:france24.com/en+(Iran+OR+Israel+OR+Gaza+OR+Lebanon+OR+Syria+OR+Yemen+OR+Iraq+OR+Gulf+OR+%22Middle+East%22)+when:1d", "aggregator", None),
+    # State news agencies: official statements, so they stay labelled state and must clear the strictest threshold.
+    ("GN", G + "(site:wam.ae+OR+site:spa.gov.sa+OR+site:qna.org.qa+OR+site:kuna.net.kw)+when:2d", "aggregator", None),
     ("GN", G + "site:english.alarabiya.net+when:1d", "aggregator", None),
     ("GN", G + "site:zawya.com+(sukuk+OR+%22central+bank%22+OR+IPO+OR+Tadawul+OR+ADX+OR+DFM+OR+sanctions+OR+oil)+when:1d", "aggregator", None),
     ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
@@ -165,6 +173,7 @@ FEEDS = [
 # while it works the outlet's Google News copies are dropped, so readers land on the publisher's own link.
 GN_FALLBACK = {
     G + "site:arabnews.com+when:1d": "Arab News",
+    G + "site:khaleejtimes.com+when:1d": "Khaleej Times",
 }
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
@@ -212,7 +221,7 @@ RELIABLE = {
     "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
     "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
     "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
-    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
+    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3", "France 24": "B3",
     "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "IMF": "A2", "UN News": "A2",
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
@@ -221,7 +230,7 @@ SRC_ALIAS = {
     "Crude Oil Prices Today | OilPrice.com": "OilPrice",
     "www.thenationalnews.com": "The National",
     "Al Jazeera": "Al Jazeera English",
-    "www.mees.com": "MEES",
+    "www.mees.com": "MEES", "mees.com": "MEES",
     "ASHARQ AL-AWSAT English": "Asharq Al-Awsat",
     "Times of Israel": "The Times of Israel",
     "Associated Press": "AP News",
@@ -263,17 +272,20 @@ SRC_ALIAS = {
     "newarab.com": "The New Arab",
     "972mag.com": "+972 Magazine", "Arabian Business": "Arabian Business",
     "arabianbusiness.com": "Arabian Business", "middleeastmonitor.com": "Middle East Monitor", "sudanspost.com": "Sudans Post",
+    "wam.ae": "WAM", "spa.gov.sa": "Saudi Press Agency", "وكالة الأنباء السعودية": "Saudi Press Agency",
+    "qna.org.qa": "QNA", "كونا": "KUNA", "kuna.net.kw": "KUNA", "Kuwait News Agency": "KUNA", "Kuwait News Agency (KUNA)": "KUNA",
 }
 STATE = {
     "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Mehr News", "Tasnim News Agency",
-    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency",
+    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency", "KUNA",
 }
-PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co"}
+PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co", "Middle East Monitor"}
 # Outlets whose headlines are mostly press releases, protocol and trade-press filler. They must clear a higher
 # relevance score (4 instead of 3). Gulf News and Khaleej Times are trusted and keep the default: their
 # noise is removed by section feeds and URL-path rules instead.
 STRICTEST = {"Gulf Times", "The Peninsula", "Daily News Egypt", "Hellenic Shipping News", "Splash247",
-             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya"}
+             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya",
+             "Saudi Press Agency", "QNA", "KUNA"}
 
 BLOCKED_SRC = re.compile(
     r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun|livetube\.tv|debuglies\.com|Cineuropa|Kursiv Media|WGAL|ABC27)\b|巴士的報|联合早报",
@@ -565,6 +577,11 @@ HUMAN_INTEREST_EVENT = re.compile(
     r"goes missing|missing|rescued)\b", re.I)
 
 
+# South Sudan is not part of the monitored region: Sudans Post and other outlets cover Juba politics, which the
+# "Sudan" anchors would otherwise pass as the Sudan theatre.
+SOUTH_SUDAN = re.compile(r"\b(?:south sudan\w*|Juba|SPLM(?:-IO)?|SPLA(?:-IO)?|Kiir|Machar)\b", re.I)
+
+
 def non_regional_reason(title):
     """Why a headline is not MENA news even though it names a Gulf or regional state, or "" when it may stay."""
     exc = EXCEPTION.search(title)
@@ -574,6 +591,10 @@ def non_regional_reason(title):
         return "human_interest"
     if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
         return "event_filler"
+    if SOUTH_SUDAN.search(title):
+        rest = SOUTH_SUDAN.sub(" ", title)
+        if not (STATE_ANCHOR.search(rest) or CITY_ANCHOR.search(rest) or GLOBAL_ENERGY.search(rest)):
+            return "south_sudan"
     if (EXTRA_REGIONAL.search(title) and not REGIONAL_SUBJECT.search(title)
             and (EXTRA_TRIGGER.search(title) or STRONG.search(title))):
         return "extra_regional"
@@ -670,11 +691,28 @@ def feed_snippet(title, *fields):
     return best[:400]
 
 
+def repair_feed(data):
+    """Parse a feed whose tail is broken (a truncated body or an unclosed CDATA section, as Khaleej Times sends) by
+    cutting it back to the last item that parses and closing the document. Raises ParseError when nothing is left."""
+    raw = bytes(data) if isinstance(data, (bytes, bytearray)) else str(data).encode("utf8")
+    for closing, end, tail in ((b"</item>", b"</item>", b"</channel></rss>"), (b"</entry>", b"</entry>", b"</feed>")):
+        cuts = [m.end() for m in re.finditer(re.escape(closing), raw)]
+        for cut in reversed(cuts[-60:]):
+            try:
+                return ET.fromstring(raw[:cut] + tail)
+            except ET.ParseError:
+                continue
+    raise ET.ParseError("feed is not well formed and cannot be cut back to a complete item")
+
+
 def parse(data):
     head = data[:4096].lower() if isinstance(data, (bytes, bytearray)) else str(data)[:4096].lower().encode()
     if b"<!doctype" in head or b"<!entity" in head:
         raise ValueError("DTD and entity declarations are not accepted in feeds")
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        root = repair_feed(data)
     if root.tag == "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
         ns = {"map": "http://www.sitemaps.org/schemas/sitemap/0.9",
               "n": "http://www.google.com/schemas/sitemap-news/0.9"}
@@ -1145,6 +1183,8 @@ SITE_OUTLETS = {
     "crisisgroup.org": {"Crisis Group"}, "mei.edu": {"Middle East Institute"}, "washingtoninstitute.org": {"The Washington Institute"},
     "agsi.org": {"AGSIW"}, "carnegieendowment.org": {"Carnegie Endowment"}, "ecfr.eu": {"ECFR"}, "chathamhouse.org": {"Chatham House"},
     "atlanticcouncil.org": {"Atlantic Council"},
+    "wam.ae": {"WAM", "Emirates News Agency"}, "spa.gov.sa": {"Saudi Press Agency"}, "qna.org.qa": {"QNA"},
+    "kuna.net.kw": {"KUNA"},
 }
 
 

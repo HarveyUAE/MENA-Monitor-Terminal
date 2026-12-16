@@ -222,6 +222,7 @@ EXTRA_REGIONAL_DROP = [
     "Giant cats in Seoul and parkour in Gaza: photos of the day",
     "Two Documentaries About Iran Make Oscar Shortlist",
     "Saudi Arabia and UAE condemn terrorist attack in Pakistan",
+    "Oyet's SPLM-IO faction slams UK sanctions, accuses London of sparing Kiir",
 ]
 EXTRA_REGIONAL_KEEP = [
     "Iran, Russia hold naval drills in Gulf of Oman",
@@ -232,6 +233,7 @@ EXTRA_REGIONAL_KEEP = [
     "Houthi attack on ship leaves Indian crew stranded off Hodeidah",
     "Indian worker killed in Kuwait warehouse fire",
     "Tanker with Russian crew attacked off Fujairah",
+    "Sudan and South Sudan agree oil transit deal",
 ]
 
 
@@ -249,6 +251,7 @@ class ExtraRegional(unittest.TestCase):
                                 F.relevance_decision(title, "Gulf News"))
 
     def test_the_reason_is_reported(self):
+        self.assertEqual(F.relevance_decision("Juba floods displace thousands")[1], "south_sudan")
         self.assertEqual(F.relevance_decision("Qatar strongly condemns attack in Pakistan")[1], "extra_regional")
         self.assertEqual(F.relevance_decision("Saudi Arabia to host G20 in 2030")[1], "event_filler")
         self.assertEqual(F.relevance_decision("Indian expat nurse found dead in Oman")[1], "human_interest")
@@ -270,6 +273,32 @@ class ExtraRegional(unittest.TestCase):
         self.assertEqual(kept, [])
 
 
+class BrokenFeeds(unittest.TestCase):
+    ITEM = ("<item><title>{0}</title><link>https://www.khaleejtimes.com/{0}</link>"
+            "<pubDate>Tue, 15 Dec 2026 10:00:00 +0000</pubDate><description><![CDATA[{1}]]></description></item>")
+
+    def test_an_unclosed_cdata_section_keeps_the_complete_items_before_it(self):
+        body = ("<?xml version='1.0'?><rss version='2.0'><channel>" + self.ITEM.format("one", "Iran talks") +
+                self.ITEM.format("two", "Hormuz tanker") +
+                "<item><title>three</title><link>https://www.khaleejtimes.com/three</link>"
+                "<description><![CDATA[Gulf banks <p>text without a closing marker</description></item>"
+                "<item><title>four</title></item>").encode()
+        with self.assertRaises(F.ET.ParseError):
+            F.ET.fromstring(body)
+        self.assertEqual([r["title"] for r in F.parse(body)], ["one", "two"])
+
+    def test_a_truncated_atom_feed_is_cut_back_too(self):
+        body = (b"<feed xmlns='http://www.w3.org/2005/Atom'><entry><title>a</title><link href='https://x.example/a'/>"
+                b"<published>2026-12-15T10:00:00Z</published></entry><entry><title>b</ti")
+        self.assertEqual([r["title"] for r in F.parse(body)], ["a"])
+
+    def test_garbage_and_dtd_feeds_still_fail(self):
+        with self.assertRaises(F.ET.ParseError):
+            F.parse(b"<html><body>Just a moment...</body>")
+        with self.assertRaises(ValueError):
+            F.parse(b"<!DOCTYPE rss [<!ENTITY x 'y'>]><rss><channel></channel></rss>")
+
+
 class FeedConfig(unittest.TestCase):
     def test_gulf_news_is_kept_through_section_feeds(self):
         urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}
@@ -286,7 +315,8 @@ class FeedConfig(unittest.TestCase):
 
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
         direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
-                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source"}
+                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
+                       "Sudans Post", "ReliefWeb", "Middle East Monitor"}
         self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
