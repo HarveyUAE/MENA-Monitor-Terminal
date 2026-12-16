@@ -114,11 +114,8 @@
 
   /* ---------- time ---------- */
   const dxb = (t, o) => new Date(t).toLocaleString("en-GB", {timeZone: "Asia/Dubai", hour12: false, ...o});
-  const timeCell = r => {
-    const now = Date.now(), same = dxb(r.t, {day: "numeric", month: "numeric"}) === dxb(now, {day: "numeric", month: "numeric"});
-    if (r.dateOnly) return dxb(r.t, {day: "numeric", month: "short"});
-    return same ? dxb(r.t, {hour: "2-digit", minute: "2-digit"}) : dxb(r.t, {day: "numeric", month: "short"}) + " " + dxb(r.t, {hour: "2-digit", minute: "2-digit"});
-  };
+  // Rows sit under a day header, so the cell shows only the time (or a dash for date-only items).
+  const timeCell = r => r.dateOnly ? "\u2014" : dxb(r.t, {hour: "2-digit", minute: "2-digit"});
   const dateLabel = t => dxb(t, {day: "numeric", month: "short"});
 
   /* ---------- header ---------- */
@@ -187,7 +184,7 @@
     const open = state.open.has(r.key);
     const tag = `<span class="desk-tag" data-type="${r.type}">${TYPE_LABEL[r.type]}</span>`;
     const grade = r.grade ? `<span class="desk-grade mono" title="Source grade">${esc(r.grade)}</span>` : `<span class="desk-grade"></span>`;
-    const n = r.n ? `<span class="desk-n mono" title="${r.n} source${r.n === 1 ? "" : "s"}">${r.n} src</span>` : `<span class="desk-n"></span>`;
+    const n = r.n > 1 ? `<span class="desk-n mono" title="${r.n} source${r.n === 1 ? "" : "s"}">${r.n} src</span>` : `<span class="desk-n"></span>`;
     const act = r.sit ? "sit" : r.type === "wire" ? "wire" : r.type === "osint" ? "osint" : "";
     const title = act ? `<button type="button" class="desk-ttl" data-act="${act}" data-key="${esc(r.key)}" aria-expanded="${r.sit ? open : "false"}">${esc(r.title)}</button>` : `<span class="desk-ttl static">${esc(r.title)}</span>`;
     const detail = r.sit && open ? sitDetail(r.sit) : "";
