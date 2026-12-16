@@ -30,6 +30,20 @@ try{
     }
     await page.click('#jumpCompare');
     await page.waitForSelector('#cmpT:focus');
+    await page.click('#cmpEconomy');
+    await page.waitForURL('**/#countries/compare/KW,BH');
+    const selected=page.locator('#cty [data-goc]');
+    await page.waitForSelector('#cty [data-goc=BH]');
+    assert.deepEqual(await selected.evaluateAll(items=>items.map(el=>el.dataset.goc)),['KW','BH']);
+    assert.equal(await page.inputValue('#countryMode'),'economy');
+    await fits();
+    await page.reload();
+    await page.waitForSelector('#cty [data-goc=BH]');
+    assert.equal(await selected.count(),2);
+    await page.click('#allCountries');
+    await page.waitForURL('**/#countries');
+    assert.equal(await selected.count(),20);
+    await page.goto(new URL('#scorecards',base).href);
     await page.click('#toExposure');
     await page.waitForSelector('.ex-table tbody tr');
     assert.deepEqual(await page.locator('.ex-table td.n').allInnerTexts(),expected);

@@ -198,3 +198,9 @@ html.term [data-market] #marketIndices .scroll,html.term [data-market] .market-p
  html.term [data-market] .market-rows .step {display:inline-block}
  html.term [data-market] .market-rows .market-name {max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+html.term #blocs[hidden],html.term .ch .tools:has(#jumpCompare)[hidden]{display:none}
+html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
+#compareHint{font-size:12px}
+@media(max-width:760px){
+ html.term #countryMatrix {max-block-size:none}
+}

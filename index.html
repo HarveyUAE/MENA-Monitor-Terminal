@@ -624,7 +624,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216a">
-<link rel="stylesheet" href="workspace.css?v=4">
+<link rel="stylesheet" href="workspace.css?v=5">
 </head>
 <body>
 
@@ -944,11 +944,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="workspace-title"><h1 tabindex="-1">Country risk</h1><span class="assessment-date" id="scoreDate"></span></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
   <div class="grid">
-    <div class="card c7"><div class="ch"><h2>Risk scores</h2>
+    <div class="card c7"><div class="ch"><h2>Risk scores</h2><span class="mute" id="compareHint">Select up to 4</span>
       <select class="btn sm" id="heatDimension" aria-label="Risk dimension"><option value="all">All dimensions</option></select>
       <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"></table><div class="scale"><span>Low</span><i style="background:color-mix(in srgb,var(--lv1) 30%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--lv2) 32%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--lv3) 34%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--lv4) 34%,var(--panel))"></i><i style="background:var(--lv5)"></i><span>Severe (overall 8+ shown solid)</span></div></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
-    <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
+    <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
 <div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),26px);padding:1px 24px 1px 8px"></select><a class="more" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scoreKac"></ul></div>
@@ -1225,12 +1225,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="countries" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
   </header>
   <div class="country-controls">
     <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
     <select class="btn sm" id="countryMode" aria-label="Compare indicators"><option value="structure">Structure</option><option value="economy">Economy</option></select>
     <select class="btn sm" id="countrySort" aria-label="Sort countries"><option value="region">By region</option><option value="name">Name A–Z</option><option value="risk">Highest risk</option><option value="fiscal">Highest breakeven</option></select>
+    <a id="allCountries" href="#countries" class="btn sm" hidden>All countries</a>
     <span id="countryCount" role="status"></span>
     <button class="btn sm" id="countryReset" hidden>Reset</button>
   </div>
@@ -1683,6 +1684,7 @@ function route(){
   else if(dialog?.id==="exportDialog")closeExport();
   const parts=location.hash.slice(1).split("/");document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);document.documentElement.removeAttribute("data-boot-view");markNav();$("deskMenu").open=false;$("myMenu").open=false;
   if(v==="markets")showMarketSection(parts);
+  if(v==="countries")showCountrySection(parts);
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
   if(v==="wires" && parts[1]==="saved") {if(!position)resetNewsFilters();ntriage="saved";renderNews({reset:!position})}
@@ -2961,9 +2963,12 @@ function drawRadar(el,series,avg){const W=el.clientWidth,H=el.clientHeight;if(!W
 const CMPC=["#0a6f7a","#c8312f","#7a4fd1","#e0a21b"];
 function renderCompare(){
   $("jumpCompare").disabled=cmpSel.length<2;
-  $("jumpCompare").textContent=cmpSel.length?"Compare "+cmpSel.length+" / 4":"Compare up to 4";
+  $("jumpCompare").parentElement.hidden=!cmpSel.length;
+  $("compareHint").hidden=!!cmpSel.length;
+  $("jumpCompare").textContent=cmpSel.length===1?"Select one more":"Compare "+cmpSel.length;
   $("toExposure").disabled=!cmpSel.length||!window.MenaExposure;
   const cs=arr(score?.countries);const sel=cmpSel.map(id=>cs.find(c=>c.id===id)).filter(Boolean);$("cmpCard").hidden=sel.length<2;if(sel.length<2)return;const D=dims();$("cmpT").textContent="Comparison: "+sel.map(c=>c.name).join(" vs ");
+  $("cmpEconomy").href="#countries/compare/"+sel.map(c=>c.id).join(",");
   drawRadar($("cmpRadar"),sel.map((c,i)=>({c,col:CMPC[i],w:2.5})));
   $("cmpTable").innerHTML=`<thead><tr><th>Dimension</th>${sel.map((c,i)=>`<th style="color:${CMPC[i]}">${esc(c.name)}</th>`).join("")}<th>Spread</th></tr></thead><tbody>${[...D,"overall"].map(k=>{const v=sel.map(c=>k==="overall"?+overall(c).toFixed(1):Number(c[k]));const mx=Math.max(...v),mn=Math.min(...v);return `<tr><td><b>${k==="overall"?"Overall":DN[k]||k}</b></td>${v.map(x=>`<td style="${x===mx&&mx!==mn?"font-weight:var(--fw-bold,650);color:var(--bad)":""}">${esc(x)}</td>`).join("")}<td>${(mx-mn).toFixed(1)}</td></tr>`}).join("")}</tbody>`}
 function drawScoreHist(){const box=$("scoreHistBox");if(!score)return;const h=arr(score.history),cs=arr(score.countries);if(h.length<3){box.innerHTML=`<div class="pad"><p>Tracking since ${esc(fmtD(h[0]?.d||""))}. The trend chart appears after three weekly assessments; current overall scores are in the heatmap.</p></div>`;return}
@@ -4031,6 +4036,22 @@ const C=[["UAE","GCC","Oil and gas exporter","AED pegged to USD (3.6725)",1,"ADI
 const CID={"UAE":"AE","Saudi Arabia":"SA","Qatar":"QA","Kuwait":"KW","Oman":"OM","Bahrain":"BH","Iran":"IR","Iraq":"IQ","Egypt":"EG","Israel":"IL","Jordan":"JO","Lebanon":"LB","Turkey":"TR","Syria":"SY","Yemen":"YE","Libya":"LY","Sudan":"SD","Algeria":"DZ","Morocco":"MA","Tunisia":"TN"};
 let bloc="All";const blocs=["All","GCC","Gulf","Levant","North Africa","Horn"];
 const countryIndicators=[["GDP growth 2026","gdp2026"],["Inflation","inflation"],["Reserves","reserves"],["Public debt","debt"]];
+let countrySelection=[];
+function showCountrySection(parts){
+  const previous=countrySelection.join(",");
+  const ids=[...new Set((parts[2]||"").split(",").filter(id=>Object.values(CID).includes(id)))];
+  countrySelection=parts[1]==="compare"&&ids.length>=2&&ids.length<=4?ids:[];
+  const comparing=countrySelection.length>0;
+  $("countryHeading").textContent=comparing?countrySelection.map(id=>CNAME[id]||id).join(" · "):"Compare countries";
+  if(comparing&&previous!==countrySelection.join(","))$("countryMode").value="economy";
+  if(!comparing&&previous){
+    bloc="All";$("countryQuery").value="";
+    $("countrySort").value="region";$("countryMode").value="structure";
+  }
+  for(const id of ["countryQuery","countrySort","blocs"])$(id).hidden=comparing;
+  $("allCountries").hidden=!comparing;
+  updateCountries();
+}
 function renderC(){
   const query=$("countryQuery").value.trim().toLowerCase(),sort=$("countrySort").value;
   const economy=$("countryMode").value==="economy";
@@ -4039,12 +4060,13 @@ function renderC(){
   const rows=C.map(c=>{
     const id=CID[c[0]],sc=arr(score?.countries).find(x=>x.id===id);
     return {c,id,risk:sc?overall(sc):null,be:citedBreakeven(id),profile:profiles[id]};
-  }).filter(({c,id,profile})=>(bloc==="All"||c[1]===bloc)&&[id,c[0],profile?.name,CNAME[id],c[3]].join(" ").toLowerCase().includes(query));
-  if(sort==="name")rows.sort((a,b)=>a.c[0].localeCompare(b.c[0]));
-  if(sort==="risk")rows.sort((a,b)=>(b.risk??-1)-(a.risk??-1));
-  if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
-  $("countryCount").textContent=rows.length+" of "+C.length;
-  $("countryReset").hidden=!query&&bloc==="All"&&sort==="region"&&!economy;
+  }).filter(({c,id,profile})=>countrySelection.length?countrySelection.includes(id):(bloc==="All"||c[1]===bloc)&&[id,c[0],profile?.name,CNAME[id],c[3]].join(" ").toLowerCase().includes(query));
+  if(countrySelection.length)rows.sort((a,b)=>countrySelection.indexOf(a.id)-countrySelection.indexOf(b.id));
+  else if(sort==="name")rows.sort((a,b)=>a.c[0].localeCompare(b.c[0]));
+  else if(sort==="risk")rows.sort((a,b)=>(b.risk??-1)-(a.risk??-1));
+  else if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
+  $("countryCount").textContent=countrySelection.length?rows.length+" selected":rows.length+" of "+C.length;
+  $("countryReset").hidden=countrySelection.length>0||!query&&bloc==="All"&&sort==="region"&&!economy;
   const headers=["Country","Risk / 10","Fiscal breakeven",...(economy?[...countryIndicators.map(([label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
   $("countryHead").innerHTML="<tr>"+headers.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr>";
   $("cty").innerHTML=rows.map(({c,id,risk,be,profile})=>{
