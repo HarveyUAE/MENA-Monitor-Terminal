@@ -78,7 +78,7 @@ def test_card_shape_and_limits():
     assert entry["severity"] == 4 and entry["theatre"] == "redsea" and len(entry["headline"]) <= 90
     assert len(entry["what"]["text"]) <= 240 and len(entry["watch"]["text"]) <= 160
     assert {s["id"] for s in entry["sources"]} == set(entry["what"]["refs"])
-    assert set(entry["sources"][0]) == {"id", "publisher", "url", "t"}
+    assert set(entry["sources"][0]) == {"id", "publisher", "title", "url", "t"}
 
 
 def test_unchanged_evidence_is_skipped_and_changed_evidence_is_redrafted():
@@ -201,3 +201,30 @@ def sources_for_prompt():
 
 def test_desk_note_with_nothing_to_add():
     assert desk_note({"bottomLine": "x"}) == {"bottomLine": "x", "judgments": [], "watch": [], "refs": []}
+
+
+def test_card_sources_carry_titles_and_a_held_title_mirror_is_withdrawn(tmp_path):
+    from fetch_feeds import Holds, title_key
+    store, written, _, _ = update_story_cards(feed(), {}, Models(), NOW, 12)
+    entry = store["entries"]["top"]
+    assert written and all(s["title"] for s in entry["sources"])
+    mirror = entry["sources"][0]["title"]
+    # A Google News mirror has a different URL but the same headline: the title hold must withdraw the card.
+    holds = Holds({"https://held.example/other"}, {title_key(mirror + " - Google News")})
+    kept, *_ = update_story_cards({"events": [], "items": []}, store, Models(), NOW, 5, holds=holds)
+    assert "top" not in kept["entries"]
+    (tmp_path / "ai-stories.json").write_text(json.dumps(store))
+    assert ai_drafts.withdraw_held_drafts(tmp_path, holds) == ["ai-stories.json"]
+    assert "top" not in json.loads((tmp_path / "ai-stories.json").read_text())["entries"]
+
+
+def test_failed_regeneration_drops_the_old_card():
+    models = Models()
+    store, *_ = update_story_cards(feed(), {}, models, NOW, 12)
+    assert "top" in store["entries"]
+    changed = feed()
+    changed["items"].append(item("top", 3, "Arab News", "Houthis claim new strike"))
+    bad = Models(reply="not json")
+    store2, written, needed, failures = update_story_cards(changed, store, bad, NOW + timedelta(hours=1), 12)
+    assert needed == 1 and written == 0 and failures
+    assert "top" not in store2["entries"] and "mid" in store2["entries"]

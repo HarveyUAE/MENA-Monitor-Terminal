@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T12:45:35+00:00",
+  "asOf": "2026-12-16T15:45:36+00:00",
   "sources": [
     {
       "id": "unocha.org",
@@ -7,7 +7,7 @@
       "home": "https://bsky.app/profile/unocha.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "unhcr.org",
@@ -15,7 +15,7 @@
       "home": "https://bsky.app/profile/unhcr.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "wfp.org",
@@ -23,7 +23,7 @@
       "home": "https://bsky.app/profile/wfp.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "netblocks.org",
@@ -31,7 +31,7 @@
       "home": "https://bsky.app/profile/netblocks.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "crisisgroup.org",
@@ -39,7 +39,7 @@
       "home": "https://bsky.app/profile/crisisgroup.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "iea.org",
@@ -47,7 +47,7 @@
       "home": "https://bsky.app/profile/iea.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "bellingcat.com",
@@ -55,14 +55,14 @@
       "home": "https://bsky.app/profile/bellingcat.com",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "un",
       "name": "UN News",
       "home": "https://news.un.org/en/news/region/middle-east",
       "kind": "web",
-      "ok": true,
+      "ok": false,
       "checked": "2026-12-16T12:45:35+00:00"
     },
     {
@@ -71,7 +71,7 @@
       "home": "https://www.bellingcat.com/",
       "kind": "web",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "energy",
@@ -79,7 +79,7 @@
       "home": "https://www.eia.gov/todayinenergy/",
       "kind": "web",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     },
     {
       "id": "hazards",
@@ -87,10 +87,22 @@
       "home": "https://www.gdacs.org/",
       "kind": "web",
       "ok": true,
-      "checked": "2026-12-16T12:45:35+00:00"
+      "checked": "2026-12-16T15:45:36+00:00"
     }
   ],
   "items": [
+    {
+      "source": "iea.org",
+      "title": "The Hormuz crisis has laid bare Southeast Asia's reliance on fuel imports – & countries' uneven ability to weather a supply shock Our new commentary looks at how turning policy commitments into action can help the region…",
+      "url": "https://bsky.app/profile/did:plc:ppavi77mhpt7smqco4zeswop/post/3n4s5nxsy4f2m",
+      "areas": [
+        "Gulf"
+      ],
+      "at": "2026-12-16T14:15:23+00:00",
+      "theatres": [
+        "hormuz"
+      ]
+    },
     {
       "source": "crisisgroup.org",
       "title": "NEW BRIEFING | Averting an Escalation in Lebanon In the interest of domestic peace, Lebanese authorities should try to reopen channels of communication with Hizbollah. Outside powers should give them space to do so.…",
@@ -98,7 +110,10 @@
       "areas": [
         "Levant & Iraq"
       ],
-      "at": "2026-12-15T15:58:10+00:00"
+      "at": "2026-12-15T15:58:10+00:00",
+      "theatres": [
+        "lebanon"
+      ]
     },
     {
       "source": "unocha.org",
@@ -107,7 +122,11 @@
       "areas": [
         "Sudan"
       ],
-      "at": "2026-12-14T20:50:03+00:00"
+      "at": "2026-12-14T20:50:03+00:00",
+      "theatres": [
+        "sudan",
+        "nile"
+      ]
     },
     {
       "source": "un",
@@ -116,7 +135,10 @@
       "areas": [
         "Levant & Iraq"
       ],
-      "at": "2026-12-14T12:00:00+00:00"
+      "at": "2026-12-14T12:00:00+00:00",
+      "theatres": [
+        "syria"
+      ]
     },
     {
       "source": "iea.org",
@@ -125,7 +147,10 @@
       "areas": [
         "Gulf"
       ],
-      "at": "2026-12-14T11:15:21+00:00"
+      "at": "2026-12-14T11:15:21+00:00",
+      "theatres": [
+        "hormuz"
+      ]
     },
     {
       "source": "iea.org",
@@ -134,7 +159,8 @@
       "areas": [
         "Regional"
       ],
-      "at": "2026-12-13T13:45:10+00:00"
+      "at": "2026-12-13T13:45:10+00:00",
+      "theatres": []
     },
     {
       "source": "iea.org",
@@ -143,7 +169,10 @@
       "areas": [
         "Gulf"
       ],
-      "at": "2026-12-12T13:45:07+00:00"
+      "at": "2026-12-12T13:45:07+00:00",
+      "theatres": [
+        "hormuz"
+      ]
     },
     {
       "source": "un",
@@ -152,16 +181,10 @@
       "areas": [
         "Israel & Palestine"
       ],
-      "at": "2026-12-12T12:00:00+00:00"
-    },
-    {
-      "source": "iea.org",
-      "title": "The Hormuz crisis has laid bare Southeast Asia's reliance on fuel imports – & countries' uneven ability to weather a supply shock Our new commentary looks at how turning policy commitments into action can help the region…",
-      "url": "https://bsky.app/profile/did:plc:ppavi77mhpt7smqco4zeswop/post/3n4htfifgps2u",
-      "areas": [
-        "Gulf"
-      ],
-      "at": "2026-12-12T11:45:04+00:00"
+      "at": "2026-12-12T12:00:00+00:00",
+      "theatres": [
+        "levant"
+      ]
     },
     {
       "source": "crisisgroup.org",
@@ -170,7 +193,10 @@
       "areas": [
         "Israel & Palestine"
       ],
-      "at": "2026-12-11T22:00:45+00:00"
+      "at": "2026-12-11T22:00:45+00:00",
+      "theatres": [
+        "levant"
+      ]
     },
     {
       "source": "crisisgroup.org",
@@ -179,7 +205,10 @@
       "areas": [
         "Iran"
       ],
-      "at": "2026-12-11T12:09:21+00:00"
+      "at": "2026-12-11T12:09:21+00:00",
+      "theatres": [
+        "iran"
+      ]
     },
     {
       "source": "un",
@@ -188,7 +217,10 @@
       "areas": [
         "Levant & Iraq"
       ],
-      "at": "2026-12-11T12:00:00+00:00"
+      "at": "2026-12-11T12:00:00+00:00",
+      "theatres": [
+        "syria"
+      ]
     },
     {
       "source": "crisisgroup.org",
@@ -198,7 +230,11 @@
         "Israel & Palestine",
         "Levant & Iraq"
       ],
-      "at": "2026-12-11T11:14:52+00:00"
+      "at": "2026-12-11T11:14:52+00:00",
+      "theatres": [
+        "levant",
+        "syria"
+      ]
     },
     {
       "source": "iea.org",
@@ -207,7 +243,8 @@
       "areas": [
         "Regional"
       ],
-      "at": "2026-12-11T09:37:31+00:00"
+      "at": "2026-12-11T09:37:31+00:00",
+      "theatres": []
     },
     {
       "source": "iea.org",
@@ -216,7 +253,8 @@
       "areas": [
         "Regional"
       ],
-      "at": "2026-12-10T17:13:14+00:00"
+      "at": "2026-12-10T17:13:14+00:00",
+      "theatres": []
     },
     {
       "source": "iea.org",
@@ -226,7 +264,10 @@
         "Gulf",
         "Regional"
       ],
-      "at": "2026-12-10T14:15:21+00:00"
+      "at": "2026-12-10T14:15:21+00:00",
+      "theatres": [
+        "hormuz"
+      ]
     },
     {
       "source": "unocha.org",
@@ -235,7 +276,10 @@
       "areas": [
         "Horn of Africa"
       ],
-      "at": "2026-12-09T20:29:13+00:00"
+      "at": "2026-12-09T20:29:13+00:00",
+      "theatres": [
+        "horn"
+      ]
     },
     {
       "source": "unhcr.org",
@@ -244,7 +288,10 @@
       "areas": [
         "Levant & Iraq"
       ],
-      "at": "2026-12-09T09:50:36+00:00"
+      "at": "2026-12-09T09:50:36+00:00",
+      "theatres": [
+        "syria"
+      ]
     },
     {
       "source": "un",
@@ -253,7 +300,10 @@
       "areas": [
         "Regional"
       ],
-      "at": "2026-12-08T12:00:00+00:00"
+      "at": "2026-12-08T12:00:00+00:00",
+      "theatres": [
+        "syria"
+      ]
     },
     {
       "source": "iea.org",
@@ -262,7 +312,10 @@
       "areas": [
         "Gulf"
       ],
-      "at": "2026-12-08T11:16:07+00:00"
+      "at": "2026-12-08T11:16:07+00:00",
+      "theatres": [
+        "hormuz"
+      ]
     },
     {
       "source": "unocha.org",
@@ -271,7 +324,10 @@
       "areas": [
         "Red Sea"
       ],
-      "at": "2026-12-07T19:00:22+00:00"
+      "at": "2026-12-07T19:00:22+00:00",
+      "theatres": [
+        "redsea"
+      ]
     },
     {
       "source": "un",
@@ -280,7 +336,10 @@
       "areas": [
         "Iran"
       ],
-      "at": "2026-12-07T12:00:00+00:00"
+      "at": "2026-12-07T12:00:00+00:00",
+      "theatres": [
+        "iran"
+      ]
     },
     {
       "source": "un",
@@ -289,7 +348,8 @@
       "areas": [
         "Regional"
       ],
-      "at": "2026-12-07T12:00:00+00:00"
+      "at": "2026-12-07T12:00:00+00:00",
+      "theatres": []
     },
     {
       "source": "un",
@@ -298,7 +358,10 @@
       "areas": [
         "Levant & Iraq"
       ],
-      "at": "2026-12-07T12:00:00+00:00"
+      "at": "2026-12-07T12:00:00+00:00",
+      "theatres": [
+        "lebanon"
+      ]
     },
     {
       "source": "unocha.org",
@@ -308,7 +371,11 @@
         "Israel & Palestine",
         "Horn of Africa"
       ],
-      "at": "2026-12-05T14:43:09+00:00"
+      "at": "2026-12-05T14:43:09+00:00",
+      "theatres": [
+        "levant",
+        "horn"
+      ]
     },
     {
       "source": "iea.org",
@@ -319,7 +386,12 @@
         "North Africa",
         "Regional"
       ],
-      "at": "2026-12-05T11:45:50+00:00"
+      "at": "2026-12-05T11:45:50+00:00",
+      "theatres": [
+        "maghreb",
+        "lebanon",
+        "nile"
+      ]
     },
     {
       "source": "wfp.org",
@@ -328,7 +400,10 @@
       "areas": [
         "Levant & Iraq"
       ],
-      "at": "2026-12-04T15:35:19+00:00"
+      "at": "2026-12-04T15:35:19+00:00",
+      "theatres": [
+        "syria"
+      ]
     },
     {
       "source": "unhcr.org",
@@ -337,7 +412,10 @@
       "areas": [
         "North Africa"
       ],
-      "at": "2026-12-04T15:30:44+00:00"
+      "at": "2026-12-04T15:30:44+00:00",
+      "theatres": [
+        "libya"
+      ]
     },
     {
       "source": "crisisgroup.org",
@@ -346,7 +424,10 @@
       "areas": [
         "Horn of Africa"
       ],
-      "at": "2026-12-04T12:36:06+00:00"
+      "at": "2026-12-04T12:36:06+00:00",
+      "theatres": [
+        "horn"
+      ]
     },
     {
       "source": "un",
@@ -355,7 +436,10 @@
       "areas": [
         "Israel & Palestine"
       ],
-      "at": "2026-12-04T12:00:00+00:00"
+      "at": "2026-12-04T12:00:00+00:00",
+      "theatres": [
+        "levant"
+      ]
     },
     {
       "source": "un",
@@ -364,7 +448,10 @@
       "areas": [
         "Israel & Palestine"
       ],
-      "at": "2026-12-04T12:00:00+00:00"
+      "at": "2026-12-04T12:00:00+00:00",
+      "theatres": [
+        "levant"
+      ]
     },
     {
       "source": "unocha.org",
@@ -375,7 +462,13 @@
         "Israel & Palestine",
         "Levant & Iraq"
       ],
-      "at": "2026-12-04T11:19:05+00:00"
+      "at": "2026-12-04T11:19:05+00:00",
+      "theatres": [
+        "redsea",
+        "levant",
+        "lebanon",
+        "syria"
+      ]
     },
     {
       "source": "un",
@@ -384,7 +477,10 @@
       "areas": [
         "Israel & Palestine"
       ],
-      "at": "2026-12-03T12:00:00+00:00"
+      "at": "2026-12-03T12:00:00+00:00",
+      "theatres": [
+        "levant"
+      ]
     },
     {
       "source": "wfp.org",
@@ -393,16 +489,10 @@
       "areas": [
         "Red Sea"
       ],
-      "at": "2026-12-02T17:13:19+00:00"
-    },
-    {
-      "source": "unocha.org",
-      "title": "For families in #Somalia, every funding decision has a human consequence: a food ration maintained or cut, a clinic kept open or closed, a child treated or turned away. Preventing hunger is possible, but it requires…",
-      "url": "https://bsky.app/profile/did:plc:vo3sufoyxt7t4lrif7gdwy53/post/3n3ow6aj3nq2b",
-      "areas": [
-        "Horn of Africa"
-      ],
-      "at": "2026-12-02T13:58:08+00:00"
+      "at": "2026-12-02T17:13:19+00:00",
+      "theatres": [
+        "redsea"
+      ]
     }
   ]
 }
