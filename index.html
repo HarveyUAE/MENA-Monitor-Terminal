@@ -624,7 +624,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216a">
-<link rel="stylesheet" href="workspace.css?v=2">
+<link rel="stylesheet" href="workspace.css?v=3">
 </head>
 <body>
 
@@ -924,14 +924,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="grid">
     <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="stale-flag" id="scStale" role="status" hidden></p><p class="note" id="scChange"></p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div></div>
     <div class="c12 grid" id="scCases"></div>
-    <div class="card c12" id="scExtraCard" hidden><div class="ch"><h2>Tripwires, dates and what to do</h2></div><div class="pad" id="scExtra"></div></div>
-    <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
-    <div class="card c12" id="impactCard"><div class="ch"><h2>Book impact</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact table"><table class="impact" id="impact"></table></div></div>
+    <details class="card c12 dcard" id="scExtraCard" hidden><summary class="ch"><h2>Indicators and decision dates</h2><span id="scExtraCount" class="mute"></span></summary><div class="pad" id="scExtra"></div></details>
+    <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><a class="more" href="#markets">Current prices →</a><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
+    <div class="card c12" id="impactCard"><div class="ch"><h2>Exposure by scenario</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact table"><table class="impact" id="impact"></table></div></div>
+    <details class="card c12 dcard"><summary class="ch"><h2>What would change our view</h2></summary><div class="trigs" id="scTrig"></div></details>
+    <details class="card c12 dcard"><summary class="ch"><h2>Assumptions and confidence</h2></summary><div class="grid">
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scKac"></ul></div>
     <div class="card c5"><div class="ch"><h2>Confidence</h2><div class="tools" id="scChal"></div></div><div class="pad" id="scConf"></div></div>
-    <div class="card c12"><div class="ch"><h2>What would change our view</h2></div><div class="trigs" id="scTrig"></div></div>
+    </div></details>
     <details class="card c12 dcard"><summary class="ch"><h2>Forecast ledger and resolution criteria</h2><p id="ledgerNote"></p></summary><div class="grid" style="gap:0"><div class="c6 pad" id="resCrit" style="border-right:1px solid var(--line)"></div><div class="c6 scroll" id="ledger" tabindex="0" role="region" aria-label="Forecast ledger"></div></div></details>
-    <div class="card c7" id="scHistCard"><div class="ch"><h2>Probability over time</h2><div class="tools"><button class="ib" data-png="scHist" title="Download as PNG">↓ PNG</button></div></div><div id="scHistBox"></div></div>
+    <div class="card c12" id="scHistCard"><div class="ch"><h2>Probability over time</h2><div class="tools"><button class="ib" data-png="scHist" title="Download as PNG">↓ PNG</button></div></div><div id="scHistBox"></div></div>
     <div class="card c12"><div class="ch"><h2>Wildcards</h2><p>Low probability, high impact</p></div><ul class="list" id="scWild"></ul></div>
     <details class="card c12 dcard"><summary class="ch"><h2>Assessment log</h2></summary><ul class="log" id="scLog"></ul></details>
   </div>
@@ -1574,14 +1576,33 @@ function renderNav(){
     $("nav").innerHTML=MORE_VIEWS.map(([id,name])=>navLink(id,name,{icon:MORE_ICONS[id]})).join("");
     for(const group of WORKSPACES){
       if(!group.sections||group.home==="wires")continue;
-      const links=group.sections.map(([id,name])=>navLink(id,name,{badge:id==="alerts"?"alerts":""})).join("");
       for(const [id] of group.sections){
         const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head`);
         if(!header)continue;
+        if(group.home==="scenarios"){
+          const row=document.createElement("div");
+          row.className="analysis-nav";
+          const picker=document.createElement("select");
+          picker.className="btn sm";
+          picker.setAttribute("aria-label","Analysis section");
+          const labels=new Map(group.sections);
+          for(const [name,keys] of [["Outlook",["scenarios","theatres","exposure"]],["Countries",["scorecards","countries"]],["Research",["brief","reports"]]]){
+            const options=document.createElement("optgroup");
+            options.label=name;
+            for(const key of keys)options.append(new Option(labels.get(key),key));
+            picker.append(options);
+          }
+          picker.value=id;
+          picker.onchange=()=>{const next=picker.value;picker.value=id;location.hash=next};
+          row.append(picker);
+          if(id==="scenarios")row.append($("scPick"));
+          header.prepend(row);
+          continue;
+        }
         const navRow=document.createElement("nav");
         navRow.className="workspace-subnav section-nav";
         navRow.setAttribute("aria-label",group.label+" sections");
-        navRow.innerHTML=links;
+        navRow.innerHTML=group.sections.map(([key,name])=>navLink(key,name,{badge:key==="alerts"?"alerts":""})).join("");
         header.insertBefore(navRow,header.querySelector(":scope > .workspace-controls, :scope > #scPick"));
       }
     }
@@ -5298,12 +5319,13 @@ function disCard(d,th){const sc=STC[d.stance]||"#8a96a6";const set=(th==="redsea
   return `<div class="dis2" style="--sc:${sc}"><div class="hd">${d.stance?`<span class="stance">${esc(d.stance)}</span>`:""}${c?`<span class="sup" style="--c:${caseC(c)}" title="Which case in the ${esc(SCSHORT[th==="redsea"&&scenSets.redsea?"redsea":"iran"])} scenario set this view supports"><i></i>Supports: ${esc(c.name)}</span>`:""}${d.confidence?confChip(d.confidence).replace("Analytic confidence","Confidence in the evidence behind this view"):""}</div><div class="t-body">${esc(d.view)}</div>${d.evidence?`<div class="mute" style="margin-top:5px"><b>Evidence:</b> ${esc(d.evidence)}</div>`:""}<div class="mute" style="margin-top:4px">— ${who}</div></div>`}
 function disRow(v,id){const set=(id==="redsea"&&scenSets.redsea)||scenSets.iran||scen;const V=arr(v.disagree).filter(d=>d.supports&&d.supports!=="none");const split=new Set(V.map(d=>d.supports)).size;
   return `<div class="dchips">${V.map(d=>{const c=arr(set?.cases).find(x=>x.id===d.supports);return `<span class="dchip" style="--sc:${STC[d.stance]||"#8a96a6"};--c:${c?caseC(c):"var(--mute)"}" title="${esc(d.view)}"><span class="stance">${esc(d.stance||"view")}</span>${esc(String(d.who||"").split(/,|\(| via /)[0].trim().slice(0,34))}<span class="to"><i></i>${esc(c?.name||"")}</span></span>`}).join("")}${split<2?'<span class="mute">Views broadly converge</span>':""}</div>${v.deskView?`<div class="deskv"><b>Assessment:</b> ${esc(v.deskView)}</div>`:""}<details class="dmore"><summary>Arguments and evidence (${arr(v.disagree).length})</summary><div class="grid" style="gap:10px;margin-top:8px">${arr(v.disagree).map(d=>`<div class="c6">${disCard(d,id)}</div>`).join("")}</div></details>`}
-function renderScPick(){const ids=Object.keys(scenSets);$("scPick").hidden=ids.length<2;$("scPick").innerHTML=ids.sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).map(id=>`<button class="btn sm" data-scs="${esc(id)}" aria-pressed="${id===scenSel}">${esc(SCSHORT[id]||scenSets[id].title||id)}</button>`).join("")}
+function renderScPick(){const ids=Object.keys(scenSets);$("scPick").hidden=ids.length<2;$("scPick").innerHTML=ids.sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).map(id=>`<button class="btn sm" data-scs="${esc(id)}" aria-pressed="${id===scenSel}">${esc(id==="redsea"?"Red Sea":SCSHORT[id]||scenSets[id].title||id)}</button>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-scs]");if(!b)return;const picker=b.closest("#scPick");scenSel=b.dataset.scs;store.set("menaScen",scenSel);renderScenarios();picker?.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})});
 const IST={green:1,amber:3,red:5};
-function renderScExtra(s){const ind=arr(s.indicators),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCard").hidden=!has;if(!has)return;
+function renderScExtra(s){const ind=arr(s.indicators),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCount").textContent=[ind.length&&ind.length+" indicators",kd.length&&kd.length+" dates"].filter(Boolean).join(" · ");
+  $("scExtraCard").hidden=!has;if(!has)return;
   const now=Date.now();
-  $("scExtra").innerHTML=`${ind.length?`<h3 class="sub" style="margin-top:0">Indicators to watch</h3><div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>Now</th><th>Tripwire</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="Now">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the EIA dated spot price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}, a physical benchmark that is published with a lag and often differs from the front-month contract.</div>`:""}</td><td data-l="Tripwire">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
+  $("scExtra").innerHTML=`${ind.length?`<div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>At assessment</th><th>Threshold</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="At assessment">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the EIA dated spot price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}, a physical benchmark that is published with a lag and often differs from the front-month contract.</div>`:""}</td><td data-l="Threshold">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd===1?"tomorrow":dd===-1?"yesterday":dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
   ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
 function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}

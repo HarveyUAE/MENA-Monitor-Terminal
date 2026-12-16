@@ -156,3 +156,17 @@ html.term .news-desk .news-controls .wire-status [data-wire-state]:empty{display
  html.term .news-desk .news-controls .wire-status:has([data-wire-state]:not(:empty)){order:3;flex-basis:100%;justify-content:space-between}
  html.term .workspace-head .news-modes .btn{padding-inline:6px}
 }
+
+/* Keep every analysis section reachable on small screens. */
+html.term .workspace-head .analysis-nav {
+  order:-10;display:flex;align-items:center;gap:8px 14px;flex:1 0 100%;flex-wrap:wrap;
+  padding-bottom:6px;border-bottom:1px solid var(--line)
+}
+html.term .analysis-nav #scPick {width:auto;flex:0 1 auto;margin:0;padding:0;border:0;min-width:0}
+html.term .analysis-nav select {min-height:36px;color:var(--data);font-size:14px}
+html.term .analysis-nav select option {color:var(--ink);background:var(--panel)}
+html.term [data-view=scenarios] details.dcard > summary {cursor:pointer;min-height:44px}
+@media(max-width:760px){
+ html.term .analysis-nav #scPick .btn {min-height:36px}
+ html.term .analysis-nav select {max-width:100%}
+}

@@ -33,6 +33,17 @@ try {
     }
     await page.goto(new URL('#scenarios',base).href);
     await page.locator('#scCases .case').first().waitFor();
+    const section=page.locator(".view:visible .analysis-nav select");
+    assert.equal(await section.locator("option").count(),7);
+    await section.selectOption("scorecards");
+    await page.waitForURL("**/#scorecards");
+    await fits();
+    await section.selectOption("scenarios");
+    await page.waitForURL("**/#scenarios");
+    await page.click("#scExtraCard summary");
+    await page.waitForSelector("#scExtra table");
+    await fits();
+    await page.click("#scExtraCard summary");
     assert.match(await page.locator('#scDate').textContent(),/Assessed.*\d/);
     if(width<900){
       await page.locator('#scJump button').last().click();
