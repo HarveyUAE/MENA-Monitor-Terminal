@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-15T14:20:16Z",
+ "generatedAt": "2026-12-16T08:48:15Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,74 +25,81 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "UKMTO and Lloyd's List report further vessel strikes in Hormuz, while Asharq Al-Awsat reports Iran continues oil sales despite the US blockade and Argus Media reports Iran is setting terms for talks.",
+     "note": "Gulf News reports diplomatic efforts remain stalled. Splash247 and The Times of Israel report tanker and mine attacks in Hormuz, maintaining armed confrontation without a broader campaign.",
      "refs": [
       {
-       "title": "UKMTO #247 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#fc724050-aff8-4ca3-8bab-b5e9e31c9817",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-15T12:18:49Z",
-       "grade": "A2"
-      },
-      {
-       "title": "Three vessels struck in Strait of Hormuz as two seafarers remain missing",
-       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUGpfeXZxTkEwQU5Vd2lITm5oSU52amFXVVBDeWNYSW1VYTE5NGRuWkVldGhzSE0zUXFnYUhESHJqNk5xNEg0eXk3SDZjSXZaclZjUWU4dlZfb2Fob2RPVlJ2cFlycEd3ZEEwWUNDZjdoVFhCcjZLa0JhbGVhM2lKaUFiUDR6Sjc2dFFScC1ha01QY2REYnBYRlE2Y3R5YVZveVJ5ZmRLdGdYd0dnLUE?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-15T13:15:36Z",
+       "title": "US/Israel-Iran conflict: What UAE residents need to know today (Dec. 16)",
+       "url": "https://gulfnews.com/uae/usisrael-iran-conflict-what-uae-residents-need-to-know-today-dec-16-1.500785338",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-16T07:06:50Z",
        "grade": "B3"
       },
       {
-       "title": "Iran threatens US ships, sets terms for talks",
-       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVnd2amVubGJCU0RCX096Qi1ueWk4cjdYODZ0aHQwMGp4RUZRUXRPaG01MlNqTnFYbzZTcURWaEdzODN6ZDJram9QRzhad2ExRnB2Y2NkSjNvMEFjVHlBaDNvLW9WVlpIaWx5N1Z5b2FHOE9Odmk1RmlYVTFDRHFBMFZvOC1WNUpSd0d5cHU5Z0w1UkI4azRqXzc4OERaUy15aHh5UzR1Qk9uU1hTdXVOdEdnVzduZXc?oc=5",
-       "publisher": "Argus Media (via Google News)",
-       "publishedAt": "2026-12-15T11:47:19Z",
+       "title": "Shipping battered by fresh wave of Middle East attacks",
+       "url": "https://splash247.com/shipping-battered-by-fresh-wave-of-middle-east-attacks/",
+       "publisher": "Splash247",
+       "publishedAt": "2026-12-16T07:09:39Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Iran’s navy says tanker struck naval mine in Strait of Hormuz",
+       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVTBhSFEyVllFeGdtWHhlVE1tSUhJMWxGSUJsUjAzZmxRUDJ6aEZRcmt2U2VaZy1OM2xRckc5ODMwUmJjdkJiVllLOXhnMXc1OTRTSXZ1R0RVZzZDSjJ1aGhXMGw2S1hDWWNBc0o0bm9VdkRNZEdoRkNpMjVVQUR3NkQtemVXUnVtd1RrSUcxUW5QV2RVWFoyR3pSM25kcUxvTXdaYkdtTjlmZw?oc=5",
+       "publisher": "The Times of Israel (via Google News)",
+       "publishedAt": "2026-12-16T07:19:54Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 35,
-     "note": "Lloyd's List and Asharq Al-Awsat report multiple tankers and vessels struck in Hormuz, while AP and Arab News report Saudi forces intercepted Houthi drones and a missile fired toward Riyadh.",
+     "note": "Asharq Al-Awsat reports an intercepted Houthi missile fired toward Riyadh. Splash247 reports a tanker drone strike off Iraq, but no multi-day strike campaign or significant GCC damage occurred.",
      "refs": [
       {
-       "title": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast news",
-       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQXQyM2dyazNxXzJiVk9lTS1hV3MxV3lrS1RVZ0dKOWJjMW5kekJjanZoOHdCaWk3NFgwQm50SkNuNS1ZY3Z0VTUyTUNPVTZwNV9PZ3ZBTHQyV0RpTS1uQXNJR1RfcGRLaVloRDJSemNYWmhsMXRtZzE0dUZUNEhzQnhjMllyd09rSnpFMWJwYm5IM2ZrOXVLZndpZE5RZjBPNGk3NFBrWGNZYzBnVVFjSVpObnprdWJX?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-15T13:42:00Z",
+       "title": "Coalition: Houthi Cruise Missile Fired at Riyadh Region Intercepted and Destroyed",
+       "url": "https://english.aawsat.com/node/5353277",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-16T08:40:50Z",
        "grade": "B3"
       },
       {
-       "title": "Coalition says forces intercept 6 drones fired by Houthis toward Saudi Arabia",
-       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNT0piSjJkeWh6d0Y2c1F0bXU3U2Rhd0tsY0h0NHlHdmNUMV9Nb3liS1IwUzdhSDRZUFhILUdIem9XeVdBZG0yWFZ4Zy1LSjZEajYzVFh6NUFkNzJtMlpQTUVhQ2J2QTlkdW8xaHB0cEwtY2hhMVNPcjVjcnVJTmkzQ2VUdU9RSjBfSHRYVHBzRnVMdmlEQ1pyakRxMmM2dmVPVnNCYjZ4b3dEeWdaR2ZhYWo1VWc3Yzd1My1JWTM0aVk?oc=5",
-       "publisher": "Arab News (via Google News)",
-       "publishedAt": "2026-12-15T10:57:13Z",
+       "title": "Shipping battered by fresh wave of Middle East attacks",
+       "url": "https://splash247.com/shipping-battered-by-fresh-wave-of-middle-east-attacks/",
+       "publisher": "Splash247",
+       "publishedAt": "2026-12-16T07:09:39Z",
        "grade": "B3"
       },
       {
-       "title": "Three vessels struck in Strait of Hormuz as two seafarers remain missing",
-       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUGpfeXZxTkEwQU5Vd2lITm5oSU52amFXVVBDeWNYSW1VYTE5NGRuWkVldGhzSE0zUXFnYUhESHJqNk5xNEg0eXk3SDZjSXZaclZjUWU4dlZfb2Fob2RPVlJ2cFlycEd3ZEEwWUNDZjdoVFhCcjZLa0JhbGVhM2lKaUFiUDR6Sjc2dFFScC1ha01QY2REYnBYRlE2Y3R5YVZveVJ5ZmRLdGdYd0dnLUE?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-15T13:15:36Z",
+       "title": "Iran announces operations to break US naval blockade, Rezaei threatens American warships",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-918364",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-16T08:14:56Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 17,
-     "note": "Argus Media reports Iran is setting terms for talks while threatening US ships, and Bloomberg reports the conflict will drive clashes between Trump and the incoming Congress.",
+     "note": "Gulf News reports diplomatic efforts remain stalled. The Jerusalem Post reports Rezaei tied reopening Hormuz to seven demands, while Asharq Al-Awsat notes Iran claims openness to talks.",
      "refs": [
       {
-       "title": "Iran War Sets Up Trump-Congress Clashes for New Year",
-       "url": "https://www.bloomberg.com/news/newsletters/2026-12-15/iran-war-sets-up-trump-congress-clashes-for-new-year",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-15T12:22:28Z",
-       "grade": "B2"
+       "title": "US/Israel-Iran conflict: What UAE residents need to know today (Dec. 16)",
+       "url": "https://gulfnews.com/uae/usisrael-iran-conflict-what-uae-residents-need-to-know-today-dec-16-1.500785338",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-16T07:06:50Z",
+       "grade": "B3"
       },
       {
-       "title": "Iran threatens US ships, sets terms for talks",
-       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVnd2amVubGJCU0RCX096Qi1ueWk4cjdYODZ0aHQwMGp4RUZRUXRPaG01MlNqTnFYbzZTcURWaEdzODN6ZDJram9QRzhad2ExRnB2Y2NkSjNvMEFjVHlBaDNvLW9WVlpIaWx5N1Z5b2FHOE9Odmk1RmlYVTFDRHFBMFZvOC1WNUpSd0d5cHU5Z0w1UkI4azRqXzc4OERaUy15aHh5UzR1Qk9uU1hTdXVOdEdnVzduZXc?oc=5",
-       "publisher": "Argus Media (via Google News)",
-       "publishedAt": "2026-12-15T11:47:19Z",
+       "title": "Iran announces operations to break US naval blockade, Rezaei threatens American warships",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-918364",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-16T08:14:56Z",
+       "grade": "B3"
+      },
+      {
+       "title": "US/Israel-Iran conflict: What UAE residents need to know today (Dec. 16)",
+       "url": "https://gulfnews.com/uae/usisrael-iran-conflict-what-uae-residents-need-to-know-today-dec-16-1.500785338",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-16T07:06:50Z",
        "grade": "B3"
       }
      ]
@@ -121,67 +128,74 @@
    "cases": {
     "base": {
      "prob": 49,
-     "note": "Coalition forces intercepted six drones and a missile fired toward Riyadh per Arab News and AP News, while Al Jazeera reports Aden faces domestic political disputes rather than Houthi expansion.",
+     "note": "Saudi air defences intercepted Houthi missiles and drones fired towards the Riyadh region, while oil exports remained intact, continuing contained attrition.",
      "refs": [
       {
-       "title": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast news",
-       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQXQyM2dyazNxXzJiVk9lTS1hV3MxV3lrS1RVZ0dKOWJjMW5kekJjanZoOHdCaWk3NFgwQm50SkNuNS1ZY3Z0VTUyTUNPVTZwNV9PZ3ZBTHQyV0RpTS1uQXNJR1RfcGRLaVloRDJSemNYWmhsMXRtZzE0dUZUNEhzQnhjMllyd09rSnpFMWJwYm5IM2ZrOXVLZndpZE5RZjBPNGk3NFBrWGNZYzBnVVFjSVpObnprdWJX?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-15T13:42:00Z",
+       "title": "Coalition: Houthi Cruise Missile Fired at Riyadh Region Intercepted and Destroyed",
+       "url": "https://english.aawsat.com/node/5353277",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-16T08:40:50Z",
        "grade": "B3"
       },
       {
-       "title": "Coalition says forces intercept 6 drones fired by Houthis toward Saudi Arabia",
-       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNT0piSjJkeWh6d0Y2c1F0bXU3U2Rhd0tsY0h0NHlHdmNUMV9Nb3liS1IwUzdhSDRZUFhILUdIem9XeVdBZG0yWFZ4Zy1LSjZEajYzVFh6NUFkNzJtMlpQTUVhQ2J2QTlkdW8xaHB0cEwtY2hhMVNPcjVjcnVJTmkzQ2VUdU9RSjBfSHRYVHBzRnVMdmlEQ1pyakRxMmM2dmVPVnNCYjZ4b3dEeWdaR2ZhYWo1VWc3Yzd1My1JWTM0aVk?oc=5",
-       "publisher": "Arab News (via Google News)",
-       "publishedAt": "2026-12-15T10:57:13Z",
-       "grade": "B3"
+       "title": "Latest Oil Market News and Analysis for Dec. 16",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-15/latest-oil-market-news-and-analysis-for-dec-16",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-15T23:01:19Z",
+       "grade": "B2"
       },
       {
-       "title": "Aden: Between the Houthi threat and political disputes",
-       "url": "https://www.aljazeera.com/news-analysis/2026/12/15/aden-between-the-houthi-threat-and-political-disputes?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-15T11:36:36Z",
+       "title": "Middle East latest: Saudi air defences intercept Houthi missile fired towards Riyadh",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/16/live-iran-war-houthis-saudi-arabia/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-16T05:07:16Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 38,
-     "note": "Zawya reports Gulf markets remain muted on shipping risks and clashes, but no Red Sea export infrastructure outages or Houthi advances into Aden were reported.",
+     "note": "Persian Gulf exports remained intact and Suez Canal revenues surged, with no Red Sea export disruption or pipeline outage reported.",
      "refs": [
       {
-       "title": "Aden: Between the Houthi threat and political disputes",
-       "url": "https://www.aljazeera.com/news-analysis/2026/12/15/aden-between-the-houthi-threat-and-political-disputes?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-15T11:36:36Z",
-       "grade": "B3"
+       "title": "Latest Oil Market News and Analysis for Dec. 16",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-15/latest-oil-market-news-and-analysis-for-dec-16",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-15T23:01:19Z",
+       "grade": "B2"
       },
       {
-       "title": "Mideast Stocks: Gulf markets muted on shipping risks, Houthi clashes",
-       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNVF5bHNCMWJzeFdoVDRjOWNGano5d2luNjFMT0JBR0JjbmJZR21LbW5wZV9LQzdBLXlSRnBjclQ2eWhGT0ZmcmV0X2dLZ2g4Q3JoN2ZYbjR2bTN0Y1lPUzh0RGc2Q1I4ZHZtdDRGVVZRYmF0NEsxUlBlbENFMVF4R0NDSVR6anRoMzV6THF5OHVsalBQUk9mdk8xVXZrMmVqQXVnbWhBVFlyZm9jU0NHa2d1WjJrQQ?oc=5",
+       "title": "Suez Canal revenues surge 100.5% in first 15 days of December",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWUxEMU5VenZGX1JSTGdtQ1FFNVJ6SW5JNXV4VnpoNnZJU2xWSUZ1cVV0REdnNnlFS1pSV01SM1M0R0otQkFOUlE5Wk5jaEJIbEdFUzJRd0ROTWtqY2otdlJ4bTBTZk9OdXh3LXZQeENySVMtNEl2RVkzMTdoSlphaDA1MDFPZDBLTENjejdYRzl0MjJiTVFlZXNfcmhISWlVdHo2N2hESEQ2dGRuRTJPbnlIdzRhdw?oc=5",
        "publisher": "Zawya (via Google News)",
-       "publishedAt": "2026-12-15T09:02:00Z",
+       "publishedAt": "2026-12-16T06:32:00Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 13,
-     "note": "The Jerusalem Post reports Saudi Arabia sought to highlight Houthi threats during the G20 summit, with no announced truce or halt to cross-border strikes.",
+     "note": "Houthis claimed attacks on Saudi Arabia and fighting unfolded on Taiz fronts, with no truce announced or in force.",
      "refs": [
       {
-       "title": "Saudi Arabia hopes to use G20 summit to bring attention to Houthi threats - analysis",
-       "url": "https://www.jpost.com/middle-east/article-918276",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-15T11:37:55Z",
+       "title": "Yemen's Houthis say launched six attacks on Saudi Arabia",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-16-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-16T03:35:41Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi Arabia hopes to use G20 summit to bring attention to Houthi threats - analysis",
-       "url": "https://www.jpost.com/middle-east/article-918276",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-15T11:37:55Z",
+       "title": "Decisive Battle Against Houthis Unfolds on Taiz Fronts",
+       "url": "https://english.aawsat.com/node/5353121",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-15T19:50:15Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Saudi Arabia intercepts Houthi missile, drone attacks on December 15",
+       "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-houthi-missile-drone-attacks-december-15",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-15T18:46:15Z",
        "grade": "B3"
       }
      ]
