@@ -196,3 +196,40 @@ html.term .today-outlook{padding:8px 12px}
 @media (min-width:901px){html.term .today-first #overviewMapMount:empty{block-size:calc(clamp(300px,39vh,430px) + 32px);min-block-size:0}}
 @media (max-width:760px){html.term .today-strip{grid-template-columns:minmax(0,1fr)}html.term .today-strip .ts-method{display:none}}
 html.term .workspace-head:has(> .news-nav) > .workspace-title{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Open sources: dense rows, calm source checks ---------- */
+html.term:root #osRows li { padding: var(--s-2) var(--s-3); display: grid; gap: 2px; }
+html.term:root #osRows p { margin: 0; font: var(--fw-2) var(--fs-3)/var(--lh-1) var(--font-ui); max-width: none; }
+html.term:root .os-meta { gap: 0 var(--s-2); flex-wrap: nowrap; overflow: hidden; white-space: nowrap; font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute); }
+html.term:root .os-meta strong { color: var(--mute); font-weight: var(--fw-2); }
+html.term:root .os-meta time { margin-left: 0; order: 0; font-family: var(--font-num); }
+html.term:root .os-meta .os-area { overflow: hidden; text-overflow: ellipsis; }
+html.term:root .os-grid .os-policy { margin: var(--s-1) var(--s-3) var(--s-2); font-size: var(--fs-2); }
+html.term:root .os-info { padding: var(--s-2) var(--s-3) 0; font-weight: var(--fw-2); }
+html.term:root .os-checks summary { cursor: pointer; padding: var(--s-2) var(--s-3); font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute); list-style: none; }
+html.term:root .os-checks summary #osHeading { font-weight: var(--fw-2); color: var(--ink); }
+html.term:root .os-grid #osHealth { margin: 0; font-size: var(--fs-2); }
+html.term:root .os-side h2 { font: var(--fw-3) var(--fs-1)/1 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
+html.term:root .news-desk #newsCount { font-family: var(--font-ui); }
+
+/* ---------- Story pane header: eyebrow, title, Close at the top right ---------- */
+html.term:root .desk-dialog.drawer > .overlay-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--s-1) var(--s-3);
+  min-height: 0; min-block-size: 0; padding: var(--s-3) var(--s-4) var(--s-2);
+}
+html.term:root .desk-dialog.drawer .overlay-title { display: block; grid-column: 1; grid-row: 1; }
+html.term:root .desk-dialog.drawer .overlay-actions { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; display: flex; gap: var(--s-2); }
+html.term:root .desk-dialog.drawer #drKind { display: block; margin: 0 0 var(--s-1); font: var(--fw-3) var(--fs-1)/var(--lh-1) var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
+html.term:root .desk-dialog.drawer .overlay-head .overlay-title #drTitle { grid-column: auto; min-block-size: 0; font: var(--fw-3) var(--fs-4)/var(--lh-1) var(--font-ui); padding: 0; }
+@media (min-width: 761px) {
+  html.term:root .desk-dialog.drawer { inset-block-end: auto; block-size: auto; max-block-size: 100dvh; display: flex; flex-direction: column; }
+  html.term:root .desk-dialog.drawer > .overlay-body { flex: 0 1 auto; min-block-size: 0; overflow: auto; }
+}
+html.term:root .story-reader .story-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
+@media (max-width: 760px) {
+  html.term:root .story-reader .story-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--s-1); }
+  html.term:root .story-reader .story-actions > * { flex: 0 0 auto; grid-column: auto; width: auto; }
+  html.term:root .story-reader .story-actions .btn, html.term:root .story-reader .story-actions .story-more > summary { width: auto; }
+  html.term:root .story-reader .story-actions .btn { min-height: 32px; min-block-size: 32px; padding-inline: var(--s-2); }
+  html.term:root .story-reader .story-actions .btn:not(.pri), html.term:root .story-reader .story-actions summary.btn { border-color: transparent; color: var(--data); background: none; }
+}

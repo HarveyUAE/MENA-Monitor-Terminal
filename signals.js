@@ -4,9 +4,9 @@
   const panel = document.querySelector('[data-view="signals"]');
   const search = byId("osSearch"), area = byId("osArea");
   const date = new Intl.DateTimeFormat("en-GB", {
-    timeZone:"UTC", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"
+    timeZone:"Asia/Dubai", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"
   });
-  const stamp = time => Number.isFinite(Date.parse(time)) ? date.format(new Date(time))+" UTC" : "Unknown";
+  const stamp = time => Number.isFinite(Date.parse(time)) ? date.format(new Date(time))+" Dubai" : "Unknown";
   const node = (tag, label, cls) => {
     const el = document.createElement(tag);
     if (label) el.textContent = label;
@@ -108,7 +108,8 @@
       if (!s.ok) meta.append(node("span","Last available","os-warning"));
       const title = node("p");
       title.append(external(row.title,row.url,new URL(s.home).host));
-      li.append(meta,title,node("small",row.areas.join(" · ")));
+      if (row.areas.length) meta.append(node("span",row.areas.join(" · "),"os-area"));
+      li.append(title,meta);
       list.append(li);
     }
     if (!rows.length) list.append(node("li","No matching updates in the last 14 days. Reset filters or open the publisher directly."));
@@ -143,8 +144,10 @@
       box.append(line);
     }
     const health = byId("osHealth");
-    health.textContent = healthy+" of "+sources.size+" current · Hourly checks";
-    health.classList.toggle("os-warning",healthy !== sources.size);
+    const down = data.sources.filter(s=>!s.ok).length;
+    health.textContent = healthy === sources.size ? "all "+sources.size+" checked hourly" : healthy+" of "+sources.size+" checked in the last 3 hours"+(down ? ", "+down+" unavailable" : "");
+    health.classList.toggle("os-warning",down > 0);
+    if (down > 0 && !show.opened) { show.opened = true; byId("osChecks").open = true; }
     render();
   }
   async function load(force=false) {
@@ -161,6 +164,7 @@
       else byId("osCount").textContent = "Source updates unavailable";
       const status = byId("osHealth");
       status.classList.add("os-warning");
+      byId("osChecks").open = true;
       status.textContent = data ? "Refresh failed. Showing earlier results. " : "Could not load sources. ";
       const retry = node("button","Retry","btn sm");
       retry.onclick = () => load(true);
@@ -174,6 +178,7 @@
   };
   byId("osJump").onclick = () => {
     byId("osHeading").focus({preventScroll:true});
+    byId("osChecks").open = true;
     document.querySelector(".os-side").scrollIntoView({block:"start"});
   };
   search.oninput = () => update("q",search.value);
