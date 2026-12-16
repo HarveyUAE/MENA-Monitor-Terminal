@@ -626,7 +626,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216c">
 <link rel="stylesheet" href="workspace.css?v=7">
-<link rel="stylesheet" href="ui.css?v=20261216d">
+<link rel="stylesheet" href="ui.css?v=t2">
 </head>
 <body>
 
@@ -674,11 +674,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <p class="ts-item ts-method"><a href="#method">How levels are set</a></p>
   </section>
   <section class="card" id="deskNote" hidden aria-labelledby="deskNoteTitle"><div class="today-section-head"><h2 id="deskNoteTitle">Desk note</h2><span id="deskNoteAsOf"></span></div><div id="deskNoteBody"></div></section>
+  <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title">Gulf briefing</h2><span class="g60-asof" id="g60AsOf"></span></div>
     <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
     <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
-    <script>/* Reserve the filled heights before first paint so the data arriving does not push the map and What changed down. */(function(){var d=innerWidth>760;document.getElementById("g60List").style.minBlockSize=(d?339:460)+"px";var st=document.getElementById("todayStrip");st.style.blockSize=(d?170:400)+"px";st.style.overflow="hidden";setTimeout(function(){st.style.blockSize="";st.style.overflow="";st.style.minBlockSize=(d?170:400)+"px"},2500)})()</script>
+    <script>/* Reserve the filled heights before first paint so the data arriving does not push the map and What changed down. */(function(){var d=innerWidth>760;document.getElementById("g60List").style.minBlockSize=(d?339:460)+"px";var st=document.getElementById("todayStrip");st.style.blockSize=(d?104:190)+"px";st.style.overflow="hidden";setTimeout(function(){st.style.blockSize="";st.style.overflow="";st.style.minBlockSize=(d?104:190)+"px"},2500)})()</script>
     <details class="g60-more" id="g60More">
       <summary>Show more developments</summary>
       <div class="today-hero">
@@ -708,6 +709,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
       <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
     </section>
+  </div>
   <section class="card today-next-watch" aria-labelledby="todayNextTitle">
     <div class="today-section-head"><h2 id="todayNextTitle">Next and watching</h2><a class="more" href="#markets/calendar">Calendar</a><a class="more" href="#following">Manage watchlist</a></div>
     <div class="today-nw">
@@ -5296,20 +5298,5 @@ window.MenaBriefings.start({
 }
 </script>
 
-<style id="ia-additions">
-.news-nav,.analysis-tabs,.analysis-subtabs{display:flex;flex-wrap:wrap;gap:4px;margin-block:4px}
-.analysis-subtabs a{font-size:var(--fs-sm,12px)}
-.analysis-subtabs{border-top:1px solid var(--line);padding-top:4px}
-.today-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
-.today-strip #regionalTape{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;border:0;padding:0}
-.g60-more>summary{cursor:pointer;color:var(--mute);padding-block:6px}
-.today-nw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.today-sub{margin:0 0 4px;font-size:var(--fs-sm,12px);color:var(--mute);font-weight:600}
-.today-outlook{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
-.today-outlook .today-links{margin:6px 0 0;color:var(--mute)}
-.today-scen>summary{cursor:pointer;color:var(--mute)}
-#followingRules{display:block}#followingRules[hidden]{display:none}
-.my-link{position:relative}
-</style>
 </body>
 </html>

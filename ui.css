@@ -163,3 +163,34 @@ html.term:root .today-markets:has(#todayMk[aria-busy="true"]) { align-self: star
 
 /* ---------- Legacy rail colours ---------- */
 html.term:root .install .note { color: var(--rail-ink); }
+
+/* Navigation and Today structure (moved from the end of index.html so it applies on first paint) */
+.news-nav,.analysis-tabs,.analysis-subtabs{display:flex;flex-wrap:wrap;gap:4px;margin-block:4px}
+.analysis-subtabs a{font-size:var(--fs-sm,12px)}
+.analysis-subtabs{border-top:1px solid var(--line);padding-top:4px}
+.today-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.today-strip #regionalTape{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;border:0;padding:0}
+.g60-more>summary{cursor:pointer;color:var(--mute);padding-block:6px}
+.today-nw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.today-sub{margin:0 0 4px;font-size:var(--fs-sm,12px);color:var(--mute);font-weight:600}
+.today-outlook{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.today-outlook .today-links{margin:6px 0 0;color:var(--mute)}
+.today-scen>summary{cursor:pointer;color:var(--mute)}
+#followingRules{display:block}#followingRules[hidden]{display:none}
+.my-link{position:relative}
+
+/* Today: one-line status strip and uniform panel heads (lead pass) */
+html.term .today-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:6px 12px}
+html.term .today-strip #tsLights,html.term .today-strip #tsChange{grid-column:1/-1;margin:0}
+html.term .today-strip #regionalTape{grid-column:1;display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap;border-top:1px solid var(--line);padding-top:4px}
+html.term .today-strip #regionalTape>*{flex:0 0 auto;padding-inline:0 14px;margin:0}
+html.term .today-strip #regionalTape .tape-rest{display:flex;flex-wrap:nowrap;gap:0 14px}
+html.term .today-strip .ts-method{grid-column:2;grid-row:3;align-self:end;margin:0;font-size:var(--fs-2)}
+html.term [data-view="overview"] .today-section-head h2,html.term .today-first #g60Title,html.term .today-first .today-section-head h2,html.term #deskNoteTitle{font:var(--fw-3) var(--fs-1)/1 var(--font-ui);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--mute)}
+html.term .today-next-watch .today-section-head .more:first-of-type{margin-left:auto}
+html.term .today-nw{padding:8px 12px}
+html.term .today-outlook{padding:8px 12px}
+@media (min-width:901px){html.term .today-first .today-map-filter{min-block-size:101px}}
+@media (min-width:901px){html.term .today-nw{min-block-size:174px}html.term .today-outlook{min-block-size:147px}}
+/* The empty map mount matches the mounted map (bar + stage) so the first row does not shrink when the map arrives. */
+@media (min-width:901px){html.term .today-first #overviewMapMount:empty{block-size:calc(clamp(300px,39vh,430px) + 32px);min-block-size:0}}

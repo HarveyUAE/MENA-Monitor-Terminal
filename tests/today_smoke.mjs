@@ -75,10 +75,10 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.mapTop && T.mapTop < T.changesTop && T.changesTop < T.nextTop, `${name}: the Gulf briefing opens the page above the fold, then the map, what changed, then next and watching`);
+    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top <= T.mapTop && T.mapTop <= T.changesTop && T.changesTop < T.nextTop && T.nextTop >= T.mapBottom - 1, `${name}: the Gulf briefing, map and what changed lead the page (one row on desktop, stacked on phones), then next and watching`);
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
-    check(Number.isFinite(T.mapTop) && T.g60Top < T.mapTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
-    check(T.changesTop >= T.mapBottom - 1, `${name}: the map precedes What changed`);
+    check(Number.isFinite(T.mapTop) && T.g60Top <= T.mapTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
+    check(T.changesTop >= T.mapBottom - 1 || (T.changesTop >= T.mapTop && T.changesTop - T.mapTop < 120), `${name}: What changed sits beside or below the map`);
     check(!T.moreOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with more developments collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
