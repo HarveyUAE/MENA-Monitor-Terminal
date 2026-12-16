@@ -1,0 +1,585 @@
+# News tab audit and revamp plan
+
+Scope: the **News** workspace (`#wires`, plus its children: the Quick read drawer, the event brief `#event/wire/<url>`,
+`#wires/saved`, and the sibling `#signals` "Open sources"), and how it connects to the rest of the MENA Monitor Terminal.
+Audit date: 2026-12-16, branch `claude/nice-dijkstra-kvlbkt`. Line references are to that commit.
+Screenshots are in `docs/news-audit-screens/` (desktop 1440x900 and iPhone 13; Stories, Headlines, drawer, event brief).
+
+This file is the resume point for later sessions. Read "How to resume", tick the checklist at the bottom, and append to
+the Progress log after every phase.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 0. How to resume (for a later session or an automated resume job)
+
+1. `git checkout claude/nice-dijkstra-kvlbkt && git pull`.
+2. Open the **Checklist** at the bottom. The first unchecked phase is the next piece of work. Do not skip ahead: phases are
+   ordered by structural risk.
+3. Read that phase in section 5. Each phase is independently shippable: after it, `bash tests/run_smokes.sh`, the node
+   tests in `.github/workflows/tests.yml:35` and `python3 -m unittest discover scripts -p 'test_*.py'` must pass.
+4. Setup for browser checks (see `tests/README.md`): `ln -s /opt/node-tools/node_modules node_modules` (untracked),
+   `python3 -m http.server 8765 &`, then `node tests/<smoke>.mjs http://localhost:8765/ /tmp/out/<name>`.
+5. Commit per phase. Update the Checklist box and add one Progress log entry (date, phase, commit hash, what changed, what is
+   deferred). Never rewrite sections 1 to 4 except to fix a factual error.
+6. Conventions to keep: vanilla JS, no build step, no framework, static site plus GitHub Actions data jobs, versioned script
+   tags (`?v=` bump when a file changes), all dynamic HTML through `esc()`, no emoji, UK spelling, Asia/Dubai times.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 1. Current state
+
+### 1.1 Architecture map: from feeds to pixels
+
+```
+112 RSS/Atom/Google News feeds ──► scripts/fetch_feeds.py  (GitHub Actions refresh-headlines.yml, Worker cron every 15 min,
+(FEEDS table, fetch_feeds.py:36)    --headlines-only; writes data/feed.json, data/wire-archive.json, feed.xml)
+      │                               │
+      │   per report:  classify_theatre (611) · classify tag/severity_of (1819) · group_stories (1111) · grade = static per-source
+      │                constant from FEEDS (fetch_feeds.py:36, default "C3" at 1047/1367)
+      │   per event:   cluster_events (1945) → build_events (2211) → events[] {key,eventId,title,theatre,tag,countries,entities,
+      │                severity,first,last,size,grades,gradeMix,sources,items[urls],timeline[],score,phase,peakScore,exposure,
+      │                evidence{status,newsrooms,outlets,origins,independentCount},relatedEvents,publisherCoverage,materialMarkers}
+      │   extras:      news_evidence.py (reviewed "approvedUpdate" claims, ~20 of 580), story_links.py (related events, model-assisted,
+      │                feed.storyLinks), story_background.py (dated guide chapters, feed.storyBackground), developments.py
+      │                (stage: pending/underway/reported-result, "paths" to scenarios), google_links.py (feed.googleLinks, 255 ids),
+      │                publisherPreviews (130), sourceScores (71), storyHistory (26 events, 7-day trail)
+      ▼
+data/feed.json (1.19 MB: items 580, events 60, health 112, googleLinks, previews, scores ...)   data/wire-archive.json (3.2 MB, lazy)
+data/summaries.json (217 KB; scripts/story_summaries.py: publisher > article og:description, 300 stories, written by the
+                     refresh job; loaded by story-summary.js)    data/desk.json (also carries news rows merged into the wire)
+Worker /wire (worker/src/index.js:74, buildWire 883) is a live fast path; allorigins.hexlet.app proxy (index.html:4972)
+fetches publisher feeds for previews. GITHUB_FEED raw URL fallback (index.html:4962).
+      ▼
+index.html boot (menaBootRequests, line 13) → siteFeed/news arrays → clusterNews (4823) → wireEvents() (4860)
+      ├─► Today:   renderTopNews (2039) topNews + countryNews, events.js todayEvents table, Situation strip
+      ├─► News:    renderNews (3147) → newsC (4887) → newsItem (1983)      [Stories / Headlines modes]
+      ├─► Reader:  openReader (3548) → openDrawer (3390)                    [Quick read drawer]
+      ├─► Event:   briefings.js start()/paint (378) route #event/wire/<url>  [full page, "Reporting timeline"]
+      └─► Others:  tv.js (scope headlines), map popups (selectTheatre 2758 "Latest"), openTheatre (3631), openCountry (5398),
+                   changes.js watchlist hits, following.js (menaFollowing, menaWatchlist.v1), ticker (wireTools details)
+```
+
+Two cluster engines exist: the backend `events[]` (60 events, the "published" clusters) and the browser fallback in
+`clusterNews` (index.html:4837+, headline-similarity) for rows with no `eventKey` (desk.json rows, live Worker rows). The UI
+count "73 events from 639 reports" (screenshot) therefore mixes both, and 639 > 580 because desk.json rows are merged in.
+
+### 1.2 Inventory of the News workspace (what is where)
+
+| Layer | Element | Location |
+|---|---|---|
+| Shell | `#wires` view, modes Stories/Headlines/Open sources | index.html:1056-1128 (`newsBriefingMode`, `newsHeadlineMode`) |
+| | Collapsed "Headline ticker" details (`#wireTools`, `#ticker`, `#freshBar`, feed note) | index.html:1064-1085, ticker code ~2327 |
+| | Control bar: `#newsTimeline` link, `#newsCount`, wire status + "Check now", Filters toggle | index.html:1101-1112 |
+| | Filter body: `#wireOrder` (Relevance/Publisher previews/With updates/Newest), `#breadthFilter` (Multiple outlets), `#showSummaries`, `#tickerToggle`, `#summarizePanel` (Top stories, AI), `#nfil`, `#vel` | index.html:1113-1121 |
+| | Layout: `#wireRegions` rail, `#panelDigest`, `#feed` | index.html:1122-1128 |
+| Filters | State vars `ntag nth nlab nctry ntriage nq nhideAgg nPrimaryOnly` | index.html:3012 |
+| | `initNewsFilters` (triage chips, aggregator, primary, search, 9 topic chips, 3 selects) | index.html:3015 |
+| | `syncNewsFilters`, `resetNewsFilters`, `selectNewsMode`, `regionMenu`, `bindPanelDigest` | 3018, 3031, 3037, 3078, 3097 |
+| Render | `renderNews` (filter, cluster, storyline-group, signal-filter, rank, lead selection, HTML, vel chips, then `renderTopNews`) | index.html:3147-3216 |
+| | `newsItem` (one 3 KB template string line), `newsC` (adds "N reports" fold, compare, guide, research, trail) | index.html:1983, 4887 |
+| | Storylines config and `signal/group/explain` | storylines.js (130 lines; `storylines.test.mjs`) |
+| Card text | `cardSummary` (publisher summary), `publisherPreview`, `newsUpdate` (reviewed claim), `storyBackground`, `storyMeta` | index.html:3459, 3466, 3472, 3530, 3479 |
+| | `MenaStorySummary.forRows` | story-summary.js (76 lines) |
+| | `MenaNewsEvidence` (`update`, `visibleEventUpdate`, `citations`, `eventUpdates`) | news-evidence.js (102 lines) |
+| Triage | read/saved sets in localStorage (`menaRead` cap 400, `menaSaved` cap 200) | index.html:1519-1523 |
+| | j/k/s keys | index.html:3863-3882 |
+| | `#wires/saved` route | index.html:1691 |
+| | Watchlist keyword hit `kwHit` ("Watchlist" pill) | index.html:2720; following.js (`menaWatchlist.v1`) |
+| Reader | Drawer: `openReader`, `storyMeta`, `storyActions` ("Full coverage", "Open original", Save, More>Copy citation), related, theatre context, `storyReferences` ("Used in MENA Monitor") | index.html:3548, 3479, 3492, 3498 |
+| | Ask AI chips (`data-askabout`) | newsItem, briefings.js paint |
+| Event page | `#event/wire/<canonicalUrl>` and `#event/situation/<id>`; sections Reporting timeline, Background and context (collapsed), How we know (collapsed) | briefings.js:378-448 (`paint`), 201-260; markup in index.html:1014-1030 |
+| | "So what" joins (scenario, countries, markets, next trigger) | implications.js (372 lines), slot `#eventImplications` |
+| | Coverage history ("How coverage evolved"), compare, syndication | briefings.js:180-200, 118-132, 237 |
+| Siblings | Open sources (`#signals`): posts and web reports, 14 days, area filter | index.html:1031-1056, signals.js |
+| | Situation timeline `#situation/<topic>/<window>` (hormuz, redsea, sanctions only) | situation.js, index.html `WORKSPACES` 1547 |
+| Today | `topNews`, `countryNews` (`renderTopNews`), `todayEvents` table (events.js: timeline, grade mix, "Named" entities), "Browse all news" | index.html:731, 771, 832, 954, 2039; events.js |
+| Nav | Primary nav 6 tabs; `WORKSPACES` sections for News: wire, Situation timeline, Open sources | index.html:638, 1547-1560; mobile-nav.js |
+| CSS | news-nav.css, reading.css (666), story.css (181), overlays.css (580), terminal.css (1040), compact.css (346) | each file |
+
+Tests that touch News: `tests/news_reader_smoke.mjs`, `wire_controls_smoke.mjs`, `reading_smoke.mjs`, `events_smoke.mjs`,
+`today_smoke.mjs`, `tests/card_summary.test.mjs`, `story_summary.test.mjs`, `news_evidence.test.mjs`, `storylines.test.mjs`,
+`scripts/test_story_summaries.py`, `test_story_links.py`, `test_story_background.py`, `test_fetch_feeds.py` (1065 lines),
+`test_google_links.py`, `test_editorial_gate.py`, `test_build_atom.py`. CI: `.github/workflows/tests.yml` (node tests line 35,
+`bash tests/run_smokes.sh` line 57).
+
+### 1.3 What the screenshots show
+
+- **Stories, desktop.** The first screen shows five "Top developments" and nothing else about them: headline, a small
+  theatre/outlet line, "N reports · M outlets" behind a disclosure triangle. No summary (Summaries toggle defaults off in
+  compact density), no severity, no evidence status, no timeline, no map/market/scenario chips. The left rail "Reports by
+  theatre" uses 16 theatre names and counts (639 reports) and takes 25% of the width. A mid-feed "Open sources" block
+  (`#newsPublic`) interleaves a different kind of content (web reports with monospace metadata) into the story list.
+- **Stories, mobile.** Good type size, but each card is about 480 px tall for one headline; "Quick read" wraps onto its own row
+  (vertical dead space); theatre rail and all filters are hidden behind a Filters toggle; the first viewport shows 1.5 stories.
+- **Headlines.** Dense and scannable (good), but unclustered: the Basra tanker story appears twice and the Syria UN peacekeeper
+  story four times in the first 30 rows. The headline link goes to the publisher (arrow icon) while "Full coverage" goes to the
+  event page; no severity or theatre marker, so the user cannot scan for what matters.
+- **Drawer (Quick read).** Clean and readable, but it repeats the headline, meta and summary that the card already showed, and
+  hides the useful parts: "Other reporting" and "Horn of Africa context" are collapsed. "Full coverage" is the primary button,
+  so the drawer is a speed bump rather than a destination.
+- **Event brief.** The best screen. Clear title, summary, attribution ("Not independently verified"), actions, and a
+  "Reporting timeline". But: the timeline is newest-first with one headline per report (a bibliography, not a story timeline);
+  "Background and context" (scenarios, markets, related) and "How we know" are collapsed by default, so the cross-tab value is
+  invisible on first view; there is no map link and no "what changed" summary; Ask AI sits as a peer of "Read at publisher".
+
+### 1.4 Findings (ranked)
+
+Severity: **S1** wrong or misleading output, **S2** significant UX or IA problem, **S3** debt or polish.
+
+**Bugs and misleading output**
+
+- **S1 F1. The Admiralty-style grade is a static per-source constant and half of it is meaningless.** The letter is hard-coded in the
+  `FEEDS` table (`fetch_feeds.py:36`, default `"C3"` at 1047 and 1367). Live data: 580 items, grades C3 294, B3 254, B2 20, A2 11,
+  A1 1. The digit (information credibility) is almost always `3`, so it carries no per-story information. `gradeChip` is a
+  no-op (`index.html:1517`, "no longer shown") yet the grade still drives "Top sources" (`/^[AB]/`, index.html:3163), lead
+  choice, event score (`grade_factor`, fetch_feeds.py:2244) and the Today table's "grade mix" (events.js, index.html:4437). The
+  user-visible "verification" signal is therefore invisible while hidden logic still depends on it. The meaningful signal
+  already exists per event: `event.evidence` {status, outlets, origins, independentCount, confirmers, partisanOnly, official}.
+- **S1 F2. Theatre names drift between surfaces.** The same Red Sea tanker story is "Horn of Africa" in the card and drawer
+  (lead item `theatre=horn`), `redsea` at event level, "Red Sea" in briefings.js:~398 `area` map, "Red Sea and the Houthis" as
+  storyline, and "Israel and Gaza" (TM, index.html:1752) vs "Israel, Gaza and the West Bank" (storyline) vs "Israel &
+  Palestine" (briefings.js area). A reader cannot trust that the chip they click matches the map theatre.
+- **S2 F3. Primary records are hard-coded.** `PRIMARY_RECORDS` (index.html:3580) maps three URLs to three official records. The
+  "Primary records" filter, card links and drawer section work for those three stories only. Everything else depends on
+  `label==="official"` rows. The feature looks general but is a fixture.
+- **S2 F4. `renderNews` is called from `openReader` (index.html:3575) and from every save click (3238)** just to repaint read
+  state; it re-renders the whole list (up to every event on desktop: the 60-row cap applies only at 760 px and below,
+  index.html:3191), then calls `renderTopNews` (end of `renderNews`) which re-renders Today panels that are not visible. Opening
+  an article repaints about 70 cards twice.
+- **S2 F5. "Everything" is not a filter, it is a mode switch.** `live = newsHeadlineMode || ntriage==="all"` (index.html:3150). Pressing
+  Everything silently flips the view to Headlines; pressing Stories while on Everything resets triage to Signal
+  (`selectNewsMode`, 3037). Two controls own one state.
+- **S2 F6. Triage state is not in the URL.** Only `#wires/saved` exists. Theatre, topic, country, search and mode are lost on
+  reload and cannot be shared or linked from other tabs. No tab can open News "pre-filtered" (Map, Today, Analysis all link to
+  plain `#wires`).
+- **S3 F7. Duplicate / inconsistent counts.** The count line says "73 events from 639 reports"; the Today event table, rail and
+  vel chips each count differently (`vel` counts all news in 7 days ignoring filters; rail counts the filtered pool).
+- **S3 F8. Third-party dependency in the read path.** Publisher previews fetch through `allorigins.hexlet.app` (index.html:4972)
+  from the browser. It is a single point of failure and a privacy leak for a terminal; the repo already has a collector.
+
+**UX / readability**
+
+- **S2 F9. Control overload.** Counting visible controls on the News tab (desktop, filters open): 3 mode links, 1 ticker
+  toggle, Check now, Filters, order select, Multiple outlets, Summaries, Ticker, Top stories, 5 triage chips, Hide aggregators,
+  Primary records, search, Reset, Saved briefings, 9 topic chips, 3 selects, 16 theatre rail buttons, 6 vel chips = about 50.
+  Theatre is filterable through three controls (rail, vel chips, `#nth` select) that write the same variable.
+- **S2 F10. The card does not answer "why should I care?"** A card carries headline, time, theatre pill, topic pill, outlet,
+  Watchlist/New pills, star, Quick read. Missing: severity, evidence strength, who confirmed, how fast it is moving, which
+  countries, which markets, which scenario. All of these already exist in `events[]` (`severity`, `phase`, `evidence`,
+  `countries`, `entities`, `exposure`, `score`, `peakScore`, `timeline`) but only `ranked.score` and `severity` for ranking are used.
+  `events.js` (Today) shows entities and timeline; the News tab does not (index.html grep: `entities` is unused in News).
+- **S2 F11. Summaries are inconsistent and off by default.** Three text sources compete in one slot: reviewed `approvedUpdate`
+  (about 20 of 580), `publisherPreview` (130), `summaries.json` (300 of 580 have text). 263 of 580 reports show "Headline only"
+  or nothing. The header label differs per source ("Publisher preview ·", "Summary by X", reviewed claim) and the card hides
+  all of it unless the Summaries toggle is on (`syncSummaries`, 3057, default off for compact density).
+- **S2 F12. The "timeline" is a list of articles.** The event page "Reporting timeline" (briefings.js:221) sorts newest-first and
+  prints each report headline. `events[].timeline` (oldest-first, with grade and source) and `storyHistory` ("How coverage
+  evolved") exist but are used only by events.js and a collapsed fold. There is no "what changed since the last report", no
+  first-report-vs-latest, no milestone (first official statement, first confirmation, correction).
+- **S3 F13. Mobile.** Cards are about 480 px tall (screenshot); "Quick read" and star wrap; the rail becomes a horizontal scroller
+  hidden in Filters; the 60-event cap shows "Show 60 more" with no jump. j/k help desktop only.
+- **S3 F14. Two readers.** Quick read drawer (`openReader`) and event page (`briefings.js paint`) show overlapping content with different
+  structure, different actions order ("Full coverage" first in the drawer; "Read at publisher" first on the page), and the
+  drawer links only to the page. The Reporting drawer (`data-compare`, index.html:4871) is a third surface.
+- **S3 F15. Headline ticker is a hidden, third way to see "latest"** (collapsed details at the top, `#wireTools`), next to Headlines
+  mode and the Today watch wire.
+- **S3 F16. Language.** `english-coverage.js` drops Arabic reports (24 lines); there is no per-story language marker, no
+  translation, and no signal to the reader that Arabic-language coverage exists but is excluded.
+
+**IA / connectivity**
+
+- **S1 F17. News never links to the Map.** Grep over `index.html`, `briefings.js`, `implications.js`: no `#map` href from a
+  story card, drawer or event page. The only map-adjacent link is "Open sources · <area>" (`#signals/area=...`). The theatre
+  coordinates exist (`TM`, index.html:1752) and map deep links exist (`#map/24h/shipping/26.3,56.3,5.5`).
+- **S2 F18. Markets and Analysis links are buried and one-way.** `implications.js` produces scenario, country and market joins
+  (briefings.js:303-340), but inside the collapsed "Background and context" fold; `#markets` has no story filter; scenario
+  pages do not list the stories that move their indicators; `citedIn` (index.html:3500) only covers the latest brief,
+  deep dives, signposts, signals, KPIs, scores.
+- **S2 F19. Today panels are separate implementations of the same story.** `topNews` (renderTopNews), `countryNews`, `todayEvents`
+  (events.js) and `renderEventsFallback` (4430) each build their own row markup, with different metadata (jurisdiction lines
+  only in Today; grade mix only in events.js; neither shows evidence status). "Browse all news" (index.html:731) and "Full wire"
+  (771, 832) go to unfiltered `#wires`.
+- **S2 F20. Situation and News overlap.** Situation timeline exists for three topics only (hormuz, redsea, sanctions) and is
+  reachable from News through a link that changes label by filter (`regionMenu`, 3080). A story in any other theatre has no
+  timeline at all beyond its own report list.
+- **S3 F21. Following is shallow.** Follow topics are three hard-coded scopes (following.js:6) plus keywords; a story, country
+  or entity cannot be followed from a card; "Watchlist" is only a pill. Changes log links to plain `#wires` (changes.js).
+- **S3 F22. TV, Live and Ask AI.** TV shows scope headlines (tv.js:312) with no link to the event page; Ask AI is a per-card chip
+  with the summary text as context (`data-asksum`), not tied to the cluster.
+
+**Performance**
+
+- **S2 F23. Payload.** `feed.json` is 1.19 MB and is fetched at boot for every tab; `events[]` is 60 rows but each item repeats
+  `summary` and `snippet`, `googleLinks` (255 entries), `health` (112 sources), `publisherPreviews` (130) ride along. News only
+  needs a slim "stories" index; the rest is for Status/Method.
+- **S3 F24. Rendering.** `newsItem` is a single ~3 KB template literal line (index.html:1983), `renderNews` replaces `innerHTML` of
+  `#feed`; no windowing on desktop. Inline script is 4,359 lines inside index.html (`check_inline_scripts.py` guards it).
+
+**Accessibility**
+
+- **S3 F25.** Rail buttons use `aria-pressed` (fine) but the list `#feed>.item` has no `role=feed/article` semantics, j/k moves a
+  `.kbd-focus` class plus focus on `.t` (3863); the star uses a glyph + title only; "Quick read" labels are per item but the
+  card has three focus stops (headline, star, Quick read) plus the sources disclosure; `#nfilToggle` aria-controls lists three
+  ids; reduced-motion handling for the ticker is not verified. The event page and drawer do manage focus (`#drT`, `#eventBriefTitle`
+  tabindex -1), which should be kept.
+
+**Dead code / debt**
+
+- `gradeChip` no-op used in 7 places (index.html:1517); `GR`/`GC` grade glossaries beside it. `renderEventsFallback` duplicate of
+  events.js. `Publisher previews` and `With updates` sort modes filter to tiny subsets (130 and about 20 rows) and read as bugs when
+  empty. `#panelDigest` AI "Top stories" button (3097-3146) uses the Worker to pick 3 of 5 rows. `PRIMARY_RECORDS`. Legacy
+  `menaKw`/`menaWatch` migration. Version-pinned script tags are updated by hand (index.html:~5700).
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 2. Benchmark takeaways
+
+| Product | Pattern | Adopt? | Why it fits an analyst terminal |
+|---|---|---|---|
+| Bloomberg TOP / NI | Dense one-line rows with time, source, tags; wire/rank toggle; story page with "related" and security/market tags; keyboard-only flow | Yes: dense Headlines mode, impact tags, `j/k/Enter/o/s` | Analysts scan 200 lines; tags (country, commodity) are the pivot to the rest of the terminal |
+| Reuters / LSEG Workspace | Alert level (flash/urgent/routine), story "versions" (updates replace, keep history), topic codes | Yes: severity band + "updated N times" version trail | Maps to `severity`, `phase`, `materialRevision` already in the feed |
+| Ground News | Coverage bar (source mix by lean/ownership), "Blindspot", factuality | Partly: source-diversity meter by outlet type/family and "only one side reports" flag; **not** political lean scores | We have `label` (wire/state/partisan/official), `families`, `partisanOnly`; a family/type bar answers "who is saying this" |
+| Techmeme | Clustered lead story with one-line "related" links by outlet; time-sorted, ruthless dedupe | Yes: the card's anatomy (lead + 2 to 3 other-outlet lines inline), no separate "N reports" fold | Solves the Headlines duplicates seen in the screenshot |
+| Google News Full Coverage | Timeline + "top coverage" + local vs international + fact check | Yes: development timeline (milestones), outlet groups | Replace "Reporting timeline" bibliography |
+| Feedly / Inoreader | Unread counts, mark-above-as-read, saved searches/rules, boards | Yes: unread badge, "mark visible read", saved filters as "Following" rules | Already have read/saved; add rules and counts |
+| Dataminr / Factal | Verification status per alert (single-source / corroborated / confirmed), geo pin, who/what/where first line, alert push | Yes: evidence status chip, map pin, "first reported by", alert rules | Matches `event.evidence.status` and the Changes log |
+| Semafor Signals | Separate facts / "the view from" / sources | Yes: reader sections "What is reported", "What is not established", "Sources"; keep "Not independently verified" copy | We already have attribution discipline; structure it |
+| Liveuamap | Map-first with feed beside it, pin per event, filter by region | Yes: map link and theatre pin on every story; map-to-feed pivot | The Map tab is a peer; News must be a lens on it |
+
+Principles taken: (1) cluster first, report second; (2) every story card answers where, how confident, how big, what it touches;
+(3) one reader, reachable from everywhere; (4) pivots are links, not filters you rebuild by hand; (5) never invent verification:
+show the evidence we compute, and say what we do not know.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 3. Target design
+
+### 3.1 Information architecture of the News tab
+
+Route grammar (all hash routes, parsed by one `parseNewsRoute()`; existing links keep working):
+
+```
+#wires                                   default: Stories, Signal
+#wires/<mode>                            mode = stories | wire | saved           (saved replaces #wires/saved)
+#wires?theatre=hormuz&topic=Energy&country=IR&q=tanker&triage=unread&src=wire   (query part is optional, order-free)
+#wires/story/<eventId>                   story reader open over the list (desktop split pane, mobile full screen)
+#event/wire/<url>  and  #event/situation/<id>      kept; redirect target resolves to the same Story reader component
+```
+
+Layout regions (desktop 1440, three-column grid; mobile single column):
+
+```
+┌ Header: News ▸ Stories | Wire | Saved | Sources      [freshness · feeds N/112 · Check now]        ┐
+├ Command bar (one row): search · Facets ▾ (Theatre, Topic, Country, Source type, Evidence) · Triage (Signal|All|Unread)
+│                        · active-filter chips with × · count "N stories from M reports" · "mark visible read"
+├ Left rail 220px         │ Story list (fluid)                                  │ Reader pane 480px (opens on select)
+│ Storylines (existing    │ ┌ "Now" strip: top 3 by score, large cards        │ Story reader (see 3.3), same component
+│ storylines.js) with     │ ├ Storyline sections, cards, collapsible           │ as the full page; Esc closes; j/k keep moving
+│ unread counts, followed │ └ "Open sources" teaser moved to bottom/side       │ the list selection while the pane is open
+│ items pinned; Theatre   │                                                     │
+│ facet moves here        │                                                     │
+└─────────────────────────┴─────────────────────────────────────────────────────┴───────────────────
+```
+
+Decisions:
+- **One facet system, one state object** (`NewsState`), serialised to the URL. The three theatre controls collapse to one facet
+  (rail). The 7-day "vel" chips become tiny sparklines inside the rail rows (activity, not a second filter). Remove `#nth`
+  select, `#vel`, `#breadthFilter` (becomes facet "Evidence: multiple independent"), `#showSummaries` (summary always visible,
+  density only changes length), `#tickerToggle`/`#wireTools` ticker (the Wire mode replaces it; keep a slim "Live" line in
+  the header), `#wireOrder` "Publisher previews / With updates" (they are summary-source filters; fold into a facet
+  "Has summary" if kept at all).
+- **Modes**: *Stories* (clustered, storyline sections, the default), *Wire* (chronological reports but **clustered rows with
+  inline outlet list**, Techmeme style, so a story appears once), *Saved*, *Sources* (existing `#signals`, unchanged but
+  cross-linked per story: "N social leads in this area").
+- **Triage** is a filter (`Signal / All / Unread`), never a mode. Saved lives as a mode. `Top sources` is replaced by the
+  Evidence facet (below). "Hide aggregators" becomes the default (aggregator rows count toward a story but never lead it).
+- **"Since your last visit" divider** in the list (reuse `prevVisit`/`isNew`), and an unread count in the nav badge
+  (`data-nav-badge` exists for Today, index.html:638).
+- Ticker removed from News. The Today page keeps its own watch wire.
+
+### 3.2 Story card anatomy (replaces `newsItem`/`newsC` for News, Today `topNews`, `countryNews`, `todayEvents`)
+
+One shared renderer `MenaStoryCard.render(story, {density, context})` in a new `story-card.js`:
+
+```
+[severity bar 4px]  Headline (lead report title, 2 lines max, dir=auto)                                 ☆  ⋯
+                    Summary line(s): reviewed update > publisher summary > publisher preview (<= 240 chars; attributed
+                    inline "gCaptain ·"; never shown as the card's own words)
+                    ● Evidence chip: "Confirmed by 2 newsrooms" / "Single source" / "Official record" / "Partisan only"
+                    Source mix: outlet-type dots (wire ●, regional ●, state ◐, official ■) + "6 outlets, 5 independent"
+                    ▁▂▅▇ activity sparkline (reports/hour since first) · "First 21:29 · Updated 12m ago"
+                    Impact chips: [Red Sea] [Shipping] [YE DJ] [Brent ↗] [Scenario: Red Sea] [Watchlist]
+                    Inline "also": 2 other-outlet lines (title – outlet) · "+3 more"
+                    actions on hover/focus (desktop) or in ⋯ (mobile): Open story · Original · Map · Ask AI · Follow
+```
+
+- Severity is the colour bar and text label ("Severity 4: major") with the rule text from `severity_of`; it is rule-based, so the
+  label says "headline rules" in the tooltip (consistent with events.js:7 disclaimer).
+- Replace the invisible Admiralty chip with the **evidence chip** derived from `event.evidence` (status, `independentCount`,
+  `partisanOnly`, `official`). Keep the A-F letter internally for ranking only, and document in `trust/` that the digit is a
+  per-source constant. (If product wants the letter back, show source reliability **only**, as "Source tier B", never "B3".)
+- Density variants: `lead` (summary 3 lines, sparkline), `row` (one line plus chips; the Wire mode), `compact` (Today panels).
+- Mobile card <= 190 px: headline, one-line summary, chips row (scrollable), one actions row.
+
+### 3.3 Story reader (one component, two containers)
+
+Merge the Quick read drawer, the event page and the Reporting drawer into **`story-reader.js`**: `StoryReader.open(eventId|url)`.
+Container: right pane on desktop >= 1200 px, full-height sheet on mobile, and full page when reached by `#event/...` or opened
+in a new tab. The content is identical (no "Quick" vs "Full" split):
+
+1. **Header**: theatre breadcrumb (linked to `#wires?theatre=`), headline, severity, phase badge (Developing / Sustained / Fading from
+   `event.phase`), first-reported and last-updated in Dubai and UTC, evidence chip.
+2. **What is reported**: the best attributed summary with source (existing `summaryBlock` copy kept), then "Updates since
+   you last read" (`changeSinceRead`).
+3. **What is established / not established**: from `event.evidence` (reuse `established()`), plus conflicting-claim notes
+   (`storyHistory.years`, `digest_quality.conflict`). One short list, not a fold.
+4. **Development timeline (oldest to newest, vertical)**: milestone markers computed by the collector (first report, first
+   newsroom confirmation, first official record, material revision, correction, casualty/number change), each with outlet
+   and time; the individual reports hang under their milestone. Replaces "Reporting timeline" and "How coverage evolved".
+   Data: `events[].timeline` (+ `materialMarkers`, `coverageChanges`).
+5. **Who is reporting**: outlet-family/type bar (wire, regional, state, partisan, official), origins, syndication note,
+   links to each report (`Open original` resolved through `googleLinks`).
+6. **What it touches (always visible, not a fold)**: four rows with live links, see 3.4: Map, Markets, Analysis, Countries.
+7. **Related**: adjacent events (`relatedEvents`/`storyLinks`), related deep dives and reports, social leads from Open sources.
+8. **Actions** (sticky footer): Read at publisher, Save, Follow story / theatre / country, Copy link, Copy citation, Ask AI
+   (with the cluster's titles + summaries as context).
+9. **Method** disclosure ("How we know", source scores): keep as the only collapsed part.
+
+Keyboard: Esc close, `[`/`]` previous/next story, `o` open original, `s` save, `f` follow, `m` map, focus trapped only on mobile sheet.
+
+### 3.4 Cross-tab connectivity contract
+
+New shared helper **`story-links.js`** exposing `window.MenaStoryLinks`:
+
+```js
+MenaStoryLinks.for(story)  // story = event-shaped object (backend event or clusterNews result)
+ → { story:   "#wires/story/<eventId>",                 // canonical, also resolves #event/wire/<url>
+     feed:    "#wires?theatre=<id>",                    // News filtered to the story's theatre
+     map:     "#map/24h/<layer>/<lat>,<lon>,<zoom>?event=<eventId>",   // layer from tag: Shipping>shipping, Conflict>conflict ...
+     markets: "#markets/<section>?instrument=<brent|gas|fx:...>",       // from event.exposure + tag + commodity keywords
+     scenario:"#scenarios?set=<id>&indicator=<id>",     // from developments.paths + implications.js indicator match
+     situation:"#situation/<topic>/7d",                 // only where a topic exists (hormuz, redsea, sanctions)
+     theatre: "#theatres/<id>", countries:["#countries/<ISO>"…], tv: "#tv?scope=<scope>",
+     follow:  { story, theatre, country[], entity[] }   // keys for following.js }
+```
+
+Backend computes the data once (3.5) so every surface agrees; the helper only builds hrefs. Contract per destination:
+
+| Target | Out of a story (new) | Into News from that tab (new) |
+|---|---|---|
+| **Map** | "Show on map" pins the theatre (and incident lat/lon where the gazetteer has one: `gps_scan`, `gazetteer`), layer chosen by tag | Map theatre popup `selectTheatre` (index.html:2758) lists the 3 top stories + "All stories in <theatre>" (`#wires?theatre=`); map pins for events open the Story reader |
+| **Markets** | Impact chip "Brent", "LNG", "SAR peg", from `exposure`, tag Energy/Markets and `commodities.eventContext` (briefings.js:432) shown as numbers beside the story, not a fold | Markets page "News moving this" list: top events whose chips name that instrument (`#markets/<section>`) |
+| **Analysis** | Scenario chip + "raises/lowers" indicator from `implications.js` and `developments.paths`; theatre chip links `#theatres/<id>`; country chips to `#countries/<ISO>` | Scenario indicator rows and country profile "Latest coverage" open `#wires?country=` / the Story reader; `citedIn` (3500) gains "Used in this story" reverse index |
+| **Situation** | Timeline chip when a topic exists | Situation events link to the same Story reader (they already use `#event/situation/<id>`: unify) |
+| **Today** | Today panels use the same card (`compact`); "Browse all news" becomes "All <country|theatre> stories" with the same query | Today changes/watch items link to `#wires/story/<id>` |
+| **Live TV** | "Watch coverage" chip for tags/theatres with a channel scope (tv.js scope map) | TV scope headlines (tv.js:312) render via the card and open the Story reader |
+| **Following** | Follow story / theatre / country / entity / keyword from card and reader (`menaWatchlist.v1`), "Watchlist" chip says *which* rule matched | `#following` rules each have "Open in News" = a saved `#wires?...` query; the unread count shows in nav |
+| **Changes log** | Material revision and coverage-shift entries carry `eventId` | `changes.js` links go to the story, not `#wires` |
+| **Ask AI** | One Ask AI action with cluster context | Ask AI answers cite and link `#wires/story/<id>` |
+
+### 3.5 Backend and data changes (static + Actions architecture preserved)
+
+All changes live in `scripts/fetch_feeds.py` (+ small modules) and are additive to `data/feed.json`; the old fields stay
+until Phase 7 so the smokes' fixtures keep working.
+
+1. **Impact block per event** (`events[].impact`): `{theatre, geo:{lat,lon,zoom,layer}, markets:[{id,why}], scenarios:[{set,
+   indicator,direction}], countries, entities, tv:scope}` computed from existing deterministic rules (gazetteer, `exposure_of`
+   at fetch_feeds.py:1531, `developments.paths`, keyword tables shared with `implications.js`). Move the keyword->scenario
+   rules out of `implications.js` into a shared JSON (`data/impact-rules.json`) read by both, so browser and collector agree
+   (tests assert parity on fixtures).
+2. **Canonical theatre/area names** in one place: `data/taxonomy.json` (theatre id, display name, short name, map target,
+   storyline, area, tv scope). Replace the five name tables (TM index.html:1752, storylines.js, briefings.js `area`,
+   tv.js scopes, signals.js areas). Fixes F2.
+3. **Story timeline with milestones**: extend `build_events` to emit `timeline[]` entries with `kind`
+   (`first | confirmation | official | update | correction | number-change`) and `delta` text where deterministic (e.g. "casualties 2
+   to 4" via numeric diff of titles). Keep `timeline` oldest first.
+4. **Evidence block normalised** and exported as a display-ready `evidence.label` ("Confirmed by 2 newsrooms", "Single source"…)
+   so the browser does not re-derive it (`news-evidence.js`, `evidence_quality.py` already compute the parts).
+5. **Summary unification**: `story_summaries.py` becomes the single summary source and also writes `kind` precedence (reviewed >
+   publisher > article > preview) per event key into `events[].summary` ({text, publisher, kind, url}) so the card needs no second
+   fetch and the "Headline only" gap is measured (target: >= 85% of events with summary; today 300/580 reports).
+6. **Split payload**: write `data/news.json` (slim: events with impact + lead items + summaries, ~150 KB) and keep `feed.json`
+   for Status/Method/Today fallback. The News tab, TV and Map read `news.json`; `wire-archive.json` stays lazy. Update
+   `refresh-headlines.yml` `git add` list (line 63) and `check_staleness.py`.
+7. **Primary records from data**: replace `PRIMARY_RECORDS` with `events[].primaryRecords` built from `label=="official"` rows
+   and a small curated `data/primary-records.json` (url -> record), reviewed like `evidence-reviews.json`.
+8. **Arabic**: keep the English-only policy, but export `events[].arabicCount` so the card can say "+3 Arabic-language reports"
+   with a link to the originals. Decision for product, defer if disliked.
+9. **Server-side publisher previews**: fetch previews in `story_summaries.py` (it already fetches og:description) and delete the
+   browser-side allorigins path (F8).
+10. **Alerts hook**: `scripts/build_atom.py` already emits material events; add `severity>=4 or phase=="developing"` JSON
+    `data/alerts.json` for the Changes log and (optionally) Worker push later. No new infra now.
+
+### 3.6 Keyboard, triage and mobile
+
+- Keys on `#wires` (only when no modal, existing `singleKeysOn()` gate): `j/k` move selection, `Enter` open reader, `o` original,
+  `s` save, `u` toggle unread, `x` mark read and advance, `Shift+A` mark visible read, `f` follow, `m` map, `g` then `t/c/s`
+  go to theatre/country/saved facet, `/` focus News search when the News tab is active (global `/` opens the command palette
+  today: keep `Ctrl+K`), `?` shows the News keys. Selection is `aria-current`, not a CSS class only.
+- List semantics: `role="feed"` with `article` rows and `aria-posinset/setsize`; visible labels on star ("Save story").
+- Mobile: rail becomes a horizontally scrolling chip row of storylines (sticky), command bar collapses to search + Filters sheet
+  with an apply button and active count, reader is a bottom-up sheet with swipe-down, card <= 190 px, windowed list (render
+  30, "load more" on scroll sentinel).
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 4. Risks and non-goals
+
+- No political-lean or "bias" scores (Ground News) and no invented verification: only labels the collector can justify.
+- Keep `trust/` methodology pages in sync whenever a label changes (Phase 3 and 5).
+- Keep deep-link compatibility: `#event/wire/<url>`, `#event/situation/<id>`, `#wires/saved`, `#situation/...`, `menaSaved`, `menaRead`
+  localStorage keys (migrate, never drop).
+- Large inline JS refactor: ship behind unchanged selectors first (Phase 1), so existing smokes keep passing.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 5. Phased implementation plan
+
+Each phase ends with: all tests listed in `tests.yml` green, `bash tests/run_smokes.sh` green, `node --check` on new files,
+`python3 scripts/check_inline_scripts.py index.html` green, script `?v=` bumped, and a Progress log entry.
+
+### Phase 1: Extract the News module and unify state (riskiest structural, no visible change)
+
+**Scope.** Move News code out of `index.html` (about 600 lines: 3012-3250 filters and render, 1983 `newsItem`, 4823-4940 cluster and
+`newsC`, 3441-3640 reader helpers) into `news-state.js` (pure: `NewsState`, filter predicates, URL serialise/parse, cluster/rank
+pipeline `buildStories(news, feed, state)` returning view-models, no DOM) and `news-view.js` (DOM, delegation). Introduce
+`parseNewsRoute()` and make filters URL-backed (`#wires?theatre=...`), keeping `#wires/saved`. Make "Everything" a triage value
+only (F5). Stop `renderNews` calling `renderTopNews` and stop `openReader`/save from re-rendering the whole list: patch the one
+row (read/saved class and star). Windowed rendering (cap 60 desktop too, "Show more"). Remove the allorigins call from the
+News path is deferred to Phase 2.
+
+**Files.** `index.html` (delete moved code, add script tags), new `news-state.js`, `news-view.js`; `terminal-flow.js` (list key
+restore keeps working); `mobile-nav.js` unchanged.
+
+**Acceptance.** Pixel-equivalent News output (diff screenshots against `docs/news-audit-screens/*-stories.png`, headlines);
+`#wires?theatre=hormuz&topic=Energy` restores filters on reload and Back works; opening a story does not re-render the list (count
+`#feed` mutations <= 2); `renderTopNews` is not invoked by News interactions; Today unaffected.
+
+**Tests.** New `tests/news_state.test.mjs` (node: filter predicates, route parse/serialise round trip, triage/mode independence,
+storyline grouping parity vs `storylines.test.mjs`); extend `tests/wire_controls_smoke.mjs` (URL state, Everything as triage);
+update `tests/news_reader_smoke.mjs` selectors if any change; add the new node test to `tests.yml:35`.
+
+### Phase 2: Data model, taxonomy and slim `news.json` (backend)
+
+**Scope.** Implement 3.5 items 1 to 7 and 9: `data/taxonomy.json` (single theatre/area names), `events[].impact`, milestone
+`timeline[]`, `evidence.label`, unified `events[].summary`, `data/news.json` slim payload, `primaryRecords` from data, server-side
+publisher previews. Front end reads `news.json` with `feed.json` fallback (via `menaSiteJson`). Replace the duplicated name tables
+with `taxonomy.json` consumers. Update `refresh-headlines.yml` add-list and `check_staleness.py`.
+
+**Files.** `scripts/fetch_feeds.py`, `story_summaries.py`, `developments.py`, `news_evidence.py`, new `scripts/news_index.py`,
+`data/taxonomy.json`, `data/impact-rules.json`, `data/primary-records.json`, `.github/workflows/refresh-headlines.yml`,
+`scripts/check_staleness.py`, `index.html` (boot list line 13, TM), `storylines.js`, `briefings.js`, `tv.js`, `signals.js`.
+
+**Acceptance.** `news.json` < 200 KB gzip-friendly and contains every field the cards need; theatre names are identical in card,
+rail, drawer, map, TV, storyline header; >= 85% of events carry a summary on the live data sample; milestones present on events with
+>= 3 reports; the three hard-coded primary records come out of data; no browser request to allorigins.
+
+**Tests.** `scripts/test_fetch_feeds.py` (impact block, milestones, evidence label), new `scripts/test_news_index.py`,
+`scripts/test_story_summaries.py` (precedence), taxonomy parity test (`scripts/test_taxonomy.py`: every theatre id in `TM`, storylines,
+tv scopes exists in taxonomy), `tests/story_summary.test.mjs` update; keep `test_build_atom.py` green.
+
+### Phase 3: New story card, list layout and command bar
+
+**Scope.** Build `story-card.js` (3.2) and the layout/command bar/rail of 3.1: one facet system, active-filter chips, evidence chip
+(replace the no-op grade chip, add trust copy), severity bar, source-mix, sparkline, impact chips (links wired in Phase 5, rendered as
+text/links to the existing theatre/country routes for now), inline "also reported by" lines, Wire mode as clustered rows (fixes duplicates),
+"since your last visit" divider, remove the ticker/`#nth`/`#vel`/`#breadthFilter`/`#showSummaries`/`#wireOrder` controls. Move the
+Open sources teaser out of the middle of the list. Mobile card <= 190 px and storyline chip row. Use the card for Today `topNews`,
+`countryNews`, `todayEvents`, delete `renderEventsFallback`.
+
+**Files.** new `story-card.js`, `news.css` (replaces rules in news-nav.css/reading.css/overlays.css for the list; delete dead
+rules), `news-view.js`, `events.js`, `index.html` (markup 1056-1128, `renderTopNews`), `terminal.css`/`compact.css` cleanups, `trust/` page text.
+
+**Acceptance.** First desktop viewport shows >= 8 stories with severity, evidence, summary line and impact chips; first mobile
+viewport >= 3 stories; no duplicated story in Wire mode (Basra and Syria cases collapse); controls on screen <= 20 (was about 50);
+all text >= 14 px, contrast AA on dark theme; Today and News show the same metadata for the same story.
+
+**Tests.** New `tests/story_card.test.mjs` (render for each variant, escaping of hostile titles, RTL title, missing fields);
+rewrite `tests/wire_controls_smoke.mjs`, `tests/news_reader_smoke.mjs` card assertions, `tests/today_smoke.mjs` and `events_smoke.mjs`
+selectors; add a layout smoke at 1440, 820, 390, 320 for horizontal overflow and card height; `tests/type_audit.mjs`.
+
+### Phase 4: One Story reader (drawer + event page + compare)
+
+**Scope.** Implement `story-reader.js` (3.3) as the single component; route `#wires/story/<eventId>` and make `#event/wire/<url>` and
+`#event/situation/<id>` render it; desktop split pane, mobile sheet, full page on direct load. Development timeline with milestones,
+established/not-established, "who is reporting" bar, sticky actions, keep `changeSinceRead`, attribution copy, `sourceDetail`,
+`storyBackground`, compare panel. Remove `openReader`/`openUrl`/`openCoverage`/`data-cover`/`data-compare` drawers from News
+(keep `openDrawer` for other tabs). `terminalFlow.coverageReturn` back-link behaviour preserved.
+
+**Files.** new `story-reader.js`, `story.css` (rework), `briefings.js` (data loading kept, rendering delegated; shrink),
+`index.html` (delete `openReader`, `storyActions`, event view markup 1014-1030), `terminal-flow.js`, `implications.js` (mount point).
+
+**Acceptance.** One reader for every entry point (card, Today, Map popup, Following, Changes, TV); Esc and Back return focus to the
+originating row (`terminal-flow`); timeline reads oldest to newest with milestones; implications and market context visible without
+expanding; direct URL load and reload work offline-safe; no content duplicated between a drawer and a page; screen reader reads
+title, status and sections in order.
+
+**Tests.** Update `tests/news_reader_smoke.mjs` (open, close, deep link, bookmark, return to News at 1440 and 390),
+`tests/reading_smoke.mjs`, `tests/implications_smoke.mjs`, `tests/changes_smoke.mjs` (links), `tests/events_smoke.mjs`; new
+`tests/story_reader.test.mjs` (timeline ordering and milestones, escaping); keep `news_evidence.test.mjs`.
+
+### Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
+
+**Scope.** Ship `story-links.js` (3.4) and wire both directions: story card/reader chips to `#map/...`, `#markets/...`,
+`#scenarios?...`, `#countries/<ISO>`, `#theatres/<id>`, `#tv?scope=`; map popups and pins listing stories; Markets "News moving this";
+scenario indicator and country pages "Latest coverage" via the new routes; Situation events open the same reader; Today "Browse all
+news" and "Full wire" become filtered links; Following: follow story/theatre/country/entity, rule chip names the matching rule, each
+rule has "Open in News"; Changes log links to the story. Reverse index `citedIn` extended ("Used in this story").
+
+**Files.** new `story-links.js`; `map.js`, `index.html` (`selectTheatre` 2758, `openTheatre` 3631, `openCountry` 5398, Markets
+render), `commodities.js`, `exposure.js`, `implications.js`, `situation.js`, `tv.js`, `following.js`, `changes.js`.
+
+**Acceptance.** Every story with a theatre has working Map, Theatre, Country links; Energy/Markets stories show instrument links with
+numbers; scenario-linked stories show the scenario chip; Map theatre popup lists 3 stories and links to the filtered feed; no link
+to plain `#wires` remains where a filter is known (grep check in a test); hash links are valid and back-button safe.
+
+**Tests.** New `tests/story_links.test.mjs` (hrefs per event shape, layer mapping, no `undefined` in URLs); `tests/map_smoke.mjs`
+(popup stories, deep link `#map/...?event=`), `tests/countries_smoke.mjs`, `tests/ui_extras_smoke.mjs` (Following), new
+`tests/connectivity_smoke.mjs` (click chain News card to Map to back; News to Markets; Today to filtered News).
+
+### Phase 6: Triage, keyboard, alerts and saved searches
+
+**Scope.** Full keyboard model (3.6), unread counts per storyline and nav badge, mark visible read / mark above, saved filters as
+"Following rules" (query string stored in `menaWatchlist.v1`), `role="feed"` semantics, `data/alerts.json` and Changes log
+entries for severity >= 4 / material revisions, optional desktop notification toggle already present (`notifyOk`), `?` help text.
+Migrate `menaRead` cap (400 to 2000 hashed keys) and `menaSaved` to key by `eventId` with URL fallback.
+
+**Files.** `news-view.js`, `following.js`, `changes.js`, `scripts/build_atom.py` (+ `alerts.json` writer), `index.html` (kbd dialog,
+nav badge), `.github/workflows/refresh-headlines.yml` add-list.
+
+**Acceptance.** Complete triage of 50 stories without a mouse; unread counts correct after reload; saved filter reproduces the same
+list from `#wires?...`; nav badge matches unread Signal stories; localStorage migration keeps old saved items.
+
+**Tests.** New `tests/news_keyboard_smoke.mjs`; extend `tests/changes_smoke.mjs`, `tests/alerts_search_tv_smoke.mjs`;
+`scripts/test_build_atom.py` (alerts JSON); unit test for storage migration in `tests/news_state.test.mjs`.
+
+### Phase 7: Polish, accessibility, performance, cleanup
+
+**Scope.** WCAG pass (focus order, labels, contrast, reduced motion, target size), mobile sheet gestures, skeleton and empty states with
+explicit reasons ("Signal hides 31 lower-severity stories: show them"), copy and `trust/` updates, remove dead code (`gradeChip`
+and callers, `GR/GC`, `PRIMARY_RECORDS`, `renderEventsFallback`, old drawers, legacy CSS, unused feed fields after one release),
+automatic version bumps for script tags (small script in `scripts/`), performance budget (News interactive < 1.5 s on mid phone,
+no list render > 16 ms for 60 cards), update `tests/README.md` and `README.md`.
+
+**Files.** All of the above plus `tests/README.md`, `README.md`, `trust/*`.
+
+**Acceptance.** axe-core run (add to a smoke, CDN-free vendored copy under `vendor/` only if licence allows, else keyboard/ARIA assertions)
+has 0 serious issues on News, reader and Today panels; `feed.json` fields not used by any surface are removed or documented; Lighthouse-style
+checks via Playwright tracing within budget; `check_inline_scripts.py` shows `index.html` inline JS reduced by >= 700 lines.
+
+**Tests.** New `tests/news_a11y_smoke.mjs`, performance assertions in `tests/robustness_smoke.mjs`; full `run_smokes.sh`.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 6. Checklist
+
+- [ ] Phase 1: Extract the News module and unify state (URL-backed filters, no visible change)
+- [ ] Phase 2: Data model, taxonomy and slim news.json (backend)
+- [ ] Phase 3: New story card, list layout and command bar
+- [ ] Phase 4: One Story reader (drawer + event page + compare)
+- [ ] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
+- [ ] Phase 6: Triage, keyboard, alerts and saved searches
+- [ ] Phase 7: Polish, accessibility, performance, cleanup
+
+## Progress log
+
