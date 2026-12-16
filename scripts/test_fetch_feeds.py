@@ -299,6 +299,95 @@ class BrokenFeeds(unittest.TestCase):
             F.parse(b"<!DOCTYPE rss [<!ENTITY x 'y'>]><rss><channel></channel></rss>")
 
 
+class ProviderPacing(unittest.TestCase):
+    def test_red_sea_and_opec_searches_go_first_and_low_priority_ones_last(self):
+        gn = [f for f in F.FEEDS if f[0] == "GN"]
+        order = sorted(gn, key=F.gn_priority)
+        head = [f[1] for f in order[:2]]
+        self.assertTrue(any("UKMTO" in u for u in head) and any("OPEC%2B" in u for u in head), head)
+        self.assertEqual(F.gn_priority(next(f for f in gn if "site:imf.org" in f[1])), 2)
+        self.assertEqual(sorted(order, key=F.gn_priority), order)
+
+    def test_requests_are_spaced_across_threads(self):
+        clock = [100.0]
+        slept = []
+
+        def sleep(seconds):
+            slept.append(seconds)
+            clock[0] += seconds
+
+        pacer = F.Pacer(1.5)
+        with patch.object(F.time, "monotonic", lambda: clock[0]), patch.object(F.time, "sleep", sleep):
+            for _ in range(3):
+                pacer.wait()
+        self.assertEqual(slept, [1.5, 1.5])
+
+    def test_google_news_get_waits_for_its_slot_and_direct_feeds_do_not(self):
+        waits = []
+        with patch.object(F.GN_PACER, "wait", lambda: waits.append(1)), \
+                patch.object(F, "open_url", side_effect=OSError("offline")):
+            F.get(("GN", F.G + "x", "aggregator", None))
+            F.get(("Doha News", "https://dohanews.co/feed/", "regional", "B3"))
+        self.assertEqual(waits, [1])
+
+    def test_a_low_priority_search_rests_between_reads_and_a_failure_still_backs_off(self):
+        imf = next(f for f in F.FEEDS if "site:imf.org" in f[1])
+        health = {}
+        F.note_health(imf, health, NOW, True)
+        self.assertFalse(F.due(imf, health, NOW + timedelta(minutes=15)))
+        self.assertTrue(F.due(imf, health, NOW + timedelta(minutes=241)))
+        self.assertEqual(F.cadence_resting(health, NOW + timedelta(minutes=15)), 1)
+        self.assertEqual(F.cadence_resting(health, NOW + timedelta(minutes=241)), 0)
+        F.note_health(imf, health, NOW + timedelta(minutes=241), False, "429")
+        F.note_health(imf, health, NOW + timedelta(minutes=242), False, "429")
+        self.assertEqual(F.cadence_resting(health, NOW + timedelta(minutes=243)), 0)
+        busy = next(f for f in F.FEEDS if "UKMTO" in f[1])
+        F.note_health(busy, health, NOW, True)
+        self.assertTrue(F.due(busy, health, NOW + timedelta(minutes=1)))
+
+
+class NewAndRemovedSources(unittest.TestCase):
+    NAMES = {f[0] for f in F.FEEDS}
+    URLS = [f[1] for f in F.FEEDS]
+
+    def test_zero_yield_and_blocked_feeds_are_gone(self):
+        for gone in ("feeds.bbci.co.uk/news/business", "bloomberg.com/economics", "bloomberg.com/business", "csis.org",
+                     "office-of-financial-sanctions", "rssfeedsheadlines.aspx", "arabianbusiness.com/feed",
+                     "france24.com/en/middle-east", "meed.com/countries/algeria", "meed.com/countries/north-africa/morocco"):
+            self.assertFalse(any(gone in u for u in self.URLS), gone)
+        self.assertFalse(any("treasury.gov" in u for u in self.URLS))
+        self.assertFalse(any("trade+agreement" in u for u in self.URLS))
+        self.assertIn("The Jerusalem Post", self.NAMES)
+
+    def test_blocked_publishers_are_read_through_google_news_site_searches(self):
+        for site in ("site:arabianbusiness.com", "site:france24.com/en", "site:972mag.com", "site:khaleejtimes.com"):
+            self.assertTrue(any(u.startswith(F.G) and site in u for u in self.URLS), site)
+
+    def test_new_sources_carry_their_grades_and_labels(self):
+        rows = {(f[0], f[1]): f for f in F.FEEDS}
+        memo = rows[("Middle East Monitor", "https://www.middleeastmonitor.com/feed/")]
+        self.assertEqual((memo[2], memo[3]), ("partisan", "C3"))
+        self.assertIn("Middle East Monitor", F.PARTISAN)
+        self.assertEqual(rows[("Sudans Post", "https://www.sudanspost.com/feed/")][2:4], ("regional", "C3"))
+        reliefweb = [f for f in F.FEEDS if f[0] == "ReliefWeb"]
+        self.assertEqual({f[1].rsplit("/", 1)[1] for f in reliefweb}, {"sdn", "yem", "syr", "pse", "lbn", "lby"})
+        self.assertTrue(all(f[2:] == ("official", "B2", 168) for f in reliefweb))
+        agencies = next(f for f in F.FEEDS if "site:wam.ae" in f[1])
+        self.assertIn("site:kuna.net.kw", agencies[1])
+        self.assertTrue(F.site_bundle_stray(agencies[1], "Reuters"))
+        self.assertFalse(F.site_bundle_stray(agencies[1], "WAM"))
+        self.assertEqual(F.norm_src("وكالة الأنباء السعودية"), "Saudi Press Agency")
+        self.assertIn("Saudi Press Agency", F.STRICTEST)
+
+    def test_slow_feeds_are_kept_for_a_week(self):
+        mees = next(f for f in F.FEEDS if "site:mees.com" in f[1])
+        pnn = next(f for f in F.FEEDS if f[0] == "Palestine News Network")
+        self.assertEqual((mees[4], pnn[4]), (168, 168))
+
+    def test_reliefweb_title_for_a_covered_country_passes_the_gate(self):
+        self.assertTrue(F.relevance_keep("Yemen: Humanitarian Response Snapshot - October 2026", "ReliefWeb", "https://reliefweb.int/x", "", "official"))
+
+
 class FeedConfig(unittest.TestCase):
     def test_gulf_news_is_kept_through_section_feeds(self):
         urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}

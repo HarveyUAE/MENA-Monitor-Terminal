@@ -5,7 +5,7 @@ Standard library only. Usage: python scripts/fetch_feeds.py"""
 import urllib.error, urllib.request
 from collections import defaultdict
 from functools import lru_cache
-import argparse, hashlib, html, json, math, os, re, sys
+import argparse, hashlib, html, json, math, os, re, sys, threading, time
 import xml.etree.ElementTree as ET
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from concurrent.futures import ThreadPoolExecutor
@@ -896,6 +896,58 @@ def core_tokens(title):
     return title_tokens(headline_core(title))
 
 
+# Google News throttles by request rate, and one run issues a few dozen searches. Priority searches go first so a
+# rate limit cuts the tail, not the Red Sea and oil searches; requests are spaced out; and slow or low-value searches
+# run on a longer cadence than the 15-minute workflow (matched by URL fragment, minutes between successful reads).
+GN_FIRST = ("UKMTO", "OPEC%2B")
+GN_CADENCE = (
+    ("site:imf.org", 240), ("site:crisisgroup.org", 180), ("site:breakingdefense.com", 90), ("site:mees.com", 120),
+    ("site:argusmedia.com", 60), ("site:spglobal.com", 60), ("PIF+OR+Mubadala", 60), ("site:972mag.com", 60),
+    ("site:wam.ae", 60), ("site:moroccoworldnews.com", 60), ("site:zawya.com", 30), ("site:lloydslist.com", 30),
+    ("Tadawul+OR", 30), ("site:arabianbusiness.com", 30), ("site:france24.com", 30), ("sanctioned+OR+designated", 30),
+    ("legacy-river=country", 60), ("site:sudantribune.com", 30), ("alarabiya.net", 30),
+)
+GN_SPACING = 1.5  # seconds between Google News requests, shared by the two aggregator workers
+
+
+class Pacer:
+    """Hands out request slots at least `spacing` seconds apart across threads."""
+
+    def __init__(self, spacing):
+        self.spacing, self.at, self.lock = spacing, 0.0, threading.Lock()
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            slot = max(now, self.at)
+            self.at = slot + self.spacing
+        if slot > now:
+            time.sleep(slot - now)
+
+
+GN_PACER = Pacer(GN_SPACING)
+
+
+def cadence_minutes(f):
+    """Minutes a healthy feed rests between reads; 0 means every run."""
+    return next((minutes for part, minutes in GN_CADENCE if part in f[1]), 0)
+
+
+def gn_priority(f):
+    return 0 if any(part in f[1] for part in GN_FIRST) else 2 if cadence_minutes(f) else 1
+
+
+def cadence_resting(health, now):
+    """Healthy feeds resting between reads at the start of a run. They are not failures and not part of the
+    run's coverage denominator."""
+    count = 0
+    for f in FEEDS:
+        h = health.get(feed_key(f)) or {}
+        nxt = to_utc(h.get("next"))
+        count += bool(cadence_minutes(f) and not h.get("fails") and nxt and nxt > now)
+    return count
+
+
 def feed_key(f):
     return hashlib.sha1(f[1].encode()).hexdigest()[:12]
 
@@ -913,7 +965,8 @@ def note_health(f, health, now, ok, error=""):
     h = health.get(k) or {}
     h["name"] = f[0] if f[0] != "GN" else "Google News: " + re.sub(r"%[0-9A-F]{2}|\+", " ", f[1].split("q=", 1)[-1])[:70].strip()
     if ok:
-        h.update({"fails": 0, "lastOk": iso(now), "next": None, "error": ""})
+        rest = cadence_minutes(f)
+        h.update({"fails": 0, "lastOk": iso(now), "next": iso(now + timedelta(minutes=rest)) if rest else None, "error": ""})
     else:
         fails = int(h.get("fails") or 0) + 1
         rest = 0 if fails < 2 else min(15 * 2 ** (fails - 2), 360)
@@ -929,6 +982,8 @@ def get(f, cache=None):
         value = cache.get(header)
         if value and re.fullmatch(r"[ -~]{1,160}", value):
             headers["If-None-Match" if header == "ETag" else "If-Modified-Since"] = value
+    if f[0] == "GN":
+        GN_PACER.wait()
     try:
         try:
             response = open_url(urllib.request.Request(f[1], headers=headers), timeout=15)
@@ -1029,9 +1084,10 @@ def publisher_entry(source, entry):
 
 
 def fetch_batch(active, caches, direct, aggregator):
-    """Isolate the shared provider and consume results in stable catalog order."""
+    """Isolate the shared provider and consume results in stable catalog order. Google News searches run with at
+    most the aggregator pool's workers, spaced apart, priority searches first."""
     tasks = {feed: direct.submit(get, feed, caches[feed]) for feed in active if feed[0] != "GN"}
-    shared = [feed for feed in active if feed[0] == "GN"]
+    shared = sorted((feed for feed in active if feed[0] == "GN"), key=gn_priority)
     failures = 0
     for offset in range(0, len(shared), 2):
         pair = shared[offset:offset+2]
@@ -2588,6 +2644,8 @@ def refresh_headlines():
             h.pop("validator", None)
     invalidate_missing_publishers(health, old)
     fresh_background = []
+    # Feeds on a longer cadence are not failures while they rest, so they leave the coverage denominator.
+    scheduled = len(FEEDS) - cadence_resting(health, now)
     new, reachable, attempted = collect(now, health, fresh_background)
     background = merge_background(fresh_background, previous.get("background") or [], now)
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
@@ -2596,7 +2654,7 @@ def refresh_headlines():
     unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated"}
                    for h in health.values())
     usable = max(0, reachable - unusable)
-    healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
+    healthy = attempted and usable * 2 >= attempted and usable * 4 >= scheduled
     checked = iso(datetime.now(timezone.utc))
     from reviewed_evidence import load_reviews, select_reviews
     try:
@@ -2616,8 +2674,8 @@ def refresh_headlines():
     deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
     # Freshness and provider availability are independent. Report both and
     # keep the last successful collection clock for a usable partial build.
-    coverage_status["partialSources"] = usable < len(FEEDS)
-    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < len(FEEDS) * 4)
+    coverage_status["partialSources"] = usable < scheduled
+    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < scheduled * 4)
     if healthy and coverage_status["providerDegraded"]:
         coverage_status["state"] = "partial"
     from news_evidence import SCHEMA, prepare, scoped_updates
@@ -2641,7 +2699,7 @@ def refresh_headlines():
     except (OSError, ValueError, TypeError, AttributeError):
         # A missing withdrawal map causes the reader to suppress derived guide text under an active hold.
         guide_withdrawals = None
-    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
+    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next") and h.get("fails"))
     unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
     feed = {
         "coverage": coverage_status,
