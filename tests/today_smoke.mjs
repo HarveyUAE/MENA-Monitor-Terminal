@@ -45,7 +45,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.clock.setFixedTime(new Date(+now + 15 * 60000));
     }
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor();
+    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
     await page.locator('#watchOpenMap').waitFor();
     await page.waitForFunction(() =>
       [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.dataset.asof || ''))
@@ -57,13 +57,13 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
       const links = [...document.querySelectorAll('#todayLead h3 a, #todayLeadMore h3 a')];
       return {
-        mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','eventImplications','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
-        g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
-        pulseTop: top('#todayPulse'), mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
+        mounts: ['footUpdated','todayChanges','todayLead','deskNote','todayNext','todayWatchlist','eventImplications','tvWallMount','exposureMount'].filter(id => !document.getElementById(id)),
+        g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, changesTop: top('#todayChanges'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
+        mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
         left: document.querySelector('.today-briefing').getBoundingClientRect().left,
         mapLeft: document.querySelector('.today-map').getBoundingClientRect().left,
         links: links.map(link => link.getAttribute('href')), ih: innerHeight,
-        deskOpen: document.getElementById('todayDesk').open,
+        moreOpen: document.getElementById('g60More').open,
         period: document.getElementById('todayPeriod').textContent,
         unlabelled: document.querySelectorAll('[data-desk]:not([data-prov])').length,
         desk: document.querySelectorAll('[data-desk]').length,
@@ -75,17 +75,17 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.nextTop && T.nextTop < T.leadTop, `${name}: the Gulf in 60 seconds opens the page above the fold, then upcoming decisions, then the remaining stories`);
+    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.mapTop && T.mapTop < T.changesTop && T.changesTop < T.nextTop, `${name}: the Gulf briefing opens the page above the fold, then the map, what changed, then next and watching`);
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
-    check(Number.isFinite(T.mapTop) && T.mapTop < T.leadTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
-    check(T.pulseTop > T.mapBottom, `${name}: lead and map precede the theatre summary`);
-    check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
+    check(Number.isFinite(T.mapTop) && T.g60Top < T.mapTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
+    check(T.changesTop >= T.mapBottom - 1, `${name}: the map precedes What changed`);
+    check(!T.moreOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with more developments collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
-    check(T.tabs === 'overview,wires,map,scenarios,markets,tv', `${name}: direct primary routes (${T.tabs})`);
+    check(T.tabs === 'overview,wires,map,scenarios,markets', `${name}: direct primary routes (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
-    const headline = page.locator('#todayLead h3 a').first();
+    const headline = page.locator('#g60List a[href^="#event/"]').first();
     await headline.click();
     await page.getByRole('heading',{name:'Reporting timeline'}).waitFor();
     await page.getByRole('link',{name:'Back to Today'}).click();
@@ -126,7 +126,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.evaluate(h => { location.hash = h; }, v);
       await page.waitForTimeout(150);
       const shown = await page.evaluate(() => [...document.querySelectorAll('.view:not([hidden])')].map(x => x.dataset.view));
-      const ok = v === 'review' ? shown[0] === 'method' || shown[0] === 'review' : shown.length === 1 && shown[0] === v;
+      const ok = v === 'review' ? shown[0] === 'method' || shown[0] === 'review' : v === 'alerts' ? shown[0] === 'following' : shown.length === 1 && shown[0] === v;
       if (!ok) bad.push(v + '->' + shown.join('+'));
     }
     check(!bad.length, `${name}: all 18 old hashes route (${bad.join(', ') || 'ok'})`);
@@ -190,7 +190,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const events = items.map(report => ({key:report.eventKey, title:report.title, theatre:report.theatre, last:t, items:[report.url]}));
       document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:{events, items}}));
     });
-    await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
+    await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor({ state: 'attached' });
     check(await page.locator('#todayLead .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
     check(await page.locator('#todayLeadMore .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);

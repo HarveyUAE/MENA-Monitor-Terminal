@@ -667,7 +667,7 @@
       const wireRow = ({x, hits: h}) => `<li class="wl-hit" data-kind="wire"><span class="chg-type">Wire</span><a href="${esc(wireHref(x.url))}">${esc(x.title)}</a>
         <span class="chg-meta"><span class="chg-why">${esc([...new Set(h.map(y => y.label))].slice(0, 3).join(", "))}</span><span class="chg-age">${esc(x.source || "")} · ${esc(ago(x.t || x.publishedAt))}</span></span></li>`;
       const panel = document.getElementById("watchMatches");
-      if (panel) panel.hidden = !chips || location.hash.split("/")[0] !== "#following" || location.hash.split("/")[1] === "saved";
+      if (panel) panel.hidden = !chips || location.hash.split("/")[0] !== "#following" || location.hash.split("/")[1] === "saved" || location.hash.split("/")[1] === "rules";
       if (panel && !panel.hidden) {
         const results = [...hits.wire.map(wireRow), ...rows.slice(topicRows.length)];
         const content = `<div class="ch"><h2>Matching updates${results.length ? " ("+results.length+")" : ""}</h2><a href="#wires">News wire</a></div>
@@ -680,9 +680,7 @@
       rows.push(...hits.wire.slice(0,8).map(wireRow));
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
         <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
-        ${following ? `<div class="wl-starters">${initial ? '<p class="chg-note">Follow a topic:</p>' : ""}
-          <ul class="wl-list wl-list-inline" aria-label="Topics to follow">${Object.entries(WATCH_TOPICS).map(([id, label]) =>
-          `<li>${following.topicButton(id, label)}</li>`).join("")}</ul></div>` : ""}
+        ${initial ? '<p class="chg-note">Nothing followed yet. <a href="#following">Choose topics to follow</a></p>' : ""}
         ${chips ? `<ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>` : ""}
         ${initial ? "" : !S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${hits.wire.length > 8 ? `<p class="chg-note">${hits.wire.length - 8} more wire matches in the last 72h. <a href="#wires">Open the wire</a>.</p>` : ""}` :
           '<p class="chg-empty">No matching updates in the last 72 hours.</p>'}
@@ -698,8 +696,8 @@
 
   function alertBlock(alerts) {
     if (!S.cur) return "";
-    if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#alerts">Manage alerts</a></p>`;
-    return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#alerts">${esc(a.label)}</a>
+    if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#following/rules">Manage alerts</a></p>`;
+    return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#following/rules">${esc(a.label)}</a>
       <span class="chg-delta" data-dir="worse">${a.v != null ? "now " + esc(fmtN(round1(a.v))) : "Breached"}</span><span class="chg-meta">${a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
   }
 
@@ -733,7 +731,7 @@
     for (const i of hits.moves) lines.watch.push({ text: `${i.title}${i.before !== "" || i.after !== "" ? " " + (i.before !== "" ? i.before + "→" : "") + i.after : ""} (${plainProv("automated", i.prov?.asOf)})`, url: siteUrl(i.href) });
     for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: safeExt(r.url) });
     for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: safeExt(x.url) });
-    for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });
+    for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#following/rules") });
     const title = `MENA Monitor digest, ${baselineText(d)}`;
     return { title, generated: clockText(now), lines };
   }
@@ -812,7 +810,7 @@
   });
 
   /* Watchlist highlights: tag wire and event rows whose text matches the watchlist. Styling lives in changes.css. */
-  const SCAN_ROOTS = ["feed", "topNews", "todayEvents"];
+  const SCAN_ROOTS = ["feed"];
   let scanQueued = false;
   function scanHighlights() {
     if (scanQueued) return;
