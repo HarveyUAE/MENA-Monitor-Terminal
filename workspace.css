@@ -204,3 +204,12 @@ html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
 @media(max-width:760px){
  html.term #countryMatrix {max-block-size:none}
 }
+
+/* Give the top-ranked development a distinct reading level. */
+html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {
+  font-size:clamp(20px,1.55vw,24px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+}
+html.term .today-first .g60-dev:first-child .g60-k {color:var(--data)}
+html.term .today-first .g60-dev .briefing-link a {font-size:13px;font-weight:500}
