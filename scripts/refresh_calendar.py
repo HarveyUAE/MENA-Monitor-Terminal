@@ -13,6 +13,7 @@ from urllib.request import Request
 from zoneinfo import ZoneInfo
 
 from safe_http import open_url, read_capped
+from taxonomy import theatres_of
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "calendar.json"
@@ -47,11 +48,35 @@ def fetch(url):
         return read_capped(response, 2_000_000).decode(response.headers.get_content_charset() or "utf-8", "replace")
 
 
+UNSC = re.compile(r"\b(?:UNSC|Security Council)\b", re.I)
+IRAN_FILE = re.compile(r"\b(?:Iran\w*|JCPOA|snapback|2231)\b", re.I)
+REDSEA_RX = re.compile(r"\b(?:Red Sea|Houthi\w*|Ansar Allah|Yemen\w*|Bab el-Mandeb|Bab al-Mandab)\b", re.I)
+HORMUZ_RX = re.compile(r"\bHormuz\b", re.I)
+OPEC_RX = re.compile(r"\bOPEC\+?\b", re.I)
+
+
+def calendar_theatres(row):
+    """Theatre keys for the conflict desk: the row's own theatre first, then keyword rules on its text, then the
+    shared taxonomy on the title. US petroleum inventories (EIA) belong to opec only, never a conflict theatre."""
+    if str(row.get("id", "")).startswith("eia-") or "petroleum inventories" in str(row.get("title", "")).lower():
+        return ["opec"]
+    title, text = str(row.get("title", "")), str(row.get("title", "")) + " " + str(row.get("context", ""))
+    keys = [row["theatre"]] if row.get("theatre") else []
+    if UNSC.search(text) and IRAN_FILE.search(text):
+        keys.append("iran")
+    for rx, key in ((REDSEA_RX, "redsea"), (HORMUZ_RX, "hormuz"), (OPEC_RX, "opec")):
+        if rx.search(text):
+            keys.append(key)
+    keys.extend(theatres_of(title))
+    return list(dict.fromkeys(keys))[:3]
+
+
 def event(event_id, day, title, source, url, theatre, context, *, status="confirmed", relevance="high"):
-    return {
+    row = {
         "id": event_id, "date": day.isoformat(), "title": title, "source": source,
         "url": url, "theatre": theatre, "context": context, "status": status, "relevance": relevance,
     }
+    return {**row, "theatres": calendar_theatres(row)}
 
 
 def fed_schedule(html, today):
@@ -224,7 +249,7 @@ def collect(now, previous, regional, loader=fetch):
     fed_rows = next((rows for key, _, rows in results if key == "fed"), [])
     items.extend(row for row in gulf_banks_after_fed(fed_rows) if date.fromisoformat(row["date"]) >= today)
     items.extend(aramco_osp(today))
-    items = sorted(items, key=lambda row: (row["date"], row["title"]))
+    items = sorted(({**row, "theatres": calendar_theatres(row)} for row in items), key=lambda row: (row["date"], row["title"]))
     return {"version": 1, "checkedAt": checked, "sources": sources, "items": items}
 
 

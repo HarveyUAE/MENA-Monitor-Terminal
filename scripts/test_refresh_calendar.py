@@ -109,3 +109,13 @@ class RegionalFileTest(unittest.TestCase):
         ids = {r["id"] for r in json.loads(cal.REGIONAL.read_text())}
         self.assertIn("regional-ofac-gl131l-negotiations-2026-12-19", ids)
         self.assertIn("regional-ofac-gl131l-wind-down-2027-02-20", ids)
+
+
+def test_calendar_theatres_rules():
+    from refresh_calendar import calendar_theatres as t
+    assert t({"id": "eia-2026-12-16", "theatre": "gulf", "title": "U.S. weekly petroleum inventories",
+              "context": "Gulf supply news, Red Sea, Hormuz"}) == ["opec"]
+    assert "iran" in t({"id": "u", "theatre": "levant", "title": "UN Security Council: Resolution 2231 snapback briefing", "context": ""})
+    assert t({"id": "r", "theatre": "gulf", "title": "Houthi Red Sea briefing", "context": ""})[:2] == ["gulf", "redsea"]
+    assert "hormuz" in t({"id": "h", "theatre": "gulf", "title": "Strait of Hormuz transit review", "context": ""})
+    assert t({"id": "o", "theatre": "opec", "title": "OPEC+ ministerial meeting", "context": ""}) == ["opec"]

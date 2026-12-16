@@ -17,6 +17,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
+from taxonomy import theatres_of
+
 from fetch_feeds import (
     canonical_url, clean, clean_summary, fetch, held_news_urls, iso, news_url_allowed,
     parse, reader_safe_title, reporting_origin, to_utc,
@@ -294,6 +296,19 @@ def notice_revisions(rows):
     return history
 
 
+def event_theatres(scope, title, rows):
+    """(primary, all) wire theatre keys for a Situation event. hormuz and redsea scopes are their own theatre;
+    a sanctions event takes its theatre from the headline, then the report text, and falls back to gulf (the
+    sanctions scope already requires a Gulf anchor). Other theatres named in the headlines follow the primary."""
+    heads = " ".join([title, *(row["title"] for row in rows)])
+    named = theatres_of(heads)
+    if scope in ("hormuz", "redsea"):
+        keys = [scope, *(k for k in named if k != scope)]
+    else:
+        keys = named or theatres_of(" ".join(row.get("excerpt") or "" for row in rows)) or ["gulf"]
+    return keys[0], keys[:3]
+
+
 def build_events(articles, previous, now):
     article_order = sorted(articles, key=lambda row: to_utc(row["publishedAt"]), reverse=True)
     prior_by_article = {
@@ -358,6 +373,7 @@ def build_events(articles, previous, now):
         same = prior and prior["evidenceVersion"] == evidence_key
         if same:
             lead = next((row for row in rows if row["id"]==prior["leadId"]), lead)
+        theatre, theatres = event_theatres(scope, lead["title"], rows)
         latest = max((r["publishedAt"] for r in rows), key=to_utc)
         latest_material = material_rows[0]["publishedAt"]
         moment = iso(now)
@@ -366,6 +382,7 @@ def build_events(articles, previous, now):
             first_seen = min((event["firstSeenAt"] for event in prior_events), key=to_utc)
         event = {
             "id": eid, "scope": scope, "title": lead["title"], "leadId": lead["id"],
+            "theatre": theatre, "theatres": theatres,
             "firstSeenAt": first_seen,
             "updatedAt": prior["updatedAt"] if same else moment,
             "publishedAt": lead["publishedAt"], "precision": lead["precision"],
