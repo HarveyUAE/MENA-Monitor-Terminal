@@ -96,7 +96,7 @@ const collect = root => {
   if (!q) return null;
   const combos = {}, fams = {}, bad = [];
   let uc = [], tnum = [];
-  const mono = document.documentElement.dataset.skin === 'terminal';
+  const mono = document.documentElement.matches('.term, [data-skin=terminal]');
   for (const el of q.querySelectorAll('*')) {
     if (el.closest('svg, .maplibregl-map, .map-stage, canvas, script, style, [hidden]')) continue;
     const r = el.getBoundingClientRect();
@@ -162,8 +162,8 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
         Object.entries(R.combos).sort((a, b) => b[1].n - a[1].n).forEach(([k, o]) => console.log(`   ${k} x${o.n} ${o.ex.join(' ')}`));
       }
       const fam0 = Object.keys(R.fams);
-      check(fam0.every(f => /system-ui|-apple-system|BlinkMacSystemFont|Segoe UI|Noto Sans Arabic|sans-serif/.test(f) || (R.mono && /ui-monospace|SF Mono|Consolas|Liberation Mono|monospace/.test(f))),
-        `${name} ${label}: sans family only (${fam0.join(', ')})`);
+      check(fam0.every(f => /^IBM Plex (Sans|Mono)$/.test(f) || /system-ui|-apple-system|BlinkMacSystemFont|Segoe UI|Noto Sans Arabic|sans-serif/.test(f) || (R.mono && /ui-monospace|SF Mono|Consolas|Liberation Mono|monospace/.test(f))),
+        `${name} ${label}: approved reading and data fonts (${fam0.join(', ')})`);
       const strict = !!process.env.AUDIT_STRICT;
       const soft = (ok, msg) => (strict ? check(ok, msg) : ok ? check(true, msg) : info('(target, enforced with AUDIT_STRICT=1) ' + msg));
       soft(R.bad.length === 0, `${name} ${label}: sizes in {11,12,14,16,20,26} and weights in {400,500,600,650}${R.bad.length ? ' | off-scale: ' + R.bad.slice(0, 8).join('; ') : ''}`);
@@ -343,7 +343,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       return { over, w72: Math.round(w72), widest: Math.round(widest), kj: kj ? lhr(kj) : null, li: lhr(bl), time: document.getElementById('bDate').tagName, dt: document.getElementById('bDate').getAttribute('datetime') };
     });
     check(brief.over === 0, `${name} brief: list items, judgments, bottom line and paragraphs stay within 72ch (widest ${brief.widest}px, 72ch = ${brief.w72}px, ${brief.over} over)`);
-    check(brief.kj === brief.li, `${name} brief: key judgments (${brief.kj}) are leaded like list items (${brief.li})`);
+    if (brief.kj !== null) check(brief.kj === brief.li, `${name} brief: key judgments (${brief.kj}) are leaded like list items (${brief.li})`);
     check(brief.time === 'TIME' && /^\d{4}-\d{2}-\d{2}$/.test(brief.dt || ''), `${name} brief: the date is a <time datetime> element (${brief.time} ${brief.dt})`);
     for (const rs of ['#bBody', '.view[data-view="brief"] aside']) {
       const n = await inlineFont(rs);

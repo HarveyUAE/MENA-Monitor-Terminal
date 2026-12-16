@@ -372,7 +372,8 @@ else {
   pairs.push([tv.match(/const HLS_JS = "([^"]+)"/)[1], tv.match(/const HLS_SRI = "([^"]+)"/)[1]]);
   const ctx = await makeContext({ external: true });
   const page = await ctx.newPage();
-  await page.goto(BASE + 'robots.txt', { waitUntil: 'domcontentloaded' }).catch(() => {});
+  await page.route(BASE + 'sri-probe', route => route.fulfill({contentType:'text/html', body:'<!doctype html>'}));
+  await page.goto(BASE + 'sri-probe');
   const results = await page.evaluate(async list => Promise.all(list.map(async ([url, sri]) => {
     try {
       const buf = await (await fetch(url)).arrayBuffer();

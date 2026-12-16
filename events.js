@@ -12,7 +12,7 @@
   const MOUNT_ID = "todayEvents";
   const VISIBLE = 12;
   const MAX_ROWS = 30;
-  const REFRESH_MS = 120000;
+  const REFRESH_MS = 180000; // Match the shared wire refresh cadence.
   const THEATRES = {
     hormuz: "Hormuz", redsea: "Red Sea", opec: "OPEC", iran: "Iran", levant: "Levant", lebanon: "Lebanon",
     syria: "Syria", iraq: "Iraq", sudan: "Sudan", turkey: "Turkey", horn: "Horn", libya: "Libya", nile: "Egypt",
@@ -27,7 +27,7 @@
   let showAll = false;
   let loaded = false;
   let failed = false;
-  let timer = 0;
+  let lastWirePush = -Infinity;
 
   const mount = () => document.getElementById(MOUNT_ID);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -321,7 +321,7 @@
 
   async function load() {
     const get = window.menaSiteJson
-      ? () => window.menaSiteJson("data/feed.json", { maxAgeMs: 60000 })
+      ? () => window.menaSiteJson("data/feed.json", { maxAgeMs: 90000 })
       : () => fetch("data/feed.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
     try { const feed = await get(); if (!feed || typeof feed !== "object") throw new Error("feed unavailable"); ingest(feed); }
     catch {
@@ -365,13 +365,17 @@
       // An empty snapshot from another source must not turn a failed ranked-feed load into "no developments".
       const hasRows = (Array.isArray(d.events) && d.events.length) || (Array.isArray(d.items) && d.items.length);
       if (failed && !loaded && !hasRows) return;
+      if (hasRows) lastWirePush = Date.now();
       if (Array.isArray(d.events) || Array.isArray(d.items)) ingest({ events: d.events, items: d.items, updated: d.updated, latestPublishedAt: d.latestPublishedAt });
       else load();
     });
     document.addEventListener("mena:watchlist", render);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); } });
     load();
-    timer = setInterval(() => { if (!document.hidden) { load(); } }, REFRESH_MS);
+    // Fall back to polling when the workspace stops sending feed updates.
+    setInterval(() => {
+      if (!document.hidden && Date.now() - lastWirePush >= REFRESH_MS) load();
+    }, REFRESH_MS);
   }
 
   window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, gulfFirst, coverageHref, leadReport, leadUrl,

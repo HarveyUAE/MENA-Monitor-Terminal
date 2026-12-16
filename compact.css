@@ -125,17 +125,20 @@ html.term:root #feed.scan[data-news-mode="briefings"] .item > .t {font:550 15px/
 html.term:root #feed.scan[data-news-mode="briefings"] .item .meta {margin-block:3px;min-height:24px}
 html.term:root #feed.scan[data-news-mode="briefings"] .wire-sources summary {color:var(--mute);font:400 12px/1.4 var(--font-reading)}
 html.term:root #feed.scan[data-news-mode="briefings"] .item:hover {background:var(--panel2)}
-html.term #showSummaries[aria-pressed=true] {border-color:var(--data);color:var(--data)}
+html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[aria-pressed=true] {background:var(--panel2);border-color:var(--data);color:var(--data)}
 @media(min-width:761px) and (max-width:1100px){
  html.term .terminal-bar {grid-template-columns:minmax(0,1fr) auto;gap:0}
  html.term #mtabs {grid-area:2/1/3/-1;justify-content:space-evenly;border-top:1px solid var(--line)}
  html.term {scroll-padding-top:calc(2 * var(--terminal-height))}
 }
 @media(max-width:700px){
+ /* Keep the static navigation in the same bottom row while quick navigation loads. */
+ body:not(:has(#mobileNav)) #mtabs {position:fixed;inset:auto 0 0;overflow-x:auto;background:var(--panel);z-index:30}
  body:has(#mobileNav) :is(#mtabs,#openCmd) {display:none}
  html.term:has(#mobileNav) {scroll-padding-top:var(--terminal-height);scroll-padding-bottom:64px}
  html.term #mobileNav .on {color:var(--data);box-shadow:inset 0 2px var(--data)}
  html.term .today-first .today-g60 {grid-area:1/1}
+ html.term #g60List[aria-busy]{min-block-size:390px}
  html.term .today-first .today-map {grid-area:2/1}
  html.term .today-first .g60-dev {padding-block:9px;gap:4px}
  html.term .today-first .g60-pin {min-width:44px}
@@ -157,7 +160,6 @@ html.term #showSummaries[aria-pressed=true] {border-color:var(--data);color:var(
 html.term .workspace-head > .section-nav:not(#marketNav) {order:-1}
 html.term [data-view="wires"] .workspace-head > .section-nav {order:0}
 html.term [data-view="scenarios"] .workspace-head {gap:4px 10px}
-#scPick .btn[aria-pressed=true] {color:var(--data);border-color:var(--data)}
 #scBarCard > .pad {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:8px 12px}
 #scBarCard .note {margin:0}
 #scBarCard .note:empty,#scJump {display:none}
@@ -199,6 +201,7 @@ html.term #heat {border-spacing:2px;min-width:575px}
 html.term #heat.single {min-width:0}
 html.term #heat td {border-radius:2px;padding:4px 1px;font:500 13px/1.25 var(--font-data)}
 html.term #heat td.cn {padding:0;font:500 14px var(--font-reading)}
+html.term #heat td,html.term #heat td.cn,#thGrid td.th-now {font-variant-numeric:tabular-nums}
 html.term #heat td.cn button {padding:4px 2px}
 html.term #heat td.cn button:focus-visible {outline:2px solid var(--data)}
 html.term #heat td.ov {outline:none;font-weight:700}
@@ -207,7 +210,6 @@ html.term #heat tr:has([aria-pressed=true]) .cn {box-shadow:inset 2px 0 var(--da
 html.term #heat tr:hover td {box-shadow:inset 0 -1px var(--mute)}
 html.term .card:has(>.heatwrap)>.ch {flex-wrap:wrap;gap:5px}
 .risk-controls {display:flex;gap:5px;flex-wrap:wrap;padding-block:5px}
-html.term .risk-controls .btn[aria-pressed=true] {color:var(--data);border-color:var(--data)}
 html.term #thGrid .thtab {table-layout:fixed;width:100%;min-width:0}
 #thGrid .thtab th:nth-child(1) {width:17%}
 #thGrid .thtab th:nth-child(2) {width:11%}
@@ -286,7 +288,6 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
 #cty .btn{min-width:44px;font-variant-numeric:tabular-nums}
 #countryHead th{position:sticky;top:0;z-index:1;background:var(--panel2)}
 #profileJump{min-width:0;max-width:65%}
-#profileFollow[aria-pressed=true]{color:var(--data);border-color:currentColor}
 @media(max-width:760px){
  html.term [data-view="countries"] #blocs{display:flex;flex-wrap:wrap;gap:4px}
  #countryQuery{flex:1 0 100%;max-width:none}
