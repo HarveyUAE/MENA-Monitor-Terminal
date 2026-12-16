@@ -401,6 +401,10 @@
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();
       const consequences=renderConsequences(model.development);
+      const area = ({hormuz:"Gulf",gulf:"Gulf",redsea:"Red Sea",iran:"Iran",levant:"Israel & Palestine",
+        lebanon:"Levant & Iraq",syria:"Levant & Iraq",iraq:"Levant & Iraq",sudan:"Sudan",
+        egypt:"North Africa",maghreb:"North Africa",libya:"North Africa",turkey:"Türkiye",horn:"Horn of Africa"})[model.topic];
+      const contextLink = area ? "#signals/area="+encodeURIComponent(area) : "#signals";
       body.innerHTML=`<article class="card event-paper story-view">
         <div class="event-clocks story-meta story-byline">${model.sourceName?`<strong>${esc(shownPublisher(model.sourceName))}</strong>`:""}${model.clocks || timeTag(model)}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${reach}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
         <section class="event-block event-lead story-lead">
@@ -415,6 +419,7 @@
         <div class="story-actions event-actions-row story-toolbar">
           ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read at ${esc(publisher||"the publisher")}</a>`:""}
           <button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>
+          <a class="btn" href="${contextLink}">Open sources${area?" · "+esc(area):""}</a>
           <span id="eventSaveMount" class="event-save-mount"></span>
           <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><span id="eventFollowMount" class="event-follow-mount"></span>${guide?`<a class="btn" href="${esc(guide)}">Theatre guide</a>`:""}<button class="btn" type="button" id="copyBriefLink">Copy event link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details>
         </div>

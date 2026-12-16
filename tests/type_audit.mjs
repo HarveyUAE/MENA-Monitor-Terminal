@@ -22,7 +22,7 @@ const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
 const info = msg => console.log('INFO ' + msg);
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', geojson: 'application/json' };
-const VIEWS = ['overview','wires','situation','scenarios','scorecards','theatres','exposure','brief','reports','countries','ask','markets','map','tv','following','alerts','method'];
+const VIEWS = ['overview','wires','signals','situation','scenarios','scorecards','theatres','exposure','brief','reports','countries','ask','markets','map','tv','following','alerts','method'];
 const SIZES = new Set([11, 12, 14, 16, 20, 26]);
 const WEIGHTS = new Set([400, 500, 600, 650]);
 const MAX_COMBOS = 12;
