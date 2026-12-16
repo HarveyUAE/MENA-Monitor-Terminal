@@ -480,11 +480,11 @@ class EventClustering(unittest.TestCase):
         self.assertNotEqual(keys[4], keys[0])
         self.assertEqual(len(set(keys)), 2)
 
-    def test_the_event_window_is_48_hours(self):
+    def test_untracked_reports_use_a_30_hour_window(self):
         titles = ["Iran vows to break US naval blockade as ships attacked in Hormuz",
                   "Iran moves to challenge US naval blockade as tankers hit in Hormuz"]
-        self.assertEqual(len(set(self.keys(self.rows(titles, hours=40), 2))), 1)
-        self.assertEqual(len(set(self.keys(self.rows(titles, hours=50), 2))), 2)
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=28), 2))), 1)
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=40), 2))), 2)
         self.assertEqual(F.cluster_events.__defaults__, (48,))
 
     def test_turkey_f35_reports_in_different_words_collapse_toward_one_event(self):
