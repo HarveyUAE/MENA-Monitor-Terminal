@@ -154,6 +154,13 @@
     if(current)current={...current,hash};
     history.replaceState({...history.state,menaRoute:current},"",hash);
   }
+  /* A new history entry for the same view (a filter change): the scroll of the entry being left is kept for Back. */
+  function pushRoute(hash){
+    if(!current){location.hash=hash;return}
+    positions.set(current.key,{y:window.scrollY,focus:null,lists:[]});
+    current={hash,view:current.view,key:session+"-"+(++sequence),back:current.back};
+    history.pushState({...history.state,menaRoute:current},"",hash);
+  }
   function replaceCoverage(hash){
     if(!current||current.view!=="event")return location.replace(hash);
     replaceCurrent(hash);
@@ -182,5 +189,5 @@
     return pending;
   }
 
-  window.MenaTerminalFlow={enter,restore,sourceReturn,coverageReturn,isChartReturn,replaceCurrent,replaceCoverage,updateList,json};
+  window.MenaTerminalFlow={enter,restore,sourceReturn,coverageReturn,isChartReturn,replaceCurrent,pushRoute,replaceCoverage,updateList,json};
 })();

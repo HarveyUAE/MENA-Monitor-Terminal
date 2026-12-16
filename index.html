@@ -39,7 +39,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <link rel="alternate" type="application/atom+xml" title="MENA Monitor: material events and the daily brief" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
-<script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split("/")[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
+<script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split(/[\/?]/)[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
 <style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}</style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
@@ -1409,7 +1409,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
-<script src="terminal-flow.js?v=20261216a"></script>
+<script src="terminal-flow.js?v=20261216b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
 <script src="changes.js?v=20261216a" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261216a" defer onerror="this.remove()"></script>
@@ -1420,6 +1420,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
 <script src="story-summary.js?v=20261215g"></script>
+<script src="news-state.js?v=20261216a"></script>
+<script src="news-view.js?v=20261216a"></script>
 <script src="briefings.js?v=20261216c"></script>
 <script src="theatre-guides.js?v=20261215h"></script>
 <script src="following.js?v=20261215m"></script>
@@ -1644,7 +1646,7 @@ function markNav(){
 }
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{
-  const [route,section]=location.hash.slice(1).split("/");
+  const [route,section]=location.hash.slice(1).split("?")[0].split("/");
   if(route==="sources"&&!section)return "method";
   if(route==="commodities"||route==="sources"||route==="scenarios"&&section==="calendar")return "markets";
   if(route==="review"&&SITE)return "method";
@@ -1688,7 +1690,7 @@ function route(){
   if(v==="countries")showCountrySection(parts);
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
-  if(v==="wires" && parts[1]==="saved") {if(!position)resetNewsFilters();ntriage="saved";renderNews({reset:!position})}
+  if(v==="wires")NV.enter({position});
   if(v==="brief"){selDate=parts[1]||null;renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
@@ -3009,237 +3011,23 @@ function whenTag(first,last){const f=Date.parse(first),l=Date.parse(last);if(!Nu
 window.MenaWhenTag=whenTag;
 window.MenaEvidenceChip=evidenceChip;
 const topicOf=t=>t==="Diplomacy"?"Politics":(t||"Other"),topicLabel=t=>TOPIC_LABEL[topicOf(t)]||t;window.MenaTopicLabel=topicLabel;
-const TAGS=["All","Conflict","Shipping","Energy","Sanctions","Markets","Negotiations","Politics","Humanitarian"];let ntag="All",nth="all",nlab="all",nctry="all",ntriage="signal",nq="",nhideAgg=false,nPrimaryOnly=false,ovCtry=store.get("menaOvCtry","all"),kbdWireIdx=-1;
+let ovCtry=store.get("menaOvCtry","all");
 const {countryNames:CNAME,countries:wireCountries}=window.MenaWireContext;
 const inCtry=(report,country)=>country==="all"||wireCountries(report).includes(country);
 const ctryOpts=sel=>`<option value="all">All countries</option>${Object.entries(CNAME).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v}</option>`).join("")}`;
-function initNewsFilters(){const box=$("nfil");if(!box||box.dataset.ready==="1")return;box.dataset.ready="1";
-  box.innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap;width:100%;align-items:center">${[["signal","Signal"],["all","Everything"],["tier1","Top sources"],["unread","Unread"],["saved","Saved"]].map(([k,l])=>`<button class="btn sm" data-triage="${k}" title="${k==="signal"?"Severity 2 and up, grouped by storyline, duplicates folded":""}" aria-pressed="${ntriage===k}">${l}</button>`).join("")}<button class="btn sm" id="nHideAgg" aria-pressed="${nhideAgg}" title="Hide Google News relays">Hide aggregators</button><button type="button" class="btn sm" id="nPrimaryOnly" aria-pressed="${nPrimaryOnly}">Primary records</button><input id="nq" type="search" placeholder="Filter wire headlines…" aria-label="Filter wire headlines" value="${esc(nq)}"><button class="btn sm" id="nReset" hidden>Reset</button><a class="btn sm" id="nSavedBriefings" href="#following/saved" hidden>Saved briefings</a></div><div style="display:flex;gap:5px;flex-wrap:wrap;width:100%;align-items:center">${TAGS.map(t=>`<button class="btn sm" data-tag="${t}" aria-pressed="${t===ntag}">${t==="All"?"All topics":esc(topicLabel(t))}</button>`).join("")}<select class="btn sm" id="nctry" aria-label="Country">${ctryOpts(nctry)}</select><select class="btn sm" id="nlab" aria-label="Source type"><option value="all">All source types</option>${["wire","global","regional","business","official","analysis","aggregator","state","partisan"].map(l=>`<option value="${l}">${l}</option>`).join("")}</select><select class="btn sm" id="nth" aria-label="Filter by theatre"><option value="all">All theatres</option>${T.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("")}</select></div>`}
-function syncNewsFilters(){initNewsFilters();const box=$("nfil");if(!box)return;
-  box.querySelectorAll("[data-triage]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.triage===ntriage)));
-  box.querySelectorAll("[data-tag]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tag===ntag)));
-  $("nPrimaryOnly").setAttribute("aria-pressed",String(nPrimaryOnly));
-  $("nSavedBriefings").hidden=ntriage!=="saved";
-  const ha=$("nHideAgg");if(ha)ha.setAttribute("aria-pressed",String(nhideAgg));
-  if($("nctry"))$("nctry").value=nctry;if($("nlab"))$("nlab").value=nlab;if($("nth"))$("nth").value=nth;
-  const independent=$("breadthFilter").getAttribute("aria-pressed")==="true";
-  const dirty=independent||ntag!=="All"||nth!=="all"||nlab!=="all"||nctry!=="all"||ntriage!=="signal"||nhideAgg||nPrimaryOnly||nq.trim().length>0;
-  if($("nReset"))$("nReset").hidden=!dirty;
-  const activeN=[independent,ntag!=="All",nth!=="all",nlab!=="all",nctry!=="all",ntriage!=="signal",nhideAgg,nPrimaryOnly,nq.trim().length>0].filter(Boolean).length;
-  const ft=$("nfilToggle");if(ft)ft.textContent=activeN?`Filters (${activeN})`:"Filters"}
-function resetNewsFilters(){
-  $("breadthFilter").setAttribute("aria-pressed","false");
-  ntag="All";nth="all";nlab="all";nctry="all";ntriage="signal";nhideAgg=false;nPrimaryOnly=false;nq="";
-  if($("nq"))$("nq").value="";
-}
-let newsCap=60;const NEWS_PAGE=60;const SL_SHOWN=6,slOpen=new Set();
-let newsHeadlineMode=Boolean(store.get("menaHeadlineMode",false));
-function selectNewsMode(live){
-  newsHeadlineMode=live;
-  if(ntriage==="all")ntriage="signal";
-  store.set("menaHeadlineMode",newsHeadlineMode);
-  renderNews({reset:true});
-}
-$("newsBriefingMode").addEventListener("click",()=>selectNewsMode(false));
-$("newsHeadlineMode").addEventListener("click",()=>selectNewsMode(true));
-document.querySelectorAll("[data-news-return]").forEach(link=>link.addEventListener("click",e=>{
-  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)selectNewsMode(link.dataset.newsReturn==="live");
-}));
-const wireOrder=$("wireOrder"),wireRegions=$("wireRegions");
-$("breadthFilter").addEventListener("click",e=>{
-  const button=e.currentTarget;
-  button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
-  renderNews({reset:true});
-});
-const summariesButton=$("showSummaries");
-summariesButton.addEventListener("click",()=>{
-  store.set("menaSummaries",summariesButton.getAttribute("aria-pressed")!=="true");
-  syncSummaries();
-});
-function syncSummaries(){
-  const required=["previews","updates"].includes(wireOrder.value);
-  const visible=required||store.get("menaSummaries",density!=="compact");
-  summariesButton.hidden=required||wireOrder.hidden;
-  summariesButton.setAttribute("aria-pressed",String(visible));
-  $("feed").classList.toggle("scan",!visible&&!wireOrder.hidden);
-}
-wireOrder.value=["updates","previews","latest"].includes(store.get("menaWireOrder","priority"))?store.get("menaWireOrder"):"priority";
-wireOrder.addEventListener("change",()=>{store.set("menaWireOrder",wireOrder.value);renderNews({reset:true})});
-wireRegions.addEventListener("click",e=>{
-  const b=e.target.closest("[data-region]");
-  if(!b)return;
-  nth=b.dataset.region;
-  renderNews({reset:true});
-  const current=wireRegions.querySelector('[aria-pressed="true"]');
-  current?.focus({preventScroll:true});
-  current?.scrollIntoView({block:"nearest",inline:"nearest"});
-  if($("feed").getBoundingClientRect().top<50)$("feed").scrollIntoView({block:"start"});
-});
-function regionMenu(reports){
-  const topic=nth==="redsea"||nth==="hormuz"?nth:ntag==="Sanctions"?"sanctions":"";
-  $("newsTimeline").href=topic?"#situation/"+topic+"/7d":"#situation";
-  $("newsTimeline").textContent=({redsea:"Red Sea",hormuz:"Hormuz",sanctions:"Sanctions","":"Situation"})[topic]+" timeline →";
-  const counts=new Map();
-  for(const x of reports)if(x.theatre)counts.set(x.theatre,(counts.get(x.theatre)||0)+1);
-  if(nth!=="all"&&!counts.has(nth))counts.set(nth,0);
-  const regions=[["all",reports.length],...[...counts].sort((a,b)=>b[1]-a[1])];
-  const html='<span>Reports by theatre</span>'+regions.map(([key,n])=>{
-    const name=key==="all"?"All MENA":TM[key]?.[1]||"Other";
-    return `<button type="button" data-region="${esc(key)}" aria-pressed="${key===nth}">${esc(name)} <b>${n}</b></button>`;
-  }).join("");
-  if(wireRegions.dataset.signature!==html){
-    wireRegions.innerHTML=html;
-    wireRegions.dataset.signature=html;
-  }
-}
-// Bound the request to the five visible leads. Only the choice of rows can
-// come back from the model. All visible words and links stay source-bound.
-function bindPanelDigest(events){
-  const panel=$("panelDigest"),button=$("summarizePanel"),body=$("panelReadout");
-  const rows=events.slice(0,5).map(({lead:x})=>{
-    const preview=publisherPreview(x)?siteFeed.publisherPreviews[x.sourceId][2]:"";
-    const update=reportUpdate(x)&&approvedNews(x);
-    return {title:x.title,source:x.source,url:x.url,t:x.t,version:x.sourceVersion,
-      text:update?.text||preview||"",kind:update?.kind==="reviewed-claim"?"Reviewed update":update?"Publisher excerpt":preview?"Publisher preview":"Headline"};
-  }).filter(x=>safeUrl(x.url));
-  /* The button keeps its place from the first paint; with fewer than two leads it is only disabled, so the list below never jumps. */
-  if(rows.length<2){panel.signature="";panel.controller?.abort();body.hidden=true;body.replaceChildren();button.disabled=true;button.setAttribute("aria-expanded","false");return;}
-  const signature=JSON.stringify(rows);
-  if(panel.signature===signature)return;
-  panel.signature=signature;
-  panel.controller?.abort();
-  body.hidden=true;body.replaceChildren();button.disabled=false;
-  button.textContent="Top stories";button.setAttribute("aria-expanded","false");
-  button.onclick=async()=>{
-    if(!body.hidden){
-      body.hidden=true;button.textContent="Top stories";button.setAttribute("aria-expanded","false");return;
-    }
-    const controller=panel.controller=new AbortController();
-    const count=Math.min(3,rows.length);
-    const fresh=()=>panel.signature===signature&&panel.controller===controller;
-    button.disabled=true;button.textContent="Summarising…";
-    const valid=ids=>Array.isArray(ids)&&ids.length===count&&new Set(ids).size===count&&ids.every(i=>Number.isInteger(i)&&i>=1&&i<=rows.length);
-    let ids,model=false;
-    const timer=setTimeout(()=>controller.abort(),12000);
-    try{
-      const cached=panel.cached;
-      if(cached?.signature===signature&&Date.now()-cached.time<600000&&valid(cached.ids)){
-        ids=cached.ids;model=cached.model;
-      }else if(ASK_WORKER&&rows.length>count){
-        const records=rows.map(({title,source,text})=>({title,source,snippet:text.slice(0,400)}));
-        const result=await workerSample("",{parts:{mode:"panel",records},signal:controller.signal});
-        const selected=JSON.parse(result.text.trim());
-        if(valid(selected)&&!result.truncated){ids=selected;model=true}
-      }
-    }catch{}finally{clearTimeout(timer)}
-    if(!fresh())return;
-    ids??=rows.slice(0,count).map((_,i)=>i+1);
-    if(panel.cached?.signature!==signature||Date.now()-panel.cached.time>=600000)
-      panel.cached={signature,ids,time:Date.now(),model};
-    body.innerHTML=`<small class="mute">${model?"AI selection":"In panel order"} · ${count} of ${rows.length} reports</small>`+
-      ids.map(id=>{
-        const row=rows[id-1];
-        return `<p><a href="${esc(row.url)}" target="_blank" rel="noopener">${esc(row.title)}</a><br>${row.text?esc(row.text)+"<br>":""}<small class="mute">${esc(row.source)} · ${esc(row.kind)}</small></p>`;
-      }).join("");
-    body.hidden=false;button.disabled=false;button.textContent="Close summary";button.setAttribute("aria-expanded","true");
-  };
-}
-function renderNews({reset=false}={}){
-  if(reset)newsCap=NEWS_PAGE;
-  syncNewsFilters();
-  const live=newsHeadlineMode||ntriage==="all",q=nq.trim().toLowerCase();
-  $("newsBriefingMode").setAttribute("aria-pressed",String(!live));
-  $("newsHeadlineMode").setAttribute("aria-pressed",String(live));
-  $("feed").dataset.newsMode=live?"live":"briefings";
-  wireOrder.hidden=live;syncSummaries();
-  const breadth=$("breadthFilter").getAttribute("aria-pressed")==="true";
-  const broadEvents=new Set(arr(siteFeed?.events).filter(e=>e.publisherCoverage?.label==="Multiple families").map(e=>e.eventId).filter(Boolean));
-  const previewsOnly=!live&&wireOrder.value==="previews";
-  const updatesOnly=!live&&wireOrder.value==="updates";
-  const pool=news.filter(x=>{
-    if(previewsOnly&&!publisherPreview(x))return false;
-    if(updatesOnly&&!reportUpdate(x))return false;
-    if(breadth&&!broadEvents.has(x.eventId))return false;
-    if(ntriage==="tier1"&&!/^[AB]/.test(String(x.grade||"")))return false;
-    if(ntriage==="unread"&&isRead(x))return false;
-    if(ntriage==="saved"&&!isSaved(x))return false;
-    if(nhideAgg&&(x.label||"")==="aggregator")return false;
-    if(ntag!=="All"&&topicOf(x.tag)!==ntag)return false;
-
-    if(nlab!=="all"&&(x.label||"")!==nlab)return false;
-    if(!inCtry(x,nctry))return false;
-    if(q&&!(x.title+" "+(approvedNews(x)?.text||"")+" "+(x.source||"")).toLowerCase().includes(q))return false;
-    return true});
-  regionMenu(pool);
-  const L=nth==="all"?pool:pool.filter(x=>x.theatre===nth);
-  const SL=window.MenaStorylines,signalOn=ntriage==="signal"&&!live&&!updatesOnly&&!previewsOnly&&!!SL;
-  const byReport=previewsOnly||updatesOnly||live&&["signal","all"].includes(ntriage);
-  const rows=byReport?L.slice().sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)).map(lead=>({lead,items:[lead]})):filteredEvents(L);
-  let cl=rows.filter(c=>!nPrimaryOnly||eventPrimaryRecords(c).length);kbdWireIdx=-1;
-  const latestFirst=!live&&wireOrder.value==="latest";
-  if(signalOn)cl=SL.signal(cl);
-  if(latestFirst){
-    const updated=c=>Math.max(...c.items.map(x=>Date.parse(x.t)||0));
-    cl=cl.slice().sort((a,b)=>updated(b)-updated(a));
-  }
-  const groups=signalOn&&!latestFirst?SL.group(cl):null;
-  if(groups)cl=groups.flatMap(g=>g.events);
-  const countOf=(n,word)=>`${n.toLocaleString("en-GB")} ${word}${n===1?"":"s"}`;
-  $("newsCount").textContent=news.length?(byReport?countOf(cl.length,"report"):`${countOf(cl.length,"event")} from ${countOf(L.length,"report")}`):"";
-  $("newsCount").title=byReport?"Each report is listed on its own.":"Reports about the same story are grouped into one event"+(signalOn?"; Signal hides lower-severity events.":".");
-  const empty=previewsOnly?"No publisher previews match. Choose Relevance for all matching stories.":updatesOnly?"No current updates match. Choose Relevance for all matching stories.":breadth?"No matching multi-family events. Turn off Independent to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
-    news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Choose Headlines to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
-  const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
-  const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} ${byReport?"reports":"events"} shown</span></li>`:"";
-  const score=c=>Number(c.ranked?.score)||SL.severity(c);
-  const hasUpdate=c=>Number(!!window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead));
-  const rankedLeads=groups?[...cl].sort((a,b)=>score(b)-score(a)||hasUpdate(b)-hasUpdate(a)||Date.parse(b.lead.t)-Date.parse(a.lead.t)):[];
-  // Diversify only the lead slots. Other coverage stays in its storyline.
-  const leadRows=[];
-  for(const candidate of rankedLeads){
-    if(leadRows.some(other=>window.MenaEvents?.sameIncident?.(candidate.lead,other.lead)))continue;
-    leadRows.push(candidate);
-    if(leadRows.length===5)break;
-  }
-  bindPanelDigest(live?[]:groups?leadRows:shownEv);
-  const slBody=g=>{
-    const remaining=g.events.filter(event=>!leadRows.includes(event));
-    if(!remaining.length)return "";
-    const rows=slOpen.has(g.storyline.id)?remaining:remaining.slice(0,SL_SHOWN),rest=remaining.length-rows.length;
-    return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3></li>`
-      +rows.map(c=>newsC(c,1,true)).join("")+(rest>0?`<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>`:"");
-  };
-  const lead=leadRows.length?`<li class="sl-head"><h3>Top developments</h3></li>${leadRows.map(c=>newsC(c,1,true)).join("")}`:"";
-  const publicRow=groups&&lead&&nth==="all"&&ntag==="All"&&nlab==="all"&&nctry==="all"&&!q&&!breadth&&!nhideAgg&&!nPrimaryOnly?
-    '<li id="newsPublic" hidden></li>':"";
-  const body=groups?lead+publicRow+groups.map(slBody).join(""):shownEv.map(c=>newsC(c,live?0:1,!live,live)).join("")+moreRow;
-  const opened=reset?new Set():new Set([...$("feed").querySelectorAll("details.wire-sources[open]")].map(d=>d.closest("li").dataset.newsKey));
-  terminalFlow.updateList($("feed"),cl.length?body:`<li class="empty">${empty}</li>`,{reset});
-  if(publicRow)document.dispatchEvent(new Event("mena:news-public"));
-  for(const d of $("feed").querySelectorAll("details.wire-sources"))d.open=opened.has(d.closest("li").dataset.newsKey);
-  const wk=Date.now()-7*864e5,cnt={};news.forEach(x=>{if(new Date(x.t)>wk)cnt[x.theatre]=(cnt[x.theatre]||0)+1});const mx=Math.max(1,...Object.values(cnt));
-  $("vel").innerHTML=Object.keys(cnt).length?`<span class="vel-label">7-day activity</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button type="button" class="btn sm vchip" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}">${esc(TM[id]?.[1]||id)} <b>${c}</b></button>`).join("")}`:`<span class="vel-label">No items in the last 7 days</span>`;renderTopNews()}
+/* The News tab: rules in news-state.js, DOM in news-view.js. The page passes in what it owns (data, read and saved sets, card templates). */
+const NV=window.MenaNewsView.create({
+  $,esc,store,TM,T,topicLabel,terminalFlow,ctryOpts,curView,
+  getNews:()=>news,getFeed:()=>siteFeed,density:()=>density,
+  isRead,isSaved,itemKey,toggleSaved,toast,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
+  publisherPreview,reportUpdate,approvedNews,inCtry,topicOf,eventPrimaryRecords,filteredEvents,
+  visibleEventUpdate:c=>window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead),
+  newsC});
+/* A data change repaints News and the Today panels; a News interaction repaints News alone (NV.render). */
+function renderNews(opts){NV.render(opts);renderTopNews()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
-$("nfil").addEventListener("click",e=>{
-  const tr=e.target.closest("[data-triage]");if(tr){ntriage=tr.dataset.triage;
-    if(location.hash==="#wires/saved" && ntriage!=="saved")terminalFlow.replaceCurrent("#wires");
-    renderNews({reset:true});return;
-  }
-  if(e.target.closest("#nHideAgg")){nhideAgg=!nhideAgg;renderNews({reset:true});return}
-  if(e.target.closest("#nPrimaryOnly")){nPrimaryOnly=!nPrimaryOnly;renderNews({reset:true});return}
-  if(e.target.closest("#nReset")){resetNewsFilters();
-    if(location.hash==="#wires/saved")terminalFlow.replaceCurrent("#wires");
-    renderNews({reset:true});return}
-  const b=e.target.closest("[data-tag]");if(b){ntag=b.dataset.tag;renderNews({reset:true})}
-});
-$("nfil").addEventListener("input",e=>{if(e.target.id==="nq"){nq=e.target.value;renderNews({reset:true})}});
-$("nfil").addEventListener("change",e=>{if(e.target.id==="nth"){nth=e.target.value;renderNews({reset:true})}if(e.target.id==="nlab"){nlab=e.target.value;renderNews({reset:true})}if(e.target.id==="nctry"){nctry=e.target.value;renderNews({reset:true})}});
 document.addEventListener("mena:summaries",()=>renderNews());
-document.addEventListener("click",e=>{const sl=e.target.closest("[data-sl-more]");if(!sl)return;slOpen.add(sl.dataset.slMore);renderNews()});
-document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#newsMore")){newsCap+=NEWS_PAGE;renderNews()}else if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
-$("nfilToggle").addEventListener("click",e=>{const body=$("nfilBody"),open=!body.classList.contains("open");body.classList.toggle("open",open);e.currentTarget.setAttribute("aria-expanded",String(open))});
-$("vel").addEventListener("click",e=>{const b=e.target.closest("[data-velth]");if(!b)return;nth=nth===b.dataset.velth?"all":b.dataset.velth;renderNews({reset:true})});
-document.addEventListener("click",e=>{const sv=e.target.closest("[data-save]");if(!sv)return;e.stopPropagation();const x=sv.dataset.wireUrl?news.find(item=>item.url===sv.dataset.wireUrl):news[+sv.dataset.save];if(!x)return;const on=toggleSaved(x);if(sv.closest(".story-reader")){sv.textContent=on?"Saved":"Save";sv.setAttribute("aria-pressed",String(on))}toast(on?"Saved headline":"Removed from saved");renderNews()});
+document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
 let mcp=null;
 let resCap=10;const RES_PAGE=10;
 /* Research curation: drop undated items and repeats of the same title, and keep at most two pieces per outlet in any
@@ -3572,7 +3360,7 @@ function openReader(key){
       <p>${esc(lvl(x.theatre).line||theatre[4])}</p><button class="btn sm" data-th="${esc(x.theatre)}">Open theatre profile</button> ${theatreGuideLink(x.theatre)}</details>`:""}
     ${storyReferences(x.url)}</article>`);
   if(kind==="n"){
-    if(curView()==="wires")renderNews();
+    NV.patchRow(x);
   }
 }
 const STOP=new Set("the a an and or of to in on for with as at by from after over amid says said its it is are was were be new more than into about us u.s. this that".split(" "));
@@ -3860,7 +3648,6 @@ $("openKbd").addEventListener("click",openKbd);
 $("kbdClose").addEventListener("click",closeKbd);
 bindDeskDialog(kbdDlg,closeKbd);
 const KEY_VIEWS={"m":"map","1":"overview","2":"alerts","3":"wires","4":"brief","5":"scenarios","6":"ask","7":"theatres","8":"scorecards","9":"markets","0":"tv"};
-function moveWireFocus(dir){const items=[...document.querySelectorAll("#feed>.item")];if(!items.length)return;items.forEach(el=>el.classList.remove("kbd-focus"));kbdWireIdx=Math.max(0,Math.min(items.length-1,(kbdWireIdx<0?0:kbdWireIdx+dir)));const el=items[kbdWireIdx];el.classList.add("kbd-focus");el.scrollIntoView({block:"nearest"});el.querySelector(".t")?.focus({preventScroll:true})}
 document.addEventListener("keydown",e=>{
   if(e.defaultPrevented||activeModal())return;
   if(e.key==="Escape"&&$("deskMenu").open){
@@ -3876,8 +3663,8 @@ document.addEventListener("keydown",e=>{
   if(!singleKeysOn())return;
   if(KEY_VIEWS[e.key]){e.preventDefault();location.hash=KEY_VIEWS[e.key];return}
   if(curView()==="wires"&&$("drawer").hidden&&$("cmd").hidden&&!kbdDlg?.open){
-    if(e.key==="j"){e.preventDefault();moveWireFocus(1);return}
-    if(e.key==="k"){e.preventDefault();moveWireFocus(-1);return}
+    if(e.key==="j"){e.preventDefault();NV.moveFocus(1);return}
+    if(e.key==="k"){e.preventDefault();NV.moveFocus(-1);return}
     if(e.key==="s"){const f=document.querySelector("#feed>.item.kbd-focus [data-save],#feed>.item:focus-within [data-save]");if(f){e.preventDefault();f.click()}}
   }});
 
@@ -4623,15 +4410,13 @@ function resolveTarget(tok){
 const VIEW_CMD={TOP:["overview","Today"],TODAY:["overview","Today"],HOME:["overview","Today"],CHG:["overview/changes","Change log"],CHANGES:["overview/changes","Change log"],CAL:["markets/calendar","Calendar"],CALENDAR:["markets/calendar","Calendar"],ALRT:["alerts","Alerts and thresholds"],ALERTS:["alerts","Alerts and thresholds"],W:["following","Watchlist"],WATCHLIST:["following","Watchlist"],BRIEF:["brief","Daily brief"],REPORTS:["reports","Deep dives"],WIRE:["wires","Wire"],NEWS:["wires","Wire"],SIT:["situation","Situation"],SCEN:["scenarios","Scenarios"],SC:["scorecards","Country scorecards"],CTY:["scorecards","Country scorecards"],TH:["theatres","Theatres"],MAP:["map","Map"],TV:["tv","Live TV"],MKT:["markets","Markets"],MARKETS:["markets","Markets"],EXPO:["exposure","Exposure lens"],EXPOSURE:["exposure","Exposure lens"],ASK:["ask","Ask AI"],METHOD:["method","Methodology"]};
 const COMMAND_HELP=[["HORMUZ","Theatre page for a theatre: HORMUZ, REDSEA, LEVANT, EASTMED, NILE, HORN, OPEC, GULF"],["IR  /  IRAN","Country profile (any ISO code or country name)"],["IR SC","Country scorecard"],["IR TH","Theatre linked to a country"],["IRAN SCEN","Scenario set (Iran war; REDSEA SCEN for the Red Sea set)"],["WIRE","Wire. WIRE OFAC filters by text, WIRE KW by country, WIRE HORMUZ by theatre"],["TOP","Today"],["CHG","Change log"],["CAL","Calendar"],["TV HORMUZ","Live TV, scoped (HORMUZ, REDSEA, GULF)"],["MAP REDSEA","Map centred on a theatre"],["ALRT","Alerts and thresholds"],["W","Watchlist"],["BRIEF","Daily brief"],["EXPO","Exposure lens"],["EXP","Export dialog"]];
 function filterWire(arg){
-  resetNewsFilters();
   const t=resolveTarget(arg);
-  if(t?.type==="country")nctry=t.id;else if(t?.type==="theatre")nth=t.id;else if(arg)nq=arg.toLowerCase();
-  if($("nq"))$("nq").value=nq;renderNews();
+  return NV.setFilters(t?.type==="country"?{country:t.id}:t?.type==="theatre"?{theatre:t.id}:arg?{q:arg.toLowerCase()}:{});
 }
 function parseCmd(raw){
   const q=String(raw||"").trim().toUpperCase().replace(/\s+/g," ");if(!q)return null;
   const [a,b,...rest]=q.split(" "),argRest=rest.join(" ");
-  const go=(hash,label,hint,extra)=>({label,hint,run:()=>{extra?.();location.hash=hash}});
+  const go=(hash,label,hint,extra)=>({label,hint,run:()=>{const to=extra?.();location.hash=typeof to==="string"&&to.startsWith("#")?to:hash}});
   if(a==="EXP"||a==="EXPORT")return {label:"Export",hint:"Open the export dialog",run:()=>document.querySelector('[data-view="overview"] .exp')?.click()};
   const t=resolveTarget(a);
   if(t){

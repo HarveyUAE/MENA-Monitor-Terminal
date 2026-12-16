@@ -63,6 +63,8 @@ try {
     }
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
+    // Everything is a triage filter, not a mode: the headline list is a separate choice.
+    await page.locator("#newsHeadlineMode").click();
     // The count names reports ("5 reports", or "3 events from 5 reports" when grouped), and the report figure
     // matches "All MENA" in Reports by theatre.
     const countText = await page.locator("#newsCount").textContent();
@@ -112,7 +114,7 @@ try {
     assert.equal(await page.locator(".story-view details.story-fold[open]").count(),0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.getByRole("link",{name:"Back to News"}).click();
-    await page.waitForURL("**/#wires");
+    await page.waitForURL(url => /#wires(\/wire)?(\?|$)/.test(url.href)); // the address carries the mode and triage
     if(await page.locator("#nfilToggle").isVisible()) await page.locator("#nfilToggle").click(); // filters are collapsed on mobile
     await page.locator("#nctry").selectOption("OM");
     assert.equal(await page.locator("#feed").getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
@@ -123,6 +125,7 @@ try {
 
     await page.locator("#nReset").click();
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal
+    await page.locator("#newsHeadlineMode").click();
     await page.locator('[data-view="wires"] [data-check-wire]').click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
     // Rows fetched through the public relay show only the publisher: no relay label, no grade chip, no relay note.
