@@ -1,0 +1,150 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const NS = require("../news-state.js");
+const SL = require("../storylines.js");
+
+const now = Date.parse("2026-12-16T06:00:00Z");
+const iso = h => new Date(now - h * 3600e3).toISOString();
+const rep = (title, extra = {}) => ({ title, t: iso(1), url: "https://x.test/" + encodeURIComponent(title), theatre: "hormuz", tag: "Shipping", label: "wire", grade: "B3", source: "Wire", severity: 3, ...extra });
+const wrap = items => ({ lead: items[0], items });
+
+function deps(extra = {}) {
+  const read = new Set(), saved = new Set();
+  return {
+    isRead: x => read.has(x.url), isSaved: x => saved.has(x.url), read, saved,
+    publisherPreview: () => false, reportUpdate: () => false, approvedNews: () => null,
+    inCtry: (x, c) => c === "all" || (x.countries || []).includes(c), topicOf: t => t === "Diplomacy" ? "Politics" : t || "Other",
+    broadEvents: new Set(), events: L => L.map(x => wrap([x])), storylines: SL, eventPrimaryRecords: () => [],
+    visibleEventUpdate: () => false, sameIncident: () => false, ...extra,
+  };
+}
+const build = (news, state, o = {}) => NS.buildStories({ news, state: { ...NS.defaultState(), ...state }, live: false, deps: deps(o.deps), ...o });
+
+test("the default state serialises to the bare route and parses back", () => {
+  assert.equal(NS.serialiseNewsRoute(NS.defaultState()), "#wires");
+  assert.deepEqual(NS.parseNewsRoute("#wires"), { state: NS.defaultState(), mode: null });
+});
+
+test("every filter survives a serialise and parse round trip", () => {
+  const state = { tag: "Energy", theatre: "hormuz", label: "wire", country: "IR", triage: "unread", q: "tanker & crew / 100%", hideAgg: true, primaryOnly: true, multi: true };
+  for (const mode of [null, "stories", "wire"]) {
+    const hash = NS.serialiseNewsRoute(state, { mode });
+    assert.match(hash, /^#wires/);
+    assert.deepEqual(NS.parseNewsRoute(hash), { state, mode });
+  }
+});
+
+test("#wires/saved keeps working and the old and new forms agree", () => {
+  const parsed = NS.parseNewsRoute("#wires/saved");
+  assert.equal(parsed.state.triage, "saved");
+  assert.equal(NS.serialiseNewsRoute(parsed.state), "#wires/saved");
+  assert.equal(NS.parseNewsRoute("#wires/saved?theatre=hormuz").state.theatre, "hormuz");
+  assert.equal(NS.serialiseNewsRoute({ ...NS.defaultState(), triage: "saved", theatre: "hormuz" }), "#wires/saved?theatre=hormuz");
+});
+
+test("the example link from the plan restores its filters", () => {
+  const { state } = NS.parseNewsRoute("#wires?theatre=hormuz&topic=Energy");
+  assert.equal(state.theatre, "hormuz");
+  assert.equal(state.tag, "Energy");
+  assert.equal(NS.serialiseNewsRoute(state), "#wires?theatre=hormuz&topic=Energy");
+});
+
+test("parameters are order-free and bad values fall back to the default", () => {
+  const a = NS.parseNewsRoute("#wires?topic=Energy&theatre=hormuz").state;
+  const b = NS.parseNewsRoute("#wires?theatre=hormuz&topic=Energy").state;
+  assert.deepEqual(a, b);
+  const bad = NS.parseNewsRoute("#wires?topic=Bogus&triage=nope&src=x&theatre=a/b<script>&country=%00&multi=yes").state;
+  assert.deepEqual(bad, NS.defaultState());
+  assert.equal(NS.parseNewsRoute("#wires?q=" + "a".repeat(500)).state.q.length, 120);
+});
+
+test("other routes are not News routes", () => {
+  for (const hash of ["#overview", "#wireless", "#event/wire/x", "", undefined, "#signals/area=x"]) assert.equal(NS.parseNewsRoute(hash), null, String(hash));
+});
+
+test("the mode is only in the path and never changes the filters", () => {
+  assert.equal(NS.parseNewsRoute("#wires/wire").mode, "wire");
+  assert.equal(NS.parseNewsRoute("#wires/stories?theatre=iran").mode, "stories");
+  assert.equal(NS.parseNewsRoute("#wires/bogus").mode, null);
+  assert.equal(NS.serialiseNewsRoute({ ...NS.defaultState(), triage: "all" }, { mode: "stories" }), "#wires/stories?triage=all");
+});
+
+test("Everything is a triage value: it does not switch the view to reports", () => {
+  const news = [rep("Tanker seized near Hormuz", { severity: 1 }), rep("Port talks resume", { theatre: "gulf", severity: 1 })];
+  const stories = build(news, { triage: "all" });
+  assert.equal(stories.byReport, false, "Stories mode stays clustered under Everything");
+  assert.equal(stories.cl.length, 2);
+  assert.match(stories.count.text, /^2 events from 2 reports$/);
+  const wire = build(news, { triage: "all" }, { live: true });
+  assert.equal(wire.byReport, true, "Headlines lists reports");
+  assert.match(wire.count.text, /^2 reports$/);
+  // Mode and triage are independent: every pairing is defined.
+  for (const live of [false, true]) for (const triage of NS.TRIAGES) {
+    const m = build(news, { triage }, { live });
+    assert.equal(m.live, live);
+    assert.ok(Array.isArray(m.cl), `${live}/${triage}`);
+  }
+});
+
+test("Signal hides low-severity events, Everything shows them", () => {
+  const low = [rep("Routine statement", { severity: 1 })];
+  assert.equal(build(low, { triage: "signal" }).cl.length, 0);
+  assert.equal(build(low, { triage: "all" }).cl.length, 1);
+  assert.match(build(low, { triage: "signal" }).empty, /No material events/);
+});
+
+test("filters: topic, theatre, country, source type, aggregators, search and read state", () => {
+  const news = [
+    rep("A Hormuz tanker", { countries: ["IR"] }),
+    rep("B Red Sea attack", { theatre: "redsea", tag: "Conflict", label: "regional", countries: ["YE"] }),
+    rep("C relay copy", { label: "aggregator", tag: "Energy" }),
+  ];
+  const d = deps();
+  const count = state => NS.buildStories({ news, state: { ...NS.defaultState(), triage: "all", ...state }, live: true, deps: d }).cl.length;
+  assert.equal(count({}), 3);
+  assert.equal(count({ tag: "Conflict" }), 1);
+  assert.equal(count({ theatre: "redsea" }), 1);
+  assert.equal(count({ country: "YE" }), 1);
+  assert.equal(count({ label: "aggregator" }), 1);
+  assert.equal(count({ hideAgg: true }), 2);
+  assert.equal(count({ q: "  RED sea " }), 1);
+  d.read.add(news[0].url);
+  assert.equal(count({ triage: "unread" }), 2, "unread hides read reports");
+  d.saved.add(news[1].url);
+  assert.equal(count({ triage: "saved" }), 1);
+  assert.equal(count({ triage: "tier1" }), 3);
+});
+
+test("the rail counts reports per theatre and keeps the selected theatre at zero", () => {
+  const rows = NS.theatreCounts([rep("a"), rep("b"), rep("c", { theatre: "redsea" })], "iran");
+  assert.deepEqual(rows, [["all", 3], ["hormuz", 2], ["redsea", 1], ["iran", 0]]);
+});
+
+test("storyline grouping and leads match the Storylines module", () => {
+  const news = [
+    rep("Houthis vow retaliation after coalition strikes in Sanaa", { theatre: "redsea", severity: 4, tag: "Conflict" }),
+    rep("Tanker struck off Fujairah", { severity: 4 }),
+    rep("Minor opinion piece", { severity: 1 }),
+  ];
+  const model = build(news, { triage: "signal" });
+  const direct = SL.group(SL.signal(news.map(x => wrap([x])).map(c => ({ ...c, ranked: undefined }))));
+  assert.deepEqual(model.groups.map(g => g.storyline.id), direct.map(g => g.storyline.id));
+  assert.deepEqual(model.cl.map(c => c.lead.title), direct.flatMap(g => g.events).map(c => c.lead.title));
+  assert.ok(model.leadRows.length >= 1 && model.leadRows.length <= 5);
+  assert.equal(model.withPublicRow, true, "the public-sources slot appears only on the unfiltered Stories list");
+  assert.equal(build(news, { triage: "signal", tag: "Conflict" }).withPublicRow, false);
+});
+
+test("the list is windowed: only a page of events is shown outside storylines", () => {
+  const news = Array.from({ length: 130 }, (_, i) => rep("Report " + i, { t: iso(i / 10 + 1) }));
+  const model = build(news, { triage: "all" }, { live: true, cap: NS.PAGE, narrow: true });
+  assert.equal(model.cl.length, 130);
+  assert.equal(model.shown.length, NS.PAGE);
+});
+
+test("active filter count drives the Filters button", () => {
+  assert.equal(NS.activeCount(NS.defaultState()), 0);
+  assert.equal(NS.activeCount({ ...NS.defaultState(), tag: "Energy", q: "  ", multi: true }), 2);
+});
