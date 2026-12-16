@@ -357,9 +357,8 @@
   const CSS_escape = (s) => (window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&"));
 
   function start() {
-    if (!mount()) return;
-    ensureStyle();
-    mount().addEventListener("click", onClick);
+    /* The ranked-event data layer feeds Today even when the timeline table has no mount. */
+    document.addEventListener("click", onClick);
     document.addEventListener("mena:feed-updated", (e) => {
       const d = e.detail || {};
       // An empty snapshot from another source must not turn a failed ranked-feed load into "no developments".

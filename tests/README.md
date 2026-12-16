@@ -38,7 +38,7 @@ SERVE_ROOT=$PWD AUDIT_STRICT=1 node tests/type_audit.mjs http://localhost:8765/ 
 
 `ROOT` is read by `tv_smoke`, `events_smoke` and `exposure_smoke`; `SERVE_ROOT` by `today_smoke`, `implications_smoke` and `type_audit`. The other smokes take a base URL and need a local route-served page or a static server.
 
-`tv_smoke.mjs` opens the collapsed "Desk panels" section (`#todayDesk`) before it uses the Live TV card, because the card lives inside it.
+`tv_smoke.mjs` checks the Live TV wall and directory at `#tv`; the old Today player card and `#overview/live-tv` (now a redirect to `#tv`) are covered only by the redirect assertion.
 
 ## All smokes in one go (also run in CI)
 
