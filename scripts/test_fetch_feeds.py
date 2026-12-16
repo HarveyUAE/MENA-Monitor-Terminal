@@ -209,6 +209,293 @@ class Relevance(unittest.TestCase):
         self.assertTrue(F.relevance_keep("Egypt's inflation slows to 11% in November - Business - Egypt", "Ahram Online (via Google News)", ""))
 
 
+# Headlines from the pipeline audit. worker/test.mjs carries the same lists.
+EXTRA_REGIONAL_DROP = [
+    "Qatar strongly condemns attack in Pakistan",
+    "Türkiye condemns attack on mosque in Pakistan",
+    "Saudi Arabia to host G20 in 2030",
+    "Saudi Arabia to host G20 summit in 2030",
+    "Russia/Ukraine prisoner swap via UAE",
+    "Russia and Ukraine swap prisoners in UAE-mediated exchange",
+    "Europe steps up war on Russian shadow fleet",
+    "Indian expat nurse found dead in Oman",
+    "Giant cats in Seoul and parkour in Gaza: photos of the day",
+    "Two Documentaries About Iran Make Oscar Shortlist",
+    "Saudi Arabia and UAE condemn terrorist attack in Pakistan",
+    "Oyet's SPLM-IO faction slams UK sanctions, accuses London of sparing Kiir",
+]
+EXTRA_REGIONAL_KEEP = [
+    "Iran, Russia hold naval drills in Gulf of Oman",
+    "Saudi Arabia, Pakistan sign defence pact",
+    "Oil prices rise as Russia sanctions bite",
+    "Saudi Arabia hosts emergency Arab summit on Gaza",
+    "India to buy more Saudi oil",
+    "Houthi attack on ship leaves Indian crew stranded off Hodeidah",
+    "Indian worker killed in Kuwait warehouse fire",
+    "Tanker with Russian crew attacked off Fujairah",
+    "Sudan and South Sudan agree oil transit deal",
+]
+
+
+class ExtraRegional(unittest.TestCase):
+    def test_extra_regional_statements_filler_and_culture_are_dropped(self):
+        for title in EXTRA_REGIONAL_DROP:
+            with self.subTest(title=title):
+                self.assertFalse(F.relevance_keep(title, "Gulf News", "https://gulfnews.com/world/x", "", "regional"),
+                                 F.relevance_decision(title, "Gulf News"))
+
+    def test_a_regional_subject_or_a_second_anchor_keeps_the_story(self):
+        for title in EXTRA_REGIONAL_KEEP:
+            with self.subTest(title=title):
+                self.assertTrue(F.relevance_keep(title, "Gulf News", "https://gulfnews.com/world/x", "", "regional"),
+                                F.relevance_decision(title, "Gulf News"))
+
+    def test_the_reason_is_reported(self):
+        self.assertEqual(F.relevance_decision("Juba floods displace thousands")[1], "south_sudan")
+        self.assertEqual(F.relevance_decision("Qatar strongly condemns attack in Pakistan")[1], "extra_regional")
+        self.assertEqual(F.relevance_decision("Saudi Arabia to host G20 in 2030")[1], "event_filler")
+        self.assertEqual(F.relevance_decision("Indian expat nurse found dead in Oman")[1], "human_interest")
+        self.assertEqual(F.relevance_decision("Two Documentaries About Iran Make Oscar Shortlist")[1], "culture")
+
+    def test_hosting_filler_is_not_tagged_as_negotiations_or_conflict(self):
+        for title in ("Saudi Arabia to host G20 summit in 2030", "UAE to host COP28 follow-up summit in 2031"):
+            self.assertEqual(F.report_tag(title, ""), "Other", title)
+        self.assertEqual(F.report_tag("Saudi Arabia hosts ceasefire talks on Gaza", ""), "Negotiations")
+
+    def test_collector_and_merge_drop_the_same_headlines(self):
+        rows = [item(t, "Gulf News", f"https://gulfnews.com/world/{i}") for i, t in enumerate(EXTRA_REGIONAL_DROP)]
+        self.assertEqual(F.merge(rows, [], NOW), [])
+        feed = ("Gulf News", "https://gulfnews.com/stories.rss?section=world", "regional", "B3")
+        entries = [{"title": t, "link": f"https://gulfnews.com/world/{i}", "desc": "", "date": F.iso(NOW)}
+                   for i, t in enumerate(EXTRA_REGIONAL_DROP)]
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, entries, "")):
+            kept, _, _ = F.collect(NOW, {})
+        self.assertEqual(kept, [])
+
+
+class BrokenFeeds(unittest.TestCase):
+    ITEM = ("<item><title>{0}</title><link>https://www.khaleejtimes.com/{0}</link>"
+            "<pubDate>Tue, 15 Dec 2026 10:00:00 +0000</pubDate><description><![CDATA[{1}]]></description></item>")
+
+    def test_an_unclosed_cdata_section_keeps_the_complete_items_before_it(self):
+        body = ("<?xml version='1.0'?><rss version='2.0'><channel>" + self.ITEM.format("one", "Iran talks") +
+                self.ITEM.format("two", "Hormuz tanker") +
+                "<item><title>three</title><link>https://www.khaleejtimes.com/three</link>"
+                "<description><![CDATA[Gulf banks <p>text without a closing marker</description></item>"
+                "<item><title>four</title></item>").encode()
+        with self.assertRaises(F.ET.ParseError):
+            F.ET.fromstring(body)
+        self.assertEqual([r["title"] for r in F.parse(body)], ["one", "two"])
+
+    def test_a_truncated_atom_feed_is_cut_back_too(self):
+        body = (b"<feed xmlns='http://www.w3.org/2005/Atom'><entry><title>a</title><link href='https://x.example/a'/>"
+                b"<published>2026-12-15T10:00:00Z</published></entry><entry><title>b</ti")
+        self.assertEqual([r["title"] for r in F.parse(body)], ["a"])
+
+    def test_garbage_and_dtd_feeds_still_fail(self):
+        with self.assertRaises(F.ET.ParseError):
+            F.parse(b"<html><body>Just a moment...</body>")
+        with self.assertRaises(ValueError):
+            F.parse(b"<!DOCTYPE rss [<!ENTITY x 'y'>]><rss><channel></channel></rss>")
+
+
+class ProviderPacing(unittest.TestCase):
+    def test_red_sea_and_opec_searches_go_first_and_low_priority_ones_last(self):
+        gn = [f for f in F.FEEDS if f[0] == "GN"]
+        order = sorted(gn, key=F.gn_priority)
+        head = [f[1] for f in order[:2]]
+        self.assertTrue(any("UKMTO" in u for u in head) and any("OPEC%2B" in u for u in head), head)
+        self.assertEqual(F.gn_priority(next(f for f in gn if "site:imf.org" in f[1])), 2)
+        self.assertEqual(sorted(order, key=F.gn_priority), order)
+
+    def test_requests_are_spaced_across_threads(self):
+        clock = [100.0]
+        slept = []
+
+        def sleep(seconds):
+            slept.append(seconds)
+            clock[0] += seconds
+
+        pacer = F.Pacer(1.5)
+        with patch.object(F.time, "monotonic", lambda: clock[0]), patch.object(F.time, "sleep", sleep):
+            for _ in range(3):
+                pacer.wait()
+        self.assertEqual(slept, [1.5, 1.5])
+
+    def test_google_news_get_waits_for_its_slot_and_direct_feeds_do_not(self):
+        waits = []
+        with patch.object(F.GN_PACER, "wait", lambda: waits.append(1)), \
+                patch.object(F, "open_url", side_effect=OSError("offline")):
+            F.get(("GN", F.G + "x", "aggregator", None))
+            F.get(("Doha News", "https://dohanews.co/feed/", "regional", "B3"))
+        self.assertEqual(waits, [1])
+
+    def test_a_low_priority_search_rests_between_reads_and_a_failure_still_backs_off(self):
+        imf = next(f for f in F.FEEDS if "site:imf.org" in f[1])
+        health = {}
+        F.note_health(imf, health, NOW, True)
+        self.assertFalse(F.due(imf, health, NOW + timedelta(minutes=15)))
+        self.assertTrue(F.due(imf, health, NOW + timedelta(minutes=241)))
+        self.assertEqual(F.cadence_resting(health, NOW + timedelta(minutes=15)), 1)
+        self.assertEqual(F.cadence_resting(health, NOW + timedelta(minutes=241)), 0)
+        F.note_health(imf, health, NOW + timedelta(minutes=241), False, "429")
+        F.note_health(imf, health, NOW + timedelta(minutes=242), False, "429")
+        self.assertEqual(F.cadence_resting(health, NOW + timedelta(minutes=243)), 0)
+        busy = next(f for f in F.FEEDS if "UKMTO" in f[1])
+        F.note_health(busy, health, NOW, True)
+        self.assertTrue(F.due(busy, health, NOW + timedelta(minutes=1)))
+
+
+class NewAndRemovedSources(unittest.TestCase):
+    NAMES = {f[0] for f in F.FEEDS}
+    URLS = [f[1] for f in F.FEEDS]
+
+    def test_zero_yield_and_blocked_feeds_are_gone(self):
+        for gone in ("feeds.bbci.co.uk/news/business", "bloomberg.com/economics", "bloomberg.com/business", "csis.org",
+                     "office-of-financial-sanctions", "rssfeedsheadlines.aspx", "arabianbusiness.com/feed",
+                     "france24.com/en/middle-east", "meed.com/countries/algeria", "meed.com/countries/north-africa/morocco",
+                     "bloomberg.com/politics", "site:spglobal.com"):
+            self.assertFalse(any(gone in u for u in self.URLS), gone)
+        self.assertFalse(any("treasury.gov" in u for u in self.URLS))
+        self.assertFalse(any("trade+agreement" in u for u in self.URLS))
+        self.assertIn("The Jerusalem Post", self.NAMES)
+
+    def test_blocked_publishers_are_read_through_google_news_site_searches(self):
+        for site in ("site:arabianbusiness.com", "site:france24.com/en", "site:972mag.com", "site:khaleejtimes.com"):
+            self.assertTrue(any(u.startswith(F.G) and site in u for u in self.URLS), site)
+
+    def test_new_sources_carry_their_grades_and_labels(self):
+        rows = {(f[0], f[1]): f for f in F.FEEDS}
+        memo = rows[("Middle East Monitor", "https://www.middleeastmonitor.com/feed/")]
+        self.assertEqual((memo[2], memo[3]), ("partisan", "C3"))
+        self.assertIn("Middle East Monitor", F.PARTISAN)
+        self.assertEqual(rows[("Sudans Post", "https://www.sudanspost.com/feed/")][2:4], ("regional", "C3"))
+        # ReliefWeb's own RSS is challenged by AWS WAF for urllib (HTTP 202, empty body), so it is read through Google News.
+        self.assertFalse(any("reliefweb.int/updates" in u for u in self.URLS))
+        reliefweb = next(f for f in F.FEEDS if "site:reliefweb.int" in f[1])
+        self.assertEqual(reliefweb[0], "GN")
+        for country in ("Sudan", "Yemen", "Syria", "Gaza", "Lebanon", "Libya"):
+            self.assertIn(country, reliefweb[1])
+        self.assertEqual(reliefweb[4], 168)
+        self.assertIn("ReliefWeb", F.OFFICIAL)
+        self.assertEqual(F.gn_label("ReliefWeb"), "official")
+        self.assertEqual(F.RELIABLE["ReliefWeb"], "B2")
+        self.assertFalse(F.site_bundle_stray(reliefweb[1], "ReliefWeb"))
+        agencies = next(f for f in F.FEEDS if "site:wam.ae" in f[1])
+        self.assertIn("site:kuna.net.kw", agencies[1])
+        self.assertTrue(F.site_bundle_stray(agencies[1], "Reuters"))
+        self.assertFalse(F.site_bundle_stray(agencies[1], "WAM"))
+        self.assertEqual(F.norm_src("وكالة الأنباء السعودية"), "Saudi Press Agency")
+        self.assertIn("Saudi Press Agency", F.STRICTEST)
+
+    def test_slow_feeds_are_kept_for_a_week(self):
+        mees = next(f for f in F.FEEDS if "site:mees.com" in f[1])
+        pnn = next(f for f in F.FEEDS if f[0] == "Palestine News Network")
+        self.assertEqual((mees[4], pnn[4]), (168, 168))
+
+    def test_reliefweb_job_notices_and_programme_documents_need_a_topic_to_stay(self):
+        feed = ("GN", F.G + "site:reliefweb.int+(Sudan+OR+Yemen)+when:3d", "aggregator", None, 168)
+        rows = [{"title": f"{title} - ReliefWeb", "src": "ReliefWeb", "link": f"https://reliefweb.int/{i}", "desc": "",
+                 "date": F.iso(NOW)} for i, title in enumerate((
+                     "Business Development Specialist - Sudan", "Country Representative - Lebanon",
+                     "UNHCR Sudan - Ethiopian Refugees in Sudan Dashboard as of 30 November 2026",
+                     "Yemen: Humanitarian Response Snapshot - October 2026"))]
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, rows, "")):
+            kept, _, _ = F.collect(NOW, {})
+        self.assertEqual(sorted(x["url"][-1] for x in kept), ["2", "3"])
+        self.assertTrue(all(x["label"] == "official" and x["grade"] == "B2" for x in kept))
+
+    def test_reliefweb_title_for_a_covered_country_passes_the_gate(self):
+        self.assertTrue(F.relevance_keep("Yemen: Humanitarian Response Snapshot - October 2026", "ReliefWeb", "https://reliefweb.int/x", "", "official"))
+
+
+def _cluster(rows):
+    """Run the event clustering over rows that already carry a story id, theatre and countries."""
+    for i, row in enumerate(rows):
+        row.setdefault("story", f"s{i}")
+        row.setdefault("grade", "B3")
+        row.setdefault("label", "regional")
+    F.cluster_events(rows)
+    return [row["eventKey"] for row in rows]
+
+
+class EventClustering(unittest.TestCase):
+    BLOCKADE = [
+        "Iran vows to break US naval blockade as at least 4 ships attacked in Hormuz",
+        "Iran taking concrete steps to break US blockade, top security official says",
+        "Iran war live: Tehran moves to 'break' US blockade as orders go out",
+        "Middle East war: Iran moves to challenge US blockade as tankers hit in Hormuz",
+        "Trump says Iran eager for deal as Tehran moves to break US blockade",
+        "Mohsen Rezaei: Iran Moves to Challenge US Naval Blockade",
+        "Iran announces operations to break US naval blockade, Rezaei threatens American warships",
+        "Iran orders military to break US blockade as Qatar pushes talks",
+        "Iran says steps underway to break US naval blockade",
+        "Iran Taking Concrete Steps to Break US Blockade, Still Open to Talks",
+    ]
+    # A rare term is rare against the rest of the batch, so each test runs against a realistic backdrop of
+    # unrelated reports.
+    BACKDROP = [f"Quarterly review{i} of harvest{i} schedules{i} in province{i}" for i in range(120)]
+
+    def rows(self, titles, hours=1, countries=("IR", "US")):
+        rows = [dict(title=t, t=F.iso(NOW - timedelta(hours=hours * i)), theatre="iran", tag="Sanctions",
+                     source=f"Outlet {i}", url=f"https://example.org/{i}-{abs(hash(t))}", countries=list(countries))
+                for i, t in enumerate(titles)]
+        rows += [dict(title=t, t=F.iso(NOW - timedelta(hours=i % 5)), theatre="nile", tag="Markets", source="Backdrop",
+                      url=f"https://example.org/backdrop{i}", countries=["EG"]) for i, t in enumerate(self.BACKDROP)]
+        return rows
+
+    def keys(self, rows, n):
+        return _cluster(rows)[:n]
+
+    def test_reports_that_share_a_rare_term_and_a_country_form_one_event(self):
+        keys = self.keys(self.rows(self.BLOCKADE), len(self.BLOCKADE))
+        self.assertEqual(len(set(keys)), 1, keys)
+        with patch.object(F, "SALIENT_DF", -1):
+            self.assertGreater(len(set(self.keys(self.rows(self.BLOCKADE), len(self.BLOCKADE)))), 3)
+
+    def test_a_shared_country_without_a_rare_shared_term_does_not_join(self):
+        rows = self.rows(self.BLOCKADE + ["Iran arrests activist over hijab protest",
+                                          "Iran signs grain import deal with Russia"])
+        keys = self.keys(rows, len(self.BLOCKADE) + 2)
+        self.assertEqual(len(set(keys[:len(self.BLOCKADE)])), 1)
+        self.assertEqual(len(set(keys)), 3)
+
+    def test_the_same_development_in_a_different_country_is_not_joined(self):
+        rows = self.rows(self.BLOCKADE)
+        rows[4]["countries"] = ["LB"]
+        rows[4]["theatre"] = "lebanon"
+        keys = self.keys(rows, len(self.BLOCKADE))
+        self.assertNotEqual(keys[4], keys[0])
+        self.assertEqual(len(set(keys)), 2)
+
+    def test_the_event_window_is_48_hours(self):
+        titles = ["Iran vows to break US naval blockade as ships attacked in Hormuz",
+                  "Iran moves to challenge US naval blockade as tankers hit in Hormuz"]
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=40), 2))), 1)
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=50), 2))), 2)
+        self.assertEqual(F.cluster_events.__defaults__, (48,))
+
+    def test_turkey_f35_reports_in_different_words_collapse_toward_one_event(self):
+        titles = ["Trump says Turkey will receive F-35 warplanes 'quickly'",
+                  "Trump Tells Turkey's Erdogan F-16, F-35 Jets Are 'All Set to Go'",
+                  "Trump says Turkey qualifies for F-35 jets after S-400 pledge",
+                  "Turkey will 'quickly receive' F-35 warplanes, Trump says",
+                  "Trump pledges swift F-35 deliveries to T\u00fcrkiye",
+                  "Trump Says T\u00fcrkiye Qualifies for F-35 Jets After S-400 Pledge"]
+
+        def events():
+            rows = self.rows(titles, countries=("US", "TR"))
+            for row in rows[:len(titles)]:
+                row["theatre"] = "turkey"
+            return len(set(self.keys(rows, len(titles))))
+
+        joined = events()
+        with patch.object(F, "SALIENT_DF", -1):
+            split = events()
+        self.assertLess(joined, split)
+        self.assertLessEqual(joined, 2)
+
+
 class FeedConfig(unittest.TestCase):
     def test_gulf_news_is_kept_through_section_feeds(self):
         urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}
@@ -225,7 +512,8 @@ class FeedConfig(unittest.TestCase):
 
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
         direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
-                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source"}
+                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
+                       "Sudans Post", "Middle East Monitor"}
         self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
@@ -250,6 +538,60 @@ class FeedConfig(unittest.TestCase):
                             "Hürriyet Daily News": "Hurriyet Daily News", "Jerusalem Post": "The Jerusalem Post"}.items():
             self.assertEqual(F.norm_src(alias), name)
             self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
+
+
+class OutletIdentity(unittest.TestCase):
+    """The same newsroom under two spellings is one source, and Google News decoration is not part of a headline."""
+    DIRECT = "Israel strikes Hezbollah targets in southern Lebanon after rocket fire"
+    DECORATED = "Lebanon: Israel strikes Hezbollah targets in southern Lebanon after rocket fire - Middle East - World"
+
+    def test_outlet_folds_spelling_variants_and_the_google_news_suffix(self):
+        for spelling in ("BBC", "BBC News", "BBC (via Google News)", "bbc.com", "BBC News (via Google News)"):
+            self.assertEqual(F.outlet(spelling), "BBC News", spelling)
+        self.assertEqual(F.outlet("Reuters (via Google News)"), "Reuters")
+
+    def test_headline_core_drops_country_prefix_and_section_crumbs(self):
+        self.assertEqual(F.headline_core(self.DECORATED), self.DIRECT)
+        self.assertEqual(F.headline_core("Trump says Turkey will receive F-35 warplanes 'quickly' - Region - World"),
+                         "Trump says Turkey will receive F-35 warplanes 'quickly'")
+        # A dash that belongs to the sentence, and a short headline, stay as written.
+        self.assertEqual(F.headline_core("Iran - US talks resume in Muscat after weeks of delay"),
+                         "Iran - US talks resume in Muscat after weeks of delay")
+        self.assertEqual(F.headline_core("Iran: talks stall"), "Iran: talks stall")
+
+    def test_google_news_copy_with_a_different_outlet_name_and_decorated_headline_folds_into_the_direct_item(self):
+        direct = item(self.DIRECT, "BBC News", "https://www.bbc.co.uk/news/1", grade="B2")
+        mirror = item(self.DECORATED, "BBC (via Google News)", "https://news.google.com/rss/articles/a", minutes=5)
+        other_outlet = item(self.DIRECT, "Reuters (via Google News)", "https://news.google.com/rss/articles/b")
+        later_story = item("BBC investigates Hezbollah funding network in West Africa", "BBC (via Google News)",
+                           "https://news.google.com/rss/articles/c")
+        kept = F.prefer_direct([direct, mirror, other_outlet, later_story], {"BBC News"})
+        self.assertEqual([r["url"] for r in kept], [direct["url"], other_outlet["url"], later_story["url"]])
+
+    def test_mirror_is_not_folded_when_the_direct_feed_is_not_working_or_is_far_in_time(self):
+        direct = item(self.DIRECT, "BBC News", "https://www.bbc.co.uk/news/1", grade="B2")
+        mirror = item(self.DECORATED, "BBC (via Google News)", "https://news.google.com/rss/articles/a")
+        self.assertEqual(len(F.prefer_direct([direct, mirror], set())), 2)
+        old = item(self.DIRECT, "BBC (via Google News)", "https://news.google.com/rss/articles/old", minutes=60 * 72)
+        self.assertEqual(len(F.prefer_direct([direct, old], {"BBC News"})), 2)
+
+    def test_an_outlet_is_never_its_own_corroboration(self):
+        direct = item(self.DIRECT, "BBC News", "https://www.bbc.co.uk/news/1", grade="B2")
+        mirror = item(self.DECORATED, "BBC (via Google News)", "https://news.google.com/rss/articles/a", minutes=5)
+        reuters = item(self.DIRECT + " - report", "Reuters", "https://www.reuters.com/1", minutes=8)
+        rows = F.group_stories([direct, mirror, reuters])
+        self.assertEqual([r["source"] for r in rows if r["source"].startswith("BBC")], ["BBC News"])
+        lead = next(r for r in rows if r["source"] == "BBC News")
+        self.assertEqual(lead["alsoReportedBy"], ["Reuters"])
+        self.assertEqual(lead["storySize"], 2)
+
+    def test_group_stories_folds_a_decorated_mirror_even_when_the_bare_titles_differ_a_lot(self):
+        direct = item("Houthis claim drone attack on tanker near Hodeidah", "Al Jazeera English", "https://aljazeera.com/1")
+        mirror = item("Yemen: Houthis claim drone attack on tanker near Hodeidah - Middle East - Al Jazeera",
+                      "Al Jazeera (via Google News)", "https://news.google.com/rss/articles/a", minutes=2)
+        rows = F.group_stories([direct, mirror])
+        self.assertEqual([r["source"] for r in rows], ["Al Jazeera English"])
+        self.assertEqual(rows[0]["alsoReportedBy"], [])
 
 
 class DirectFirst(unittest.TestCase):
