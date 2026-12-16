@@ -234,6 +234,18 @@ EXTRA_REGIONAL_KEEP = [
     "Indian worker killed in Kuwait warehouse fire",
     "Tanker with Russian crew attacked off Fujairah",
     "Sudan and South Sudan agree oil transit deal",
+    "Turkey Agrees to Give Up Russian S-400 Missile Systems",
+    "Turkey Offloads Russian Missiles, Winning F-35 Pledge From Trump",
+    "Trump floats sanctions waiver for buyer of Turkey's Russian S-400s",
+    "India says sailors missing after attack on UAE boat near Oman",
+    "India eases state refiners' chartering of Chinese, Hong Kong ships amid Middle East war",
+    "Trump to Extend China Truce, Eisenkot Vote Begins",
+    "Chinese-Saudi Military Committee Holds Seventh Meeting in China",
+    "Trump hosts Saudi defense minister on sidelines of G20",
+    "Gadi Eisenkot becomes Israel's prime minister, in photos",
+    "In photos: Israelis react after new Eisenkot government after parliament's vote",
+    "India evacuates nationals from Kuwait after drone attack",
+    "Saudi Arabia and Pakistan sign mutual defence pact after missile threats",
 ]
 
 

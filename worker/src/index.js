@@ -531,28 +531,47 @@ const GENERIC_HEADLINE = new RegExp(String.raw`^(?:(?:(?:morning|evening|afterno
 // Not MENA news even when a Gulf state is named: statements about events elsewhere, hosting filler, awards and
 // photo roundups, expat personal-interest stories. Same patterns as non_regional_reason() in scripts/fetch_feeds.py.
 const EXTRA_REGIONAL = new RegExp(String.raw`\b(Pakistan\w*|Afghan\w*|Kabul|Islamabad|Karachi|Lahore|Peshawar|Taliban|India|Delhi|Mumbai|Kashmir|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|Myanmar|Ukrain\w*|Kyiv|Kiev|Zelensk\w*|Russia\w*|Moscow|Kremlin|Putin|Belarus\w*|China|Beijing|Taiwan\w*|Japan|Tokyo|North Korea|South Korea|Seoul|Philippines|Venezuela\w*|Colombia\w*|Mexico|Nigeria\w*|Congo|Haiti|Cuba)\b`, "i");
-const REGIONAL_SUBJECT = new RegExp(String.raw`\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|QatarEnergy)\b`, "i");
+const REGIONAL_SUBJECT = new RegExp(String.raw`\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|QatarEnergy|Eisenkot|Pezeshkian|Sharaa|Middle East|Mideast)\b`, "i");
 const EXTRA_TRIGGER = new RegExp(String.raw`\b(?:condemns?|condemned|denounces?|deplores?|condolences|solidarity|mourns?|expresses? (?:concern|support)|prisoners?\s+(?:swap|exchange)\w*|(?:swap|exchange)\w*\s+(?:\w+\s+){0,2}prisoners)\b`, "i");
-const EVENT_FILLER = new RegExp(String.raw`\b(?:(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to) host|hosts|hosting)\b.{0,50}?\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b`, "i");
+// Only "to host / will host / hosting <event> ... <year>".
+const EVENT_FILLER = new RegExp(String.raw`\b(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to)\s+host\w*\b|\bhosting\b`, "ig");
+const EVENT_NAME = new RegExp(String.raw`\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b`, "ig");
+const EVENT_YEAR = new RegExp(String.raw`\b20[2-9]\d\b`, "g");
+const GOVERNMENT_TERM = new RegExp(String.raw`\b(?:prime ministers?|ministers?|governments?|cabinet|parliament|knesset|president|elections?|coalition|sworn in|vote|talks|summit|sidelines|sanctions?|ceasefire|truce|treaty|envoy|diplomat\w*)\b`, "i");
+function eventFiller(t) {
+  for (const m of t.matchAll(EVENT_FILLER)) {
+    const end = m.index + m[0].length;
+    EVENT_NAME.lastIndex = end;
+    const ev = EVENT_NAME.exec(t);
+    if (!ev || ev.index - end > 50) continue;
+    EVENT_YEAR.lastIndex = ev.index + ev[0].length;
+    const yr = EVENT_YEAR.exec(t);
+    if (yr && yr.index - (ev.index + ev[0].length) <= 60) return true;
+  }
+  return false;
+}
 const CULTURE_NOISE = new RegExp(String.raw`\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|Grammys?|BAFTAs?|Emmys?|Cannes|Sundance|Venice Film|box office|(?:film|music|book|art) (?:festival|prize|award)s?|parkour)\b`, "i");
 const HUMAN_INTEREST_PERSON = new RegExp(String.raw`\b(?:expats?|expatriates?|(?:Indian|Filipino|Pakistani|Bangladeshi|Nepali|Nepalese|Sri Lankan|Kenyan|Ugandan|Ethiopian|British|Irish|American|Canadian|Australian|Russian)\s+(?:nurse|teacher|man|woman|girl|boy|student|tourist|driver|worker|housemaid|maid|doctor|engineer|national|couple|family))\b`, "i");
 const HUMAN_INTEREST_EVENT = new RegExp(String.raw`\b(?:found dead|dies|died|dead|death|wins?|won|jackpot|crowned|stranded|reunited|celebrates?|fined|jailed|goes missing|missing|rescued)\b`, "i");
 const SOUTH_SUDAN = new RegExp(String.raw`\b(?:south sudan\w*|Juba|SPLM(?:-IO)?|SPLA(?:-IO)?|Kiir|Machar)\b`, "ig");
 function nonRegionalReason(t) {
   const exc = EXCEPTION.test(t);
-  if (!exc && CULTURE_NOISE.test(t)) return "culture";
+  if (!exc && !GOVERNMENT_TERM.test(t) && CULTURE_NOISE.test(t)) return "culture";
   if (!exc && HUMAN_INTEREST_PERSON.test(t) && HUMAN_INTEREST_EVENT.test(t)) return "human_interest";
-  if (EVENT_FILLER.test(t) && !CONFLICT_ACTOR.test(t)) return "event_filler";
+  if (eventFiller(t) && !CONFLICT_ACTOR.test(t)) return "event_filler";
   if (SOUTH_SUDAN.test(t)) {
     SOUTH_SUDAN.lastIndex = 0;
     const rest = t.replace(SOUTH_SUDAN, " ");
     if (!(STATE_ANCHOR.test(rest) || CITY_ANCHOR.test(rest) || GLOBAL_ENERGY.test(rest))) return "south_sudan";
   }
   SOUTH_SUDAN.lastIndex = 0;
-  if (EXTRA_REGIONAL.test(t) && !REGIONAL_SUBJECT.test(t) && (EXTRA_TRIGGER.test(t) || STRONG.test(t))) return "extra_regional";
+  if (EXTRA_REGIONAL.test(t)) {
+    if (EXTRA_TRIGGER.test(t) && !REGIONAL_SUBJECT.test(t)) return "extra_regional";
+    if (STRONG.test(t) && !(REGIONAL_SUBJECT.test(t) || STATE_ANCHOR.test(t) || CITY_ANCHOR.test(t))) return "extra_regional";
+  }
   return "";
 }
-const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Sharjah24", "Splash247", "The Peninsula", "WAM", "Zawya"]);
+const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Saudi Press Agency", "QNA", "KUNA", "Sharjah24", "Splash247", "The Peninsula", "WAM", "Zawya"]);
 const TIER1_GLOBAL = new Set(["AP News", "BBC News", "Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal"]);
 // No generated translations: the terminal only presents English-source headlines.
 const NON_ENGLISH_SCRIPT = /[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]/;

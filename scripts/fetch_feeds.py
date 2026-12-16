@@ -417,7 +417,7 @@ def infrastructure_decision(title):
 
 
 def report_tag(title, desc):
-    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+    if event_filler(title) and not CONFLICT_ACTOR.search(title):
         return "Other"  # hosting a conference is neither a negotiation nor a conflict
     return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Other")
 
@@ -549,15 +549,34 @@ REGIONAL_SUBJECT = re.compile(
     r"\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|"
     r"Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|"
     r"Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|"
-    r"QatarEnergy)\b", re.I)
+    r"QatarEnergy|Eisenkot|Pezeshkian|Sharaa|Middle East|Mideast)\b", re.I)
+# Statements of sympathy or protest. These need the narrow REGIONAL_SUBJECT above to stay: a Gulf state condemning
+# something elsewhere is not regional news just because the speaker is regional.
 EXTRA_TRIGGER = re.compile(
     r"\b(?:condemns?|condemned|denounces?|deplores?|condolences|solidarity|mourns?|expresses? (?:concern|support)|prisoners?\s+(?:swap|exchange)\w*|"
     r"(?:swap|exchange)\w*\s+(?:\w+\s+){0,2}prisoners)\b",
     re.I)
 # A conference or sporting event a state will host years from now is not a negotiation or a conflict.
+# Only "to host / will host / hosting <event> ... <year>": "Trump hosts Saudi minister on the sidelines of G20" is news.
 EVENT_FILLER = re.compile(
-    r"\b(?:(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to) host|hosts|hosting)\b.{0,50}?"
+    r"\b(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to)\s+host\w*\b|\bhosting\b", re.I)
+EVENT_NAME = re.compile(
     r"\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b", re.I)
+EVENT_YEAR = re.compile(r"\b20[2-9]\d\b")
+
+
+def event_filler(title):
+    for m in EVENT_FILLER.finditer(title):
+        ev = EVENT_NAME.search(title, m.end())
+        if ev and ev.start() - m.end() <= 50:
+            yr = EVENT_YEAR.search(title, ev.end())
+            if yr and yr.start() - ev.end() <= 60:
+                return True
+    return False
+# Government or political terms: a photo gallery of a new government is still a political story.
+GOVERNMENT_TERM = re.compile(
+    r"\b(?:prime ministers?|ministers?|governments?|cabinet|parliament|knesset|president|elections?|coalition|sworn in|"
+    r"vote|talks|summit|sidelines|sanctions?|ceasefire|truce|treaty|envoy|diplomat\w*)\b", re.I)
 # Awards, culture and photo roundups.
 CULTURE_NOISE = re.compile(
     r"\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|"
@@ -580,19 +599,23 @@ SOUTH_SUDAN = re.compile(r"\b(?:south sudan\w*|Juba|SPLM(?:-IO)?|SPLA(?:-IO)?|Ki
 def non_regional_reason(title):
     """Why a headline is not MENA news even though it names a Gulf or regional state, or "" when it may stay."""
     exc = EXCEPTION.search(title)
-    if not exc and CULTURE_NOISE.search(title):
+    if not exc and not GOVERNMENT_TERM.search(title) and CULTURE_NOISE.search(title):
         return "culture"
     if not exc and HUMAN_INTEREST_PERSON.search(title) and HUMAN_INTEREST_EVENT.search(title):
         return "human_interest"
-    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+    if event_filler(title) and not CONFLICT_ACTOR.search(title):
         return "event_filler"
     if SOUTH_SUDAN.search(title):
         rest = SOUTH_SUDAN.sub(" ", title)
         if not (STATE_ANCHOR.search(rest) or CITY_ANCHOR.search(rest) or GLOBAL_ENERGY.search(rest)):
             return "south_sudan"
-    if (EXTRA_REGIONAL.search(title) and not REGIONAL_SUBJECT.search(title)
-            and (EXTRA_TRIGGER.search(title) or STRONG.search(title))):
-        return "extra_regional"
+    if EXTRA_REGIONAL.search(title):
+        if EXTRA_TRIGGER.search(title) and not REGIONAL_SUBJECT.search(title):
+            return "extra_regional"
+        # A conflict word alone only drops the story when no Gulf or regional anchor (state, city, leader) is named.
+        if (STRONG.search(title)
+                and not (REGIONAL_SUBJECT.search(title) or STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title))):
+            return "extra_regional"
     return ""
 
 
