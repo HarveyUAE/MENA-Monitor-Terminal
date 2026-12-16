@@ -35,7 +35,7 @@ try {
     const count=async n=>assert.equal(await page.locator('#osRows li').count(),n);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await count(2);
-    assert.match(await page.title(),/Open sources · Astra MENA Monitor$/);
+    assert.match(await page.title(),/Open sources · MENA Monitor$/);
     assert.equal(await page.locator('#osRows a').count(),1);
     assert.equal(await page.locator('#osRows b').count(),0);
     assert.match(await page.innerText('#osHealth'),/1 of 2/);
@@ -60,12 +60,12 @@ try {
     await page.waitForSelector('#feed .item');
     await page.click('[data-view=wires] a[href="#signals"]');
     await count(2);
-    assert.match(await page.title(),/Open sources · Astra MENA Monitor$/);
+    assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.waitForSelector("#chokepointDetails .portwatch tbody tr");
     await fits();
     await page.goto(new URL('#overview',base).href);
-    await page.waitForSelector('.astra-lens a');
+    await page.waitForSelector('.briefing-link a');
     await fits();
     await page.click('#g60List h3 a');
     await page.waitForSelector('.event-actions-row a[href^="#signals"]');
@@ -80,7 +80,7 @@ try {
     await page.waitForSelector('.event-actions-row');
     await page.click('#eventBriefBack');
     await page.waitForSelector('#g60List h3 a');
-    assert.match(await page.title(),/Today · Astra MENA Monitor$/);
+    assert.match(await page.title(),/Today · MENA Monitor$/);
     assert.deepEqual(errors,[]);
     console.log('Public sources, retry, filters, event links and layout passed at',width);
     await page.close();

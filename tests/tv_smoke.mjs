@@ -61,9 +61,9 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   if (!await page.evaluate(() => !!window.MenaTV)) { await page.addScriptTag({ url: 'tv.js' }); await page.waitForTimeout(1500); }
   check(await page.evaluate(() => !!window.MenaTV), `${name}: window.MenaTV present`);
 
-  // The Live TV card lives inside the collapsed <details id="todayDesk"> ("Desk panels"). Playwright cannot click a
-  // hidden element, so open the panel first, as #overview/live-tv does for a person (index.html opens it for that route).
-  await page.evaluate(() => { const d = document.getElementById('todayDesk'); if (d) d.open = true; });
+  // Use the public deep link to reveal the optional player.
+  await page.evaluate(() => { location.hash='overview/live-tv'; });
+  await page.waitForSelector('#watchBroadcastCard');
   await page.waitForTimeout(300);
   // Card: default AJE, muted YouTube nocookie embed after play.
   await page.evaluate(() => document.getElementById('watchBroadcastCard')?.scrollIntoView());

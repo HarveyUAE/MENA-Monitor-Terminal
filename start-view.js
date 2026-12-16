@@ -57,7 +57,7 @@
         set("default"); dlg.close(); location.hash = "overview";
         setTimeout(function () {
           var d = document.getElementById("todayDesk"), b = document.getElementById("layoutBtn");
-          if (d) d.open = true;
+          if (d) { d.open = true; d.querySelector('[aria-controls="myPanels"]').click(); }
           if (b) { b.scrollIntoView({block: "center"}); if (b.getAttribute("aria-expanded") !== "true") b.click(); }
         }, 150);
         return;

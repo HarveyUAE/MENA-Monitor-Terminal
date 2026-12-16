@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Astra · MENA Monitor</title>
+<title>MENA Monitor</title>
 <script>
 /* Start the two shared snapshots before blocking UI scripts. The ordinary
    loader adopts each response once and keeps its normal revalidation policy. */
@@ -15,11 +15,11 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
   ]));
 }
 </script>
-<meta name="description" content="Astra MENA Monitor connects regional developments to shipping, energy and country exposure. Compare public sources, track changes and check the next decision dates.">
-<meta property="og:title" content="Astra MENA Monitor · Regional risk, markets and open sources">
+<meta name="description" content="MENA Monitor connects regional developments to shipping, energy and country exposure. Compare public sources, track changes and check the next decision dates.">
+<meta property="og:title" content="MENA Monitor · Regional risk, markets and open sources">
 <meta property="og:description" content="Follow regional developments into shipping, energy and country risk. Check original sources and compare weekly vessel traffic.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Astra MENA Monitor">
+<meta property="og:site_name" content="MENA Monitor">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://harveyuae.github.io/MENA-Monitor-Terminal/">
 <meta property="og:image" content="https://harveyuae.github.io/MENA-Monitor-Terminal/og-card.png">
@@ -28,7 +28,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MENA Risk Terminal. Graded, sourced risk monitor for the Gulf and wider MENA.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Astra MENA Monitor · Regional risk, markets and open sources">
+<meta name="twitter:title" content="MENA Monitor · Regional risk, markets and open sources">
 <meta name="twitter:description" content="Follow regional developments into shipping, energy and country risk. Check original sources and compare weekly vessel traffic.">
 <meta name="twitter:image" content="https://harveyuae.github.io/MENA-Monitor-Terminal/og-card.png">
 <meta name="twitter:image:alt" content="MENA Risk Terminal. Graded, sourced risk monitor for the Gulf and wider MENA.">
@@ -624,16 +624,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216a">
-<link rel="stylesheet" href="astra.css?v=2">
+<link rel="stylesheet" href="workspace.css?v=1">
 </head>
 <body>
 
 <a class="skip" href="#mainc">Skip to content</a>
 <div class="app" id="app">
 <header class="terminal-bar">
-  <a class="terminal-brand" href="#overview" aria-label="Astra MENA Monitor today">
-    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5Z"/></svg>
-    <b>Astra</b><span>MENA Monitor</span>
+  <a class="terminal-brand" href="#overview" aria-label="MENA Monitor today">
+    <span class="terminal-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>MENA Monitor</span>
   </a>
   <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News</a><a href="#map" data-v="map">Map</a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a><a href="#tv" data-v="tv">Live TV</a></nav>
   <div class="terminal-actions">
@@ -666,8 +666,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="overview">
   <header class="today-head">
-    <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time><span class="astra-intro">Follow regional events through to shipping, energy and country risk.</span></div>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="astra-open" href="#signals">Open sources</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+    <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="public-sources-link" href="#signals">Open sources</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <div class="today-first">
@@ -751,16 +751,23 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
   <details class="card today-desk" id="todayDesk">
-    <summary class="today-section-head"><h2>Desk panels</h2></summary>
+    <summary class="today-section-head"><h2>Desk panels</h2><span id="deskSummary">Coverage</span></summary>
     <div class="today-desk-body">
-      <div class="acts today-tools">
+      <div class="desk-toolbar">
+        <div id="deskSwitch" role="group" aria-label="Desk panels">
+          <button type="button" aria-controls="todayVolume" aria-pressed="true">Coverage</button>
+          <button type="button" aria-controls="todayGrid" aria-pressed="false">Timelines</button>
+          <button type="button" aria-controls="sevStrip" aria-pressed="false">Risk levels</button>
+          <button type="button" aria-controls="myPanels" aria-pressed="false">My panels</button>
+        </div>
+        <div class="acts today-tools">
         <button class="btn sm" type="button" id="riskCheck">Refresh</button>
-        <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Arrange panels</button>
         <div class="menu"><button class="btn sm exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div>
       </div>
-      <div class="today-grid" id="todayGrid">
+      </div>
+      <div class="today-grid" id="todayGrid" hidden>
         <section class="card today-events" aria-labelledby="todayEventsTitle">
-          <div class="watch-panel-head"><h2 id="todayEventsTitle">Top events</h2><a class="more" href="#wires">Full wire</a></div>
+          <div class="watch-panel-head"><h2 id="todayEventsTitle">Event timelines</h2><a class="more" href="#wires">Full wire</a></div>
           <div class="today-mount" id="todayEvents" data-mount="events"><p class="empty" data-a-fallback>Loading events…</p></div>
         </section>
       </div>
@@ -769,14 +776,18 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <div class="vol-grid" id="volMount" aria-busy="true"></div>
         <p class="mk-note">Headlines per hour. Dark marks: severity 4 to 5.</p>
       </section>
-      <details class="card sev-strip" id="sevStrip" data-desk="snapshot" aria-labelledby="sevTitle" open>
-        <summary class="watch-panel-head"><h2 id="sevTitle">Theatre severity</h2><span class="sev-sum" id="sevSum" role="status">Loading theatre levels…</span></summary>
+      <section class="card sev-strip" id="sevStrip" data-desk="snapshot" aria-labelledby="sevTitle" hidden>
+        <div class="watch-panel-head"><h2 id="sevTitle">Risk by theatre</h2><span class="sev-sum" id="sevSum" role="status">Loading theatre levels…</span></div>
         <div class="sev-grid" id="sevGrid"></div>
         <div class="sev-foot"><button class="btn sm" type="button" id="sevMore" aria-expanded="false" hidden></button><a class="more" href="#theatres">All theatres</a></div>
-      </details>
+      </section>
+      <div id="myPanels" hidden>
+      <div class="panel-options"><span id="panelCount" role="status"></span>
+        <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Arrange panels</button>
+      </div>
       <div class="layoutbar" id="layoutBar" hidden><span><b>Arrange panels</b> · use Earlier or Later to reorder panels, or drag on desktop</span><span style="display:flex;gap:6px;flex-wrap:wrap"><select class="btn sm" id="addPanel" aria-label="Add a panel"></select><button class="btn sm" id="resetLayout">Reset</button><button class="btn sm pri" id="doneLayout">Done</button></span></div>
       <div class="grid ovgrid" id="ovgrid">
-        <section class="card c4 desk-panel" data-pid="implications" data-ptitle="So what" data-desk="snapshot" aria-labelledby="soWhatTitle"><div class="ch"><h2 id="soWhatTitle">So what</h2><a class="more" href="#brief">Daily brief</a></div><ul class="list" id="soWhat"></ul></section>
+        <section class="card c4 desk-panel" data-pid="implications" data-ptitle="Implications" data-desk="snapshot" aria-labelledby="soWhatTitle"><div class="ch"><h2 id="soWhatTitle">Implications</h2><a class="more" href="#brief">Daily brief</a></div><ul class="list" id="soWhat"></ul></section>
         <section class="card c4 desk-panel" data-ptitle="Country risk" data-pid="rank" data-desk="scores"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scorecards</a></div><div class="pad"><div id="rankMini"></div></div></section>
         <section class="card c4 desk-panel" data-pid="choke" data-ptitle="Chokepoints" data-desk="snapshot">
           <div class="ch"><h2>Chokepoints</h2><a class="more" href="#markets/chokepoints">Transit evidence</a></div>
@@ -810,10 +821,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           </div>
         </section>
         <section class="card c12 desk-panel" data-ptitle="Book impact by scenario" data-pid="impact" data-desk="scenarios"><div class="ch"><h2>Impact by scenario</h2><a class="more" href="#scenarios">Scenario ranges</a></div><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></section>
-      </div>
-      <div class="watch-grid">
-        <section class="card monitor-wire" aria-labelledby="monitorWireTitle">
-          <div class="watch-panel-head">
+        <section class="card c12 desk-panel monitor-wire" data-pid="wire" data-ptitle="Regional wire" aria-labelledby="monitorWireTitle">
+          <div class="watch-panel-head ch">
             <h2 id="monitorWireTitle">Regional wire</h2>
             <div class="wire-modes" role="group" aria-label="Headline order">
               <button class="btn sm" type="button" data-watch-wire="priority" aria-pressed="true">Priority</button>
@@ -824,6 +833,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
           <ul class="list" id="topNews" tabindex="0" aria-label="Regional headlines"><li class="empty">Loading headlines…</li></ul>
         </section>
+      </div>
       </div>
     </div>
   </details>
@@ -1228,7 +1238,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
     <div class="ch"><h2 id="aboutTitle">About MENA Monitor</h2></div>
     <div class="about-body">
-      <p><b>Astra MENA Monitor</b> is a free, independent monitor of Gulf and wider Middle East risk. It keeps a dated position on 16 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
+      <p><b>MENA Monitor</b> is a free, independent monitor of Gulf and wider Middle East risk. It keeps a dated position on 16 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
       <p><b>How often it updates.</b> Headlines about every 15 minutes, the regional snapshot and theatre levels several times a day, scenarios about daily, country scores weekly, and market data several times a day. Each figure shows its own date, and the Data freshness table flags anything late.</p>
       <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. A level comes down only after 14 days without its criterion. <a href="#method">Theatre levels</a> lists every criterion.</p>
@@ -1394,7 +1404,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="changes.js?v=20261216a" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261216a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
-<script src="tv.js?v=20261215t" defer onerror="this.remove()"></script>
+<script src="tv.js?v=20261216b" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261215f" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
@@ -1408,7 +1418,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=20261215m"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261215m"></script>
-<script src="start-view.js?v=7" defer onerror="this.remove()"></script>
+<script src="start-view.js?v=8" defer onerror="this.remove()"></script>
 <script src="signals.js?v=3" defer></script>
 <script src="mobile-nav.js?v=2" defer onerror="this.remove()"></script>
 
@@ -1645,7 +1655,11 @@ function route(){
       else a.removeAttribute("aria-current");
     });
   }
-  if(v==="overview"&&parts[1]==="live-tv")$("todayDesk").open=true;
+  if(v==="overview"&&parts[1]==="live-tv"){
+    $("todayDesk").open=true;
+    selectDesk("myPanels");
+    $("watchBroadcastCard").hidden=false;
+  }
   const marketTarget=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]||""):"";
   if(v==="markets"){
     for(const link of $("marketNav").children){
@@ -1813,7 +1827,6 @@ function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);$('soWhat').in
 const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
 const sevSeen=store.get("menaSeenLevels",null);let sevOpen=store.get("menaSevOpen",false);
-(()=>{const d=$("sevStrip");if(!d)return;d.open=store.get("menaSevStripOpen",true)!==false;d.addEventListener("toggle",()=>store.set("menaSevStripOpen",d.open))})();
 /* Level change log (published) and the automated shadow check. Both stay hidden if the file is absent. */
 const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
 function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
@@ -2028,11 +2041,16 @@ function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00
 document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();renderTicker();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
-const LDEF={implications:[4,1],scen:[4,1],rank:[4,1],choke:[4,1],signals:[4,1],brief:[4,1],developments:[4,1],alerts:[4,1],"live-news":[4,1],impact:[12,1]};
+const LDEF={implications:[4,1],scen:[4,1],rank:[4,1],choke:[4,1],signals:[4,1],brief:[4,1],developments:[4,1],alerts:[4,1],"live-news":[4,1],impact:[12,1],wire:[12,1]};
 const layoutKey=()=>"menaLayout_"+preset;
 let lay=null;
 function getLay(saved,ids){
   const order=Object.keys(LDEF);
+  if(!Array.isArray(saved?.order))return {
+    order:order.filter(id=>ids.includes(id)),
+    size:{implications:[6,1],rank:[6,1]},
+    hidden:ids.filter(id=>!["implications","rank","impact"].includes(id))
+  };
   const available=Array.isArray(saved?.order)?saved.order.filter(id=>ids.includes(id)):[];
   if(available.length&&!available.includes("live-news")){
     const after=available.indexOf("developments");
@@ -2108,7 +2126,7 @@ function applyLayout(){
     el.style.setProperty("--panel-order",k);
     el.style.setProperty("--panel-width",w);
     el.style.setProperty("--panel-height",h);
-    el.hidden=lay.hidden.includes(id);
+    el.hidden=lay.hidden.includes(id)&&!(id==="live-news"&&location.hash==="#overview/live-tv"&&!editing);
     if(id==="live-news"&&el.hidden)stopWatchBroadcast();
     el.draggable=editing;
     let controls=el.querySelector(".pctl");
@@ -2128,6 +2146,7 @@ function applyLayout(){
     controls.querySelector('[data-lmove="-1"]').setAttribute("aria-disabled",String(order<=0));
     controls.querySelector('[data-lmove="1"]').setAttribute("aria-disabled",String(order<0||order===visibleOrder.length-1));
   });
+  $("panelCount").textContent=visibleOrder.length?visibleOrder.length+" of "+panels.size+" panels visible":"No panels selected. Choose Arrange panels to add one.";
   const hidden=lay.hidden;
   $("addPanel").disabled=!hidden.length;
   $("addPanel").innerHTML=`<option value="">+ Add panel${hidden.length?" ("+hidden.length+")":""}…</option>`+
@@ -2182,8 +2201,32 @@ let rs=null;document.addEventListener("pointerdown",e=>{const h0=e.target.closes
 document.addEventListener("pointerup",e=>{if(!rs)return;const dw=Math.round((e.clientX-rs.x)/rs.col),dh=Math.round((e.clientY-rs.y)/140);const [w,hh]=lay.size[rs.id]||LDEF[rs.id]||[6,1];lay.size[rs.id]=[Math.max(3,Math.min(12,w+dw)),Math.max(1,Math.min(6,hh+dh))];rs=null;saveLay()});
 addEventListener("resize",()=>{if(lay)applyLayout()});
 
+// The desk shows one tool at a time. Personal grid preferences remain independent.
+function selectDesk(id){
+  const buttons=[...$("deskSwitch").children];
+  const active=buttons.find(b=>b.getAttribute("aria-controls")===id)||buttons[0];
+  if(editing && id!=="myPanels"){setEditing(false);active.focus({preventScroll:true})}
+  for(const button of buttons){
+    const pane=$(button.getAttribute("aria-controls"));
+    pane.hidden=button!==active;
+    button.setAttribute("aria-pressed",String(button===active));
+  }
+  $("deskSummary").textContent=active.textContent;
+  if(id==="myPanels")applyLayout();
+  if(id==="todayVolume"&&volReady)renderVolume();
+  document.dispatchEvent(new Event("mena:desk-panel"));
+}
+$("deskSwitch").addEventListener("click",event=>{
+  const button=event.target.closest("button");
+  if(button)selectDesk(button.getAttribute("aria-controls"));
+});
+$("todayDesk").addEventListener("toggle",()=>{
+  if($("todayDesk").open)fitWatchPanels();
+  document.dispatchEvent(new Event("mena:desk-panel"));
+});
+
 /* ---------- presets, ticker, freshness ---------- */
-/* The Bank-risk preset is retired: so-what and impact panels are shown for everyone. */
+
 const preset="geo";
 try{localStorage.removeItem("menaPreset")}catch(e){}
 function applyPreset(){setTimeout(applyLayout,0);document.body.classList.add("geo")}
@@ -4417,7 +4460,7 @@ function g60Change(row){
 // Keep dated context separate from the reporting grade and publication time.
 function nextCheck(row){
   const title=row.title||"", type=row.material?.kind;
-  const link=(path,text)=>'<p class="astra-lens"><a href="#'+esc(path)+'">'+esc(text)+' →</a></p>';
+  const link=(path,text)=>'<p class="briefing-link"><a href="#'+esc(path)+'">'+esc(text)+' →</a></p>';
   const route=/hormuz/i.test(title)?"hormuz":/suez/i.test(title)?"suez":/bab.el.mandeb/i.test(title)?"babelmandeb":"";
   const state=route&&snap?.chokepoints?.[route]?.ladder;
   if(state&&snap.asOf){
@@ -4477,7 +4520,7 @@ function updateTabTitle(){
   const section=group?.sections?.find(([id])=>id===view)?.[1];
   const name=view==="method"?$("methodHeading").textContent:view==="event"?"Event coverage":
     section||group?.label||MORE_VIEWS.find(([id])=>id===view)?.[1]||"Today";
-  document.title=(todayChanges?"("+todayChanges+") ":"")+name+" · Astra MENA Monitor";
+  document.title=(todayChanges?"("+todayChanges+") ":"")+name+" · MENA Monitor";
 }
 document.addEventListener("mena:changes",e=>{
   changeFeed=e.detail||null;

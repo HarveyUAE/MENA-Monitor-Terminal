@@ -67,6 +67,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   check(await lead.evaluate(link => document.activeElement === link), `${name}: Today lead keeps its focus on return`);
   const desk = page.locator('#todayDesk');
   if (await desk.count() && await desk.getAttribute('open') === null) await desk.locator('summary').first().click();
+  await page.click('#deskSwitch [aria-controls=todayGrid]');
   await page.evaluate(() => document.getElementById('todayEvents')?.scrollIntoView({ block: 'start' }));
   const rows = await page.$$eval('#todayEvents .ev', els => els.map(e => ({ sev: e.dataset.sev, hit: e.classList.contains('hit'), h: e.getBoundingClientRect().height, text: e.textContent })));
   check(rows.length >= 8, `${name}: >=8 event rows from fixture events[] (${rows.length})`);

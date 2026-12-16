@@ -1,4 +1,4 @@
-# Astra · MENA Monitor
+# MENA Monitor
 
 **Live site:** [harveyuae.github.io/MENA-Monitor-Terminal](https://harveyuae.github.io/MENA-Monitor-Terminal/)
 

@@ -1,18 +1,13 @@
-/* Astra workspace identity and reading hierarchy */
-html.term .terminal-brand {gap:6px;letter-spacing:normal}
-.terminal-brand svg {color:var(--data)}
-.terminal-brand b {font:650 19px/1 var(--font-reading);letter-spacing:-.04em}
-.terminal-brand span:last-child {font:500 13px/1 var(--font-reading);color:var(--mute);border-left:1px solid var(--line);padding-left:9px;margin-left:3px}
-.astra-intro {font:400 14px/1.4 var(--font-reading);color:var(--mute);padding-left:12px;border-left:1px solid var(--line)}
-.astra-open {color:var(--data);font-weight:500;text-decoration:none}
-.astra-open:hover,.os-grid a:hover{text-decoration:underline}
+/* Briefing and public sources */
+.public-sources-link {color:var(--data);font-weight:500;text-decoration:none}
+.public-sources-link:hover,.os-grid a:hover{text-decoration:underline}
 html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2{font:600 15px/1.35 var(--font-reading);letter-spacing:normal;text-transform:none}
 html.term .today-first .g60-k {font-weight:500;color:var(--mute)}
 html.term #mainc .today-first .g60-head a.g60-t {font:600 16px/1.35 var(--font-reading)}
 html.term .g60-dev .g60-m {font-size:12px;line-height:1.4}
-html.term .g60-dev .astra-lens {font:400 13px/1.45 var(--font-reading);color:var(--mute);margin:0}
-.astra-lens a {color:var(--data);text-decoration:none}
-.astra-lens a:hover {text-decoration:underline}
+html.term .g60-dev .briefing-link {font:400 13px/1.45 var(--font-reading);color:var(--mute);margin:0}
+.briefing-link a {color:var(--data);text-decoration:none}
+.briefing-link a:hover {text-decoration:underline}
 @media(min-width:901px){
  html.term .today-first, html.term[data-focus] .today-first {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
  html.term .today-first .today-map {grid-area:1/2}
@@ -21,16 +16,13 @@ html.term .g60-dev .astra-lens {font:400 13px/1.45 var(--font-reading);color:var
 @media(min-width:1280px){
  html.term .today-first {grid-template-columns:minmax(365px,1.1fr) minmax(380px,1.16fr) minmax(318px,.88fr)}
 }
-@media(max-width:1280px){.astra-intro{display:none}}
-@media(max-width:1160px) and (min-width:701px){.terminal-brand span:last-child{display:none}}
 @media(max-width:700px){
  html.term .today-head time {font-size:12px}
  html.term .today-head .today-cta {gap:8px}
  html.term #g60List[aria-busy]{min-block-size:460px}
- .astra-open {font-size:13px}
+ .public-sources-link {font-size:13px}
 }
 @media(max-width:370px){
- html.term .terminal-brand span:last-child{display:none}
  html.term .today-head .today-cta .btn{padding-inline:6px}
 }
 .os-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26%);gap:var(--desk-gap,8px);align-items:start}
@@ -84,8 +76,8 @@ html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4p
 }
 @media(max-width:370px){
  html.term .today-head time {font-size:11px}
- html.term .today-head .today-cta .astra-open {font-size:0}
- html.term .today-head .today-cta .astra-open::before {content:"Sources";font-size:12px}
+ html.term .today-head .today-cta .public-sources-link {font-size:0}
+ html.term .today-head .today-cta .public-sources-link::before {content:"Sources";font-size:12px}
 }
 .portwatch {padding:12px 14px;font:400 13px/1.4 var(--font-reading);overflow-wrap:anywhere}
 .pw-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
@@ -105,4 +97,26 @@ html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
 #cpLadder .ladder span {white-space:nowrap}
 @media(max-width:370px){
  #cpLadder .ladder {grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+}
+
+/* Only one expanded desk tool shares the space below Today. */
+#todayDesk > summary {justify-content:flex-start;gap:12px}
+#todayDesk > summary::after {margin-left:auto}
+#deskSummary,#panelCount {font-size:13px;color:var(--mute)}
+#todayDesk[open] #deskSummary {display:none}
+.desk-toolbar,.panel-options,#deskSwitch {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.desk-toolbar,.panel-options {justify-content:space-between;margin-bottom:8px}
+#todayDesk .today-tools {margin:0}
+#deskSwitch button {color:var(--mute);border:0;border-bottom:2px solid transparent;background:none;font:500 14px/1.3 var(--font-reading);padding:8px;cursor:pointer}
+#deskSwitch button:hover {color:var(--ink)}
+#deskSwitch [aria-pressed=true] {border-color:var(--data);color:var(--data)}
+#todayDesk .monitor-wire {max-height:28rem}
+#todayDesk :is(.today-grid,.today-volume,.sev-strip) {margin:0}
+#todayDesk .watch-panel-head {flex-wrap:wrap}
+@media(max-width:700px){
+ #deskSwitch {display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ #deskSwitch button {font-size:13px;min-height:44px;padding:3px 0}
+ #todayDesk .today-tools {width:100%}
+ #todayDesk .layoutbar, #todayDesk .layoutbar span {min-width:0;max-width:100%;flex-wrap:wrap}
+ #todayDesk select {max-width:100%}
 }
