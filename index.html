@@ -628,6 +628,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="workspace.css?v=7">
 <link rel="stylesheet" href="ui.css?v=20261216f">
 <link rel="stylesheet" href="news.css?v=20261216a">
+<link rel="stylesheet" href="desk.css?v=20261216a">
+<script src="desk.js?v=20261216a"></script>
 </head>
 <body>
 
@@ -1076,6 +1078,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </section>
 
 <section class="view" data-view="theatres" data-desk="snapshot" hidden>
+  <div id="deskMount" class="desk-mount" hidden></div>
+  <div id="theatreIndex">
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Theatres</h1><span class="assessment-date" id="theatreDate"></span></div>
     <div class="risk-controls" id="theatreFilters" role="group" aria-label="Filter theatres">
@@ -1089,6 +1093,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="desk-resources">
 <details class="card mapcard dcard" id="theatreMap"><summary class="ch"><h2>Theatre risk map</h2></summary><div class="pad"><button class="ib" data-png="map" title="Download map as PNG">Download map PNG</button></div><div class="ctrl" id="layers" role="group" aria-label="Map layers"></div><div class="mapbox" id="map"><div class="mtip" id="mtip" hidden></div><div class="info" id="mapinfo" hidden></div></div><div class="key"><span><i style="background:var(--lv1)"></i>Calm</span><span><i style="background:var(--lv2)"></i>Watch</span><span><i style="background:var(--lv3)"></i>Elevated</span><span><i style="background:var(--lv4)"></i>High</span><span><i style="background:var(--lv5)"></i>Active conflict</span><span>◆ chokepoint</span><span><i style="background:none;border:1.5px dashed #7a4fd1"></i>convergence</span><span id="legRisk">▦ country shading = risk score</span><span>– – lane coloured by status</span></div></details>
 <div class="card" data-desk="context"><div class="ch"><h2>Where views differ</h2></div><div class="pad" id="ovDis"></div></div>
+  </div>
   </div>
 </section>
 
@@ -1587,7 +1592,10 @@ function route(){
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
   if(v==="wires" && parts[1]==="saved") {if(!position)resetNewsFilters();ntriage="saved";renderNews({reset:!position})}
   if(v==="brief"){selDate=parts[1]||null;renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
-  if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
+  if(v==="theatres"){const did=parts[1]&&TM[parts[1]]?parts[1]:"";$("theatreIndex").hidden=!!did;$("deskMount").hidden=!did;
+    if(did&&window.MenaDesk)window.MenaDesk.render(did,$("deskMount"),parts[2]);
+    else if(did)setTimeout(()=>openTheatre(did),0);
+    else window.MenaDesk?.leave?.()}else window.MenaDesk?.leave?.();
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(v==="method"){
     const labels={sources:"Source directory",freshness:"Data freshness",about:"About MENA Monitor"};
@@ -1759,6 +1767,7 @@ const LVDEF=["No current risk assessment.","No material incidents; shocks are ab
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
 /* Level change log (published) and the automated shadow check. Both stay hidden if the file is absent. */
 const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
+window.MenaLevels={lvl,lv,lvBadge,thName,arrowT,cwWord,flagPill,chnChips,T,TM,CHN,RN,snap:()=>snap,ctx:()=>ctx,scen:id=>scenSets[id]||null,disCard,openSource:(url,title)=>openUrl(url,title),guideHref:id=>theatreGuideHref(id),watching:id=>watch.includes(id),situation:()=>window.MenaSituation||null};
 function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
 function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===2&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const diff=Object.entries(d.theatres||{}).filter(([,r])=>r.published!=null&&r.level!=null&&r.level!==r.published),s=d.summary||{};
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated level check (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.higher||0)} higher, ${esc(s.lower||0)} lower, ${esc(s.unassessed||0)} not rated</p>${diff.length?`<ul class="note" style="padding:0 0 0 18px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${diff.map(([id,r])=>`<li><b>${esc(thName(id))}</b>: published ${esc(r.published)}, automated ${esc(r.level)}<br>${esc(arr(r.reasons)[0]||"")}${arr(r.refs).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`})}
@@ -3336,7 +3345,7 @@ function cmdIndex(){
       row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:"center"});
     });
   }}));
-  T.forEach(t=>I.push({g:"Theatres",t:t[1],s:lvl(t[0]).line||t[4],run:()=>openTheatre(t[0])}));
+  T.forEach(t=>I.push({g:"Theatres",t:t[1],s:lvl(t[0]).line||t[4],run:()=>{location.hash="theatres/"+t[0]}}));
   arr(score?.countries).forEach(c=>I.push({g:"Countries",t:c.name,s:"Overall "+overall(c).toFixed(1)+" · "+(c.note||""),run:()=>{selC=c.id;location.hash="scorecards";renderScore()}}));
   news.forEach((x,i)=>I.push({g:"Headlines",t:x.title,s:x.source+" · "+fmtT(x.t)+(approvedNews(x)?" · "+approvedNews(x).text:""),run:()=>{const current=news.findIndex(item=>item.url===x.url);if(current>=0)openReader("n:"+current);else toast("Headline no longer available")}}));
   research.forEach((x,i)=>I.push({g:"Research",t:x.title,s:x.org+" · "+(x.summary||""),run:()=>openReader("t:"+i)}));
@@ -3643,6 +3652,7 @@ $("theatreFilters").addEventListener("click",event=>{
   theatreScope=button.dataset.scope;
   renderTheatres();
 });
+$("thGrid").addEventListener("click",e=>{const r=e.target.closest("tr[data-desk-go]");if(r&&!e.target.closest("a,button"))location.hash="theatres/"+r.dataset.deskGo});
 function nowCell(text){
   const line=String(text||"");
   return line.length>100?`<div class="clamp4">${esc(line)}</div><button type="button" class="ib th-more" aria-expanded="false">More</button>`:esc(line);
@@ -3664,16 +3674,16 @@ function renderTheatres(){
   const body=rows.map(([id,name,type,,summary])=>{
     const data=lvl(id);
     const trend=data.basis==="structural"?"Structural":data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
-    return `<tr data-th="${esc(id)}">
-      <td><button class="theatre-name" type="button" aria-haspopup="dialog">${esc(name)}</button>
+    return `<tr data-desk-go="${esc(id)}">
+      <td><a class="theatre-name" href="#theatres/${esc(id)}" title="Open the ${esc(name)} desk">${esc(name)}</a>
       <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div></td>
       <td>${lvBadge(id)}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
-      <td class="th-now">${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
+      <td class="th-now">${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td><td><a class="btn sm th-open" href="#theatres/${esc(id)}">Open desk →</a></td>
     </tr>`;
   }).join("");
   $("thGrid").innerHTML=`<div class="card scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
-    <table class="t thtab"><thead><tr><th>Theatre</th><th>Level</th><th>Trend</th><th>Latest assessment</th><th>Channels</th></tr></thead>
-    <tbody>${body||'<tr><td class="empty" colspan="5">No matching theatres. Select All to reset.</td></tr>'}</tbody></table></div>
+    <table class="t thtab"><thead><tr><th>Theatre</th><th>Level</th><th>Trend</th><th>Latest assessment</th><th>Channels</th><th></th></tr></thead>
+    <tbody>${body||'<tr><td class="empty" colspan="6">No matching theatres. Select All to reset.</td></tr>'}</tbody></table></div>
     <div class="card" id="lvLog" hidden></div>`;
   renderLevelLog();
 }
