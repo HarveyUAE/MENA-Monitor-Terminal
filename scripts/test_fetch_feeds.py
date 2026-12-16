@@ -234,6 +234,18 @@ EXTRA_REGIONAL_KEEP = [
     "Indian worker killed in Kuwait warehouse fire",
     "Tanker with Russian crew attacked off Fujairah",
     "Sudan and South Sudan agree oil transit deal",
+    "Turkey Agrees to Give Up Russian S-400 Missile Systems",
+    "Turkey Offloads Russian Missiles, Winning F-35 Pledge From Trump",
+    "Trump floats sanctions waiver for buyer of Turkey's Russian S-400s",
+    "India says sailors missing after attack on UAE boat near Oman",
+    "India eases state refiners' chartering of Chinese, Hong Kong ships amid Middle East war",
+    "Trump to Extend China Truce, Eisenkot Vote Begins",
+    "Chinese-Saudi Military Committee Holds Seventh Meeting in China",
+    "Trump hosts Saudi defense minister on sidelines of G20",
+    "Gadi Eisenkot becomes Israel's prime minister, in photos",
+    "In photos: Israelis react after new Eisenkot government after parliament's vote",
+    "India evacuates nationals from Kuwait after drone attack",
+    "Saudi Arabia and Pakistan sign mutual defence pact after missile threats",
 ]
 
 
@@ -468,11 +480,11 @@ class EventClustering(unittest.TestCase):
         self.assertNotEqual(keys[4], keys[0])
         self.assertEqual(len(set(keys)), 2)
 
-    def test_the_event_window_is_48_hours(self):
+    def test_untracked_reports_use_a_30_hour_window(self):
         titles = ["Iran vows to break US naval blockade as ships attacked in Hormuz",
                   "Iran moves to challenge US naval blockade as tankers hit in Hormuz"]
-        self.assertEqual(len(set(self.keys(self.rows(titles, hours=40), 2))), 1)
-        self.assertEqual(len(set(self.keys(self.rows(titles, hours=50), 2))), 2)
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=28), 2))), 1)
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=40), 2))), 2)
         self.assertEqual(F.cluster_events.__defaults__, (48,))
 
     def test_turkey_f35_reports_in_different_words_collapse_toward_one_event(self):

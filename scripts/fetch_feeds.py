@@ -417,7 +417,7 @@ def infrastructure_decision(title):
 
 
 def report_tag(title, desc):
-    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+    if event_filler(title) and not CONFLICT_ACTOR.search(title):
         return "Other"  # hosting a conference is neither a negotiation nor a conflict
     return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Other")
 
@@ -549,15 +549,34 @@ REGIONAL_SUBJECT = re.compile(
     r"\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|"
     r"Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|"
     r"Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|"
-    r"QatarEnergy)\b", re.I)
+    r"QatarEnergy|Eisenkot|Pezeshkian|Sharaa|Middle East|Mideast)\b", re.I)
+# Statements of sympathy or protest. These need the narrow REGIONAL_SUBJECT above to stay: a Gulf state condemning
+# something elsewhere is not regional news just because the speaker is regional.
 EXTRA_TRIGGER = re.compile(
     r"\b(?:condemns?|condemned|denounces?|deplores?|condolences|solidarity|mourns?|expresses? (?:concern|support)|prisoners?\s+(?:swap|exchange)\w*|"
     r"(?:swap|exchange)\w*\s+(?:\w+\s+){0,2}prisoners)\b",
     re.I)
 # A conference or sporting event a state will host years from now is not a negotiation or a conflict.
+# Only "to host / will host / hosting <event> ... <year>": "Trump hosts Saudi minister on the sidelines of G20" is news.
 EVENT_FILLER = re.compile(
-    r"\b(?:(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to) host|hosts|hosting)\b.{0,50}?"
+    r"\b(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to)\s+host\w*\b|\bhosting\b", re.I)
+EVENT_NAME = re.compile(
     r"\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b", re.I)
+EVENT_YEAR = re.compile(r"\b20[2-9]\d\b")
+
+
+def event_filler(title):
+    for m in EVENT_FILLER.finditer(title):
+        ev = EVENT_NAME.search(title, m.end())
+        if ev and ev.start() - m.end() <= 50:
+            yr = EVENT_YEAR.search(title, ev.end())
+            if yr and yr.start() - ev.end() <= 60:
+                return True
+    return False
+# Government or political terms: a photo gallery of a new government is still a political story.
+GOVERNMENT_TERM = re.compile(
+    r"\b(?:prime ministers?|ministers?|governments?|cabinet|parliament|knesset|president|elections?|coalition|sworn in|"
+    r"vote|talks|summit|sidelines|sanctions?|ceasefire|truce|treaty|envoy|diplomat\w*)\b", re.I)
 # Awards, culture and photo roundups.
 CULTURE_NOISE = re.compile(
     r"\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|"
@@ -580,19 +599,23 @@ SOUTH_SUDAN = re.compile(r"\b(?:south sudan\w*|Juba|SPLM(?:-IO)?|SPLA(?:-IO)?|Ki
 def non_regional_reason(title):
     """Why a headline is not MENA news even though it names a Gulf or regional state, or "" when it may stay."""
     exc = EXCEPTION.search(title)
-    if not exc and CULTURE_NOISE.search(title):
+    if not exc and not GOVERNMENT_TERM.search(title) and CULTURE_NOISE.search(title):
         return "culture"
     if not exc and HUMAN_INTEREST_PERSON.search(title) and HUMAN_INTEREST_EVENT.search(title):
         return "human_interest"
-    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+    if event_filler(title) and not CONFLICT_ACTOR.search(title):
         return "event_filler"
     if SOUTH_SUDAN.search(title):
         rest = SOUTH_SUDAN.sub(" ", title)
         if not (STATE_ANCHOR.search(rest) or CITY_ANCHOR.search(rest) or GLOBAL_ENERGY.search(rest)):
             return "south_sudan"
-    if (EXTRA_REGIONAL.search(title) and not REGIONAL_SUBJECT.search(title)
-            and (EXTRA_TRIGGER.search(title) or STRONG.search(title))):
-        return "extra_regional"
+    if EXTRA_REGIONAL.search(title):
+        if EXTRA_TRIGGER.search(title) and not REGIONAL_SUBJECT.search(title):
+            return "extra_regional"
+        # A conflict word alone only drops the story when no Gulf or regional anchor (state, city, leader) is named.
+        if (STRONG.search(title)
+                and not (REGIONAL_SUBJECT.search(title) or STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title))):
+            return "extra_regional"
     return ""
 
 
@@ -2090,6 +2113,8 @@ def _idf_table(items):
 def event_tokens(title):
     # Normalize only for event comparison. Preserve titles and story IDs.
     tokens = title_tokens(title)
+    # Weapon designators (F-35, S-400) are entities that title_tokens drops as too short.
+    tokens = tokens | {m.replace("-", "") for m in re.findall(r"\b[a-z]-?\d{2,3}\b", title.lower())}
     if "detention" in tokens and tokens & {"centre", "center", "facility", "camp"}:
         tokens = tokens | {"prison"}
     if tokens & {"tanker", "ship", "vessel"} and tokens & {"crew", "sailor", "seafarer"}:
@@ -2102,8 +2127,16 @@ def event_tokens(title):
     return tokens
 
 
-SALIENT_DF = 12      # a term is rare when it appears in at most this many reports, or 4% of the batch
+SALIENT_DF = 3       # a term is rare when it appears in at most this many reports of the batch
 SALIENT_THRESHOLD = 0.15
+# Specific development words that identify one running story even when several outlets use them (a blockade,
+# a disbandment). One of these plus two more shared words stands in for the second rare term.
+TOPICAL_ACTIONS = frozenset("blockade disband dissolve impeach delist waiver offload".split())
+PLAIN_WINDOW_HOURS = 30  # two untracked reports further apart than this are not one event
+# Action words that make a shared rare term a development rather than a generic word. Kinetic terms count as well.
+ACTION_STEMS = frozenset("""blockade disband dissolve sanction ceasefire truce seize seizure sink resign impeach annex
+evacuate evacuation withdraw withdrawal deploy ban expel arrest detain execute assassinate hijack mutiny coup default
+downgrade devalue strike attack missile drone tanker offload waiver delist acquisition acquire merger""".split())
 # Region words, institutions and generic actors share too many unrelated stories to make a development.
 SALIENT_COMMON = frozenset("strait hormuz iran saudi crown prince king president minister leaders leader national day talks meeting oil prices price fed rate rates hits message receives says".split())
 
@@ -2122,20 +2155,35 @@ def cluster_events(items, window_hours=48):
     for x in items:
         for token in x["_toks"]:
             doc_freq[token] += 1
-    rare_limit = max(SALIENT_DF, len(items) / 25)
 
     def rare(token):
-        return doc_freq[token] <= rare_limit
+        return doc_freq[token] <= SALIENT_DF
+
+    def proper_words(x):
+        """Lower-cased tokens of the capitalised words in a headline plus the names in its entity tags."""
+        words = re.findall(r"\b[A-Z][\w'-]+", x.get("title", ""))
+        for name in x.get("entities") or []:
+            words.extend(re.findall(r"\w+", name))
+        return title_tokens(" ".join(words))
+
+    for x in items:
+        x["_proper"] = proper_words(x)
+
+    def entity_or_action(token, x, m):
+        return token in x["_proper"] or token in m["_proper"] or token in ACTION_STEMS or bool(kinetic.fullmatch(token))
 
     masses = {x["_toks"]: sum(map(idf.__getitem__, x["_toks"])) for x in items}
     places = {t for t in idf if GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t)}
 
-    max_gap = timedelta(hours=window_hours)
+    def share_development(x, m):
+        a, b = x.get("development"), m.get("development")
+        return bool(a and b and (a["type"], a["subject"]) == (b["type"], b["subject"]))
 
     def similarity(x, m, strict=False):
         """How strongly two reports read as one event, or 0.0 when they don't. Strict ignores the actor-and-place
         bridges, which suit single reports but would let two neighbouring stories about one actor fuse."""
-        if abs(m["_ts"] - x["_ts"]) > max_gap:
+        # Only reports of one tracked development (a vote, a deal) are allowed the long window.
+        if abs(m["_ts"] - x["_ts"]) > timedelta(hours=window_hours if share_development(x, m) else min(window_hours, PLAIN_WINDOW_HOURS)):
             return 0.0
         shared = x["_toks"] & m["_toks"]
         if len(shared) < 2:
@@ -2152,8 +2200,14 @@ def cluster_events(items, window_hours=48):
         # Headlines that share two rare action or object terms (blockade, F-35) and a country read as one development
         # even when the rest of the wording differs ("Iran moves to challenge US blockade" / "Iran vows to break US
         # naval blockade"). The kinetic and incident checks below still apply.
-        salient = {t for t in distinctive - INCIDENT_COMMON - SALIENT_COMMON if rare(t) and t not in places}
-        salient_bridge = len(salient) >= 2 and bool(same_place)
+        # The bridge also needs the same tag (or the same kinetic status) so an analysis piece and a strike report
+        # that happen to share two rare words stay apart, and at least two rare terms that are entities or actions.
+        salient = {t for t in distinctive - INCIDENT_COMMON - SALIENT_COMMON
+                   if rare(t) and t not in places and entity_or_action(t, x, m)}
+        topical = SALIENT_DF >= 0 and len(shared) >= 3 and any(
+            t in TOPICAL_ACTIONS or re.fullmatch(r"[fsb]\d{2,3}", t) for t in shared)
+        salient_bridge = ((len(salient) >= 2 or topical) and bool(same_place)
+                          and (x.get("tag") == m.get("tag") or x["_kin"] == m["_kin"]))
         floor = (0.2 if strict else SALIENT_THRESHOLD) if salient_bridge else 0.24 if strict else 0.18
         if (not crew_match and sim < floor) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
             return 0.0
@@ -2391,6 +2445,22 @@ ROUNDUP_TITLE = re.compile(r";\s|\band other (?:middle east|mideast|regional|wor
                            r"\bnews (?:roundup|round-up|wrap)\b|,\s*(?:and\s+)?more\s*$", re.I)
 
 
+STORY_EVIDENCE_REPORTS = 10  # keep equal to ai_drafts.STORY_REPORTS; a test asserts both versions agree
+
+
+def evidence_version(rows):
+    """First 16 hex characters of SHA-256 over the sorted (url, title) pairs of the newest 10 reports. This is the
+    same value ai_drafts.story_candidates puts in a story's evidenceVersion, so the front end can reject an AI story
+    card whose evidence has since changed. ai_drafts imports this module, so the function is duplicated, not shared."""
+    def title_of(row):
+        text = re.sub(r"\s+", " ", str(row["title"] or "")).strip()
+        text = text if len(text) <= 360 else ""
+        return text or str(row["title"])[:360]
+    rows = [r for r in rows if r.get("url") and r.get("title")]
+    rows = sorted(rows, key=lambda r: r.get("t") or r.get("publishedAt") or "", reverse=True)[:STORY_EVIDENCE_REPORTS]
+    return hashlib.sha256(json.dumps(sorted((r["url"], title_of(r)) for r in rows)).encode()).hexdigest()[:16]
+
+
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     """Top clusters by rank = severity x source diversity x recency x best grade."""
     gn = " (via Google News)"
@@ -2460,6 +2530,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile or len(members) > 6 else members[:6]
         event = {
             "key": members[0]["eventKey"],
+            "evidenceVersion": evidence_version(members),
             "digestEligible": bool(eligible_leads),
             "firstSeenAt": min(m.get("firstSeenAt") or m["t"] for m in members),
             "phase": "breaking" if len(members) == 1 and age_h < 2 else (
@@ -2539,6 +2610,7 @@ def enrich(items, now, gaz=None):
         x.pop("_toks", None)
         x.pop("_ts", None)
         x.pop("_kin", None)
+        x.pop("_proper", None)
     return events
 
 
