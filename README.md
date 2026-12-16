@@ -4,6 +4,12 @@
 
 Geopolitical and market risk across 20 MENA economies and 16 active theatres — live headlines, maritime chokepoints, ICD-203 probabilistic scenarios, 20-country risk scorecards, where published views differ, Gulf markets, regulatory wires, and a 4-screen live TV watch wall in one zero-build web application.
 
+## Reading the region
+
+Start with Today for the Gulf briefing and changes in the last 24 hours. Use the regional map to explore locations, or follow the [situation timeline](https://harveyuae.github.io/MENA-Monitor-Terminal/#situation) by day for Hormuz, the Red Sea and Suez, or Gulf sanctions.
+
+News groups reports under Stories. Expand a story to compare publishers or choose Headlines for individual reports. Open sources brings original public reports and social posts into the same workspace. These leads do not count toward corroboration or change risk scores.
+
 ## How it stays fresh
 
 | Layer | What | How often | How |
@@ -103,7 +109,7 @@ Open **Live map** (`#map`, or press **M**). Open it for a full interactive map o
 | Layer | Source | Refresh |
 |---|---|---|
 | Country risk score | Desk scorecards, weighted 0–10 | With the desk data |
-| Maritime incidents | Situation monitor (UKMTO notices and reports) | With the situation snapshot |
+| Maritime incidents | Situation timeline (UKMTO notices and reports) | With the situation snapshot |
 | Live wire by tag (Conflict, Shipping, Energy, Sanctions, Diplomacy, Markets) | The MENA wire, located by place names in each headline; theatre-only stories are placed approximately | Every 5 minutes while open |
 | Military aircraft | adsb.lol ADS-B (via the public relay, since adsb.lol sends no CORS headers); many military aircraft do not broadcast | Every 5 minutes while open |
 | Emergency squawks (7500 hijack, 7600 radio failure, 7700 emergency) | adsb.lol | Every 5 minutes while open |

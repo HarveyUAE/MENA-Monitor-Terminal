@@ -41,7 +41,7 @@ try {
     assert.match(await page.innerText('#osHealth'),/1 of 2/);
     assert.match(await page.innerText('#osRows'),/Last available/);
     await fits();
-    await page.click('#osTypes [data-kind=social]');
+    await page.selectOption('#osTypes','social');
     await count(1);
     await page.fill('#osSearch','food');
     await page.waitForURL(/q=food/, {timeout:5000});
@@ -56,9 +56,15 @@ try {
     await page.click('[data-source="unocha.org"]');
     await page.waitForSelector('#osRows a');
     await fits();
-    await page.click('[data-view=signals] a[href="#wires"]');
+    await page.click('[data-news-return=stories]');
     await page.waitForSelector('#feed .item');
-    await page.click('[data-view=wires] a[href="#signals"]');
+    await page.waitForSelector('#newsPublic a[target=_blank]');
+    assert.match(await page.innerText('#newsPublic'),/Bluesky lead/);
+    assert.equal(await page.locator('#newsPublic a[target=_blank]').count(),1);
+    assert.equal(await page.locator('#newsPublic b').count(),0);
+    await page.click('#newsHeadlineMode');
+    assert.equal(await page.locator('#newsPublic').count(),0);
+    await page.click('[data-view=wires] .news-modes a[href="#signals"]');
     await count(2);
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);

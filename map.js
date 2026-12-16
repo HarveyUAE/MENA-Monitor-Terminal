@@ -921,6 +921,7 @@
     return {text:"", warn:false};
   }
   function renderControls() {
+    $("mapTimeline").href = "#situation/all/" + state.window;
     buildControls();
     const c = counts();
     const week = {};

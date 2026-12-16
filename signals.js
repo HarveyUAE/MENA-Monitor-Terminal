@@ -54,15 +54,38 @@
     const age = Date.now() - Date.parse(row.at);
     return sources.has(row.source) && age >= -120000 && age <= 14*86400000;
   };
+  const news = document.querySelector('[data-view="wires"]');
+  function newsPreview(){
+    const box=byId("newsPublic");
+    if (!box || !data || news.hidden) return;
+    const rows=data.items.filter(inWindow).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+    if (box._snapshot===data && box.dataset.count===String(rows.length)) return;
+    box._snapshot=data;
+    box.dataset.count=String(rows.length);
+    box.replaceChildren();
+    box.hidden=!rows.length;
+    if (!rows.length) return;
+    box.append(Object.assign(node("a","Open sources →"),{href:"#signals"}));
+    for(const kind of ["web","social"]){
+      const row=rows.find(r=>sources.get(r.source).kind===kind);
+      if (!row) continue;
+      const source=sources.get(row.source), item=node("div");
+      item.append(node("small",source.name+" · "+(kind==="social"?"Bluesky lead":"Web report")+" · "+stamp(row.at)+(source.ok?"":" · Last available")),
+        external(row.title,row.url,new URL(source.home).host));
+      box.append(item);
+    }
+  }
+  document.addEventListener("mena:news-public",newsPreview);
   function render() {
+    newsPreview();
+    if (panel.hidden) return;
     const q = params(), kind = q.get("type") || "", id = q.get("source");
     const region = q.get("area") || "";
     if (region && ![...area.options].some(o=>o.value===region)) area.add(new Option(region,region));
     area.value = region;
     search.value = q.get("q") || "";
     const term = search.value.trim().toLowerCase();
-    for (const button of byId("osTypes").children)
-      button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
+    byId("osTypes").value=kind;
     for (const button of byId("osSources").querySelectorAll("button"))
       button.setAttribute("aria-pressed", String(button.dataset.source === id));
     if (!data) return;
@@ -125,7 +148,7 @@
     render();
   }
   async function load(force=false) {
-    if (panel.hidden || pending) return;
+    if ((panel.hidden && news.hidden) || pending) return;
     if (data && !force && Date.now()-loadedAt < 300000) return render();
     pending = true;
     try {
@@ -144,10 +167,10 @@
       status.append(retry);
     } finally { pending = false; }
   }
-  byId("osTypes").onclick = e => {
-    if (e.target.dataset.kind === undefined) return;
+  byId("osTypes").onchange = e => {
+    const kind=e.target.value;
     update("source","");
-    update("type",e.target.dataset.kind);
+    update("type",kind);
   };
   byId("osJump").onclick = () => {
     byId("osHeading").focus({preventScroll:true});
