@@ -164,3 +164,18 @@ html.term :is(.story-view,.story-reader) .story-summary {font:400 16px/1.55 var(
  #guideLibrary .guide-grid a {min-height:39px;justify-content:center}
  #guideLibrary section[aria-labelledby="guideLibraryTitle"] .guide-grid span {display:none}
 }
+
+/* Keep long publisher names and regional links readable on narrow screens. */
+html.term :is(.story-view,.story-reader) .story-actions .btn {
+  white-space:normal;overflow-wrap:anywhere;text-align:center;
+}
+html.term .story-reader .story-actions .story-more > summary {width:auto;min-width:4.5em}
+@media(max-width:640px) {
+  html.term .story-view .story-toolbar > :not(.pri) {flex:1 1 calc(50% - 6px);min-width:0}
+  html.term .story-reader .story-actions > .pri {grid-column:1/-1}
+}
+html.term .story-reader .story-more-menu {inset-inline:auto 0}
+@media(max-width:760px) {
+  html.term .story-reader .story-actions .story-more {grid-column:2}
+  html.term .story-reader .story-actions .story-more > summary {width:100%}
+}

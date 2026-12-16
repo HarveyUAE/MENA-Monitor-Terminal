@@ -623,7 +623,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="tv.css?v=20261215t" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
-<link rel="stylesheet" href="story.css?v=20261216a">
+<link rel="stylesheet" href="story.css?v=20261216c">
 <link rel="stylesheet" href="workspace.css?v=6">
 </head>
 <body>
@@ -1420,7 +1420,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
 <script src="story-summary.js?v=20261215g"></script>
-<script src="briefings.js?v=20261216a"></script>
+<script src="briefings.js?v=20261216c"></script>
 <script src="theatre-guides.js?v=20261215h"></script>
 <script src="following.js?v=20261215m"></script>
 <script src="market-chart.js?v=20261211a"></script>
@@ -3491,7 +3491,7 @@ function storyActions(item,{coverage="",bookmark="",citation=true}={}){
   const original=url?`<a class="btn ${coverage?"":"pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open original</a>`:"";
   const copy=url&&citation?`<button class="btn" data-copyurl="${esc(url)}" data-copyt="${esc(item.title)}">Copy citation</button>`:"";
   const menu=[copy].filter(Boolean).join("");
-  return `<div class="story-actions">${coverage||original}${coverage?original:""}${bookmark}${menu?`<details class="story-more"><summary class="btn" aria-label="More actions"><span aria-hidden="true">\u22ef</span></summary><div class="story-more-menu">${menu}</div></details>`:""}</div>`;
+  return `<div class="story-actions">${coverage||original}${coverage?original:""}${bookmark}${menu?`<details class="story-more"><summary class="btn" aria-label="More actions">More</summary><div class="story-more-menu">${menu}</div></details>`:""}</div>`;
 }
 function storyReferences(url){
   const citations=citedIn(url);
@@ -3509,21 +3509,16 @@ function openUrl(url,title){
   const ev=reports.flatMap(r=>arr(r.evidence)).find(e=>e.url===url);
   const item={url,title:title||ev?.source||hostOf(url),source:hostOf(url),grade:ev?.grade};
   openDrawer("Source",`<h2 id="drT">${esc(item.title)}</h2><article class="story-reader">
-    ${storyMeta(item)}${storyActions(item)}${ev?.claim?`<p class="story-summary">${esc(ev.claim)}</p>`:""}${storyReferences(url)}</article>`);
+    ${storyMeta(item)}${ev?.claim?`<p class="story-summary">${esc(ev.claim)}</p>`:window.MenaBriefings.summaryBlock({},item)}${storyActions(item)}${storyReferences(url)}</article>`);
 }
 /* The publisher's own summary of the story (data/summaries.json), or a plain note when there is none. */
 function readerSummary(x,group){
   const rows=arr(group?.items).length?group.items:[x];
-  const block=story=>{
-    if(!story)return "";
-    const publisher=String(story.publisher||"").replace(/\s*\(via Google News\)\s*$/i,"")||"the publisher";
-    const where=story.kind==="article"?"from its article page":"from its news feed";
-    return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">${story.url!==x.url?`<strong class="summary-origin">Related report · ${esc(publisher)}</strong>`:""}<p class="story-summary">${esc(tidyText(story.text))}</p><p class="story-attribution">Summary by <a href="${esc(story.url)}" target="_blank" rel="noopener">${esc(publisher)}</a>${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
-  };
+  const block=story=>window.MenaBriefings.summaryBlock({summary:story},x);
   if(siteFeed?.curatedOnly)return publisherPreview(x)||newsUpdate(x);
   const ready=window.MenaStorySummary?.forRows(rows,x);
   if(ready)return block(ready);
-  const fallback=publisherPreview(x)||'<p class="story-nosummary">No summary is available for this report.</p>';
+  const fallback=publisherPreview(x)||block(null);
   if(!window.MenaStorySummary)return fallback;
   const slot="rs"+Math.random().toString(36).slice(2,9);
   window.MenaStorySummary.load().then(()=>{
@@ -5737,7 +5732,7 @@ setInterval(()=>{
 },60e3);
 const following=window.startMenaFollowing({esc,situation,toast});
 window.MenaBriefings.start({
-  storyBackground,sourceDetail,onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
+  tidyText,storyBackground,sourceDetail,onEvent:following.onEvent,terminalFlow,esc,getJson:getSiteJson,copyText,situation,commodities,clusterNews,reportingOrigin,retainNews,
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
