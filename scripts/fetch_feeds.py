@@ -410,6 +410,8 @@ def infrastructure_decision(title):
 
 
 def report_tag(title, desc):
+    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+        return "Other"  # hosting a conference is neither a negotiation nor a conflict
     return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Other")
 
 
@@ -529,6 +531,55 @@ PATH_DENY = re.compile(
 AHRAM_SUFFIX = re.compile(r"\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$")
 
 
+# Places and parties outside the region. A statement about them, or a conflict story set in them, is not MENA news
+# unless the headline also carries a regional subject (a conflict actor, the oil market or a shipping locus).
+# Nationality adjectives for Indian, Chinese and similar crews stay out: a tanker with an Indian crew is a Gulf story.
+EXTRA_REGIONAL = re.compile(
+    r"\b(Pakistan\w*|Afghan\w*|Kabul|Islamabad|Karachi|Lahore|Peshawar|Taliban|India|Delhi|Mumbai|Kashmir|Bangladesh\w*|Sri Lanka\w*|"
+    r"Nepal\w*|Myanmar|Ukrain\w*|Kyiv|Kiev|Zelensk\w*|Russia\w*|Moscow|Kremlin|Putin|Belarus\w*|China|Beijing|Taiwan\w*|Japan|"
+    r"Tokyo|North Korea|South Korea|Seoul|Philippines|Venezuela\w*|Colombia\w*|Mexico|Nigeria\w*|Congo|Haiti|Cuba)\b", re.I)
+REGIONAL_SUBJECT = re.compile(
+    r"\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|"
+    r"Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|"
+    r"Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|"
+    r"QatarEnergy)\b", re.I)
+EXTRA_TRIGGER = re.compile(
+    r"\b(?:condemns?|condemned|denounces?|deplores?|condolences|solidarity|mourns?|expresses? (?:concern|support)|prisoners?\s+(?:swap|exchange)\w*|"
+    r"(?:swap|exchange)\w*\s+(?:\w+\s+){0,2}prisoners)\b",
+    re.I)
+# A conference or sporting event a state will host years from now is not a negotiation or a conflict.
+EVENT_FILLER = re.compile(
+    r"\b(?:(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to) host|hosts|hosting)\b.{0,50}?"
+    r"\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b", re.I)
+# Awards, culture and photo roundups.
+CULTURE_NOISE = re.compile(
+    r"\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|"
+    r"Grammys?|BAFTAs?|Emmys?|Cannes|Sundance|Venice Film|box office|(?:film|music|book|art) (?:festival|prize|award)s?|parkour)\b", re.I)
+# An expat or a named-nationality private person in a personal-interest story (found dead, wins a raffle).
+HUMAN_INTEREST_PERSON = re.compile(
+    r"\b(?:expats?|expatriates?|(?:Indian|Filipino|Pakistani|Bangladeshi|Nepali|Nepalese|Sri Lankan|Kenyan|Ugandan|Ethiopian|"
+    r"British|Irish|American|Canadian|Australian|Russian)\s+(?:nurse|teacher|man|woman|girl|boy|student|tourist|driver|worker|"
+    r"housemaid|maid|doctor|engineer|national|couple|family))\b", re.I)
+HUMAN_INTEREST_EVENT = re.compile(
+    r"\b(?:found dead|dies|died|dead|death|wins?|won|jackpot|crowned|stranded|reunited|celebrates?|fined|jailed|"
+    r"goes missing|missing|rescued)\b", re.I)
+
+
+def non_regional_reason(title):
+    """Why a headline is not MENA news even though it names a Gulf or regional state, or "" when it may stay."""
+    exc = EXCEPTION.search(title)
+    if not exc and CULTURE_NOISE.search(title):
+        return "culture"
+    if not exc and HUMAN_INTEREST_PERSON.search(title) and HUMAN_INTEREST_EVENT.search(title):
+        return "human_interest"
+    if EVENT_FILLER.search(title) and not CONFLICT_ACTOR.search(title):
+        return "event_filler"
+    if (EXTRA_REGIONAL.search(title) and not REGIONAL_SUBJECT.search(title)
+            and (EXTRA_TRIGGER.search(title) or STRONG.search(title))):
+        return "extra_regional"
+    return ""
+
+
 def _title_score(title, summary=""):
     s = 0
     if STRONG.search(title):
@@ -564,6 +615,9 @@ def relevance_decision(title, source="", url="", summary="", label=""):
         return False, "generic"
     if ACCIDENT.search(t):
         return False, "accident"
+    reason = non_regional_reason(t)
+    if reason:
+        return False, reason
     exc = bool(EXCEPTION.search(t))
     if HARD_EXCLUDE.search(t) and not exc:
         return False, "hard_exclude"

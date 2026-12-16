@@ -528,6 +528,23 @@ const INFRASTRUCTURE_ASSET = new RegExp(String.raw`\b(?:airport|railway|rail lin
 const INFRASTRUCTURE_DECISION = new RegExp(String.raw`\b(?:tender\w*|bids?|contracts?|project financ\w*|prequalif\w*|awards?)\b`, "i");
 const AHRAM_SUFFIX = new RegExp(String.raw`\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$`);
 const GENERIC_HEADLINE = new RegExp(String.raw`^(?:(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?)$`, "i");
+// Not MENA news even when a Gulf state is named: statements about events elsewhere, hosting filler, awards and
+// photo roundups, expat personal-interest stories. Same patterns as non_regional_reason() in scripts/fetch_feeds.py.
+const EXTRA_REGIONAL = new RegExp(String.raw`\b(Pakistan\w*|Afghan\w*|Kabul|Islamabad|Karachi|Lahore|Peshawar|Taliban|India|Delhi|Mumbai|Kashmir|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|Myanmar|Ukrain\w*|Kyiv|Kiev|Zelensk\w*|Russia\w*|Moscow|Kremlin|Putin|Belarus\w*|China|Beijing|Taiwan\w*|Japan|Tokyo|North Korea|South Korea|Seoul|Philippines|Venezuela\w*|Colombia\w*|Mexico|Nigeria\w*|Congo|Haiti|Cuba)\b`, "i");
+const REGIONAL_SUBJECT = new RegExp(String.raw`\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Khamenei|Araghchi|Fujairah|Ras Laffan|Musandam|Jebel Ali|Gulf of Oman|Persian Gulf|Arabian Gulf|Bab el-Mandeb|Suez|UKMTO|CENTCOM|OPEC\+?|Brent|oil|crude|LNG|Aramco|ADNOC|QatarEnergy)\b`, "i");
+const EXTRA_TRIGGER = new RegExp(String.raw`\b(?:condemns?|condemned|denounces?|deplores?|condolences|solidarity|mourns?|expresses? (?:concern|support)|prisoners?\s+(?:swap|exchange)\w*|(?:swap|exchange)\w*\s+(?:\w+\s+){0,2}prisoners)\b`, "i");
+const EVENT_FILLER = new RegExp(String.raw`\b(?:(?:to|will|set to|selected to|chosen to|bids? to|wins? (?:bid|right) to) host|hosts|hosting)\b.{0,50}?\b(?:G-?20|G-?7|Expo|World Cup|Olympics?|Asian Games|Games|Grand Prix|COP ?\d*|Davos|Web Summit|GITEX)\b`, "i");
+const CULTURE_NOISE = new RegExp(String.raw`\b(?:photos? of the (?:day|week)|pictures? of the (?:day|week)|in (?:pictures|photos)|Oscars?|Academy Awards?|Golden Globes?|Grammys?|BAFTAs?|Emmys?|Cannes|Sundance|Venice Film|box office|(?:film|music|book|art) (?:festival|prize|award)s?|parkour)\b`, "i");
+const HUMAN_INTEREST_PERSON = new RegExp(String.raw`\b(?:expats?|expatriates?|(?:Indian|Filipino|Pakistani|Bangladeshi|Nepali|Nepalese|Sri Lankan|Kenyan|Ugandan|Ethiopian|British|Irish|American|Canadian|Australian|Russian)\s+(?:nurse|teacher|man|woman|girl|boy|student|tourist|driver|worker|housemaid|maid|doctor|engineer|national|couple|family))\b`, "i");
+const HUMAN_INTEREST_EVENT = new RegExp(String.raw`\b(?:found dead|dies|died|dead|death|wins?|won|jackpot|crowned|stranded|reunited|celebrates?|fined|jailed|goes missing|missing|rescued)\b`, "i");
+function nonRegionalReason(t) {
+  const exc = EXCEPTION.test(t);
+  if (!exc && CULTURE_NOISE.test(t)) return "culture";
+  if (!exc && HUMAN_INTEREST_PERSON.test(t) && HUMAN_INTEREST_EVENT.test(t)) return "human_interest";
+  if (EVENT_FILLER.test(t) && !CONFLICT_ACTOR.test(t)) return "event_filler";
+  if (EXTRA_REGIONAL.test(t) && !REGIONAL_SUBJECT.test(t) && (EXTRA_TRIGGER.test(t) || STRONG.test(t))) return "extra_regional";
+  return "";
+}
 const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Sharjah24", "Splash247", "The Peninsula", "WAM", "Zawya"]);
 const TIER1_GLOBAL = new Set(["AP News", "BBC News", "Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal"]);
 // No generated translations: the terminal only presents English-source headlines.
@@ -641,6 +658,8 @@ export function relevanceDecision(title, source = "", url = "", summary = "") {
   const t = String(title).replace(AHRAM_SUFFIX, "").trim();
   if (GENERIC_HEADLINE.test(t)) return [false, "generic"];
   if (ACCIDENT.test(t)) return [false, "accident"];
+  const reason = nonRegionalReason(t);
+  if (reason) return [false, reason];
   const exc = EXCEPTION.test(t);
   if (HARD_EXCLUDE.test(t) && !exc) return [false, "hard_exclude"];
   let path = "";

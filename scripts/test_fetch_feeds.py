@@ -209,6 +209,67 @@ class Relevance(unittest.TestCase):
         self.assertTrue(F.relevance_keep("Egypt's inflation slows to 11% in November - Business - Egypt", "Ahram Online (via Google News)", ""))
 
 
+# Headlines from the pipeline audit. worker/test.mjs carries the same lists.
+EXTRA_REGIONAL_DROP = [
+    "Qatar strongly condemns attack in Pakistan",
+    "Türkiye condemns attack on mosque in Pakistan",
+    "Saudi Arabia to host G20 in 2030",
+    "Saudi Arabia to host G20 summit in 2030",
+    "Russia/Ukraine prisoner swap via UAE",
+    "Russia and Ukraine swap prisoners in UAE-mediated exchange",
+    "Europe steps up war on Russian shadow fleet",
+    "Indian expat nurse found dead in Oman",
+    "Giant cats in Seoul and parkour in Gaza: photos of the day",
+    "Two Documentaries About Iran Make Oscar Shortlist",
+    "Saudi Arabia and UAE condemn terrorist attack in Pakistan",
+]
+EXTRA_REGIONAL_KEEP = [
+    "Iran, Russia hold naval drills in Gulf of Oman",
+    "Saudi Arabia, Pakistan sign defence pact",
+    "Oil prices rise as Russia sanctions bite",
+    "Saudi Arabia hosts emergency Arab summit on Gaza",
+    "India to buy more Saudi oil",
+    "Houthi attack on ship leaves Indian crew stranded off Hodeidah",
+    "Indian worker killed in Kuwait warehouse fire",
+    "Tanker with Russian crew attacked off Fujairah",
+]
+
+
+class ExtraRegional(unittest.TestCase):
+    def test_extra_regional_statements_filler_and_culture_are_dropped(self):
+        for title in EXTRA_REGIONAL_DROP:
+            with self.subTest(title=title):
+                self.assertFalse(F.relevance_keep(title, "Gulf News", "https://gulfnews.com/world/x", "", "regional"),
+                                 F.relevance_decision(title, "Gulf News"))
+
+    def test_a_regional_subject_or_a_second_anchor_keeps_the_story(self):
+        for title in EXTRA_REGIONAL_KEEP:
+            with self.subTest(title=title):
+                self.assertTrue(F.relevance_keep(title, "Gulf News", "https://gulfnews.com/world/x", "", "regional"),
+                                F.relevance_decision(title, "Gulf News"))
+
+    def test_the_reason_is_reported(self):
+        self.assertEqual(F.relevance_decision("Qatar strongly condemns attack in Pakistan")[1], "extra_regional")
+        self.assertEqual(F.relevance_decision("Saudi Arabia to host G20 in 2030")[1], "event_filler")
+        self.assertEqual(F.relevance_decision("Indian expat nurse found dead in Oman")[1], "human_interest")
+        self.assertEqual(F.relevance_decision("Two Documentaries About Iran Make Oscar Shortlist")[1], "culture")
+
+    def test_hosting_filler_is_not_tagged_as_negotiations_or_conflict(self):
+        for title in ("Saudi Arabia to host G20 summit in 2030", "UAE to host COP28 follow-up summit in 2031"):
+            self.assertEqual(F.report_tag(title, ""), "Other", title)
+        self.assertEqual(F.report_tag("Saudi Arabia hosts ceasefire talks on Gaza", ""), "Negotiations")
+
+    def test_collector_and_merge_drop_the_same_headlines(self):
+        rows = [item(t, "Gulf News", f"https://gulfnews.com/world/{i}") for i, t in enumerate(EXTRA_REGIONAL_DROP)]
+        self.assertEqual(F.merge(rows, [], NOW), [])
+        feed = ("Gulf News", "https://gulfnews.com/stories.rss?section=world", "regional", "B3")
+        entries = [{"title": t, "link": f"https://gulfnews.com/world/{i}", "desc": "", "date": F.iso(NOW)}
+                   for i, t in enumerate(EXTRA_REGIONAL_DROP)]
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, entries, "")):
+            kept, _, _ = F.collect(NOW, {})
+        self.assertEqual(kept, [])
+
+
 class FeedConfig(unittest.TestCase):
     def test_gulf_news_is_kept_through_section_feeds(self):
         urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}
