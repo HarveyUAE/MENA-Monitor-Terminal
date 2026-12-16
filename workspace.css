@@ -172,7 +172,6 @@ html.term [data-view=scenarios] details.dcard > summary {cursor:pointer;min-heig
 }
 
 /* The overview previews both tables. Each market route owns a single panel. */
-#marketPicker {display:none}
 html.term [data-market=overview] :is(#mkIdx,#marketCommodities) tbody tr:nth-child(n+6),
 html.term [data-market=overview] .market-comparisons,
 html.term [data-market]:not([data-market=overview]) :is(.market-expand,.market-tape,.futures-board,#marketInsights),
@@ -184,8 +183,6 @@ html.term [data-market] .market-detail > div {margin:0}
 .market-expand {display:block;color:var(--data);padding:10px 12px;border-top:1px solid var(--line);font:500 var(--fs-3) var(--font-reading)}
 .market-expand:hover{text-decoration:underline}
 @media(max-width:760px){
- html.term #marketNav{display:none}
- html.term #marketPicker{display:block;min-height:38px;max-width:65%;color:var(--data)}
  html.term [data-view=markets] .workspace-title{flex:1 0 auto}
 }
 html.term [data-market] #marketIndices .scroll,html.term [data-market] .market-panel .scroll {min-block-size:0;max-block-size:none}

@@ -626,7 +626,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216c">
 <link rel="stylesheet" href="workspace.css?v=7">
-<link rel="stylesheet" href="ui.css?v=20261216f">
+<link rel="stylesheet" href="ui.css?v=20261216g">
 <link rel="stylesheet" href="news.css?v=20261216a">
 <link rel="stylesheet" href="desk.css?v=20261216a">
 <script src="desk.js?v=20261216a"></script>
@@ -846,7 +846,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="markets" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Markets</h1></div>
-    <select class="btn sm" id="marketPicker" aria-label="Market section"></select>
     <nav id="marketNav" class="workspace-subnav section-nav" aria-label="Market sections">
       <a href="#markets">Overview</a><a href="#markets/indices">Indices</a><a href="#markets/commodities">Commodities</a><a href="#markets/calendar">Calendar</a><a href="#markets/breakevens">Fiscal &amp; credit</a><a href="#markets/chokepoints">Shipping</a>
     </nav>
@@ -854,10 +853,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="grid">
     <div class="card c12 market-tape" data-desk="snapshot"><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="c6 market-stack">
-    <section class="card" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
-      <div class="ch"><h2 id="marketInsightsTitle">Market news</h2><a class="more" href="#scenarios">Scenario outlook →</a></div>
-      <div class="pad" id="marketInsightBody"></div>
-    </section>
     <section id="marketIndices" class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
       <div class="ch"><h2 id="marketEquitiesTitle">Equity indices</h2><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Default order</option><option value="gain">Top gainers</option><option value="loss">Top losers</option><option value="recent">Latest close</option></select></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"><thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody><tr><td class="empty" colspan="3">Loading index closes…</td></tr></tbody></table></div>
@@ -881,6 +876,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <p class="note market-basis">Pre-war: 27 Feb 2026 (daily), Jan 2026 (monthly). Rates show the change in basis points.</p>
       <a class="market-expand" href="#markets/commodities">All commodities and rates →</a>
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
+    </section>
+    <section class="card c12" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
+      <div class="ch"><h2 id="marketInsightsTitle">Market news</h2><a class="more" href="#scenarios">Scenario outlook →</a></div>
+      <div class="pad" id="marketInsightBody"></div>
     </section>
     <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="be-chart" id="mkBeChart"></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div></div>
     <div class="card c12" data-desk="markets"><div class="ch"><h2>Debt issuance tracker</h2><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="t" id="mkIss"></table></div></div>
@@ -1549,14 +1548,11 @@ const curView=()=>{
 };
 let pendingCountry=null;
 const marketLinks=Array.from($("marketNav").children);
-for(const link of marketLinks)$("marketPicker").add(new Option(link.textContent,link.hash));
-$("marketPicker").onchange=e=>{location.hash=e.target.value};
 function showMarketSection(parts){
   const requested=parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1];
   const active=marketLinks.find(a=>a.hash==="#markets/"+requested)||marketLinks[0];
   const section=active.hash.split("/")[1]||"overview";
   $("marketNav").closest(".view").dataset.market=section;
-  $("marketPicker").value=active.hash;
   for(const link of marketLinks){
     if(link===active)link.setAttribute("aria-current","location");
     else link.removeAttribute("aria-current");

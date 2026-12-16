@@ -306,3 +306,6 @@ html.term:root .terminal-menu .tz-line span { font-family: var(--font-num); }
 html.term:root .ex-key { margin: 0; padding: var(--s-2) var(--s-3); font: var(--fw-1) var(--fs-2)/var(--lh-2) var(--font-ui); }
 html.term:root .ex-key b { font-family: var(--font-num); color: var(--ink); }
 @media (max-width: 760px) { html.term:root .os-meta { flex-wrap: wrap; white-space: normal; } }
+/* Markets overview: the indices card shows a fixed five rows, so reserve its height before the data lands. */
+html.term [data-market=overview] #marketIndices{min-block-size:282px}
+@media (max-width:760px){html.term [data-market=overview] #marketIndices{min-block-size:318px}}

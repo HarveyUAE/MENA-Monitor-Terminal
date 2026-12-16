@@ -32,8 +32,7 @@ try {
     assert.ok(await page.locator('#mkIdx tbody tr:visible').count()<=5);
     assert.equal(await page.isVisible('#eventCalendar'),false);
     for(const [target,id] of [['indices','marketIndices'],['commodities','marketCommodities'],['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','chokepointDetails']]){
-      if(width<=760)await page.selectOption('#marketPicker','#markets/'+target);
-      else await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
+      await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
       await page.waitForURL('**/#markets/'+target);
       // The URL commits before the hashchange handler switches the section; wait for the switch.
       await page.waitForFunction(t=>document.getElementById('marketNav').closest('.view').dataset.market===t,target);
