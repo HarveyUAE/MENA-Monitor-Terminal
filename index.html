@@ -41,7 +41,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <meta name="color-scheme" content="light dark">
 <script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split("/")[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
 <style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}</style>
-<script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem("color-scheme")||"light dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
 (function(){
@@ -715,7 +715,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="today-section-head"><h2 id="todayNextTitle">Next and watching</h2><a class="more" href="#markets/calendar">Calendar</a><a class="more" href="#following">Manage watchlist</a></div>
     <div class="today-nw">
       <div><h3 class="today-sub">Upcoming decisions</h3><div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div></div>
-      <div><h3 class="today-sub">Situations you follow</h3><div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div></div>
+      <div><h3 class="today-sub" id="todayWatchTitle">Situations you follow</h3><div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div></div>
     </div>
     <div class="today-outlook">
       <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
@@ -769,7 +769,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
   </div>
 </section>
-  <div id="followingContent"></div>
 </section>
 
 <section class="view situation" data-view="situation" hidden>
@@ -1402,7 +1401,7 @@ let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"pri
 let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteAiStories=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
-let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme")||"dark";return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
+let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme")||"light dark";return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
 const applyScheme=()=>{const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=cscheme==="terminal"?"dark":cscheme;if(cscheme==="terminal")document.documentElement.dataset.skin="terminal";else delete document.documentElement.dataset.skin;document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cs===cscheme)));document.dispatchEvent(new Event("mena:scheme"))};
 let density=store.get("menaDensity","compact");
 const applyDensity=()=>{if(density==="compact")document.documentElement.dataset.density="compact";else delete document.documentElement.dataset.density;document.querySelectorAll("[data-den]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.den===density)))};
@@ -3162,6 +3161,7 @@ function sourceDetail(item,feed=siteFeed){
     <p>This measures source characteristics and breadth of reporting. It cannot verify the claim. <a href="trust/#method">Calculation</a></p></details>`;
 }
 /* One story pane. Summary chain: AI story card, then the Situation assessment, then the publisher's own summary. */
+window.MenaAiStory?.setFeed?.(()=>siteFeed);
 function aiStoryFor(x){
   const event=feedEvent(x.eventKey);
   return window.MenaAiStory?.forKey(x.eventKey,event?.eventId,event?.key)||null;
@@ -3199,21 +3199,22 @@ function openReader(key){
   const group=kind==="n"?wireEvents().find(event=>event.items.includes(x)):null;
   const rows=arr(group?.items).length?group.items:[x];
   const ai=kind==="n"?aiStoryFor(x):null;
+  const useAi=Boolean(ai)&&!siteFeed?.curatedOnly;
   const count=kind==="n"?window.MenaAiStory.countText(window.MenaAiStory.reportCount(rows)):"";
   const href=kind==="n"?window.MenaBriefings.wireHref(x.url):"";
   const coverage=href?`<a class="btn pri" href="${esc(href)}">Full coverage</a>`:
     kind==="t"?`<button class="btn pri" data-cover="t:${i}" data-wire-url="${esc(x.url||"")}">Related coverage</button>`:"";
     const summary=kind==="n"?approvedNews(x)?.text:(x.summary&&x.summary.trim()!==x.title.trim()?x.summary:"");
-  const askSummary=ai?.what.text||summary||x.title;
+  const askSummary=(useAi?ai?.what.text:"")||summary||x.title;
   const bookmark=(kind==="n"?`<button class="btn" data-save="${i}" data-wire-url="${esc(x.url)}" aria-pressed="${isSaved(x)}">${isSaved(x)?"Saved":"Save"}</button>`:"")+
     `<button class="btn" type="button" data-askabout="${esc(x.title)}" data-asksum="${esc(String(askSummary).slice(0,500))}">Ask about this</button>`;
   const primary=primaryEvidence(x.url);
-  const assessment=kind==="n"&&!ai&&!approvedNews(x)?storyAssessment(rows):"";
-  const lede=kind==="n"?(ai?window.MenaAiStory.block(ai):approvedNews(x)?newsUpdate(x):assessment?`<section class="ai-story"><h3 class="ai-story-head">Assessment<span class="mute"> · automated</span></h3>${assessment}</section>`:readerSummary(x,group)):summary?`<p class="story-summary">${esc(summary)}</p>`:"";
+  const assessment=kind==="n"&&!useAi&&!approvedNews(x)?storyAssessment(rows):"";
+  const lede=kind==="n"?(approvedNews(x)?newsUpdate(x):useAi?window.MenaAiStory.block(ai):assessment?`<section class="ai-story"><h3 class="ai-story-head">Assessment<span class="mute"> · automated</span></h3>${assessment}</section>`:readerSummary(x,group)):summary?`<p class="story-summary">${esc(summary)}</p>`:"";
   openDrawer(kind==="n"?"News":"Research",`<h2 id="drT">${esc(x.title)}</h2><article class="story-reader">
     ${storyMeta(x,true,count)}${lede||'<p class="story-nosummary">No summary is available for this report.</p>'}
     ${kind!=="n"&&x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
-    ${kind==="n"?storySources(rows,ai):""}
+    ${kind==="n"?storySources(rows,useAi?ai:null):""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
     ${kind==="n"?storyBackground(x,siteFeed,true)+(/Source score unavailable/.test(sourceDetail(x))?"":sourceDetail(x)):""}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
@@ -3877,9 +3878,9 @@ function insightMarkup(key){
   }
   const snapshot=siteInsights,now=Date.now();
   const generated=Date.parse(snapshot?.generatedAt),expires=Date.parse(snapshot?.expiresAt);
-  // An expired card stays up to 8 hours past generation, labelled with its age, rather than vanishing.
+  // A card older than 3 hours is labelled "as of Xh ago" and stays up to 8 hours past generation, then hides.
   if(!generated||generated>now+5*60e3||!expires||now-generated>INSIGHT_STALE_MAX)return "";
-  const aged=expires<=now?`<span class="insight-age mute">as of ${esc(fmtAgo(snapshot.generatedAt))}</span>`:"";
+  const aged=now-generated>3*36e5?`<span class="insight-age mute">as of ${esc(fmtAgo(snapshot.generatedAt))}</span>`:"";
   const card=snapshot.cards[key];
   if(!card||typeof card.headline!=="string"||!card.headline.trim())return "";
   const fields=[["What changed",card.what],["Why it matters",card.why],["What to watch",card.watch]];
