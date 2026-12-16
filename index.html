@@ -16,10 +16,10 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 }
 </script>
 <meta name="description" content="Astra MENA Monitor connects regional developments to shipping, energy and country exposure. Compare public sources, track changes and check the next decision dates.">
-<meta property="og:title" content="MENA Risk Terminal: Gulf and MENA risk levels, scenarios and markets">
-<meta property="og:description" content="Graded, sourced risk monitor for the Gulf and wider MENA: theatre levels, scenarios, a graded wire and market indicators.">
+<meta property="og:title" content="Astra MENA Monitor · Regional risk, markets and open sources">
+<meta property="og:description" content="Follow regional developments into shipping, energy and country risk. Check original sources and compare weekly vessel traffic.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MENA Risk Terminal">
+<meta property="og:site_name" content="Astra MENA Monitor">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://harveyuae.github.io/MENA-Monitor-Terminal/">
 <meta property="og:image" content="https://harveyuae.github.io/MENA-Monitor-Terminal/og-card.png">
@@ -28,8 +28,8 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MENA Risk Terminal. Graded, sourced risk monitor for the Gulf and wider MENA.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MENA Risk Terminal: Gulf and MENA risk levels, scenarios and markets">
-<meta name="twitter:description" content="Graded, sourced risk monitor for the Gulf and wider MENA: theatre levels, scenarios, a graded wire and market indicators.">
+<meta name="twitter:title" content="Astra MENA Monitor · Regional risk, markets and open sources">
+<meta name="twitter:description" content="Follow regional developments into shipping, energy and country risk. Check original sources and compare weekly vessel traffic.">
 <meta name="twitter:image" content="https://harveyuae.github.io/MENA-Monitor-Terminal/og-card.png">
 <meta name="twitter:image:alt" content="MENA Risk Terminal. Graded, sourced risk monitor for the Gulf and wider MENA.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4efe6">
@@ -1408,7 +1408,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=20261215m"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261215m"></script>
-<script src="start-view.js?v=6" defer onerror="this.remove()"></script>
+<script src="start-view.js?v=7" defer onerror="this.remove()"></script>
 <script src="signals.js?v=3" defer></script>
 <script src="mobile-nav.js?v=2" defer onerror="this.remove()"></script>
 
@@ -1586,7 +1586,7 @@ function markNav(){
   const home=workspaceFor(view)?.home||(view==="event"?"wires":"");
   const mine=view==="alerts"||view==="following";
   document.querySelector("#myMenu > summary")?.toggleAttribute("data-current",mine);
-  document.querySelector("#deskMenu > summary")?.toggleAttribute("data-current",view==="method"||view==="review"||view==="signals");
+  document.querySelector("#deskMenu > summary")?.toggleAttribute("data-current",view==="method"||view==="review");
   for(const anchor of document.querySelectorAll("#mtabs a, #nav a, .section-nav a[data-v], #myMenu a")){
     const primary=anchor.closest("#mtabs");
     const methodPage=view==="method"&&anchor.closest("#nav")?
@@ -1665,7 +1665,8 @@ function route(){
     const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
     if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
   }
-  routedView=v
+  routedView=v;
+  updateTabTitle();
 }
 addEventListener("hashchange",route);
 document.querySelector('a[href="#mainc"]')?.addEventListener("click",event=>{
@@ -4471,10 +4472,17 @@ function renderGulf60(){
 }
 function renderToday(){renderGulf60();renderTodayLead();renderTodayStatus();renderTodayStrip();renderTodayNext();renderEventsFallback()}
 loadLevelNotes();setInterval(()=>{if(!document.hidden)loadLevelNotes()},10*60e3);
+function updateTabTitle(){
+  const view=curView(), group=workspaceFor(view);
+  const section=group?.sections?.find(([id])=>id===view)?.[1];
+  const name=view==="method"?$("methodHeading").textContent:view==="event"?"Event coverage":
+    section||group?.label||MORE_VIEWS.find(([id])=>id===view)?.[1]||"Today";
+  document.title=(todayChanges?"("+todayChanges+") ":"")+name+" · Astra MENA Monitor";
+}
 document.addEventListener("mena:changes",e=>{
   changeFeed=e.detail||null;
   const n=Number(e.detail?.count);todayChanges=isFinite(n)?n:null;badges.changes=todayChanges||0;renderNav();stampSoon();
-  document.title=(todayChanges?"("+todayChanges+") ":"")+"MENA Monitor";
+  updateTabTitle();
 });
 for(const event of ["mena:desk-updated","mena:events-updated","mena:situation-updated","mena:following-changed"])document.addEventListener(event,stampSoon);
 document.addEventListener("mena:view",stampSoon);

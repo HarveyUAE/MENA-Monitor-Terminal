@@ -43,7 +43,7 @@
     dlg.addEventListener("submit", function (e) {
       if (e.target.id !== "svSaveForm") return;
       e.preventDefault();
-      var name = dlg.querySelector("#svName").value.trim() || document.title.replace(/\s*[·|\-–].*$/, "") || "Saved view";
+      var name = dlg.querySelector("#svName").value.trim() || document.title.replace(/^\(\d+\)\s*/, "").replace(/\s*[·|\-–].*$/, "") || "Saved view";
       var list = saved().filter(function (v) { return v.hash !== location.hash; });
       list.unshift({name: name.slice(0, 40), hash: location.hash || "#overview"});
       putSaved(list); refresh();
