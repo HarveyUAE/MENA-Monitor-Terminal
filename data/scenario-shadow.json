@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-16T08:48:15Z",
+ "generatedAt": "2026-12-16T21:22:07Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 2,
-  "differ": 0,
+  "agree": 1,
+  "differ": 1,
   "unreviewed": 0
  },
  "sets": {
@@ -25,81 +25,74 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Gulf News reports diplomatic efforts remain stalled. Splash247 and The Times of Israel report tanker and mine attacks in Hormuz, maintaining armed confrontation without a broader campaign.",
+     "note": "Bloomberg reports Iran broadened tanker attacks while regional oil flows remain robust. Maritime Executive and UKMTO report intermittent drone and tanker strikes, sustaining shipping restrictions without a broader campaign.",
      "refs": [
       {
-       "title": "US/Israel-Iran conflict: What UAE residents need to know today (Dec. 16)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-conflict-what-uae-residents-need-to-know-today-dec-16-1.500785338",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-16T07:06:50Z",
+       "title": "UKMTO #251 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents#db054a21-469c-4126-b80d-c8fbb0e988a6",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-16T19:55:00Z",
+       "grade": "A2"
+      },
+      {
+       "title": "Tankers Struck Off Iraq and near Hormuz as Iran Accelerates Attacks",
+       "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-16T18:35:49Z",
        "grade": "B3"
       },
       {
-       "title": "Shipping battered by fresh wave of Middle East attacks",
-       "url": "https://splash247.com/shipping-battered-by-fresh-wave-of-middle-east-attacks/",
-       "publisher": "Splash247",
-       "publishedAt": "2026-12-16T07:09:39Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Iran’s navy says tanker struck naval mine in Strait of Hormuz",
-       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVTBhSFEyVllFeGdtWHhlVE1tSUhJMWxGSUJsUjAzZmxRUDJ6aEZRcmt2U2VaZy1OM2xRckc5ODMwUmJjdkJiVllLOXhnMXc1OTRTSXZ1R0RVZzZDSjJ1aGhXMGw2S1hDWWNBc0o0bm9VdkRNZEdoRkNpMjVVQUR3NkQtemVXUnVtd1RrSUcxUW5QV2RVWFoyR3pSM25kcUxvTXdaYkdtTjlmZw?oc=5",
-       "publisher": "The Times of Israel (via Google News)",
-       "publishedAt": "2026-12-16T07:19:54Z",
-       "grade": "B3"
+       "title": "Iran Broadens Tanker Attacks But Oil Flows Are Holding Strong",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-16T17:26:50Z",
+       "grade": "B2"
       }
      ]
     },
     "esc": {
      "prob": 35,
-     "note": "Asharq Al-Awsat reports an intercepted Houthi missile fired toward Riyadh. Splash247 reports a tanker drone strike off Iraq, but no multi-day strike campaign or significant GCC damage occurred.",
+     "note": "Maritime Executive and Lloyd's List report strikes on tankers near Hormuz and a sinking off Djibouti, with debris at Fujairah noted by Arab News. Attacks remain maritime and have not caused major damage on Gulf soil.",
      "refs": [
       {
-       "title": "Coalition: Houthi Cruise Missile Fired at Riyadh Region Intercepted and Destroyed",
-       "url": "https://english.aawsat.com/node/5353277",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-16T08:40:50Z",
+       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-16T18:57:05Z",
        "grade": "B3"
       },
       {
-       "title": "Shipping battered by fresh wave of Middle East attacks",
-       "url": "https://splash247.com/shipping-battered-by-fresh-wave-of-middle-east-attacks/",
-       "publisher": "Splash247",
-       "publishedAt": "2026-12-16T07:09:39Z",
+       "title": "Vessels at UAE's Fujairah anchorage hit by falling debris, UK military reports",
+       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHZYVlpnMkhLWlRzcWZxN1JIZXJwZEZCcjZRNHZRYmo3T0RELVQxR1NWQzE1bUIzTDZvbERTVW45Mml3VDBjbTZ4WDhNVGNiMTdVNmJ0NHNKR0k0Tjd2UndaejVoN0lRQzUxWjFhZktCWURfLUJSRW5zWjFqbHVhZjJfVGF6RHQxWlpRd0FodWN1ekstYmpocGlXWDJOaDNYc1YwVWNTVVRLRFpHd1o5dVlTSGs1b3ltTE1aZTJn?oc=5",
+       "publisher": "Arab News (via Google News)",
+       "publishedAt": "2026-12-16T18:32:12Z",
        "grade": "B3"
       },
       {
-       "title": "Iran announces operations to break US naval blockade, Rezaei threatens American warships",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-918364",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-16T08:14:56Z",
+       "title": "Tankers Struck Off Iraq and near Hormuz as Iran Accelerates Attacks",
+       "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-16T18:35:49Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 17,
-     "note": "Gulf News reports diplomatic efforts remain stalled. The Jerusalem Post reports Rezaei tied reopening Hormuz to seven demands, while Asharq Al-Awsat notes Iran claims openness to talks.",
+     "note": "The Financial Times reports an alleged conman inserted himself into bilateral contacts, while Al-Monitor reports the Senate majority leader sees no path for war restrictions, keeping diplomatic prospects stalled.",
      "refs": [
       {
-       "title": "US/Israel-Iran conflict: What UAE residents need to know today (Dec. 16)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-conflict-what-uae-residents-need-to-know-today-dec-16-1.500785338",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-16T07:06:50Z",
-       "grade": "B3"
+       "title": "Alleged conman inserted himself into US-Iran talks",
+       "url": "https://www.ft.com/content/219b5814-aafc-4874-9586-4adc6dd5df82?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-16T20:30:09Z",
+       "grade": "B2"
       },
       {
-       "title": "Iran announces operations to break US naval blockade, Rezaei threatens American warships",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-918364",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-16T08:14:56Z",
-       "grade": "B3"
-      },
-      {
-       "title": "US/Israel-Iran conflict: What UAE residents need to know today (Dec. 16)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-conflict-what-uae-residents-need-to-know-today-dec-16-1.500785338",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-16T07:06:50Z",
+       "title": "Top US Senate Republican sees no path for Iran war restrictions in funding talks",
+       "url": "https://www.al-monitor.com/originals/2026/12/top-us-senate-republican-sees-no-path-iran-war-restrictions-funding-talks",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-16T19:46:36Z",
        "grade": "B3"
       }
      ]
@@ -120,82 +113,82 @@
     "settle": 13
    },
    "proposed": {
-    "base": 49,
-    "esc": 38,
+    "base": 44,
+    "esc": 43,
     "settle": 13
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 49,
-     "note": "Saudi air defences intercepted Houthi missiles and drones fired towards the Riyadh region, while oil exports remained intact, continuing contained attrition.",
+     "prob": 44,
+     "note": "The sinking of a Saudi-linked tanker off Djibouti in the Red Sea and Gulf of Aden heightens regional maritime risk and reduces the likelihood that cross-border attrition remains contained.",
      "refs": [
       {
-       "title": "Coalition: Houthi Cruise Missile Fired at Riyadh Region Intercepted and Destroyed",
-       "url": "https://english.aawsat.com/node/5353277",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-16T08:40:50Z",
+       "title": "UKMTO #250 · Attack · Gulf of Aden",
+       "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-16T17:16:19Z",
+       "grade": "A2"
+      },
+      {
+       "title": "Tanker Sinks With Four Seafarers Missing After Attack in the Red Sea",
+       "url": "https://maritime-executive.com/article/tanker-sinks-after-attack-in-the-red-sea",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-16T19:21:11Z",
        "grade": "B3"
       },
       {
-       "title": "Latest Oil Market News and Analysis for Dec. 16",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-15/latest-oil-market-news-and-analysis-for-dec-16",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-15T23:01:19Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Middle East latest: Saudi air defences intercept Houthi missile fired towards Riyadh",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/16/live-iran-war-houthis-saudi-arabia/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-16T05:07:16Z",
+       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-16T18:57:05Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 38,
-     "note": "Persian Gulf exports remained intact and Suez Canal revenues surged, with no Red Sea export disruption or pipeline outage reported.",
+     "prob": 43,
+     "note": "UKMTO and Lloyd's List report a Saudi-linked tanker sank after an attack off Djibouti with crew members missing, significantly escalating the maritime threat in the Red Sea approach.",
      "refs": [
       {
-       "title": "Latest Oil Market News and Analysis for Dec. 16",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-15/latest-oil-market-news-and-analysis-for-dec-16",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-15T23:01:19Z",
-       "grade": "B2"
+       "title": "UKMTO #250 · Attack · Gulf of Aden",
+       "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-16T17:16:19Z",
+       "grade": "A2"
       },
       {
-       "title": "Suez Canal revenues surge 100.5% in first 15 days of December",
-       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWUxEMU5VenZGX1JSTGdtQ1FFNVJ6SW5JNXV4VnpoNnZJU2xWSUZ1cVV0REdnNnlFS1pSV01SM1M0R0otQkFOUlE5Wk5jaEJIbEdFUzJRd0ROTWtqY2otdlJ4bTBTZk9OdXh3LXZQeENySVMtNEl2RVkzMTdoSlphaDA1MDFPZDBLTENjejdYRzl0MjJiTVFlZXNfcmhISWlVdHo2N2hESEQ2dGRuRTJPbnlIdzRhdw?oc=5",
-       "publisher": "Zawya (via Google News)",
-       "publishedAt": "2026-12-16T06:32:00Z",
+       "title": "Tanker Sinks With Four Seafarers Missing After Attack in the Red Sea",
+       "url": "https://maritime-executive.com/article/tanker-sinks-after-attack-in-the-red-sea",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-16T19:21:11Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-16T18:57:05Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 13,
-     "note": "Houthis claimed attacks on Saudi Arabia and fighting unfolded on Taiz fronts, with no truce announced or in force.",
+     "note": "Reports of renewed projectile attacks and a sunken tanker off Djibouti indicate ongoing hostilities with no indication of an impending truce or halt in cross-border strikes.",
      "refs": [
       {
-       "title": "Yemen's Houthis say launched six attacks on Saudi Arabia",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-16-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-16T03:35:41Z",
-       "grade": "B3"
+       "title": "UKMTO #250 · Attack · Gulf of Aden",
+       "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-16T17:16:19Z",
+       "grade": "A2"
       },
       {
-       "title": "Decisive Battle Against Houthis Unfolds on Taiz Fronts",
-       "url": "https://english.aawsat.com/node/5353121",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-15T19:50:15Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi Arabia intercepts Houthi missile, drone attacks on December 15",
-       "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-houthi-missile-drone-attacks-december-15",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-15T18:46:15Z",
+       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-16T18:57:05Z",
        "grade": "B3"
       }
      ]
