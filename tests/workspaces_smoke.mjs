@@ -35,6 +35,8 @@ try {
       if(width<=760)await page.selectOption('#marketPicker','#markets/'+target);
       else await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
       await page.waitForURL('**/#markets/'+target);
+      // The URL commits before the hashchange handler switches the section; wait for the switch.
+      await page.waitForFunction(t=>document.getElementById('marketNav').closest('.view').dataset.market===t,target);
       assert.equal(await page.isVisible('.futures-board'),false);
       assert.equal(await page.locator('#marketIndices:visible,#marketCommodities:visible,#eventCalendar:visible,#marketFinance:visible,#marketChokepoints:visible').count(),1);
       await page.locator('#'+id+' h2').first().waitFor();
@@ -44,13 +46,20 @@ try {
     }
     await page.goto(new URL('#scenarios',base).href);
     await page.locator('#scCases .case').first().waitFor();
-    const section=page.locator(".view:visible .analysis-nav select");
-    assert.equal(await section.locator("option").count(),7);
-    await section.selectOption("scorecards");
+    const tabs=page.locator(".view:visible .analysis-tabs a");
+    assert.equal(await tabs.count(),3);
+    assert.equal(await page.locator(".view:visible .analysis-nav select").count(),0);
+    assert.equal(await page.locator(".view:visible .analysis-subtabs a").count(),2);
+    await tabs.filter({hasText:"Risk"}).click();
+    await page.waitForURL("**/#theatres");
+    await page.waitForFunction(()=>document.querySelectorAll(".view:not([hidden]) .analysis-subtabs a").length===3);
+    await page.locator(".view:visible .analysis-subtabs a",{hasText:"Countries"}).click();
     await page.waitForURL("**/#scorecards");
+    await page.waitForSelector('[data-view=scorecards]:not([hidden])');
     await fits();
-    await section.selectOption("scenarios");
+    await page.locator(".view:visible .analysis-tabs a",{hasText:"Scenarios"}).click();
     await page.waitForURL("**/#scenarios");
+    await page.waitForSelector('[data-view=scenarios]:not([hidden])');
     await page.click("#scExtraCard summary");
     await page.waitForSelector("#scExtra table");
     await fits();

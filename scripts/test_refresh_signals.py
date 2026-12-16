@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 
-from refresh_signals import ACCOUNTS, collect, regions, snapshot
+from refresh_signals import ACCOUNTS, collect, regions, snapshot, theatres
 
 NOW = datetime(2026, 12, 15, tzinfo=timezone.utc)
 KEY = "unocha.org"
@@ -26,6 +26,24 @@ class Signals(unittest.TestCase):
         with self.assertRaises(ValueError):
             collect(KEY, feed(author={"did": "other", "handle": KEY}), NOW)
         self.assertFalse(collect(KEY, feed(uri="at://other/app.bsky.feed.post/abc"), NOW))
+
+    def test_signals_carry_wire_theatre_keys_next_to_their_region_labels(self):
+        row, = collect(KEY, feed("Hezbollah strikes near Beirut as Iran warns Israel"), NOW)
+        self.assertEqual(row["areas"], ["Iran", "Israel & Palestine", "Levant & Iraq"])
+        self.assertEqual(set(row["theatres"]), {"iran", "levant", "lebanon"})
+        self.assertEqual(theatres("Tankers queue at Hormuz"), ["hormuz"])
+        self.assertEqual(theatres("South Sudan floods"), [])
+        self.assertEqual(theatres("Weather in Brazil"), [])
+
+    def test_retained_signals_gain_theatres_when_a_source_is_down(self):
+        def offline(url):
+            raise TimeoutError
+
+        old_row = dict(source=KEY, title="Floods in Gaza", url="https://bsky.app/x", areas=["Israel & Palestine"],
+                       at=NOW.isoformat())
+        state = snapshot(dict(sources=[], items=[old_row]), NOW, set(), offline)
+        self.assertEqual(state["items"][0]["theatres"], ["levant"])
+        self.assertEqual(state["items"][0]["areas"], ["Israel & Palestine"])
 
     def test_relevance(self):
         self.assertFalse(regions("South Sudan and Gulf of Mexico"))

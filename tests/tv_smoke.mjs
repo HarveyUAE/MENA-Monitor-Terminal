@@ -61,54 +61,10 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   if (!await page.evaluate(() => !!window.MenaTV)) { await page.addScriptTag({ url: 'tv.js' }); await page.waitForTimeout(1500); }
   check(await page.evaluate(() => !!window.MenaTV), `${name}: window.MenaTV present`);
 
-  // Use the public deep link to reveal the optional player.
-  await page.evaluate(() => { location.hash='overview/live-tv'; });
-  await page.waitForSelector('#watchBroadcastCard');
-  await page.waitForTimeout(300);
-  // Card: default AJE, muted YouTube nocookie embed after play.
-  await page.evaluate(() => document.getElementById('watchBroadcastCard')?.scrollIntoView());
-  check(await page.evaluate(() => !document.querySelector('#watchBroadcastCard iframe')), `${name}: no YouTube iframe before play (click to load)`);
-  const own = await page.evaluate(() => document.querySelector('#watchBroadcastCard [data-tv-funding]')?.textContent);
-  check(/Qatar-funded/.test(own || ''), `${name}: AJE card shows "Qatar-funded" (${own})`);
-  await page.click('#watchBroadcastCard [data-tv-cardplay]');
-  await page.waitForTimeout(800);
-  const src = await page.evaluate(() => document.querySelector('#watchBroadcastCard iframe')?.src || '');
-  check(/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?.*mute=1/.test(src), `${name}: card iframe is youtube-nocookie with mute=1 (${src.slice(0, 80)})`);
-  await page.evaluate(() => document.getElementById('watchBroadcastCard').scrollIntoView()); await page.screenshot({ path: `${OUT}${name}-card-playing.png` });
-
-  // Scope switch changes channel.
-  const before = await page.evaluate(() => window.MenaTV.state().channel);
-  await page.click('[data-watch-scope="redsea"]');
-  await page.waitForTimeout(600);
-  const red = await page.evaluate(() => window.MenaTV.state());
-  check(before === 'Al Jazeera English' && red.channel === 'Al Hadath', `${name}: scope Red Sea selects Al Hadath (${before} -> ${red.channel})`);
-  check(await page.evaluate(() => !document.querySelector('#watchBroadcastCard iframe')), `${name}: scope change stops the previous player`);
-  await page.click('[data-watch-scope="sanctions"]');
-  await page.waitForTimeout(400);
-  check(await page.evaluate(() => window.MenaTV.state().channel) === 'Bloomberg TV', `${name}: scope Gulf sanctions selects Bloomberg TV`);
-  const heads = await page.evaluate(() => document.querySelectorAll('#tvCardHeads li').length);
-  check(heads >= 1 && heads <= 3, `${name}: scope headlines shown (${heads})`);
-  await page.click('[data-watch-scope="all"]');
-  await page.waitForTimeout(400);
-
-  // Manual pick turns Follow scope off.
-  // The desk card shows the player and the channel select only; compare buttons, lead story and headlines stay on the wall.
-  check(await page.evaluate(() => ['#tvCardHeads', '#tvCardLead', '#watchBroadcastCard .tv-alts'].every(q => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none'; })), `${name}: desk card hides compare buttons, lead story and headlines`);
-  const alt = await page.evaluate(() => [...document.querySelectorAll('#tvCardSel option')].map(o => o.value).find(v => v !== 'Al Hadath' && v !== window.MenaTV.state().channel));
-  await page.selectOption('#tvCardSel', alt);
-  await page.click('[data-watch-scope="redsea"]');
-  await page.waitForTimeout(300);
-  check(await page.evaluate(() => window.MenaTV.state().channel) !== 'Al Hadath', `${name}: manual pick pauses follow-scope`);
-  await page.evaluate(() => window.MenaTV.setScope('all'));
-  await page.evaluate(() => document.getElementById('watchBroadcastCard').scrollIntoView()); await page.screenshot({ path: `${OUT}${name}-card.png` });
-
-  // Stops when the view is hidden.
-  await page.evaluate(() => window.MenaTV.select('Al Jazeera English'));
-  await page.click('#watchBroadcastCard [data-tv-cardplay]');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => { location.hash = 'tv'; });
-  await page.waitForTimeout(800);
-  check(await page.evaluate(() => !document.querySelector('#watchBroadcastCard iframe')), `${name}: card player stops when the view is hidden`);
+  // The Today player card was retired; Live TV lives under News (#tv), and #overview/live-tv redirects there.
+  await page.evaluate(() => { location.hash = 'overview/live-tv'; });
+  await page.waitForSelector('#tvWallMount .tv-slot');
+  check(await page.evaluate(() => location.hash === '#tv'), `${name}: #overview/live-tv redirects to #tv`);
 
   // Wall + directory.
   check(await page.evaluate(() => document.querySelectorAll('#tvWallMount .tv-slot').length) === 4, `${name}: wall has 4 slots`);

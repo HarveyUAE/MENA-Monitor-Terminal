@@ -13,7 +13,7 @@ try{
     await page.waitForSelector('#feed .item');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
     assert.equal(await page.isVisible('#breadthFilter'),false);
-    assert.equal(await page.locator('[data-view=wires] .section-nav').count(),0);
+    assert.equal(await page.locator('[data-view=wires] .news-nav a').count(),5);
     await page.click('#nfilToggle');
     await page.click('#tickerToggle');
     await page.waitForSelector('#wireTools[open]');

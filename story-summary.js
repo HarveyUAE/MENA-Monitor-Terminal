@@ -74,3 +74,64 @@
   // Start early so the news cards have their summaries when the News view first draws.
   load();
 })();
+
+// AI story cards (data/ai-stories.json, version 3): what happened / why it matters / what to watch, cited.
+// One reader for the Quick read pane and the Full coverage page, plus the one report counter both use.
+(() => {
+  "use strict";
+  let doc = null;
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+  const https = value => {
+    try {
+      const url = new URL(value);
+      return url.protocol==="https:" && !url.username && !url.password ? url.href : "";
+    } catch { return ""; }
+  };
+  const FIELDS = [["what","What happened"],["why","Why it matters"],["watch","What to watch"]];
+  const set = data => {
+    if (data && data.version===3 && data.entries && typeof data.entries==="object" &&
+        (!doc || Date.parse(data.generatedAt)>=Date.parse(doc.generatedAt) || !Number.isFinite(Date.parse(doc.generatedAt)))) doc = data;
+    return doc;
+  };
+  const usable = entry => entry && typeof entry==="object" && Array.isArray(entry.sources) &&
+    FIELDS.every(([key]) => typeof entry[key]?.text==="string" && entry[key].text.trim() && Array.isArray(entry[key].refs));
+  // keys: any identifiers of the story (event key, event id); the first with a usable card wins.
+  const forKey = (...keys) => {
+    for (const key of keys.flat()) {
+      const entry = key && doc?.entries?.[key];
+      if (usable(entry)) return entry;
+    }
+    return null;
+  };
+  const publisherName = value => String(value || "").replace(/\s*\(via Google News\)\s*$/i, "");
+  function block(entry, {heading="AI brief"}={}) {
+    if (!usable(entry)) return "";
+    const byId = new Map(entry.sources.filter(row => row && https(row.url)).map(row => [row.id, row]));
+    const order = [];
+    const cites = refs => [...new Set(refs)].filter(id => byId.has(id)).map(id => {
+      if (!order.includes(id)) order.push(id);
+      const row = byId.get(id), n = order.indexOf(id) + 1;
+      return `<sup><a href="${esc(https(row.url))}" target="_blank" rel="noopener" aria-label="${esc("Source "+n+": "+publisherName(row.publisher))}" title="${esc(publisherName(row.publisher))}">${n}</a></sup>`;
+    }).join("");
+    const lines = FIELDS.map(([key,label]) =>
+      `<p><strong class="ai-story-label">${label}</strong> ${esc(entry[key].text)}${cites(entry[key].refs)}</p>`).join("");
+    const when = Number.isFinite(Date.parse(entry.generatedAt)) ? ` <time datetime="${esc(entry.generatedAt)}">${esc(new Date(entry.generatedAt).toISOString().slice(0,10))}</time>` : "";
+    return `<section class="ai-story" aria-label="${esc(heading)}"><h3 class="ai-story-head">${esc(heading)}<span class="mute"> · AI-assisted${when}</span></h3>${lines}</section>`;
+  }
+  // The shared report count: distinct report URLs that are not primary records, and their distinct outlets.
+  const urlKey = value => String(value || "").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
+  function reportCount(rows) {
+    const urls = new Set(), outlets = new Set();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row || row.label==="official" || row.kind==="official") continue;
+      const key = urlKey(row.url) || row.title;
+      if (!key || urls.has(key)) continue;
+      urls.add(key);
+      const outlet = publisherName(row.source || row.publisher);
+      if (outlet) outlets.add(outlet);
+    }
+    return {reports: urls.size, outlets: outlets.size};
+  }
+  const countText = ({reports, outlets}) => reports ? `${reports} ${reports===1?"report":"reports"}${outlets>1?` from ${outlets} outlets`:""}` : "";
+  window.MenaAiStory = {set, forKey, block, reportCount, countText, peek: () => doc};
+})();
