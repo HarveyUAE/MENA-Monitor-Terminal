@@ -76,7 +76,7 @@ html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4p
  #osRows li{padding:12px}
  html.term .os-tools :is(.btn,input),.os-source button {min-block-size:44px}
 }
-#osHeading {scroll-margin-top:90px}
+#osHeading,.os-side {scroll-margin-top:64px}
 #osJump {display:none}
 @media(max-width:800px){
  #osJump{display:inline-flex;min-height:40px}
@@ -86,4 +86,23 @@ html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4p
  html.term .today-head time {font-size:11px}
  html.term .today-head .today-cta .astra-open {font-size:0}
  html.term .today-head .today-cta .astra-open::before {content:"Sources";font-size:12px}
+}
+.portwatch {padding:12px 14px;font:400 13px/1.4 var(--font-reading);overflow-wrap:anywhere}
+.pw-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.pw-head strong {font-size:15px}
+.pw-head a {color:var(--data)}
+.portwatch p {font-size:12px;color:var(--mute);margin:6px 0 0}
+.portwatch .os-warning {color:var(--amber)}
+html.term .portwatch table {width:100%;min-width:0;border-collapse:collapse;margin:7px 0}
+html.term .portwatch :is(td,th){padding:6px 2px;border-block-end:1px solid var(--line);text-align:right;font:500 12px/1.45 var(--font-reading);font-variant-numeric:tabular-nums;color:var(--ink);white-space:normal;text-transform:none;letter-spacing:0}
+html.term .portwatch th:first-child{text-align:left}
+html.term .portwatch thead th {color:var(--mute)}
+html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
+@media(max-width:800px){
+ .portwatch{padding:10px}
+}
+#cpLadder .ladder {grid-template-columns:1fr 1.5fr 1.4fr 1fr}
+#cpLadder .ladder span {white-space:nowrap}
+@media(max-width:370px){
+ #cpLadder .ladder {grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
 }

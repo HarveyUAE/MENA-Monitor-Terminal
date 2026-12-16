@@ -624,7 +624,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216a">
-<link rel="stylesheet" href="astra.css?v=1">
+<link rel="stylesheet" href="astra.css?v=2">
 </head>
 <body>
 
@@ -993,7 +993,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c7" data-desk="markets"><div class="ch"><h2>Sovereign credit</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
     <div class="card c5" data-desk="markets"><div class="ch"><h2>Aggregates and context</h2></div><ul class="list" id="mkAgg"></ul></div>
     </div></details>
-    <details class="card c12 market-detail" id="marketChokepoints"><summary>Chokepoint evidence</summary><div class="desk-resources"><div class="card" id="chokepointDetails" data-desk="snapshot"><div class="ch"><h2>Port and route status</h2></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
+    <details class="card c12 market-detail" id="marketChokepoints"><summary>Chokepoint evidence</summary><div class="desk-resources"><div class="card" id="chokepointDetails" data-desk="snapshot"><div class="ch"><h2>Port and route status</h2></div><div class="portwatch" data-portwatch></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
 <section class="card risk-hormuz" aria-labelledby="riskHormuzTitle">
       <div class="watch-panel-head"><h2 id="riskHormuzTitle">Hormuz</h2><a class="more" href="#map/24h/shipping/26.3,56.3,5.5">Shipping map</a></div>
       <div class="pad" id="riskHormuz"><p class="mute">Loading corridor assessment…</p></div>
@@ -1040,6 +1040,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <ol id="osRows"></ol>
     </section>
     <aside class="os-side">
+      <section class="card portwatch" data-portwatch aria-label="Shipping trends"></section>
       <section class="card"><h2 id="osHeading" tabindex="-1">Source checks</h2><p id="osHealth"></p><div id="osSources"></div></section>
       <section class="card os-links"><h2>Cross-check the evidence</h2>
         <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch <span>Shipping flows ↗</span></a>
@@ -1407,7 +1408,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261215m"></script>
 <script src="start-view.js?v=6" defer onerror="this.remove()"></script>
-<script src="signals.js?v=1" defer></script>
+<script src="signals.js?v=2" defer></script>
 <script src="mobile-nav.js?v=2" defer onerror="this.remove()"></script>
 
 <script>
@@ -1722,7 +1723,10 @@ const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" titl
 /* ---------- overview ---------- */
 function renderSignals(){const s=arr(snap?.signals).slice(0,4);$("signals").innerHTML=s.length?s.map((x,i)=>{const n=Math.max(1,Math.min(5,Number(x.level)||3));return `<li><button class="sig" data-url="${esc(safeUrl(x.url)||"")}" data-title="${esc(x.text)}"><span class="lv" style="background:${RC[n]};color:${RI[n]}" aria-label="Level ${n}">${n}</span><span>${esc(x.text)}</span></button></li>`}).join(""):`<li class="empty">No signals yet.</li>`}
 function sparkSvg(pts,tone,kid){const P=arr(pts).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[null,Number(p?.v)]).filter(p=>isFinite(p[1]));if(P.length<2)return `<div class="spark"></div>`;const ts=P.map((p,i)=>{const d=new Date(String(p[0]).length===7?p[0]+"-15":p[0]).getTime();return isFinite(d)?d:i});const t0=Math.min(...ts),t1=Math.max(...ts)||1;const v=P.map(p=>p[1]);const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const xy=P.map((p,i)=>[t1>t0?((ts[i]-t0)/(t1-t0))*100:(i/(P.length-1))*100,26-((p[1]-mn)/r)*22]);const d=xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");const c=tone==="bad"?"var(--bad)":tone==="good"?"var(--good)":"var(--data)";const ann=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(kid)).map(a=>new Date(a.d).getTime()).filter(t=>t>=t0&&t<=t1&&t1>t0).slice(0,3).map(t=>`<line x1="${((t-t0)/(t1-t0)*100).toFixed(1)}" x2="${((t-t0)/(t1-t0)*100).toFixed(1)}" y1="0" y2="30" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join("");return `<svg class="spark" viewBox="0 -2 100 32" preserveAspectRatio="none" aria-hidden="true">${ann}<path d="${d} L100 30 L0 30Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-const KSHORT={brent:"Brent spot",hormuz:"Hormuz transits",strikes:"Tankers struck",warrisk:"War-risk premium",jkm:"Asia LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
+const KSHORT={brent:"Brent spot",hormuz:"Hormuz tanker transits",strikes:"Tankers struck",warrisk:"War-risk premium",jkm:"Asia LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
+function marketLabel(x,labels=MK_LAB){
+  return x.id==="hormuz"&&x.label?x.label:labels[x.id]||x.label;
+}
 const BANKORD=['brent','warrisk','egp','jkm','hormuz','strikes','gccgdp','irr'];
 function marketTiming(x){
   const observed=x.observedAt||x.quoteDate||x.asOf||x.date;
@@ -1798,7 +1802,7 @@ function renderWatchMarkets(kpis){
   const obsDate=x=>{const d=deskMark(x)?.date||x.observedAt||x.quoteDate||x.asOf||x.date||arr(x.spark).map(p=>Array.isArray(p)?p[0]:p?.date).filter(Boolean).sort().at(-1);return d};
   const stl=x=>window.MenaProv?MenaProv.stale("markets",obsDate(x)):"fresh";
   el.innerHTML=rows.length?rows.map(x=>`<li><button type="button" data-kpi="${esc(x.id)}" data-stale="${stl(x)}" title="${esc(x.label+" · "+(x.source||"")+" · "+marketTiming(x))}">
-    <span>${esc(KSHORT[x.id])}</span><strong>${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
+    <span>${esc(marketLabel(x,KSHORT))}</span><strong>${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
     <small class="watch-observed">${(f=>esc([f.obsText?"Observed "+f.obsText:marketTiming(x),f.source,f.lagShort].filter(Boolean).join(" · ")))(mkFacts(x))}</small></button></li>`).join(""):'<li class="empty">No indicators available.</li>';
 }
 
@@ -1845,7 +1849,7 @@ function renderPulse(){
 const MK_IDS=["jkm","hormuz","strikes","egp","irr"];
 /* An older date on a slow series is its normal publishing rhythm, not a fault; say which. */
 const MK_CADENCE={jkm:"weekly survey",hormuz:"counted monthly",strikes:"counted monthly",egp:"latest published",irr:"latest published"};
-const MK_LAB={jkm:"Asia LNG (JKM)",hormuz:"Hormuz transits",strikes:"Tankers struck",egp:"EGP per USD",irr:"Iran rial (open)"};
+const MK_LAB={jkm:"Asia LNG (JKM)",hormuz:"Hormuz tanker transits",strikes:"Tankers struck",egp:"EGP per USD",irr:"Iran rial (open)"};
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 let mkArmed=false,mkVisible=false;
 function renderTodayMarkets(){
@@ -1857,7 +1861,7 @@ function renderTodayMarkets(){
   tape.hidden=!indicators.length&&!liveBrentNow()&&!brentRef();tape.removeAttribute("aria-busy");
   $("tapeRest").innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
-    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(MK_LAB[x.id]||x.label)}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
+    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
   }).join("");
   }
   const el=$("todayMk");if(!el)return;
@@ -1872,8 +1876,8 @@ function renderTodayMarkets(){
     const stl=window.MenaProv?MenaProv.stale("markets",String(x.observedAt||x.quoteDate||last?.[0]||"")):"fresh";
     const range=pts.length>=3?`, ${pts.length} readings from ${ptDate(pts[0][0])} to ${ptDate(last[0])}`:"";
     const cl=ch==null?"No earlier reading to compare":`${glyph} ${Math.abs(ch)<10?Math.abs(ch).toFixed(1):Math.round(Math.abs(ch))}% ${f.baseline}`;
-    return `<li><button type="button" class="mk-tile" data-kpi="${esc(x.id)}" data-stale="${stl}" aria-label="${esc(`${MK_LAB[x.id]||x.label}: ${x.value} ${x.unit||""}. ${cl}. ${basis}${range}. ${f.lag}Open chart.`)}" title="${esc([basis,f.fullSource!==f.source?f.fullSource:"",f.lag].filter(Boolean).join(" · "))}">
-      <span class="lab">${esc(MK_LAB[x.id]||x.label)}</span><strong class="num">${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
+    return `<li><button type="button" class="mk-tile" data-kpi="${esc(x.id)}" data-stale="${stl}" aria-label="${esc(`${marketLabel(x)}: ${x.value} ${x.unit||""}. ${cl}. ${basis}${range}. ${f.lag}Open chart.`)}" title="${esc([basis,f.fullSource!==f.source?f.fullSource:"",f.lag].filter(Boolean).join(" · "))}">
+      <span class="lab">${esc(marketLabel(x))}</span><strong class="num">${esc(x.value)} <small>${esc(x.unit||"")}</small></strong>
       ${pts.length>=3?sparkSvg(pts,"neutral",x.id):'<span class="spark spark-na" aria-hidden="true"></span>'}
       <small class="mk-chg">${esc(cl)}</small>
       <small class="mk-basis">${esc(basis)}</small>${f.behind?`<small class="mk-lag">${esc(f.lag)}</small>`:""}</button></li>`}).join(""):'<li class="empty">No indicators available.</li>';

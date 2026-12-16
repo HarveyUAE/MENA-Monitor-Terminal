@@ -22,12 +22,16 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     let down=true;
+    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
     await page.route('**/data/signals.json*',r=>down?r.abort():r.fulfill({json:snapshot}));
     await page.goto(new URL('#signals',base).href);
     await page.click('#osHealth button',{trial:true});
     down=false;
     await page.click('#osHealth button');
     await page.waitForSelector('#osRows li');
+    await page.waitForSelector(".os-side .portwatch tbody tr");
+    assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
+    assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
     const count=async n=>assert.equal(await page.locator('#osRows li').count(),n);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await count(2);
@@ -55,6 +59,9 @@ try {
     await page.waitForSelector('#feed .item');
     await page.click('[data-view=wires] a[href="#signals"]');
     await count(2);
+    await page.goto(new URL("#markets/chokepoints",base).href);
+    await page.waitForSelector("#chokepointDetails .portwatch tbody tr");
+    await fits();
     await page.goto(new URL('#overview',base).href);
     await page.waitForSelector('.astra-lens a');
     await fits();

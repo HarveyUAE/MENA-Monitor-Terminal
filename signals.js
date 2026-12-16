@@ -135,7 +135,7 @@
   };
   byId("osJump").onclick = () => {
     byId("osHeading").focus({preventScroll:true});
-    byId("osHeading").scrollIntoView({block:"start"});
+    document.querySelector(".os-side").scrollIntoView({block:"start"});
   };
   search.oninput = () => update("q",search.value);
   area.onchange = () => update("area",area.value);
@@ -148,4 +148,63 @@
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) load(); });
   setInterval(()=>{ if(!document.hidden) load(); },300000);
   load();
+})();
+
+// IMF PortWatch counts are a separate series from the desk's tanker estimates.
+(() => {
+  const mounts = document.querySelectorAll("[data-portwatch]");
+  const markets = document.getElementById("marketChokepoints");
+  const date = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const day = 86400000;
+  let loading = false, last = 0;
+  function paint(mount, data) {
+    const end = Date.parse(data?.through);
+    mount.innerHTML = '<div class="pw-head"><strong>Weekly ship transits</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
+    const note = text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      mount.append(p);
+      return p;
+    };
+    if (!Number.isFinite(end) || !data?.rows?.length || end > Date.now()) {
+      note("Transit data unavailable. Check IMF PortWatch.");
+      return;
+    }
+    const delayed = !data.ok || Date.now()-Date.parse(data.checked)>3*3600000 || Date.now()-end>10*day;
+    const range = note((delayed?"Last available · ":"")+"7 days to "+date.format(end)+" vs prior week");
+    if (delayed) range.className = "os-warning";
+    const table = document.createElement("table");
+    table.setAttribute("aria-label","Estimated weekly ship transits");
+    table.innerHTML = "<thead><tr><th>Passage</th><th>Prior</th><th>Latest</th><th>Change</th></tr></thead>";
+    const body = table.createTBody();
+    for (const {name,prior,current} of data.rows) {
+      if (![prior,current].every(v=>Number.isSafeInteger(v)&&v>=0)) continue;
+      const tr = body.insertRow();
+      const change = prior ? ((current-prior)*100/prior).toFixed(1) : null;
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = name.replace(/^Strait of | Strait$| Canal$/g,"");
+      tr.append(label);
+      tr.insertCell().textContent = prior;
+      tr.insertCell().textContent = current;
+      tr.insertCell().textContent = change===null ? "—" : (change>0?"+":"")+change+"%";
+    }
+    mount.append(table);
+    note("AIS estimates can miss ships. Tanker-only daily figures use a different method.");
+  }
+  async function refresh(){
+    if(loading || document.hidden || Date.now()-last<300000 ||
+       ![...mounts].some(m=>!m.closest("[hidden]") && (!markets.contains(m)||markets.open)))return;
+    loading = true;
+    try {
+      const data = await window.menaSiteJson("data/portwatch.json");
+      for(const mount of mounts)paint(mount,data);
+      if(data)last=Date.now();
+    }finally{loading=false}
+  }
+  markets.addEventListener("toggle",refresh);
+  document.addEventListener("mena:view",refresh);
+  document.addEventListener("visibilitychange",refresh);
+  setInterval(refresh,300000);
+  refresh();
 })();
