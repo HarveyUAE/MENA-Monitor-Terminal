@@ -378,6 +378,7 @@
       return '<p class="story-nosummary">No summary is available for this report.</p>';
     }
     window.MenaBriefings.summaryBlock = summaryBlock;
+    let curatedView = false;
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
       rendered={model,hash};
@@ -412,9 +413,9 @@
       body.innerHTML=`<article class="card event-paper story-view">
         <div class="event-clocks story-meta story-byline">${publisher?`<strong>${esc(publisher)}</strong>`:""}${model.clocks || timeTag(model)}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${reach}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
         <section class="event-block event-lead story-lead">
-          ${model.aiKeys?window.MenaAiStory?.block(window.MenaAiStory.forKey(model.aiKeys))||"":""}
           ${model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead)}
           ${model.analysis||""}
+          ${model.aiKeys&&!curatedView?window.MenaAiStory?.block(window.MenaAiStory.forKey(model.aiKeys))||"":""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}
@@ -523,6 +524,7 @@
         const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire(),
           window.MenaStorySummary?.load().catch(()=>null)]);
         const published = Array.isArray(feed?.items) ? feed.items : [];
+        curatedView = Boolean(curatedOnly || feed?.curatedOnly);
         if (route.kind==="legacy") {
           const event=feed?.events?.find(row=>row.key===route.id||row.eventId===route.id||row.aliases?.includes(route.id));
           const archived=event?null:await getArchive("wire");

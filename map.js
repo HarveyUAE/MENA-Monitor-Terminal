@@ -27,6 +27,8 @@
   // HOME is only the centre/zoom used to draw the static SVG fallback; the live map always fits MENA_BOUNDS.
   const HOME = {center:[26, 25], zoom:3.1};
   const MENA_BOUNDS = [[-17.5, 12], [63.5, 42]];
+  // The default frame is the Gulf/Levant core. Whole region (above) and the Maghreb jump still reach the west.
+  const DEFAULT_BOUNDS = [[30, 12], [60, 38]];
   // The Today card opens on the Gulf-weighted frame (Levant, Egypt and the Red Sea to Oman and Iran) so the UAE and Oman are not cropped.
   // The whole region stays one step away: Explore map opens the full map, whose Reset and "Whole region" jump use MENA_BOUNDS.
   const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
@@ -147,7 +149,7 @@
   const state = {globe:(() => { try { return localStorage.getItem("menaMapGlobe") === "1"; } catch { return false; } })(), window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
   // Which worker features are configured, from WORKER/health (null until known; null/failed hides the worker layers).
   let features = null, healthPromise = null;
-  let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false, restoredLayers = false;
+  let fitTarget = DEFAULT_BOUNDS, userMoved = false, airLoading = false, restoredLayers = false;
   const STORE_KEY = "menaWatchMap";
   const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
   const available = id => {
@@ -945,7 +947,8 @@
     if (ps && ps.value !== (state.preset || "custom")) ps.value = state.preset || "custom";
     $("mapInView")?.setAttribute("aria-pressed", String(state.inView));
     const activeCount = [...state.layers].filter(available).length;
-    setText($("mapLayerCount"), String(activeCount));
+    // Country-risk shading is the backdrop, not a listed layer, so the count is the same on Today and Map.
+    setText($("mapLayerCount"), String([...state.layers].filter(id => available(id) && id !== "risk").length));
     setText($("mapSelection"), (PRESET_LABELS[state.preset] || "Custom") + " · " + activeCount + " selected");
     updateStatus();
     renderHighlightLinks();
@@ -1020,7 +1023,13 @@
   function renderList() {
     // Official records and emergency notices lead; other developments are chronological.
     const rank = i => i.status === "official" || i.layer === "aircraft-emg" ? 2 : i.layer === "aircraft-mil" ? 0 : 1;
-    const items = visibleItems().sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
+    // One row per event: the same headline at the same place (a wire group and its maritime record, say) is listed once.
+    const seen = new Set();
+    const items = visibleItems().sort((a, b) => rank(b) - rank(a) || b.time - a.time).filter(i => {
+      const key = (i.event || "") && seen.has("e" + i.event) ? "dup" : String(i.title || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      if (key === "dup" || seen.has(key)) return false;
+      seen.add(key); if (i.event) seen.add("e" + i.event); return true;
+    }).slice(0, 150);
     const html = items.length ? items.map(i => {
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);
@@ -1091,7 +1100,7 @@
   }
   function resetView(animate = true) {
     userMoved = false; state.view = null;
-    fitTarget = compact() ? compactView().bounds : MENA_BOUNDS;
+    fitTarget = compact() ? compactView().bounds : DEFAULT_BOUNDS;
     if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
@@ -1467,7 +1476,7 @@
       listHtml = "";
       state.view = null; userMoved = false;
       if (compact()) applyWatchFilter(true);
-      else fitTarget = MENA_BOUNDS;
+      else fitTarget = DEFAULT_BOUNDS;
     }
     // Plain scrolling is only gated behind Ctrl on the compact card, where the page must stay scrollable.
     try { map?.cooperativeGestures?.[compact() ? "enable" : "disable"](); } catch {}

@@ -4,7 +4,7 @@
   const KEY = "menaFollowing";
   const topics = {
     hormuz: {name:"Strait of Hormuz", detail:"Vessel incidents, passage and maritime advisories."},
-    redsea: {name:"Red Sea and Suez", detail:"Shipping incidents, disruption and rerouting."},
+    redsea: {name:"Red Sea and the Houthis", detail:"Shipping incidents, disruption and rerouting."},
     sanctions: {name:"Gulf sanctions", detail:"Designations and restrictions affecting the Gulf."},
   };
   const eventLink = /^#event\/(?:situation\/[a-f0-9]{20}|wire\/https%3A%2F%2F[^/]{1,5990})$/i;

@@ -68,8 +68,9 @@ html.term:root .ib {
 html.term:root :is(.pill, .flag, .convb, .dchip, .rev, .ex-chip, .grade, .impl-cc, .tag, .label.chip) {
   display: inline-flex; align-items: center; min-height: 0; min-block-size: 0; padding: 0 var(--s-1);
   border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--mute);
-  font: var(--fw-3) var(--fs-1)/1.45 var(--font-num); letter-spacing: 0; text-transform: none; white-space: nowrap;
+  font: var(--fw-3) var(--fs-1)/1.45 var(--font-ui); letter-spacing: 0; text-transform: none; white-space: nowrap;
 }
+html.term:root :is(.grade, .pill .num, .flag .num, .ex-chip .num) { font-family: var(--font-num); }
 html.term:root :is(.pill.on, .pill.seen, .pill.watch, .pill.strain, .pill.holding, .pill.ok) { background: transparent; }
 html.term:root :is(.lv, .chg-sev) { border-radius: var(--radius); min-width: 20px; min-block-size: 18px; padding: 0 var(--s-1); font: var(--fw-3) var(--fs-2)/18px var(--font-num); }
 /* Evidence lines are sentences, so they are plain muted text */
@@ -196,3 +197,112 @@ html.term .today-outlook{padding:8px 12px}
 @media (min-width:901px){html.term .today-first #overviewMapMount:empty{block-size:calc(clamp(300px,39vh,430px) + 32px);min-block-size:0}}
 @media (max-width:760px){html.term .today-strip{grid-template-columns:minmax(0,1fr)}html.term .today-strip .ts-method{display:none}}
 html.term .workspace-head:has(> .news-nav) > .workspace-title{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Open sources: dense rows, calm source checks ---------- */
+html.term:root #osRows li { padding: var(--s-2) var(--s-3); display: grid; gap: 2px; }
+html.term:root #osRows p { margin: 0; font: var(--fw-2) var(--fs-3)/var(--lh-1) var(--font-ui); max-width: none; }
+html.term:root .os-meta { gap: 0 var(--s-2); flex-wrap: nowrap; overflow: hidden; white-space: nowrap; font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute); }
+html.term:root .os-meta strong { color: var(--mute); font-weight: var(--fw-2); }
+html.term:root .os-meta time { margin-left: 0; order: 0; font-family: var(--font-num); }
+html.term:root .os-meta .os-area { overflow: hidden; text-overflow: ellipsis; }
+html.term:root .os-grid .os-policy { margin: var(--s-1) var(--s-3) var(--s-2); font-size: var(--fs-2); }
+html.term:root .os-info { padding: var(--s-2) var(--s-3) 0; font-weight: var(--fw-2); }
+html.term:root .os-checks summary { cursor: pointer; padding: var(--s-2) var(--s-3); font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute); list-style: none; }
+html.term:root .os-checks summary #osHeading { font-weight: var(--fw-2); color: var(--ink); }
+html.term:root .os-grid #osHealth { margin: 0; font-size: var(--fs-2); }
+html.term:root .os-side h2 { font: var(--fw-3) var(--fs-1)/1 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
+html.term:root .news-desk #newsCount { font-family: var(--font-ui); }
+
+/* ---------- Story pane header: eyebrow, title, Close at the top right ---------- */
+html.term:root .desk-dialog.drawer > .overlay-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--s-1) var(--s-3);
+  min-height: 0; min-block-size: 0; padding: var(--s-3) var(--s-4) var(--s-2);
+}
+html.term:root .desk-dialog.drawer .overlay-title { display: block; grid-column: 1; grid-row: 1; }
+html.term:root .desk-dialog.drawer .overlay-actions { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; display: flex; gap: var(--s-2); }
+html.term:root .desk-dialog.drawer #drKind { display: block; margin: 0 0 var(--s-1); font: var(--fw-3) var(--fs-1)/var(--lh-1) var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
+html.term:root .desk-dialog.drawer .overlay-head .overlay-title #drTitle { grid-column: auto; min-block-size: 0; font: var(--fw-3) var(--fs-4)/var(--lh-1) var(--font-ui); padding: 0; }
+@media (min-width: 761px) {
+  html.term:root .desk-dialog.drawer { inset-block-end: auto; block-size: auto; max-block-size: 100dvh; display: flex; flex-direction: column; }
+  html.term:root .desk-dialog.drawer > .overlay-body { flex: 0 1 auto; min-block-size: 0; overflow: auto; }
+}
+html.term:root .story-reader .story-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
+@media (max-width: 760px) {
+  html.term:root .story-reader .story-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--s-1); }
+  html.term:root .story-reader .story-actions > * { flex: 0 0 auto; grid-column: auto; width: auto; }
+  html.term:root .story-reader .story-actions .btn, html.term:root .story-reader .story-actions .story-more > summary { width: auto; }
+  html.term:root .story-reader .story-actions .btn { min-height: 32px; min-block-size: 32px; padding-inline: var(--s-2); }
+  html.term:root .story-reader .story-actions .btn:not(.pri), html.term:root .story-reader .story-actions summary.btn { border-color: transparent; color: var(--data); background: none; }
+}
+
+/* ---------- Map overlays: opaque panel behind every control that sits on the map ---------- */
+html.term:root :is(#mapHome, .map-stage .btn, .watch-map .map-stage .btn, .map-proj) {
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: none;
+}
+html.term:root .map-proj { padding: 2px; gap: 2px; }
+html.term:root .map-proj button { background: transparent; color: var(--ink); border: 0; border-radius: var(--radius); font: var(--fw-3) var(--fs-1)/1 var(--font-num); }
+html.term:root .map-proj button.on { background: var(--data); color: var(--onData); }
+html.term:root .map-proj button:focus-visible { outline-color: var(--data); }
+html.term:root :is(#mapHome:hover, .map-stage .btn:hover) { background: var(--panel2); }
+/* Today's map: Reset view sits bottom-left, clear of the panel head; the key is one scrolling line */
+html.term:root .watch-map #mapHome, html.term:root #overviewMapMount #mapHome { top: auto; bottom: 28px; left: 8px; }
+html.term:root .today-map-filter .map-key {
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; gap: 0 var(--s-3);
+  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+html.term:root .today-map-filter .map-key li { flex: 0 0 auto; }
+html.term:root .watch-scopes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html.term:root .watch-scopes .btn { flex: 0 0 auto; }
+
+/* ---------- One tab style: underline tabs, left-aligned ---------- */
+html.term:root :is(.following-nav, #scPick, #marketNav, .analysis-tabs, .news-nav) {
+  display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 0 var(--s-1); margin-block: 0;
+  border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+}
+@media (min-width: 901px) { html.term:root :is(.following-nav, #scPick, #marketNav, .analysis-tabs, .news-nav) { -webkit-mask-image: none; mask-image: none; } }
+html.term:root :is(.following-nav, #scPick) .btn {
+  flex: 0 0 auto; min-height: 30px; min-block-size: 30px; padding: 0 var(--s-3); border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; background: none; color: var(--mute);
+}
+html.term:root :is(.following-nav, #scPick) .btn:hover { color: var(--ink); background: none; }
+html.term:root :is(.following-nav, #scPick) .btn:is([aria-current="page"], [aria-pressed="true"]) { color: var(--ink); border-bottom-color: var(--ink); background: none; }
+html.term:root :is(.analysis-tabs, .news-nav, #marketNav) a { flex: 0 0 auto; }
+
+/* ---------- Overflow menu: one primary action in view, the rest behind a ⋯ ---------- */
+html.term:root details.more-menu { position: relative; display: inline-block; }
+html.term:root details.more-menu > summary { list-style: none; min-width: 28px; }
+html.term:root details.more-menu > summary::-webkit-details-marker { display: none; }
+html.term:root details.more-menu .more-menu-list {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 2px); z-index: 30; display: grid; gap: var(--s-1); min-width: 10rem; padding: var(--s-1);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 4px 16px rgb(0 0 0 / .25);
+}
+html.term:root details.more-menu .more-menu-list .btn { justify-content: flex-start; border-color: transparent; }
+html.term:root .chg-actions { display: inline-flex; align-items: center; gap: var(--s-1); }
+
+/* ---------- More menu: one clean list, then Display, then one clock row ---------- */
+html.term:root .terminal-menu .rail { flex-direction: column; gap: var(--s-1); width: min(300px, calc(100vw - 24px)); padding: var(--s-2); overflow: auto; }
+html.term:root .terminal-menu .nav, html.term:root .terminal-menu .menu-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; }
+html.term:root .terminal-menu :is(.nav a, .menu-list a, .menu-list button) {
+  display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 28px; padding: 0 var(--s-2); border: 0; border-radius: var(--radius);
+  background: none; color: var(--ink); font: var(--fw-2) var(--fs-3)/var(--lh-1) var(--font-ui); text-align: start; text-decoration: none; cursor: pointer;
+}
+html.term:root .terminal-menu :is(.nav a, .menu-list a, .menu-list button):hover { background: var(--panel2); color: var(--data); }
+html.term:root .terminal-menu #openKbd { margin: 0; align-self: auto; }
+html.term:root .terminal-menu .dispBox { margin: var(--s-1) 0 0; padding: var(--s-2) var(--s-2) 0; border-top: 1px solid var(--line); display: grid; gap: var(--s-2); }
+html.term:root .terminal-menu .menu-head { margin: 0; font: var(--fw-3) var(--fs-1)/1 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
+html.term:root .terminal-menu .themeT { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; font: var(--fw-2) var(--fs-2)/1 var(--font-ui); }
+html.term:root .terminal-menu .themeT > span { flex: 0 0 3.6rem; color: var(--mute); }
+html.term:root .terminal-menu .themeT button {
+  flex: 1 1 0; min-height: 24px; padding: 0 var(--s-1); border: 1px solid var(--line); margin-inline-start: -1px; border-radius: 0; background: none;
+  font: var(--fw-2) var(--fs-2)/1 var(--font-ui); color: var(--mute); cursor: pointer;
+}
+html.term:root .terminal-menu .themeT button[aria-pressed="true"] { background: color-mix(in srgb, var(--data) 14%, transparent); color: var(--data); border-color: var(--data); position: relative; }
+html.term:root .terminal-menu .clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-4); margin-top: var(--s-1); padding: var(--s-2) var(--s-2) 0; border: 0; border-top: 1px solid var(--line); }
+html.term:root .terminal-menu .clock > div { display: flex; gap: var(--s-2); align-items: baseline; }
+html.term:root .terminal-menu .clock b { font: var(--fw-3) var(--fs-3)/1 var(--font-num); }
+html.term:root .terminal-menu .tz-line { flex: 1 0 100%; margin: var(--s-1) 0 0; font: var(--fw-1) var(--fs-1)/var(--lh-1) var(--font-ui); color: var(--mute); }
+html.term:root .terminal-menu .tz-line span { font-family: var(--font-num); }
+html.term:root .ex-key { margin: 0; padding: var(--s-2) var(--s-3); font: var(--fw-1) var(--fs-2)/var(--lh-2) var(--font-ui); }
+html.term:root .ex-key b { font-family: var(--font-num); color: var(--ink); }
+@media (max-width: 760px) { html.term:root .os-meta { flex-wrap: wrap; white-space: normal; } }

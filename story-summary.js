@@ -95,11 +95,30 @@
   };
   const usable = entry => entry && typeof entry==="object" && Array.isArray(entry.sources) &&
     FIELDS.every(([key]) => typeof entry[key]?.text==="string" && entry[key].text.trim() && Array.isArray(entry[key].refs));
-  // keys: any identifiers of the story (event key, event id); the first with a usable card wins.
+  // The site feed (for held-story and evidence checks) is supplied by the page; without it only the age check applies.
+  let feedOf = () => null;
+  const AI_MAX_AGE = 12 * 36e5;
+  const sameUrl = (a, b) => String(a || "").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase() === String(b || "").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
+  // A card is current only if it is under 12 hours old, cites only reports still in the feed event, and matches the event's evidence version.
+  const current = (entry, keys) => {
+    const made = Date.parse(entry.generatedAt || doc?.generatedAt);
+    if (Number.isFinite(made) && Date.now() - made > AI_MAX_AGE) return false;
+    const feed = feedOf();
+    const events = Array.isArray(feed?.events) ? feed.events : [];
+    if (!events.length || !Array.isArray(feed?.items)) return true;
+    const event = events.find(row => keys.some(key => key && (row.key === key || row.eventId === key || (Array.isArray(row.aliases) && row.aliases.includes(key)))));
+    if (!event) return false;
+    if (event.evidenceVersion && entry.evidenceVersion && event.evidenceVersion !== entry.evidenceVersion) return false;
+    if (event.evidenceVersion && !entry.evidenceVersion) return false;
+    const urls = feed.items.filter(row => row.eventKey === event.key || (event.eventId && row.eventId === event.eventId)).map(row => row.url);
+    return entry.sources.every(source => urls.some(url => sameUrl(url, source.url)));
+  };
+  // keys: any identifiers of the story (event key, event id); the first with a usable, current card wins.
   const forKey = (...keys) => {
-    for (const key of keys.flat()) {
+    const list = keys.flat();
+    for (const key of list) {
       const entry = key && doc?.entries?.[key];
-      if (usable(entry)) return entry;
+      if (usable(entry) && current(entry, list)) return entry;
     }
     return null;
   };
@@ -133,5 +152,5 @@
     return {reports: urls.size, outlets: outlets.size};
   }
   const countText = ({reports, outlets}) => reports ? `${reports} ${reports===1?"report":"reports"}${outlets>1?` from ${outlets} outlets`:""}` : "";
-  window.MenaAiStory = {set, forKey, block, reportCount, countText, peek: () => doc};
+  window.MenaAiStory = {set, forKey, setFeed: fn => { feedOf = typeof fn === "function" ? fn : () => null; }, block, reportCount, countText, peek: () => doc};
 })();

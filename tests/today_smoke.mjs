@@ -103,7 +103,8 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(await page.locator('.map-bar').evaluate(bar => bar.scrollWidth <= bar.clientWidth + 1), `${name}: map toolbar fits its container`);
     check(await page.locator('#mapLayerToggle').getAttribute('aria-expanded') === 'false', `${name}: map initially leaves layers collapsed`);
     await page.locator('#mapLayerToggle').click();
-    const layer = page.locator('#mapLayers [data-map-layer]').first();
+    // The count leaves out country-risk shading, so toggle a listed layer.
+    const layer = page.locator('#mapLayers [data-map-layer]:not([data-map-layer="risk"])').first();
     const before = await page.locator('#mapLayerCount').innerText();
     await layer.click();
     check(await page.locator('#mapLayerCount').innerText() !== before, `${name}: layer count updates`);
@@ -140,10 +141,10 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(await page.locator('#feed .meta a.publisher-link').first().evaluate(publisherReady),
       name + ' briefing links directly to publisher alongside internal headline');
     await page.click('#newsHeadlineMode');
-    check(await page.locator('#feed a.t.publisher-link').first().evaluate(publisherReady),
-      name + ' live headlines open original reports');
-    check(await page.locator('#feed a.wire-full[href^="#event/"]').first().isVisible(),
-      name + ' live reports retain full coverage');
+    check(await page.locator('#feed .meta a.publisher-link').first().evaluate(publisherReady),
+      name + ' live headlines link to the original publisher');
+    check(await page.locator('#feed > .item a.t[href^="#event/"]').first().isVisible(),
+      name + ' live reports keep a full coverage route through the headline');
     await page.click('#newsBriefingMode');
     if (!mobile) {
       await page.screenshot({ path: OUT + 'wires-desktop.png' });

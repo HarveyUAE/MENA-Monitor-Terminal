@@ -127,10 +127,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       return small && before ? small.getBoundingClientRect().left - before.getBoundingClientRect().right : null;
     });
     if (brentGap !== null) check(brentGap >= 4, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
-    check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
+    check(ST.brentCount === 1 && ST.tape?.includes((liveQuote ? bz.price : obsValue).toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     await page.locator('#ranges .row').first().waitFor();
-    await page.waitForFunction(v => [...document.querySelectorAll('#ranges .row')].some(r => /Brent/.test(r.textContent) && r.textContent.includes(v)), obsValue.toFixed(2));
+    await page.waitForFunction(v => [...document.querySelectorAll('#ranges .row')].some(r => /Brent/.test(r.textContent) && r.textContent.includes(v)), (liveQuote ? bz.price : obsValue).toFixed(2));
     check(true, `${name}: scenario ranges Brent "now" is the same figure`);
     const casesTop = await page.evaluate(() => ({ words: [...document.querySelectorAll('#scCases .pp-w')].map(e => e.textContent), small: [...document.querySelectorAll('#scCases .pp-pct')].map(e => e.textContent) }));
     check(casesTop.words.length >= 3 && casesTop.words.every(w => /chance|likely|certain|Unlikely/i.test(w)) && casesTop.small.every(p => /%$/.test(p)), `${name}: Scenarios leads with the ICD 203 word, number second (${casesTop.words})`);

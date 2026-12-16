@@ -197,7 +197,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 {
   /* The site shows one Brent figure, the commodities series, so the alert is driven from that. */
   let brent = 91;
-  const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const o = d.series.find(x => x.id === 'brent').observations; o[o.length - 1][1] = brent; return d; } } });
+  const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const o = d.series.find(x => x.id === 'brent').observations; o[o.length - 1][1] = brent; return d; }, '/data/market-quotes.json': () => { const d = readJson('data/market-quotes.json'); if (d.BZ) d.BZ.price = brent; return d; } } });
   await ctx.addInitScript(() => {
     class N { constructor(title, o) { const a = JSON.parse(localStorage.getItem('__notes') || '[]'); a.push(o && o.body); localStorage.setItem('__notes', JSON.stringify(a)); } static requestPermission() { return Promise.resolve('granted'); } }
     N.permission = 'granted';

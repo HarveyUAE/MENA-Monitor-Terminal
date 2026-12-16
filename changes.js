@@ -584,9 +584,11 @@
   function actionsHtml() {
     const disabled = S.cur ? "" : " disabled";
     return `<span class="chg-actions">
-        <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
-        <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
         <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
+        <details class="more-menu"><summary class="btn sm" aria-label="More change log actions">⋯</summary><div class="more-menu-list">
+          <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
+          <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
+        </div></details>
       </span>`;
   }
 
@@ -680,11 +682,11 @@
       rows.push(...hits.wire.slice(0,8).map(wireRow));
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
         <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
-        ${initial ? '<p class="chg-note">Nothing followed yet. <a href="#following">Choose topics to follow</a></p>' : ""}
+        ${initial ? '<p class="chg-note mute"><a href="#following">Follow Hormuz, Red Sea or Gulf sanctions →</a></p>' : ""}
         ${chips ? `<ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>` : ""}
         ${initial ? "" : !S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${hits.wire.length > 8 ? `<p class="chg-note">${hits.wire.length - 8} more wire matches in the last 72h. <a href="#wires">Open the wire</a>.</p>` : ""}` :
           '<p class="chg-empty">No matching updates in the last 72 hours.</p>'}
-        ${alertBlock(S.cur?.alerts || [])}`;
+        ${alertBlock(S.cur?.alerts || [], initial)}`;
     }
     if (painted.get(mount) === html) return true;
     painted.set(mount, html);
@@ -694,9 +696,9 @@
     return true;
   }
 
-  function alertBlock(alerts) {
+  function alertBlock(alerts, quiet) {
     if (!S.cur) return "";
-    if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#following/rules">Manage alerts</a></p>`;
+    if (!alerts.length) return quiet ? "" : `<p class="chg-note">No alert thresholds breached. <a href="#following/rules">Manage alerts</a></p>`;
     return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#following/rules">${esc(a.label)}</a>
       <span class="chg-delta" data-dir="worse">${a.v != null ? "now " + esc(fmtN(round1(a.v))) : "Breached"}</span><span class="chg-meta">${a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
   }
