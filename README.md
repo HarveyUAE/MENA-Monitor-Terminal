@@ -119,7 +119,7 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 
 ## Edge worker (optional)
 
-[`worker/`](worker/) is a free Cloudflare Worker that dispatches News and Situation every 15 minutes and schedules research, calendar and commodities on their respective cadences alongside the GitHub schedules, answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
+[`worker/`](worker/) is a free Cloudflare Worker that dispatches News and Situation every 15 minutes and dispatches Open sources and PortWatch at 45 minutes past each hour and schedules research, calendar and commodities on their respective cadences alongside the GitHub schedules, answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
 
 ## News evidence and theatre guides
 

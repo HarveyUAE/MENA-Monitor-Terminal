@@ -60,7 +60,7 @@ def check(name, path, keys, limit, now):
         return f"{name}: cannot read {path} ({error})"
     stamp = newest(doc, keys, now)
     if not stamp:
-        return f"{name}: none of {', '.join(keys)} holds a valid timestamp"
+        return f"{name}: no valid timestamp for this check"
     age = now - stamp
     if age > limit:
         return f"{name}: last updated {stamp.isoformat()} ({int(age.total_seconds() // 60)} minutes ago, limit {int(limit.total_seconds() // 60)})"
@@ -103,7 +103,11 @@ def main(now=None):
     data = ROOT / "data"
     snapshot = lambda d: [row[1].get("asOf") or row[1].get("updated") for row in desk_rows(d, "snapshot")]
     series = lambda d: [s.get("lastSuccessAt") or s.get("checkedAt") for s in d.get("series", []) if isinstance(s, dict)]
+    successful_sources = lambda d: [s.get("checked") for s in d.get("sources", []) if isinstance(s, dict)]
     problems = [p for p in (
+        check("data/signals.json", data / "signals.json", (successful_sources,), timedelta(hours=3), now),
+        check("data/portwatch.json", data / "portwatch.json", ("checked",), timedelta(hours=3), now),
+        check("PortWatch observation", data / "portwatch.json", ("through",), timedelta(days=10), now),
         check("data/feed.json", data / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
         check("data/desk.json", data / "desk.json", ("asOf", "updated"), desk_limit, now),
         check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "24"), now),

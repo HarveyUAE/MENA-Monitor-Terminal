@@ -2,7 +2,7 @@ name: Refresh open sources
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "23 * * * *"  # Fallback for the hourly worker dispatch at :45
   push:
     branches: [main]
     paths:

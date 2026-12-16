@@ -39,6 +39,8 @@ def write_all(root, **override):
             "scenarios": [["iran", {"asOf": ago(hours=20)}], ["redsea", {"asOf": ago(hours=20)}]],
         }},
         "situation": {"checkedAt": ago(minutes=20)},
+        "signals": {"sources": [{"checked": ago(hours=1)}]},
+        "portwatch": {"checked": ago(hours=1), "through": ago(days=3)},
         "research": {"checkedAt": ago(hours=1)},
         "tv": {"updated": ago(hours=2)},
         "calendar": {"checkedAt": ago(hours=3)},
@@ -111,3 +113,11 @@ def test_real_data_files_have_a_parseable_timestamp():
 
 def newest_ok(path, keys):
     return cs.newest(json.loads(path.read_text(encoding="utf8")), keys) is not None
+
+def test_recent_attempt_does_not_mask_stale_source_data(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    write_all(tmp_path, signals={"asOf": stamp(timedelta()), "sources": []},
+              portwatch={"checked": stamp(timedelta()), "through": stamp(timedelta(days=12))})
+    assert cs.main(NOW) == 1
+    report = capsys.readouterr().out
+    assert "data/signals.json" in report and "PortWatch observation" in report

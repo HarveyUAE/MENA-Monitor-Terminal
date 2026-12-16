@@ -380,6 +380,7 @@ export async function dispatchRefresh(env, scheduledAt) {
   const workflows = (env.REFRESH_WORKFLOWS || "refresh-headlines.yml,refresh-situation.yml").split(",").map(s => s.trim()).filter(Boolean);
   const hour = scheduledAt?.getUTCHours();
   const minute = scheduledAt?.getUTCMinutes();
+  if (minute === 45) workflows.push("refresh-signals.yml");
   if (minute === 0 && hour % 2 === 0) workflows.push("refresh-research.yml");
   if (minute === 15 && hour % 6 === 0) workflows.push("refresh-calendar.yml");
   if (minute === 30 && (hour === 9 || hour === 16)) workflows.push("refresh-commodities.yml");
