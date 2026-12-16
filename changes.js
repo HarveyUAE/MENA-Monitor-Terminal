@@ -584,9 +584,11 @@
   function actionsHtml() {
     const disabled = S.cur ? "" : " disabled";
     return `<span class="chg-actions">
-        <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
-        <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
         <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
+        <details class="more-menu"><summary class="btn sm" aria-label="More change log actions">⋯</summary><div class="more-menu-list">
+          <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
+          <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
+        </div></details>
       </span>`;
   }
 

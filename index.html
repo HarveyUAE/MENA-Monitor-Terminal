@@ -647,15 +647,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <summary class="btn sm" aria-label="More: methodology, Ask AI and settings">More</summary>
       <aside class="rail" aria-label="More sections and settings">
   <nav class="nav" id="nav" aria-label="More sections"></nav>
-  <a class="btn sm" href="trust/">Trust</a>
-  <button class="btn sm" id="openKbd" type="button">Keyboard shortcuts</button>
-  <details class="dispBox">
-    <summary>Display &amp; Density</summary>
+  <ul class="menu-list"><li><a href="trust/">Trust</a></li><li><button id="openKbd" type="button">Keyboard shortcuts</button></li></ul>
+  <div class="dispBox">
+    <p class="menu-head">Display</p>
     <div class="themeT" role="group" aria-label="Color scheme"><span>Scheme</span><button data-cs="light dark">Auto</button><button data-cs="light">Light</button><button data-cs="dark">Dark</button><button data-cs="terminal" title="Near-black with amber accents">Terminal</button></div>
     <div class="themeT" role="group" aria-label="Density"><span>Density</span><button data-den="comfy">Comfortable</button><button data-den="compact">Compact</button></div>
-  </details>
+  </div>
   <div class="install" id="installBox" hidden><button class="btn sm pri" id="installBtn">Install as Mac app</button><p class="note" style="color:#8fa6bc">Adds live TV player windows and desktop alerts.</p></div>
-  <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div></div>
+  <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><p class="tz-line">Tehran <span id="clkT">--:--</span> · Jerusalem <span id="clkJ">--:--</span> · Cairo <span id="clkC">--:--</span></p></div>
       </aside>
     </details>
   </div>
@@ -734,7 +733,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="mapview" id="mapWorkspace">
   <div class="map-bar">
     <h2>Regional map</h2>
-    <a class="btn sm pri map-open-full" href="#map" id="watchOpenMap">Explore map</a>
+    <a class="btn sm map-open-full" href="#map" id="watchOpenMap">Explore map</a>
     <button class="btn sm" type="button" id="mapRefresh">Refresh</button>
     <button class="btn sm" type="button" id="mapLayerToggle" aria-controls="mapLayers" aria-expanded="false">Layers <b id="mapLayerCount"></b></button>
     <span id="mapStatus" role="status">Loading map…</span>
@@ -826,7 +825,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="scorecards" data-desk="scores" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Country risk</h1><span class="assessment-date" id="scoreDate"></span></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1">Countries</h1><span class="assessment-date" id="scoreDate"></span></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>Risk scores</h2><span class="mute" id="compareHint">Select up to 4</span>
@@ -1007,7 +1006,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div><details class="more-menu"><summary class="btn" aria-label="More brief actions">⋯</summary><div class="more-menu-list"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button></div></details></div>
   </header>
   <nav class="reading-tools" aria-label="Brief navigation">
     <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
@@ -1093,14 +1092,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="exposure" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Exposure lens</h1></div>
+    <div class="workspace-title"><h1 tabindex="-1">Exposure</h1></div>
   </header>
   <div id="exposureMount" data-mount="exposure"><p class="empty" data-a-fallback>The exposure lens is not available in this build.</p></div>
 </section>
 
 <section class="view" data-view="countries" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Compare countries</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
   </header>
   <div class="country-controls">
     <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
@@ -1420,7 +1419,7 @@ const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))s
 /* ---------- navigation ---------- */
 const ANALYSIS_TABS=[
   {label:"Scenarios",home:"scenarios",subs:[["scenarios","Scenarios"],["exposure","Exposure"]]},
-  {label:"Risk",home:"theatres",subs:[["theatres","Theatres"],["scorecards","Countries"],["countries","Data"]]},
+  {label:"Risk",home:"theatres",subs:[["theatres","Theatres"],["scorecards","Countries"],["countries","Compare countries"]]},
   {label:"Brief",home:"brief",subs:[["brief","Daily brief"],["reports","Deep dives"]]}
 ];
 const NEWS_ITEMS=[["stories","wires","Stories"],["live","wires","Headlines"],["situation","situation","Timeline"],["signals","signals","Open sources"],["tv","tv","Live TV"]];
@@ -1483,15 +1482,12 @@ function buildNav(){
     }).join("")));
   }
   /* Analysis: Scenarios, Risk and Brief tabs, plus a second row where a tab has more than one page. */
-  for(const tab of ANALYSIS_TABS){
-    const tabs=ANALYSIS_TABS.map(t=>`<a href="#${t.home}" data-v="${t.home}" data-views="${t.subs.map(([id])=>id).join(" ")}">${esc(t.label)}</a>`).join("");
-    for(const [id] of tab.subs){
-      const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head`);
-      if(!header)continue;
-      const rows=[subnav("Analysis sections","analysis-tabs",tabs)];
-      if(tab.subs.length>1)rows.push(subnav(tab.label+" pages","analysis-subtabs",tab.subs.map(([key,name])=>navLink(key,name)).join("")));
-      placeNav(header,...rows);
-    }
+  /* One row of seven pages; the second level never repeats the first. */
+  const analysisPages=ANALYSIS_TABS.flatMap(tab=>tab.subs);
+  for(const [id] of analysisPages){
+    const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head`);
+    if(!header)continue;
+    placeNav(header,subnav("Analysis sections","analysis-tabs",analysisPages.map(([key,name])=>navLink(key,name)).join("")));
   }
 }
 function renderNav(){
@@ -1796,7 +1792,7 @@ function renderTodayMarkets(){
 const LADDER_NAMES=[["hormuz","Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez"]];
 function renderLadder(){const el=$("todayLadder");if(!el)return;const C=snap?.chokepoints||{};
   el.innerHTML=LADDER_NAMES.filter(([id])=>C[id]).map(([id,name])=>{const c=C[id],k=Math.max(0,LAD.indexOf(c.ladder)),days=Date.parse(c.since)?Math.max(0,Math.round((Date.now()-Date.parse(c.since))/864e5)):null;
-    return `<li><a href="#markets/chokepoints" title="${esc(c.figure||"")}"><b>${esc(name)}</b><span class="steps" aria-hidden="true">${LAD.map((l,i)=>`<i class="${i===k?"on":i<k?"past":""}" style="--c:${RC[LADN[c.ladder]||1]}"></i>`).join("")}</span><span>${esc(c.ladder||"Unknown")}${c.since?` <small>since ${esc(ptDate(c.since))}${days!=null?", "+days+" days":""}</small>`:""}</span></a></li>`}).join("")}
+    return `<li><a href="#markets/chokepoints" title="${esc(c.figure||"")}"><b>${esc(name)}</b><span class="steps" aria-hidden="true">${LAD.map((l,i)=>`<i class="${i===k?"on":i<k?"past":""}" style="--c:${RC[LADN[c.ladder]||1]}"></i>`).join("")}</span><span>${esc(c.ladder||"Unknown")}${c.since?` <small>transit status since ${esc(ptDate(c.since))}${days!=null?" ("+days+" days)":""}</small>`:""}</span></a></li>`}).join("")}
 document.addEventListener("mena:view",()=>{
   if(curView()==="method"){renderShadow();renderScenarioShadow()}
   if(curView()==="theatres")renderLevelLog();
@@ -2143,7 +2139,7 @@ function renderChoke(){const C=snap?.chokepoints||{};const names={hormuz:"Strait
     return `<li><a href="${paths[id]}"><b>${name}</b><span class="corridor-status" data-status="${esc(status)}">${esc(status)}</span></a>
       ${c?.figure?`<p>${esc(c.figure)}</p>`:""}</li>`;
   }).join("");
-  $("cpLadder").innerHTML=Object.keys(names).filter(k=>C[k]).map(k=>{const c=C[k],cur=c.ladder||"";return `<div class="cprow"><div><b>${names[k]}</b><div class="mute">${c.since?"Since "+esc(fmtD(c.since)):""}</div><div class="hstrip">${arr(c.history).map(x=>`<i title="${esc(fmtD(x.d))}: ${esc(x.level)} — ${esc(x.why)}" style="background:${RC[LADN[x.level]||0]}"></i>`).join("")}<span>${arr(c.history).length} logged</span></div></div><div><div class="ladder" role="img" aria-label="Status ${esc(cur)}">${LAD.map(l=>`<span class="${l===cur?"on":""}" style="--c:${RC[LADN[l]]};--ci:${RI[LADN[l]]}">${l}</span>`).join("")}</div><p style="margin-top:6px">${esc(c.figure||"")}</p>${c.insurance?`<p class="t-meta" style="margin-top:6px"><b>Insurance:</b> ${esc(c.insurance.t)}${c.insurance.stale?' <span class="stale">STALE</span>':""} ${safeUrl(c.insurance.url)?`<button class="fn" data-url="${esc(c.insurance.url)}" data-title="Insurance">[src]</button>`:""}</p>`:""}${c.diversion?`<p class="t-meta" style="margin-top:4px"><b>Diversion:</b> ${esc(c.diversion.t)}</p>`:""}</div><div><ul>${arr(c.criteria).map(x=>`<li>${esc(x.t)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source">[src]</button>`:""}</li>`).join("")}</ul></div></div>`}).join("")||`<p class="empty">No chokepoint data yet.</p>`;
+  $("cpLadder").innerHTML=Object.keys(names).filter(k=>C[k]).map(k=>{const c=C[k],cur=c.ladder||"";return `<div class="cprow"><div><b>${names[k]}</b><div class="mute">${c.since?"Transit status since "+esc(fmtD(c.since)):""}</div><div class="hstrip">${arr(c.history).map(x=>`<i title="${esc(fmtD(x.d))}: ${esc(x.level)} — ${esc(x.why)}" style="background:${RC[LADN[x.level]||0]}"></i>`).join("")}<span>${arr(c.history).length} logged</span></div></div><div><div class="ladder" role="img" aria-label="Status ${esc(cur)}">${LAD.map(l=>`<span class="${l===cur?"on":""}" style="--c:${RC[LADN[l]]};--ci:${RI[LADN[l]]}">${l}</span>`).join("")}</div><p style="margin-top:6px">${esc(c.figure||"")}</p>${c.insurance?`<p class="t-meta" style="margin-top:6px"><b>Insurance:</b> ${esc(c.insurance.t)}${c.insurance.stale?' <span class="stale">STALE</span>':""} ${safeUrl(c.insurance.url)?`<button class="fn" data-url="${esc(c.insurance.url)}" data-title="Insurance">[src]</button>`:""}</p>`:""}${c.diversion?`<p class="t-meta" style="margin-top:4px"><b>Diversion:</b> ${esc(c.diversion.t)}</p>`:""}</div><div><ul>${arr(c.criteria).map(x=>`<li>${esc(x.t)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source">[src]</button>`:""}</li>`).join("")}</ul></div></div>`}).join("")||`<p class="empty">No chokepoint data yet.</p>`;
   const tr=snap?.transits;$("trHolder").hidden=!(tr&&arr(tr.sources).length);if($("trSum"))$("trSum").textContent=`Transits by source (${arr(tr?.sources).length})`;$("trNote").textContent=tr?.note||"";$("trTable").innerHTML=tr?`<thead><tr><th>Source</th><th>Scope</th><th>Latest</th><th>vs own baseline</th></tr></thead><tbody>${arr(tr.sources).map(x=>`<tr><td>${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?`<div class="mute">${esc(x.via)}</div>`:""}</td><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <span class="mute">${esc(x.unit)}</span></td><td>${x.pct!=null?`<div style="display:flex;gap:6px;align-items:center"><div style="width:80px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 18%,transparent)"><div style="width:${Math.min(100,x.pct)}%;height:8px;border-radius:4px;background:var(--bad)"></div></div><span>${esc(x.pct)}% of ${esc(x.baseline)}</span></div>`:'<span class="mute">no own baseline published</span>'}</td><td>${gradeChip(x.grade)}</td></tr>`).join("")}</tbody>`:""}
 let events=null,calendarPending=null,calendarFailed=false,calendarLastFetch=0;
 const DAY_MS=864e5;
@@ -3181,6 +3177,10 @@ function sourceDetail(item,feed=siteFeed){
 }
 /* One story pane. Summary chain: AI story card, then the Situation assessment, then the publisher's own summary. */
 window.MenaAiStory?.setFeed?.(()=>siteFeed);
+document.addEventListener("click",e=>{
+  const inside=e.target.closest("details.more-menu");
+  for(const d of document.querySelectorAll("details.more-menu[open]"))if(d!==inside||e.target.closest(".more-menu-list button,.more-menu-list a"))d.open=false;
+});
 function aiStoryFor(x){
   const event=feedEvent(x.eventKey);
   return window.MenaAiStory?.forKey(x.eventKey,event?.eventId,event?.key)||null;
@@ -4107,7 +4107,11 @@ function renderTodayNext(){
   const m=$("todayNext");if(!m)return;
   const today=calendarDate(new Date()),end=dateShift(today,6);
   const dayLab=d=>{const dt=new Date(d+"T00:00:00Z");return dt.getUTCDate()+" "+dt.toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})};
-  const cal=calendarItems(7);
+  /* Decisions first (UNSC, OPEC, elections, deadlines); at most one recurring data release such as weekly inventories. */
+  const RECURRING=/weekly|inventor|jobless|rig count|stocks|crude oil|petroleum status|crude supply|storage report/i,DECISION=/UNSC|security council|OPEC|election|deadline|vote|summit|talks|ceasefire|sanction|ministerial|referendum|parliament|council|meeting|decision|ruling|court|treaty|expir/i;
+  const all=calendarItems(7),byDate=(a,b)=>String(a.date).localeCompare(String(b.date));
+  const decisions=all.filter(e=>!RECURRING.test(e.title)&&DECISION.test(e.title)),others=all.filter(e=>!RECURRING.test(e.title)&&!DECISION.test(e.title));
+  const cal=[...decisions,...others,...all.filter(e=>RECURRING.test(e.title)).slice(0,1)].slice(0,3).sort(byDate);
   const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,3).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 7 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
   const watched=Object.entries(scenSets).flatMap(([id,set])=>arr(set.keyDates).filter(k=>
     /^\d{4}-\d{2}-\d{2}$/.test(k.date)&&k.date>=today&&k.date<=end&&
