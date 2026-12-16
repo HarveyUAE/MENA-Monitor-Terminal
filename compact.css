@@ -324,3 +324,22 @@ html.term [data-view="method"] [hidden]{display:none!important}
 @media(max-width:480px){
  #dataUpdates .t :is(th,td){font-size:12px;letter-spacing:normal;padding:6px 4px;text-transform:none}
 }
+
+html.term .card.ask{padding:12px}
+.ask-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#aCount{margin-left:auto;font-variant-numeric:tabular-nums;font-size:var(--fs-sm)}
+#aq,#noteQuery{font:inherit;line-height:1.45;padding:9px 10px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;margin:9px 0}
+#aq{display:block;min-height:112px}
+#noteQuery{width:calc(100% - 20px);margin:8px 10px}
+#astate:empty{display:none}
+#notes .t,#aRefs button,#aout{overflow-wrap:anywhere;text-align:start}
+#aout{line-height:1.6;scroll-margin-top:95px}
+#aRefs ol{padding-left:22px}
+#presets{max-width:52%}
+#notes .meta{justify-content:space-between}
+#notes .ib{width:auto;padding-inline:7px}
+@media(max-width:760px){
+ html.term .card.ask{padding:8px}
+ #aq,#noteQuery{font-size:16px}
+ #aq{min-height:136px}
+}
