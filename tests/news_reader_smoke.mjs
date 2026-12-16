@@ -88,6 +88,14 @@ try {
     await dialog.locator(".story-summary").filter({hasText:summaryText}).waitFor();
     assert.match(await dialog.locator(".story-attribution").textContent(),/Summary by BBC News/);
     assert.equal(await dialog.getByText("Headline only",{exact:true}).count(),0);
+    const quickSummary = await dialog.locator(".story-summary-block").textContent();
+    const more = dialog.locator(".story-more > summary");
+    await more.click();
+    assert(await dialog.locator(".story-more-menu").evaluate(menu => {
+      const rect = menu.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth;
+    }));
+    await more.click();
     const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-reader .story-summary",
       ".story-actions .btn",".story-reports button"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
     assert.equal(new Set(fonts).size,1,fonts.join("\n"));
@@ -99,6 +107,7 @@ try {
     // The story page leads with the same summary and its publisher, then one action row.
     await page.locator(".event-lead .story-summary").filter({hasText:summaryText}).waitFor();
     assert.match(await page.locator(".event-lead .story-attribution").textContent(),/Summary by BBC News, from its news feed/);
+    assert.equal(await page.locator(".event-lead .story-summary-block").textContent(),quickSummary);
     await page.getByRole("link",{name:"Read at BBC News"}).waitFor();
     assert.equal(await page.locator(".story-view details.story-fold[open]").count(),0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
