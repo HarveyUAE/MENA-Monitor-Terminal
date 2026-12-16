@@ -52,6 +52,7 @@ try {
     assert.equal(await page.locator(".view:visible .analysis-subtabs a").count(),0);
     await tabs.filter({hasText:"Theatres"}).click();
     await page.waitForURL("**/#theatres");
+    await page.waitForSelector('[data-view=theatres]:not([hidden])');
     await page.locator(".view:visible .analysis-tabs a",{hasText:/^Countries$/}).click();
     await page.waitForURL("**/#scorecards");
     await page.waitForSelector('[data-view=scorecards]:not([hidden])');

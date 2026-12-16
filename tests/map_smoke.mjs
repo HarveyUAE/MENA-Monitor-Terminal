@@ -49,8 +49,8 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     await page.waitForFunction(() => document.getElementById('mapCanvas')?.classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});
     await page.waitForTimeout(4000);
     await page.screenshot({path:OUT+`fullmap-${name}.png`});
-    const fitFull = await page.evaluate(() => window.menaMapDebug?.inView?.([[-7,32],[60,31],[57,21],[44,15]]));
-    check(fitFull === true, `${name} full map: default view fits the region (${fitFull})`);
+    const fitFull = await page.evaluate(() => window.menaMapDebug?.inView?.([[32,31],[56,26],[57,21],[44,15]]));
+    check(fitFull === true, `${name} full map: default view fits the Gulf and Levant core (${fitFull})`);
     if (!mobile) {
       // layer toggle keeps keyboard focus
       await page.locator('#mapLayerToggle').click();

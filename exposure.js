@@ -117,7 +117,7 @@
         <td class="ex-detail">${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">n/a in source</span>'}</div>`).join("")}</td></tr>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Scores and profile exposure ${prov(sc?.asOf, "scores")}</h3>
-      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th>${hasHistory?"<th>Change</th>":""}<th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th>${hasHistory?"<th>Change</th>":""}<th>Trend</th><th title="Scores 1 (low risk) to 10 (severe) by dimension. See the key below the table.">Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mute ex-key">Dimensions, 1 low to 10 severe: ${DIMS.map(k=>`<b>${esc(DIM_LABEL[k][0])}</b> ${esc(DIM_LABEL[k])}`).join(" · ")}</p></section>`;
   }
   function caseDelta(set, c) {
     const base=previous(set,row=>row.p?.[c.id]);

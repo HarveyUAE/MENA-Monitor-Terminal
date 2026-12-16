@@ -68,8 +68,9 @@ html.term:root .ib {
 html.term:root :is(.pill, .flag, .convb, .dchip, .rev, .ex-chip, .grade, .impl-cc, .tag, .label.chip) {
   display: inline-flex; align-items: center; min-height: 0; min-block-size: 0; padding: 0 var(--s-1);
   border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--mute);
-  font: var(--fw-3) var(--fs-1)/1.45 var(--font-num); letter-spacing: 0; text-transform: none; white-space: nowrap;
+  font: var(--fw-3) var(--fs-1)/1.45 var(--font-ui); letter-spacing: 0; text-transform: none; white-space: nowrap;
 }
+html.term:root :is(.grade, .pill .num, .flag .num, .ex-chip .num) { font-family: var(--font-num); }
 html.term:root :is(.pill.on, .pill.seen, .pill.watch, .pill.strain, .pill.holding, .pill.ok) { background: transparent; }
 html.term:root :is(.lv, .chg-sev) { border-radius: var(--radius); min-width: 20px; min-block-size: 18px; padding: 0 var(--s-1); font: var(--fw-3) var(--fs-2)/18px var(--font-num); }
 /* Evidence lines are sentences, so they are plain muted text */
@@ -280,7 +281,7 @@ html.term:root details.more-menu .more-menu-list .btn { justify-content: flex-st
 html.term:root .chg-actions { display: inline-flex; align-items: center; gap: var(--s-1); }
 
 /* ---------- More menu: one clean list, then Display, then one clock row ---------- */
-html.term:root .terminal-menu .rail { flex-direction: column; gap: var(--s-1); width: min(260px, calc(100vw - 24px)); padding: var(--s-2); overflow: auto; }
+html.term:root .terminal-menu .rail { flex-direction: column; gap: var(--s-1); width: min(300px, calc(100vw - 24px)); padding: var(--s-2); overflow: auto; }
 html.term:root .terminal-menu .nav, html.term:root .terminal-menu .menu-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; }
 html.term:root .terminal-menu :is(.nav a, .menu-list a, .menu-list button) {
   display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 28px; padding: 0 var(--s-2); border: 0; border-radius: var(--radius);
@@ -290,8 +291,8 @@ html.term:root .terminal-menu :is(.nav a, .menu-list a, .menu-list button):hover
 html.term:root .terminal-menu #openKbd { margin: 0; align-self: auto; }
 html.term:root .terminal-menu .dispBox { margin: var(--s-1) 0 0; padding: var(--s-2) var(--s-2) 0; border-top: 1px solid var(--line); display: grid; gap: var(--s-2); }
 html.term:root .terminal-menu .menu-head { margin: 0; font: var(--fw-3) var(--fs-1)/1 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--mute); }
-html.term:root .terminal-menu .themeT { display: flex; align-items: center; gap: 0; font: var(--fw-2) var(--fs-2)/1 var(--font-ui); }
-html.term:root .terminal-menu .themeT > span { flex: 0 0 4.5rem; color: var(--mute); }
+html.term:root .terminal-menu .themeT { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; font: var(--fw-2) var(--fs-2)/1 var(--font-ui); }
+html.term:root .terminal-menu .themeT > span { flex: 0 0 3.6rem; color: var(--mute); }
 html.term:root .terminal-menu .themeT button {
   flex: 1 1 0; min-height: 24px; padding: 0 var(--s-1); border: 1px solid var(--line); margin-inline-start: -1px; border-radius: 0; background: none;
   font: var(--fw-2) var(--fs-2)/1 var(--font-ui); color: var(--mute); cursor: pointer;
@@ -302,3 +303,6 @@ html.term:root .terminal-menu .clock > div { display: flex; gap: var(--s-2); ali
 html.term:root .terminal-menu .clock b { font: var(--fw-3) var(--fs-3)/1 var(--font-num); }
 html.term:root .terminal-menu .tz-line { flex: 1 0 100%; margin: var(--s-1) 0 0; font: var(--fw-1) var(--fs-1)/var(--lh-1) var(--font-ui); color: var(--mute); }
 html.term:root .terminal-menu .tz-line span { font-family: var(--font-num); }
+html.term:root .ex-key { margin: 0; padding: var(--s-2) var(--s-3); font: var(--fw-1) var(--fs-2)/var(--lh-2) var(--font-ui); }
+html.term:root .ex-key b { font-family: var(--font-num); color: var(--ink); }
+@media (max-width: 760px) { html.term:root .os-meta { flex-wrap: wrap; white-space: normal; } }
