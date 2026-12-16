@@ -156,6 +156,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
+        aiKeys:[lead.eventKey,event?.eventId,event?.key],
         summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
         analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
@@ -214,8 +215,10 @@
     }
     function coverageCounts(model) {
       const reporting=model.sources.filter(row=>row.kind!=="official");
-      const outlets=new Set(reporting.map(row=>shownPublisher(row.publisher)).filter(Boolean)).size;
-      return {reporting, count:reporting.length, outlets};
+      // The same counter the Quick read pane uses, so both surfaces give one number.
+      const shared=window.MenaAiStory?.reportCount(reporting.map(row=>({...row,source:row.publisher})));
+      const outlets=shared?shared.outlets:new Set(reporting.map(row=>shownPublisher(row.publisher)).filter(Boolean)).size;
+      return {reporting, count:shared?shared.reports:reporting.length, outlets};
     }
     // The reports themselves, newest first. Always visible: this is the story's evidence.
     function renderSources(model) {
@@ -375,6 +378,7 @@
       return '<p class="story-nosummary">No summary is available for this report.</p>';
     }
     window.MenaBriefings.summaryBlock = summaryBlock;
+    let curatedView = false;
     async function paint(model, hash, revision) {
       if (revision!==generation || hash!==location.hash) return;
       rendered={model,hash};
@@ -411,6 +415,7 @@
         <section class="event-block event-lead story-lead">
           ${model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead)}
           ${model.analysis||""}
+          ${model.aiKeys&&!curatedView?window.MenaAiStory?.block(window.MenaAiStory.forKey(model.aiKeys))||"":""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${model.significance?`<h3>Why it matters</h3><p>${esc(model.significance)}</p>`:""}
@@ -519,6 +524,7 @@
         const [curatedOnly, feed] = await Promise.all([preferPublishedNews(), readWire(),
           window.MenaStorySummary?.load().catch(()=>null)]);
         const published = Array.isArray(feed?.items) ? feed.items : [];
+        curatedView = Boolean(curatedOnly || feed?.curatedOnly);
         if (route.kind==="legacy") {
           const event=feed?.events?.find(row=>row.key===route.id||row.eventId===route.id||row.aliases?.includes(route.id));
           const archived=event?null:await getArchive("wire");

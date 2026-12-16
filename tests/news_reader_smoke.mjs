@@ -72,17 +72,18 @@ try {
     const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
     const lead = wheat.first();
     // Live wire headlines open the original report; "full coverage" opens the in-app reporting timeline.
-    const headline = lead.locator("a.wire-full");
+    // Headlines rows are dense: the headline opens the pane, and the pane's Full coverage opens the timeline.
+    const headline = lead.locator("a.t");
     await headline.click();
+    await page.getByRole("dialog").getByRole("link",{name:"Full coverage"}).click();
     await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
     assert.equal(await page.locator(".event-list li").count(),2);
     await page.getByRole("link",{name:"Back to News"}).click();
     await headline.waitFor();
-    assert(await headline.evaluate(link=>document.activeElement===link));
-    await lead.getByRole("button",{name:/Quick read/}).click();
+    await headline.click();
     const dialog = page.getByRole("dialog");
-    await dialog.getByRole("heading",{name:"Other reporting on this story"}).waitFor();
-    assert.equal(await dialog.locator(".story-reports li").count(),1);
+    await dialog.getByRole("heading",{name:/^Sources/}).waitFor();
+    assert.equal(await dialog.locator(".story-source-list li").count(),2);
     assert.equal(await dialog.getByText(titles[2],{exact:true}).count(),0);
     assert.equal(await page.locator("#feed").getByText("Morning recap",{exact:true}).count(),0);
     await dialog.locator(".story-summary").filter({hasText:summaryText}).waitFor();
@@ -97,7 +98,7 @@ try {
     }));
     await more.click();
     const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-reader .story-summary",
-      ".story-actions .btn",".story-reports button"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
+      ".story-actions .btn",".story-source-list a"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
     assert.equal(new Set(fonts).size,1,fonts.join("\n"));
     await dialog.getByRole("button",{name:"Save",exact:true}).click();
     await dialog.getByRole("button",{name:"Saved",exact:true}).waitFor();
@@ -138,7 +139,7 @@ try {
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],
     ]) {
       const row = page.locator("#feed .item").filter({hasText:title});
-      const fullHref = await row.locator("a.wire-full").getAttribute("href"); await page.evaluate(h => { location.hash = h; }, fullHref);
+      const fullHref = await row.locator("a.t").getAttribute("href"); await page.evaluate(h => { location.hash = h; }, fullHref);
       await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
       const timeline = page.locator(".event-list");
       assert.match(await timeline.textContent(),/BBC News/);

@@ -1,5 +1,5 @@
-// Interface additions: map time-range bar and 2D/3D toggle, layer info, Views (saved views), Focus mode,
-// peak-level chip, footer coverage line, and the phone quick-navigation bar.
+// Interface additions: map time-range bar and 2D/3D toggle, layer info, the retired Views/Focus/peak-chip controls,
+// the footer coverage line, and the phone quick-navigation bar.
 // Usage: SERVE_ROOT=<repo> node tests/ui_extras_smoke.mjs [baseUrl] [outDir]
 // Exit code = number of failed checks.
 import { chromium } from 'playwright';
@@ -32,8 +32,8 @@ async function open(vp, mobile, hash = '') {
 /* ---- desktop ---- */
 {
   const { ctx, page, errors } = await open({ width: 1440, height: 900 }, false);
-  const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title }));
-  check(!chip.hidden && /^Highest risk [1-5]\/5$/.test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
+  const gone = await page.evaluate(() => ['threatChip', 'openViews', 'toggleFocus', 'askChip', 'myMenu', 'todayDesk', 'pulseStack'].filter(id => document.getElementById(id)));
+  check(!gone.length, `desktop: retired controls are gone (${gone.join(',') || 'none'})`);
   const cov = await page.locator('#footCoverage').evaluate(e => ({ hidden: e.hidden, text: e.textContent, state: e.dataset.state }));
   check(!cov.hidden && /^News coverage: (full|partial|limited) · \d+ of \d+ feeds usable/.test(cov.text), `desktop: footer coverage line (${cov.text})`);
   const upd = await page.evaluate(() => document.getElementById('footUpdated').textContent);
@@ -66,36 +66,14 @@ async function open(vp, mobile, hash = '') {
     check(await page.locator('.ml-tip').count() === 0, 'desktop: info button hides it again');
   }
 
-  // Views: no auto-open under automation, saved views round trip
+  // Header: Search, one Watchlist link, More. No Views dialog, Focus toggle or first-visit chooser.
   await page.evaluate(() => { location.hash = 'overview'; });
-  check(!(await page.locator('.sv-dialog[open]').count()), 'desktop: chooser does not auto-open under automation');
-  await page.click('#openViews');
-  check(await page.locator('.sv-dialog[open] .sv-list a').count() === 6 && await page.locator('.sv-dialog[open] .sv-list a[href="#situation"]').count() === 1, 'desktop: Views lists six starting points including the timeline');
-  await page.fill('#svName', 'Smoke view');
-  await page.click('#svSaveForm button');
-  let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('menaSavedViews.v1') || '[]'));
-  check(saved.length === 1 && saved[0].name === 'Smoke view' && /^#/.test(saved[0].hash), 'desktop: saved view stored');
-  await page.click('.sv-del');
-  saved = await page.evaluate(() => JSON.parse(localStorage.getItem('menaSavedViews.v1') || '[]'));
-  check(saved.length === 0, 'desktop: saved view deleted');
-  await page.evaluate(() => { localStorage.setItem('menaSavedViews.v1', JSON.stringify([{ name: 'bad', hash: 'javascript:alert(1)' }, { name: 'ok', hash: '#scorecards' }])); });
-  await page.evaluate(() => document.querySelector('.sv-dialog').close());
-  await page.click('#openViews');
-  const links = await page.locator('.sv-saved a').evaluateAll(a => a.map(x => x.getAttribute('href')));
-  check(links.join() === '#scorecards', `desktop: saved views with unsafe links are ignored (${links})`);
-  await page.evaluate(() => document.querySelector('.sv-dialog').close());
-
-  // Focus mode
-  await page.click('#toggleFocus');
-  const focus = await page.evaluate(() => ({
-    on: document.documentElement.hasAttribute('data-focus'),
-    brief: !!document.getElementById('gulf60').offsetParent,
-    changes: !!document.getElementById('todayChanges').offsetParent,
-    stored: localStorage.getItem('menaFocus.v1'),
+  check(!(await page.locator('.sv-dialog').count()), 'desktop: no Views dialog or first-visit chooser');
+  const head = await page.evaluate(() => ({
+    watch: document.querySelector('.terminal-actions a[href="#following"]')?.textContent.trim(),
+    more: [...document.querySelectorAll('#deskMenu a')].map(a => a.textContent.trim()),
   }));
-  check(focus.on && focus.brief && !focus.changes && focus.stored === '1', 'desktop: Focus keeps the brief and hides the rest of Today');
-  await page.keyboard.press('Escape');
-  check(!(await page.evaluate(() => document.documentElement.hasAttribute('data-focus'))), 'desktop: Esc leaves Focus');
+  check(/^Watchlist/.test(head.watch || '') && head.more.includes('Methodology') && head.more.includes('Ask AI') && head.more.includes('Trust'), `desktop: header has Watchlist link and More holds Methodology, Ask AI, Trust (${head.more})`);
   check(!errors.length, `desktop: no page errors ${errors.join(' | ')}`);
   await ctx.close();
 }
@@ -107,9 +85,7 @@ async function open(vp, mobile, hash = '') {
     const n = document.getElementById('mobileNav');
     return { shown: !!n && getComputedStyle(n).display !== 'none', items: n ? n.querySelectorAll('[data-mn]').length : 0 };
   });
-  check(nav.shown && nav.items === 6, 'phone: quick-navigation bar shows six items');
-  const hidden = await page.evaluate(() => ['openViews', 'toggleFocus', 'threatChip'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
-  check(hidden, 'phone: Views, Focus and the peak chip are hidden to keep the header clear');
+  check(nav.shown && nav.items === 6, 'phone: quick-navigation bar shows five views and Search');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
   await page.click('#mobileNav [data-mn="map"]');
   await page.waitForFunction(() => /^#map/.test(location.hash) && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});

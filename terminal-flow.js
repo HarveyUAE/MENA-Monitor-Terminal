@@ -5,7 +5,7 @@
     map:"Map",theatres:"Theatres",scorecards:"Country risk",countries:"Country data",brief:"Daily brief",reports:"Deep dives"};
   const rowSelector="[data-news-key]";
   const focusTargets=["[data-save]","[data-rd]","[data-follow-topic]","a[href]","button"];
-  const listIds=["feed","rfeed","topNews","sitList","todayLead","todayLeadMore","todayEvents"];
+  const listIds=["feed","rfeed","sitList","todayLead","todayLeadMore"];
   const listSelector=listIds.map(id=>"#"+id).join(",");
   const keyedRow=(list,key)=>[...list.querySelectorAll(rowSelector)].find(row=>row.dataset.newsKey===key);
   const routeView=()=>document.querySelector(".view:not([hidden])");

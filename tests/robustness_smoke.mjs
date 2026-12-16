@@ -66,7 +66,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
     for (const [k, v] of Object.entries(bad)) localStorage.setItem(k, v);
   });
   const { page, errors } = await open(ctx);
-  await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 }).catch(() => {});
+  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
   const r = await page.evaluate(() => ({ nav: document.querySelectorAll('#mtabs a').length, lead: !!document.querySelector('#todayLead h3 a'), view: [...document.querySelectorAll('.view')].filter(v => !v.hidden && getComputedStyle(v).display !== 'none').map(v => v.dataset.view) }));
   check(!errors.length, `wrong-typed storage: no page errors (${errors.join(' | ').slice(0, 160)})`);
   check(r.nav >= 4 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
@@ -82,7 +82,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const page2 = await ctx.newPage();
   await page2.clock.install({ time: FIXED });
   await page2.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page2.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 });
+  await page2.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page2.waitForTimeout(2500);
   const base = { ...counts };
   for (let i = 0; i < 30; i++) { await page2.clock.runFor(60000); await page2.waitForTimeout(120); }
@@ -142,7 +142,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await ctx.route(url => url.origin === ORIGIN && /\/data\/feed\.json/.test(url.pathname), route => route.fulfill({ status: 503, body: '' }), { times: 1000 });
   const { page, errors } = await open(ctx);
   await page.waitForFunction(() => /temporarily unavailable/.test(document.getElementById('todayLead')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
-  const text = await page.locator('#todayLead').innerText();
+  const text = await page.locator('#todayLead').textContent();
   check(/The ranked feed is temporarily unavailable/.test(text), `feed failure: Today reads "${text.replace(/\s+/g, ' ').slice(0, 80)}"`);
   check(!errors.length, 'feed failure: no page errors');
   await page.close(); await ctx.close();
@@ -197,7 +197,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 {
   /* The site shows one Brent figure, the commodities series, so the alert is driven from that. */
   let brent = 91;
-  const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const o = d.series.find(x => x.id === 'brent').observations; o[o.length - 1][1] = brent; return d; } } });
+  const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const o = d.series.find(x => x.id === 'brent').observations; o[o.length - 1][1] = brent; return d; }, '/data/market-quotes.json': () => { const d = readJson('data/market-quotes.json'); if (d.BZ) d.BZ.price = brent; return d; } } });
   await ctx.addInitScript(() => {
     class N { constructor(title, o) { const a = JSON.parse(localStorage.getItem('__notes') || '[]'); a.push(o && o.body); localStorage.setItem('__notes', JSON.stringify(a)); } static requestPermission() { return Promise.resolve('granted'); } }
     N.permission = 'granted';
@@ -256,9 +256,9 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.keyboard.press('Escape');
   await kbd.waitFor({ state: 'hidden' });
   await page.locator('body').click({ position: { x: 5, y: 300 } });
-  await page.keyboard.press('9');
+  await page.keyboard.press('5');
   await page.waitForTimeout(300);
-  check(!/markets/.test(await page.evaluate(() => location.hash)), 'shortcuts: with the setting off, 9 no longer navigates');
+  check(!/markets/.test(await page.evaluate(() => location.hash)), 'shortcuts: with the setting off, 5 no longer navigates');
   await page.keyboard.press('/');
   const cmdOpen = await page.locator('#cmd').isVisible();
   check(cmdOpen, 'shortcuts: with the setting off, / still opens the command bar');
@@ -267,9 +267,9 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.waitForTimeout(200);
   check(!(await page.locator('#cmd').isVisible()), 'command bar: the first Escape closes it when the field is empty');
   await page.evaluate(() => localStorage.removeItem('menaSingleKeys'));
-  await page.keyboard.press('9');
+  await page.keyboard.press('5');
   await page.waitForTimeout(300);
-  check(/markets/.test(await page.evaluate(() => location.hash)), 'shortcuts: with the setting on again, 9 goes to Markets');
+  check(/markets/.test(await page.evaluate(() => location.hash)), 'shortcuts: with the setting on again, 5 goes to Markets');
   check(!errors.length, 'shortcuts: no page errors');
   await page.close(); await ctx.close();
 }
@@ -279,7 +279,8 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const ctx = await makeContext();
   for (const [hash, parent] of [['#country/QA', '#scorecards'], ['#theatres/hormuz', '#theatres']]) {
     const { page, errors } = await open(ctx, hash, { wait: null });
-    await page.locator('dialog#drawer[open]').waitFor({ timeout: 20000 });
+    // #theatres/<id> is now a full-page desk (no drawer); Escape returns to the index.
+    await page.locator(hash.startsWith('#theatres') ? '.desk-head h1' : 'dialog#drawer[open]').waitFor({ timeout: 20000 });
     await page.keyboard.press('Escape');
     await page.locator('dialog#drawer[open]').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
     const open1 = await page.locator('dialog[open]').count();
@@ -309,11 +310,11 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const local = [...html.matchAll(/<script src="([^"]+\.js[^"]*)"/g)].map(m => m[1]).filter(s => !/^https?:/.test(s));
   check(local.length >= 12 && local.every(s => /\?v=/.test(s)), `cache busters: every local script has ?v= (${local.filter(s => !/\?v=/.test(s)).join(', ') || 'all ' + local.length})`);
   const navHtml = html.match(/<nav class="terminal-nav" id="mtabs"[^>]*>(.*?)<\/nav>/s)?.[1] || '';
-  check((navHtml.match(/<a /g) || []).length === 6, 'static nav: six primary links are in the HTML');
+  check((navHtml.match(/<a /g) || []).length === 5, 'static nav: five primary links are in the HTML');
   const ctx = await makeContext({ js: false });
   const page = await ctx.newPage();
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  check((await page.locator('#mtabs a').count()) === 6, 'static nav: the primary nav is present with JavaScript disabled');
+  check((await page.locator('#mtabs a').count()) === 5, 'static nav: the primary nav is present with JavaScript disabled');
   await page.close(); await ctx.close();
 }
 
@@ -329,7 +330,7 @@ for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 
   const page = await ctx.newPage();
   await page.addInitScript(CLS_PROBE);
   await page.goto(BASE, { waitUntil: 'load' });
-  await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 });
+  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page.waitForTimeout(3000);
   const { cls } = await page.evaluate(() => ({ cls: window.__cls }));
   check(cls < limit, `layout shift: ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})`);

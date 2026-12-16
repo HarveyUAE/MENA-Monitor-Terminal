@@ -203,3 +203,14 @@ class EventMonitorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_event_theatre_fields():
+    from event_monitor import event_theatres
+    assert event_theatres("hormuz", "UKMTO incident near Fujairah", []) == ("hormuz", ["hormuz"])
+    assert event_theatres("redsea", "Houthi attack near Hodeidah", []) == ("redsea", ["redsea"])
+    assert event_theatres("hormuz", "Iran says tanker hit in Strait of Hormuz", []) == ("hormuz", ["hormuz", "iran"])
+    assert event_theatres("sanctions", "US sanctions Iran oil network", []) == ("iran", ["iran"])
+    rows = [{"title": "Sanctions news", "excerpt": "Treasury targets Iraq oil smugglers"}]
+    assert event_theatres("sanctions", "Sanctions news", rows)[0] == "iraq"
+    assert event_theatres("sanctions", "Sanctions news", [{"title": "x", "excerpt": ""}]) == ("gulf", ["gulf"])

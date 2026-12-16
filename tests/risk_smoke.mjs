@@ -42,6 +42,8 @@ try{
     assert.equal(await selected.count(),2);
     await page.click('#allCountries');
     await page.waitForURL('**/#countries');
+    // The hash changes before the country table re-renders; wait for the render rather than reading mid-update.
+    await page.waitForFunction(()=>document.querySelectorAll('#cty [data-goc]').length===20,null,{timeout:5000}).catch(()=>{});
     assert.equal(await selected.count(),20);
     await page.goto(new URL('#scorecards',base).href);
     await page.click('#toExposure');
@@ -64,7 +66,8 @@ try{
     await page.locator('.th-more').first().click();
     assert.equal(await page.locator('.th-now.open').count(),1);
     await page.locator('.theatre-name').first().press('Enter');
-    await page.waitForSelector('#drawer[open]');
+    await page.waitForSelector('.desk-head h1');
+    assert.match(await page.evaluate(()=>location.hash),/^#theatres\/\w+$/);
     assert.deepEqual(errors,[]);
     await page.close();
     console.log('Passed',width);

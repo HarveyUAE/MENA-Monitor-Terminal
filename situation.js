@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const scopeNames = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions"};
+  const scopeNames = {hormuz:"Strait of Hormuz", redsea:"Red Sea and the Houthis", sanctions:"Gulf sanctions"};
   // Every indicator of the matching scenario set is listed (not a keyword subset); implications.js
   // does the per-event matching. Sanctions records link to the Iran set only when they name Iran.
   const scenarioCoverage = {
@@ -57,7 +57,7 @@
   window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson, publishedWire=()=>null}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck");
-    const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
+    const $riskCheck = byId("riskCheck") || document.createElement("button"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
     let watchScope = "all";
     const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
@@ -193,7 +193,8 @@
       const age = Date.now()-Date.parse(snapshot?.checkedAt);
       const delayed = age>20*6e4;
       const missingPrimary = primaryFeeds.filter(info=>info.status!=="ok");
-      const feedGap = healthy.length!==relevant.length;
+      // One rule for "degraded": a minority of feeds down is normal; fewer than 3 in 4 healthy is not.
+      const feedGap = relevant.length>0 && healthy.length/relevant.length<0.75;
       const limited = delayed || loadFailed || feedGap || !relevant.length;
       // Say why coverage is limited: a stale snapshot and a failed feed need different responses.
       const ageText = mins => mins<90 ? `${mins} min` : `${Math.round(mins/60)} h`;
@@ -234,7 +235,7 @@
         <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The automated corridor assessment is unavailable.</p>');
     }
     function renderHome() {
-      if (!homeActive()) return;
+      if (!homeActive() || !byId("riskEvents")) return; /* the Today Developments panel was retired */
       const health = coverage(watchScope);
       showCoverage(byId("riskCoverage"), health);
       $riskCheck.disabled = Boolean(loading);

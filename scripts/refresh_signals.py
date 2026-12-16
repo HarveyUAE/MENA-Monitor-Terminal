@@ -13,6 +13,7 @@ from atomic_io import write_json
 from safe_http import read_capped
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from fetch_feeds import held_news_urls, news_url_allowed
+from taxonomy import theatres_of
 
 OUTPUT = Path(__file__).resolve().parents[1] / "data/signals.json"
 # Pin the publishing identity as well as the human-readable domain.
@@ -47,8 +48,36 @@ REGIONS = {
 }
 
 
+NOT_REGIONAL = r"\b(?:south sudan\w*|gulf of (?:mexico|america|guinea))\b"
+
+
+# Display area -> (theatre keys that area can mean, default when the text names none of them).
+AREA_THEATRES = {
+    "Gulf": (("gulf", "hormuz"), "gulf"),
+    "Iran": (("iran",), "iran"),
+    "Red Sea": (("redsea",), "redsea"),
+    "Israel & Palestine": (("levant",), "levant"),
+    "Levant & Iraq": (("levant", "lebanon", "syria", "iraq"), "levant"),
+    "Sudan": (("sudan",), "sudan"),
+    "Türkiye": (("turkey",), "turkey"),
+    "Horn of Africa": (("horn",), "horn"),
+}
+
+
+def theatres(title, areas=()):
+    """Wire theatre keys (see taxonomy.THEATRES) for a signal, so signals can be joined to the wire. Text
+    classification comes first; an area label adds its default theatre only when the text names none of the
+    theatres that area covers. North Africa and Regional name no single theatre, so they add nothing."""
+    keys = theatres_of(re.sub(NOT_REGIONAL, "", title, flags=re.I))
+    for area in areas:
+        group, default = AREA_THEATRES.get(area, ((), None))
+        if default and not any(key in group for key in keys):
+            keys.append(default)
+    return keys
+
+
 def regions(title):
-    text = re.sub(r"\b(?:south sudan\w*|gulf of (?:mexico|america|guinea))\b", "", title.casefold())
+    text = re.sub(NOT_REGIONAL, "", title.casefold())
     return [key for key, pattern in REGIONS.items() if re.search(r"\b(?:" + pattern + r")\b", text)]
 
 
@@ -110,6 +139,7 @@ def collect(key, raw, now):
         areas = regions(title)
         if title and (areas or key == "un"):
             rows.append(dict(source=key, title=title, url=url, areas=areas or ["Regional"],
+                             theatres=theatres(title, areas),
                              at=stamp.astimezone(timezone.utc).isoformat(timespec="seconds")))
     return sorted(rows, key=lambda x: x["at"], reverse=True)
 
@@ -144,7 +174,8 @@ def snapshot(previous, now, holds, fetch=read):
         except Exception as error:
             print(key, type(error).__name__)
             source.update(ok=False, checked=last.get(key, {}).get("checked"))
-            rows = [r for r in previous.get("items", []) if r["source"] == key and r["at"] >= cutoff]
+            rows = [{**r, "theatres": r.get("theatres") or theatres(r["title"], r.get("areas", ()))}
+                    for r in previous.get("items", []) if r["source"] == key and r["at"] >= cutoff]
         unique, titles = {}, set()
         for row in rows:
             phrase = row["title"].casefold()[:100]

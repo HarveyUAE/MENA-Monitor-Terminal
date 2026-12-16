@@ -1,0 +1,93 @@
+/* Design tokens: the only place type, spacing, density and colour values are defined.
+   Loaded first. ui.css (loaded last, unlayered) holds the shared component rules.
+   Scheme switch: the app sets <meta name="color-scheme"> to light, dark or "light dark" (Auto), and sets
+   html[data-skin="terminal"] for the Terminal skin. index.html maps the meta to :root{color-scheme}, so light-dark() follows it.
+   Cascade layers are declared for ordering only; the legacy files stay unlayered so ui.css wins by source order. */
+@layer tokens, base, components, ui;
+
+:root {
+  --font-ui: "IBM Plex Sans", system-ui, "Noto Sans Arabic", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-1: 11px; --fs-2: 12px; --fs-3: 13px; --fs-4: 16px;
+  --fw-1: 400; --fw-2: 500; --fw-3: 600;
+  --lh-1: 1.25; --lh-2: 1.45; --track-caps: .06em;
+  --s-0: 2px; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --gutter: 6px; --row: 28px; --head: 30px; --radius: 2px;
+
+  /* Old names, kept so existing rules resolve on the new scale */
+  --font-reading: var(--font-ui); --font-head: var(--font-ui); --font-data: var(--font-num);
+  --font-mono: var(--font-num);
+  --fs-xs: var(--fs-1); --fs-sm: var(--fs-2); --fs-md: var(--fs-3);
+  --fs-lg: var(--fs-4); --fs-xl: var(--fs-4); --fs-2xl: var(--fs-4);
+  --fw-regular: var(--fw-1); --fw-medium: var(--fw-2); --fw-bold: var(--fw-3);
+  --lh-tight: var(--lh-1); --lh-snug: var(--lh-1); --lh-body: var(--lh-2);
+  --sp-1: var(--s-1); --sp-2: var(--s-2); --sp-3: var(--s-3); --sp-4: var(--s-4);
+  --sp-5: var(--s-4); --sp-6: var(--s-4);
+  --label-size: var(--fs-1); --label-weight: var(--fw-3); --label-tracking: var(--track-caps);
+  --reading-size: var(--fs-3); --reading-leading: var(--lh-2); --measure: 72ch;
+  --desk-text: var(--fs-3); --desk-meta: var(--fs-2); --desk-heading: var(--fs-4);
+  --gap: var(--gutter); --desk-gap: var(--gutter); --desk-inset: var(--s-3); --viz-gap: 2px;
+  --panel-pad-x: var(--s-3); --panel-pad-y: var(--s-2); --panel-head-h: var(--head);
+  --row-h: var(--row); --row-h-touch: 44px;
+  --terminal-height: 44px;
+
+  /* One palette */
+  --bg: light-dark(#eef1f3, #0a0d10);
+  --panel: light-dark(#fff, #10151a);
+  --panel2: light-dark(#f5f7f8, #161c22);
+  --line: light-dark(#d5dce1, #242d35);
+  --ink: light-dark(#142029, #e4e9ec);
+  --mute: light-dark(#5a6b77, #8e9ba5);
+  --data: light-dark(#00665d, #5ccbb7);
+  --accent: var(--data);
+  --sev-crit: light-dark(#a3271b, #ff6b5e);
+  --sev-high: light-dark(#b3541e, #f0954f);
+  --sev-elev: light-dark(#8a6a00, #e0b44c);
+  --sev-ok: light-dark(#2f6b4f, #6fbf95);
+  --bad: var(--sev-crit); --good: var(--sev-ok); --amber: var(--sev-elev);
+
+  /* Other roles map onto the one palette */
+  --onData: light-dark(#fff, #04201b);
+  --new: var(--data);
+  --warn: var(--sev-elev); --up: var(--sev-ok); --down: var(--sev-crit);
+  --muted: var(--mute); --ink2: var(--ink);
+  --rule-strong: var(--line);
+  --land: light-dark(#e1e6e9, #1a2127);
+  --landk: light-dark(#c6cfd5, #2e3942);
+  --sea: light-dark(#f3f6f7, #0d1115);
+  --scrollbar-track: var(--bg);
+  --scrollbar-thumb: light-dark(#98a5ad, #4a5660);
+
+  /* Legacy dark navigation rail and mobile tab bar: dark in every scheme */
+  --rail: #0e2733; --rail2: #16384a; --railink: #e6efef;
+  --rail-ink: #8fa6bc; --rail-faint: #7d95ad; --rail-search: #a9bccf; --rail-line: #2c4560;
+  --rail-sel: #173452; --rail-acc: #4fc3cf; --rail-acc-ink: #06262b;
+  --rail-alert: #f07167; --rail-alert-ink: #2a0705;
+
+  /* Risk ramp, levels 0 to 5: neutral, then sand to oxblood. The number is always printed inside, so colour is never the only cue. */
+  --lv0: light-dark(#ddd6c9, #3a4046); --lv0-ink: light-dark(#1c1b19, #ffffff);
+  --lv1: light-dark(#ead6a4, #5f4b2b); --lv1-ink: light-dark(#1c1b19, #ffffff);
+  --lv2: light-dark(#d6a057, #8c5a28); --lv2-ink: light-dark(#1c1b19, #ffffff);
+  --lv3: light-dark(#b0592c, #c9733f); --lv3-ink: light-dark(#ffffff, #16120f);
+  --lv4: light-dark(#8b3122, #e3967a); --lv4-ink: light-dark(#ffffff, #16120f);
+  --lv5: light-dark(#5a1717, #f3c2b2); --lv5-ink: light-dark(#ffffff, #16120f);
+
+  /* Scenario cases: neutral greys ordered by how bad the case is. */
+  --sc1: light-dark(#e3dfd8, #3b3f41); --sc1-ink: light-dark(#1c1b19, #ffffff);
+  --sc2: light-dark(#c9c3b9, #50565a); --sc2-ink: light-dark(#1c1b19, #ffffff);
+  --sc3: light-dark(#a39c91, #6c7276); --sc3-ink: light-dark(#1c1b19, #ffffff);
+  --sc4: light-dark(#6f695f, #9aa0a3); --sc4-ink: light-dark(#ffffff, #16120f);
+  --sc5: light-dark(#3d3933, #cfd3d4); --sc5-ink: light-dark(#ffffff, #16120f);
+}
+@media (pointer: coarse) { :root { --row-h: var(--row-h-touch); } }
+
+/* Terminal skin: the single override block. Near-black, amber, true monospace numerals. */
+html[data-skin="terminal"] {
+  --bg: #050607; --panel: #0a0c0f; --panel2: #10141a; --line: #222a33;
+  --ink: #e8e6df; --mute: #a39e91; --data: #ffb347; --onData: #1a1000;
+  --sev-crit: #ff6b5e; --sev-ok: #5fd38d; --sev-elev: #ffb347;
+  --rule-strong: var(--sev-elev);
+  --land: #14181e; --landk: #2a323c; --sea: #050607;
+  --scrollbar-track: #0a0c0f; --scrollbar-thumb: #4b5460;
+  --font-num: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace; --radius: 0;
+}

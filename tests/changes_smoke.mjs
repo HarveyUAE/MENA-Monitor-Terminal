@@ -19,10 +19,7 @@ const LAST_DAY_RECORDS = [
   { id: '11111111111111111111', title: 'Recent UKMTO advisory', hours: 2 },
   { id: '22222222222222222222', title: 'Old UKMTO advisory', hours: 30 },
 ];
-async function openDesk(page) {
-  const desk = page.locator('#todayDesk');
-  if (await desk.count() && !await desk.evaluate(el => el.open)) await desk.locator(':scope > summary').click();
-}
+async function openDesk() { /* The desk panels left Today; What changed is always visible. */ }
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -70,10 +67,12 @@ async function openDesk(page) {
       check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
-      await page.locator('#todayWatchlist').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
+      await page.evaluate(() => { location.hash = 'following'; });
+      await page.locator('#followingContent').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
       check(await page.evaluate(() => window.MenaFollowing.selectedTopics().includes('hormuz') &&
         document.activeElement.dataset.followTopic === 'hormuz' && document.activeElement.getAttribute('aria-pressed') === 'true'),
       'desktop: one click follows the same Hormuz topic used by briefings and keeps button focus');
+      await page.evaluate(() => { location.hash = 'overview'; });
       await openDesk(page);
       await page.evaluate(() => {
         window.__review = null;

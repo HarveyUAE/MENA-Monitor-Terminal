@@ -3,7 +3,7 @@
 // Set SERVE_ROOT=<repo> to serve the files from disk through page routes at http://localhost:8765/ (no http server needed).
 // Set AUDIT_STRICT=1 to also fail on off-scale sizes/weights and more than 12 combos per view (target once the inline px sizes in index.html are tokenised).
 // AUDIT_STRICT=1 also enforces: rendered text contrast (WCAG AA) per view in Light/Dark/Terminal (Light only on mobile),
-// the .prov 24px touch-target extension on mobile, and the Today lead headline size (>=26px desktop, >=20px mobile).
+// the .prov 24px touch-target extension on mobile, and the Today lead headline size (>=16px).
 // Overlays: the command bar, shortcuts, export dialog, country / theatre / chart / what's new drawers, provenance popover, toast, theatre map card and tooltip
 // are opened and audited like views, with role-parity checks against the page (body, .bl, citation markers, uppercase labels, compact popups, toast),
 // zero inline font styles in the brief and in every open dialog, no typography change while a chart is exported, and the Terminal date register.
@@ -23,8 +23,8 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
 const info = msg => console.log('INFO ' + msg);
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', geojson: 'application/json' };
 const VIEWS = ['overview','wires','signals','situation','scenarios','scorecards','theatres','exposure','brief','reports','countries','ask','markets','map','tv','following','alerts','method'];
-const SIZES = new Set([11, 12, 14, 16, 20, 26]);
-const WEIGHTS = new Set([400, 500, 600, 650]);
+const SIZES = new Set([11, 12, 13, 16]);
+const WEIGHTS = new Set([400, 500, 600]);
 const MAX_COMBOS = 12;
 const STRICT = !!process.env.AUDIT_STRICT;
 // Failing in strict mode, INFO otherwise.
@@ -105,8 +105,8 @@ const collect = root => {
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
     const nm = e => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + (e.id ? '#' + e.id : '');
     const sel = nm(el) + (typeof el.className === 'string' && el.className.trim() ? '' : ' < ' + (el.parentElement ? nm(el.parentElement) : ''));
-    if (/^h[123]$/i.test(el.tagName) && cs.textTransform === 'uppercase' && !el.matches('.kd-g')) uc.push(sel); // .kd-g is the shortcuts group label (label role), not a heading
-    if ((el.matches('time, td, .num, .kpi .val')) && !cs.fontVariantNumeric.includes('tabular-nums')) tnum.push(sel);
+    if (/^h[123]$/i.test(el.tagName) && cs.textTransform === 'uppercase' && !el.matches('.kd-g') && !el.closest('.ch, .today-section-head, .overlay-head, .watch-panel-head, .sl-head, .map-bar, summary')) uc.push(sel); // .kd-g is the shortcuts group label (label role), not a heading; panel heads are 11px tracked caps by design (ui.css)
+    if ((el.matches('time:not(#todayDate), td, .num, .kpi .val')) && !cs.fontVariantNumeric.includes('tabular-nums')) tnum.push(sel);
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     const fam = cs.fontFamily.split(',')[0].replace(/"/g, '').trim();
     fams[fam] = (fams[fam] || 0) + 1;
@@ -115,7 +115,7 @@ const collect = root => {
     combos[key] = combos[key] || { n: 0, ex: [] };
     combos[key].n++;
     if (combos[key].ex.length < 3) combos[key].ex.push(sel);
-    if (!(fs === 11 || fs === 12 || fs === 14 || fs === 16 || fs === 20 || fs === 26) || ![400, 500, 600, 650].includes(fw)) bad.push(`${sel} ${fs}px/${fw}`);
+    if (!(fs === 11 || fs === 12 || fs === 13 || fs === 16) || ![400, 500, 600].includes(fw)) bad.push(`${sel} ${fs}px/${fw}`);
   }
   return { combos, fams, bad: [...new Set(bad)], uc: [...new Set(uc)], tnum: [...new Set(tnum)], mono };
 };
@@ -150,7 +150,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     }
     await page.addInitScript(() => { try { localStorage.setItem('color-scheme', 'light'); } catch {} });
     await page.goto(BASE + '#overview', { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor();
+    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
     await page.waitForTimeout(800);
 
     const audit = async (label, root) => {
@@ -166,7 +166,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
         `${name} ${label}: approved reading and data fonts (${fam0.join(', ')})`);
       const strict = !!process.env.AUDIT_STRICT;
       const soft = (ok, msg) => (strict ? check(ok, msg) : ok ? check(true, msg) : info('(target, enforced with AUDIT_STRICT=1) ' + msg));
-      soft(R.bad.length === 0, `${name} ${label}: sizes in {11,12,14,16,20,26} and weights in {400,500,600,650}${R.bad.length ? ' | off-scale: ' + R.bad.slice(0, 8).join('; ') : ''}`);
+      soft(R.bad.length === 0, `${name} ${label}: sizes in {11,12,13,16} and weights in {400,500,600}${R.bad.length ? ' | off-scale: ' + R.bad.slice(0, 8).join('; ') : ''}`);
       soft(combos <= MAX_COMBOS, `${name} ${label}: ${combos} distinct size/line-height/weight combos (max ${MAX_COMBOS})`);
       check(R.uc.length === 0, `${name} ${label}: no uppercase h1/h2/h3${R.uc.length ? ' | ' + R.uc.join(', ') : ''}`);
       check(R.tnum.length === 0, `${name} ${label}: tabular-nums on time, td, .num, .kpi .val${R.tnum.length ? ' | ' + R.tnum.join(', ') : ''}`);
@@ -279,7 +279,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     // Command input: 16px on touch so iOS does not zoom, 14px with a fine pointer.
     await page.evaluate(() => openCmd());
     const cmdPx = await page.evaluate(() => parseFloat(getComputedStyle(document.getElementById('cmdIn')).fontSize));
-    check(cmdPx === (mobile ? 16 : 14), `${name} command input font-size ${cmdPx}px (${mobile ? '16px on touch, no iOS zoom' : '14px with a fine pointer'})`);
+    check(cmdPx === (mobile ? 16 : 13), `${name} command input font-size ${cmdPx}px (${mobile ? '16px on touch, no iOS zoom' : '13px with a fine pointer'})`);
     await closeAll();
 
     // Shortcuts dialog: group labels are the amber 11px label role; commands never break mid-word.
@@ -319,7 +319,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     check(!!pageFn && pageFn.sig.startsWith('11px/') && (!dlgFn || dlgFn.sig.startsWith('11px/')), `${name} citation marker is 11px in the brief and the country drawer`);
     const mk = await page.evaluate(() => [...document.querySelectorAll('#bBody button.fn:not(.fn-link):not(.srclink), dialog[open] button.fn:not(.fn-link):not(.srclink)')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).verticalAlign));
     check(mobile ? mk.length > 0 : (mk.length > 0 && mk.every(v => v === 'super')), `${name} citation markers are superscript${mobile ? ' (middle on touch so the 44px target stays inline)' : ''} (${[...new Set(mk)].join(', ')})`);
-    check(!dlgLink || /^14px\//.test(dlgLink.sig), `${name} source-title link (.fn-link) is 14px body size, not a marker${dlgLink ? ' (' + dlgLink.sig + ')' : ''}`);
+    check(!dlgLink || /^13px\//.test(dlgLink.sig), `${name} source-title link (.fn-link) is 13px body size, not a marker${dlgLink ? ' (' + dlgLink.sig + ')' : ''}`);
     const lb = await page.evaluate(() => { const l = document.querySelector('dialog#drawer[open] button.fn.fn-link'); return l ? getComputedStyle(l).verticalAlign : 'baseline'; });
     check(lb === 'baseline', `${name} source-title link sits on the baseline (${lb})`);
     await closeAll();
@@ -380,9 +380,9 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
         const t = r.querySelector('b, h3'), p = r.querySelector('p');
         return { base: f(r), title: t ? f(t) : null, p: p ? f(p) : null };
       }, sel);
-      check(!!pop && pop.base === '12/1.35/400', `${name} ${label}: compact base 12px/1.35/400 (${pop && pop.base})`);
-      check(!!pop && (!pop.title || /^14\/1\.2\d?\/650$/.test(pop.title)), `${name} ${label}: title 14px/650 (${pop && pop.title})`);
-      check(!!pop && (!pop.p || pop.p === '12/1.35/400'), `${name} ${label}: paragraph stays on the compact size (${pop && pop.p})`);
+      check(!!pop && pop.base === '12/1.25/400', `${name} ${label}: compact base 12px/1.25/400 (${pop && pop.base})`);
+      check(!!pop && (!pop.title || /^13\/1\.2\d?\/600$/.test(pop.title)), `${name} ${label}: title 13px/600 (${pop && pop.title})`);
+      check(!!pop && (!pop.p || pop.p === '12/1.25/400'), `${name} ${label}: paragraph stays on the compact size (${pop && pop.p})`);
     }
     await closeAll();
 
@@ -415,7 +415,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       await page.waitForTimeout(300);
       const term = await page.evaluate(() => { const ff = id => getComputedStyle(document.getElementById(id)).fontFamily; const k = document.querySelector('#bBody .knum small'); return { b: ff('bDate'), t: ff('todayDate'), small: k ? getComputedStyle(k).fontFamily : null, big: document.querySelector('#bBody .knum b') ? getComputedStyle(document.querySelector('#bBody .knum b')).fontFamily : null }; });
       const isMono = f => /ui-monospace|SF Mono|Consolas|Liberation Mono|monospace/.test(f || '');
-      check(isMono(term.b) && term.b === term.t, `${name} terminal: #bDate uses the data face like #todayDate (${(term.b || '').split(',')[0]})`);
+      check(!isMono(term.b) && term.b === term.t, `${name} terminal: #bDate uses the same word face as #todayDate (dates in words are not mono) (${(term.b || '').split(',')[0]})`);
       check(!!term.small && !isMono(term.small), `${name} terminal: .knum labels stay sans (${(term.small || 'missing').split(',')[0]})`);
       check(isMono(term.big), `${name} terminal: .knum values use the data face (${(term.big || 'missing').split(',')[0]})`);
       await page.evaluate(() => { delete document.documentElement.dataset.skin; document.querySelector('meta[name="color-scheme"]').content = 'light'; });
@@ -470,7 +470,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     await page.evaluate(() => { location.hash = 'overview'; });
     await page.waitForTimeout(600);
     const leadPx = await page.evaluate(() => { const h = document.querySelector('.today-story-lead h3'); return h ? parseFloat(getComputedStyle(h).fontSize) : 0; });
-    const leadMin = mobile ? 20 : 26;
+    const leadMin = 16;
     soft(leadPx >= leadMin, `${name} Today lead headline font-size ${leadPx}px >= ${leadMin}px`);
 
     // Contrast of --ink/--mute/--data over --panel and --bg in Light, Dark and Terminal
