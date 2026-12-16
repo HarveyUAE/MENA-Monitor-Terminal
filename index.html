@@ -621,7 +621,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261215t" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=20261215u">
+<link rel="stylesheet" href="compact.css?v=20261215v">
 <link rel="stylesheet" href="news-nav.css?v=7">
 <link rel="stylesheet" href="story.css?v=20261215g">
 </head>
@@ -1185,16 +1185,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="method" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Methodology and analytic standards</h1><p>Risk scores, probability, confidence and source grading.</p></div>
-    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Methodology</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav>
+    <div class="workspace-title"><h1 id="methodHeading" tabindex="-1">Methodology</h1></div>
+    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Standards</a><a class="btn sm" href="#method/freshness">Data freshness</a><a class="btn sm" href="#method/sources">Sources</a><a class="btn sm" href="#method/about">About</a><a class="btn sm" href="trust/">Publisher coverage ↗</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav>
   </header>
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
     <div class="ch"><h2 id="aboutTitle">About MENA Monitor</h2></div>
     <div class="about-body">
       <p><b>What it is.</b> A free, independent monitor of Gulf and wider Middle East risk. It keeps a dated position on 16 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
-      <p><b>How often it updates.</b> Headlines about every 15 minutes, the regional snapshot and theatre levels several times a day, scenarios about daily, country scores weekly, and market data several times a day. Each figure shows its own date, and the Data freshness table below flags anything late.</p>
-      <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. A level comes down only after 14 days without its criterion. The table below lists every criterion.</p>
+      <p><b>How often it updates.</b> Headlines about every 15 minutes, the regional snapshot and theatre levels several times a day, scenarios about daily, country scores weekly, and market data several times a day. Each figure shows its own date, and the Data freshness table flags anything late.</p>
+      <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. A level comes down only after 14 days without its criterion. <a href="#method">Theatre levels</a> lists every criterion.</p>
       <p><b>Follow it.</b> <a href="feed.xml">Atom feed</a> of material events and the daily brief, for any feed reader.</p>
     </div>
   </section>
@@ -1205,7 +1205,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <tbody id="dataUpdateRows"></tbody></table>
     </div>
   </details>
-  <div class="mgrid workspace-grid">
+  <div class="mgrid workspace-grid" id="methodStandards">
     <div class="card" id="lvdefs"><div class="ch"><h2>Theatre levels</h2><p>What each 1–5 level means</p></div><table class="mtable"><thead><tr><th>Level</th><th>Criterion</th></tr></thead><tbody id="lvDefT"></tbody></table><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">
 <li><b>Highest criterion met.</b> One criterion is enough; a theatre takes the highest level whose criterion is met.</li>
 <li><b>Evidence.</b> The criterion must rest on dated reporting with at least one source graded B3 or better, or two independent sources. Partisan or state media alone cannot raise a level.</li>
@@ -1238,9 +1238,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <tr><td><b>Live TV</b></td><td>Embeds use YouTube's privacy-enhanced player and load only when you press play, muted. Direct streams are opt-in for channels that publish one. Broadcaster lead stories are captured at each refresh; Arabic headlines are translated automatically.</td></tr>
       <tr><td><b>Your data</b></td><td>Watchlist, alerts, keywords, saved briefings and notes are stored only in this browser.</td></tr></tbody></table></div>
   </div>
-  <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>News feed availability</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="News feed availability" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
+  <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>Feed audit</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="Feed audit" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
   <details class="card market-detail" id="marketSourceDirectory"><summary>Source directory</summary>
-  <div class="card" ><div class="ch"><div class="tools"><span class="mute" id="sqCount" style="margin-right:8px"></span><input id="sq" type="search" placeholder="Filter sources" aria-label="Filter sources" style="padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)"></div></div><div class="pad"><div class="srcs" id="srcs"></div></div></div>
+  <div class="source-tools">
+    <input id="sq" type="search" placeholder="Publisher, topic or domain" aria-label="Filter sources">
+    <select class="btn sm" id="sourceGroup" aria-label="Source category"><option value="">All categories</option></select>
+    <span class="mute" id="sqCount" role="status"></span>
+    <button class="btn sm" id="sourceReset" hidden>Reset</button>
+  </div><div class="srcs" id="srcs"></div>
   </details>
 </section>
 
@@ -1471,11 +1476,12 @@ const WORKSPACES=[
   {home:"tv",label:"TV",hidden:true},
   {home:"following",label:"My",hidden:true,sections:[["following","Watchlist"],["alerts","Alerts"]]}
 ];
-const MORE_VIEWS=[["map","Map"],["tv","Live TV"],["ask","Ask AI"],["method","Methodology"],["method/about","About"]];
+const MORE_VIEWS=[["map","Map"],["tv","Live TV"],["ask","Ask AI"],["method","Methodology"],["method/sources","Source directory"],["method/about","About"]];
 const MORE_ICONS={
   map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
   tv:"M3 6h18v11H3zM8 21h8M12 17v4",
   ask:"M4 5h16v11H9l-5 4zM8 10h8",
+  "method/sources":"M4 4h16v16H4zM8 8h8M8 12h8M8 16h5",
   "method/about":"M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5",
   method:"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4"
 };
@@ -1523,7 +1529,9 @@ function markNav(){
   document.querySelector("#deskMenu > summary")?.toggleAttribute("data-current",view==="method"||view==="review");
   for(const anchor of document.querySelectorAll("#mtabs a, #nav a, .section-nav a[data-v], #myMenu a")){
     const primary=anchor.closest("#mtabs");
-    const current=anchor.dataset.v===view?"page":
+    const methodPage=view==="method"&&anchor.closest("#nav")?
+      (location.hash==="#sources"||location.hash==="#method/sources"?"method/sources":location.hash==="#method/about"?"method/about":"method"):view;
+    const current=anchor.dataset.v===methodPage?"page":
       primary&&anchor.dataset.v===home?"location":
       anchor.closest("#nav")&&anchor.dataset.v==="method"&&view==="review"?"location":"";
     if(current)anchor.setAttribute("aria-current",current);
@@ -1538,6 +1546,7 @@ function markNav(){
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 const curView=()=>{
   const [route,section]=location.hash.slice(1).split("/");
+  if(route==="sources"&&!section)return "method";
   if(route==="commodities"||route==="sources"||route==="scenarios"&&section==="calendar")return "markets";
   if(route==="review"&&SITE)return "method";
   if(VIEWS.includes(route))return route;
@@ -1560,6 +1569,22 @@ function route(){
   if(v==="brief"){selDate=parts[1]||null;renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
   if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
+  if(v==="method"){
+    const labels={sources:"Source directory",freshness:"Data freshness",about:"About MENA Monitor"};
+    const section=parts[0]==="sources"?"sources":Object.hasOwn(labels,parts[1])?parts[1]:"";
+    $("methodHeading").textContent=labels[section]||"Methodology";
+    $("methodStandards").hidden=!!section;
+    $("aboutCard").hidden=section!=="about";
+    $("dataUpdates").hidden=section!=="freshness";
+    $("dataUpdates").open=section==="freshness";
+    $("feedCard").hidden=section!=="freshness"||!reg;
+    $("marketSourceDirectory").hidden=section!=="sources";
+    $("marketSourceDirectory").open=section==="sources";
+    document.querySelectorAll('[data-view="method"] .workspace-subnav a').forEach(a=>{
+      if(a.hash===(section?"#method/"+section:"#method"))a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+  }
   if(v==="overview"&&parts[1]==="live-tv")$("todayDesk").open=true;
   const marketTarget=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]||""):"";
   if(v==="markets"){
@@ -1574,7 +1599,7 @@ function route(){
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)){
     const target=marketTarget;
     const targets={indices:"marketIndices",commodities:"marketCommodities",calendar:"eventCalendar",chokepoints:"chokepointDetails",breakevens:"mkBreakevenCard"};
-    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges"):v==="overview"&&parts[1]==="next"?$("todayNext"):v==="method"&&parts[1]==="about"?$("aboutCard"):targets[target]?$(targets[target]):null;
+    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges"):v==="overview"&&parts[1]==="next"?$("todayNext"):targets[target]?$(targets[target]):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
@@ -3879,9 +3904,24 @@ const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www
 ["Geoeconomics, energy and shipping",[["Oxford Institute for Energy Studies","https://www.oxfordenergy.org","Oil and gas"],["Columbia CGEP","https://www.energypolicy.columbia.edu","Energy geopolitics"],["KAPSARC","https://www.kapsarc.org","Saudi energy research"],["PIIE","https://www.piie.com","Trade, sanctions, finance"],["IMF Regional Outlook","https://www.imf.org/en/Publications/REO/MECA","Growth, breakevens"],["World Bank MENA","https://www.worldbank.org/en/region/mena","Economic updates"],["IEA Oil Market Report","https://www.iea.org/topics/oil-market-report","Balances"],["S&P Global Commodity Insights","https://www.spglobal.com/energy/en/","Platts prices, shipping"],["Lloyd's List Intelligence","https://www.lloydslistintelligence.com","Hormuz briefs"],["Kpler","https://www.kpler.com","Cargo flows"],["TankerTrackers","https://tankertrackers.com","Iranian exports"],["Windward","https://windward.ai","Maritime risk"],["Global SWF","https://globalswf.com","Sovereign funds"]]],
 ["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
 ["US economic statecraft",[["OFAC recent actions","https://ofac.treasury.gov/recent-actions","US designations"],["BIS export controls","https://www.bis.gov","Technology controls"]]]];
-let reg=null;function renderFeeds(){if(!reg){$("feedCard").hidden=true;return}$("feedCard").hidden=false;const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${ok.length} working · ${S0.length-ok.length} blocked or empty`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Live</span>':`<span class="pill absent">${esc(s.status||"—")}</span>`}</td><td class="mute t-meta">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
-function renderS(){const t=$("sq").value.trim().toLowerCase();let n=0;$("srcs").innerHTML=S.map(g=>{const L=g[1].filter(x=>!t||(g[0]+" "+x[0]+" "+x[2]).toLowerCase().includes(t));n+=L.length;return L.length?`<div class="card sg"><h3>${g[0]}</h3><ul>${L.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a><span>${x[2]}</span></li>`).join("")}</ul></div>`:""}).join("")||`<p class="empty">No sources match.</p>`;$("sqCount").textContent=n+" sources"}
+let reg=null;function renderFeeds(){if(!reg){$("feedCard").hidden=true;return}$("feedCard").hidden=location.hash!=="#method/freshness";const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${reg.generated?gulfTime(reg.generated):"Date unavailable"} · ${ok.length}/${S0.length} returned items`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Returned items</span>':`<span class="pill absent">${String(s.status)==="200"?"Empty":esc(s.status||"—")}</span>`}</td><td class="mute t-meta">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
+S.forEach(([title],i)=>$("sourceGroup").add(new Option(title,i)));
+function renderS(){
+  const terms=$("sq").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const group=$("sourceGroup").value;
+  let count=0;
+  $("srcs").innerHTML=S.map(([title,items],i)=>{
+    if(group!==""&&i!==Number(group))return "";
+    const matches=items.filter(item=>terms.every(term=>[title,...item].join(" ").toLowerCase().includes(term)));
+    count+=matches.length;
+    return matches.length?`<div class="card sg"><h3>${esc(title)}</h3><ul>${matches.map(([name,url,note])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} ↗</a><span>${esc(note)}</span></li>`).join("")}</ul></div>`:"";
+  }).join("")||'<p class="empty">No matching sources.</p>';
+  $("sqCount").textContent=count+(count===1?" source":" sources");
+  $("sourceReset").hidden=!terms.length&&!group;
+}
 $("sq").addEventListener("input",renderS);
+$("sourceGroup").addEventListener("change",renderS);
+$("sourceReset").addEventListener("click",()=>{$("sq").value=$("sourceGroup").value="";renderS();$("sq").focus()});
 $("wepT").innerHTML=[["Almost no chance","1–4%"],["Very unlikely","5–19%"],["Unlikely","20–44%"],["Roughly even chance","45–54%"],["Likely","55–79%"],["Very likely","80–94%"],["Almost certain","95–99%"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("");
 
 /* ---------- PNG export of charts ---------- */

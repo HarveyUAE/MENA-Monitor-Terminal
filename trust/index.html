@@ -2,9 +2,23 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publisher coverage · MENA Monitor</title>
 <style>
-*{box-sizing:border-box}body{background:#09121b;color:#edf5fa;font:16px/1.5 system-ui;margin:4vh auto;padding:0 5vw 6vh;max-width:1050px}a{color:#71dccc}h1{font-size:clamp(28px,5vw,44px);margin-bottom:0}p,small{color:#b3c4d2}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px}article,details{background:#101f2d;border:1px solid #263a4c;padding:14px}strong{display:block;color:#71dccc;font:32px monospace}details{margin:6px 0}summary{cursor:pointer}small{display:block;margin-top:6px}li{margin-bottom:12px}ol{padding-left:22px}
+:root{color-scheme:dark;--bg:light-dark(#f5f7f8,#090e12);--panel:light-dark(white,#10181d);--line:light-dark(#d3dbdf,#27343b);--ink:light-dark(#17242d,#e5ecee);--muted:light-dark(#495965,#a9bac5);--accent:light-dark(#006c65,#61d5c3)}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui;margin:auto;padding:0 14px 36px;max-width:1150px;overflow-wrap:anywhere}
+nav,form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0}
+nav{border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2{font-size:21px;margin:14px 0 0}h2{font-size:16px}
+p,small,#result{color:var(--muted);margin:6px 0}small{display:block;font-size:12px;margin:2px 0}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+article,details,input,select,button{background:var(--panel);border:1px solid var(--line);padding:8px 12px;color:inherit;border-radius:3px;font:inherit}
+strong{display:block;color:var(--accent);font:600 21px monospace}
+details{margin:4px 0}summary,button{cursor:pointer;font-weight:600}
+summary:hover{color:var(--accent)}li{margin-bottom:9px}ol{padding-left:22px;max-height:45vh;overflow:auto}
+input{flex:1;min-width:0}#stamp,#result{font-size:13px}
+@media(max-width:650px){section{grid-template-columns:repeat(2,1fr)}input{flex-basis:100%}form{gap:6px}select{max-width:62%}body{padding-inline:8px}}
 </style>
-<a href="../">← MENA Monitor</a>
+<nav><a href="../">← MENA Monitor</a><a href="../#method">Methodology</a><a href="../#method/sources">Sources</a><a href="../#method/freshness">Data freshness</a></nav>
 <h1>Publisher coverage</h1>
 <p>How widely are the events in the current digest being reported? Multiple publishers can repeat the same claim. Coverage alone cannot establish whether it is true.</p>
 <p id="stamp" role="status">Checking the latest digest…</p>
@@ -13,12 +27,23 @@
 <p id="rated"></p>
 <p>We use <a href="https://github.com/koala73/worldmonitor/blob/4c15ee7525ee5eb0e5f3fd49b4a1eee1f39cc4d1/docs/methodology/news-credibility.mdx">World Monitor’s published formula</a>. The publisher’s tier contributes up to 30 points, its propaganda risk rating up to 50, and coverage up to 20. Each counted reporting family adds four points, including the first. High-risk publishers are capped at 40.</p>
 <p>Tier and risk inputs come from a subset of World Monitor’s December 2026 public tables. We use MENA event families for coverage. A standalone report receives one family. We withhold scores if either publisher input is missing. Scores do not change editorial approval, ranking or alert severity.</p></details>
-<h2>Changes over seven days</h2>
-<ol id="changes"></ol>
+<details><summary>Changes over seven days <span id="changeCount"></span></summary><ol id="changes"></ol></details>
 <h2>Current events</h2>
-<p>Open an event to see the reporting families counted. Known publisher aliases, attributed wire copies and detected syndication count once. Google News is a distribution channel. Aggregator-only coverage requires multiple families all labelled as aggregators. Missing publisher identities count as insufficient evidence when no family can be identified.</p>
+<details><summary>How reporting families are counted</summary><p>Open an event to see the reporting families counted. Known publisher aliases, attributed wire copies and detected syndication count once. Google News is a distribution channel. Aggregator-only coverage requires multiple families all labelled as aggregators. Missing publisher identities count as insufficient evidence when no family can be identified.</p>
+</details>
+<form role="search">
+ <input id="query" type="search" placeholder="Event or publisher" aria-label="Event or publisher">
+ <select id="family" aria-label="Reporting coverage"><option value="">All coverage</option></select>
+ <button type="reset">Reset</button><span id="result" role="status"></span>
+</form>
 <div id="events"></div>
 <script>
+try{
+ const scheme=localStorage.getItem("color-scheme");
+ if(["light","dark","light dark"].includes(scheme))document.documentElement.style.colorScheme=scheme;
+ if(scheme==="terminal")document.documentElement.style.setProperty("--accent","#ffbe66");
+}catch{}
+const stamp=value=>Number.isFinite(Date.parse(value))?new Date(value).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":"Time unavailable";
 const byId=id=>document.getElementById(id);
 function add(parent,tag,text){
  const el=document.createElement(tag);
@@ -26,7 +51,7 @@ function add(parent,tag,text){
  parent.append(el);
  return el;
 }
-function showMethod(){if(location.hash==="#method")byId("method").open=true}
+function showMethod(){if(location.hash==="#method"){byId("method").open=true;byId("method").scrollIntoView()}}
 showMethod();
 window.addEventListener("hashchange",showMethod);
 async function load(){
@@ -41,25 +66,43 @@ async function load(){
    if(url)add(parent,"a","Open reporting timeline ↗").href="../#event/wire/"+encodeURIComponent(url);
  }
  const titles=new Map(feed.events.map(e=>[e.eventId,e.title]));
- const delayed=feed.coverage.servedStale||!log.asOf||Date.now()-Date.parse(log.asOf)>1800000;
- byId("stamp").textContent=(delayed?"Delayed coverage":"Coverage")+" · "+(log.asOf||"Time unavailable")+" · "+feed.events.length+" events · "+feed.sources.usable+"/"+feed.sources.configured+" usable feeds";
+ const delayed=feed.coverage?.servedStale||!Number.isFinite(Date.parse(log.asOf))||Date.now()-Date.parse(log.asOf)>1800000;
+ byId("stamp").textContent=(delayed?"Delayed coverage":"Coverage")+" · "+stamp(log.asOf)+" · "+feed.events.length+" events · "+feed.sources.usable+"/"+feed.sources.configured+" usable feeds";
  for(const [label,n] of Object.entries(log.counts)){
+   byId("family").add(new Option(label,label));
    const card=add(byId("counts"),"article","");
    add(card,"strong",n);add(card,"small",label);
  }
+ byId("changeCount").textContent="("+log.changes.length+")";
  for(const x of log.changes){
    const row=add(byId("changes"),"li",titles.get(x.eventId)||"Archived event "+x.eventId);
-   add(row,"small",x.at+" · "+x.from+" → "+x.to);
+   add(row,"small",stamp(x.at)+" · "+x.from+" → "+x.to);
    coverageLink(row,current.get(x.eventId));
  }
  if(!log.changes.length)add(byId("changes"),"li","No transitions recorded yet. Tracking began with the first published coverage report.");
  for(const e of feed.events){
    const box=add(byId("events"),"details","");
+   box.dataset.label=e.publisherCoverage.label;
    const summary=add(box,"summary",e.title);
-   add(summary,"small",e.publisherCoverage.label+" · "+e.publisherCoverage.families.length+" families");
+   add(summary,"small",e.publisherCoverage.label+" · "+e.publisherCoverage.families.length+(e.publisherCoverage.families.length===1?" family":" families"));
    coverageLink(box,e);
    add(box,"p",e.publisherCoverage.families.join(" · ")||"No identified family");
  }
 }
-load().catch(()=>byId("stamp").textContent="Coverage report unavailable. Please check again after the next digest.");
+const form=document.querySelector("form");
+function filter(){
+ const terms=byId("query").value.toLowerCase().trim().split(/\s+/);
+ const family=byId("family").value;
+ let count=0;
+ for(const box of byId("events").children){
+   const text=box.textContent.toLowerCase();
+   box.hidden=!!(family&&family!==box.dataset.label)||!terms.every(t=>text.includes(t));
+   if(!box.hidden)count++;
+ }
+ byId("result").textContent=count?count+(count===1?" event":" events"):"No matching events";
+}
+form.addEventListener("input",filter);
+form.addEventListener("submit",event=>event.preventDefault());
+form.addEventListener("reset",()=>requestAnimationFrame(filter));
+load().then(filter).catch(()=>byId("stamp").textContent="Coverage report unavailable. Please check again after the next digest.");
 </script></html>
