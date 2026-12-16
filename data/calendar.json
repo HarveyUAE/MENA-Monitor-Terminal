@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-15T18:15:35Z",
+  "checkedAt": "2026-12-16T00:15:42Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-15T18:15:35Z",
+      "checkedAt": "2026-12-16T00:15:42Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
-      "status": "ok",
+      "status": "retained",
       "checkedAt": "2026-12-15T18:15:35Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-15T18:15:35Z",
+      "checkedAt": "2026-12-16T00:15:42Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -24,17 +24,6 @@
     }
   },
   "items": [
-    {
-      "id": "regional-unsc-libya-2026-12-15",
-      "date": "2026-12-15",
-      "status": "tentative",
-      "relevance": "medium",
-      "theatre": "libya",
-      "title": "UN Security Council: Libya briefing and consultations",
-      "source": "UN Security Council provisional programme",
-      "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/security-council-programme-of-work-for-december-2026.php",
-      "context": "Bimonthly briefing on the UN mission in Libya, which may cover the Libya sanctions committee. The date is from the provisional programme, which members had not formally adopted."
-    },
     {
       "id": "eia-2026-12-16",
       "date": "2026-12-16",
