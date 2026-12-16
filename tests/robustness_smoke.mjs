@@ -279,7 +279,8 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const ctx = await makeContext();
   for (const [hash, parent] of [['#country/QA', '#scorecards'], ['#theatres/hormuz', '#theatres']]) {
     const { page, errors } = await open(ctx, hash, { wait: null });
-    await page.locator('dialog#drawer[open]').waitFor({ timeout: 20000 });
+    // #theatres/<id> is now a full-page desk (no drawer); Escape returns to the index.
+    await page.locator(hash.startsWith('#theatres') ? '.desk-head h1' : 'dialog#drawer[open]').waitFor({ timeout: 20000 });
     await page.keyboard.press('Escape');
     await page.locator('dialog#drawer[open]').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
     const open1 = await page.locator('dialog[open]').count();

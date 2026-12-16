@@ -47,7 +47,7 @@ try {
     await page.getByRole("link",{name:/Maghreb and Western Sahara/}).click();
     await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
     await page.getByRole("link",{name:"Theatre profile",exact:true}).click();
-    await page.getByRole("dialog").getByText(/Maghreb/).first().waitFor();
+    await page.locator(".desk-head h1").filter({hasText:/Morocco/}).waitFor();
     await page.goBack();
     await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
     await page.route("**/data/guides/invalid-test.json",route=>route.fulfill({status:404}));
