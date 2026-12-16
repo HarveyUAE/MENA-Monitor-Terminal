@@ -624,7 +624,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216a">
-<link rel="stylesheet" href="workspace.css?v=3">
+<link rel="stylesheet" href="workspace.css?v=4">
 </head>
 <body>
 
@@ -960,6 +960,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="markets" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Markets</h1></div>
+    <select class="btn sm" id="marketPicker" aria-label="Market section"></select>
     <nav id="marketNav" class="workspace-subnav section-nav" aria-label="Market sections">
       <a href="#markets">Overview</a><a href="#markets/indices">Indices</a><a href="#markets/commodities">Commodities</a><a href="#markets/calendar">Calendar</a><a href="#markets/breakevens">Fiscal &amp; credit</a><a href="#markets/chokepoints">Shipping</a>
     </nav>
@@ -968,12 +969,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c12 market-tape" data-desk="snapshot"><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="c6 market-stack">
     <section class="card" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
-      <div class="ch"><h2 id="marketInsightsTitle">Market implications</h2></div>
+      <div class="ch"><h2 id="marketInsightsTitle">Market news</h2><a class="more" href="#scenarios">Scenario outlook →</a></div>
       <div class="pad" id="marketInsightBody"></div>
     </section>
     <section id="marketIndices" class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
       <div class="ch"><h2 id="marketEquitiesTitle">Equity indices</h2><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Default order</option><option value="gain">Top gainers</option><option value="loss">Top losers</option><option value="recent">Latest close</option></select></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"><thead><tr><th scope="col">Index</th><th scope="col">Latest</th><th scope="col">Pre-war change</th></tr></thead><tbody><tr><td class="empty" colspan="3">Loading index closes…</td></tr></tbody></table></div>
+      <a class="market-expand" href="#markets/indices">All indices →</a>
     </section>
     <div class="card" id="eventCalendar">
       <div class="ch"><h2>Event calendar</h2><div class="tools">
@@ -991,6 +993,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
       </div>
       <p class="note market-basis">Pre-war: 27 Feb 2026 (daily), Jan 2026 (monthly). Rates show the change in basis points.</p>
+      <a class="market-expand" href="#markets/commodities">All commodities and rates →</a>
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
     <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="be-chart" id="mkBeChart"></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div></div>
@@ -1419,7 +1422,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="theatre-guides.js?v=20261215h"></script>
 <script src="following.js?v=20261215m"></script>
 <script src="market-chart.js?v=20261211a"></script>
-<script src="commodities.js?v=20261215e"></script>
+<script src="commodities.js?v=20261216b"></script>
 <script src="situation.js?v=20261216a"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261216a"></script>
@@ -1647,6 +1650,28 @@ const curView=()=>{
   return ALIAS[route]||"overview";
 };
 let pendingCountry=null;
+const marketLinks=Array.from($("marketNav").children);
+for(const link of marketLinks)$("marketPicker").add(new Option(link.textContent,link.hash));
+$("marketPicker").onchange=e=>{location.hash=e.target.value};
+function showMarketSection(parts){
+  const requested=parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1];
+  const active=marketLinks.find(a=>a.hash==="#markets/"+requested)||marketLinks[0];
+  const section=active.hash.split("/")[1]||"overview";
+  $("marketNav").closest(".view").dataset.market=section;
+  $("marketPicker").value=active.hash;
+  for(const link of marketLinks){
+    if(link===active)link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  }
+  const overview=section==="overview";
+  $("marketIndices").hidden=!overview&&section!=="indices";
+  $("marketCommodities").hidden=!overview&&section!=="commodities";
+  $("eventCalendar").hidden=section!=="calendar";
+  for(const [id,target] of [["marketFinance","breakevens"],["marketChokepoints","chokepoints"]]){
+    $(id).hidden=section!==target;
+    $(id).open=section===target;
+  }
+}
 let routedView;
 function route(){
   const dialog=activeModal();
@@ -1657,6 +1682,7 @@ function route(){
   else if(dialog?.id==="kbdDlg")closeKbd();
   else if(dialog?.id==="exportDialog")closeExport();
   const parts=location.hash.slice(1).split("/");document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);document.documentElement.removeAttribute("data-boot-view");markNav();$("deskMenu").open=false;$("myMenu").open=false;
+  if(v==="markets")showMarketSection(parts);
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   if(v!=="wires")stopTickerCrawl();else if($("wireTools").open)renderTicker();
   if(v==="wires" && parts[1]==="saved") {if(!position)resetNewsFilters();ntriage="saved";renderNews({reset:!position})}
@@ -1684,20 +1710,9 @@ function route(){
     selectDesk("myPanels");
     $("watchBroadcastCard").hidden=false;
   }
-  const marketTarget=v==="markets"?(parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1]||""):"";
-  if(v==="markets"){
-    for(const link of $("marketNav").children){
-      if(link.hash==="#markets"+(marketTarget?"/"+marketTarget:""))link.setAttribute("aria-current","location");
-      else link.removeAttribute("aria-current");
-    }
-    if(marketTarget==="breakevens")$("marketFinance").open=true;
-    if(marketTarget==="chokepoints")$("marketChokepoints").open=true;
-  }
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)){
-    const target=marketTarget;
-    const targets={indices:"marketIndices",commodities:"marketCommodities",calendar:"eventCalendar",chokepoints:"chokepointDetails",breakevens:"mkBreakevenCard"};
-    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges"):v==="overview"&&parts[1]==="next"?$("todayNext"):targets[target]?$(targets[target]):null;
+    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
@@ -4190,7 +4205,7 @@ function insightMarkup(key){
   if(siteFeed?.newsEvidenceSchema===2){
     const rows=wireClaims(key==="markets"?siteFeed.marketClaimIds:siteFeed.briefClaimIds);
     if(!rows.length)return "";
-    return `<div class="analysis-signal"><p class="analysis-signal-title">${key==="markets"?"Reported market developments":"Reported developments"}</p>
+    return `<div class="analysis-signal">${key==="markets"?"":'<p class="analysis-signal-title">Reported developments</p>'}
       ${rows.slice(0,2).map(row=>newsUpdate(row)).join("")}</div>`;
   }
   const snapshot=siteInsights,now=Date.now();

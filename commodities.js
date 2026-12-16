@@ -69,7 +69,7 @@
         <small>${delayed?"Last available · ":""}${esc(shortDate(stamp.toISOString().slice(0,10)))} · ${time} ↗</small></a>`;
     }
     async function refreshBoard() {
-      if(document.hidden||!location.hash.startsWith("#markets"))return;
+      if(document.hidden||!["#markets","#markets/"].includes(location.hash))return;
       try {
         const data=await window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000});
         for(const symbol of Object.keys(contracts)){

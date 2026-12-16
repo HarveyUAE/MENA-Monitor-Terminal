@@ -24,10 +24,21 @@ try {
       assert.deepEqual(numbers,[...numbers].sort((a,b)=>order==='gain'?b-a:a-b));
     }
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    const tablesFit=async()=>assert.ok(await page.locator('.market-panel:visible .scroll').evaluateAll(
+      nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1)
+    ),"Market tables fit at "+width);
     await fits();
-    for(const [target,id] of [['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','chokepointDetails']]){
-      await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
+    await tablesFit();
+    assert.ok(await page.locator('#mkIdx tbody tr:visible').count()<=5);
+    assert.equal(await page.isVisible('#eventCalendar'),false);
+    for(const [target,id] of [['indices','marketIndices'],['commodities','marketCommodities'],['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','chokepointDetails']]){
+      if(width<=760)await page.selectOption('#marketPicker','#markets/'+target);
+      else await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
+      await page.waitForURL('**/#markets/'+target);
+      assert.equal(await page.isVisible('.futures-board'),false);
+      assert.equal(await page.locator('#marketIndices:visible,#marketCommodities:visible,#eventCalendar:visible,#marketFinance:visible,#marketChokepoints:visible').count(),1);
       await page.locator('#'+id+' h2').first().waitFor();
+      await tablesFit();
       await page.waitForFunction(id=>document.getElementById(id).getBoundingClientRect().top<innerHeight,id);
       await fits();
     }
