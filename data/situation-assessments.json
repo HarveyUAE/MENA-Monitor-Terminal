@@ -1,127 +1,6 @@
 {
  "version": 1,
  "entries": {
-  "e2942f27973e075c6062": {
-   "evidenceVersion": "b8fb45b802c1b37318af",
-   "generatedAt": "2026-12-09T08:31:25Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "BBC News reported that Saudi officials said a Houthi projectile struck a Riyadh skyscraper, injuring at least 13 people, after the group warned it was preparing to hit the Kingdom Tower.",
-    "refs": [
-     "63221f5a13318cb77136"
-    ]
-   },
-   "why": {
-    "text": "Direct strikes on the Saudi capital could escalate regional tensions and raise perceived security risks for Gulf energy infrastructure and commercial centers.",
-    "refs": [
-     "63221f5a13318cb77136"
-    ]
-   },
-   "watch": {
-    "text": "Official Saudi statements regarding retaliatory measures or changes to air defense alerts.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "redsea",
-    "deskAsOf": "6 Dec 2026",
-    "countries": [
-     "SA",
-     "YE"
-    ],
-    "note": {
-     "text": "The reported strike directly tracks the indicator for Houthi strikes on Saudi territory [63221f5a13318cb77136].",
-     "refs": [
-      "63221f5a13318cb77136"
-     ]
-    },
-    "indicator": "Houthi strikes on Saudi territory"
-   }
-  },
-  "11f83f5f14c7236fb889": {
-   "evidenceVersion": "615c341d355d3296aa91",
-   "generatedAt": "2026-12-09T11:16:56Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "Al Jazeera English reports that Washington has identified a shipping network it claims smuggled Iranian oil past its blockade.",
-    "refs": [
-     "48f65b02bb28875e8f32"
-    ]
-   },
-   "why": {
-    "text": "The action could increase compliance burdens for maritime operators and sanctions screeners, and it may affect vessels and entities involved in transporting Iranian crude.",
-    "refs": [
-     "48f65b02bb28875e8f32"
-    ]
-   },
-   "watch": {
-    "text": "Official government publications detailing the specific shipping entities, individuals, and vessels added to sanctions lists.",
-    "refs": []
-   }
-  },
-  "a97f08ea267e2a307e7b": {
-   "evidenceVersion": "cb5317bc2d1169ca207e",
-   "generatedAt": "2026-12-09T18:01:15Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "gCaptain reported that Shams, an Iranian oil trader who acquired British citizenship after being taken off death row, is active in London after helping design a multibillion-dollar network of expatriate Iranian trustees used to evade oil sanctions.",
-    "refs": [
-     "1938b14aba30495602eb"
-    ]
-   },
-   "why": {
-    "text": "The operation of key sanctions-evasion figures in Western commercial hubs could complicate compliance, maritime monitoring, and sanctions screening for Iranian oil transactions and associated trustee networks.",
-    "refs": [
-     "1938b14aba30495602eb"
-    ]
-   },
-   "watch": {
-    "text": "Watch for official UK or international enforcement and designations targeting London-based entities or expatriate trustee networks linked to Iranian oil trading.",
-    "refs": []
-   }
-  },
-  "4360990f79189f6452cb": {
-   "evidenceVersion": "65d3c0f5ef48461dfe7e",
-   "generatedAt": "2026-12-09T18:01:15Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "U.S. Central Command stated that around 4,500 commercial vessels, including tankers carrying over two billion barrels, have transited the Strait of Hormuz under American military protection in recent months, according to gCaptain.",
-    "refs": [
-     "88e778b0440e6e2851bf"
-    ]
-   },
-   "why": {
-    "text": "The reported transit volumes under military escort may indicate ongoing reliance on U.S. naval protection to maintain commercial shipping and crude flows through the strait.",
-    "refs": [
-     "88e778b0440e6e2851bf"
-    ]
-   },
-   "watch": {
-    "text": "Watch whether U.S. escort operations continue at current levels or face legislative constraints during upcoming defense funding debates.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "6 Dec 2026",
-    "countries": [
-     "BH",
-     "KW",
-     "IR",
-     "IQ",
-     "QA"
-    ],
-    "note": {
-     "text": "CENTCOM's reported escort of commercial traffic directly bears on transit activity and tanker flows through the Strait of Hormuz [88e778b0440e6e2851bf].",
-     "refs": [
-      "88e778b0440e6e2851bf"
-     ]
-    },
-    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)",
-    "trigger": {
-     "date": "2026-12-11",
-     "label": "US funding deadline; Senate Democrats seek an amendment barring funds for force against Iran, including blockade enforcement"
-    }
-   }
-  },
   "e86619bbb4306ff90227": {
    "evidenceVersion": "a132584a15a9caee51a8",
    "generatedAt": "2026-12-09T23:02:51Z",
@@ -1340,673 +1219,886 @@
     "text": "Check official European Union sanction registers for specific designations and identifiers associated with Shahid Kaveh.",
     "refs": []
    }
+  },
+  "42e142ca3fd2d00f84a2": {
+   "evidenceVersion": "a0de0228b16ec6605c07",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported receiving confirmation from a verified source of an attack on a tanker 33 nautical miles northeast off the coast of Djibouti.",
+    "refs": [
+     "31be215a8b8ea3d11a0a"
+    ]
+   },
+   "why": {
+    "text": "Attacks on tankers in the Gulf of Aden could heighten risks for commercial maritime traffic and impact shipping operations approaching the Bab el-Mandeb strait.",
+    "refs": [
+     "31be215a8b8ea3d11a0a"
+    ]
+   },
+   "watch": {
+    "text": "Subsequent maritime advisories or updates regarding the condition of the tanker and navigation warnings in the area.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "14 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "The attack on a tanker off the coast of Djibouti bears on commercial navigation approaching the Bab el-Mandeb corridor (31be215a8b8ea3d11a0a).",
+     "refs": [
+      "31be215a8b8ea3d11a0a"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
+   }
+  },
+  "eabb484d8f68d22aa32f": {
+   "evidenceVersion": "a0de0228b16ec6605c07",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported that a verified source confirmed an attack on a tanker 33 nautical miles northeast off the coast of Djibouti.",
+    "refs": [
+     "f99fcb2c1d4b2c590aa6"
+    ]
+   },
+   "why": {
+    "text": "Attacks on tankers near the Gulf of Aden and the southern entrance of the Red Sea could elevate maritime security risks and disrupt commercial shipping routes.",
+    "refs": [
+     "f99fcb2c1d4b2c590aa6"
+    ]
+   },
+   "watch": {
+    "text": "Subsequent advisories or status updates from UKMTO regarding the vessel's condition, crew safety, and maritime transit warnings in the area.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "redsea",
+    "deskAsOf": "14 Dec 2026",
+    "countries": [
+     "YE"
+    ],
+    "note": {
+     "text": "The reported attack on a tanker near the entrance to the Red Sea could affect commercial transit volumes through the Bab el-Mandeb strait, as detailed by UKMTO.",
+     "refs": [
+      "f99fcb2c1d4b2c590aa6"
+     ]
+    },
+    "indicator": "Bab el-Mandeb commercial transits per day (JMIC)"
+   }
+  },
+  "677c53d81eecf256f08a": {
+   "evidenceVersion": "ec1e26d4453aeaa5e1ea",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "The Financial Times reports that Iran has stepped up attacks on tankers around the Strait of Hormuz to squeeze the oil trade, resulting in one of the heaviest weeks of attacks on ships since the US and Israel launched the latest war.",
+    "refs": [
+     "40741951549109a5be97"
+    ]
+   },
+   "why": {
+    "text": "Escalating maritime targeting around the Strait of Hormuz could disrupt commercial energy flows, drive up maritime war-risk insurance premiums, and constrain regional tanker traffic.",
+    "refs": [
+     "40741951549109a5be97"
+    ]
+   },
+   "watch": {
+    "text": "Monitor maritime tracking feeds and incident notifications for further tanker strikes or disruptions in the Strait of Hormuz.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "14 Dec 2026",
+    "countries": [
+     "IR"
+    ],
+    "note": {
+     "text": "An intensification of attacks on ships around the Strait of Hormuz directly affects tallies of tankers struck in the waterway [40741951549109a5be97].",
+     "refs": [
+      "40741951549109a5be97"
+     ]
+    },
+    "indicator": "Tankers struck in Hormuz (month to date)"
+   }
+  },
+  "610899c0d3a58b0c23ed": {
+   "evidenceVersion": "06dabaee8a72f6cb896a",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "UKMTO reported receiving multiple verified reports of an incident within the Fujairah anchorage in the United Arab Emirates, where vessels have reported debris.",
+    "refs": [
+     "3ffdc5e8d2f43c9228d9"
+    ]
+   },
+   "why": {
+    "text": "Security incidents and debris near the Fujairah anchorage may disrupt maritime traffic and could affect regional shipping security in the Gulf of Oman.",
+    "refs": [
+     "3ffdc5e8d2f43c9228d9"
+    ]
+   },
+   "watch": {
+    "text": "Watch for follow-up advisories or updates from UKMTO regarding vessel damage, casualties, or navigation hazards in the Fujairah anchorage.",
+    "refs": []
+   }
+  },
+  "bac8587f842e5f111f14": {
+   "evidenceVersion": "881f0c275546d89e8cc1",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "According to gCaptain, the US government has held talks with companies, including major Middle East oil producers, on how to resolve legal hurdles surrounding the sale of sanctioned tankers.",
+    "refs": [
+     "4ee106dff3e65f28b6eb"
+    ]
+   },
+   "why": {
+    "text": "Overcoming legal obstacles to selling sanctioned tankers could facilitate vessel transactions and may support efforts to boost crude flows through the Strait of Hormuz.",
+    "refs": [
+     "4ee106dff3e65f28b6eb"
+    ]
+   },
+   "watch": {
+    "text": "Watch for formal US regulatory guidance or agreements specifying legal frameworks for transferring sanctioned tankers.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "14 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Discussions on enabling the sale of sanctioned tankers follow US plans to boost crude flows through the Strait of Hormuz, according to gCaptain.",
+     "refs": [
+      "4ee106dff3e65f28b6eb"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
+   }
+  },
+  "fb1c4c812f4a1bdffb0c": {
+   "evidenceVersion": "5e8e42a10b0a405d4f45",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al Jazeera English reports that adaptation to sanctions by Iran and Russia demonstrates the limits of United States economic leverage in a changing global order.",
+    "refs": [
+     "a3fdb7bd8439dbb368d0"
+    ]
+   },
+   "why": {
+    "text": "Evolving adaptation to sanctions could complicate sanctions screening and compliance efforts, and may affect how markets evaluate economic pressure on both countries.",
+    "refs": [
+     "a3fdb7bd8439dbb368d0"
+    ]
+   },
+   "watch": {
+    "text": "Watch for announcements of new enforcement measures or policy adjustments addressing sanctions adaptation by Iran and Russia.",
+    "refs": []
+   }
+  },
+  "436593f4e8441f4d86ed": {
+   "evidenceVersion": "0e4479c58f76a56b15de",
+   "generatedAt": "2026-12-16T18:23:50Z",
+   "model": "google/gemini-flash-latest",
+   "what": {
+    "text": "Al-Monitor reported that the Saudi crown prince urged G20 leaders to safeguard maritime security in the Strait of Hormuz and the Bab el Mandeb Strait amid mounting Houthi threats.",
+    "refs": [
+     "ff8c09e189ba9989dcce"
+    ]
+   },
+   "why": {
+    "text": "Appeals to secure critical straits highlight risks that could affect commercial shipping safety and maritime energy transit through key Middle Eastern waterways.",
+    "refs": [
+     "ff8c09e189ba9989dcce"
+    ]
+   },
+   "watch": {
+    "text": "Watch for any formal G20 response or multilateral security initiatives addressing navigation in the Strait of Hormuz and Bab el Mandeb.",
+    "refs": []
+   },
+   "implications": {
+    "scenario": "iran",
+    "deskAsOf": "14 Dec 2026",
+    "countries": [],
+    "note": {
+     "text": "Saudi calls for international protection of the Strait of Hormuz reflect security challenges that could bear on regional tanker traffic [ff8c09e189ba9989dcce].",
+     "refs": [
+      "ff8c09e189ba9989dcce"
+     ]
+    },
+    "indicator": "Hormuz tanker transits, 7-day average (Vortexa)"
+   }
   }
  },
  "storySimilarity": {
   "model": "gemini-embedding-2",
-  "at": 1797405093.745713,
+  "at": 1797445430.171097,
   "keys": [
-   "1b53ae4d98bbb56e1f7f0f8866f6b9e0f0861a7d022e210ed7ff718dfb680459",
-   "6d169d1597d52735040ac0688169e830239ffd6894442ff59c017978e44357fb",
-   "a9d643d611981bfde0e98bdf32fdccfa2663b23b5fdfeaca886ec63700690555",
-   "dafd7939d1f98abe0b099a59eabab0a33eeab7aff6cbc254ccc55a46d12415c9",
-   "adfc68f54123b05951a94bacab441cfab03c4d537abf3519a7beb289fa7faeae",
-   "06b0877c6c5cb9c950b8c8a0d7157c39d36b06fa5989afb2e12edb58a9dae706",
-   "9cedd793410d0dc94f88a4a5eb69ce90e7888769d6274d7e106ff7ed721b3407",
-   "3c8dc505dba6c0a1b4801557c9c5268d6367dd6292124e733f9ee6eabfc4b9b8",
-   "adc0754d280a68368b251e77feac129101223663ef25b97f34617e6dfe033086",
-   "4c75ffa207ee68142f12ddfdbced079948f5118a14eb2736f331a6a1f62dfef3",
+   "38c762fc660e588295e8c7bcd28aca13791bb9d49a19b30b34c3dbb69c6b6385",
+   "aa2cda747239f12d9a3d25bfcceab8d539b98b85f5af460d2d656adce2cc2b34",
+   "534852fe022da9225d14c6a7d0cf1a3098235e511dbb662a97d8063944e9c3f4",
+   "7b1d5df9296dbae2f6eedbe942d30432e9c99f4645f1764c6cac29cebdb4c390",
    "330e07e1361ffc10fa475da2defb226bc5ee59474e50a603ff8fcf949d2eeb87",
-   "b6b49514fd6a2f50cf2638a4b26a0f44afa66c9cf77c5c8a6a789d6a4da6f91d",
-   "731bf532adeec040e34e796eeaec23b0184935b21a375bf1edceb9fd401f433b",
-   "6f7d942d4eea56e4e1555ebb02bef7240cc9e283202671421181b3ffd831e16e",
-   "3a2b584b14c479c94d9c1a0f5c7d0f8655adcefb5e8678e1b9e8d2fd0c501a1c",
-   "5876502ca023ebca907e383d91069bb62e7a9c3df446d1a22c6781ce976d597c",
-   "a0e80c6ce30553c1212b2446920de976322bc7f78390bb73bd0b53a656b2898a",
-   "095f912b599ad72a09fb207ad83dcf6ab4024f17f2feefdcb62b1701470a98dc",
-   "70313e08fe47c6c04f054a3e07c03fe57cbb2d487c68b74cf8f75aa4f585965b",
-   "278950bb751b9e14b08feda211519b6fa50a8ead10009e4cd1be72efb0e8696b",
-   "8192e61a435faed0499ebbb5b6d93b0db286dc5308b1e2a7ea159d3aceb5b044",
-   "90669ed1b1168ea074b5e2fd385201d4f60d845e5ae0b33122666b5211163b2a",
-   "9c3bde2dee98f16a50426c697b1ebe4d2d9cc4c221879526f3d32beb5efceae5",
-   "1bc530b3623920b2b9646f3474a2718ebca9740d28c287da928874f2ab6ed91b",
-   "45b822fafdd00830536a56d026d9da6f4ffbccddc91152abfd9a7e7c8bb9eed4",
-   "cb2e7041ac9a107f31b218bf410a23ac40f886a5849cb18d6875b0bfe0dfa8ed",
-   "c2c3b7bea817a883812e9736ce380f95e7935368728642af2520901290a0be3e",
-   "6a28e2781b4861fc744da86600fa5ff9020602a811058485ce2e2ac15bb3262a",
-   "ef4223680bd3ca5196f62ec13ac8011b71b388fc0c1660ce1e5a9771adb8046a",
-   "b9bffb2ed9f6eff45eb62c0baa46b649130ce08cf8e8a73b62138dc01b0ad2af",
-   "f2591b1fb81f5b1a3c7ff78609bc7476a3916fcf5c1c1459222107f590c58b97",
-   "8fb7c4082f4e4b0d0cca46eb7fb2eeddeb23376fb995f7c5397a64402725930f",
-   "97b4625ac15b19414b6b35ca4dccd72f05416bb85cc10c74b4dc9924cffcf088",
-   "e0260f01023caddcc09b4ddb54ad7eda74452385a7e0426148cb5a2f0595a5c9",
-   "def98e038f7a51bc3376dff841123a57a994d47c564a53e9c75d01e3917eb403",
-   "ed53b39676002b43f866bb22e07fe2f46d0a2de6973d0b7ec164c4c8075c546e",
-   "be4a836d5b03b3c42b8eecad0d89f30c79a1b63ff8a58ee4b6bdbc785a094c85",
-   "0bb5155f5a6139ac0791ceecefa7de39b1ad1304f23f43241a250ebc19315483",
-   "91d156c6f5fe072289ab3953b986583f2cdbb7a26193f82a68a604587f5709f1",
-   "33a4d2882eb77e1c64e45da3b5f7ab07c957d41580e8c839957fc86bc619194b",
-   "01835881028e9d374a6233b94dddb08a7d625126684962e99f55c12a0591215f",
-   "ee3c42ac636a22a200548eb91a86cbcb0c83afaa1a9284e598c313fa62a738d7",
-   "0e48b955ef07ba46b2b05637cbbf29f6310c64b08bda93a6caf857f9707b06f8",
-   "56baa8a979c291321238bc314976bb16e572bfe4e74e1c5ad36fad8d0e735d73",
+   "40996236cdc858e98685056f0f9cd956c9fb4ca3c5ba9e9e0afa4c0687913d41",
+   "933cd813cfcbd11ba90fef151b307f1a4421ec95ca66c2ed046c70e82507cb02",
+   "e0b8fc2841ca52e58dfc41dcfeafdf46f55497141bc6a5fe121b3cc60ffd376d",
+   "509af89954874ae19e3b479c185288033884f5e9dfef13b3e28d98627d55c750",
+   "68bed5656127c788e79101a7bedeae152efb7d20a866b4296c540fa31ac8e227",
+   "00fda2e1a71ff1edab416791a09712323819042b59e9e762231d7e6dd28f8e42",
+   "5df65888accef76f9180bbe8ed5b0eb69c4f263cb757e3bf5de16e083409881a",
+   "b7aea8f4790f6042a4a8fa46b04f32ba5fda99f160707719e179df7c3d91a661",
+   "3194b389af5c86d15d394f088b7bec48b1a802c341a283d766d5183e16be57c1",
+   "04773e486d2e8757fce712c6ae7558d1f680f84db0578252a7ede0f5e0048dff",
+   "e8f6c14e016b03152842935b186779d1b5b8fe9b5d196e9bd970530fab27db47",
+   "0e86aa8ecc95d237f2e26b3e087351776edcbf52341e98ec5b8c5179e4cc4838",
+   "5694ba35bf8db14a92d9a27129a2121dffd83a01a1c64473c72d34ddb86bea47",
+   "73609ead23c6e02ea0a047fbdaef8f27e2a5e9561524cc369c65f71ec4514743",
+   "c70518faf2d0c3f2b219bbb4b19cb937c3979187f35d51ce4e66ae7134206812",
+   "e84b35a5a3e30c3ffe4ddd853a60cd186fcf8c1b9cca5a3e59b73eb34e7acfc5",
+   "c3f2b86f5a3ea072eff721a5d3e16bc3e4dc72baf2828ef406939ad064f7e16b",
+   "5c5b72fabc879981ecf0dfb84f03920a9dc12d17e65448533c1cb3146ef2a899",
+   "11eef764d957df594c1e425074373915d5fc611cfadd04e9034fec1e2c9dc11f",
+   "a5331b9a77b134cf3bb611c7a40f4249f22dda1347d3d5e7ba1d6a76814233a6",
    "87f69bc492f401d2e83ee0f385816bbea7f685b72fbae456f459e0ab1e69bbae",
-   "38d86a065f54eea9c76029bb85895d7a1c47e95536cec610920abdcbdeba85d8",
-   "3555241da918a6597852d19f4229947276094240abac4cf6f07b4cdb0a374094",
-   "20f4263ac297bc5473ff2be87d44ac926d773941c0fe6f3f089a897874d7160d",
-   "b8a245c5e93e52e95a352d8c79f90906c760b367d04911b0146f6c1cc4eb8099",
-   "1e321943d5340286fffd16689ad6048b9dbad351db6c0e15567b389c2d770d02",
-   "cc9db8dd46f1bc51dbecdfd51d6fb5ffc099d539eb41a73d6c79709d20b93119",
-   "7a3dc1dd89289007537d1f093b8d5e2012b4c5d3389e90bf2d87fca0e0de1003",
-   "de1c7a1a370a6f4070c8034313b55e0c606f8321c6b77702a2368c90b1d5ec7d",
-   "c57d125b7202eaa63dd80d036ecf7576581fbc41b01daf2bbb714b8d919a9060",
-   "b2e9da36f40660706398e40824ab42136c3cfcfb866762f1cba85e68aaaeb615",
-   "5242c9f5d1953f3721713e5033d7d59263f2ae47c8b1e3b7e230812a2f31a5df",
-   "83e27a1e07dc3e229b9f9f3b85f5331664e894ae393b08a99460117cb10a63e0",
-   "79506ece0685b9c5ac43585994f7db447dce46b5ac9e8603d275fe5db09f56e3",
-   "bdabe26e58caa6eba65d9df13c9d91fedde4e4163c6d87da050d85888f45e5ba",
-   "09b68b2e2c4a494a9767cf80a88019205ae1867e8e961d4c0a47a4b8920c1db0"
+   "93f2e4f1c8cfdd4a40a2d7e71ee138a2f9b1f9f05a7a3b0e14dd621bbb10429c",
+   "0cc401cee242e5f49b430dd56fddcc037a812fca0c557ccc5d5eb78a2675ea22",
+   "f561ea6f19c1a9b8e207d1699d14212912d78d1b7dd55f67f766730cc876f7d6",
+   "32484f1610c72b64317ea6529bde94b895754de17d78dd18d5665d753932b299",
+   "2f89ac75fbfca021f6ed4c8dbb07b4110eaa52f8cc35a3eba0b0964903fdd5d5",
+   "a2f2b379d8085dad4780d0204f3eb564871c5667aab915ae7db2d775c191d153",
+   "f0ffc679abbbf780a37519dd04d6a8682fd5e47a45dd141d61e3914eee30d4b3",
+   "1b5fc80dc4e41a9dc17201fcf8f0292ca572231483105e5e6198474422714b3c",
+   "7ad0640072a8e09cdb1555a96ea565bde0ea6ba6f9bf89ec94279272bedf3d0b",
+   "40f2a6e0782748d6d51d211696dc8c777f57bf8b283696ceccc0dbf2932c883b",
+   "a84af937121ab129ed7cf43c97acbfb28bd1a7d1efc676bc8b9a523ed157e755",
+   "e4638d6f3ad0d27c58ccd53fd3657595327facdf52dd7c4988c277726fbbfb03",
+   "268e12387c4c2733c1e7eb3d507339d216d1b6f0eef025ca531ea9d26342ec8e",
+   "adfc68f54123b05951a94bacab441cfab03c4d537abf3519a7beb289fa7faeae",
+   "697029dc0d857d42ad168755007e536e47e9276400f11b41a6b905851a42b21f",
+   "b5f14073148ca34f8b1acb6d827ac03534b707c6c2f11b1f3459a31cc63ff9ae",
+   "a4aba96d549cab757e6a54c3367176047167b2ded28a3e47370ff44377e9af9e",
+   "7e0b45936d146489d909955f418bac9c5d547b5af9584748e92377439970647f",
+   "119be3b5c929cadc7b86e8e0a9850bb2e6fd2a6eda8eefa99a70545a70cd2d02",
+   "338b54d4c62372dcfb3d14a458cfde147fbadcdde1de21355eb78a76bd39a3c1",
+   "76028871c962b20710caae7da24fad098284b22995bccb008cff1146ed6a3443",
+   "2216e3cce4997c71fc40af123723081458fd418e423a44078d54acffbc0d97b3",
+   "e3db37d973d6f995fd1518053c567fdcaf0d038ddd6f18e5fac9fe942a5792d6",
+   "9cedd793410d0dc94f88a4a5eb69ce90e7888769d6274d7e106ff7ed721b3407",
+   "1f6cb9ce7fc9f9419a7e590f7279398e021fe7c53fc49de0c0bf379c00cd898f",
+   "bdb58c44a64ea6378658ec2a6f79a1b579484e2c54eab72300777c3d71a34d37",
+   "eac35448807331f3ebf3d3cddcfae7fc15735faa6a0fbafa8776c6bc75f33ec1",
+   "090a73ad6a64058b97f6a70a43627962252aaf43254942f06547ca27edda25ab",
+   "d9e106b27988760c54e8632237a8362012dad89257d415dbf2188e9f16e9bc6c",
+   "201fc28e2e40f6d7f678e3adfed4a3b4f0225b3e95455205baf88ba683bca24d",
+   "29f0666f3ec84364ad1626b14ef738c10c3ad767b9381156a2fbd16e086f66f9",
+   "83b2b894a772ea77bea867288066e3a5a8099efc1bdac3160f968193e8d4cf90",
+   "8efcff60559bfb4980de6fd9e5f372888e549796c0e14ed268f222faa423b1b0",
+   "a9c8d96c5089881d2479f4bdfca8907eec561769fac867edc7cc560f08d4a5be"
   ],
   "edges": [
    [
-    5,
     34,
-    0.9571
-   ],
-   [
-    0,
-    8,
-    0.9418
-   ],
-   [
-    29,
-    46,
-    0.9221
+    35,
+    0.9649
    ],
    [
     5,
-    10,
-    0.901
+    27,
+    0.946
    ],
    [
-    10,
-    34,
-    0.9
-   ],
-   [
-    39,
-    40,
-    0.894
-   ],
-   [
-    0,
-    35,
-    0.8869
-   ],
-   [
-    2,
-    19,
-    0.8859
-   ],
-   [
-    21,
-    59,
-    0.8821
-   ],
-   [
-    4,
-    7,
-    0.8734
-   ],
-   [
-    28,
-    59,
-    0.8716
-   ],
-   [
-    11,
-    19,
-    0.8704
-   ],
-   [
-    0,
-    26,
-    0.8698
-   ],
-   [
-    35,
-    38,
-    0.8677
-   ],
-   [
-    2,
-    34,
-    0.8672
-   ],
-   [
-    19,
-    46,
-    0.8669
-   ],
-   [
-    2,
-    46,
-    0.8654
-   ],
-   [
-    17,
-    47,
-    0.8653
-   ],
-   [
-    19,
-    29,
-    0.8642
-   ],
-   [
-    2,
-    11,
-    0.8624
-   ],
-   [
-    2,
-    21,
-    0.8605
-   ],
-   [
-    49,
-    53,
-    0.8602
-   ],
-   [
-    22,
-    53,
-    0.8598
-   ],
-   [
-    2,
-    5,
-    0.8564
-   ],
-   [
-    11,
-    21,
-    0.8542
-   ],
-   [
-    26,
-    35,
-    0.854
-   ],
-   [
-    42,
-    52,
-    0.8495
-   ],
-   [
-    19,
-    24,
-    0.849
-   ],
-   [
-    2,
-    29,
-    0.8488
-   ],
-   [
-    34,
-    46,
-    0.8479
-   ],
-   [
-    8,
-    35,
-    0.8476
+    6,
+    13,
+    0.925
    ],
    [
     14,
-    41,
-    0.8464
+    47,
+    0.9223
    ],
    [
-    10,
-    11,
-    0.8458
-   ],
-   [
-    2,
-    10,
-    0.8453
-   ],
-   [
-    26,
-    38,
-    0.8447
+    20,
+    36,
+    0.9147
    ],
    [
     8,
-    48,
-    0.8442
+    13,
+    0.9099
    ],
    [
-    19,
-    34,
-    0.8442
+    4,
+    16,
+    0.908
    ],
    [
-    11,
-    34,
-    0.8414
-   ],
-   [
-    21,
-    34,
-    0.8414
-   ],
-   [
-    19,
-    21,
-    0.8399
-   ],
-   [
-    29,
-    34,
-    0.8384
-   ],
-   [
-    11,
-    44,
-    0.8374
+    13,
+    37,
+    0.9013
    ],
    [
     5,
-    21,
-    0.836
-   ],
-   [
-    21,
-    29,
-    0.8342
-   ],
-   [
-    10,
     19,
-    0.8337
+    0.8993
    ],
    [
-    3,
+    2,
+    4,
+    0.8985
+   ],
+   [
+    27,
+    31,
+    0.8873
+   ],
+   [
+    2,
+    11,
+    0.8871
+   ],
+   [
+    0,
+    6,
+    0.8848
+   ],
+   [
+    13,
+    43,
+    0.8836
+   ],
+   [
+    14,
+    28,
+    0.8835
+   ],
+   [
+    13,
+    34,
+    0.8827
+   ],
+   [
+    5,
+    31,
+    0.8823
+   ],
+   [
+    11,
+    43,
+    0.8795
+   ],
+   [
+    11,
+    27,
+    0.8776
+   ],
+   [
+    16,
+    43,
+    0.8745
+   ],
+   [
+    33,
+    41,
+    0.8744
+   ],
+   [
+    2,
+    27,
+    0.872
+   ],
+   [
+    13,
+    35,
+    0.8719
+   ],
+   [
+    14,
+    39,
+    0.8705
+   ],
+   [
+    8,
+    37,
+    0.8687
+   ],
+   [
+    4,
+    6,
+    0.8676
+   ],
+   [
+    19,
+    27,
+    0.8674
+   ],
+   [
+    24,
+    26,
+    0.867
+   ],
+   [
+    11,
+    19,
+    0.8668
+   ],
+   [
+    5,
+    11,
+    0.8657
+   ],
+   [
+    35,
+    37,
+    0.8656
+   ],
+   [
+    2,
+    31,
+    0.8652
+   ],
+   [
+    6,
+    37,
+    0.8652
+   ],
+   [
+    6,
+    43,
+    0.8649
+   ],
+   [
+    38,
+    50,
+    0.8636
+   ],
+   [
+    6,
+    49,
+    0.8635
+   ],
+   [
+    5,
+    43,
+    0.8632
+   ],
+   [
+    6,
+    34,
+    0.8624
+   ],
+   [
+    5,
+    16,
+    0.8608
+   ],
+   [
+    4,
+    11,
+    0.8602
+   ],
+   [
+    6,
+    11,
+    0.86
+   ],
+   [
+    6,
+    16,
+    0.86
+   ],
+   [
+    2,
+    43,
+    0.8595
+   ],
+   [
+    2,
+    13,
+    0.8593
+   ],
+   [
+    2,
+    5,
+    0.8592
+   ],
+   [
+    27,
+    43,
+    0.8591
+   ],
+   [
+    13,
+    25,
+    0.8589
+   ],
+   [
+    2,
+    40,
+    0.8583
+   ],
+   [
+    7,
+    24,
+    0.8582
+   ],
+   [
+    8,
+    43,
+    0.8581
+   ],
+   [
+    4,
+    13,
+    0.8579
+   ],
+   [
+    34,
+    37,
+    0.8574
+   ],
+   [
+    31,
+    43,
+    0.8569
+   ],
+   [
+    4,
+    43,
+    0.8564
+   ],
+   [
+    16,
+    27,
+    0.8561
+   ],
+   [
+    19,
+    43,
+    0.8558
+   ],
+   [
+    2,
+    6,
+    0.8551
+   ],
+   [
+    4,
+    40,
+    0.8551
+   ],
+   [
+    8,
+    16,
+    0.8533
+   ],
+   [
+    2,
+    16,
+    0.8524
+   ],
+   [
+    6,
+    35,
+    0.851
+   ],
+   [
+    11,
+    16,
+    0.8508
+   ],
+   [
+    19,
+    31,
+    0.8507
+   ],
+   [
+    28,
+    39,
+    0.8498
+   ],
+   [
+    8,
+    35,
+    0.8492
+   ],
+   [
+    13,
+    16,
+    0.8488
+   ],
+   [
+    6,
+    40,
+    0.848
+   ],
+   [
+    11,
+    31,
+    0.8474
+   ],
+   [
+    6,
+    25,
+    0.8468
+   ],
+   [
+    2,
+    8,
+    0.8465
+   ],
+   [
+    8,
+    34,
+    0.8458
+   ],
+   [
+    6,
+    8,
+    0.8453
+   ],
+   [
+    11,
+    13,
+    0.8449
+   ],
+   [
+    2,
+    19,
+    0.8445
+   ],
+   [
+    17,
+    21,
+    0.8417
+   ],
+   [
+    0,
+    2,
+    0.8408
+   ],
+   [
+    34,
+    43,
+    0.8388
+   ],
+   [
+    12,
+    29,
+    0.8372
+   ],
+   [
+    24,
+    30,
+    0.8372
+   ],
+   [
+    5,
+    6,
+    0.834
+   ],
+   [
+    11,
+    40,
+    0.834
+   ],
+   [
+    2,
+    37,
+    0.8336
+   ],
+   [
+    13,
+    27,
+    0.8336
+   ],
+   [
+    16,
     19,
     0.8336
    ],
    [
-    5,
-    46,
+    16,
+    34,
+    0.8335
+   ],
+   [
+    0,
+    11,
+    0.8334
+   ],
+   [
+    2,
+    34,
     0.8329
    ],
    [
-    10,
-    29,
-    0.8327
+    4,
+    34,
+    0.8325
    ],
    [
-    21,
-    46,
-    0.8308
+    6,
+    14,
+    0.8309
+   ],
+   [
+    8,
+    25,
+    0.8301
+   ],
+   [
+    4,
+    45,
+    0.83
+   ],
+   [
+    14,
+    49,
+    0.83
+   ],
+   [
+    6,
+    45,
+    0.8295
+   ],
+   [
+    0,
+    49,
+    0.8292
+   ],
+   [
+    6,
+    39,
+    0.829
+   ],
+   [
+    0,
+    16,
+    0.8287
+   ],
+   [
+    26,
+    48,
+    0.8287
    ],
    [
     37,
-    58,
-    0.8308
+    43,
+    0.8284
    ],
    [
-    10,
-    21,
-    0.8305
-   ],
-   [
-    10,
-    46,
-    0.8303
-   ],
-   [
-    44,
-    59,
-    0.8298
+    20,
+    57,
+    0.8283
    ],
    [
     5,
-    29,
-    0.8288
+    13,
+    0.8278
    ],
    [
-    11,
-    46,
-    0.8255
+    4,
+    31,
+    0.8257
    ],
    [
-    6,
-    10,
+    4,
+    37,
     0.8253
    ],
    [
-    3,
-    11,
+    4,
+    49,
+    0.8253
+   ],
+   [
+    4,
+    8,
+    0.8249
+   ],
+   [
+    13,
+    40,
+    0.8249
+   ],
+   [
+    25,
+    37,
+    0.8249
+   ],
+   [
+    0,
+    13,
+    0.8247
+   ],
+   [
+    2,
+    35,
     0.8244
    ],
    [
+    0,
     4,
-    12,
-    0.8239
+    0.8243
    ],
    [
-    28,
-    48,
-    0.8239
+    25,
+    34,
+    0.8235
    ],
    [
-    11,
-    59,
-    0.8237
+    25,
+    35,
+    0.8234
    ],
    [
-    21,
-    43,
+    0,
+    40,
+    0.8219
+   ],
+   [
+    4,
+    5,
     0.8215
    ],
    [
-    8,
-    34,
-    0.8207
-   ],
-   [
-    11,
-    29,
-    0.8206
-   ],
-   [
-    53,
-    57,
-    0.8205
-   ],
-   [
-    5,
-    11,
-    0.8195
-   ],
-   [
-    2,
-    3,
-    0.8191
-   ],
-   [
-    5,
-    8,
-    0.8188
-   ],
-   [
-    48,
-    59,
-    0.8186
-   ],
-   [
-    5,
-    19,
-    0.8175
-   ],
-   [
-    5,
-    59,
-    0.8164
-   ],
-   [
-    21,
-    44,
-    0.816
-   ],
-   [
-    0,
-    1,
-    0.8156
-   ],
-   [
-    8,
-    11,
-    0.8147
-   ],
-   [
-    21,
-    28,
-    0.8143
-   ],
-   [
-    22,
-    57,
-    0.8139
-   ],
-   [
-    0,
-    48,
-    0.8136
-   ],
-   [
-    6,
-    7,
-    0.8134
-   ],
-   [
-    2,
-    59,
-    0.8124
-   ],
-   [
-    1,
-    26,
-    0.8115
-   ],
-   [
-    2,
-    44,
-    0.811
-   ],
-   [
-    8,
-    26,
-    0.8091
-   ],
-   [
-    22,
-    49,
-    0.8087
-   ],
-   [
-    2,
-    6,
-    0.8059
-   ],
-   [
-    0,
-    34,
-    0.8048
-   ],
-   [
-    36,
-    40,
-    0.8043
-   ],
-   [
-    49,
-    57,
-    0.8041
-   ],
-   [
-    5,
-    6,
-    0.8036
-   ],
-   [
-    34,
-    59,
-    0.8031
-   ],
-   [
-    0,
-    38,
-    0.8029
-   ],
-   [
-    6,
-    34,
-    0.8016
-   ],
-   [
-    19,
-    44,
-    0.8015
-   ],
-   [
-    21,
-    24,
-    0.8005
-   ],
-   [
+    35,
     43,
-    59,
-    0.8001
+    0.8214
    ],
    [
-    44,
-    48,
-    0.7997
+    2,
+    45,
+    0.8211
    ],
    [
     39,
-    53,
-    0.7993
-   ],
-   [
-    56,
-    58,
-    0.7991
-   ],
-   [
-    6,
-    19,
-    0.799
-   ],
-   [
-    8,
-    10,
-    0.7987
-   ],
-   [
-    24,
-    46,
-    0.7984
-   ],
-   [
-    3,
-    10,
-    0.7981
-   ],
-   [
-    11,
-    48,
-    0.7975
-   ],
-   [
-    0,
-    11,
-    0.7967
-   ],
-   [
-    43,
-    48,
-    0.7958
-   ],
-   [
-    1,
-    35,
-    0.7954
-   ],
-   [
-    21,
-    48,
-    0.7952
-   ],
-   [
-    0,
-    5,
-    0.795
-   ],
-   [
-    28,
-    44,
-    0.7949
-   ],
-   [
-    29,
-    59,
-    0.7937
-   ],
-   [
-    7,
-    36,
-    0.793
-   ],
-   [
-    10,
-    59,
-    0.7921
+    47,
+    0.821
    ],
    [
     4,
-    6,
-    0.7915
+    27,
+    0.8209
    ],
    [
+    31,
+    49,
+    0.8194
+   ],
+   [
+    16,
+    31,
+    0.8189
+   ],
+   [
+    6,
     28,
-    43,
-    0.7909
-   ],
-   [
-    6,
-    11,
-    0.7903
-   ],
-   [
-    9,
-    35,
-    0.79
-   ],
-   [
-    11,
-    24,
-    0.79
-   ],
-   [
-    24,
-    29,
-    0.7898
-   ],
-   [
-    3,
-    46,
-    0.789
-   ],
-   [
-    3,
-    29,
-    0.7873
-   ],
-   [
-    10,
-    24,
-    0.7868
-   ],
-   [
-    24,
-    34,
-    0.7867
+    0.8183
    ]
   ]
  }

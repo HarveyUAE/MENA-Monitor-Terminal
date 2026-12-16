@@ -1,7 +1,7 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-16T07:11:33Z",
+ "generatedAt": "2026-12-16T18:23:50Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
@@ -10,69 +10,70 @@
   "leadRefs": [
    0,
    1,
-   9,
-   10,
-   11
+   2,
+   3,
+   12,
+   13,
+   14
   ],
   "title": "Daily brief",
-  "bottomLine": "A Qatari LNG carrier operated by Qatar Gas Transport Company (Nakilat) was damaged by an unidentified object in the Strait of Hormuz, with Nakilat reporting no crew injuries, according to Al Jazeera English and gCaptain. Tehran warned it will strike US naval forces enforcing Washington's blockade, according to Al-Monitor, while Asharq Al-Awsat reported Iran is taking concrete steps to break the blockade and remains open to talks.",
-  "onePara": "A Qatari LNG carrier operated by Qatar Gas Transport Company (Nakilat) was damaged by an unidentified object in the Strait of Hormuz, with Nakilat reporting no crew injuries, according to Al Jazeera English and gCaptain. Tehran warned it will strike US naval forces enforcing Washington's blockade, according to Al-Monitor, while Asharq Al-Awsat reported Iran is taking concrete steps to break the blockade and remains open to talks.",
+  "bottomLine": "UKMTO confirmed an attack on a tanker 33NM northeast off Djibouti, with subsequent reports stating the vessel sank after a projectile strike and suffered casualties. Iran announced that measures are underway to break a US naval blockade, while remaining open to negotiations as Qatar pursues talks.",
+  "onePara": "UKMTO confirmed an attack on a tanker 33NM northeast off Djibouti, with subsequent reports stating the vessel sank after a projectile strike and suffered casualties. Iran announced that measures are underway to break a US naval blockade, while remaining open to negotiations as Qatar pursues talks.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the US and Iran remains the most likely trajectory through February 2027 at 48%, though maritime strikes in Hormuz sustain near-term friction.",
+    "t": "An armed stalemate between the US and Iran remains at a roughly even chance (48%), as Tehran broadens maritime disruption while signalling openness to talks.",
     "conf": "moderate"
    },
    {
-    "t": "Renewed full-scale war is unlikely to roughly even chance at 35%, even as Tehran vows direct confrontation against the US naval blockade.",
+    "t": "Renewed full-scale war is unlikely to roughly even chance (35%), though persistent tanker strikes in the Strait of Hormuz heighten miscalculation risks.",
     "conf": "moderate"
    },
    {
-    "t": "A Red Sea export crisis is roughly even chance at 38%, with Houthi claims of attacks on Saudi oil infrastructure and shipping making a declared truce unlikely at 13%.",
+    "t": "A Red Sea export crisis is unlikely to roughly even chance (38%), with commercial traffic facing elevated hazards following vessel sinkings near Djibouti.",
     "conf": "moderate"
+   },
+   {
+    "t": "A Saudi–Houthi truce remains unlikely (13%), with continued missile launches toward the Riyadh region.",
+    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and maritime incidents",
+    "h": "Shipping and energy",
     "points": [
      {
-      "t": "A Qatari LNG carrier operated by Qatar Gas Transport Company (Nakilat) was damaged by an unidentified object in the Strait of Hormuz, with Nakilat reporting no crew injuries, according to Al Jazeera English and gCaptain.",
+      "t": "UKMTO confirmed an attack on a tanker 33NM northeast off Djibouti, with subsequent reports stating the vessel sank after a projectile strike and suffered casualties.",
       "s": [
        0,
-       1
-      ]
-     },
-     {
-      "t": "UKMTO reported an outbound bulk carrier was struck by an unknown projectile 17 nautical miles northeast of Khasab, Oman, following a separate incident 11 nautical miles west of Khasab.",
-      "s": [
+       1,
        2,
        3
       ]
      },
      {
-      "t": "Lloyd's List reported three vessels were struck in Hormuz with two seafarers missing, while UKMTO recorded an illegal boarding in the Gulf of Aden involving four unauthorised persons and a skiff.",
+      "t": "Iran's navy claimed a tanker struck a naval mine in the Strait of Hormuz.",
       "s": [
-       4,
-       5
+       4
       ]
      },
      {
-      "t": "A foreign oil tanker sustained minor damage from a drone strike at Iraq's southern Basra port, according to Kurdistan24, Rudaw, and The National.",
+      "t": "A tanker was hit by a projectile 96NM east of Ras Al Khafji, Saudi Arabia, sparking an engine room fire.",
       "s": [
-       6,
-       7,
-       8
+       5,
+       6
       ]
-     }
-    ]
-   },
-   {
-    "h": "US-Iran standoff and Gulf escalation",
-    "points": [
+     },
      {
-      "t": "Tehran warned it will strike US naval forces enforcing Washington's blockade, according to Al-Monitor, while Asharq Al-Awsat reported Iran is taking concrete steps to break the blockade and remains open to talks.",
+      "t": "Iraq stated that drone strikes against tankers in Basra were intended to disrupt oil exports, as three vessels were hit across Hormuz and Iraqi waters leaving three seafarers missing.",
       "s": [
-       9,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "t": "Bloomberg reported that Saudi oil loadings rose and broader oil flows held strong despite the surge in vessel attacks.",
+      "s": [
        10,
        11
       ]
@@ -80,10 +81,10 @@
     ]
    },
    {
-    "h": "Regional security and conflict fronts",
+    "h": "Diplomacy and conflict",
     "points": [
      {
-      "t": "Yemen's Houthis claimed six attacks targeting Saudi Arabia, including an oil refinery, a Red Sea port, and Riyadh, while Saudi forces intercepted Houthi drones targeting the capital, according to The New Arab and Khaleej Times.",
+      "t": "Iran announced that measures are underway to break a US naval blockade, while remaining open to negotiations as Qatar pursues talks.",
       "s": [
        12,
        13,
@@ -91,11 +92,43 @@
       ]
      },
      {
-      "t": "Yemen's military claimed it repelled Houthis in Taiz and logged 695 attacks across fronts, as Houthi media reported airstrikes on Sana'a, Al-Jawf, and Taiz, according to Arab News and Yemen Online.",
+      "t": "Saudi air defenses intercepted and destroyed a cruise missile launched toward the Riyadh region by the Houthi militia.",
       "s": [
-       15,
+       15
+      ]
+     },
+     {
+      "t": "Israel stated that an artillery shell accidentally hit a UN post in southern Syria, killing two peacekeepers from Nepal, and dispatched troops to aid medical evacuation.",
+      "s": [
        16,
-       17
+       17,
+       18,
+       19
+      ]
+     },
+     {
+      "t": "Iraq's Counter-Terrorism Service seized six Iranian-made Hadid-110 drones amid government efforts to rein in Kataib Hezbollah.",
+      "s": [
+       20,
+       21
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Markets",
+    "points": [
+     {
+      "t": "Oil prices gained over two to three percent following Middle East tanker strikes and US crude stock draws.",
+      "s": [
+       22,
+       23
+      ]
+     },
+     {
+      "t": "Iraq signed agreements with Chevron and ExxonMobil to develop major oilfield projects.",
+      "s": [
+       24
       ]
      }
     ]
@@ -104,97 +137,125 @@
   "gulf": [],
   "implications": {
    "investors": [
-    "Physical transit risks in the Strait of Hormuz and Basra could trigger heightened war-risk insurance premiums for commercial tankers and bulk carriers, according to gCaptain and Kurdistan24."
+    "Maritime insurance premiums and war risk surcharges will face upward pressure following the sinking of a tanker off Djibouti and mine strikes in the Strait of Hormuz.",
+    "Upstream investment sentiment in Iraq could stabilize following state deals with ExxonMobil and Chevron despite export infrastructure drone threats."
    ],
    "policy": [
-    "US and allied naval commands face imminent risks of direct confrontation following Tehran's threat to strike forces enforcing the naval blockade, according to Al-Monitor.",
-    "Baghdad's dissolution of militia brigades linked to Hezbollah could strain internal Iraqi political alignments and escalate friction with Iran-backed factions, according to Reuters."
+    "Washington and regional energy partners will accelerate legal frameworks to redeploy sanctioned tankers to offset Hormuz transit disruptions.",
+    "Baghdad faces increased domestic and bilateral urgency to constrain Kataib Hezbollah following drone seizures and attacks on tankers near Basra."
    ]
   },
   "watch": [
-   "US naval responses to Iranian threats against ships enforcing the naval blockade.",
-   "Further claims or damage assessments regarding the two missing seafarers in the Strait of Hormuz.",
-   "Iraqi security forces' enforcement of the order to dissolve three Hezbollah-linked brigades.",
-   "Additional cross-border Houthi drone and missile launches targeting Saudi energy sites.",
-   "Operational status of Qatari LNG export vessels following the incident off Khasab, Oman."
+   "Further casualty and salvage details regarding the vessel sunk off Djibouti.",
+   "Iraqi security operations against militia drone caches following the seizure of Hadid-110 units.",
+   "Outcomes of Qatari mediation between Tehran and Washington regarding the naval blockade.",
+   "Official UN responses to the Israeli strike that killed two Nepalese peacekeepers in southern Syria.",
+   "Tanker movement trends and loading volumes out of Ras Al Khafji and Basra terminals."
   ],
   "questions": [
-   "What specific military measures is Iran taking to challenge the US naval blockade?",
-   "Will Iraq's premier face armed pushback from Iran-backed militias following brigade dissolution orders?",
-   "Did the drone strike on the tanker in Basra originate from regional maritime actors or domestic Iraqi factions?"
+   "Which faction conducted the drone strikes targeting tankers in Basra and the attack off Djibouti?",
+   "Will international naval forces adjust escort operations or commercial transit advisories through the Strait of Hormuz?"
   ],
   "sources": [
    {
-    "t": "gCaptain: Qatari LNG Tanker Damaged as Fresh Attacks Hit Hormuz Shipping",
-    "url": "https://gcaptain.com/qatari-lng-tanker-damaged-as-fresh-attacks-hit-hormuz-shipping/"
+    "t": "UKMTO: UKMTO #250 · Attack · Gulf of Aden",
+    "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8"
    },
    {
-    "t": "Al Jazeera English: Qatar LNG carrier hit by ‘unidentified object’ in Strait of Hormuz",
-    "url": "https://www.aljazeera.com/news/2026/12/15/qatar-lng-gas-carrier-hit-by-unidentified-object-in-strait-of-hormuz?traffic_source=rss"
+    "t": "UKMTO: UKMTO · Attack · Gulf of Aden",
+    "url": "https://www.ukmto.org/recent-incidents#50fe567b-2d17-431d-9604-53f7310c29e8"
    },
    {
-    "t": "UKMTO: UKMTO #247 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#fc724050-aff8-4ca3-8bab-b5e9e31c9817"
+    "t": "Arab News (via Google News): UKMTO gets report that tanker sunk off Djibouti after strike from projectile",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMlIyVzB1dHZ3enUtR2FfZHBQaHpSbUdZMzlaTDJTNHl3UTlDM0tSaUNUZ2tfeERETnVTaVd4RHhmSFNBbTVyS01jSm1VdjNVd1UzY3RLTGdoUG5LYXNlbm1fMmFPazY3MUcySmRtVkNaaVl3SDlVWl8zdkVEeUVBdFJmbmNxVndzX3Axb2ZoTWpzWjFsMno0MVBwaEgtQ2tIUk1OOEZwTWZIeHN1NmotaTJqX3lVZw?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #245 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#62cee383-b0bd-4245-99da-75e93cff597c"
+    "t": "gCaptain (via Google News): Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUGRqRlQ4YTJrS3lLTGY4UDloVmNXMHA5OGxMT250SHFhUC1YanFGUC03RGFWRHBZNF9mNklTekp0Zmh5akMyakhBRm9EcFZSNkxIMDF0cWhXUjVIVHZ4ZWh4QkIwYVJNemFSYTM2NGpYeUZ5MkdmTTdrZnBJTnJMa1gtblF3UTZlYzlvT1J5U1NuREU?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #246 · Illegal Boarding · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#0239b046-3096-4c32-b875-4bb3b4cb6af7"
+    "t": "The Times of Israel (via Google News): Iran’s navy says tanker struck naval mine in Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVTBhSFEyVllFeGdtWHhlVE1tSUhJMWxGSUJsUjAzZmxRUDJ6aEZRcmt2U2VaZy1OM2xRckc5ODMwUmJjdkJiVllLOXhnMXc1OTRTSXZ1R0RVZzZDSjJ1aGhXMGw2S1hDWWNBc0o0bm9VdkRNZEdoRkNpMjVVQUR3NkQtemVXUnVtd1RrSUcxUW5QV2RVWFoyR3pSM25kcUxvTXdaYkdtTjlmZw?oc=5"
    },
    {
-    "t": "Lloyd's List (via Google News): Three vessels struck in Hormuz as two seafarers remain missing",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUGpfeXZxTkEwQU5Vd2lITm5oSU52amFXVVBDeWNYSW1VYTE5NGRuWkVldGhzSE0zUXFnYUhESHJqNk5xNEg0eXk3SDZjSXZaclZjUWU4dlZfb2Fob2RPVlJ2cFlycEd3ZEEwWUNDZjdoVFhCcjZLa0JhbGVhM2lKaUFiUDR6Sjc2dFFScC1ha01QY2REYnBYRlE2Y3R5YVZveVJ5ZmRLdGdYd0dnLUE?oc=5"
+    "t": "UKMTO: UKMTO #248 · Attack · Northern Arabian Gulf",
+    "url": "https://www.ukmto.org/recent-incidents#ec691e99-b95c-416c-ae06-d785953f6a19"
    },
    {
-    "t": "Rudaw (via Google News): Drone attack hits foreign oil tanker at Iraq’s southern Basra port",
-    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WZ0FuaHloT3ptVHlYV1hlbDl5aVh3YXgzcWhBNERuT005UWRwTjRLUml2MHhSeGZRdVdXSWc4c0FTQm9iZm11LXJZbVlOWUk1ZE9jZ2pGZnpTM1Y1bDgxZDE4TQ?oc=5"
-   },
-   {
-    "t": "The National: Middle East latest: Drone hits oil tanker in Iraqi waters",
+    "t": "The National: Middle East latest: Tanker hit by projectile off Saudi Arabia, sparking engine room fire",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/16/live-iran-war-houthis-saudi-arabia/"
    },
    {
-    "t": "Kurdistan24: Drones Strike Oil Tanker off Iraq's Southern Coast, Causing Minor Damage",
-    "url": "https://www.kurdistan24.net/en/story/960458/drones-strike-oil-tanker-off-iraqs-southern-coast-causing-minor-damage"
+    "t": "The Jerusalem Post (via Google News): Iraq calls drone strikes on Basra tankers an attempt to disrupt oil exports",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5GMFh0SDdueloxYXRFMHd1cHQybmxYWXhLRG1ETF9VWDFlZ1B1dGpNMllaVFgwSFF0YmI5SnB6YXF4cGRVNElDakRacVZTQm1EdXZ2ZGNXcGVXbldp?oc=5"
    },
    {
-    "t": "Al-Monitor: Iran vows to break US naval blockade as at least 4 ships attacked in Hormuz",
-    "url": "https://www.al-monitor.com/originals/2026/12/iran-vows-break-us-naval-blockade-least-4-ships-attacked-hormuz"
+    "t": "Yemen Online: Two Foreign Tankers Targeted by Drones in Iraqi Waters",
+    "url": "https://yemenonline.info/middle-east/14876"
    },
    {
-    "t": "Gulf News: Middle East war: Iran moves to challenge US blockade as tankers hit in Hormuz",
-    "url": "https://gulfnews.com/world/mena/middle-east-war-iran-moves-to-challenge-us-blockade-as-tankers-hit-in-hormuz-1.500785421"
+    "t": "Lloyd's List (via Google News): Three more vessels hit in Hormuz and Iraqi waters, leaving three seafarers missing",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQ21PNll0S0NNTW9rMC1rbFhaaGtYTkZteDNvOExsWEMzVXpEME1aSEFqdnNxdDRJd2J3c05kWGM2MTJYcFVhdW1yOC1ZYlJ0SEVteUVMOEZCZklMcUxXQjZZVnB4eFVKbmhUQzFVMkFSNUo4RUh2cldkMnpuNEh6YjVPeE1rTFJzUkNYVkNzVDl4T2puXzVZbmhrMGdBSVZlNkN1ZlAyWVphdWhRVjZjZFJPc21DX2k0TVE?oc=5"
+   },
+   {
+    "t": "Bloomberg: Saudi Oil Loadings Rise Despite Ship-Attack Surge, Images Show",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-16/saudi-oil-loadings-rise-despite-ship-attack-surge-images-show"
+   },
+   {
+    "t": "Bloomberg: Iran Broadens Tanker Attacks But Oil Flows Are Holding Strong",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong"
+   },
+   {
+    "t": "Hurriyet Daily News: Iran says steps underway to break US naval blockade",
+    "url": "https://www.hurriyetdailynews.com/iran-says-steps-underway-to-break-us-naval-blockade-230654"
+   },
+   {
+    "t": "The New Arab: Iran orders military to break US blockade as Qatar pushes talks",
+    "url": "https://www.newarab.com/news/iran-orders-military-break-us-blockade-qatar-pushes-talks"
    },
    {
     "t": "Asharq Al-Awsat: Iran Taking Concrete Steps to Break US Blockade, Still Open to Talks",
     "url": "https://english.aawsat.com/node/5353212"
    },
    {
-    "t": "Khaleej Times: Yemen's Houthis say launched six attacks on Saudi Arabia",
-    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-16-2026"
+    "t": "Saudi Gazette: Saudi air defenses intercept Houthi cruise missile launched toward Riyadh region",
+    "url": "https://saudigazette.com.sa/article/667001/saudi-arabia/saudi-air-defenses-intercept-houthi-cruise-missile-launched-toward-riyadh-region"
    },
    {
-    "t": "The New Arab: Saudi coalition intercepts Houthi drones; tankers hit in Hormuz",
-    "url": "https://www.newarab.com/news/saudi-coalition-intercepts-houthi-drones-tankers-hit-hormuz"
+    "t": "France 24: Israeli military 'inadvertently' hit UN post in Syria, killing two peacekeepers",
+    "url": "https://www.france24.com/en/middle-east/20261216-israeli-says-military-inadvertently-hit-un-post-in-syria-killing-two-peacekeepers"
    },
    {
-    "t": "The New Arab: Houthis say they attacked Saudi oil refinery, Riyadh targets",
-    "url": "https://www.newarab.com/news/houthis-say-they-attacked-saudi-oil-refinery-riyadh-targets"
+    "t": "The Washington Post (via Google News): At least 2 dead after Israel says it accidentally struck U.N. facility in Syria",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVTk5b3VCeHFkdllZVXhLdkprVFVuNkhSbGN3QlFaakxiS3ByWTZEMng1NHBhbnJWSkFCSGdrbGFhYTIxVW9XSkRpbF9OT1ZyMzZCUVlfVHcyTXBxYm1GbDFQSl9PMlRTdGU3Qy02bEFQMlFucExyd2JILXd4TUZfZ2p3M212Qmd2NFBmNFUxcmpOZ09VRERQbGVZZE5aZlZpZzNlX2NxRWhNVjd5MXBwb1ln?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Yemen’s military says it repelled Houthis in Taiz, claims 695 attacks across fronts",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaHdsVXdDR2VEY1hwLUNJYm5mYURITVU4UXRaX1lIRG8yaFRmUmttOHdzY1YzeDc1MkVOdDI0R3JXVVo0ckRtMEJnWEp5SU13UUxIOFBuRy1ON01zX0ZlV3NiYkYtZER1QzRoZXZKMXU2QUR0bE8zaHhSUXV2MW4tcW0waU5BMURGV1ZpQXRNdVo5YWtwR3k2eWNId0UtbDlWajA5a3czQ0J6WkhnLTMwR0FBYkpkcWZfSE53YkhWS3VYN3hj?oc=5"
+    "t": "AP News (via Google News): Israel says one of its artillery shells mistakenly hit a UN facility, and other Mideast news",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcklyZ2R6NzEtcVNITzJBMzdjdUtTcGxqd0lJdFN1Vl9oelR1NnFqaUxmVS1hZXdRZzZoa3Q0WUNPanpRdkpmVWtSTXZkQ1FTNi1pUWpfOEtleUQ4TE0xR3gwQjhQSVlzcDlUQVRKQnl4YnFXQUhwdFhoY29ZZW93Z09sLWJVU0xycU9xbjNmUUhwdGg3TlZManlEUEtjdFRCa3FB?oc=5"
    },
    {
-    "t": "Yemen Online: Yemen : Airstrikes Reported on Sana'a, Al-Jawf and Taiz, Houthi Media Say",
-    "url": "https://yemenonline.info/special-reports/14869"
+    "t": "The Times of Israel (via Google News): IDF dispatches troops to Syria to help evacuate wounded from strike on UN facility",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnA2TUV3b2xEYWQ4eWVwTGRjNFZkeWg5WURGb196NW5mdWJPb2hnR3lhSXpCeHh0RndVcFBzM3hvampHZUNlQlE3S2ctSlpzMGFzbEJkVmEwTzZDRmYwYUZ0aThSTW50dURNblFsRzhESzdERVB2bGhGcGE4TVI0UjF2TldvbG9wODlVVlRTRWZCaUJvTHRrNFZUd0otalVndi14SzRBR2FrenMwTGsxY0FPRmdfVnJNR0xWdF9VRUl4ZnRvNDRJ?oc=5"
    },
    {
-    "t": "Yemen Online: Humanitarian Crisis Deepens in Yemen’s Taiz as Casualties Mount and Siege Conditions Persist",
-    "url": "https://yemenonline.info/Human%20Rights/14866"
+    "t": "The Jerusalem Post: Iraq is trying to rein in Kataib Hezbollah, its most dangerous Iranian-backed militia",
+    "url": "https://www.jpost.com/middle-east/article-918397"
+   },
+   {
+    "t": "The National: Iraq's Counter-Terrorism Service seizes six Iranian-made Hadid-110 drones",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/16/iraqs-counter-terrorism-service-seizes-six-iranian-made-hadid-110-drones/"
+   },
+   {
+    "t": "Khaleej Times: Oil prices rise almost 3% on Middle East tanker attacks",
+    "url": "https://www.khaleejtimes.com/business/oil-prices-rise-almost-3-on-middle-east-tanker-attacks"
+   },
+   {
+    "t": "Reuters (via Google News): Oil prices rise more than 2% on US crude stock draw, Middle East tanker attacks",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5"
+   },
+   {
+    "t": "Arab News (via Google News): Iraq signs agreements with Chevron and ExxonMobil to advance major oilfield projects",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM2pJNDZiLWU1R3JBZEt4em1ZdGwwdWJLY1F1RDVsYlNCWlVzWE43SFJ3Q0RXcnhycmpaQm9YRW9KellMaE9JdU13VlNPc3p2amhnaTdveEpxOVRoLUxkeGRtS3lQSTJwcVBaVHdzVXZhemNjMjd1anNvWmg4bE9MMHVsOHhzb1FkdjlNLTJsTFBFNThwOTJ1ekVJMVhWMXFDdExVaHd2Q1VJdENjby1oay1XTk1fTGtXNy1Qa3dITGZ3dw?oc=5"
    }
   ]
  },

@@ -1,106 +1,112 @@
 {
  "version": 1,
- "generatedAt": "2026-12-15T14:27:12Z",
- "expiresAt": "2026-12-15T17:27:12Z",
+ "generatedAt": "2026-12-16T18:23:50Z",
+ "expiresAt": "2026-12-16T21:23:50Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Levant and Arabian Peninsula Security Pressures Mount",
+   "headline": "Tensions Rise Over UN Peacekeeper Deaths in Syria",
    "what": {
-    "text": "AP News reported Saudi Arabia intercepted a Houthi missile and drones targeting Riyadh, while Haaretz reported an Israeli military drill simulating a Hezbollah strike.",
+    "text": "BBC News reports two UN peacekeepers were killed by Israeli artillery in southern Syria, while Anadolu Agency reports Israeli forces blocked Syrian rescue teams from reaching the post.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "why": {
+    "text": "The incident could escalate diplomatic friction at the UN, especially as France circulates a Lebanon resolution and the US envoy urges patience during reviews, as reported by Arab News and The Times of Israel.",
     "refs": [
      3,
      4
     ]
    },
-   "why": {
-    "text": "Sustained regional strikes and elevated military drills may worsen Lebanon's domestic political rifts and elevate regional security friction.",
-    "refs": [
-     0,
-     3
-    ]
-   },
    "watch": {
-    "text": "Upcoming public positions by Lebanese leaders regarding southern destruction or further reports on missile and drone interceptions.",
+    "text": "Follow the joint UN and Israeli review of the incident and the anticipated Thursday UN vote on the French resolution, per The Times of Israel and Arab News.",
     "refs": [
-     1,
-     3
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz Tanker Attacks Stall OPEC+ Quota Talks",
+   "headline": "Attacks on Maritime Tankers Spread Across Gulf and Red Sea",
    "what": {
-    "text": "Lloyd's List reported three ships were struck in the Strait of Hormuz, and Upstream reported a Saudi minister paused new OPEC+ quotas until tanker security is resolved.",
+    "text": "UKMTO confirmed an attack on a tanker off Djibouti, while Middle East Eye reported IRGC claims that four oil tankers exploded near the Strait of Hormuz, alongside drone strikes on tankers in Iraqi waters.",
     "refs": [
+     5,
      6,
-     7
+     8
     ]
    },
    "why": {
-    "text": "Maritime transit threats in the strait could impede crude transport and extend downward pressure on Gulf energy shares.",
+    "text": "Expanding attacks across regional waterways could threaten commercial transit and shipping insurance costs, though Bloomberg reports that oil flows are holding strong despite broadened Iranian strikes.",
     "refs": [
-     2,
      7
     ]
    },
    "watch": {
-    "text": "Follow-up notices on missing seafarers and maritime security or subsequent OPEC announcements on stabilizing oil supply.",
+    "text": "Monitor further UKMTO incident updates off Djibouti and the outcome of Iran-China discussions regarding the Strait of Hormuz, reported by IRNA.",
     "refs": [
-     5,
-     6
+     2,
+     8
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://naharnet.com/stories/en/324451-aoun-accuses-hezbollah-of-burning-beirut-to-strengthen-iran-s-position-in-negotiations",
-   "title": "Aoun accuses Hezbollah of 'burning Beirut' to strengthen Iran's position in negotiations",
-   "publisher": "Naharnet",
-   "publishedAt": "2026-12-15T14:05:24Z"
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-block-syrian-rescue-teams-from-reaching-shelled-un-peacekeeping-post/4161854",
+   "title": "Israeli forces block Syrian rescue teams from reaching shelled UN peacekeeping post",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-16T18:09:41Z"
   },
   {
-   "url": "https://www.naharnet.com/stories/en/324450-salam-says-he-didn-t-cause-south-destruction-hezbollah-s-unilateral-decisions-did",
-   "title": "Salam says he didn't cause south destruction, Hezbollah's unilateral decisions did",
-   "publisher": "Naharnet",
-   "publishedAt": "2026-12-15T13:52:05Z"
+   "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no",
+   "title": "Two UN peacekeepers killed by Israeli artillery in southern Syria, Guterres says",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-16T18:08:21Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5352983",
-   "title": "Saudi Stock Market Closes 0.86% Lower, Dragged Down by Energy Sector",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-15T13:44:47Z"
+   "url": "https://en.irna.ir/news/86352041/Iran-China-discuss-bilateral-ties-and-Strait-of-Hormuz",
+   "title": "Iran, China discuss bilateral ties and Strait of Hormuz",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-16T18:00:20Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQXQyM2dyazNxXzJiVk9lTS1hV3MxV3lrS1RVZ0dKOWJjMW5kekJjanZoOHdCaWk3NFgwQm50SkNuNS1ZY3Z0VTUyTUNPVTZwNV9PZ3ZBTHQyV0RpTS1uQXNJR1RfcGRLaVloRDJSemNYWmhsMXRtZzE0dUZUNEhzQnhjMllyd09rSnpFMWJwYm5IM2ZrOXVLZndpZE5RZjBPNGk3NFBrWGNZYzBnVVFjSVpObnprdWJX?oc=5",
-   "title": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast news",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-15T13:42:00Z"
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYWpmb2ZIM1VnYVZnVGdRb2NrcUw3Skk4cm94TERKUnZMOXVxVWV3dFh5aUxYV1BYWXh6VnJxeXBiaW5CRGpsUDlTeHF1cWl2SjV0U3FvQTFwNnFmMkpwV0ZjXzd6RmN1NWJQQlhuWHRldmJ3VlpfaFlsckhWMUNEazd5aFk5cGMzdkRvWWlqallpSnI3ZmNQb0pOT3FaZFRma1RqMDBtNDd1TmFhRGZBUjdhY0Rna0R4QnBhMWNiTGUtMWp6ZkRnQXh4VzhWSlE?oc=5",
+   "title": "US special envoy to Syria urges patience to let UN, Israel review killing of peacekeepers",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-16T17:58:37Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNalZzUEkzZm9yUEhJbFFuYlpZdlZwVGtoSW5PU3NQNTZteC1KMFl4SEtJTE5LUkk5UFBBMEpNMFVpU2VvYkVzbzJ1LUUxYlVheDNhMWF6dFhBMHVrS1NDN0Q1MzFXTnZxcW9XVXJlMHdWY2lOZ3RPbnhCanFKY3ZxSXlpamY5YzFpLWtQM21TcUtGc0MxZ2xWbHNQU1dtUUFFQ2FYYmRZOUF5YkdFY2VaVUpKRTNKS3pidWZmLTBkYVdWUXppbGo5OF9tbHprWk54ODh6V3ZXQkVLRFJPazE1X3d2eUM4RlBUNXFYMDM4UUszX1M3N0trZjV0eDRCanhiN0JoVldSRlRuOHM0X0o3blRaYjRoc0hQdDB0aUJxUUNhVjR5?oc=5",
-   "title": "IDF holds major drill in southern Lebanon simulating surprise Hezbollah attack",
-   "publisher": "Haaretz (via Google News)",
-   "publishedAt": "2026-12-15T13:38:00Z"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRzl3S19KOWVyODJOeGxnNmoxanNOUFZVWXZoMThMa2xDNk9rWkgta3BBMFUxZVRheEVSRTFMX0FDeVpxV2VPYVNZaFFXdlFON0V2U3lNMWNMSE9WYUdUOW9RR3hZZ1dLSDd3QlJrczhnWDBxNzQ0T0FobW84RHZJSVp4WXVpd1BDbm1oM1ZadHpaenYtV0hsTjR0Sm1NdUg4eWN5T3ZoMmo?oc=5",
+   "title": "France circulates final Lebanon resolution eyeing Thursday UN vote",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-16T17:58:27Z"
   },
   {
-   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/15/opec-says-it-is-working-to-guarantee-stability-for-oil-producers-and-buyers?traffic_source=rss",
-   "title": "OPEC says it is working to guarantee stability for oil producers and buyers",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-15T13:35:13Z"
+   "url": "https://yemenonline.info/middle-east/14876",
+   "title": "Two Foreign Tankers Targeted by Drones in Iraqi Waters",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-16T17:57:02Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUGpfeXZxTkEwQU5Vd2lITm5oSU52amFXVVBDeWNYSW1VYTE5NGRuWkVldGhzSE0zUXFnYUhESHJqNk5xNEg0eXk3SDZjSXZaclZjUWU4dlZfb2Fob2RPVlJ2cFlycEd3ZEEwWUNDZjdoVFhCcjZLa0JhbGVhM2lKaUFiUDR6Sjc2dFFScC1ha01QY2REYnBYRlE2Y3R5YVZveVJ5ZmRLdGdYd0dnLUE?oc=5",
-   "title": "Three vessels struck in Strait of Hormuz as two seafarers remain missing",
-   "publisher": "Lloyd's List (via Google News)",
-   "publishedAt": "2026-12-15T13:15:36Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-oil-tankers-exploded-near-strait-hormuz",
+   "title": "IRGC says four oil tankers exploded near Strait of Hormuz",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-16T17:45:36Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMlZ5alBiMS0tWUpBTlFObjZUdTRyYjV3emhTT1lyV19IYmNDXzExVk1vQjNJQUxWNldVRk5MekZUbGptQVdUUnJGNl9xU0FscDhreWZxUFVsV3phZ25JcDlib2FCcXZUZDljTkRYVkJCaTlnVm9rWHpRTnp0V0p2aGY2bkFvYmRQaGZ0eUJub192dkl4SHBiNnFJQkRMS2FtMnVZeXJYb1AtMXdXTUtvX1ZFYUljaEs3VDZMMUlUV1Q4MGVPd0E?oc=5",
-   "title": "Saudi minister: No new Opec+ quotas until tanker security problems resolved",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-15T13:05:55Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong",
+   "title": "Iran Broadens Tanker Attacks But Oil Flows Are Holding Strong",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-16T17:26:50Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
+   "title": "UKMTO #250 · Attack · Gulf of Aden",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-16T17:16:19Z"
   }
  ]
 }
