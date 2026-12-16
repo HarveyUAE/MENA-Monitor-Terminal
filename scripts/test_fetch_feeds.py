@@ -486,6 +486,33 @@ class WireIntelligence(unittest.TestCase):
         self.assertTrue(all("_toks" not in r and "_ts" not in r for r in rows))
         self.assertEqual({"IR"}, set(top["countries"]))
 
+    def test_events_carry_impact_milestones_and_an_evidence_label(self):
+        rows = F.group_stories([
+            item("Tanker attacked in Gulf of Aden, Brent rises", "Reuters", "https://a.example/1", "B2", minutes=50,
+                 theatre="redsea", tag="Shipping", label="global"),
+            item("Tanker attacked in Gulf of Aden, two dead", "Al Jazeera English", "https://a.example/2", "B3", minutes=35,
+                 theatre="redsea", tag="Shipping"),
+            item("Tanker attacked in Gulf of Aden, four dead", "Gulf News", "https://a.example/3", "B3", minutes=20,
+                 theatre="redsea", tag="Shipping"),
+        ])
+        event = F.enrich(rows, NOW)[0]
+        self.assertEqual(event["impact"]["theatre"], "redsea")
+        self.assertEqual(event["impact"]["geo"]["layer"], "shipping")
+        self.assertEqual(event["impact"]["tv"], "redsea")
+        self.assertIn("brent", [m["id"] for m in event["impact"]["markets"]])
+        self.assertTrue(event["impact"]["scenarios"])
+        kinds = {t["url"]: t["kind"] for t in event["timeline"]}
+        self.assertEqual(kinds["https://a.example/1"], "first")
+        self.assertIn("confirmation", kinds.values())
+        self.assertEqual(event["timeline"][-1]["delta"], "deaths 2 to 4")
+        self.assertEqual(event["evidence"]["label"], F.news_index.evidence_label(event["evidence"]))
+        self.assertTrue(event["evidence"]["label"])
+        self.assertEqual(event["primaryRecords"], [])
+
+    def test_a_headline_reporting_a_toll_names_no_speaker(self):
+        self.assertEqual(F.attributed_speaker("Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported"), "")
+        self.assertEqual(F.attributed_speaker("Iran Says 2 Oil Tankers Hit Naval Mines in Strait of Hormuz"), "Iran")
+
     def test_events_rank_by_gulf_exposure_without_changing_which_items_are_kept(self):
         def event(title, factors=None):
             with patch.dict(F.EXPOSURE_FACTOR, factors or {}):

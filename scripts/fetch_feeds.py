@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_quality import conflict, digest_eligible, independent_sources, signatures, retrospective_feature
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
+import news_index  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
                        _public_host, bounded_decompress, fetch_bytes, open_url, read_capped)
 
@@ -1547,6 +1548,8 @@ ACCORDING_TO = re.compile(r"\baccording to (?:the )?([A-Z][^,;:.]{1,40}?)(?=\s*(
 LEADING_VERB = re.compile(r"^" + ATTRIBUTION_VERB + r"$", re.I)
 # "Gaza storm claims more lives" and "UK-led Delegation Report Urges" use the verb's letters for something else.
 NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^Reports?\b", re.I)
+# "Tanker sinks, multiple casualties reported" reports a toll; nobody is quoted.
+CASUALTY_WORDS = re.compile(r"\b(?:casualt\w*|deaths?|dead|killed|injur\w*|wounded|missing|victims?|crew|survivors?)\b", re.I)
 SPEAKER_JOINERS = {"of", "the", "and", "al", "el", "for"}
 UNNAMED_SPEAKERS = {"sources": "Unnamed sources", "source": "An unnamed source", "officials": "Unnamed officials",
                     "diplomats": "Unnamed diplomats", "reports": "Media reports", "report": "A media report",
@@ -1556,7 +1559,7 @@ UNNAMED_SPEAKERS = {"sources": "Unnamed sources", "source": "An unnamed source",
 def _speaker(text):
     text = re.sub(r"\s+", " ", (text or "").strip(" '\"‘’“”"))
     if not text or len(text) > 40 or re.search(r"\d", text) or re.search(r"\b" + ATTRIBUTION_VERB + r"\b", text, re.I) \
-            or REACTION.search(text):
+            or REACTION.search(text) or CASUALTY_WORDS.search(text):
         return ""
     return UNNAMED_SPEAKERS.get(text.casefold(), text)
 
@@ -2322,12 +2325,15 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         if profile:
             event["development"] = {**profile, "title": TITLES[profile["type"]]}
             clusters_by_key[event["key"]] = members
+        # Milestone timeline, evidence label, impact block and primary records for the News tab.
+        news_index.annotate_event(event, members)
         events.append(event)
     events.sort(key=lambda e: (-e["score"], e["first"]))
     for event in events[:limit]:
         if profile := event.get("development"):
             members = clusters_by_key[event["key"]]
             profile["paths"] = coverage(profile, members, candidates)
+            news_index.add_path_scenarios(event)
     return events[:limit]
 
 
@@ -2613,6 +2619,11 @@ def refresh_headlines():
     except Exception as error:  # A missing summary never stops the wire.
         print(f"Story summaries unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
+    try:
+        # The slim story index the News tab reads first (data/news.json); feed.json stays for Status and fallback.
+        news_index.refresh(feed, Path(FEED_OUT).with_name("news.json"))
+    except Exception as error:  # A missing index never stops the wire; the page falls back to feed.json.
+        print(f"News index unavailable: {type(error).__name__}", file=sys.stderr)
     # A measurement failure does not interrupt the wire.
     if Path(FEED_OUT).parent == Path(ROOT) / "data":
         from evidence_quality import record_day

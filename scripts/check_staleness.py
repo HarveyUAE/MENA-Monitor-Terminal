@@ -121,6 +121,11 @@ def main(now=None):
         check("data/theatre-levels.json", data / "theatre-levels.json", ("generatedAt",), timedelta(hours=24), now),
         check("data/ai-brief.json", data / "ai-brief.json", ("generatedAt",), timedelta(hours=24), now),
     ) if p]
+    # The story index is written with feed.json by the headline job. Until the first run publishes it the page reads
+    # feed.json instead, so a missing file is not stale; once it exists it must be as fresh as the wire.
+    if (data / "news.json").exists():
+        problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck", "generatedAt"), feed_limit, now)
+        problems += [problem] if problem else []
     problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     for problem in problems:
         print(f"::error::Stale data: {problem}")

@@ -1,0 +1,92 @@
+{
+ "note": "Text -> the indicator rule ids and market ids data/impact-rules.json must pick. scripts/test_news_index.py (Python re) and tests/impact_rules.test.mjs (JavaScript RegExp) both read it, so the collector and implications.js agree.",
+ "cases": [
+  {
+   "text": "Two tankers struck by drones near Fujairah",
+   "indicators": [
+    "tankers-struck",
+    "tanker-transits"
+   ],
+   "markets": [
+    "brent"
+   ]
+  },
+  {
+   "text": "Brent crude jumps as OPEC+ delays output decision",
+   "indicators": [
+    "brent"
+   ],
+   "markets": [
+    "brent"
+   ]
+  },
+  {
+   "text": "US strikes on Iran raise fears for Hormuz shipping",
+   "indicators": [
+    "tankers-struck",
+    "tanker-transits",
+    "strikes-iran",
+    "bab-el-mandeb"
+   ],
+   "markets": []
+  },
+  {
+   "text": "Houthi missile attack on Jeddah port targets Saudi oil exports",
+   "indicators": [
+    "tankers-struck",
+    "bab-el-mandeb",
+    "yanbu",
+    "houthi-saudi",
+    "jeddah-containers"
+   ],
+   "markets": []
+  },
+  {
+   "text": "Egypt pound slides as Suez revenue falls",
+   "indicators": [
+    "egp",
+    "bab-el-mandeb"
+   ],
+   "markets": []
+  },
+  {
+   "text": "Maersk reroutes container ships around the Red Sea over war risk",
+   "indicators": [
+    "tankers-struck",
+    "tanker-transits",
+    "bab-el-mandeb",
+    "jeddah-containers"
+   ],
+   "markets": []
+  },
+  {
+   "text": "Qatar LNG shipments resume through the strait",
+   "indicators": [
+    "tankers-struck",
+    "tanker-transits"
+   ],
+   "markets": [
+    "japan-lng"
+   ]
+  },
+  {
+   "text": "Wheat imports fall as Egypt cuts bread subsidies",
+   "indicators": [],
+   "markets": [
+    "wheat"
+   ]
+  },
+  {
+   "text": "Central bank holds interest rates unchanged",
+   "indicators": [],
+   "markets": [
+    "fed-upper"
+   ]
+  },
+  {
+   "text": "Parliament debates budget amendments",
+   "indicators": [],
+   "markets": []
+  }
+ ]
+}

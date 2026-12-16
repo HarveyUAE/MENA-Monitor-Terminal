@@ -55,8 +55,10 @@
     if (deskPromise && Date.now() - deskAt < 300000) return deskPromise;
     deskAt = Date.now();
     deskPromise = (async () => {
-      const [desk, cal, regional] = await Promise.all([
-        loadJson("data/desk.json"), loadJson("data/calendar.json"), loadJson("data/calendar-regional.json")]);
+      const [desk, cal, regional, impactRules] = await Promise.all([
+        loadJson("data/desk.json"), loadJson("data/calendar.json"), loadJson("data/calendar-regional.json"),
+        loadJson("data/impact-rules.json")]);
+      applyRules(impactRules);
       const cols = desk?.cols || {};
       const pairs = key => Object.fromEntries((Array.isArray(cols[key]) ? cols[key] : []).filter(r => Array.isArray(r) && r[1]));
       // The live page may already hold a fresher scenario set than the file.
@@ -68,28 +70,20 @@
   };
 
   /* ---------- the join ---------- */
-  const RE_OIL = /\b(?:brent|crude|oil prices?|opec|barrels?)\b/i;
+  /* The keyword rules live in data/impact-rules.json, shared with the collector (scripts/news_index.py), so the
+     page and the published story index agree. Until the file loads there are no indicator rules and no oil test. */
+  let RE_OIL = /(?!)/;
+  let IND_RULES = [];
+  let CAL_FAMILY = {};
+  const rx = source => { try { return new RegExp(source, "i"); } catch { return null; } };
+  function applyRules(doc) {
+    if (!doc || doc.version !== 1) return;
+    RE_OIL = rx(doc.oil) || RE_OIL;
+    IND_RULES = (Array.isArray(doc.indicators) ? doc.indicators : [])
+      .map(r => ({scn:r.set, name:rx(r.name), text:rx(r.text)})).filter(r => r.name && r.text);
+    CAL_FAMILY = doc.calendarFamily && typeof doc.calendarFamily === "object" ? doc.calendarFamily : {};
+  }
   const SCOPE_THEATRE = {hormuz:"hormuz", redsea:"redsea", sanctions:"sanctions"};
-  const THEATRE_SCENARIO = {hormuz:"iran", iran:"iran", gulf:"iran", opec:"iran", redsea:"redsea"};
-  const CAL_FAMILY = {
-    hormuz:["hormuz","gulf","opec","iran"], iran:["iran","gulf","opec","hormuz"], gulf:["gulf","opec","hormuz","iran"],
-    opec:["opec","gulf","hormuz"], sanctions:["gulf","opec","iran","hormuz"], redsea:["redsea","horn"],
-  };
-  // Indicator name pattern -> text that makes an event relevant to it. Extends the old Hormuz/Red Sea only list
-  // to every indicator in both scenario sets.
-  const IND_RULES = [
-    {scn:"iran", name:/tankers? struck/i, text:/tanker|vessel|\bship|\blng\b|struck|strike|attack|projectile|drone|missile|\bmine|explo|caught fire/i},
-    {scn:"iran", name:/tanker transits|transits?/i, text:/hormuz|strait|tanker|vessel|shipping|\bships?\b|crossings?|escort|passage|convoy/i},
-    {scn:"iran", name:/brent/i, text:RE_OIL},
-    {scn:"iran", name:/strikes on iranian territory/i, text:/(?:\bus\b|u\.s\.|american).{0,40}strikes?|strikes?.{0,40}iran|air ?strike|bombing/i},
-    {scn:"iran", name:/egyptian pound/i, text:/egypt.{0,30}(?:pound|currency|devalu)|\begp\b/i},
-    {scn:"iran", name:/convoy/i, text:/convoy|kharg|blockade|escort|disabled/i},
-    {scn:"redsea", name:/bab el-mandeb/i, text:/bab el|red sea|shipping|suez|houthi|gulf of aden|hijack|seiz/i},
-    {scn:"redsea", name:/yanbu|pipeline/i, text:/yanbu|east-west|pipeline|loadings?|saudi.{0,30}(?:oil|export)/i},
-    {scn:"redsea", name:/\baden\b/i, text:/\baden\b|front line|transitional council|\bstc\b/i},
-    {scn:"redsea", name:/houthi strikes on saudi/i, text:/houthi.{0,80}saudi|saudi.{0,80}houthi|jazan|jizan|riyadh|jeddah|najran|abha|ras isa/i},
-    {scn:"redsea", name:/jeddah|container|war-risk/i, text:/jeddah|container|war.risk|maersk|\bmsc\b|cma cgm|hapag|insur/i},
-  ];
   const STATUS_RANK = {red:0, amber:1, green:2};
   const STOP = new Set("the and for with that this from have has had into over after before about will would could their there which while were been being than then also more most some such only other under again against between through during without within".split(" "));
   const tokens = text => new Set(String(text || "").toLowerCase().match(/[a-z]{5,}/g)?.filter(w => !STOP.has(w)) || []);
@@ -109,7 +103,7 @@
   }
   function scenarioFor(theatre, text) {
     if (theatre === "sanctions") return /\b(?:iran|iranian|irgc|hormuz|tehran)\b/i.test(text) ? "iran" : "";
-    return THEATRE_SCENARIO[theatre] || "";
+    return window.MenaTaxonomy?.theatre(theatre)?.scenario || "";
   }
 
   function pickIndicators(set, scn, text) {
@@ -366,6 +360,6 @@
   }
   document.addEventListener("mena:desk-updated", () => { deskPromise = null; });
 
-  window.MenaImplications = {compute, html, fill, voice, chip, loadContext};
+  window.MenaImplications = {compute, html, fill, voice, chip, loadContext, applyRules, indicatorRules: () => IND_RULES};
   document.dispatchEvent(new Event("mena:implications-ready"));
 })();
