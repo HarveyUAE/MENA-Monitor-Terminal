@@ -388,6 +388,93 @@ class NewAndRemovedSources(unittest.TestCase):
         self.assertTrue(F.relevance_keep("Yemen: Humanitarian Response Snapshot - October 2026", "ReliefWeb", "https://reliefweb.int/x", "", "official"))
 
 
+def _cluster(rows):
+    """Run the event clustering over rows that already carry a story id, theatre and countries."""
+    for i, row in enumerate(rows):
+        row.setdefault("story", f"s{i}")
+        row.setdefault("grade", "B3")
+        row.setdefault("label", "regional")
+    F.cluster_events(rows)
+    return [row["eventKey"] for row in rows]
+
+
+class EventClustering(unittest.TestCase):
+    BLOCKADE = [
+        "Iran vows to break US naval blockade as at least 4 ships attacked in Hormuz",
+        "Iran taking concrete steps to break US blockade, top security official says",
+        "Iran war live: Tehran moves to 'break' US blockade as orders go out",
+        "Middle East war: Iran moves to challenge US blockade as tankers hit in Hormuz",
+        "Trump says Iran eager for deal as Tehran moves to break US blockade",
+        "Mohsen Rezaei: Iran Moves to Challenge US Naval Blockade",
+        "Iran announces operations to break US naval blockade, Rezaei threatens American warships",
+        "Iran orders military to break US blockade as Qatar pushes talks",
+        "Iran says steps underway to break US naval blockade",
+        "Iran Taking Concrete Steps to Break US Blockade, Still Open to Talks",
+    ]
+    # A rare term is rare against the rest of the batch, so each test runs against a realistic backdrop of
+    # unrelated reports.
+    BACKDROP = [f"Quarterly review{i} of harvest{i} schedules{i} in province{i}" for i in range(120)]
+
+    def rows(self, titles, hours=1, countries=("IR", "US")):
+        rows = [dict(title=t, t=F.iso(NOW - timedelta(hours=hours * i)), theatre="iran", tag="Sanctions",
+                     source=f"Outlet {i}", url=f"https://example.org/{i}-{abs(hash(t))}", countries=list(countries))
+                for i, t in enumerate(titles)]
+        rows += [dict(title=t, t=F.iso(NOW - timedelta(hours=i % 5)), theatre="nile", tag="Markets", source="Backdrop",
+                      url=f"https://example.org/backdrop{i}", countries=["EG"]) for i, t in enumerate(self.BACKDROP)]
+        return rows
+
+    def keys(self, rows, n):
+        return _cluster(rows)[:n]
+
+    def test_reports_that_share_a_rare_term_and_a_country_form_one_event(self):
+        keys = self.keys(self.rows(self.BLOCKADE), len(self.BLOCKADE))
+        self.assertEqual(len(set(keys)), 1, keys)
+        with patch.object(F, "SALIENT_DF", -1):
+            self.assertGreater(len(set(self.keys(self.rows(self.BLOCKADE), len(self.BLOCKADE)))), 3)
+
+    def test_a_shared_country_without_a_rare_shared_term_does_not_join(self):
+        rows = self.rows(self.BLOCKADE + ["Iran arrests activist over hijab protest",
+                                          "Iran signs grain import deal with Russia"])
+        keys = self.keys(rows, len(self.BLOCKADE) + 2)
+        self.assertEqual(len(set(keys[:len(self.BLOCKADE)])), 1)
+        self.assertEqual(len(set(keys)), 3)
+
+    def test_the_same_development_in_a_different_country_is_not_joined(self):
+        rows = self.rows(self.BLOCKADE)
+        rows[4]["countries"] = ["LB"]
+        rows[4]["theatre"] = "lebanon"
+        keys = self.keys(rows, len(self.BLOCKADE))
+        self.assertNotEqual(keys[4], keys[0])
+        self.assertEqual(len(set(keys)), 2)
+
+    def test_the_event_window_is_48_hours(self):
+        titles = ["Iran vows to break US naval blockade as ships attacked in Hormuz",
+                  "Iran moves to challenge US naval blockade as tankers hit in Hormuz"]
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=40), 2))), 1)
+        self.assertEqual(len(set(self.keys(self.rows(titles, hours=50), 2))), 2)
+        self.assertEqual(F.cluster_events.__defaults__, (48,))
+
+    def test_turkey_f35_reports_in_different_words_collapse_toward_one_event(self):
+        titles = ["Trump says Turkey will receive F-35 warplanes 'quickly'",
+                  "Trump Tells Turkey's Erdogan F-16, F-35 Jets Are 'All Set to Go'",
+                  "Trump says Turkey qualifies for F-35 jets after S-400 pledge",
+                  "Turkey will 'quickly receive' F-35 warplanes, Trump says",
+                  "Trump pledges swift F-35 deliveries to T\u00fcrkiye",
+                  "Trump Says T\u00fcrkiye Qualifies for F-35 Jets After S-400 Pledge"]
+
+        def events():
+            rows = self.rows(titles, countries=("US", "TR"))
+            for row in rows[:len(titles)]:
+                row["theatre"] = "turkey"
+            return len(set(self.keys(rows, len(titles))))
+
+        joined = events()
+        with patch.object(F, "SALIENT_DF", -1):
+            split = events()
+        self.assertLess(joined, split)
+        self.assertLessEqual(joined, 2)
+
+
 class FeedConfig(unittest.TestCase):
     def test_gulf_news_is_kept_through_section_feeds(self):
         urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}

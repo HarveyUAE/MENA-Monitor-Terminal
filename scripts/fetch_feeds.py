@@ -2105,7 +2105,13 @@ def event_tokens(title):
     return tokens
 
 
-def cluster_events(items, window_hours=30):
+SALIENT_DF = 12      # a term is rare when it appears in at most this many reports, or 4% of the batch
+SALIENT_THRESHOLD = 0.15
+# Region words, institutions and generic actors share too many unrelated stories to make a development.
+SALIENT_COMMON = frozenset("strait hormuz iran saudi crown prince king president minister leaders leader national day talks meeting oil prices price fed rate rates hits message receives says".split())
+
+
+def cluster_events(items, window_hours=48):
     """Assign eventKey to every item. Starts from the existing story groups and merges stories that report the
     same event in different words: IDF-weighted token overlap, within a time window, in the same theatre or country.
     A second pass joins clusters that the first pass split only because of the order it met the reports in."""
@@ -2115,6 +2121,15 @@ def cluster_events(items, window_hours=30):
         x["_ts"] = to_utc(x.get("t")) or datetime.now(timezone.utc)
         x["_kin"] = bool(kinetic.search(x.get("title", "")))
     idf = _idf_table(items)
+    doc_freq = defaultdict(int)
+    for x in items:
+        for token in x["_toks"]:
+            doc_freq[token] += 1
+    rare_limit = max(SALIENT_DF, len(items) / 25)
+
+    def rare(token):
+        return doc_freq[token] <= rare_limit
+
     masses = {x["_toks"]: sum(map(idf.__getitem__, x["_toks"])) for x in items}
     places = {t for t in idf if GULF_TARGET.fullmatch(t) or CITY_ANCHOR.fullmatch(t)}
 
@@ -2136,12 +2151,18 @@ def cluster_events(items, window_hours=30):
         crew_match = ("crew" in shared and "struck" in shared and len(shared) >= 5
                       and any(word.startswith("crew-count-") for word in shared)
                       and bool(set(x.get("countries") or []) & set(m.get("countries") or [])))
-        if (not crew_match and sim < (0.24 if strict else 0.18)) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
+        same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
+        # Headlines that share two rare action or object terms (blockade, F-35) and a country read as one development
+        # even when the rest of the wording differs ("Iran moves to challenge US blockade" / "Iran vows to break US
+        # naval blockade"). The kinetic and incident checks below still apply.
+        salient = {t for t in distinctive - INCIDENT_COMMON - SALIENT_COMMON if rare(t) and t not in places}
+        salient_bridge = len(salient) >= 2 and bool(same_place)
+        floor = (0.2 if strict else SALIENT_THRESHOLD) if salient_bridge else 0.24 if strict else 0.18
+        if (not crew_match and sim < floor) or conflict(x["title"], m["title"]) or not compatible_incidents(x["_toks"], m["_toks"]):
             return 0.0
         if crew_match:
             return max(0.3, sim)
         same_actor = set(x.get("entities") or []) & set(m.get("entities") or [])
-        same_place = set(x.get("countries") or []) & set(m.get("countries") or [])
         # The same actor acting in the same country in the same window is one development told in
         # different words ("Saudi air defences down Houthi drones over Riyadh" and "Coalition intercepts
         # two Houthi drones launched at Riyadh"), even across theatres.
@@ -2160,6 +2181,8 @@ def cluster_events(items, window_hours=30):
             threshold = min(threshold, 0.18)
         elif topic_bridge:
             threshold = min(threshold, 0.2)
+        if salient_bridge:
+            threshold = min(threshold, 0.2 if strict else SALIENT_THRESHOLD)
         if sim >= threshold and len(distinctive) >= (1 if kinetic_bridge else 2):
             return sim
         return 0.0
