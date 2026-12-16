@@ -19,11 +19,16 @@ from news_evidence import citations
 
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/"
 TAG = "tag:harveyuae.github.io,2026:mena-monitor"
-THEATRES = {
-    "hormuz": "Strait of Hormuz", "iran": "Iran", "redsea": "Red Sea", "gulf": "Gulf states", "levant": "Israel and Gaza",
-    "iraq": "Iraq", "lebanon": "Lebanon", "sudan": "Sudan", "syria": "Syria", "opec": "OPEC+ and oil", "turkey": "Turkey",
-    "horn": "Horn of Africa", "libya": "Libya", "eastmed": "Eastern Mediterranean", "nile": "Nile", "maghreb": "Maghreb",
-}
+def _theatre_names():
+    """Theatre names from data/taxonomy.json, so the feed reads the same as the site."""
+    path = Path(__file__).resolve().parent.parent / "data" / "taxonomy.json"
+    try:
+        return {t["id"]: t["name"] for t in json.loads(path.read_text(encoding="utf-8"))["theatres"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+THEATRES = _theatre_names()
 MAX_ENTRIES = 40
 
 

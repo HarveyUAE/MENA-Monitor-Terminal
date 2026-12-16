@@ -255,9 +255,8 @@
   }
 
   /* ---------- render ---------- */
-  const THEATRE_LABEL = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions", iran:"Iran", gulf:"Gulf",
-    opec:"Oil and OPEC+", levant:"Levant", iraq:"Iraq", lebanon:"Lebanon", sudan:"Sudan", syria:"Syria", turkey:"Türkiye", horn:"Horn of Africa",
-    libya:"Libya", eastmed:"East Mediterranean", nile:"Nile basin", maghreb:"Maghreb"};
+  /* Theatre names come from taxonomy.js (data/taxonomy.json) so they match the card, rail, map and TV. Sanctions is a topic, not a theatre. */
+  const THEATRE_LABEL = new Proxy({sanctions:"Gulf sanctions"}, {get:(own, id) => own[id] || window.MenaTaxonomy?.theatre(id)?.name || undefined});
   const row = (label, body, key) => `<div class="impl-row" data-impl="${key}"><dt>${label}</dt><dd>${body}</dd></div>`;
 
   const METHOD = "Linked by fixed keyword rules from the automated scenario sets, country profiles and calendars. Not reviewed by a person.";

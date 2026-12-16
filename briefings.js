@@ -402,9 +402,7 @@
       const stale = document.getElementById("eventImplications");
       if (stale && !body.contains(stale)) stale.remove();
       const consequences=renderConsequences(model.development);
-      const area = ({hormuz:"Gulf",gulf:"Gulf",redsea:"Red Sea",iran:"Iran",levant:"Israel & Palestine",
-        lebanon:"Levant & Iraq",syria:"Levant & Iraq",iraq:"Levant & Iraq",sudan:"Sudan",
-        egypt:"North Africa",maghreb:"North Africa",libya:"North Africa",turkey:"Türkiye",horn:"Horn of Africa"})[model.topic];
+      const area = window.MenaTaxonomy?.areaOf(model.topic) || ({egypt:"North Africa"})[model.topic] || "";
       const contextLink = area ? "#signals/area="+encodeURIComponent(area) : "#signals";
       body.innerHTML=`<article class="card event-paper story-view">
         <div class="event-clocks story-meta story-byline">${publisher?`<strong>${esc(publisher)}</strong>`:""}${model.clocks || timeTag(model)}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${reach}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>

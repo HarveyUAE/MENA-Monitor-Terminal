@@ -3,8 +3,8 @@
 
   const KEY = "menaFollowing";
   const topics = {
-    hormuz: {name:"Strait of Hormuz", detail:"Vessel incidents, passage and maritime advisories."},
-    redsea: {name:"Red Sea and Suez", detail:"Shipping incidents, disruption and rerouting."},
+    hormuz: {name:window.MenaTaxonomy.name("hormuz"), detail:"Vessel incidents, passage and maritime advisories."},
+    redsea: {name:window.MenaTaxonomy.name("redsea"), detail:"Shipping incidents, disruption and rerouting."},
     sanctions: {name:"Gulf sanctions", detail:"Designations and restrictions affecting the Gulf."},
   };
   const eventLink = /^#event\/(?:situation\/[a-f0-9]{20}|wire\/https%3A%2F%2F[^/]{1,5990})$/i;
@@ -38,7 +38,7 @@
   const WL_LABEL={countries:"Country",theatres:"Theatre",chokepoints:"Chokepoint",keywords:"Keyword",sectors:"Sector"};
   const COUNTRY_NAMES={AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",IR:"Iran",IQ:"Iraq",EG:"Egypt",IL:"Israel",JO:"Jordan",LB:"Lebanon",TR:"Turkey",SY:"Syria",YE:"Yemen",LY:"Libya",SD:"Sudan",DZ:"Algeria",MA:"Morocco",TN:"Tunisia"};
   const COUNTRY_TERMS={AE:["UAE","United Arab Emirates","Emirati","Dubai","Abu Dhabi","Fujairah"],SA:["Saudi","Riyadh","Jeddah","Yanbu"],QA:["Qatar","Qatari","Doha"],KW:["Kuwait","Kuwaiti"],OM:["Oman","Omani","Muscat"],BH:["Bahrain","Bahraini","Manama"],IR:["Iran","Iranian","Tehran","IRGC"],IQ:["Iraq","Iraqi","Baghdad","Basra","Kurdistan"],EG:["Egypt","Egyptian","Cairo"],IL:["Israel","Israeli","Tel Aviv","Jerusalem"],JO:["Jordan","Jordanian","Amman"],LB:["Lebanon","Lebanese","Beirut","Hezbollah"],TR:["Turkey","Türkiye","Turkiye","Turkish","Ankara"],SY:["Syria","Syrian","Damascus"],YE:["Yemen","Yemeni","Houthi","Houthis","Sanaa","Aden"],LY:["Libya","Libyan","Tripoli"],SD:["Sudan","Sudanese","Khartoum"],DZ:["Algeria","Algerian","Algiers"],MA:["Morocco","Moroccan","Rabat"],TN:["Tunisia","Tunisian","Tunis"]};
-  const THEATRE_NAMES={hormuz:"Strait of Hormuz",iran:"Iran war and nuclear file",redsea:"Red Sea and the Houthis",levant:"Israel and Gaza",lebanon:"Lebanon and Hezbollah",sudan:"Sudan war",syria:"Syria's transition",opec:"OPEC+ and oil policy",iraq:"Iraq",turkey:"Turkey",horn:"Horn of Africa",gulf:"Gulf states and markets",libya:"Libya",eastmed:"Eastern Mediterranean gas",nile:"Nile and GERD",maghreb:"Morocco, Algeria, Western Sahara"};
+  const THEATRE_NAMES=Object.fromEntries(window.MenaTaxonomy.ids.map(id=>[id,window.MenaTaxonomy.name(id)]));
   const CHOKE_NAMES={hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
   const CHOKE_TERMS={hormuz:["Hormuz"],babelmandeb:["Bab el-Mandeb","Bab al-Mandab","Bab el Mandeb","Mandeb"],suez:["Suez"]};
   const SECTORS=["Banks","Deals","FX","Sovereigns"];

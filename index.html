@@ -882,7 +882,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <a class="timeline-link" id="timelineMap" href="#map">Regional map →</a>
     <div class="sit-toolbar workspace-controls">
     <label for="sitScope" class="watch-sr">Coverage</label>
-    <select class="btn" id="sitScope"><option value="all">All topics</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and Suez</option><option value="sanctions">Gulf sanctions</option></select>
+    <select class="btn" id="sitScope"><option value="all">All topics</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and the Houthis</option><option value="sanctions">Gulf sanctions</option></select>
     <label for="sitWindow" class="watch-sr">Window</label>
     <select class="btn" id="sitWindow"><option value="1h">Past hour</option><option value="6h">Past 6 hours</option><option value="24h">Past 24 hours</option><option value="48h">Past 48 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
     <button class="btn sm" id="sitCheck" type="button">Check now</button>
@@ -1409,25 +1409,26 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
+<script src="taxonomy.js?v=20261216c"></script>
 <script src="terminal-flow.js?v=20261216b"></script>
 <script src="english-coverage.js?v=20261206b"></script>
 <script src="changes.js?v=20261216a" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261216a" defer onerror="this.remove()"></script>
-<script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
-<script src="tv.js?v=20261216b" defer onerror="this.remove()"></script>
+<script src="implications.js?v=20261216d" defer onerror="this.remove()"></script>
+<script src="tv.js?v=20261216d" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261215f" defer onerror="this.remove()"></script>
-<script src="storylines.js?v=20261211k"></script>
+<script src="storylines.js?v=20261216d"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
 <script src="story-summary.js?v=20261215g"></script>
 <script src="news-state.js?v=20261216a"></script>
 <script src="news-view.js?v=20261216a"></script>
-<script src="briefings.js?v=20261216c"></script>
+<script src="briefings.js?v=20261216d"></script>
 <script src="theatre-guides.js?v=20261215h"></script>
-<script src="following.js?v=20261215m"></script>
+<script src="following.js?v=20261216d"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261216b"></script>
-<script src="situation.js?v=20261216a"></script>
+<script src="situation.js?v=20261216d"></script>
 <script src="map-data.js?v=20261211a"></script>
 <script src="map.js?v=20261216b"></script>
 <script src="start-view.js?v=9" defer onerror="this.remove()"></script>
@@ -1747,23 +1748,25 @@ document.addEventListener("click",e=>{
 const tick=()=>{const o={hour:"2-digit",minute:"2-digit",hour12:false};try{$("clkG").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"Asia/Dubai"});$("clkU").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"UTC"});[["clkT","Asia/Tehran"],["clkJ","Asia/Jerusalem"],["clkC","Africa/Cairo"]].forEach(([i,z])=>$(i).textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:z}))}catch(e){}};tick();setInterval(tick,30000);
 
 /* ---------- theatres ---------- */
+/* Names, kind and coordinates come from taxonomy.js (data/taxonomy.json), the one table every surface shares. */
+const taxName=id=>MenaTaxonomy.name(id),taxKind=id=>MenaTaxonomy.theatre(id)?.kind||"",taxLonLat=id=>{const m=MenaTaxonomy.theatre(id)?.map;return m?[m.lon,m.lat]:[0,0]};
 const T=[
-["hormuz","Strait of Hormuz","Chokepoint",[56.3,26.5],"The largest oil and LNG artery; Qatar's LNG has no other exit. Bypasses: Saudi East-West line to Yanbu, UAE Habshan–Fujairah line.",["Daily transits (same method each day)","Tankers struck (JMIC)","US escort and blockade posture","Lloyd's JWC listed areas"]],
-["iran","Iran war and nuclear file","Conflict",[53,32.6],"US–Iran war since 28 Feb 2026; April ceasefire and June MoU collapsed; US blockade of Iranian ports; mediation via Qatar, Oman and Pakistan.",["Mediation rounds and terms","US force posture and NOTAMs","Congressional action on war powers","IAEA access"]],
-["redsea","Red Sea and the Houthis","Chokepoint",[42.5,15.5],"Houthi attacks rerouted shipping; Suez is recovering partly because Saudi exports moved to Red Sea ports; Houthi–Saudi hostilities resumed in 2026.",["Suez daily transits","Houthi claims on Saudi targets","Container-line routing"]],
-["levant","Israel and Gaza","Conflict",[34.6,31.6],"Gaza ceasefire under strain; phase two of the US-backed plan stalled; Israel's caretaker government after an inconclusive 27 Oct election.",["Strikes and casualties","Phase-two talks","Knesset coalition deadlines"]],
-["lebanon","Lebanon and Hezbollah","Conflict",[35.8,33.9],"The 2026 Lebanon war left Hezbollah disarmament unresolved and reconstruction unfunded.",["Israeli strikes in Lebanon","Disarmament steps","Reconstruction pledges"]],
-["sudan","Sudan war","Conflict",[28.5,14.5],"SAF–RSF war since April 2023; RSF took El Fasher in Oct 2025; external backers and Red Sea port deals raise the stakes.",["Defections and front lines","Drone strikes on cities","Port and basing deals"]],
-["syria","Syria's transition","Transition",[38.6,35.2],"Post-Assad government, sanctions easing since 2025, competing Turkish, Israeli and Gulf roles.",["Sanctions licences","Turkish posture in the south","Gulf investment"]],
-["opec","OPEC+ and oil policy","Geoeconomics",[46.7,24.7],"Most quota increases stayed on paper because members behind Hormuz cannot ship; the 2027 capacity review is delayed.",["Monthly targets decision","Aramco OSPs","Spare capacity behind Hormuz"]],
-["iraq","Iraq","Balancing",[44.4,33.3],"Oil-funded budget, Hormuz-dependent exports, armed factions and US–Iran crossfire.",["Basra loadings","Kirkuk–Ceyhan pipeline","Militia strikes"]],
-["turkey","Turkey","Mediator",[33,39.2],"A mediator with limited leverage; lira and reserves under pressure; stalled PKK process.",["Reserve levels","Mediation role","Syrian south posture"]],
-["horn","Horn of Africa","Rivalry",[44.5,9.5],"Red Sea basing race: Somaliland, Eritrea–Ethiopia tensions, Turkish and Russian port deals.",["Basing agreements","Eritrea–Ethiopia border","Houthi–Horn links"]],
-["gulf","Gulf states and markets","Geoeconomics",[51.6,22.8],"The Gulf states themselves: attacks and air-defence incidents on their territory, and their sovereign finance, capital markets and corporate activity under war conditions: issuance, IPOs, SWF moves and bank funding.",["Sukuk and bond issuance","IPO calendar and SWF activity","Equity indices and CDS"]],
-["libya","Libya","Fragmentation",[17.5,27.5],"Rival governments; output swings with blockades and central-bank fights.",["NOC output","Central bank disputes","Russian presence"]],
-["eastmed","Eastern Mediterranean gas","Energy",[33.2,33.0],"Israeli gas to Egypt and Jordan is shut in during escalations, pushing Egypt to costly LNG.",["Israeli export status","Egypt LNG cargoes","Cyprus fields"]],
-["nile","Nile and GERD","Water",[35.1,11.2],"Ethiopia's dam against Egyptian and Sudanese water security.",["Release data","Mediation","Egyptian red lines"]],
-["maghreb","Morocco, Algeria, Western Sahara","Rivalry",[-6.5,29.5],"Closed border, Western Sahara, competition for European energy deals.",["MINURSO resolutions","Algerian gas contracts","Sahel spillover"]]];
+["hormuz",taxName("hormuz"),taxKind("hormuz"),taxLonLat("hormuz"),"The largest oil and LNG artery; Qatar's LNG has no other exit. Bypasses: Saudi East-West line to Yanbu, UAE Habshan–Fujairah line.",["Daily transits (same method each day)","Tankers struck (JMIC)","US escort and blockade posture","Lloyd's JWC listed areas"]],
+["iran",taxName("iran"),taxKind("iran"),taxLonLat("iran"),"US–Iran war since 28 Feb 2026; April ceasefire and June MoU collapsed; US blockade of Iranian ports; mediation via Qatar, Oman and Pakistan.",["Mediation rounds and terms","US force posture and NOTAMs","Congressional action on war powers","IAEA access"]],
+["redsea",taxName("redsea"),taxKind("redsea"),taxLonLat("redsea"),"Houthi attacks rerouted shipping; Suez is recovering partly because Saudi exports moved to Red Sea ports; Houthi–Saudi hostilities resumed in 2026.",["Suez daily transits","Houthi claims on Saudi targets","Container-line routing"]],
+["levant",taxName("levant"),taxKind("levant"),taxLonLat("levant"),"Gaza ceasefire under strain; phase two of the US-backed plan stalled; Israel's caretaker government after an inconclusive 27 Oct election.",["Strikes and casualties","Phase-two talks","Knesset coalition deadlines"]],
+["lebanon",taxName("lebanon"),taxKind("lebanon"),taxLonLat("lebanon"),"The 2026 Lebanon war left Hezbollah disarmament unresolved and reconstruction unfunded.",["Israeli strikes in Lebanon","Disarmament steps","Reconstruction pledges"]],
+["sudan",taxName("sudan"),taxKind("sudan"),taxLonLat("sudan"),"SAF–RSF war since April 2023; RSF took El Fasher in Oct 2025; external backers and Red Sea port deals raise the stakes.",["Defections and front lines","Drone strikes on cities","Port and basing deals"]],
+["syria",taxName("syria"),taxKind("syria"),taxLonLat("syria"),"Post-Assad government, sanctions easing since 2025, competing Turkish, Israeli and Gulf roles.",["Sanctions licences","Turkish posture in the south","Gulf investment"]],
+["opec",taxName("opec"),taxKind("opec"),taxLonLat("opec"),"Most quota increases stayed on paper because members behind Hormuz cannot ship; the 2027 capacity review is delayed.",["Monthly targets decision","Aramco OSPs","Spare capacity behind Hormuz"]],
+["iraq",taxName("iraq"),taxKind("iraq"),taxLonLat("iraq"),"Oil-funded budget, Hormuz-dependent exports, armed factions and US–Iran crossfire.",["Basra loadings","Kirkuk–Ceyhan pipeline","Militia strikes"]],
+["turkey",taxName("turkey"),taxKind("turkey"),taxLonLat("turkey"),"A mediator with limited leverage; lira and reserves under pressure; stalled PKK process.",["Reserve levels","Mediation role","Syrian south posture"]],
+["horn",taxName("horn"),taxKind("horn"),taxLonLat("horn"),"Red Sea basing race: Somaliland, Eritrea–Ethiopia tensions, Turkish and Russian port deals.",["Basing agreements","Eritrea–Ethiopia border","Houthi–Horn links"]],
+["gulf",taxName("gulf"),taxKind("gulf"),taxLonLat("gulf"),"The Gulf states themselves: attacks and air-defence incidents on their territory, and their sovereign finance, capital markets and corporate activity under war conditions: issuance, IPOs, SWF moves and bank funding.",["Sukuk and bond issuance","IPO calendar and SWF activity","Equity indices and CDS"]],
+["libya",taxName("libya"),taxKind("libya"),taxLonLat("libya"),"Rival governments; output swings with blockades and central-bank fights.",["NOC output","Central bank disputes","Russian presence"]],
+["eastmed",taxName("eastmed"),taxKind("eastmed"),taxLonLat("eastmed"),"Israeli gas to Egypt and Jordan is shut in during escalations, pushing Egypt to costly LNG.",["Israeli export status","Egypt LNG cargoes","Cyprus fields"]],
+["nile",taxName("nile"),taxKind("nile"),taxLonLat("nile"),"Ethiopia's dam against Egyptian and Sudanese water security.",["Release data","Mediation","Egyptian red lines"]],
+["maghreb",taxName("maghreb"),taxKind("maghreb"),taxLonLat("maghreb"),"Closed border, Western Sahara, competition for European energy deals.",["MINURSO resolutions","Algerian gas contracts","Sahel spillover"]]];
 const TM=Object.fromEntries(T.map(t=>[t[0],t]));
 const CP=[["hormuz","Hormuz",[56.5,26.6]],["babelmandeb","Bab el-Mandeb",[43.4,12.6]],["suez","Suez",[32.5,30.2]]];
 const ST={open:["Open",1],recovering:["Recovering",2],disrupted:["Disrupted",3],restricted:["Severely restricted",4],closed:["Closed",5]};
@@ -1946,7 +1949,7 @@ const LADDER_NAMES=[["hormuz","Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez",
 function renderLadder(){const el=$("todayLadder");if(!el)return;const C=snap?.chokepoints||{};
   el.innerHTML=LADDER_NAMES.filter(([id])=>C[id]).map(([id,name])=>{const c=C[id],k=Math.max(0,LAD.indexOf(c.ladder)),days=Date.parse(c.since)?Math.max(0,Math.round((Date.now()-Date.parse(c.since))/864e5)):null;
     return `<li><a href="#markets/chokepoints" title="${esc(c.figure||"")}"><b>${esc(name)}</b><span class="steps" aria-hidden="true">${LAD.map((l,i)=>`<i class="${i===k?"on":i<k?"past":""}" style="--c:${RC[LADN[c.ladder]||1]}"></i>`).join("")}</span><span>${esc(c.ladder||"Unknown")}${c.since?` <small>since ${esc(ptDate(c.since))}${days!=null?", "+days+" days":""}</small>`:""}</span></a></li>`}).join("")}
-const VOLUME_THEATRE_LABELS={hormuz:"Hormuz",iran:"Iran",redsea:"Red Sea",levant:"Gaza",lebanon:"Lebanon",sudan:"Sudan",syria:"Syria",opec:"OPEC+",iraq:"Iraq",turkey:"Turkey",horn:"Horn",gulf:"Gulf",libya:"Libya",eastmed:"E. Med",nile:"Nile",maghreb:"Maghreb"};
+const VOLUME_THEATRE_LABELS=Object.fromEntries(MenaTaxonomy.ids.map(id=>[id,MenaTaxonomy.short(id)]));
 function renderVolume(){const box=$("volMount");if(!box)return;
   const items=arr(siteFeed?.items),now=Date.now(),by={};
   for(const x of items){const h=Math.floor((now-Date.parse(x.publishedAt||x.t))/36e5);if(!(h>=0&&h<72))continue;const id=TM[x.theatre]?x.theatre:"other";
@@ -1982,7 +1985,7 @@ function publisherAnchor(report,label,cls=""){
   const url=esc(report.url);
   return `<a class="publisher-link ${cls}" href="${url}" data-wire-url="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(outletName(report)+": "+report.title+" (opens in new tab)")}">${label} <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M3 2h7v7"/></svg></a>`;
 }
-function newsItem(x,withSum,opts={}){const t=TM[x.theatre],n=lv(x.theatre),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||cardSummary(opts.summary,coverage)+storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${opts.briefing?`<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(opts.update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button>`:""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
+function newsItem(x,withSum,opts={}){const th=opts.theatre&&TM[opts.theatre]?opts.theatre:x.theatre,t=TM[th],n=lv(th),i=news.indexOf(x);const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));const saved=isSaved(x),rd=isRead(x),coverage=window.MenaBriefings.wireHref(x.url);const title=hl(x.title),eventId=cachedFeedEventId(x),readAction=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""} class="item${isNew(x.t)?" new":""}${rd?" read":""}">${coverage&&opts.live?publisherAnchor(x,title,"t"):coverage?`<a class="t" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">${title}</a>`:`<button class="t" type="button" ${readAction}>${title}</button>`}${withSum!==0?(opts.briefing&&!opts.update&&(publisherPreview(x)||cardSummary(opts.summary,coverage)+storyBackground(x,siteFeed,true))||newsUpdate(opts.update??null,!opts.briefing,opts.briefing?"":"Headline only")):""}<div class="meta"><time datetime="${esc(opts.t||x.t)}" title="${esc(isoT(opts.t||x.t)+(opts.t&&opts.t!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(opts.t||x.t))}</time>${opts.live?`<span>${esc(outletName(x))}</span>`:publisherAnchor(x,esc(outletName(x)))}${opts.live&&coverage?`<a class="wire-full" href="${esc(coverage)}" data-wire-url="${esc(x.url)}">Full coverage</a>`:""}${gradeChip(x.grade)}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t&&withSum!==0?`<span class="pill" style="--c:${RC[n]}">${esc(t[1])}</span>`:""}${withSum!==0?`<span class="pill">${esc(topicLabel(x.tag))}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${opts.briefing?`<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(opts.update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button>`:""}${coverage&&!opts.briefing?`<button type="button" class="ib wire-coverage" ${readAction} aria-label="${esc("Quick read: "+x.title)}">Quick read</button>`:""}<button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}" style="margin-left:auto">${saved?"★ Saved":"☆"}</button></div></li>`}
 let eventNews,eventGroups,eventSnapshot;
 const GENERIC_WIRE_HEADLINE=/^(?:(?:morning|evening|daily|midday|news) (?:briefing|recap|roundup)|(?:welcome|good morning|good evening|closing summary|latest updates))[.!]?$/i;
 const WIRE_ROUNDUP=/\band other (?:middle east|mideast|regional|world) (?:news|updates|developments)\b|\bnews round[ -]?up\b/i;
@@ -3338,8 +3341,8 @@ function openReader(key){
   const x=(kind==="n"?news:research)[+i];
   if(!x)return;
   if(kind==="n")markRead(x);
-  const theatre=TM[x.theatre];
   const group=kind==="n"?wireEvents().find(event=>event.items.includes(x)):null;
+  const theatre=TM[group?.ranked?.theatre||x.theatre];
   const related=arr(group?.items).filter(row=>row!==x).slice()
     .sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)).slice(0,4);
   const href=kind==="n"?window.MenaBriefings.wireHref(x.url):"";
@@ -4225,7 +4228,7 @@ function renderEventsFallback(){
   if(m.dataset.h!==html){m.innerHTML=html;m.dataset.h=html}
 }
 /* Status strip: published levels for four headline theatres, the one Brent figure, and the last material change from the change log. */
-const STRIP_THEATRES=[["gulf","Gulf states"],["hormuz","Hormuz"],["iran","Iran"],["redsea","Red Sea"],["iraq","Iraq"],["levant","Israel and Gaza"]];
+const STRIP_THEATRES=["gulf","hormuz","iran","redsea","iraq","levant"].map(id=>[id,MenaTaxonomy.short(id)]);
 /* One-line drivers and dates from the level model, loaded once and refreshed with the page. */
 let levelNotes=null;function loadLevelNotes(){if(typeof window.menaSiteJson!=="function")return setTimeout(loadLevelNotes,1500);window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{levelNotes=d?.theatres||null;renderTodayStrip();renderGulf60()}).catch(()=>{})}
 const daysSince=t=>{const ms=Date.parse(t);return Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/864e5)):null};
@@ -4324,7 +4327,7 @@ function nextCheck(row){
   if(type==="rate-decision"||/interest rate|central bank|inflation/i.test(title))return link("markets/calendar","Check the next decision date");
   if(/crude|brent|oil price|opec|natural gas/i.test(title))return link("markets/commodities","Compare energy prices");
   if(row.evidence?.status==="attributed"){
-    const region=({redsea:"Red Sea",gulf:"Gulf",iran:"Iran",sudan:"Sudan",syria:"Levant & Iraq",lebanon:"Levant & Iraq"})[row.theatre];
+    const region=["redsea","gulf","iran","sudan","syria","lebanon"].includes(row.theatre)?MenaTaxonomy.areaOf(row.theatre):"";
     if(region)return link("signals/area="+encodeURIComponent(region),"Check open sources · "+region);
   }
   const country=arr(score?.countries).find(c=>arr(row.countries).includes(c.id)&&c.name&&title.toLowerCase().includes(c.name.toLowerCase()));
@@ -4673,7 +4676,7 @@ function newsC(c,ws,briefing=false,live=false){
   const latest=c.items.reduce((m,x)=>Date.parse(x.t)>Date.parse(m)?x.t:m,c.lead.t);
   const update=ws===0?null:window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead);
   const summary=briefing&&!update&&!siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,c.lead)||null:null;
-  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live,summary});
+  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live,summary,theatre:c.ranked?.theatre});
   if(briefing){
     const guide=theatreGuideLink(c.lead.theatre);
     const sources=update?window.MenaNewsEvidence.citations(update):[];
@@ -4693,7 +4696,7 @@ function newsC(c,ws,briefing=false,live=false){
     const timeline=c.items.length>1||guide||researchLink||compare?`<details class="wire-sources"><summary>${c.items.length===1?"Story context":c.items.length+" reports"}${enriched.size?" · "+enriched.size+" with updates":""}${publishers.size>1?" · "+publishers.size+" outlets":""}</summary>
       <div><div class="wire-prefs">${compare}${guide}${researchLink}${trail}</div>${familyNote}${sourcesByTime.map(r=>`<div class="wire-report"><div><small>${esc(outletName(r))} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${publisherAnchor(r,esc(r.title))}</div><button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}" aria-label="Quick read: ${esc(r.title)}">Quick read</button></div>`).join("")}</div></details>`:"";
     const preview=window.MenaBriefings.wireHref(c.lead.url)?`<button type="button" class="quick-story" data-rd="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url)}">Quick read</button>`:"";
-    const context=TM[c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
+    const context=TM[c.ranked?.theatre||c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
     return card.replace(/<\/div><\/li>$/,()=>`${attribution}${preview}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
   }
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
@@ -5131,7 +5134,7 @@ const CAP={AE:[54.37,24.45],SA:[46.72,24.71],QA:[51.53,25.29],KW:[47.98,29.37],O
 const hav=(a,b)=>{const r=Math.PI/180,dLa=(b[1]-a[1])*r,dLo=(b[0]-a[0])*r;const x=Math.sin(dLa/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dLo/2)**2;return 2*6371*Math.asin(Math.sqrt(x))};
 const withScen=fn=>{const S0=scen;scen=scenSets[scenSel]||S0;try{return fn()}finally{scen=S0}};
 const STC={hawkish:"#d2453f",dovish:"#2e9e5b",neutral:"#8a96a6",market:"#e0a21b"};
-const SCSHORT={iran:"Iran war",redsea:"Red Sea and the Houthis"};
+const SCSHORT={iran:"Iran war",redsea:MenaTaxonomy.name("redsea")};
 function disCard(d,th){const sc=STC[d.stance]||"#8a96a6";const set=(th==="redsea"&&scenSets.redsea)||scenSets.iran||scen;const c=d.supports&&d.supports!=="none"?arr(set?.cases).find(x=>x.id===d.supports):null;
   const who=safeUrl(d.url)?`<button class="fn fn-link t-meta" data-url="${esc(d.url)}" data-title="${esc(d.who)}">${esc(d.who)}</button>`:esc(d.who||"");
   return `<div class="dis2" style="--sc:${sc}"><div class="hd">${d.stance?`<span class="stance">${esc(d.stance)}</span>`:""}${c?`<span class="sup" style="--c:${caseC(c)}" title="Which case in the ${esc(SCSHORT[th==="redsea"&&scenSets.redsea?"redsea":"iran"])} scenario set this view supports"><i></i>Supports: ${esc(c.name)}</span>`:""}${d.confidence?confChip(d.confidence).replace("Analytic confidence","Confidence in the evidence behind this view"):""}</div><div class="t-body">${esc(d.view)}</div>${d.evidence?`<div class="mute" style="margin-top:5px"><b>Evidence:</b> ${esc(d.evidence)}</div>`:""}<div class="mute" style="margin-top:4px">— ${who}</div></div>`}
