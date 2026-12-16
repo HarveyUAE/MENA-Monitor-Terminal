@@ -455,8 +455,8 @@ def valid_story_card(raw, story):
     used = list(dict.fromkeys(ref for field in STORY_LIMITS for ref in lines[field]["refs"]))
     by_id = {r["id"]: r for r in reports}
     return {"headline": headline, "severity": story["severity"], "theatre": story["theatre"], **lines,
-            "sources": [{"id": ref, "publisher": by_id[ref]["publisher"], "url": by_id[ref]["url"],
-                         "t": by_id[ref]["publishedAt"]} for ref in used]}
+            "sources": [{"id": ref, "publisher": by_id[ref]["publisher"], "title": by_id[ref]["title"],
+                         "url": by_id[ref]["url"], "t": by_id[ref]["publishedAt"]} for ref in used]}
 
 
 def update_story_cards(feed, store, models, now, limit, holds=frozenset()):
@@ -468,6 +468,9 @@ def update_story_cards(feed, store, models, now, limit, holds=frozenset()):
                and not mentions_held(value, holds)}
     todo = [s for s in story_candidates(feed, holds)
             if entries.get(s["key"], {}).get("evidenceVersion") != s["evidenceVersion"]]
+    # A card written for older evidence no longer matches its story. Drop it now; it returns only if regenerated.
+    for story in todo:
+        entries.pop(story["key"], None)
     written, failures = 0, []
     model_name = store.get("model", "") if current else ""
     for story in todo[:limit]:
@@ -491,7 +494,7 @@ def update_story_cards(feed, store, models, now, limit, holds=frozenset()):
 
 MARKET_TAGS = {"Energy", "Shipping", "Markets", "Sanctions"}
 MARKET_SCOPES = {"hormuz": "Shipping", "redsea": "Shipping", "sanctions": "Sanctions"}
-INSIGHT_TTL = timedelta(hours=8)
+INSIGHT_TTL = timedelta(hours=3)
 INSIGHT_INTERVAL = timedelta(minutes=52)
 INSIGHT_MAX_AGE = timedelta(hours=8)
 INSIGHT_FRESH_AGE = timedelta(hours=4)
