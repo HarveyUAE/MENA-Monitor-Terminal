@@ -16,6 +16,8 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_quality import conflict, digest_eligible, independent_sources, signatures, retrospective_feature
 from atomic_io import write_json  # noqa: E402
+from taxonomy import (CITY_ANCHOR, STATE_ANCHOR, THEATRES, TRANSMISSION, classify_scored,  # noqa: E402,F401
+                      classify_theatre, theatre_matched, theatres_of)
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
                        _public_host, bounded_decompress, fetch_bytes, open_url, read_capped)
@@ -415,25 +417,6 @@ NOISE = re.compile(
     re.I,
 )
 
-THEATRES = [
-    ("hormuz", r"\b(Hormuz|UKMTO|JMIC|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
-    ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Jazan|Yanbu|Aden|Suez)\b"),
-    ("opec", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Aramco OSP)\b"),
-    ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Pezeshkian|Isfahan|Natanz|Fordow|nuclear)\b"),
-    ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Jerusalem|IDF|Knesset|Jordan\w*|Amman|Hamas|Palestin\w*)\b"),
-    ("lebanon", r"\b(Lebanon|Lebanese|Hezbollah|Beirut|UNIFIL|Litani)\b"),
-    ("syria", r"\b(Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
-    ("iraq", r"\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra|Kirkuk)\b"),
-    ("sudan", r"\b(Sudan\w*|Khartoum|RSF|SAF|Darfur|El Fasher|Port Sudan)\b"),
-    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara|PKK|lira)\b"),
-    ("horn", r"\b(Somalia|Somaliland|Ethiopia\w*|Eritrea\w*|Djibouti|Addis Ababa|Mogadishu)\b"),
-    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC)\b"),
-    ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound)\b"),
-    ("maghreb", r"\b(Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
-    ("eastmed", r"\b(Cyprus|Eastern Mediterranean|Leviathan|Tamar|Karish|EastMed)\b"),
-    # A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
-    ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
-]
 # Topic tags. Internal keys stay stable for stored data; the front end shows Conflict as Security, Shipping as
 # Maritime and Markets as Macro and markets. There is no catch-all: an item that fits no topic is "Other" and the
 # Signal view leaves it out.
@@ -508,12 +491,6 @@ EXCEPTION = re.compile(
     r"\b(new (?:federal )?law|federal law|decree|regulation|illicit|scandal|probe|fraud|corruption|laundering|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit)|intercept\w*|killed|explosion\w*|blast|projectile|Houthi\w*|Hezbollah|Hamas|IRGC|protest\w*|riot\w*|security forces|army|troops|militia\w*|blockade|sanction\w*|OFAC|OFSI|designat\w*|seiz\w*|airspace|GPS jamming|evacuat\w*|curfew|war|ceasefire|central bank|rate (?:hike|cut)s?|OPEC\+?|Brent|oil prices?|capital controls|default|downgrad\w*|sovereign|boycott\w*|geopolit\w*|diplomat\w*)\b",
     re.I)
 # Region anchors (title only). Countries, institutions and actors count fully; a city counts at a penalty.
-STATE_ANCHOR = re.compile(
-    r"\b(UNRWA|UNIFIL|Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Bab el-Mandeb|Bab al-Mandab|Saudi\w*|UAE|Emirat\w*|Qatar\w*|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|countries|markets|stocks|bourses|banks|economies|Arab|allies|airlines|shipping|oil|exports|of Oman|of Aden)|Arabian Gulf|Persian Gulf|Egypt\w*|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Kurd\w*|Turkey|Turkish|T[uü]rkiye|Libya\w*|Sudan\w*|Jordan\w*|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Middle East|Mideast|MENA|Arab League|OPEC|Aramco|ADNOC|QatarEnergy|PIF|Mubadala|ADIA|ADQ|QIA|ADGM|DIFC|DFSA|FSRA|CBUAE|SAMA|Hamas|IRGC|CENTCOM|UKMTO|Netanyahu|Eisenkot|Erdo[gğ]an|Araghchi|Khamenei|Pezeshkian|Sharaa|Aoun|Sisi|Haftar|Fujairah|Ras Laffan|Musandam|Jebel Ali)\b",
-    re.I)
-CITY_ANCHOR = re.compile(
-    r"\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b",
-    re.I)
 GLOBAL_ENERGY = re.compile(
     r"\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b",
     re.I)
@@ -532,9 +509,6 @@ LOCAL_MARKET = re.compile(
     r"\b(ADX|DFM|Tadawul|QSE|Boursa|EGX|Abu Dhabi Securities Exchange|Dubai Financial Market|stock (?:market|exchange)|exchange|IPO\w*|listings?|ETFs?|24-hour trading|foreign investors?|investment inflows|borrowing costs|interest rates?|VAT|corporate tax|income tax|excise|customs|Jebel Ali|Khalifa Port|Cepas?|trade agreements?|new law|federal law|decree|regulat\w*|rules for|licen[cs]\w*|bankruptcy|DFSA|FSRA|SCA\b|CBUAE|central bank|airspace|flights? (?:resume|suspend\w*|cancel\w*|divert\w*)|resumes? .{0,30}flights|GPS jamming|civil defence|residents need to know)\b",
     re.I)
 TIER1_GLOBAL = {"Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal", "AP News", "BBC News"}
-TRANSMISSION = re.compile(
-    r"\b(rate (?:hike|cut)s?|interest rates?|central bank|ECB|Fed\b|inflation|bond yields?|oil|crude|LNG|gas prices?|freight|shipping|tankers?|sanctions?|insurance premiums?|war-risk)\b",
-    re.I)
 # Section-level noise on a publisher's own URL (Gulf News, Khaleej Times and others). Overridden by EXCEPTION.
 PATH_DENY = re.compile(
     r"/(?:sport|sports|entertainment|celebrity|lifestyle|life-and-living|living-in-uae|best-buys|gn-focus|ask-gulf-news|your-money|kt-smart-buys|business/property|business/corporate-news|business/company-releases|business/retail|uae/education|uae/health|world/asia|world/court-crime|offbeat|horoscope|food|travel|property)(?:/|$)",
@@ -606,28 +580,6 @@ def relevance_decision(title, source="", url="", summary="", label=""):
 
 def relevance_keep(title, source="", url="", summary="", label=""):
     return relevance_decision(title, source, url, summary, label)[0]
-
-
-def classify_theatre(title, desc):
-    """Theatre from the headline first. The summary is consulted only when the headline names no theatre but
-    does carry a region anchor or a market-transmission term, so a passing mention in a summary cannot move an
-    unrelated story. With no match the fallback is the Gulf theatre (the front end has no generic theatre),
-    or opec for an oil headline."""
-    best = classify_scored(title, "", THEATRES, "")
-    if not best and (STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title)):
-        best = classify_scored("", desc, THEATRES, "")
-    if best:
-        return best
-    return "opec" if re.search(r"\b(oil|crude|LNG|OPEC\+?|Brent)\b", title, re.I) else "gulf"
-
-
-def theatre_matched(title, desc=""):
-    """True when a theatre rule matched the headline (or, as classify_theatre allows, the summary). False means the
-    theatre is the Gulf fallback and must not count as Gulf exposure."""
-    if classify_scored(title, "", THEATRES, ""):
-        return True
-    return bool(classify_scored("", desc, THEATRES, "")) and bool(
-        STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title))
 
 
 def fetch(url, timeout=25):
@@ -802,16 +754,6 @@ def report_summary(raw, title, url):
 def norm_src(src):
     s = re.sub(r"\s*\(\.(?:gov|mil)\)$", "", (src or "").strip())
     return SRC_ALIAS.get(s, s)
-
-
-def classify_scored(title, desc, rules, default):
-    """Score rules with 3x weight on headline matches and 1x on description matches."""
-    best, best_score = default, 0
-    for name, rx in rules:
-        score = 3 * len(re.findall(rx, title, re.I)) + len(re.findall(rx, desc, re.I))
-        if score > best_score:
-            best, best_score = name, score
-    return best
 
 
 def feed_key(f):
