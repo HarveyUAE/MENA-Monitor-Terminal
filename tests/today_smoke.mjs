@@ -104,6 +104,14 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(await page.locator('#mapLayerToggle').getAttribute('aria-expanded') === 'false', `${name}: map initially leaves layers collapsed`);
     await page.locator('#mapLayerToggle').click();
     const layer = page.locator('#mapLayers [data-map-layer]').first();
+    const before = await page.locator('#mapLayerCount').innerText();
+    await layer.click();
+    check(await page.locator('#mapLayerCount').innerText() !== before, `${name}: layer count updates`);
+    await page.locator('#mapLayerReset').click();
+    check(await page.locator('#mapPresetSel').inputValue() === 'default', `${name}: reset restores Developments`);
+    await page.locator('#mapLayerClose').click();
+    check(await page.locator('#mapLayerToggle').evaluate(el => document.activeElement === el), `${name}: Done returns focus`);
+    await page.locator('#mapLayerToggle').click();
     await layer.focus();
     await page.keyboard.press('Escape');
     check(await page.locator('#mapLayerToggle').evaluate(button => button.getAttribute('aria-expanded') === 'false' && document.activeElement === button), `${name}: closing layers restores focus`);
