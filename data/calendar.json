@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T18:15:56Z",
+  "checkedAt": "2026-12-16T21:21:08Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-16T18:15:56Z",
+      "checkedAt": "2026-12-16T21:21:08Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
       "status": "ok",
-      "checkedAt": "2026-12-16T18:15:56Z",
+      "checkedAt": "2026-12-16T21:21:08Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-16T18:15:56Z",
+      "checkedAt": "2026-12-16T21:21:08Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -24,17 +24,6 @@
     }
   },
   "items": [
-    {
-      "id": "eia-2026-12-16",
-      "date": "2026-12-16",
-      "title": "U.S. weekly petroleum inventories",
-      "source": "U.S. Energy Information Administration",
-      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
-      "theatre": "opec",
-      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
-      "status": "scheduled",
-      "relevance": "medium"
-    },
     {
       "id": "regional-unsc-undof-2026-12-17",
       "date": "2026-12-17",
@@ -321,6 +310,17 @@
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
       "relevance": "high"
+    },
+    {
+      "id": "eia-2027-03-17",
+      "date": "2027-03-17",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "opec",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
     },
     {
       "id": "tcmb-rates-2027-03",
