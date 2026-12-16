@@ -35,6 +35,8 @@ try {
       if(width<=760)await page.selectOption('#marketPicker','#markets/'+target);
       else await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
       await page.waitForURL('**/#markets/'+target);
+      // The URL commits before the hashchange handler switches the section; wait for the switch.
+      await page.waitForFunction(t=>document.getElementById('marketNav').closest('.view').dataset.market===t,target);
       assert.equal(await page.isVisible('.futures-board'),false);
       assert.equal(await page.locator('#marketIndices:visible,#marketCommodities:visible,#eventCalendar:visible,#marketFinance:visible,#marketChokepoints:visible').count(),1);
       await page.locator('#'+id+' h2').first().waitFor();
