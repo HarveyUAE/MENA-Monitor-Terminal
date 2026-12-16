@@ -1490,7 +1490,7 @@ function buildNav(){
   /* One row of seven pages; the second level never repeats the first. */
   const analysisPages=ANALYSIS_TABS.flatMap(tab=>tab.subs);
   for(const [id] of analysisPages){
-    const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head`);
+    const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head, .view[data-view="${id}"] > #theatreIndex > .workspace-head`);
     if(!header)continue;
     placeNav(header,subnav("Analysis sections","analysis-tabs",analysisPages.map(([key,name])=>navLink(key,name)).join("")));
   }
