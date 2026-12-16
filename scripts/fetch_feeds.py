@@ -58,7 +58,6 @@ FEEDS = [
     ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3"),
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
     ("BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"),
     ("Financial Times", "https://www.ft.com/middle-east-north-africa?format=rss", "global", "B2"),
     ("Financial Times", "https://www.ft.com/world/mideast?format=rss", "global", "B2"),
@@ -71,14 +70,6 @@ FEEDS = [
     ("Sudans Post", "https://www.sudanspost.com/feed/", "regional", "C3"),
     # Partisan: Palestinian-leaning commentary and news, graded and labelled like the other partisan outlets.
     ("Middle East Monitor", "https://www.middleeastmonitor.com/feed/", "partisan", "C3"),
-    # ReliefWeb (UN OCHA) humanitarian updates per country. The advanced-search form ignores the country filter, so each
-    # feed uses the legacy-river country path, checked against the channel title. Kept a week, one request an hour.
-    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/sdn", "official", "B2", 168),
-    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/yem", "official", "B2", 168),
-    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/syr", "official", "B2", 168),
-    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/pse", "official", "B2", 168),
-    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/lbn", "official", "B2", 168),
-    ("ReliefWeb", "https://reliefweb.int/updates/rss.xml?legacy-river=country/lby", "official", "B2", 168),
     ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
     ("Kurdistan24", "https://www.kurdistan24.net/en/rss.xml", "regional", "C3"),
     ("IranWire", "https://iranwire.com/en/feed/", "partisan", "C3"),
@@ -121,7 +112,6 @@ FEEDS = [
     ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
     ("GN", G + "site:khaleejtimes.com+when:1d", "aggregator", None),  # fallback for Khaleej Times
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
-    ("GN", G + "site:spglobal.com+(Hormuz+OR+OPEC+OR+Gulf+OR+Saudi+OR+Iran+OR+Qatar+OR+UAE+OR+Iraq+OR+Kuwait)+when:2d", "aggregator", None),
     ("GN", G + "site:mees.com+when:7d", "aggregator", None, 168),
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
@@ -158,6 +148,9 @@ FEEDS = [
     ("GN", G + "site:972mag.com+when:3d", "analysis", None),
     ("GN", G + "site:arabianbusiness.com+when:2d", "aggregator", None),
     ("GN", G + "site:france24.com/en+(Iran+OR+Israel+OR+Gaza+OR+Lebanon+OR+Syria+OR+Yemen+OR+Iraq+OR+Gulf+OR+%22Middle+East%22)+when:1d", "aggregator", None),
+    # ReliefWeb (UN OCHA) humanitarian updates. Its RSS answers our client with an AWS WAF challenge (HTTP 202, empty
+    # body) although curl is served, so it is read through Google News. One search covers the six crisis countries.
+    ("GN", G + "site:reliefweb.int+(Sudan+OR+Yemen+OR+Syria+OR+Gaza+OR+%22occupied+Palestinian%22+OR+Lebanon+OR+Libya)+when:3d", "aggregator", None, 168),
     # State news agencies: official statements, so they stay labelled state and must clear the strictest threshold.
     ("GN", G + "(site:wam.ae+OR+site:spa.gov.sa+OR+site:qna.org.qa+OR+site:kuna.net.kw)+when:2d", "aggregator", None),
     ("GN", G + "site:english.alarabiya.net+when:1d", "aggregator", None),
@@ -193,7 +186,7 @@ TRUSTED_OUTLETS = {
     "The Washington Institute", "Atlantic Council", "Carnegie Endowment", "ECFR", "Chatham House", "AGSIW",
     "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
     "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "IMF", "UN News", "OCCRP", "ICIJ",
-    "U.S. Department of State", "U.S. Central Command",
+    "U.S. Department of State", "U.S. Central Command", "ReliefWeb",
 }
 # Relevant official outlets and specialist trade press for open searches.
 TRUSTED_OUTLETS |= {
@@ -206,7 +199,7 @@ TRUSTED_OUTLETS |= {
     "Gulf Times", "Arab News", "Al Bawaba", "Iraqi News Agency", "Kurdistan24", "Shafaq News", "Egypt Today",
     "Hellenic Shipping News", "Maritime Executive",
 }
-OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
+OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI", "ReliefWeb",
             "U.S. Department of State", "U.S. Central Command"}
 # Headline-only Google News index links to Tier-1 outlets inherit B reliability but are credibility-capped at 3 (B3).
 RELIABLE = {
@@ -221,7 +214,7 @@ RELIABLE = {
     "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
     "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
     "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
-    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3", "France 24": "B3",
+    "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3", "France 24": "B3", "ReliefWeb": "B2",
     "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "IMF": "A2", "UN News": "A2",
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
@@ -275,6 +268,8 @@ SRC_ALIAS = {
     "wam.ae": "WAM", "spa.gov.sa": "Saudi Press Agency", "وكالة الأنباء السعودية": "Saudi Press Agency",
     "qna.org.qa": "QNA", "كونا": "KUNA", "kuna.net.kw": "KUNA", "Kuwait News Agency": "KUNA", "Kuwait News Agency (KUNA)": "KUNA",
 }
+# Sources whose feed is mostly job notices, training offers and programme documents. An item must match a topic tag.
+TOPIC_REQUIRED = {"ReliefWeb"}
 STATE = {
     "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Mehr News", "Tasnim News Agency",
     "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency", "KUNA",
@@ -902,10 +897,10 @@ def core_tokens(title):
 GN_FIRST = ("UKMTO", "OPEC%2B")
 GN_CADENCE = (
     ("site:imf.org", 240), ("site:crisisgroup.org", 180), ("site:breakingdefense.com", 90), ("site:mees.com", 120),
-    ("site:argusmedia.com", 60), ("site:spglobal.com", 60), ("PIF+OR+Mubadala", 60), ("site:972mag.com", 60),
+    ("site:argusmedia.com", 60), ("PIF+OR+Mubadala", 60), ("site:972mag.com", 60),
     ("site:wam.ae", 60), ("site:moroccoworldnews.com", 60), ("site:zawya.com", 30), ("site:lloydslist.com", 30),
     ("Tadawul+OR", 30), ("site:arabianbusiness.com", 30), ("site:france24.com", 30), ("sanctioned+OR+designated", 30),
-    ("legacy-river=country", 60), ("site:sudantribune.com", 30), ("alarabiya.net", 30),
+    ("site:reliefweb.int", 60), ("site:sudantribune.com", 30), ("alarabiya.net", 30),
 )
 GN_SPACING = 1.5  # seconds between Google News requests, shared by the two aggregator workers
 
@@ -1186,6 +1181,8 @@ def collect(now, health, background=None):
                 if not relevance_keep(title, src, it.get("link", ""), desc, lab):
                     continue
                 tg = report_tag(title, desc)
+                if tg == "Other" and outlet(src) in TOPIC_REQUIRED:
+                    continue
                 th = classify_theatre(title, desc)
                 items.append({
                     "t": iso(d),
@@ -1240,7 +1237,7 @@ SITE_OUTLETS = {
     "agsi.org": {"AGSIW"}, "carnegieendowment.org": {"Carnegie Endowment"}, "ecfr.eu": {"ECFR"}, "chathamhouse.org": {"Chatham House"},
     "atlanticcouncil.org": {"Atlantic Council"},
     "wam.ae": {"WAM", "Emirates News Agency"}, "spa.gov.sa": {"Saudi Press Agency"}, "qna.org.qa": {"QNA"},
-    "kuna.net.kw": {"KUNA"},
+    "kuna.net.kw": {"KUNA"}, "reliefweb.int": {"ReliefWeb"},
 }
 
 

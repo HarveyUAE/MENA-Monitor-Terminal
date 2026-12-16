@@ -353,7 +353,8 @@ class NewAndRemovedSources(unittest.TestCase):
     def test_zero_yield_and_blocked_feeds_are_gone(self):
         for gone in ("feeds.bbci.co.uk/news/business", "bloomberg.com/economics", "bloomberg.com/business", "csis.org",
                      "office-of-financial-sanctions", "rssfeedsheadlines.aspx", "arabianbusiness.com/feed",
-                     "france24.com/en/middle-east", "meed.com/countries/algeria", "meed.com/countries/north-africa/morocco"):
+                     "france24.com/en/middle-east", "meed.com/countries/algeria", "meed.com/countries/north-africa/morocco",
+                     "bloomberg.com/politics", "site:spglobal.com"):
             self.assertFalse(any(gone in u for u in self.URLS), gone)
         self.assertFalse(any("treasury.gov" in u for u in self.URLS))
         self.assertFalse(any("trade+agreement" in u for u in self.URLS))
@@ -369,9 +370,17 @@ class NewAndRemovedSources(unittest.TestCase):
         self.assertEqual((memo[2], memo[3]), ("partisan", "C3"))
         self.assertIn("Middle East Monitor", F.PARTISAN)
         self.assertEqual(rows[("Sudans Post", "https://www.sudanspost.com/feed/")][2:4], ("regional", "C3"))
-        reliefweb = [f for f in F.FEEDS if f[0] == "ReliefWeb"]
-        self.assertEqual({f[1].rsplit("/", 1)[1] for f in reliefweb}, {"sdn", "yem", "syr", "pse", "lbn", "lby"})
-        self.assertTrue(all(f[2:] == ("official", "B2", 168) for f in reliefweb))
+        # ReliefWeb's own RSS is challenged by AWS WAF for urllib (HTTP 202, empty body), so it is read through Google News.
+        self.assertFalse(any("reliefweb.int/updates" in u for u in self.URLS))
+        reliefweb = next(f for f in F.FEEDS if "site:reliefweb.int" in f[1])
+        self.assertEqual(reliefweb[0], "GN")
+        for country in ("Sudan", "Yemen", "Syria", "Gaza", "Lebanon", "Libya"):
+            self.assertIn(country, reliefweb[1])
+        self.assertEqual(reliefweb[4], 168)
+        self.assertIn("ReliefWeb", F.OFFICIAL)
+        self.assertEqual(F.gn_label("ReliefWeb"), "official")
+        self.assertEqual(F.RELIABLE["ReliefWeb"], "B2")
+        self.assertFalse(F.site_bundle_stray(reliefweb[1], "ReliefWeb"))
         agencies = next(f for f in F.FEEDS if "site:wam.ae" in f[1])
         self.assertIn("site:kuna.net.kw", agencies[1])
         self.assertTrue(F.site_bundle_stray(agencies[1], "Reuters"))
@@ -383,6 +392,18 @@ class NewAndRemovedSources(unittest.TestCase):
         mees = next(f for f in F.FEEDS if "site:mees.com" in f[1])
         pnn = next(f for f in F.FEEDS if f[0] == "Palestine News Network")
         self.assertEqual((mees[4], pnn[4]), (168, 168))
+
+    def test_reliefweb_job_notices_and_programme_documents_need_a_topic_to_stay(self):
+        feed = ("GN", F.G + "site:reliefweb.int+(Sudan+OR+Yemen)+when:3d", "aggregator", None, 168)
+        rows = [{"title": f"{title} - ReliefWeb", "src": "ReliefWeb", "link": f"https://reliefweb.int/{i}", "desc": "",
+                 "date": F.iso(NOW)} for i, title in enumerate((
+                     "Business Development Specialist - Sudan", "Country Representative - Lebanon",
+                     "UNHCR Sudan - Ethiopian Refugees in Sudan Dashboard as of 30 November 2026",
+                     "Yemen: Humanitarian Response Snapshot - October 2026"))]
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, rows, "")):
+            kept, _, _ = F.collect(NOW, {})
+        self.assertEqual(sorted(x["url"][-1] for x in kept), ["2", "3"])
+        self.assertTrue(all(x["label"] == "official" and x["grade"] == "B2" for x in kept))
 
     def test_reliefweb_title_for_a_covered_country_passes_the_gate(self):
         self.assertTrue(F.relevance_keep("Yemen: Humanitarian Response Snapshot - October 2026", "ReliefWeb", "https://reliefweb.int/x", "", "official"))
@@ -492,7 +513,7 @@ class FeedConfig(unittest.TestCase):
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
         direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
                        "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
-                       "Sudans Post", "ReliefWeb", "Middle East Monitor"}
+                       "Sudans Post", "Middle East Monitor"}
         self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
