@@ -195,3 +195,4 @@ html.term .today-outlook{padding:8px 12px}
 /* The empty map mount matches the mounted map (bar + stage) so the first row does not shrink when the map arrives. */
 @media (min-width:901px){html.term .today-first #overviewMapMount:empty{block-size:calc(clamp(300px,39vh,430px) + 32px);min-block-size:0}}
 @media (max-width:760px){html.term .today-strip{grid-template-columns:minmax(0,1fr)}html.term .today-strip .ts-method{display:none}}
+html.term .workspace-head:has(> .news-nav) > .workspace-title{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
