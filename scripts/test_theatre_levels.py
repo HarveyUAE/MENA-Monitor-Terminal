@@ -159,6 +159,36 @@ class RunTests(unittest.TestCase):
         self.assertEqual(self.run_check(now=later, force=True), "written")
 
 
+class DeltaTests(unittest.TestCase):
+    ref = {"title": "Drone strike hits Basra depot", "url": "https://example.com/new", "publisher": "Reuters"}
+
+    def result(self, level, refs=(), reasons=(), criterion="c"):
+        return {"level": level, "refs": list(refs), "reasons": list(reasons), "criterion": criterion}
+
+    def test_delta_sentences_are_deterministic(self):
+        old = {"level": 3, "refs": [{"url": "https://example.com/old"}], "criterion": "c"}
+        self.assertEqual(tl.make_delta(old, self.result(4, [self.ref])),
+                         "Raised from 3 to 4. New: Reuters, Drone strike hits Basra depot.")
+        self.assertEqual(tl.make_delta(old, self.result(2)), "Lowered from 3 to 2.")
+        self.assertIn("held by the 14-day rule", tl.make_delta(old, self.result(3, reasons=["held at 3: x"])))
+        self.assertEqual(tl.make_delta(old, self.result(3, [{"url": "https://example.com/old"}])),
+                         "Unchanged at level 3. No new reports cited.")
+        self.assertIn("Basis reworded", tl.make_delta(old, self.result(3, [{"url": "https://example.com/old"}], criterion="d")))
+        self.assertEqual(tl.make_delta({"level": None}, self.result(4)), "First assessment: level 4.")
+        self.assertEqual(tl.make_delta(old, self.result(None)), "No assessment this run; was level 3.")
+
+    def test_run_writes_a_delta_for_every_theatre(self):
+        run = RunTests("test_writes_comparison_and_history_without_touching_desk")
+        run.setUp()
+        try:
+            run.run_check()
+            out = json.loads((run.dir / "theatre-levels.json").read_text())
+            self.assertTrue(all(isinstance(t["delta"], str) and t["delta"] for t in out["theatres"].values()))
+            self.assertTrue(out["theatres"]["iraq"]["delta"].startswith("First assessment: level 4."))
+        finally:
+            run.temp.cleanup()
+
+
 class HistoryTests(unittest.TestCase):
     def test_ledger_seeds_appends_and_dedupes(self):
         def desk(level, previous, at):

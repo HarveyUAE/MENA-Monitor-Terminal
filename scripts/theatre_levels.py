@@ -182,6 +182,36 @@ def decide(prior, proposal, rows_by_id, floor, now):
             "refs": rows if claim else []}
 
 
+def make_delta(prior, result):
+    """One short sentence on what changed since the previous run. Deterministic: built from the level change,
+    the first new cited report and whether the stated criterion changed. No model is involved."""
+    old, new = prior.get("level"), result["level"]
+    if new is None:
+        return "No assessment this run." if old is None else f"No assessment this run; was level {old}."
+    if old is None:
+        move = f"First assessment: level {new}."
+    elif new > old:
+        move = f"Raised from {old} to {new}."
+    elif new < old:
+        move = f"Lowered from {old} to {new}."
+    else:
+        move = f"Unchanged at level {new}."
+    if result["reasons"] and result["reasons"][0].startswith("held at"):
+        move = move[:-1] + ", held by the 14-day rule."
+    known = {ref.get("url") for ref in prior.get("refs") or []}
+    fresh = [ref for ref in result["refs"] if ref.get("url") not in known]
+    parts = [move]
+    if fresh:
+        top = fresh[0]
+        parts.append(f"New: {tidy(top.get('publisher'), 40)}, {tidy(top.get('title'), 80)}"
+                     + (f" (+{len(fresh) - 1} more)." if len(fresh) > 1 else "."))
+    elif old is not None and new == old and result.get("criterion") and result["criterion"] != (prior.get("criterion") or ""):
+        parts.append("Basis reworded; no new reports cited.")
+    elif old is not None and new == old:
+        parts.append("No new reports cited.")
+    return " ".join(parts)
+
+
 def grounded(text, rows):
     """Every number in the text must appear in the cited reports."""
     known = {n.replace(",", "") for row in rows for n in NUMBERS.findall(row["title"] + " " + row["note"])}
@@ -289,9 +319,10 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
         floor = chokepoint_floor(key, snapshot)
         result = decide(prior[key], proposals.get(key), rows_by_id, floor, now)
         level = (published.get(key) or {}).get("level")
+        delta = make_delta(prior[key], result)
         result["refs"] = [{k: row[k] for k in ("title", "url", "publisher", "publishedAt", "grade")}
                           for row in result["refs"][:5]]
-        theatres[key] = {**result, **optional_fields(proposals.get(key), rows_by_id),
+        theatres[key] = {**result, "delta": delta, **optional_fields(proposals.get(key), rows_by_id),
                          "published": level, "floor": floor}
         if prior[key].get("level") and result["level"] and prior[key]["level"] != result["level"]:
             history.insert(0, {"theatre": key, "from": prior[key]["level"], "to": result["level"],

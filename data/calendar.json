@@ -33,7 +33,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "regional-unsc-undof-2026-12-17",
@@ -44,7 +47,10 @@
       "title": "UN Security Council vote on the Golan observer force (UNDOF)",
       "source": "UN Security Council provisional programme",
       "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/security-council-programme-of-work-for-december-2026.php",
-      "context": "Renewal of the UN observer force between Israel and Syria, whose mandate runs to the end of December. The date is from the provisional programme."
+      "context": "Renewal of the UN observer force between Israel and Syria, whose mandate runs to the end of December. The date is from the provisional programme.",
+      "theatres": [
+        "syria"
+      ]
     },
     {
       "id": "regional-unsc-mideast-2026-12-17",
@@ -55,7 +61,10 @@
       "title": "UN Security Council: Middle East and the Palestinian question",
       "source": "UN Security Council provisional programme",
       "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/security-council-programme-of-work-for-december-2026.php",
-      "context": "Monthly open meeting with the update on resolution 2334, followed by closed consultations. The date is from the provisional programme."
+      "context": "Monthly open meeting with the update on resolution 2334, followed by closed consultations. The date is from the provisional programme.",
+      "theatres": [
+        "levant"
+      ]
     },
     {
       "id": "regional-ofac-gl131l-negotiations-2026-12-19",
@@ -66,7 +75,10 @@
       "title": "US sanctions licence for Lukoil sale talks expires (OFAC GL 131L)",
       "source": "OFAC (US Treasury)",
       "url": "https://ofac.treasury.gov/faqs/updated/2026-11-19",
-      "context": "General License 131L lets buyers negotiate and sign contingent contracts for Lukoil International until this date. It bears on Lukoil's stake in Iraq's West Qurna 2 field. A completed sale still needs a separate OFAC licence."
+      "context": "General License 131L lets buyers negotiate and sign contingent contracts for Lukoil International until this date. It bears on Lukoil's stake in Iraq's West Qurna 2 field. A completed sale still needs a separate OFAC licence.",
+      "theatres": [
+        "iraq"
+      ]
     },
     {
       "id": "eia-2026-12-23",
@@ -77,7 +89,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "eia-2026-12-30",
@@ -88,7 +103,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "regional-unifil-mandate-2026",
@@ -99,7 +117,10 @@
       "title": "UNIFIL mandate expires under Resolution 2790",
       "source": "UNIFIL",
       "url": "https://unifil.unmissions.org/en/unifil-mandate",
-      "context": "The current Security Council resolution provides for drawdown and withdrawal during 2027."
+      "context": "The current Security Council resolution provides for drawdown and withdrawal during 2027.",
+      "theatres": [
+        "lebanon"
+      ]
     },
     {
       "id": "aramco-osp-2027-02",
@@ -110,7 +131,11 @@
       "theatre": "opec",
       "context": "Aramco usually publishes next month's official selling prices for Asia, Europe and the US early in the month, often around the 5th; the exact day is not announced. A cut or rise shows how Riyadh reads demand.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "opec",
+        "gulf"
+      ]
     },
     {
       "id": "eia-2027-01-06",
@@ -121,7 +146,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "eia-2027-01-13",
@@ -132,7 +160,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "tcmb-rates-2027-01",
@@ -143,7 +174,10 @@
       "theatre": "turkey",
       "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "turkey"
+      ]
     },
     {
       "id": "eia-2027-01-20",
@@ -154,7 +188,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "fed-2027-01",
@@ -165,7 +202,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-01-27",
@@ -176,7 +216,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "eia-2027-01-27",
@@ -187,7 +230,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "regional-world-governments-summit-2027",
@@ -199,7 +245,10 @@
       "title": "World Governments Summit, Dubai",
       "source": "World Governments Summit",
       "url": "https://www.worldgovernmentssummit.org/events/2027",
-      "context": "A regional policy meeting with sessions on global trade, investment and economic policy."
+      "context": "A regional policy meeting with sessions on global trade, investment and economic policy.",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "eia-2027-02-03",
@@ -210,7 +259,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "aramco-osp-2027-03",
@@ -221,7 +273,11 @@
       "theatre": "opec",
       "context": "Aramco usually publishes next month's official selling prices for Asia, Europe and the US early in the month, often around the 5th; the exact day is not announced. A cut or rise shows how Riyadh reads demand.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "opec",
+        "gulf"
+      ]
     },
     {
       "id": "eia-2027-02-10",
@@ -232,7 +288,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "tcmb-inflation-2027-02",
@@ -243,7 +302,10 @@
       "theatre": "turkey",
       "context": "The bank updates its inflation outlook and policy assumptions.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "turkey"
+      ]
     },
     {
       "id": "eia-2027-02-17",
@@ -254,7 +316,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "regional-ofac-gl131l-wind-down-2027-02-20",
@@ -265,7 +330,10 @@
       "title": "US sanctions licence for Lukoil International wind-down expires (OFAC GL 131L)",
       "source": "OFAC (US Treasury)",
       "url": "https://ofac.treasury.gov/faqs/updated/2026-11-19",
-      "context": "General License 131L allows maintenance and wind-down of Lukoil International entities until this date, including its Iraq operations, unless OFAC extends it again."
+      "context": "General License 131L allows maintenance and wind-down of Lukoil International entities until this date, including its Iraq operations, unless OFAC extends it again.",
+      "theatres": [
+        "iraq"
+      ]
     },
     {
       "id": "eia-2027-02-24",
@@ -276,7 +344,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "eia-2027-03-03",
@@ -287,7 +358,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "eia-2027-03-10",
@@ -298,7 +372,10 @@
       "theatre": "opec",
       "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "fed-2027-03",
@@ -309,7 +386,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-03-17",
@@ -320,7 +400,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "tcmb-rates-2027-03",
@@ -331,7 +414,10 @@
       "theatre": "turkey",
       "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "turkey"
+      ]
     },
     {
       "id": "regional-us-stopgap-expiry-2027-03-19",
@@ -342,7 +428,10 @@
       "title": "US federal funding stopgap would expire",
       "source": "Breaking Defense",
       "url": "https://breakingdefense.com/2026/12/house-passes-funding-stopgap-while-senate-defers-vote-on-its-cr-version/",
-      "context": "The House passed a stopgap to 19 March on 9 December; it needs the Senate. Funding for US forces in the Gulf and any Iran-related conditions would be argued again before this date."
+      "context": "The House passed a stopgap to 19 March on 9 December; it needs the Senate. Funding for US forces in the Gulf and any Iran-related conditions would be argued again before this date.",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "tcmb-rates-2027-04",
@@ -353,7 +442,10 @@
       "theatre": "turkey",
       "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "turkey"
+      ]
     },
     {
       "id": "fed-2027-04",
@@ -364,7 +456,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-04-28",
@@ -375,7 +470,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "tcmb-inflation-2027-05",
@@ -386,7 +484,10 @@
       "theatre": "turkey",
       "context": "The bank updates its inflation outlook and policy assumptions.",
       "status": "scheduled",
-      "relevance": "medium"
+      "relevance": "medium",
+      "theatres": [
+        "turkey"
+      ]
     },
     {
       "id": "opec-ministerial-43",
@@ -397,7 +498,10 @@
       "theatre": "opec",
       "context": "Production policy and baselines across participating exporters.",
       "status": "confirmed",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "opec"
+      ]
     },
     {
       "id": "fed-2027-06",
@@ -408,7 +512,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-06-09",
@@ -419,7 +526,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "tcmb-rates-2027-06",
@@ -430,7 +540,10 @@
       "theatre": "turkey",
       "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "turkey"
+      ]
     },
     {
       "id": "fed-2027-07",
@@ -441,7 +554,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-07-28",
@@ -452,7 +568,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "fed-2027-09",
@@ -463,7 +582,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-09-15",
@@ -474,7 +596,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "fed-2027-10",
@@ -485,7 +610,10 @@
       "theatre": "gulf",
       "context": "Monetary policy strategy discussion. The published calendar does not list a rate decision for this meeting.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "fed-2027-11",
@@ -496,7 +624,10 @@
       "theatre": "gulf",
       "context": "The central banks of the UAE, Saudi Arabia, Qatar, Bahrain and Oman peg to the dollar and usually announce their own rate moves within hours of this decision.",
       "status": "scheduled",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     },
     {
       "id": "gccbanks-2027-11-17",
@@ -507,7 +638,10 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
-      "relevance": "high"
+      "relevance": "high",
+      "theatres": [
+        "gulf"
+      ]
     }
   ]
 }

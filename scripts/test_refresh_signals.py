@@ -35,6 +35,14 @@ class Signals(unittest.TestCase):
         self.assertEqual(theatres("South Sudan floods"), [])
         self.assertEqual(theatres("Weather in Brazil"), [])
 
+    def test_area_labels_fill_theatres_the_text_does_not_name(self):
+        self.assertEqual(theatres("Security Council LIVE: Syria's fragile progress", ["Levant & Iraq"]), ["syria"])
+        self.assertEqual(theatres("Gaza floods claim child's life", ["Israel & Palestine"]), ["levant"])
+        self.assertEqual(theatres("Food insecurity is deepening", ["Red Sea"]), ["redsea"])
+        self.assertEqual(theatres("Energy shock hits households", ["Gulf"]), ["gulf"])
+        self.assertEqual(theatres("Hormuz crisis shock", ["Gulf"]), ["hormuz"])
+        self.assertEqual(theatres("Energy crisis hits importers", ["Regional"]), [])
+
     def test_retained_signals_gain_theatres_when_a_source_is_down(self):
         def offline(url):
             raise TimeoutError
