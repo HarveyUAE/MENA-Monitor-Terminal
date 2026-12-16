@@ -226,3 +226,15 @@
  #fullMapMount .map-search ul{width:min(78vw,300px);background:var(--panel)}
  #fullMapMount .map-search:focus-within{z-index:6}
 }
+
+.map-layers .ml-actions {
+  position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;
+  gap:6px;padding-block:6px;margin-bottom:8px;
+  background:var(--panel);border-bottom:1px solid var(--line);
+}
+.ml-actions #mapSelection {flex-basis:100%;font-size:var(--fs-sm);color:var(--mute)}
+.ml-actions button {flex:1 0 auto}
+.map-layers :is(.ml-row,.ml-actions button) {scroll-margin-top:100px}
+@media(pointer:coarse){
+  .map-layers :is(.ml-row,.ml-actions button) {min-height:44px}
+}

@@ -893,7 +893,11 @@
     if (sig === controlsSig && $("mapLayers").firstElementChild) return;
     controlsSig = sig;
     const groups = [...new Set(LAYERS.map(l => l[1]))];
-    $("mapLayers").innerHTML = groups.map(g => {
+    $("mapLayers").innerHTML = `<div class="ml-actions">
+      <span id="mapSelection" role="status"></span>
+      <button class="btn sm" type="button" id="mapLayerReset">Reset layers</button>
+      <button class="btn sm" type="button" id="mapLayerClose">Done</button>
+    </div>` + groups.map(g => {
       const rows = LAYERS.filter(l => l[1] === g && available(l[0]));
       return rows.length ? `<fieldset><legend>${esc(g)}</legend>${rows.map(([id,, label, color]) =>
         `<label class="ml-row"><input type="checkbox" data-map-layer="${id}">
@@ -940,7 +944,9 @@
     view.querySelectorAll("#mapRange [data-range]").forEach(b => { const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });
     if (ps && ps.value !== (state.preset || "custom")) ps.value = state.preset || "custom";
     $("mapInView")?.setAttribute("aria-pressed", String(state.inView));
-    setText($("mapLayerCount"), String([...state.layers].filter(available).length));
+    const activeCount = [...state.layers].filter(available).length;
+    setText($("mapLayerCount"), String(activeCount));
+    setText($("mapSelection"), (PRESET_LABELS[state.preset] || "Custom") + " · " + activeCount + " selected");
     updateStatus();
     renderHighlightLinks();
     renderLegend();
@@ -1150,6 +1156,15 @@
   view.addEventListener("click", e => {
     if (e.target.closest("#mapLayerToggle")) {
       $("mapLayerToggle").setAttribute("aria-expanded",String(view.classList.toggle("ml-open")));
+      return;
+    }
+    if (e.target.closest("#mapLayerReset")) {
+      setLayers(presetIds("default"), "default");
+      return;
+    }
+    if (e.target.closest("#mapLayerClose")) {
+      $("mapLayerToggle").click();
+      $("mapLayerToggle").focus();
       return;
     }
     if (e.target.closest("#mapHome")) { resetView(); return; }
