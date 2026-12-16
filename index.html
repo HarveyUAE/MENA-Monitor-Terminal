@@ -626,7 +626,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216c">
 <link rel="stylesheet" href="workspace.css?v=7">
-<link rel="stylesheet" href="ui.css?v=t2">
+<link rel="stylesheet" href="ui.css?v=20261216e">
+<link rel="stylesheet" href="news.css?v=20261216a">
 </head>
 <body>
 
@@ -673,7 +674,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
     <p class="ts-item ts-method"><a href="#method">How levels are set</a></p>
   </section>
-  <section class="card" id="deskNote" hidden aria-labelledby="deskNoteTitle"><div class="today-section-head"><h2 id="deskNoteTitle">Desk note</h2><span id="deskNoteAsOf"></span></div><div id="deskNoteBody"></div></section>
+  <section class="card" id="deskNote" aria-busy="true" aria-labelledby="deskNoteTitle"><div class="today-section-head"><h2 id="deskNoteTitle">Desk note</h2><span id="deskNoteAsOf"></span></div><div id="deskNoteBody"></div></section>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title">Gulf briefing</h2><span class="g60-asof" id="g60AsOf"></span></div>
@@ -1292,8 +1293,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=20261211k"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
-<script src="story-summary.js?v=20261215g"></script>
-<script src="briefings.js?v=20261216c"></script>
+<script src="story-summary.js?v=20261216a"></script>
+<script src="briefings.js?v=20261216d"></script>
 <script src="theatre-guides.js?v=20261215h"></script>
 <script src="following.js?v=20261215m"></script>
 <script src="market-chart.js?v=20261211a"></script>
@@ -1398,7 +1399,7 @@ if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
 let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"priority";
-let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
+let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteAiStories=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme")||"dark";return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
@@ -3091,13 +3092,13 @@ function newsUpdate(item,withSource=true,fallback="Headline only"){
 }
 function citedIn(url){if(!safeUrl(url))return [];const out=[];briefs.slice(0,1).forEach(b=>{if(arr(b.sources).some(s=>s.url===url))out.push(["Daily brief · "+(b.title||b.date),"brief/"+b.date])});reports.forEach(r=>{if(arr(r.evidence).some(e=>e.url===url))out.push(["Deep dive · "+r.title,"reports/"+r.id])});if(scen)arr(scen.cases).forEach(c=>arr(c.signposts).forEach(s=>{if(s.url===url)out.push([`Signpost · ${c.name}: ${s.text}`,"scenarios"])}));arr(snap?.signals).forEach(s=>{if(s.url===url)out.push(["Signal · "+s.text,"overview"])});arr(snap?.kpis).forEach(k=>{if(k.url===url)out.push(["Market tape · "+k.label,"overview"])});arr(score?.countries).forEach(c=>Object.entries(c.src||{}).forEach(([k,u])=>{if(u===url)out.push([`Score rationale · ${c.name} ${DN[k]||k}`,"scorecards"])}));return out}
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
-function storyMeta(item,includeTheatre=true){
+function storyMeta(item,includeTheatre=true,extra=""){
   const stamp=item.publishedAt||item.t||item.date;
   const parsed=Date.parse(stamp);
   const shown=Number.isFinite(parsed)?(/^\d{4}-\d{2}-\d{2}$/.test(stamp)?fmtP(stamp):gulfTime(parsed)):"";
   const publisher=String(item.source||item.org||hostOf(item.url)||"").replace(/\s*\(via Google News\)\s*$/i,"");
   const theatre=includeTheatre&&TM[item.theatre]?.[1];
-  return `<div class="story-meta"><strong>${esc(publisher)}</strong>${shown?`<time datetime="${esc(stamp)}">${esc(shown)}</time>`:""}${gradeChip(item.grade)}${theatre?`<span>${esc(theatre)}</span>`:""}${item.label==="analysis"?'<span>Analysis</span>':item.label==="official"?'<span>Primary record</span>':""}${safeUrl(item.url)?"":'<span class="mute">No source link</span>'}</div>`;
+  return `<div class="story-meta"><strong>${esc(publisher)}</strong>${shown?`<time datetime="${esc(stamp)}">${esc(shown)}</time>`:""}${gradeChip(item.grade)}${theatre?`<span>${esc(theatre)}</span>`:""}${item.label==="analysis"?'<span>Analysis</span>':item.label==="official"?'<span>Primary record</span>':""}${extra?`<span class="story-count">${esc(extra)}</span>`:""}${safeUrl(item.url)?"":'<span class="mute">No source link</span>'}</div>`;
 }
 function storyActions(item,{coverage="",bookmark="",citation=true}={}){
   const url=safeUrl(item.url);
@@ -3160,6 +3161,35 @@ function sourceDetail(item,feed=siteFeed){
     <p>Publisher tier ${esc(tier)} of 4 · Propaganda risk ${esc(risk)} · ${esc(families)} independent ${families===1?"outlet group":"outlet groups"}</p>
     <p>This measures source characteristics and breadth of reporting. It cannot verify the claim. <a href="trust/#method">Calculation</a></p></details>`;
 }
+/* One story pane. Summary chain: AI story card, then the Situation assessment, then the publisher's own summary. */
+function aiStoryFor(x){
+  const event=feedEvent(x.eventKey);
+  return window.MenaAiStory?.forKey(x.eventKey,event?.eventId,event?.key)||null;
+}
+function storyAssessment(rows){
+  if(typeof situation==="undefined"||!situation?.byUrls)return "";
+  try{
+    const event=situation.byUrls(rows.map(row=>row.url),Boolean(siteFeed?.curatedOnly));
+    const html=event?situation.describe(event,siteFeed)?.analysis||"":"";
+    return /Assessment unavailable/.test(html)?"":html;
+  }catch(error){return ""}
+}
+/* Distinct reports, newest first. More than six fold behind a disclosure. */
+function storySources(rows,ai){
+  const seen=new Set(),list=[];
+  const add=(url,publisher,t)=>{
+    const key=canonicalWireUrl(url)||url;
+    if(!safeUrl(url)||seen.has(key))return;
+    seen.add(key);list.push({url,publisher:String(publisher||hostOf(url)).replace(/\s*\(via Google News\)\s*$/i,""),t});
+  };
+  for(const row of rows)if(row.label!=="official")add(row.url,row.source,row.t);
+  if(!list.length&&ai)for(const row of arr(ai.sources))add(row.url,row.publisher,row.t);
+  list.sort((a,b)=>(Date.parse(b.t)||0)-(Date.parse(a.t)||0));
+  const line=row=>`<li><a href="${esc(row.url)}" target="_blank" rel="noopener"><span>${esc(row.publisher)}</span>${row.t?` · <time datetime="${esc(row.t)}">${esc(fmtT(row.t))}</time>`:""} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a></li>`;
+  if(!list.length)return "";
+  const head=list.slice(0,6),rest=list.slice(6);
+  return `<section class="story-section story-sources"><h3>Sources <span class="mute">${list.length}</span></h3><ul class="story-source-list">${head.map(line).join("")}</ul>${rest.length?`<details class="story-more-sources"><summary>Show ${rest.length} more</summary><ul class="story-source-list">${rest.map(line).join("")}</ul></details>`:""}</section>`;
+}
 function openReader(key){
   const [kind,i]=key.split(":");
   const x=(kind==="n"?news:research)[+i];
@@ -3167,23 +3197,27 @@ function openReader(key){
   if(kind==="n")markRead(x);
   const theatre=TM[x.theatre];
   const group=kind==="n"?wireEvents().find(event=>event.items.includes(x)):null;
-  const related=arr(group?.items).filter(row=>row!==x).slice()
-    .sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)).slice(0,4);
+  const rows=arr(group?.items).length?group.items:[x];
+  const ai=kind==="n"?aiStoryFor(x):null;
+  const count=kind==="n"?window.MenaAiStory.countText(window.MenaAiStory.reportCount(rows)):"";
   const href=kind==="n"?window.MenaBriefings.wireHref(x.url):"";
   const coverage=href?`<a class="btn pri" href="${esc(href)}">Full coverage</a>`:
     kind==="t"?`<button class="btn pri" data-cover="t:${i}" data-wire-url="${esc(x.url||"")}">Related coverage</button>`:"";
-  const bookmark=kind==="n"?`<button class="btn" data-save="${i}" data-wire-url="${esc(x.url)}" aria-pressed="${isSaved(x)}">${isSaved(x)?"Saved":"Save"}</button>`:"";
-  const summary=kind==="n"?approvedNews(x)?.text:(x.summary&&x.summary.trim()!==x.title.trim()?x.summary:"");
+    const summary=kind==="n"?approvedNews(x)?.text:(x.summary&&x.summary.trim()!==x.title.trim()?x.summary:"");
+  const askSummary=ai?.what.text||summary||x.title;
+  const bookmark=(kind==="n"?`<button class="btn" data-save="${i}" data-wire-url="${esc(x.url)}" aria-pressed="${isSaved(x)}">${isSaved(x)?"Saved":"Save"}</button>`:"")+
+    `<button class="btn" type="button" data-askabout="${esc(x.title)}" data-asksum="${esc(String(askSummary).slice(0,500))}">Ask about this</button>`;
   const primary=primaryEvidence(x.url);
-  const lede=kind==="n"?(approvedNews(x)?newsUpdate(x):readerSummary(x,group)):summary?`<p class="story-summary">${esc(summary)}</p>`:"";
+  const assessment=kind==="n"&&!ai&&!approvedNews(x)?storyAssessment(rows):"";
+  const lede=kind==="n"?(ai?window.MenaAiStory.block(ai):approvedNews(x)?newsUpdate(x):assessment?`<section class="ai-story"><h3 class="ai-story-head">Assessment<span class="mute"> · automated</span></h3>${assessment}</section>`:readerSummary(x,group)):summary?`<p class="story-summary">${esc(summary)}</p>`:"";
   openDrawer(kind==="n"?"News":"Research",`<h2 id="drT">${esc(x.title)}</h2><article class="story-reader">
-    ${storyMeta(x)}${lede||'<p class="story-nosummary">No summary is available for this report.</p>'}
+    ${storyMeta(x,true,count)}${lede||'<p class="story-nosummary">No summary is available for this report.</p>'}
     ${kind!=="n"&&x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
+    ${kind==="n"?storySources(rows,ai):""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title},{coverage,bookmark})}
     ${kind==="n"?storyBackground(x,siteFeed,true)+(/Source score unavailable/.test(sourceDetail(x))?"":sourceDetail(x)):""}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
-    ${related.length?`<details class="story-section story-related"${related.length<=3?" open":""}><summary><h3>Other reporting on this story</h3><span class="mute">${related.length} ${related.length===1?"report":"reports"}</span></summary>${storyReportRows(related.map(row=>["n",row,news.indexOf(row)]))}</details>`:""}
-    ${theatre?`<details class="story-section"${!summary&&!x.why&&!related.length&&!primary?" open":""}><summary>${esc(theatre[1])} context</summary>
+    ${theatre?`<details class="story-section"${!summary&&!x.why&&!ai&&rows.length<2&&!primary?" open":""}><summary>${esc(theatre[1])} context</summary>
       <p>${esc(lvl(x.theatre).line||theatre[4])}</p><button class="btn sm" data-th="${esc(x.theatre)}">Open theatre profile</button> ${theatreGuideLink(x.theatre)}</details>`:""}
     ${storyReferences(x.url)}</article>`);
   if(kind==="n"){
@@ -3834,16 +3868,18 @@ $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).f
   await saveFile(`MENA-Risk-Terminal-${c.name.replace(/\s+/g,"-")}-one-pager-${dateTag()}.pdf`,doc.output("blob"))}catch(e){toast("Could not build the one-pager")}});
 
 /* ---------- freshness and data ---------- */
+const INSIGHT_STALE_MAX=8*36e5;
 function insightMarkup(key){
   if(siteFeed?.newsEvidenceSchema===2){
     const rows=wireClaims(key==="markets"?siteFeed.marketClaimIds:siteFeed.briefClaimIds);
-    if(!rows.length)return "";
-    return `<div class="analysis-signal">${key==="markets"?"":'<p class="analysis-signal-title">Reported developments</p>'}
+    if(rows.length)return `<div class="analysis-signal">${key==="markets"?"":'<p class="analysis-signal-title">Reported developments</p>'}
       ${rows.slice(0,2).map(row=>newsUpdate(row)).join("")}</div>`;
   }
   const snapshot=siteInsights,now=Date.now();
   const generated=Date.parse(snapshot?.generatedAt),expires=Date.parse(snapshot?.expiresAt);
-  if(!generated||generated>now+5*60e3||!expires||expires<=now)return "";
+  // An expired card stays up to 8 hours past generation, labelled with its age, rather than vanishing.
+  if(!generated||generated>now+5*60e3||!expires||now-generated>INSIGHT_STALE_MAX)return "";
+  const aged=expires<=now?`<span class="insight-age mute">as of ${esc(fmtAgo(snapshot.generatedAt))}</span>`:"";
   const card=snapshot.cards[key];
   if(!card||typeof card.headline!=="string"||!card.headline.trim())return "";
   const fields=[["What changed",card.what],["Why it matters",card.why],["What to watch",card.watch]];
@@ -3856,8 +3892,8 @@ function insightMarkup(key){
       if(!citations.includes(ref))citations.push(ref);
     }
   }
-  return `<div class="analysis-signal">
-    <p class="analysis-signal-title">${esc(card.headline)}</p>
+  return `<div class="analysis-signal${aged?" stale":""}">
+    <p class="analysis-signal-title">${esc(card.headline)}${aged}</p>
     ${fields.map(([label,line])=>`<p><strong>${label}</strong> ${esc(line.text)}
       <span class="analysis-citations">${[...new Set(line.refs)].map(ref=>{
         const source=snapshot.sources[ref];
@@ -3865,6 +3901,31 @@ function insightMarkup(key){
       }).join(" ")}</span></p>`).join("")}
   </div>`;
 }
+/* Desk note on Today: bottom line, two judgments, two watch items, from the AI brief (or its deskNote) while under 24 hours old. */
+function deskNoteData(ai){
+  const b=ai?.brief,n=ai?.deskNote||b?.deskNote;
+  if(!b||!aiBriefFresh(ai))return null;
+  const first=text=>{const t=String(text||"").trim();return (t.match(/^.*?[.!?](?=\s+[A-Z"“]|$)/)||[t])[0]};
+  const bottomLine=first(n?.bottomLine||b.bottomLine);
+  const pick=(rows,limit)=>arr(rows).slice(0,limit);
+  const judgments=pick(n?.judgments||b.keyJudgments,2).map(k=>({text:String(k.text||k.t||"").trim(),confidence:String(k.confidence||k.conf||"").trim()})).filter(k=>k.text);
+  const watch=pick(n?.watch||b.watch,2).map(w=>String(w||"").trim()).filter(Boolean);
+  return bottomLine?{bottomLine,judgments,watch,at:ai.generatedAt}:null;
+}
+function renderDeskNote(){
+  const panel=$("deskNote");if(!panel)return;
+  const note=deskNoteData(siteAiBrief);
+  // The card holds its space until the first brief load settles, so the note arriving does not push Today down.
+  panel.removeAttribute("aria-busy");
+  panel.hidden=!note;
+  if(!note){return}
+  $("deskNoteAsOf").innerHTML=`<time datetime="${esc(note.at)}">as of ${esc(fmtAgo(note.at))}</time> · <a href="#brief">Full brief →</a>`;
+  const html=`<p class="dn-bl">${esc(note.bottomLine)}</p>`+
+    (note.judgments.length?`<ul class="dn-j">${note.judgments.map(k=>`<li>${esc(k.text)}${k.confidence?` <span class="dn-c">${esc(k.confidence)}</span>`:""}</li>`).join("")}</ul>`:"")+
+    (note.watch.length?`<p class="dn-w"><strong>Watch:</strong> ${note.watch.map(esc).join(" · ")}</p>`:"");
+  const body=$("deskNoteBody");if(body.innerHTML!==html)body.innerHTML=html;
+}
+setTimeout(()=>{if($("deskNote")?.hasAttribute("aria-busy"))renderDeskNote()},8000);
 function renderMarketInsights(){
   const html=insightMarkup("markets"),panel=$("marketInsights");
   panel.hidden=!html;
@@ -4497,33 +4558,30 @@ function publishedPair(c){
 function reportUpdate(row){
   return approvedNews(row)&&window.MenaNewsEvidence.visibleEventUpdate([row],feedEvent(row.eventKey),approvedNews,row);
 }
+/* Dense News row: time | headline | publisher ↗ · theatre · topic | n src. The headline opens the Quick read pane. */
+function briefingRow(c,{latest,update}){
+  const x=c.lead,i=news.indexOf(x),t=TM[x.theatre],eventId=cachedFeedEventId(x),rd=isRead(x),saved=isSaved(x);
+  const counts=window.MenaAiStory.reportCount(c.items),topic=topicLabel(x.tag),showTopic=topic&&topic!=="Other";
+  const sev=Number(feedEvent(x.eventKey)?.severity||c.ranked?.severity)||0;
+  const showLab=/official|partisan|state|aggregator/.test(x.label||"")&&!(x.label==="aggregator"&&/via Google News/i.test(x.source||""));
+  const title=hl(x.title),coverage=window.MenaBriefings.wireHref(x.url),keyed=`data-rd="n:${i}" data-wire-url="${esc(x.url)}"`;
+  const enriched=new Set(c.items.filter(reportUpdate));
+  const byTime=c.items.slice().sort((a,b)=>Number(enriched.has(b))-Number(enriched.has(a))||Date.parse(b.t)-Date.parse(a.t));
+  const sources=update?window.MenaNewsEvidence.citations(update):[];
+  const attribution=sources.length?`<span>Update source: ${esc(sources.map(source=>source.publisher.replace(/\s*\(via Google News\)$/i,"")).join(", "))}</span>`:"";
+  const more=counts.reports>1?`<details class="wire-sources"><summary aria-label="${esc(window.MenaAiStory.countText(counts)+(enriched.size?", "+enriched.size+" with updates":""))}">${counts.reports} src</summary>
+    <div><div class="wire-prefs">${publishedPair(c)}${theatreGuideLink(x.theatre)}</div>${byTime.map(r=>`<div class="wire-report"><div><small>${esc(outletName(r))} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${publisherAnchor(r,esc(r.title))}</div><button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}" aria-label="Quick read: ${esc(r.title)}">Quick read</button></div>`).join("")}</div></details>`:"";
+  return `<li data-news-key="${esc(itemKey(x))}"${eventId?` data-event-id="${esc(eventId)}"`:""}${sev?` data-sev="${sev}"`:""} class="item news-row${isNew(x.t)?" new":""}${rd?" read":""}">
+    <time datetime="${esc(latest)}" title="${esc(isoT(latest)+(latest!==x.t?" (latest report; lead report "+isoT(x.t)+")":""))}">${esc(fmtT(latest))}</time>
+    ${coverage?`<a class="t" href="${esc(coverage)}" ${keyed} aria-label="${esc("Quick read: "+x.title)}">${title}</a>`:`<button class="t" type="button" ${keyed} aria-label="${esc("Quick read: "+x.title)}">${title}</button>`}
+    <div class="meta">${publisherAnchor(x,esc(outletName(x)))}${showLab?`<span class="label" title="Source type">${esc(x.label)}</span>`:""}${t?`<span class="wire-place">${esc(t[1])}</span>`:""}${showTopic?`<span class="wire-topic">${esc(topic)}</span>`:""}${kwHit(x)?'<span class="pill" style="--c:var(--amber)">Watchlist</span>':""}${isNew(x.t)&&!rd?'<span class="pill" style="--c:var(--data)">New</span>':""}${attribution}<button type="button" class="ib ask-story" data-askabout="${esc(x.title)}" data-asksum="${esc(approvedNews(update??null)?.text||x.title)}" aria-label="${esc("Ask AI about: "+x.title)}">Ask AI</button><button class="ib" data-save="${i}" title="${saved?"Remove bookmark":"Save headline"}" aria-pressed="${saved}">${saved?"★ Saved":"☆"}</button></div>
+    ${more}${update?newsUpdate(update,false,""):""}</li>`;
+}
 function newsC(c,ws,briefing=false,live=false){
   const latest=c.items.reduce((m,x)=>Date.parse(x.t)>Date.parse(m)?x.t:m,c.lead.t);
   const update=ws===0?null:window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead);
-  const summary=briefing&&!update&&!siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,c.lead)||null:null;
-  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live,summary});
-  if(briefing){
-    const guide=theatreGuideLink(c.lead.theatre);
-    const sources=update?window.MenaNewsEvidence.citations(update):[];
-    const attribution=sources.length?`<span>Update source: ${esc(sources.map(source=>source.publisher.replace(/\s*\(via Google News\)$/i,"")).join(", "))}</span>`:"";
-    const related=new Set(c.items.map(item=>item.url));
-    const research=reports.find(report=>arr(report.evidence).some(record=>related.has(record.url)));
-    const compare=publishedPair(c);
-    const researchLink=research?`<a class="btn sm" href="#reports/${esc(research.id)}">Related research</a>`:"";
-    const enriched=new Set(c.items.filter(reportUpdate));
-    const sourcesByTime=c.items.slice().sort((a,b)=>Number(enriched.has(b))-Number(enriched.has(a))||Date.parse(b.t)-Date.parse(a.t));
-    const publishers=new Set(sourcesByTime.map(outletName));
-    const published=c.ranked?.publisherCoverage;
-    const familyNote=published?.families?.length&&related.size===c.ranked.items?.length&&c.ranked.items.every(url=>related.has(url))
-      ?`<p class="family-note">Independent outlet groups · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
-    const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
-    const trail=lastChange?`<span class="coverage-shift" title="${esc(lastChange.from+" → "+lastChange.to)}">Now ${esc(menaCoverageWords(lastChange.to))} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
-    const timeline=c.items.length>1||guide||researchLink||compare?`<details class="wire-sources"><summary>${c.items.length===1?"Story context":c.items.length+" reports"}${enriched.size?" · "+enriched.size+" with updates":""}${publishers.size>1?" · "+publishers.size+" outlets":""}</summary>
-      <div><div class="wire-prefs">${compare}${guide}${researchLink}${trail}</div>${familyNote}${sourcesByTime.map(r=>`<div class="wire-report"><div><small>${esc(outletName(r))} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${publisherAnchor(r,esc(r.title))}</div><button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}" aria-label="Quick read: ${esc(r.title)}">Quick read</button></div>`).join("")}</div></details>`:"";
-    const preview=window.MenaBriefings.wireHref(c.lead.url)?`<button type="button" class="quick-story" data-rd="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url)}">Quick read</button>`:"";
-    const context=TM[c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
-    return card.replace(/<\/div><\/li>$/,()=>`${attribution}${preview}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
-  }
+  if(briefing)return briefingRow(c,{latest,update});
+  const card=newsItem(c.lead,ws,{t:latest,update,briefing,live,summary:null});
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];
   const tags=theatres.length>1?`<span class="mute">${esc(theatres.join(" · "))}</span>`:"";
@@ -4660,13 +4718,27 @@ function withWireBrief(D){
   const rows=(D.cols.briefs||[]).filter(([id])=>id!==date);
   return {...D,cols:{...D.cols,briefs:[[date,brief],...rows]}};
 }
+// The AI brief is the main brief while it is under 24 hours old; approved wire claims join it as "Confirmed updates".
+const aiBriefFresh=ai=>Boolean(ai?.brief)&&Date.now()-Date.parse(ai.generatedAt)<24*HOUR;
 function withAiBrief(D,ai){
   const b=ai?.brief;
   if(!D?.cols||!b||Date.now()-Date.parse(ai.generatedAt)>48*HOUR)return D;
   const rows=(D.cols.briefs||[]).filter(([id])=>id!==b.date);
   const sources=arr(b.sources).map(row=>window.MenaEnglish.text(row.t)?row:
     {...row,t:window.MenaEnglish.text(String(row.t).split(":")[0])?String(row.t).split(":")[0]:"Source"});
-  return {...D,cols:{...D.cols,briefs:[[b.date,{...b,sources,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
+  const sections=arr(b.sections).slice();
+  const claims=aiBriefFresh(ai)?wireClaims(siteFeed?.briefClaimIds):[];
+  if(claims.length){
+    const known=new Set(sources.map(row=>canonicalWireUrl(row.url)));
+    const points=claims.map(row=>({t:row.approvedUpdate.text,s:window.MenaNewsEvidence.citations(row).map(ref=>{
+      const url=canonicalWireUrl(ref.url);
+      let idx=url?sources.findIndex(source=>canonicalWireUrl(source.url)===url):-1;
+      if(idx<0){idx=sources.length;sources.push({t:ref.publisher+" · "+ref.title,url:ref.url,claimId:row.approvedUpdate.claimId});if(url)known.add(url)}
+      return idx;
+    })}));
+    sections.push({h:"Confirmed updates",points});
+  }
+  return {...D,cols:{...D.cols,briefs:[[b.date,{...b,sections,sources,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
 }
 function siteCollections(){
   const D=siteDesk||window.__DESK||{cols:{}},cols={...(D.cols||{})},merged=new Map();
@@ -4695,9 +4767,9 @@ function siteCollections(){
 async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=false){
   const context=path=>withContext?(path==="data/desk.json"?window.menaSiteJson(path,{maxAgeMs:15e3}):getSiteJson(path,true)):null;
   const optional=path=>essentialsOnly?null:context(path);
-  const [desk,feed,tv,aiBrief,publications,insights]=await Promise.all([
+  const [desk,feed,tv,aiBrief,publications,insights,aiStories]=await Promise.all([
     context("data/desk.json"),readPublishedWire(),optional("data/tv.json"),optional("data/ai-brief.json"),
-    optional("data/research.json"),optional("data/ai-insights.json")
+    optional("data/research.json"),optional("data/ai-insights.json"),optional("data/ai-stories.json")
   ]);
   // GitHub Pages can lag behind main. Consult the dated raw artifact when the published wire is aging.
   const raw=checkRaw&&location.hostname==="harveyuae.github.io"&&
@@ -4709,6 +4781,10 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   const brief=aiBrief?.brief;
   if(aiBrief?.version===2&&brief?.date&&brief.bottomLine&&Array.isArray(brief.sections)&&
     made<=Date.now()+5*60e3&&(!siteAiBrief||made>=Date.parse(siteAiBrief.generatedAt)))siteAiBrief=aiBrief;
+  if(aiStories?.version===3&&window.MenaAiStory&&window.MenaAiStory.set(aiStories)!==siteAiStories){
+    siteAiStories=window.MenaAiStory.peek();
+    if(siteFeed)document.dispatchEvent(new Event("mena:summaries"));
+  }
   if(tv?.channels)siteTV=tv;
   if(Array.isArray(publications?.items)&&Array.isArray(publications.sources)&&
     JSON.stringify(publications)!==JSON.stringify(siteResearch)){
@@ -4723,10 +4799,11 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   siteWireFailed=!newest||Boolean(attempted&&Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources.reachable*2<attempted);
   if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&JSON.stringify(newest)!==JSON.stringify(siteFeed))siteFeed=newest;
   const base=siteDeskSource||window.__DESK;
-  const withBrief=siteFeed?.newsEvidenceSchema===2?withWireBrief(base):withAiBrief(base,siteAiBrief);
+  const withBrief=aiBriefFresh(siteAiBrief)?withAiBrief(base,siteAiBrief):siteFeed?.newsEvidenceSchema===2?withWireBrief(base):withAiBrief(base,siteAiBrief);
   if(withBrief?.cols&&JSON.stringify(withBrief)!==JSON.stringify(siteDesk))siteDesk=withBrief;
   renderOverviewChanges();
   renderMarketInsights();
+  if(!essentialsOnly||siteAiBrief)renderDeskNote();
   return siteCollections();
 }
 function publisherTheatre(title){

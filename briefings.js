@@ -156,6 +156,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
+        aiKeys:[lead.eventKey,event?.eventId,event?.key],
         summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
         analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
@@ -214,8 +215,10 @@
     }
     function coverageCounts(model) {
       const reporting=model.sources.filter(row=>row.kind!=="official");
-      const outlets=new Set(reporting.map(row=>shownPublisher(row.publisher)).filter(Boolean)).size;
-      return {reporting, count:reporting.length, outlets};
+      // The same counter the Quick read pane uses, so both surfaces give one number.
+      const shared=window.MenaAiStory?.reportCount(reporting.map(row=>({...row,source:row.publisher})));
+      const outlets=shared?shared.outlets:new Set(reporting.map(row=>shownPublisher(row.publisher)).filter(Boolean)).size;
+      return {reporting, count:shared?shared.reports:reporting.length, outlets};
     }
     // The reports themselves, newest first. Always visible: this is the story's evidence.
     function renderSources(model) {
@@ -409,6 +412,7 @@
       body.innerHTML=`<article class="card event-paper story-view">
         <div class="event-clocks story-meta story-byline">${publisher?`<strong>${esc(publisher)}</strong>`:""}${model.clocks || timeTag(model)}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${reach}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
         <section class="event-block event-lead story-lead">
+          ${model.aiKeys?window.MenaAiStory?.block(window.MenaAiStory.forKey(model.aiKeys))||"":""}
           ${model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead)}
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
