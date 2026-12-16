@@ -42,6 +42,8 @@ try{
     assert.equal(await selected.count(),2);
     await page.click('#allCountries');
     await page.waitForURL('**/#countries');
+    // The hash changes before the country table re-renders; wait for the render rather than reading mid-update.
+    await page.waitForFunction(()=>document.querySelectorAll('#cty [data-goc]').length===20,null,{timeout:5000}).catch(()=>{});
     assert.equal(await selected.count(),20);
     await page.goto(new URL('#scorecards',base).href);
     await page.click('#toExposure');

@@ -1,11 +1,11 @@
 /* Briefing and public sources */
 .public-sources-link {color:var(--data);font-weight:500;text-decoration:none}
 .public-sources-link:hover,.os-grid a:hover{text-decoration:underline}
-html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2{font:600 15px/1.35 var(--font-reading);letter-spacing:normal;text-transform:none}
+html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2{font:600 var(--fs-4)/1.35 var(--font-reading);letter-spacing:normal;text-transform:none}
 html.term .today-first .g60-k {font-weight:500;color:var(--mute)}
-html.term #mainc .today-first .g60-head a.g60-t {font:600 16px/1.35 var(--font-reading)}
-html.term .g60-dev .g60-m {font-size:12px;line-height:1.4}
-html.term .g60-dev .briefing-link {font:400 13px/1.45 var(--font-reading);color:var(--mute);margin:0}
+html.term #mainc .today-first .g60-head a.g60-t {font:600 var(--fs-4)/1.35 var(--font-reading)}
+html.term .g60-dev .g60-m {font-size:var(--fs-2);line-height:1.4}
+html.term .g60-dev .briefing-link {font:400 var(--fs-3)/1.45 var(--font-reading);color:var(--mute);margin:0}
 .briefing-link a {color:var(--data);text-decoration:none}
 .briefing-link a:hover {text-decoration:underline}
 @media(min-width:901px){
@@ -17,41 +17,41 @@ html.term .g60-dev .briefing-link {font:400 13px/1.45 var(--font-reading);color:
  html.term .today-first {grid-template-columns:minmax(365px,1.1fr) minmax(380px,1.16fr) minmax(318px,.88fr)}
 }
 @media(max-width:700px){
- html.term .today-head time {font-size:12px}
+ html.term .today-head time {font-size:var(--fs-2)}
  html.term .today-head .today-cta {gap:8px}
  html.term #g60List[aria-busy]{min-block-size:460px}
- .public-sources-link {font-size:13px}
+ .public-sources-link {font-size:var(--fs-3)}
 }
 @media(max-width:370px){
  html.term .today-head .today-cta .btn{padding-inline:6px}
 }
 .os-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26%);gap:var(--desk-gap,8px);align-items:start}
 .os-grid>* {min-width:0}
-.os-feed,.os-side {font:400 14px/1.45 var(--font-reading)}
+.os-feed,.os-side {font:400 var(--fs-3)/1.45 var(--font-reading)}
 .os-tools,.os-info,.os-meta,.os-links a,.os-source button {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .os-tools {padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
 #osSearch {flex:1 1 180px;min-width:0;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:5px 10px;border-radius:3px}
 html.term .os-tools :is(.btn,input) {min-block-size:36px}
 .os-source button[aria-pressed=true]{color:var(--data);background:color-mix(in srgb,var(--data) 10%,var(--panel));border-color:var(--data)}
 .os-info {justify-content:space-between;padding:10px 15px 0;font-weight:600}
-.os-info a,.os-links a,.os-source a{color:var(--data);text-decoration:none;font-size:13px}
-.os-grid .os-policy,.os-grid #osHealth {color:var(--mute);font-size:13px;margin:4px 15px 10px;max-width:none}
+.os-info a,.os-links a,.os-source a{color:var(--data);text-decoration:none;font-size:var(--fs-3)}
+.os-grid .os-policy,.os-grid #osHealth {color:var(--mute);font-size:var(--fs-3);margin:4px 15px 10px;max-width:none}
 #osRows {margin:0;padding:0;list-style:none}
 #osRows li{padding:13px 15px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 #osRows li:hover{background:var(--panel2)}
-.os-meta {color:var(--mute);font-size:13px}
+.os-meta {color:var(--mute);font-size:var(--fs-3)}
 .os-meta strong{color:var(--data);font-weight:600}
-.os-meta time{margin-left:auto;font:400 12px/1.4 var(--font-data)}
-#osRows p {margin:4px 0;max-width:76ch;font:450 16px/1.45 var(--font-reading)}
+.os-meta time{margin-left:auto;font:400 var(--fs-2)/1.4 var(--font-data)}
+#osRows p {margin:4px 0;max-width:76ch;font:500 var(--fs-4)/1.45 var(--font-reading)}
 #osRows p a{color:var(--ink);text-decoration:none}
 #osRows p a:hover {color:var(--data);text-decoration:underline}
-.os-grid small,.os-links span {color:var(--mute);font-size:12px}
+.os-grid small,.os-links span {color:var(--mute);font-size:var(--fs-2)}
 .os-side {display:grid;gap:10px}
-html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4px;text-transform:none;letter-spacing:normal}
+html.term .os-side h2 {font:600 var(--fs-4)/1.4 var(--font-reading);margin:12px 15px 4px;text-transform:none;letter-spacing:normal}
 .os-source,.os-links a{padding:7px 15px 10px;border-top:1px solid var(--line)}
-.os-source button {justify-content:space-between;width:100%;text-align:left;background:transparent;padding:4px 0;color:var(--ink);font:600 14px/1.3 var(--font-reading);border:0;cursor:pointer}
+.os-source button {justify-content:space-between;width:100%;text-align:left;background:transparent;padding:4px 0;color:var(--ink);font:600 var(--fs-3)/1.3 var(--font-reading);border:0;cursor:pointer}
 .os-source button:hover {color:var(--data)}
-.os-source b {font:500 13px var(--font-data);color:var(--mute)}
+.os-source b {font:500 var(--fs-3) var(--font-data);color:var(--mute)}
 .os-source small {display:block}
 .os-links a {justify-content:space-between;padding-block:12px}
 .os-grid .os-warning,.os-grid #osHealth.os-warning {color:var(--amber)}
@@ -72,18 +72,18 @@ html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4p
  .os-info>a {display:none}
 }
 @media(max-width:370px){
- html.term .today-head time {font-size:11px}
+ html.term .today-head time {font-size:var(--fs-1)}
  html.term .today-head .today-cta .public-sources-link {font-size:0}
- html.term .today-head .today-cta .public-sources-link::before {content:"Sources";font-size:12px}
+ html.term .today-head .today-cta .public-sources-link::before {content:"Sources";font-size:var(--fs-2)}
 }
-.portwatch {padding:12px 14px;font:400 13px/1.4 var(--font-reading);overflow-wrap:anywhere}
+.portwatch {padding:12px 14px;font:400 var(--fs-3)/1.4 var(--font-reading);overflow-wrap:anywhere}
 .pw-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
-.pw-head strong {font-size:15px}
+.pw-head strong {font-size:var(--fs-4)}
 .pw-head a {color:var(--data)}
-.portwatch p {font-size:12px;color:var(--mute);margin:6px 0 0}
+.portwatch p {font-size:var(--fs-2);color:var(--mute);margin:6px 0 0}
 .portwatch .os-warning {color:var(--amber)}
 html.term .portwatch table {width:100%;min-width:0;border-collapse:collapse;margin:7px 0}
-html.term .portwatch :is(td,th){padding:6px 2px;border-block-end:1px solid var(--line);text-align:right;font:500 12px/1.45 var(--font-reading);font-variant-numeric:tabular-nums;color:var(--ink);white-space:normal;text-transform:none;letter-spacing:0}
+html.term .portwatch :is(td,th){padding:6px 2px;border-block-end:1px solid var(--line);text-align:right;font:500 var(--fs-2)/1.45 var(--font-reading);font-variant-numeric:tabular-nums;color:var(--ink);white-space:normal;text-transform:none;letter-spacing:0}
 html.term .portwatch th:first-child{text-align:left}
 html.term .portwatch thead th {color:var(--mute)}
 html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
@@ -99,12 +99,12 @@ html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
 /* Only one expanded desk tool shares the space below Today. */
 #todayDesk > summary {justify-content:flex-start;gap:12px}
 #todayDesk > summary::after {margin-left:auto}
-#deskSummary,#panelCount {font-size:13px;color:var(--mute)}
+#deskSummary,#panelCount {font-size:var(--fs-3);color:var(--mute)}
 #todayDesk[open] #deskSummary {display:none}
 .desk-toolbar,.panel-options,#deskSwitch {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .desk-toolbar,.panel-options {justify-content:space-between;margin-bottom:8px}
 #todayDesk .today-tools {margin:0}
-#deskSwitch button {color:var(--mute);border:0;border-bottom:2px solid transparent;background:none;font:500 14px/1.3 var(--font-reading);padding:8px;cursor:pointer}
+#deskSwitch button {color:var(--mute);border:0;border-bottom:2px solid transparent;background:none;font:500 var(--fs-3)/1.3 var(--font-reading);padding:8px;cursor:pointer}
 #deskSwitch button:hover {color:var(--ink)}
 #deskSwitch [aria-pressed=true] {border-color:var(--data);color:var(--data)}
 #todayDesk .monitor-wire {max-height:28rem}
@@ -112,7 +112,7 @@ html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
 #todayDesk .watch-panel-head {flex-wrap:wrap}
 @media(max-width:700px){
  #deskSwitch {display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
- #deskSwitch button {font-size:13px;min-height:44px;padding:3px 0}
+ #deskSwitch button {font-size:var(--fs-3);min-height:44px;padding:3px 0}
  #todayDesk .today-tools {width:100%}
  #todayDesk .layoutbar, #todayDesk .layoutbar span {min-width:0;max-width:100%;flex-wrap:wrap}
  #todayDesk select {max-width:100%}
@@ -120,30 +120,30 @@ html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
 
 /* One feed switch. Keep the tools within Filters. */
 html.term :is([data-view=wires],[data-view=signals]) .workspace-head {
-  min-height:0!important;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-block:6px;
+  min-height:0;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-block:6px;
 }
 html.term .workspace-head .news-modes {display:flex;gap:0;flex-wrap:nowrap;padding:0}
 html.term .workspace-head .news-modes .btn {
   display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 12px;
-  border:0;border-radius:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:500 14px var(--font-reading)
+  border:0;border-radius:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:500 var(--fs-3) var(--font-reading)
 }
 html.term .workspace-head .news-modes :is([aria-pressed=true],[aria-current],.btn:hover){color:var(--data);border-bottom-color:var(--data)}
-html.term .news-desk .news-controls{display:flex!important;gap:8px!important}
+html.term .news-desk .news-controls{display:flex;gap:8px}
 .wire-prefs {display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px}
 html.term .wire-prefs #wireOrder{width:auto;max-width:100%}
-.timeline-link {font:500 13px var(--font-reading);color:var(--data)}
+.timeline-link {font:500 var(--fs-3) var(--font-reading);color:var(--data)}
 #newsPublic {padding:14px;display:grid;gap:12px;background:var(--panel2);border-block:1px solid var(--line)}
 #newsPublic[hidden]{display:none}
-#newsPublic>a,.sit-day {font:600 13px var(--font-reading);color:var(--data)}
-#newsPublic small {display:block;color:var(--mute);font:12px/1.6 var(--font-data)}
-#newsPublic div a {color:var(--ink);font:500 15px/1.45 var(--font-reading);overflow-wrap:anywhere}
+#newsPublic>a,.sit-day {font:600 var(--fs-3) var(--font-reading);color:var(--data)}
+#newsPublic small {display:block;color:var(--mute);font:var(--fs-2)/1.6 var(--font-data)}
+#newsPublic div a {color:var(--ink);font:500 var(--fs-4)/1.45 var(--font-reading);overflow-wrap:anywhere}
 #newsPublic div a:hover{text-decoration:underline}
 .sit-day{margin:0;padding:8px 12px;background:var(--panel2)}
 @media(max-width:760px){
  html.term :is([data-view=wires],[data-view=signals]) .workspace-head{gap:4px 8px}
- html.term .workspace-head .news-modes .btn{font-size:13px;padding-inline:7px}
+ html.term .workspace-head .news-modes .btn{font-size:var(--fs-3);padding-inline:7px}
  html.term .news-desk #wireRegions{display:none}
- .timeline-link{font-size:12px}
+ .timeline-link{font-size:var(--fs-2)}
 }
 html.term :is([data-view=wires],[data-view=signals]) .workspace-head .workspace-title{flex:0 0 auto}
 html.term :is([data-view=wires],[data-view=signals]) .workspace-head{justify-content:flex-start}
@@ -163,7 +163,7 @@ html.term .workspace-head .analysis-nav {
   padding-bottom:6px;border-bottom:1px solid var(--line)
 }
 html.term .analysis-nav #scPick {width:auto;flex:0 1 auto;margin:0;padding:0;border:0;min-width:0}
-html.term .analysis-nav select {min-height:36px;color:var(--data);font-size:14px}
+html.term .analysis-nav select {min-height:36px;color:var(--data);font-size:var(--fs-3)}
 html.term .analysis-nav select option {color:var(--ink);background:var(--panel)}
 html.term [data-view=scenarios] details.dcard > summary {cursor:pointer;min-height:44px}
 @media(max-width:760px){
@@ -181,7 +181,7 @@ html.term [data-market]:is([data-market=commodities],[data-market=breakevens],[d
 html.term [data-market]:not([data-market=overview]) > .grid > :is(.market-stack,#marketCommodities) {grid-column:1/-1}
 html.term [data-market] .market-detail {background:none;border:0}
 html.term [data-market] .market-detail > div {margin:0}
-.market-expand {display:block;color:var(--data);padding:10px 12px;border-top:1px solid var(--line);font:500 14px var(--font-reading)}
+.market-expand {display:block;color:var(--data);padding:10px 12px;border-top:1px solid var(--line);font:500 var(--fs-3) var(--font-reading)}
 .market-expand:hover{text-decoration:underline}
 @media(max-width:760px){
  html.term #marketNav{display:none}
@@ -200,16 +200,9 @@ html.term [data-market] #marketIndices .scroll,html.term [data-market] .market-p
 }
 html.term #blocs[hidden],html.term .ch .tools:has(#jumpCompare)[hidden]{display:none}
 html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
-#compareHint{font-size:12px}
+#compareHint{font-size:var(--fs-2)}
 @media(max-width:760px){
  html.term #countryMatrix {max-block-size:none}
 }
 
-/* Give the top-ranked development a distinct reading level. */
-html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {
-  font-size:clamp(20px,1.55vw,24px);
-  line-height:1.25;
-  letter-spacing:-.015em;
-}
-html.term .today-first .g60-dev:first-child .g60-k {color:var(--data)}
-html.term .today-first .g60-dev .briefing-link a {font-size:13px;font-weight:500}
+html.term .today-first .g60-dev .briefing-link a {font-size:var(--fs-3);font-weight:500}

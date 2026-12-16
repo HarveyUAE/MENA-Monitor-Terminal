@@ -57,7 +57,7 @@
   window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson, publishedWire=()=>null}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck");
-    const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
+    const $riskCheck = byId("riskCheck") || document.createElement("button"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
     let watchScope = "all";
     const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
@@ -234,7 +234,7 @@
         <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The automated corridor assessment is unavailable.</p>');
     }
     function renderHome() {
-      if (!homeActive()) return;
+      if (!homeActive() || !byId("riskEvents")) return; /* the Today Developments panel was retired */
       const health = coverage(watchScope);
       showCoverage(byId("riskCoverage"), health);
       $riskCheck.disabled = Boolean(loading);
