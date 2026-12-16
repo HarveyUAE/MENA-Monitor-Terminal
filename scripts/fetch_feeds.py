@@ -250,6 +250,19 @@ SRC_ALIAS = {
     "Qatar news agency": "QNA", "Qatar News Agency": "QNA", "Global Trade Review (GTR)": "Global Trade Review",
     "The Legal 500": "Legal 500", "www.wam.ae": "WAM", "Emirates News Agency - WAM": "WAM", "AFP.com": "AFP", "DW.com": "DW", "MEED": "Middle East Economic Digest",
     "The Banker": "TheBanker.com", "Gulf Business Magazine": "Gulf Business", "Forbes Middle East English": "Forbes Middle East",
+    # The same outlet is spelt differently by its own feed and by Google News. Folded here so a Google News copy is
+    # recognised as the same newsroom, not as a second source (see outlet() and prefer_direct()).
+    "BBC": "BBC News", "BBC.com": "BBC News", "bbc.com": "BBC News", "BBC News World": "BBC News",
+    "FRANCE 24": "France 24", "France 24 English": "France 24", "france24.com": "France 24",
+    "Haaretz.com": "Haaretz", "haaretz.com": "Haaretz", "timesofisrael.com": "The Times of Israel",
+    "The Financial Times": "Financial Times", "FT": "Financial Times", "ft.com": "Financial Times",
+    "middleeasteye.net": "Middle East Eye",
+    "al-monitor.com": "Al-Monitor", "The National News": "The National",
+    "Reuters.com": "Reuters", "reuters.com": "Reuters", "apnews.com": "AP News", "AP": "AP News",
+    "arabnews.com": "Arab News", "Arab News PK": "Arab News", "aljazeera.com": "Al Jazeera English",
+    "newarab.com": "The New Arab",
+    "972mag.com": "+972 Magazine", "Arabian Business": "Arabian Business",
+    "arabianbusiness.com": "Arabian Business", "middleeastmonitor.com": "Middle East Monitor", "sudanspost.com": "Sudans Post",
 }
 STATE = {
     "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Mehr News", "Tasnim News Agency",
@@ -756,6 +769,41 @@ def norm_src(src):
     return SRC_ALIAS.get(s, s)
 
 
+GN_SUFFIX = " (via Google News)"
+
+
+def outlet(source):
+    """The newsroom behind a source label: Google News suffix removed and spelling variants folded, so
+    "BBC News" and "BBC (via Google News)" are one outlet."""
+    s = str(source or "")
+    return norm_src(s[:-len(GN_SUFFIX)] if s.endswith(GN_SUFFIX) else s)
+
+
+# Google News decorates a publisher's headline with a leading country or topic ("Lebanon: ...") and trailing
+# section and outlet crumbs ("... - Region - World"). They are not part of the story and must not decide whether
+# two reports are the same article.
+GN_PREFIX = re.compile(r"^[A-Z][\w.'\u2019 ]{1,24}:\s+(?=\S+(?:\s+\S+){3,})")
+GN_CRUMB = re.compile(r"\s+[-\u2013\u2014|]\s+[^-\u2013\u2014|]{2,32}$")
+
+
+def headline_core(title):
+    """The headline as the publisher wrote it: Google News country prefix and trailing section crumbs removed."""
+    t = str(title or "").strip()
+    t = GN_PREFIX.sub("", t)
+    for _ in range(3):
+        stripped = GN_CRUMB.sub("", t)
+        # Keep a dash that is part of the sentence: the head must still read as a headline of its own.
+        if stripped == t or len(stripped.split()) < 4 or len(t) - len(stripped) > 34:
+            break
+        t = stripped
+    return t.strip()
+
+
+@lru_cache(maxsize=4096)
+def core_tokens(title):
+    return title_tokens(headline_core(title))
+
+
 def feed_key(f):
     return hashlib.sha1(f[1].encode()).hexdigest()[:12]
 
@@ -837,12 +885,30 @@ REPORT_SECTION = re.compile(r"\s+\|\s+(?:summary|executive summary|introduction|
                             r"about the authors?|endnotes|notes|references|bibliography|annex\w*|appendix\w*|foreword|methodology)\s*$", re.I)
 
 
+SAME_ARTICLE = 0.5      # headline overlap at which a Google News copy is the direct item
+SAME_ARTICLE_HOURS = 48
+
+
 def prefer_direct(items, direct_ok):
-    """A working section feed does not imply complete publisher coverage."""
-    gn = " (via Google News)"
-    originals = {(x["source"], x["title"].casefold()) for x in items if x["source"] in direct_ok}
-    return [x for x in items if not (x["source"].endswith(gn) and
-            (x["source"][:-len(gn)], x["title"].casefold()) in originals)]
+    """A working section feed does not imply complete publisher coverage, so a Google News copy is dropped only
+    when the outlet's own feed carries the same article: same newsroom (spelling variants folded) and a headline
+    overlap of at least 0.5 once Google News prefixes and section crumbs are removed."""
+    originals = defaultdict(list)
+    ok = {outlet(name) for name in direct_ok}
+    for x in items:
+        if not x["source"].endswith(GN_SUFFIX) and outlet(x["source"]) in ok:
+            originals[outlet(x["source"])].append((core_tokens(x["title"]), to_utc(x.get("t") or x.get("publishedAt"))))
+    kept = []
+    for x in items:
+        copies = originals.get(outlet(x["source"])) if x["source"].endswith(GN_SUFFIX) else None
+        if copies:
+            toks, stamp = core_tokens(x["title"]), to_utc(x.get("t") or x.get("publishedAt"))
+            if any(toks and other and len(toks & other) / len(toks | other) >= SAME_ARTICLE
+                   and (not stamp or not when or abs((stamp - when).total_seconds()) <= SAME_ARTICLE_HOURS * 3600)
+                   for other, when in copies):
+                continue
+        kept.append(x)
+    return kept
 
 
 def collapse_report_sections(items):
@@ -1056,13 +1122,15 @@ def group_stories(items, window_hours=36):
     """Group reports of the same event under one story id. The strongest report lists the other outlets
     under alsoReportedBy. Copies from the same outlet (repeats, or a Google News mirror of an article we
     already have directly) are dropped; every other outlet's report is kept intact."""
-    gn = " (via Google News)"
+    gn = GN_SUFFIX
     stories, out = [], []
     index = defaultdict(int)
     newest_first = sorted(items, key=lambda item: item["t"], reverse=True)
     for x in sorted(newest_first, key=grade_rank):
-        toks, t = title_tokens(x["title"]), to_utc(x["t"])
-        base = x["source"].replace(gn, "")
+        # A Google News copy is grouped on the publisher's own headline, without Google's prefix and crumbs.
+        ctoks = core_tokens(x["title"])
+        toks, t = (ctoks if x["source"].endswith(gn) else title_tokens(x["title"])), to_utc(x["t"])
+        base = outlet(x["source"])
         story, best = None, 0.0
         if len(toks) >= 3:
             # A Jaccard score of .45 requires at least two shared words for a 3+ word title.
@@ -1093,12 +1161,13 @@ def group_stories(items, window_hours=36):
                     story, best = st, sim
         if story and best >= 0.45:
             lead = story["lead"]
-            lead_base = lead["source"].replace(gn, "")
+            lead_base = outlet(lead["source"])
             # Only true copies are folded: the same outlet twice, or its Google News mirror. Other outlets'
             # reports stay as separate articles so the event view can count them as evidence.
             dup = any(b == base and (len(toks & m) / len(toks | m) >= 0.75 or
-                                     (src.endswith(gn) != x["source"].endswith(gn) and len(toks & m) / len(toks | m) >= 0.5))
-                      for m, b, src in zip(story["toks"], story["bases"], story["sources"]))
+                                     (src.endswith(gn) != x["source"].endswith(gn)
+                                      and max(len(toks & m) / len(toks | m), len(ctoks & cm) / len(ctoks | cm)) >= SAME_ARTICLE))
+                      for m, cm, b, src in zip(story["toks"], story["ctoks"], story["bases"], story["sources"]))
             also = lead.setdefault("alsoReportedBy", [])
             if base != lead_base and base not in also:
                 also.append(base)
@@ -1109,13 +1178,15 @@ def group_stories(items, window_hours=36):
             for word in toks:
                 index[word] |= 1 << story["pos"]
             story["titles"].append(x["title"])
-            story["toks"].append(toks); story["bases"].append(base); story["sources"].append(x["source"])
+            story["toks"].append(toks); story["ctoks"].append(ctoks)
+            story["bases"].append(base); story["sources"].append(x["source"])
             out.append(x)
             continue
         x["story"] = hashlib.sha1(canonical_url(x.get("url", "")).encode()).hexdigest()[:10]
         for word in toks:
             index[word] |= 1 << len(stories)
-        stories.append({"pos": len(stories), "titles": [x["title"]], "lead": x, "t": t, "toks": [toks], "bases": [base], "sources": [x["source"]]})
+        stories.append({"pos": len(stories), "titles": [x["title"]], "lead": x, "t": t, "toks": [toks], "ctoks": [ctoks],
+                        "bases": [base], "sources": [x["source"]]})
         out.append(x)
     sizes = {}
     for x in out:

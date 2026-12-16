@@ -252,6 +252,60 @@ class FeedConfig(unittest.TestCase):
             self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
 
 
+class OutletIdentity(unittest.TestCase):
+    """The same newsroom under two spellings is one source, and Google News decoration is not part of a headline."""
+    DIRECT = "Israel strikes Hezbollah targets in southern Lebanon after rocket fire"
+    DECORATED = "Lebanon: Israel strikes Hezbollah targets in southern Lebanon after rocket fire - Middle East - World"
+
+    def test_outlet_folds_spelling_variants_and_the_google_news_suffix(self):
+        for spelling in ("BBC", "BBC News", "BBC (via Google News)", "bbc.com", "BBC News (via Google News)"):
+            self.assertEqual(F.outlet(spelling), "BBC News", spelling)
+        self.assertEqual(F.outlet("Reuters (via Google News)"), "Reuters")
+
+    def test_headline_core_drops_country_prefix_and_section_crumbs(self):
+        self.assertEqual(F.headline_core(self.DECORATED), self.DIRECT)
+        self.assertEqual(F.headline_core("Trump says Turkey will receive F-35 warplanes 'quickly' - Region - World"),
+                         "Trump says Turkey will receive F-35 warplanes 'quickly'")
+        # A dash that belongs to the sentence, and a short headline, stay as written.
+        self.assertEqual(F.headline_core("Iran - US talks resume in Muscat after weeks of delay"),
+                         "Iran - US talks resume in Muscat after weeks of delay")
+        self.assertEqual(F.headline_core("Iran: talks stall"), "Iran: talks stall")
+
+    def test_google_news_copy_with_a_different_outlet_name_and_decorated_headline_folds_into_the_direct_item(self):
+        direct = item(self.DIRECT, "BBC News", "https://www.bbc.co.uk/news/1", grade="B2")
+        mirror = item(self.DECORATED, "BBC (via Google News)", "https://news.google.com/rss/articles/a", minutes=5)
+        other_outlet = item(self.DIRECT, "Reuters (via Google News)", "https://news.google.com/rss/articles/b")
+        later_story = item("BBC investigates Hezbollah funding network in West Africa", "BBC (via Google News)",
+                           "https://news.google.com/rss/articles/c")
+        kept = F.prefer_direct([direct, mirror, other_outlet, later_story], {"BBC News"})
+        self.assertEqual([r["url"] for r in kept], [direct["url"], other_outlet["url"], later_story["url"]])
+
+    def test_mirror_is_not_folded_when_the_direct_feed_is_not_working_or_is_far_in_time(self):
+        direct = item(self.DIRECT, "BBC News", "https://www.bbc.co.uk/news/1", grade="B2")
+        mirror = item(self.DECORATED, "BBC (via Google News)", "https://news.google.com/rss/articles/a")
+        self.assertEqual(len(F.prefer_direct([direct, mirror], set())), 2)
+        old = item(self.DIRECT, "BBC (via Google News)", "https://news.google.com/rss/articles/old", minutes=60 * 72)
+        self.assertEqual(len(F.prefer_direct([direct, old], {"BBC News"})), 2)
+
+    def test_an_outlet_is_never_its_own_corroboration(self):
+        direct = item(self.DIRECT, "BBC News", "https://www.bbc.co.uk/news/1", grade="B2")
+        mirror = item(self.DECORATED, "BBC (via Google News)", "https://news.google.com/rss/articles/a", minutes=5)
+        reuters = item(self.DIRECT + " - report", "Reuters", "https://www.reuters.com/1", minutes=8)
+        rows = F.group_stories([direct, mirror, reuters])
+        self.assertEqual([r["source"] for r in rows if r["source"].startswith("BBC")], ["BBC News"])
+        lead = next(r for r in rows if r["source"] == "BBC News")
+        self.assertEqual(lead["alsoReportedBy"], ["Reuters"])
+        self.assertEqual(lead["storySize"], 2)
+
+    def test_group_stories_folds_a_decorated_mirror_even_when_the_bare_titles_differ_a_lot(self):
+        direct = item("Houthis claim drone attack on tanker near Hodeidah", "Al Jazeera English", "https://aljazeera.com/1")
+        mirror = item("Yemen: Houthis claim drone attack on tanker near Hodeidah - Middle East - Al Jazeera",
+                      "Al Jazeera (via Google News)", "https://news.google.com/rss/articles/a", minutes=2)
+        rows = F.group_stories([direct, mirror])
+        self.assertEqual([r["source"] for r in rows], ["Al Jazeera English"])
+        self.assertEqual(rows[0]["alsoReportedBy"], [])
+
+
 class DirectFirst(unittest.TestCase):
     def test_google_news_fallback_runs_only_while_the_direct_feed_fails(self):
         [fallback] = [f for f in F.FEEDS if F.GN_FALLBACK.get(f[1]) == "Arab News"]
