@@ -615,15 +615,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=20261215a">
+<link rel="stylesheet" href="terminal.css?v=20261216a">
 <link rel="stylesheet" href="overlays.css?v=20261215t">
 <link rel="stylesheet" href="reading.css?v=20261215a">
 <link rel="stylesheet" href="theatre-guides.css?v=1">
 <link rel="stylesheet" href="changes.css?v=20261211a" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=20261215t" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=20261216a">
-<link rel="stylesheet" href="news-nav.css?v=7">
-<link rel="stylesheet" href="story.css?v=20261215g">
+<link rel="stylesheet" href="compact.css?v=20261216b">
+<link rel="stylesheet" href="news-nav.css?v=8">
+<link rel="stylesheet" href="story.css?v=20261216a">
 </head>
 <body>
 
@@ -1022,7 +1022,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">News wire</h1></div>
     <div class="wire-status workspace-controls" data-wire-status>
-      <span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button>
+      <span data-wire-state role="status">Checking the wire…</span>
+      <button class="btn sm" id="tickerToggle" type="button" aria-expanded="false" aria-controls="wireTools">Ticker</button>
+      <button class="btn sm" type="button" id="summarizePanel" disabled aria-controls="panelReadout" aria-expanded="false">Top stories</button>
+      <button class="btn sm" type="button" data-check-wire hidden>Check now</button>
       <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
     </div>
   </header>
@@ -1055,17 +1058,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <button type="button" class="btn sm" id="newsHeadlineMode" aria-pressed="false">Live wire</button>
         </div>
         <select id="wireOrder" class="btn sm" aria-label="Briefing view"><option value="priority">Relevance</option><option value="previews">Publisher previews</option><option value="updates">With updates</option><option value="latest">Newest</option></select>
-        <button id="breadthFilter" aria-label="Several independent outlets" type="button" class="btn sm" aria-pressed="false" title="Show stories reported by at least two independent groups of outlets">Independent</button>
+        <button id="breadthFilter" aria-label="Multiple outlets from independent groups" type="button" class="btn sm" aria-pressed="false" title="Show stories reported by at least two independent groups of outlets">Multiple outlets</button>
         <button id="showSummaries" type="button" class="btn sm" aria-pressed="false" aria-controls="feed">Summaries</button>
         <p id="newsCount" role="status"></p>
-        <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
+        <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody breadthFilter showSummaries">Filters</button>
       </div>
       <div class="nfil-body" id="nfilBody"><div class="filters" id="nfil"></div><div class="vel-chips" id="vel" role="group" aria-label="7-day activity by theatre"></div></div>
       <div class="wire-layout">
       <nav id="wireRegions" aria-label="Browse news by theatre"></nav>
       <div class="wire-stream">
-      <div id="panelDigest" style="padding:8px 14px;border-bottom:1px solid var(--line)">
-        <button class="btn sm" type="button" id="summarizePanel" disabled aria-controls="panelReadout" aria-expanded="false">Summarise top stories</button>
+      <div id="panelDigest">
         <div id="panelReadout" aria-live="polite" hidden style="line-height:1.55;overflow-wrap:anywhere"></div>
       </div>
       <ul class="list feed" id="feed" data-news-mode="briefings"><li class="empty feed-loading">Loading the wire…</li></ul>
@@ -1353,8 +1355,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <script src="terminal-flow.js?v=20261213a"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261215m" defer onerror="this.remove()"></script>
-<script src="events.js?v=20261215d" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261216a" defer onerror="this.remove()"></script>
+<script src="events.js?v=20261216a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261211k" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261215t" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261215f" defer onerror="this.remove()"></script>
@@ -1382,10 +1384,14 @@ const getSiteJson=terminalFlow.json;
 (()=>{const cache=new Map();
 window.menaSiteJson=(path,{maxAgeMs=60000}={})=>{
   const hit=cache.get(path);
-  if(hit&&Date.now()-hit.t<maxAgeMs)return hit.p;
+  if(hit&&(hit.pending||Date.now()-hit.t<maxAgeMs))return hit.p;
   const p=getSiteJson(path,path.startsWith("data/"));
-  const entry={t:Date.now(),p};cache.set(path,entry);
-  p.then(v=>{if(v==null&&cache.get(path)===entry)cache.delete(path)});
+  const entry={pending:true,p};cache.set(path,entry);
+  // Count freshness from receipt so a slow response can still serve adjacent views.
+  p.then(v=>{
+    if(v==null){cache.delete(path);return}
+    entry.t=Date.now();entry.pending=false;
+  });
   return p;
 };})();
 const analysisLanguage=value=>String(value??"")
@@ -2185,7 +2191,9 @@ function paintTicker(resumeAt=0){
     paintTicker();
   };
 }
+$("tickerToggle").addEventListener("click",()=>{$("wireTools").open=!$("wireTools").open});
 $("wireTools").addEventListener("toggle",()=>{
+  $("tickerToggle").setAttribute("aria-expanded",String($("wireTools").open));
   if($("wireTools").open)renderTicker();
   else stopTickerCrawl();
 });
@@ -2873,10 +2881,11 @@ function syncNewsFilters(){initNewsFilters();const box=$("nfil");if(!box)return;
   $("nSavedBriefings").hidden=ntriage!=="saved";
   const ha=$("nHideAgg");if(ha)ha.setAttribute("aria-pressed",String(nhideAgg));
   if($("nctry"))$("nctry").value=nctry;if($("nlab"))$("nlab").value=nlab;if($("nth"))$("nth").value=nth;
-  const dirty=ntag!=="All"||nth!=="all"||nlab!=="all"||nctry!=="all"||ntriage!=="signal"||nhideAgg||nPrimaryOnly||nq.trim().length>0;
+  const independent=$("breadthFilter").getAttribute("aria-pressed")==="true";
+  const dirty=independent||ntag!=="All"||nth!=="all"||nlab!=="all"||nctry!=="all"||ntriage!=="signal"||nhideAgg||nPrimaryOnly||nq.trim().length>0;
   if($("nReset"))$("nReset").hidden=!dirty;
-  const activeN=[ntag!=="All",nth!=="all",nlab!=="all",nctry!=="all",ntriage!=="signal",nhideAgg,nPrimaryOnly,nq.trim().length>0].filter(Boolean).length;
-  const ft=$("nfilToggle");if(ft)ft.textContent=activeN?`Filters (${activeN} active)`:"Filters"}
+  const activeN=[independent,ntag!=="All",nth!=="all",nlab!=="all",nctry!=="all",ntriage!=="signal",nhideAgg,nPrimaryOnly,nq.trim().length>0].filter(Boolean).length;
+  const ft=$("nfilToggle");if(ft)ft.textContent=activeN?`Filters (${activeN})`:"Filters"}
 function resetNewsFilters(){
   $("breadthFilter").setAttribute("aria-pressed","false");
   ntag="All";nth="all";nlab="all";nctry="all";ntriage="signal";nhideAgg=false;nPrimaryOnly=false;nq="";
@@ -2953,10 +2962,10 @@ function bindPanelDigest(events){
   panel.signature=signature;
   panel.controller?.abort();
   body.hidden=true;body.replaceChildren();button.disabled=false;
-  button.textContent="Summarise top stories";button.setAttribute("aria-expanded","false");
+  button.textContent="Top stories";button.setAttribute("aria-expanded","false");
   button.onclick=async()=>{
     if(!body.hidden){
-      body.hidden=true;button.textContent="Summarise top stories";button.setAttribute("aria-expanded","false");return;
+      body.hidden=true;button.textContent="Top stories";button.setAttribute("aria-expanded","false");return;
     }
     const controller=panel.controller=new AbortController();
     const count=Math.min(3,rows.length);

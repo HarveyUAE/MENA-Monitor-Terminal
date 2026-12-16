@@ -440,7 +440,7 @@
 
   async function load() {
     const [desk, situation, feed] = await Promise.all([
-      loadJson("data/desk.json", 15000), loadJson("data/situation.json", 30000), loadJson("data/feed.json", 30000),
+      loadJson("data/desk.json", 90000), loadJson("data/situation.json", 30000), loadJson("data/feed.json", 90000),
     ]);
     S.feed = feed;
     S.seen = readSeen();

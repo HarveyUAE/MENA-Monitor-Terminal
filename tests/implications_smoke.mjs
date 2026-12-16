@@ -20,7 +20,7 @@ const TYPES = {html:'text/html', js:'text/javascript', css:'text/css', json:'app
   const redsea = situation.events.find(e => e.scope === 'redsea');
   if (!hormuz || !redsea) { console.log('FAIL fixtures: need a hormuz and a redsea event in data/situation.json'); process.exit(1); }
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const browser = await chromium.launch(proxy ? {proxy:{server:proxy, bypass:'localhost,127.0.0.1'}} : {});
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,proxy:proxy?{server:proxy,bypass:'localhost,127.0.0.1'}:undefined});
   for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mobile',{width:390,height:844},true]]) {
     const ctx = await browser.newContext({viewport:vp, deviceScaleFactor:1, isMobile:mobile, hasTouch:mobile, ignoreHTTPSErrors:true});
     await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({response:res, headers:{...res.headers(), 'access-control-allow-origin':'*'}}); } catch { await r.abort(); } });

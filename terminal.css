@@ -1029,8 +1029,8 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .futures-strip strong {font-size:12px}
 .futures-strip svg {grid-area:1/2/3/3;width:100%}
 .futures-strip a>small {grid-column:1/-1}
-.futures-strip [data-move="1"] :is(strong,svg) {color:var(--up,#1eb78a)}
-.futures-strip [data-move="-1"] :is(strong,svg) {color:var(--down,#ef685e)}
+.futures-strip [data-move="1"] :is(strong,svg) {color:light-dark(#00694d,var(--up,#1eb78a))}
+.futures-strip [data-move="-1"] :is(strong,svg) {color:light-dark(#a4332b,var(--down,#ef685e))}
 @media(max-width:820px){
   .futures-strip {grid-template-columns:1fr}
   .futures-strip a {padding:8px 12px;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr 20%}

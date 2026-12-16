@@ -30,7 +30,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
 async function open(vp, mobile, feedBody, seed, now) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ignoreHTTPSErrors: true });
   await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }); } catch { await r.abort(); } });
-  await ctx.route(/^http:\/\/localhost:8765\//, r => {
+  await ctx.route(url => url.origin === new URL(BASE).origin, r => {
     let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
     if (p === '/data/feed.json' && feedBody) return r.fulfill({ status: 200, contentType: 'application/json', body: feedBody });
     const f = ROOT + p;
@@ -110,6 +110,24 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   // 3. feed fetch fails: honest empty state
   ({ ctx, page, errors } = await open(vp, mobile, null, null));
   await ctx.close();
+}
+// Exercise Events alone so the wire's own timer cannot mask the fallback.
+{
+  const page = await browser.newPage();
+  await page.clock.install();
+  await page.setContent('<div id="todayEvents"></div>');
+  await page.evaluate(() => {
+    window.loads = 0;
+    window.menaSiteJson = async () => { window.loads++; return {items:[]}; };
+  });
+  await page.addScriptTag({path:ROOT + '/events.js'});
+  await page.clock.fastForward(90000);
+  await page.evaluate(feed => document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:feed})), ranked);
+  await page.clock.fastForward(95000);
+  check(await page.evaluate(() => window.loads === 1), 'A recent wire push suppresses an extra poll');
+  await page.clock.fastForward(180000);
+  check(await page.evaluate(() => window.loads === 2), 'Events resumes polling when wire pushes stop');
+  await page.close();
 }
 await browser.close();
 console.log(fails.length ? `${fails.length} FAILED` : 'ALL PASS');
