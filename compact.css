@@ -302,3 +302,25 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
  #cty td:nth-child(3)::before{content:"Breakeven";color:var(--mute)}
  #cty td.empty{grid-column:1/-1}
 }
+
+html.term [data-view="method"] [hidden]{display:none!important}
+#marketSourceDirectory>summary,#dataUpdates>summary,#aboutCard>.ch{display:none}
+#marketSourceDirectory{background:none;border:none;padding:0}
+.source-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#sq{flex:1;max-width:430px;min-width:0;background:var(--panel);color:var(--ink);font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:3px}
+#sourceGroup{max-width:50%}
+#srcs .sg{padding:10px 12px;margin:0 0 8px}
+#srcs .sg li{padding:5px 0}
+#srcs .sg a{color:var(--ink)}
+#aboutCard .about-body{max-width:84ch;padding:14px}
+#aboutCard{max-width:88ch;margin:auto}
+@media(max-width:760px){
+ #sq{flex-basis:100%}
+ html.term [data-view="method"] .workspace-subnav{flex-wrap:wrap;gap:4px}
+}
+#dataUpdates th:first-child{width:29%;overflow-wrap:normal}
+#dataUpdates :is(th,td){word-break:normal}
+#feedCard .ch{flex-wrap:wrap}
+@media(max-width:480px){
+ #dataUpdates .t :is(th,td){font-size:12px;letter-spacing:normal;padding:6px 4px;text-transform:none}
+}
