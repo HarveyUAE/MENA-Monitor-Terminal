@@ -573,7 +573,7 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 
 ## 6. Checklist
 
-- [ ] Phase 1: Extract the News module and unify state (URL-backed filters, no visible change)
+- [x] Phase 1: Extract the News module and unify state (URL-backed filters, no visible change)
 - [ ] Phase 2: Data model, taxonomy and slim news.json (backend)
 - [ ] Phase 3: New story card, list layout and command bar
 - [ ] Phase 4: One Story reader (drawer + event page + compare)
@@ -583,3 +583,39 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 
 ## Progress log
 
+### 2026-12-16 · Phase 1 · News module extracted, URL-backed filters (index.html 5749 to 5534 lines)
+
+What changed
+- New `news-state.js` (pure, node-testable): `defaultState`, `parseNewsRoute`/`serialiseNewsRoute`, `matches` (filter predicates),
+  `theatreCounts`, `activityByTheatre`, `buildStories` (filter, cluster, storyline-group, rank, lead choice, counts, empty copy).
+- New `news-view.js` (DOM): `MenaNewsView.create(env)` owns the filter controls, rail, 7-day chips, AI "Top stories" panel, list
+  render, windowing, row patching, j/k focus and URL sync. `index.html` creates one instance (`NV`) and passes in what it owns
+  (data getters, read/saved sets, `newsC`, helpers). Script tags added with `?v=20261216a`; `terminal-flow.js` bumped to `?v=20261216b`.
+- Route grammar: `#wires`, `#wires/stories`, `#wires/wire`, `#wires/saved`, plus `?theatre=&topic=&country=&src=&triage=&q=&noagg=1&primary=1&multi=1`.
+  The URL is the state on entry: a bare `#wires` means default filters, with the mode taken from the saved preference. Discrete
+  choices push a history entry (new `terminalFlow.pushRoute`), typing in search replaces it. Back and Forward restore filters.
+  `curView()` and the boot-view script now ignore the `?query`.
+- "Everything" is a triage value only (F5): it no longer flips the view to Headlines, and the mode buttons no longer reset triage.
+- `renderNews()` is split: `NV.render` repaints News only (used by every News interaction); the global `renderNews` wrapper still also
+  repaints the Today panels and is used only where data changes (snapshot, boot, keyword edit, summaries, review). Opening a story
+  and saving patch one row (`NV.patchRow`: read class, New pill, star); the list repaints only when Unread or Saved would drop the row.
+- The list is capped at 60 events on every width (was narrow screens only), with "Show 60 more".
+- The command bar `WIRE <target>` sets filters through `NV.setFilters` and navigates to the resulting URL.
+
+Tests
+- Before (baseline): node 88 pass; pytest 382 pass; inline check ok; `run_smokes.sh` failed notes_smoke, risk_smoke and (flaky) robustness_smoke.
+  Those two (notes_smoke, risk_smoke) still fail after the change, unchanged and untouched; robustness_smoke passed on the second baseline-free run.
+- After: node 102 pass (new `tests/news_state.test.mjs`, 14 tests, added to `tests.yml`); pytest 382 pass; inline check ok; every other smoke passes.
+- `tests/wire_controls_smoke.mjs` extended (all four widths): URL round trip on reload and Back/Forward, search does not add history,
+  Everything independent of mode, save and open-reader cause 0 and at most 2 `#feed` mutations and none in `#topNews`.
+- `tests/news_reader_smoke.mjs` adjusted for F5: it clicks Headlines after Everything (the test relied on Everything flipping the view),
+  and "Back to News" now returns to a URL that carries the mode and triage (`#wires/wire?triage=all`).
+- Screenshots (Playwright, 1440 and 390, Stories and Headlines, first viewport) are pixel-identical before and after apart from
+  relative-time ticks ("23m" to "24m").
+
+Deviations and left for later phases
+- `newsItem`, `newsC`, `clusterNews`/`wireEvents`/`filteredEvents` and the reader helpers stay in index.html: they are shared by Today
+  (`topNews`, `countryNews`, `todayEvents`) and the country drawer, and Phase 3/4 replace them. They are injected into the view.
+- The old Today `renderTopNews` is still only called from the data paths; no Today behaviour changed.
+- `parseNewsRoute` validates `country` with a loose id pattern and upper-cases it; a mode in the URL is not persisted to localStorage.
+- Not done (belongs later): `#wires/story/<eventId>` (Phase 4), reducing the control count (Phase 3), `menaRead` cap (Phase 6).
