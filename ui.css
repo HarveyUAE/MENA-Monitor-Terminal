@@ -1,0 +1,198 @@
+/* Shared components. Loaded last, so these rules are the single source for panel heads, buttons, chips, links,
+   numbers, headlines and dense news rows. Selectors carry `html.term:root` (the page always has class "term") so they
+   win over older, more specific per-view rules without forcing. Colour comes from tokens.css only. */
+
+/* ---------- Numbers: figures are mono and tabular, words are not ---------- */
+html.term :is(.num, .kpi .val, .case .pp, .pp, .mk-tile .num, .mk-tile .delta, .watch-tape strong, .chg-delta, .chg-sev, .lv,
+    .meta time, .event-meta time, .price-meta time, .sit-meta time, .tn-list time, .te-row time,
+    .clock b, .today-count, .nav-count, .count, [data-count], .evd, .mk-delta, .mk-val, .g60-lv) {
+  font-family: var(--font-num); font-variant-numeric: tabular-nums;
+}
+html.term :is(#todayDate, #bDate, .g60-asof, .g60-m, .g60-k, .today-about, .mute, .status, .workspace-title p, .today-story-meta, .wire-sources summary, .coverage-shift) {
+  font-family: var(--font-ui);
+}
+html.term :is(.g60-m time, .today-story-meta time, .g60-asof time) { font-variant-numeric: tabular-nums; }
+
+/* ---------- Panel head: one look for every card and workspace head ---------- */
+html.term:root :is(.today-section-head, .panel-head, .watch-panel-head, .sl-head, .card > .ch, .overlay-head, .watch-map .map-bar) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-1) var(--s-2);
+  min-height: var(--head); min-block-size: var(--head); flex-shrink: 0; padding: 0 var(--s-3);
+  background: var(--panel2); border-bottom: 1px solid var(--line); border-radius: 0; margin: 0;
+}
+html.term:root :is(.today-section-head, .panel-head, .watch-panel-head, .sl-head, .card > .ch, .overlay-head, .watch-map .map-bar) :is(h2, h3) {
+  margin: 0; font: var(--fw-3) var(--fs-1)/var(--lh-1) var(--font-ui); letter-spacing: var(--track-caps);
+  text-transform: uppercase; color: var(--mute);
+}
+html.term:root :is(.today-section-head, .panel-head, .watch-panel-head, .sl-head, .card > .ch, .overlay-head, .watch-map .map-bar) :is(p, .meta, .g60-asof, .mute, time, small, .count) {
+  margin: 0; font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-num); color: var(--mute); text-transform: none; letter-spacing: 0;
+}
+html.term:root :is(.today-section-head, .panel-head, .watch-panel-head, .card > .ch, .watch-map .map-bar) :is(a.more, a.more.map-open-full, .more, .public-sources-link) {
+  margin-left: auto; color: var(--data); text-decoration: none; font: var(--fw-2) var(--fs-2)/var(--lh-1) var(--font-ui);
+}
+html.term:root .g60-asof { margin-inline-start: auto; }
+html.term:root :is(.today-section-head, .panel-head, .card > .ch) :is(a.more, .more):hover { text-decoration: underline; }
+/* Page headers: title + sub navigation, no panel fill */
+html.term:root .workspace-head { min-height: var(--head); }
+html.term:root :is(.workspace-head h1, .today-head h1, .event-brief .workspace-title h1) {
+  font: var(--fw-3) var(--fs-4)/var(--lh-1) var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0;
+}
+html.term:root .today-head { min-height: var(--head); margin-bottom: var(--gutter); }
+html.term:root #todayDate { font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute); }
+
+/* ---------- Buttons: .btn and .btn.pri only ---------- */
+html.term:root :is(.btn, a.btn, button.btn, summary.btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1);
+  min-height: 24px; min-block-size: 24px; height: auto; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--radius);
+  background: transparent; color: var(--ink); font: var(--fw-2) var(--fs-2)/var(--lh-1) var(--font-ui);
+  text-decoration: none; text-transform: none; letter-spacing: 0; box-shadow: none; cursor: pointer; white-space: nowrap;
+}
+html.term:root :is(.btn, a.btn, button.btn, summary.btn):hover { border-color: var(--data); color: var(--ink); background: color-mix(in srgb, var(--data) 8%, transparent); }
+html.term:root :is(.btn, a.btn, button.btn, summary.btn):is([aria-pressed="true"], [aria-current="page"], [aria-current="true"]) {
+  border-color: var(--data); color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent);
+}
+html.term:root :is(.btn.pri, a.btn.pri, button.btn.pri), html.term:root .btn.pri:hover {
+  background: var(--data); border-color: var(--data); color: var(--onData);
+}
+html.term:root .btn.pri:hover { filter: brightness(1.08); }
+html.term:root .btn:disabled, html.term:root .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+html.term:root .btn kbd { font: var(--fw-2) var(--fs-1)/1 var(--font-num); color: var(--mute); border: 0; padding: 0; background: none; }
+html.term:root .ib {
+  min-height: 24px; min-block-size: 24px; padding: 0 var(--s-2); border-radius: var(--radius);
+  font: var(--fw-2) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute);
+}
+@media (pointer: coarse) {
+  html.term:root :is(.btn, a.btn, button.btn, summary.btn, .ib) { min-height: 44px; min-block-size: 44px; padding-inline: var(--s-3); }
+}
+
+/* ---------- Chips: mono 11px 600, outlined, muted. Severity chips are filled ---------- */
+html.term:root :is(.pill, .flag, .convb, .dchip, .rev, .ex-chip, .grade, .impl-cc, .tag, .label.chip) {
+  display: inline-flex; align-items: center; min-height: 0; min-block-size: 0; padding: 0 var(--s-1);
+  border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--mute);
+  font: var(--fw-3) var(--fs-1)/1.45 var(--font-num); letter-spacing: 0; text-transform: none; white-space: nowrap;
+}
+html.term:root :is(.pill.on, .pill.seen, .pill.watch, .pill.strain, .pill.holding, .pill.ok) { background: transparent; }
+html.term:root :is(.lv, .chg-sev) { border-radius: var(--radius); min-width: 20px; min-block-size: 18px; padding: 0 var(--s-1); font: var(--fw-3) var(--fs-2)/18px var(--font-num); }
+/* Evidence lines are sentences, so they are plain muted text */
+html.term:root :is(.ev-chip, .impl-src) { font: var(--fw-1) var(--fs-2)/var(--lh-2) var(--font-ui); color: var(--mute); border: 0; padding: 0; background: none; letter-spacing: 0; text-transform: none; }
+/* NEW / ONGOING and similar state words: quiet text, not shouting caps */
+html.term:root :is(.g60-chg, .g60-chg-new, .g60-chg-ongoing, .g60-chg-escalated, .g60-chg-confirmed, .g60-chg-eased, .today-state) {
+  font: var(--fw-1) var(--fs-1)/var(--lh-1) var(--font-ui); text-transform: none; letter-spacing: 0; color: var(--mute);
+}
+html.term:root :is(.g60-chg-escalated) { color: var(--sev-crit); }
+
+/* ---------- Links ---------- */
+:where(a) { color: var(--data); text-decoration: none; }
+:where(a):hover { text-decoration: underline; }
+html.term:root :is(p, .p, li > p, .bsec p, .overlay-body p, .family-note) a { text-decoration: underline; text-underline-offset: .15em; }
+html.term:root :is(.btn, .threat-chip, .today-cta a.btn, .terminal-nav a, .terminal-brand, .nav a, .section-nav a, .workspace-subnav a, .g60-t, .t, .chg-title) { text-decoration: none; }
+html.term:root :is(.btn, .threat-chip, .today-cta a.btn, .terminal-nav a, .nav a, .section-nav a):hover { text-decoration: none; }
+html.term[data-skin="terminal"]:root a.btn.pri, html.term[data-skin="terminal"]:root .btn.pri { color: var(--onData); }
+
+/* Theatre and source names are quiet text, not links-in-teal. Severity lives on rules and number chips. */
+html.term:root :is(.wire-place, .wire-jurisdiction, .today-story-meta > :first-child, .g60-k, .g60-dev:first-child .g60-k,
+    .publisher-link, .meta a.publisher-link, .meta a.wire-full, .meta a, .source-detail b, .coverage-shift, .wire-report button,
+    .theatre-name, .monitor-wire .item .meta time, .wire-stream #feed .wire-place, .wire-stream #feed .quick-story, .quick-story) {
+  color: var(--mute); font-weight: var(--fw-1);
+}
+html.term:root :is(.publisher-link, .meta a, .quick-story, .wire-report button):hover { color: var(--data); }
+html.term:root :is(.publisher-link [aria-hidden], .publisher-link svg) { color: inherit; vertical-align: -1px; }
+html.term:root .today-story-meta > :first-child, html.term:root .g60-k { text-transform: none; letter-spacing: 0; font-size: var(--fs-2); }
+
+/* ---------- Headlines: Today leads are 16px 600, not display sizes ---------- */
+html.term:root :is(.today-story-lead h3, .today-story h3, .today-story-lead h3 a, .g60-head, .g60-t, #g60List h3, .today-lead h3) {
+  font: var(--fw-3) var(--fs-4)/var(--lh-1) var(--font-ui); letter-spacing: 0; color: var(--ink); text-transform: none;
+}
+html.term:root :is(.today-story:not(.today-story-lead) h3, .today-story:not(.today-story-lead) h3 a) { font-size: var(--fs-3); font-weight: var(--fw-2); }
+html.term:root :is(.g60-t, .g60-head a) { text-decoration: none; }
+html.term:root :is(.g60-t, .today-story h3 a):hover { color: var(--data); text-decoration: none; }
+
+/* ---------- Dense news rows ---------- */
+html.term:root #feed > .item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t bg" "m src" "x x";
+  align-items: center; gap: 0 var(--s-3); padding: var(--s-1) var(--s-3); min-height: 0;
+  border-bottom: 1px solid var(--line); border-inline-start: 2px solid transparent; background: transparent;
+}
+html.term:root #feed > .item:hover { background: var(--panel2); }
+html.term:root #feed > .item > .t {
+  grid-area: t; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-block-size: 0;
+  font: var(--fw-2) var(--fs-3)/var(--lh-1) var(--font-ui); color: var(--ink); letter-spacing: 0; text-decoration: none;
+}
+html.term:root #feed > .item > .t:hover { color: var(--data); }
+html.term:root #feed > .item > .meta {
+  grid-area: m; display: flex; align-items: center; flex-wrap: nowrap; gap: var(--s-2); overflow: hidden; white-space: nowrap;
+  margin: 0; min-height: 20px; font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute);
+}
+html.term:root #feed > .item > .meta .pill[style] { display: none; }
+html.term:root #feed > .item > .meta time { order: -1; font-family: var(--font-num); color: var(--mute); }
+html.term:root #feed > .item > .meta .ib, html.term:root #feed > .item > .meta .quick-story, html.term:root #feed > .item > .meta [data-save] {
+  min-height: 20px; min-block-size: 20px; padding: 0 var(--s-1); font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); border: 0; background: none;
+}
+html.term:root #feed > .item > .meta [data-save] { margin-left: auto; }
+html.term:root #feed > .item > :is(details.report-background) { grid-area: bg; justify-self: end; }
+html.term:root #feed > .item > details.wire-sources { grid-area: src; justify-self: end; }
+html.term:root #feed > .item > details[open] { grid-area: x; justify-self: stretch; padding-block: var(--s-2); }
+html.term:root #feed > .item > details > summary,
+html.term:root #feed .wire-sources summary,
+html.term:root #feed details.report-background > summary {
+  cursor: pointer; list-style: none; width: auto; padding: 0; min-height: 0; line-height: var(--lh-1); white-space: nowrap;
+  font: var(--fw-1) var(--fs-2)/var(--lh-1) var(--font-ui); color: var(--mute);
+}
+html.term:root #feed > .item > details > summary:hover { color: var(--data); }
+html.term:root #feed details.report-background > summary { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
+html.term:root #feed.scan > .item > :is(p.s, .card-summary-more, details.report-background) { display: none; }
+html.term:root #feed > .item > :is(p.s, .card-summary-more) { grid-column: 1 / -1; }
+html.term:root #feed > .item > .meta a.publisher-link { display: inline-flex; align-items: center; gap: 3px; min-height: 0; min-block-size: 0; line-height: var(--lh-1); }
+@media (pointer: fine) {
+  html.term:root #feed > .item > .meta :is(.ask-story, [data-save]) { opacity: 0; transition: opacity .12s; }
+  html.term:root #feed > .item:is(:hover, :focus-within) > .meta :is(.ask-story, [data-save]),
+  html.term:root #feed > .item > .meta [data-save][aria-pressed="true"] { opacity: 1; }
+}
+@media (max-width: 640px), (hover: none) {
+  html.term:root #feed > .item { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "m" "bg" "src" "x"; padding-block: var(--s-2); }
+  html.term:root #feed > .item > .t { white-space: normal; overflow: visible; text-overflow: clip; }
+  html.term:root #feed > .item > .meta { flex-wrap: wrap; white-space: normal; overflow: visible; }
+  html.term:root #feed > .item > details { justify-self: start; }
+}
+
+/* ---------- Today: no empty skeleton block while markets load ---------- */
+/* Collapsed, not display:none: the tiles render when the strip scrolls into view, so it must stay in the layout. */
+html.term:root #todayMk[aria-busy="true"] { max-block-size: 1px; min-block-size: 0; overflow: hidden; padding: 0; visibility: visible; }
+html.term:root #todayMk[aria-busy="true"] .mk-tile { visibility: hidden; }
+html.term:root .mk-strip { min-block-size: 0; }
+html.term:root .today-markets:has(#todayMk[aria-busy="true"]) { align-self: start; }
+
+/* ---------- Legacy rail colours ---------- */
+html.term:root .install .note { color: var(--rail-ink); }
+
+/* Navigation and Today structure (moved from the end of index.html so it applies on first paint) */
+.news-nav,.analysis-tabs,.analysis-subtabs{display:flex;flex-wrap:wrap;gap:4px;margin-block:4px}
+.analysis-subtabs a{font-size:var(--fs-sm,12px)}
+.analysis-subtabs{border-top:1px solid var(--line);padding-top:4px}
+.today-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.today-strip #regionalTape{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;border:0;padding:0}
+.g60-more>summary{cursor:pointer;color:var(--mute);padding-block:6px}
+.today-nw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.today-sub{margin:0 0 4px;font-size:var(--fs-sm,12px);color:var(--mute);font-weight:600}
+.today-outlook{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.today-outlook .today-links{margin:6px 0 0;color:var(--mute)}
+.today-scen>summary{cursor:pointer;color:var(--mute)}
+#followingRules{display:block}#followingRules[hidden]{display:none}
+.my-link{position:relative}
+
+/* Today: one-line status strip and uniform panel heads (lead pass) */
+html.term .today-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:6px 12px}
+html.term .today-strip #tsLights,html.term .today-strip #tsChange{grid-column:1/-1;margin:0}
+html.term .today-strip #regionalTape{grid-column:1;display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap;border-top:1px solid var(--line);padding-top:4px}
+html.term .today-strip #regionalTape>*{flex:0 0 auto;padding-inline:0 14px;margin:0}
+html.term .today-strip #regionalTape .tape-rest{display:flex;flex-wrap:nowrap;gap:0 14px}
+html.term .today-strip .ts-method{grid-column:2;grid-row:3;align-self:end;margin:0;font-size:var(--fs-2)}
+html.term [data-view="overview"] .today-section-head h2,html.term .today-first #g60Title,html.term .today-first .today-section-head h2,html.term #deskNoteTitle{font:var(--fw-3) var(--fs-1)/1 var(--font-ui);letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--mute)}
+html.term .today-next-watch .today-section-head .more:first-of-type{margin-left:auto}
+html.term .today-nw{padding:8px 12px}
+html.term .today-outlook{padding:8px 12px}
+@media (min-width:901px){html.term .today-first .today-map-filter{min-block-size:101px}}
+@media (min-width:901px){html.term .today-nw{min-block-size:174px}html.term .today-outlook{min-block-size:147px}}
+/* The empty map mount matches the mounted map (bar + stage) so the first row does not shrink when the map arrives. */
+@media (min-width:901px){html.term .today-first #overviewMapMount:empty{block-size:calc(clamp(300px,39vh,430px) + 32px);min-block-size:0}}
+@media (max-width:760px){html.term .today-strip{grid-template-columns:minmax(0,1fr)}html.term .today-strip .ts-method{display:none}}
+html.term .workspace-head:has(> .news-nav) > .workspace-title{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -73,7 +73,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const page = await ctx.newPage();
     await page.clock.setFixedTime(new Date(+checked + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor();
+    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
     const L = await page.evaluate(() => {
       const now = Date.now();
       const mk = (id, title, tag, theatre, minsAgo, extra = {}) => ({ key: id, items: [{ t: new Date(now - minsAgo * 60000).toISOString(), title, tag, theatre, grade: 'A1', label: 'wire', source: extra.source || 'Reuters', countries: extra.countries || [], theatre_id: theatre }], theatre });
