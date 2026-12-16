@@ -12,6 +12,9 @@ try{
     await page.goto(new URL('#wires',base).href);
     await page.waitForSelector('#feed .item');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
+    assert.equal(await page.isVisible('#breadthFilter'),false);
+    assert.equal(await page.locator('[data-view=wires] .section-nav').count(),0);
+    await page.click('#nfilToggle');
     await page.click('#tickerToggle');
     await page.waitForSelector('#wireTools[open]');
     await page.click('#tickerToggle');
@@ -21,8 +24,10 @@ try{
     await fits();
     await page.click('#summarizePanel');
     assert.equal(await page.isVisible('#panelDigest'),false);
-    if(width<=760) assert.equal(await page.isVisible('#breadthFilter'),false);
-    await page.click('#nfilToggle');
+
+    await page.selectOption('#nth','hormuz');
+    assert.equal(await page.getAttribute('#newsTimeline','href'),'#situation/hormuz/7d');
+    await page.selectOption('#nth','all');
     await page.click('#showSummaries');
     assert.equal(await page.getAttribute('#showSummaries','aria-pressed'),'true');
     await page.click('#breadthFilter');

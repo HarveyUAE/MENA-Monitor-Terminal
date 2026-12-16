@@ -26,6 +26,8 @@ try{
     await page.goto(new URL('#situation',base).href);
     await page.waitForSelector('#sitStatus[data-level="limited"]');
     assert.match(await page.innerText('#sitStatus'),/snapshot .* old/);
+    await page.waitForSelector('#sitList .sit-day');
+    assert.equal(await page.getAttribute('#timelineMap','href'),'#map/7d');
     await page.click('#sitSources');
     await page.waitForSelector('#sitCoverage :text("Previous data retained")');
     await fits();
@@ -48,7 +50,8 @@ try{
     await matches.first().waitFor();
     await page.click('[data-wl-remove]');
     await page.waitForSelector('#watchMatches',{state:'hidden'});
-    await page.goto(new URL('#map',base).href);
+    await page.goto(new URL('#map/48h',base).href);
+    await page.waitForSelector('#mapTimeline[href="#situation/all/48h"]');
     await page.waitForSelector('#mapSearch');
     assert.equal(await page.locator('#mapRange:visible,#mapWindowSel:visible').count(),1);
     const search=await page.locator('#mapSearch').boundingBox();

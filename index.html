@@ -77,7 +77,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
   window.MenaProv={chip:chip,plain:plain,stale:stale,THRESHOLDS:THRESHOLDS,fmtDate:fmtDate,fmtFull:fmtFull,age:ageText,toMs:toMs};
 })();
 </script>
-<link rel="stylesheet" href="situation.css?v=20261215m">
+<link rel="stylesheet" href="situation.css?v=20261216a">
 <link rel="stylesheet" href="map.css?v=20261215m">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
@@ -624,7 +624,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="compact.css?v=20261216b">
 <link rel="stylesheet" href="news-nav.css?v=8">
 <link rel="stylesheet" href="story.css?v=20261216a">
-<link rel="stylesheet" href="workspace.css?v=1">
+<link rel="stylesheet" href="workspace.css?v=2">
 </head>
 <body>
 
@@ -667,7 +667,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="overview">
   <header class="today-head">
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="public-sources-link" href="#signals">Open sources</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <div class="today-first">
@@ -699,7 +699,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
   <nav class="today-questions" aria-label="Regional shortcuts">
-    <a href="#overview/changes">What changed</a><a href="#exposure">My exposure</a><a href="#situation">Situation monitor</a><a href="#markets/chokepoints">Shipping routes</a><a href="#markets/calendar">Calendar</a><a href="#theatres">Theatre risks</a><a href="#scorecards">Country risk</a>
+    <a href="#exposure">My exposure</a><a href="#markets/chokepoints">Shipping routes</a><a href="#markets/calendar">Calendar</a><a href="#theatres">Theatre risks</a><a href="#scorecards">Country risk</a>
   </nav>
 
   <section class="card today-strip" id="todayStrip" aria-label="Status">
@@ -799,7 +799,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <div class="pad" id="ovChanges"><p class="mute">Loading latest assessment…</p></div>
         </section>
         <section class="card c4 watch-developments desk-panel" data-pid="developments" data-ptitle="Developments" aria-labelledby="riskFocusTitle">
-          <div class="ch"><h2 id="riskFocusTitle">Developments</h2><a class="more" id="watchSituation" href="#situation/all/24h">Situation monitor</a></div>
+          <div class="ch"><h2 id="riskFocusTitle">Developments</h2><a class="more" id="watchSituation" href="#situation/all/24h">Situation timeline</a></div>
           <div class="watch-feed-meta">
             <span id="riskCoverage" role="status"></span>
           </div>
@@ -841,7 +841,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="map" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Live map</h1></div>
+    <div class="workspace-title"><h1 tabindex="-1">Regional map</h1></div>
+    <a class="timeline-link" id="mapTimeline" href="#situation">Situation timeline →</a>
   </header>
   <div id="fullMapMount">
   <div class="mapview" id="mapWorkspace">
@@ -876,12 +877,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view situation" data-view="situation" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Situation monitor</h1></div>
+    <div class="workspace-title"><h1 tabindex="-1">Situation timeline</h1></div>
+    <a class="timeline-link" id="timelineMap" href="#map">Regional map →</a>
     <div class="sit-toolbar workspace-controls">
     <label for="sitScope" class="watch-sr">Coverage</label>
-    <select class="btn" id="sitScope"><option value="all">All monitored corridors</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and Suez</option><option value="sanctions">Gulf sanctions</option></select>
+    <select class="btn" id="sitScope"><option value="all">All topics</option><option value="hormuz">Strait of Hormuz</option><option value="redsea">Red Sea and Suez</option><option value="sanctions">Gulf sanctions</option></select>
     <label for="sitWindow" class="watch-sr">Window</label>
-    <select class="btn" id="sitWindow"><option value="24h">Past 24 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
+    <select class="btn" id="sitWindow"><option value="1h">Past hour</option><option value="6h">Past 6 hours</option><option value="24h">Past 24 hours</option><option value="48h">Past 48 hours</option><option value="72h">Past 72 hours</option><option value="7d" selected>Past 7 days</option></select>
     <button class="btn sm" id="sitCheck" type="button">Check now</button>
     <button type="button" id="sitSources" aria-controls="sitCoverage" aria-expanded="false"><span id="sitStatus" role="status"></span></button>
   </div>
@@ -896,18 +898,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="sit-news" id="sitList"><p class="empty">Loading developments…</p></div>
     </section>
     <section class="card sit-context" data-desk="sitassess" aria-labelledby="sitInsightTitle">
-      <div class="ch"><h2 id="sitInsightTitle">Assessment</h2><span id="sitInsightAge" class="mute"></span></div>
+      <div class="ch"><h2 id="sitInsightTitle">Event assessment</h2><span id="sitInsightAge" class="mute"></span></div>
       <div id="sitInsight" class="sit-assessment pad"><p class="mute">Loading assessment…</p></div>
     </section>
-    <details class="card sit-map-card" id="sitMapPanel" open>
-      <summary class="ch"><h2>Regional map</h2></summary>
-      <div class="sit-map" id="sitMap">
-        <canvas id="sitCanvas" aria-hidden="true"></canvas>
-        <button type="button" data-sit-map="hormuz" class="sit-pin">Hormuz</button>
-        <button type="button" data-sit-map="redsea" class="sit-pin">Red Sea &amp; Suez</button>
-        <button type="button" data-sit-map="sanctions" class="sit-pin">Gulf sanctions</button>
-      </div>
-    </details>
   </div>
 
 </section>
@@ -1031,23 +1024,28 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="signals" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Open sources</h1></div>
+    <div class="workspace-title"><h1 tabindex="-1">News</h1></div>
+    <div class="news-modes" role="group" aria-label="News view">
+      <a class="btn sm" href="#wires" data-news-return="stories">Stories</a>
+      <a class="btn sm" href="#wires" data-news-return="live">Headlines</a>
+      <a class="btn sm" href="#signals" aria-current="page">Open sources</a>
+    </div>
     <a id="osBack" class="btn sm" hidden>Back to coverage</a>
   </header>
   <div class="os-grid">
     <section class="card os-feed" aria-label="Regional source updates">
       <div class="os-tools">
-        <div role="group" aria-label="Source type" id="osTypes">
-          <button class="btn sm" data-kind="" aria-pressed="true">All</button>
-          <button class="btn sm" data-kind="web" aria-pressed="false">Web reports</button>
-          <button class="btn sm" data-kind="social" aria-pressed="false">Social posts</button>
-        </div>
+        <select class="btn sm" id="osTypes" aria-label="Source type">
+          <option value="">All sources</option>
+          <option value="web">Web reports</option>
+          <option value="social">Social posts</option>
+        </select>
         <input id="osSearch" type="search" aria-label="Search open sources" placeholder="Search posts and reports">
         <select class="btn sm" id="osArea" aria-label="Area"><option value="">All areas</option></select>
         <button class="btn sm" id="osReset">Reset</button>
       </div>
       <div class="os-info"><span id="osCount" role="status">Checking sources…</span><button class="btn sm" id="osJump">Source checks ↓</button><a href="#method/sources">Source directory</a></div>
-      <p class="os-policy">Original reports and public Bluesky posts from the last 14 days. Posts are leads only and never change risk scores or confirm a story.</p>
+      <p class="os-policy">Last 14 days. Social posts are leads only. They never confirm stories or affect risk scores.</p>
       <ol id="osRows"></ol>
     </section>
     <aside class="os-side">
@@ -1065,16 +1063,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="wires" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">News wire</h1></div>
-    <div class="wire-status workspace-controls" data-wire-status>
-      <span data-wire-state role="status">Checking the wire…</span>
-      <button class="btn sm" id="tickerToggle" type="button" aria-expanded="false" aria-controls="wireTools">Ticker</button>
-      <button class="btn sm" type="button" id="summarizePanel" disabled aria-controls="panelReadout" aria-expanded="false">Top stories</button>
-      <button class="btn sm" type="button" data-check-wire hidden>Check now</button>
-      <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
-    </div>
+    <div class="workspace-title"><h1 tabindex="-1">News</h1></div>
+        <div class="news-modes" role="group" aria-label="News view">
+          <button type="button" class="btn sm" id="newsBriefingMode" aria-pressed="true">Stories</button>
+          <button type="button" class="btn sm" id="newsHeadlineMode" aria-pressed="false">Headlines</button>
+          <a class="btn sm" href="#signals">Open sources</a>
+        </div>
+
   </header>
-  <div class="since" id="since" hidden></div>
   <details class="card dcard wire-tools" id="wireTools">
     <summary class="ch"><h2>Headline ticker</h2></summary>
     <p class="wire-feed-note" id="wireFeedNote" role="status"></p><div class="topmeta" id="topMeta"><div class="fresh" id="freshBar"><span id="fresh">Connecting…</span><span id="freshMeta" style="display:contents"></span></div></div>
@@ -1098,17 +1094,24 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="grid">
     <section class="card c12 news-desk" aria-label="Latest news">
       <div class="ch news-controls">
-        <div class="news-modes" role="group" aria-label="News view">
-          <button type="button" class="btn sm" id="newsBriefingMode" aria-pressed="true">Briefings</button>
-          <button type="button" class="btn sm" id="newsHeadlineMode" aria-pressed="false">Live wire</button>
-        </div>
-        <select id="wireOrder" class="btn sm" aria-label="Briefing view"><option value="priority">Relevance</option><option value="previews">Publisher previews</option><option value="updates">With updates</option><option value="latest">Newest</option></select>
-        <button id="breadthFilter" aria-label="Multiple outlets from independent groups" type="button" class="btn sm" aria-pressed="false" title="Show stories reported by at least two independent groups of outlets">Multiple outlets</button>
-        <button id="showSummaries" type="button" class="btn sm" aria-pressed="false" aria-controls="feed">Summaries</button>
+        <a class="timeline-link" id="newsTimeline" href="#situation">Situation timeline →</a>
         <p id="newsCount" role="status"></p>
+    <div class="wire-status" data-wire-status>
+      <span data-wire-state role="status">Checking the wire…</span>
+      <button class="btn sm" type="button" data-check-wire hidden>Check now</button>
+      <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
+    </div>
         <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody breadthFilter showSummaries">Filters</button>
       </div>
-      <div class="nfil-body" id="nfilBody"><div class="filters" id="nfil"></div><div class="vel-chips" id="vel" role="group" aria-label="7-day activity by theatre"></div></div>
+      <div class="nfil-body" id="nfilBody">
+  <div class="since" id="since" hidden></div>
+        <div class="wire-prefs">        <select id="wireOrder" class="btn sm" aria-label="Briefing view"><option value="priority">Relevance</option><option value="previews">Publisher previews</option><option value="updates">With updates</option><option value="latest">Newest</option></select>
+        <button id="breadthFilter" aria-label="Multiple outlets from independent groups" type="button" class="btn sm" aria-pressed="false" title="Show stories reported by at least two independent groups of outlets">Multiple outlets</button>
+        <button id="showSummaries" type="button" class="btn sm" aria-pressed="false" aria-controls="feed">Summaries</button>
+      <button class="btn sm" id="tickerToggle" type="button" aria-expanded="false" aria-controls="wireTools">Ticker</button>
+      <button class="btn sm" type="button" id="summarizePanel" disabled aria-controls="panelReadout" aria-expanded="false">Top stories</button>
+        </div>
+        <div class="filters" id="nfil"></div><div class="vel-chips" id="vel" role="group" aria-label="7-day activity by theatre"></div></div>
       <div class="wire-layout">
       <nav id="wireRegions" aria-label="Browse news by theatre"></nav>
       <div class="wire-stream">
@@ -1415,11 +1418,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="following.js?v=20261215m"></script>
 <script src="market-chart.js?v=20261211a"></script>
 <script src="commodities.js?v=20261215e"></script>
-<script src="situation.js?v=20261215m"></script>
+<script src="situation.js?v=20261216a"></script>
 <script src="map-data.js?v=20261211a"></script>
-<script src="map.js?v=20261215m"></script>
-<script src="start-view.js?v=8" defer onerror="this.remove()"></script>
-<script src="signals.js?v=3" defer></script>
+<script src="map.js?v=20261216a"></script>
+<script src="start-view.js?v=9" defer onerror="this.remove()"></script>
+<script src="signals.js?v=4" defer></script>
 <script src="mobile-nav.js?v=2" defer onerror="this.remove()"></script>
 
 <script>
@@ -1536,7 +1539,7 @@ const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))s
 /* ---------- navigation ---------- */
 const WORKSPACES=[
   {home:"overview",label:"Today"},
-  {home:"wires",label:"News",sections:[["wires","News wire"],["situation","Situation monitor"],["signals","Open sources"]]},
+  {home:"wires",label:"News",sections:[["wires","News wire"],["situation","Situation timeline"],["signals","Open sources"]]},
   {home:"scenarios",label:"Analysis",sections:[
     ["scenarios","Scenarios"],["scorecards","Country risk"],["theatres","Theatres"],["exposure","Exposure"],
     ["brief","Daily brief"],["reports","Deep dives"],["countries","Country data"]
@@ -1546,7 +1549,7 @@ const WORKSPACES=[
   {home:"tv",label:"TV",hidden:true},
   {home:"following",label:"My",hidden:true,sections:[["following","Watchlist"],["alerts","Alerts"]]}
 ];
-const MORE_VIEWS=[["signals","Open sources"],["map","Map"],["tv","Live TV"],["ask","Ask AI"],["method","Methodology"],["method/sources","Source directory"],["method/about","About"]];
+const MORE_VIEWS=[["situation","Situation timeline"],["map","Map"],["tv","Live TV"],["ask","Ask AI"],["method","Methodology"],["method/sources","Source directory"],["method/about","About"]];
 const MORE_ICONS={
   map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
   tv:"M3 6h18v11H3zM8 21h8M12 17v4",
@@ -1570,7 +1573,7 @@ function renderNav(){
   if(!$("nav").children.length){
     $("nav").innerHTML=MORE_VIEWS.map(([id,name])=>navLink(id,name,{icon:MORE_ICONS[id]})).join("");
     for(const group of WORKSPACES){
-      if(!group.sections)continue;
+      if(!group.sections||group.home==="wires")continue;
       const links=group.sections.map(([id,name])=>navLink(id,name,{badge:id==="alerts"?"alerts":""})).join("");
       for(const [id] of group.sections){
         const header=document.querySelector(`.view[data-view="${id}"] > .workspace-head`);
@@ -2997,6 +3000,9 @@ function selectNewsMode(live){
 }
 $("newsBriefingMode").addEventListener("click",()=>selectNewsMode(false));
 $("newsHeadlineMode").addEventListener("click",()=>selectNewsMode(true));
+document.querySelectorAll("[data-news-return]").forEach(link=>link.addEventListener("click",e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)selectNewsMode(link.dataset.newsReturn==="live");
+}));
 const wireOrder=$("wireOrder"),wireRegions=$("wireRegions");
 $("breadthFilter").addEventListener("click",e=>{
   const button=e.currentTarget;
@@ -3028,6 +3034,9 @@ wireRegions.addEventListener("click",e=>{
   if($("feed").getBoundingClientRect().top<50)$("feed").scrollIntoView({block:"start"});
 });
 function regionMenu(reports){
+  const topic=nth==="redsea"||nth==="hormuz"?nth:ntag==="Sanctions"?"sanctions":"";
+  $("newsTimeline").href=topic?"#situation/"+topic+"/7d":"#situation";
+  $("newsTimeline").textContent=({redsea:"Red Sea",hormuz:"Hormuz",sanctions:"Sanctions","":"Situation"})[topic]+" timeline →";
   const counts=new Map();
   for(const x of reports)if(x.theatre)counts.set(x.theatre,(counts.get(x.theatre)||0)+1);
   if(nth!=="all"&&!counts.has(nth))counts.set(nth,0);
@@ -3137,7 +3146,7 @@ function renderNews({reset=false}={}){
   $("newsCount").textContent=news.length?(byReport?countOf(cl.length,"report"):`${countOf(cl.length,"event")} from ${countOf(L.length,"report")}`):"";
   $("newsCount").title=byReport?"Each report is listed on its own.":"Reports about the same story are grouped into one event"+(signalOn?"; Signal hides lower-severity events.":".");
   const empty=previewsOnly?"No publisher previews match. Choose Relevance for all matching stories.":updatesOnly?"No current updates match. Choose Relevance for all matching stories.":breadth?"No matching multi-family events. Turn off Independent to see other reports.":ntriage==="saved"?"No saved headlines match these filters.":
-    news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Open the Live wire to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
+    news.length?(nPrimaryOnly?"No events with linked primary records match these filters.":signalOn?"No material events match. Choose Headlines to see all reports.":"No items match the current filters."):"The wire fills at the next refresh.";
   const narrowWire=window.matchMedia("(max-width:760px)").matches,shownEv=narrowWire?cl.slice(0,newsCap):cl;
   const moreRow=shownEv.length<cl.length?`<li class="more-row"><button class="btn" id="newsMore" type="button">Show ${Math.min(NEWS_PAGE,cl.length-shownEv.length)} more</button><span class="mute">${shownEv.length} of ${cl.length} ${byReport?"reports":"events"} shown</span></li>`:"";
   const score=c=>Number(c.ranked?.score)||SL.severity(c);
@@ -3159,9 +3168,12 @@ function renderNews({reset=false}={}){
       +rows.map(c=>newsC(c,1,true)).join("")+(rest>0?`<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>`:"");
   };
   const lead=leadRows.length?`<li class="sl-head"><h3>Top developments</h3></li>${leadRows.map(c=>newsC(c,1,true)).join("")}`:"";
-  const body=groups?lead+groups.map(slBody).join(""):shownEv.map(c=>newsC(c,live?0:1,!live,live)).join("")+moreRow;
+  const publicRow=groups&&lead&&nth==="all"&&ntag==="All"&&nlab==="all"&&nctry==="all"&&!q&&!breadth&&!nhideAgg&&!nPrimaryOnly?
+    '<li id="newsPublic" hidden></li>':"";
+  const body=groups?lead+publicRow+groups.map(slBody).join(""):shownEv.map(c=>newsC(c,live?0:1,!live,live)).join("")+moreRow;
   const opened=reset?new Set():new Set([...$("feed").querySelectorAll("details.wire-sources[open]")].map(d=>d.closest("li").dataset.newsKey));
   terminalFlow.updateList($("feed"),cl.length?body:`<li class="empty">${empty}</li>`,{reset});
+  if(publicRow)document.dispatchEvent(new Event("mena:news-public"));
   for(const d of $("feed").querySelectorAll("details.wire-sources"))d.open=opened.has(d.closest("li").dataset.newsKey);
   const wk=Date.now()-7*864e5,cnt={};news.forEach(x=>{if(new Date(x.t)>wk)cnt[x.theatre]=(cnt[x.theatre]||0)+1});const mx=Math.max(1,...Object.values(cnt));
   $("vel").innerHTML=Object.keys(cnt).length?`<span class="vel-label">7-day activity</span>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,c])=>`<button type="button" class="btn sm vchip" data-velth="${esc(id)}" aria-pressed="${nth===id}" title="Filter wire to ${esc(TM[id]?.[1]||id)}">${esc(TM[id]?.[1]||id)} <b>${c}</b></button>`).join("")}`:`<span class="vel-label">No items in the last 7 days</span>`;renderTopNews()}
@@ -4839,13 +4851,11 @@ function newsC(c,ws,briefing=false,live=false){
       ?`<p class="family-note">Independent outlet groups · ${esc(published.families.join(" / "))} <a href="trust/">How we count</a></p>`:"";
     const lastChange=c.ranked?.eventId&&siteFeed?.publisherCoverage?.changes?.find(change=>change.eventId===c.ranked.eventId);
     const trail=lastChange?`<span class="coverage-shift" title="${esc(lastChange.from+" → "+lastChange.to)}">Now ${esc(menaCoverageWords(lastChange.to))} · ${esc(fmtAgo(lastChange.at))}</span>`:"";
-    const others=[...publishers].filter(name=>name!==outletName(c.lead));
-    const roster=others.length?" · Also "+others.slice(0,2).join(", ")+(others.length>2?" +"+(others.length-2):""):"";
-    const timeline=c.items.length>1?`<details class="wire-sources"><summary>${c.items.length} reports${enriched.size?" · "+enriched.size+" with updates":""} · ${publishers.size} ${publishers.size===1?"outlet":"outlets"}${esc(roster)}</summary>
-      <div>${familyNote}${sourcesByTime.map(r=>`<div class="wire-report"><div><small>${esc(outletName(r))} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${publisherAnchor(r,esc(r.title))}</div><button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}" aria-label="Quick read: ${esc(r.title)}">Quick read</button></div>`).join("")}</div></details>`:"";
+    const timeline=c.items.length>1||guide||researchLink||compare?`<details class="wire-sources"><summary>${c.items.length===1?"Story context":c.items.length+" reports"}${enriched.size?" · "+enriched.size+" with updates":""}${publishers.size>1?" · "+publishers.size+" outlets":""}</summary>
+      <div><div class="wire-prefs">${compare}${guide}${researchLink}${trail}</div>${familyNote}${sourcesByTime.map(r=>`<div class="wire-report"><div><small>${esc(outletName(r))} · ${esc(fmtT(r.t))}${enriched.has(r)?" · With update":""}</small>${publisherAnchor(r,esc(r.title))}</div><button type="button" data-rd="n:${news.indexOf(r)}" data-wire-url="${esc(r.url)}" aria-label="Quick read: ${esc(r.title)}">Quick read</button></div>`).join("")}</div></details>`:"";
     const preview=window.MenaBriefings.wireHref(c.lead.url)?`<button type="button" class="quick-story" data-rd="n:${news.indexOf(c.lead)}" data-wire-url="${esc(c.lead.url)}">Quick read</button>`:"";
     const context=TM[c.lead.theatre]?.[1]||topicLabel(c.lead.tag);
-    return card.replace(/<\/div><\/li>$/,()=>`${trail}${attribution}${compare}${preview}${guide}${researchLink}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
+    return card.replace(/<\/div><\/li>$/,()=>`${attribution}${preview}</div>${timeline}</li>`).replace('class="meta">',()=>`class="meta"><span class="wire-place">${esc(context)}</span>`);
   }
   const records=eventPrimaryRecords(c).map(([label,url])=>evidenceLink(url,label)).join(" ");
   const theatres=[...new Set(c.items.map(x=>TM[x.theatre]?.[1]).filter(Boolean))];

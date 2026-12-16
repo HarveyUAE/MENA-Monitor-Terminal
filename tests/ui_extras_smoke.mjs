@@ -70,7 +70,7 @@ async function open(vp, mobile, hash = '') {
   await page.evaluate(() => { location.hash = 'overview'; });
   check(!(await page.locator('.sv-dialog[open]').count()), 'desktop: chooser does not auto-open under automation');
   await page.click('#openViews');
-  check(await page.locator('.sv-dialog[open] .sv-list a').count() === 6 && await page.locator('.sv-dialog[open] .sv-list a[href="#signals"]').count() === 1, 'desktop: Views lists six starting points including Open sources');
+  check(await page.locator('.sv-dialog[open] .sv-list a').count() === 6 && await page.locator('.sv-dialog[open] .sv-list a[href="#situation"]').count() === 1, 'desktop: Views lists six starting points including the timeline');
   await page.fill('#svName', 'Smoke view');
   await page.click('#svSaveForm button');
   let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('menaSavedViews.v1') || '[]'));

@@ -16,8 +16,7 @@
     document.head.append(tag);
   };
   const voiceText = text => window.MenaImplications?.voice ? window.MenaImplications.voice(text) : String(text ?? "");
-  const scopePositions = {hormuz:[56.3,26.3], redsea:[39.5,19], sanctions:[49.2,31]};
-  const windows = {"24h":24, "72h":72, "7d":168};
+  const windows = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   const evidenceLabel = {official:"Official record"};
   const sourceLabels = {ok:"Checked", retained:"Previous data retained", unavailable:"Unavailable"};
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -57,13 +56,13 @@
 
   window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson, publishedWire=()=>null}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
-    const $check = byId("sitCheck"), $map = byId("sitMap"), $mapPanel = byId("sitMapPanel");
+    const $check = byId("sitCheck");
     const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
     let watchScope = "all";
     const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
     const target = document.querySelector('meta[name="situation-endpoint"]')?.content;
-    let snapshot, geo, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected;
+    let snapshot, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected;
     const locationState = () => {
       const [view, rawScope, rawWindow, id] = location.hash.slice(1).split("/");
       return {
@@ -187,49 +186,6 @@
       }
       return html;
     };
-    function drawMap() {
-      if (!$mapPanel.open || !$map.clientWidth) return;
-      const canvas = byId("sitCanvas");
-      const width = $map.clientWidth, height = $map.clientHeight, ratio = Math.min(window.devicePixelRatio || 1,2);
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.scale(ratio,ratio);
-      const outline = getComputedStyle(byId("sitStatus")).color;
-      ctx.fillStyle = getComputedStyle($mapPanel).backgroundColor;
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = .65;
-      geo?.forEach(country => {
-        country.p.forEach(polygon => {
-          ctx.beginPath();
-          polygon.forEach(ring => {
-            ring.forEach(([lon,lat],i) => {
-              const [x,y] = place(lon,lat);
-              if (i === 0) ctx.moveTo(x*width,y*height); else ctx.lineTo(x*width,y*height);
-            });
-            ctx.closePath();
-          });
-          ctx.fill("evenodd");
-          ctx.stroke();
-        });
-      });
-      if (geo) {
-        ctx.font = "600 11px " + getComputedStyle(canvas).fontFamily;
-        ctx.textAlign = "center";
-        ctx.fillStyle = outline;
-        const labels = [["Egypt",30,27],["Saudi Arabia",45,22],["Iran",54,33],["Oman",58,20],["Yemen",48,15]];
-        for (const [label,lon,lat] of labels) {
-          const [x,y] = place(lon,lat);
-          ctx.fillText(label,x*width,y*height);
-        }
-      }
-      $map.querySelectorAll("button[data-sit-map]").forEach(button => {
-        const [x,y] = place(...scopePositions[button.dataset.sitMap]);
-        button.style.left = `${x*100}%`;
-        button.style.top = `${y*100}%`;
-      });
-    }
     function coverage(scope) {
       const relevant = Object.values(snapshot?.sources || {}).filter(info => scope === "all" || info.scopes.includes(scope));
       const healthy = relevant.filter(info=>info.status==="ok");
@@ -328,6 +284,7 @@
       if (!state.active) return;
       $scope.value=state.scope;
       $window.value=state.window;
+      byId("timelineMap").href="#map/"+state.window;
       const health = coverage(state.scope);
       const {relevant, limited} = health;
       const status=byId("sitStatus");
@@ -337,15 +294,22 @@
       $check.disabled = Boolean(loading);
       $check.textContent = loading ? "Checking…" : "Check now";
 
-      const events = filtered(state);
+      const activity=ev=>ev.materialReportAt || ev.latestReportAt || ev.publishedAt;
+      const events = filtered(state).sort((a,b)=>Date.parse(activity(b))-Date.parse(activity(a)));
       const current = events.find(ev=>ev.id===(state.id || selected)) || events[0];
       selected = current?.id;
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"event":"events"}` : "";
+      let lastDay;
       window.MenaTerminalFlow.updateList($list, events.length ? events.map(ev=> {
+        const stamp=date(activity(ev),ev.precision);
+        const updated=Date.parse(activity(ev))>Date.parse(ev.publishedAt);
+        const day=stamp.split(",")[0];
+        const heading=lastDay===day?"":'<h3 class="sit-day">'+esc(day)+'</h3>';
+        lastDay=day;
         const lead=primary(ev);
-        return `<a class="sit-row" data-news-key="${esc(ev.id)}" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
+        return heading+`<a class="sit-row" data-news-key="${esc(ev.id)}" href="${window.MenaBriefings.situationHref(ev.id)}" data-sit-event="${esc(ev.id)}" aria-current="${ev.id===selected}">
           <span class="sit-row-title">${sourceTitle(lead || ev)}</span>
-          <span class="sit-meta"><span>${esc(scopeNames[ev.scope])}</span><span>${ev.clockLabel==="Notice record created"?"Notice ":""}${esc(date(ev.publishedAt,ev.precision))}</span>
+          <span class="sit-meta">${state.scope==="all"?`<span>${esc(scopeNames[ev.scope])}</span>`:""}<span>${updated?"Updated ":ev.clockLabel==="Notice record created"?"Notice ":""}${esc(stamp.split(", ")[1]||"Date only")}</span>
           ${evidenceLabel[ev.status] ? `<span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span>` : ""}${ev.reports.length>1 ? `<span>${ev.reports.length} records</span>` : ""}</span>
         </a>`;
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
@@ -362,8 +326,6 @@
         `<li>${evidenceLink(info.name,info.url)} · ${esc(sourceLabels[info.status])}
         <div class="sit-meta">${info.lastSuccessAt ? "Last success "+esc(date(info.lastSuccessAt)) : "No successful check yet"}</div></li>`).join("")}</ul>` :
         '<p class="mute">Source coverage is unavailable.</p>');
-      $map.querySelectorAll("[data-sit-map]").forEach(button=>button.setAttribute("aria-pressed",
-        String(button.dataset.sitMap === (state.scope === "all" ? current?.scope : state.scope))));
       if (state.id) location.replace(window.MenaBriefings.situationHref(state.id));
     }
     function implInput(event, wire) {
@@ -425,11 +387,6 @@
         nextLoad=null;
         return;
       }
-      if (situationActive && !$mapPanel.dataset.initialized) {
-        $mapPanel.dataset.initialized="true";
-        if (matchMedia("(max-width:760px)").matches) $mapPanel.open=false;
-      }
-      if (situationActive && !geo) (window.menaSiteJson?.("mena-geo.json",{maxAgeMs:36e5}) ?? dataRequest("mena-geo.json")).then(data => {geo=data;drawMap();}).catch(()=>{});
       render();
       renderHormuz();
       if (scopeChanged) filterWatch(true);
@@ -437,8 +394,6 @@
       if (!nextLoad) nextLoad=setInterval(()=>{if (!document.hidden) refresh();},300000);
     }
 
-    new ResizeObserver(drawMap).observe($map);
-    $mapPanel.addEventListener("toggle",drawMap);
     $scope.addEventListener("change",filterChanged);
     $window.addEventListener("change",filterChanged);
     const coveragePanel=byId("sitCoverage").parentElement;
@@ -468,12 +423,6 @@
     document.addEventListener("mena:desk-updated",renderHormuz);
     document.addEventListener("mena:feed-updated",()=>{if(locationState().active)render()});
     document.addEventListener("mena:implications-ready",()=>{if (locationState().active) render();});
-    $map.addEventListener("click",e=>{
-      const marker=e.target.closest("[data-sit-map]");
-      if (!marker) return;
-      $scope.value=marker.dataset.sitMap;
-      filterChanged();
-    });
     $list.addEventListener("click", event=>{
       const link=event.target.closest("[data-sit-event]");
       if (link) selected=link.dataset.sitEvent;
