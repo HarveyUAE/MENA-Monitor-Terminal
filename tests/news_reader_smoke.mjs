@@ -52,7 +52,7 @@ try {
       stories:{wheat:{text:summaryText, kind:"publisher", publisher:"BBC News", url:"https://example.test/report-0", title:titles[0]}}}}));
     await page.goto(new URL("#wires",base).href);
     const warning=page.locator('[data-view="wires"] [data-wire-state]');
-    await warning.filter({hasText:"Limited coverage"}).waitFor({timeout:5000});
+    await warning.filter({hasText:"Updated"}).waitFor({timeout:5000});
     assert.match(await warning.getAttribute("title"), /7 of 10 feeds usable/);
     if (width < 800) {
       // Phone News rows scroll sideways by touch; native scrollbars would draw a grey bar under each row.
@@ -82,18 +82,21 @@ try {
     await reader.locator(".rd").waitFor();
     assert.match(page.url(), /#wires\/story\//);
     assert.equal(await reader.getAttribute("role"),"dialog");
+    // Coverage, evidence and context stay collapsed until asked for; the summary and the primary action are on top.
+    assert.equal(await reader.locator("details.rd-more-detail[open]").count(),0);
+    await reader.locator("details.rd-more-detail > summary").click();
     await reader.getByRole("heading",{name:"How it developed"}).waitFor();
     assert.equal(await reader.locator(".rd-tl-item").count(),2);
     assert.equal(await reader.locator(".rd-tl-item").first().getAttribute("data-kind"),"first");
     assert.equal(await page.locator("#feed").count(),1, "the list stays behind the reader");
     // Reading order, headline down: what happened, why it matters, evidence, how it developed, who is reporting.
     const order = await reader.locator(".rd-sec-head > :is(h2, h3)").allTextContents();
-    assert.deepEqual(order.slice(0,5),["What happened","Why it matters","Evidence","How it developed","Who is reporting"]);
+    assert.deepEqual(order.slice(0,4),["Impact","Evidence","How it developed","Who is reporting"]);
     await reader.locator(".rd-what .story-summary").filter({hasText:summaryText}).waitFor();
     assert.match(await reader.locator(".rd-what .story-attribution").textContent(),/Summary by BBC News/);
     assert.equal(await reader.getByText("Headline only",{exact:true}).count(),0);
     assert.equal(await page.locator("#drawer[open]").count(),0, "no drawer");
-    await reader.getByRole("link",{name:"Read at BBC News"}).waitFor();
+    await reader.getByRole("link",{name:"Read full article"}).waitFor();
     assert.equal(await reader.locator("details.story-fold[open]").count(),0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const fonts = await reader.evaluate(element=>["h2",".story-byline time",".rd-what .story-summary",".rd-actions .btn"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
@@ -131,6 +134,9 @@ try {
     await page.reload();
     await page.locator("#storyReader .rd").waitFor();
     assert.equal(page.url(), storyUrl);
+    // Coverage, evidence and context stay collapsed until asked for; the summary and the primary action are on top.
+    assert.equal(await reader.locator("details.rd-more-detail[open]").count(),0);
+    await reader.locator("details.rd-more-detail > summary").click();
     await reader.getByRole("heading",{name:"How it developed"}).waitFor();
     await page.keyboard.press("Escape");
     await reader.waitFor({state:"hidden"});
@@ -138,6 +144,7 @@ try {
     // The old event route still works and renders the same reader as a page.
     await page.goto(new URL("#event/wire/"+encodeURIComponent("https://example.test/report-0"),base).href);
     await page.locator("#eventBriefBody .rd").waitFor();
+    await page.locator("#eventBriefBody details.rd-more-detail > summary").click();
     await page.getByRole("heading",{name:"How it developed"}).waitFor();
     assert.equal(await page.locator(".rd-tl-item").count(),2);
     await page.getByRole("link",{name:"Back to News"}).waitFor();
@@ -166,6 +173,7 @@ try {
       const row = page.locator("#feed .sc").filter({hasText:title});
       await row.locator("a.sc-title").click();
       const reader2 = page.locator("#storyReader");
+      await reader2.locator("details.rd-more-detail > summary").click();
       await reader2.getByRole("heading",{name:"How it developed"}).waitFor();
       assert.match(await reader2.locator(".rd-coverage").textContent(),/BBC News/);
       assert.equal(/distinct reporting origin/.test(await reader2.locator(".rd-evidence").textContent()),credit,url);
