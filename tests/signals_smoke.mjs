@@ -32,7 +32,8 @@ try {
     await page.waitForSelector(".os-side .portwatch tbody tr");
     assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
     assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
-    const count=async n=>assert.equal(await page.locator('#osRows li').count(),n);
+    /* The list re-renders after a route change: wait (up to 5s) for it to settle on n rows, then assert it. */
+    const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('#osRows li').length===n,n,{timeout:5000}).catch(()=>{});assert.equal(await page.locator('#osRows li').count(),n)};
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await count(2);
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
