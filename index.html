@@ -210,8 +210,6 @@ svg text{font-family:var(--font-reading)}
 .brow{display:grid;grid-template-columns:minmax(0,1fr) 86px 34px;gap:3px 10px;align-items:center;padding:8px 16px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);cursor:pointer;font-size:var(--fs-md,14px)}
 .brow:hover{background:var(--panel2)}
 .brow b{font-weight:600}
-.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-.seg i{height:9px;border-radius:2px;background:color-mix(in srgb,var(--mute) 18%,transparent)}
 .trend{font-weight:var(--fw-bold,650);text-align:center;font-size:var(--fs-sm,12px)}
 .up{color:var(--bad)}.dn{color:var(--good)}
 .item{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 16px;position:relative}
@@ -533,25 +531,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mtabs{display:flex;position:sticky;top:0;z-index:30;background:var(--rail);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));gap:2px;align-items:center}.mtabs a,.mtabs button{flex:1;text-align:center;color:var(--railink);text-decoration:none;font:600 var(--fs-sm,12px) var(--font-reading);padding:8px 4px;border-radius:7px;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative;min-block-size:var(--target-size)}.mtabs a[aria-current=page]{background:#173452;color:#fff}.mtabs .bdg{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#4fc3cf}.brief,.reps{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto}.rcard{min-width:250px}}
 @media(max-width:760px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.feed.tall{max-height:none}.ths,.lens{grid-template-columns:minmax(0,1fr)}.tape{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-bottom:1px solid var(--line)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(4n){border-right:0}.kac li{grid-template-columns:minmax(0,1fr) auto}.kac li .pill{grid-column:1/-1}.kac p{grid-column:1/-1}.kv{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:92px minmax(0,1fr)}.mapbox .info{left:6px;right:6px;max-width:none}.mapcard .mapbox{aspect-ratio:auto;height:280px;min-height:0;width:100%}.rbody{padding:4px 14px 18px}.rng .row{grid-template-columns:minmax(0,1fr)}table.t{font-size:var(--fs-md,14px)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
-/* Overview opens with the wire and the dated desk read. */
-.sev-strip{margin:0 0 var(--desk-gap,8px);container:sev / inline-size}
-.sev-sum{margin:0;padding:8px 16px;font-size:var(--fs-md,14px);color:var(--mute);border-bottom:1px solid var(--line)}
-.sev-sum b{color:var(--ink)}
-.sev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-@container sev (min-width:1000px){.sev-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
-@container sev (min-width:700px) and (max-width:999.98px){.sev-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.sev-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 16px;background:none;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;color:var(--ink);cursor:pointer;font:inherit;min-block-size:var(--target-size)}
-.sev-t:hover{background:var(--panel2)}
-.sev-t b{font-size:var(--fs-md,14px);font-weight:600;line-height:1.25}
-.sev-t .seg{width:78px}
-.sev-t .lvw{font-size:var(--fs-sm,12px);color:var(--mute);grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.sev-t .lvw strong{font-weight:600;color:var(--ink)}
-.sev-t .chg{font:600 var(--fs-xs,11px) var(--font-reading);border-radius:4px;padding:0 5px;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.sev-t .chg.dn{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
-.sev-t .chn{grid-column:1/-1}
-.sev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
-.sev-foot .note{margin:0;font-size:var(--fs-md,14px)}
-@media(max-width:760px){.sev-grid{grid-template-columns:minmax(0,1fr)}.sev-t{border-right:0;padding:7px 14px;gap:2px 10px}.sev-t .chn{display:none}.sev-t b{font-size:var(--fs-md,14px)}}
 .story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2,8px)}
 :where(.story-more){position:relative}
 :where(.story-more)>summary{list-style:none;cursor:pointer;justify-content:center;min-inline-size:44px;min-block-size:max(var(--target-size),36px)}
@@ -598,16 +577,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=d4a199e0">
+<link rel="stylesheet" href="terminal.css?v=a5c79c9a">
 <link rel="stylesheet" href="overlays.css?v=c9eb1f6e">
-<link rel="stylesheet" href="reading.css?v=6fd279f5">
+<link rel="stylesheet" href="reading.css?v=f8cdd9f6">
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
 <link rel="stylesheet" href="changes.css?v=a23076bd" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=2a31f06a" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=90742d38">
+<link rel="stylesheet" href="compact.css?v=422c3b7c">
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
 <link rel="stylesheet" href="story.css?v=4c261365">
-<link rel="stylesheet" href="workspace.css?v=d276fdbd">
+<link rel="stylesheet" href="workspace.css?v=010fd0be">
 <link rel="stylesheet" href="news.css?v=fe230df0">
 </head>
 <body>
@@ -655,7 +634,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </header>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
-    <div class="today-section-head"><h2 id="g60Title">Gulf briefing</h2><span class="g60-asof" id="g60AsOf"></span></div>
+    <div class="today-section-head"><h2 id="g60Title">Gulf briefing</h2><a class="more" href="#wires">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
     <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
     <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
   </section>
@@ -684,11 +663,22 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <section class="card today-strip" id="todayStrip" aria-label="Status">
     <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
-    <p class="ts-item ts-change" id="tsChange"><span class="ts-k">Last material change</span> <span class="ts-v">–</span></p>
     <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#method/about">About</a></p>
   </section>
+  <div class="today-hero">
+    <section class="card today-briefing" aria-labelledby="todayLeadTitle">
+      <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2><a class="more" href="#overview/changes">Change log</a></div>
+      <div id="todayLead" aria-busy="true">
+        <p class="empty">Loading the latest developments…</p>
+      </div>
+    </section>
+    <section class="card today-brief-more" aria-labelledby="todayMoreTitle">
+      <div class="today-section-head" id="todayMoreHeading" hidden><h2 id="todayMoreTitle">Also reported</h2></div>
+      <div id="todayLeadMore"></div>
+    </section>
+  </div>
   <nav class="today-questions" aria-label="Regional shortcuts">
-    <a href="#exposure">My exposure</a><a href="#markets/chokepoints">Shipping routes</a><a href="#markets/calendar">Calendar</a><a href="#theatres">Theatre risks</a><a href="#scorecards">Country risk</a>
+    <a href="#exposure">My exposure</a><a href="#markets/chokepoints">Shipping routes</a><a href="#scenarios">Scenarios</a><a href="#theatres">Theatre risks</a><a href="#scorecards">Country risk</a>
   </nav>
 
 
@@ -702,47 +692,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
     </section>
   </div>
-  <div class="today-hero">
-    <section class="card today-briefing" aria-labelledby="todayLeadTitle">
-      <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2></div>
-      <div id="todayLead" aria-busy="true">
-        <p class="empty">Loading the latest developments…</p>
-      </div>
-    </section>
-    <section class="card today-brief-more" aria-labelledby="todayMoreTitle">
-      <div class="today-section-head" id="todayMoreHeading" hidden><h2 id="todayMoreTitle">Also reported</h2></div>
-      <div id="todayLeadMore"></div>
-      <div class="today-brief-footer"><a class="more" href="#wires">Browse all news</a><a class="more" href="#overview/changes">Change log</a></div>
-    </section>
-  </div>
-  <section class="card today-pulse" id="todayPulse" data-desk="snapshot" aria-labelledby="pulseTitle">
-    <div class="today-section-head"><h2 id="pulseTitle">Theatre risk levels</h2><a class="more" href="#theatres">All theatres</a></div>
-    <ul class="pulse-stack" id="pulseStack" aria-label="Number of theatres at each risk level" aria-busy="true">
-      <li><span>Active conflict</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li><li><span>High</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li>
-      <li><span>Elevated</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li><li><span>Watch</span><span class="pulse-n"><b class="num">–</b> <small>theatres</small></span></li>
-    </ul>
-    <p class="pulse-other" id="pulseOther" hidden></p>
-  </section>
-  <div class="today-viz">
-    <section class="card today-markets" data-desk="snapshot" aria-labelledby="todayMkTitle">
-      <div class="today-section-head"><h2 id="todayMkTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets</a></div>
-      <p class="mk-note" id="todayMkNote"></p>
-      <ul class="mk-strip" id="todayMk" aria-busy="true"><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li></ul>
-      <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
-    </section>
-    <section class="card today-scen" data-desk="scenarios" aria-labelledby="todayScTitle">
-      <div class="today-section-head"><h2 id="todayScTitle">Scenarios</h2><a class="more" href="#scenarios">All scenarios</a></div>
-      <div class="pad" id="scMini"><p class="mute">Loading…</p></div>
-    </section>
-  </div>
   <details class="card today-desk" id="todayDesk">
-    <summary class="today-section-head"><h2>Desk panels</h2><span id="deskSummary">Coverage</span></summary>
+    <summary class="today-section-head"><h2>Desk panels</h2><span id="deskSummary">Timelines</span></summary>
     <div class="today-desk-body">
       <div class="desk-toolbar">
         <div id="deskSwitch" role="group" aria-label="Desk panels">
-          <button type="button" aria-controls="todayVolume" aria-pressed="true">Coverage</button>
-          <button type="button" aria-controls="todayGrid" aria-pressed="false">Timelines</button>
-          <button type="button" aria-controls="sevStrip" aria-pressed="false">Risk levels</button>
+          <button type="button" aria-controls="todayGrid" aria-pressed="true">Timelines</button>
+          <button type="button" aria-controls="deskMarkets" aria-pressed="false">Markets</button>
+          <button type="button" aria-controls="deskScenarios" aria-pressed="false">Scenarios</button>
           <button type="button" aria-controls="myPanels" aria-pressed="false">My panels</button>
         </div>
         <div class="acts today-tools">
@@ -750,22 +707,22 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <div class="menu"><button class="btn sm exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div>
       </div>
       </div>
-      <div class="today-grid" id="todayGrid" hidden>
+      <div class="today-grid" id="todayGrid">
         <section class="card today-events" aria-labelledby="todayEventsTitle">
           <div class="watch-panel-head"><h2 id="todayEventsTitle">Event timelines</h2><a class="more" id="todayEventsAll" data-watch-wire-link href="#wires">Full wire</a></div>
           <div class="today-mount" id="todayEvents" data-mount="events"><p class="empty" data-a-fallback>Loading events…</p></div>
         </section>
       </div>
-      <section class="card today-volume" id="todayVolume" aria-labelledby="volTitle">
-        <div class="watch-panel-head"><h2 id="volTitle">Headline volume by theatre, 72 hours</h2><span class="mute">Coverage, not severity</span></div>
-        <div class="vol-grid" id="volMount" aria-busy="true"></div>
-        <p class="mk-note">Headlines per hour. Dark marks: severity 4 to 5.</p>
-      </section>
-      <section class="card sev-strip" id="sevStrip" data-desk="snapshot" aria-labelledby="sevTitle" hidden>
-        <div class="watch-panel-head"><h2 id="sevTitle">Risk by theatre</h2><span class="sev-sum" id="sevSum" role="status">Loading theatre levels…</span></div>
-        <div class="sev-grid" id="sevGrid"></div>
-        <div class="sev-foot"><button class="btn sm" type="button" id="sevMore" aria-expanded="false" hidden></button><a class="more" href="#theatres">All theatres</a></div>
-      </section>
+    <section hidden id="deskMarkets" class="card today-markets" data-desk="snapshot" aria-labelledby="todayMkTitle">
+      <div class="today-section-head"><h2 id="todayMkTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets</a></div>
+      <p class="mk-note" id="todayMkNote"></p>
+      <ul class="mk-strip" id="todayMk" aria-busy="true"><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li></ul>
+      <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
+    </section>
+    <section hidden id="deskScenarios" class="card today-scen" data-desk="scenarios" aria-labelledby="todayScTitle">
+      <div class="today-section-head"><h2 id="todayScTitle">Scenarios</h2><a class="more" href="#scenarios">All scenarios</a></div>
+      <div class="pad" id="scMini"><p class="mute">Loading…</p></div>
+    </section>
       <div id="myPanels" hidden>
       <div class="panel-options"><span id="panelCount" role="status"></span>
         <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Arrange panels</button>
@@ -1415,8 +1372,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="taxonomy.js?v=9e4c2f18"></script>
 <script src="terminal-flow.js?v=9e1a5d26"></script>
 <script src="english-coverage.js?v=6fb13886"></script>
-<script src="changes.js?v=beeea6e3" defer onerror="this.remove()"></script>
-<script src="events.js?v=ed4f3531" defer onerror="this.remove()"></script>
+<script src="changes.js?v=ec4bb8b3" defer onerror="this.remove()"></script>
+<script src="events.js?v=c1f8141c" defer onerror="this.remove()"></script>
 <script src="implications.js?v=027254a1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=4d1d7f64" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=f42ada4c" defer onerror="this.remove()"></script>
@@ -1889,10 +1846,9 @@ function renderWatchMarkets(kpis){
 }
 
 function renderTape(){let k=arr(snap?.kpis);renderWatchMarkets(k);$('soWhat').innerHTML=arr(snap?.soWhat).slice(0,4).map(x=>`<li class="alrt"><span class="pill" style="--c:var(--data)">→</span><span>${esc(x.t)}</span>${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="So what">[src]</button>`:'<span></span>'}</li>`).join('');$("tape").innerHTML=k.length?k.slice(0,8).map(x=>`<div class="kpi${/stale/i.test(x.note||"")?" stalek":""}" data-kpi="${esc(x.id)}" tabindex="0" role="button" title="${esc(x.label+" · "+marketTiming(x)+(x.id==="brent"?" · "+x.source:""))}" aria-label="${esc(x.label)}: open chart card"><span class="zoom" aria-hidden="true">⤢</span><span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span><span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span>${(f=>`<small class="kpi-obs">${esc([f.obsText||"Date unavailable",f.source].filter(Boolean).join(" · "))}${f.behind?`<span class="kpi-lag" title="${esc(f.lag)}"> · latest available</span>`:""}</small>`)(mkFacts(x))}</div>`).join(""):`<p class="empty">No indicators yet.</p>`}
-/* ---------- landing severity strip ---------- */
+/* ---------- theatre level definitions ---------- */
 const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
 const LVALIGN=["","Country score up to 2.5 (Minimal) · chokepoint Open","Country score 2.5–4 (Moderate) · chokepoint Open","Country score 4–5.5 (Elevated) · chokepoint Conditional","Country score 5.5–7 (Severe) · chokepoint Restricted","Country score above 7 (Severe to Critical) · chokepoint Closed"];
-const sevSeen=store.get("menaSeenLevels",null);let sevOpen=store.get("menaSevOpen",false);
 /* Level change log (published) and the automated shadow check. Both stay hidden if the file is absent. */
 const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
 function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
@@ -1902,31 +1858,9 @@ function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJs
 function renderScenarioShadow(){const box=$("scShadow");if(!box)return;window.menaSiteJson("data/scenario-shadow.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===1&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const s=d.summary||{},moved=Object.values(d.sets||{}).filter(r=>r.proposed&&Object.entries(r.proposed).some(([c,p])=>Number.isInteger(r.published?.[c])&&Math.abs(p-r.published[c])>=5));
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated scenario review (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.differ||0)} differ, ${esc(s.unreviewed||0)} not reviewed</p>${moved.length?`<ul class="note" style="padding:0 0 0 18px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${moved.map(r=>`<li><b>${esc(r.title)}</b>: ${Object.entries(r.proposed).map(([c,p])=>`${esc(r.names?.[c]||c)} ${esc(r.published?.[c])}% to ${esc(p)}%`).join(", ")}${Object.values(r.cases||{}).flatMap(c=>arr(c.refs)).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`}).catch(()=>{box.hidden=true})}
 const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)return "";return h<1?"under 1h ago":h<48?Math.round(h)+"h ago":Math.round(h/24)+"d ago"};
-function renderSevStrip(){const grid=$("sevGrid");if(!grid)return;if(!snap?.theatres){$("sevSum").textContent="Theatre levels unavailable right now.";grid.innerHTML="";$("sevMore").hidden=true;return}
-  const L=[...T].sort((a,b)=>(lv(b[0])-lv(a[0]))||((lvl(b[0]).trend==="up")-(lvl(a[0]).trend==="up")));
-  const moved=id=>{const s=lvl(id),n=lv(id);if(sevSeen&&sevSeen[id]!=null&&sevSeen[id]!==n)return {from:sevSeen[id],mine:true};if(Number(s.prev)&&Number(s.prev)!==n&&s.changedAt&&(Date.now()-Date.parse(s.changedAt))<72*36e5)return {from:Number(s.prev),at:s.changedAt};return null};
-  const tile=t=>{const id=t[0],s=lvl(id),n=lv(id),m=moved(id),up=m&&n>m.from;const ch=m?`<span class="chg${up?"":" dn"}" title="${m.mine?"Since your last visit":"Risk level changed "+esc(isoT(m.at))}">${up?"Up":"Down"} from ${m.from}${m.at?" · "+agoT(m.at):""}</span>`:"";
-    return `<button class="sev-t" type="button" data-th="${id}" title="${esc(RN[n]+": "+LVDEF[n])}" aria-label="${esc(t[1])}: level ${n}, ${RN[n]}, ${s.basis==="structural"?"structural":cwWord(s.trend)}${m?", "+(up?"up":"down")+" from "+m.from:""}"><b>${esc(t[1])}</b><div class="seg" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i style="${i<=n?`background:${RC[n]}`:""}"></i>`).join("")}</div><span class="lvw"><strong>${n} · ${RN[n]}</strong>${s.basis==="structural"?'<span class="mute" title="Structural: slow-moving, assessed weekly">◇ structural</span>':arrowT(s.trend)}${s.flag==="alert"?'<span class="flag alert" style="height:16px;padding:0 5px">Alert</span>':""}${ch}</span>${chnChips(id)}</button>`};
-  const floor=matchMedia("(max-width:760px)").matches?4:3,hot=L.filter(t=>lv(t[0])>=floor||moved(t[0])),rest=L.filter(t=>!hot.includes(t));
-  grid.innerHTML=(sevOpen?L:hot).map(tile).join("");
-  const mb=$("sevMore");mb.hidden=!rest.length;mb.textContent=sevOpen?"Show fewer":`Show ${rest.length} quieter theatre${rest.length===1?"":"s"}`;mb.setAttribute("aria-expanded",String(sevOpen));
-  const cnt=k=>L.filter(t=>lv(t[0])===k).length,worse=L.filter(t=>lvl(t[0]).basis!=="structural"&&lvl(t[0]).trend==="up").length,chg=L.filter(t=>moved(t[0])).length;
-  $("sevSum").innerHTML=[cnt(5)&&`<b>${cnt(5)}</b> active conflict`,cnt(4)&&`<b>${cnt(4)}</b> high`,cnt(3)&&`<b>${cnt(3)}</b> elevated`,worse&&`<b>${worse}</b> worsening`,chg?`<b>${chg}</b> changed level`+(sevSeen?" since your last visit":" recently"):(sevSeen?"no level changes since your last visit":"")].filter(Boolean).join(" · ");
-  store.set("menaSeenLevels",Object.fromEntries(T.map(t=>[t[0],lv(t[0])])))}
 /* ---------- Today visuals: risk-level strip, market tiles ---------- */
 /* Lazy render: run fn once, when el first comes within 300px of the viewport. */
 const lazyViz=(el,fn)=>{if(!el)return;if(!("IntersectionObserver" in window)){fn(el);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(el)}},{rootMargin:"300px"});io.observe(el)};
-/* Use the published snapshot; the automated comparison has its own view. */
-function renderPulse(){
-  const stack=$("pulseStack"),other=$("pulseOther");
-  if(!stack)return;
-  stack.removeAttribute("aria-busy");
-  const counts=[0,0,0,0,0,0];
-  if(snap?.theatres)for(const [id] of T)counts[lv(id)]++;
-  stack.innerHTML=[5,4,3,2].map(n=>`<li data-level="${n}" style="--risk-color:${RC[n]}"><span>${esc(RN[n])}</span><span class="pulse-n"><b class="num">${snap?.theatres?counts[n]:"–"}</b> <small>${snap?.theatres&&counts[n]===1?"theatre":"theatres"}</small></span></li>`).join("");
-  other.textContent=snap?.theatres?[counts[1]&&`${counts[1]} calm`,counts[0]&&`${counts[0]} not assessed`].filter(Boolean).join(" · "):"Published levels are unavailable.";
-  other.hidden=!other.textContent;
-}
 const MK_IDS=["jkm","hormuz","strikes","egp","irr"];
 /* An older date on a slow series is its normal publishing rhythm, not a fault; say which. */
 const MK_CADENCE={jkm:"weekly survey",hormuz:"counted monthly",strikes:"counted monthly",egp:"latest published",irr:"latest published"};
@@ -1968,26 +1902,11 @@ const LADDER_NAMES=[["hormuz","Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez",
 function renderLadder(){const el=$("todayLadder");if(!el)return;const C=snap?.chokepoints||{};
   el.innerHTML=LADDER_NAMES.filter(([id])=>C[id]).map(([id,name])=>{const c=C[id],k=Math.max(0,LAD.indexOf(c.ladder)),days=Date.parse(c.since)?Math.max(0,Math.round((Date.now()-Date.parse(c.since))/864e5)):null;
     return `<li><a href="#markets/chokepoints" title="${esc(c.figure||"")}"><b>${esc(name)}</b><span class="steps" aria-hidden="true">${LAD.map((l,i)=>`<i class="${i===k?"on":i<k?"past":""}" style="--c:${RC[LADN[c.ladder]||1]}"></i>`).join("")}</span><span>${esc(c.ladder||"Unknown")}${c.since?` <small>since ${esc(ptDate(c.since))}${days!=null?", "+days+" days":""}</small>`:""}</span></a></li>`}).join("")}
-const VOLUME_THEATRE_LABELS=Object.fromEntries(MenaTaxonomy.ids.map(id=>[id,MenaTaxonomy.short(id)]));
-function renderVolume(){const box=$("volMount");if(!box)return;
-  const items=arr(siteFeed?.items),now=Date.now(),by={};
-  for(const x of items){const h=Math.floor((now-Date.parse(x.publishedAt||x.t))/36e5);if(!(h>=0&&h<72))continue;const id=TM[x.theatre]?x.theatre:"other";
-    const b=by[id]??={n:0,bins:new Array(72).fill(0),hot:new Array(72).fill(0)};b.n++;b.bins[71-h]++;if(Number(x.severity)>=4)b.hot[71-h]++}
-  const all=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,6),mx=Math.max(1,...all.flatMap(([,b])=>b.bins));
-  box.removeAttribute("aria-busy");
-  if(!all.length){box.innerHTML='<p class="empty">No headlines in the last 72 hours.</p>';return}
-  box.innerHTML=all.map(([id,b])=>{const nm=id==="other"?"Other":VOLUME_THEATRE_LABELS[id]||thName(id),pk=Math.max(...b.bins);
-    return `<div class="vol-row"><span>${esc(nm)}</span><svg viewBox="0 0 216 24" preserveAspectRatio="none" role="img" aria-label="${esc(`${nm}: ${b.n} headlines in 72 hours, peak ${pk} in one hour`)}">${b.bins.map((v,i)=>v?`<rect x="${i*3}" y="${(24-v/mx*22).toFixed(1)}" width="2" height="${(v/mx*22).toFixed(1)}" fill="var(--data)" opacity=".6"/>${b.hot[i]?`<rect x="${i*3}" y="${(24-b.hot[i]/mx*22).toFixed(1)}" width="2" height="${(b.hot[i]/mx*22).toFixed(1)}" fill="var(--ink)"/>`:""}`:"").join("")}</svg><b class="num">${b.n}</b></div>`}).join("")}
-let volArmed=false;
-function armVolume(){if(volArmed)return;volArmed=true;lazyViz($("volMount"),()=>{volReady=true;renderVolume()})}
-let volReady=false;
-document.addEventListener("mena:feed-updated",()=>{if(volReady)renderVolume()});
 document.addEventListener("mena:view",()=>{
   if(curView()==="method"){renderShadow();renderScenarioShadow()}
   if(curView()==="theatres")renderLevelLog();
 });
 (()=>{const b=$("lvDefT");if(b)b.innerHTML=[5,4,3,2,1].map(n=>`<tr><td style="white-space:nowrap"><span class="badge" style="background:${RC[n]};color:${RI[n]}">${n} · ${RN[n]}</span></td><td>${esc(LVDEF[n])}<div class="mute" style="margin-top:3px">Lines up with: ${esc(LVALIGN[n])}</div></td></tr>`).join("")})();
-document.addEventListener("click",e=>{if(e.target.closest("#sevMore")){sevOpen=!sevOpen;store.set("menaSevOpen",sevOpen);renderSevStrip()}});
 function outletName(report){
   return String(report.source||"").replace(/\s*\(via Google News\)\s*$/i,"").trim()||"Source";
 }
@@ -2266,7 +2185,6 @@ function selectDesk(id){
   }
   $("deskSummary").textContent=active.textContent;
   if(id==="myPanels")applyLayout();
-  if(id==="todayVolume"&&volReady)renderVolume();
   document.dispatchEvent(new Event("mena:desk-panel"));
 }
 $("deskSwitch").addEventListener("click",event=>{
@@ -3841,7 +3759,7 @@ function renderOverviewChanges({notify=true}={}){
 }
 
 function renderFresh(state){const f=$("fresh"),bar=$("freshBar");const put=h=>{f.innerHTML=h;if(bar)bar.hidden=!h};if(state==="nodb"){put(`<span class="dot"></span>Analysis is unavailable in this view`);return}if(state==="slow"&&!snap){put(`<span class="dot stale"></span>Analysis is temporarily unavailable`);return}put("");if(!snap){renderOverviewChanges();return}renderOverviewChanges()}
-function renderSnap(){renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderSevStrip();renderPulse();renderTodayMarkets();renderLadder();armVolume();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
+function renderSnap(){renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
 /* ---------- provenance, Today, command line (package A) ---------- */
 const PIPE_DESK="desk routine";
 function provInfo(section){
@@ -3970,6 +3888,7 @@ function renderTodayLead(){
   mount.removeAttribute("aria-busy");
   terminalFlow.updateList(mount,leadRows.length?list([story(leadRows[0],true)]):`<p class="empty">${empty}</p>`);
   const more=leadRows.slice(1);
+  $("todayMoreHeading").closest("section").hidden=!more.length;
   $("todayMoreHeading").hidden=!more.length;
   terminalFlow.updateList($("todayLeadMore"),more.length?list(more.map(row=>story(row,false))):"");
 }
@@ -3997,19 +3916,8 @@ const STRIP_THEATRES=["gulf","hormuz","iran","redsea","iraq","levant"].map(id=>[
 let levelNotes=null;function loadLevelNotes(){if(typeof window.menaSiteJson!=="function")return setTimeout(loadLevelNotes,1500);window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{levelNotes=d?.theatres||null;renderTodayStrip();renderGulf60()}).catch(()=>{})}
 const daysSince=t=>{const ms=Date.parse(t);return Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/864e5)):null};
 function stripDriver(id,n){const note=levelNotes?.[id];if(!note||Number(note.published??note.level)!==n)return "";const line=String(note.line||note.criterion||"").replace(/\s+/g," ").trim();return line.length>140?line.slice(0,137).replace(/\s+\S*$/,"")+"…":line}
-let changeFeed=null;
-function lastMaterialChange(){
-  const ms=v=>typeof v==="number"?v:Date.parse(v);
-  /* Alert breaches and newly listed dates are states, not dated changes, so they are not candidates. */
-  const logged=arr(changeFeed?.items).filter(i=>["scen","score","theatre","choke","record"].includes(i.type)&&i.severity>=3&&ms(i.at)>0&&ms(i.at)<=Date.now()).sort((a,b)=>ms(b.at)-ms(a.at))[0];
-  if(logged)return {title:logged.title,before:logged.before,after:logged.after,at:ms(logged.at),href:logged.href};
-  /* After "Mark all reviewed" the change log is empty by design, so fall back to the newest published level move. */
-  const moved=Object.entries(snap?.theatres||{}).filter(([,t])=>Number(t.prev)&&Number(t.prev)!==Number(t.level)&&Date.parse(t.changedAt)>0)
-    .sort((a,b)=>Date.parse(b[1].changedAt)-Date.parse(a[1].changedAt))[0];
-  return moved?{title:thName(moved[0])+" risk level",before:String(moved[1].prev),after:String(moved[1].level),at:Date.parse(moved[1].changedAt),href:"#theatres/"+moved[0]}:null;
-}
 function renderTodayStrip(){
-  const lights=$("tsLights"),brent=$("tsBrent"),change=$("tsChange"),strip=$("todayStrip");if(!lights||!brent||!change)return;
+  const lights=$("tsLights"),brent=$("tsBrent"),strip=$("todayStrip");if(!lights||!brent)return;
   const have=Boolean(snap?.theatres),snapAsOf=snap?.updated||snap?.asOf,snapStale=have&&window.MenaProv?.stale("snapshot",snapAsOf)==="dated";
   const set=(el,html)=>{if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}};
   const movedRecently=id=>{const t=lvl(id),prev=Number(t.prev)||0,days=daysSince(t.changedAt||levelNotes?.[id]?.since);return have&&((prev&&prev!==lv(id)&&(days==null||days<=7))||(days!=null&&days<1))};
@@ -4027,9 +3935,6 @@ function renderTodayStrip(){
   const ref=r?`EIA spot ${r.text}, ${fmtD(r.date)}`:"";
   set(brent,fut?`<button type="button" class="ts-btn" data-kpi="brent" title="${esc(`Yahoo Finance, delayed, ${fut.stamp}${ref?". "+ref+" (EIA via FRED)":""}`)}"><span class="ts-k">Brent futures</span> <b>$${fut.value.toFixed(2)}</b>${fut.move?` <span class="ts-move" data-move="${fut.dir}">${esc(fut.move)}</span>`:""} <small>${esc(fut.clock)} · delayed</small>${ref?`<small class="ts-ref sr-only">${esc(ref)}</small>`:""}<span class="sr-only"> per barrel${fut.move?", "+esc(fut.moveWords)+" on the session":""}, Yahoo Finance, delayed. Open chart.</span></button>${brentStale?' <span class="ts-stale" role="status">Last available</span>':""}`
     :`<button type="button" class="ts-btn" data-kpi="brent"><span class="ts-k">Brent spot</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small><span class="sr-only"> per barrel. Open chart.</span></button>${brentStale?' <span class="ts-stale" role="status">Out of date</span>':""}`);
-  const c=lastMaterialChange(),loaded=changeFeed!=null;
-  const none=changeFeed?.reviewedAt?"None since your last review":"None in the last 24 hours";
-  set(change,`<span class="ts-k">Last material change</span> ${c?`<a href="${esc(c.href||"#overview/changes")}">${esc(c.title)}</a>${c.before||c.after?` <b>${esc(c.before)}${c.before?" → ":""}${esc(c.after)}</b>`:""} <small>${esc(agoT(new Date(c.at).toISOString()))}</small>`:`<span class="ts-v">${loaded?none:"–"}</span>`}`);
   if(strip)strip.dataset.stale=snapStale||brentStale?"dated":"fresh";
 }
 /* The brief's three developments. Today's other sections leave these out, so no headline is shown twice. */
@@ -4116,8 +4021,8 @@ function renderGulf60(){
     const update=event?window.MenaNewsEvidence.eventUpdates(items,event,{title:row.title})[0]:null;
     const implication=update&&approvedNews(update)?newsUpdate(update,true):"";
     return `<li class="g60-dev${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(row.theatre||"")}">
-      <div class="g60-k">${esc([placeOf(row),topicLabel(row.tag)].filter(Boolean).join(" · "))}${gulfEffect(row)}</div>
-      <h3 class="g60-head"><span class="lv g60-lv" style="background:${RC[n]};color:${RI[n]}" title="${esc(`Level ${n}: ${RN[n]}`)}" aria-label="Level ${n}">${n}</span><span class="g60-chg g60-chg-${esc(change.toLowerCase())}">${esc(change)}</span><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
+      <div class="g60-k"><span class="lv g60-lv" style="background:${RC[n]};color:${RI[n]}" title="${esc(`Level ${n}: ${RN[n]}`)}" aria-label="Level ${n}">${n}</span>${esc(placeOf(row))}<span class="g60-chg g60-chg-${esc(change.toLowerCase())}">${esc(change)}</span></div>
+      <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}${whenTag(row.first,row.last)}</div>
       ${nextCheck(row)}
       ${implication?`<details class="gulf-update"><summary>Source update</summary>${implication}</details>`:""}${pin}
@@ -4143,7 +4048,6 @@ function updateTabTitle(){
   document.title=(todayChanges?"("+todayChanges+") ":"")+name+" · MENA Monitor";
 }
 document.addEventListener("mena:changes",e=>{
-  changeFeed=e.detail||null;
   const n=Number(e.detail?.count);todayChanges=isFinite(n)?n:null;badges.changes=todayChanges||0;renderNav();stampSoon();
   updateTabTitle();
 });
@@ -4250,7 +4154,7 @@ window.MenaTheatreGuides.start({esc,safeUrl,copyText,store,getJson:window.menaSi
   canUseSource:(source,guide,id)=>Boolean(safeUrl(source.url))&&
     (!siteFeed?.curatedOnly||Boolean(siteFeed.guideWithdrawals)&&!arr(siteFeed.guideWithdrawals[guide]).includes(id)),
 });
-applyPreset();renderKw();renderNav();route();renderLayers();renderSevStrip();renderTheatres();renderC();renderS();renderTape();renderNews();renderResearch();renderTV();renderReview();
+applyPreset();renderKw();renderNav();route();renderLayers();renderTheatres();renderC();renderS();renderTape();renderNews();renderResearch();renderTV();renderReview();
 const browserDownloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
 use("downloads").then(d=>{downloads=d||browserDownloads});
 use("desktop").then(async d=>{desktop=d;if(d?.permissions?.state){try{const ps=await d.permissions.state();notifyOk=ps.notifications==="granted";if(ps["full-access"]==="granted")findBrowser().then(renderTV)}catch(e){}}if(!d?.childProcess&&d?.install){try{if((await d.install.state())==="available")$("installBox").hidden=false}catch(e){}}renderTV();renderAlerts()});

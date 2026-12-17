@@ -59,7 +59,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       return {
         mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
         g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
-        pulseTop: top('#todayPulse'), mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
+        stripTop: top('#todayStrip'), mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
         left: document.querySelector('.today-briefing').getBoundingClientRect().left,
         mapLeft: document.querySelector('.today-map').getBoundingClientRect().left,
         links: links.map(link => link.getAttribute('href')), ih: innerHeight,
@@ -75,10 +75,11 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.nextTop && T.nextTop < T.leadTop, `${name}: the Gulf in 60 seconds opens the page above the fold, then upcoming decisions, then the remaining stories`);
+    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.leadTop && T.leadTop < T.nextTop, `${name}: the Gulf in 60 seconds opens the page above the fold, then more reporting before upcoming decisions`);
+    check(await page.locator(".g60-dev").evaluateAll(rows => rows.every(row => !row.querySelector(".g60-pin") || row.querySelector(".g60-pin").getBoundingClientRect().bottom <= row.querySelector("h3").getBoundingClientRect().top)), name + " map actions clear of headlines");
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
     check(Number.isFinite(T.mapTop) && T.mapTop < T.leadTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
-    check(T.pulseTop > T.mapBottom, `${name}: lead and map precede the theatre summary`);
+    check(T.stripTop > T.mapBottom, `${name}: lead and map precede the theatre summary`);
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);

@@ -464,10 +464,10 @@ html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-s
 html.term :is(.impl-ind, .impl-mkt, button.market-name, td, label) { font-size: var(--fs-md); }
 html.term button.market-name { font-weight: var(--fw-bold); }
 html.term :is(.view, .desk-dialog, .event-paper) time { font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums lining-nums; }
-html.term :is(.rrow, .rrow span, .rrow b, .lvw strong, .chn span, .ev-sev, .flag, .watch-observed, .ts, .ts b, .chg-age, .chg-type, .tv-src, .key span, .dmore summary, .deskv b, .dis2, .today-context, .today-context-label, .sig, .sig span, .pbar div, a.more) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
-html.term :is(.rrow b, .lvw strong, .deskv b, .ts b, .sev-t b, .sev-sum b) { font-weight: var(--fw-bold); }
+html.term :is(.rrow, .rrow span, .rrow b, .chn span, .ev-sev, .flag, .watch-observed, .ts, .ts b, .chg-age, .chg-type, .tv-src, .key span, .dmore summary, .deskv b, .dis2, .today-context, .today-context-label, .sig, .sig span, .pbar div, a.more) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+html.term :is(.rrow b, .deskv b, .ts b) { font-weight: var(--fw-bold); }
 html.term :is(.chn span, .ev-sev, .flag, .chg-type, .watch-observed) { font-size: var(--fs-xs); }
-html.term :is(.dis2, .sev-t b, .today-context, .state b, .thr b) { font-size: var(--fs-md); }
+html.term :is(.dis2, .today-context, .state b, .thr b) { font-size: var(--fs-md); }
 html.term :is(.today-story h3 a, h3 a) { font-size: inherit; font-weight: inherit; }
 /* events.js injects an ID-scoped monospace rule for .ev-age; !important is the only way to retire it from here. */
 html.term :is(.ev-age, .ev-sev, .ev-cc, .ev-mix, .ev-g, .ev-meta, .ev-meta *) { font-family: var(--font-data) !important; font-variant-numeric: tabular-nums lining-nums !important; }
@@ -531,7 +531,7 @@ html.term .tier.on i { color: light-dark(#fff, #04150e); }
 html.term .ml-age.ml-warn { color: light-dark(#8a4b00, #ffa726); }
 
 /* ---------- Pass 2 (package A): one disclosure style ----------
-   Native marker hidden everywhere; a right-aligned + / − marks every collapsible bar. Rules that already draw it (dcard, sev-strip, today-desk,
+   Native marker hidden everywhere; a right-aligned + / − marks every collapsible bar. Rules that already draw it (dcard, today-desk,
    sit-*, event-evidence/context) are left alone so there is never a second marker. */
 html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary {
   list-style: none; display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
@@ -549,7 +549,5 @@ html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-m
 /* Scenario cards: a likelihood word ("Roughly even chance") reads as a label, not a figure, so it stays one line at a smaller size. */
 html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }
 /* Theatre risk levels: the count is a number of theatres, with its unit beside it. */
-.pulse-stack .pulse-n { white-space: nowrap; }
-.pulse-stack .pulse-n small { color: var(--mute); font-size: var(--fs-sm, 12px); font-weight: 400; }
 /* Coming up: when the scenario trigger is the earliest date, it leads the list, ruled off below instead of above. */
 .trigger-first > .today-trigger { border-top: 0; border-bottom: 1px solid var(--line); }

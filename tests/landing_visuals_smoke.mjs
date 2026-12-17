@@ -14,7 +14,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   fs.mkdirSync(OUT, { recursive: true });
   const desk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/desk.json'), 'utf8'));
   const published = Object.fromEntries(Object.entries(desk.cols.snapshot[0][1].theatres).map(([k, v]) => [k, v.level]));
-  const shadow = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/theatre-levels.json'), 'utf8')).theatres || {};
   const feed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/feed.json'), 'utf8'));
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
@@ -33,25 +32,16 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.clock.setFixedTime(new Date(+new Date(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor();
-    await page.locator('#pulseStack:not([aria-busy]) li').first().waitFor();
-    const counts = levels => [5, 4, 3, 2].map(level => Object.values(levels).filter(n => n === level).length);
-    const P = await page.locator('#pulseStack li').evaluateAll(cells => cells.map(cell => ({
-      level: Number(cell.dataset.level),
-      name: cell.querySelector('span')?.textContent,
-      count: Number(cell.querySelector('b')?.textContent),
-      unit: cell.querySelector('.pulse-n small')?.textContent,
-    })));
-    check(P.every(cell => cell.unit === (cell.count === 1 ? 'theatre' : 'theatres')), `${name}: each risk-level count says it counts theatres`);
-    check(P.map(cell => cell.name).join('|') === 'Active conflict|High|Elevated|Watch', `${name}: four labelled theatre risk levels`);
-    check(P.map(cell => cell.count).join() === counts(published).join(), `${name}: counts match published snapshot levels`);
-    const shadowLevels = Object.fromEntries(Object.entries(published).map(([id, level]) => [id, shadow[id]?.level ?? level]));
-    check(counts(shadowLevels).join() === counts(published).join() || P.map(cell => cell.count).join() !== counts(shadowLevels).join(), `${name}: the automated comparison does not replace published levels`);
-    check(await page.getByRole('link', {name:'All theatres', exact:true}).first().getAttribute('href') === '#theatres', `${name}: full theatre detail still linked`);
+    check(await page.locator('#gulf60 a[href="#wires"]').isVisible(), name + ' direct News entry');
+    check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
     // polish: intro, trust, no shift of order
     check(await page.locator('.today-about').count() === 1 && /Risk levels, scenarios and markets for the Gulf and wider MENA\./.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
     if (!mobile) check(await page.locator('.today-about a[href="#brief"]').isVisible(), `${name}: call to action visible`);
     const foot = (await page.locator('footer.terminal-foot').textContent()).replace(/\s+/g, ' ').trim();
     check(await page.locator('#todayTrust').count() === 0 && /^For information only\. Public sources; not investment advice or credit ratings\./.test(foot), `${name}: no trust line; footnote carries the disclaimer (${foot})`);
+    await page.click('#todayDesk > summary');
+    check(await page.locator('#todayGrid').isVisible(), name + ' timelines open first');
+    await page.click('[aria-controls="deskMarkets"]');
     // 3. markets
     await page.locator('#todayMk').scrollIntoViewIfNeeded();
     await page.locator('#todayMk button.mk-tile').first().waitFor();
@@ -65,6 +55,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(M.filter(t => t.spark).length === 3 && M.filter(t => !t.spark).map(t => t.id).sort().join() === 'hormuz,strikes', `${name}: sparklines only where 3 or more readings exist (${M.filter(t => t.spark).map(t => t.id)})`);
     check(M.every(t => t.color === t.ink), `${name}: price change uses neutral ink, not green or red`);
     // 4. scenarios
+    await page.click('[aria-controls="deskScenarios"]');
     await page.locator('#scMini .scm').first().waitFor();
     const S = await page.evaluate(() => ({ rows: document.querySelectorAll('#scMini .plegend > div').length, wep: [...document.querySelectorAll('#scMini .wep')].map(e => e.textContent), pct: [...document.querySelectorAll('#scMini .pp-pct')].map(e => e.textContent), vis: [...document.querySelectorAll('#scMini .wep')].every(e => e.offsetParent !== null), drift: document.querySelectorAll('#scMini .drift').length, barText: [...document.querySelectorAll('#scMini .pbar div')].map(e => e.textContent).join('') }));
     check(S.rows >= 6 && S.vis && S.wep.every(w => /chance|likely|certain|Unlikely/i.test(w)), `${name}: scenario rows show ICD 203 words (${S.wep.slice(0, 3)})`);
@@ -92,10 +83,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 7 days shows no past start dates (${tn.join(', ')})`);
     // P2
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
-    await page.evaluate(() => { document.getElementById('todayDesk').open = true; });
-    await page.locator('#todayVolume').scrollIntoViewIfNeeded();
-    await page.locator('#volMount .vol-row').first().waitFor();
-    check(await page.locator('#volMount .vol-row svg').count() >= 3 && /Coverage, not severity/.test(await page.locator('#todayVolume').textContent()), `${name}: 72-hour volume small multiples rendered and captioned`);
+    await page.click('[aria-controls="todayGrid"]');
+    await page.locator('#todayGrid').scrollIntoViewIfNeeded();
+    check(await page.locator('#todayGrid').isVisible() && !(await page.locator('#todayVolume, #sevStrip').count()), `${name}: desk opens on timelines without duplicate theatre panels`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
     await page.goto(BASE + '#scenarios'); 
@@ -115,8 +105,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#tsLights :is(a.ts-light, a.ts-still)').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
-    await page.locator('#todayMk').scrollIntoViewIfNeeded();
-    await page.locator('#todayMk [data-kpi] .num').first().waitFor();
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
     const brentText = '$' + obsValue.toFixed(2);
@@ -132,7 +120,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
         lights: [...document.querySelectorAll('#tsLights :is(a.ts-light, a.ts-still)')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
         brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
-        change: document.getElementById('tsChange').textContent.replace(/\s+/g, ' ').trim(),
         brentCount: document.querySelectorAll('[data-view="overview"] [data-kpi="brent"]').length,
         brentInTape: !!document.querySelector('#regionalTape > #tsBrent [data-kpi="brent"]') && document.querySelector('#regionalTape').firstElementChild?.id === 'tsBrent',
         tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
@@ -151,7 +138,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
     const liveQuote = Number.isFinite(bz?.price) && Date.now() - bz.at * 1000 < 4 * 864e5;
     check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /EIA spot/.test(ST.brent) : /EIA via FRED/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
-    check(/Last material change/.test(ST.change) && !ST.em, `${name}: strip has one last-material-change line (${ST.change})`);
     check(ST.brentInTape, `${name}: Brent leads Today's top strip of indicators`);
     const brentGap = await page.evaluate(() => {
       const button = document.querySelector('#tsBrent [data-kpi="brent"]');

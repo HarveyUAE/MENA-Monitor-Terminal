@@ -13,10 +13,13 @@ try{
     await page.waitForSelector('#g60List h3 a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     await page.click('#todayDesk > summary');
-    for(const id of ['todayVolume','todayGrid','sevStrip','myPanels']){
+    assert.equal(await page.locator('#deskSwitch button').count(),4);
+    assert.equal(await page.locator('#deskSwitch [aria-pressed=true]').getAttribute('aria-controls'),'todayGrid');
+    assert.ok(await page.locator('#todayGrid').isVisible());
+    for(const id of ['deskMarkets','deskScenarios','myPanels','todayGrid','myPanels']){
       await page.click('#deskSwitch [aria-controls="'+id+'"]');
       await page.waitForSelector('#'+id);
-      assert.equal(await page.locator('#todayDesk :is(#todayVolume,#todayGrid,#sevStrip,#myPanels):visible').count(),1);
+      assert.equal(await page.locator('#todayDesk :is(#todayGrid,#deskMarkets,#deskScenarios,#myPanels):visible').count(),1);
       await page.locator('#todayDesk').evaluate(d=>d.scrollIntoView());
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       if(process.env.DESK_SHOTS)await page.screenshot({path:'/tmp/'+id+width+'.png'});
