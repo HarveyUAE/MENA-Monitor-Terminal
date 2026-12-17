@@ -51,7 +51,7 @@ The News smokes never read the day's data. `tests/lib/news_fixtures.mjs` (`route
 - `news_a11y_smoke.mjs`: axe-core (vendored under `vendor/axe-core/`, MPL-2.0, test use only) with 0 serious or critical issues on Stories, the overflow menu, the reader, Wire and Today, dark and light, at 1440, 390 and 320, plus keyboard and ARIA assertions.
 - `wire_clusters.test.mjs`: unit tests for `wire-clusters.js`.
 
-Set `SMOKE_CPU_THROTTLE=4` to run any of these with the CPU throttled four times (`Emulation.setCPUThrottlingRate`), which exposes timing races. `robustness_smoke.mjs` also asserts the performance budget: repaint median under 25 ms for 20 or more cards, first story card within 4.5 s at 390 px with 4x throttle, and layout shift under 0.1 on Markets.
+Set `SMOKE_CPU_THROTTLE=4` to run any of these with the CPU throttled four times (`Emulation.setCPUThrottlingRate`), which exposes timing races. `robustness_smoke.mjs` also asserts the performance budget: repaint median under 35 ms for 20 or more cards, first story card within 4.5 s at 390 px with 4x throttle, and layout shift under 0.1 on Markets.
 
 After editing any script or stylesheet, run `python3 scripts/bump_asset_versions.py` to refresh the `?v=` tags in `index.html` (`--check` lists stale ones; a pytest guards it).
 
