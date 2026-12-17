@@ -11,7 +11,7 @@ For each story (rows sharing an eventKey) this module picks, in order:
 
 1. ``publisher``: the cleanest description any report in the story carries in its own feed;
 2. ``article``: the description the publisher puts on its article page for link previews (og:description,
-   twitter:description or the meta description), fetched for a bounded number of stories per run and cached;
+   twitter:description or the meta description), or a short opening paragraph under a matching headline, fetched for a bounded number of stories per run and cached;
 
 and leaves the story out when neither exists, so the page can say plainly that no summary is available.
 ``attach`` then writes one summary per event into feed.json (events[].summary) with this precedence: an
@@ -153,6 +153,26 @@ def page_description(page):
     return ""
 
 
+def article_excerpt(page, title):
+    """Use a short, complete publisher lede only under the exact report headline."""
+    body = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", "", page[:1_000_000],
+                  flags=re.I | re.S)
+    heading = re.search(r"<h1\b[^>]*>(.*?)</h1\s*>", body, re.I | re.S)
+    if not title or not heading or plain(heading[1]).casefold() != plain(title).casefold():
+        return ""
+    # Never search deeper into the story for a convenient matching paragraph.
+    for match in re.finditer(r"<p\b[^>]*>(.*?)</p\s*>", body[heading.end():][:80_000], re.I | re.S):
+        paragraph = plain(match[1])
+        if len(paragraph) < MIN_CHARS:
+            continue
+        if len(paragraph) > MAX_CHARS or not re.search(r"""[.!?]["'”’]?$""", paragraph):
+            return ""
+        text = clean_lede(paragraph, title)
+        overlap = (alignment_terms(text) & alignment_terms(title)) - GENERIC
+        return text if len(overlap) >= 2 and not text.endswith("…") else ""
+    return ""
+
+
 def publisher(row):
     return re.sub(r"\s*\(via Google News\)\s*$", "", str(row.get("source") or ""), flags=re.I).strip()
 
@@ -222,6 +242,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
     cache = dict(((previous or {}).get("pages") or {}) if (previous or {}).get("version") == VERSION else {})
     out, pending = {}, []
     groups = stories(items, feed.get("events"))
+    listed = {e.get("key") for e in feed.get("events") or ()}
     for key, (lead_title, rows) in groups.items():
         titles = {lead_title, *(row.get("title") for row in rows)}
         ordered = sorted(rows, key=lambda row: rank(row, lead_title))
@@ -249,11 +270,13 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             url = resolved_url(row, google)
             seen = cache.get(url)
             tried = parse_time((seen or {}).get("at")) if (seen or {}).get("title") == row.get("title", "") else None
-            if fetchable(url) and not (seen and tried and now - tried < RETRY_AFTER):
+            # Give listed stories another chance after a temporary publisher failure.
+            retry = timedelta(hours=1) if key in listed else RETRY_AFTER
+            if fetchable(url) and not (seen and tried and now - tried < retry):
                 pending.append((key, row, url))
                 break
-    # Bounded page reads: newest stories first, one page per story, a few pages per site, within a time budget.
-    pending.sort(key=lambda job: str(job[1].get("t") or ""), reverse=True)
+    # Bounded page reads: listed stories first, newest within each group, one page per story, a few pages per site, within a time budget.
+    pending.sort(key=lambda job: (job[0] in listed, str(job[1].get("t") or "")), reverse=True)
     hosts, chosen_jobs = {}, []
     for job in pending:
         host = (urlsplit(job[2]).hostname or "").lower()
@@ -268,7 +291,15 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
         if clock() > deadline:  # not started in time: not marked as tried, so the next run reads it
             return job, None
         try:
-            return job, page_description(fetch(job[2]))
+            key, row, url = job
+            page = fetch(url)
+            description = page_description(page)
+            title = row.get("title", "")
+            cleaned = clean_lede(description, title)
+            lead, members = groups[key]
+            if cleaned and aligned(cleaned, title, [lead, *(m.get("title") for m in members)]):
+                return job, description
+            return job, article_excerpt(page, title)
         except Exception:      # a page that cannot be read leaves the story without a summary
             return job, ""
     if pending:

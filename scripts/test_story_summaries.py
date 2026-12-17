@@ -205,3 +205,31 @@ def test_replaced_headline_does_not_reuse_article_text():
     calls = []
     later = s.build(feed, first, fetch=lambda u: calls.append(u) or "", now=NOW + timedelta(minutes=10))
     assert calls == [url] and not later["stories"]
+
+
+def test_matching_article_lede_replaces_repeated_headline_and_is_cached():
+    title = "Oman opens border crossing with Saudi Arabia"
+    text = "Oman and Saudi Arabia opened a second border crossing on Sunday to ease freight traffic between the two."
+    feed = {"items": [row(title, "https://example.com/a")], "events": [{"key": "k1"}]}
+    html = page(title) + f"<h1>{title}</h1><p>By staff</p><p>{text}</p>"
+    doc = s.build(feed, fetch=lambda url: html, now=NOW)
+    assert doc["stories"]["k1"]["text"] == text
+    assert s.build(feed, doc, fetch=no_fetch, now=NOW)["stories"] == doc["stories"]
+    assert not s.article_excerpt(html, "Oman shuts border crossing with Saudi Arabia")
+    assert not s.article_excerpt(f"<script>{html}</script>", title)
+    assert not s.article_excerpt(html.replace(text, text[:-1] + "..."), title)
+    unrelated = "Foreign ministers met on Tuesday to review new travel rules for visitors from Oman."
+    assert not s.article_excerpt(html.replace(text, unrelated) + f"<p>{text}</p>", title)
+
+
+def test_listed_story_gets_priority_and_earlier_retry_within_budget():
+    feed = {"items": [row("Oman opens border crossing", "https://example.com/old", t="2026-12-14T07:00:00Z"),
+                      row("Qatar expands exports", "https://example.com/new", key="other")],
+            "events": [{"key": "k1"}]}
+    first = s.build(feed, fetch=lambda url: "", now=NOW)
+    calls = []
+    s.build(feed, first, fetch=lambda url: calls.append(url) or "", now=NOW + timedelta(hours=1), limit=1)
+    assert calls == ["https://example.com/old"]
+    calls.clear()
+    s.build(feed, fetch=lambda url: calls.append(url) or "", now=NOW, limit=1)
+    assert calls == ["https://example.com/old"]
