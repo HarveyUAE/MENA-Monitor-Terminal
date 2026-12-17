@@ -248,7 +248,7 @@
       el.setAttribute("role", "dialog");
       el.setAttribute("aria-labelledby", "storyReaderTitle");
       el.tabIndex = -1;
-      el.innerHTML = '<header class="rd-head"><div class="rd-head-row"><p class="rd-scope" id="storyReaderScope"></p>'
+      el.innerHTML = '<header class="rd-head"><span class="rd-grab" aria-hidden="true"></span><div class="rd-head-row"><p class="rd-scope" id="storyReaderScope"></p>'
         + '<div class="rd-head-actions"><button type="button" class="btn sm" data-rd-step="-1" aria-label="Previous story">\u2039</button>'
         + '<button type="button" class="btn sm" data-rd-step="1" aria-label="Next story">\u203a</button>'
         + '<button type="button" class="btn sm" id="storyReaderClose" aria-label="Close story reader">Close</button></div></div>'
@@ -267,6 +267,24 @@
         else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
       });
       el.querySelector("#storyReaderClose").addEventListener("click", () => { if (onClose) onClose(); });
+      /* Phone sheet: drag the header down to dismiss (the Close button and Esc stay the keyboard routes). */
+      const head = el.querySelector(".rd-head");
+      let startY = null, dy = 0;
+      head.addEventListener("touchstart", (e) => { startY = isSheet() && e.touches.length === 1 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+      head.addEventListener("touchmove", (e) => {
+        if (startY === null) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        el.style.transform = dy ? `translateY(${dy}px)` : "";
+      }, { passive: true });
+      const release = () => {
+        if (startY === null) return;
+        const close = dy > 90;
+        startY = null; dy = 0;
+        el.style.transform = "";
+        if (close && onClose) onClose();
+      };
+      head.addEventListener("touchend", release);
+      head.addEventListener("touchcancel", release);
       return el;
     }
     /* Below 1200 px the reader is a full-screen sheet: modal, background inert, focus trapped. */

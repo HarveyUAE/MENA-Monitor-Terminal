@@ -207,6 +207,15 @@
     }
     /* Repaints the News list and its controls. It never touches the Today panels: index.html does that when data changes. */
     function render({ reset = false } = {}) {
+      const t0 = performance.now();
+      try { paint({ reset }); } finally {
+        /* One sample per repaint (kept to the last 40), read by tests/robustness_smoke.mjs: budget 16 ms for a 60-story page. */
+        const log = (window.menaPerf = window.menaPerf || { render: [] }).render;
+        log.push({ ms: performance.now() - t0, cards: feed.querySelectorAll(":scope > .sc").length });
+        if (log.length > 40) log.shift();
+      }
+    }
+    function paint({ reset = false } = {}) {
       if (reset) cap = pageSize();
       syncFilters();
       const live = headline, news = env.getNews();
@@ -245,7 +254,11 @@
         }).join("") + moreRow;
       } else body = withDivider(shown.map(c => [c, env.card(c, "row")])) + moreRow;
       const opened = reset ? new Set() : new Set([...feed.querySelectorAll("details[open]")].map(d => d.closest("li")?.dataset.newsKey));
-      terminalFlow.updateList(feed, cl.length ? body : `<li class="empty">${model.empty}</li>`, { reset });
+      /* Signal's hidden stories are counted at the foot of the list, so the filter never hides material silently. */
+      const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length
+        ? `<li class="sc-hidden-note"><span>Signal hides ${model.hiddenBySignal} lower-severity ${model.hiddenBySignal === 1 ? "story" : "stories"}.</span> <button type="button" class="btn sm" data-empty-act="triage-all">Show them</button></li>` : "";
+      const emptyRow = `<li class="empty"><span>${esc(model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
+      terminalFlow.updateList(feed, cl.length ? body + hiddenNote : emptyRow, { reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(d.closest("li")?.dataset.newsKey);
       semantics(cl.length > shown.length || !!feed.querySelector(".sl-more"));
@@ -272,7 +285,21 @@
       const cards = cardList();
       feed.setAttribute("role", "feed");
       feed.setAttribute("aria-busy", "false");
-      for (const li of feed.children) if (!li.classList.contains("sc")) li.setAttribute("role", li.classList.contains("sc-divider") ? "separator" : "presentation");
+      /* A feed owns only articles: storyline headings, "show more" rows and notes are articles named by their own text; the divider is
+         visual only and its words travel as hidden text on the card that follows it (axe: aria-required-children). */
+      for (const li of feed.children) {
+        if (li.classList.contains("sc")) continue;
+        if (li.classList.contains("sc-divider")) {
+          li.setAttribute("aria-hidden", "true");
+          li.removeAttribute("role");
+          const next = li.nextElementSibling, h = next && next.querySelector(".sc-h");
+          if (h && !h.querySelector(":scope > .sc-divsr")) h.insertAdjacentHTML("afterbegin", '<span class="sr sc-divsr">Earlier than your last visit. </span>');
+          continue;
+        }
+        li.setAttribute("role", "article");
+        const name = li.querySelector("h3") || li;
+        if (!li.hasAttribute("aria-label")) li.setAttribute("aria-label", (name.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120));
+      }
       cards.forEach((c, i) => {
         c.setAttribute("role", "article");
         c.setAttribute("aria-posinset", String(i + 1));
@@ -310,7 +337,7 @@
       if (markBtn) {
         const n = unreadVisible().length;
         markBtn.disabled = !n;
-        markBtn.setAttribute("aria-label", n ? `Mark ${n} visible ${n === 1 ? "story" : "stories"} as read` : "No unread stories visible");
+        markBtn.setAttribute("aria-label", n ? `Mark visible read: ${n} unread ${n === 1 ? "story" : "stories"}` : "Mark visible read: no unread stories in view");
       }
     }
     /* Unread Signal stories: the number on the News tab. Cached per wire and read-set so a repaint does not recluster. */
@@ -394,6 +421,12 @@
       current?.focus({ preventScroll: true });
       current?.scrollIntoView({ block: "nearest", inline: "nearest" });
       if (feed.getBoundingClientRect().top < 50) feed.scrollIntoView({ block: "start" });
+    });
+    feed.addEventListener("click", e => {
+      const act = e.target.closest("[data-empty-act]");
+      if (!act) return;
+      if (act.dataset.emptyAct === "triage-all") apply({ triage: "all" });
+      else apply({ ...NS.defaultState(), triage: state.triage === "saved" ? "signal" : state.triage === "unread" ? "unread" : "signal" });
     });
     $("nTriage").addEventListener("click", e => {
       const tr = e.target.closest("[data-triage]");
@@ -533,6 +566,13 @@
     // Tabbing or clicking into a story selects it, so j, k, s and m continue from where you are.
     feed.addEventListener("focusin", e => { const c = e.target.closest && e.target.closest(".sc"); if (c && c.parentElement === feed && c.dataset.newsKey !== selKey) select(c, { focus: false }); });
     $("nMarkRead")?.addEventListener("click", markVisibleRead);
+    /* The "more" menu holds the two secondary actions (mark visible read, saved searches): Esc, an outside click or choosing an action closes it. */
+    const more = $("nMore");
+    if (more) {
+      more.addEventListener("keydown", e => { if (e.key === "Escape" && more.open) { e.preventDefault(); e.stopPropagation(); more.open = false; more.querySelector("summary").focus(); } });
+      document.addEventListener("click", e => { if (more.open && !e.composedPath().includes(more)) more.open = false; });
+      more.addEventListener("click", e => { if (e.target.closest("#nMarkRead, .news-search-open")) more.open = false; });
+    }
 
     /* ---------- saved searches ---------- */
     const SS = () => window.MenaSavedSearches, WL = () => window.MenaWatchlist;

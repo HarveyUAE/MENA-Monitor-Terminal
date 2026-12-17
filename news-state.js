@@ -164,7 +164,9 @@
     const L = state.theatre === "all" ? pool : rows.flatMap(c => c.items);
     let cl = rows.filter(c => !state.primaryOnly || deps.eventPrimaryRecords(c).length);
     const updated = c => Math.max(...c.items.map(x => Date.parse(x.t) || 0));
+    const beforeSignal = cl.length;
     if (signalOn) cl = SL.signal(cl);
+    const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
     if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
     const groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
@@ -188,12 +190,19 @@
       text: news.length ? `${stories(cl.length)} from ${reports(L.length)}` : "",
       title: "Reports about the same development are grouped into one story" + (signalOn ? "; Signal hides lower-severity stories." : "."),
     };
-    const empty = state.multi ? "No stories carried by several independent outlets match. Choose Any evidence to see the rest."
-      : state.triage === "saved" ? "No saved stories match these filters."
-      : news.length ? (state.primaryOnly ? "No stories with a linked primary record match these filters."
-        : signalOn ? "No material stories match. Choose All to see every report." : "No stories match the current filters.")
-      : "The wire fills at the next refresh.";
-    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty, theatreRows: allRows, eventTheatre,
+    /* An empty list says why it is empty and offers the one change that fills it. action: what the button does. */
+    const nFilters = activeCount({ ...state, triage: "signal" });
+    let empty, emptyAction = null;
+    if (!news.length) empty = "The wire fills at the next refresh. Stories appear here as soon as outlets publish.";
+    else if (state.triage === "saved") empty = "No saved stories match these filters. Save a story with its star or the s key.";
+    else if (signalOn && hiddenBySignal > 0) {
+      empty = `Signal hides ${stories(hiddenBySignal)} of lower severity that match these filters.`;
+      emptyAction = { key: "triage-all", label: "Show them" };
+    } else if (state.multi) { empty = "No stories carried by several independent outlets match."; emptyAction = { key: "clear", label: "Any evidence" }; }
+    else if (state.primaryOnly) { empty = "No stories with a linked primary record match these filters."; emptyAction = { key: "clear", label: "Clear filters" }; }
+    else if (state.triage === "unread") { empty = "You have read every story that matches. New reports will show here as unread."; emptyAction = nFilters ? { key: "clear", label: "Clear filters" } : { key: "triage-all", label: "Show all stories" }; }
+    else { empty = "No stories match the current filters."; emptyAction = nFilters || q ? { key: "clear", label: "Clear filters" } : null; }
+    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty, emptyAction, hiddenBySignal, theatreRows: allRows, eventTheatre,
       withPublicRow: !!(groups && leadRows.length && unfiltered) };
   }
 

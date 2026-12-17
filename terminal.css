@@ -676,7 +676,7 @@ li.ts-stale { align-self: center; }
 .te-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .te-row a:hover { text-decoration: underline; }
 .te-meta { color: var(--mute); font-variant-numeric: tabular-nums lining-nums; }
-.nav-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--bad); color: light-dark(#fff, #1a0606); font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums; line-height: 16px; text-align: center; }
+.nav-count { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; inline-size: auto; min-inline-size: 18px; block-size: 18px; margin-inline-start: 4px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: light-dark(#fff, #1a0606); font: 600 11px/1 var(--font-data); font-variant-numeric: tabular-nums lining-nums; }
 .terminal-menu .my-pop { position: absolute; inset: calc(100% + 5px) 0 auto auto; z-index: 40; display: grid; min-width: 11rem; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius, 3px); box-shadow: 0 10px 28px #0003; }
 .my-pop a { padding: 7px 9px; color: var(--ink); text-decoration: none; border-radius: var(--radius, 3px); }
 .my-pop a:hover, .my-pop a[aria-current] { background: var(--panel2); color: var(--data); }
@@ -704,10 +704,16 @@ li.ts-stale { align-self: center; }
 html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 #eventCalendar .more-row { display: flex; align-items: center; gap: var(--sp-2, 8px); padding: var(--sp-2, 8px) var(--sp-3, 12px); list-style: none; }
 .market-basis + .market-basis { margin-block-start: 0; }
+/* The tape and the equity table fill in when the numbers arrive: hold the room they take (measured at 1440 and 390) so nothing below jumps. */
+[data-view="markets"] .market-tape { min-block-size: 93px; }
+[data-view="markets"] #marketIndices { min-block-size: 313px; }
+@media (max-width: 760px) { [data-view="markets"] .market-tape { min-block-size: 126px; } [data-view="markets"] #marketIndices { min-block-size: 385px; } }
 @media (max-width: 760px) {
   .view > .grid > .market-stack { grid-column: 1 / -1; }
   [data-view="markets"] .grid > .market-stack { order: 0; }
   .market-stack > .card { margin-block-end: 0; }
+  /* The two news panels fill in once the wire loads: on a phone they close the stack, below the fold, so nothing above them moves. */
+  .market-stack > :is(#marketInsights, #marketNews) { order: 9; }
 }
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm, 12px); color: var(--mute); }
 @media (max-width: 760px) {

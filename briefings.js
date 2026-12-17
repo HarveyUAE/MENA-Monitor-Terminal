@@ -504,6 +504,8 @@
       return allowedArchive(archive,curatedOnly,policy) && Array.isArray(archive.events) ? archive.events.flatMap(window.MenaEnglish.event) : [];
     }
     function closePanel() {
+      /* Close and hand focus back now, not after the history change settles: the opener must hold focus as soon as Esc is pressed. */
+      if (SR.panel.isOpen()) { SR.panel.hide(); SR.panel.returnFocus(document.querySelector('[data-view="wires"] h1')); }
       if (terminalFlow.storyReturn?.()) { history.back(); return; }
       const query = location.hash.split("?")[1];
       location.replace("#wires" + (query ? "?" + query : ""));
