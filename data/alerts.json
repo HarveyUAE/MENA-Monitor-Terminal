@@ -1,27 +1,43 @@
 {
- "generated": "2026-12-17T16:45:42Z",
+ "generated": "2026-12-17T17:00:45Z",
  "alerts": [
   {
-   "key": "e86688279d",
-   "eventId": "1927d66b08",
-   "title": "Four Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
-   "theatre": "levant",
+   "key": "c14c80936e",
+   "eventId": "c14c80936e",
+   "title": "India Joins Search for Missing Crew After Tanker Lilac Attack Off Djibouti",
+   "theatre": "horn",
    "tag": "Conflict",
    "countries": [
-    "SY",
+    "DJ",
+    "IN"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T16:40:10Z",
+   "updated": "2026-12-17T16:40:10Z",
+   "url": "https://gcaptain.com/india-joins-search-for-missing-crew-after-tanker-lilac-attack-off-djibouti/"
+  },
+  {
+   "key": "a8bc8da5c5",
+   "eventId": "9cac3d41b0",
+   "title": "Iran hits at least eight oil tankers in a day, sources say",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
     "IL",
-    "LB",
-    "SA",
-    "AE",
-    "IR"
+    "US",
+    "GB"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-16T12:00:00Z",
-   "updated": "2026-12-17T16:41:01Z",
-   "url": "https://news.un.org/feed/view/en/story/2026/12/1169017"
+   "label": "Shipping and energy",
+   "first": "2026-12-17T09:26:18Z",
+   "updated": "2026-12-17T16:37:34Z",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVmVrM0xNME1fSHk3QTB5VmhCTDBCWTBWbUJEdjNPc3l1NFluT21ZQXVaS1ZSYWlIdkctaXR4SXdzZHAyWUhvN3JqWlBsT1ZjbVZfWURfdEpkcmoyRWlWWjJpZE9qR3J1Ym9fcEwyVmNqSXFtd21KdWFteHR6eUx2N2RncWg3cmlnRm9VVnBxU1owTmVZS2JXa0NUQTZwQlZ3YVBhdw?oc=5"
   },
   {
    "key": "4ab8ba5295",
@@ -42,6 +58,28 @@
    "url": "https://www.jpost.com/middle-east/article-918584"
   },
   {
+   "key": "e86688279d",
+   "eventId": "1927d66b08",
+   "title": "Four Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "SY",
+    "IL",
+    "LB",
+    "SA",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-16T12:00:00Z",
+   "updated": "2026-12-17T16:35:17Z",
+   "url": "https://news.un.org/feed/view/en/story/2026/12/1169017"
+  },
+  {
    "key": "ea0177cb80",
    "eventId": "ea0177cb80",
    "title": "South Africa’s MTN admits Iran sanctions dealings",
@@ -60,26 +98,6 @@
    "url": "https://www.semafor.com/article/12/17/2026/south-africas-mtn-admits-iran-sanctions-dealings"
   },
   {
-   "key": "a8bc8da5c5",
-   "eventId": "9cac3d41b0",
-   "title": "Iran hits at least eight oil tankers in a day, sources say",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "GB",
-    "IL",
-    "US"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-17T09:26:18Z",
-   "updated": "2026-12-17T16:21:32Z",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVmVrM0xNME1fSHk3QTB5VmhCTDBCWTBWbUJEdjNPc3l1NFluT21ZQXVaS1ZSYWlIdkctaXR4SXdzZHAyWUhvN3JqWlBsT1ZjbVZfWURfdEpkcmoyRWlWWjJpZE9qR3J1Ym9fcEwyVmNqSXFtd21KdWFteHR6eUx2N2RncWg3cmlnRm9VVnBxU1owTmVZS2JXa0NUQTZwQlZ3YVBhdw?oc=5"
-  },
-  {
    "key": "cc8eeb8f15",
    "eventId": "cc8eeb8f15",
    "title": "UN Yemen envoy seeks Iran’s support to avert further escalation, revive peace talks",
@@ -96,6 +114,27 @@
    "first": "2026-12-17T16:20:13Z",
    "updated": "2026-12-17T16:20:13Z",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUGJId21QdzhZVnpra2h1aXdlaElHbUdOaHVlUDJfVzZ2ZmZKRXppeTJQSXMwOHZLOV9CREw5RUdsRksybUxkRjd4MnlONTZVVmtXeXhiRTBrZUk2QXlJVzVTc2FfU0ZjTXdWRVJXWXVxSVpPQktSVUUxTkh5WUhWVEVZZU9xdWMtUUFRTDFGVml2cDZYUW5URUlZNi1lREJ1TkVZTmhRUlNYX1hzczZ3cEZfZmx1eEJlMXRwNmFHcE1rSF9r?oc=5"
+  },
+  {
+   "key": "d5a8e52f26",
+   "eventId": "d5a8e52f26",
+   "title": "UAE residents’ update: Tanker attacks, Iran warning and economic impact of Middle East conflict",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "DJ",
+    "IR",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T16:18:59Z",
+   "updated": "2026-12-17T16:18:59Z",
+   "url": "https://gulfnews.com/world/mena/uae-residents-update-tanker-attacks-iran-warning-and-economic-impact-of-middle-east-conflict-1.500787780"
   },
   {
    "key": "1307852c53",
@@ -153,7 +192,7 @@
   {
    "key": "a081e74409",
    "eventId": "a081e74409",
-   "title": "Egypt, Board of Peace sign agreement to train new Palestinian police force for Gaza - report",
+   "title": "Egypt to train Israeli-vetted Palestinian police recruits for Gaza security force in BoP agreement",
    "theatre": "levant",
    "tag": "Markets",
    "countries": [
@@ -204,6 +243,24 @@
    "first": "2026-12-17T15:22:51Z",
    "updated": "2026-12-17T15:22:51Z",
    "url": "https://www.ft.com/content/d24b3dab-4e81-4000-acb9-06745fdebfae?syn-25a6b1a6=1"
+  },
+  {
+   "key": "2072e7865e",
+   "eventId": "2072e7865e",
+   "title": "Israel inks $5B missile deal with Germany in one of its biggest export agreements",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "DE",
+    "IL"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T15:19:49Z",
+   "updated": "2026-12-17T15:19:49Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/israel-inks-5b-missile-deal-germany-one-its-biggest-export-agreements"
   },
   {
    "key": "ccc157d903",
@@ -260,24 +317,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUjBPdmpZY082cE1VZ3FhWGJNZ2l4NXhtVjdJRFp6RXlzZHZ3bVYybWtaQml0TTNVWG9QR3hmZlppVU5fWmdQcnltMENjem9mSUZQb1IxMmgwU0k0RlBRUnlONTdvdldQSmJhaEhSbUZrVjRXZFQ2Z0diaHVxZlIweXdkeFQ0ZWFlaHJjQjYwTDJISG1oR1dPazRRUlpORTBmSzc4R1BuMEI?oc=5"
   },
   {
-   "key": "cf526d3235",
-   "eventId": "cf526d3235",
-   "title": "Germany could board uncooperative vessels in Russian shadow fleet crackdown, minister says",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "DE",
-    "RU"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T14:55:17Z",
-   "updated": "2026-12-17T14:55:17Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPaEFVVGlmRDhXUnZLYXFlZFJwYWdXZ1RQdG5VLTJ3MF9PejRaMzloSy01VGdCb05uRzVtQWRTNk9hRkRHSWVJc216MXhQUVJvcFpYZHZYYVpiWVUxVXVBU2t4YVJONVExV29qZHBzelFvUVgzNkxYOHdKekxNU2xpWnNfamoxcTl5SVZ0TXlzQmp0LVBiMDFBLXl3dXZtQVFCUkx1ZHR5Njgyb0VIMV94azRsVVYyeHlVYWs0MzV4ZHExZ3FrUElR?oc=5"
-  },
-  {
    "key": "db2efffac5",
    "eventId": "db2efffac5",
    "title": "Iran Says Two Tankers Hit Mines during Oil Transfers as Part of New Hormuz Management Phase",
@@ -330,60 +369,28 @@
    "url": "https://en.mehrnews.com/news/250187/Iran-may-launch-possible-to-break-blockade"
   },
   {
-   "key": "1a060f2aa0",
-   "eventId": "1a060f2aa0",
-   "title": "Oil tanker sunk, four crew missing after attack off Djibouti",
-   "theatre": "horn",
-   "tag": "Conflict",
+   "key": "22b7bb573f",
+   "eventId": "22b7bb573f",
+   "title": "Tankers Struck Off Iraq and Near Hormuz as Iran Accelerates Attacks",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "DJ",
+    "AE",
     "GB",
+    "IQ",
+    "IR",
     "SA"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-16T23:57:32Z",
-   "updated": "2026-12-17T11:53:16Z",
-   "url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss"
-  },
-  {
-   "key": "3f034f2c24",
-   "eventId": "3f034f2c24",
-   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-17T09:26:09Z",
+   "first": "2026-12-16T18:35:49Z",
    "updated": "2026-12-17T11:49:37Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
+   "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks"
   },
   {
-   "key": "d9cc7c2077",
-   "eventId": "d9cc7c2077",
-   "title": "Human Rights Watch Says Apparent Ethiopian Drone Strike Killed 14 in Tigray",
-   "theatre": "horn",
-   "tag": "Conflict",
-   "countries": [
-    "ET"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-17T10:36:35Z",
-   "updated": "2026-12-17T10:36:35Z",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0tdHFJSzk0VDh6SXo3QzRjYVQ0bktPTUJoaVZOSjUwWkc1UEhZLTlCNURxWnJBZWY2aE9FZkZfaFlBcjA4Sy11V0I2ZWE2akw3SUxqc3B4MmMtam5acDBqXzFXQ1lLdDhHZmpTdDFSWGFpYWhWTklYTlhR?oc=5"
-  },
-  {
-   "key": "c7567ca667",
+   "key": "756c180011",
    "eventId": "da39a2a7e8",
    "title": "Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
    "theatre": "redsea",
@@ -391,16 +398,16 @@
    "countries": [
     "SA",
     "YE",
-    "IR",
     "AE",
     "IL",
+    "IR",
     "LB"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-17T00:00:00Z",
+   "first": "2026-12-17T01:44:01Z",
    "updated": "2026-12-17T10:35:13Z",
    "url": "https://www.jpost.com/middle-east/article-918474"
   },
@@ -495,6 +502,24 @@
    "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia"
   },
   {
+   "key": "9a05383204",
+   "eventId": "9a05383204",
+   "title": "Saudi operated tanker sunk in attack off Djibouti",
+   "theatre": "horn",
+   "tag": "Conflict",
+   "countries": [
+    "DJ",
+    "SA"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T07:05:42Z",
+   "updated": "2026-12-17T07:05:42Z",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdU1EcGxfVWM4NmV2Smg2NDFQeFlucEFRQnVNRVY1ZFdRVTJYRGVVdC1jSE9zdmxnWnBmY21EYnpjeXIxTUExdTZzYkRsSzRFRFdKWERhQTFDM1FhMXdNMWFsekpoQ3JxNmF0WDNYTjkzdE10eWFKN1kyQ2hLYnkwMFIyVjREcl92WnVHdTJ2b2VzVk5FNUhz?oc=5"
+  },
+  {
    "key": "cd5556dc26",
    "eventId": "cd5556dc26",
    "title": "Oil prices extend gains on closure of Strait of Hormuz",
@@ -527,23 +552,6 @@
    "first": "2026-12-17T05:16:01Z",
    "updated": "2026-12-17T05:16:01Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video"
-  },
-  {
-   "key": "ba0901ab58",
-   "eventId": "ba0901ab58",
-   "title": "Report: 2 Oil Tankers Hit by Drones Near Iraq’s Basra Port, Third Targeted Further Offshore",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-16T14:36:11Z",
-   "updated": "2026-12-17T04:07:17Z",
-   "url": "https://english.aawsat.com/node/5353434"
   }
  ]
 }
