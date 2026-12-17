@@ -2,98 +2,91 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-16T21:22:07Z",
+ "generatedAt": "2026-12-17T06:26:40Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 1,
-  "differ": 1,
+  "agree": 2,
+  "differ": 0,
   "unreviewed": 0
  },
  "sets": {
   "iran": {
    "published": {
-    "base": 48,
-    "esc": 35,
-    "settle": 17
+    "base": 47,
+    "esc": 37,
+    "settle": 16
    },
    "proposed": {
-    "base": 48,
-    "esc": 35,
-    "settle": 17
+    "base": 47,
+    "esc": 37,
+    "settle": 16
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 48,
-     "note": "Bloomberg reports Iran broadened tanker attacks while regional oil flows remain robust. Maritime Executive and UKMTO report intermittent drone and tanker strikes, sustaining shipping restrictions without a broader campaign.",
+     "prob": 47,
+     "note": "Bloomberg reports Iran broadened tanker attacks but regional oil flows hold, while UKMTO confirmed a tanker struck in the Strait of Hormuz, keeping conditions within an armed stalemate.",
      "refs": [
       {
-       "title": "UKMTO #251 · Attack · Northern Arabian Gulf",
-       "url": "https://www.ukmto.org/recent-incidents#db054a21-469c-4126-b80d-c8fbb0e988a6",
+       "title": "UKMTO #252 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#39f846e3-bab8-47c6-adcd-65199bd426bb",
        "publisher": "UKMTO",
-       "publishedAt": "2026-12-16T19:55:00Z",
+       "publishedAt": "2026-12-17T05:17:41Z",
        "grade": "A2"
       },
       {
-       "title": "Tankers Struck Off Iraq and near Hormuz as Iran Accelerates Attacks",
-       "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-16T18:35:49Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Iran Broadens Tanker Attacks But Oil Flows Are Holding Strong",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong",
+       "title": "Iran Broadens Tanker Attacks But Oil Flows Holding",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video",
        "publisher": "Bloomberg",
-       "publishedAt": "2026-12-16T17:26:50Z",
+       "publishedAt": "2026-12-17T05:16:01Z",
        "grade": "B2"
       }
      ]
     },
     "esc": {
-     "prob": 35,
-     "note": "Maritime Executive and Lloyd's List report strikes on tankers near Hormuz and a sinking off Djibouti, with debris at Fujairah noted by Arab News. Attacks remain maritime and have not caused major damage on Gulf soil.",
+     "prob": 37,
+     "note": "Splash247 and UKMTO report tanker attacks spreading, including a sinking off Djibouti, while The National reports a Houthi strike on a Saudi power plant, but strikes remain sub-threshold.",
      "refs": [
       {
-       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
-       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-16T18:57:05Z",
+       "title": "Middle East shipping crisis deepens with tanker sinking and missing crews",
+       "url": "https://splash247.com/middle-east-shipping-crisis-deepens-with-tanker-sinking-and-missing-crews/",
+       "publisher": "Splash247",
+       "publishedAt": "2026-12-17T06:09:39Z",
        "grade": "B3"
       },
       {
-       "title": "Vessels at UAE's Fujairah anchorage hit by falling debris, UK military reports",
-       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHZYVlpnMkhLWlRzcWZxN1JIZXJwZEZCcjZRNHZRYmo3T0RELVQxR1NWQzE1bUIzTDZvbERTVW45Mml3VDBjbTZ4WDhNVGNiMTdVNmJ0NHNKR0k0Tjd2UndaejVoN0lRQzUxWjFhZktCWURfLUJSRW5zWjFqbHVhZjJfVGF6RHQxWlpRd0FodWN1ekstYmpocGlXWDJOaDNYc1YwVWNTVVRLRFpHd1o5dVlTSGs1b3ltTE1aZTJn?oc=5",
-       "publisher": "Arab News (via Google News)",
-       "publishedAt": "2026-12-16T18:32:12Z",
+       "title": "Houthis attack Saudi power plant, Israel strikes UN base in Syria and Fifa delays Dubai awards event",
+       "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/17/houthis-attack-saudi-power-plant-israel-strikes-un-base-in-syria-and-fifa-delays-dubai-awards-event/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-17T05:36:30Z",
        "grade": "B3"
       },
       {
-       "title": "Tankers Struck Off Iraq and near Hormuz as Iran Accelerates Attacks",
-       "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-16T18:35:49Z",
-       "grade": "B3"
+       "title": "UKMTO #252 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#39f846e3-bab8-47c6-adcd-65199bd426bb",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-17T05:17:41Z",
+       "grade": "A2"
       }
      ]
     },
     "settle": {
-     "prob": 17,
-     "note": "The Financial Times reports an alleged conman inserted himself into bilateral contacts, while Al-Monitor reports the Senate majority leader sees no path for war restrictions, keeping diplomatic prospects stalled.",
+     "prob": 16,
+     "note": "The Financial Times reports an alleged conman inserted himself into US-Iran talks while Gulf states seek their own paths to avoid conflict, leaving diplomatic de-escalation stalled.",
      "refs": [
       {
-       "title": "Alleged conman inserted himself into US-Iran talks",
-       "url": "https://www.ft.com/content/219b5814-aafc-4874-9586-4adc6dd5df82?syn-25a6b1a6=1",
+       "title": "Gulf states seek their own paths out of Iran crosshairs",
+       "url": "https://www.ft.com/content/e58d95df-6c8e-401b-bfba-a960f5e6dcec?syn-25a6b1a6=1",
        "publisher": "Financial Times",
-       "publishedAt": "2026-12-16T20:30:09Z",
+       "publishedAt": "2026-12-17T05:00:17Z",
        "grade": "B2"
       },
       {
-       "title": "Top US Senate Republican sees no path for Iran war restrictions in funding talks",
-       "url": "https://www.al-monitor.com/originals/2026/12/top-us-senate-republican-sees-no-path-iran-war-restrictions-funding-talks",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-16T19:46:36Z",
-       "grade": "B3"
+       "title": "Alleged conman inserts himself in US-Iran talks",
+       "url": "https://www.ft.com/content/c8cde89e-f71f-4977-a57d-5034ad9bf52b?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-17T05:00:00Z",
+       "grade": "B2"
       }
      ]
     }
@@ -108,87 +101,73 @@
   },
   "redsea": {
    "published": {
-    "base": 49,
-    "esc": 38,
-    "settle": 13
+    "base": 48,
+    "esc": 40,
+    "settle": 12
    },
    "proposed": {
-    "base": 44,
-    "esc": 43,
-    "settle": 13
+    "base": 48,
+    "esc": 40,
+    "settle": 12
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 44,
-     "note": "The sinking of a Saudi-linked tanker off Djibouti in the Red Sea and Gulf of Aden heightens regional maritime risk and reduces the likelihood that cross-border attrition remains contained.",
+     "prob": 48,
+     "note": "Cross-border strikes continue with a projectile hitting a Jazan power plant and a cruise missile toward Riyadh intercepted, fitting ongoing attrition without reaching export stoppage thresholds.",
      "refs": [
       {
-       "title": "UKMTO #250 · Attack · Gulf of Aden",
-       "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-16T17:16:19Z",
-       "grade": "A2"
-      },
-      {
-       "title": "Tanker Sinks With Four Seafarers Missing After Attack in the Red Sea",
-       "url": "https://maritime-executive.com/article/tanker-sinks-after-attack-in-the-red-sea",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-16T19:21:11Z",
+       "title": "Houthi attack disrupts power supplies in Saudi Arabia’s Jazan region",
+       "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-17T03:55:28Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
-       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-16T18:57:05Z",
+       "title": "Middle East war: Saudi Arabia intercepts Houthi missile as drone attacks hit tankers off Iraq",
+       "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-drone-attacks-hit-tankers-off-iraq-1.500786798",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-17T03:40:09Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 43,
-     "note": "UKMTO and Lloyd's List report a Saudi-linked tanker sank after an attack off Djibouti with crew members missing, significantly escalating the maritime threat in the Red Sea approach.",
+     "prob": 40,
+     "note": "A tanker sinking off Djibouti and a strike on a Jazan power plant maintain high escalation risks, but have not halted Yanbu or pipeline exports.",
      "refs": [
       {
-       "title": "UKMTO #250 · Attack · Gulf of Aden",
-       "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-16T17:16:19Z",
-       "grade": "A2"
-      },
-      {
-       "title": "Tanker Sinks With Four Seafarers Missing After Attack in the Red Sea",
-       "url": "https://maritime-executive.com/article/tanker-sinks-after-attack-in-the-red-sea",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-16T19:21:11Z",
+       "title": "Middle East shipping crisis deepens with tanker sinking and missing crews",
+       "url": "https://splash247.com/middle-east-shipping-crisis-deepens-with-tanker-sinking-and-missing-crews/",
+       "publisher": "Splash247",
+       "publishedAt": "2026-12-17T06:09:39Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
-       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-16T18:57:05Z",
+       "title": "Houthi attack disrupts power supplies in Saudi Arabia’s Jazan region",
+       "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-17T03:55:28Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
-     "prob": 13,
-     "note": "Reports of renewed projectile attacks and a sunken tanker off Djibouti indicate ongoing hostilities with no indication of an impending truce or halt in cross-border strikes.",
+     "prob": 12,
+     "note": "Ongoing Houthi strikes on Jazan and a missile launched toward Riyadh confirm that no announced truce or halt to cross-border strikes is in effect.",
      "refs": [
       {
-       "title": "UKMTO #250 · Attack · Gulf of Aden",
-       "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-16T17:16:19Z",
-       "grade": "A2"
+       "title": "Houthi attack disrupts power supplies in Saudi Arabia’s Jazan region",
+       "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-17T03:55:28Z",
+       "grade": "B3"
       },
       {
-       "title": "Saudi-linked tanker sunk in Gulf of Aden attack, four crew missing",
-       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRmJvcWpxcGVMU0dhcE9kVEhfMEF2bXczVGVKcmg3dDZ0WTg2WUpTVUtXZTFEY0RMV0xidkFhdE5iSWcxYUF0c2pfd1VacEVrY2t4X29fZTFwRzVSaWlZdmRtNHlUNmtpVmV4YVh6VUhrQ2wybzQ4Y2RpSDcwaG9ZNlNkb2ZZZEg1Zk15aEd6T3NtWWRGLUctSzJfdS03WjlrM0tF?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-16T18:57:05Z",
+       "title": "Middle East war: Saudi Arabia intercepts Houthi missile as drone attacks hit tankers off Iraq",
+       "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-drone-attacks-hit-tankers-off-iraq-1.500786798",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-17T03:40:09Z",
        "grade": "B3"
       }
      ]
