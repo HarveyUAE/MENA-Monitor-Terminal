@@ -1,6 +1,61 @@
 {
- "generated": "2026-12-17T17:45:42Z",
+ "generated": "2026-12-17T18:00:51Z",
  "alerts": [
+  {
+   "key": "aedf87757e",
+   "eventId": "aedf87757e",
+   "title": "Iran’s navy says oil tanker catches fire after hitting mine in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T09:21:28Z",
+   "updated": "2026-12-17T17:59:47Z",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNU4xbUh0QUFyU0p4MnpuUmZSUWhYR3piYnNtX2NBU3dlWGEyMGJ1bzVCS2VxMzdOdUFKWkVxbWh1LS10OUc3T2JHVmZMd1diZTJ2WDVkQURNc3lTRGRaZkg1X0Jhd2hWY213bHM3OXFRYzlwTU4yUFJZa2tnNWFvS0FQLXpaWmljWngwbWpyTVRKTGRxcmdDQ3k3a1NaeFVsazRwaG9wZlQzY1Y0elJ4V3k3RTVFejRsOWMxTVN6Mkw?oc=5"
+  },
+  {
+   "key": "aaf5af5e89",
+   "eventId": "aaf5af5e89",
+   "title": "Oil Prices Rise as Tanker Attacks Overshadow Glut Fears",
+   "theatre": "opec",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T05:40:00Z",
+   "updated": "2026-12-17T17:52:34Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Tanker-Attacks-Overshadow-Glut-Fears.html"
+  },
+  {
+   "key": "9e85244d56",
+   "eventId": "9e85244d56",
+   "title": "Sheikh Abdullah meets Israel's new Foreign Minister",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "AE",
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-17T17:43:53Z",
+   "updated": "2026-12-17T17:52:11Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/17/sheikh-abdullah-meets-israels-new-foreign-minister/"
+  },
   {
    "key": "47e49f0b35",
    "eventId": "47e49f0b35",
@@ -76,24 +131,6 @@
    "first": "2026-12-17T16:54:15Z",
    "updated": "2026-12-17T16:54:15Z",
    "url": "https://www.aa.com.tr/en/middle-east/yemens-army-says-163-houthis-killed-in-airstrikes-as-un-urges-de-escalation/4163056"
-  },
-  {
-   "key": "3bc8c7df1d",
-   "eventId": "c336b4aa30",
-   "title": "Israel’s Elbit, Germany’s Diehl to set up missile shop as part of $5 billion deal",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "DE",
-    "IL"
-   ],
-   "severity": 3,
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-17T16:35:06Z",
-   "updated": "2026-12-17T16:40:20Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSVpnVkRtZGM4T2F4UzhhMTFvbFhIVVVvQWlyc2VqOHhqVllOcmdteldtVUtvWVgwaFY4akZ0azZsbjFhOVNGODF5Z205OHZRQ3EzWWJycWN4aE1KMy1ULVFCVVpvNFRzOFBHTU9jMlpCUF9LcFFHWDZ1blRVSnhxT3ZYVl96VmlHZTMwb29Uc1pxdmRYOVo1NkpVS3laZXIxZUNPZlpyeG13WkVjQUlKN1c0Tng?oc=5"
   },
   {
    "key": "c14c80936e",
@@ -207,24 +244,6 @@
    "first": "2026-12-17T16:18:59Z",
    "updated": "2026-12-17T16:18:59Z",
    "url": "https://gulfnews.com/world/mena/uae-residents-update-tanker-attacks-iran-warning-and-economic-impact-of-middle-east-conflict-1.500787780"
-  },
-  {
-   "key": "1307852c53",
-   "eventId": "1307852c53",
-   "title": "Tragic killing of UN workers provides opportunity to rethink artillery shelling in Syria - analysis",
-   "theatre": "syria",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T15:49:13Z",
-   "updated": "2026-12-17T15:49:13Z",
-   "url": "https://www.jpost.com/middle-east/article-918578"
   },
   {
    "key": "f924ec93af",
@@ -382,8 +401,8 @@
     "YE",
     "AE",
     "IL",
-    "IR",
-    "LB"
+    "LB",
+    "SY"
    ],
    "severity": 4,
    "phase": "sustained",
@@ -429,23 +448,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss"
   },
   {
-   "key": "aedf87757e",
-   "eventId": "aedf87757e",
-   "title": "Iran’s navy says oil tanker catches fire after hitting mine in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-17T09:21:28Z",
-   "updated": "2026-12-17T10:17:40Z",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNU4xbUh0QUFyU0p4MnpuUmZSUWhYR3piYnNtX2NBU3dlWGEyMGJ1bzVCS2VxMzdOdUFKWkVxbWh1LS10OUc3T2JHVmZMd1diZTJ2WDVkQURNc3lTRGRaZkg1X0Jhd2hWY213bHM3OXFRYzlwTU4yUFJZa2tnNWFvS0FQLXpaWmljWngwbWpyTVRKTGRxcmdDQ3k3a1NaeFVsazRwaG9wZlQzY1Y0elJ4V3k3RTVFejRsOWMxTVN6Mkw?oc=5"
-  },
-  {
    "key": "769d210d29",
    "eventId": "769d210d29",
    "title": "Europe gas edges up as Fujairah and Hormuz tanker strikes revive Gulf risk",
@@ -463,25 +465,22 @@
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZnFYVll0cW4wUk43eUtEbHduanJZQUJtVXdEckFfRkN4SUNLVGxtRFMzcUdzTFpsUWpLVzk5a25vTGxRQVZWVUtZSE5HamFmWE1UbEFVaUdOcGMzc0lTVGJwUllCQ2hCeWVDOHZNQlQ0YWFHVTJsM1lPWjlQVFRNMjI5bmlsbzJkUnNDZk0xamMtQWhJUWFiOFdFQ1ROVjRCVkpudUhMc2o4TUZ1ZmJ3VGl0MGF0eEE4UHZuRmRiWllUcFAxRmk4WFVn?oc=5"
   },
   {
-   "key": "771a92a862",
-   "eventId": "ab6e785352",
-   "title": "Oil rises on Iran blockade challenge, tanker attacks off Iraq and Saudi Arabia",
+   "key": "18fb81b7d1",
+   "eventId": "18fb81b7d1",
+   "title": "Saudi air defenses intercept 2 Houthi missiles launched toward Eastern Province",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "IQ",
-    "YE",
-    "IR",
-    "US"
+    "YE"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-16T13:20:28Z",
+   "label": "",
+   "first": "2026-12-17T08:11:31Z",
    "updated": "2026-12-17T08:11:31Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia"
+   "url": "https://saudigazette.com.sa/article/667034/saudi-arabia/saudi-air-defenses-intercept-2-houthi-missiles-launched-toward-eastern-province"
   },
   {
    "key": "9a05383204",
@@ -536,21 +535,23 @@
    "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video"
   },
   {
-   "key": "ba0901ab58",
-   "eventId": "ba0901ab58",
-   "title": "Report: 2 Oil Tankers Hit by Drones Near Iraq’s Basra Port, Third Targeted Further Offshore",
-   "theatre": "iraq",
-   "tag": "Shipping",
+   "key": "809683d549",
+   "eventId": "809683d549",
+   "title": "US sanctions squeeze on Iran casts a shadow over Iraq's markets",
+   "theatre": "iran",
+   "tag": "Sanctions",
    "countries": [
-    "IQ"
+    "IQ",
+    "IR",
+    "US"
    ],
-   "severity": 4,
+   "severity": 3,
    "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-16T14:36:11Z",
-   "updated": "2026-12-17T04:07:17Z",
-   "url": "https://english.aawsat.com/node/5353434"
+   "reason": "material",
+   "label": "Sanctions",
+   "first": "2026-12-17T04:00:04Z",
+   "updated": "2026-12-17T04:00:04Z",
+   "url": "https://amwaj.media/en/article/us-sanctions-squeeze-on-iran-casts-a-shadow-over-iraqs-markets"
   }
  ]
 }
