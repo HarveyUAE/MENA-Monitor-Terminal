@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const WC = createRequire(import.meta.url)("../wire-clusters.js");
+
+const STOP = new Set("the a an and or of to in on for with as at by from after over amid says said".split(" "));
+const toks = s => new Set(String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 3 && !STOP.has(w)));
+const arr = v => (Array.isArray(v) ? v : []);
+const t = h => new Date(Date.UTC(2026, 11, 17, h)).toISOString();
+const row = (title, extra = {}) => ({ title, t: t(6), theatre: "hormuz", source: "Outlet", url: "https://x.test/" + encodeURIComponent(title), ...extra });
+const make = (rows, feed = {}) => {
+  let current = rows, snapshot = feed;
+  const api = WC.create({ feed: () => snapshot, rows: () => current, toks, arr, HOUR: 36e5 });
+  return { api, set: (r, f) => { current = r; if (f) snapshot = f; } };
+};
+
+test("reports carrying the same eventKey form one published story with its ranked event", () => {
+  const rows = [row("Tanker hit off Djibouti", { eventKey: "e1" }), row("UKMTO confirms tanker strike", { eventKey: "e1", t: t(7) }), row("Unrelated budget talks")];
+  const { api } = make(rows, { events: [{ key: "e1", title: "UKMTO confirms tanker strike", severity: 3 }] });
+  const groups = api.wireEvents();
+  const published = groups.find(g => g.ranked);
+  assert.equal(published.items.length, 2);
+  assert.equal(published.lead.title, "UKMTO confirms tanker strike", "the lead is the report whose title is the event title");
+  assert.equal(groups.length, 2);
+});
+
+test("rows with no eventKey fall back to headline similarity within 48 hours", () => {
+  const a = row("Iran seizes tanker near Hormuz after warning shots");
+  const b = row("Tanker seized near Hormuz after warning shots, Iran says", { t: t(8) });
+  const far = row("Tanker seized near Hormuz after warning shots, Iran says", { t: new Date(Date.UTC(2026, 11, 10)).toISOString() });
+  const { api } = make([a, b, far]);
+  const groups = api.wireEvents();
+  assert.equal(groups.length, 2, "the week-old copy stays apart");
+  assert.equal(groups.find(g => g.items.includes(a)).items.length, 2);
+});
+
+test("pickLead prefers a Reuters byline, then a row with a why, then weight", () => {
+  const { api } = make([]);
+  const plain = row("Plain", { weight: 5 }), why = row("Why", { why: "context" }), wire = row("Wire", { summary: "LONDON (Reuters) - something happened" });
+  assert.equal(api.pickLead([plain, why, wire]).title, "Wire");
+  assert.equal(api.pickLead([plain, why]).title, "Why");
+});
+
+test("reportingOrigin names the agency from the source or the dateline", () => {
+  const { api } = make([]);
+  assert.equal(api.reportingOrigin({ source: "AP News" }), "Associated Press");
+  assert.equal(api.reportingOrigin({ source: "Gulf Daily", summary: "DUBAI (Reuters) - oil rose" }), "Reuters");
+  assert.equal(api.reportingOrigin({ source: "Gulf Daily", summary: "No dateline" }), "");
+});
+
+test("filteredEvents keeps only matching reports and re-picks the lead", () => {
+  const a = row("Alpha one", { eventKey: "e1" }), b = row("Alpha two", { eventKey: "e1" });
+  const { api } = make([a, b], { events: [{ key: "e1", title: "Alpha one" }] });
+  const out = api.filteredEvents([b]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].matchCount, 1);
+  assert.equal(out[0].lead, b);
+});
+
+test("wireEvents is cached until the rows or the feed change, or invalidate() is called", () => {
+  const rows = [row("One")];
+  const m = make(rows);
+  const first = m.api.wireEvents();
+  assert.equal(m.api.wireEvents(), first);
+  m.api.invalidate();
+  assert.notEqual(m.api.wireEvents(), first);
+  const second = m.api.wireEvents();
+  m.set([row("One"), row("Two")]);
+  assert.notEqual(m.api.wireEvents(), second);
+});

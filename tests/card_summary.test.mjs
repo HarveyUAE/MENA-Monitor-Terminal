@@ -24,6 +24,7 @@ test("tidyText leaves decimals, ellipses and ordinary text alone", () => {
 });
 
 test("a story card summary is attributed to its publisher and read from the model, not the page", () => {
-  assert.match(html, /function storyModel\(/, "the page builds one card model for every surface");
-  assert.match(html, /by:story\.publisher\+/, "a publisher summary names its publisher");
+  const model = readFileSync(new URL("../story-model.js", import.meta.url), "utf8");
+  assert.match(model, /function storyModel\(/, "story-model.js builds one card model for every surface");
+  assert.match(model, /by:story\.publisher\+/, "a publisher summary names its publisher");
 });

@@ -1,0 +1,102 @@
+/* Wire clusters: reports grouped into stories. Published events (feed.json events[], via eventKey) are the clusters; rows with no
+   eventKey (desk rows, live Worker rows) fall back to headline similarity. Pure of the DOM; the page passes in its data getters.
+   Outputs: window.MenaWireClusters = {create}; create(env) returns {eventKey, reportingOrigin, pickLead, eventHeadline,
+   headlineSimilarity, clusterNews, wireEvents, filteredEvents, invalidate}. env = {feed(), rows(), toks, arr, HOUR}. */
+(function(root){
+  "use strict";
+  function create(env){
+    const {arr,toks,HOUR}=env;
+    let eventNews,eventGroups,eventSnapshot;
+    function eventKey(x){
+      const t=x.title.toLowerCase();
+      // This fast-moving story crosses the Iraq and oil-market desks.
+      if(/\b(?:u\.?s\.?|white house|trump|washington)\b/.test(t)&&/\biraq\b/.test(t)&&/\bvenezuela\b/.test(t)&&/\bopec\b/.test(t)&&
+         /\b(?:leav\w*|exit\w*|quit\w*|out of)\b/.test(t)&&
+         /\b(?:urg\w*|lobb\w*|push\w*|encourag\w*|pressur\w*|ask\w*)\b/.test(t))return "us-iraq-venezuela-opec-exit";
+      return "";
+    }
+    function reportingOrigin(x){
+      const source=String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,"");
+      const named=source==="AP News"?"Associated Press":source;
+      return x.reportingOrigin||["Reuters","Associated Press","AFP"].find(name=>{
+        const credit=new RegExp(String.raw`\(${name}\)\s*[-–—]|^\s*(?:by )?${name}\b`,"i");
+        return named===name||credit.test(String(x.summary||"").slice(0,240));
+      })||"";
+    }
+    function pickLead(items){
+      const byline=x=>/\(Reuters\)\s*[-–—]/i.test(x.summary||"");
+      return items.slice().sort((a,b)=>Number(byline(b))-Number(byline(a))||
+        Number(!!b.why)-Number(!!a.why)||(Number(b.weight)||1)-(Number(a.weight)||1)||
+        String(a.grade||"F6").localeCompare(String(b.grade||"F6")))[0];
+    }
+    function eventHeadline(title){
+      return toks(title.toLowerCase()
+        .replace(/\b(?:doctors without borders|m[ée]decins sans fronti[èe]res|msf)\b/g,"medicalcharitymsf")
+        .replace(/\b(?:killed?|kills|dead|deaths?|fatal(?:ities)?)\b/g,"fatal")
+        .replace(/\bstrikes\b/g,"strike"));
+    }
+    function sameHeadlineEvent(a,b){
+      const shared=[...a].filter(word=>b.has(word));
+      return shared.includes("medicalcharitymsf")&&shared.includes("fatal")&&shared.length>=4;
+    }
+    function headlineSimilarity(a,b){
+      const overlap=[...a].filter(term=>b.has(term)).length;
+      return overlap>=3?overlap/(a.size+b.size-overlap):0;
+    }
+    function clusterNews(L){
+      const out=[],published=new Map(), positions=new Map(L.map((row,i)=>[row,i]));
+      const ranked=new Map(arr(env.feed()?.events).map(row=>[row.key,(typeof window!=="undefined"&&window.MenaNewsIndex?.decorate(row))||row]));
+      const add=(rows,lead,ranked)=>out.push({items:rows,lead,ranked});
+      for(const x of L){
+        if(x.eventKey){
+          if(!published.has(x.eventKey))published.set(x.eventKey,[]);
+          published.get(x.eventKey).push(x);
+        }
+      }
+      for(const [key,items] of published){
+        const event=ranked.get(key);
+        add(items,items.find(row=>row.title===event?.title)||pickLead(items),event);
+      }
+      const fallback=[];
+      for(const x of L){
+        if(x.eventKey)continue;
+        const key=eventKey(x),headline=eventHeadline(x.title),t=Date.parse(x.t);
+        let best=null,score=0;
+        for(const group of fallback){
+          if(Math.abs(group.t-t)>48*HOUR)continue;
+          if(key||group.key){
+            if(key&&key===group.key){best=group;break}
+            continue;
+          }
+          if(x.theatre===group.theatre&&Math.abs(group.t-t)<18*HOUR&&sameHeadlineEvent(headline,group.headline)){
+            best=group;break;
+          }
+          const similarity=headlineSimilarity(headline,group.headline);
+          if(similarity>=.45&&similarity>score){best=group;score=similarity}
+        }
+        if(best)best.items.push(x);
+        else fallback.push({key,headline,theatre:x.theatre,t,items:[x]});
+      }
+      for(const group of fallback)add(group.items,pickLead(group.items));
+      return out.sort((a,b)=>positions.get(a.items[0])-positions.get(b.items[0]));
+    }
+    function wireEvents(){
+      const rows=env.rows(),feed=env.feed();
+      if(eventNews!==rows||eventSnapshot!==feed){eventNews=rows;eventSnapshot=feed;eventGroups=clusterNews(rows)}
+      return eventGroups;
+    }
+    /* A new story index changes the ranked events the stories are built from: drop the cache. */
+    function invalidate(){eventSnapshot=null}
+    function filteredEvents(articles){
+      const included=new Set(articles);
+      return wireEvents().flatMap(event=>{
+        const match=event.items.filter(x=>included.has(x));
+        return match.length?[{...event,matchCount:match.length,lead:included.has(event.lead)?event.lead:pickLead(match)}]:[];
+      });
+    }
+    return {eventKey,reportingOrigin,pickLead,eventHeadline,sameHeadlineEvent,headlineSimilarity,clusterNews,wireEvents,filteredEvents,invalidate};
+  }
+  const api={create};
+  if(typeof module==="object"&&module.exports)module.exports=api;
+  if(root)root.MenaWireClusters=api;
+})(typeof window!=="undefined"?window:null);

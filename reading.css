@@ -345,7 +345,6 @@ html.term .event-paper .story-summary {
 .story-section :is(p, .rel) { margin: 0; }
 .story-reports .story-meta { margin: 2px 0; }
 .story-reader .story-context { margin: 0; }
-.event-lead-empty:not(:has(.story-context, h3)) { display: none; }
 .event-lead .story-summary { margin-top: .4rem; }
 
 /* ---------- Type layer (package A) ----------
@@ -395,7 +394,7 @@ html.term :is(.view, .desk-dialog) :is(p, li, td, .state, .case p, .bsec p, .kj 
 html.term :is(.view, .desk-dialog) :is(.state, .case p, .bsec p, .bsec li, .kf li, .kj li, .bl, .tile .lead, .sit-assessment, .story-summary) { max-width: var(--measure); }
 html.term :is(.view, .desk-dialog) td { line-height: var(--lh-snug); }
 /* Row headline */
-html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .ticker-story, .monitor-wire .item .t) {
+html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .monitor-wire .item .t) {
   font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
 /* Meta */
@@ -462,7 +461,7 @@ html.term .fn { font: var(--fw-bold) var(--fs-xs)/1 var(--font-reading); vertica
 html.term :is(.fn.fn-link, button.fn.srclink) { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading); vertical-align: baseline; color: var(--ink); }
 html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .evd, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
 html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-size: var(--fs-xs); font-weight: 600; }
-html.term :is(.impl-ind, .impl-mkt, button.market-name, td, .pp-sub, label) { font-size: var(--fs-md); }
+html.term :is(.impl-ind, .impl-mkt, button.market-name, td, label) { font-size: var(--fs-md); }
 html.term button.market-name { font-weight: var(--fw-bold); }
 html.term :is(.view, .desk-dialog, .event-paper) time { font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums lining-nums; }
 html.term :is(.rrow, .rrow span, .rrow b, .lvw strong, .chn span, .ev-sev, .flag, .watch-observed, .ts, .ts b, .chg-age, .chg-type, .tv-src, .key span, .dmore summary, .deskv b, .dis2, .today-context, .today-context-label, .sig, .sig span, .pbar div, a.more) { font-size: var(--fs-sm); line-height: var(--lh-snug); }

@@ -1,0 +1,130 @@
+/* Site data: the pure parts of the static-site data layer (moved out of index.html). deskDb gives the page a Firestore-shaped store over
+   the published JSON snapshots; retainNews, editorialKeep and preferPublishedNews decide which reports stay on the wire; withWireBrief and
+   withAiBrief merge the reviewed brief into the feed. The loaders that assign page state stay in index.html. create(E) reads page state through E. */
+(function(root){
+  /* create(E): E exposes the page bindings these functions read (getters, so values are always current). */
+  function create(E){
+    function deskDb(data){
+      let cols=data.cols||{};
+      const watchers=[];
+      const key=x=>String(x&&(x.t||x.date||x.published)||"");
+      const subscribe=(column,notify)=>{
+        const watcher={column,notify};
+        watchers.push(watcher);
+        setTimeout(notify,0);
+        return ()=>watchers.splice(watchers.indexOf(watcher),1);
+      };
+      return {
+        doc:path=>({onSnapshot(cb){
+          const [column,id]=path.split("/");
+          return subscribe(column,()=>{
+            const row=(cols[column]||[]).find(([k])=>k===id);
+            cb({exists:!!row,data:()=>row?.[1],metadata:{fromCache:false}});
+          });
+        }}),
+        collection:column=>({orderBy(){return this},limit(){return this},where(){return this},onSnapshot(cb){
+          return subscribe(column,()=>{
+            const docs=(cols[column]||[]).slice().sort((a,b)=>key(b[1]).localeCompare(key(a[1])))
+              .map(([id,x])=>({id,data:()=>x}));
+            cb({docs,metadata:{fromCache:false}});
+          });
+        }}),
+        _push(next){
+          const previous=cols;
+          cols=next.cols||{};
+          for(const {column,notify} of watchers){
+            if(previous[column]===cols[column])continue;
+            try{notify()}catch(error){console.warn("Could not update "+column,error)}
+          }
+        }
+      };
+    }
+    function editorialKeep(title, source) {
+      const supervisorySource = E.FINANCIAL_SUPERVISOR.test(source);
+      const supervisoryTitle = E.FINANCIAL_SUPERVISOR.test(title) || /\b(?:ADGM|DIFC)\b/i.test(title);
+      if ((supervisorySource || supervisoryTitle) && E.DISCIPLINARY_ACTION.test(title)) return false;
+      if (E.ECONOMIC_STATECRAFT.test(title)) return true;
+      if (E.ROUTINE_COMPLIANCE.test(title) || E.ROUTINE_COMPLIANCE.test(source)) return false;
+      if (E.STRATEGIC_ECONOMICS.test(title)) return true;
+      return !(supervisorySource || (supervisoryTitle && E.SUPERVISORY_ACTION.test(title)));
+    }
+    // Live-blog feeds can attach the text of a different update on the same page.
+    function isLiveBlogReport(url){
+      try{
+        return /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i.test(new URL(url).pathname);
+      }catch{return false}
+    }
+    function retainNews(item){
+      if(!window.MenaEnglish.text(item?.title)||!item.title||E.GENERIC_WIRE_HEADLINE.test(item.title.trim())||!editorialKeep(item.title,item.source||item.org||""))return [];
+      if(item.summary&&(isLiveBlogReport(item.url)||!window.MenaEnglish.text(item.summary)))item={...item,summary:""};
+      return [item.tag==="Regulation"?{...item,tag:publisherTag(item.title)}:item];
+    }
+    function publicReviewStatus(status){
+      return status==="Awaiting human peer review"?"Automated, no human review":status;
+    }
+    // Share the published-wire request between the headline and situation workspaces.
+    function readPublishedWire(){
+      return window.menaSiteJson("data/feed.json",{maxAgeMs:15e3});
+    }
+    async function preferPublishedNews(){
+      const feed=await readPublishedWire();
+      return Boolean((feed||E.siteFeed)?.curatedOnly);
+    }
+    function canonicalWireUrl(value){
+      if(!E.safeUrl(value))return "";
+      try{
+        const url=new URL(value);
+        for(const key of [...url.searchParams.keys()]){
+          if(/^(utm_|at_)/i.test(key))url.searchParams.delete(key);
+        }
+        url.hash="";
+        return url.href;
+      }catch{return ""}
+    }
+    // brief: it replaces the desk brief for the same date. Drafts older than two days are ignored.
+    function wireClaims(ids){
+      const claims=new Map(E.arr(E.siteFeed?.items).filter(row=>E.approvedNews(row)).map(row=>[row.approvedUpdate.claimId,row]));
+      return E.arr(ids).flatMap(id=>claims.has(id)?[claims.get(id)]:[]);
+    }
+    function withWireBrief(D){
+      const from=E.siteFeed?.lastSuccessfulCheck;
+      if(!D?.cols||!from||Date.now()-Date.parse(from)>48*E.HOUR)return D;
+      const items=wireClaims(E.siteFeed.briefClaimIds);
+      if(!items.length)return D;
+      const date=E.calendarDate(new Date(from));
+      const sources=[];
+      const points=items.map(row=>({t:row.approvedUpdate.text,s:window.MenaNewsEvidence.citations(row).map(ref=>{
+        const idx=sources.length;
+        sources.push({t:ref.publisher+" · "+ref.title,url:ref.url,claimId:row.approvedUpdate.claimId});
+        return idx;
+      })}));
+      const brief={date,title:"Regional wire brief",generatedAt:from,bottomLine:"Source-attributed developments from the past 24 hours.",
+        sections:[{h:"What changed",points}],sources};
+      const rows=(D.cols.briefs||[]).filter(([id])=>id!==date);
+      return {...D,cols:{...D.cols,briefs:[[date,brief],...rows]}};
+    }
+    function withAiBrief(D,ai){
+      const b=ai?.brief;
+      if(!D?.cols||!b||Date.now()-Date.parse(ai.generatedAt)>48*E.HOUR)return D;
+      const rows=(D.cols.briefs||[]).filter(([id])=>id!==b.date);
+      const sources=E.arr(b.sources).map(row=>window.MenaEnglish.text(row.t)?row:
+        {...row,t:window.MenaEnglish.text(String(row.t).split(":")[0])?String(row.t).split(":")[0]:"Source"});
+      return {...D,cols:{...D.cols,briefs:[[b.date,{...b,sources,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
+    }
+    function publisherTag(title){
+      if(/\b(sanction\w*|embargo|export controls?|asset freez\w*|OFAC|OFSI|shadow (?:fleet|banking))\b/i.test(title))return "Sanctions";
+      if(/\b(strike\w*|attack\w*|missile\w*|drone\w*|intercept\w*|kill\w*|air defen[cs]e)\b/i.test(title))return "Conflict";
+      if(/\b(tanker\w*|ship\w*|vessel\w*|Hormuz|blockade)\b/i.test(title))return "Shipping";
+      if(/\b(oil|gas|OPEC|LNG)\b/i.test(title))return "Energy";
+      if(E.STRATEGIC_ECONOMICS.test(title)||/\b(bank\w*|sukuk|IPO|rate (?:cut|hike)|default|downgrade)\b/i.test(title))return "Markets";
+      if(/\b(famine|hunger|starv\w*|displace\w*|refugee\w*|humanitarian)\b/i.test(title))return "Humanitarian";
+      if(/\b(talks|ceasefire|negotiat\w*|envoy|mediat\w*|truce|summit|accord|treaty)\b/i.test(title))return "Negotiations";
+      if(/\b(minister\w*|embassy|ambassador|election\w*|parliament|cabinet|government|president|crown prince|emir|king)\b/i.test(title))return "Politics";
+      return "Other";
+    }
+    return {deskDb, editorialKeep, isLiveBlogReport, retainNews, publicReviewStatus, readPublishedWire, preferPublishedNews, canonicalWireUrl, wireClaims, withWireBrief, withAiBrief, publisherTag};
+  }
+  const api={create};
+  if(typeof module==="object"&&module.exports)module.exports=api;
+  if(root)root.MenaSiteData=api;
+})(typeof window!=="undefined"?window:null);
