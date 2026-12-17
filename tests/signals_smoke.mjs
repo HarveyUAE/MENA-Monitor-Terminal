@@ -75,6 +75,8 @@ try {
     await page.waitForSelector('.briefing-link a');
     await fits();
     await page.click('#g60List h3 a');
+    await page.waitForSelector('.rd-more-detail > summary');
+    await page.click('.rd-more-detail > summary');
     await page.waitForSelector('.rd-links a[href^="#signals"]');
     const coverage = page.url();
     await page.click('.rd-links a[href^="#signals"]');
