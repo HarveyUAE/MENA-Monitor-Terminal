@@ -13,12 +13,6 @@
   const VISIBLE = 12;
   const MAX_ROWS = 30;
   const REFRESH_MS = 180000; // Match the shared wire refresh cadence.
-  const THEATRES = {
-    hormuz: "Hormuz", redsea: "Red Sea", opec: "OPEC", iran: "Iran", levant: "Levant", lebanon: "Lebanon",
-    syria: "Syria", iraq: "Iraq", sudan: "Sudan", turkey: "Turkey", horn: "Horn", libya: "Libya", nile: "Egypt",
-    maghreb: "Maghreb", eastmed: "E. Med", gulf: "Gulf"
-  };
-  const SEV_LABEL = ["", "Routine", "Notable", "Significant", "Serious", "Critical"];
 
   let events = [];
   let degraded = false;
@@ -187,28 +181,26 @@
     return selected.map(({event}) => event);
   }
 
+  /* One row of the Today table is the compact story card (story-card.js) plus the timeline toggle and its detail. */
   function rowHtml(ev, w) {
     const open = ev.key === expandedKey;
     const sev = Math.min(5, Math.max(0, Number(ev.severity) || 0));
-    const href = coverageHref(ev);
-    const title = href
-      ? `<a class="ev-title" href="${esc(href)}">${esc(ev.title)}</a>`
-      : `<span class="ev-title">${esc(ev.title)}</span>`;
-    const countries = (ev.countries || []).slice(0, 4).map((c) => `<span class="ev-cc">${esc(c)}</span>`).join("");
-    const th = THEATRES[ev.theatre] ? `<span class="ev-th">${esc(THEATRES[ev.theatre])}</span>` : "";
-    const hit = watchHit(ev, w);
     const n = Number(ev.size) || 1;
-    const sevText = sev ? `${sev}` : "\u2013";
-    const sevName = sev ? `Severity ${sev} of 5, ${SEV_LABEL[sev]}` : "Severity not rated";
     const reportCount = n + (n === 1 ? " report" : " reports");
-    return `<li class="ev${open ? " open" : ""}${hit ? " hit" : ""}" data-key="${esc(ev.key)}" data-event-id="${esc(ev.eventId||ev.key)}" data-news-key="${esc(ev.key)}" data-sev="${sev}">` +
-      `<div class="ev-row">` +
-      `<span class="ev-sev s${sev}" role="img" aria-label="${esc(sevName)}" title="${esc(sevName + " (rule-based)")}">${sevText}</span>` +
-      `<time class="ev-age" datetime="${esc(ev.last)}" title="${esc("Latest report " + clock(ev.last))}">${esc(ago(ev.last))}</time>` +
-      `${title}` +
-      `<span class="ev-meta">${hit ? '<span class="ev-watch" title="Matches your watchlist">Watching</span>' : ""}${th}${countries}${ev.evidence && window.MenaEvidenceChip ? window.MenaEvidenceChip(ev.evidence, n) : ""}</span>` +
-      `<button type="button" class="ev-tg" aria-expanded="${open}" aria-label="${esc((open ? "Hide " : "Show ") + reportCount + " for " + ev.title)}" title="Reporting timeline">${n}<span aria-hidden="true">${open ? "−" : "⌄"}</span></button>` +
-      `</div>${open ? detailHtml(ev) : ""}</li>`;
+    const tax = window.MenaTaxonomy;
+    const status = ev.evidence && ev.evidence.status;
+    const model = {
+      key: ev.key, eventId: ev.eventId || ev.key, idx: -1, title: ev.title, url: leadUrl(ev), href: coverageHref(ev),
+      theatre: ev.theatre ? { id: ev.theatre, name: tax ? tax.name(ev.theatre, "") : "", short: tax ? tax.short(ev.theatre, "") : "" } : null,
+      sev, evidence: status ? { ...ev.evidence, tip: window.MenaEvidenceTip ? window.MenaEvidenceTip(ev.evidence) : "" } : null,
+      reports: n, time: ev.last, first: ev.first, updated: n > 1, watch: watchHit(ev, w),
+    };
+    const toggle = `<button type="button" class="ev-tg" aria-expanded="${open}" aria-label="${esc((open ? "Hide " : "Show ") + reportCount + " for " + ev.title)}" title="Reporting timeline">${n}<span aria-hidden="true">${open ? "\u2212" : "\u2304"}</span></button>`;
+    if (!window.MenaStoryCard) return `<li class="ev" data-key="${esc(ev.key)}" data-sev="${sev}">${esc(ev.title)}</li>`;
+    return window.MenaStoryCard.render(model, {
+      variant: "compact", cls: "ev sc-oneline" + (open ? " open" : ""), attrs: `data-key="${esc(ev.key)}"`,
+      titleClass: "ev-title", tail: toggle, detail: open ? detailHtml(ev) : "",
+    });
   }
 
   function detailHtml(ev) {
@@ -228,48 +220,35 @@
   }
 
   const CSS = `
-  #${MOUNT_ID} .ev-list{list-style:none;margin:0;padding:0;font-size:.8125rem}
-  #${MOUNT_ID} .ev{border-top:1px solid var(--line,#ddd)}
-  #${MOUNT_ID} .ev:first-child{border-top:0}
-  #${MOUNT_ID} .ev.hit{box-shadow:inset 2px 0 0 var(--amber,#915000)}
-  #${MOUNT_ID} .ev-row{display:grid;grid-template-columns:18px 34px minmax(0,1fr) auto auto;align-items:center;gap:0 6px;min-height:28px;padding:1px 4px}
-  #${MOUNT_ID} .ev-tg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:28px;min-height:26px;cursor:pointer;border:1px solid transparent;border-radius:3px;font-size:.75rem;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-list{list-style:none;margin:0;padding:0}
+  #${MOUNT_ID} .ev.sc-oneline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;min-block-size:34px;padding:2px 8px 2px 14px}
+  #${MOUNT_ID} .ev.sc-oneline .sc-h{display:block;flex:none;min-width:0}
+  #${MOUNT_ID} .ev.sc-oneline .sc-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:1;font-size:14px;font-weight:550}
+  #${MOUNT_ID} .ev.sc-oneline .sc-meta{flex-wrap:nowrap;white-space:nowrap}
+  #${MOUNT_ID} .ev.open .sc-title{white-space:normal}
+  #${MOUNT_ID} .ev-detail{grid-column:1/-1;padding:2px 8px 8px 0;color:var(--ink,#222)}
+  #${MOUNT_ID} .ev-tg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:28px;min-height:26px;cursor:pointer;border:1px solid transparent;border-radius:3px;font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-tg:hover{border-color:var(--line,#ccc);color:var(--ink,#222)}
   #${MOUNT_ID} .ev-tg:focus-visible,#${MOUNT_ID} .ev-title:focus-visible{outline:2px solid var(--ink,#222);outline-offset:1px}
-  #${MOUNT_ID} .ev-sev{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;border:1px solid var(--line,#ccc);font:650 .6875rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute,#555);background:var(--panel2,#f7f7f5)}
-  #${MOUNT_ID} .ev-sev.s3{border-color:var(--amber,#915000);color:var(--amber,#915000)}
-  #${MOUNT_ID} .ev-sev.s4{border-color:var(--bad,#b52c30);color:var(--bad,#b52c30)}
-  #${MOUNT_ID} .ev-sev.s5{border-color:var(--bad,#b52c30);background:var(--bad,#b52c30);color:var(--panel,#fff)}
-  #${MOUNT_ID} .ev-age{font:.75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute,#555);text-align:right}
-  #${MOUNT_ID} .ev-title{color:var(--ink,#222);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  #${MOUNT_ID} a.ev-title:hover{text-decoration:underline}
-  #${MOUNT_ID} .ev.open .ev-title{white-space:normal}
-  #${MOUNT_ID} .ev-meta{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:.75rem;color:var(--mute,#555)}
-  #${MOUNT_ID} .ev-th,#${MOUNT_ID} .ev-cc,#${MOUNT_ID} .ev-watch{border:1px solid var(--line,#ccc);border-radius:3px;padding:0 4px;line-height:1.35}
-  #${MOUNT_ID} .ev-watch{border-color:var(--amber,#915000);color:var(--amber,#915000)}
-  #${MOUNT_ID} .ev-cc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  #${MOUNT_ID} .ev-mix{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  #${MOUNT_ID} .ev-detail{padding:2px 8px 8px 34px;color:var(--ink,#222)}
   #${MOUNT_ID} .ev-tl{list-style:none;margin:0;padding:0}
-  #${MOUNT_ID} .ev-tl li{padding:2px 0;border-top:1px dotted var(--line,#ddd);line-height:1.4}
+  #${MOUNT_ID} .ev-tl li{padding:2px 0;border-top:1px dotted var(--line,#ddd);line-height:1.4;font-size:14px}
   #${MOUNT_ID} .ev-tl li:first-child{border-top:0}
-  #${MOUNT_ID} .ev-tl time{font:.75rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-tl time{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-tl a{color:var(--ink,#222)}
-  #${MOUNT_ID} .ev-g{font:650 .6875rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line,#ccc);border-radius:3px;padding:0 3px}
-  #${MOUNT_ID} .ev-detail p{margin:4px 0 0;font-size:.75rem;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-detail p{margin:4px 0 0;font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-acts{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
-  #${MOUNT_ID} .ev-note{font-size:.75rem;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-note{font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-impl:empty{display:none}
-  #${MOUNT_ID} .ev-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding:5px 6px;border-top:1px solid var(--line,#ddd);font-size:.75rem;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding:5px 6px;border-top:1px solid var(--line,#ddd);font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-foot button{all:unset;cursor:pointer;color:var(--ink,#222);text-decoration:underline}
   #${MOUNT_ID} .ev-foot button:focus-visible{outline:2px solid var(--ink,#222);outline-offset:2px}
   #${MOUNT_ID} .ev-empty{padding:9px;color:var(--mute,#555)}
   @media (max-width:640px){
-    #${MOUNT_ID} .ev-row{grid-template-columns:18px 30px minmax(0,1fr) auto;padding:3px 4px}
-    #${MOUNT_ID} .ev-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-    #${MOUNT_ID} .ev-meta{grid-column:3;grid-row:2;flex-wrap:wrap;white-space:normal;margin-top:1px}
-    #${MOUNT_ID} .ev-tg{grid-column:4;grid-row:1/3}
-    #${MOUNT_ID} .ev-detail{padding-left:10px}
+    #${MOUNT_ID} .ev.sc-oneline{grid-template-columns:minmax(0,1fr) auto;padding-block:5px}
+    #${MOUNT_ID} .ev.sc-oneline .sc-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2}
+    #${MOUNT_ID} .ev.sc-oneline .sc-meta{grid-column:1;grid-row:2;flex-wrap:wrap;white-space:normal}
+    #${MOUNT_ID} .ev-tg{grid-column:2;grid-row:1/3}
+    #${MOUNT_ID} .ev-detail{padding-left:0}
   }
   @media (pointer:coarse){
     #${MOUNT_ID} .ev-tg{min-width:44px;min-height:44px}

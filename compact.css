@@ -119,12 +119,6 @@ html.term #todayMapKey .mk-more {display:none}
 html.term .today-questions a {color:var(--mute)}
 html.term .terminal-actions > .btn:not(:hover),html.term .terminal-actions summary.btn:not(:hover,[data-current]) {background:transparent;border-color:transparent;color:var(--mute)}
 html.term #openCmd {border-color:var(--line);background:var(--bg)}
-html.term:root #feed.scan[data-news-mode="briefings"] .item > :is(p.s,.card-summary-more,.report-background) {display:none}
-html.term:root #feed.scan[data-news-mode="briefings"] .item {padding-block:8px}
-html.term:root #feed.scan[data-news-mode="briefings"] .item > .t {font:550 15px/1.35 var(--font-reading)}
-html.term:root #feed.scan[data-news-mode="briefings"] .item .meta {margin-block:3px;min-height:24px}
-html.term:root #feed.scan[data-news-mode="briefings"] .wire-sources summary {color:var(--mute);font:400 12px/1.4 var(--font-reading)}
-html.term:root #feed.scan[data-news-mode="briefings"] .item:hover {background:var(--panel2)}
 html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[aria-pressed=true] {background:var(--panel2);border-color:var(--data);color:var(--data)}
 @media(min-width:761px) and (max-width:1100px){
  html.term .terminal-bar {grid-template-columns:minmax(0,1fr) auto;gap:0}
