@@ -34,6 +34,13 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#todayLead h3 a').first().waitFor();
     check(await page.locator('#gulf60 a[href="#wires"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
+    check(await page.locator('.today-questions, #todayMapKey').evaluateAll(els => els.length === 2 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key and regional shortcuts fit');
+    if (mobile) {
+      const tape = page.locator('#regionalTape');
+      await page.click('#nextQuotes');
+      await page.waitForFunction(() => document.getElementById('regionalTape').scrollLeft > 1);
+      check(await tape.evaluate(el => el.scrollWidth > el.clientWidth), 'Mobile market control advances the tape');
+    }
     // polish: intro, trust, no shift of order
     check(await page.locator('.today-about').count() === 1 && /Risk levels, scenarios and markets for the Gulf and wider MENA\./.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
     if (!mobile) check(await page.locator('.today-about a[href="#brief"]').isVisible(), `${name}: call to action visible`);
