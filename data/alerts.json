@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T17:15:57Z",
+ "generated": "2026-12-17T17:30:49Z",
  "alerts": [
   {
    "key": "47e49f0b35",
@@ -12,12 +12,30 @@
     "YE"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "developing",
    "reason": "severity",
-   "label": "",
+   "label": "GCC security",
    "first": "2026-12-17T17:10:27Z",
-   "updated": "2026-12-17T17:10:27Z",
+   "updated": "2026-12-17T17:27:55Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-two-houthi-drones-targeting-0"
+  },
+  {
+   "key": "ee1cd29ab9",
+   "eventId": "ee1cd29ab9",
+   "title": "Iran turns to gold to evade US sanctions - NYT",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "sustained",
+   "reason": "material",
+   "label": "Sanctions",
+   "first": "2026-12-17T11:15:45Z",
+   "updated": "2026-12-17T17:13:15Z",
+   "url": "https://www.iranintl.com/en/202612170713"
   },
   {
    "key": "e86688279d",
@@ -350,25 +368,21 @@
    "url": "https://en.mehrnews.com/news/250187/Iran-may-launch-possible-to-break-blockade"
   },
   {
-   "key": "22b7bb573f",
-   "eventId": "22b7bb573f",
-   "title": "Tankers Struck Off Iraq and Near Hormuz as Iran Accelerates Attacks",
+   "key": "3f034f2c24",
+   "eventId": "3f034f2c24",
+   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "AE",
-    "GB",
-    "IQ",
-    "IR",
-    "SA"
+    "GB"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-16T18:35:49Z",
+   "first": "2026-12-17T09:26:09Z",
    "updated": "2026-12-17T11:49:37Z",
-   "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks"
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   },
   {
    "key": "65914e2226",
@@ -533,23 +547,6 @@
    "first": "2026-12-17T05:16:01Z",
    "updated": "2026-12-17T05:16:01Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video"
-  },
-  {
-   "key": "ba0901ab58",
-   "eventId": "ba0901ab58",
-   "title": "Report: 2 Oil Tankers Hit by Drones Near Iraq’s Basra Port, Third Targeted Further Offshore",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-16T14:36:11Z",
-   "updated": "2026-12-17T04:07:17Z",
-   "url": "https://english.aawsat.com/node/5353434"
   }
  ]
 }
