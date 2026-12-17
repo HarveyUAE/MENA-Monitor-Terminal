@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T20:31:07Z",
+ "generated": "2026-12-17T20:45:55Z",
  "alerts": [
   {
    "key": "e86688279d",
@@ -20,8 +20,27 @@
    "reason": "material",
    "label": "GCC security",
    "first": "2026-12-16T12:00:00Z",
-   "updated": "2026-12-17T19:50:48Z",
+   "updated": "2026-12-17T20:41:41Z",
    "url": "https://news.un.org/feed/view/en/story/2026/12/1169017"
+  },
+  {
+   "key": "27b889ab06",
+   "eventId": "27b889ab06",
+   "title": "Before and after the attacks: What remains of Iran's centers of repression",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T19:59:14Z",
+   "updated": "2026-12-17T19:59:14Z",
+   "url": "https://exclusive.iranintl.com/iran-repression-sites-satellite-images-en"
   },
   {
    "key": "bb2e404fcb",
@@ -167,23 +186,6 @@
    "url": "https://english.aawsat.com/node/5353770"
   },
   {
-   "key": "aedf87757e",
-   "eventId": "aedf87757e",
-   "title": "Iran’s navy says oil tanker catches fire after hitting mine in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-17T09:21:28Z",
-   "updated": "2026-12-17T18:01:15Z",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNU4xbUh0QUFyU0p4MnpuUmZSUWhYR3piYnNtX2NBU3dlWGEyMGJ1bzVCS2VxMzdOdUFKWkVxbWh1LS10OUc3T2JHVmZMd1diZTJ2WDVkQURNc3lTRGRaZkg1X0Jhd2hWY213bHM3OXFRYzlwTU4yUFJZa2tnNWFvS0FQLXpaWmljWngwbWpyTVRKTGRxcmdDQ3k3a1NaeFVsazRwaG9wZlQzY1Y0elJ4V3k3RTVFejRsOWMxTVN6Mkw?oc=5"
-  },
-  {
    "key": "aaf5af5e89",
    "eventId": "aaf5af5e89",
    "title": "Oil Prices Rise as Tanker Attacks Overshadow Glut Fears",
@@ -200,24 +202,6 @@
    "first": "2026-12-17T05:40:00Z",
    "updated": "2026-12-17T17:52:34Z",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Tanker-Attacks-Overshadow-Glut-Fears.html"
-  },
-  {
-   "key": "ee1cd29ab9",
-   "eventId": "ee1cd29ab9",
-   "title": "How Iran Uses Billions in Gold to Evade U.S. Sanctions",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-17T11:15:45Z",
-   "updated": "2026-12-17T17:17:26Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXd0dWlWWjV5YnZLRU9HY1JTRzhOLUlUR1V4VWlLQ1JhUzZZUk5VMTNCcnl4eXB6c1F1b2VYQ3pYQ0loMGdoVjBmSHlVemh3TlhBcmNYbkZQSzNrdU5lRGZORS1kLVJ1UHFZcjFnQUtVRG9obUUwOV9zYm5BNWh6WTBHNlRjaXF3S1VZUmdQYUtFelJKa1BVVjN3SDQxUQ?oc=5"
   },
   {
    "key": "21aebf6f77",
@@ -239,6 +223,24 @@
    "first": "2026-12-17T03:40:09Z",
    "updated": "2026-12-17T17:15:44Z",
    "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-two-houthi-ballistic-missiles-as-drones-hit-tankers-off-iraq-1.500786798"
+  },
+  {
+   "key": "ee1cd29ab9",
+   "eventId": "ee1cd29ab9",
+   "title": "Iran turns to gold to evade US sanctions - NYT",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "sustained",
+   "reason": "material",
+   "label": "Sanctions",
+   "first": "2026-12-17T11:15:45Z",
+   "updated": "2026-12-17T17:13:15Z",
+   "url": "https://www.iranintl.com/en/202612170713"
   },
   {
    "key": "ea0177cb80",
@@ -478,6 +480,23 @@
    "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss"
   },
   {
+   "key": "aedf87757e",
+   "eventId": "aedf87757e",
+   "title": "Iran’s navy says oil tanker catches fire after hitting mine in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T09:21:28Z",
+   "updated": "2026-12-17T10:17:40Z",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNU4xbUh0QUFyU0p4MnpuUmZSUWhYR3piYnNtX2NBU3dlWGEyMGJ1bzVCS2VxMzdOdUFKWkVxbWh1LS10OUc3T2JHVmZMd1diZTJ2WDVkQURNc3lTRGRaZkg1X0Jhd2hWY213bHM3OXFRYzlwTU4yUFJZa2tnNWFvS0FQLXpaWmljWngwbWpyTVRKTGRxcmdDQ3k3a1NaeFVsazRwaG9wZlQzY1Y0elJ4V3k3RTVFejRsOWMxTVN6Mkw?oc=5"
+  },
+  {
    "key": "769d210d29",
    "eventId": "769d210d29",
    "title": "Europe gas edges up as Fujairah and Hormuz tanker strikes revive Gulf risk",
@@ -530,26 +549,6 @@
    "first": "2026-12-17T04:00:04Z",
    "updated": "2026-12-17T04:00:04Z",
    "url": "https://amwaj.media/en/article/us-sanctions-squeeze-on-iran-casts-a-shadow-over-iraqs-markets"
-  },
-  {
-   "key": "771a92a862",
-   "eventId": "ab6e785352",
-   "title": "Oil rises on Iran blockade challenge, tanker attacks off Iraq and Saudi Arabia",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "SA",
-    "US"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-16T13:20:28Z",
-   "updated": "2026-12-16T13:20:28Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia"
   }
  ]
 }
