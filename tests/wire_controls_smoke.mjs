@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 const base=new URL(process.argv[2]||'http://localhost:8765/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+// Controls a reader can see and operate in the News view (links, buttons, fields), excluding the story rows themselves.
+const CONTROLS='[data-view=wires] :is(a[href],button,input,select,textarea,summary)';
 try{
   for(const width of [1440,820,390,320]){
     const page=await browser.newPage({viewport:{width,height:900}});
@@ -10,103 +12,116 @@ try{
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.goto(new URL('#wires',base).href);
-    await page.waitForSelector('#feed .item');
+    await page.waitForSelector('#feed .sc');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
-    assert.equal(await page.isVisible('#breadthFilter'),false);
+    // The old per-view toggles, order switch, ticker and breadth filter are gone; one facet system replaced them.
+    for(const gone of ['#breadthFilter','#nth','#vel','#showSummaries','#wireOrder','#tickerToggle','#wireTools','#nReset'])
+      assert.equal(await page.locator(gone).count(),0,gone+' was removed');
     assert.equal(await page.locator('[data-view=wires] .section-nav').count(),0);
-    await page.click('#nfilToggle');
-    await page.click('#tickerToggle');
-    await page.waitForSelector('#wireTools[open]');
-    await page.click('#tickerToggle');
-    await page.waitForSelector('#wireTools',{state:'hidden'});
+    // The controls on screen outside the story rows stay within budget (it was about 50 before the revamp).
+    const controls=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(el=>!el.closest('#feed')&&!el.closest('[hidden]')
+      &&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
+      &&el.getBoundingClientRect().left<innerWidth).length,CONTROLS); // phone chip rows scroll sideways; count what is on screen
+    assert.ok(controls<=20,`${width}px shows ${controls} controls`);
+    const theatre=async key=>{ // less busy theatres sit behind the rail's "more" toggle on wide screens
+      if(!await page.isVisible(`[data-region=${key}]`))await page.click('.rail-more');
+      await page.click(`[data-region=${key}]`);
+    };
+    const url=()=>new URL(page.url()).hash;
+    const panel=async()=>{ // filters are collapsed behind one toggle
+      if(!await page.isVisible('#ntag'))await page.click('#nfilToggle');
+    };
+
+    // Summarise sits in the Filters panel and fills the readout in place.
+    await panel();
+    await page.waitForFunction(()=>!document.getElementById('summarizePanel').disabled);
     await page.click('#summarizePanel');
     await page.waitForSelector('#panelReadout a');
     await fits();
     await page.click('#summarizePanel');
-    assert.equal(await page.isVisible('#panelDigest'),false);
+    assert.equal(await page.isVisible('#panelReadout'),false);
 
-    await page.selectOption('#nth','hormuz');
-    assert.equal(await page.getAttribute('#newsTimeline','href'),'#situation/hormuz/7d');
-    await page.selectOption('#nth','all');
-    await page.click('#showSummaries');
-    assert.equal(await page.getAttribute('#showSummaries','aria-pressed'),'true');
-    await page.click('#breadthFilter');
-    await page.waitForSelector('#nReset');
-    assert.equal(await page.textContent('#nfilToggle'),'Filters (1)');
+    // A theatre filter shows as an active chip with its timeline link, and one click clears it.
+    await theatre('hormuz');
+    await page.waitForSelector('#newsActive .news-chip');
+    assert.equal(await page.getAttribute('#newsActive a[href^="#situation/hormuz"]','href'),'#situation/hormuz/7d');
     await fits();
-    await page.click('#nReset');
-    assert.equal(await page.getAttribute('#breadthFilter','aria-pressed'),'false');
-    assert.equal(await page.textContent('#nfilToggle'),'Filters');
-    await page.click('#newsHeadlineMode');
-    await page.waitForSelector('#feed[data-news-mode=live] .item');
-    await fits();
+    await page.click('#newsActive [data-clear=all]');
+    assert.equal(await page.locator('#newsActive .news-chip').count(),0);
+
     // Filters are URL-backed: they restore on reload and Back and Forward walk through them.
-    await page.click('#newsBriefingMode');
-    await page.click('#nReset').catch(()=>{});
-    await page.waitForSelector('#feed .item');
-    const url=()=>new URL(page.url()).hash;
-    const open=async()=>{if(!await page.isVisible('#nq'))await page.click('#nfilToggle')}; // filters are collapsed on small screens
-    await open();
-    await page.selectOption('#nth','hormuz');
-    await page.click('[data-tag=Energy]');
+    await page.waitForSelector('#feed .sc');
+    await theatre('hormuz');
+    await panel();
+    await page.selectOption('#ntag','Energy');
     assert.match(url(),/^#wires(\/stories)?\?theatre=hormuz&topic=Energy$/);
     await page.reload();
-    await page.waitForSelector('#feed .item,#feed .empty');
-    await open();
-    assert.equal(await page.inputValue('#nth'),'hormuz');
-    assert.equal(await page.getAttribute('[data-tag=Energy]','aria-pressed'),'true');
+    await page.waitForSelector('#feed .sc,#feed .empty');
+    await panel();
+    assert.equal(await page.inputValue('#ntag'),'Energy');
     assert.equal(await page.getAttribute('[data-region=hormuz]','aria-pressed'),'true');
+    assert.equal(await page.locator('#newsActive .news-chip').count(),2);
     await page.goBack();
     assert.match(url(),/^#wires(\/stories)?\?theatre=hormuz$/);
-    assert.equal(await page.getAttribute('[data-tag=Energy]','aria-pressed'),'false');
-    assert.equal(await page.inputValue('#nth'),'hormuz');
+    assert.equal(await page.inputValue('#ntag'),'All');
     await page.goForward();
-    assert.equal(await page.getAttribute('[data-tag=Energy]','aria-pressed'),'true');
+    assert.equal(await page.inputValue('#ntag'),'Energy');
+    // Removing one chip leaves the other filter in place.
+    await page.click('#newsActive [data-clear=tag]');
+    assert.match(url(),/^#wires(\/stories)?\?theatre=hormuz$/);
     // Searching replaces the entry instead of adding one per keystroke.
     const depth=await page.evaluate(()=>history.length);
-    await open();
     await page.fill('#nq','tanker');
     assert.equal(await page.evaluate(()=>history.length),depth);
     assert.match(url(),/q=tanker/);
     await page.goto(new URL('#wires?theatre=hormuz&topic=Energy&triage=unread',base).href);
-    await open();
+    await page.waitForSelector('[data-triage=unread]');
     assert.equal(await page.getAttribute('[data-triage=unread]','aria-pressed'),'true');
-    assert.equal(await page.inputValue('#nth'),'hormuz');
-    // Everything is a triage filter: it does not flip the view to Headlines, and the mode does not reset triage.
+    await panel();
+    assert.equal(await page.inputValue('#ntag'),'Energy');
+
+    // Everything is a triage filter: it does not flip the view to Wire, and the mode does not reset triage.
     await page.goto(new URL('#wires',base).href);
-    await page.waitForSelector('#feed .item');
-    await open();
+    await page.waitForSelector('#feed .sc');
     await page.click('[data-triage=all]');
     assert.equal(await page.getAttribute('#newsBriefingMode','aria-pressed'),'true');
     assert.notEqual(await page.getAttribute('#feed','data-news-mode'),'live');
     await page.click('#newsHeadlineMode');
     assert.equal(await page.getAttribute('[data-triage=all]','aria-pressed'),'true');
     assert.equal(await page.getAttribute('#feed','data-news-mode'),'live');
+    await page.waitForSelector('#feed[data-news-mode=live] .sc');
+    await fits();
     await page.click('#newsBriefingMode');
     assert.equal(await page.getAttribute('[data-triage=all]','aria-pressed'),'true');
     await page.goBack();
     assert.equal(await page.getAttribute('#feed','data-news-mode'),'live');
+    // The Wire never repeats a story: one row per cluster.
+    const keys=await page.$$eval('#feed .sc[data-news-key]',rows=>rows.map(r=>r.dataset.newsKey));
+    assert.equal(new Set(keys).size,keys.length,'Wire rows are unique');
+    const titles=await page.$$eval('#feed .sc .sc-title',a=>a.map(x=>x.textContent.trim().toLowerCase()));
+    assert.equal(new Set(titles).size,titles.length,'Wire headlines are unique');
+
     // Saving a story patches its row: the list is not repainted and the Today panels are left alone.
     await page.goto(new URL('#wires/wire',base).href);
-    await page.waitForSelector('#feed .item [data-save]',{state:'attached'});
+    await page.waitForSelector('#feed .sc [data-save]',{state:'attached'});
     await page.evaluate(()=>{
       window.__feedMutations=0;window.__todayRenders=0;
       new MutationObserver(m=>{window.__feedMutations+=m.length}).observe(document.getElementById('feed'),{childList:true});
       new MutationObserver(m=>{window.__todayRenders+=m.length}).observe(document.getElementById('topNews'),{childList:true});
     });
-    const star=page.locator('#feed .item [data-save]').first();
+    const star=page.locator('#feed .sc [data-save]').first();
     await star.evaluate(button=>button.click());
     assert.equal(await star.getAttribute('aria-pressed'),'true');
     assert.equal(await page.evaluate(()=>window.__feedMutations),0);
     assert.equal(await page.evaluate(()=>window.__todayRenders),0);
     // Opening a story marks it read in place: at most two list mutations, and the Today panels stay untouched.
-    const quick=page.locator('#feed .item .wire-coverage').first();
+    const quick=page.locator('#feed .sc .wire-coverage').first();
     if(await quick.count()){
       await quick.evaluate(button=>button.click());
       await page.waitForSelector('#drawer .story-reader');
       assert.ok(await page.evaluate(()=>window.__feedMutations)<=2);
       assert.equal(await page.evaluate(()=>window.__todayRenders),0);
-      assert.equal(await page.locator('#feed .item.read').count(),1);
+      assert.equal(await page.locator('#feed .sc.read').count(),1);
     }
     assert.deepEqual(errors,[]);
     console.log('Wire controls passed at',width);

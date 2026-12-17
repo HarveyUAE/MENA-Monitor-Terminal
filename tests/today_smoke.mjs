@@ -134,16 +134,16 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(await page.evaluate(() => !document.querySelector('.view[data-view="exposure"]').hidden), `${name}: exposure view routes`);
     await page.evaluate(() => { location.hash = 'wires'; });
     await page.click('#newsBriefingMode');
-    await page.waitForSelector('#feed > .item a.t[href^="#event/"]');
+    await page.waitForSelector('#feed > .sc a.sc-title[href^="#event/"]');
     const publisherReady = link => link.getAttribute('href') === link.dataset.wireUrl &&
       link.protocol === 'https:' && link.target === '_blank' && link.relList.contains('noopener');
-    check(await page.locator('#feed .meta a.publisher-link').first().evaluate(publisherReady),
+    check(await page.locator('#feed .sc a.publisher-link').first().evaluate(publisherReady),
       name + ' briefing links directly to publisher alongside internal headline');
     await page.click('#newsHeadlineMode');
-    check(await page.locator('#feed a.t.publisher-link').first().evaluate(publisherReady),
-      name + ' live headlines open original reports');
-    check(await page.locator('#feed a.wire-full[href^="#event/"]').first().isVisible(),
-      name + ' live reports retain full coverage');
+    check(await page.locator('#feed .sc-wire a.publisher-link').first().evaluate(publisherReady),
+      name + ' wire rows keep a direct link to the original report');
+    check(await page.locator('#feed .sc-wire a.sc-title[href^="#event/"]').first().isVisible(),
+      name + ' wire headlines open the story page');
     await page.click('#newsBriefingMode');
     if (!mobile) {
       await page.screenshot({ path: OUT + 'wires-desktop.png' });

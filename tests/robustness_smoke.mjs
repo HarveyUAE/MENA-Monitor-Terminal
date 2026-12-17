@@ -336,7 +336,7 @@ for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 
   await page.close(); await ctx.close();
 }
 // News and Markets open steady too: their lists and tables draw into space that is already held for them.
-for (const [view, ready] of [['wires', '#feed .item'], ['markets', '#markets table, [data-view="markets"] table']]) {
+for (const [view, ready] of [['wires', '#feed .sc'], ['markets', '#markets table, [data-view="markets"] table']]) {
   for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.1]]) {
     const ctx = await makeContext({ vp, mobile });
     const page = await ctx.newPage();

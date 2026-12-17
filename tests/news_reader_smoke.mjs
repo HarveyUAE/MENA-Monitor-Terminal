@@ -66,16 +66,16 @@ try {
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
     // Everything is a triage filter, not a mode: the headline list is a separate choice.
     await page.locator("#newsHeadlineMode").click();
-    // The count names reports ("5 reports", or "3 events from 5 reports" when grouped), and the report figure
+    // The count names stories and reports ("3 stories from 5 reports"), and the report figure
     // matches "All MENA" in Reports by theatre.
     const countText = await page.locator("#newsCount").textContent();
     const allMena = await page.locator('#wireRegions [data-region="all"] b').textContent();
-    assert.match(countText, /^(?:\d+ events? from )?\d+ reports?$/, countText);
+    assert.match(countText, /^\d+ stor(?:y|ies) from \d+ reports?$/, countText);
     assert.equal(countText.match(/(\d+) reports?$/)[1], allMena, `${countText} vs All MENA ${allMena}`);
-    const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
+    const wheat = page.locator("#feed .sc").filter({hasText:"wheat import agreement"});
     const lead = wheat.first();
-    // Live wire headlines open the original report; "full coverage" opens the in-app reporting timeline.
-    const headline = lead.locator("a.wire-full");
+    // Wire headlines open the in-app reporting timeline; the Original action opens the publisher.
+    const headline = lead.locator("a.sc-title");
     await headline.click();
     await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
     assert.equal(await page.locator(".event-list li").count(),2);
@@ -120,11 +120,11 @@ try {
     await page.locator("#nctry").selectOption("OM");
     assert.equal(await page.locator("#feed").getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
     assert.equal(await page.locator("#feed").getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
-    await page.getByRole("button",{name:"Saved",exact:true}).click();
+    await page.getByRole("link",{name:"Saved",exact:true}).click();
     await page.getByRole("link",{name:"Saved briefings",exact:true}).waitFor();
     assert.equal(await page.locator("#nSavedBriefings").getAttribute("href"),"#following/saved");
 
-    await page.locator("#nReset").click();
+    await page.locator('[data-clear="all"]').click();
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal
     await page.locator("#newsHeadlineMode").click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
@@ -135,8 +135,8 @@ try {
       ["https://example.test/publisher-credit","Oman announces ceasefire talks",true],
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],
     ]) {
-      const row = page.locator("#feed .item").filter({hasText:title});
-      const fullHref = await row.locator("a.wire-full").getAttribute("href"); await page.evaluate(h => { location.hash = h; }, fullHref);
+      const row = page.locator("#feed .sc").filter({hasText:title});
+      const fullHref = await row.locator("a.sc-title").getAttribute("href"); await page.evaluate(h => { location.hash = h; }, fullHref);
       await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
       const timeline = page.locator(".event-list");
       assert.match(await timeline.textContent(),/BBC News/);

@@ -57,7 +57,7 @@ try {
     await page.waitForSelector('#osRows a');
     await fits();
     await page.click('[data-news-return=stories]');
-    await page.waitForSelector('#feed .item');
+    await page.waitForSelector('#feed .sc');
     await page.waitForSelector('#newsPublic a[target=_blank]');
     assert.match(await page.innerText('#newsPublic'),/Bluesky lead/);
     assert.equal(await page.locator('#newsPublic a[target=_blank]').count(),1);
