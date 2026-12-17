@@ -577,7 +577,7 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 - [x] Phase 2: Data model, taxonomy and slim news.json (backend)
 - [x] Phase 3: New story card, list layout and command bar
 - [x] Phase 4: One Story reader (drawer + event page + compare)
-- [ ] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
+- [x] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
 - [ ] Phase 6: Triage, keyboard, alerts and saved searches
 - [ ] Phase 7: Polish, accessibility, performance, cleanup
 
@@ -663,6 +663,7 @@ Deviations and open points
   (1 !== 2 rows after clicking the News "Open sources" link) about two runs in three; push runs and local runs pass. Phase 2 does
   not touch that path (it passes locally here). Phase 5 changes the News and Open sources link and should make that wait
   deterministic.
+  CLOSED in Phase 5: commit 0ddb7b1 already waits for the list to settle; `signals_smoke` passed three runs in a row here.
 
 Notes for Phase 3
 - Cards can read `ranked.impact`, `ranked.summary`, `ranked.evidence.label`, `ranked.timeline[].kind/delta`, `ranked.primaryRecords`,
@@ -748,3 +749,41 @@ Notes for Phase 5
 - `impactHtml` calls `window.MenaStoryLinks.for(model.linkStory)` when present and renders Map, Markets, Scenarios, Situation and TV chips. `briefings.js`
   must set `model.linkStory` (the decorated event, set in `wireModel`). Cards still link impact chips to `#markets`/`#scenarios`.
 - The panel route is `#wires/story/<key>`; `MenaBriefings.wireHref` still returns `#event/wire/...`, which Today, Map, Following and Changes use.
+
+### 2026-12-17: Phase 5 (cross-tab connectivity)
+
+One helper, `story-links.js` (`MenaStoryLinks.for(story)`), builds every route of a story from `impact`, the taxonomy and the story itself; the card,
+the reader, Map, Markets, Analysis, Situation, TV, Following and Changes all use it, so no table is duplicated. The reader's "Why it matters" rows are
+links and follow buttons, and the So what block now aligns with the other sections (`story.css`, `.rd-why .impl-wrap`).
+
+| Source | Target | Status |
+|---|---|---|
+| Card / reader: theatre chip | `#wires?theatre=<id>` filtered News, Back returns | done, smoked |
+| Card / reader: country chip | `#wires?country=<ISO>`; reader also "Profile" to `#scorecards/<ISO>` | done, smoked |
+| Card "Map" action / reader "On the map" | `#map/<window>/<layer>/<lat,lon,zoom>?event=<id>`, centred, layer and window set, story pin popup open | done, smoked (state via `menaMapDebug.state()`) |
+| Card / reader: instrument chip | `#markets/chart/<id>` (chart drawer, plus "News moving this") | done, smoked |
+| Card / reader: scenario chip, Touches rows, Changes and Analysis | `#scenarios?set=&indicator=` selects the set and highlights the row | done, smoked |
+| Reader: Situation timeline | `#situation/<scope>/7d?at=<ISO>` scrolls to the nearest development | done, smoked |
+| Reader: Watch coverage | `#tv?scope=<id>` | done, smoked |
+| Reader: Changes log | `#overview/changes?event=<id>` focuses the row (material events only) | done, smoked |
+| Reader: Follow theatre, country, entity | Watchlist toggle; card shows "Watchlist: rule" chip | done, smoked |
+| Following chips and topic cards | "Open in News" filtered list | done, smoked |
+| Today lead, timeline, country, watch-scope | reader or filtered News; Back returns | done, smoked |
+| Map popups (items, chokepoints, energy, countries) | reader, "All X stories", country news and profile | done, smoked (item popup); chokepoint story lists not smoked |
+| Markets | "News moving this" panel and drawer, story reader | done, smoked |
+| Analysis | "News on this scenario" panel, story reader | done, smoked |
+| Situation rows, `#timelineNews`, `#timelineMap` | reader, theatre News, centred Map | done, smoked (row check skips if the snapshot has no rows) |
+| TV wall | scope buttons, `#tv?scope=`, headlines open the reader | done, smoked |
+| Changes rows | scenario, country and theatre rows link to their pages | done |
+
+Tests: `tests/story_links.test.mjs` (7), `tests/connectivity_smoke.mjs` (42 checks at 1440 and 390, forward, target state and Back, fixtures, pinned clock).
+Screens: `docs/news-audit-screens/phase5-{card,reader-why,map,markets,chart,scenario,tv}-{1440,390}.png`.
+
+Deviations and deferred
+- `#markets?instrument=` is the real `#markets/chart/<id>` route; `#countries/<ISO>` is `#scorecards/<ISO>`.
+- "Follow story" is the existing News star (Save). The "Map" card action is hidden on phones with the other secondary actions; the reader carries it.
+- The market chip shows the short name ("Brent") on cards so the lead card stays on one chip row (`news_layout_smoke` budget); the full name is in the title and reader.
+- The News theatre filter still matches the report-level theatre while the chip shows the event theatre (Phase 3 F2 drift): the smoke asserts the source story is in the list, not that every card matches. Deferred to Phase 7.
+- The reader's Scenario row is a fallback shown only when there is no So what join.
+- Known base failures unchanged: notes_smoke, risk_smoke.
+
