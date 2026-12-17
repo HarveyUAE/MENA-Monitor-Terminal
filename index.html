@@ -49,7 +49,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
   var H=3600e3,D=24*H;
   var THRESHOLDS={wire:30*60e3,records:2*H,snapshot:24*H,insight:24*H,sitassess:48*H,scenarios:48*H,briefs:48*H,scores:72*H,profiles:72*H,theatres:72*H,context:72*H,markets:72*H,reports:8*D,regwire:7*D,alerts:7*D};
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  var PIPE={automated:"Automated pipeline: the desk routine and AI drafts. Content is machine-generated from the cited sources and is not reviewed by a person."};
+  var PIPE={automated:"Generated automatically from cited sources without human review."};
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
   /* Date-only values count as the end of that UTC day so a same-day assessment is never called dated early. */
   function toMs(v){
@@ -78,7 +78,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=6e98a91e">
-<link rel="stylesheet" href="map.css?v=e48240d0">
+<link rel="stylesheet" href="map.css?v=76d29847">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -698,10 +698,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
   <details class="card today-desk" id="todayDesk">
-    <summary class="today-section-head"><h2>Desk panels</h2><span id="deskSummary">Timelines</span></summary>
+    <summary class="today-section-head"><h2>More panels</h2><span id="deskSummary">Timelines</span></summary>
     <div class="today-desk-body">
       <div class="desk-toolbar">
-        <div id="deskSwitch" role="group" aria-label="Desk panels">
+        <div id="deskSwitch" role="group" aria-label="More panels">
           <button type="button" aria-controls="todayGrid" aria-pressed="true">Timelines</button>
           <button type="button" aria-controls="deskMarkets" aria-pressed="false">Markets</button>
           <button type="button" aria-controls="deskScenarios" aria-pressed="false">Scenarios</button>
@@ -804,7 +804,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="map-shell">
     <aside class="map-layers" aria-label="Map layers"><div id="mapLayers"></div></aside>
     <div class="map-stage"><div id="mapFallback" aria-label="Regional map with source links"></div><div id="mapCanvas" role="region" aria-label="Interactive map of MENA risk events"></div><button class="btn sm" type="button" id="mapHome" hidden>Reset view</button></div>
-    <aside class="map-feed" aria-label="Events on the map"><h2>Mapped developments</h2><ol id="mapList"></ol></aside>
+    <aside class="map-feed" aria-label="Events on the map"><h2>Mapped developments</h2><div id="mapActivity" hidden></div><ol id="mapList"></ol></aside>
   </div>
   </div>
   </div>
@@ -1247,7 +1247,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr>
       <tr><td><b>Provenance</b></td><td>Analysis, scores, scenarios and briefs are produced by an automated pipeline from cited public sources and are not reviewed by a person.</td></tr>
       <tr><td><b>Freshness</b></td><td>The footnote shows when the wire was last updated. The Data freshness table above lists each dataset and flags any that are past their target cadence.</td></tr>
-      <tr><td><b>Market tiles</b></td><td>Each tile is one series with its own source and date (hover a tile to see it). The tape uses the desk mark; tables use benchmark series. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
+      <tr><td><b>Market tiles</b></td><td>Each tile is one series with its own source and date (hover a tile to see it). The tape uses the latest quote; tables use benchmark series. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
       <tr><td><b>Exposure</b></td><td>Events are matched on country tags, otherwise on country names and profile keywords. Fiscal breakevens are annual projections; outcomes also depend on volumes, realised prices, non-oil revenue and spending.</td></tr>
       <tr><td><b>Live TV</b></td><td>Embeds use YouTube's privacy-enhanced player and load only when you press play, muted. Direct streams are opt-in for channels that publish one. Broadcaster lead stories are captured at each refresh; Arabic headlines are translated automatically.</td></tr>
@@ -1377,11 +1377,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="taxonomy.js?v=9e4c2f18"></script>
 <script src="terminal-flow.js?v=9e1a5d26"></script>
 <script src="english-coverage.js?v=6fb13886"></script>
-<script src="changes.js?v=ec4bb8b3" defer onerror="this.remove()"></script>
+<script src="changes.js?v=ab1e324b" defer onerror="this.remove()"></script>
 <script src="events.js?v=c1f8141c" defer onerror="this.remove()"></script>
-<script src="implications.js?v=027254a1" defer onerror="this.remove()"></script>
+<script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=4d1d7f64" defer onerror="this.remove()"></script>
-<script src="exposure.js?v=f42ada4c" defer onerror="this.remove()"></script>
+<script src="exposure.js?v=c24a2c7f" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=13a71b6e"></script>
 <script src="wire-context.js?v=f32cf3fd"></script>
 <script src="news-evidence.js?v=2e10ff6f"></script>
@@ -1405,8 +1405,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=f3297590"></script>
 <script src="situation.js?v=62076fba"></script>
 <script src="map-data.js?v=5156977e"></script>
-<script src="map.js?v=31d1ab38"></script>
-<script src="start-view.js?v=6a3ef153" defer onerror="this.remove()"></script>
+<script src="map.js?v=b7d189a1"></script>
+<script src="start-view.js?v=c8739232" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
 <script src="mobile-nav.js?v=79825cc1" defer onerror="this.remove()"></script>
 
@@ -1423,7 +1423,8 @@ const getSiteJson=terminalFlow.json;
 window.menaSiteJson=(path,{maxAgeMs=60000}={})=>{
   const hit=cache.get(path);
   if(hit&&(hit.pending||Date.now()-hit.t<maxAgeMs))return hit.p;
-  const p=getSiteJson(path,path.startsWith("data/"));
+  const request=getSiteJson(path,path.startsWith("data/"));
+  const p=path==="data/desk.json"?request.then(publicSnapshot):request;
   const entry={pending:true,p};cache.set(path,entry);
   // Count freshness from receipt so a slow response can still serve adjacent views.
   p.then(v=>{
@@ -1439,9 +1440,22 @@ const analysisLanguage=value=>String(value??"")
   .replace(/\bDesk \(Claude\)/g,"Automated pipeline (Claude model)")
   .replace(/\bdesk (score note|score|structural note|alert level)\b/gi,
     (_,label)=>({"score note":"score rationale","score":"risk score","structural note":"structural context","alert level":"alert threshold"})[label.toLowerCase()])
+  .replace(/on Washington's desk/gi,"before Washington")
+  .replace(/\bdesk record\b/gi,"published record")
+  .replace(/\bDesk wire volume/g,"Report volume")
+  .replace(/\bthe desk('s)?\b/gi,(match,possessive)=>(match.startsWith("T")?"The":"the")+(possessive?" model's":" model"))
+  .replace(/\(desk\)/gi,"(automated analysis)")
   /* Sentence-initial first person only: "We judge that X" becomes "X"; mid-sentence text is left alone. */
   .replace(/(^|[.!?]\s+|\n\s*|Assessment:\s*)We (?:judge|assess)(?: that)? ([A-Za-z])/g,(_,pre,ch)=>pre+ch.toUpperCase());
 window.MenaVoice=analysisLanguage;
+// Apply the same public wording to nested notes, including those in older snapshots.
+function publicSnapshot(value){
+  if(Array.isArray(value))return value.map(publicSnapshot);
+  if(value && typeof value==="object")return Object.fromEntries(Object.entries(value).map(
+    ([key,v])=>[key,publicSnapshot(v)]));
+  return typeof value==="string" && /\bdesk\b/i.test(value) && !/^https?:/i.test(value)
+    ?analysisLanguage(value):value;
+}
 /* Reserved slot for a future human-reviewed note, shown in detail views only. */
 const reviewNoteHtml=o=>{
   const n=o&&o.reviewNote;
@@ -1804,7 +1818,7 @@ function deskMark(x){
   const dates=arr(x?.spark).map(point=>Array.isArray(point)?point[0]:point?.date).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
   const value=parseFloat(String(x?.value).replace(/,/g,""));
   const date=x?.observedAt||x?.quoteDate||x?.asOf||x?.date||dates.at(-1);
-  return Number.isFinite(value)&&date?{date:String(date).slice(0,10),value,label:"Desk mark",source:x.source||"Desk snapshot",url:x.url}:null;
+  return Number.isFinite(value)&&date?{date:String(date).slice(0,10),value,label:"Latest quote",source:x.source||"Market snapshot",url:x.url}:null;
 }
 /* One Brent figure everywhere: the dated EIA spot series via FRED in data/commodities.json. The desk's own Brent mark
    (a futures settle with a different date) is replaced wherever it would have been shown, so every tile, the tape, the alert
@@ -2692,7 +2706,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("scDate").textContent=s.asOf?"Assessed "+fmtD(s.asOf):"Assessment date unavailable";
   $("scJump").innerHTML=cs.map((c,i)=>`<button type="button" data-case-index="${i}">${esc(c.name)} <b>${esc(c.prob)}%</b></button>`).join("");
   $("scMethod").textContent=sum!==100?`Warning: probabilities sum to ${sum}; check the assessment.`:"";$("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div><div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Desk estimate">${esc(c.prob)}%</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p><div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signposts</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div><div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Model estimate">${esc(c.prob)}%</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p><div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signposts</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
@@ -3776,7 +3790,7 @@ function renderOverviewChanges({notify=true}={}){
 function renderFresh(state){const f=$("fresh"),bar=$("freshBar");const put=h=>{f.innerHTML=h;if(bar)bar.hidden=!h};if(state==="nodb"){put(`<span class="dot"></span>Analysis is unavailable in this view`);return}if(state==="slow"&&!snap){put(`<span class="dot stale"></span>Analysis is temporarily unavailable`);return}put("");if(!snap){renderOverviewChanges();return}renderOverviewChanges()}
 function renderSnap(){renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
 /* ---------- provenance, Today, command line (package A) ---------- */
-const PIPE_DESK="desk routine";
+const PIPE_DESK="automated analysis";
 function provInfo(section){
   switch(section){
     case "snapshot":return {asOf:snap?.updated||snap?.asOf||null,pipeline:PIPE_DESK};
@@ -3844,7 +3858,7 @@ function renderTodayStatus(){
       const share=u/c,state=siteFeed?.coverage?.state==="fresh"&&share>=.9?"full":share>=.6?"partial":"limited";
       const n=Number(siteFeed?.count)||arr(siteFeed?.items).length;
       const ctext=`News coverage: ${state} · ${u} of ${c} feeds usable${n?` · ${n.toLocaleString("en-GB")} reports in the last check`:""}`;
-      cv.title="Reports collected from news feeds at the last check. News also lists the desk's own items, so its totals can be higher.";
+      cv.title="Reports collected from news feeds at the last check. News also lists additional analysis, so its totals can be higher.";
       cv.dataset.state=state;if(cv.textContent!==ctext)cv.textContent=ctext;cv.hidden=false}
   }
 }
@@ -4296,7 +4310,7 @@ function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b
   const lead=n===0?cs.reduce((a,c)=>(Number(c.prob)||0)>(Number(a?.prob)||0)?c:a,null):null;
   const clip2=a=>arr(a).slice(0,2).map(x=>esc(x)).join("; ");
   const change=lead&&(arr(lead.raise).length||arr(lead.lower).length)?`<div class="scm-change"><b>What would change this assessment</b> (${esc(lead.name)})<ul>${arr(lead.raise).length?`<li>More likely if: ${clip2(lead.raise)}</li>`:""}${arr(lead.lower).length?`<li>Less likely if: ${clip2(lead.lower)}</li>`:""}</ul></div>`:"";
-  return `<div class="scm"><a class="scmh" href="#scenarios" data-scs="${esc(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a>${staleFlag("scenarios",s.asOf)}<div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${bandChip(bandMove(s.history,c.id,c.prob))} <span class="wep pp-word">${wep(c.prob)}</span> <span class="pp-pct" title="Desk estimate">${esc(c.prob)}%</span></b></div>`).join("")}</div>${change}</div>`})}).join("");scenSel=S0;return out}
+  return `<div class="scm"><a class="scmh" href="#scenarios" data-scs="${esc(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a>${staleFlag("scenarios",s.asOf)}<div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${bandChip(bandMove(s.history,c.id,c.prob))} <span class="wep pp-word">${wep(c.prob)}</span> <span class="pp-pct" title="Model estimate">${esc(c.prob)}%</span></b></div>`).join("")}</div>${change}</div>`})}).join("");scenSel=S0;return out}
 const GITHUB_FEED="https://raw.githubusercontent.com/HarveyUAE/MENA-Monitor-Terminal/main/data/feed.json";
 // Apply the collector's editorial policy to retained snapshots and browser fallback rows.
 const FINANCIAL_SUPERVISOR = /\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b/i;
@@ -4888,6 +4902,7 @@ async function situationJson(path,revalidate){
   if(path==="data/situation-assessments.json"){
     sitAssessAsOf=Object.values(data?.entries||{}).map(e=>e?.generatedAt).filter(Boolean).sort().at(-1)||null;
     stampSoon();
+    return publicSnapshot(data);
   }
   return data;
 }

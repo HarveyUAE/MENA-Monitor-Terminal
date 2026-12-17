@@ -899,7 +899,14 @@ REPORT_SECTION = re.compile(r"\s+\|\s+(?:summary|executive summary|introduction|
 def prefer_direct(items, direct_ok):
     """A working section feed does not imply complete publisher coverage."""
     gn = " (via Google News)"
-    originals = {(x["source"], x["title"].casefold()) for x in items if x["source"] in direct_ok}
+    originals = {(x["source"], x["title"].casefold()): x for x in items if x["source"] in direct_ok}
+    for mirror in items:
+        if not mirror["source"].endswith(gn):
+            continue
+        direct = originals.get((mirror["source"][:-len(gn)], mirror["title"].casefold()))
+        seen = mirror.get("storyFirstSeenAt") or mirror.get("firstSeenAt")
+        if direct and seen:
+            direct["storyFirstSeenAt"] = min(seen, direct.get("storyFirstSeenAt") or seen)
     return [x for x in items if not (x["source"].endswith(gn) and
             (x["source"][:-len(gn)], x["title"].casefold()) in originals)]
 
@@ -1117,6 +1124,12 @@ def group_stories(items, window_hours=36):
     already have directly) are dropped; every other outlet's report is kept intact."""
     gn = " (via Google News)"
     stories, out = [], []
+    first_seen = {}
+
+    def record_arrival(key, row):
+        seen = row.get("firstSeenAt") or row["t"]
+        first_seen[key] = min(first_seen.get(key, seen), row.get("storyFirstSeenAt") or seen, seen)
+
     index = defaultdict(int)
     newest_first = sorted(items, key=lambda item: item["t"], reverse=True)
     for x in sorted(newest_first, key=grade_rank):
@@ -1161,7 +1174,10 @@ def group_stories(items, window_hours=36):
             also = lead.setdefault("alsoReportedBy", [])
             if base != lead_base and base not in also:
                 also.append(base)
+            # A stronger lead or a direct copy can replace an earlier mirror.
+            # Preserve the original arrival even when that mirror is folded.
             if dup:
+                record_arrival(lead["story"], x)
                 continue
             x["story"] = lead["story"]
             x["alsoReportedBy"] = [s for s in x.get("alsoReportedBy", []) if s != base]
@@ -1178,8 +1194,10 @@ def group_stories(items, window_hours=36):
         out.append(x)
     sizes = {}
     for x in out:
+        record_arrival(x["story"], x)
         sizes[x["story"]] = sizes.get(x["story"], 0) + 1
     for x in out:
+        x["storyFirstSeenAt"] = first_seen[x["story"]]
         x["storySize"] = max(sizes[x["story"]], 1 + len(x.get("alsoReportedBy") or []))
     return sorted(out, key=lambda x: x["t"], reverse=True)
 
@@ -1371,6 +1389,8 @@ def merge(new, old, now, reviews=None, blocked=()):
         x = dict(raw)
         previous = seen_urls.get(url)
         x["firstSeenAt"] = (previous or {}).get("firstSeenAt") or raw.get("firstSeenAt") or iso(now)
+        if (previous or {}).get("storyFirstSeenAt"):
+            x["storyFirstSeenAt"] = previous["storyFirstSeenAt"]
         x.pop("regulator", None)
         x.update({
             "title": title,

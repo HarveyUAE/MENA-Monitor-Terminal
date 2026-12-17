@@ -44,6 +44,16 @@ class GroupStories(unittest.TestCase):
         self.assertEqual(rows[headline]["theatre"], "lebanon")
         self.assertEqual(rows[standalone["title"]]["summary"], standalone["summary"])
 
+    def test_story_arrival_survives_new_lead_and_folded_mirror(self):
+        title = "Houthis claim missile attack on tanker in Red Sea"
+        rows = F.group_stories([
+            dict(item(title, outlet, "https://a.example/" + str(i), "B3"),
+                 firstSeenAt=f"2026-12-17T0{i}:00:00Z")
+            for i, outlet in enumerate(["Reuters (via Google News)", "Reuters", "Gulf News"])
+        ])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({r["storyFirstSeenAt"] for r in rows}, {"2026-12-17T00:00:00Z"})
+
     def test_google_news_mirror_folds_into_direct_report(self):
         rows = F.group_stories([
             item("Iran used Starlink in attacks on US forces, report says", "Middle East Eye", "https://a.example/1", "C3"),
