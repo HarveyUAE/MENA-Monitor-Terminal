@@ -309,3 +309,44 @@ html.term .today-first .today-changes-lead:has(#todayWatchlist) #todayChanges {
   html.term #gulf60 #g60Title {letter-spacing:0}
   #g60Title .panel-symbol {display:none}
 }
+
+/* Keep the regional shortcuts and risk links in view at phone widths. */
+#todayStrip #tsLights:not(:has(.ts-th)) {flex-wrap:wrap}
+#todayStrip .ts-stale {grid-column:1/-1}
+html.term .today-story-meta .ev-chip {min-width:0;white-space:normal;overflow-wrap:anywhere}
+html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:4px}
+@media(max-width:1100px) {
+  #todayStrip .ts-unchanged {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px 18px}
+  #todayStrip .ts-unchanged .ts-k {grid-column:1/-1;padding-block:4px}
+  #todayStrip .ts-still {justify-content:space-between;border-top:1px solid var(--line);min-height:36px}
+}
+@media(max-width:600px) {
+  #todayStrip .ts-unchanged {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #todayStrip .ts-method {margin-inline:0;width:100%;justify-content:space-between}
+  html.term .today-questions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.term .today-questions a {min-height:42px;padding-inline:4px;color:var(--data)}
+  html.term .today-questions a:nth-child(even) {border-right:0}
+  html.term .today-questions a:nth-child(n+3) {border-top:1px solid var(--line)}
+  #regionalTape:not([hidden]) {scroll-snap-type:x mandatory}
+  #regionalTape .ts-brent,#regionalTape .tape-rest button {flex:0 0 50%;min-width:0;scroll-snap-align:start}
+  #regionalTape button {min-width:0;white-space:normal}
+  #regionalTape .tape-rest button {grid-template-columns:minmax(0,1fr) auto}
+  #regionalTape .tape-rest button :is(span,small) {grid-column:1/-1}
+  #regionalTape .tape-rest button .spark {grid-row:2;height:20px;width:32px}
+}
+@media(max-width:385px) {
+  #regionalTape .tape-rest button .spark {display:none}
+}
+#nextQuotes {display:none}
+@media(max-width:600px) {
+  .quote-row {display:flex}
+  #regionalTape {min-width:0;flex:1}
+  #nextQuotes:not([hidden]) {
+    display:block;flex:0 0 32px;margin-block-end:6px;border:1px solid var(--line);border-left:0;
+    background:var(--panel2);color:var(--data);font:22px/1 var(--font-reading);cursor:pointer
+  }
+  #regionalTape .ts-brent button {gap:2px 5px;padding-inline:6px}
+  #regionalTape .tape-rest button {padding-inline:6px}
+  #regionalTape .tape-rest button b {white-space:nowrap}
+  .today-map #mapFallback .fallback-map-note {bottom:4px;right:4px;font-size:11px}
+}

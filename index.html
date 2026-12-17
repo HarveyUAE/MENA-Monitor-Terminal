@@ -583,10 +583,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
 <link rel="stylesheet" href="changes.css?v=a23076bd" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=2a31f06a" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=acb6ad65">
+<link rel="stylesheet" href="compact.css?v=4c9294bc">
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
 <link rel="stylesheet" href="story.css?v=4c261365">
-<link rel="stylesheet" href="workspace.css?v=0056200b">
+<link rel="stylesheet" href="workspace.css?v=c47ec49c">
 <link rel="stylesheet" href="news.css?v=fe230df0">
 </head>
 <body>
@@ -634,7 +634,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a></div>
     <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
+  <div class="quote-row">
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
+  <button type="button" id="nextQuotes" aria-label="Show next market indicators" aria-controls="regionalTape" hidden>›</button>
+  </div>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
     <div class="today-section-head"><h2 id="g60Title"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M3 4h14v16H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M7 9h6M7 13h6M7 17h3"/></svg>Gulf briefing</h2><a class="more" href="#wires">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
@@ -663,9 +666,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
     </section>
   </div>
-  <section class="card today-strip" id="todayStrip" aria-label="Status">
+  <section class="card today-strip" id="todayStrip" aria-label="Regional risk">
     <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
-    <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#method/about">About</a></p>
+    <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#theatres">All theatres →</a></p>
   </section>
   <div class="today-hero">
     <section class="card today-briefing" aria-labelledby="todayLeadTitle">
@@ -680,7 +683,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
   <nav class="today-questions" aria-label="Regional shortcuts">
-    <a href="#exposure">My exposure</a><a href="#markets/chokepoints">Shipping routes</a><a href="#scenarios">Scenarios</a><a href="#theatres">Theatre risks</a><a href="#scorecards">Country risk</a>
+    <a href="#exposure">My exposure</a><a href="#markets/chokepoints">Shipping routes</a><a href="#scenarios">Scenarios</a><a href="#scorecards">Country risk</a>
   </nav>
 
 
@@ -1293,7 +1296,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <span>For information only. Public sources; not investment advice or credit ratings.</span>
   <span id="footUpdated"></span>
   <span id="footCoverage" class="foot-coverage" hidden></span>
-  <span><a href="#method">Methodology</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=Site%20feedback" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
+  <span><a href="#method/about">About</a> · <a href="#method">Methodology</a> · <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=Site%20feedback" target="_blank" rel="noopener noreferrer" title="Send public site feedback on GitHub">Feedback ↗</a></span>
 </footer>
 </div></main>
 </div>
@@ -1869,6 +1872,12 @@ const MK_CADENCE={jkm:"weekly survey",hormuz:"counted monthly",strikes:"counted 
 const MK_LAB={jkm:"Asia LNG (JKM)",hormuz:"Hormuz tanker transits",strikes:"Tankers struck",egp:"EGP per USD",irr:"Iran rial (open)"};
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 let mkArmed=false,mkVisible=false;
+$("nextQuotes").addEventListener("click",()=>{
+  const tape=$("regionalTape");
+  const end=tape.scrollWidth-tape.clientWidth;
+  tape.scrollTo({left:tape.scrollLeft>=end-1?0:Math.min(end,tape.scrollLeft+tape.clientWidth),
+    behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+});
 function renderTodayMarkets(){
   const tape=$("regionalTape");
   const series=arr(snap?.kpis);
@@ -1876,12 +1885,14 @@ function renderTodayMarkets(){
   /* The strip holds its height from first paint (a placeholder row in the markup), so filling it never pushes Today down; it only collapses when there is nothing to show. */
   if(snap){
   tape.hidden=!indicators.length&&!liveBrentNow()&&!brentRef();tape.removeAttribute("aria-busy");
-  $("tapeRest").innerHTML=indicators.map(x=>{
+  $("nextQuotes").hidden=indicators.length<2;
+  const quotes=indicators.map(x=>{
     const f=mkFacts(x);
     const history=arr(x.spark).filter(p=>Number.isFinite(Array.isArray(p)?p[1]:p?.v));
     const chart=history.length>=3?sparkSvg(history,"neutral",x.id):"";
     return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small>${chart}</button>`;
   }).join("");
+  terminalFlow.updateList($("tapeRest"),quotes);
   }
   const el=$("todayMk");if(!el)return;
   if(!mkVisible){if(!mkArmed){mkArmed=true;lazyViz(el,()=>{mkVisible=true;renderTodayMarkets()})}return}
@@ -3917,7 +3928,7 @@ function renderTodayNext(){
   m.classList.toggle("trigger-first",!!triggerFirst);
   if(m.dataset.h!==html){m.innerHTML=html;m.dataset.h=html;stampProv(m)}
 }
-/* Status strip: published levels for four headline theatres, the one Brent figure, and the last material change from the change log. */
+/* Published regional levels and the Brent quote in the market strip. */
 const STRIP_THEATRES=["gulf","hormuz","iran","redsea","iraq","levant"].map(id=>[id,MenaTaxonomy.short(id)]);
 /* One-line drivers and dates from the level model, loaded once and refreshed with the page. */
 let levelNotes=null;function loadLevelNotes(){if(typeof window.menaSiteJson!=="function")return setTimeout(loadLevelNotes,1500);window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{levelNotes=d?.theatres||null;renderTodayStrip();renderGulf60()}).catch(()=>{})}
@@ -3929,7 +3940,7 @@ function renderTodayStrip(){
   const set=(el,html)=>{if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}};
   const movedRecently=id=>{const t=lvl(id),prev=Number(t.prev)||0,days=daysSince(t.changedAt||levelNotes?.[id]?.since);return have&&((prev&&prev!==lv(id)&&(days==null||days<=7))||(days!=null&&days<1))};
   const shown=STRIP_THEATRES.filter(([id])=>!have||movedRecently(id)),still=have?STRIP_THEATRES.filter(([id])=>!movedRecently(id)):[];
-  const stillHtml=still.length?`<li class="ts-unchanged"><span class="ts-k">${shown.length?"Unchanged this week":"No Gulf-facing level moved this week"}</span> ${still.map(([id,name])=>`<a class="ts-still" href="#theatres/${id}" aria-label="${esc(name)} ${lv(id)}: level ${lv(id)}, ${esc(RN[lv(id)])}, unchanged">${esc(name)} <b>${lv(id)}</b></a>`).join(" · ")}</li>`:"";
+  const stillHtml=still.length?`<li class="ts-unchanged"><span class="ts-k">Risk levels · unchanged this week</span> ${still.map(([id,name])=>`<a class="ts-still" title="${esc(RN[lv(id)])}" href="#theatres/${id}" aria-label="${esc(name)} ${lv(id)}: level ${lv(id)}, ${esc(RN[lv(id)])}, unchanged">${esc(name)} <b style="color:${RC[lv(id)]}">${lv(id)}</b></a>`).join("")}</li>`:"";
   set(lights,shown.map(([id,name])=>{const n=have?lv(id):0,t=lvl(id),prev=Number(t.prev)||0;
     const dir=prev&&prev!==n?(n>prev?"up":"down"):"";const days=daysSince(t.changedAt||levelNotes?.[id]?.since);const driver=have?stripDriver(id,n):"";
     const arrow=dir?`<span class="ts-dir ts-${dir}" aria-hidden="true">${dir==="up"?"▲":"▼"}</span>`:"";
@@ -3990,9 +4001,13 @@ function g60Change(row){
   return Date.parse(row.first)>prevVisit?"New":"Ongoing";
 }
 // Keep dated context separate from the reporting grade and publication time.
-function nextCheck(row){
+function nextCheck(row,shownLinks){
   const title=row.title||"", type=row.material?.kind;
-  const link=(path,text)=>'<p class="briefing-link"><a href="#'+esc(path)+'">'+esc(text)+' →</a></p>';
+  const link=(path,text)=>{
+    if(shownLinks.has(text))return "";
+    shownLinks.add(text);
+    return '<p class="briefing-link"><a href="#'+esc(path)+'">'+esc(text)+' →</a></p>';
+  };
   const route=/hormuz/i.test(title)?"hormuz":/suez/i.test(title)?"suez":/bab.el.mandeb/i.test(title)?"babelmandeb":"";
   const state=route&&snap?.chokepoints?.[route]?.ladder;
   if(state&&snap.asOf){
@@ -4018,6 +4033,7 @@ function renderGulf60(){
   const source=window.MenaEvents;
   const rows=g60Rows();
   window.MenaChanges?.setAbove?.(rows);
+  const shownLinks=new Set();
   const selected=list.querySelector(".g60-pin[aria-pressed=true]")?.closest(".g60-dev")?.dataset.eventId;
   const html=rows.map(row=>{
     const eventId=row.eventId||row.key,href=source.coverageHref(row)||"#wires";
@@ -4031,16 +4047,26 @@ function renderGulf60(){
       <div class="g60-k"><span class="lv g60-lv" style="background:${RC[n]};color:${RI[n]}" title="${esc(`Level ${n}: ${RN[n]}`)}" aria-label="Level ${n}">${n}</span>${esc(placeOf(row))}<span class="g60-chg g60-chg-${esc(change.toLowerCase())}">${esc(change)}</span></div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):""}${whenTag(row.first,row.last)}</div>
-      ${nextCheck(row)}
+      ${nextCheck(row,shownLinks)}
       ${implication?`<details class="gulf-update"><summary>Source update</summary>${implication}</details>`:""}${pin}
     </li>`;
   }).join("")||`<li class="empty">${source?.failed?.()?"The ranked feed is unavailable right now.":source?.ready()?"No material developments in the last 36 hours.":"Loading…"}</li>`;
   if(list.dataset.h!==html){
     const focused=list.contains(document.activeElement)?document.activeElement:null;
     const focusedId=focused?.closest(".g60-dev")?.dataset.eventId;
-    const focusedClass=focused?.matches(".g60-pin")?".g60-pin":".g60-t";
+    // Feed timestamps can repaint the briefing while a source is being read.
+    const expanded=new Set([...list.querySelectorAll(".gulf-update[open]")].map(el=>el.closest(".g60-dev").dataset.eventId));
+    const selector=[".g60-pin",".g60-t",".briefing-link a",".gulf-update summary",".gulf-update a"]
+      .find(sel=>focused?.matches(sel));
     list.innerHTML=html;list.dataset.h=html;
-    if(focusedId)[...list.querySelectorAll(".g60-dev")].find(row=>row.dataset.eventId===focusedId)?.querySelector(focusedClass)?.focus({preventScroll:true});
+    for(const row of list.querySelectorAll(".g60-dev")){
+      const id=row.dataset.eventId;
+      if(expanded.has(id))row.querySelector(".gulf-update")?.setAttribute("open","");
+      if(id===focusedId && selector){
+        const target=[...row.querySelectorAll(selector)].find(el=>el.href===focused.href);
+        (target||row.querySelector(".g60-t"))?.focus({preventScroll:true});
+      }
+    }
   }
   list.toggleAttribute("aria-busy",!source?.ready()&&!source?.failed?.());
   const asof=$("g60AsOf");if(asof)asof.textContent=rows.length&&siteFeed?.checkedAt?"Checked "+fmtT(siteFeed.checkedAt):"";

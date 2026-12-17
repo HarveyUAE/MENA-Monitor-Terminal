@@ -72,8 +72,8 @@ html.term .today-first .watch-map #mapStatus{flex:1 1 auto}
 html.term .today-first .watch-map .map-open-full{order:3}
 html.term .today-first .g60-head a{color:var(--ink)}
 @media(max-width:900px){
- .today-map-filter #todayMapKey{overflow-x:auto;flex-wrap:nowrap;padding-block:4px;scrollbar-width:thin}
- #todayMapKey li{flex:none}
+ .today-map-filter #todayMapKey{flex-wrap:wrap;padding-block:3px;gap:4px 10px}
+ #todayMapKey li{max-width:100%;font-size:12px}
  html.term .today-map-filter #watchScopes{display:grid;grid-template-columns:auto auto;gap:4px}
  html.term .today-map-filter #watchScopes button{min-height:34px}
  html.term .today-head h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -134,9 +134,9 @@ html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[ar
  html.term .today-first .g60-pin {min-width:44px}
 }
 #todayStrip #tsLights:not(:has(.ts-th)) {display:flex;align-items:center;justify-content:space-between}
-#todayStrip .ts-unchanged {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-#todayStrip .ts-still {white-space:nowrap;color:var(--ink);font-size:13px}
-#todayStrip .ts-still b {font-family:var(--font-data);color:var(--data)}
+#todayStrip .ts-unchanged {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+#todayStrip .ts-still {display:flex;align-items:center;gap:6px;min-height:30px;color:var(--ink);font-size:13px}
+#todayStrip .ts-still b {font:650 14px var(--font-data)}
 #todayStrip .ts-method {margin-block:0}
 #todayChanges .chg-meta {min-width:0;white-space:normal}
 #todayChanges .chg-meta .ev-chip {white-space:normal;overflow-wrap:anywhere;display:inline}
