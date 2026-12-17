@@ -576,7 +576,7 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 - [x] Phase 1: Extract the News module and unify state (URL-backed filters, no visible change)
 - [x] Phase 2: Data model, taxonomy and slim news.json (backend)
 - [x] Phase 3: New story card, list layout and command bar
-- [ ] Phase 4: One Story reader (drawer + event page + compare)
+- [x] Phase 4: One Story reader (drawer + event page + compare)
 - [ ] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
 - [ ] Phase 6: Triage, keyboard, alerts and saved searches
 - [ ] Phase 7: Polish, accessibility, performance, cleanup
@@ -707,3 +707,44 @@ Deviations
 Notes for Phase 4
 - The reader should absorb the theatre guide, related research, compare and the per-report list. `data-rd` Quick read stays on the card.
 - The Phase 5 flaky `signals_smoke` wait is unchanged; it passed here.
+
+### 2026-12-17: Phase 4, one Story reader (replaces the Quick read drawer, the event page body and the Reporting drawer)
+
+What changed
+- New `story-reader.js`: pure builders (milestones, timeline, impact, evidence, coverage, source-type mix) plus the panel chrome. `briefings.js` keeps
+  the data loading and routes, and now paints the reader. Reading order, headline down: What happened (attributed summary, change since read,
+  corrections) > Why it matters (impact rows: theatre, markets, countries; So what join; market numbers; all visible) > Evidence (computed label,
+  outlets and independent count, origins, source-type bar, primary records, "How we know" as the only fold) > How it developed (milestones oldest to
+  newest from `events[].timeline` kind and delta, toggle to all reports) > Who is reporting (outlets, type, reports) > Background and related >
+  sticky actions (Read at publisher, Save, Ask AI, More: follow, copy link, evidence note).
+- Containers: `#wires/story/<eventId or encoded url>[?filters]` opens a side panel on the News list at 1200 px and above (list stays usable; swapping
+  stories replaces the history entry) and a full-screen modal sheet below (inert background, Tab trapped). `#event/wire/...` and `#event/situation/...`
+  render the same reader as a page (Today, Map, Following, Changes keep their links and their "Back to ..." flow). Esc, the Close button and Back
+  close it and return focus to the card (via terminal-flow positions; a deep link falls back to the list URL). `[` and `]` step through stories.
+- Card: "Quick read" is now a bordered "Read story" link on phones. Phase 3 defects: a theatre chip equal to a country chip is no longer repeated
+  (Iraq); chips wrap and clip as whole chips (one row on phones), never mid-word.
+- `news-state.js` parses and writes the story route (filters preserved, so opening or closing the reader does not repaint or rescroll the list);
+  `terminal-flow.js` `storyReturn`; `following.js` accepts reader hrefs; `implications.js` folds the issue-by-issue table in the reader (verdict stays visible).
+- Removed: `openReader` (news), `openCoverage`, `data-cover`, the compare drawer and `publishedPair`, `readerSummary`, the event page's Reporting timeline,
+  Background fold and How we know fold, the static `#eventImplications` in the event view.
+- Fixture: `tests/news_layout_smoke.mjs` now serves `tests/fixtures/news-layout/{feed,news}.json` (24 events from the 17 Dec data, realistic and some
+  two-line headlines) so the first-screen story counts do not move with the day's headlines. Thresholds unchanged (8/4/3/2, 190 px, 14 px).
+- Screens: `docs/news-audit-screens/phase4-reader-{1440,390,320}-{dark,light}-{top,timeline}.png`.
+
+Tests
+- node 131 pass (new `tests/story_reader.test.mjs`: timeline order and milestones, escaping, type mix; route round trip in `news_state.test.mjs`); pytest 408;
+  inline scripts ok; `node --check` ok. Smokes updated without weakening: `news_reader_smoke` (open, Esc/Close/Back focus return, deep link, reload,
+  sheet focus trap, section order, legacy event route as page), `events`, `today`, `wire_controls`, `signals` (reader links), `news_layout`.
+  Known base failures unchanged: notes_smoke, risk_smoke.
+
+Deviations
+- Research items and bare source links (brief sources, KPI links) keep a small source drawer (`openResearch`, `openUrl`) because they are not news stories; news
+  reports from any tab route to the reader. `openDrawer` stays for other tabs.
+- `#event/wire/...` is not rewritten to `#wires/story/...`: it renders the reader as a page, which keeps Back-to-origin for Today, Map and Following.
+- The Scenario pill row is omitted when the So what join renders (it lists the same indicators with status). Follow story/country/entity and `m` (map) key
+  are Phase 5; Save in the reader is the News star (menaSaved), Following's "Save briefing" sits in More.
+
+Notes for Phase 5
+- `impactHtml` calls `window.MenaStoryLinks.for(model.linkStory)` when present and renders Map, Markets, Scenarios, Situation and TV chips. `briefings.js`
+  must set `model.linkStory` (the decorated event, set in `wireModel`). Cards still link impact chips to `#markets`/`#scenarios`.
+- The panel route is `#wires/story/<key>`; `MenaBriefings.wireHref` still returns `#event/wire/...`, which Today, Map, Following and Changes use.
