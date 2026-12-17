@@ -71,15 +71,16 @@ test("the mode is only in the path and never changes the filters", () => {
   assert.equal(NS.serialiseNewsRoute({ ...NS.defaultState(), triage: "all" }, { mode: "stories" }), "#wires/stories?triage=all");
 });
 
-test("Everything is a triage value: it does not switch the view to reports", () => {
+test("Everything is a triage value, and the Wire clusters stories instead of listing reports", () => {
   const news = [rep("Tanker seized near Hormuz", { severity: 1 }), rep("Port talks resume", { theatre: "gulf", severity: 1 })];
   const stories = build(news, { triage: "all" });
-  assert.equal(stories.byReport, false, "Stories mode stays clustered under Everything");
+  assert.equal(stories.byReport, undefined, "there is no per-report mode any more");
   assert.equal(stories.cl.length, 2);
-  assert.match(stories.count.text, /^2 events from 2 reports$/);
+  assert.match(stories.count.text, /^2 stories from 2 reports$/);
   const wire = build(news, { triage: "all" }, { live: true });
-  assert.equal(wire.byReport, true, "Headlines lists reports");
-  assert.match(wire.count.text, /^2 reports$/);
+  assert.equal(wire.cl.length, 2, "Wire lists stories, one row each");
+  assert.match(wire.count.text, /^2 stories from 2 reports$/);
+  assert.match(build([news[0]], { triage: "all" }).count.text, /^1 story from 1 report$/);
   // Mode and triage are independent: every pairing is defined.
   for (const live of [false, true]) for (const triage of NS.TRIAGES) {
     const m = build(news, { triage }, { live });
@@ -88,11 +89,31 @@ test("Everything is a triage value: it does not switch the view to reports", () 
   }
 });
 
+test("the Wire clusters duplicates into one row and orders stories by their latest report", () => {
+  const dup = [rep("Basra tanker hit", { t: iso(5), url: "https://x.test/a" }), rep("Basra tanker hit by drones", { t: iso(1), url: "https://x.test/b" })];
+  const other = rep("Fujairah anchorage debris", { t: iso(2), url: "https://x.test/c" });
+  const events = L => [wrap([L[0], L[1]]), wrap([L[2]])];
+  const wire = NS.buildStories({ news: [...dup, other], state: { ...NS.defaultState(), triage: "all" }, live: true, deps: deps({ events }) });
+  assert.equal(wire.cl.length, 2, "two reports of one development are one row");
+  assert.equal(wire.cl[0].items.length, 2);
+  assert.equal(wire.cl[0].items[1].url, "https://x.test/b");
+  assert.equal(wire.groups, null, "the Wire has no storyline sections");
+});
+
+test("daily activity per theatre fills seven buckets, oldest first", () => {
+  const news = [rep("a", { t: iso(1) }), rep("b", { t: iso(2) }), rep("c", { t: iso(30) }), rep("d", { t: iso(24 * 9) })];
+  const out = NS.dailyByTheatre(news, now);
+  assert.equal(out.hormuz.length, 7);
+  assert.equal(out.hormuz[6], 2, "today");
+  assert.equal(out.hormuz[5], 1, "yesterday");
+  assert.equal(out.hormuz.reduce((a, b) => a + b, 0), 3, "older than a week is dropped");
+});
+
 test("Signal hides low-severity events, Everything shows them", () => {
   const low = [rep("Routine statement", { severity: 1 })];
   assert.equal(build(low, { triage: "signal" }).cl.length, 0);
   assert.equal(build(low, { triage: "all" }).cl.length, 1);
-  assert.match(build(low, { triage: "signal" }).empty, /No material events/);
+  assert.match(build(low, { triage: "signal" }).empty, /No material stories/);
 });
 
 test("filters: topic, theatre, country, source type, aggregators, search and read state", () => {

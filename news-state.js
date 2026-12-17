@@ -81,11 +81,9 @@
   }
 
   /* One report against the filters. deps: isRead, isSaved, publisherPreview, reportUpdate, approvedNews, inCtry,
-     topicOf, broadEvents (Set of eventIds), plus previewsOnly / updatesOnly from the order select. */
+     topicOf, broadEvents (Set of eventIds). */
   function matches(x, state, deps) {
     const q = state.q.trim().toLowerCase();
-    if (deps.previewsOnly && !deps.publisherPreview(x)) return false;
-    if (deps.updatesOnly && !deps.reportUpdate(x)) return false;
     if (state.multi && !deps.broadEvents.has(x.eventId)) return false;
     if (state.triage === "tier1" && !/^[AB]/.test(String(x.grade || ""))) return false;
     if (state.triage === "unread" && deps.isRead(x)) return false;
@@ -113,29 +111,33 @@
     return Object.entries(counts).sort((a, b) => b[1] - a[1]);
   }
 
+  /* Reports per theatre per day for the last seven days (oldest first), for the rail sparklines. */
+  function dailyByTheatre(news, now) {
+    const day = 864e5, out = {};
+    for (const x of news) {
+      const age = Math.floor((now - Date.parse(x.t)) / day);
+      if (!x.theatre || !(age >= 0 && age < 7)) continue;
+      (out[x.theatre] = out[x.theatre] || new Array(7).fill(0))[6 - age]++;
+    }
+    return out;
+  }
+
   /* Filter, cluster, group and rank. Returns a view model; the view only turns it into HTML.
-     input: {news, state, live (Headlines mode), order, cap, narrow, deps}
+     input: {news, state, live (Wire mode), cap, narrow, deps}
      deps adds to matches(): events(reports) -> clustered events, storylines (MenaStorylines), eventPrimaryRecords,
-     visibleEventUpdate(event) -> truthy when a reviewed update shows, sameIncident(a, b). */
-  function buildStories({ news, state, live, order = "priority", cap = PAGE, narrow = false, deps }) {
-    const previewsOnly = !live && order === "previews", updatesOnly = !live && order === "updates";
-    const d = { ...deps, previewsOnly, updatesOnly };
-    const pool = news.filter(x => matches(x, state, d));
+     visibleEventUpdate(event) -> truthy when a reviewed update shows, sameIncident(a, b).
+     Stories mode groups by storyline and ranks. Wire mode lists the same stories, one row each, by latest update. */
+  function buildStories({ news, state, live, cap = PAGE, narrow = false, deps }) {
+    const pool = news.filter(x => matches(x, state, deps));
     const L = state.theatre === "all" ? pool : pool.filter(x => x.theatre === state.theatre);
     const SL = deps.storylines;
-    const signalOn = state.triage === "signal" && !live && !updatesOnly && !previewsOnly && !!SL;
-    const byReport = previewsOnly || updatesOnly || live && ["signal", "all"].includes(state.triage);
-    const rows = byReport
-      ? L.slice().sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).map(lead => ({ lead, items: [lead] }))
-      : deps.events(L);
+    const signalOn = state.triage === "signal" && !live && !!SL;
+    const rows = deps.events(L);
     let cl = rows.filter(c => !state.primaryOnly || deps.eventPrimaryRecords(c).length);
-    const latestFirst = !live && order === "latest";
+    const updated = c => Math.max(...c.items.map(x => Date.parse(x.t) || 0));
     if (signalOn) cl = SL.signal(cl);
-    if (latestFirst) {
-      const updated = c => Math.max(...c.items.map(x => Date.parse(x.t) || 0));
-      cl = cl.slice().sort((a, b) => updated(b) - updated(a));
-    }
-    const groups = signalOn && !latestFirst ? SL.group(cl) : null;
+    if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
+    const groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
     const shown = narrow ? cl.slice(0, cap) : cl;
     const score = c => Number(c.ranked?.score) || SL.severity(c);
@@ -151,22 +153,21 @@
     const q = state.q.trim();
     const unfiltered = state.theatre === "all" && state.tag === "All" && state.label === "all" && state.country === "all" &&
       !q && !state.multi && !state.hideAgg && !state.primaryOnly;
-    const countOf = (n, word) => `${n.toLocaleString("en-GB")} ${word}${n === 1 ? "" : "s"}`;
+    const num = n => n.toLocaleString("en-GB");
+    const stories = n => `${num(n)} ${n === 1 ? "story" : "stories"}`, reports = n => `${num(n)} ${n === 1 ? "report" : "reports"}`;
     const count = {
-      text: news.length ? (byReport ? countOf(cl.length, "report") : `${countOf(cl.length, "event")} from ${countOf(L.length, "report")}`) : "",
-      title: byReport ? "Each report is listed on its own." : "Reports about the same story are grouped into one event" + (signalOn ? "; Signal hides lower-severity events." : "."),
+      text: news.length ? `${stories(cl.length)} from ${reports(L.length)}` : "",
+      title: "Reports about the same development are grouped into one story" + (signalOn ? "; Signal hides lower-severity stories." : "."),
     };
-    const empty = previewsOnly ? "No publisher previews match. Choose Relevance for all matching stories."
-      : updatesOnly ? "No current updates match. Choose Relevance for all matching stories."
-      : state.multi ? "No matching multi-family events. Turn off Independent to see other reports."
-      : state.triage === "saved" ? "No saved headlines match these filters."
-      : news.length ? (state.primaryOnly ? "No events with linked primary records match these filters."
-        : signalOn ? "No material events match. Choose Headlines to see all reports." : "No items match the current filters.")
+    const empty = state.multi ? "No stories carried by several independent outlets match. Choose Any evidence to see the rest."
+      : state.triage === "saved" ? "No saved stories match these filters."
+      : news.length ? (state.primaryOnly ? "No stories with a linked primary record match these filters."
+        : signalOn ? "No material stories match. Choose All to see every report." : "No stories match the current filters.")
       : "The wire fills at the next refresh.";
-    return { live, previewsOnly, updatesOnly, signalOn, byReport, pool, L, cl, shown, groups, leadRows, count, empty,
+    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty,
       withPublicRow: !!(groups && leadRows.length && unfiltered) };
   }
 
   return { TAGS, TRIAGES, SOURCE_TYPES, MODES, PAGE, defaultState, clone, same, activeCount, parseNewsRoute,
-    serialiseNewsRoute, matches, theatreCounts, activityByTheatre, buildStories };
+    serialiseNewsRoute, matches, theatreCounts, activityByTheatre, dailyByTheatre, buildStories };
 });
