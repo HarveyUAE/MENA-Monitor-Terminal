@@ -1,23 +1,45 @@
 {
- "generated": "2026-12-17T16:15:45Z",
+ "generated": "2026-12-17T16:30:44Z",
  "alerts": [
   {
-   "key": "1307852c53",
-   "eventId": "1307852c53",
-   "title": "Tragic killing of UN workers provides opportunity to rethink artillery shelling in Syria - analysis",
-   "theatre": "syria",
+   "key": "e86688279d",
+   "eventId": "1927d66b08",
+   "title": "Four Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
+    "SY",
     "IL",
-    "SY"
+    "LB",
+    "SA",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-16T12:00:00Z",
+   "updated": "2026-12-17T16:27:50Z",
+   "url": "https://news.un.org/feed/view/en/story/2026/12/1169017"
+  },
+  {
+   "key": "ea0177cb80",
+   "eventId": "ea0177cb80",
+   "title": "South Africa’s MTN admits Iran sanctions dealings",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
    ],
    "severity": 3,
    "phase": "breaking",
    "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T15:49:13Z",
-   "updated": "2026-12-17T15:49:13Z",
-   "url": "https://www.jpost.com/middle-east/article-918578"
+   "label": "Sanctions",
+   "first": "2026-12-17T16:23:45Z",
+   "updated": "2026-12-17T16:23:45Z",
+   "url": "https://www.semafor.com/article/12/17/2026/south-africas-mtn-admits-iran-sanctions-dealings"
   },
   {
    "key": "a8bc8da5c5",
@@ -36,8 +58,44 @@
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-17T09:26:18Z",
-   "updated": "2026-12-17T15:47:59Z",
+   "updated": "2026-12-17T16:21:32Z",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVmVrM0xNME1fSHk3QTB5VmhCTDBCWTBWbUJEdjNPc3l1NFluT21ZQXVaS1ZSYWlIdkctaXR4SXdzZHAyWUhvN3JqWlBsT1ZjbVZfWURfdEpkcmoyRWlWWjJpZE9qR3J1Ym9fcEwyVmNqSXFtd21KdWFteHR6eUx2N2RncWg3cmlnRm9VVnBxU1owTmVZS2JXa0NUQTZwQlZ3YVBhdw?oc=5"
+  },
+  {
+   "key": "cc8eeb8f15",
+   "eventId": "cc8eeb8f15",
+   "title": "UN Yemen envoy seeks Iran’s support to avert further escalation, revive peace talks",
+   "theatre": "redsea",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "YE"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T16:20:13Z",
+   "updated": "2026-12-17T16:20:13Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUGJId21QdzhZVnpra2h1aXdlaElHbUdOaHVlUDJfVzZ2ZmZKRXppeTJQSXMwOHZLOV9CREw5RUdsRksybUxkRjd4MnlONTZVVmtXeXhiRTBrZUk2QXlJVzVTc2FfU0ZjTXdWRVJXWXVxSVpPQktSVUUxTkh5WUhWVEVZZU9xdWMtUUFRTDFGVml2cDZYUW5URUlZNi1lREJ1TkVZTmhRUlNYX1hzczZ3cEZfZmx1eEJlMXRwNmFHcE1rSF9r?oc=5"
+  },
+  {
+   "key": "1307852c53",
+   "eventId": "1307852c53",
+   "title": "Tragic killing of UN workers provides opportunity to rethink artillery shelling in Syria - analysis",
+   "theatre": "syria",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T15:49:13Z",
+   "updated": "2026-12-17T15:49:13Z",
+   "url": "https://www.jpost.com/middle-east/article-918578"
   },
   {
    "key": "b1e50d6a60",
@@ -73,28 +131,6 @@
    "first": "2026-12-17T12:41:58Z",
    "updated": "2026-12-17T15:35:22Z",
    "url": "https://english.aawsat.com/node/5353854"
-  },
-  {
-   "key": "e86688279d",
-   "eventId": "1927d66b08",
-   "title": "Four Nepalese peacekeepers killed after Israeli military strikes UN position in the Golan",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "SY",
-    "IL",
-    "LB",
-    "SA",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-16T12:00:00Z",
-   "updated": "2026-12-17T15:31:02Z",
-   "url": "https://news.un.org/feed/view/en/story/2026/12/1169017"
   },
   {
    "key": "113fc6e411",
@@ -238,41 +274,6 @@
    "url": "https://iranwire.com/en/news/161715-iran-bans-christmas-decorations-in-cafes-after-earlier-halloween-ban/"
   },
   {
-   "key": "d7404a028c",
-   "eventId": "d7404a028c",
-   "title": "Houthi Escalation Deepens Yemen’s Economic Crisis",
-   "theatre": "redsea",
-   "tag": "Markets",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T14:16:50Z",
-   "updated": "2026-12-17T14:16:50Z",
-   "url": "https://english.aawsat.com/node/5353818"
-  },
-  {
-   "key": "822c6696ad",
-   "eventId": "822c6696ad",
-   "title": "Algeria says it will work with any French president, insists on rights of nuclear test victims",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "DZ",
-    "FR"
-   ],
-   "severity": 5,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-17T13:28:55Z",
-   "updated": "2026-12-17T13:28:55Z",
-   "url": "https://www.aa.com.tr/en/europe/algeria-says-it-will-work-with-any-french-president-insists-on-rights-of-nuclear-test-victims-/4162816"
-  },
-  {
    "key": "7e66c4385d",
    "eventId": "7e66c4385d",
    "title": "Gaza death toll surges to 74,908 as Israeli genocidal war continues",
@@ -365,7 +366,7 @@
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0tdHFJSzk0VDh6SXo3QzRjYVQ0bktPTUJoaVZOSjUwWkc1UEhZLTlCNURxWnJBZWY2aE9FZkZfaFlBcjA4Sy11V0I2ZWE2akw3SUxqc3B4MmMtam5acDBqXzFXQ1lLdDhHZmpTdDFSWGFpYWhWTklYTlhR?oc=5"
   },
   {
-   "key": "65914e2226",
+   "key": "6fdbf1fd25",
    "eventId": "da39a2a7e8",
    "title": "Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
    "theatre": "redsea",
@@ -373,13 +374,16 @@
    "countries": [
     "SA",
     "YE",
-    "IR"
+    "IR",
+    "AE",
+    "IL",
+    "LB"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-16T22:18:40Z",
+   "first": "2026-12-16T22:43:26Z",
    "updated": "2026-12-17T10:35:13Z",
    "url": "https://www.jpost.com/middle-east/article-918474"
   },
@@ -491,28 +495,6 @@
    "url": "https://en.mehrnews.com/news/250181/Oil-prices-extend-gains-on-closure-of-Strait-of-Hormuz"
   },
   {
-   "key": "082bc71314",
-   "eventId": "082bc71314",
-   "title": "Houthis attack Saudi power plant, Israel strikes UN base in Syria and Fifa delays Dubai awards event",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "LB",
-    "SA",
-    "SY",
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-17T05:36:30Z",
-   "updated": "2026-12-17T05:36:30Z",
-   "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/17/houthis-attack-saudi-power-plant-israel-strikes-un-base-in-syria-and-fifa-delays-dubai-awards-event/"
-  },
-  {
    "key": "9f9aaf720f",
    "eventId": "9f9aaf720f",
    "title": "Iran Broadens Tanker Attacks But Oil Flows Holding",
@@ -545,6 +527,25 @@
    "first": "2026-12-16T14:36:11Z",
    "updated": "2026-12-17T04:07:17Z",
    "url": "https://english.aawsat.com/node/5353434"
+  },
+  {
+   "key": "809683d549",
+   "eventId": "809683d549",
+   "title": "US sanctions squeeze on Iran casts a shadow over Iraq's markets",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "sustained",
+   "reason": "material",
+   "label": "Sanctions",
+   "first": "2026-12-17T04:00:04Z",
+   "updated": "2026-12-17T04:00:04Z",
+   "url": "https://amwaj.media/en/article/us-sanctions-squeeze-on-iran-casts-a-shadow-over-iraqs-markets"
   }
  ]
 }
