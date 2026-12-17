@@ -1,6 +1,23 @@
 {
- "generated": "2026-12-17T14:00:48Z",
+ "generated": "2026-12-17T14:15:45Z",
  "alerts": [
+  {
+   "key": "fd90ce2f58",
+   "eventId": "fd90ce2f58",
+   "title": "Syrian seafarers are being killed in Black Sea drone attacks",
+   "theatre": "syria",
+   "tag": "Conflict",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T13:53:47Z",
+   "updated": "2026-12-17T13:53:47Z",
+   "url": "https://www.newarab.com/news/syrian-seafarers-are-being-killed-black-sea-drone-attacks"
+  },
   {
    "key": "ea9a5b9aff",
    "eventId": "ea9a5b9aff",
@@ -17,23 +34,6 @@
    "first": "2026-12-17T13:37:19Z",
    "updated": "2026-12-17T13:37:19Z",
    "url": "https://english.aawsat.com/node/5353802"
-  },
-  {
-   "key": "e9952e2e84",
-   "eventId": "e9952e2e84",
-   "title": "Iraq Seizes 181 Drones, Military Equipment in Three Warehouses Near Baghdad",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-17T12:15:00Z",
-   "updated": "2026-12-17T13:35:00Z",
-   "url": "https://www.kurdistan24.net/en/story/960922/iraq-seizes-181-drones-military-equipment-in-three-warehouses-near-baghdad"
   },
   {
    "key": "822c6696ad",
@@ -198,41 +198,6 @@
    "first": "2026-12-17T12:23:33Z",
    "updated": "2026-12-17T12:23:33Z",
    "url": "https://www.khaleejtimes.com/business/uae-residents-face-higher-loan-costs-as-fed-rate-hikes-loom-in-january"
-  },
-  {
-   "key": "4541053d36",
-   "eventId": "4541053d36",
-   "title": "Ethiopia: Drone Strike in Tigray Kills Civilians",
-   "theatre": "horn",
-   "tag": "Conflict",
-   "countries": [
-    "ET"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T12:11:00Z",
-   "updated": "2026-12-17T12:11:00Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSmIyNXR6aXJZZXRjaTVFVFo0MHZpVWZ4UEJqanlfVVZOcEhCWk11UFkzbkczanYyZFU2TkdRXzBUbmJhOTR2anJ6SjA0TzFXRUhDNElsUFlzNWwzaHd2d3FzUmE2c0VIdWZSUnl3cGJYTkRQN3U1SDdnQnBlRkttLTB1dWk2UXJEYlo0c1MzYVJYUVhjM3ZyRDVtV3RpVEE1UW9hWjQxbkZJTVlCdnlyZms1VG1lRnc?oc=5"
-  },
-  {
-   "key": "83b69425aa",
-   "eventId": "83b69425aa",
-   "title": "Iran says it downed US spy drone in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T12:02:00Z",
-   "updated": "2026-12-17T12:02:00Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-downed-us-spy-drone-strait-hormuz"
   },
   {
    "key": "5461c85195",
@@ -547,6 +512,41 @@
    "first": "2026-12-17T02:00:00Z",
    "updated": "2026-12-17T02:00:00Z",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOEs0TTNQNzhpZVlHeDA3UUptdzMyVkFUbmxJWHNPTmJwQUFreVh2VEVoV0FzaVE2ckhWUGRqcHBYd0dfcXJJMlBEb09YT2V6clpLQVlTREw5NjB6RTI2Y25HTVNvOEp4eEdLSWdBMnFjNlItLTV5dkh1UUQzaWQwZ2wweFowTWFSQ0RPbV9IN3VyRVlfMnlSQXJ5WnRadzZTUW10UC01R1JmR0ZpbVdTYVZNR21PNUtYZ1Nn?oc=5"
+  },
+  {
+   "key": "3d6450ac82",
+   "eventId": "3d6450ac82",
+   "title": "Yemen's Houthis claim Saudi strike kills 15, mostly children",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-17T00:15:12Z",
+   "updated": "2026-12-17T00:15:12Z",
+   "url": "https://gulfnews.com/world/mena/yemens-houthis-claim-saudi-strike-kills-15-mostly-children-1.500786390"
+  },
+  {
+   "key": "2acc498bca",
+   "eventId": "2acc498bca",
+   "title": "Iran broadens strikes on tankers",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-16T22:10:53Z",
+   "updated": "2026-12-16T22:10:53Z",
+   "url": "https://www.semafor.com/article/12/16/2026/iran-broadens-strikes-on-tankers"
   }
  ]
 }
