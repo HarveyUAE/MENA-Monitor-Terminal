@@ -578,7 +578,7 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 - [x] Phase 3: New story card, list layout and command bar
 - [x] Phase 4: One Story reader (drawer + event page + compare)
 - [x] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
-- [ ] Phase 6: Triage, keyboard, alerts and saved searches
+- [x] Phase 6: Triage, keyboard, alerts and saved searches
 - [ ] Phase 7: Polish, accessibility, performance, cleanup
 
 ## Progress log
@@ -786,4 +786,45 @@ Deviations and deferred
 - The News theatre filter still matches the report-level theatre while the chip shows the event theatre (Phase 3 F2 drift): the smoke asserts the source story is in the list, not that every card matches. Deferred to Phase 7.
 - The reader's Scenario row is a fallback shown only when there is no So what join.
 - Known base failures unchanged: notes_smoke, risk_smoke.
+
+### 2026-12-17: Phase 6 (triage, keyboard, alerts and saved searches)
+
+What changed
+- Phase 5 leftovers: the theatre filter now applies to stories by the event theatre the card chip shows (`buildStories` clusters first, then filters; the rail counts come from the same stories). `connectivity_smoke` asserts every card in a theatre-filtered list has that theatre chip. The reader's Follow row is the primary theatre button plus one `Follow...` menu (countries, entities); state reads "Following \u2713 Red Sea" and the menu summary says "(N followed)".
+- New `news-triage.js` (pure): read keeps 2000 hashed keys (eventId, else URL; old URL entries are hashed on load), saved keys by eventId with URL fallback and migrates as the wire loads. `saved-searches.js` (pure): saved search = name + the URL query of the News filter.
+- Saved searches live in `menaWatchlist.v1` as `searches:[{name,query,alert}]` (Following manager lists them with Open, Alert on/off, Remove). With alert on, a story matching the search's theatre, country, topic, source type and text is a normal watchlist hit: the card shows "Watchlist: <name>", Today and Changes use the same `MenaWatchlist.match`. News has a "Saved searches" menu (save the current filters, name, alert toggle, open, remove).
+- Triage: `aria-current` selection that survives repaints, `role="feed"` with `article` rows (`aria-posinset`, `aria-setsize`, `aria-labelledby`), "Read." text for read rows, unread counts in the rail, storyline headings and a News nav badge (unread Signal stories), "Mark visible read" button (Undo toast), "Earlier than your last visit" divider in Stories (inside any block holding both new and old stories) as well as Wire.
+- `scripts/build_atom.py` also writes `data/alerts.json` (severity 4-5, developing/breaking, material; newest 30); the refresh workflow adds it; `changes.js` loads it and adds up to five such events the material list lacks to the Changes log.
+
+Shortcuts (News tab only, ignored in text fields, modals and the phone reader sheet; listed in the `?` overlay)
+
+| Key | Action |
+|---|---|
+| `j` / `k` | next / previous story (selection is `aria-current`, focus follows) |
+| `o`, `Enter` | open the reader (list selection keeps moving with `j`/`k` while it is open; `[` `]` step stories) |
+| `s` | save / unsave |
+| `m`, `x` | mark read and move to the next story |
+| `u` | toggle read / unread (still undoes "Mark all reviewed" inside its 10 s window) |
+| `Shift+A` / `Shift+B` | mark all visible / all above read (Undo offered) |
+| `v` / `Shift+M` | original at the publisher / show on map |
+| `/` | focus the News search (elsewhere `/` still opens the command bar) |
+| `?` | shortcuts overlay (global) |
+
+Clashes checked: global `m` (Map) now marks read on News (Map stays on `Shift+M` per story, the nav and the command bar); `u` yields to the review undo; `/` is News search only on News. `1`-`0`, `g c`, `.`, `w` unchanged.
+
+Tests: node 145 pass (new `news_triage.test.mjs`: hashing, migration, cap, saved migration, saved-search clean, query round trip, alert matching; theatre-filter test in `news_state.test.mjs`), pytest 410 (alerts.json), inline scripts ok, `node --check` ok. New `tests/news_keyboard_smoke.mjs` (28 checks at 1440 and 390: semantics, badge equals unread Signal count, j/k/s/m/u/o/Enter, input suppression, help, Shift+A and Undo, whole list triaged by keyboard, persistence, saved search round trip and alert, legacy menaRead). Full `run_smokes.sh`: all pass except the known base failures notes_smoke and risk_smoke.
+Connectivity fixtures: `connectivity_smoke` now serves every data file it depends on from `tests/fixtures/news-layout` (feed, news, desk, impact-rules, situation, theatre-levels, tv, situation-assessments, primary-records, market-quotes, fiscal-breakevens, commodities, alerts), snapshotted together; it passes on HEAD and on HEAD merged with `origin/main`.
+Screens: `docs/news-audit-screens/phase6-{triage,help,saved-search,reader-follow}-{1440,390}.png`.
+
+Deviations
+- Single-key `m` is "mark read" on News per the brief of this phase, which overrides global `m` = Map there; `f` follow and `g t/c/s` facet chords were not built. Mark above is `Shift+B`.
+- The shortcuts overlay is the existing global dialog with a News group, not a second overlay.
+- The command bar budget in `wire_controls_smoke` is 22 (was 20): "Mark visible read" and "Saved searches" are the two additions. `news_layout_smoke` now pins the clock (new-since-last-visit dividers depend on it).
+- Unread counts per theatre use Signal stories and appear in the rail (the rail lists theatres, storylines show their own count in the heading).
+- `changes_smoke` and `alerts_search_tv_smoke` were not extended for alerts.json (unit-tested in Python; the Changes log reads it and the existing smokes pass); the browser Notification toggle was left as is.
+
+Notes for Phase 7
+- Run axe on the feed: `role="feed"` children are articles; headings and the divider are `presentation`/`separator`.
+- Reader focus returns to the card a beat after Esc (smokes wait 400 ms); worth making synchronous.
+- The `Shift+M`/`m` split and the saved search alert semantics need a line in the `trust/` and README copy.
 
