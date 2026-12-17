@@ -575,7 +575,7 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 
 - [x] Phase 1: Extract the News module and unify state (URL-backed filters, no visible change)
 - [x] Phase 2: Data model, taxonomy and slim news.json (backend)
-- [ ] Phase 3: New story card, list layout and command bar
+- [x] Phase 3: New story card, list layout and command bar
 - [ ] Phase 4: One Story reader (drawer + event page + compare)
 - [ ] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
 - [ ] Phase 6: Triage, keyboard, alerts and saved searches
@@ -668,3 +668,42 @@ Notes for Phase 3
 - Cards can read `ranked.impact`, `ranked.summary`, `ranked.evidence.label`, `ranked.timeline[].kind/delta`, `ranked.primaryRecords`,
   `ranked.arabicCount` today (via `MenaNewsIndex.decorate`); `ranked.impact.geo` gives the map link and `impact.tv` the TV scope.
 - Use `MenaTaxonomy.name/short` for any new theatre text; do not add name tables.
+
+### 2026-12-17: Phase 3, story card, list layout and command bar (commits 68347e6..d20ee4f)
+
+What changed
+- New `story-card.js` (`MenaStoryCard.render`) with lead, row, wire and compact variants: 3 px severity bar, severity word, evidence
+  chip, outlet count, 7-day sparkline, impact chips (theatre, topic, countries, market, scenario, primary record), quiet actions
+  (Quick read, Original, Ask AI, star). `news.css` is new; dead rules were removed from terminal, workspace, reading, compact and news-nav css.
+- One command bar: search, Signal/All/Unread, a single Filters toggle (topic, country, source type, evidence, hide aggregators, Summarise)
+  and removable active-filter chips with Clear all. The evidence select replaces the grade chip. The theatre rail has sparklines, shows
+  four theatres plus the selected one, and becomes a sticky chip row on phones.
+- Wire is clustered (one row per story, newest update first), so the Basra and Syria duplicates collapse. "Earlier than your last visit"
+  divider in Wire. Open sources teaser moved to the end of the list. Removed: ticker, `#nth`, `#vel`, `#breadthFilter`,
+  `#showSummaries`, `#wireOrder`, `renderEventsFallback`, `cardSummary`, `newsItem`, `newsC`.
+- Today `topNews`, `countryNews`, the country drawer and `#todayEvents` use the compact card, so the same story shows the same metadata.
+  Trust page explains the evidence label.
+
+Measured
+- Controls in the News view outside the rows: about 50 before, 20 after at 1440 (header 5, bar 5, since strip 4, rail 6). On phones 10 on
+  screen plus a scrolling chip row.
+- Mobile story card: about 480 px before, 141 to 163 px at 390 (190 px ceiling asserted for the first three cards). First desktop screen
+  (1440x900): 8 stories; first phone screen (390x844): 3 stories. All card text is 14 px or more.
+- Tests: node 125 pass, pytest 408 pass, inline scripts ok, node --check ok. Smokes all pass except notes_smoke and risk_smoke (known base
+  failures). New: `story_card.test.mjs`, `news_layout_smoke.mjs` (1440/820/390/320: overflow, first-screen counts, card height, 14 px text);
+  `wire_controls_smoke` rewritten (control count <= 20, URL round trip, unique Wire rows, mutation counts). `type_audit` still reports
+  INFO only (wires view 18 combos against 12; the one off-scale size left is a 15 px menu link).
+- Screens: `docs/news-audit-screens/phase3-{stories,wire,today}-{1440,390,320}-{dark,light}.png`.
+
+Deviations
+- Inline "also reported by" lines are not shown on Stories cards (density); outlets are in the Wire row and the side-column tooltip.
+- The "since your last visit" divider is in Wire only. "Mark visible read" was not built. `tier1` triage stays in the URL parser only.
+- Source-mix dots are text ("6 outlets, 5 independent"). Theatre guide and related research moved to chips and the active-filter row;
+  compare, family note and coverage-shift trail are off the card (still on the event page).
+- Wire still reads the full wire from feed.json because news.json has no non-event reports (the Phase 2 open point is settled this way).
+- Evidence text is computed in the browser from evidence.status and newsrooms: the committed news.json label contains the bogus speaker.
+- Title size is 16 px (type scale), lead cards use weight 650. Phone summary clamps to one line.
+
+Notes for Phase 4
+- The reader should absorb the theatre guide, related research, compare and the per-report list. `data-rd` Quick read stays on the card.
+- The Phase 5 flaky `signals_smoke` wait is unchanged; it passed here.
