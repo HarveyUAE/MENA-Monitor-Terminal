@@ -136,6 +136,61 @@ def build(feed: dict, brief: dict | None, now: datetime | None = None) -> str:
     return "\n".join(out) + "\n"
 
 
+ALERTS_MAX = 30
+
+
+def alert_reason(event: dict) -> str:
+    """Why an event is an alert: severity 4 or 5, a developing story, or a material revision. Empty when it is not one."""
+    if int(event.get("severity") or 0) >= 4:
+        return "severity"
+    if event.get("phase") in ("developing", "breaking"):
+        return event["phase"]
+    if event.get("material"):
+        return "material"
+    return ""
+
+
+def alert_entry(event: dict) -> dict | None:
+    key, title = event.get("eventId") or event.get("key"), str(event.get("title") or "").strip()
+    reason, updated = alert_reason(event), _ts(event.get("last") or event.get("first"))
+    if not key or not title or not updated or not reason:
+        return None
+    lead = next((r for r in event.get("timeline") or [] if r.get("title") == title), None) or (event.get("timeline") or [{}])[0]
+    url = str(lead.get("url") or (event.get("items") or [""])[0] or "")
+    return {
+        "key": str(event.get("key") or key),
+        "eventId": str(key),
+        "title": title,
+        "theatre": event.get("theatre") or "",
+        "tag": event.get("tag") or "",
+        "countries": [c for c in event.get("countries") or [] if isinstance(c, str)][:6],
+        "severity": int(event.get("severity") or 0),
+        "phase": event.get("phase") or "",
+        "reason": reason,
+        "label": (event.get("material") or {}).get("label") or "",
+        "first": _iso(_ts(event.get("first")) or updated),
+        "updated": _iso(updated),
+        "url": url if url.startswith("https://") else "",
+    }
+
+
+def build_alerts(feed: dict, now: datetime | None = None) -> dict:
+    """data/alerts.json: events the Changes log should surface (severity 4 or 5, developing, material), newest first."""
+    rows = [a for a in (alert_entry(ev) for ev in feed.get("events") or []) if a]
+    rows.sort(key=lambda a: (a["updated"], a["severity"]), reverse=True)
+    stamp = _ts(feed.get("lastSuccessfulCheck") or feed.get("updated")) or now or datetime.now(timezone.utc)
+    return {"generated": _iso(stamp), "alerts": rows[:ALERTS_MAX]}
+
+
+def _write_if_changed(out: Path, text: str) -> None:
+    if out.exists() and out.read_text(encoding="utf-8") == text:
+        return
+    fd, tmp = tempfile.mkstemp(dir=out.parent or ".", prefix=".atom-", suffix=out.suffix)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.replace(tmp, out)
+
+
 def _load(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -148,19 +203,16 @@ def main() -> int:
     ap.add_argument("--feed", default="data/feed.json")
     ap.add_argument("--brief", default="data/ai-brief.json")
     ap.add_argument("--out", default="feed.xml")
+    ap.add_argument("--alerts", default="data/alerts.json", help="alerts JSON for the Changes log; empty to skip")
     args = ap.parse_args()
     feed = _load(Path(args.feed))
     if not feed.get("events"):
         print("No events in the feed; feed.xml left as it was.")
         return 0
     text = build(feed, _load(Path(args.brief)))
-    out = Path(args.out)
-    if out.exists() and out.read_text(encoding="utf-8") == text:
-        return 0
-    fd, tmp = tempfile.mkstemp(dir=out.parent or ".", prefix=".feed-", suffix=".xml")
-    with os.fdopen(fd, "w", encoding="utf-8") as fh:
-        fh.write(text)
-    os.replace(tmp, out)
+    _write_if_changed(Path(args.out), text)
+    if args.alerts:
+        _write_if_changed(Path(args.alerts), json.dumps(build_alerts(feed), ensure_ascii=False, indent=1) + "\n")
     return 0
 
 

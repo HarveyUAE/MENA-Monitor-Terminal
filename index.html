@@ -608,7 +608,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news-nav.css?v=9">
 <link rel="stylesheet" href="story.css?v=20261217p6">
 <link rel="stylesheet" href="workspace.css?v=7">
-<link rel="stylesheet" href="news.css?v=20261217p6">
+<link rel="stylesheet" href="news.css?v=20261217p7">
 </head>
 <body>
 
@@ -619,7 +619,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <span class="terminal-mark" aria-hidden="true"><i></i><i></i><i></i></span>
     <span>MENA Monitor</span>
   </a>
-  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News</a><a href="#map" data-v="map">Map</a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a><a href="#tv" data-v="tv">Live TV</a></nav>
+  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#map" data-v="map">Map</a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a><a href="#tv" data-v="tv">Live TV</a></nav>
   <div class="terminal-actions">
 
     <a class="btn sm ask-chip" id="askChip" href="#ask">Ask AI</a>
@@ -1087,6 +1087,20 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         </div>
         <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
         <p id="newsCount" role="status"></p>
+        <button type="button" class="btn sm" id="nMarkRead" title="Mark every unread story in view as read (Shift+A). Undo is offered." aria-keyshortcuts="Shift+A">Mark visible read</button>
+        <details class="news-searches" id="nSearches">
+          <summary class="btn sm">Saved searches<span id="nSearchCount"></span></summary>
+          <div class="news-searches-panel" role="group" aria-label="Saved searches">
+            <form id="nSearchForm" autocomplete="off">
+              <label for="nSearchName">Name this search</label>
+              <input id="nSearchName" type="text" maxlength="40" placeholder="Hormuz energy">
+              <label class="news-check"><input type="checkbox" id="nSearchAlert"> Alert me: flag matching stories as Watchlist hits</label>
+              <button class="btn sm pri" type="submit">Save current filters</button>
+              <p id="nSearchMsg" role="status" aria-live="polite"></p>
+            </form>
+            <ul id="nSearchList" aria-label="Your saved searches"></ul>
+          </div>
+        </details>
       </div>
       <div class="nfil-body" id="nfilBody">
         <label>Topic <select class="btn sm" id="ntag"></select></label>
@@ -1341,22 +1355,29 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="overlay-body kd-b">
     <div>
       <h3 class="kd-g">Command line</h3>
-      <div class="kd-r"><span>Open the command bar</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
+      <div class="kd-r"><span>Open the command bar (on News, <kbd>/</kbd> searches stories)</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
       <div class="kd-r"><span>Theatre, country or view</span><code>HORMUZ</code> <code>IR</code> <code>WIRE</code></div>
       <div class="kd-r"><span>Target and function</span><code>IR SC</code> <code>IRAN SCEN</code> <code>WIRE OFAC</code></div>
       <div class="kd-r"><span>Today, change log, calendar</span><code>TOP</code> <code>CHG</code> <code>CAL</code></div>
       <div class="kd-r"><span>TV, map, alerts, watchlist</span><code>TV REDSEA</code> <code>MAP HORMUZ</code> <code>ALRT</code> <code>W</code></div>
       <div class="kd-r"><span>Brief, exposure, export</span><code>BRIEF</code> <code>EXP</code></div>
       <div class="kd-r"><span>List every command</span><span><code>?</code> in the command bar</span></div>
-      <h3 class="kd-g">Wire</h3>
-      <div class="kd-r"><span>Next / previous item</span><span><kbd>j</kbd> / <kbd>k</kbd></span></div>
-      <div class="kd-r"><span>Save / open item</span><span><kbd>s</kbd> / <kbd>Enter</kbd></span></div>
+      <h3 class="kd-g">News (Stories, Wire, Saved)</h3>
+      <div class="kd-r"><span>Next / previous story</span><span><kbd>j</kbd> / <kbd>k</kbd></span></div>
+      <div class="kd-r"><span>Open the story reader</span><span><kbd>o</kbd> or <kbd>Enter</kbd></span></div>
+      <div class="kd-r"><span>Step stories while the reader is open</span><span><kbd>[</kbd> / <kbd>]</kbd></span></div>
+      <div class="kd-r"><span>Save or unsave</span><kbd>s</kbd></div>
+      <div class="kd-r"><span>Mark read and move on</span><span><kbd>m</kbd> or <kbd>x</kbd></span></div>
+      <div class="kd-r"><span>Toggle read / unread</span><kbd>u</kbd></div>
+      <div class="kd-r"><span>Mark visible read / mark above read</span><span><kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Shift</kbd>+<kbd>B</kbd></span></div>
+      <div class="kd-r"><span>Original at the publisher / show on map</span><span><kbd>v</kbd> / <kbd>Shift</kbd>+<kbd>M</kbd></span></div>
+      <div class="kd-r"><span>Search stories</span><kbd>/</kbd></div>
       <h3 class="kd-g">Review</h3>
       <div class="kd-r"><span>Go to the change log</span><span><kbd>g</kbd> then <kbd>c</kbd></span></div>
       <div class="kd-r"><span>Mark all reviewed</span><kbd>.</kbd></div>
       <div class="kd-r"><span>Add focused country or theatre to watchlist</span><kbd>w</kbd></div>
       <div class="kd-r"><span>This help / close dialog</span><span><kbd>?</kbd> / <kbd>Esc</kbd></span></div>
-      <div class="kd-r"><span id="kbdSingleLab">Single-key shortcuts (1 to 0, m, j, k, s, w, u, g c, .)</span><input type="checkbox" id="kbdSingle" aria-labelledby="kbdSingleLab"></div>
+      <div class="kd-r"><span id="kbdSingleLab">Single-key shortcuts (1 to 0, m, j, k, s, o, x, u, v, w, g c, .)</span><input type="checkbox" id="kbdSingle" aria-labelledby="kbdSingleLab"></div>
     </div>
     <div>
       <h3 class="kd-g">Go to</h3>
@@ -1370,7 +1391,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="kd-r"><span>Countries</span><kbd>8</kbd></div>
       <div class="kd-r"><span>Markets</span><kbd>9</kbd></div>
       <div class="kd-r"><span>Live TV</span><kbd>0</kbd></div>
-      <div class="kd-r"><span>Map</span><kbd>M</kbd></div>
+      <div class="kd-r"><span>Map (on News, <kbd>m</kbd> marks read instead)</span><kbd>M</kbd></div>
       <h3 class="kd-g">Map (on the map view)</h3>
       <div class="kd-r"><span>Focus map search</span><kbd>/</kbd></div>
       <div class="kd-r"><span>Reset view / layers / full map</span><span><kbd>R</kbd> <kbd>L</kbd> <kbd>F</kbd></span></div>
@@ -1389,7 +1410,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="taxonomy.js?v=20261216c"></script>
 <script src="terminal-flow.js?v=20261217a"></script>
 <script src="english-coverage.js?v=20261206b"></script>
-<script src="changes.js?v=20261217p6" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20261217p7" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261217a" defer onerror="this.remove()"></script>
 <script src="implications.js?v=20261217p6" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261217p6" defer onerror="this.remove()"></script>
@@ -1399,14 +1420,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-evidence.js?v=7"></script>
 <script src="news-index.js?v=20261216d"></script>
 <script src="story-summary.js?v=20261216d"></script>
-<script src="story-card.js?v=20261217p6"></script>
+<script src="story-card.js?v=20261217p7"></script>
 <script src="story-links.js?v=20261217p6"></script>
-<script src="news-state.js?v=20261217b"></script>
-<script src="news-view.js?v=20261217b"></script>
-<script src="story-reader.js?v=20261217p6"></script>
+<script src="saved-searches.js?v=20261217p7"></script>
+<script src="news-triage.js?v=20261217p7"></script>
+<script src="news-state.js?v=20261217p7"></script>
+<script src="news-view.js?v=20261217p7"></script>
+<script src="story-reader.js?v=20261217p7"></script>
 <script src="briefings.js?v=20261217p6"></script>
 <script src="theatre-guides.js?v=20261215h"></script>
-<script src="following.js?v=20261217p6"></script>
+<script src="following.js?v=20261217p7"></script>
 <script src="market-chart.js?v=20261217p6"></script>
 <script src="commodities.js?v=20261217p6"></script>
 <script src="situation.js?v=20261217p6"></script>
@@ -1522,10 +1545,16 @@ let prevVisit=store.get("menaLastVisit",null);
 if(!prevVisit){prevVisit=Date.now()-12*3600e3;store.set("menaLastVisit",prevVisit)}
 const isNew=t=>prevVisit&&new Date(t).getTime()>prevVisit;
 const itemKey=x=>x?.url||((x?.t||"")+"|"+(x?.title||""));
-let readSet=new Set(store.get("menaRead",[]).filter(x=>typeof x==="string")),savedSet=new Set(store.get("menaSaved",[]).filter(x=>typeof x==="string"));
-const isRead=x=>readSet.has(itemKey(x)),isSaved=x=>savedSet.has(itemKey(x));
-const markRead=x=>{const k=itemKey(x);if(!k||readSet.has(k))return;readSet.add(k);store.set("menaRead",[...readSet].slice(-400))};
-const toggleSaved=x=>{const k=itemKey(x);if(!k)return false;if(savedSet.has(k))savedSet.delete(k);else savedSet.add(k);store.set("menaSaved",[...savedSet].slice(-200));return savedSet.has(k)};
+/* Read and saved stories (news-triage.js): read keeps up to 2000 hashed keys (eventId, else URL), saved keys by eventId with URL fallback. Older menaRead and menaSaved entries are migrated on load. */
+const triageIo=key=>({load:()=>store.get(key,[]),save:v=>store.set(key,v)});
+const triageId=row=>row?cachedFeedEventId(row):"";
+const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId});
+let readVersion=0;
+const isRead=x=>readStore.has(x),isSaved=x=>savedStore.has(x);
+const markRead=x=>{if(readStore.add(x))readVersion++};
+const markReadMany=rows=>{if(readStore.add(rows))readVersion++};
+const markUnread=rows=>{if(readStore.remove(rows))readVersion++};
+const toggleSaved=x=>savedStore.toggle(x);
 
 /* ---------- navigation ---------- */
 const WORKSPACES=[
@@ -1560,7 +1589,7 @@ function navLink(id,name,{icon="",badge=""}={}){
 function renderNav(){
   /* The primary links are static HTML (no layout shift after first paint); this only builds them if the markup is missing. */
   if(!$("mtabs").children.length)$("mtabs").innerHTML=WORKSPACES.filter(g=>!g.hidden).map(({home,label})=>
-      navLink(home,label,{badge:home==="overview"?"changes":""})).join("");
+      navLink(home,label,{badge:home==="overview"?"changes":home==="wires"?"news":""})).join("");
   if(!$("nav").children.length){
     $("nav").innerHTML=MORE_VIEWS.map(([id,name])=>navLink(id,name,{icon:MORE_ICONS[id]})).join("");
     for(const group of WORKSPACES){
@@ -1600,6 +1629,7 @@ function renderNav(){
     const kind=dot.dataset.navBadge,count=badges[kind]||0;
     dot.hidden=!count;
     if(kind==="changes"){dot.classList.add("nav-count");dot.textContent=count>99?"99+":String(count);dot.setAttribute("aria-label",`${count} material ${count===1?"change":"changes"}`)}
+    else if(kind==="news"){dot.classList.add("nav-count","nav-count-quiet");dot.textContent=count>99?"99+":String(count);dot.setAttribute("aria-label",`${count} unread ${count===1?"story":"stories"} in News`)}
     else dot.setAttribute("aria-label",`${count} active ${count===1?"alert":"alerts"}`);
   });
   markNav();
@@ -2915,8 +2945,11 @@ const NV=window.MenaNewsView.create({
   getNews:()=>news,getFeed:()=>siteFeed,
   countryName:id=>CNAME[id]||id,theatreGuideHref:id=>theatreGuideHref(id),
   isNewStory:c=>!!isNew(c.items.reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,c.lead.t)),
-  isRead,isSaved,itemKey,toggleSaved,toast,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
-  publisherPreview,reportUpdate,approvedNews,inCtry,topicOf,eventPrimaryRecords,filteredEvents,
+  isRead,isSaved,itemKey,toggleSaved,toast,toastUndo,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
+  markRead:markReadMany,markUnread,readVersion:()=>readVersion,feedVersion:()=>wireEvents(),singleKeys:()=>singleKeysOn(),
+  modalOpen:()=>!!activeModal()||!$("drawer").hidden||!$("cmd").hidden,reviewUndoActive:()=>!!reviewUndo&&Date.now()<reviewUndo.until,
+  setBadge:n=>{if(badges.news!==n){badges.news=n;renderNav()}},
+  publisherPreview,reportUpdate,approvedNews,inCtry,topicOf,eventPrimaryRecords,filteredEvents,eventTheatre:c=>{const t=c.ranked?.theatre;return t&&TM[t]?t:c.lead.theatre},
   visibleEventUpdate:c=>window.MenaNewsEvidence.visibleEventUpdate(c.items,feedEvent(c.lead.eventKey),approvedNews,c.lead),
   card:(c,variant,extra)=>storyCard(c,variant,{...extra,reader:true})});
 /* A data change repaints News and the Today panels; a News interaction repaints News alone (NV.render). */
@@ -3519,11 +3552,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="?"){e.preventDefault();openKbd();return}
   if(!singleKeysOn())return;
   if(KEY_VIEWS[e.key]){e.preventDefault();location.hash=KEY_VIEWS[e.key];return}
-  if(curView()==="wires"&&$("drawer").hidden&&$("cmd").hidden&&!kbdDlg?.open){
-    if(e.key==="j"){e.preventDefault();NV.moveFocus(1);return}
-    if(e.key==="k"){e.preventDefault();NV.moveFocus(-1);return}
-    if(e.key==="s"){const f=document.querySelector("#feed>.sc.kbd-focus [data-save],#feed>.sc:focus-within [data-save]");if(f){e.preventDefault();f.click()}}
-  }});
+  });
 
 /* ---------- brief and reports ---------- */
 function jumpToReading(node){
@@ -4556,7 +4585,7 @@ function storyModel(c,{summary=true,reader=false}={}){
   const research=reports.find(report=>arr(report.evidence).some(record=>related.has(record.url)));
   if(research)chips.push({kind:"research",text:"Related research",href:"#reports/"+research.id,title:"A deep dive cites this reporting"});
   const spark=storySpark(c.items);
-  const watchRules=window.MenaWatchlist&&!window.MenaWatchlist.isEmpty()?[...new Set(window.MenaWatchlist.match(c.items.map(i=>i.title).join(". "),{theatre:th,countries}).map(h=>h.label))]:[];
+  const watchRules=window.MenaWatchlist&&!window.MenaWatchlist.isEmpty()?[...new Set(window.MenaWatchlist.match(c.items.map(i=>i.title).join(". "),{theatre:th,countries,topic:topicOf(x.tag),label:x.label}).map(h=>h.label))]:[];
   const others=outlets.filter(o=>o!==outletName(x));
   return {key:itemKey(x),eventId:cachedFeedEventId(x),idx:news.indexOf(x),title:x.title,url:x.url,href:reader&&coverage&&eventKey?NV.storyHref(eventKey):coverage||"",
     theatre:TM[th]?{id:th,name:MenaTaxonomy.name(th,TM[th][1]),short:MenaTaxonomy.short(th,TM[th][1])}:null,topic:topicLabel(x.tag),

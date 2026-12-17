@@ -66,6 +66,7 @@ jobs:
           python scripts/build_atom.py
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
+          if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi
           if [ -f data/evidence-quality.json ]; then git add data/evidence-quality.json; fi

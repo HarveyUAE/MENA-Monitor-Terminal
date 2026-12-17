@@ -106,7 +106,7 @@
     return dims.reduce((a, d) => a + (Number(country[d]) || 0), 0) / (dims.length || 1);
   }
 
-  function buildCurrent(desk, situation, feed) {
+  function buildCurrent(desk, situation, feed, alerts) {
     const cur = { scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], wire: [], alerts: [], cal: [], meta: {}, desk: !!desk };
     cur.meta.deskAsOf = desk?.asOf || "";
     for (const [id, set] of deskRows(desk, "scenarios")) {
@@ -170,6 +170,18 @@
         evidence: e.evidence && typeof e.evidence === "object" ? e.evidence : null,
       };
     });
+    /* data/alerts.json (scripts/build_atom.py): severity 4 or 5, developing or material events the material list above does
+       not already carry, so the log also flags a serious story that has no material label. */
+    const haveWire = new Set(cur.wire.map(w => w.key));
+    for (const a of arr(alerts?.alerts).filter(a => a?.key && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
+      const url = safeExt(a.url);
+      cur.wire.push({
+        key: a.key, title: a.title || "", kind: "alert", label: a.label || a.tag || "", gulf: false, first: a.first || "", at: a.updated || a.first || "",
+        theatre: a.theatre || "", countries: arr(a.countries),
+        href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
+        grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: null,
+      });
+    }
     cur.meta.wireAsOf = feed?.latestPublishedAt || feed?.updated || "";
     const upcoming = deskRow(desk, "events", "upcoming");
     cur.meta.calAsOf = upcoming?.asOf || "";
@@ -443,11 +455,12 @@
       loadJson("data/desk.json", 90000), loadJson("data/situation.json", 30000), loadJson("data/feed.json", 90000),
     ]);
     S.feed = feed;
+    S.alerts = await loadJson("data/alerts.json", 90000);
     S.seen = readSeen();
     if (!desk?.cols) {
       S.cur = null; S.diff = null; S.loaded = true;
     } else {
-      S.cur = buildCurrent(desk, situation, feed);
+      S.cur = buildCurrent(desk, situation, feed, S.alerts);
       S.diff = diff(S.cur, S.seen);
       S.cur.meta.situationLoaded = !!situation;
     }
@@ -616,7 +629,7 @@
     const horizon = Date.now() - 72 * 3600e3;
     for (const x of arr(S.feed?.items)) {
       if (ts(x.t || x.publishedAt) < horizon) continue;
-      const hits = W.match(String(x.title || "") + " " + String(x.summary || ""), { theatre: x.theatre, countries: x.countries });
+      const hits = W.match(String(x.title || "") + " " + String(x.summary || ""), { theatre: x.theatre, countries: x.countries, tag: x.tag, label: x.label });
       if (hits.length) out.wire.push({ x, hits });
     }
     out.wire.sort((a, b) => ts(b.x.t || b.x.publishedAt) - ts(a.x.t || a.x.publishedAt));
@@ -651,7 +664,8 @@
       html = '<p class="chg-empty">Watchlist is unavailable.</p>';
     } else {
       const g = W.get(), hits = watchlistHits();
-      const chips = W.groups.flatMap(k => g[k].map(v => `<li class="wl-chip wl-chip-sm" data-wl-type="${k}">${esc(W.label(k, v))}</li>`)).join("");
+      const chips = W.groups.flatMap(k => g[k].map(v => `<li class="wl-chip wl-chip-sm" data-wl-type="${k}">${esc(W.label(k, v))}</li>`)).join("")
+        + g.searches.filter(x => x.alert).map(x => `<li class="wl-chip wl-chip-sm" data-wl-type="searches">${esc(x.name)}</li>`).join("");
       const selectedTopics = following?.selectedTopics() || [];
       const initial = !chips && !selectedTopics.length;
       const horizon = Date.now() - 72 * 3600e3;

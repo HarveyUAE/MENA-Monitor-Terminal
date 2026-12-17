@@ -17,7 +17,8 @@
     let headline = Boolean(store.get("menaHeadlineMode", false));
     let routeMode = null; // the explicit mode in the current URL, if any
     let cap = pageSize();
-    let kbdIdx = -1;
+    let selKey = null; // data-news-key of the selected card; survives repaints
+    let lastModel = null;
     let railOpen = false;
     const slOpen = new Set();
     const wireRegions = $("wireRegions"), feed = $("feed");
@@ -78,6 +79,7 @@
       $("newsSaved").toggleAttribute("aria-current", state.triage === "saved");
       if (state.triage === "saved") $("newsSaved").setAttribute("aria-current", "page");
       renderActive();
+      if (searchBox && searchBox.open) renderSearches();
     }
     /* Active filters as removable chips, plus the links that go with a chosen theatre. */
     function renderActive() {
@@ -103,18 +105,34 @@
       : Object.assign({}, ...FACETS.filter(f => f[0] === key).map(f => f[3]));
 
     /* ---------- rail ---------- */
-    function regionMenu(reports) {
-      const counts = NS.theatreCounts(reports, state.theatre);
+    /* Unread Signal stories per theatre (and in all), by the event theatre the card shows. Signal is the default list, so the
+       rail, the storyline headings and the navigation badge count the same stories. */
+    const signalRows = rows => { const SL = window.MenaStorylines; return SL ? SL.signal(rows) : rows; };
+    function unreadByTheatre(rows, eventTheatre) {
+      const out = { all: 0 };
+      for (const c of signalRows(rows)) {
+        if (env.isRead(c.lead)) continue;
+        out.all++;
+        const id = eventTheatre(c);
+        if (id) out[id] = (out[id] || 0) + 1;
+      }
+      return out;
+    }
+    function regionMenu(rows, eventTheatre) {
+      const counts = NS.theatreCountsByEvent(rows, state.theatre, eventTheatre);
       const daily = NS.dailyByTheatre(env.getNews(), Date.now());
-      const rows = counts.map(([key, n], i) => {
+      const unread = unreadByTheatre(rows, eventTheatre);
+      const rows2 = counts.map(([key, n], i) => {
         const name = key === "all" ? "All MENA" : TM[key]?.[1] || "Other";
         const extra = i > RAIL_SHOWN && key !== state.theatre;
         const spark = key === "all" ? "" : MenaStoryCard.sparkline(daily[key], `${name}: reports per day, last 7 days`);
-        return `<button type="button" class="${extra ? "rail-extra" : ""}" data-region="${esc(key)}" aria-pressed="${key === state.theatre}"><span>${esc(name)}</span>${spark}<b>${n}</b></button>`;
+        const u = unread[key] || 0;
+        const dot = u ? `<i class="rail-unread" title="${u} unread ${u === 1 ? "story" : "stories"}"><span aria-hidden="true">${u}</span><span class="sr">${u} unread ${u === 1 ? "story" : "stories"}</span></i>` : "";
+        return `<button type="button" class="${extra ? "rail-extra" : ""}" data-region="${esc(key)}" aria-pressed="${key === state.theatre}"><span>${esc(name)}</span>${spark}${dot}<b>${n}</b></button>`;
       });
       const hidden = counts.filter(([key], i) => i > RAIL_SHOWN && key !== state.theatre).length;
       const more = hidden ? `<button type="button" class="rail-more" data-rail-more aria-expanded="${railOpen}">${railOpen ? "Fewer theatres" : `${hidden} more theatres`}</button>` : "";
-      const html = `<span>Theatres</span>${rows.join("")}${more}`;
+      const html = `<span>Theatres</span>${rows2.join("")}${more}`;
       wireRegions.classList.toggle("open", railOpen);
       if (wireRegions.dataset.signature !== html + railOpen) {
         wireRegions.innerHTML = html;
@@ -184,7 +202,7 @@
         approvedNews: env.approvedNews, inCtry: env.inCtry, topicOf: env.topicOf, eventPrimaryRecords: env.eventPrimaryRecords,
         broadEvents: new Set((feedData?.events || []).filter(e => e.publisherCoverage?.label === "Multiple families").map(e => e.eventId).filter(Boolean)),
         events: env.filteredEvents, storylines: window.MenaStorylines, visibleEventUpdate: env.visibleEventUpdate,
-        sameIncident: window.MenaEvents?.sameIncident,
+        sameIncident: window.MenaEvents?.sameIncident, eventTheatre: env.eventTheatre,
       };
     }
     /* Repaints the News list and its controls. It never touches the Today panels: index.html does that when data changes. */
@@ -197,8 +215,8 @@
       $("newsHeadlineMode").setAttribute("aria-pressed", String(live && !saved));
       feed.dataset.newsMode = live ? "live" : "briefings";
       const model = NS.buildStories({ news, state, live, cap, narrow: true, deps: deps() });
-      regionMenu(model.pool);
-      kbdIdx = -1;
+      lastModel = model;
+      regionMenu(model.theatreRows, model.eventTheatre);
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
       const { cl, shown, groups, leadRows } = model;
@@ -208,10 +226,10 @@
         const remaining = g.events.filter(event => !leadRows.includes(event));
         if (!remaining.length) return "";
         const rows = slOpen.has(g.storyline.id) ? remaining : remaining.slice(0, SL_SHOWN), rest = remaining.length - rows.length;
-        return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span></li>`
-          + rows.map(c => env.card(c, "row")).join("") + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
+        return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span><span class="mute sl-unread" data-sl-unread="${esc(g.storyline.id)}">${unreadNote(g.events)}</span></li>`
+          + withDivider(rows.map(c => [c, env.card(c, "row")])) + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
       };
-      const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3></li>${leadRows.map(c => env.card(c, "lead")).join("")}` : "";
+      const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${withDivider(leadRows.map(c => [c, env.card(c, "lead")]))}` : "";
       const publicRow = model.withPublicRow ? '<li id="newsPublic" hidden></li>' : "";
       let body;
       if (groups) body = lead + groups.map(slBody).join("") + publicRow;
@@ -225,11 +243,86 @@
           else if (sawNew && !divided) { divided = true; pre = `<li class="sc-divider" role="separator"><span>Earlier than your last visit</span></li>`; }
           return pre + env.card(c, "wire");
         }).join("") + moreRow;
-      } else body = shown.map(c => env.card(c, "row")).join("") + moreRow;
+      } else body = withDivider(shown.map(c => [c, env.card(c, "row")])) + moreRow;
       const opened = reset ? new Set() : new Set([...feed.querySelectorAll("details[open]")].map(d => d.closest("li")?.dataset.newsKey));
       terminalFlow.updateList(feed, cl.length ? body : `<li class="empty">${model.empty}</li>`, { reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(d.closest("li")?.dataset.newsKey);
+      semantics(cl.length > shown.length || !!feed.querySelector(".sl-more"));
+      refreshUnread();
+    }
+
+    /* Stories mode: "Earlier than your last visit" divides new stories from old ones inside a block that holds both.
+       pairs: [[story, html]...]. The Wire builds the same divider itself because it is one flat list. */
+    function withDivider(pairs) {
+      let sawNew = false, divided = false;
+      return pairs.map(([c, html]) => {
+        const fresh = env.isNewStory(c);
+        if (fresh) sawNew = true;
+        else if (sawNew && !divided && pairs.some(([x]) => env.isNewStory(x))) { divided = true; return DIVIDER + html; }
+        return html;
+      }).join("");
+    }
+    const DIVIDER = `<li class="sc-divider" role="separator"><span>Earlier than your last visit</span></li>`;
+    const unreadNote = events => { const n = events.filter(c => !env.isRead(c.lead)).length; return n ? `${n} unread` : ""; };
+
+    /* The list is a feed of articles: position and size are announced, the selection is aria-current, and headings and
+       dividers are presentational so a screen reader walks story to story. total is unknown while more stories can load. */
+    function semantics(more) {
+      const cards = cardList();
+      feed.setAttribute("role", "feed");
+      feed.setAttribute("aria-busy", "false");
+      for (const li of feed.children) if (!li.classList.contains("sc")) li.setAttribute("role", li.classList.contains("sc-divider") ? "separator" : "presentation");
+      cards.forEach((c, i) => {
+        c.setAttribute("role", "article");
+        c.setAttribute("aria-posinset", String(i + 1));
+        c.setAttribute("aria-setsize", more ? "-1" : String(cards.length));
+        const h = c.querySelector(".sc-title");
+        if (h) { h.id = h.id || "sct-" + i; c.setAttribute("aria-labelledby", h.id); }
+        if (c.dataset.newsKey === selKey) c.setAttribute("aria-current", "true");
+        else c.removeAttribute("aria-current");
+        syncReadText(c);
+      });
+      const sel = cards.find(c => c.dataset.newsKey === selKey);
+      if (!sel) selKey = null;
+    }
+    /* Read state is also text, not only a dimmed row. */
+    function syncReadText(li) {
+      const h = li.querySelector(".sc-h");
+      if (!h) return;
+      const has = h.querySelector(":scope > .sc-readsr");
+      if (li.classList.contains("read") && !has) h.insertAdjacentHTML("afterbegin", '<span class="sr sc-readsr">Read. </span>');
+      else if (!li.classList.contains("read") && has) has.remove();
+    }
+    /* Counts that follow read state: the rail, the storyline headings, the navigation badge, Mark visible read. */
+    let badgeMemo = null;
+    function refreshUnread() {
+      if (!lastModel) return;
+      regionMenu(lastModel.theatreRows, lastModel.eventTheatre);
+      if (lastModel.groups) for (const g of lastModel.groups) {
+        const el = feed.querySelector(`[data-sl-unread="${CSS.escape(g.storyline.id)}"]`);
+        if (el) el.textContent = unreadNote(g.events);
+      }
+      const lead = feed.querySelector('[data-sl-unread="lead"]');
+      if (lead && lastModel.leadRows) lead.textContent = unreadNote(lastModel.leadRows);
+      updateBadge();
+      const markBtn = $("nMarkRead");
+      if (markBtn) {
+        const n = unreadVisible().length;
+        markBtn.disabled = !n;
+        markBtn.setAttribute("aria-label", n ? `Mark ${n} visible ${n === 1 ? "story" : "stories"} as read` : "No unread stories visible");
+      }
+    }
+    /* Unread Signal stories: the number on the News tab. Cached per wire and read-set so a repaint does not recluster. */
+    function updateBadge() {
+      const news = env.getNews();
+      if (!news.length || !env.setBadge) return;
+      const memo = `${news.length}|${env.readVersion ? env.readVersion() : 0}`, groups = env.feedVersion ? env.feedVersion() : null;
+      if (badgeMemo && badgeMemo.key === memo && badgeMemo.news === news && badgeMemo.groups === groups) { env.setBadge(badgeMemo.n); return; }
+      const m = NS.buildStories({ news, state: NS.defaultState(), live: false, cap: 1e9, narrow: false, deps: deps() });
+      const n = m.cl.filter(c => !env.isRead(c.lead)).length;
+      badgeMemo = { key: memo, news, groups, n };
+      env.setBadge(n);
     }
 
     /* Read and saved change one row, not the list: patch the class, the new dot and the star. When the active
@@ -241,7 +334,8 @@
       for (const li of feed.querySelectorAll("li[data-news-key]")) {
         if (li.dataset.newsKey !== key) continue;
         li.classList.toggle("read", read);
-        if (read) li.querySelector(".sc-newdot")?.remove();
+        if (read) li.querySelector(".sc-newdot, .sc-new")?.remove();
+        syncReadText(li);
         const star = li.querySelector("[data-save]");
         if (star) {
           star.textContent = saved ? "\u2605" : "\u2606";
@@ -250,6 +344,7 @@
           star.setAttribute("aria-pressed", String(saved));
         }
       }
+      refreshUnread();
     }
 
     /* ---------- routing ---------- */
@@ -343,15 +438,145 @@
     });
 
     /* ---------- keyboard ---------- */
+    const cardList = () => [...feed.querySelectorAll(":scope > .sc")];
+    const reportOf = card => { const key = card && card.dataset.newsKey; return key ? env.getNews().find(x => env.itemKey(x) === key) : null; };
+    const selected = () => cardList().find(c => c.dataset.newsKey === selKey) || null;
+    function select(card, { focus = true } = {}) {
+      for (const c of feed.querySelectorAll(":scope > .sc[aria-current]")) c.removeAttribute("aria-current");
+      selKey = card ? card.dataset.newsKey : null;
+      if (!card) return;
+      card.setAttribute("aria-current", "true");
+      if (focus) {
+        card.scrollIntoView({ block: "nearest" });
+        (card.querySelector(".sc-title") || card).focus({ preventScroll: true });
+      }
+    }
     function moveFocus(dir) {
-      const items = [...document.querySelectorAll("#feed>.sc")];
-      if (!items.length) return;
-      items.forEach(el => el.classList.remove("kbd-focus"));
-      kbdIdx = Math.max(0, Math.min(items.length - 1, kbdIdx < 0 ? 0 : kbdIdx + dir));
-      const el = items[kbdIdx];
-      el.classList.add("kbd-focus");
-      el.scrollIntoView({ block: "nearest" });
-      el.querySelector(".sc-title")?.focus({ preventScroll: true });
+      const cards = cardList();
+      if (!cards.length) return;
+      const at = cards.findIndex(c => c.dataset.newsKey === selKey);
+      select(cards[at < 0 ? 0 : Math.max(0, Math.min(cards.length - 1, at + dir))]);
+    }
+    const unreadVisible = () => cardList().filter(c => !c.classList.contains("read")).map(reportOf).filter(Boolean);
+
+    /* Mark stories read or unread in one write, then patch the rows. Undo restores the previous state. */
+    function setRead(reports, read) {
+      if (!reports.length) return;
+      (read ? env.markRead : env.markUnread)(reports);
+      if (state.triage === "unread" || state.triage === "saved") { render(); return; }
+      for (const x of reports) patchRow(x);
+    }
+    function markVisibleRead() {
+      const rows = unreadVisible();
+      if (!rows.length) { env.toast("Nothing unread in view"); return; }
+      setRead(rows, true);
+      env.toastUndo(`Marked ${rows.length} ${rows.length === 1 ? "story" : "stories"} read.`, () => { setRead(rows, false); });
+    }
+    function markAboveRead() {
+      const cards = cardList(), at = cards.findIndex(c => c.dataset.newsKey === selKey);
+      if (at < 0) { env.toast("Select a story first (j or k)"); return; }
+      const rows = cards.slice(0, at).filter(c => !c.classList.contains("read")).map(reportOf).filter(Boolean);
+      if (!rows.length) { env.toast("Nothing unread above"); return; }
+      setRead(rows, true);
+      env.toastUndo(`Marked ${rows.length} ${rows.length === 1 ? "story" : "stories"} above read.`, () => { setRead(rows, false); });
+    }
+    /* Mark the selected story read and move to the next one (the Unread list drops the row, so the same position is the next story). */
+    function readAndAdvance() {
+      const cards = cardList(), at = cards.findIndex(c => c.dataset.newsKey === selKey);
+      if (at < 0) { moveFocus(1); return; }
+      const x = reportOf(cards[at]);
+      if (x && !env.isRead(x)) setRead([x], true);
+      const next = cardList();
+      const keyNow = next[at] && next[at].dataset.newsKey;
+      const target = keyNow === selKey ? next[at + 1] : next[at];
+      if (target) select(target); else select(next[Math.min(at, next.length - 1)]);
+    }
+    function toggleRead() {
+      const card = selected(), x = reportOf(card);
+      if (!x) return;
+      const was = env.isRead(x);
+      setRead([x], !was);
+      env.toast(was ? "Marked unread" : "Marked read");
+      const again = cardList().find(c => c.dataset.newsKey === selKey);
+      if (again) select(again);
+    }
+    const press = (selector, card = selected()) => { const el = card && card.querySelector(selector); if (el) { el.click(); return true; } return false; };
+
+    function onKey(e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !onNews()) return;
+      const t = e.target, tag = (t.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+      if (env.modalOpen && env.modalOpen()) return;
+      if (document.documentElement.classList.contains("reader-sheet") && document.querySelector("#storyReader:not([hidden])")) return;
+      if (e.key === "/") { e.preventDefault(); $("nq").focus(); $("nq").select(); return; }
+      if (!env.singleKeys()) return;
+      const k = e.key.length === 1 && /[a-z]/i.test(e.key) ? (e.shiftKey ? e.key.toUpperCase() : e.key.toLowerCase()) : e.key;
+      const onButton = tag === "button" || tag === "summary" || tag === "a";
+      switch (k) {
+        case "j": e.preventDefault(); moveFocus(1); return;
+        case "k": e.preventDefault(); moveFocus(-1); return;
+        case "o": if (!press(".sc-title")) return; e.preventDefault(); return;
+        case "Enter": // a focused link or button keeps its own Enter; elsewhere Enter opens the selected story
+          if (onButton || !selected()) return;
+          e.preventDefault(); press(".sc-title"); return;
+        case "s": if (!selected()) return; e.preventDefault(); press("[data-save]"); return;
+        case "m": case "x": e.preventDefault(); readAndAdvance(); return; // in News m marks read; the Map tab is a click or Shift+M on a story away
+        case "u": if (env.reviewUndoActive && env.reviewUndoActive()) return; if (!selected()) return; e.preventDefault(); toggleRead(); return;
+        case "v": if (!selected()) return; e.preventDefault(); press(".publisher-link"); return;
+        case "M": if (!selected()) return; e.preventDefault(); press(".sc-map"); return;
+        case "A": e.preventDefault(); markVisibleRead(); return;
+        case "B": e.preventDefault(); markAboveRead(); return;
+        default:
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    // Tabbing or clicking into a story selects it, so j, k, s and m continue from where you are.
+    feed.addEventListener("focusin", e => { const c = e.target.closest && e.target.closest(".sc"); if (c && c.parentElement === feed && c.dataset.newsKey !== selKey) select(c, { focus: false }); });
+    $("nMarkRead")?.addEventListener("click", markVisibleRead);
+
+    /* ---------- saved searches ---------- */
+    const SS = () => window.MenaSavedSearches, WL = () => window.MenaWatchlist;
+    const searchBox = $("nSearches");
+    let autoName = "";
+    const suggestion = () => SS().suggestName(state, { theatre: id => TM[id]?.[1] || id, country: env.countryName, topic: topicLabel });
+    function renderSearches() {
+      if (!searchBox || !WL()) return;
+      const list = WL().searches();
+      $("nSearchCount").textContent = list.length ? ` (${list.length})` : "";
+      const here = SS().queryOf(NS, state);
+      $("nSearchList").innerHTML = list.length ? list.map(row => `<li><a class="news-search-open" href="${esc(SS().hrefOf(row))}"${row.query === here ? ' aria-current="page"' : ""}>${esc(row.name)}</a>`
+        + `<button type="button" class="news-search-alert" data-search-alert="${esc(row.name)}" aria-pressed="${row.alert}" title="${row.alert ? "Alert on: matching stories show as Watchlist hits. Select to turn off." : "Alert off. Select to flag matching stories as Watchlist hits."}">${row.alert ? "Alert on" : "Alert off"}</button>`
+        + `<button type="button" class="news-search-del" data-search-del="${esc(row.name)}" aria-label="${esc("Remove saved search " + row.name)}">\u00d7</button></li>`).join("")
+        : '<li class="mute">No saved searches yet. Set filters, name them and save.</li>';
+    }
+    function openSearches() {
+      const input = $("nSearchName");
+      if (!input.value || input.value === autoName) { autoName = suggestion(); input.value = autoName; }
+      $("nSearchMsg").textContent = "";
+      renderSearches();
+    }
+    if (searchBox) {
+      searchBox.addEventListener("toggle", () => { if (searchBox.open) openSearches(); });
+      searchBox.addEventListener("keydown", e => { if (e.key === "Escape" && searchBox.open) { e.preventDefault(); e.stopPropagation(); searchBox.open = false; searchBox.querySelector("summary").focus(); } });
+      document.addEventListener("click", e => { if (searchBox.open && !searchBox.contains(e.target)) searchBox.open = false; });
+      $("nSearchForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const msg = $("nSearchMsg"), query = SS().queryOf(NS, state);
+        if (!query) { msg.textContent = "Set a filter first: a theatre, topic, country, source type or search words."; return; }
+        const r = WL().saveSearch($("nSearchName").value, query, $("nSearchAlert").checked);
+        if (!r.ok) { msg.textContent = r.reason; return; }
+        msg.textContent = `Saved "${r.name}"${$("nSearchAlert").checked ? ", with an alert" : ""}.`;
+        autoName = ""; $("nSearchName").value = ""; $("nSearchAlert").checked = false;
+        renderSearches();
+      });
+      searchBox.addEventListener("click", e => {
+        const al = e.target.closest("[data-search-alert]");
+        if (al) { WL().setSearchAlert(al.dataset.searchAlert, al.getAttribute("aria-pressed") !== "true"); $("nSearchList").querySelector(`[data-search-alert="${CSS.escape(al.dataset.searchAlert)}"]`)?.focus(); return; }
+        const del = e.target.closest("[data-search-del]");
+        if (del) { WL().removeSearch(del.dataset.searchDel); $("nSearchMsg").textContent = `Removed "${del.dataset.searchDel}".`; return; }
+        if (e.target.closest(".news-search-open")) searchBox.open = false;
+      });
+      document.addEventListener("mena:watchlist", renderSearches);
     }
 
     /* Filters set from outside (the command bar). Returns the route to open. */
