@@ -1,160 +1,130 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-16T18:23:50Z",
+ "generatedAt": "2026-12-17T00:37:18Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "leadRefs": [
    0,
    1,
    2,
-   3,
-   12,
-   13,
-   14
+   7
   ],
   "title": "Daily brief",
-  "bottomLine": "UKMTO confirmed an attack on a tanker 33NM northeast off Djibouti, with subsequent reports stating the vessel sank after a projectile strike and suffered casualties. Iran announced that measures are underway to break a US naval blockade, while remaining open to negotiations as Qatar pursues talks.",
-  "onePara": "UKMTO confirmed an attack on a tanker 33NM northeast off Djibouti, with subsequent reports stating the vessel sank after a projectile strike and suffered casualties. Iran announced that measures are underway to break a US naval blockade, while remaining open to negotiations as Qatar pursues talks.",
+  "bottomLine": "Off the coast of Djibouti, an attack 33 nautical miles northeast of the shore resulted in a sunken tanker with four crew members missing. Saudi air defenses intercepted and destroyed a Houthi cruise missile fired toward the Riyadh region.",
+  "onePara": "Off the coast of Djibouti, an attack 33 nautical miles northeast of the shore resulted in a sunken tanker with four crew members missing. Saudi air defenses intercepted and destroyed a Houthi cruise missile fired toward the Riyadh region.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the US and Iran remains at a roughly even chance (48%), as Tehran broadens maritime disruption while signalling openness to talks.",
+    "t": "An armed stalemate between the United States and Iran remains at a roughly even chance (48%) through February 2027, as Tehran accelerates maritime strikes to counter the US naval blockade.",
     "conf": "moderate"
    },
    {
-    "t": "Renewed full-scale war is unlikely to roughly even chance (35%), though persistent tanker strikes in the Strait of Hormuz heighten miscalculation risks.",
+    "t": "Houthi attacks against Saudi Arabian critical infrastructure are very likely to continue, making a declared Saudi–Houthi truce unlikely (13%).",
     "conf": "moderate"
    },
    {
-    "t": "A Red Sea export crisis is unlikely to roughly even chance (38%), with commercial traffic facing elevated hazards following vessel sinkings near Djibouti.",
-    "conf": "moderate"
-   },
-   {
-    "t": "A Saudi–Houthi truce remains unlikely (13%), with continued missile launches toward the Riyadh region.",
-    "conf": "low"
+    "t": "Commercial shipping across the Strait of Hormuz, the Gulf of Oman, and the Gulf of Aden will almost certainly face sustained drone and projectile hazards.",
+    "conf": "high"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and energy",
+    "h": "Maritime Incidents and Energy Infrastructure",
     "points": [
      {
-      "t": "UKMTO confirmed an attack on a tanker 33NM northeast off Djibouti, with subsequent reports stating the vessel sank after a projectile strike and suffered casualties.",
+      "t": "Off the coast of Djibouti, an attack 33 nautical miles northeast of the shore resulted in a sunken tanker with four crew members missing.",
       "s": [
        0,
        1,
-       2,
-       3
+       2
       ]
      },
      {
-      "t": "Iran's navy claimed a tanker struck a naval mine in the Strait of Hormuz.",
+      "t": "Vessels at the Fujairah anchorage in the United Arab Emirates reported falling debris.",
       "s": [
+       3,
        4
       ]
      },
      {
-      "t": "A tanker was hit by a projectile 96NM east of Ras Al Khafji, Saudi Arabia, sparking an engine room fire.",
+      "t": "Oil prices settled three percent higher following regional tanker strikes and a US crude draw, though satellite images indicate Saudi crude loadings have risen.",
       "s": [
        5,
        6
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Saudi-Houthi Escalation",
+    "points": [
      {
-      "t": "Iraq stated that drone strikes against tankers in Basra were intended to disrupt oil exports, as three vessels were hit across Hormuz and Iraqi waters leaving three seafarers missing.",
+      "t": "Saudi air defenses intercepted and destroyed a Houthi cruise missile fired toward the Riyadh region.",
       "s": [
-       7,
-       8,
-       9
+       7
       ]
      },
      {
-      "t": "Bloomberg reported that Saudi oil loadings rose and broader oil flows held strong despite the surge in vessel attacks.",
+      "t": "EgyptAir suspended flights from Cairo and Alexandria to Riyadh pending the resumption of operations at King Khalid International Airport.",
       "s": [
-       10,
+       8
+      ]
+     },
+     {
+      "t": "A Houthi projectile struck a power facility in Jazan, prompting coalition warnings of retaliation after electricity was restored to most affected residents.",
+      "s": [
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional Security and Diplomacy",
+    "points": [
+     {
+      "t": "Iraq's Counter-Terrorism Service seized six Iranian-manufactured Hadid-110 drones.",
+      "s": [
        11
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Diplomacy and conflict",
-    "points": [
-     {
-      "t": "Iran announced that measures are underway to break a US naval blockade, while remaining open to negotiations as Qatar pursues talks.",
-      "s": [
-       12,
-       13,
-       14
-      ]
-     },
-     {
-      "t": "Saudi air defenses intercepted and destroyed a cruise missile launched toward the Riyadh region by the Houthi militia.",
-      "s": [
-       15
-      ]
-     },
-     {
-      "t": "Israel stated that an artillery shell accidentally hit a UN post in southern Syria, killing two peacekeepers from Nepal, and dispatched troops to aid medical evacuation.",
-      "s": [
-       16,
-       17,
-       18,
-       19
-      ]
-     },
-     {
-      "t": "Iraq's Counter-Terrorism Service seized six Iranian-made Hadid-110 drones amid government efforts to rein in Kataib Hezbollah.",
-      "s": [
-       20,
-       21
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Markets",
-    "points": [
-     {
-      "t": "Oil prices gained over two to three percent following Middle East tanker strikes and US crude stock draws.",
-      "s": [
-       22,
-       23
-      ]
-     },
-     {
-      "t": "Iraq signed agreements with Chevron and ExxonMobil to develop major oilfield projects.",
-      "s": [
-       24
       ]
      }
     ]
    }
   ],
-  "gulf": [],
+  "gulf": [
+   {
+    "channel": "energy",
+    "t": "Iraqi oil facilities and export terminals near Basra may suffer operational interruptions if drone strikes against berthed or transiting tankers persist.",
+    "s": [
+     12,
+     13,
+     14
+    ]
+   }
+  ],
   "implications": {
    "investors": [
-    "Maritime insurance premiums and war risk surcharges will face upward pressure following the sinking of a tanker off Djibouti and mine strikes in the Strait of Hormuz.",
-    "Upstream investment sentiment in Iraq could stabilize following state deals with ExxonMobil and Chevron despite export infrastructure drone threats."
+    "Heightened drone attacks near Basra, Fujairah, and Ras Al Khafji could drive maritime insurance premiums and transit surcharges higher.",
+    "Disruptions at Saudi transport hubs, including flight suspensions at King Khalid International Airport, may elevate logistical costs across regional supply chains."
    ],
    "policy": [
-    "Washington and regional energy partners will accelerate legal frameworks to redeploy sanctioned tankers to offset Hormuz transit disruptions.",
-    "Baghdad faces increased domestic and bilateral urgency to constrain Kataib Hezbollah following drone seizures and attacks on tankers near Basra."
+    "The confirmed deaths of UN peacekeepers from Nepal in southern Syria could increase international diplomatic scrutiny over Israeli military targeting rules.",
+    "Direct Houthi strikes targeting Saudi civilian infrastructure in Jazan and Riyadh may prompt renewed coalition military retaliation in Yemen."
    ]
   },
   "watch": [
-   "Further casualty and salvage details regarding the vessel sunk off Djibouti.",
-   "Iraqi security operations against militia drone caches following the seizure of Hadid-110 units.",
-   "Outcomes of Qatari mediation between Tehran and Washington regarding the naval blockade.",
-   "Official UN responses to the Israeli strike that killed two Nepalese peacekeepers in southern Syria.",
-   "Tanker movement trends and loading volumes out of Ras Al Khafji and Basra terminals."
+   "Resumption of normal commercial flight operations at King Khalid International Airport in Riyadh.",
+   "Retaliatory military actions signaled by the Saudi-led coalition following the attack on the Jazan power station.",
+   "Search and rescue developments for the four crew members missing off the coast of Djibouti.",
+   "Diplomatic repercussions and United Nations responses regarding the four peacekeepers killed in southern Syria.",
+   "Implementation progress of the oil development agreements signed between Iraq, ExxonMobil, and Chevron."
   ],
   "questions": [
-   "Which faction conducted the drone strikes targeting tankers in Basra and the attack off Djibouti?",
-   "Will international naval forces adjust escort operations or commercial transit advisories through the Strait of Hormuz?"
+   "Will maritime insurers restrict war-risk coverage for commercial vessels loading at Basra and the Fujairah anchorage?",
+   "Does the Houthi cruise missile launch toward Riyadh signal a sustained campaign targeting Saudi air transport infrastructure?"
   ],
   "sources": [
    {
@@ -166,96 +136,56 @@
     "url": "https://www.ukmto.org/recent-incidents#50fe567b-2d17-431d-9604-53f7310c29e8"
    },
    {
-    "t": "Arab News (via Google News): UKMTO gets report that tanker sunk off Djibouti after strike from projectile",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMlIyVzB1dHZ3enUtR2FfZHBQaHpSbUdZMzlaTDJTNHl3UTlDM0tSaUNUZ2tfeERETnVTaVd4RHhmSFNBbTVyS01jSm1VdjNVd1UzY3RLTGdoUG5LYXNlbm1fMmFPazY3MUcySmRtVkNaaVl3SDlVWl8zdkVEeUVBdFJmbmNxVndzX3Axb2ZoTWpzWjFsMno0MVBwaEgtQ2tIUk1OOEZwTWZIeHN1NmotaTJqX3lVZw?oc=5"
+    "t": "Al Jazeera English: Oil tanker sunk, four crew missing after attack off Djibouti",
+    "url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss"
    },
    {
-    "t": "gCaptain (via Google News): Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUGRqRlQ4YTJrS3lLTGY4UDloVmNXMHA5OGxMT250SHFhUC1YanFGUC03RGFWRHBZNF9mNklTekp0Zmh5akMyakhBRm9EcFZSNkxIMDF0cWhXUjVIVHZ4ZWh4QkIwYVJNemFSYTM2NGpYeUZ5MkdmTTdrZnBJTnJMa1gtblF3UTZlYzlvT1J5U1NuREU?oc=5"
+    "t": "UKMTO: UKMTO #249 · Suspicious Activity · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#cd950a6d-70e2-4119-9958-ba18bf888771"
    },
    {
-    "t": "The Times of Israel (via Google News): Iran’s navy says tanker struck naval mine in Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVTBhSFEyVllFeGdtWHhlVE1tSUhJMWxGSUJsUjAzZmxRUDJ6aEZRcmt2U2VaZy1OM2xRckc5ODMwUmJjdkJiVllLOXhnMXc1OTRTSXZ1R0RVZzZDSjJ1aGhXMGw2S1hDWWNBc0o0bm9VdkRNZEdoRkNpMjVVQUR3NkQtemVXUnVtd1RrSUcxUW5QV2RVWFoyR3pSM25kcUxvTXdaYkdtTjlmZw?oc=5"
-   },
-   {
-    "t": "UKMTO: UKMTO #248 · Attack · Northern Arabian Gulf",
-    "url": "https://www.ukmto.org/recent-incidents#ec691e99-b95c-416c-ae06-d785953f6a19"
-   },
-   {
-    "t": "The National: Middle East latest: Tanker hit by projectile off Saudi Arabia, sparking engine room fire",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/16/live-iran-war-houthis-saudi-arabia/"
-   },
-   {
-    "t": "The Jerusalem Post (via Google News): Iraq calls drone strikes on Basra tankers an attempt to disrupt oil exports",
-    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5GMFh0SDdueloxYXRFMHd1cHQybmxYWXhLRG1ETF9VWDFlZ1B1dGpNMllaVFgwSFF0YmI5SnB6YXF4cGRVNElDakRacVZTQm1EdXZ2ZGNXcGVXbldp?oc=5"
-   },
-   {
-    "t": "Yemen Online: Two Foreign Tankers Targeted by Drones in Iraqi Waters",
-    "url": "https://yemenonline.info/middle-east/14876"
-   },
-   {
-    "t": "Lloyd's List (via Google News): Three more vessels hit in Hormuz and Iraqi waters, leaving three seafarers missing",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQ21PNll0S0NNTW9rMC1rbFhaaGtYTkZteDNvOExsWEMzVXpEME1aSEFqdnNxdDRJd2J3c05kWGM2MTJYcFVhdW1yOC1ZYlJ0SEVteUVMOEZCZklMcUxXQjZZVnB4eFVKbmhUQzFVMkFSNUo4RUh2cldkMnpuNEh6YjVPeE1rTFJzUkNYVkNzVDl4T2puXzVZbmhrMGdBSVZlNkN1ZlAyWVphdWhRVjZjZFJPc21DX2k0TVE?oc=5"
+    "t": "Arab News (via Google News): Vessels at UAE's Fujairah anchorage hit by falling debris, UK military reports",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHZYVlpnMkhLWlRzcWZxN1JIZXJwZEZCcjZRNHZRYmo3T0RELVQxR1NWQzE1bUIzTDZvbERTVW45Mml3VDBjbTZ4WDhNVGNiMTdVNmJ0NHNKR0k0Tjd2UndaejVoN0lRQzUxWjFhZktCWURfLUJSRW5zWjFqbHVhZjJfVGF6RHQxWlpRd0FodWN1ekstYmpocGlXWDJOaDNYc1YwVWNTVVRLRFpHd1o5dVlTSGs1b3ltTE1aZTJn?oc=5"
    },
    {
     "t": "Bloomberg: Saudi Oil Loadings Rise Despite Ship-Attack Surge, Images Show",
     "url": "https://www.bloomberg.com/news/articles/2026-12-16/saudi-oil-loadings-rise-despite-ship-attack-surge-images-show"
    },
    {
-    "t": "Bloomberg: Iran Broadens Tanker Attacks But Oil Flows Are Holding Strong",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong"
-   },
-   {
-    "t": "Hurriyet Daily News: Iran says steps underway to break US naval blockade",
-    "url": "https://www.hurriyetdailynews.com/iran-says-steps-underway-to-break-us-naval-blockade-230654"
-   },
-   {
-    "t": "The New Arab: Iran orders military to break US blockade as Qatar pushes talks",
-    "url": "https://www.newarab.com/news/iran-orders-military-break-us-blockade-qatar-pushes-talks"
-   },
-   {
-    "t": "Asharq Al-Awsat: Iran Taking Concrete Steps to Break US Blockade, Still Open to Talks",
-    "url": "https://english.aawsat.com/node/5353212"
+    "t": "Reuters (via Google News): Oil settles 3% higher on surprise US crude draw, Middle East tanker attacks",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5"
    },
    {
     "t": "Saudi Gazette: Saudi air defenses intercept Houthi cruise missile launched toward Riyadh region",
     "url": "https://saudigazette.com.sa/article/667001/saudi-arabia/saudi-air-defenses-intercept-houthi-cruise-missile-launched-toward-riyadh-region"
    },
    {
-    "t": "France 24: Israeli military 'inadvertently' hit UN post in Syria, killing two peacekeepers",
-    "url": "https://www.france24.com/en/middle-east/20261216-israeli-says-military-inadvertently-hit-un-post-in-syria-killing-two-peacekeepers"
+    "t": "Ahram Online (via Google News): EgyptAir suspends Cairo, Alexandria flights to Riyadh until operations resume at King Khalid International Airport",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBFX3laTEVEVGI2WWJTMzV2TUxrNWVUa0g2LXNvRV9RQ3V5QVMzQmVKcFo5QlBqQ0RQRHdmNy1NOElRclU5SDVOc0dORGpOUnZ0NVpzdU1JQlhJZlBPVjFaWTdOZzdSR0JpTHhaNU5kQjZ3b3BtVmRj?oc=5"
    },
    {
-    "t": "The Washington Post (via Google News): At least 2 dead after Israel says it accidentally struck U.N. facility in Syria",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVTk5b3VCeHFkdllZVXhLdkprVFVuNkhSbGN3QlFaakxiS3ByWTZEMng1NHBhbnJWSkFCSGdrbGFhYTIxVW9XSkRpbF9OT1ZyMzZCUVlfVHcyTXBxYm1GbDFQSl9PMlRTdGU3Qy02bEFQMlFucExyd2JILXd4TUZfZ2p3M212Qmd2NFBmNFUxcmpOZ09VRERQbGVZZE5aZlZpZzNlX2NxRWhNVjd5MXBwb1ln?oc=5"
+    "t": "Saudi Gazette: Power restored to most affected customers in Jazan following Houthi attack",
+    "url": "https://saudigazette.com.sa/article/667025/saudi-arabia/power-restored-to-most-affected-customers-in-jazan-following-houthi-attack"
    },
    {
-    "t": "AP News (via Google News): Israel says one of its artillery shells mistakenly hit a UN facility, and other Mideast news",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcklyZ2R6NzEtcVNITzJBMzdjdUtTcGxqd0lJdFN1Vl9oelR1NnFqaUxmVS1hZXdRZzZoa3Q0WUNPanpRdkpmVWtSTXZkQ1FTNi1pUWpfOEtleUQ4TE0xR3gwQjhQSVlzcDlUQVRKQnl4YnFXQUhwdFhoY29ZZW93Z09sLWJVU0xycU9xbjNmUUhwdGg3TlZManlEUEtjdFRCa3FB?oc=5"
-   },
-   {
-    "t": "The Times of Israel (via Google News): IDF dispatches troops to Syria to help evacuate wounded from strike on UN facility",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnA2TUV3b2xEYWQ4eWVwTGRjNFZkeWg5WURGb196NW5mdWJPb2hnR3lhSXpCeHh0RndVcFBzM3hvampHZUNlQlE3S2ctSlpzMGFzbEJkVmEwTzZDRmYwYUZ0aThSTW50dURNblFsRzhESzdERVB2bGhGcGE4TVI0UjF2TldvbG9wODlVVlRTRWZCaUJvTHRrNFZUd0otalVndi14SzRBR2FrenMwTGsxY0FPRmdfVnJNR0xWdF9VRUl4ZnRvNDRJ?oc=5"
-   },
-   {
-    "t": "The Jerusalem Post: Iraq is trying to rein in Kataib Hezbollah, its most dangerous Iranian-backed militia",
-    "url": "https://www.jpost.com/middle-east/article-918397"
+    "t": "Saudi Gazette: Coalition warns of response after Houthi projectile targets Jazan power plant",
+    "url": "https://saudigazette.com.sa/article/667021/saudi-arabia/coalition-warns-of-response-after-houthi-projectile-targets-jazan-power-plant"
    },
    {
     "t": "The National: Iraq's Counter-Terrorism Service seizes six Iranian-made Hadid-110 drones",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/16/iraqs-counter-terrorism-service-seizes-six-iranian-made-hadid-110-drones/"
    },
    {
-    "t": "Khaleej Times: Oil prices rise almost 3% on Middle East tanker attacks",
-    "url": "https://www.khaleejtimes.com/business/oil-prices-rise-almost-3-on-middle-east-tanker-attacks"
+    "t": "UKMTO: UKMTO #251 · Attack · Northern Arabian Gulf",
+    "url": "https://www.ukmto.org/recent-incidents#db054a21-469c-4126-b80d-c8fbb0e988a6"
    },
    {
-    "t": "Reuters (via Google News): Oil prices rise more than 2% on US crude stock draw, Middle East tanker attacks",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRzFmcW5ReEdUZGVLa0lmQ2M3VkdBNVNMbWRFbElVdU5kSVlJODcwbjdEUElyWm9QT3FkUktsQ0JGUXl1UTVfaGdtVEY1Z3JfbXVhVm9lQWhTVTVGdm9zYlFLUjJuWjRGRTBUQllzSEFUbm5fN0hMNHk1cmRtX1dnNVdyX1QzYUw3UW11elRILUkxS3hlX21V?oc=5"
+    "t": "Reuters (via Google News): Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Iraq signs agreements with Chevron and ExxonMobil to advance major oilfield projects",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM2pJNDZiLWU1R3JBZEt4em1ZdGwwdWJLY1F1RDVsYlNCWlVzWE43SFJ3Q0RXcnhycmpaQm9YRW9KellMaE9JdU13VlNPc3p2amhnaTdveEpxOVRoLUxkeGRtS3lQSTJwcVBaVHdzVXZhemNjMjd1anNvWmg4bE9MMHVsOHhzb1FkdjlNLTJsTFBFNThwOTJ1ekVJMVhWMXFDdExVaHd2Q1VJdENjby1oay1XTk1fTGtXNy1Qa3dITGZ3dw?oc=5"
+    "t": "Yemen Online: Two Foreign Tankers Targeted by Drones in Iraqi Waters",
+    "url": "https://yemenonline.info/middle-east/14876"
    }
   ]
  },

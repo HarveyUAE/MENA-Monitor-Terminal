@@ -1,112 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-16T18:23:50Z",
- "expiresAt": "2026-12-16T21:23:50Z",
+ "generatedAt": "2026-12-17T00:37:18Z",
+ "expiresAt": "2026-12-17T03:37:18Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Tensions Rise Over UN Peacekeeper Deaths in Syria",
+   "headline": "Deadly Strike on UN Syria Base Raises Mission Scrutiny",
    "what": {
-    "text": "BBC News reports two UN peacekeepers were killed by Israeli artillery in southern Syria, while Anadolu Agency reports Israeli forces blocked Syrian rescue teams from reaching the post.",
+    "text": "The Washington Post reported four peacekeepers were killed by an Israeli strike on a UN facility in Syria, an attack that Al Jazeera English reported has raised questions over the Syria mission.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "why": {
+    "text": "If attacks affecting international personnel recur, participating states and international bodies could reconsider operational protocols or force deployment levels for the Syria peacekeeping mission.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Follow-up administrative decisions on the UN mission or diplomatic steps involving US special envoy Tom Barrack could show whether Syria mandate arrangements will be revised.",
     "refs": [
      0,
      1
     ]
-   },
-   "why": {
-    "text": "The incident could escalate diplomatic friction at the UN, especially as France circulates a Lebanon resolution and the US envoy urges patience during reviews, as reported by Arab News and The Times of Israel.",
-    "refs": [
-     3,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Follow the joint UN and Israeli review of the incident and the anticipated Thursday UN vote on the French resolution, per The Times of Israel and Arab News.",
-    "refs": [
-     3,
-     4
-    ]
    }
   },
   "markets": {
-   "headline": "Attacks on Maritime Tankers Spread Across Gulf and Red Sea",
+   "headline": "Tanker Attacks Near Iraq Threaten Gulf Shipping Channels",
    "what": {
-    "text": "UKMTO confirmed an attack on a tanker off Djibouti, while Middle East Eye reported IRGC claims that four oil tankers exploded near the Strait of Hormuz, alongside drone strikes on tankers in Iraqi waters.",
+    "text": "Reuters reported drone strikes hit two oil tankers near Iraq's Basra port, while Hellenic Shipping News reported the ongoing Hormuz crisis is reshaping the tanker shipping sector.",
     "refs": [
-     5,
-     6,
-     8
+     3,
+     5
     ]
    },
    "why": {
-    "text": "Expanding attacks across regional waterways could threaten commercial transit and shipping insurance costs, though Bloomberg reports that oil flows are holding strong despite broadened Iranian strikes.",
+    "text": "If attacks on commercial vessels near Gulf loading terminals persist, maritime security concerns could prompt higher maritime transit costs and tanker rerouting across regional energy corridors.",
     "refs": [
-     7
+     3,
+     5
     ]
    },
    "watch": {
-    "text": "Monitor further UKMTO incident updates off Djibouti and the outcome of Iran-China discussions regarding the Strait of Hormuz, reported by IRNA.",
+    "text": "Further incident advisories from maritime agencies like UKMTO or updated tanker sector reports from Veson Nautical will show the operational impact on regional oil movements.",
     "refs": [
-     2,
-     8
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-block-syrian-rescue-teams-from-reaching-shelled-un-peacekeeping-post/4161854",
-   "title": "Israeli forces block Syrian rescue teams from reaching shelled UN peacekeeping post",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-16T18:09:41Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNd19tOXpCczNoVUhRTGVqYzN2Z2EtbkFpUmRUX2s3T2hJVk1EX3Z4LTF1MUZpbk14UmFTLVNJcjF6T2FpN0tuYk1hRklNMG5SSjJ1WGN0SG5zLW0yS3Z2TnREbWNubkhCcEtJMERHay1XTXZMN0ZlTkJzWGRQVkdkMWo0QlV1Y2g4eGFKTVhzdzRRZTZ0ZFlKcmNLOVQxc3Q0QTlZeGtOa3Jma2pZZEIxcnJGUWtMZ9IBuwFBVV95cUxPTF9oLXI4SExuT0hzLXJVV1NVOW5aa1JiOXdhVW9DeGc3Z0lEazJfU0lGZUptNzhGeUZfUndEY3hONFExZ2ZDeHBGSW5RUmV0NkpnbGdpdENLODN0YW1jb3A4dTZHWk91am9YR3BXNDNESUM3dFNkaFMtYzZMLVo5cHlOWURqNW9zRHVZV2NYT3U3SzdnQTItZVZmRzNYNmlZMlJGc1BjRmtEZlY4SzZoeVQxaWZJdFVNODFr?oc=5",
+   "title": "Israeli attack on UN troops raises questions over Syria mission",
+   "publisher": "Al Jazeera English (via Google News)",
+   "publishedAt": "2026-12-17T00:25:44Z"
   },
   {
-   "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no",
-   "title": "Two UN peacekeepers killed by Israeli artillery in southern Syria, Guterres says",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-16T18:08:21Z"
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONjE5aW1aU1dabVl3UUFhSnZEV0k0X0J5dXUzbDZlTzIweHhRNC1QbHM2RGl1NWNQN0NoZGtmLXdLeTJyaG42eXk0ckpob19MZ2xWWFVWSEJacE5yUGNjZVNmSUkydjE2aXZOOWF0S3NmZFRMYUEzRFYtX2VLVEY4RHhaT0I0Qi1icFpFVC03YXhtNDFxeE9yOFlET2hKV3A1N2FoV2VQTVRMRkNM?oc=5",
+   "title": "US extends Tom Barrack’s tenure as special envoy for Iraq and Syria",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-16T23:55:22Z"
   },
   {
-   "url": "https://en.irna.ir/news/86352041/Iran-China-discuss-bilateral-ties-and-Strait-of-Hormuz",
-   "title": "Iran, China discuss bilateral ties and Strait of Hormuz",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-16T18:00:20Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVTk5b3VCeHFkdllZVXhLdkprVFVuNkhSbGN3QlFaakxiS3ByWTZEMng1NHBhbnJWSkFCSGdrbGFhYTIxVW9XSkRpbF9OT1ZyMzZCUVlfVHcyTXBxYm1GbDFQSl9PMlRTdGU3Qy02bEFQMlFucExyd2JILXd4TUZfZ2p3M212Qmd2NFBmNFUxcmpOZ09VRERQbGVZZE5aZlZpZzNlX2NxRWhNVjd5MXBwb1ln?oc=5",
+   "title": "Four peacekeepers killed by Israeli strike on U.N. facility in Syria",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-16T23:15:21Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYWpmb2ZIM1VnYVZnVGdRb2NrcUw3Skk4cm94TERKUnZMOXVxVWV3dFh5aUxYV1BYWXh6VnJxeXBiaW5CRGpsUDlTeHF1cWl2SjV0U3FvQTFwNnFmMkpwV0ZjXzd6RmN1NWJQQlhuWHRldmJ3VlpfaFlsckhWMUNEazd5aFk5cGMzdkRvWWlqallpSnI3ZmNQb0pOT3FaZFRma1RqMDBtNDd1TmFhRGZBUjdhY0Rna0R4QnBhMWNiTGUtMWp6ZkRnQXh4VzhWSlE?oc=5",
-   "title": "US special envoy to Syria urges patience to let UN, Israel review killing of peacekeepers",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-16T17:58:37Z"
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPOGQ2SjJCYkhZTG5WWUlEWFg0Z2t0bWxMd3R3SFdSTlhkVTRTNXVSZEdiTDZQSkZzMUhqQWN4dmR1SzdYWVRBZ2l6RGpTT0dvQ1B5WEswMmUtalQzMzRjbGJkeDgxamxNZ1AzQ3ZVYW15M3JwSjJSVEVzWXJKTDFxTy1kRWkxU1o3S3NSNWU2VVJqOGIteDBJVTZkUDI4MTh0Q2lrblg1eTBvcm1uRGFvQ2dMN2xELW1XdnptSi1TVDAtd09seEZjenJPNTdzWU5zaFcxNnVrWTc?oc=5",
+   "title": "Veson Nautical Releases 2026 End-of-Year Shipping Market Report as Hormuz Crisis Reshapes Tanker Sector",
+   "publisher": "Hellenic Shipping News (via Google News)",
+   "publishedAt": "2026-12-16T22:01:49Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRzl3S19KOWVyODJOeGxnNmoxanNOUFZVWXZoMThMa2xDNk9rWkgta3BBMFUxZVRheEVSRTFMX0FDeVpxV2VPYVNZaFFXdlFON0V2U3lNMWNMSE9WYUdUOW9RR3hZZ1dLSDd3QlJrczhnWDBxNzQ0T0FobW84RHZJSVp4WXVpd1BDbm1oM1ZadHpaenYtV0hsTjR0Sm1NdUg4eWN5T3ZoMmo?oc=5",
-   "title": "France circulates final Lebanon resolution eyeing Thursday UN vote",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-16T17:58:27Z"
-  },
-  {
-   "url": "https://yemenonline.info/middle-east/14876",
-   "title": "Two Foreign Tankers Targeted by Drones in Iraqi Waters",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-16T17:57:02Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-oil-tankers-exploded-near-strait-hormuz",
-   "title": "IRGC says four oil tankers exploded near Strait of Hormuz",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-reports-tanker-struck-near-iraqs-port-basra",
+   "title": "UKMTO reports tanker struck near Iraq's port of Basra",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-16T17:45:36Z"
+   "publishedAt": "2026-12-16T21:17:43Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong",
-   "title": "Iran Broadens Tanker Attacks But Oil Flows Are Holding Strong",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-16T17:26:50Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8",
-   "title": "UKMTO #250 · Attack · Gulf of Aden",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-16T17:16:19Z"
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5",
+   "title": "Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-16T20:17:22Z"
   }
  ]
 }
