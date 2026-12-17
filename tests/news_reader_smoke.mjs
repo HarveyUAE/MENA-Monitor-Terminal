@@ -17,12 +17,13 @@ const items = titles.map((title, index) => ({
   tag:"Markets", theatre:"maghreb", label:"regional",
   summary:"Morocco and Jordan officials agreed on wheat import terms and discussed the impact of tariffs.",
 }));
-const publisherFeed = `<rss version="2.0"><channel><title>Test publisher</title>
-  <item><title>Oman announces ceasefire talks</title><link>https://example.test/publisher-credit</link>
-    <pubDate>${now.toUTCString()}</pubDate><description><![CDATA[<p>(Reuters) — Officials announced a ceasefire.</p>]]></description></item>
-  <item><title>Oman reports sanctions decision</title><link>https://example.test/publisher-quote</link>
-    <pubDate>${now.toUTCString()}</pubDate><description>Officials disputed a report (Reuters) published yesterday.</description></item>
-</channel></rss>`;
+// Two reports from the BBC feed: one credits Reuters in its lead, the other only quotes it. (They used to arrive through a
+// public relay; the page no longer calls one, so they are ordinary wire rows.)
+const publisherRows = [
+  ["Oman announces ceasefire talks","https://example.test/publisher-credit","(Reuters) — Officials announced a ceasefire."],
+  ["Oman reports sanctions decision","https://example.test/publisher-quote","Officials disputed a report (Reuters) published yesterday."],
+].map(([title,url,summary],index)=>({title,url,summary,t:new Date(+now-120000-index*1000).toISOString(),source:"BBC News",grade:"B2",
+  tag:"Negotiations",theatre:"gulf",label:"global"}));
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
 try {
   for (const width of [1440, 390]) {
@@ -31,8 +32,8 @@ try {
     page.on("pageerror", error=>errors.push(error.message));
     await page.clock.setFixedTime(now);
     await page.route(url=>url.origin!==base.origin, route=>route.abort());
-    await page.route(url=>url.hostname==="allorigins.hexlet.app" && url.searchParams.get("url")==="https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
-      route=>route.fulfill({contentType:"application/rss+xml",body:publisherFeed}));
+    const relayRequests = [];
+    page.on("request", request => { if (/allorigins/.test(request.url())) relayRequests.push(request.url()); });
     // The page merges desk.json's own news rows into the wire. Live rows are newer than this fixture and fill the
     // country profile's seven-row "Latest coverage", pushing the fixed headlines out, so the test pins desk news to none.
     await page.route("**/data/desk.json", async route=>{
@@ -43,7 +44,7 @@ try {
     });
     await page.route("**/data/feed.json", route=>route.fulfill({json:{
       coverage:{state:"partial"}, sources:{attempted:10, reachable:7, usable:7, configured:10},
-      items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
+      items:[...items, ...publisherRows], curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
     // One publisher summary for the wheat story, attached to its lead report (data/summaries.json).
     const summaryText = "Morocco signed an agreement with Jordan on Tuesday to import wheat under a new trade framework.";
@@ -126,16 +127,10 @@ try {
     await page.locator("#nReset").click();
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal
     await page.locator("#newsHeadlineMode").click();
-    await page.locator('[data-view="wires"] [data-check-wire]').click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
-    // Rows fetched through the public relay show only the publisher: no relay label, no grade chip, no relay note.
-    const relayRow = page.locator("#feed .item").filter({hasText:"Oman announces ceasefire talks"});
-    const relayMeta=await relayRow.locator(".meta").textContent();
-    assert.doesNotMatch(relayMeta,/unverified relay copy/);
-    assert.match(await relayRow.locator(".meta > span").first().textContent(),/\S/); // publisher name remains
-    assert.equal(await relayRow.locator(".grade").count(),0);
     assert.equal(await page.locator("#feed .grade").count(),0);
     assert.doesNotMatch(await page.locator("#wireFeedNote").textContent(),/relay/);
+    assert.deepEqual(relayRequests,[],"the page makes no request to the public relay");
     for (const [url,title,credit] of [
       ["https://example.test/publisher-credit","Oman announces ceasefire talks",true],
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],

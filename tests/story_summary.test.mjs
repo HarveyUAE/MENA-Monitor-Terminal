@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
+import {createRequire} from "node:module";
+
+const require = createRequire(import.meta.url);
 
 const window = {};
 const document = {addEventListener(){}};
@@ -57,4 +60,33 @@ test("prefer the selected outlet and reject replaced headlines or live blog prom
     const data={version:1,stories:{k1:{...doc.stories.k2,...change}}};
     assert.equal(forRows([lead],lead,data),null);
   }
+});
+
+test("the story index is read first and reviewed claims are left to the card's update line", async () => {
+  const win = {};
+  const fetched = [];
+  const index = {version:1, generatedAt:"2026-12-16T20:00:00Z", events:[], items:[]};
+  const api = require("../news-index.js");
+  api.adopt({...index, events:[
+    {key:"k1", summary:{text, kind:"publisher", publisher:"Gulf News", url:"https://gulfnews.example/a"}},
+    {key:"k3", summary:{text, kind:"reviewed", publisher:"Reuters", url:"https://reuters.example/b"}},
+    {key:"k4", summary:{text, kind:"preview", publisher:"BBC News", url:"https://bbc.example/d"}}]});
+  win.MenaNewsIndex = {load:async()=>api.peek(), summaryDoc:api.summaryDoc};
+  runInNewContext(readFileSync(new URL("../story-summary.js",import.meta.url),"utf8"),
+    {window:win, document:{addEventListener(){}, dispatchEvent(){}}, URL, Event:class {constructor(type){this.type=type}},
+     fetch:async url => { fetched.push(url); return {ok:false}; }});
+  const loaded = await win.MenaStorySummary.load();
+  assert.deepEqual(Object.keys(loaded.stories).sort(), ["k1", "k4"]);
+  assert.deepEqual(fetched, [], "no second request when the index has summaries");
+});
+
+test("without an index the page falls back to summaries.json", async () => {
+  const win = {};
+  const fetched = [];
+  win.MenaNewsIndex = {load:async()=>null, summaryDoc:()=>null};
+  runInNewContext(readFileSync(new URL("../story-summary.js",import.meta.url),"utf8"),
+    {window:win, document:{addEventListener(){}, dispatchEvent(){}}, URL, Event:class {constructor(type){this.type=type}},
+     fetch:async url => { fetched.push(url); return {ok:true, json:async()=>doc}; }});
+  assert.ok((await win.MenaStorySummary.load()).stories.k1);
+  assert.ok(fetched.includes("data/summaries.json"));
 });

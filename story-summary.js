@@ -1,4 +1,5 @@
-// One attributed summary per story, from data/summaries.json (written by scripts/story_summaries.py).
+// One attributed summary per story, from data/news.json (the story index, via news-index.js) and otherwise from
+// data/summaries.json (both written by the headline job; scripts/story_summaries.py chooses the text).
 // The text is the publisher's own description of its report: from its feed, or from its article page.
 // A summary is shown only when the report it came from is one of the reports on screen.
 (() => {
@@ -11,11 +12,23 @@
     } catch { return ""; }
   };
   const valid = data => data && data.version===1 && data.stories && typeof data.stories==="object" ? data : null;
+  // The index already applied the precedence reviewed > publisher > article > preview. A reviewed claim is shown by the
+  // card's own update line, so only the other kinds fill the summary slot.
+  function fromIndex() {
+    const index = window.MenaNewsIndex && window.MenaNewsIndex.summaryDoc && window.MenaNewsIndex.summaryDoc();
+    if (!index) return null;
+    const stories = Object.fromEntries(Object.entries(index.stories).filter(([, story]) => story.kind !== "reviewed"));
+    return {...index, stories};
+  }
+  function read() {
+    const first = window.MenaNewsIndex && window.MenaNewsIndex.load ? Promise.resolve(window.MenaNewsIndex.load()).catch(() => null) : Promise.resolve(null);
+    return first.then(() => fromIndex() || fetch("data/summaries.json", {cache:"no-cache"})
+      .then(response => response.ok ? response.json() : null));
+  }
   function load(force=false) {
     if (pending && !force && Date.now()-loadedAt<3*60e3) return pending;
     loadedAt = Date.now();
-    pending = fetch("data/summaries.json", {cache:"no-cache"})
-      .then(response => response.ok ? response.json() : null)
+    pending = read()
       .then(data => {
         const next = valid(data) || doc, changed = next !== doc && next?.updated !== doc?.updated;
         doc = next;

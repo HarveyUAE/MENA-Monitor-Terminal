@@ -10,7 +10,7 @@
 /* Start the two shared snapshots before blocking UI scripts. The ordinary
    loader adopts each response once and keeps its normal revalidation policy. */
 if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && window.AbortSignal?.timeout){
-  window.menaBootRequests=new Map(["data/feed.json","data/desk.json"].map(path=>[
+  window.menaBootRequests=new Map(["data/feed.json","data/desk.json","data/news.json"].map(path=>[
     path,{at:Date.now(),response:fetch(path,{cache:"no-cache",priority:"high",signal:AbortSignal.timeout(8000)}).catch(()=>null)}
   ]));
 }
@@ -1288,7 +1288,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <tr><td><b>Limits</b></td><td>Public sources only; not ratings or investment advice.</td></tr>
       <tr><td><b>Provenance</b></td><td>Analysis, scores, scenarios and briefs are produced by an automated pipeline from cited public sources and are not reviewed by a person.</td></tr>
       <tr><td><b>Freshness</b></td><td>The footnote shows when the wire was last updated. The Data freshness table above lists each dataset and flags any that are past their target cadence.</td></tr>
-      <tr><td><b>Relay copies</b></td><td>If the main feed is unreachable, some headlines are fetched through a public relay. They are unverified copies and carry no source grade.</td></tr>
       <tr><td><b>Market tiles</b></td><td>Each tile is one series with its own source and date (hover a tile to see it). The tape uses the desk mark; tables use benchmark series. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
       <tr><td><b>Exposure</b></td><td>Events are matched on country tags, otherwise on country names and profile keywords. Fiscal breakevens are annual projections; outcomes also depend on volumes, realised prices, non-oil revenue and spending.</td></tr>
@@ -1414,13 +1413,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="english-coverage.js?v=20261206b"></script>
 <script src="changes.js?v=20261216a" defer onerror="this.remove()"></script>
 <script src="events.js?v=20261216a" defer onerror="this.remove()"></script>
-<script src="implications.js?v=20261216d" defer onerror="this.remove()"></script>
+<script src="implications.js?v=20261216e" defer onerror="this.remove()"></script>
 <script src="tv.js?v=20261216d" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=20261215f" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=20261216d"></script>
 <script src="wire-context.js?v=20261204a"></script>
 <script src="news-evidence.js?v=7"></script>
-<script src="story-summary.js?v=20261215g"></script>
+<script src="news-index.js?v=20261216d"></script>
+<script src="story-summary.js?v=20261216d"></script>
 <script src="news-state.js?v=20261216a"></script>
 <script src="news-view.js?v=20261216a"></script>
 <script src="briefings.js?v=20261216d"></script>
@@ -1527,7 +1527,7 @@ if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
 let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"priority";
-let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],liveWireCount=0,siteChecking=false,liveWireChecked=0,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0,lastPublisherAttempt=0;
+let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme")||"dark";return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
@@ -2398,10 +2398,6 @@ function renderWireStatus(){
     if(backup)message+=` · Full-feed backup${backupAt?` collected ${gulfTime(backupAt)}`:""}`;
     message+=` · ${checked(edgeWireAt)}`;
     short=`${cover(edgeWireSources)} · ${elapsed(edgeWireAt)}`;
-  }else if(supplemental&&liveWireCount&&liveWireChecked>feedAt&&now-liveWireChecked<=7*60e3){
-    state=recent&&!siteWireFailed?"current":"delayed";
-    message=`${recent&&!siteWireFailed?"Publisher check":"Limited coverage"} · ${liveWireCount}/${PUBLISHER_FEEDS.length} feeds via public relay, unverified · ${checked(liveWireChecked)}`;
-    short=`${liveWireCount}/${PUBLISHER_FEEDS.length} feeds · ${elapsed(liveWireChecked)}`;
   }else if(recent&&!siteWireFailed){
     state="current";message=`Full wire · ${cover(siteFeed?.sources)} · ${checked(feedAt)}`;
     short=`${cover(siteFeed?.sources)} · ${elapsed(feedAt)}`;
@@ -3030,6 +3026,8 @@ const NV=window.MenaNewsView.create({
 function renderNews(opts){NV.render(opts);renderTopNews()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
 document.addEventListener("mena:summaries",()=>renderNews());
+/* A new story index changes the ranked events the stories are built from: rebuild them, then repaint. */
+document.addEventListener("mena:news-index",()=>{eventSnapshot=null;renderNews()});
 document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
 let mcp=null;
 let resCap=10;const RES_PAGE=10;
@@ -3368,14 +3366,15 @@ function openReader(key){
 }
 const STOP=new Set("the a an and or of to in on for with as at by from after over amid says said its it is are was were be new more than into about us u.s. this that".split(" "));
 const toks=s=>new Set(String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g," ").split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));
-const PRIMARY_RECORDS={
-  "https://www.aljazeera.com/news/2026/11/27/australia-sanctions-suspects-in-iran-linked-anti-semitic-attacks":
-    ["Australian government sanctions release","https://www.foreignminister.gov.au/minister/penny-wong/media-release/further-action-against-irans-irgc-attacks-australia"],
-  "https://www.stripes.com/theaters/us/2026-11-19/senate-war-powers-resolution-23519149.html":
-    ["Senate vote record","https://www.govinfo.gov/content/pkg/CREC-2026-11-19/html/CREC-2026-11-19-pt1-PgS5791.htm"],
-  "https://regalert.today/document/iran-related-designations-11312efe-67ea-4a2b-b72c-8e42da1f7136":
-    ["Official OFAC notice","https://ofac.treasury.gov/recent-actions/20261123"]
-};
+/* Report URL -> [label, record URL]. Curated pairs come from data/primary-records.json; official-source reports and each
+   event's own primaryRecords (feed.json / news.json) are added per event in eventPrimaryRecords. */
+const PRIMARY_RECORDS={};
+const recordKey=url=>String(url||"").split(/[?#]/,1)[0];
+window.menaSiteJson("data/primary-records.json",{maxAgeMs:36e5}).then(doc=>{
+  if(doc?.version!==1)return;
+  for(const row of arr(doc.records))if(safeUrl(row?.report)&&safeUrl(row?.url)&&row.label)PRIMARY_RECORDS[recordKey(row.report)]=[String(row.label),row.url];
+  if(typeof NV!=="undefined")NV.render();
+}).catch(()=>{});
 function evidenceLink(url,label){
   return safeUrl(url)?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`:"";
 }
@@ -3386,6 +3385,7 @@ function sourceRecord(url){
 }
 function eventPrimaryRecords(event){
   const records=new Map();
+  for(const record of arr(event.ranked?.primaryRecords))if(safeUrl(record?.url))records.set(record.url,[String(record.label||"Primary record"),record.url]);
   for(const report of event.items){
     const record=sourceRecord(report.url);
     if(record)records.set(record[1],record);
@@ -4505,13 +4505,6 @@ use("db").then(async db=>{
       lastFastAttempt=Date.now();
       if(await loadEdgeWire()){pushWire();return}
       renderWireStatus();
-      // Respect the shared relay cache and skip relay calls just after a full fetch.
-      const relayDue=Date.now()-lastPublisherAttempt>=WIRE_RELAY_POLL&&
-        (Date.now()-wireChecked(siteFeed)>=WIRE_POLL||siteWireFailed);
-      if(relayDue||(manual&&Date.now()-lastPublisherAttempt>=WIRE_POLL)){
-        await loadPublisherWire();
-        pushWire();
-      }
     };
     const refresh=manual=>{
       if(pending){
@@ -4610,7 +4603,7 @@ function headlineSimilarity(a,b){
 }
 function clusterNews(L){
   const out=[],published=new Map(), positions=new Map(L.map((row,i)=>[row,i]));
-  const ranked=new Map(arr(siteFeed?.events).map(row=>[row.key,row]));
+  const ranked=new Map(arr(siteFeed?.events).map(row=>[row.key,window.MenaNewsIndex?.decorate(row)||row]));
   const add=(rows,lead,ranked)=>out.push({items:rows,lead,ranked});
   for(const x of L){
     if(x.eventKey){
@@ -4748,16 +4741,6 @@ function deskDb(data){
   };
 }
 const GITHUB_FEED="https://raw.githubusercontent.com/HarveyUAE/MENA-Monitor-Terminal/main/data/feed.json";
-const PUBLISHER_FEEDS=[
-  ["BBC News","https://feeds.bbci.co.uk/news/world/middle_east/rss.xml","global","B2"],
-  ["Financial Times","https://www.ft.com/middle-east-north-africa?format=rss","global","B2"],
-  ["The National","https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml","regional","B3"],
-  ["Al-Monitor","https://www.al-monitor.com/rss","regional","B3"],
-  ["Al Jazeera English","https://www.aljazeera.com/xml/rss/all.xml","regional","B3"],
-  ["Reuters","https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d","aggregator","B3"],
-  ["AP News","https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d","aggregator","B3"],
-];
-const PUBLISHER_PROXY="https://allorigins.hexlet.app/raw?cacheMaxAge=300&url=";
 const WIRE_REGIONAL=/\b(Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Sudan\w*|Khartoum|Gaza|Israel\w*|Palestin\w*|West Bank|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Libya\w*|Turkey|Turkish|Saudi\w*|Riyadh|Kuwait\w*|Qatar\w*|Oman\w*|Bahrain\w*|Emirat\w*|UAE|Dubai|Abu Dhabi|Egypt\w*|Cairo|Red Sea|Suez|Gulf|GCC|Tunisi\w*|Algeri\w*|Morocc\w*|Jordan\w*|OPEC|MENA|Middle East)\b/i;
 // Apply the collector's editorial policy to retained snapshots and browser fallback rows.
 const FINANCIAL_SUPERVISOR = /\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b/i;
@@ -4799,7 +4782,6 @@ async function preferPublishedNews(){
   return Boolean((feed||siteFeed)?.curatedOnly);
 }
 const LIVE_HISTORY=24*36e5;
-const publisherCache=new Map();
 let lastSiteNews=[];
 function canonicalWireUrl(value){
   if(!safeUrl(value))return "";
@@ -4868,6 +4850,8 @@ function siteCollections(){
   return {asOf:D.asOf,cols};
 }
 async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=false){
+  // The slim story index loads alongside the wire; it never blocks it, and the page runs on feed.json when it is absent.
+  if(!essentialsOnly)window.MenaNewsIndex?.load();
   const context=path=>withContext?(path==="data/desk.json"?window.menaSiteJson(path,{maxAgeMs:15e3}):getSiteJson(path,true)):null;
   const optional=path=>essentialsOnly?null:context(path);
   const [desk,feed,tv,aiBrief,publications,insights]=await Promise.all([
@@ -4904,13 +4888,6 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   renderMarketInsights();
   return siteCollections();
 }
-function publisherTheatre(title){
-  if(/\b(Hormuz|Fujairah)\b/i.test(title))return "hormuz";
-  if(/\b(Houthi\w*|Red Sea|Suez|Yemen\w*)\b/i.test(title))return "redsea";
-  const lookup={IR:"iran",IL:"levant",JO:"levant",LB:"lebanon",SD:"sudan",SY:"syria",IQ:"iraq",TR:"turkey",LY:"libya",EG:"nile",DZ:"maghreb",MA:"maghreb",TN:"maghreb"};
-  const country=wireCountries({title})[0];
-  return lookup[country]||(/\b(OPEC|Brent)\b/i.test(title)?"opec":"gulf");
-}
 function publisherTag(title){
   if(/\b(sanction\w*|embargo|export controls?|asset freez\w*|OFAC|OFSI|shadow (?:fleet|banking))\b/i.test(title))return "Sanctions";
   if(/\b(strike\w*|attack\w*|missile\w*|drone\w*|intercept\w*|kill\w*|air defen[cs]e)\b/i.test(title))return "Conflict";
@@ -4921,47 +4898,6 @@ function publisherTag(title){
   if(/\b(talks|ceasefire|negotiat\w*|envoy|mediat\w*|truce|summit|accord|treaty)\b/i.test(title))return "Negotiations";
   if(/\b(minister\w*|embassy|ambassador|election\w*|parliament|cabinet|government|president|crown prince|emir|king)\b/i.test(title))return "Politics";
   return "Other";
-}
-async function getPublisherRows([name,url,label]){
-  const response=await fetch(PUBLISHER_PROXY+encodeURIComponent(url),{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)});
-  if(!response.ok)throw Error("Publisher unavailable");
-  const doc=new DOMParser().parseFromString(await response.text(),"application/xml");
-  if(doc.documentElement.localName!=="rss")throw Error("Invalid RSS");
-  const now=Date.now();
-  return [...doc.querySelectorAll("channel > item")].slice(0,35).flatMap(item=>{
-    const field=k=>item.querySelector(k)?.textContent.trim()||"";
-    const attributed=field("source");
-    if(label==="aggregator"&&attributed!==name&&!(name==="AP News"&&attributed==="Associated Press"))return [];
-    const rawTitle=field("title"),suffix=" - "+attributed;
-    const title=(label==="aggregator"&&rawTitle.endsWith(suffix)?rawTitle.slice(0,-suffix.length):rawTitle).slice(0,300);
-    const t=Date.parse(field("pubDate")),link=canonicalWireUrl(field("link"));
-    const material=isMaterial({title})||STRATEGIC_ECONOMICS.test(title)||
-      /\b(?:LNG|OPEC|Aramco|ADNOC|QatarEnergy|Brent|tanker|freight rates?)\b/i.test(title);
-    if(!link||!t||t>now+5*60e3||now-t>=LIVE_HISTORY||!WIRE_REGIONAL.test(title)||!material||!editorialKeep(title,name))return [];
-    const tag=publisherTag(title),theatre=publisherTheatre(title);
-    const template=document.createElement("template");
-    template.innerHTML=field("description");
-    const credit=reportingOrigin({source:name,summary:template.content.textContent});
-    /* Fetched through a public CORS relay, so it is an unverified copy: no publisher grade, not presented as the publisher's own feed. */
-    return [{t:new Date(t).toISOString(),title,source:name,
-      grade:"",label:"relay",relay:true,url:link,theatre,tag,summary:"",weight:tag==="Conflict"?2:1,reportingOrigin:credit,auto:true}];
-  });
-}
-async function loadPublisherWire(){
-  lastPublisherAttempt=Date.now();
-  const results=await Promise.allSettled(PUBLISHER_FEEDS.map(getPublisherRows));
-  liveWireCount=0;
-  results.forEach((result,i)=>{
-    if(result.status==="fulfilled"){
-      publisherCache.set(i,result.value);
-      liveWireCount++;
-    }
-  });
-  if(liveWireCount){
-    liveWireItems=[...publisherCache.values()].flat();
-    liveWireChecked=Date.now();
-    edgeWireAt=0;
-  }
 }
 // The edge worker's /wire route reads the fastest feeds directly and is cached for 150 seconds, so the
 // page gets headlines within a few minutes of publication between the 15-minute full checks.
@@ -4987,7 +4923,6 @@ async function fetchEdgeWire(){
       const age=now-Date.parse(x?.t);
       return x?.title&&canonicalWireUrl(x.url)&&age>=-5*60e3&&age<LIVE_HISTORY;
     });
-    liveWireCount=0;
     edgeWireAt=checked;
     return true;
   }catch{

@@ -11,7 +11,7 @@
   const ensureImplications = () => {
     if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
     const tag = document.createElement("script");
-    tag.src = "implications.js?v=20261210d";
+    tag.src = "implications.js?v=20261216e";
     tag.onerror = () => tag.remove();
     document.head.append(tag);
   };
