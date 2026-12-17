@@ -1,6 +1,23 @@
 {
- "generated": "2026-12-17T09:15:49Z",
+ "generated": "2026-12-17T09:30:50Z",
  "alerts": [
+  {
+   "key": "045957c00d",
+   "eventId": "045957c00d",
+   "title": "IRGC Pushes Myths About Mines in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-16T16:30:20Z",
+   "updated": "2026-12-17T09:26:18Z",
+   "url": "https://maritime-executive.com/article/irgc-pushes-myths-about-mines-in-the-strait-of-hormuz"
+  },
   {
    "key": "7aa7c87c2d",
    "eventId": "7aa7c87c2d",
@@ -68,6 +85,28 @@
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRy11UGlEb2JpcDhfM2R0X2hKMmdfbkFuNzBKVXlUUmotZkMtS3NVQS1sU1lwZ05zNVI5b095cDBmQmh2N1NLTUdmdjhERnJ5RXNjQ2JrTnIwT3RTc0xvcVBFRjVCRHF5QmRndXBLTDJFVkV1NVR5RV90OEstc0tJX2NsaDZCSmtxS3pyRDVobmFzSmtEYW1WRGs0bU5oTHBXTzRKTWc1cnFVdTU0TEN1MlR4RWRYU25NdDNDdk9vdXNNWXM5UlZYblpJUFY?oc=5"
   },
   {
+   "key": "50385ca771",
+   "eventId": "937b8466ed",
+   "title": "Saudi Arabia Strongly Condemns Terrorist Attack in Pakistan",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "SY",
+    "IL",
+    "SA",
+    "PK",
+    "JO",
+    "TR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-16T14:45:36Z",
+   "updated": "2026-12-17T08:55:10Z",
+   "url": "https://english.aawsat.com/node/5353438"
+  },
+  {
    "key": "420b372408",
    "eventId": "420b372408",
    "title": "Saudi enemy will pay heavy price for crimes against Yemenis: Sanaa warns",
@@ -106,7 +145,7 @@
    "url": "https://www.jpost.com/middle-east/article-918474"
   },
   {
-   "key": "d7957787b3",
+   "key": "9f2bd77a6e",
    "eventId": "1927d66b08",
    "title": "Israel Mistakenly Kills Four Nepal UN Peacekeepers in Syria",
    "theatre": "levant",
@@ -122,7 +161,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-16T14:51:00Z",
+   "first": "2026-12-16T14:53:16Z",
    "updated": "2026-12-17T08:35:06Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-16/israel-accidently-kills-two-nepalese-un-peacekeepers-in-syria"
   },
@@ -216,15 +255,15 @@
    "key": "5461c85195",
    "eventId": "5461c85195",
    "title": "Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported",
-   "theatre": "redsea",
+   "theatre": "horn",
    "tag": "Conflict",
    "countries": [
     "DJ",
     "GB",
     "YE",
+    "SA",
     "AE",
-    "IR",
-    "SA"
+    "IR"
    ],
    "severity": 4,
    "phase": "sustained",
@@ -252,77 +291,6 @@
    "url": "https://www.newarab.com/news/oil-prices-go-attacks-tankers-hormuz-grow"
   },
   {
-   "key": "3dc2138dbd",
-   "eventId": "3dc2138dbd",
-   "title": "Sweden’s Inflation Expectations Signal Fleeting Jump Next Year",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T07:24:52Z",
-   "updated": "2026-12-17T07:24:52Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-17/sweden-s-inflation-expectations-signal-fleeting-jump-next-year"
-  },
-  {
-   "key": "bc28bf2d49",
-   "eventId": "bc28bf2d49",
-   "title": "Egypt: Court upholds death sentence for father who killed four children",
-   "theatre": "nile",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "EG"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T07:23:56Z",
-   "updated": "2026-12-17T07:23:56Z",
-   "url": "https://gulfnews.com/world/mena/egypt-court-upholds-death-sentence-for-father-who-killed-four-children-1.500787014"
-  },
-  {
-   "key": "4e86b2a230",
-   "eventId": "4e86b2a230",
-   "title": "Doha eyes stronger, higher-level ties with Tehran: Qatari envoy",
-   "theatre": "gulf",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "QA"
-   ],
-   "severity": 2,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T07:23:47Z",
-   "updated": "2026-12-17T07:23:47Z",
-   "url": "https://en.irna.ir/news/86352378/Doha-eyes-stronger-higher-level-ties-with-Tehran-Qatari-envoy"
-  },
-  {
-   "key": "838388e075",
-   "eventId": "838388e075",
-   "title": "Israeli army strikes UN compound in southern Syria",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T07:18:44Z",
-   "updated": "2026-12-17T07:18:44Z",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IOWdLcXNKaVBNeTVyenR5RzJtR1JNUXpnZ1NTdW1YdDZRRmtFU2h3UnlJc0FqQ1MxdUVsdlhaQXVhaVl5Z3ZQYzNSeUl4RTlnWTluZEpHRjJoa28?oc=5"
-  },
-  {
    "key": "f3ee47ad76",
    "eventId": "f3ee47ad76",
    "title": "Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade",
@@ -330,11 +298,10 @@
    "tag": "Shipping",
    "countries": [
     "IR",
-    "IQ",
-    "AE",
     "CN",
     "IL",
-    "SA"
+    "IQ",
+    "US"
    ],
    "severity": 4,
    "phase": "sustained",
@@ -347,15 +314,16 @@
   {
    "key": "1dc622ec0e",
    "eventId": "069b535db6",
-   "title": "UKMTO gets report that tanker sunk off Djibouti after strike from projectile",
+   "title": "Tankers Struck Off Iraq and Near Hormuz as Iran Accelerates Attacks",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "GB",
     "IQ",
-    "DJ",
     "IR",
-    "SA"
+    "SA",
+    "AE",
+    "DJ"
    ],
    "severity": 4,
    "phase": "sustained",
@@ -363,7 +331,7 @@
    "label": "Shipping and energy",
    "first": "2026-12-16T16:23:37Z",
    "updated": "2026-12-17T05:38:48Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMlIyVzB1dHZ3enUtR2FfZHBQaHpSbUdZMzlaTDJTNHl3UTlDM0tSaUNUZ2tfeERETnVTaVd4RHhmSFNBbTVyS01jSm1VdjNVd1UzY3RLTGdoUG5LYXNlbm1fMmFPazY3MUcySmRtVkNaaVl3SDlVWl8zdkVEeUVBdFJmbmNxVndzX3Axb2ZoTWpzWjFsMno0MVBwaEgtQ2tIUk1OOEZwTWZIeHN1NmotaTJqX3lVZw?oc=5"
+   "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks"
   },
   {
    "key": "082bc71314",
@@ -532,23 +500,56 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHZYVlpnMkhLWlRzcWZxN1JIZXJwZEZCcjZRNHZRYmo3T0RELVQxR1NWQzE1bUIzTDZvbERTVW45Mml3VDBjbTZ4WDhNVGNiMTdVNmJ0NHNKR0k0Tjd2UndaejVoN0lRQzUxWjFhZktCWURfLUJSRW5zWjFqbHVhZjJfVGF6RHQxWlpRd0FodWN1ekstYmpocGlXWDJOaDNYc1YwVWNTVVRLRFpHd1o5dVlTSGs1b3ltTE1aZTJn?oc=5"
   },
   {
-   "key": "83339916f8",
-   "eventId": "83339916f8",
-   "title": "Cairo condemns attack in Pakistan that killed 10 civilians and a soldier in Balochistan",
-   "theatre": "levant",
-   "tag": "Conflict",
+   "key": "7f829a017d",
+   "eventId": "7f829a017d",
+   "title": "Two Foreign Tankers Targeted by Drones in Iraqi Waters",
+   "theatre": "iraq",
+   "tag": "Shipping",
    "countries": [
-    "PK",
-    "EG",
-    "JO"
+    "IQ"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-16T16:24:34Z",
-   "updated": "2026-12-16T18:27:05Z",
-   "url": "https://dailynewsegypt.com/2026/12/16/cairo-condemns-attack-in-pakistan-that-killed-10-civilians-and-a-soldier-in-balochistan/"
+   "first": "2026-12-16T17:57:02Z",
+   "updated": "2026-12-16T17:57:02Z",
+   "url": "https://yemenonline.info/middle-east/14876"
+  },
+  {
+   "key": "1f11e38cdd",
+   "eventId": "1f11e38cdd",
+   "title": "IDF dispatches troops to Syria to help evacuate wounded from strike on UN facility",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-16T15:55:54Z",
+   "updated": "2026-12-16T15:55:54Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnA2TUV3b2xEYWQ4eWVwTGRjNFZkeWg5WURGb196NW5mdWJPb2hnR3lhSXpCeHh0RndVcFBzM3hvampHZUNlQlE3S2ctSlpzMGFzbEJkVmEwTzZDRmYwYUZ0aThSTW50dURNblFsRzhESzdERVB2bGhGcGE4TVI0UjF2TldvbG9wODlVVlRTRWZCaUJvTHRrNFZUd0otalVndi14SzRBR2FrenMwTGsxY0FPRmdfVnJNR0xWdF9VRUl4ZnRvNDRJ?oc=5"
+  },
+  {
+   "key": "077dfe9f98",
+   "eventId": "077dfe9f98",
+   "title": "Yemen : New Drone, Small Boat Attack Reported on Vessel in Bab al-Mandab",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-16T15:23:09Z",
+   "updated": "2026-12-16T15:23:09Z",
+   "url": "https://yemenonline.info/special-reports/14873"
   }
  ]
 }
