@@ -178,7 +178,8 @@ for (const width of [1440, 390]) {
   await openSearches();
   await page.click("#nSearchList .news-search-open");
   await page.waitForFunction(() => location.hash === "#wires?theatre=redsea");
-  await page.waitForSelector("#feed > .sc");
+  // The feed re-renders after the hash change: wait for the filtered list to settle before comparing it.
+  await page.waitForFunction(n => document.querySelectorAll("#feed > .sc").length === n, redsea.length, { timeout: 10000 }).catch(() => {});
   assert.deepEqual(await listKeys(), redsea, "the saved search reproduces the same list");
   assert.ok(await page.locator("#feed .sc-watch").first().innerText().then(t => /Red Sea watch/.test(t)), "alert names the saved search on the card");
   ok(L("saved search reproduces its list and alerts"));
