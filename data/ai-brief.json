@@ -1,46 +1,45 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-17T13:49:29Z",
+ "generatedAt": "2026-12-17T23:04:45Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "leadRefs": [
    0,
    1,
    2,
-   12,
-   13
+   7
   ],
   "title": "Daily brief",
-  "bottomLine": "The UKMTO and vessel masters reported multiple tanker strikes in the Strait of Hormuz. A Houthi projectile struck a power plant in Saudi Arabia's Jazan region.",
-  "onePara": "The UKMTO and vessel masters reported multiple tanker strikes in the Strait of Hormuz. A Houthi projectile struck a power plant in Saudi Arabia's Jazan region.",
+  "bottomLine": "UKMTO confirmed reports of tanker attacks inside the Strait of Hormuz and south of Basra, Iraq. Saudi coalition air defenses intercepted and destroyed two Houthi drones targeting the Riyadh region, according to the Saudi Gazette.",
+  "onePara": "UKMTO confirmed reports of tanker attacks inside the Strait of Hormuz and south of Basra, Iraq. Saudi coalition air defenses intercepted and destroyed two Houthi drones targeting the Riyadh region, according to the Saudi Gazette.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the US and Iran remains the most probable baseline (47%, roughly even chance), with escalation to renewed full-scale war remaining unlikely (37%).",
+    "t": "An armed stalemate between the United States and Iran remains at a roughly even chance (47%), though escalation toward renewed full-scale war is unlikely at 37% as maritime attacks intensify.",
     "conf": "moderate"
    },
    {
-    "t": "Iran is very likely to maintain sub-threshold strikes on commercial shipping using drones and mines to oppose naval pressure without engaging US warships directly.",
+    "t": "Iran is very likely to continue sub-threshold attacks against commercial shipping in Gulf choke points rather than engage US naval forces directly.",
+    "conf": "high"
+   },
+   {
+    "t": "Further Houthi drone and missile strikes against Saudi energy and civilian infrastructure remain likely while cross-border truce prospects remain very unlikely at 12%.",
     "conf": "moderate"
    },
    {
-    "t": "A Red Sea export crisis is unlikely (40%), but Houthi attacks against shipping in the Gulf of Aden and infrastructure in Saudi Arabia are likely to continue.",
+    "t": "Iraqi militia attacks against regional shipping and energy logistics remain likely following drone seizures and Kataib Hezbollah troop movements.",
     "conf": "moderate"
-   },
-   {
-    "t": "A Saudi–Houthi truce is very unlikely (12%) given resumed projectile impacts on Saudi soil and ongoing fighting in Taiz.",
-    "conf": "low"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and energy",
+    "h": "Shipping and Maritime Security",
     "points": [
      {
-      "t": "The UKMTO and vessel masters reported multiple tanker strikes in the Strait of Hormuz.",
+      "t": "UKMTO confirmed reports of tanker attacks inside the Strait of Hormuz and south of Basra, Iraq.",
       "s": [
        0,
        1,
@@ -48,75 +47,70 @@
       ]
      },
      {
-      "t": "Drone attacks struck two oil tankers near Iraq's Basra port, with a third vessel targeted further offshore.",
+      "t": "The National reported Iran struck at least eight oil tankers within 24 hours, while Lloyd's List reported six vessels hit in one day.",
       "s": [
        3,
-       4,
-       5,
-       6
+       4
       ]
      },
      {
-      "t": "An attack 33 nautical miles off Djibouti sank an oil tanker, leaving four crew members missing.",
+      "t": "Iran claimed two tankers struck mines during oil transfers as part of a new Hormuz management phase, according to Reuters.",
       "s": [
-       7,
-       8,
+       5
+      ]
+     },
+     {
+      "t": "Maritime Executive reported that Iran asserted to the IMO that the US blockade is unlawful and endangers maritime safety.",
+      "s": [
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Yemen and Saudi Clashes",
+    "points": [
+     {
+      "t": "Saudi coalition air defenses intercepted and destroyed two Houthi drones targeting the Riyadh region, according to the Saudi Gazette.",
+      "s": [
+       7
+      ]
+     },
+     {
+      "t": "The Jerusalem Post reported a Houthi attack on the Jazan power plant in Saudi Arabia caused no casualties.",
+      "s": [
+       8
+      ]
+     },
+     {
+      "t": "Yemeni military forces seized key positions and repelled Houthi attacks amid intense fighting in Taiz, reported Arab News.",
+      "s": [
        9
       ]
      },
      {
-      "t": "Vessels reported debris within the Fujairah anchorage in the United Arab Emirates.",
+      "t": "The UN rights chief warned that Taiz faces a humanitarian catastrophe with one million Yemenis trapped under a Houthi siege, according to Arab News.",
       "s": [
-       10,
-       11
+       10
       ]
      }
     ]
    },
    {
-    "h": "Regional hostilities and conflict",
+    "h": "Regional Diplomacy and Conflict",
     "points": [
      {
-      "t": "A Houthi projectile struck a power plant in Saudi Arabia's Jazan region.",
+      "t": "Saudi Arabia condemned Israeli strikes on a UNDOF facility in Syria, while Israel stated the deadly strike was an error in preventive firing targeting infiltration routes, according to Saudi Gazette and The Washington Post.",
       "s": [
-       12,
-       13
+       11,
+       12
       ]
      },
      {
-      "t": "Saudi Arabia intercepted Houthi missiles, leading the capital to issue an air raid alert.",
+      "t": "The New Arab and The Times of Israel reported that the Board of Peace signed an agreement with Egypt to train a new Gaza police force.",
       "s": [
-       5,
-       14,
-       15
-      ]
-     },
-     {
-      "t": "Yemeni government forces repelled Houthi attacks in Taiz with intensive air support.",
-      "s": [
-       14,
-       16
-      ]
-     },
-     {
-      "t": "Saudi Arabia condemned Israeli attacks targeting the United Nations Disengagement Observer Force facility in Syria.",
-      "s": [
-       17,
-       13
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Markets and economic fallout",
-    "points": [
-     {
-      "t": "Oil prices extended gains as maritime attacks across the Middle East renewed supply concerns.",
-      "s": [
-       18,
-       19,
-       20,
-       21
+       13,
+       14
       ]
      }
     ]
@@ -125,27 +119,23 @@
   "gulf": [],
   "implications": {
    "investors": [
-    "Marine insurance premiums and freight rates could rise significantly for Gulf and Red Sea voyages.",
-    "Sustained tanker targeting could maintain upward pressure on global crude benchmarks and European gas prices.",
-    "Supply chain disruptions could raise container rates despite vessel capacity surpluses."
+    "Maritime war risk insurance premiums for Gulf transit may spike further following multiple confirmed vessel strikes."
    ],
    "policy": [
-    "Regional and Western naval forces could face demands to increase escort and patrol operations in Hormuz and Bab el-Mandeb.",
-    "Saudi defense authorities may reinforce air defense deployments around critical civilian and utility infrastructure.",
-    "The Iraqi government could come under pressure to accelerate enforcement against militia-operated drone stockpiles."
+    "Tehran's formal challenge to the IMO and rejection of talks signals diminished space for diplomatic de-escalation with Washington.",
+    "Deadly strikes on UNDOF peacekeepers in Syria could intensify diplomatic friction between regional states and Israel."
    ]
   },
   "watch": [
-   "Further UKMTO reports of maritime incidents or mine detonations near Hormuz and Basra.",
-   "US or allied naval responses to commercial tanker attacks in Gulf waters.",
-   "Additional Houthi cross-border missile or projectile launches into Saudi territory.",
-   "Iraqi security operations and legal actions following the drone depot seizures in Baghdad.",
-   "Developments surrounding Israeli Prime Minister Eisenkot's planned December 22 visit to the US."
+   "Further UKMTO incident reports regarding commercial vessels in the Strait of Hormuz and Arabian Gulf.",
+   "Official US response to Iranian claims of drone shoot-downs near Qeshm Island.",
+   "Potential retaliatory Houthi drone or missile launches directed at Saudi or regional energy infrastructure.",
+   "Diplomatic repercussions and UN discussions regarding Israeli strikes on the UNDOF facility in Syria.",
+   "Operational status and reassignment movements of Iraqi Kataib Hezbollah fighters."
   ],
   "questions": [
-   "Will Iran escalate its Hormuz management phase into formal interdictions of commercial traffic?",
-   "Were the drone strikes against tankers off Basra conducted by local Iraqi militia groups?",
-   "How will Saudi Arabia respond militarily to the projectile strike on its Jazan power plant?"
+   "Will Tehran expand mine-laying operations beyond transfer zones to the main Hormuz transit lanes?",
+   "Does the seizure of 181 drones in Baghdad indicate an impending shift in Iraqi militia operations against regional targets?"
   ],
   "sources": [
    {
@@ -153,88 +143,60 @@
     "url": "https://www.ukmto.org/recent-incidents#20e3403a-4a95-4786-852c-d42e53729e9c"
    },
    {
-    "t": "UKMTO: UKMTO #252 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents#39f846e3-bab8-47c6-adcd-65199bd426bb"
-   },
-   {
-    "t": "The Wall Street Journal (via Google News): The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
-   },
-   {
     "t": "UKMTO: UKMTO #253 · Attack · Northern Arabian Gulf",
     "url": "https://www.ukmto.org/recent-incidents#093ed649-95f3-43f0-8577-6113a895cbcb"
    },
    {
-    "t": "UKMTO: UKMTO #251 · Attack · Northern Arabian Gulf",
-    "url": "https://www.ukmto.org/recent-incidents#db054a21-469c-4126-b80d-c8fbb0e988a6"
+    "t": "UKMTO: UKMTO #252 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents#39f846e3-bab8-47c6-adcd-65199bd426bb"
    },
    {
-    "t": "Gulf News: Middle East war: Saudi Arabia intercepts Houthi missile as drone attacks hit tankers off Iraq",
-    "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-drone-attacks-hit-tankers-off-iraq-1.500786798"
+    "t": "The National: Middle East latest: Iran strikes at least eight oil tankers in 24 hours",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/17/live-us-iran-war-strikes-tankers-basra-uae-fujairah-hormuz/"
    },
    {
-    "t": "Reuters (via Google News): Two oil tankers hit by drones near Iraq's Basra port, third targeted further offshore, sources say",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTRKeWxZenBHZDVzMmVqeVBXYlVfcllqUkJOVnF4bDBRcFY3Vy1yQ1BPSjlXN1lSVmp6OGU4cTNtVGtaN0hnZGswczU3UEtnTmlDLWV2MzdoS1c2OUJFc3F0bTNCLVJzdGlNOFRiYURrWVRLbFhXRjdkOUJPLVpKSU9nZC01VjZ6VUtIeElHbmlBc01yWTVyNjFvcVZERV8yNGZ1V3h3MUJaRDdVQm5STmU1OVUwbmZxUjJpN0h0SQ?oc=5"
+    "t": "Lloyd's List (via Google News): Six vessels hit in one day as Iran ramps up Middle East Gulf attacks",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUjBPdmpZY082cE1VZ3FhWGJNZ2l4NXhtVjdJRFp6RXlzZHZ3bVYybWtaQml0TTNVWG9QR3hmZlppVU5fWmdQcnltMENjem9mSUZQb1IxMmgwU0k0RlBRUnlONTdvdldQSmJhaEhSbUZrVjRXZFQ2Z0diaHVxZlIweXdkeFQ0ZWFlaHJjQjYwTDJISG1oR1dPazRRUlpORTBmSzc4R1BuMEI?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO #250 · Attack · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#4f3c8212-1019-4f60-bd21-3be683f8e6f8"
+    "t": "Reuters (via Google News): Iran says two tankers hit mines during oil transfers as part of new Hormuz management phase",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZjdGYVFpeTZ4SEptWGdFM2c3MldXVGhwQk5Vc3dTbXE3WTRqbGtEWTVxZkZlQkRUNVhrU1p3eU1RTmRsRGVCQ05IUVdEUnNZZG1iRkxKcENyUEd6RHZuMzVfbUF0bFlWNHJENXVIODlOd2FwVTZzQ09zX2RtajhBNEVWd1JzZ0VlWkF3X2MwbC04Z0lENlhycV9idktCUFBYMXZ0aEtyaDRIMnRibG11R29aYUZZaWdEako4aUxn?oc=5"
    },
    {
-    "t": "UKMTO: UKMTO · Attack · Gulf of Aden",
-    "url": "https://www.ukmto.org/recent-incidents#50fe567b-2d17-431d-9604-53f7310c29e8"
+    "t": "Maritime Executive: Iran Asserts to IMO That US Blockade Is Unlawful and Endangers Safety",
+    "url": "https://maritime-executive.com/article/iran-asserts-to-imo-that-us-blockade-is-unlawful-and-endangers-safety"
    },
    {
-    "t": "Al Jazeera English: Oil tanker sunk, four crew missing after attack off Djibouti",
-    "url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss"
+    "t": "Saudi Gazette: Air defenses intercept two Houthi drones launched toward Riyadh",
+    "url": "https://saudigazette.com.sa/article/667051/saudi-arabia/air-defenses-intercept-two-houthi-drones-launched-toward-riyadh"
    },
    {
-    "t": "UKMTO: UKMTO #249 · Suspicious Activity · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#cd950a6d-70e2-4119-9958-ba18bf888771"
+    "t": "The Jerusalem Post: Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
+    "url": "https://www.jpost.com/middle-east/article-918474"
    },
    {
-    "t": "Investing.com (via Google News): Europe gas edges up as Fujairah and Hormuz tanker strikes revive Gulf risk",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZnFYVll0cW4wUk43eUtEbHduanJZQUJtVXdEckFfRkN4SUNLVGxtRFMzcUdzTFpsUWpLVzk5a25vTGxRQVZWVUtZSE5HamFmWE1UbEFVaUdOcGMzc0lTVGJwUllCQ2hCeWVDOHZNQlQ0YWFHVTJsM1lPWjlQVFRNMjI5bmlsbzJkUnNDZk0xamMtQWhJUWFiOFdFQ1ROVjRCVkpudUhMc2o4TUZ1ZmJ3VGl0MGF0eEE4UHZuRmRiWllUcFAxRmk4WFVn?oc=5"
+    "t": "Arab News (via Google News): Yemeni military seizes key positions in Taiz, repels Houthi attacks",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPejFKMTFoSzNveDBNU01GNURzd2ZiS3VhLURSM0dFRWh3TVVpUTU5NUZHNXczYzNtZUhxVjdhQ3RZUEx2ZElRZ3luRFhKMjhXSGh3RkZUeGVyZHh2bUNnU2prWnJtRVNRc0V4RVNIUWJlc0VWaFNscUlwRmF1ek1ST1dfNkFxbkR5MGF1VWZaSTZyZ1REZV82aEp6XzBld3NSQUFPRXN5akVTVVNTemFPSg?oc=5"
    },
    {
-    "t": "Asharq Al-Awsat: Houthi Projectile Strikes Power Plant in Saudi Arabia’s Jazan Region",
-    "url": "https://english.aawsat.com/node/5353660"
-   },
-   {
-    "t": "The National: Houthis attack Saudi power plant, Israel strikes UN base in Syria and Fifa delays Dubai awards event",
-    "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/17/houthis-attack-saudi-power-plant-israel-strikes-un-base-in-syria-and-fifa-delays-dubai-awards-event/"
-   },
-   {
-    "t": "Al Jazeera English: Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
-    "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss"
-   },
-   {
-    "t": "Ahram Online (via Google News): Saudi capital issues first air raid alert since renewed fighting in Yemen",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9HMGdiTDl5blBpYnA3NjJVeXRrM1JIaXl0Yjdfd0NrWmhZZ0lMV2NybnByQUZ2UDJkUmpZbDB5UUFYZ090aWVtSmM0clMwSDRKeFZjTUVnS3J1d1pTaG5IQnZaUXppa1dmZW9oLVJ5bnhNUWQweHVN?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat: Taiz Repels Houthi Attacks with Intensive Air Support",
-    "url": "https://english.aawsat.com/node/5353802"
+    "t": "Arab News (via Google News): Taiz faces ‘humanitarian catastrophe’ as Houthi siege traps 1m Yemenis in city, UN rights chief warns",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZUpJODAyRmE4enlXMWVMWG93dzVFU29DdkFrbFMwS25OT3ozUWd6ODB3TWxsUU5FYUZHSkRWMllWX185czh6YlBVMjlOQS1reENaa3Z6aExhaFltbFZ4MmlrZEdBYXZmRG1jZVJRLTM5ZFNIcktTZUN3aEtXcWtwdzRrdzRMZmc2SEt0S3RmN0lqTnNQbGhRN1dZMmxiX1F3UnFjcHVIOEl3YWhGa195cnA3cUVfWFdSYldPcENwOER0NVhud0NOV05vYXh2N21IUmlnQmZaSjIyVWM?oc=5"
    },
    {
     "t": "Saudi Gazette: Saudi Arabia strongly condemns Israeli attacks on UNDOF facility in Syria",
     "url": "https://saudigazette.com.sa/article/667035/saudi-arabia/saudi-arabia-strongly-condemns-israeli-attacks-on-undof-facility-in-syria"
    },
    {
-    "t": "Financial Times: Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade",
-    "url": "https://www.ft.com/content/4cd7dc53-ae26-4334-bc1f-3c11f7c075c6?syn-25a6b1a6=1"
+    "t": "The Washington Post (via Google News): Israel says error in 'preventive firing' aimed at infiltration routes caused deadly Syria strike",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNekdRUjZMYm1fb3h4SVdTVVRMcWxzbXFMM0hVMkNOXy1hSmNjdEl6NVZORXNCME5lNFFtWDVfODdqV3dpVW40RjktWlJvQkszNGhSNFZrYVpDdmRuVFZPN19IeXZZc3Nra0xTUDRTSGptcHNHY2lZakdzdEZzdDRONTdkanMxSmxBZllrbDhVZkhwQ2dBck1Damd2RHJtOUVBZU4ybjdJdkFsdThPNUtnX3A1NEtqOGY0d3NjaW9xbWM?oc=5"
    },
    {
-    "t": "Bloomberg: Iran Broadens Tanker Attacks But Oil Flows Holding",
-    "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video"
+    "t": "The New Arab: Trump's Board of Peace signs Egypt deal to train new Gaza police",
+    "url": "https://www.newarab.com/news/trumps-board-peace-signs-egypt-deal-train-new-gaza-police"
    },
    {
-    "t": "The National: Manus on Markets: Hormuz attacks fuel fresh oil market fears",
-    "url": "https://www.thenationalnews.com/business/markets/2026/12/17/manus-on-markets-hormuz-attacks-fuel-fresh-oil-market-fears/"
-   },
-   {
-    "t": "Reuters (via Google News): Oil prices extend gains as Middle East tanker attacks fan supply concerns",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5"
+    "t": "The Times of Israel (via Google News): Board of Peace inks deal with Egypt to start training new Gaza police force",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTDdpSVNzN1NGWExNa05IRzFKcUpNTXVCcWo0T2xHN3VlOVV3NHlDekR1VWZYOFpNdnNBdk1RZU9GRzBpWjFJeXhuOGtCX0otOEh1dklyZE8wRTRHcVpOdXhmbXd5cU1scEMyOGFVSjZlbWwyM0QzbkVadHdJdW9Sc0s4eDFaLVIwc2xhbTJfaFFQN1hJY19mS24teDdWcTdKdzhKd0hEVUVVbnJQNWJ0anpPUkFVMHljdFdnTUgya9IBxAFBVV95cUxPUTdRYzZiN2FwTEhfVS02c2V4czRwd1R5bFoybURzaFVHTFRZYWRwaEZtTk5FT2tnQ2d5Mm1LVTQyYkhWT2tOQ2pLY0pxMmNCU2s0eF8yeXN0enM2aXZiTVhfNkVCeXRsdld0V1BGSmJrb2xJcHBOOUpaSWZlUUF4NnhBSlhWeTlRckdjVnpEWFVjcGpsZGhPdV9BcTZmWWdFVGtLMWRVZzg4d2lXWjFQSmtRRzJ2WFFtTzhXSU5EeE1DRVc4?oc=5"
    }
   ]
  },
