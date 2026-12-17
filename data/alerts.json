@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T14:31:02Z",
+ "generated": "2026-12-17T14:45:45Z",
  "alerts": [
   {
    "key": "e86688279d",
@@ -20,8 +20,25 @@
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-16T12:00:00Z",
-   "updated": "2026-12-17T14:31:19Z",
+   "updated": "2026-12-17T14:49:23Z",
    "url": "https://news.un.org/feed/view/en/story/2026/12/1169017"
+  },
+  {
+   "key": "169af931e8",
+   "eventId": "169af931e8",
+   "title": "Iran Bans Christmas Decorations in Cafes After Earlier Halloween Ban",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T14:32:51Z",
+   "updated": "2026-12-17T14:32:51Z",
+   "url": "https://iranwire.com/en/news/161715-iran-bans-christmas-decorations-in-cafes-after-earlier-halloween-ban/"
   },
   {
    "key": "c336b4aa30",
@@ -40,6 +57,24 @@
    "first": "2026-12-17T14:22:13Z",
    "updated": "2026-12-17T14:22:13Z",
    "url": "https://www.aa.com.tr/en/europe/israel-to-supply-precision-guided-missiles-to-germany-under-5b-deal/4162902"
+  },
+  {
+   "key": "77679a3e40",
+   "eventId": "77679a3e40",
+   "title": "Mideast Stocks: Most Gulf equities fall as Fed rate signals, Saudi-Houthi hostilities weigh",
+   "theatre": "redsea",
+   "tag": "Markets",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 2,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T14:22:00Z",
+   "updated": "2026-12-17T14:22:00Z",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNaEdkUzRMZlp6RlptU2JLWFYzZEZEVkNxa280YW9rZDc0OGZtYXdYdHRMbnExR0UzVzJrdlg0VFpmaXRMakcxcjVZc3o0bHF3RlBNd0RfNmV6TW93eXFRNll5NVU4d19lSnlNUklVeDY3LXY1aHkzc0NrcW9VbGpRWUFBVldHajIxN3pvM214TXB6dVJUTXpReTc4QnluWE5wbDAtRy11RlRMV09lVWdPa0VmRzJKbk9zbU1DclM3VnNzalRQLVB4dl8wTWNGdUpoeHVhdQ?oc=5"
   },
   {
    "key": "d7404a028c",
@@ -72,23 +107,6 @@
    "first": "2026-12-17T14:14:00Z",
    "updated": "2026-12-17T14:14:00Z",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5"
-  },
-  {
-   "key": "fd90ce2f58",
-   "eventId": "fd90ce2f58",
-   "title": "Syrian seafarers are being killed in Black Sea drone attacks",
-   "theatre": "syria",
-   "tag": "Conflict",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T13:53:47Z",
-   "updated": "2026-12-17T13:53:47Z",
-   "url": "https://www.newarab.com/news/syrian-seafarers-are-being-killed-black-sea-drone-attacks"
   },
   {
    "key": "ea9a5b9aff",
@@ -205,7 +223,7 @@
     "IR"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-17T12:45:01Z",
@@ -223,7 +241,7 @@
     "LB"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-17T12:41:58Z",
@@ -231,26 +249,23 @@
    "url": "https://www.naharnet.com/stories/en/324508-salam-breaking-tehran-s-blockade-won-t-come-by-besieging-beirut-with-garbage"
   },
   {
-   "key": "5461c85195",
-   "eventId": "5461c85195",
-   "title": "Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "1a060f2aa0",
+   "eventId": "1a060f2aa0",
+   "title": "Oil tanker sunk, four crew missing after attack off Djibouti",
+   "theatre": "horn",
+   "tag": "Conflict",
    "countries": [
-    "IR",
     "DJ",
     "GB",
-    "YE",
-    "AE",
     "SA"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-16T17:29:11Z",
+   "label": "GCC security",
+   "first": "2026-12-16T23:57:32Z",
    "updated": "2026-12-17T11:53:16Z",
-   "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/"
+   "url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss"
   },
   {
    "key": "d9cc7c2077",
@@ -322,6 +337,23 @@
    "first": "2026-12-16T20:56:39Z",
    "updated": "2026-12-17T10:20:38Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-saudi-backed-government-forces-strike-taiz"
+  },
+  {
+   "key": "aedf87757e",
+   "eventId": "aedf87757e",
+   "title": "Iran’s navy says oil tanker catches fire after hitting mine in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T09:21:28Z",
+   "updated": "2026-12-17T10:17:40Z",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNU4xbUh0QUFyU0p4MnpuUmZSUWhYR3piYnNtX2NBU3dlWGEyMGJ1bzVCS2VxMzdOdUFKWkVxbWh1LS10OUc3T2JHVmZMd1diZTJ2WDVkQURNc3lTRGRaZkg1X0Jhd2hWY213bHM3OXFRYzlwTU4yUFJZa2tnNWFvS0FQLXpaWmljWngwbWpyTVRKTGRxcmdDQ3k3a1NaeFVsazRwaG9wZlQzY1Y0elJ4V3k3RTVFejRsOWMxTVN6Mkw?oc=5"
   },
   {
    "key": "769d210d29",
@@ -509,41 +541,6 @@
    "first": "2026-12-17T02:13:06Z",
    "updated": "2026-12-17T02:13:06Z",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9HMGdiTDl5blBpYnA3NjJVeXRrM1JIaXl0Yjdfd0NrWmhZZ0lMV2NybnByQUZ2UDJkUmpZbDB5UUFYZ090aWVtSmM0clMwSDRKeFZjTUVnS3J1d1pTaG5IQnZaUXppa1dmZW9oLVJ5bnhNUWQweHVN?oc=5"
-  },
-  {
-   "key": "5e5e3ba879",
-   "eventId": "5e5e3ba879",
-   "title": "Iran Widens Strikes to Hit Vessels Carrying Everything From Gas to Goats",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-17T02:00:00Z",
-   "updated": "2026-12-17T02:00:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOEs0TTNQNzhpZVlHeDA3UUptdzMyVkFUbmxJWHNPTmJwQUFreVh2VEVoV0FzaVE2ckhWUGRqcHBYd0dfcXJJMlBEb09YT2V6clpLQVlTREw5NjB6RTI2Y25HTVNvOEp4eEdLSWdBMnFjNlItLTV5dkh1UUQzaWQwZ2wweFowTWFSQ0RPbV9IN3VyRVlfMnlSQXJ5WnRadzZTUW10UC01R1JmR0ZpbVdTYVZNR21PNUtYZ1Nn?oc=5"
-  },
-  {
-   "key": "3d6450ac82",
-   "eventId": "3d6450ac82",
-   "title": "Yemen's Houthis claim Saudi strike kills 15, mostly children",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-17T00:15:12Z",
-   "updated": "2026-12-17T00:15:12Z",
-   "url": "https://gulfnews.com/world/mena/yemens-houthis-claim-saudi-strike-kills-15-mostly-children-1.500786390"
   }
  ]
 }
