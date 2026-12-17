@@ -585,9 +585,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="tv.css?v=2a31f06a" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=4c9294bc">
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
-<link rel="stylesheet" href="story.css?v=4c261365">
+<link rel="stylesheet" href="story.css?v=7a3c6208">
 <link rel="stylesheet" href="workspace.css?v=c47ec49c">
-<link rel="stylesheet" href="news.css?v=fe230df0">
+<link rel="stylesheet" href="news.css?v=390435fd">
 </head>
 <body>
 
@@ -777,7 +777,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
             </div>
             <a class="more" id="watchWireAll" data-watch-wire-link href="#wires">Full wire</a>
           </div>
-          <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span><button class="btn sm" type="button" data-check-wire hidden>Check now</button></div>
+          <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span></div>
           <ul class="list" id="topNews" tabindex="0" aria-label="Regional headlines"><li class="empty">Loading headlines…</li></ul>
         </section>
       </div>
@@ -1032,7 +1032,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </div>
     <div class="wire-status" data-wire-status>
       <span data-wire-state role="status">Checking the wire…</span>
-      <button class="btn sm" type="button" data-check-wire hidden>Check now</button>
+      
       <details class="wire-details" id="wireFeedDetails" hidden><summary>Feed issues</summary><ul></ul></details>
     </div>
   </header>
@@ -1398,7 +1398,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-state.js?v=7673c0c9"></script>
 <script src="news-view.js?v=90721c9e"></script>
 <script src="story-reader.js?v=4be1c803"></script>
-<script src="briefings.js?v=944acff5"></script>
+<script src="briefings.js?v=faadc05a"></script>
 <script src="theatre-guides.js?v=a828685e"></script>
 <script src="following.js?v=9e4ab411"></script>
 <script src="market-chart.js?v=c3db92c9"></script>
@@ -1498,7 +1498,7 @@ const copyText=async t=>{try{await navigator.clipboard.writeText(t);toast("Copie
 let notifyOk=false;
 const SITE=!window.claude;
 if(!SITE)document.getElementById("privateReviewLink").hidden=false;
-const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
+const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_STALE=60*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
 let watchWireMode=store.get("menaWatchWire","priority")==="latest"?"latest":"priority";
 let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
@@ -2252,18 +2252,18 @@ function renderWireStatus(){
   }
   if(latest)message+=` · latest headline ${elapsed(latest)}`;
   document.querySelectorAll("[data-wire-status]").forEach(bar=>{
-    const btn=bar.querySelector("[data-check-wire]"),label=bar.querySelector("[data-wire-state]");
-    btn.hidden=!SITE;
-    btn.disabled=siteChecking;
-    btn.textContent=siteChecking?"Checking…":"Check now";
-    const coverage=siteFeed?.coverage;
-    const shown=state==="offline"?"Wire unavailable":
-      coverage?.state==="unavailable"?"Full feed unavailable":
-      coverage?.servedStale?"Using saved coverage":
-      coverage?.state==="partial"?"Limited coverage":"";
-    bar.dataset.state=shown&&state!=="offline"?"delayed":state;
-    const counts=siteFeed?.sources;
-    label.title=shown&&counts?.configured?
+    const label=bar.querySelector("[data-wire-state]");
+    /* A quiet "Updated 2m ago" while the wire is current. A message appears only when nothing newer than WIRE_STALE has arrived
+       (the page has retried in the background by then), and it asks for nothing. Partial feed coverage is not actionable, so
+       it stays in the tooltip. */
+    const freshest=Math.max(feedAt,edgeCurrent?edgeWireAt:0);
+    const outdated=!freshest||now-freshest>WIRE_STALE;
+    const shown=!freshest&&!siteWireFailed?"":
+      outdated?(freshest?`Headlines may be out of date (last updated ${elapsed(freshest)}). Retrying automatically.`:"Headlines could not be refreshed. Retrying automatically."):
+      `Updated ${elapsed(freshest)}`;
+    bar.dataset.state=outdated&&(freshest||siteWireFailed)?"delayed":"current";
+    const counts=siteFeed?.sources,coverage=siteFeed?.coverage;
+    label.title=counts?.configured&&(coverage?.state==="partial"||coverage?.partialSources||coverage?.servedStale||coverage?.state==="unavailable")?
       `${counts.usable} of ${counts.configured} feeds usable · last successful check ${gulfTime(feedAt)}`:"";
     if(label.textContent!==shown)label.textContent=shown;
   });
@@ -2297,7 +2297,7 @@ function dateStatus(label,value,limit,flag=false) {
     day:"numeric",month:"short",year:"numeric",timeZone:"UTC",
   }).format(stamp);
   const overdue=Date.now()-stamp>=limit;
-  return {text:label+" "+date+(flag&&overdue?" · update due":""),overdue};
+  return {text:label+" "+date+(flag&&overdue?" · later than usual":""),overdue};
 }
 function scenarioChange(set){
   const cases=arr(set.cases);
@@ -3121,7 +3121,7 @@ function openResearch(i){
     .map(row=>[row,headlineSimilarity(headline,eventHeadline(row[0].title))]).filter(([,score])=>score>=.45)
     .sort((a,b)=>b[1]-a[1]).slice(0,6).map(([row])=>["n",row[0],row[1]]);
   openDrawer("Research",`<h2 id="drT">${esc(x.title)}</h2><article class="story-reader">
-    ${storyMeta(x)}${summary?`<p class="story-summary">${esc(summary)}</p>`:'<p class="story-nosummary">No summary is available for this report.</p>'}
+    ${storyMeta(x)}${summary?`<p class="story-summary">${esc(summary)}</p>`:""}
     ${x.why?`<section class="story-section"><h3>Why it matters</h3><p>${esc(x.why)}</p></section>`:""}
     ${storyActions({...x,title:(x.source||x.org||"")+": "+x.title})}
     ${primary?`<section class="story-section"><h3>Primary record</h3><p>${primary}</p></section>`:""}
@@ -4208,7 +4208,7 @@ use("db").then(async db=>{
     const sdb=deskDb(initial);
     db=sdb;
     snapMode=true;
-    let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null;
+    let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null,retryTimer=0,retryCount=0;
     const watchesWire=()=>["overview","wires","situation"].includes(curView());
     const pushWire=()=>{sdb._push(siteCollections());renderWireStatus()};
     const refreshFast=async manual=>{
@@ -4237,6 +4237,10 @@ use("db").then(async db=>{
         siteChecking=false;
         renderWireStatus();
         renderTopNews();
+        /* No one has to press anything: a failed or lagging check is retried in the background at 30s, 1m, 2m, then every 5m. */
+        const lagging=siteWireFailed||Date.now()-wireChecked(siteFeed)>WIRE_DELAY;
+        clearTimeout(retryTimer);
+        if(lagging){retryTimer=setTimeout(()=>refresh(false),Math.min(30e3*2**retryCount,5*60e3));retryCount++}else retryCount=0;
       });
       return pending;
     };
@@ -4248,7 +4252,6 @@ use("db").then(async db=>{
     document.addEventListener("mena:view",()=>{
       if(!document.hidden&&watchesWire())refreshFast(false);
     });
-    document.addEventListener("click",e=>{if(e.target.closest("[data-check-wire]"))refresh(true)});
     renderWireStatus();
   }else if(!db&&window.__DESK){
     db=deskDb(window.__DESK);

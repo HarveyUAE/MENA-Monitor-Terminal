@@ -353,19 +353,41 @@
       if (previous.revision===event.materialRevision) return "";
       return `<p class="event-meta">Material update since ${esc(time(previous.at,"minute"))}. Compare the source records below.</p>`;
     }
+    /* Feed text arrives as HTML with entities and repeated sentences. Reduce it to plain, deduped prose that is not just the headline. */
+    function cleanSummary(raw, title) {
+      const box=document.createElement("textarea");
+      let text=String(raw ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ");
+      box.innerHTML=text; text=box.value.replace(/\s+/g," ").trim();
+      const seen=new Set(), parts=[];
+      for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'\u201c])/)) {
+        const key=sentence.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+        if (key && !seen.has(key)) { seen.add(key); parts.push(sentence); }
+      }
+      text=parts.join(" ");
+      const norm=v=>String(v||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+      const head=norm(title), body=norm(text);
+      if (text.length<40 || !body || head && (body===head || body.startsWith(head) && body.length-head.length<30)) return "";
+      if (text.length>360) {
+        const cut=text.slice(0,360), end=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("? "),cut.lastIndexOf("! "));
+        text=end>160 ? cut.slice(0,end+1) : cut.replace(/\s+\S*$/,"")+"\u2026";
+      }
+      return text;
+    }
     function summaryBlock(model, lead) {
       const story=model.summary;
       if (story) {
         const publisher=shownPublisher(story.publisher) || "the publisher";
         const source=safeUrl(story.url) ? link({url:story.url},esc(publisher)) : esc(publisher);
-        const where=story.kind==="article" ? "from its article page" : "from its news feed";
         return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
-          ${story.url!==lead?.url?`<strong class="summary-origin">Related report · ${esc(publisher)}</strong>`:""}
+          ${story.url!==lead?.url?`<strong class="summary-origin">Related report \u00b7 ${esc(publisher)}</strong>`:""}
           <p class="story-summary">${esc(tidyText(story.text))}</p>
-          <p class="story-attribution">Summary by ${source}${story.note?` (${esc(story.note)})`:""}, ${where}. Not independently verified.</p></div>`;
+          <p class="story-attribution">Summary by ${source}${story.note?` (${esc(story.note)})`:""}</p></div>`;
       }
       if (model.analysis) return "";
-      return '<p class="story-nosummary">No summary is available for this report.</p>';
+      const text=cleanSummary(lead?.summary,lead?.title||model.title);
+      if (!text) return "";
+      const publisher=shownPublisher(lead.publisher);
+      return `<div class="story-summary-block" data-summary-kind="feed"><p class="story-summary">${esc(tidyText(text))}</p>${publisher?`<p class="story-attribution">Summary by ${esc(publisher)}</p>`:""}</div>`;
     }
     window.MenaBriefings.summaryBlock = summaryBlock;
     async function paint(model, hash, revision, host=pageHost) {
@@ -413,10 +435,18 @@
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
       if (saveRow) markRead(saveRow);
-      const significance=model.significance?`<p class="rd-sig">${esc(model.significance)}</p>`:"";
+      const significance=model.significance?`<p class="rd-sig rd-why-line"><strong>Why it matters.</strong> ${esc(model.significance)}</p>`:"";
+      const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
+        return m>=0&&m<60?Math.max(1,Math.round(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};
+      const stamped=last||first;
+      const meta=[publisher?`<span class="rd-src">${esc(publisher)}</span>`:"",
+        stamped?`<time datetime="${esc(stamped)}" title="${esc(time(stamped,"minute"))}">${esc(relative(stamped))}</time>`:(model.clocks||""),
+        count>1?`<span>${count} reports${outlets>1?` from ${outlets} outlets`:""}</span>`:"",
+        openUrl?"":'<span class="event-nolink">No source link</span>',model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
+      const detailLabel=count>1?`Coverage, evidence and context (${count} reports)`:"Evidence and context";
       host.body.innerHTML=`<article class="rd story-view${panel?"":" card event-paper"}" data-reader="${panel?"panel":"page"}">
-        <div class="event-clocks story-meta story-byline rd-byline">${sevLabel&&sev>=2?`<span class="rd-sev sev${sev}" title="Severity ${sev} of 5, from headline rules">${esc(sevLabel)}</span>`:""}${phase?`<span>${esc(phase)}</span>`:""}${developmentStage?`<span>${esc(developmentStage)}</span>`:""}${clocks}${count>1?`<span>${count} reports${outlets>1?` from ${outlets} outlets`:""}</span>`:""}${evShort?.status?`<span class="ev-chip ev-${esc(evShort.status)}">${esc(evShort.text)}</span>`:""}${openUrl?"":'<span class="event-nolink">No source link</span>'}${model.archived?"<span>Archived coverage</span>":""}${model.provChip||""}</div>
-        <section class="rd-sec rd-what story-lead event-lead" aria-labelledby="rdWhatH"><div class="rd-sec-head"><${hl} id="rdWhatH">What happened</${hl}></div>
+        <div class="event-clocks story-meta story-byline rd-byline">${meta}</div>
+        <section class="rd-sec rd-what story-lead event-lead" aria-label="Summary">
           ${model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead)}
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
@@ -424,8 +454,9 @@
           ${changes}
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
-        <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">Why it matters</${hl}></div>
-          ${significance}
+        ${significance}
+        <details class="rd-more-detail"><summary>${esc(detailLabel)}</summary>
+        <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">Impact</${hl}></div>
           ${window.MenaStoryReader.impactHtml(model,h,names)}
           ${consequences}
           <div id="eventImplications" data-mount="implications"></div>
@@ -440,11 +471,11 @@
           <div id="eventRelated">${renderRelated(model)}</div>
           <p class="rd-links">${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
         </section>
+        </details>
         <div class="rd-actions" role="group" aria-label="Story actions">
-          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read at ${esc(publisher||"the publisher")}</a>`:""}
+          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
-          <button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>
-          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu">${saveButton?'<span id="eventSaveMount" class="event-save-mount"></span>':""}<span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details>
+          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>${saveButton?'<span id="eventSaveMount" class="event-save-mount"></span>':""}<span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details>
         </div>
       </article>`;
       document.dispatchEvent(new Event("mena:event-actions"));

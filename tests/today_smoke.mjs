@@ -88,6 +88,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
     const headline = page.locator('#todayLead h3 a').first();
     await headline.click();
+    await page.locator('details.rd-more-detail > summary').first().click();
     await page.getByRole('heading',{name:'How it developed'}).waitFor();
     await page.getByRole('link',{name:'Back to Today'}).click();
     check(await headline.evaluate(el => document.activeElement === el), `${name}: Back to Today restores headline focus`);
