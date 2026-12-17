@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-17T13:39:30Z",
+ "generatedAt": "2026-12-17T22:24:34Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 2,
-  "differ": 0,
+  "agree": 1,
+  "differ": 1,
   "unreviewed": 0
  },
  "sets": {
@@ -18,67 +18,60 @@
    },
    "proposed": {
     "base": 47,
-    "esc": 37,
-    "settle": 16
+    "esc": 42,
+    "settle": 11
    },
    "reasons": [],
    "cases": {
     "base": {
      "prob": 47,
-     "note": "UKMTO reported a tanker struck in the Strait of Hormuz, and tankers reportedly hit mines during oil transfers. Intermittent strikes continue without a broader campaign, maintaining the armed stalemate.",
+     "note": "Argus Media and The Wall Street Journal report stepped-up shipping attacks, keeping armed confrontation ongoing without reports of multi-day territorial strike campaigns.",
      "refs": [
       {
-       "title": "UKMTO #254 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#20e3403a-4a95-4786-852c-d42e53729e9c",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-17T11:09:52Z",
-       "grade": "A2"
+       "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping",
+       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5",
+       "publisher": "The Wall Street Journal (via Google News)",
+       "publishedAt": "2026-12-17T20:39:00Z",
+       "grade": "B3"
       },
       {
-       "title": "Iran Says Two Tankers Hit Mines during Oil Transfers as Part of New Hormuz Management Phase",
-       "url": "https://english.aawsat.com/node/5353770",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-17T11:47:24Z",
+       "title": "Iran hastens pace of shipping attacks",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWFNBNElKVFJjYTlfUnQtMkpmeE9yZVNWbE5lUUxsWlVhT3o3NlV6UzhwUXFyWnd5RVN0YWdFaGpzQjUwR1R0UGtfT2VxMUcxeWhZd2xMSWJBUDAySmExM21fR0lDUjNEZ01LMlh2X1o3aFhYQTFhYlhIaTBHQkpLUExjbUFyVkxFSTRhb2h6a2pxZjZtdFJVOXpld2hiOVlXazIzbzROTHpaTml1OUE?oc=5",
+       "publisher": "Argus Media (via Google News)",
+       "publishedAt": "2026-12-17T19:38:25Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 37,
-     "note": "BBC reported a projectile hit a Saudi-linked tanker off Djibouti, and Bloomberg reported Eisenkot will meet Trump to discuss the Iran war. Escalation risks remain elevated, though full-scale war thresholds have not been met.",
+     "prob": 42,
+     "note": "Reuters reports Iran hit at least eight tankers in a day, while Al Jazeera reports this was the most tankers struck in a single day since the start of the war, heightening escalation risks.",
      "refs": [
       {
-       "title": "Seven missing after fire breaks out on Saudi-linked tanker off Djibouti's coast",
-       "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-17T11:22:57Z",
-       "grade": "B2"
+       "title": "Iran attacks most tankers in single day since start of war",
+       "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-17T19:44:09Z",
+       "grade": "B3"
       },
       {
-       "title": "New Israel Leader Eisenkot to Meet Trump in Florida Tuesday",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-17/israel-s-eisenkot-to-hold-first-meeting-with-trump-next-tuesday",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-17T09:49:56Z",
-       "grade": "B2"
+       "title": "Iran hits at least eight oil tankers in a day, sources say",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-17T18:40:11Z",
+       "grade": "B3"
       }
      ]
     },
     "settle": {
-     "prob": 16,
-     "note": "Bloomberg reported persistent conflict in the Middle East continues, while The New York Times reported Iran is using gold to elude sanctions pressure. With no diplomatic breakthrough reported, de-escalation prospects remain low.",
+     "prob": 11,
+     "note": "Al-Monitor reports Foreign Minister Abbas Araqchi stated that while messages have been exchanged with the United States, no serious negotiation process is currently underway.",
      "refs": [
       {
-       "title": "ECB Hikes for Third Time to Combat Iran-War Boost to Prices",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-17/ecb-hikes-for-third-time-to-combat-iran-war-boost-to-inflation",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-17T13:17:23Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Iran Is Using Billions in Gold to Elude Trump’s ‘Stranglehold’",
-       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXd0dWlWWjV5YnZLRU9HY1JTRzhOLUlUR1V4VWlLQ1JhUzZZUk5VMTNCcnl4eXB6c1F1b2VYQ3pYQ0loMGdoVjBmSHlVemh3TlhBcmNYbkZQSzNrdU5lRGZORS1kLVJ1UHFZcjFnQUtVRG9obUUwOV9zYm5BNWh6WTBHNlRjaXF3S1VZUmdQYUtFelJKa1BVVjN3SDQxUQ?oc=5",
-       "publisher": "The New York Times (via Google News)",
-       "publishedAt": "2026-12-17T10:00:35Z",
+       "title": "Iran says no serious negotiation process with US underway",
+       "url": "https://www.al-monitor.com/originals/2026/12/iran-says-no-serious-negotiation-process-us-underway",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-17T20:46:30Z",
        "grade": "B3"
       }
      ]
@@ -107,67 +100,46 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Clashes in Taiz and intercepted missiles were reported by Al Jazeera English, while The National reported a power plant strike in Jazan, reflecting ongoing attrition without reaching export outages or a truce.",
+     "note": "Houthi strikes against Saudi targets continue, but cross-border exchanges remain within an attrition dynamic without meeting threshold export outages.",
      "refs": [
       {
-       "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
-       "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-17T10:20:38Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Middle East latest: Houthi attack on Saudi power plant disrupts electricity supplies in Jazan",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/17/live-iran-war-saudi-arabia-jazan-attack/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-17T08:49:34Z",
+       "title": "Saudi economy reckons with impact of war as Houthis attack landmark towers",
+       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYkpCbUJIUWYzaXJ0UGg3SzdfRG1uTWxXbFZEZjFMaGxLeW8zZUpZSl95VHpmMV9PbzdmNFpvSUlaOHlVS3RfTXktQURzMVVnQmw5R0xqTzZfM2N3dmp0b1ZlNTk0ZVQzYk9qejZodDM2dE10dWxHLTA2bHFKVjBkRmtsbUNOUFI5MWRzT3UtX1M3QnB5dkE5MDRZX1RTaHgwUGZLXzFCT2NQYWx0akVySjJWOGpfQUhWTWtDZlN1bw?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-17T14:56:37Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "BBC News and AP News reported a Saudi-linked tanker sank off Djibouti after being hit by a projectile, lifting container futures per Lloyd's List, but Yanbu and pipeline export outages remain unconfirmed.",
+     "note": "UKMTO clarified that the attacked tanker Lilac remains on fire rather than sunk, fanning oil supply concerns, but critical export pipelines and ports remain operational.",
      "refs": [
       {
-       "title": "Seven missing after fire breaks out on Saudi-linked tanker off Djibouti's coast",
-       "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-17T11:22:57Z",
-       "grade": "B2"
-      },
-      {
-       "title": "A Saudi-linked oil tanker sank off Djibouti and 7 people are missing",
-       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYWhBdzlxV1Z2UWVIRThycnl4U1dPOEd6ZElVTE1PZHh0SHVfMXhQRjhfZUNGWlhUZG9lM19MRUxkbklKUVZwck5fMGZITDI0X0xSLXlwVklZdkhRQmcyX1p6cG12OHZrR3dxQ24xaUdUUExqd20xUzZCSWhuOVFiYklRWmJ4dnpaeEFVUHEybjZiOVRVTnFuY2pwMFR4ajNrSjZvaEU4aG1sMEF2NWEzaTZfcmFFWkM3anlUekkzYTlqeVRwOVZtU0ljZFJzWXc?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-17T08:20:00Z",
+       "title": "Oil prices settle up 4% as Middle East tanker attacks fan supply concerns",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY3o5cV9hVjR0TVo2UVV0R0dmejV2aTREVzhIU1VyRmthVHFka0dDT2Zza0R6NGNsd3drWG40ZjgybnJFZnZyWDMzZ0l6bTRhYU0teEY4a1RCbkY1OUs2SWlzTEJIMkUzcmYyaVExd2Rkc2lRS09TcS1EMEs4MVY0VzFNMW03OXlmcEUwSTZQaGI4VHpNXzNTZ2tTdk9ocUdldVpOdlJzVVlBTklPX2N4TDd4VXJZV3Zk?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-17T20:01:35Z",
        "grade": "B3"
       },
       {
-       "title": "Red Sea attack lifts container futures, but oversupply still clouds 2027 outlook",
-       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUTNQRlJOV2ZrQzZ1YXFuSXQzUWFCX0VLdUZqN2dwS1U5TzA3LWhRYmYxVE9OaUZsQWVPY3ZmSHVhSzJXTndic2JpZWN4WjRVaFIyRXAtNmxzbTM3YkFwbXVwSEQ5cEtFSjQyTHptM1NZLUlXZU9zTkdMa3RMeWFwSnpuUWVBXzBnWUZRbWRsOE9jSVRyNjNkZUN4dmY4OEdpS0hyaGc4aVhXcW5Uc25WMlJlUWZCekk?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-17T11:46:43Z",
-       "grade": "B3"
+       "title": "UKMTO #250 · Attack · Gulf of Aden",
+       "url": "https://www.ukmto.org/recent-incidents#6f3d64e5-e6b6-48a4-97e6-03ce21fcd0a2",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-17T20:12:38Z",
+       "grade": "A2"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Ongoing clashes in Taiz reported by Al Jazeera English and the Jazan power plant attack reported by The National show continuing military actions, with no truce announced.",
+     "note": "The UN Yemen envoy is seeking Iranian backing to avert escalation and revive peace talks, but no cross-border truce has been agreed or announced.",
      "refs": [
       {
-       "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
-       "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-17T10:20:38Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Middle East latest: Houthi attack on Saudi power plant disrupts electricity supplies in Jazan",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/17/live-iran-war-saudi-arabia-jazan-attack/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-17T08:49:34Z",
+       "title": "UN Yemen envoy seeks Iran’s support to avert further escalation, revive peace talks",
+       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUGJId21QdzhZVnpra2h1aXdlaElHbUdOaHVlUDJfVzZ2ZmZKRXppeTJQSXMwOHZLOV9CREw5RUdsRksybUxkRjd4MnlONTZVVmtXeXhiRTBrZUk2QXlJVzVTc2FfU0ZjTXdWRVJXWXVxSVpPQktSVUUxTkh5WUhWVEVZZU9xdWMtUUFRTDFGVml2cDZYUW5URUlZNi1lREJ1TkVZTmhRUlNYX1hzczZ3cEZfZmx1eEJlMXRwNmFHcE1rSF9r?oc=5",
+       "publisher": "Arab News (via Google News)",
+       "publishedAt": "2026-12-17T16:20:13Z",
        "grade": "B3"
       }
      ]
