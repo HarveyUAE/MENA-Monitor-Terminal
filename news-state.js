@@ -113,6 +113,23 @@
     return [["all", reports.length], ...[...counts].sort((a, b) => b[1] - a[1])];
   }
 
+  /* The same count for the rail, taken from stories: a story counts under its event theatre (the one its card names), so
+     the number beside a theatre equals the reports in the stories the filter then lists. rows: clustered stories. */
+  function theatreCountsByEvent(rows, selected, eventTheatre) {
+    const counts = new Map();
+    let total = 0;
+    for (const c of rows) {
+      const id = eventTheatre(c), n = c.items.length;
+      total += n;
+      if (id) counts.set(id, (counts.get(id) || 0) + n);
+    }
+    if (selected !== "all" && !counts.has(selected)) counts.set(selected, 0);
+    return [["all", total], ...[...counts].sort((a, b) => b[1] - a[1])];
+  }
+
+  /* The theatre a story card names: the event's theatre, else its lead report's. */
+  const defaultEventTheatre = c => (c.ranked && c.ranked.theatre) || (c.lead && c.lead.theatre) || "";
+
   /* Reports in the last seven days per theatre (the "7-day activity" chips). */
   function activityByTheatre(news, now) {
     const since = now - 7 * 864e5, counts = {};
@@ -138,10 +155,13 @@
      Stories mode groups by storyline and ranks. Wire mode lists the same stories, one row each, by latest update. */
   function buildStories({ news, state, live, cap = PAGE, narrow = false, deps }) {
     const pool = news.filter(x => matches(x, state, deps));
-    const L = state.theatre === "all" ? pool : pool.filter(x => x.theatre === state.theatre);
     const SL = deps.storylines;
     const signalOn = state.triage === "signal" && !live && !!SL;
-    const rows = deps.events(L);
+    // The theatre filter applies to stories, by the event theatre the card shows, never to the report-level theatre.
+    const eventTheatre = deps.eventTheatre || defaultEventTheatre;
+    const allRows = deps.events(pool);
+    const rows = state.theatre === "all" ? allRows : allRows.filter(c => eventTheatre(c) === state.theatre);
+    const L = state.theatre === "all" ? pool : rows.flatMap(c => c.items);
     let cl = rows.filter(c => !state.primaryOnly || deps.eventPrimaryRecords(c).length);
     const updated = c => Math.max(...c.items.map(x => Date.parse(x.t) || 0));
     if (signalOn) cl = SL.signal(cl);
@@ -173,10 +193,10 @@
       : news.length ? (state.primaryOnly ? "No stories with a linked primary record match these filters."
         : signalOn ? "No material stories match. Choose All to see every report." : "No stories match the current filters.")
       : "The wire fills at the next refresh.";
-    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty,
+    return { live, signalOn, pool, L, cl, shown, groups, leadRows, count, empty, theatreRows: allRows, eventTheatre,
       withPublicRow: !!(groups && leadRows.length && unfiltered) };
   }
 
   return { TAGS, TRIAGES, SOURCE_TYPES, MODES, PAGE, defaultState, clone, same, activeCount, parseNewsRoute,
-    serialiseNewsRoute, matches, theatreCounts, activityByTheatre, dailyByTheatre, buildStories };
+    serialiseNewsRoute, matches, theatreCounts, theatreCountsByEvent, defaultEventTheatre, activityByTheatre, dailyByTheatre, buildStories };
 });

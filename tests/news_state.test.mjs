@@ -180,3 +180,21 @@ test("a story route keeps the list filters and round trips", () => {
   assert.equal(NS.parseNewsRoute(hash).story, url);
   assert.equal(NS.serialiseNewsRoute(p.state, { mode: "wire" }), "#wires/wire?theatre=hormuz");
 });
+
+test("the theatre filter uses the event theatre the card shows, and the rail counts agree", () => {
+  const a = rep("Tanker hit", { theatre: "horn", url: "https://x.test/a" });
+  const b = rep("Tanker hit, second report", { theatre: "horn", url: "https://x.test/b" });
+  const c = rep("Gulf item", { theatre: "gulf", url: "https://x.test/c" });
+  // One story whose reports sit in the horn theatre while the event itself is redsea.
+  const story = { items: [a, b], lead: a, ranked: { theatre: "redsea" } };
+  const other = { items: [c], lead: c };
+  const events = L => [story, other].map(s => ({ ...s, items: s.items.filter(x => L.includes(x)) })).filter(s => s.items.length);
+  const d = { events, eventTheatre: s => (s.ranked && s.ranked.theatre) || s.lead.theatre };
+  const model = state => NS.buildStories({ news: [a, b, c], state: { ...NS.defaultState(), triage: "all", ...state }, live: true, deps: deps(d) });
+  assert.equal(model({ theatre: "redsea" }).cl.length, 1, "event theatre redsea matches although the reports say horn");
+  assert.equal(model({ theatre: "horn" }).cl.length, 0, "report-level theatre no longer matches");
+  const every = model({ theatre: "redsea" }).cl.every(s => d.eventTheatre(s) === "redsea");
+  assert.ok(every);
+  const m = model({});
+  assert.deepEqual(NS.theatreCountsByEvent(m.theatreRows, "all", m.eventTheatre), [["all", 3], ["redsea", 2], ["gulf", 1]]);
+});
