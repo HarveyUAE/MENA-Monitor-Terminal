@@ -13,6 +13,7 @@ try{
     const page=await browser.newPage({viewport:{width,height}});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
+    await page.clock.setFixedTime(new Date('2026-12-17T08:00:00Z')); // fixed clock: which stories are new since the last visit must not move with the day
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     for(const name of ['feed','news']) await page.route('**/data/'+name+'.json',r=>r.fulfill({contentType:'application/json',body:fixture(name+'.json')}));
     for(const route of ['#wires','#wires/wire']){

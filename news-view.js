@@ -558,7 +558,7 @@
     if (searchBox) {
       searchBox.addEventListener("toggle", () => { if (searchBox.open) openSearches(); });
       searchBox.addEventListener("keydown", e => { if (e.key === "Escape" && searchBox.open) { e.preventDefault(); e.stopPropagation(); searchBox.open = false; searchBox.querySelector("summary").focus(); } });
-      document.addEventListener("click", e => { if (searchBox.open && !searchBox.contains(e.target)) searchBox.open = false; });
+      document.addEventListener("click", e => { if (searchBox.open && !e.composedPath().includes(searchBox)) searchBox.open = false; });
       $("nSearchForm").addEventListener("submit", e => {
         e.preventDefault();
         const msg = $("nSearchMsg"), query = SS().queryOf(NS, state);
