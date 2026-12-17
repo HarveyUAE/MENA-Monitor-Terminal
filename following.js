@@ -42,7 +42,8 @@
   const CHOKE_NAMES={hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
   const CHOKE_TERMS={hormuz:["Hormuz"],babelmandeb:["Bab el-Mandeb","Bab al-Mandab","Bab el Mandeb","Mandeb"],suez:["Suez"]};
   const SECTORS=["Banks","Deals","FX","Sovereigns"];
-  const wlBlank=()=>({countries:[],theatres:[],chokepoints:[],keywords:[],sectors:[]});
+  const wlBlank=()=>({countries:[],theatres:[],chokepoints:[],keywords:[],sectors:[],searches:[]});
+  const SS=window.MenaSavedSearches;
   const wlValid={
     countries:v=>Object.hasOwn(COUNTRY_NAMES,v), theatres:v=>Object.hasOwn(THEATRE_NAMES,v),
     chokepoints:v=>Object.hasOwn(CHOKE_NAMES,v), sectors:v=>SECTORS.includes(v),
@@ -55,6 +56,7 @@
       for (const v of list) if (typeof v==="string" && wlValid[g](g==="keywords"?v.trim():v) && !out[g].some(x=>x.toLowerCase()===v.toLowerCase())) out[g].push(g==="keywords"?v.trim():v);
     }
     out.keywords=out.keywords.slice(0,30);
+    out.searches=SS.clean(raw?.searches);
     return out;
   };
   const lsRead=key=>{ try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
@@ -98,7 +100,7 @@
   const wlHas=(group,value)=>wlGet()[group]?.some(x=>wlSame(x,value)) ?? false;
   const wlLabel=(group,value)=>group==="countries"?COUNTRY_NAMES[value]||value : group==="theatres"?THEATRE_NAMES[value]||value :
     group==="chokepoints"?CHOKE_NAMES[value]||value : value;
-  const wlCount=()=>{ const w=wlGet(); return WL_GROUPS.reduce((n,g)=>n+w[g].length,0); };
+  const wlCount=()=>{ const w=wlGet(); return WL_GROUPS.reduce((n,g)=>n+w[g].length,0)+w.searches.length; };
   /* Free text -> {group,value}. Order: country (code or name), theatre, chokepoint, sector, keyword. */
   function wlParse(text,forceGroup) {
     const t=String(text??"").trim();
@@ -137,12 +139,44 @@
     for (const rule of matchRules()) {
       if (rule.group==="countries" && iso.includes(rule.value) || t && rule.re.test(t)) hits.push({group:rule.group,value:rule.value,label:rule.label});
     }
+    for (const rule of searchRules()) if (searchHit(rule,t,meta)) hits.push({group:"searches",value:rule.name,label:rule.name});
     return hits;
+  }
+  /* ---------- saved searches as alert rules ---------- */
+  let searchCache={s:null,rules:[]};
+  function searchRules() {
+    const w=wlGet();
+    if (searchCache.s!==w) searchCache={s:w,rules:window.MenaNewsState?SS.compile(window.MenaNewsState,w.searches):[]};
+    return searchCache.rules;
+  }
+  const searchHit=SS.hit, searchHref=SS.hrefOf;
+  function saveSearch(name,query,alert=false) {
+    const nm=SS.tidyName(name), q=String(query??"").replace(/^[#?]/,"");
+    if (!nm) return {ok:false,reason:"Name the search first."};
+    if (!SS.QUERY.test(q)) return {ok:false,reason:"That filter cannot be saved."};
+    const cur=wlGet();
+    if (cur.searches.some(x=>wlSame(x.name,nm))) return {ok:false,reason:`A search named "${nm}" already exists.`};
+    if (cur.searches.length>=SS.MAX) return {ok:false,reason:`You can keep ${SS.MAX} saved searches. Remove one first.`};
+    wlCommit({...cur,searches:[...cur.searches,{name:nm,query:q,alert:!!alert}]});
+    return {ok:true,name:nm};
+  }
+  function removeSearch(name) {
+    const cur=wlGet();
+    if (!cur.searches.some(x=>wlSame(x.name,name))) return false;
+    wlCommit({...cur,searches:cur.searches.filter(x=>!wlSame(x.name,name))});
+    return true;
+  }
+  function setSearchAlert(name,on) {
+    const cur=wlGet();
+    if (!cur.searches.some(x=>wlSame(x.name,name))) return false;
+    wlCommit({...cur,searches:cur.searches.map(x=>wlSame(x.name,name)?{...x,alert:!!on}:x)});
+    return true;
   }
   window.MenaWatchlist={
     groups:WL_GROUPS, labels:WL_LABEL, names:{countries:COUNTRY_NAMES,theatres:THEATRE_NAMES,chokepoints:CHOKE_NAMES,sectors:SECTORS},
     get:()=>structuredClone(wlGet()), has:wlHas, add:wlAdd, remove:wlRemove, parse:wlParse, match:wlMatch,
     label:wlLabel, count:wlCount, isEmpty:()=>wlCount()===0,
+    searches:()=>structuredClone(wlGet().searches), saveSearch, removeSearch, setSearchAlert, searchHref,
     toggle(group,value){ return wlHas(group,value) ? (wlRemove(group,value),false) : wlAdd(group,value); },
   };
   /* Where each watchlist rule leads in News: the same filter the rule matches on. Chokepoints and sectors have no News facet, so they search. */
@@ -160,8 +194,14 @@
       const [group,...rest]=b.dataset.wlFollow.split("|"), value=rest.join("|");
       const on=wlHas(group,value);
       b.setAttribute("aria-pressed",String(on));
-      const label=b.dataset.wlLabel || (b.dataset.wlLabel=b.textContent.replace(/^(?:Following|Follow)\s+/,""));
-      b.textContent=(on?"Following ":"Follow ")+label;
+      const label=b.dataset.wlLabel || (b.dataset.wlLabel=b.textContent.replace(/^(?:Following\s*\u2713?|Follow)\s+/,""));
+      b.textContent=(on?"Following \u2713 ":"Follow ")+label;
+    }
+    /* The compact menu says how many of its rules are on, so the follow state is visible while it is closed. */
+    for (const menu of document.querySelectorAll(".rd-fmenu")) {
+      const n=menu.querySelectorAll('[data-wl-follow][aria-pressed="true"]').length;
+      const summary=menu.querySelector("[data-follow-summary]");
+      if (summary) summary.textContent=n?`Follow\u2026 (${n} followed \u2713)`:"Follow\u2026";
     }
   };
   document.addEventListener("click",event=>{
@@ -240,7 +280,9 @@
       const w=window.MenaWatchlist.get();
       const chips=window.MenaWatchlist.groups.filter(g=>w[g].length).map(g=>`<div class="wl-group"><span class="wl-group-name">${window.MenaWatchlist.labels[g]}</span>
         <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><a class="wl-open" href="${esc(wlFeedHref(g,v))}" title="Open in News" aria-label="${esc("Open "+window.MenaWatchlist.label(g,v)+" in News")}">${esc(window.MenaWatchlist.label(g,v))}</a><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
-      const html=chips || '<p class="wl-empty">Add a country, theatre or keyword to see matching headlines here.</p>';
+      const searches=w.searches.length?`<div class="wl-group"><span class="wl-group-name">Saved search</span>
+        <ul class="wl-list">${w.searches.map(x=>`<li class="wl-chip"><a class="wl-open" href="${esc(window.MenaWatchlist.searchHref(x))}" title="Open in News" aria-label="${esc("Open saved search "+x.name+" in News")}">${esc(x.name)}</a><button type="button" class="wl-alert" data-wl-search-alert="${esc(x.name)}" aria-pressed="${x.alert}" title="${x.alert?"Alert on: matching stories are watchlist hits. Select to turn off.":"Alert off. Select to flag matching stories as watchlist hits."}">${x.alert?"Alert on":"Alert off"}</button><button type="button" class="wl-x" data-wl-search-remove="${esc(x.name)}" aria-label="${esc("Remove saved search "+x.name)}">✕</button></li>`).join("")}</ul></div>`:"";
+      const html=(chips+searches) || '<p class="wl-empty">Add a country, theatre or keyword to see matching headlines here.</p>';
       const box=manager.querySelector("#wlChips");
       if (box.innerHTML!==html) box.innerHTML=html;
     }
@@ -264,6 +306,10 @@
       input.focus();
     });
     manager.addEventListener("click",event=>{
+      const alertBtn=event.target.closest("[data-wl-search-alert]");
+      if (alertBtn) { const name=alertBtn.dataset.wlSearchAlert; const on=alertBtn.getAttribute("aria-pressed")!=="true"; window.MenaWatchlist.setSearchAlert(name,on); wlMsg(`Alert ${on?"on":"off"} for ${name}.`); return; }
+      const dropSearch=event.target.closest("[data-wl-search-remove]");
+      if (dropSearch) { window.MenaWatchlist.removeSearch(dropSearch.dataset.wlSearchRemove); wlMsg(`Removed saved search ${dropSearch.dataset.wlSearchRemove}.`); manager.querySelector("#wlInput").focus(); return; }
       const button=event.target.closest("[data-wl-remove]");
       if (!button) return;
       const [group,...rest]=button.dataset.wlRemove.split("|"), value=rest.join("|");

@@ -159,10 +159,13 @@
       if (out.length) rows.push(["Also in the terminal", out.join(" ")]);
       const f = links.follow || {};
       const btn = (group, value, label) => `<button type="button" class="rd-pill rd-follow" data-wl-follow="${esc(group + "|" + value)}" aria-pressed="false">${esc(label)}</button>`;
-      const buttons = [];
-      if (f.theatre && tname) buttons.push(btn("theatres", f.theatre, "Follow " + tname));
-      for (const id of (f.countries || []).filter((c) => names && names.country && names.country(c)).slice(0, 3)) buttons.push(btn("countries", id, "Follow " + names.country(id)));
-      for (const e of (f.entities || []).slice(0, 2)) buttons.push(btn("keywords", e, "Follow " + e));
+      /* The theatre is the primary follow; countries and entities sit behind one compact "Follow..." menu. */
+      const primary = f.theatre && tname ? btn("theatres", f.theatre, "Follow " + tname) : "";
+      const more = [];
+      for (const id of (f.countries || []).filter((c) => names && names.country && names.country(c)).slice(0, 3)) more.push(btn("countries", id, "Follow " + names.country(id)));
+      for (const e of (f.entities || []).slice(0, 2)) more.push(btn("keywords", e, "Follow " + e));
+      const menu = more.length ? `<details class="rd-fmenu"><summary class="rd-pill" data-follow-summary>Follow\u2026</summary><div class="rd-fmenu-body">${more.join(" ")}</div></details>` : "";
+      const buttons = [primary, menu].filter(Boolean);
       if (buttons.length) rows.push(["Follow", buttons.join(" ") + ' <a class="rd-sub" href="#following">Watchlist</a>']);
     }
     const dl = rows.length ? `<dl class="rd-facts rd-impact">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";

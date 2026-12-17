@@ -228,6 +228,42 @@ tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, tran
 .rd-impact a.rd-pill, .rd-impact button.rd-pill { text-decoration: none; }
 .rd-impact button.rd-follow { cursor: pointer; font: inherit; color: inherit; background: none; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 10px; min-block-size: 28px; }
 .rd-impact button.rd-follow[aria-pressed="true"] { border-color: var(--data, #2b7c87); color: var(--data, #2b7c87); font-weight: 600; }
+.rd-fmenu { display: inline-block; vertical-align: top; }
+.rd-fmenu > summary { cursor: pointer; list-style: none; display: inline-block; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 10px; min-block-size: 28px; line-height: 22px; }
+.rd-fmenu > summary::-webkit-details-marker { display: none; }
+.rd-fmenu[open] > summary { border-color: var(--data, #2b7c87); }
+.rd-fmenu-body { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px 2px; }
 .wl-chip .wl-open { color: inherit; text-decoration: none; }
 .wl-chip .wl-open:is(:hover, :focus-visible) { text-decoration: underline; }
 .chg-row.chg-focus { outline: 2px solid var(--data, #2b7c87); outline-offset: 2px; }
+
+/* ---------- triage, selection, saved searches (Phase 6) ---------- */
+.sc { scroll-margin-block: 72px; }
+.sc[aria-current="true"] { background: var(--panel2); outline: 2px solid var(--data); outline-offset: -2px; }
+.sc[aria-current="true"] .sc-act { opacity: 1; }
+.sc-title:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; border-radius: 3px; }
+.sl-head .sl-unread { margin-inline-start: auto; color: var(--data); font-weight: 600; }
+.sl-head .sl-unread:empty { display: none; }
+#wireRegions .rail-unread { flex: none; font: 600 12px/1 var(--font-data); font-style: normal; min-inline-size: 18px; padding: 3px 5px; border-radius: 999px; text-align: center; background: color-mix(in srgb, var(--data) 18%, var(--panel)); color: var(--data); }
+.nav-count-quiet { background: color-mix(in srgb, var(--data) 85%, #000); color: #fff; margin-inline-start: 4px; }
+#nMarkRead { min-block-size: 34px; font-size: 14px; }
+#nMarkRead:disabled { opacity: .5; cursor: default; }
+.news-searches { position: relative; }
+.news-searches > summary { list-style: none; cursor: pointer; font-size: 14px; min-block-size: 34px; display: inline-flex; align-items: center; }
+.news-searches > summary::-webkit-details-marker { display: none; }
+.news-searches-panel { position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + 4px); z-index: 30; inline-size: min(380px, 92vw); padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); display: grid; gap: 10px; }
+.news-searches-panel form { display: grid; gap: 6px; }
+.news-searches-panel label { font-size: 14px; color: var(--mute); }
+.news-searches-panel label.news-check { color: var(--ink); display: flex; gap: 8px; align-items: flex-start; }
+.news-searches-panel input[type=text] { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 6px; padding: 4px 10px; min-block-size: 34px; font: 400 14px var(--font-reading); }
+#nSearchMsg { margin: 0; min-block-size: 1.2em; font-size: 14px; color: var(--mute); }
+#nSearchList { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; max-block-size: 260px; overflow: auto; }
+#nSearchList li { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+#nSearchList .news-search-open { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; color: var(--data); }
+#nSearchList .news-search-open[aria-current] { font-weight: 650; }
+#nSearchList button { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 999px; padding: 2px 10px; min-block-size: 28px; font: 500 14px var(--font-reading); cursor: pointer; }
+#nSearchList button[aria-pressed="true"] { border-color: var(--data); color: var(--data); font-weight: 600; }
+@media (max-width: 760px) {
+  #nMarkRead { grid-column: 1 / 3; grid-row: 3; }
+  .news-searches { grid-column: 3; grid-row: 3; }
+}
