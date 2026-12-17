@@ -574,7 +574,7 @@ checks via Playwright tracing within budget; `check_inline_scripts.py` shows `in
 ## 6. Checklist
 
 - [x] Phase 1: Extract the News module and unify state (URL-backed filters, no visible change)
-- [ ] Phase 2: Data model, taxonomy and slim news.json (backend)
+- [x] Phase 2: Data model, taxonomy and slim news.json (backend)
 - [ ] Phase 3: New story card, list layout and command bar
 - [ ] Phase 4: One Story reader (drawer + event page + compare)
 - [ ] Phase 5: Cross-tab connectivity (Map, Markets, Analysis, Situation, TV, Following, Changes)
@@ -619,3 +619,52 @@ Deviations and left for later phases
 - The old Today `renderTopNews` is still only called from the data paths; no Today behaviour changed.
 - `parseNewsRoute` validates `country` with a loose id pattern and upper-cases it; a mode in the URL is not persisted to localStorage.
 - Not done (belongs later): `#wires/story/<eventId>` (Phase 4), reducing the control count (Phase 3), `menaRead` cap (Phase 6).
+
+### 2026-12-17 · Phase 2 · Taxonomy, story index and slim news.json (commits abedc3b, f319586 and the front-end commit after it)
+
+What changed
+- `data/taxonomy.json` is the one table of theatre and storyline names (plus map target, area, TV scope, scenario set). `taxonomy.js` is
+  generated from it by `scripts/sync_taxonomy.py` (tests fail when stale). The map table `T`, rail, card, drawer, TV scopes, storyline
+  headers, Situation scope names, Following, Today strip, volume labels, briefings area and the Atom feed all read it. The card and
+  drawer now use the event's theatre (ranked) instead of the lead report's.
+- `scripts/news_index.py`: per-event `impact` {theatre, geo, markets, scenarios, countries, entities, tv}, milestone `timeline[]`
+  (kind first/official/correction/number-change/confirmation/update, delta text), `evidence.label`, `primaryRecords`, `arabicCount`;
+  called from `build_events`, so feed.json events carry them too. Keyword rules moved to `data/impact-rules.json`, read by the collector
+  and `implications.js` (shared parity fixture, tested in Python and Node). `story_summaries.attach` writes `events[].summary`
+  (reviewed > publisher > article > preview). `data/primary-records.json` replaces `PRIMARY_RECORDS`.
+- `data/news.json` (slim index): 166,612 bytes (43 KB gzipped), 60 events, 164 reports. Generated from the current feed.json with
+  `python3 scripts/news_index.py`. `refresh-headlines.yml` adds it to the commit list and its trigger paths; `check_staleness.py`
+  checks it once it exists (a missing file is not stale, so main does not alarm before the first publish).
+- Front end: `news-index.js` loads news.json via `menaSiteJson` and decorates ranked events; absent or invalid, the page runs on
+  feed.json exactly as before. `story-summary.js` reads the index first, then summaries.json. The allorigins relay path
+  (`loadPublisherWire`, `PUBLISHER_FEEDS`) is deleted from the page.
+- Fix found on the way: a headline such as "..., Multiple Casualties Reported" no longer yields a bogus speaker in `evidence`.
+
+Tests
+- Before: node 48 (tests/*.test.mjs + storylines), pytest 382, inline ok; smokes: notes_smoke and risk_smoke failing (known).
+- After: node 58, pytest 408 (new `test_taxonomy.py`, `test_news_index.py`, additions to `test_fetch_feeds.py`, `test_check_staleness.py`),
+  inline ok. New node tests `impact_rules.test.mjs`, `news_index.test.mjs`, extended `story_summary.test.mjs` (added to tests.yml).
+  Smokes: all pass except notes_smoke and risk_smoke. notes_smoke fails on the same assertion (`data.context.length<=60000`),
+  unchanged by this phase. `news_reader_smoke` now feeds its two publisher rows as ordinary wire rows and asserts no allorigins request.
+- Playwright (1440, real data, news.json served): card pill, rail, drawer ("... context"), storyline header, map info box and TV
+  scope label all read "Red Sea and the Houthis" for the Red Sea tanker story (previously "Horn of Africa" on the card and drawer);
+  Hormuz TV scope reads "Strait of Hormuz"; zero requests to allorigins; no page errors.
+
+Deviations and open points
+- Summary coverage is 48/60 events (80%) on the current sample, below the 85% target. The 12 misses are single Google News reports
+  whose publisher pages return no description (fetches blocked or paywalled); no deterministic text exists for them. The cache
+  retries every 12 hours, so the live ratio can rise. The test asserts >= 75%.
+- news.json omits non-event reports (Headlines mode still needs feed.json); `Headlines` reads feed.json until Phase 3 decides.
+- `evidence.label` and impact on the committed news.json come from the stored feed.json (older evidence logic): the "Multiple
+  Casualties" speaker label persists there until the next collector run.
+- `map.js` still uses allorigins for ADS-B flight data on the Map tab (not the News path); not touched. `event_monitor.py` keeps its
+  own two theatre labels. number-change only reports a figure above every earlier one, because outlets quote differing tolls.
+- Open item for Phase 5 (reported by the coordinator): CI pull_request runs of `signals_smoke` fail at tests/signals_smoke.mjs:68
+  (1 !== 2 rows after clicking the News "Open sources" link) about two runs in three; push runs and local runs pass. Phase 2 does
+  not touch that path (it passes locally here). Phase 5 changes the News and Open sources link and should make that wait
+  deterministic.
+
+Notes for Phase 3
+- Cards can read `ranked.impact`, `ranked.summary`, `ranked.evidence.label`, `ranked.timeline[].kind/delta`, `ranked.primaryRecords`,
+  `ranked.arabicCount` today (via `MenaNewsIndex.decorate`); `ranked.impact.geo` gives the map link and `impact.tv` the TV scope.
+- Use `MenaTaxonomy.name/short` for any new theatre text; do not add name tables.
