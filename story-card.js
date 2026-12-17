@@ -109,7 +109,7 @@
 
   function actionsHtml(m) {
     const star = `<button type="button" class="sc-save" data-save="${m.idx >= 0 && m.idx != null ? Number(m.idx) : -1}" data-wire-url="${esc(m.url || "")}" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "Remove from saved" : "Save story"}" title="${m.saved ? "Remove from saved" : "Save story"}">${m.saved ? "\u2605" : "\u2606"}</button>`;
-    const quick = m.idx >= 0 && m.idx != null && link(m.href) ? `<button type="button" class="sc-act-btn wire-coverage" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.url || "")}" aria-label="${esc("Quick read: " + m.title)}">Quick read</button>` : "";
+    const quick = link(m.href) ? `<a class="sc-act-btn sc-read" href="${esc(link(m.href))}" data-wire-url="${esc(m.url || "")}" aria-label="${esc("Read story: " + m.title)}">Read story</a>` : "";
     const orig = /^https:\/\//i.test(m.url || "") ? `<a class="sc-act-btn publisher-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" data-wire-url="${esc(m.url)}" aria-label="${esc((m.lead || "Publisher") + ": " + m.title + " (opens in new tab)")}">Original<span aria-hidden="true"> \u2197</span></a>` : "";
     const ask = `<button type="button" class="sc-act-btn" data-askabout="${esc(m.title)}" data-asksum="${esc(m.summary && m.summary.text ? m.summary.text : m.title)}" aria-label="${esc("Ask AI about: " + m.title)}">Ask AI</button>`;
     return `<div class="sc-act">${quick}${orig}${ask}${star}</div>`;

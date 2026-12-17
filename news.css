@@ -87,9 +87,10 @@ html.term .view .sc.read a.sc-title:not(.btn):not(.more), .sc.read .sc-title { c
 .sc-by::after { content: " \00b7"; font-weight: 400; }
 .sc-also { margin: 0; color: var(--mute); max-inline-size: 76ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-also span { font-weight: 600; }
-.sc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-block-size: 24px; }
+.sc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; min-block-size: 24px; }
 .sc-chips, .sc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; }
-html.term .view .sc a.sc-chip:not(.btn):not(.more), .sc-chip { display: inline-flex; align-items: center; color: var(--mute); font: 500 14px/1.3 var(--font-reading); text-decoration: none; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
+.sc-chips { flex: 1 1 14rem; }
+html.term .view .sc a.sc-chip:not(.btn):not(.more), .sc-chip { display: inline-flex; align-items: center; color: var(--mute); font: 500 14px/1.3 var(--font-reading); text-decoration: none; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; max-inline-size: 100%; }
 html.term .view .sc a.sc-chip:not(.btn):not(.more):is(:hover, :focus-visible) { color: var(--data); border-color: var(--data); }
 .sc-chip.sc-theatre { color: var(--ink); }
 .sc-chip.sc-watch { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 60%, transparent); }
@@ -185,14 +186,16 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
   .sc-side .sc-src-row { display: none; }
   .sc-side .sc-spark { display: none; }
   .sc-foot { order: 6; }
-  .sc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 90%, transparent); }
-  .sc-chips::-webkit-scrollbar { display: none; }
+  /* One row of whole chips: a chip that does not fit wraps below the clip and is hidden, never cut mid-word. */
+  .sc-foot { flex-wrap: nowrap; }
+  .sc-chips { flex: 1 1 0; flex-wrap: wrap; max-block-size: 26px; overflow: hidden; row-gap: 8px; }
+  .sc-chips .sc-chip { flex: none; white-space: nowrap; max-inline-size: 100%; }
   .sc-chips .sc-chip:nth-child(n+5) { display: none; }
-  .sc-chips .sc-chip { flex: none; }
   .sc-ind { display: none; }
   .sc-foot { gap: 4px; }
   .sc-act { opacity: 1; }
-  .sc-act .sc-act-btn:not(.wire-coverage) { display: none; }
+  .sc-act .sc-act-btn:not(.sc-read) { display: none; }
+  html.term .view .sc a.sc-read.sc-act-btn:not(.btn):not(.more) { color: var(--data); border: 1px solid color-mix(in srgb, var(--data) 55%, transparent); white-space: nowrap; }
   .sc-act-btn, .sc-save { min-block-size: 32px; min-inline-size: 34px; justify-content: center; }
   .sc-wire { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
   .sc-wire .sc-body { display: flex; grid-column: 1; grid-row: 1; }
