@@ -254,11 +254,14 @@
 
     /* ---------- routing ---------- */
     /* Called by route() when the News view is shown, and on back and forward: the URL is the state. */
-    function enter({ position = null } = {}) {
+    function enter({ position = null, staying = false } = {}) {
       const parsed = NS.parseNewsRoute(location.hash);
       if (!parsed) return;
+      // Opening or closing the story reader changes the address, not the list: leave the list (and its scroll) alone.
+      const sameList = staying && parsed.mode === routeMode && NS.same(parsed.state, state) && feed.children.length > 0;
       state = parsed.state;
       routeMode = parsed.mode;
+      if (sameList) return;
       if (parsed.mode) headline = parsed.mode === "wire";
       if (env.getNews().length) render({ reset: !position }); else syncFilters();
     }
@@ -359,7 +362,9 @@
       return hash();
     }
 
-    return { render, enter, patchRow, moveFocus, setFilters, hash, state: () => ({ ...state }), mode: () => headline ? "wire" : "stories" };
+    /* The address that opens a story over the current list, keeping the filters so Back and Esc return to the same list. */
+    const storyHref = key => NS.serialiseNewsRoute(state, { mode: routeMode, story: key });
+    return { render, enter, patchRow, storyHref, moveFocus, setFilters, hash, state: () => ({ ...state }), mode: () => headline ? "wire" : "stories" };
   }
 
   window.MenaNewsView = { create };

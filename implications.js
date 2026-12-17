@@ -312,7 +312,7 @@
       rows.push(row("Next trigger", `<div>${one(first)}</div>${compact ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
     } else rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
 
-    const table = compact ? "" : consequenceTable(m, th);
+    const table = compact ? "" : consequenceTable(m, th, fold);
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
@@ -322,7 +322,7 @@
 
   /* The event against the standing assessment: each affected issue, what a reader needs to know about it now, and
      what would justify changing the assessment. "No assessment change" is a valid outcome and is said plainly. */
-  function consequenceTable(m, theatreLabel) {
+  function consequenceTable(m, theatreLabel, fold = false) {
     const rows = [];
     const specific = m.indicatorsSpecific !== false;
     for (const i of (specific ? m.indicators || [] : [])) {
@@ -343,8 +343,10 @@
     const verdict = touched
       ? `<p class="impl-verdict" data-change="watch"><strong>Assessment:</strong> under review. This event touches ${touched === 1 ? "one standing indicator or signpost" : "standing indicators or signposts"}; the assessment changes only if the right-hand column is met.</p>`
       : `<p class="impl-verdict" data-change="none"><strong>Assessment:</strong> no change. This event does not meet any scenario indicator or signpost on its own.</p>`;
-    return `${verdict}<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
+    const body = `<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
       rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    // In the story reader the verdict stays in view and the issue-by-issue table folds: it is the audit trail, not the headline.
+    return fold ? `${verdict}<details class="impl-more impl-issues"><summary>Issue by issue: what would change the assessment (${rows.length})</summary>${body}</details>` : verdict + body;
   }
 
   async function fill(el, input, opts) {

@@ -5,6 +5,7 @@
      #wires/stories | #wires/wire            an explicit mode
      #wires/saved                            the saved triage
      #wires?theatre=hormuz&topic=Energy&country=IR&q=tanker&triage=unread&src=wire&noagg=1&primary=1&multi=1
+     #wires/story/<eventId or encoded report url>[?filters]   the Story reader over the list; the filters keep the list in place
    Triage (signal, all, tier1, unread, saved) is a filter and never a mode. */
 (function (root, factory) {
   const api = factory();
@@ -56,14 +57,18 @@
     state.hideAgg = params.get("noagg") === "1";
     state.primaryOnly = params.get("primary") === "1";
     state.multi = params.get("multi") === "1";
-    let mode = null;
+    let mode = null, story = null;
     if (path[1] === "saved") state.triage = "saved";
     else if (MODES.includes(path[1])) mode = path[1];
-    return { state, mode };
+    else if (path[1] === "story" && path[2]) {
+      try { story = decodeURIComponent(path[2]).slice(0, 2000); } catch { story = null; }
+      if (MODES.includes(params.get("mode"))) mode = params.get("mode");
+    }
+    return { state, mode, story };
   }
 
   /* The inverse of parseNewsRoute. Defaults are left out, so the default state is exactly "#wires". */
-  function serialiseNewsRoute(state, { mode = null } = {}) {
+  function serialiseNewsRoute(state, { mode = null, story = null } = {}) {
     const s = clone(state);
     const params = new URLSearchParams();
     if (s.theatre !== "all") params.set("theatre", s.theatre);
@@ -75,7 +80,11 @@
     if (s.hideAgg) params.set("noagg", "1");
     if (s.primaryOnly) params.set("primary", "1");
     if (s.multi) params.set("multi", "1");
-    const path = s.triage === "saved" ? "/saved" : MODES.includes(mode) ? "/" + mode : "";
+    if (story) {
+      if (s.triage === "saved") params.set("triage", "saved");
+      if (MODES.includes(mode)) params.set("mode", mode);
+    }
+    const path = story ? "/story/" + encodeURIComponent(story) : s.triage === "saved" ? "/saved" : MODES.includes(mode) ? "/" + mode : "";
     const query = params.toString();
     return "#wires" + path + (query ? "?" + query : "");
   }

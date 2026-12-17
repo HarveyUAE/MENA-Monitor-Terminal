@@ -7,7 +7,7 @@
     redsea: {name:window.MenaTaxonomy.name("redsea"), detail:"Shipping incidents, disruption and rerouting."},
     sanctions: {name:"Gulf sanctions", detail:"Designations and restrictions affecting the Gulf."},
   };
-  const eventLink = /^#event\/(?:situation\/[a-f0-9]{20}|wire\/https%3A%2F%2F[^/]{1,5990})$/i;
+  const eventLink = /^#(?:event\/(?:situation\/[a-f0-9]{20}|wire\/https%3A%2F%2F[^/]{1,5990})|wires\/story\/[A-Za-z0-9%._~-]{1,5990}(?:\?[A-Za-z0-9%._~=&,-]{0,300})?)$/i;
   const clock = new Intl.DateTimeFormat("en-GB", {
     day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai",
   });

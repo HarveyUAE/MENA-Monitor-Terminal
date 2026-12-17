@@ -126,6 +126,10 @@
         if(previous.view==="event")back=previous.back;
         else if(Object.hasOwn(routeLabels,previous.view))back={hash:previous.hash||"#overview",label:routeLabels[previous.view]};
       }
+      /* A story opened from the News list: remember the list entry so closing the reader goes Back to it. */
+      if(viewName==="wires" && hash.startsWith("#wires/story/") && previous?.view==="wires" && !previous.hash?.startsWith("#wires/story/")) {
+        back={hash:previous.hash,label:"News"};
+      }
       if(viewName==="markets" && hash.startsWith("#markets/chart/") && previous?.view==="event") {
         back={hash:previous.hash,label:"Coverage"};
       }
@@ -149,6 +153,7 @@
 
   function sourceReturn(){return current?.view==="signals"?current.back:null}
   function coverageReturn(){return current?.view==="event"?current.back:null}
+  function storyReturn(){return current?.view==="wires" && current.hash?.startsWith("#wires/story/")?current.back:null}
   function isChartReturn(href){return current?.view==="markets" && current.back?.label==="Coverage" && current.back.hash===href}
   function replaceCurrent(hash){
     if(current)current={...current,hash};
@@ -189,5 +194,5 @@
     return pending;
   }
 
-  window.MenaTerminalFlow={enter,restore,sourceReturn,coverageReturn,isChartReturn,replaceCurrent,pushRoute,replaceCoverage,updateList,json};
+  window.MenaTerminalFlow={enter,restore,sourceReturn,coverageReturn,storyReturn,isChartReturn,replaceCurrent,pushRoute,replaceCoverage,updateList,json};
 })();
