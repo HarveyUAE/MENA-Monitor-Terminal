@@ -1,0 +1,157 @@
+/* Story card: one renderer for a story (a cluster of reports about one development) wherever the terminal lists one:
+ * News Stories and Wire, the Today headline panels and the Today event table.
+ *
+ * Input is a plain model (see model fields below), so the markup can be tested in node and every surface shows the same
+ * facts for the same story. The page builds the model from a cluster (index.html, storyModel); nothing here reads globals
+ * except the optional MenaTaxonomy. Every dynamic value goes through esc(); links must be "#route" or https.
+ *
+ * model: {key, eventId, idx, title, url, href, theatre:{id,name}, topic, sev (0-5), summary:{text,by,kind}|null,
+ *   evidence:{status,tip,official,newsrooms,outlets,independent,partisanOnly}|null, reports, outlets (names), independent,
+ *   time (ISO), first (ISO), updated (bool), spark:[n...], chips:[{text,href,kind,title}], also:[outlet names], alsoMore,
+ *   read, isNew, saved, watch, lead (label of the lead outlet), leadUrl}
+ * opts: {variant: "lead" | "row" | "wire" | "compact", cls, attrs, tail, detail, titleClass, now (ms)}
+ * Output: window.MenaStoryCard = {render, evidenceShort, severityLabel, sparkline, fmtAge}. Also exported for node tests. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MenaStoryCard = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const link = (u) => { const s = String(u || ""); return /^#[\w\-./?=&%:,~]*$/.test(s) || /^https:\/\//i.test(s) ? s : ""; };
+  const SEV = ["", "Routine", "Notable", "Significant", "Serious", "Critical"];
+  const severityLabel = (n) => SEV[Math.max(0, Math.min(5, Number(n) || 0))] || "";
+
+  /* "12m", "3h", "2d" as the rest of the terminal writes ages; a date beyond two days. */
+  function fmtAge(iso, now = Date.now()) {
+    const t = Date.parse(iso || "");
+    if (!Number.isFinite(t)) return "";
+    const m = (now - t) / 6e4;
+    if (m < 1) return "now";
+    if (m < 60) return Math.round(m) + "m";
+    if (m < 2880) return Math.round(m / 60) + "h";
+    return new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  }
+
+  /* The evidence chip is the collector's computed status in few words. Never a grade, never invented. */
+  function evidenceShort(ev, n) {
+    const k = Number(n) || 1;
+    if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "1 report", status: "" };
+    const rooms = Number(ev.newsrooms) || 0;
+    switch (ev.status) {
+      case "confirmed":
+        if (ev.official) return { text: "Official record", status: "confirmed" };
+        return { text: rooms > 1 ? "Confirmed by " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
+      case "attributed": return { text: "Attributed, unconfirmed", status: "attributed" };
+      case "claimed": return { text: ev.partisanOnly ? "Partisan or state only" : "Claimed, unconfirmed", status: "claimed" };
+      default: return { text: rooms > 1 || k > 1 ? "Reported, not confirmed" : "Single source", status: "reported" };
+    }
+  }
+
+  /* A few bars: reports per time bucket from first to latest report. aria-hidden; the numbers are in the title. */
+  function sparkline(buckets, title) {
+    const b = (buckets || []).map((n) => Math.max(0, Number(n) || 0));
+    const max = Math.max(...b, 0);
+    if (b.length < 3 || max < 1 || b.reduce((a, c) => a + c, 0) < 3) return "";
+    const w = 4, gap = 1, h = 14;
+    if (b.filter((n) => n > 0).length < 2) return "";
+    const bars = b.map((n, i) => {
+      const bh = n ? Math.max(3, Math.round((n / max) * h)) : 1;
+      return `<rect${n ? "" : ' class="z"'} x="${i * (w + gap)}" y="${h - bh}" width="${w}" height="${bh}" rx="1"/>`;
+    }).join("");
+    return `<svg class="sc-spark" width="${b.length * (w + gap) - gap}" height="${h}" viewBox="0 0 ${b.length * (w + gap) - gap} ${h}" role="img" aria-label="${esc(title || "Reports over time")}"><title>${esc(title || "Reports over time")}</title>${bars}</svg>`;
+  }
+
+  function chipHtml(c) {
+    const cls = `sc-chip${c.kind ? " sc-" + esc(c.kind) : ""}`;
+    const href = link(c.href);
+    const title = c.title ? ` title="${esc(c.title)}"` : "";
+    return href ? `<a class="${cls}" href="${esc(href)}"${title}>${esc(c.text)}</a>` : `<span class="${cls}"${title}>${esc(c.text)}</span>`;
+  }
+
+  function titleHtml(m, o) {
+    const cls = `sc-title${o.titleClass ? " " + esc(o.titleClass) : ""}`;
+    const href = link(m.href);
+    if (href) return `<a class="${cls}" href="${esc(href)}" data-wire-url="${esc(m.url || "")}" dir="auto">${esc(m.title)}</a>`;
+    if (m.idx >= 0 && m.idx != null) return `<button class="${cls}" type="button" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.url || "")}" dir="auto">${esc(m.title)}</button>`;
+    return `<span class="${cls}" dir="auto">${esc(m.title)}</span>`;
+  }
+
+  function sevHtml(m) {
+    const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
+    const name = sev ? `Severity ${sev} of 5, ${SEV[sev]}` : "Severity not rated";
+    const text = sev >= 3 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev])}</span>` : "";
+    return `<span class="sc-sev" title="${esc(name + " (rule-based on the headline)")}"><span class="sr">${esc(name)}</span>${text}</span>`;
+  }
+
+  function timeHtml(m, now) {
+    if (!m.time) return "";
+    const age = fmtAge(m.time, now);
+    const label = (m.updated ? "Updated " : "First reported ") + age;
+    return `<time class="sc-time" datetime="${esc(m.time)}" title="${esc(label + (m.first && m.first !== m.time ? " · first reported " + fmtAge(m.first, now) : ""))}">${esc(age)}</time>`;
+  }
+
+  function evidenceHtml(m) {
+    const e = evidenceShort(m.evidence, m.reports);
+    const tip = m.evidence && m.evidence.tip ? m.evidence.tip : "How many reports carry this story. No independent confirmation is computed for it.";
+    return `<span class="ev-chip sc-ev${e.status ? " ev-" + e.status : ""}" title="${esc(tip)}">${esc(e.text)}</span>`;
+  }
+
+  function sourcesHtml(m) {
+    const n = (m.outlets || []).length;
+    if (!n) return "";
+    const ind = Number(m.independent) || 0;
+    const text = n + (n === 1 ? " outlet" : " outlets");
+    const more = ind > 1 && ind < n ? `<span class="sc-ind">, ${ind} independent</span>` : "";
+    return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${esc(text)}${more}</span>`;
+  }
+
+  function actionsHtml(m) {
+    const star = `<button type="button" class="sc-save" data-save="${m.idx >= 0 && m.idx != null ? Number(m.idx) : -1}" data-wire-url="${esc(m.url || "")}" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "Remove from saved" : "Save story"}" title="${m.saved ? "Remove from saved" : "Save story"}">${m.saved ? "\u2605" : "\u2606"}</button>`;
+    const quick = m.idx >= 0 && m.idx != null && link(m.href) ? `<button type="button" class="sc-act-btn wire-coverage" data-rd="n:${Number(m.idx)}" data-wire-url="${esc(m.url || "")}" aria-label="${esc("Quick read: " + m.title)}">Quick read</button>` : "";
+    const orig = /^https:\/\//i.test(m.url || "") ? `<a class="sc-act-btn publisher-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" data-wire-url="${esc(m.url)}" aria-label="${esc((m.lead || "Publisher") + ": " + m.title + " (opens in new tab)")}">Original<span aria-hidden="true"> \u2197</span></a>` : "";
+    const ask = `<button type="button" class="sc-act-btn" data-askabout="${esc(m.title)}" data-asksum="${esc(m.summary && m.summary.text ? m.summary.text : m.title)}" aria-label="${esc("Ask AI about: " + m.title)}">Ask AI</button>`;
+    return `<div class="sc-act">${quick}${orig}${ask}${star}</div>`;
+  }
+
+  function summaryHtml(m) {
+    const s = m.summary;
+    if (!s || !s.text) return "";
+    const by = s.by ? `<span class="sc-by">${esc(s.by)}</span>` : "";
+    return `<p class="sc-sum" dir="auto"${s.claimId ? ` data-claim-id="${esc(s.claimId)}"` : ""}>${by}${by ? " " : ""}${esc(s.text)}</p>`;
+  }
+
+  function alsoHtml(m) {
+    const names = m.also || [];
+    if (!names.length) return "";
+    const more = Number(m.alsoMore) > 0 ? ` +${Number(m.alsoMore)}` : "";
+    return `<p class="sc-also"><span>Also</span> ${names.map(esc).join(", ")}${more}</p>`;
+  }
+
+  function render(m, o = {}) {
+    const variant = ["lead", "row", "wire", "compact"].includes(o.variant) ? o.variant : "row";
+    const now = o.now || Date.now();
+    const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
+    const cls = ["sc", "sc-" + variant, "sev" + sev, m.read ? "read" : "", m.isNew ? "new" : "", m.watch ? "hit" : "", o.cls || ""].filter(Boolean).join(" ");
+    const attrs = `data-news-key="${esc(m.key)}"${m.eventId ? ` data-event-id="${esc(m.eventId)}"` : ""} data-sev="${sev}"${o.attrs ? " " + o.attrs : ""}`;
+    const chips = (m.chips || []).map(chipHtml).join("");
+    const newDot = m.isNew && !m.read ? `<span class="sc-new" title="Reported since your last visit">New</span>` : "";
+    const watch = m.watch ? `<span class="sc-chip sc-watch" title="Matches your watchlist">Watchlist</span>` : "";
+    if (variant === "compact") {
+      const outlet = o.showOutlet && m.lead ? `<span class="sc-lead-outlet">${esc(m.lead)}</span>` : "";
+      const meta = [timeHtml(m, now), outlet, m.theatre && (m.theatre.short || m.theatre.name) ? `<span class="sc-th">${esc(m.theatre.short || m.theatre.name)}</span>` : "", m.evidence ? evidenceHtml(m) : (m.reports > 1 ? `<span class="sc-src">${m.reports} reports</span>` : ""), watch].filter(Boolean).join("");
+      return `<li class="${cls}" ${attrs}><span class="sc-h">${sevHtml(m)}${titleHtml(m, o)}</span><span class="sc-meta">${newDot}${meta}</span>${o.tail || ""}${o.detail || ""}</li>`;
+    }
+    if (variant === "wire") {
+      const names = (m.outlets || []).slice(0, 3).map(esc).join(" \u00b7 ");
+      const rest = (m.outlets || []).length - 3;
+      const outlets = names ? `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${names}${rest > 0 ? " +" + rest : ""}</span>` : "";
+      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div></div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
+    }
+    return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div></div>` +
+      `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;
+  }
+
+  return { render, evidenceShort, severityLabel, sparkline, fmtAge, link };
+});
