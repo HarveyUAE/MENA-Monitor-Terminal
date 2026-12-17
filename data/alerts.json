@@ -1,6 +1,59 @@
 {
- "generated": "2026-12-17T10:30:41Z",
+ "generated": "2026-12-17T10:45:45Z",
  "alerts": [
+  {
+   "key": "045957c00d",
+   "eventId": "045957c00d",
+   "title": "IRGC Pushes Myths About Mines in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-16T16:30:20Z",
+   "updated": "2026-12-17T10:42:35Z",
+   "url": "https://maritime-executive.com/article/irgc-pushes-myths-about-mines-in-the-strait-of-hormuz"
+  },
+  {
+   "key": "d9cc7c2077",
+   "eventId": "d9cc7c2077",
+   "title": "Human Rights Watch Says Apparent Ethiopian Drone Strike Killed 14 in Tigray",
+   "theatre": "horn",
+   "tag": "Conflict",
+   "countries": [
+    "ET"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T10:36:35Z",
+   "updated": "2026-12-17T10:36:35Z",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0tdHFJSzk0VDh6SXo3QzRjYVQ0bktPTUJoaVZOSjUwWkc1UEhZLTlCNURxWnJBZWY2aE9FZkZfaFlBcjA4Sy11V0I2ZWE2akw3SUxqc3B4MmMtam5acDBqXzFXQ1lLdDhHZmpTdDFSWGFpYWhWTklYTlhR?oc=5"
+  },
+  {
+   "key": "da39a2a7e8",
+   "eventId": "da39a2a7e8",
+   "title": "Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-16T20:03:19Z",
+   "updated": "2026-12-17T10:35:13Z",
+   "url": "https://www.jpost.com/middle-east/article-918474"
+  },
   {
    "key": "07c9f8b76c",
    "eventId": "07c9f8b76c",
@@ -35,26 +88,40 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-saudi-backed-government-forces-strike-taiz"
   },
   {
-   "key": "045957c00d",
-   "eventId": "045957c00d",
-   "title": "IRGC Pushes Myths About Mines in the Strait of Hormuz",
-   "theatre": "hormuz",
+   "key": "1422cb1df5",
+   "eventId": "1422cb1df5",
+   "title": "'Could not bear this civil war': Ex-Gaza hostage Rom Braslavski says he is leaving Israel",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "DJ",
-    "IR",
-    "GB",
-    "YE",
-    "SA",
-    "AE"
+    "IL",
+    "PS"
    ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-16T16:30:20Z",
-   "updated": "2026-12-17T10:17:40Z",
-   "url": "https://maritime-executive.com/article/irgc-pushes-myths-about-mines-in-the-strait-of-hormuz"
+   "first": "2026-12-17T10:20:05Z",
+   "updated": "2026-12-17T10:20:05Z",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE44c3hFSHlnNmNoazVXMTNkaDlEWWkxU0hoX0FOQXB0dEJMcFZIUUlFQ3RZeF84MjM1aV9JX3FBUE5qWGVvMC1MV1psZkpFY0llQnc?oc=5"
+  },
+  {
+   "key": "4970771e8d",
+   "eventId": "940ab214bb",
+   "title": "New Israel defense minister hails approval of new homes in West Bank settlements",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 2,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-17T09:30:58Z",
+   "updated": "2026-12-17T10:13:52Z",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQT0l5bUVEd3JZT3dRWHdNTURPRHJDZVR4UThxVy1qZXJmalJKSGxMaTVackRMeDU4c2RTdmRpaVlQQmxheUNSUDAwbFZPMERCd3h5cFRwWno0dkdnWkdMRUUxaEFGR3RBUEVIVFRDSG5MT0s1QmJzdFlqTFFvaXpyV0Uzb254cHlBdHFSVmoyeVF6SWluNUxNb1drdEpNeWtELVhNa0V5VDFlb2ZkcDFkaV9hZ0RVLV9mZi0yaGVEQ2F5SzlvTWFoUGxNY2RMaG9PTnhvTNIB2gFBVV95cUxPazFJZi1GeG41ZEtrNjJQSWowcEo4Y1NZbkJrUTFLWm9aOGJRX3RTNEgxLUI5SFlOZFRxQnMzM1pOelVHYTJOWDZWYVowOGM2RTRwQjExWjFzM2ZmVmJwUmlFb1doMTZkUzhEUDk3ZDBROWpmX2Z4SG1KNEV3UFNNU09FZzc4MU5TeV9EMkQ2Yi1FZVl5cWF6SGtCWkd0Q3E3Y2JBeWtPMlhUell4ZGc3YVk1d3BaV0k0TXFfQ2ZVYjFrT1d2SFlYM294X2RVa0g1dnlJTkFrV25sdw?oc=5"
   },
   {
    "key": "d02d8cb104",
@@ -70,6 +137,24 @@
    "first": "2026-12-17T10:03:18Z",
    "updated": "2026-12-17T10:03:18Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcjVFZG5BamtPLWNyOXBHbXprbTE2bV80NlNJUWxjd3lFOE5UMkNMRDNJNVEwUDlBZWlMaHd5aVFwTTNoM01lSjgzNWtYM3Z6S0lOYThtR2dBTjZ6Y1g1Zi1Qd2VDRUNURk5abG94ck5nM2d0VnJUUUpQRXFSa0FBdkdsS21SMkpmYWFaYmptSFdoNjk4TlZxX2E1UVpNVjhGLXd3eGxPeGh1NkpGTjRTZTNiZGhYZw?oc=5"
+  },
+  {
+   "key": "e8096c2a12",
+   "eventId": "e8096c2a12",
+   "title": "How Iran Uses Billions in Gold to Evade U.S. Sanctions",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-17T10:00:35Z",
+   "updated": "2026-12-17T10:00:35Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXd0dWlWWjV5YnZLRU9HY1JTRzhOLUlUR1V4VWlLQ1JhUzZZUk5VMTNCcnl4eXB6c1F1b2VYQ3pYQ0loMGdoVjBmSHlVemh3TlhBcmNYbkZQSzNrdU5lRGZORS1kLVJ1UHFZcjFnQUtVRG9obUUwOV9zYm5BNWh6WTBHNlRjaXF3S1VZUmdQYUtFelJKa1BVVjN3SDQxUQ?oc=5"
   },
   {
    "key": "286bd3afa9",
@@ -195,44 +280,6 @@
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRy11UGlEb2JpcDhfM2R0X2hKMmdfbkFuNzBKVXlUUmotZkMtS3NVQS1sU1lwZ05zNVI5b095cDBmQmh2N1NLTUdmdjhERnJ5RXNjQ2JrTnIwT3RTc0xvcVBFRjVCRHF5QmRndXBLTDJFVkV1NVR5RV90OEstc0tJX2NsaDZCSmtxS3pyRDVobmFzSmtEYW1WRGs0bU5oTHBXTzRKTWc1cnFVdTU0TEN1MlR4RWRYU25NdDNDdk9vdXNNWXM5UlZYblpJUFY?oc=5"
   },
   {
-   "key": "420b372408",
-   "eventId": "420b372408",
-   "title": "Saudi enemy will pay heavy price for crimes against Yemenis: Sanaa warns",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-17T08:53:43Z",
-   "updated": "2026-12-17T08:53:43Z",
-   "url": "https://en.irna.ir/news/86352484/Saudi-enemy-will-pay-heavy-price-for-crimes-against-Yemenis"
-  },
-  {
-   "key": "da39a2a7e8",
-   "eventId": "da39a2a7e8",
-   "title": "Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-16T20:03:19Z",
-   "updated": "2026-12-17T08:49:34Z",
-   "url": "https://www.jpost.com/middle-east/article-918474"
-  },
-  {
    "key": "d70025978f",
    "eventId": "d70025978f",
    "title": "Rising Hormuz attacks drive up oil shipping costs, reshape tanker trade",
@@ -269,6 +316,28 @@
    "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia"
   },
   {
+   "key": "5461c85195",
+   "eventId": "5461c85195",
+   "title": "Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "DJ",
+    "GB",
+    "YE",
+    "SA",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-16T17:29:11Z",
+   "updated": "2026-12-17T07:05:42Z",
+   "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/"
+  },
+  {
    "key": "f3ee47ad76",
    "eventId": "f3ee47ad76",
    "title": "Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade",
@@ -276,7 +345,6 @@
    "tag": "Shipping",
    "countries": [
     "IR",
-    "CN",
     "IL",
     "US"
    ],
@@ -333,9 +401,9 @@
    "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/17/houthis-attack-saudi-power-plant-israel-strikes-un-base-in-syria-and-fifa-delays-dubai-awards-event/"
   },
   {
-   "key": "9f9aaf720f",
-   "eventId": "9f9aaf720f",
-   "title": "Iran Broadens Tanker Attacks But Oil Flows Holding",
+   "key": "ae7a2e517d",
+   "eventId": "ae7a2e517d",
+   "title": "Iran Widens Tanker Attacks But Oil Flows Are Holding Strong",
    "theatre": "iran",
    "tag": "Shipping",
    "countries": [
@@ -345,9 +413,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-17T05:16:01Z",
+   "first": "2026-12-16T17:26:50Z",
    "updated": "2026-12-17T05:16:01Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-16/iran-broadens-tanker-attacks-but-oil-flows-are-holding-strong"
   },
   {
    "key": "ba0901ab58",
@@ -422,23 +490,6 @@
    "url": "https://gulfnews.com/world/mena/yemens-houthis-claim-saudi-strike-kills-15-mostly-children-1.500786390"
   },
   {
-   "key": "2acc498bca",
-   "eventId": "2acc498bca",
-   "title": "Iran broadens strikes on tankers",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-16T22:10:53Z",
-   "updated": "2026-12-16T22:10:53Z",
-   "url": "https://www.semafor.com/article/12/16/2026/iran-broadens-strikes-on-tankers"
-  },
-  {
    "key": "b6ef445619",
    "eventId": "b6ef445619",
    "title": "Israel says one of its artillery shells mistakenly hit a UN facility, and other Mideast news",
@@ -491,60 +542,6 @@
    "first": "2026-12-16T16:23:36Z",
    "updated": "2026-12-16T19:28:51Z",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOHZYVlpnMkhLWlRzcWZxN1JIZXJwZEZCcjZRNHZRYmo3T0RELVQxR1NWQzE1bUIzTDZvbERTVW45Mml3VDBjbTZ4WDhNVGNiMTdVNmJ0NHNKR0k0Tjd2UndaejVoN0lRQzUxWjFhZktCWURfLUJSRW5zWjFqbHVhZjJfVGF6RHQxWlpRd0FodWN1ekstYmpocGlXWDJOaDNYc1YwVWNTVVRLRFpHd1o5dVlTSGs1b3ltTE1aZTJn?oc=5"
-  },
-  {
-   "key": "83339916f8",
-   "eventId": "83339916f8",
-   "title": "Cairo condemns attack in Pakistan that killed 10 civilians and a soldier in Balochistan",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PK",
-    "EG",
-    "JO"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-16T16:24:34Z",
-   "updated": "2026-12-16T18:27:05Z",
-   "url": "https://dailynewsegypt.com/2026/12/16/cairo-condemns-attack-in-pakistan-that-killed-10-civilians-and-a-soldier-in-balochistan/"
-  },
-  {
-   "key": "7f829a017d",
-   "eventId": "7f829a017d",
-   "title": "Two Foreign Tankers Targeted by Drones in Iraqi Waters",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-16T17:57:02Z",
-   "updated": "2026-12-16T17:57:02Z",
-   "url": "https://yemenonline.info/middle-east/14876"
-  },
-  {
-   "key": "1f11e38cdd",
-   "eventId": "1f11e38cdd",
-   "title": "IDF dispatches troops to Syria to help evacuate wounded from strike on UN facility",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-16T15:55:54Z",
-   "updated": "2026-12-16T15:55:54Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNnA2TUV3b2xEYWQ4eWVwTGRjNFZkeWg5WURGb196NW5mdWJPb2hnR3lhSXpCeHh0RndVcFBzM3hvampHZUNlQlE3S2ctSlpzMGFzbEJkVmEwTzZDRmYwYUZ0aThSTW50dURNblFsRzhESzdERVB2bGhGcGE4TVI0UjF2TldvbG9wODlVVlRTRWZCaUJvTHRrNFZUd0otalVndi14SzRBR2FrenMwTGsxY0FPRmdfVnJNR0xWdF9VRUl4ZnRvNDRJ?oc=5"
   }
  ]
 }
