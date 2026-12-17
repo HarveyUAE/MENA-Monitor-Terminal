@@ -20,7 +20,7 @@
   const baseVoice = text => String(text ?? "")
     .replace(/\bDesk assessment by Claude from the cited sources\b/gi, "Automated assessment from cited sources")
     .replace(/\bdesk assessment\b/gi, m => (m[0] === "D" ? "Automated assessment" : "automated assessment"))
-    .replace(/\bDesk \(Claude\)/g, "Automated desk routine")
+    .replace(/\bDesk \(Claude\)/g, "Automated analysis")
     .replace(/\bdesk judg(e)?ment\b/gi, m => (m[0] === "D" ? "Automated judgment" : "automated judgment"));
 
   // Delegates to the shared window.MenaVoice (index.html) when present, so desk wording is rewritten once.

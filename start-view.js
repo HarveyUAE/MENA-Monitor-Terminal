@@ -36,7 +36,7 @@
       VIEWS.map(function (v) { return '<li><a href="' + v[2] + '" data-sv="' + esc(v[0]) + '"><b>' + esc(v[0]) + '</b><span>' + esc(v[1]) + '</span></a></li>'; }).join("") +
       '</ul><p class="sv-kicker">Saved views</p><div id="svSaved"></div><p class="sv-kicker">Quick country brief</p><div class="sv-chips">' +
       CHIPS.map(function (c) { return '<a href="#scorecards/' + c[1] + '" data-sv="' + esc(c[0]) + '">' + esc(c[0]) + '</a>'; }).join("") +
-      '</div><div class="sv-foot"><button type="button" class="btn sm" id="svArrange" title="Reorder, resize, add or remove the Today desk panels">Arrange panels</button><button type="button" class="btn sm" id="svKeep">Keep default view</button></div>';
+      '</div><div class="sv-foot"><button type="button" class="btn sm" id="svArrange" title="Reorder, resize, add or remove the Today panels">Arrange panels</button><button type="button" class="btn sm" id="svKeep">Keep default view</button></div>';
     document.body.appendChild(dlg);
     var refresh = function () { dlg.querySelector("#svSaved").innerHTML = savedHtml(); };
     dlg.refreshSaved = refresh; refresh();

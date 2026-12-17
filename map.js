@@ -269,7 +269,8 @@
       if (!window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
       const time = Date.parse(report.publishedAt || report.t);
       if (!Number.isFinite(time)) continue;
-      const key = report.story || report.url;
+      // Match the coverage page: one pin per event, retaining all its sources.
+      const key = report.eventKey || report.story || report.url;
       const group = groups.get(key) || [];
       group.push({report, time});
       groups.set(key, group);
@@ -285,6 +286,8 @@
         return [{
           id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
           source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
+          arrived:Math.min(...group.map(({report,time}) =>
+            Date.parse(report.storyFirstSeenAt || report.firstSeenAt) || time)),
           publishedAt:time, tag:report.tag, grade:report.grade, severity:Math.max(...group.map(row => Number(row.report.severity) || 0)),
           where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
           reports:group.length, theatre:report.theatre, eventKey:group.map(row => row.report.eventKey).find(Boolean) || "",
@@ -302,7 +305,16 @@
       data.risk ? null : siteJson("mena-geo.json"), data.cables ? null : siteJson("data/layers/cables.geojson"),
     ]);
     if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
+      const previous = new Set(data.wire.map(i => i.id));
       data.wire = groupWire(feed.value.items);
+      const now = Date.now();
+      // Allow for publication delay between collection and the next snapshot.
+      const since = Math.max(now - 30 * 60e3, Date.parse(data.loaded.wire) || now - 5 * 60e3);
+      for (const item of visibleWire()) {
+        const age = now - item.arrived;
+        if (!previous.has(item.id) && age >= 0 && item.arrived > since && isActive() && !document.hidden)
+          arrivals.set(item.id, now + 6000);
+      }
       data.loaded.wire = feed.value.lastSuccessfulCheck || feed.value.checkedAt;
     } else data.errors.wire = true;
     if (situation.status === "fulfilled" && Array.isArray(situation.value?.events)) {
@@ -877,14 +889,48 @@
       const [x,y] = project(item.pt);
       const coverage = coverageHref(item), url = coverage || safeUrl(item.url);
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
-      const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      const until = arrivals.get(item.id);
+      const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
+      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
     $("mapHome").hidden = false;
   }
 
+  // The marker wrapper belongs to MapLibre. Animate only its child so panning
+  // still works. Repeated renders during a single refresh share one deadline.
+  const arrivals = new Map(), rings = new Map();
+  let ringTimer;
+  function renderArrivals() {
+    clearTimeout(ringTimer);
+    const now = Date.now();
+    const visible = new Map(visibleWire().map(i => [i.id, i]));
+    for (const [id, until] of arrivals) {
+      if (until <= now || !visible.has(id)) arrivals.delete(id);
+    }
+    for (const [id, marker] of rings) {
+      if (!arrivals.has(id) || !mapReady) {
+        marker.remove();
+        rings.delete(id);
+      }
+    }
+    if (!arrivals.size) return;
+    ringTimer = setTimeout(render, Math.max(1, Math.min(...arrivals.values()) - now));
+    if (!mapReady) return;
+    for (const [id, until] of arrivals) {
+      if (rings.has(id)) continue;
+      const el = document.createElement("div");
+      el.className = "arrival-marker";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<span class="arrival-ring"></span>';
+      el.firstChild.style.animationDelay = (until - now - 6000) + "ms";
+      rings.set(id, new maplibregl.Marker({element:el}).setLngLat(visible.get(id).pt).addTo(map));
+    }
+  }
+
   function render() {
+    renderArrivals();
     shownHighlights = highlightCounts();
     renderControls();
     if (!compact()) renderList();
@@ -1057,10 +1103,37 @@
     return count + (limited.length ? ` · ${limited.join(", ")}` : "");
   }
   let listHtml = "";
+  function renderActivity(items) {
+    const box = $("mapActivity");
+    const stories = items.filter(i => i.layer.startsWith("w-"));
+    box.hidden = !stories.length;
+    if (box.hidden) return;
+    const bins = Array(12).fill(0), topics = new Map();
+    const now = Date.now(), step = WINDOWS[state.window] * 3600e3 / bins.length;
+    for (const story of stories) {
+      const age = Math.max(0, now - story.time);
+      bins[Math.max(0, 11 - Math.floor(age / step))]++;
+      topics.set(story.tag, (topics.get(story.tag) || 0) + 1);
+    }
+    const peak = Math.max(...bins);
+    const unit = step >= 3600e3 ? "h" : "min";
+    const interval = step / (unit === "h" ? 3600e3 : 60000);
+    const bars = bins.map((n, i) => `<span style="height:${100*n/peak}%"
+      title="${(12-i)*interval}–${(11-i)*interval} ${unit} ago · ${n}"></span>`).join("");
+    const mix = [...topics].sort((a,b) => b[1]-a[1]).map(([tag,n]) =>
+      `<span style="--topic:${TAG_COLORS[tag]}">${esc(tag)} <b>${n}</b></span>`).join("");
+    box.innerHTML = `<strong>${stories.length} news ${stories.length===1?"story":"stories"}</strong>
+      <div class="activity-bars" role="img" aria-label="Stories by latest report, oldest first, every ${interval} ${unit}: ${bins.join(", ")}">${bars}</div>
+      <div class="activity-axis"><span>${state.window} ago</span><span>Latest report</span><span>Now</span></div>
+      <div class="activity-mix">${mix}</div>`;
+  }
+
   function renderList() {
     // Official records and emergency notices lead; other developments are chronological.
     const rank = i => i.status === "official" || i.layer === "aircraft-emg" ? 2 : i.layer === "aircraft-mil" ? 0 : 1;
-    const items = visibleItems().sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
+    const visible = visibleItems();
+    renderActivity(visible);
+    const items = visible.sort((a, b) => rank(b) - rank(a) || b.time - a.time).slice(0, 150);
     const html = items.length ? items.map(i => {
       const color = TAG_COLORS[i.tag] || LAYERS.find(l => l[0] === i.layer)?.[3];
       const when = i.live ? "live" : ago(i.time);

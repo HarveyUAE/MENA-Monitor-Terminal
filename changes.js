@@ -576,7 +576,7 @@
     if (!S.loaded) {
       html = headerHtml(null) + '<p class="chg-empty">Loading changes…</p>';
     } else if (!S.cur) {
-      html = headerHtml(null) + '<p class="chg-empty">The change log is unavailable because the desk data did not load. It will retry automatically.</p>';
+      html = headerHtml(null) + '<p class="chg-empty">The change log is unavailable because the latest snapshot did not load. It will retry automatically.</p>';
     } else {
       const d = S.diff, items = d.items, rows = collapsedRows();
       const preview = previewChanges(items, rows);

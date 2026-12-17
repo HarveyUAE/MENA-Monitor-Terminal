@@ -174,7 +174,7 @@
       const t = Date.parse(it.date);
       if (!Number.isFinite(t) || t < now - 864e5) continue;
       const hit = cs.some(c => nameHit(it.title || "", c, profs[c.id]));
-      if (hit || theatres.has(it.theatre)) out.push({t, title: it.title, url: it.url, why: hit ? "names a selected country" : `theatre: ${it.theatre}`, src: "Desk calendar"});
+      if (hit || theatres.has(it.theatre)) out.push({t, title: it.title, url: it.url, why: hit ? "names a selected country" : `theatre: ${it.theatre}`, src: "Events calendar"});
     }
     for (const set of scenarioSets()) for (const k of set.keyDates || []) {
       const t = Date.parse(k.date);
@@ -201,7 +201,7 @@
     ensureSel();
     if (loading && !desk) { mount.innerHTML = `<p class="mute">Loading exposure data…</p>`; return; }
     const sc = scorecard();
-    if (!sc?.countries?.length) { mount.innerHTML = `<div class="ex" data-ex-root><p class="mute">${loadError ? "Desk data unavailable, so exposure cannot be computed." : "No country scorecard available."}</p></div>`; return; }
+    if (!sc?.countries?.length) { mount.innerHTML = `<div class="ex" data-ex-root><p class="mute">${loadError ? "Risk data unavailable, so exposure cannot be computed." : "No country scorecard available."}</p></div>`; return; }
     const profs = profiles();
     const all = sc.countries;
     sel.countries = sel.countries.filter(id => all.some(c => c.id === id));
