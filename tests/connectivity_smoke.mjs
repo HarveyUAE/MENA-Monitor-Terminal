@@ -21,9 +21,12 @@ async function open(width) {
   await page.route(url => url.origin !== base.origin, r => r.abort());
   // An empty basemap keeps the map offline and deterministic: the vendored library draws the app's own layers on it.
   await page.route("https://basemaps.cartocdn.com/**", r => r.fulfill({ json: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#10151a" } }] } }));
-  for (const name of ["feed", "news"]) await page.route("**/data/" + name + ".json", r => r.fulfill({ contentType: "application/json", body: fixture(name + ".json") }));
+  // Every data file the story links read comes from the committed fixture snapshot, taken together with the news fixture so
+  // scenario sets, theatre levels, situation rows, TV scopes and alerts agree with it; a newer main cannot rename them.
+  for (const name of ["feed", "news", "impact-rules", "situation", "theatre-levels", "tv", "situation-assessments", "primary-records", "market-quotes", "fiscal-breakevens", "commodities", "alerts"])
+    await page.route("**/data/" + name + ".json", r => r.fulfill({ contentType: "application/json", body: fixture(name + ".json") }));
   await page.route("**/data/desk.json", async route => {
-    const desk = await (await route.fetch()).json();
+    const desk = JSON.parse(fixture("desk.json"));
     if (desk?.cols) desk.cols.news = [];
     await route.fulfill({ json: desk });
   });
@@ -73,6 +76,9 @@ for (const width of [1440, 390]) {
     assert.ok(await page.locator("#feed .sc").count() > 0);
     assert.ok(await page.locator(`#feed .sc[data-event-id="${id}"]`).count(), "the story we came from is in its theatre's list");
     assert.ok(await page.locator("#feed .sc-theatre").evaluateAll(chips => chips.filter(c => c.getAttribute("href") === "#wires?theatre=redsea").length >= 2), "the list is the theatre's stories");
+    // Every card in a theatre-filtered list names that theatre: the filter uses the event theatre the chip shows.
+    const odd = await page.locator("#feed .sc").evaluateAll(cards => cards.filter(c => c.querySelector(".sc-theatre")?.getAttribute("href") !== "#wires?theatre=redsea").map(c => c.querySelector(".sc-h,.sc-title")?.textContent.trim().slice(0, 60)));
+    assert.deepEqual(odd, [], "cards whose theatre chip names another theatre: " + odd.join(" | "));
   });
   await viaReader("reader country to filtered News", '.rd-impact a[href^="#wires?country="]', /^#wires\?country=[A-Z]{2}$/, async () => {
     assert.ok(await page.locator("#feed .sc").count() > 0, "the country list is not empty");
@@ -151,7 +157,11 @@ for (const width of [1440, 390]) {
   await openReader();
   const followButtons = page.locator("#storyReader [data-wl-follow]");
   assert.ok(await followButtons.count() >= 3, "follow theatre, country and entity");
+  // Compact follow row: the theatre is the primary button, countries and entities sit behind one "Follow..." menu.
+  assert.ok(await page.locator("#storyReader .rd-follow:visible").count() <= 1, "only the primary follow is visible until the menu opens");
   await page.locator('#storyReader [data-wl-follow^="theatres|"]').click();
+  await page.waitForFunction(() => /^Following \u2713/.test(document.querySelector('#storyReader [data-wl-follow^="theatres|"]')?.textContent || ""), null, { timeout: 5000 });
+  await page.locator("#storyReader .rd-fmenu > summary").click();
   await page.locator('#storyReader [data-wl-follow^="countries|"]').first().click();
   await page.locator('#storyReader [data-wl-follow^="keywords|"]').first().click();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("menaWatchlist.v1")));

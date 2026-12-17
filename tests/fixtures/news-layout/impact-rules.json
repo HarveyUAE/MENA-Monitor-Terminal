@@ -1,0 +1,178 @@
+{
+ "version": 1,
+ "note": "Keyword rules shared by the collector (scripts/news_index.py) and the browser (implications.js). Patterns are case-insensitive and written to mean the same in Python and JavaScript. Edit here only.",
+ "oil": "\\b(?:brent|crude|oil prices?|opec|barrels?)\\b",
+ "lowerText": "\\b(?:reopen\\w*|resum\\w*|eases?|easing|ceasefire|de-escalat\\w*|lifts?|lifted|restor\\w*|truce)\\b",
+ "indicators": [
+  {
+   "id": "tankers-struck",
+   "set": "iran",
+   "label": "Tankers struck",
+   "name": "tankers? struck",
+   "text": "tanker|vessel|\\bship|\\blng\\b|struck|strike|attack|projectile|drone|missile|\\bmine|explo|caught fire"
+  },
+  {
+   "id": "tanker-transits",
+   "set": "iran",
+   "label": "Tanker transits",
+   "name": "tanker transits|transits?",
+   "text": "hormuz|strait|tanker|vessel|shipping|\\bships?\\b|crossings?|escort|passage|convoy"
+  },
+  {
+   "id": "brent",
+   "set": "iran",
+   "label": "Brent",
+   "name": "brent",
+   "text": "\\b(?:brent|crude|oil prices?|opec|barrels?)\\b"
+  },
+  {
+   "id": "strikes-iran",
+   "set": "iran",
+   "label": "Strikes on Iranian territory",
+   "name": "strikes on iranian territory",
+   "text": "(?:\\bus\\b|u\\.s\\.|american).{0,40}strikes?|strikes?.{0,40}iran|air ?strike|bombing"
+  },
+  {
+   "id": "egp",
+   "set": "iran",
+   "label": "Egyptian pound",
+   "name": "egyptian pound",
+   "text": "egypt.{0,30}(?:pound|currency|devalu)|\\begp\\b"
+  },
+  {
+   "id": "convoy",
+   "set": "iran",
+   "label": "Convoy",
+   "name": "convoy",
+   "text": "convoy|kharg|blockade|escort|disabled"
+  },
+  {
+   "id": "bab-el-mandeb",
+   "set": "redsea",
+   "label": "Bab el-Mandeb",
+   "name": "bab el-mandeb",
+   "text": "bab el|red sea|shipping|suez|houthi|gulf of aden|hijack|seiz"
+  },
+  {
+   "id": "yanbu",
+   "set": "redsea",
+   "label": "Yanbu pipeline",
+   "name": "yanbu|pipeline",
+   "text": "yanbu|east-west|pipeline|loadings?|saudi.{0,30}(?:oil|export)"
+  },
+  {
+   "id": "aden",
+   "set": "redsea",
+   "label": "Aden",
+   "name": "\\baden\\b",
+   "text": "\\baden\\b|front line|transitional council|\\bstc\\b"
+  },
+  {
+   "id": "houthi-saudi",
+   "set": "redsea",
+   "label": "Houthi strikes on Saudi Arabia",
+   "name": "houthi strikes on saudi",
+   "text": "houthi.{0,80}saudi|saudi.{0,80}houthi|jazan|jizan|riyadh|jeddah|najran|abha|ras isa"
+  },
+  {
+   "id": "jeddah-containers",
+   "set": "redsea",
+   "label": "Jeddah and container risk",
+   "name": "jeddah|container|war-risk",
+   "text": "jeddah|container|war.risk|maersk|\\bmsc\\b|cma cgm|hapag|insur"
+  }
+ ],
+ "markets": [
+  {
+   "id": "brent",
+   "label": "Brent crude",
+   "why": "Oil price risk",
+   "text": "\\b(?:brent|crude|oil prices?|opec|barrels?)\\b|\\btankers?\\b",
+   "theatres": [
+    "hormuz",
+    "redsea",
+    "iran",
+    "opec"
+   ]
+  },
+  {
+   "id": "dubai-crude",
+   "label": "Dubai crude",
+   "why": "Gulf crude benchmark",
+   "text": "\\b(?:dubai crude|murban|gulf crude)\\b",
+   "theatres": []
+  },
+  {
+   "id": "japan-lng",
+   "label": "LNG",
+   "why": "LNG cargo and supply",
+   "text": "\\b(?:lng|ras laffan|qatarenergy|liquefied)\\b",
+   "theatres": []
+  },
+  {
+   "id": "ttf",
+   "label": "Dutch TTF gas",
+   "why": "Gas supply into Europe",
+   "text": "\\b(?:natural gas|gas field|gas exports?|ttf)\\b",
+   "theatres": [
+    "eastmed"
+   ]
+  },
+  {
+   "id": "wheat",
+   "label": "Wheat",
+   "why": "Grain prices and food security",
+   "text": "\\b(?:wheat|grain\\w*|bread subsid\\w*)\\b",
+   "theatres": []
+  },
+  {
+   "id": "gold",
+   "label": "Gold",
+   "why": "Safe-haven demand",
+   "text": "\\b(?:gold prices?|safe[- ]haven)\\b",
+   "theatres": []
+  },
+  {
+   "id": "fed-upper",
+   "label": "Policy rates",
+   "why": "Rate decisions set Gulf funding costs",
+   "text": "\\b(?:interest rates?|rate (?:cut|hike|decision)|federal reserve|central bank)\\b",
+   "theatres": []
+  }
+ ],
+ "calendarFamily": {
+  "hormuz": [
+   "hormuz",
+   "gulf",
+   "opec",
+   "iran"
+  ],
+  "iran": [
+   "iran",
+   "gulf",
+   "opec",
+   "hormuz"
+  ],
+  "gulf": [
+   "gulf",
+   "opec",
+   "hormuz",
+   "iran"
+  ],
+  "opec": [
+   "opec",
+   "gulf",
+   "hormuz"
+  ],
+  "sanctions": [
+   "gulf",
+   "opec",
+   "iran",
+   "hormuz"
+  ],
+  "redsea": [
+   "redsea",
+   "horn"
+  ]
+ }
+}
