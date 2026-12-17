@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const scopeNames = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions"};
+  const scopeNames = Object.fromEntries(["hormuz", "redsea", "sanctions"].map(id => [id, window.MenaTaxonomy.scopeLabel(id)]));
   // Every indicator of the matching scenario set is listed (not a keyword subset); implications.js
   // does the per-event matching. Sanctions records link to the Iran set only when they name Iran.
   const scenarioCoverage = {
@@ -11,7 +11,7 @@
   const ensureImplications = () => {
     if (window.MenaImplications || document.querySelector('script[src^="implications.js"]')) return;
     const tag = document.createElement("script");
-    tag.src = "implications.js?v=20261210d";
+    tag.src = "implications.js?v=20261216e";
     tag.onerror = () => tag.remove();
     document.head.append(tag);
   };
@@ -62,10 +62,13 @@
     const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
     const target = document.querySelector('meta[name="situation-endpoint"]')?.content;
-    let snapshot, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected;
+    let snapshot, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected, atDone = "";
     const locationState = () => {
-      const [view, rawScope, rawWindow, id] = location.hash.slice(1).split("/");
+      const [path, query = ""] = location.hash.slice(1).split("?");
+      const [view, rawScope, rawWindow, id] = path.split("/");
+      const at = Date.parse(new URLSearchParams(query).get("at") || "");
       return {
+        at:Number.isFinite(at) ? at : null,
         active:view === "situation",
         scope:Object.hasOwn(scopeNames,rawScope) ? rawScope : "all",
         window:Object.hasOwn(windows,rawWindow) ? rawWindow : "7d",
@@ -284,7 +287,11 @@
       if (!state.active) return;
       $scope.value=state.scope;
       $window.value=state.window;
-      byId("timelineMap").href="#map/"+state.window;
+      // The map and News links follow the scope: a topic that is a theatre centres the map on it and filters News to it.
+      const theatre = window.MenaTaxonomy.data.scopes[state.scope]?.theatre;
+      const places = theatre && window.MenaTaxonomy.theatre(theatre);
+      byId("timelineMap").href = places ? `#map/${state.window}/${places.map.layer}/${places.map.lat},${places.map.lon},${places.map.zoom}` : "#map/"+state.window;
+      byId("timelineNews").href = theatre ? "#wires?theatre="+theatre : state.scope==="sanctions" ? "#wires?topic=Sanctions" : "#wires";
       const health = coverage(state.scope);
       const {relevant, limited} = health;
       const status=byId("sitStatus");
@@ -296,6 +303,13 @@
 
       const activity=ev=>ev.materialReportAt || ev.latestReportAt || ev.publishedAt;
       const events = filtered(state).sort((a,b)=>Date.parse(activity(b))-Date.parse(activity(a)));
+      // #situation/<scope>/<window>?at=<time>: open at the development nearest a story's first report, once per link.
+      let landing = null;
+      if (state.at && atDone !== location.hash && events.length) {
+        landing = events.reduce((best, ev) => Math.abs(Date.parse(activity(ev)) - state.at) < Math.abs(Date.parse(activity(best)) - state.at) ? ev : best);
+        selected = landing.id;
+        atDone = location.hash;
+      }
       const current = events.find(ev=>ev.id===(state.id || selected)) || events[0];
       selected = current?.id;
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"event":"events"}` : "";
@@ -313,6 +327,7 @@
           ${evidenceLabel[ev.status] ? `<span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span>` : ""}${ev.reports.length>1 ? `<span>${ev.reports.length} records</span>` : ""}</span>
         </a>`;
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
+      if (landing) setTimeout(() => $list.querySelector(`[data-sit-event="${CSS.escape(landing.id)}"]`)?.scrollIntoView({block:"center"}), 60);
       byId("sitJump").hidden=!current;
       byId("sitInsightAge").textContent = "";
       rendering(byId("sitInsight"), current ? `${assessmentText(current,false)}<div class="impl-slot" data-impl-event="${esc(current.id)}"></div><a class="btn sm" href="${window.MenaBriefings.situationHref(current.id)}">Full coverage</a>` :

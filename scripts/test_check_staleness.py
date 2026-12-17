@@ -121,3 +121,14 @@ def test_recent_attempt_does_not_mask_stale_source_data(tmp_path, monkeypatch, c
     assert cs.main(NOW) == 1
     report = capsys.readouterr().out
     assert "data/signals.json" in report and "PortWatch observation" in report
+
+
+def test_story_index_is_checked_once_it_exists(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    write_all(tmp_path)
+    assert cs.main(NOW) == 0                      # no news.json yet: the page falls back to feed.json
+    write(tmp_path / "data" / "news.json", {"lastSuccessfulCheck": stamp(timedelta(minutes=10))})
+    assert cs.main(NOW) == 0
+    write(tmp_path / "data" / "news.json", {"lastSuccessfulCheck": stamp(timedelta(hours=5))})
+    assert cs.main(NOW) == 1
+    assert "data/news.json:" in capsys.readouterr().out

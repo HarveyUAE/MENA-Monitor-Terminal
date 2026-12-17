@@ -111,7 +111,6 @@ html.term :is(.overlay-body .lead, .overlay-body .bsec p, .workspace-reading .bs
 }
 html.term .overlay-title #drTitle { font-size: var(--fs-lg); line-height: var(--lh-tight); }
 html.term .price-panel h2, html.term .price-card h2, html.term .event-block h2 { font-size: var(--fs-md); line-height: var(--lh-tight); }
-.wire-coverage { font-weight: 650; }
 a.sit-row { text-decoration: none; }
 :where(a, button):focus-visible { outline-offset: 3px; }
 .event-brief .workspace-head, .event-paper { max-width: 880px; margin-inline: auto; }
@@ -271,27 +270,6 @@ html.term[data-density="compact"] .item p.s { display: none; }
 html.term[data-density="compact"] table.t th, html.term[data-density="compact"] table.t td { padding: 2px 8px; line-height: var(--lh-snug); }
 html.term[data-density="compact"] .workspace-head { padding-block: 6px; }
 html.term[data-density="compact"] .workspace-title p { margin-top: 1px; }
-/* One-line wire rows: headline, source, grade, age. Summaries on expand or hover only. */
-html.term[data-density="compact"] :is(#feed, #topNews) > .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 2px 10px; min-height: 24px; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; font-size: var(--fs-md); font-weight: var(--fw-medium); line-height: var(--lh-snug); text-align: start; padding: 0; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta { flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: var(--fs-sm); overflow: hidden; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: none; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item .meta time { order: -1; }
-/* Regional wire rows: jurisdiction and context keep their own rows, so no track can collapse to 0px. */
-html.term[data-density="compact"] #topNews > .item { grid-template-areas: "j j" "t m" "c c"; }
-#topNews > .item > .wire-jurisdiction { grid-area: j; }
-#topNews > .item > .t { grid-area: t; }
-#topNews > .item > .meta { grid-area: m; }
-#topNews > .item > .wire-context { grid-area: c; }
-html.term[data-density="compact"] #topNews > .item .meta > span:not(.pill) { overflow: hidden; text-overflow: ellipsis; max-width: 12rem; }
-html.term[data-density="compact"] :is(#feed, #topNews) > .item:is(:hover,:focus-within) .meta > :is(.pill, .label, .major, .wire-coverage, .ib, .mute) { display: inline-flex; }
-@media (max-width: 640px), (hover: none) {
-  html.term[data-density="compact"] #feed > .item { grid-template-columns: minmax(0,1fr); }
-  html.term[data-density="compact"] #topNews > .item { grid-template-columns: minmax(0, 1fr); grid-template-areas: "j" "t" "m" "c"; }
-  html.term[data-density="compact"] #feed > .item .meta { flex-wrap: wrap; white-space: normal; overflow: visible; }
-  html.term[data-density="compact"] #feed > .item .meta > :is(.wire-coverage, [data-save]) { display: inline-flex; }
-  html.term[data-density="compact"] #feed > .item:is(:hover,:focus-within) .meta > :is(.pill, .label, .major, .mute) { display: none; }
-}
 html.term .watch-tape #watchMarket button[data-stale="dated"] { opacity: .72; }
 html.term .watch-tape #watchMarket button[data-stale="dated"] strong { color: var(--mute); }
 
@@ -323,34 +301,13 @@ html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-o
   html.term .watch-tape #watchMarket { grid-template-columns: repeat(6, minmax(120px, 1fr)); }
 }
 
-/* Wire view: more rows per screen on desktop (package A). */
+/* Wire view header: more rows per screen on desktop. */
 @media (min-width: 761px) {
   html.term[data-density="compact"] [data-view="wires"] .workspace-title p { display: none; }
-  html.term[data-density="compact"] [data-view="wires"] .workspace-head { padding-block: 4px; gap: 2px 12px; }
-  html.term[data-density="compact"] [data-view="wires"] .wire-status { padding: 2px 10px; }
-  html.term[data-density="compact"] [data-view="wires"] .wire-status .btn { min-block-size: 22px; }
-  html.term[data-density="compact"] [data-view="wires"] .since { margin: 0 0 4px; padding: 2px 8px; }
+  html.term[data-density="compact"] [data-view="wires"] .workspace-head { padding-block: 4px; gap: 2px 12px; display: flex; align-items: center; flex-wrap: wrap; }
+  html.term[data-density="compact"] [data-view="wires"] .since { margin: 0; padding: 2px 8px; }
   html.term[data-density="compact"] [data-view="wires"] .since .btn { min-block-size: 22px; padding-block: 0; }
-  html.term[data-density="compact"] [data-view="wires"] .filters { gap: 4px; padding: 4px 8px; }
-  html.term[data-density="compact"] [data-view="wires"] .filters :is(.btn, select, input) { min-block-size: 22px; padding-block: 0; font-size: var(--fs-sm); }
-  html.term[data-density="compact"] [data-view="wires"] .filters > div { gap: 4px !important; }
-  html.term[data-density="compact"] [data-view="wires"] .wire-tools > summary { min-block-size: 24px; padding-block: 2px; }
-  html.term[data-density="compact"] #feed > .item { min-height: 22px; padding-block: 1px; }
-  html.term[data-density="compact"] #feed > .item .grade { font-size: var(--fs-xs); line-height: 1.25; padding: 0 4px; height: auto; }
-  html.term[data-density="compact"] #feed > .item .t { line-height: 1.45; }
-}
-@media (min-width: 761px) {
-  html.term[data-density="compact"] :is(#feed, #topNews) > .item .t { min-block-size: 0; min-height: 0; }
-  html.term[data-density="compact"] [data-view="wires"] .wire-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
-  html.term[data-density="compact"] [data-view="wires"] .wire-status .wire-details { margin: 0; }
-  html.term[data-density="compact"] [data-view="wires"] .wire-status .btn { margin-inline-start: auto; }
-  html.term[data-density="compact"] [data-view="wires"] .workspace-head { flex-wrap: wrap; }
-}
-@media (min-width: 761px) { html.term[data-density="compact"] #feed > .item { padding-block: 0; } }
-@media (min-width: 761px) {
-  html.term[data-density="compact"] [data-view="wires"] .workspace-head { display: flex; align-items: center; }
-  html.term[data-density="compact"] [data-view="wires"] .workspace-head .section-nav { order: 2; border: 0; padding: 0; flex: none; }
-  html.term[data-density="compact"] [data-view="wires"] .workspace-head .workspace-controls { order: 3; flex: 1 1 360px; }
+  html.term[data-density="compact"] [data-view="wires"] .wire-status .btn { min-block-size: 22px; }
 }
 html.term[data-skin="terminal"] :is(.btn[aria-pressed="true"], .filters .btn[aria-pressed="true"], .watch-scopes .btn[aria-pressed="true"]) { background: var(--amber); border-color: var(--amber); color: #1a1000; }
 :is(#feed, #rfeed, #topNews, #sitList) { overflow-anchor: none; }
@@ -388,7 +345,6 @@ html.term .event-paper .story-summary {
 .story-section :is(p, .rel) { margin: 0; }
 .story-reports .story-meta { margin: 2px 0; }
 .story-reader .story-context { margin: 0; }
-.event-lead-empty:not(:has(.story-context, h3)) { display: none; }
 .event-lead .story-summary { margin-top: .4rem; }
 
 /* ---------- Type layer (package A) ----------
@@ -438,7 +394,7 @@ html.term :is(.view, .desk-dialog) :is(p, li, td, .state, .case p, .bsec p, .kj 
 html.term :is(.view, .desk-dialog) :is(.state, .case p, .bsec p, .bsec li, .kf li, .kj li, .bl, .tile .lead, .sit-assessment, .story-summary) { max-width: var(--measure); }
 html.term :is(.view, .desk-dialog) td { line-height: var(--lh-snug); }
 /* Row headline */
-html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .ticker-story, .monitor-wire .item .t) {
+html.term :is(.item .t, .watch-event-title, .sit-row-title, .today-story h3, .monitor-wire .item .t) {
   font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading);
 }
 /* Meta */
@@ -505,7 +461,7 @@ html.term .fn { font: var(--fw-bold) var(--fs-xs)/1 var(--font-reading); vertica
 html.term :is(.fn.fn-link, button.fn.srclink) { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading); vertical-align: baseline; color: var(--ink); }
 html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .evd, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
 html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-size: var(--fs-xs); font-weight: 600; }
-html.term :is(.impl-ind, .impl-mkt, button.market-name, td, .pp-sub, label) { font-size: var(--fs-md); }
+html.term :is(.impl-ind, .impl-mkt, button.market-name, td, label) { font-size: var(--fs-md); }
 html.term button.market-name { font-weight: var(--fw-bold); }
 html.term :is(.view, .desk-dialog, .event-paper) time { font-size: var(--fs-sm); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums lining-nums; }
 html.term :is(.rrow, .rrow span, .rrow b, .lvw strong, .chn span, .ev-sev, .flag, .watch-observed, .ts, .ts b, .chg-age, .chg-type, .tv-src, .key span, .dmore summary, .deskv b, .dis2, .today-context, .today-context-label, .sig, .sig span, .pbar div, a.more) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
@@ -577,7 +533,7 @@ html.term .ml-age.ml-warn { color: light-dark(#8a4b00, #ffa726); }
 /* ---------- Pass 2 (package A): one disclosure style ----------
    Native marker hidden everywhere; a right-aligned + / − marks every collapsible bar. Rules that already draw it (dcard, sev-strip, today-desk,
    sit-*, event-evidence/context) are left alone so there is never a second marker. */
-html.term :is(details.wire-tools, details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary {
+html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary {
   list-style: none; display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
 }
 html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold) > summary::-webkit-details-marker { display: none; }
@@ -587,75 +543,8 @@ html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-m
 }
 html.term :is(details.state-more, details.sp-more, details.dmore, details.impl-more, details.wire-details, details.research-directory, details.sit-observations, details.event-origins, details.story-section, details.market-detail, details.impl-fold)[open] > summary::after { content: "\2212"; }
 
-/* Briefing text is controlled by the News view, independently of terminal density. */
-html.term #feed[data-news-mode="briefings"] > .item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-  padding: 12px var(--desk-inset);
-}
-html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .t,
-html.term #feed[data-news-mode="briefings"] > .item .t {
-  font-size: var(--fs-lg, 1.0625rem);
-  font-weight: var(--fw-bold, 650);
-  line-height: 1.35;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-html.term #feed[data-news-mode="briefings"] > .item p.s {
-  display: block;
-  max-inline-size: 78ch;
-  margin: 0;
-  color: var(--ink);
-  font-size: var(--fs-md, .875rem);
-  line-height: 1.5;
-}
-html.term #feed[data-news-mode="briefings"] > .item p.s.mute { color: var(--mute); }
-/* The publisher's own summary on a news card: named, clipped to three lines so cards stay even. The full text is on the story page. */
-html.term #feed[data-news-mode="briefings"] > .item p.s.card-summary {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-  color: var(--ink);
-}
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-by { color: var(--mute); font-weight: var(--fw-bold, 650); }
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-by::after { content: " ·"; font-weight: 400; }
-/* How old the summarised report is, and a link to the full story page, so a clipped summary is never a dead end. */
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-age { color: var(--mute); font-variant-numeric: tabular-nums; }
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-age::before { content: " "; }
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-age::after { content: " ·"; }
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-more {
-  display: inline-block;
-  justify-self: start;
-  margin-block-start: 2px;
-  min-block-size: 24px;
-  color: var(--data, var(--accent));
-  font-size: var(--fs-sm, .8125rem);
-  font-weight: var(--fw-bold, 650);
-  text-decoration: none;
-}
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-more:hover,
-html.term #feed[data-news-mode="briefings"] > .item .card-summary-more:focus-visible { text-decoration: underline; }
-html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .meta,
-html.term #feed[data-news-mode="briefings"] > .item .meta {
-  flex-wrap: wrap;
-  white-space: normal;
-  overflow: visible;
-}
-html.term[data-density="compact"] #feed[data-news-mode="briefings"] > .item .meta [data-save] {
-  display: inline-flex;
-}
-#feed[data-news-mode="briefings"] .meta :is(a, button) { min-block-size: 32px; }
-html.term #feed[data-news-mode="live"] > .item { padding-block: 3px; }
-.news-modes { display: flex; flex-wrap: wrap; gap: 4px; }
-.news-controls .news-modes .btn { min-block-size: 40px; }
 .research-library { margin-block-start: var(--desk-gap); }
-@media (max-width: 760px) {
-  [data-view="wires"] .news-controls .news-modes { grid-column: 1 / -1; padding-block: 4px; }
-  [data-view="wires"] .news-controls > .nfil-toggle { grid-row: 2; }
-}
+.news-modes { display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* Scenario cards: a likelihood word ("Roughly even chance") reads as a label, not a figure, so it stays one line at a smaller size. */
 html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }

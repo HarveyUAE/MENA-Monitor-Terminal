@@ -42,3 +42,29 @@ def test_main_leaves_the_file_alone_when_the_feed_is_empty(tmp_path, monkeypatch
     monkeypatch.setattr("sys.argv", ["build_atom", "--feed", str(tmp_path / "feed.json"), "--brief", str(tmp_path / "none.json"), "--out", str(out)])
     assert A.main() == 0
     assert out.read_text() == "old"
+
+
+def test_alerts_json_lists_severe_developing_and_material_events_newest_first():
+    feed = {"lastSuccessfulCheck": "2026-12-11T07:00:00Z", "events": [
+        {**ev("a1", "Tanker hits mine east of Hormuz", 4), "countries": ["IR", 7], "timeline": [{"title": "Tanker hits mine east of Hormuz", "url": "https://example.com/a1"}]},
+        ev("b2", "Minor port notice", 2),
+        {**ev("c3", "Qatar blames Iran", 3, {"kind": "gcc-security", "label": "GCC security"}, last="2026-12-11T06:00:00Z"), "items": ["http://insecure.test/x"]},
+        {**ev("d4", "Talks resume in Muscat", 2, last="2026-12-11T06:30:00Z"), "phase": "developing"},
+        ev("", "No key", 5),
+    ]}
+    doc = A.build_alerts(feed)
+    assert doc["generated"] == "2026-12-11T07:00:00Z"
+    assert [a["key"] for a in doc["alerts"]] == ["d4", "c3", "a1"]
+    by = {a["key"]: a for a in doc["alerts"]}
+    assert by["a1"]["reason"] == "severity" and by["a1"]["countries"] == ["IR"] and by["a1"]["url"] == "https://example.com/a1"
+    assert by["c3"]["reason"] == "material" and by["c3"]["label"] == "GCC security" and by["c3"]["url"] == ""
+    assert by["d4"]["reason"] == "developing"
+
+
+def test_main_writes_alerts_json_beside_the_feed(tmp_path, monkeypatch):
+    import json
+    (tmp_path / "feed.json").write_text(json.dumps({"events": [ev("a1", "Tanker hits mine", 5)]}))
+    out, alerts = tmp_path / "feed.xml", tmp_path / "alerts.json"
+    monkeypatch.setattr("sys.argv", ["build_atom", "--feed", str(tmp_path / "feed.json"), "--brief", str(tmp_path / "none.json"), "--out", str(out), "--alerts", str(alerts)])
+    assert A.main() == 0
+    assert json.loads(alerts.read_text())["alerts"][0]["key"] == "a1"

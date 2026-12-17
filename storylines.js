@@ -8,27 +8,30 @@
  * Outputs: window.MenaStorylines = {STORYLINES, UNASSIGNED, assign, severity, signal, group}. Also exported for Node tests. */
 (function (root) {
   "use strict";
+  /* Storyline names come from taxonomy.js so a header reads the same as the theatre name on the card, rail and map. */
+  const TAX = (root && root.MenaTaxonomy) || (typeof require === "function" ? require("./taxonomy.js") : null);
+  const nm = (id, fallback) => (TAX ? TAX.storylineName(id, fallback) : fallback);
   const STORYLINES = [
-    { id: "gulf-security", name: "Attacks on Gulf states", theatres: ["gulf"], first: true,
+    { id: "gulf-security", name: nm("gulf-security", "Attacks on Gulf states"), theatres: ["gulf"], first: true,
       about: /\b(?:struck|airstrikes?|air defen[cs]e\w*|missile\w*|drones?|bomb(?:ing|ed|s)|shell(?:ing|ed)|intercept\w*|(?:houthi|iranian|military) attacks?|strikes? (?:on|against|hit)|security threat\w*)\b/i,
       keywords: ["riyadh", "jeddah", "abu dhabi", "dubai", "doha", "kuwait", "manama", "muscat", "fujairah", "ras tanura", "aramco", "khor fakkan"] },
-    { id: "hormuz", name: "Hormuz and Gulf shipping", theatres: ["hormuz"],
+    { id: "hormuz", name: nm("hormuz", "Strait of Hormuz"), theatres: ["hormuz"],
       keywords: ["hormuz", "tanker", "ukmto", "strait", "lng carrier"] },
-    { id: "iran-war", name: "Iran war and the blockade", theatres: ["iran"],
+    { id: "iran-war", name: nm("iran-war", "Iran war and nuclear file"), theatres: ["iran"],
       keywords: ["irgc", "blockade", "centcom"],
       about: /\b(?:war|strikes?|attacks?|missiles?|drones?|blockade|irgc|revolutionary guard|nuclear|enrichment|iaea|sanctions?|ceasefire|military|navy|naval|hormuz|tankers?|oil exports?|talks|negotiat\w*|retaliat\w*|troops|centcom|pentagon|israel\w*|united states|u\.s\.|us|trump|washington)\b/i },
-    { id: "red-sea", name: "Red Sea and the Houthis", theatres: ["redsea", "horn"],
+    { id: "red-sea", name: nm("red-sea", "Red Sea and the Houthis"), theatres: ["redsea", "horn"],
       keywords: ["houthi", "red sea", "bab el-mandeb", "sanaa", "yemen", "suez"] },
-    { id: "israel-gaza", name: "Israel, Gaza and the West Bank", theatres: ["levant"],
+    { id: "israel-gaza", name: nm("israel-gaza", "Israel, Gaza and the West Bank"), theatres: ["levant"],
       keywords: ["gaza", "west bank", "netanyahu", "eisenkot", "idf", "hamas"] },
-    { id: "lebanon-syria", name: "Lebanon and Syria", theatres: ["lebanon", "syria"],
+    { id: "lebanon-syria", name: nm("lebanon-syria", "Lebanon and Syria"), theatres: ["lebanon", "syria"],
       keywords: ["lebanon", "hezbollah", "beirut", "syria", "damascus"] },
-    { id: "oil-policy", name: "Oil, OPEC+ and markets", theatres: ["opec", "eastmed"],
+    { id: "oil-policy", name: nm("oil-policy", "Oil, OPEC+ and markets"), theatres: ["opec", "eastmed"],
       keywords: ["opec", "brent", "crude", "oil price", "central bank", "interest rate"] },
-    { id: "iraq", name: "Iraq", theatres: ["iraq"], keywords: ["iraq", "baghdad", "erbil"] },
-    { id: "north-africa", name: "Sudan, Egypt and North Africa", theatres: ["sudan", "nile", "libya", "maghreb"],
+    { id: "iraq", name: nm("iraq", "Iraq"), theatres: ["iraq"], keywords: ["iraq", "baghdad", "erbil"] },
+    { id: "north-africa", name: nm("north-africa", "Sudan, Egypt and North Africa"), theatres: ["sudan", "nile", "libya", "maghreb"],
       keywords: ["sudan", "rsf", "egypt", "libya", "gerd"] },
-    { id: "turkey", name: "Turkey", theatres: ["turkey"], keywords: ["turkey", "türkiye", "ankara", "erdogan"] }
+    { id: "turkey", name: nm("turkey", "Turkey"), theatres: ["turkey"], keywords: ["turkey", "türkiye", "ankara", "erdogan"] }
   ];
   const UNASSIGNED = { id: "unassigned", name: "Unassigned" };
   /* A story from a storyline's theatre that is not about the storyline's subject (carbon monoxide deaths in Iran are

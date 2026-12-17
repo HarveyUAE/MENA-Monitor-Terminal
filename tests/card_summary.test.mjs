@@ -1,5 +1,5 @@
-// The news card's publisher summary: named, dated, tidied, and always followed by a way to the full story.
-// cardSummary lives in index.html's main script, so the test lifts it and its helpers out of the page source.
+// The text helpers behind a story card's summary. The card itself is covered by tests/story_card.test.mjs.
+// tidyText lives in index.html's main script, so the test lifts it out of the page source.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,28 +10,21 @@ const line = name => {
   assert.ok(found, `${name} is defined on one line in index.html`);
   return found;
 };
-const start = html.indexOf("function cardSummary(");
-const body = html.slice(start, html.indexOf("\n}\n", start) + 2);
-const make = new Function(`${line("esc")}\n${line("fmtT")}\n${line("fmtAgo")}\n${line("tidyText")}\n${body}\nreturn {cardSummary, tidyText};`);
-const { cardSummary, tidyText } = make();
-const story = { text: "The UAE condemned the attack on Kuwait , using drones , in a statement.", publisher: "Gulf News",
-  url: "https://gulfnews.com/a", title: "UAE condemns attack", t: new Date(Date.now() - 2 * 3600e3).toISOString() };
+const { tidyText } = new Function(`${line("tidyText")}\nreturn {tidyText};`)();
 
-test("the summary names its publisher, says how old the report is and tidies stray spaces", () => {
-  const out = cardSummary(story, "#event/wire/x");
-  assert.match(out, /card-summary-by">Gulf News</);
-  assert.match(out, /<time datetime="[^"]+"[^>]*>2h ago<\/time>/);
-  assert.match(out, /Kuwait, using drones, in a statement\./);
-});
-
-test("Read more opens the story page and is left out when there is no story page", () => {
-  assert.match(cardSummary(story, "#event/wire/x"), /<a class="card-summary-more" href="#event\/wire\/x"[^>]*>Read more<\/a>/);
-  assert.doesNotMatch(cardSummary(story, ""), /Read more/);
-  assert.doesNotMatch(cardSummary({ ...story, t: undefined }, ""), /<time/);
+test("tidyText removes the stray space before punctuation that publishers leave in summaries", () => {
+  assert.equal(tidyText("The UAE condemned the attack on Kuwait , using drones , in a statement."), "The UAE condemned the attack on Kuwait, using drones, in a statement.");
 });
 
 test("tidyText leaves decimals, ellipses and ordinary text alone", () => {
   assert.equal(tidyText("Brent rose 1.5% to $85 ..."), "Brent rose 1.5% to $85 ...");
   assert.equal(tidyText("Talks resume ; no deal yet"), "Talks resume; no deal yet");
   assert.equal(tidyText("a,b"), "a,b");
+  assert.equal(tidyText(null), "");
+});
+
+test("a story card summary is attributed to its publisher and read from the model, not the page", () => {
+  const model = readFileSync(new URL("../story-model.js", import.meta.url), "utf8");
+  assert.match(model, /function storyModel\(/, "story-model.js builds one card model for every surface");
+  assert.match(model, /by:story\.publisher\+/, "a publisher summary names its publisher");
 });

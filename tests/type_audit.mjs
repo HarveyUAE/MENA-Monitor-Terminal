@@ -192,7 +192,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     // Quick read drawer
     await page.evaluate(() => { location.hash = 'wires'; });
     await page.waitForTimeout(1200);
-    await page.waitForSelector('#feed .item');
+    await page.waitForSelector('#feed .sc');
     await page.evaluate(() => openReader('n:0'));
     await page.getByRole('dialog').waitFor();
     await page.waitForTimeout(400);
@@ -454,7 +454,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       await page.waitForTimeout(500);
       await scan('event page');
       await page.evaluate(() => { location.hash = 'wires'; });
-      await page.waitForSelector('#feed .item');
+      await page.waitForSelector('#feed .sc');
       await page.waitForTimeout(500);
       await page.evaluate(() => openReader('n:0'));
       await page.getByRole('dialog').waitFor();

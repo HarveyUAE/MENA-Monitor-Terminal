@@ -55,8 +55,10 @@
     if (deskPromise && Date.now() - deskAt < 300000) return deskPromise;
     deskAt = Date.now();
     deskPromise = (async () => {
-      const [desk, cal, regional] = await Promise.all([
-        loadJson("data/desk.json"), loadJson("data/calendar.json"), loadJson("data/calendar-regional.json")]);
+      const [desk, cal, regional, impactRules] = await Promise.all([
+        loadJson("data/desk.json"), loadJson("data/calendar.json"), loadJson("data/calendar-regional.json"),
+        loadJson("data/impact-rules.json")]);
+      applyRules(impactRules);
       const cols = desk?.cols || {};
       const pairs = key => Object.fromEntries((Array.isArray(cols[key]) ? cols[key] : []).filter(r => Array.isArray(r) && r[1]));
       // The live page may already hold a fresher scenario set than the file.
@@ -68,28 +70,20 @@
   };
 
   /* ---------- the join ---------- */
-  const RE_OIL = /\b(?:brent|crude|oil prices?|opec|barrels?)\b/i;
+  /* The keyword rules live in data/impact-rules.json, shared with the collector (scripts/news_index.py), so the
+     page and the published story index agree. Until the file loads there are no indicator rules and no oil test. */
+  let RE_OIL = /(?!)/;
+  let IND_RULES = [];
+  let CAL_FAMILY = {};
+  const rx = source => { try { return new RegExp(source, "i"); } catch { return null; } };
+  function applyRules(doc) {
+    if (!doc || doc.version !== 1) return;
+    RE_OIL = rx(doc.oil) || RE_OIL;
+    IND_RULES = (Array.isArray(doc.indicators) ? doc.indicators : [])
+      .map(r => ({scn:r.set, name:rx(r.name), text:rx(r.text)})).filter(r => r.name && r.text);
+    CAL_FAMILY = doc.calendarFamily && typeof doc.calendarFamily === "object" ? doc.calendarFamily : {};
+  }
   const SCOPE_THEATRE = {hormuz:"hormuz", redsea:"redsea", sanctions:"sanctions"};
-  const THEATRE_SCENARIO = {hormuz:"iran", iran:"iran", gulf:"iran", opec:"iran", redsea:"redsea"};
-  const CAL_FAMILY = {
-    hormuz:["hormuz","gulf","opec","iran"], iran:["iran","gulf","opec","hormuz"], gulf:["gulf","opec","hormuz","iran"],
-    opec:["opec","gulf","hormuz"], sanctions:["gulf","opec","iran","hormuz"], redsea:["redsea","horn"],
-  };
-  // Indicator name pattern -> text that makes an event relevant to it. Extends the old Hormuz/Red Sea only list
-  // to every indicator in both scenario sets.
-  const IND_RULES = [
-    {scn:"iran", name:/tankers? struck/i, text:/tanker|vessel|\bship|\blng\b|struck|strike|attack|projectile|drone|missile|\bmine|explo|caught fire/i},
-    {scn:"iran", name:/tanker transits|transits?/i, text:/hormuz|strait|tanker|vessel|shipping|\bships?\b|crossings?|escort|passage|convoy/i},
-    {scn:"iran", name:/brent/i, text:RE_OIL},
-    {scn:"iran", name:/strikes on iranian territory/i, text:/(?:\bus\b|u\.s\.|american).{0,40}strikes?|strikes?.{0,40}iran|air ?strike|bombing/i},
-    {scn:"iran", name:/egyptian pound/i, text:/egypt.{0,30}(?:pound|currency|devalu)|\begp\b/i},
-    {scn:"iran", name:/convoy/i, text:/convoy|kharg|blockade|escort|disabled/i},
-    {scn:"redsea", name:/bab el-mandeb/i, text:/bab el|red sea|shipping|suez|houthi|gulf of aden|hijack|seiz/i},
-    {scn:"redsea", name:/yanbu|pipeline/i, text:/yanbu|east-west|pipeline|loadings?|saudi.{0,30}(?:oil|export)/i},
-    {scn:"redsea", name:/\baden\b/i, text:/\baden\b|front line|transitional council|\bstc\b/i},
-    {scn:"redsea", name:/houthi strikes on saudi/i, text:/houthi.{0,80}saudi|saudi.{0,80}houthi|jazan|jizan|riyadh|jeddah|najran|abha|ras isa/i},
-    {scn:"redsea", name:/jeddah|container|war-risk/i, text:/jeddah|container|war.risk|maersk|\bmsc\b|cma cgm|hapag|insur/i},
-  ];
   const STATUS_RANK = {red:0, amber:1, green:2};
   const STOP = new Set("the and for with that this from have has had into over after before about will would could their there which while were been being than then also more most some such only other under again against between through during without within".split(" "));
   const tokens = text => new Set(String(text || "").toLowerCase().match(/[a-z]{5,}/g)?.filter(w => !STOP.has(w)) || []);
@@ -109,7 +103,7 @@
   }
   function scenarioFor(theatre, text) {
     if (theatre === "sanctions") return /\b(?:iran|iranian|irgc|hormuz|tehran)\b/i.test(text) ? "iran" : "";
-    return THEATRE_SCENARIO[theatre] || "";
+    return window.MenaTaxonomy?.theatre(theatre)?.scenario || "";
   }
 
   function pickIndicators(set, scn, text) {
@@ -255,9 +249,10 @@
   }
 
   /* ---------- render ---------- */
-  const THEATRE_LABEL = {hormuz:"Strait of Hormuz", redsea:"Red Sea and Suez", sanctions:"Gulf sanctions", iran:"Iran", gulf:"Gulf",
-    opec:"Oil and OPEC+", levant:"Levant", iraq:"Iraq", lebanon:"Lebanon", sudan:"Sudan", syria:"Syria", turkey:"Türkiye", horn:"Horn of Africa",
-    libya:"Libya", eastmed:"East Mediterranean", nile:"Nile basin", maghreb:"Maghreb"};
+  /* Theatre names come from taxonomy.js (data/taxonomy.json) so they match the card, rail, map and TV. Sanctions is a topic, not a theatre. */
+  const THEATRE_LABEL = new Proxy({sanctions:"Gulf sanctions"}, {get:(own, id) => own[id] || window.MenaTaxonomy?.theatre(id)?.name || undefined});
+  /* The scenario set (and indicator) a line names, as the Analysis route that opens it. */
+  const scnHref = (set, indicator) => (/^[a-z][a-z0-9-]{1,30}$/.test(String(set || "")) ? "#scenarios?set=" + set + (indicator ? "&indicator=" + encodeURIComponent(indicator) : "") : "#scenarios");
   const row = (label, body, key) => `<div class="impl-row" data-impl="${key}"><dt>${label}</dt><dd>${body}</dd></div>`;
 
   const METHOD = "Linked by fixed keyword rules from the automated scenario sets, country profiles and calendars. Not reviewed by a person.";
@@ -274,14 +269,14 @@
     if (m.indicators?.length) {
       touches.push(...m.indicators.map(i => {
         const status = ["red", "amber", "green"].includes(i.status) ? i.status : "none";
-        return `<span class="impl-ind"><span class="impl-dot" data-status="${status}" aria-hidden="true"></span>${esc(m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario")} › <strong>${esc(i.name)}</strong> `
+        return `<span class="impl-ind"><span class="impl-dot" data-status="${status}" aria-hidden="true"></span>${esc(m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario")} › <a href="${esc(scnHref(m.scn, i.name))}"><strong>${esc(i.name)}</strong></a> `
           + `(${esc(status === "none" ? "status n/a" : status)}${i.threshold ? ", threshold " + esc(voice(i.threshold)) : ""}) ${validUrl(i.source) ? `<span class="impl-src">${link("source", i.source)}</span>` : ""}</span>`;
       }));
       if (m.indicatorsSpecific === false) touches.unshift('<span class="mute">No indicator matches this report; nearest to threshold in the set:</span>');
     }
     if (m.signposts?.length) touches.push(...m.signposts.map(s =>
       `<span class="impl-sign">${s.dir === "raise" ? "Would raise" : "Would lower"} <strong>${esc(s.case)}</strong>${Number.isFinite(s.prob) ? ` (${esc(s.prob)}%)` : ""}: ${esc(s.line)}</span>`));
-    if (m.set) touches.push(`<span class="impl-src"><a href="#scenarios">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
+    if (m.set) touches.push(`<span class="impl-src"><a href="${esc(scnHref(m.scn))}">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
     else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
     const touchRow = row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
     rows.push(touchRow);
@@ -319,7 +314,7 @@
       rows.push(row("Next trigger", `<div>${one(first)}</div>${compact ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
     } else rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
 
-    const table = compact ? "" : consequenceTable(m, th);
+    const table = compact ? "" : consequenceTable(m, th, fold);
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
@@ -329,7 +324,7 @@
 
   /* The event against the standing assessment: each affected issue, what a reader needs to know about it now, and
      what would justify changing the assessment. "No assessment change" is a valid outcome and is said plainly. */
-  function consequenceTable(m, theatreLabel) {
+  function consequenceTable(m, theatreLabel, fold = false) {
     const rows = [];
     const specific = m.indicatorsSpecific !== false;
     for (const i of (specific ? m.indicators || [] : [])) {
@@ -350,8 +345,10 @@
     const verdict = touched
       ? `<p class="impl-verdict" data-change="watch"><strong>Assessment:</strong> under review. This event touches ${touched === 1 ? "one standing indicator or signpost" : "standing indicators or signposts"}; the assessment changes only if the right-hand column is met.</p>`
       : `<p class="impl-verdict" data-change="none"><strong>Assessment:</strong> no change. This event does not meet any scenario indicator or signpost on its own.</p>`;
-    return `${verdict}<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
+    const body = `<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
       rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    // In the story reader the verdict stays in view and the issue-by-issue table folds: it is the audit trail, not the headline.
+    return fold ? `${verdict}<details class="impl-more impl-issues"><summary>Issue by issue: what would change the assessment (${rows.length})</summary>${body}</details>` : verdict + body;
   }
 
   async function fill(el, input, opts) {
@@ -367,6 +364,6 @@
   }
   document.addEventListener("mena:desk-updated", () => { deskPromise = null; });
 
-  window.MenaImplications = {compute, html, fill, voice, chip, loadContext};
+  window.MenaImplications = {compute, html, fill, voice, chip, loadContext, applyRules, indicatorRules: () => IND_RULES};
   document.dispatchEvent(new Event("mena:implications-ready"));
 })();

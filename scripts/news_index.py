@@ -1,0 +1,397 @@
+"""The story index the News tab reads: per-event impact, milestones, evidence label and primary records, and the slim
+data/news.json built from them.
+
+Everything here is deterministic. Nothing is generated or inferred beyond fixed keyword rules (data/impact-rules.json,
+shared with implications.js), the theatre table (data/taxonomy.json, shared with taxonomy.js) and arithmetic on the
+numbers a headline states. ``annotate_event`` runs inside ``fetch_feeds.build_events`` so feed.json events carry the
+fields too; ``build`` makes the slim file; the command line rebuilds both from an existing feed.json.
+
+Usage: python3 scripts/news_index.py [--feed data/feed.json] [--out data/news.json]
+"""
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+VERSION = 1
+GN = " (via Google News)"
+MAX_TIMELINE = 8
+MAX_MARKETS = 4
+ARABIC = re.compile(r"[؀-ۿݐ-ݿ]")
+CORRECTION = re.compile(r"\b(?:correction|corrects?|corrected|retracts?|retracted|clarif(?:ies|ied|ication)|"
+                        r"walks? back|revises?|revised)\b", re.I)
+IRAN = re.compile(r"\b(?:iran|iranian|irgc|hormuz|tehran)\b", re.I)
+NUMBER_WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen twenty".split())}
+NUM = r"(\d{1,6}|" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r")"
+COUNTS = (  # unit, pattern: the number a headline states for people killed, hurt or missing
+    ("deaths", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?(?:dead|killed|deaths?|died)\b", re.I)),
+    ("deaths", re.compile(r"\b(?:kills?|killing|killed|leaves?|left)\s+(?:at least\s+|more than\s+)?" + NUM + r"\b", re.I)),
+    ("injured", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?(?:injured|wounded|hurt)\b", re.I)),
+    ("missing", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?missing\b", re.I)),
+    ("casualties", re.compile(NUM + r"\s+(?:[\w-]+\s+)?casualties\b", re.I)),
+)
+KIND_ORDER = ("first", "official", "correction", "number-change", "confirmation", "update")
+_CACHE = {}
+
+
+def load_json(name, default):
+    path = DATA / name
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return default
+    hit = _CACHE.get(name)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+    _CACHE[name] = (mtime, doc)
+    return doc
+
+
+def taxonomy():
+    doc = load_json("taxonomy.json", {})
+    return {t["id"]: t for t in doc.get("theatres", [])} if isinstance(doc, dict) else {}
+
+
+def rules():
+    doc = load_json("impact-rules.json", {})
+    if not isinstance(doc, dict) or doc.get("version") != 1:
+        return {"indicators": [], "markets": [], "lowerText": None}
+    compiled = {"indicators": [], "markets": []}
+    for r in doc.get("indicators", []):
+        compiled["indicators"].append({**r, "_text": re.compile(r["text"], re.I)})
+    for r in doc.get("markets", []):
+        compiled["markets"].append({**r, "_text": re.compile(r["text"], re.I)})
+    compiled["lowerText"] = re.compile(doc["lowerText"], re.I) if doc.get("lowerText") else None
+    return compiled
+
+
+_RULES = {}
+
+
+def compiled_rules():
+    doc_time = (DATA / "impact-rules.json").stat().st_mtime if (DATA / "impact-rules.json").exists() else 0
+    if _RULES.get("t") != doc_time:
+        _RULES.update(t=doc_time, rules=rules())
+    return _RULES["rules"]
+
+
+def parse_time(value):
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+
+
+def newsroom(row):
+    return row.get("reportingOrigin") or str(row.get("source") or "").replace(GN, "")
+
+
+def canonical(url):
+    return re.split(r"[?#]", str(url or ""), maxsplit=1)[0]
+
+
+# ---- evidence label ---------------------------------------------------------------------------------------------
+
+def evidence_label(evidence):
+    """The plain-language line a card shows for an event's evidence, from the collector's own status and counts."""
+    evidence = evidence or {}
+    status = evidence.get("status")
+    count = evidence.get("independentCount") or evidence.get("newsrooms") or 0
+    if evidence.get("official") and status in {"confirmed", "attributed"}:
+        return "Official record"
+    if status == "confirmed":
+        return f"Confirmed by {count} newsrooms" if count >= 2 else "Confirmed"
+    if status == "attributed":
+        who = evidence.get("speaker")
+        return f"Attributed to {who}, not independently confirmed" if who else "Attributed, not independently confirmed"
+    if status == "claimed":
+        return "Partisan or state media only" if evidence.get("partisanOnly") else "Claim, not confirmed"
+    if status == "reported":
+        outlets = evidence.get("outlets") or 0
+        return f"Reported by {count} independent newsrooms" if count >= 2 else (
+            f"Reported by {outlets} outlets, one origin" if outlets >= 2 else "Single source")
+    return ""
+
+
+# ---- milestones -------------------------------------------------------------------------------------------------
+
+def stated_counts(title):
+    """{unit: number} for the casualty figures a headline states ("four crew missing" -> missing 4)."""
+    found = {}
+    for unit, pattern in COUNTS:
+        match = pattern.search(title or "")
+        if match and unit not in found:
+            word = match.group(1).lower()
+            found[unit] = int(word) if word.isdigit() else NUMBER_WORDS[word]
+    return found
+
+
+def milestones(members):
+    """{url: (kind, delta)} for the reports that mark a step in the story.
+
+    first: the earliest report. official: the first primary record. correction: a report that says it corrects or
+    retracts. number-change: a stated figure that differs from the last stated one (delta says which). confirmation:
+    the first later report from a different newsroom that is not partisan or state media. Every other report is an update.
+    """
+    ordered = sorted((m for m in members if m.get("url")), key=lambda m: str(m.get("t") or ""))
+    marks = {}
+    if not ordered:
+        return marks
+    first = ordered[0]
+    seen_counts, official_done, confirmed_done = {}, False, False
+    for i, m in enumerate(ordered):
+        kind, delta = "update", ""
+        counts = stated_counts(m.get("title"))
+        # Outlets quote different tolls at the same time, so only a figure above every earlier one is a change.
+        changes = [f"{unit} {seen_counts[unit]} to {n}" for unit, n in counts.items() if unit in seen_counts and n > seen_counts[unit]]
+        other = i > 0 and newsroom(m) != newsroom(first) and m.get("label") not in {"partisan", "state"}
+        if i == 0:
+            kind = "first"
+        elif m.get("label") == "official" and not official_done:
+            kind = "official"
+        elif CORRECTION.search(m.get("title") or ""):
+            kind = "correction"
+        elif changes:
+            kind, delta = "number-change", "; ".join(changes)
+        elif other and not confirmed_done:
+            kind = "confirmation"
+        official_done = official_done or m.get("label") == "official"
+        confirmed_done = confirmed_done or other
+        seen_counts.update({unit: max(n, seen_counts.get(unit, 0)) for unit, n in counts.items()})
+        marks[m["url"]] = (kind, delta)
+    return marks
+
+
+def milestone_timeline(event, members):
+    """Event timeline, oldest first, with each entry's kind (and delta). Milestone reports are always kept."""
+    marks = milestones(members)
+    rows = {m["url"]: m for m in members if m.get("url")}
+    have = {row.get("url"): row for row in event.get("timeline") or ()}
+    keep = list(have)
+    for url, (kind, _) in marks.items():
+        if kind != "update" and url not in have:
+            keep.append(url)
+    if len(keep) > MAX_TIMELINE:
+        musts = {url for url in keep if marks.get(url, ("update",))[0] != "update"}
+        last = max(keep, key=lambda u: str(rows.get(u, {}).get("t") or have.get(u, {}).get("t") or ""))
+        musts.add(last)
+        fill = [u for u in keep if u not in musts]
+        keep = [u for u in keep if u in musts or u in fill[:max(0, MAX_TIMELINE - len(musts))]]
+    out = []
+    for url in keep:
+        base = have.get(url)
+        if base is None:
+            m = rows[url]
+            base = {"t": m.get("t"), "source": str(m.get("source") or "").replace(GN, ""), "grade": m.get("grade") or "C3",
+                    "title": m.get("title", ""), "url": url}
+        kind, delta = marks.get(url, ("update", ""))
+        entry = {**base, "kind": kind}
+        if delta:
+            entry["delta"] = delta
+        out.append(entry)
+    out.sort(key=lambda e: str(e.get("t") or ""))
+    return out
+
+
+# ---- impact -----------------------------------------------------------------------------------------------------
+
+def impact(event, members):
+    """Where the event is, which markets and scenario indicators it touches and which TV scope covers it."""
+    tax, rule = taxonomy(), compiled_rules()
+    theatre = event.get("theatre") or ""
+    info = tax.get(theatre) or {}
+    text = " ".join([event.get("title", "")] + [m.get("title", "") for m in members] + [
+        (m.get("summary") or "") for m in members[:3]])
+    out = {"theatre": theatre, "countries": list(event.get("countries") or []), "entities": list(event.get("entities") or []),
+           "tv": info.get("tvScope", "all")}
+    if info:
+        out["geo"] = dict(info["map"])
+    markets = []
+    for r in rule["markets"]:
+        if r["_text"].search(text) or theatre in (r.get("theatres") or ()):
+            markets.append({"id": r["id"], "why": r["why"]})
+    out["markets"] = markets[:MAX_MARKETS]
+    scenario = info.get("scenario") or ("iran" if event.get("tag") == "Sanctions" and IRAN.search(text) else "")
+    lower = rule["lowerText"]
+    direction = "lower" if lower and lower.search(event.get("title", "")) else "raise"
+    out["scenarios"] = [{"set": r["set"], "indicator": r["label"], "direction": direction}
+                        for r in rule["indicators"] if scenario and r["set"] == scenario and r["_text"].search(text)]
+    return out
+
+
+def add_path_scenarios(event):
+    """A tracked development's transmission paths can name a scenario set the keyword rules did not reach."""
+    block = event.get("impact")
+    profile = event.get("development") or {}
+    if not block:
+        return
+    for path in profile.get("paths") or ():
+        scenario = path.get("scenario")
+        if scenario and all(s["set"] != scenario for s in block["scenarios"]):
+            block["scenarios"].append({"set": scenario, "indicator": path.get("title", ""), "direction": "watch"})
+
+
+# ---- primary records --------------------------------------------------------------------------------------------
+
+def curated_records():
+    doc = load_json("primary-records.json", {})
+    out = {}
+    if isinstance(doc, dict) and doc.get("version") == 1:
+        for row in doc.get("records", []):
+            if isinstance(row, dict) and row.get("report") and row.get("url") and row.get("label"):
+                out[canonical(row["report"])] = {"label": row["label"], "url": row["url"]}
+    return out
+
+
+def primary_records(members):
+    """Official records an event rests on: curated report->record pairs, and reports from official sources."""
+    curated, found = curated_records(), {}
+    for m in members:
+        record = curated.get(canonical(m.get("url")))
+        if record:
+            found.setdefault(record["url"], record)
+        elif m.get("label") == "official" and m.get("url", "").startswith("https://"):
+            found.setdefault(m["url"], {"label": f"Official record · {str(m.get('source') or '').replace(GN, '')}", "url": m["url"]})
+    return list(found.values())
+
+
+# ---- one event ---------------------------------------------------------------------------------------------------
+
+def annotate_event(event, members):
+    """Add timeline kinds, evidence.label, impact, primaryRecords and arabicCount to a feed event, in place."""
+    members = [m for m in members if isinstance(m, dict)]
+    event["timeline"] = milestone_timeline(event, members)
+    if isinstance(event.get("evidence"), dict):
+        event["evidence"]["label"] = evidence_label(event["evidence"])
+    event["impact"] = impact(event, members)
+    event["primaryRecords"] = primary_records(members)
+    arabic = sum(1 for m in members if ARABIC.search(m.get("title") or ""))
+    if arabic:
+        event["arabicCount"] = arabic
+    else:
+        event.pop("arabicCount", None)
+    return event
+
+
+def annotate_feed(feed):
+    """Annotate every event of a stored feed that lacks the fields (used by the command line on an existing feed.json)."""
+    by_key = {}
+    for row in feed.get("items") or ():
+        if row.get("eventKey"):
+            by_key.setdefault(row["eventKey"], []).append(row)
+    for event in feed.get("events") or ():
+        members = by_key.get(event.get("key"), [])
+        # Keep the report-level facts the collector already chose; recompute only what a stored event lacks.
+        if "impact" not in event or any("kind" not in row for row in event.get("timeline") or ()):
+            annotate_event(event, members)
+            add_path_scenarios(event)
+    return feed
+
+
+# ---- slim news.json ---------------------------------------------------------------------------------------------
+
+EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
+                "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
+                "primaryRecords", "arabicCount", "material", "digestEligible")
+ITEM_FIELDS = ("t", "title", "source", "label", "url", "theatre", "tag", "grade", "eventKey", "severity", "countries",
+               "reportingOrigin", "approvedUpdate")
+
+
+def slim_development(event):
+    dev = event.get("development")
+    return {k: dev[k] for k in ("type", "stage", "title", "subject") if k in dev} if isinstance(dev, dict) else None
+
+
+def build(feed, now=None):
+    """The slim story index: events with their impact, evidence, milestones and summary, and the reports they cite.
+
+    A report is stored once, in ``items``. An event finds its reports by ``eventKey``; a timeline entry points at its
+    report by position (``i``), so long publisher links are not repeated."""
+    annotate_feed(feed)
+    by_url = {x.get("url"): x for x in feed.get("items") or () if x.get("url")}
+    keys = {event.get("key") for event in feed.get("events") or ()}
+    items, index = [], {}
+
+    def keep(url):
+        row = by_url.get(url)
+        if row is None:
+            return None
+        if url not in index:
+            index[url] = len(items)
+            items.append({k: row[k] for k in ITEM_FIELDS if k in row and row[k] not in (None, "", [])})
+        return index[url]
+
+    events = []
+    for event in feed.get("events") or ():
+        row = {k: event[k] for k in EVENT_FIELDS if k in event and event[k] not in (None, "")}
+        dev = slim_development(event)
+        if dev:
+            row["development"] = dev
+        for url in event.get("items") or ():
+            if by_url.get(url, {}).get("eventKey") == event.get("key"):
+                keep(url)
+        timeline = []
+        for entry in event.get("timeline") or ():
+            position = keep(entry.get("url"))
+            slim = {k: entry[k] for k in ("t", "kind", "delta") if entry.get(k)}
+            if position is None:
+                slim.update({k: entry[k] for k in ("source", "title", "url", "grade") if entry.get(k)})
+            else:
+                slim["i"] = position
+            timeline.append(slim)
+        row["timeline"] = timeline
+        events.append(row)
+    sources = feed.get("sources") or {}
+    return {
+        "version": VERSION,
+        "generatedAt": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated": feed.get("updated"),
+        "checkedAt": feed.get("checkedAt"),
+        "lastSuccessfulCheck": feed.get("lastSuccessfulCheck"),
+        "curatedOnly": bool(feed.get("curatedOnly")),
+        "coverage": feed.get("coverage"),
+        "sources": {k: sources[k] for k in ("usable", "reachable", "attempted", "configured") if k in sources},
+        "events": events,
+        "items": items,
+    }
+
+
+def refresh(feed, path, now=None):
+    from atomic_io import write_json
+    doc = build(feed, now)
+    write_json(path, doc, separators=(",", ":"), newline=False)
+    return doc
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--feed", default=str(DATA / "feed.json"))
+    parser.add_argument("--out", default=str(DATA / "news.json"))
+    parser.add_argument("--summaries", default=str(DATA / "summaries.json"))
+    args = parser.parse_args(argv)
+    feed = json.loads(Path(args.feed).read_text(encoding="utf-8"))
+    try:
+        summaries = json.loads(Path(args.summaries).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        summaries = None
+    from story_summaries import attach
+    if summaries and not feed.get("curatedOnly"):
+        attach(feed, summaries)
+    doc = refresh(feed, args.out)
+    with_summary = sum(1 for e in doc["events"] if e.get("summary"))
+    print(f"news index: {len(doc['events'])} events ({with_summary} with a summary), {len(doc['items'])} reports -> {args.out}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

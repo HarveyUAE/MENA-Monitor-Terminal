@@ -278,18 +278,6 @@ html:has(.view:is([data-view="overview"], [data-view="markets"], [data-view="sco
 .monitor-wire .item .meta { gap: 3px 8px; }
 .monitor-wire .item .meta time { color: var(--data); }
 .monitor-wire .item:last-child { border-bottom: 0; }
-.wire-jurisdiction {
-  color: var(--data);
-  margin-block-end: .15rem;
-}
-.wire-context {
-  color: var(--mute);
-  margin: .2rem 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
 .monitor-wire .meta a { font-weight: var(--fw-bold, 650); }
 .watch-tape {
   display: grid;
@@ -374,8 +362,6 @@ html:has(.view:is([data-view="overview"], [data-view="markets"], [data-view="sco
 .corridor-status:is([data-status="Restricted"], [data-status="Closed"]) { color: var(--bad); }
 .desk-resources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
 .desk-resources .risk-hormuz .pad { padding: 8px 10px; }
-.wire-tools { margin-bottom: 6px; }
-.wire-tools > :not(summary) { margin: 6px; }
 #countryNews { max-height: none; overflow: visible; }
 @media (max-width: 760px) { #countryNews { max-height: 24rem; overflow: auto; } }
 #layoutBtn[aria-expanded="true"] { color: var(--data); border-color: var(--data); }
@@ -690,7 +676,7 @@ li.ts-stale { align-self: center; }
 .te-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .te-row a:hover { text-decoration: underline; }
 .te-meta { color: var(--mute); font-variant-numeric: tabular-nums lining-nums; }
-.nav-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--bad); color: light-dark(#fff, #1a0606); font-family: var(--font-data); font-variant-numeric: tabular-nums lining-nums; line-height: 16px; text-align: center; }
+.nav-count { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; inline-size: auto; min-inline-size: 18px; block-size: 18px; margin-inline-start: 4px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: light-dark(#fff, #1a0606); font: 600 11px/1 var(--font-data); font-variant-numeric: tabular-nums lining-nums; }
 .terminal-menu .my-pop { position: absolute; inset: calc(100% + 5px) 0 auto auto; z-index: 40; display: grid; min-width: 11rem; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius, 3px); box-shadow: 0 10px 28px #0003; }
 .my-pop a { padding: 7px 9px; color: var(--ink); text-decoration: none; border-radius: var(--radius, 3px); }
 .my-pop a:hover, .my-pop a[aria-current] { background: var(--panel2); color: var(--data); }
@@ -718,21 +704,20 @@ li.ts-stale { align-self: center; }
 html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 #eventCalendar .more-row { display: flex; align-items: center; gap: var(--sp-2, 8px); padding: var(--sp-2, 8px) var(--sp-3, 12px); list-style: none; }
 .market-basis + .market-basis { margin-block-start: 0; }
+/* The tape and the equity table fill in when the numbers arrive: hold the room they take (measured at 1440 and 390) so nothing below jumps. */
+[data-view="markets"] .market-tape { min-block-size: 93px; }
+[data-view="markets"] #marketIndices { min-block-size: 313px; }
+@media (max-width: 760px) { [data-view="markets"] .market-tape { min-block-size: 126px; } [data-view="markets"] #marketIndices { min-block-size: 385px; } }
 @media (max-width: 760px) {
   .view > .grid > .market-stack { grid-column: 1 / -1; }
   [data-view="markets"] .grid > .market-stack { order: 0; }
   .market-stack > .card { margin-block-end: 0; }
+  /* The two news panels fill in once the wire loads: on a phone they close the stack, below the fold, so nothing above them moves. */
+  .market-stack > :is(#marketInsights, #marketNews) { order: 9; }
 }
-.vel-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1, 4px) 6px; padding: 6px var(--sp-3, 12px) 8px; }
-.vel-label { font-size: var(--fs-sm, 12px); line-height: var(--lh-snug, 1.35); color: var(--mute); margin-inline-end: var(--sp-1, 4px); }
-.vchip b { font-family: var(--font-data, inherit); font-variant-numeric: tabular-nums lining-nums; font-weight: var(--fw-bold, 650); margin-inline-start: 2px; }
-.nfil-toggle { display: none; }
 .wire-feed-note { display: none; margin: 0; padding: 4px var(--sp-3, 12px); font-size: var(--fs-sm, 12px); color: var(--mute); }
 @media (max-width: 760px) {
-  .nfil-toggle { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: auto; }
   [data-view="wires"] .workspace-title > p { display: none; }
-  .nfil-body { display: none; }
-  .nfil-body.open { display: block; }
   [data-view="wires"] .workspace-head { gap: 0 8px; flex-wrap: wrap; align-items: center; }
   [data-view="wires"] .workspace-head > .workspace-title { flex: 0 0 auto; }
   [data-view="wires"] .workspace-head > .wire-status { flex: 1 1 0; min-width: 0; }
@@ -745,14 +730,8 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   [data-view="wires"] #since > * { flex: 0 0 auto; }
   [data-view="wires"] #since { margin-block: 2px 0; padding-block: 2px; }
   [data-view="wires"] .workspace-head { padding-block-end: 2px; }
-  [data-view="wires"] #wireTools { margin-block: 2px; }
   [data-view="wires"] .workspace-head > .wire-status { padding-block: 0; margin-block: 0; }
-  [data-view="wires"] #wireTools > summary { padding-block: 0; min-height: 44px; }
-  [data-view="wires"] .grid > .card > .ch:has(> .nfil-toggle) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: 0; gap: 0 8px; }
-  [data-view="wires"] .ch > .nfil-toggle { grid-column: 2; grid-row: 1 / span 2; }
-  [data-view="wires"] .ch:has(> .nfil-toggle) > p { grid-column: 1; margin: 0; }
   [data-view="wires"] #since > a { display: none; }
-  [data-view="wires"] #wireTools > summary { min-height: 44px; }
 }
 .view-banner { margin: 0 0 var(--desk-gap, 10px); padding: 6px var(--sp-3, 12px); border-inline-start: 3px solid var(--warn, var(--data)); background: var(--panel2); color: var(--ink); font-size: var(--fs-md, 14px); line-height: var(--lh-snug, 1.35); }
 
@@ -920,17 +899,11 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: var(--amber, #8a5a00); font-weight: 650; font-size: var(--fs-xs, 11px); }
 .today-map-row { margin-block-end: var(--desk-gap); }
 .today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
-/* News: storyline headers in the Signal view */
-#feed > .sl-head { display: flex; align-items: baseline; gap: 8px; padding: 10px var(--desk-inset) 4px; border-top: 1px solid var(--rule-strong, var(--ink)); list-style: none; }
-#feed > .sl-head:first-child { border-top: 0; }
-#feed > .sl-head h3 { margin: 0; font: 600 var(--fs-md)/1.3 var(--font-head, inherit); }
-#feed > .sl-head .mute { font: var(--fs-xs)/1.3 var(--font-data, inherit); }
 /* Research: the title, then one small line of date, outlet, label and topic */
 #rfeed > .res-line { padding: 5px var(--desk-inset); }
 #rfeed > .res-line .t { text-align: start; }
 #rfeed > .res-line .meta { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-xs); color: var(--mute); }
 .res-adv { font-size: var(--fs-xs); }
-#feed > .sl-more { list-style: none; padding: 4px var(--desk-inset) 8px; }
 
 /* Status strip links to the method, and the About card on Methodology */
 .today-strip .ts-method { font-size: var(--fs-xs); color: var(--mute); margin-inline-start: auto; }
@@ -975,7 +948,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 /* Where it happened and how it reaches the Gulf are shown apart. */
 .gulf-effect { display: inline-flex; align-items: center; font-size: var(--fs-sm, 12px); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; white-space: nowrap; }
 .g60-k .gulf-effect { text-transform: none; letter-spacing: normal; }
-.sl-why { font-style: italic; }
 .impl-verdict { margin: 0 0 8px; }
 .impl-verdict[data-change="none"] strong { color: var(--good, #2f6b45); }
 .impl-table-wrap { overflow-x: auto; margin: 0 0 12px; }

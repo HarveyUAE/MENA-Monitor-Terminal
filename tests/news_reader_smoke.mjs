@@ -17,12 +17,13 @@ const items = titles.map((title, index) => ({
   tag:"Markets", theatre:"maghreb", label:"regional",
   summary:"Morocco and Jordan officials agreed on wheat import terms and discussed the impact of tariffs.",
 }));
-const publisherFeed = `<rss version="2.0"><channel><title>Test publisher</title>
-  <item><title>Oman announces ceasefire talks</title><link>https://example.test/publisher-credit</link>
-    <pubDate>${now.toUTCString()}</pubDate><description><![CDATA[<p>(Reuters) — Officials announced a ceasefire.</p>]]></description></item>
-  <item><title>Oman reports sanctions decision</title><link>https://example.test/publisher-quote</link>
-    <pubDate>${now.toUTCString()}</pubDate><description>Officials disputed a report (Reuters) published yesterday.</description></item>
-</channel></rss>`;
+// Two reports from the BBC feed: one credits Reuters in its lead, the other only quotes it. (They used to arrive through a
+// public relay; the page no longer calls one, so they are ordinary wire rows.)
+const publisherRows = [
+  ["Oman announces ceasefire talks","https://example.test/publisher-credit","(Reuters) — Officials announced a ceasefire."],
+  ["Oman reports sanctions decision","https://example.test/publisher-quote","Officials disputed a report (Reuters) published yesterday."],
+].map(([title,url,summary],index)=>({title,url,summary,t:new Date(+now-120000-index*1000).toISOString(),source:"BBC News",grade:"B2",
+  tag:"Negotiations",theatre:"gulf",label:"global"}));
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
 try {
   for (const width of [1440, 390]) {
@@ -31,8 +32,8 @@ try {
     page.on("pageerror", error=>errors.push(error.message));
     await page.clock.setFixedTime(now);
     await page.route(url=>url.origin!==base.origin, route=>route.abort());
-    await page.route(url=>url.hostname==="allorigins.hexlet.app" && url.searchParams.get("url")==="https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
-      route=>route.fulfill({contentType:"application/rss+xml",body:publisherFeed}));
+    const relayRequests = [];
+    page.on("request", request => { if (/allorigins/.test(request.url())) relayRequests.push(request.url()); });
     // The page merges desk.json's own news rows into the wire. Live rows are newer than this fixture and fill the
     // country profile's seven-row "Latest coverage", pushing the fixed headlines out, so the test pins desk news to none.
     await page.route("**/data/desk.json", async route=>{
@@ -43,7 +44,7 @@ try {
     });
     await page.route("**/data/feed.json", route=>route.fulfill({json:{
       coverage:{state:"partial"}, sources:{attempted:10, reachable:7, usable:7, configured:10},
-      items, curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
+      items:[...items, ...publisherRows], curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
     // One publisher summary for the wheat story, attached to its lead report (data/summaries.json).
     const summaryText = "Morocco signed an agreement with Jordan on Tuesday to import wheat under a new trade framework.";
@@ -63,87 +64,113 @@ try {
     }
     // The fixture reports carry no severity, so the default Signal view hides them by design; read them under Everything.
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
-    // The count names reports ("5 reports", or "3 events from 5 reports" when grouped), and the report figure
+    // Everything is a triage filter, not a mode: the headline list is a separate choice.
+    await page.locator("#newsHeadlineMode").click();
+    // The count names stories and reports ("3 stories from 5 reports"), and the report figure
     // matches "All MENA" in Reports by theatre.
     const countText = await page.locator("#newsCount").textContent();
     const allMena = await page.locator('#wireRegions [data-region="all"] b').textContent();
-    assert.match(countText, /^(?:\d+ events? from )?\d+ reports?$/, countText);
+    assert.match(countText, /^\d+ stor(?:y|ies) from \d+ reports?$/, countText);
     assert.equal(countText.match(/(\d+) reports?$/)[1], allMena, `${countText} vs All MENA ${allMena}`);
-    const wheat = page.locator("#feed .item").filter({hasText:"wheat import agreement"});
+    const wheat = page.locator("#feed .sc").filter({hasText:"wheat import agreement"});
     const lead = wheat.first();
-    // Live wire headlines open the original report; "full coverage" opens the in-app reporting timeline.
-    const headline = lead.locator("a.wire-full");
+    // A headline opens the Story reader over the list; the Original action opens the publisher.
+    const headline = lead.locator("a.sc-title");
+    const listUrl = page.url();
     await headline.click();
-    await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
-    assert.equal(await page.locator(".event-list li").count(),2);
-    await page.getByRole("link",{name:"Back to News"}).click();
-    await headline.waitFor();
-    assert(await headline.evaluate(link=>document.activeElement===link));
-    await lead.getByRole("button",{name:/Quick read/}).click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("heading",{name:"Other reporting on this story"}).waitFor();
-    assert.equal(await dialog.locator(".story-reports li").count(),1);
-    assert.equal(await dialog.getByText(titles[2],{exact:true}).count(),0);
-    assert.equal(await page.locator("#feed").getByText("Morning recap",{exact:true}).count(),0);
-    await dialog.locator(".story-summary").filter({hasText:summaryText}).waitFor();
-    assert.match(await dialog.locator(".story-attribution").textContent(),/Summary by BBC News/);
-    assert.equal(await dialog.getByText("Headline only",{exact:true}).count(),0);
-    const quickSummary = await dialog.locator(".story-summary-block").textContent();
-    const more = dialog.locator(".story-more > summary");
-    await more.click();
-    assert(await dialog.locator(".story-more-menu").evaluate(menu => {
-      const rect = menu.getBoundingClientRect();
-      return rect.left >= 0 && rect.right <= innerWidth;
-    }));
-    await more.click();
-    const fonts = await dialog.evaluate(element=>["#drTitle",".story-meta time",".story-reader .story-summary",
-      ".story-actions .btn",".story-reports button"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
-    assert.equal(new Set(fonts).size,1,fonts.join("\n"));
-    await dialog.getByRole("button",{name:"Save",exact:true}).click();
-    await dialog.getByRole("button",{name:"Saved",exact:true}).waitFor();
-    await dialog.getByRole("link",{name:"Full coverage",exact:true}).click();
-    await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
-    assert.equal(await page.locator(".event-list li").count(),2);
-    // The story page leads with the same summary and its publisher, then one action row.
-    await page.locator(".event-lead .story-summary").filter({hasText:summaryText}).waitFor();
-    assert.match(await page.locator(".event-lead .story-attribution").textContent(),/Summary by BBC News, from its news feed/);
-    assert.equal(await page.locator(".event-lead .story-summary-block").textContent(),quickSummary);
-    await page.getByRole("link",{name:"Read at BBC News"}).waitFor();
-    assert.equal(await page.locator(".story-view details.story-fold[open]").count(),0);
+    const reader = page.locator("#storyReader");
+    await reader.locator(".rd").waitFor();
+    assert.match(page.url(), /#wires\/story\//);
+    assert.equal(await reader.getAttribute("role"),"dialog");
+    await reader.getByRole("heading",{name:"How it developed"}).waitFor();
+    assert.equal(await reader.locator(".rd-tl-item").count(),2);
+    assert.equal(await reader.locator(".rd-tl-item").first().getAttribute("data-kind"),"first");
+    assert.equal(await page.locator("#feed").count(),1, "the list stays behind the reader");
+    // Reading order, headline down: what happened, why it matters, evidence, how it developed, who is reporting.
+    const order = await reader.locator(".rd-sec-head > :is(h2, h3)").allTextContents();
+    assert.deepEqual(order.slice(0,5),["What happened","Why it matters","Evidence","How it developed","Who is reporting"]);
+    await reader.locator(".rd-what .story-summary").filter({hasText:summaryText}).waitFor();
+    assert.match(await reader.locator(".rd-what .story-attribution").textContent(),/Summary by BBC News/);
+    assert.equal(await reader.getByText("Headline only",{exact:true}).count(),0);
+    assert.equal(await page.locator("#drawer[open]").count(),0, "no drawer");
+    await reader.getByRole("link",{name:"Read at BBC News"}).waitFor();
+    assert.equal(await reader.locator("details.story-fold[open]").count(),0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await page.getByRole("link",{name:"Back to News"}).click();
-    await page.waitForURL("**/#wires");
+    const fonts = await reader.evaluate(element=>["h2",".story-byline time",".rd-what .story-summary",".rd-actions .btn"].map(selector=>getComputedStyle(element.querySelector(selector)).fontFamily));
+    assert.equal(new Set(fonts).size,1,fonts.join("\n"));
+    // Save from the reader marks the story saved.
+    await reader.getByRole("button",{name:"Save",exact:true}).click();
+    await reader.getByRole("button",{name:"Saved",exact:true}).waitFor();
+    await reader.getByRole("button",{name:"Saved",exact:true}).click();
+    // Focus stays inside the reader; on the phone sheet Tab never leaves it.
+    assert(await reader.evaluate(el=>el.contains(document.activeElement)));
+    if (width < 1200) {
+      assert.equal(await reader.getAttribute("aria-modal"),"true");
+      for (let i=0;i<40;i++) await page.keyboard.press("Tab");
+      assert(await reader.evaluate(el=>el.contains(document.activeElement)),"Tab is trapped in the sheet");
+    }
+    // Esc closes and returns focus to the headline that opened it.
+    await page.keyboard.press("Escape");
+    await reader.waitFor({state:"hidden"});
+    assert.equal(page.url(), listUrl);
+    assert(await headline.evaluate(link=>document.activeElement===link), "focus returns to the card");
+    // Close button, then browser Back after reopening: both leave the list as it was.
+    await headline.click();
+    await reader.locator(".rd").waitFor();
+    await reader.getByRole("button",{name:"Close story reader"}).click();
+    await reader.waitFor({state:"hidden"});
+    await headline.click();
+    await reader.locator(".rd").waitFor();
+    await page.goBack();
+    await reader.waitFor({state:"hidden"});
+    assert.equal(page.url(), listUrl);
+    // Deep link and reload: the same story opens straight from the address.
+    await headline.click();
+    await reader.locator(".rd").waitFor();
+    const storyUrl = page.url();
+    await page.reload();
+    await page.locator("#storyReader .rd").waitFor();
+    assert.equal(page.url(), storyUrl);
+    await reader.getByRole("heading",{name:"How it developed"}).waitFor();
+    await page.keyboard.press("Escape");
+    await reader.waitFor({state:"hidden"});
+    assert.match(page.url(), /#wires(\/wire)?(\?|$)/, "closing a deep link lands on the list");
+    // The old event route still works and renders the same reader as a page.
+    await page.goto(new URL("#event/wire/"+encodeURIComponent("https://example.test/report-0"),base).href);
+    await page.locator("#eventBriefBody .rd").waitFor();
+    await page.getByRole("heading",{name:"How it developed"}).waitFor();
+    assert.equal(await page.locator(".rd-tl-item").count(),2);
+    await page.getByRole("link",{name:"Back to News"}).waitFor();
+    await page.goto(new URL("#wires",base).href);
+    await page.locator('[data-triage="all"]').first().evaluate(button => button.click());
+    await page.locator("#newsHeadlineMode").click();
     if(await page.locator("#nfilToggle").isVisible()) await page.locator("#nfilToggle").click(); // filters are collapsed on mobile
     await page.locator("#nctry").selectOption("OM");
     assert.equal(await page.locator("#feed").getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
     assert.equal(await page.locator("#feed").getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
-    await page.getByRole("button",{name:"Saved",exact:true}).click();
+    await page.getByRole("link",{name:"Saved",exact:true}).click();
     await page.getByRole("link",{name:"Saved briefings",exact:true}).waitFor();
     assert.equal(await page.locator("#nSavedBriefings").getAttribute("href"),"#following/saved");
 
-    await page.locator("#nReset").click();
+    await page.locator('[data-clear="all"]').click();
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal
-    await page.locator('[data-view="wires"] [data-check-wire]').click();
+    await page.locator("#newsHeadlineMode").click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();
-    // Rows fetched through the public relay show only the publisher: no relay label, no grade chip, no relay note.
-    const relayRow = page.locator("#feed .item").filter({hasText:"Oman announces ceasefire talks"});
-    const relayMeta=await relayRow.locator(".meta").textContent();
-    assert.doesNotMatch(relayMeta,/unverified relay copy/);
-    assert.match(await relayRow.locator(".meta > span").first().textContent(),/\S/); // publisher name remains
-    assert.equal(await relayRow.locator(".grade").count(),0);
     assert.equal(await page.locator("#feed .grade").count(),0);
     assert.doesNotMatch(await page.locator("#wireFeedNote").textContent(),/relay/);
+    assert.deepEqual(relayRequests,[],"the page makes no request to the public relay");
     for (const [url,title,credit] of [
       ["https://example.test/publisher-credit","Oman announces ceasefire talks",true],
       ["https://example.test/publisher-quote","Oman reports sanctions decision",false],
     ]) {
-      const row = page.locator("#feed .item").filter({hasText:title});
-      const fullHref = await row.locator("a.wire-full").getAttribute("href"); await page.evaluate(h => { location.hash = h; }, fullHref);
-      await page.getByRole("heading",{name:"Reporting timeline"}).waitFor();
-      const timeline = page.locator(".event-list");
-      assert.match(await timeline.textContent(),/BBC News/);
-      assert.equal((await timeline.textContent()).includes("Origin Reuters"),credit,url);
-      await page.getByRole("link",{name:"Back to News"}).click();
+      const row = page.locator("#feed .sc").filter({hasText:title});
+      await row.locator("a.sc-title").click();
+      const reader2 = page.locator("#storyReader");
+      await reader2.getByRole("heading",{name:"How it developed"}).waitFor();
+      assert.match(await reader2.locator(".rd-coverage").textContent(),/BBC News/);
+      assert.equal(/distinct reporting origin/.test(await reader2.locator(".rd-evidence").textContent()),credit,url);
+      await page.keyboard.press("Escape");
+      await reader2.waitFor({state:"hidden"});
     }
 
     await page.goto(new URL("#country/OM",base).href);

@@ -80,3 +80,8 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
  #tvDir .tv-slotname,#tvDir .tv-persp{display:none}
  #tvLanguage{max-width:39%}
 }
+
+/* Stories behind the coverage: scope buttons and the headlines that open the story reader. */
+.tv-news-card .tv-scopes { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
+.tv-news-card .tv-hl { padding: 10px 12px 12px; }
+.tv-news-card .tv-hl .empty { color: var(--mute, #555); }

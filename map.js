@@ -178,8 +178,11 @@
   };
 
   function readHash() {
-    const parts = location.hash.slice(1).split("/");
+    // #map/24h/shipping/26.3,56.3,5.5?event=<eventId>: the part after "?" names the story the map was opened from.
+    const [path, query = ""] = location.hash.slice(1).split("?");
+    const parts = path.split("/");
     if (parts[0] !== "map") return false;
+    state.focusEvent = new URLSearchParams(query).get("event") || null;
     state.window = Object.hasOwn(WINDOWS, parts[1]) ? parts[1] : "24h";
     state.view = null;
     const layerSpec = parts[2];
@@ -210,7 +213,7 @@
     clearTimeout(saveTimer);
     if (fullMapActive()) saveTimer = setTimeout(writeHash, 250);
   }
-  const fullMapActive = () => location.hash.slice(1).split("/")[0] === "map";
+  const fullMapActive = () => location.hash.slice(1).split("?")[0].split("/")[0] === "map";
   const compact = () => view.parentElement?.id === "overviewMapMount";
   const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
   const scopeViews = {
@@ -284,7 +287,8 @@
           source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
           publishedAt:time, tag:report.tag, grade:report.grade, severity:Math.max(...group.map(row => Number(row.report.severity) || 0)),
           where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
-          reports:group.length, theatre:report.theatre, materialAt:Math.max(0, ...materialTimes),
+          reports:group.length, theatre:report.theatre, eventKey:group.map(row => row.report.eventKey).find(Boolean) || "",
+          materialAt:Math.max(0, ...materialTimes),
           firstMaterialAt:Math.min(...materialTimes),
           countries:[...new Set(group.flatMap(({report:row}) => countries(row)))],
         }];
@@ -679,6 +683,18 @@
   }
 
   const itemById = id => allItems().find(i => i.id === id);
+  // Stories are one click from every pin: the filtered News list for its theatre, and the latest three as links to the same reader.
+  const theatreNews = id => {
+    const tax = window.MenaTaxonomy;
+    if (!id || !tax?.theatre(id)) return "";
+    return `<a class="btn sm" href="#wires?theatre=${esc(encodeURIComponent(id))}">All ${esc(tax.short(id, id))} stories</a>`;
+  };
+  function placeStories(theatre) {
+    const rows = data.wire.filter(i => i.theatre === theatre && coverageHref(i)).sort((a, b) => b.time - a.time).slice(0, 3);
+    if (!rows.length) return "";
+    return `<ul class="mp-leaves mp-stories" aria-label="Latest stories here">${rows.map(i =>
+      `<li><a href="${esc(coverageHref(i))}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></a></li>`).join("")}</ul>`;
+  }
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
     if (COUNTRY_LAYERS.includes(layer)) {
@@ -691,7 +707,7 @@
         <p>${esc(p.note)}</p>
         <div class="mp-meta">${n} related ${n === 1 ? "report" : "reports"}</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
-        <a class="btn sm" href="#country/${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards">Scorecard</a></div>`;
+        <a class="btn sm" href="#wires?country=${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards/${esc(p.id)}">Country profile</a></div>`;
     }
     if (layer === "gps") {
       return `<div class="mp-tag" style="--c:${p.level === "high" ? "#ff1744" : "#ffd600"}">GPS interference · ${p.level === "high" ? "high" : "medium"}</div>
@@ -725,11 +741,13 @@
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
         <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${coverage ? `<a class="btn sm pri" href="${esc(coverage)}">Full coverage</a>` : ""}
-        ${url ? `<a class="btn sm${coverage ? "" : " pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}</div>`;
+        ${url ? `<a class="btn sm${coverage ? "" : " pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
+        ${theatreNews(item.theatre)}</div>`;
     }
     const kind = {chokepoints:"Chokepoint", energy:"Energy terminal", bases:"Military base", nuclear:"Nuclear site", pipelines:"Pipeline", cables:"Undersea cable"}[layer] || "";
     return `<div class="mp-tag">${esc(kind)}</div><b>${esc(p.title || p.name)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ""}
-      ${p.link ? `<a class="btn sm" href="#theatres/${esc(p.link)}">Open theatre context</a>` : ""}
+      ${p.link ? placeStories(p.link) : ""}
+      ${p.link ? `<div class="mp-acts"><a class="btn sm" href="#theatres/${esc(p.link)}">Open theatre context</a>${theatreNews(p.link)}</div>` : ""}
       <div class="mp-meta">${layer === "cables" ? "Source: TeleGeography Submarine Cable Map (CC BY-NC-SA)" : "Approximate location from public sources"}</div>`;
   }
   // Colour of a 1..10 dimension score on the same ramp as the map.
@@ -868,6 +886,15 @@
     const vis = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
     vis(["risk-fill", "risk-line"], state.layers.has("risk"));
     for (const id of ["chokepoints", "energy", "bases", "nuclear", "pipelines", "cables"]) vis([id], state.layers.has(id));
+    focusStory();
+  }
+  // A map opened from a story (?event=<id>) keeps the view the link set and opens that story's pin once the wire has loaded.
+  function focusStory() {
+    if (!state.focusEvent || !fullMapActive() || !mapReady || !data.loaded.wire) return;
+    const id = state.focusEvent;
+    state.focusEvent = null;
+    const item = data.wire.find(i => i.eventKey === id);
+    if (item) { showItem(item, null, false); }
   }
 
   // ---------- panels ----------
@@ -1527,6 +1554,12 @@
     },
     zoom:() => mapReady ? map.getZoom() : null,
     center:() => { if (!mapReady) return null; const c = map.getCenter(); return [c.lng, c.lat]; },
+    // What the URL asked for, whether or not WebGL drew it: window, preset, layers and the centre and zoom.
+    state:() => {
+      const c = mapReady ? map.getCenter() : null;
+      return {ready:mapReady, window:state.window, preset:state.preset, layers:[...state.layers],
+        view:c ? {center:[c.lng, c.lat], zoom:map.getZoom()} : state.view, focusEvent:state.focusEvent};
+    },
   };
 
   // Keyboard: R reset, L layers, F full map (from the landing card), / search. Esc closes a popup (handled above).

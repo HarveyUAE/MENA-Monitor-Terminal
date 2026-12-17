@@ -14,7 +14,9 @@ For each story (rows sharing an eventKey) this module picks, in order:
    twitter:description or the meta description), fetched for a bounded number of stories per run and cached;
 
 and leaves the story out when neither exists, so the page can say plainly that no summary is available.
-Editor-reviewed claims stay in feed.json (approvedUpdate) and the page shows those first.
+``attach`` then writes one summary per event into feed.json (events[].summary) with this precedence: an
+editor-reviewed claim (approvedUpdate, kind "reviewed"), the publisher's feed text, the article page description, and
+the strict publisher preview (kind "preview"). data/news.json carries it, so a card needs no second request.
 
 Every summary is attributed to its publisher and linked to the report it came from. Text is never generated or
 rewritten beyond trimming a dateline, a clipped tail or markup, and it must share at least two specific terms
@@ -290,6 +292,43 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             "pages": {url: value for url, value in sorted(cache.items()) if url in live}}
 
 
+PRECEDENCE = ("reviewed", "publisher", "article", "preview")
+
+
+def attach(feed, doc):
+    """Write the best summary of each listed event into ``events[].summary`` and return how many events have one.
+    Precedence: reviewed claim, publisher feed text, article page description, publisher preview."""
+    rows = {}
+    for row in feed.get("items") or ():
+        if row.get("eventKey"):
+            rows.setdefault(row["eventKey"], []).append(row)
+    stories = (doc or {}).get("stories") or {}
+    previews = feed.get("publisherPreviews") or {}
+    have = 0
+    for event in feed.get("events") or ():
+        members = sorted(rows.get(event.get("key"), []), key=lambda r: str(r.get("t") or ""), reverse=True)
+        choice = None
+        for row in members:
+            claim = row.get("approvedUpdate")
+            if isinstance(claim, dict) and claim.get("text"):
+                choice = entry(row, str(claim["text"]), "reviewed")
+                break
+        if not choice and event.get("key") in stories:
+            choice = dict(stories[event["key"]])
+        if not choice:
+            for row in members:
+                value = previews.get(row.get("sourceId"))
+                if isinstance(value, (list, tuple)) and len(value) >= 3 and str(value[2]).strip():
+                    choice = entry(row, str(value[2]).strip(), "preview")
+                    break
+        if choice:
+            event["summary"] = choice
+            have += 1
+        else:
+            event.pop("summary", None)
+    return have
+
+
 def refresh(feed, path, excluded=(), held=False, fetch=default_fetch, now=None):
     """Write summaries.json beside feed.json. With held news (curated-only mode) no summaries are published."""
     import json
@@ -306,4 +345,6 @@ def refresh(feed, path, excluded=(), held=False, fetch=default_fetch, now=None):
     else:
         doc = build(feed, previous, fetch=fetch, now=now, excluded=excluded)
     write_json(path, doc, separators=(",", ":"), newline=False)
+    if not held:
+        attach(feed, doc)
     return doc

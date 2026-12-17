@@ -23,12 +23,13 @@
   const STORE_KEY = "menaTv.v1";
 
   // Scope -> preferred channels (first usable wins) and the wire headlines that go with it.
+  const tvLabel = (scope, fallback) => (window.MenaTaxonomy ? window.MenaTaxonomy.scopeLabel(scope, fallback) : fallback);
   const SCOPES = {
-    all: { label: "Region", channels: ["Al Jazeera English", "TRT World", "DW News"], theatres: null },
-    hormuz: { label: "Hormuz", channels: ["Al Jazeera English", "Asharq Bloomberg"], theatres: ["hormuz", "iran", "gulf"], re: /hormuz|persian gulf|tanker|iran/i },
-    redsea: { label: "Red Sea & Suez", channels: ["Al Hadath", "Al Jazeera Arabic", "Al Jazeera English"], theatres: ["redsea"], re: /red sea|houthi|suez|bab el|aden|yemen/i },
-    sanctions: { label: "Gulf sanctions", channels: ["Bloomberg TV", "Asharq Bloomberg", "CNBC Arabia", "Al Jazeera English"], theatres: null, tag: "Sanctions", re: /sanction|ofac|treasury|designat/i },
-    levant: { label: "Levant", channels: ["Al Jazeera English", "i24NEWS English"], theatres: ["levant", "lebanon", "syria"], re: /lebanon|syria|gaza|israel|hezbollah/i },
+    all: { label: tvLabel("all", "Region"), channels: ["Al Jazeera English", "TRT World", "DW News"], theatres: null },
+    hormuz: { label: tvLabel("hormuz", "Strait of Hormuz"), channels: ["Al Jazeera English", "Asharq Bloomberg"], theatres: ["hormuz", "iran", "gulf"], re: /hormuz|persian gulf|tanker|iran/i },
+    redsea: { label: tvLabel("redsea", "Red Sea and the Houthis"), channels: ["Al Hadath", "Al Jazeera Arabic", "Al Jazeera English"], theatres: ["redsea"], re: /red sea|houthi|suez|bab el|aden|yemen/i },
+    sanctions: { label: tvLabel("sanctions", "Gulf sanctions"), channels: ["Bloomberg TV", "Asharq Bloomberg", "CNBC Arabia", "Al Jazeera English"], theatres: null, tag: "Sanctions", re: /sanction|ofac|treasury|designat/i },
+    levant: { label: tvLabel("levant", "Levant"), channels: ["Al Jazeera English", "i24NEWS English"], theatres: ["levant", "lebanon", "syria"], re: /lebanon|syria|gaza|israel|hezbollah/i },
   };
 
   const SELF = document.currentScript;
@@ -292,23 +293,50 @@
       </div>
       <div class="tv-row tv-controls">${modeToggle()}<label class="tv-auto"><input type="checkbox" id="tvAuto"${st.auto ? " checked" : ""}> Follow scope</label><span class="tv-links">${linkButtons(n)}</span></div>`;
   }
-  function itemsForScope() {
+  function itemsForScope(limit = 3) {
     const items = Array.isArray(st.feed?.items) ? st.feed.items : [];
     const sc = SCOPES[st.scope] || SCOPES.all;
     const hit = items.filter((x) => {
       if (!sc.theatres && !sc.re && !sc.tag) return true;
       return (sc.theatres && sc.theatres.includes(x.theatre)) || (sc.tag && x.tag === sc.tag) || (sc.re && sc.re.test(x.title || ""));
     });
-    return hit.sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, 3);
+    return hit.sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, limit);
+  }
+  /* A headline opens the same story reader as everywhere else when the page has one for it, and the publisher otherwise. */
+  function headlineLink(x) {
+    const reader = window.MenaBriefings?.wireHref?.(x.url);
+    if (reader) return `<a href="${esc(reader)}" data-wire-url="${esc(x.url)}">${esc(x.title)}</a>`;
+    return `<a href="${esc(safeUrl(x.url) ? x.url : "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`;
+  }
+  /* The filtered News list for a scope (a theatre, or the Sanctions topic), as MenaStoryLinks writes it. */
+  function scopeFeedHref(scope) {
+    const tax = window.MenaTaxonomy, links = window.MenaStoryLinks;
+    const theatre = tax?.data?.scopes?.[scope]?.theatre || (scope === "levant" ? "levant" : "");
+    if (!links) return "#wires";
+    return links.feedHref(theatre ? { theatre } : scope === "sanctions" ? { topic: "Sanctions" } : {});
+  }
+  function renderWallHeads() {
+    const h = $("tvWallHeads");
+    if (!h) return;
+    const sc = SCOPES[st.scope] || SCOPES.all;
+    const all = $("tvNewsAll");
+    if (all) { all.href = scopeFeedHref(st.scope); all.textContent = st.scope === "all" ? "Full wire" : `All ${sc.label} stories`; }
+    for (const b of document.querySelectorAll("[data-tv-scope]")) b.setAttribute("aria-pressed", String(b.dataset.tvScope === st.scope));
+    if (!st.feed) { h.innerHTML = `<li class="empty">Wire headlines are not available.</li>`; return; }
+    const rows = itemsForScope(6);
+    h.innerHTML = rows.length
+      ? rows.map((x) => `<li>${headlineLink(x)}<span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))} · ${esc(age(x.t))}</span></li>`).join("")
+      : `<li class="empty">No ${esc(sc.label)} headlines in the current wire.</li>`;
   }
   function renderCardHeads() {
+    renderWallHeads();
     const h = $("tvCardHeads");
     if (!h) return;
     const sc = SCOPES[st.scope] || SCOPES.all;
     if (!st.feed) { h.innerHTML = `<h3 class="tv-h">Latest ${esc(sc.label)} headlines</h3><p class="empty">Wire headlines are not available.</p>`; return; }
     const rows = itemsForScope();
     h.innerHTML = `<h3 class="tv-h">Latest ${esc(sc.label)} headlines</h3>` + (rows.length
-      ? `<ul class="tv-hl">${rows.map((x) => `<li><a href="${esc(safeUrl(x.url) ? x.url : "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a><span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))} · ${esc(age(x.t))}</span></li>`).join("")}</ul>`
+      ? `<ul class="tv-hl">${rows.map((x) => `<li>${headlineLink(x)}<span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))} · ${esc(age(x.t))}</span></li>`).join("")}</ul>`
       : `<p class="empty">No ${esc(sc.label)} headlines in the current wire.</p>`);
   }
   function renderCardLead() {
@@ -361,6 +389,11 @@
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
+      <section class="card tv-news-card" aria-labelledby="tvNewsTitle">
+        <div class="ch"><h2 id="tvNewsTitle">Stories behind the coverage</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
+        <div class="tv-scopes" role="group" aria-label="TV scope">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
+        <ul class="tv-hl" id="tvWallHeads"><li class="empty">Loading headlines…</li></ul>
+      </section>
       <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
         <div class="ch"><h2 id="tvDirTitle">Channel directory</h2><span class="tv-count" id="tvDirCount" role="status"></span></div>
         <div class="tv-dir-tools">
@@ -382,6 +415,7 @@
   function renderWallScopeNote() {
     const s = $("tvWallScope");
     if (s) s.textContent = (SCOPES[st.scope] || SCOPES.all).label;
+    renderWallHeads();
   }
   function renderSlotStage(i) {
     const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
@@ -464,7 +498,18 @@
   }
 
   /* ---------- lifecycle ---------- */
+  /* #tv?scope=<id>: a story's "Watch coverage" link opens the wall on that scope. */
+  let hashScope = "";
+  function scopeFromHash() {
+    const [path, query = ""] = location.hash.slice(1).split("?");
+    if (path.split("/")[0] !== "tv") { hashScope = ""; return; }
+    const scope = new URLSearchParams(query).get("scope");
+    if (!scope || !SCOPES[scope] || location.hash === hashScope) return;
+    hashScope = location.hash;
+    applyScope(scope, { force: true });
+  }
   function sync() {
+    scopeFromHash();
     const card = $("watchBroadcastCard");
     if (card?.dataset.tvReady && !shown(card) && st.cardPlaying) { stopCard(); renderCardStage(); }
     const wall = $("tvWallMount");
@@ -484,12 +529,14 @@
       if (!st.cardPlaying) renderCardStage();
       renderCardMeta(); renderCardLead(); renderCardHeads();
     }
-    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); }
+    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); renderWallHeads(); }
   }
 
   function onClick(e) {
     const t = e.target;
     if (!(t instanceof Element)) return;
+    const tvScope = t.closest("[data-tv-scope]");
+    if (tvScope) { applyScope(tvScope.dataset.tvScope, { force: true }); window.MenaTerminalFlow?.replaceCurrent?.("#tv" + (tvScope.dataset.tvScope === "all" ? "" : "?scope=" + tvScope.dataset.tvScope)); return; }
     const scopeBtn = t.closest("[data-watch-scope]");
     if (scopeBtn) { setTimeout(() => applyScope(scopeBtn.dataset.watchScope), 0); return; }
     if (t.closest("[data-tv-cardplay]")) { playCard(); return; }
@@ -570,6 +617,7 @@
     });
     document.addEventListener("mena:desk-updated", () => { loadSide().then(() => renderCardLead()); });
     window.addEventListener("pagehide", () => { stopCard(); stopWall(); });
+    scopeFromHash();
     refresh();
   }
 

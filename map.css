@@ -141,8 +141,10 @@
 .mp-dim i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--w),color-mix(in srgb,var(--mute) 25%,transparent) var(--w))}
 .mp-dim b{margin:0;font-size:var(--desk-meta, .8125rem);color:var(--ink);text-align:right}
 .mp-leaves{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;max-height:240px;overflow:auto}
-.mp-leaves button{display:grid;grid-template-columns:10px 1fr;gap:1px 7px;width:100%;padding:5px 4px;border:0;border-radius:var(--radius,3px);background:none;color:var(--ink);font:inherit;font-size: var(--fs-sm, 12px);text-align:left;cursor:pointer}
-.mp-leaves button:hover{background:var(--panel2)}
+.mp-leaves :is(button,a){display:grid;grid-template-columns:10px 1fr;gap:1px 7px;width:100%;padding:5px 4px;border:0;border-radius:var(--radius,3px);background:none;color:var(--ink);font:inherit;font-size: var(--fs-sm, 12px);text-align:left;cursor:pointer}
+.mp-leaves :is(button,a):hover{background:var(--panel2)}
+.mp-leaves a{text-decoration:none}
+.mp-stories{margin-bottom:6px}
 .mp-leaves i{grid-row:span 2;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--c)}
 .mp-leaves small{color:var(--mute);font-size: var(--fs-xs, 11px)}
 .mp-popup .maplibregl-popup-close-button{min-width:28px;min-height:28px}

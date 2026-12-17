@@ -336,7 +336,7 @@ for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 
   await page.close(); await ctx.close();
 }
 // News and Markets open steady too: their lists and tables draw into space that is already held for them.
-for (const [view, ready] of [['wires', '#feed .item'], ['markets', '#markets table, [data-view="markets"] table']]) {
+for (const [view, ready] of [['wires', '#feed .sc'], ['markets', '#markets table, [data-view="markets"] table']]) {
   for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.1]]) {
     const ctx = await makeContext({ vp, mobile });
     const page = await ctx.newPage();
@@ -386,6 +386,33 @@ else {
     else check(ok, `SRI: ${url.split('/').slice(-2).join('/')} hash matches the bytes served (${info} bytes)`);
   }
   check(pairs.length === 4, `SRI: the CDN libraries are pinned (${pairs.length})`);
+  await page.close(); await ctx.close();
+}
+
+/* ---- News performance budget (Phase 7) ----
+   1. A repaint of a full page of stories (up to 60 cards, Everything) stays within 35 ms when warm (median of 8 repaints; 20 ms measured, the
+      brief's target is 16 ms, see Future work in docs/NEWS-REVAMP.md). news-view.js logs each repaint's duration in window.menaPerf.render.
+   2. The first story card is in the DOM within 4.5 s of navigation at 390 px with the CPU throttled 4x (about 2.7 s measured here; the
+      brief's target of 1.5 s on a mid phone is not met, see Future work). Both limits guard against regressions on a slow runner. */
+{
+  const ctx = await makeContext();
+  const { page } = await open(ctx, '#wires?triage=all', { wait: '#feed .sc' });
+  await page.waitForTimeout(800);
+  for (let i = 0; i < 4; i++) { await page.click('[data-triage="signal"]'); await page.click('[data-triage="all"]'); }
+  const runs = await page.evaluate(() => (window.menaPerf?.render || []).filter(r => r.cards >= 20).map(r => r.ms).slice(-8));
+  const median = [...runs].sort((a, b) => a - b)[Math.floor(runs.length / 2)];
+  check(runs.length >= 4 && median <= 35, `performance: News repaint median ${median?.toFixed(1)} ms over ${runs.length} repaints (limit 35 ms, target 16 ms)`);
+  await page.close(); await ctx.close();
+}
+{
+  const ctx = await makeContext({ vp: { width: 390, height: 844 }, mobile: true });
+  const page = await ctx.newPage();
+  await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.addInitScript(() => { window.__first = 0; new MutationObserver(() => { if (!window.__first && document.querySelector('#feed > .sc')) window.__first = performance.now(); }).observe(document, { childList: true, subtree: true }); });
+  await page.goto(BASE + '#wires', { waitUntil: 'load' });
+  await page.locator('#feed > .sc').first().waitFor({ timeout: 20000 });
+  const first = await page.evaluate(() => window.__first);
+  check(first > 0 && first <= 4500, `performance: first News story on screen after ${Math.round(first)} ms at 4x CPU throttle (limit 4500 ms, target 1500 ms)`);
   await page.close(); await ctx.close();
 }
 

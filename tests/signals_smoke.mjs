@@ -32,7 +32,8 @@ try {
     await page.waitForSelector(".os-side .portwatch tbody tr");
     assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
     assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
-    const count=async n=>assert.equal(await page.locator('#osRows li').count(),n);
+    /* The list re-renders after a route change: wait (up to 5s) for it to settle on n rows, then assert it. */
+    const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('#osRows li').length===n,n,{timeout:5000}).catch(()=>{});assert.equal(await page.locator('#osRows li').count(),n)};
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await count(2);
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
@@ -57,7 +58,7 @@ try {
     await page.waitForSelector('#osRows a');
     await fits();
     await page.click('[data-news-return=stories]');
-    await page.waitForSelector('#feed .item');
+    await page.waitForSelector('#feed .sc');
     await page.waitForSelector('#newsPublic a[target=_blank]');
     assert.match(await page.innerText('#newsPublic'),/Bluesky lead/);
     assert.equal(await page.locator('#newsPublic a[target=_blank]').count(),1);
@@ -74,16 +75,16 @@ try {
     await page.waitForSelector('.briefing-link a');
     await fits();
     await page.click('#g60List h3 a');
-    await page.waitForSelector('.event-actions-row a[href^="#signals"]');
+    await page.waitForSelector('.rd-links a[href^="#signals"]');
     const coverage = page.url();
-    await page.click('.event-actions-row a[href^="#signals"]');
+    await page.click('.rd-links a[href^="#signals"]');
     await page.waitForSelector('#osRows li');
     await fits();
     await page.fill('#osSearch','food');
     await page.waitForURL(/q=food/);
     await page.click('#osBack');
     await page.waitForURL(coverage);
-    await page.waitForSelector('.event-actions-row');
+    await page.waitForSelector(".rd-actions");
     await page.click('#eventBriefBack');
     await page.waitForSelector('#g60List h3 a');
     assert.match(await page.title(),/Today · MENA Monitor$/);

@@ -57,7 +57,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
       const links = [...document.querySelectorAll('#todayLead h3 a, #todayLeadMore h3 a')];
       return {
-        mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','eventImplications','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
+        mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
         g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
         pulseTop: top('#todayPulse'), mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
         left: document.querySelector('.today-briefing').getBoundingClientRect().left,
@@ -87,7 +87,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
     const headline = page.locator('#todayLead h3 a').first();
     await headline.click();
-    await page.getByRole('heading',{name:'Reporting timeline'}).waitFor();
+    await page.getByRole('heading',{name:'How it developed'}).waitFor();
     await page.getByRole('link',{name:'Back to Today'}).click();
     check(await headline.evaluate(el => document.activeElement === el), `${name}: Back to Today restores headline focus`);
     await page.locator('[data-watch-scope="hormuz"]').click();
@@ -134,16 +134,16 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(await page.evaluate(() => !document.querySelector('.view[data-view="exposure"]').hidden), `${name}: exposure view routes`);
     await page.evaluate(() => { location.hash = 'wires'; });
     await page.click('#newsBriefingMode');
-    await page.waitForSelector('#feed > .item a.t[href^="#event/"]');
+    await page.waitForSelector('#feed > .sc a.sc-title[href^="#wires/story/"]');
     const publisherReady = link => link.getAttribute('href') === link.dataset.wireUrl &&
       link.protocol === 'https:' && link.target === '_blank' && link.relList.contains('noopener');
-    check(await page.locator('#feed .meta a.publisher-link').first().evaluate(publisherReady),
+    check(await page.locator('#feed .sc a.publisher-link').first().evaluate(publisherReady),
       name + ' briefing links directly to publisher alongside internal headline');
     await page.click('#newsHeadlineMode');
-    check(await page.locator('#feed a.t.publisher-link').first().evaluate(publisherReady),
-      name + ' live headlines open original reports');
-    check(await page.locator('#feed a.wire-full[href^="#event/"]').first().isVisible(),
-      name + ' live reports retain full coverage');
+    check(await page.locator('#feed .sc-wire a.publisher-link').first().evaluate(publisherReady),
+      name + ' wire rows keep a direct link to the original report');
+    check(await page.locator('#feed .sc-wire a.sc-title[href^="#wires/story/"]').first().isVisible(),
+      name + ' wire headlines open the story page');
     await page.click('#newsBriefingMode');
     if (!mobile) {
       await page.screenshot({ path: OUT + 'wires-desktop.png' });

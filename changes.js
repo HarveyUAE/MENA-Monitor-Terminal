@@ -106,7 +106,7 @@
     return dims.reduce((a, d) => a + (Number(country[d]) || 0), 0) / (dims.length || 1);
   }
 
-  function buildCurrent(desk, situation, feed) {
+  function buildCurrent(desk, situation, feed, alerts) {
     const cur = { scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], wire: [], alerts: [], cal: [], meta: {}, desk: !!desk };
     cur.meta.deskAsOf = desk?.asOf || "";
     for (const [id, set] of deskRows(desk, "scenarios")) {
@@ -170,6 +170,18 @@
         evidence: e.evidence && typeof e.evidence === "object" ? e.evidence : null,
       };
     });
+    /* data/alerts.json (scripts/build_atom.py): severity 4 or 5, developing or material events the material list above does
+       not already carry, so the log also flags a serious story that has no material label. */
+    const haveWire = new Set(cur.wire.map(w => w.key));
+    for (const a of arr(alerts?.alerts).filter(a => a?.key && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
+      const url = safeExt(a.url);
+      cur.wire.push({
+        key: a.key, title: a.title || "", kind: "alert", label: a.label || a.tag || "", gulf: false, first: a.first || "", at: a.updated || a.first || "",
+        theatre: a.theatre || "", countries: arr(a.countries),
+        href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
+        grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: null,
+      });
+    }
     cur.meta.wireAsOf = feed?.latestPublishedAt || feed?.updated || "";
     const upcoming = deskRow(desk, "events", "upcoming");
     cur.meta.calAsOf = upcoming?.asOf || "";
@@ -271,7 +283,7 @@
           title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})`, label: meta.names?.[id] || id,
           before: moved ? WEP[bandIdx(before)][1] : String(before), after: moved ? WEP[bandIdx(now)][1] : now + "%", detail: `${before}% to ${now}%`,
           tag: setName, grade: meta.grade,
-          dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
+          dir: worse == null ? "neutral" : worse ? "worse" : "better", href: /^[a-z][a-z0-9-]{1,30}$/.test(setId) ? "#scenarios?set=" + setId : "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
           prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
         });
       }
@@ -296,7 +308,7 @@
         add({
           type: "score", key: `score:${id}:${dim}`, severity: dim === "o" ? (abs >= 1 ? 4 : 3) : abs >= 2 ? 4 : 3,
           title: `${name} ${label}`, label: `${name} ${label}`, before: fmtN(before), after: fmtN(now), dir: delta > 0 ? "worse" : "better",
-          href: "#scorecards", at: ts(asOf) || cur.meta.deskAsOf, prov: { kind: "automated", asOf }, country: id,
+          href: /^[A-Z]{2}$/.test(id) ? "#scorecards/" + id : "#scorecards", at: ts(asOf) || cur.meta.deskAsOf, prov: { kind: "automated", asOf }, country: id,
           tag: name, grade: cur.meta["countryGrade:" + id] || "",
         });
       };
@@ -314,7 +326,7 @@
       add({
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
         title: `${name} risk level`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
-        href: "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
+        href: /^[a-z][a-z0-9-]{1,20}$/.test(id) ? "#theatres/" + id : "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
         tag: name,
       });
     }
@@ -375,7 +387,7 @@
         type: "wire", typeLabel: change, key: "wire:" + w.key, severity: w.severity, title: w.title, label: w.title, evidence: w.evidence,
         href: w.href, external: w.external, at: w.at, atWord: ts(w.at) - ts(w.first) < 10 * 60e3 ? "First reported" : "Updated",
         prov: { kind: "automated", asOf: cur.meta.wireAsOf },
-        theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade,
+        theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade, eventId: w.key,
       });
     }
 
@@ -443,11 +455,12 @@
       loadJson("data/desk.json", 90000), loadJson("data/situation.json", 30000), loadJson("data/feed.json", 90000),
     ]);
     S.feed = feed;
+    S.alerts = await loadJson("data/alerts.json", 90000);
     S.seen = readSeen();
     if (!desk?.cols) {
       S.cur = null; S.diff = null; S.loaded = true;
     } else {
-      S.cur = buildCurrent(desk, situation, feed);
+      S.cur = buildCurrent(desk, situation, feed, S.alerts);
       S.diff = diff(S.cur, S.seen);
       S.cur.meta.situationLoaded = !!situation;
     }
@@ -616,7 +629,7 @@
     const horizon = Date.now() - 72 * 3600e3;
     for (const x of arr(S.feed?.items)) {
       if (ts(x.t || x.publishedAt) < horizon) continue;
-      const hits = W.match(String(x.title || "") + " " + String(x.summary || ""), { theatre: x.theatre, countries: x.countries });
+      const hits = W.match(String(x.title || "") + " " + String(x.summary || ""), { theatre: x.theatre, countries: x.countries, tag: x.tag, label: x.label });
       if (hits.length) out.wire.push({ x, hits });
     }
     out.wire.sort((a, b) => ts(b.x.t || b.x.publishedAt) - ts(a.x.t || a.x.publishedAt));
@@ -651,7 +664,8 @@
       html = '<p class="chg-empty">Watchlist is unavailable.</p>';
     } else {
       const g = W.get(), hits = watchlistHits();
-      const chips = W.groups.flatMap(k => g[k].map(v => `<li class="wl-chip wl-chip-sm" data-wl-type="${k}">${esc(W.label(k, v))}</li>`)).join("");
+      const chips = W.groups.flatMap(k => g[k].map(v => `<li class="wl-chip wl-chip-sm" data-wl-type="${k}">${esc(W.label(k, v))}</li>`)).join("")
+        + g.searches.filter(x => x.alert).map(x => `<li class="wl-chip wl-chip-sm" data-wl-type="searches">${esc(x.name)}</li>`).join("");
       const selectedTopics = following?.selectedTopics() || [];
       const initial = !chips && !selectedTopics.length;
       const horizon = Date.now() - 72 * 3600e3;
@@ -788,7 +802,25 @@
     const a = renderChanges(), b = renderWatchlist();
     if (!a || !b) scheduleMountRetry();
     scanHighlights();
+    focusChange();
   }
+
+  /* #overview/changes?event=<id>: a story's "Changes log" link marks its entry (opening the full log if it is folded away). */
+  let focusedChange = "";
+  function focusChange() {
+    const [path, query = ""] = location.hash.slice(1).split("?");
+    const id = new URLSearchParams(query).get("event");
+    if (path !== "overview/changes" || !/^[A-Za-z0-9_-]{1,40}$/.test(id || "") || !S.cur || focusedChange === location.hash) return;
+    const find = () => document.querySelector(`.chg-row[data-key="wire:${CSS.escape(id)}"]`);
+    let row = find();
+    if (!row && !S.expanded) { S.expanded = true; renderChanges(); row = find(); }
+    if (!row) return;
+    focusedChange = location.hash;
+    document.querySelectorAll(".chg-row.chg-focus").forEach(r => r.classList.remove("chg-focus"));
+    row.classList.add("chg-focus");
+    setTimeout(() => row.scrollIntoView({ block: "center" }), 60);
+  }
+  window.addEventListener("hashchange", () => setTimeout(focusChange, 0));
 
   let retries = 0;
   function scheduleMountRetry() {

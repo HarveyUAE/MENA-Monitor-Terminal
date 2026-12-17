@@ -1,0 +1,342 @@
+/* Story reader: the one place a story is read. It replaces the Quick read drawer, the event brief page and the Reporting
+ * drawer. Two containers share this markup: a side panel (desktop) or full-screen sheet (phone) over the News list
+ * (#wires/story/<key>), and the page host (#event/...) used by Today, Map, Following and Changes.
+ *
+ * Reading order, headline down: what happened (attributed summary) > why it matters (impact: theatre, markets, scenario,
+ * countries, then the So what join) > evidence (label, independent outlets, source types, primary records) > how it
+ * developed (milestones oldest to newest, toggle to every report) > who is reporting (outlets and their reports) >
+ * background and related > actions (sticky).
+ *
+ * The pure builders below take a model from briefings.js and a helper bag `h` ({esc, time, timeTag, link, shownPublisher,
+ * safeUrl, evidenceText, evidenceTip}) so they run in node. Every dynamic value passes through h.esc; links pass h.safeUrl.
+ * Cross-tab routes come from window.MenaStoryLinks.for(story) (story-links.js); absent, the
+ * reader shows only the links it can build itself.
+ * Exports: window.MenaStoryReader = {milestones, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel, ...}. */
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MenaStoryReader = api;
+})(typeof self !== "undefined" ? self : this, function (root) {
+  "use strict";
+
+  const KIND_LABEL = {
+    first: "First report", confirmation: "Second newsroom confirms", official: "Official record",
+    correction: "Correction", "number-change": "Figure changed", update: "Report", latest: "Latest report",
+  };
+  const TYPE_LABEL = {
+    wire: "Wire agency", global: "Global outlet", regional: "Regional outlet", business: "Business press",
+    official: "Official", analysis: "Analysis", aggregator: "Aggregator", state: "State media", partisan: "Partisan",
+  };
+  const TYPE_ORDER = ["wire", "global", "regional", "business", "analysis", "official", "state", "partisan", "aggregator"];
+  const stamp = (v) => { const n = Date.parse(v || ""); return Number.isFinite(n) ? n : NaN; };
+  const canon = (u) => String(u || "").split("#", 1)[0];
+
+  /* Every report of the story, oldest first, each tagged with the milestone the collector found for it (event.timeline
+     entries carry kind and delta) or, when the feed predates milestones, a rule of our own: the first report, official
+     records, and the rest as plain updates. */
+  function milestones(model) {
+    const rows = Array.isArray(model.sources) ? model.sources : [];
+    const marks = new Map();
+    for (const e of (model.event && model.event.timeline) || []) if (e && e.url) marks.set(canon(e.url), e);
+    const all = rows.map((row, order) => {
+      const mark = marks.get(canon(row.url)) || {};
+      return {
+        order, t: row.publishedAt, ms: stamp(row.publishedAt), kind: mark.kind || (row.kind === "official" ? "official" : "update"),
+        delta: mark.delta || "", publisher: row.publisher, title: row.title, url: row.url, language: row.language,
+        precision: row.precision, label: row.label, row,
+      };
+    });
+    // A timeline entry the group no longer lists (an archived report) still marks a step in the story.
+    const have = new Set(all.map((e) => canon(e.url)));
+    for (const [url, mark] of marks) {
+      if (have.has(url) || !mark.kind || mark.kind === "update") continue;
+      all.push({ order: all.length, t: mark.t, ms: stamp(mark.t), kind: mark.kind, delta: mark.delta || "", publisher: mark.source,
+        title: mark.title, url: mark.url, language: /[\u0600-\u06ff]/.test(mark.title || "") ? "ar" : "en", row: mark });
+    }
+    all.sort((a, b) => (Number.isNaN(a.ms) - Number.isNaN(b.ms)) || (a.ms - b.ms) || (a.order - b.order));
+    if (all.length) {
+      // Exactly one "first": the oldest report. Any later report the collector also marked first is a plain update.
+      all.forEach((e, i) => { if (e.kind === "first" && i) e.kind = "update"; });
+      if (all[0].kind === "update") all[0].kind = "first";
+    }
+    const lastIndex = all.length - 1;
+    all.forEach((e, i) => { e.milestone = e.kind !== "update" || (i === lastIndex && lastIndex > 0); if (i === lastIndex && lastIndex > 0 && e.kind === "update") e.kind = "latest"; });
+    // reports that follow each milestone, up to the next one (shown as "N more reports")
+    let open = null;
+    for (const e of all) {
+      if (e.milestone) { open = e; e.after = 0; } else if (open) open.after += 1;
+    }
+    return all;
+  }
+
+  function typeMix(rows) {
+    const counts = new Map();
+    for (const row of rows || []) {
+      const label = row && row.label;
+      if (!label || !TYPE_LABEL[label]) continue;
+      counts.set(label, (counts.get(label) || 0) + 1);
+    }
+    return TYPE_ORDER.filter((k) => counts.has(k)).map((k) => ({ type: k, name: TYPE_LABEL[k], count: counts.get(k) }));
+  }
+
+  function timelineHtml(model, h) {
+    const all = milestones(model);
+    if (!all.length) return "";
+    const { esc } = h;
+    const ms = all.filter((e) => e.milestone).length;
+    const single = all.length === 1;
+    let lastDay = "";
+    const items = all.map((e) => {
+      let when = "";
+      const c = e.t && h.clock ? h.clock(e.t, e.precision) : null;
+      if (c) {
+        const showDate = c.day !== lastDay;
+        lastDay = c.day;
+        when = `<time datetime="${esc(e.t)}" title="${esc(c.title)}">${showDate ? `<span class="rd-d">${esc(c.date)}</span>` : ""}${c.hm ? `<span class="rd-h">${esc(c.hm)}</span>` : ""}</time>`;
+      } else if (e.t) when = h.timeTag({ publishedAt: e.t, precision: e.precision });
+      const lang = e.language === "ar" ? ' lang="ar" dir="rtl"' : "";
+      const title = `<span${lang}>${esc(e.title)}</span>`;
+      const meta = [e.publisher ? esc(h.shownPublisher(e.publisher)) : "", e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : "",
+        e.kind === "official" ? "Official record" : ""].filter(Boolean).join(" \u00b7 ");
+      const more = e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report" : "reports"} follow${e.after === 1 ? "s" : ""}</p>` : "";
+      return `<li class="rd-tl-item" data-kind="${esc(e.kind)}" data-ms="${e.milestone ? 1 : 0}"><span class="rd-tl-dot" aria-hidden="true"></span>`
+        + `<div class="rd-tl-when">${when}</div><div class="rd-tl-what"><strong class="rd-tl-kind">${esc(KIND_LABEL[e.kind] || "Report")}</strong>`
+        + `<p class="rd-tl-title">${h.link({ url: e.url }, title)}</p><p class="rd-tl-meta">${meta}</p>${more}</div></li>`;
+    }).join("");
+    const toggle = !single && all.length > ms
+      ? `<div class="rd-toggle" role="group" aria-label="Timeline detail"><button type="button" data-rd-tl="milestones" aria-pressed="true">Milestones (${ms})</button>`
+        + `<button type="button" data-rd-tl="all" aria-pressed="false">All reports (${all.length})</button></div>` : "";
+    const lede = single ? '<p class="rd-note">Only one report so far. The timeline fills as outlets follow.</p>'
+      : '<p class="rd-note">Oldest first, times in Dubai. Milestones are the first report, a second newsroom confirming, official records, corrections and changed figures.</p>';
+    return `<section class="rd-sec rd-timeline" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">How it developed</h3>${toggle}</div>${lede}`
+      + `<ol class="rd-tl" data-mode="milestones">${items}</ol></section>`;
+  }
+
+  /* Why it matters: the impact block the collector computed (theatre, markets, scenarios, countries), as linked rows.
+     Every row is an action: the theatre opens the filtered News list and the map, an instrument opens its chart in Markets,
+     a country opens its profile and the filtered News list, and the Follow row adds them to the watchlist.
+     The So what join and market numbers (implications.js, commodities.js) are mounted below by briefings.js.
+     Hrefs come from MenaStoryLinks (story-links.js) so every surface builds the same routes. */
+  const LINK_SAFE = /^#[\w\-./?=&%:,~]*$/;
+  function impactHtml(model, h, names) {
+    const { esc } = h;
+    const links = (root && root.MenaStoryLinks && model.linkStory && root.MenaStoryLinks.for) ? root.MenaStoryLinks.for(model.linkStory) : null;
+    const ok = (href) => (typeof href === "string" && LINK_SAFE.test(href) ? href : "");
+    const a = (href, text, cls, title) => (ok(href) ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}>${text}</a>` : text);
+    const impact = (model.event && model.event.impact) || {};
+    const rows = [];
+    const theatre = (links && links.theatreId) || impact.theatre || model.topic;
+    const tname = (names && names.theatre) || model.scope || "";
+    if (theatre && tname) {
+      const feed = links ? links.feed : `#wires?theatre=${encodeURIComponent(theatre)}`;
+      const parts = [a(feed, esc(tname), "rd-act", "Show this theatre in News")];
+      if (links && links.map) parts.push(a(links.map, "On the map", "rd-pill", "Centre the map on this story"));
+      if (links && links.theatre) parts.push(a(links.theatre, "Theatre profile", "rd-pill"));
+      rows.push(["Theatre", parts.join(" ")]);
+    }
+    const instruments = links ? links.instruments : (impact.markets || []).filter((m) => m && m.id).map((m) => ({ id: m.id, why: m.why, label: (names && names.market && names.market(m.id)) || String(m.id).toUpperCase(), href: "#markets" }));
+    if (instruments.length) {
+      rows.push(["Markets", instruments.map((m) => `<span class="rd-pill rd-market">${a(m.href, esc(m.label), "", "Open " + m.label + " in Markets")}${m.why ? ` <span class="rd-sub">${esc(m.why)}</span>` : ""}</span>`).join(" ")]);
+    }
+    const scn = links ? links.scenarios : (impact.scenarios || []).filter((x) => x && x.set).map((x) => ({ ...x, href: "#scenarios" }));
+    // The So what join below lists the same indicators with their status; the pill row is only the fallback.
+    if (scn.length && !model.impl) {
+      const lines = scn.slice(0, 3);
+      rows.push(["Scenario", lines.map((x) => `<span class="rd-pill rd-scn">${a(x.href, esc((names && names.set && names.set(x.set)) || x.set), "", "Open this scenario and indicator")}${x.indicator ? ` \u203a ${esc(x.indicator)}` : ""} <span class="rd-sub">${x.direction === "lower" ? "would lower" : "would raise"}</span></span>`).join(" ")]);
+    }
+    const ids = (links ? links.countries.map((c) => c.id) : (impact.countries || (model.impl && model.impl.countries) || [])).filter((id) => names && names.country && names.country(id));
+    if (ids.length) {
+      rows.push(["Countries", ids.slice(0, 6).map((id) => {
+        const feed = root && root.MenaStoryLinks ? root.MenaStoryLinks.feedHref({ country: id }) : `#wires?country=${encodeURIComponent(id)}`;
+        const prof = root && root.MenaStoryLinks ? root.MenaStoryLinks.countryHref(id) : "";
+        return `<span class="rd-pill">${a(feed, esc(names.country(id)), "", "Show this country in News")}${prof ? ` <a class="rd-sub" href="${esc(prof)}" aria-label="${esc(names.country(id) + " country profile")}">Profile</a>` : ""}</span>`;
+      }).join(" ")]);
+    }
+    if (links) {
+      const out = [["situation", "Situation timeline"], ["tv", "Watch coverage"], ["changes", "Changes log"]]
+        .filter(([k]) => ok(links[k]))
+        .map(([k, label]) => `<a class="rd-pill" href="${esc(links[k])}">${esc(label)}</a>`);
+      if (out.length) rows.push(["Also in the terminal", out.join(" ")]);
+      const f = links.follow || {};
+      const btn = (group, value, label) => `<button type="button" class="rd-pill rd-follow" data-wl-follow="${esc(group + "|" + value)}" aria-pressed="false">${esc(label)}</button>`;
+      /* The theatre is the primary follow; countries and entities sit behind one compact "Follow..." menu. */
+      const primary = f.theatre && tname ? btn("theatres", f.theatre, "Follow " + tname) : "";
+      const more = [];
+      for (const id of (f.countries || []).filter((c) => names && names.country && names.country(c)).slice(0, 3)) more.push(btn("countries", id, "Follow " + names.country(id)));
+      for (const e of (f.entities || []).slice(0, 2)) more.push(btn("keywords", e, "Follow " + e));
+      const menu = more.length ? `<details class="rd-fmenu"><summary class="rd-pill" data-follow-summary>Follow\u2026</summary><div class="rd-fmenu-body">${more.join(" ")}</div></details>` : "";
+      const buttons = [primary, menu].filter(Boolean);
+      if (buttons.length) rows.push(["Follow", buttons.join(" ") + ' <a class="rd-sub" href="#following">Watchlist</a>']);
+    }
+    const dl = rows.length ? `<dl class="rd-facts rd-impact">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";
+    return dl;
+  }
+
+  function evidenceHtml(model, h) {
+    const { esc } = h;
+    const ev = model.evidence;
+    const parts = [];
+    if (ev && h.evidenceText) {
+      parts.push(`<p class="rd-ev-line"><span class="ev-chip ev-${esc(ev.status || "")}">${esc(h.evidenceText(ev))}</span></p>`);
+      if (h.evidenceTip) parts.push(`<p class="rd-note">${esc(h.evidenceTip(ev))}</p>`);
+    }
+    const reporting = (model.sources || []).filter((r) => r.kind !== "official");
+    const outlets = new Set(reporting.map((r) => h.shownPublisher(r.publisher)).filter(Boolean));
+    const facts = [];
+    if (outlets.size) {
+      const ind = ev && Number(ev.independentCount);
+      facts.push(["Outlets", `${outlets.size} ${outlets.size === 1 ? "outlet" : "outlets"}, ${reporting.length} ${reporting.length === 1 ? "report" : "reports"}${ind > 0 && ind < outlets.size ? `, ${ind} independent of each other` : ""}`]);
+    }
+    const origins = new Set(reporting.map((r) => r.origin).filter(Boolean)).size;
+    if (origins) facts.push(["Origins", `${origins} distinct reporting ${origins === 1 ? "origin" : "origins"} identified`]);
+    const mix = typeMix(model.sources);
+    if (mix.length) {
+      const total = mix.reduce((n, m) => n + m.count, 0);
+      const bar = mix.map((m) => `<span class="rd-seg rd-t-${esc(m.type)}" style="flex:${m.count}" title="${esc(m.name + ": " + m.count)}"></span>`).join("");
+      const legend = mix.map((m) => `<li><i class="rd-key rd-t-${esc(m.type)}" aria-hidden="true"></i>${esc(m.name)} ${m.count}</li>`).join("");
+      facts.push(["Source types", `<div class="rd-mix" role="img" aria-label="${esc(mix.map((m) => m.name + " " + m.count).join(", ") + " of " + total + " reports")}">${bar}</div><ul class="rd-legend">${legend}</ul>`]);
+    }
+    if (model.official && model.official.length) {
+      facts.push(["Primary records", `<ul class="rd-records">${model.official.map((r) => `<li>${h.link(r, esc(r.title || r.publisher || "Primary record"))}${r.publisher ? ` <span class="rd-sub">${esc(h.shownPublisher(r.publisher))}</span>` : ""}</li>`).join("")}</ul>`]);
+    }
+    if (facts.length) parts.push(`<dl class="rd-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
+    parts.push('<p class="rd-note">Evidence is computed from who reports and how, never from the claim itself. MENA Monitor has not independently verified this story.</p>');
+    return `<section class="rd-sec rd-evidence" aria-labelledby="rdEvH"><div class="rd-sec-head"><h3 id="rdEvH">Evidence</h3></div>${parts.join("")}${model.methodHtml || ""}</section>`;
+  }
+
+  function coverageHtml(model, h) {
+    const { esc } = h;
+    const reporting = (model.sources || []).filter((r) => r.kind !== "official");
+    const rows = reporting.length ? reporting : model.sources || [];
+    if (!rows.length) return "";
+    const by = new Map();
+    for (const r of rows) {
+      const name = h.shownPublisher(r.publisher) || "Unnamed source";
+      if (!by.has(name)) by.set(name, []);
+      by.get(name).push(r);
+    }
+    const groups = [...by].map(([name, list]) => {
+      list.sort((a, b) => stamp(a.publishedAt) - stamp(b.publishedAt));
+      return { name, list, first: stamp(list[0].publishedAt) };
+    }).sort((a, b) => (Number.isNaN(a.first) - Number.isNaN(b.first)) || a.first - b.first);
+    const one = (g) => {
+      const type = g.list.find((r) => r.label && TYPE_LABEL[r.label]);
+      const score = g.list.map((r) => model.scores && model.scores.get && model.scores.get(r.url)).find(Number.isInteger);
+      const reports = g.list.map((r) => `<li>${h.link(r, `<span${r.language === "ar" ? ' lang="ar" dir="rtl"' : ""}>${esc(r.title)}</span>`)} <span class="rd-sub">${h.timeTag(r)}</span></li>`).join("");
+      return `<li class="rd-out"><div class="rd-out-head"><strong>${esc(g.name)}</strong>${type ? `<span class="rd-type">${esc(TYPE_LABEL[type.label])}</span>` : ""}`
+        + `<span class="rd-sub">${g.list.length} ${g.list.length === 1 ? "report" : "reports"}${Number.isInteger(score) ? ` \u00b7 source score ${score}/100` : ""}</span></div><ul class="rd-out-reports">${reports}</ul></li>`;
+    };
+    const shown = groups.slice(0, 6), rest = groups.slice(6);
+    return `<section class="rd-sec rd-coverage" aria-labelledby="rdCovH"><div class="rd-sec-head"><h3 id="rdCovH">Who is reporting</h3><span class="rd-sub">${groups.length} ${groups.length === 1 ? "outlet" : "outlets"}, earliest first</span></div>`
+      + `<ul class="rd-outs">${shown.map(one).join("")}</ul>`
+      + (rest.length ? `<details class="rd-more-outlets"><summary>${rest.length} more ${rest.length === 1 ? "outlet" : "outlets"}</summary><ul class="rd-outs">${rest.map(one).join("")}</ul></details>` : "") + "</section>";
+  }
+
+  /* ---------- panel chrome (DOM only) ---------- */
+  const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  const panelApi = (() => {
+    let el = null, bodyEl, titleEl, scopeEl, opener = null, onClose = null, trap = null;
+    const doc = () => (typeof document !== "undefined" ? document : null);
+    function ensure() {
+      const d = doc();
+      if (!d) return null;
+      if (el) return el;
+      el = d.createElement("aside");
+      el.id = "storyReader";
+      el.className = "story-panel story-reader";
+      el.hidden = true;
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-labelledby", "storyReaderTitle");
+      el.tabIndex = -1;
+      el.innerHTML = '<header class="rd-head"><span class="rd-grab" aria-hidden="true"></span><div class="rd-head-row"><p class="rd-scope" id="storyReaderScope"></p>'
+        + '<div class="rd-head-actions"><button type="button" class="btn sm" data-rd-step="-1" aria-label="Previous story">\u2039</button>'
+        + '<button type="button" class="btn sm" data-rd-step="1" aria-label="Next story">\u203a</button>'
+        + '<button type="button" class="btn sm" id="storyReaderClose" aria-label="Close story reader">Close</button></div></div>'
+        + '<h2 id="storyReaderTitle" tabindex="-1" dir="auto">Loading story</h2></header><div class="rd-body" id="storyReaderBody"></div>';
+      d.body.append(el);
+      bodyEl = el.querySelector("#storyReaderBody");
+      titleEl = el.querySelector("#storyReaderTitle");
+      scopeEl = el.querySelector("#storyReaderScope");
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); if (onClose) onClose(); return; }
+        if (e.key !== "Tab" || !isSheet()) return;
+        const f = [...el.querySelectorAll(FOCUSABLE)].filter((n) => n.getClientRects().length && !n.closest("[hidden]"));
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (d.activeElement === first || d.activeElement === el || d.activeElement === titleEl)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+      el.querySelector("#storyReaderClose").addEventListener("click", () => { if (onClose) onClose(); });
+      /* Phone sheet: drag the header down to dismiss (the Close button and Esc stay the keyboard routes). */
+      const head = el.querySelector(".rd-head");
+      let startY = null, dy = 0;
+      head.addEventListener("touchstart", (e) => { startY = isSheet() && e.touches.length === 1 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+      head.addEventListener("touchmove", (e) => {
+        if (startY === null) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        el.style.transform = dy ? `translateY(${dy}px)` : "";
+      }, { passive: true });
+      const release = () => {
+        if (startY === null) return;
+        const close = dy > 90;
+        startY = null; dy = 0;
+        el.style.transform = "";
+        if (close && onClose) onClose();
+      };
+      head.addEventListener("touchend", release);
+      head.addEventListener("touchcancel", release);
+      return el;
+    }
+    /* Below 1200 px the reader is a full-screen sheet: modal, background inert, focus trapped. */
+    const isSheet = () => typeof matchMedia !== "undefined" && !matchMedia("(min-width:1200px)").matches;
+    function show({ origin, close }) {
+      const node = ensure();
+      if (!node) return null;
+      onClose = close;
+      if (node.hidden) opener = origin || doc().activeElement;
+      node.hidden = false;
+      node.setAttribute("aria-modal", isSheet() ? "true" : "false");
+      doc().documentElement.classList.add("reader-open");
+      doc().documentElement.classList.toggle("reader-sheet", isSheet());
+      setInert(isSheet());
+      return node;
+    }
+    function setInert(on) {
+      for (const sel of ["main", ".terminal-bar", "header.terminal-bar", "#mobileNav", "#mtabs", "footer"]) {
+        for (const n of doc().querySelectorAll(sel)) { if (n.contains(el)) continue; if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert"); }
+      }
+    }
+    function hide() {
+      if (!el || el.hidden) return false;
+      el.hidden = true;
+      doc().documentElement.classList.remove("reader-open", "reader-sheet");
+      setInert(false);
+      bodyEl.replaceChildren();
+      return true;
+    }
+    function returnFocus(fallback) {
+      const target = opener && opener.isConnected && opener.getClientRects().length ? opener : fallback;
+      opener = null;
+      if (target) target.focus({ preventScroll: true });
+    }
+    return {
+      ensure, show, hide, returnFocus, isOpen: () => !!el && !el.hidden, isSheet,
+      body: () => { ensure(); return bodyEl; }, title: () => { ensure(); return titleEl; }, scope: () => { ensure(); return scopeEl; },
+      node: () => el, setOpener: (n) => { opener = n; }, opener: () => opener,
+    };
+  })();
+
+  /* Timeline toggle: one delegated listener for both containers. */
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("[data-rd-tl]");
+      if (!b) return;
+      const sec = b.closest(".rd-timeline");
+      if (!sec) return;
+      sec.querySelector(".rd-tl").dataset.mode = b.dataset.rdTl;
+      sec.querySelectorAll("[data-rd-tl]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    });
+  }
+
+  return { milestones, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+});
