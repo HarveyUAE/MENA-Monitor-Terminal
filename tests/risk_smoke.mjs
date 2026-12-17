@@ -42,6 +42,7 @@ try{
     assert.equal(await selected.count(),2);
     await page.click('#allCountries');
     await page.waitForURL('**/#countries');
+    await page.locator('#allCountries').waitFor({state:'hidden'});
     assert.equal(await selected.count(),20);
     await page.goto(new URL('#scorecards',base).href);
     await page.click('#toExposure');

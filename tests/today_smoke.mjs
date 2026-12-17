@@ -171,6 +171,12 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.screenshot({ path: OUT + 'terminal-desktop.png' });
       await page.evaluate(() => document.querySelector('[data-cs="light dark"]').click());
     }
+    if (mobile) {
+      await page.evaluate(() => { location.hash = "overview"; });
+      await page.click("#jumpChanges");
+      await page.waitForURL("**/#overview/changes");
+      check(await page.locator("#todayChangesTitle").evaluate(el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom < innerHeight), "Mobile shortcut lands on the visible change heading");
+    }
     // Change log link lands on the What changed block (no longer inside the collapsed desk panels); footnote: one quiet Updated time, no visible provenance chips
     await page.evaluate(() => { location.hash = 'overview/changes'; });
     await page.locator('#todayChanges').waitFor();

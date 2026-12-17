@@ -227,3 +227,85 @@ html.term #todayStrip .ts-method {font-size:13px}
   html.term #gulf60 .today-section-head {gap:6px}
   html.term .today-first .g60-dev .g60-pin {min-height:38px}
 }
+
+/* Today — compact instruments and section hierarchy */
+html.term [data-view="overview"] {--signal:light-dark(#904b00,#ffb65c)}
+.desk-clocks {display:inline-flex;gap:8px;align-items:baseline;color:var(--mute);font:12px var(--font-data)}
+.desk-clocks b {color:var(--ink);font-weight:500;margin-right:6px}
+#jumpChanges {display:none}
+.today-changes-lead {scroll-margin-top:calc(var(--terminal-height) + 10px)}
+html.term .today-head h1 {font-size:21px;letter-spacing:-.03em}
+html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {
+  display:inline-flex;align-items:center;gap:8px;
+  font:650 13px/1.3 var(--font-data);letter-spacing:.055em;text-transform:uppercase
+}
+.panel-symbol {color:var(--data);flex:none}
+#g60Title .panel-symbol {color:var(--signal)}
+html.term .today-first .today-g60 {border-top:2px solid var(--signal)}
+html.term .today-first .today-g60 .today-section-head {background:color-mix(in srgb,var(--signal) 5%,var(--panel))}
+html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {font-size:clamp(21px,1.8vw,27px);line-height:1.16;letter-spacing:-.025em}
+html.term .today-first .g60-head {text-wrap:pretty}
+html.term .today-first .g60-dev .g60-k {font:550 12px var(--font-reading);color:var(--mute)}
+html.term .today-first .g60-dev:first-child .g60-k {color:var(--signal)}
+html.term .today-first .g60-dev .g60-lv {font:600 12px var(--font-data);width:21px}
+html.term #mainc .today-hero .today-story h3 a {font-size:17px;line-height:1.3}
+html.term #mainc .today-briefing .today-story h3 a {font-size:21px}
+html.term #todayChangesCount:not(:empty) {background:var(--data);color:var(--onData);font:650 12px var(--font-data);padding:2px 5px;border-radius:3px}
+html.term .today-first .today-actions .btn {font:500 12px var(--font-reading);background:transparent;color:var(--mute);border-color:transparent}
+html.term .today-first .today-actions [data-chg-action="reviewed"] {color:var(--data);margin-left:auto}
+html.term .today-first .today-actions .btn:hover {background:var(--panel);border-color:var(--line)}
+html.term .today-first .chg-actions {width:100%}
+html.term .today-first .today-map .map-open-full {background:none;border-color:var(--line);color:var(--data)}
+html.term .today-first .today-map .map-open-full:hover {background:var(--panel)}
+#regionalTape:not([hidden]) {scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#regionalTape .ts-brent {min-inline-size:0;align-items:stretch;flex:1.1 0 195px}
+#regionalTape button {
+  position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;
+  text-align:left;padding:7px 12px;flex:1 0 auto;scroll-snap-align:start;
+}
+#regionalTape button:hover {box-shadow:inset 0 -2px var(--data)}
+#regionalTape button:focus-visible {outline-offset:-3px}
+#regionalTape button :is(b,small,span:first-child) {grid-column:1;margin:0}
+#regionalTape button b {font:600 16px/1.2 var(--font-data);color:var(--ink)}
+#regionalTape button .spark {grid-column:2;grid-row:1/4;width:clamp(44px,4.5vw,80px);height:28px}
+#regionalTape .ts-brent button {display:grid;grid-template-columns:auto 1fr;gap:2px 8px;flex:1}
+#regionalTape .ts-brent button .ts-k {grid-column:1/-1;font:500 12px var(--font-reading);letter-spacing:0;text-transform:none}
+#regionalTape .ts-brent button b {color:var(--signal)}
+#regionalTape .ts-brent button small {grid-column:1/-1;margin:0}
+#regionalTape .ts-brent button .ts-move {grid-area:2/2;font:550 13px var(--font-data)}
+#regionalTape .ts-brent button .ts-move[data-move="up"] {color:var(--good)}
+#regionalTape .ts-brent button .ts-move[data-move="down"] {color:var(--bad)}
+@media(max-width:1279px){
+  #jumpChanges {display:inline-flex;align-items:center;gap:5px;color:var(--data);font-size:13px;text-decoration:none;min-height:36px}
+  #jumpChanges b {font-family:var(--font-data)}
+  .desk-clocks {display:none}
+}
+@media(max-width:760px){
+  html.term .today-head .today-cta .public-sources-link {display:none}
+  html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {font-size:12px;gap:5px}
+  #regionalTape button {padding:5px 9px;min-width:160px}
+  #regionalTape .ts-brent {flex-basis:155px}
+  #regionalTape button b {font-size:14px}
+  #regionalTape button .spark {width:38px}
+}
+.today-map #mapFallback .fallback-labels text {
+  pointer-events:none;fill:light-dark(#193548,#f4f5ef);opacity:.87;
+  font:550 16px var(--font-reading);letter-spacing:.025em;stroke-width:2px
+}
+
+/* After review, keep followed topics in the cleared log's space. */
+.today-utility > :only-child {grid-column:1/-1}
+html.term .today-first .today-changes-lead:has(#todayWatchlist) #todayChanges {
+  min-block-size:0!important;flex:0 0 auto
+}
+.today-changes-lead > [aria-labelledby="todayWatchTitle"] {
+  min-height:0;overflow:auto;border:0;border-top:1px solid var(--line);margin:0
+}
+#shortDate {display:none}
+@media(max-width:385px) {
+  #todayDate {display:none}
+  #shortDate {display:inline}
+  html.term #gulf60 .today-section-head {padding-inline:7px}
+  html.term #gulf60 #g60Title {letter-spacing:0}
+  #g60Title .panel-symbol {display:none}
+}

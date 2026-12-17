@@ -143,9 +143,11 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       const button = document.querySelector('#tsBrent [data-kpi="brent"]');
       const small = button?.querySelector('small:not(.sr-only)');
       const before = small?.previousElementSibling;
-      return small && before ? small.getBoundingClientRect().left - before.getBoundingClientRect().right : null;
+      if (!small || !before) return null;
+      const time = small.getBoundingClientRect(), quote = before.getBoundingClientRect();
+      return Math.max(time.top - quote.bottom, time.left - quote.right);
     });
-    if (brentGap !== null) check(brentGap >= 4, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
+    if (brentGap !== null) check(brentGap >= 2, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
     check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     await page.locator('#ranges .row').first().waitFor();

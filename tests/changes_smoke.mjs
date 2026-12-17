@@ -157,6 +157,8 @@ async function openDesk(page) {
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ n: document.querySelectorAll('#todayChanges .chg-row').length, count: window.MenaChanges.count(), ev: window.__chg, empty: document.querySelector('#todayChanges .chg-empty')?.textContent || '', seen: JSON.parse(localStorage.getItem('menaSeen.v1')) }));
     check(after.n === 0 && after.count === 0 && /No material change/.test(after.empty), `${name}: after Mark all reviewed the log is empty`);
+    check(await page.locator(".today-changes-lead #todayWatchlist").isVisible(), name + " cleared log brings followed topics into view");
+    check(await page.locator("#jumpChanges b").textContent() === "0", name + " reviewed count updates in the mobile shortcut");
     check(after.ev.includes(0) && after.seen?.scen?.iran?.esc != null, `${name}: mena:changes fired with 0 and baseline written`);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.MenaChanges?.isReady?.(), null, { timeout: 30000 }).catch(() => {});
