@@ -217,3 +217,17 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
   .sc-title { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-act { transition: none; } }
+
+/* ---------- Cross-tab connectivity (Phase 5) ---------- */
+.story-list { list-style: none; margin: 0; padding: 0; }
+.sc-links { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.sc-links .sc-chip { text-decoration: none; }
+.sc-chip.sc-watch { text-decoration: none; }
+tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, transparent); }
+.rd-impact .rd-act { font-weight: 600; }
+.rd-impact a.rd-pill, .rd-impact button.rd-pill { text-decoration: none; }
+.rd-impact button.rd-follow { cursor: pointer; font: inherit; color: inherit; background: none; border: 1px solid var(--line, #ccc); border-radius: 999px; padding: 2px 10px; min-block-size: 28px; }
+.rd-impact button.rd-follow[aria-pressed="true"] { border-color: var(--data, #2b7c87); color: var(--data, #2b7c87); font-weight: 600; }
+.wl-chip .wl-open { color: inherit; text-decoration: none; }
+.wl-chip .wl-open:is(:hover, :focus-visible) { text-decoration: underline; }
+.chg-row.chg-focus { outline: 2px solid var(--data, #2b7c87); outline-offset: 2px; }

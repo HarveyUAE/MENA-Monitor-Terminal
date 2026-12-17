@@ -271,7 +271,7 @@
           title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})`, label: meta.names?.[id] || id,
           before: moved ? WEP[bandIdx(before)][1] : String(before), after: moved ? WEP[bandIdx(now)][1] : now + "%", detail: `${before}% to ${now}%`,
           tag: setName, grade: meta.grade,
-          dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
+          dir: worse == null ? "neutral" : worse ? "worse" : "better", href: /^[a-z][a-z0-9-]{1,30}$/.test(setId) ? "#scenarios?set=" + setId : "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
           prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
         });
       }
@@ -296,7 +296,7 @@
         add({
           type: "score", key: `score:${id}:${dim}`, severity: dim === "o" ? (abs >= 1 ? 4 : 3) : abs >= 2 ? 4 : 3,
           title: `${name} ${label}`, label: `${name} ${label}`, before: fmtN(before), after: fmtN(now), dir: delta > 0 ? "worse" : "better",
-          href: "#scorecards", at: ts(asOf) || cur.meta.deskAsOf, prov: { kind: "automated", asOf }, country: id,
+          href: /^[A-Z]{2}$/.test(id) ? "#scorecards/" + id : "#scorecards", at: ts(asOf) || cur.meta.deskAsOf, prov: { kind: "automated", asOf }, country: id,
           tag: name, grade: cur.meta["countryGrade:" + id] || "",
         });
       };
@@ -314,7 +314,7 @@
       add({
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
         title: `${name} risk level`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
-        href: "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
+        href: /^[a-z][a-z0-9-]{1,20}$/.test(id) ? "#theatres/" + id : "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
         tag: name,
       });
     }
@@ -375,7 +375,7 @@
         type: "wire", typeLabel: change, key: "wire:" + w.key, severity: w.severity, title: w.title, label: w.title, evidence: w.evidence,
         href: w.href, external: w.external, at: w.at, atWord: ts(w.at) - ts(w.first) < 10 * 60e3 ? "First reported" : "Updated",
         prov: { kind: "automated", asOf: cur.meta.wireAsOf },
-        theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade,
+        theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade, eventId: w.key,
       });
     }
 
@@ -788,7 +788,25 @@
     const a = renderChanges(), b = renderWatchlist();
     if (!a || !b) scheduleMountRetry();
     scanHighlights();
+    focusChange();
   }
+
+  /* #overview/changes?event=<id>: a story's "Changes log" link marks its entry (opening the full log if it is folded away). */
+  let focusedChange = "";
+  function focusChange() {
+    const [path, query = ""] = location.hash.slice(1).split("?");
+    const id = new URLSearchParams(query).get("event");
+    if (path !== "overview/changes" || !/^[A-Za-z0-9_-]{1,40}$/.test(id || "") || !S.cur || focusedChange === location.hash) return;
+    const find = () => document.querySelector(`.chg-row[data-key="wire:${CSS.escape(id)}"]`);
+    let row = find();
+    if (!row && !S.expanded) { S.expanded = true; renderChanges(); row = find(); }
+    if (!row) return;
+    focusedChange = location.hash;
+    document.querySelectorAll(".chg-row.chg-focus").forEach(r => r.classList.remove("chg-focus"));
+    row.classList.add("chg-focus");
+    setTimeout(() => row.scrollIntoView({ block: "center" }), 60);
+  }
+  window.addEventListener("hashchange", () => setTimeout(focusChange, 0));
 
   let retries = 0;
   function scheduleMountRetry() {

@@ -138,7 +138,7 @@
     function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
       const series=keys.map(key=>rows.find(row=>row.id===key)).filter(Boolean);
-      if(series.length) chart.open(series,{range:day&&series.every(row=>!row.monthly)?"event":"war",day,back,mark});
+      if(series.length) chart.open(series,{range:day&&series.every(row=>!row.monthly)?"event":"war",day,back,mark,aside:window.menaMarketNews?.(keys)||""});
     }
     async function enter() {
       const hash=location.hash;

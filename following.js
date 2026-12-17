@@ -145,6 +145,37 @@
     label:wlLabel, count:wlCount, isEmpty:()=>wlCount()===0,
     toggle(group,value){ return wlHas(group,value) ? (wlRemove(group,value),false) : wlAdd(group,value); },
   };
+  /* Where each watchlist rule leads in News: the same filter the rule matches on. Chokepoints and sectors have no News facet, so they search. */
+  const wlFeedHref=(group,value)=>{
+    const q=(k,v)=>"#wires?"+k+"="+encodeURIComponent(v);
+    if (group==="theatres") return q("theatre",value);
+    if (group==="countries") return q("country",value);
+    if (group==="chokepoints") return q("q",CHOKE_NAMES[value]||value);
+    return q("q",value);
+  };
+  window.MenaWatchlist.feedHref=wlFeedHref;
+  /* Follow buttons in the story reader and cards: data-wl-follow="group|value". One delegated handler, state from the watchlist. */
+  const syncFollow=()=>{
+    for (const b of document.querySelectorAll("[data-wl-follow]")) {
+      const [group,...rest]=b.dataset.wlFollow.split("|"), value=rest.join("|");
+      const on=wlHas(group,value);
+      b.setAttribute("aria-pressed",String(on));
+      const label=b.dataset.wlLabel || (b.dataset.wlLabel=b.textContent.replace(/^(?:Following|Follow)\s+/,""));
+      b.textContent=(on?"Following ":"Follow ")+label;
+    }
+  };
+  document.addEventListener("click",event=>{
+    const b=event.target.closest?.("[data-wl-follow]");
+    if (!b) return;
+    event.preventDefault();
+    const [group,...rest]=b.dataset.wlFollow.split("|"), value=rest.join("|");
+    const on=window.MenaWatchlist.toggle(group,value);
+    syncFollow();
+    document.dispatchEvent(new CustomEvent("mena:follow-toggled",{detail:{group,value,on,label:wlLabel(group,value)}}));
+  });
+  document.addEventListener("mena:watchlist",syncFollow);
+  document.addEventListener("mena:event-actions",()=>setTimeout(syncFollow,0));
+  window.MenaWatchlist.syncFollow=syncFollow;
   window.addEventListener("storage",event=>{
     if (event.key!==WL_KEY && event.key!==null) return;
     wlState=null; wlVersion++;
@@ -208,7 +239,7 @@
       if (manager.hidden) return;
       const w=window.MenaWatchlist.get();
       const chips=window.MenaWatchlist.groups.filter(g=>w[g].length).map(g=>`<div class="wl-group"><span class="wl-group-name">${window.MenaWatchlist.labels[g]}</span>
-        <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><span>${esc(window.MenaWatchlist.label(g,v))}</span><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
+        <ul class="wl-list">${w[g].map(v=>`<li class="wl-chip"><a class="wl-open" href="${esc(wlFeedHref(g,v))}" title="Open in News" aria-label="${esc("Open "+window.MenaWatchlist.label(g,v)+" in News")}">${esc(window.MenaWatchlist.label(g,v))}</a><button type="button" class="wl-x" data-wl-remove="${esc(g+"|"+v)}" aria-label="${esc("Remove "+window.MenaWatchlist.label(g,v)+" from watchlist")}">✕</button></li>`).join("")}</ul></div>`).join("");
       const html=chips || '<p class="wl-empty">Add a country, theatre or keyword to see matching headlines here.</p>';
       const box=manager.querySelector("#wlChips");
       if (box.innerHTML!==html) box.innerHTML=html;
@@ -321,6 +352,7 @@
           `<p class="empty">${unreadOnly && reviewed && rows.length ? "No newer developments in the available coverage." : esc(message)}</p>`}
         <footer class="following-topic-actions">
           ${visible.length>5?`<button class="btn sm" type="button" data-follow-expand="${id}" aria-expanded="${showAll}">${showAll?"Show fewer":"Show all "+visible.length}</button>`:""}
+          <a class="btn sm" href="${id==="sanctions"?"#wires?topic=Sanctions":"#wires?theatre="+id}">Open in News</a>
           <a class="btn sm" href="#situation/${id}/7d">Open Situation</a>
           <button class="btn sm" type="button" data-follow-reviewed="${id}" ${!data.checkedAt || stamp(data.checkedAt)<=reviewed || !rows.length?"disabled":""}>Mark all reviewed</button>
         </footer>

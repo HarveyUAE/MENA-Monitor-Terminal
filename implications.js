@@ -251,6 +251,8 @@
   /* ---------- render ---------- */
   /* Theatre names come from taxonomy.js (data/taxonomy.json) so they match the card, rail, map and TV. Sanctions is a topic, not a theatre. */
   const THEATRE_LABEL = new Proxy({sanctions:"Gulf sanctions"}, {get:(own, id) => own[id] || window.MenaTaxonomy?.theatre(id)?.name || undefined});
+  /* The scenario set (and indicator) a line names, as the Analysis route that opens it. */
+  const scnHref = (set, indicator) => (/^[a-z][a-z0-9-]{1,30}$/.test(String(set || "")) ? "#scenarios?set=" + set + (indicator ? "&indicator=" + encodeURIComponent(indicator) : "") : "#scenarios");
   const row = (label, body, key) => `<div class="impl-row" data-impl="${key}"><dt>${label}</dt><dd>${body}</dd></div>`;
 
   const METHOD = "Linked by fixed keyword rules from the automated scenario sets, country profiles and calendars. Not reviewed by a person.";
@@ -267,14 +269,14 @@
     if (m.indicators?.length) {
       touches.push(...m.indicators.map(i => {
         const status = ["red", "amber", "green"].includes(i.status) ? i.status : "none";
-        return `<span class="impl-ind"><span class="impl-dot" data-status="${status}" aria-hidden="true"></span>${esc(m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario")} › <strong>${esc(i.name)}</strong> `
+        return `<span class="impl-ind"><span class="impl-dot" data-status="${status}" aria-hidden="true"></span>${esc(m.scn === "iran" ? "Iran war" : m.scn === "redsea" ? "Red Sea" : "Scenario")} › <a href="${esc(scnHref(m.scn, i.name))}"><strong>${esc(i.name)}</strong></a> `
           + `(${esc(status === "none" ? "status n/a" : status)}${i.threshold ? ", threshold " + esc(voice(i.threshold)) : ""}) ${validUrl(i.source) ? `<span class="impl-src">${link("source", i.source)}</span>` : ""}</span>`;
       }));
       if (m.indicatorsSpecific === false) touches.unshift('<span class="mute">No indicator matches this report; nearest to threshold in the set:</span>');
     }
     if (m.signposts?.length) touches.push(...m.signposts.map(s =>
       `<span class="impl-sign">${s.dir === "raise" ? "Would raise" : "Would lower"} <strong>${esc(s.case)}</strong>${Number.isFinite(s.prob) ? ` (${esc(s.prob)}%)` : ""}: ${esc(s.line)}</span>`));
-    if (m.set) touches.push(`<span class="impl-src"><a href="#scenarios">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
+    if (m.set) touches.push(`<span class="impl-src"><a href="${esc(scnHref(m.scn))}">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
     else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
     const touchRow = row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
     rows.push(touchRow);
