@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-17T06:26:40Z",
+ "generatedAt": "2026-12-17T13:39:30Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,68 +25,61 @@
    "cases": {
     "base": {
      "prob": 47,
-     "note": "Bloomberg reports Iran broadened tanker attacks but regional oil flows hold, while UKMTO confirmed a tanker struck in the Strait of Hormuz, keeping conditions within an armed stalemate.",
+     "note": "UKMTO reported a tanker struck in the Strait of Hormuz, and tankers reportedly hit mines during oil transfers. Intermittent strikes continue without a broader campaign, maintaining the armed stalemate.",
      "refs": [
       {
-       "title": "UKMTO #252 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#39f846e3-bab8-47c6-adcd-65199bd426bb",
+       "title": "UKMTO #254 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#20e3403a-4a95-4786-852c-d42e53729e9c",
        "publisher": "UKMTO",
-       "publishedAt": "2026-12-17T05:17:41Z",
+       "publishedAt": "2026-12-17T11:09:52Z",
        "grade": "A2"
       },
       {
-       "title": "Iran Broadens Tanker Attacks But Oil Flows Holding",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-17/iran-broadens-tanker-attacks-but-oil-flows-holding-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-17T05:16:01Z",
-       "grade": "B2"
+       "title": "Iran Says Two Tankers Hit Mines during Oil Transfers as Part of New Hormuz Management Phase",
+       "url": "https://english.aawsat.com/node/5353770",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-17T11:47:24Z",
+       "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 37,
-     "note": "Splash247 and UKMTO report tanker attacks spreading, including a sinking off Djibouti, while The National reports a Houthi strike on a Saudi power plant, but strikes remain sub-threshold.",
+     "note": "BBC reported a projectile hit a Saudi-linked tanker off Djibouti, and Bloomberg reported Eisenkot will meet Trump to discuss the Iran war. Escalation risks remain elevated, though full-scale war thresholds have not been met.",
      "refs": [
       {
-       "title": "Middle East shipping crisis deepens with tanker sinking and missing crews",
-       "url": "https://splash247.com/middle-east-shipping-crisis-deepens-with-tanker-sinking-and-missing-crews/",
-       "publisher": "Splash247",
-       "publishedAt": "2026-12-17T06:09:39Z",
-       "grade": "B3"
+       "title": "Seven missing after fire breaks out on Saudi-linked tanker off Djibouti's coast",
+       "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o",
+       "publisher": "BBC News",
+       "publishedAt": "2026-12-17T11:22:57Z",
+       "grade": "B2"
       },
       {
-       "title": "Houthis attack Saudi power plant, Israel strikes UN base in Syria and Fifa delays Dubai awards event",
-       "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/17/houthis-attack-saudi-power-plant-israel-strikes-un-base-in-syria-and-fifa-delays-dubai-awards-event/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-17T05:36:30Z",
-       "grade": "B3"
-      },
-      {
-       "title": "UKMTO #252 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#39f846e3-bab8-47c6-adcd-65199bd426bb",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-17T05:17:41Z",
-       "grade": "A2"
+       "title": "New Israel Leader Eisenkot to Meet Trump in Florida Tuesday",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-17/israel-s-eisenkot-to-hold-first-meeting-with-trump-next-tuesday",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-17T09:49:56Z",
+       "grade": "B2"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "The Financial Times reports an alleged conman inserted himself into US-Iran talks while Gulf states seek their own paths to avoid conflict, leaving diplomatic de-escalation stalled.",
+     "note": "Bloomberg reported persistent conflict in the Middle East continues, while The New York Times reported Iran is using gold to elude sanctions pressure. With no diplomatic breakthrough reported, de-escalation prospects remain low.",
      "refs": [
       {
-       "title": "Gulf states seek their own paths out of Iran crosshairs",
-       "url": "https://www.ft.com/content/e58d95df-6c8e-401b-bfba-a960f5e6dcec?syn-25a6b1a6=1",
-       "publisher": "Financial Times",
-       "publishedAt": "2026-12-17T05:00:17Z",
+       "title": "ECB Hikes for Third Time to Combat Iran-War Boost to Prices",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-17/ecb-hikes-for-third-time-to-combat-iran-war-boost-to-inflation",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-17T13:17:23Z",
        "grade": "B2"
       },
       {
-       "title": "Alleged conman inserts himself in US-Iran talks",
-       "url": "https://www.ft.com/content/c8cde89e-f71f-4977-a57d-5034ad9bf52b?syn-25a6b1a6=1",
-       "publisher": "Financial Times",
-       "publishedAt": "2026-12-17T05:00:00Z",
-       "grade": "B2"
+       "title": "Iran Is Using Billions in Gold to Elude Trump’s ‘Stranglehold’",
+       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXd0dWlWWjV5YnZLRU9HY1JTRzhOLUlUR1V4VWlLQ1JhUzZZUk5VMTNCcnl4eXB6c1F1b2VYQ3pYQ0loMGdoVjBmSHlVemh3TlhBcmNYbkZQSzNrdU5lRGZORS1kLVJ1UHFZcjFnQUtVRG9obUUwOV9zYm5BNWh6WTBHNlRjaXF3S1VZUmdQYUtFelJKa1BVVjN3SDQxUQ?oc=5",
+       "publisher": "The New York Times (via Google News)",
+       "publishedAt": "2026-12-17T10:00:35Z",
+       "grade": "B3"
       }
      ]
     }
@@ -114,60 +107,67 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Cross-border strikes continue with a projectile hitting a Jazan power plant and a cruise missile toward Riyadh intercepted, fitting ongoing attrition without reaching export stoppage thresholds.",
+     "note": "Clashes in Taiz and intercepted missiles were reported by Al Jazeera English, while The National reported a power plant strike in Jazan, reflecting ongoing attrition without reaching export outages or a truce.",
      "refs": [
       {
-       "title": "Houthi attack disrupts power supplies in Saudi Arabia’s Jazan region",
-       "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-17T03:55:28Z",
+       "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
+       "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-17T10:20:38Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East war: Saudi Arabia intercepts Houthi missile as drone attacks hit tankers off Iraq",
-       "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-drone-attacks-hit-tankers-off-iraq-1.500786798",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-17T03:40:09Z",
+       "title": "Middle East latest: Houthi attack on Saudi power plant disrupts electricity supplies in Jazan",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/17/live-iran-war-saudi-arabia-jazan-attack/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-17T08:49:34Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "A tanker sinking off Djibouti and a strike on a Jazan power plant maintain high escalation risks, but have not halted Yanbu or pipeline exports.",
+     "note": "BBC News and AP News reported a Saudi-linked tanker sank off Djibouti after being hit by a projectile, lifting container futures per Lloyd's List, but Yanbu and pipeline export outages remain unconfirmed.",
      "refs": [
       {
-       "title": "Middle East shipping crisis deepens with tanker sinking and missing crews",
-       "url": "https://splash247.com/middle-east-shipping-crisis-deepens-with-tanker-sinking-and-missing-crews/",
-       "publisher": "Splash247",
-       "publishedAt": "2026-12-17T06:09:39Z",
+       "title": "Seven missing after fire breaks out on Saudi-linked tanker off Djibouti's coast",
+       "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o",
+       "publisher": "BBC News",
+       "publishedAt": "2026-12-17T11:22:57Z",
+       "grade": "B2"
+      },
+      {
+       "title": "A Saudi-linked oil tanker sank off Djibouti and 7 people are missing",
+       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYWhBdzlxV1Z2UWVIRThycnl4U1dPOEd6ZElVTE1PZHh0SHVfMXhQRjhfZUNGWlhUZG9lM19MRUxkbklKUVZwck5fMGZITDI0X0xSLXlwVklZdkhRQmcyX1p6cG12OHZrR3dxQ24xaUdUUExqd20xUzZCSWhuOVFiYklRWmJ4dnpaeEFVUHEybjZiOVRVTnFuY2pwMFR4ajNrSjZvaEU4aG1sMEF2NWEzaTZfcmFFWkM3anlUekkzYTlqeVRwOVZtU0ljZFJzWXc?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-17T08:20:00Z",
        "grade": "B3"
       },
       {
-       "title": "Houthi attack disrupts power supplies in Saudi Arabia’s Jazan region",
-       "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-17T03:55:28Z",
+       "title": "Red Sea attack lifts container futures, but oversupply still clouds 2027 outlook",
+       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUTNQRlJOV2ZrQzZ1YXFuSXQzUWFCX0VLdUZqN2dwS1U5TzA3LWhRYmYxVE9OaUZsQWVPY3ZmSHVhSzJXTndic2JpZWN4WjRVaFIyRXAtNmxzbTM3YkFwbXVwSEQ5cEtFSjQyTHptM1NZLUlXZU9zTkdMa3RMeWFwSnpuUWVBXzBnWUZRbWRsOE9jSVRyNjNkZUN4dmY4OEdpS0hyaGc4aVhXcW5Uc25WMlJlUWZCekk?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-17T11:46:43Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Ongoing Houthi strikes on Jazan and a missile launched toward Riyadh confirm that no announced truce or halt to cross-border strikes is in effect.",
+     "note": "Ongoing clashes in Taiz reported by Al Jazeera English and the Jazan power plant attack reported by The National show continuing military actions, with no truce announced.",
      "refs": [
       {
-       "title": "Houthi attack disrupts power supplies in Saudi Arabia’s Jazan region",
-       "url": "https://www.thenationalnews.com/news/gulf/2026/12/17/houthi-attack-disrupts-power-supplies-in-saudi-arabias-jazan-region/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-17T03:55:28Z",
+       "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
+       "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-17T10:20:38Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East war: Saudi Arabia intercepts Houthi missile as drone attacks hit tankers off Iraq",
-       "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-drone-attacks-hit-tankers-off-iraq-1.500786798",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-17T03:40:09Z",
+       "title": "Middle East latest: Houthi attack on Saudi power plant disrupts electricity supplies in Jazan",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/17/live-iran-war-saudi-arabia-jazan-attack/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-17T08:49:34Z",
        "grade": "B3"
       }
      ]
