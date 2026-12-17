@@ -24,7 +24,7 @@ const build = (news, state, o = {}) => NS.buildStories({ news, state: { ...NS.de
 
 test("the default state serialises to the bare route and parses back", () => {
   assert.equal(NS.serialiseNewsRoute(NS.defaultState()), "#wires");
-  assert.deepEqual(NS.parseNewsRoute("#wires"), { state: NS.defaultState(), mode: null });
+  assert.deepEqual(NS.parseNewsRoute("#wires"), { state: NS.defaultState(), mode: null, story: null });
 });
 
 test("every filter survives a serialise and parse round trip", () => {
@@ -32,7 +32,7 @@ test("every filter survives a serialise and parse round trip", () => {
   for (const mode of [null, "stories", "wire"]) {
     const hash = NS.serialiseNewsRoute(state, { mode });
     assert.match(hash, /^#wires/);
-    assert.deepEqual(NS.parseNewsRoute(hash), { state, mode });
+    assert.deepEqual(NS.parseNewsRoute(hash), { state, mode, story: null });
   }
 });
 
@@ -168,4 +168,15 @@ test("the list is windowed: only a page of events is shown outside storylines", 
 test("active filter count drives the Filters button", () => {
   assert.equal(NS.activeCount(NS.defaultState()), 0);
   assert.equal(NS.activeCount({ ...NS.defaultState(), tag: "Energy", q: "  ", multi: true }), 2);
+});
+
+test("a story route keeps the list filters and round trips", () => {
+  const p = NS.parseNewsRoute("#wires/story/abc123?theatre=hormuz&mode=wire");
+  assert.equal(p.story, "abc123");
+  assert.equal(p.state.theatre, "hormuz");
+  assert.equal(p.mode, "wire");
+  const url = "https://x.test/a?b=1";
+  const hash = NS.serialiseNewsRoute(p.state, { mode: "wire", story: url });
+  assert.equal(NS.parseNewsRoute(hash).story, url);
+  assert.equal(NS.serialiseNewsRoute(p.state, { mode: "wire" }), "#wires/wire?theatre=hormuz");
 });

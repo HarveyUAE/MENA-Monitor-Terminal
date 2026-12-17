@@ -1,8 +1,11 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 // News layout budget at four widths: no horizontal overflow, enough stories in the first viewport, short mobile cards,
 // every card text at 14px or more, and the severity, evidence, summary and impact chips present on first-screen cards.
+// The data is a committed fixture (tests/fixtures/news-layout) so the story counts do not move with the day's headlines.
+const fixture=name=>fs.readFileSync(new URL('./fixtures/news-layout/'+name,import.meta.url),'utf8');
 const base=new URL(process.argv[2]||'http://localhost:8765/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
@@ -11,6 +14,7 @@ try{
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    for(const name of ['feed','news']) await page.route('**/data/'+name+'.json',r=>r.fulfill({contentType:'application/json',body:fixture(name+'.json')}));
     for(const route of ['#wires','#wires/wire']){
       await page.goto(new URL(route,base).href);
       await page.waitForSelector('#feed .sc');

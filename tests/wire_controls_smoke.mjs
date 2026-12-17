@@ -115,10 +115,10 @@ try{
     assert.equal(await page.evaluate(()=>window.__feedMutations),0);
     assert.equal(await page.evaluate(()=>window.__todayRenders),0);
     // Opening a story marks it read in place: at most two list mutations, and the Today panels stay untouched.
-    const quick=page.locator('#feed .sc .wire-coverage').first();
+    const quick=page.locator('#feed .sc .sc-read').first();
     if(await quick.count()){
       await quick.evaluate(button=>button.click());
-      await page.waitForSelector('#drawer .story-reader');
+      await page.waitForSelector('#storyReader .rd');
       assert.ok(await page.evaluate(()=>window.__feedMutations)<=2);
       assert.equal(await page.evaluate(()=>window.__todayRenders),0);
       assert.equal(await page.locator('#feed .sc.read').count(),1);
