@@ -53,3 +53,30 @@ test("LNG carrier and tanker reports share one slot, airlines remain separate", 
   assert.ok(sameIncident(tanker, row("u", "Qatar LNG carrier hit by unidentified object in Strait of Hormuz", "hormuz", later)));
   assert.ok(!sameIncident(tanker, row("v", "Air carrier suspends flights over Hormuz", "hormuz", later)));
 });
+
+test("a repeated headline in the briefing and change log needs no incident keywords", () => {
+  const brief = row("a", "Central bank holds rates", "gulf");
+  const change = { key: "b", title: " Central bank   HOLDS rates ", theatre: "gulf", at: Date.parse(later) };
+  assert.ok(sameIncident(brief, change));
+  assert.ok(!sameIncident(brief, { ...change, at: Date.parse(later) + 86400000 }));
+  assert.ok(!sameIncident(brief, { ...change, theatre: "iran" }));
+  assert.ok(!sameIncident({ ...brief, title: "Oil +2%" }, { ...change, title: "Oil -2%" }));
+  assert.ok(!sameIncident({ ...brief, title: "" }, { ...change, title: "" }));
+});
+
+test("the briefing fills a duplicate's slot with the next distinct development", () => {
+  const first = row("a", "Oil prices climb", "gulf");
+  const duplicate = row("b", first.title, "gulf", later);
+  const second = row("c", "Talks resume", "gulf");
+  assert.equal(distinctRows([first, duplicate, second], 2, { incidents: true }).map(r => r.key).join(), "a,c");
+});
+
+test("UKMTO attribution does not split the same offshore tanker sinking across theatres", () => {
+  const first = row("a", "Tanker Sinks After Attack Off Djibouti, Multiple Casualties Reported", "redsea");
+  const update = row("b", "UKMTO gets report that tanker sunk off Djibouti after strike from projectile", "hormuz", later);
+  assert.ok(sameIncident(first, update));
+  for (const title of ["Tanker sunk off Oman", "Tanker damaged off Djibouti", "Freighter sunk off Djibouti"]) {
+    assert.ok(!sameIncident(first, { ...update, title }));
+  }
+  assert.ok(!sameIncident(first, { ...update, last: "2026-12-16T12:00:00Z" }));
+});

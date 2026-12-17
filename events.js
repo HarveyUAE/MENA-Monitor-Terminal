@@ -149,17 +149,36 @@
   const INCIDENT_KINDS = { drone: "drone", missile: "missile", rocket: "missile", mine: "mine", tanker: "ship",
     ship: "ship", vessel: "ship", freighter: "ship", seafarer: "ship", strike: "strike", airstrike: "strike",
     bombing: "strike", explosion: "blast", blast: "blast", seized: "seizure", seizure: "seizure", hijack: "seizure" };
-  const rowTime = row => ms(row?.last || row?.at || row?.t);
+  function rowTime(row) {
+    const value = row.last || row.at || row.t;
+    return Number.isFinite(value) ? value : ms(value);
+  }
+  // A repeated headline can have different feed keys and no named incident.
+  // Preserve numbers and punctuation so e.g. +2% and -2% stay distinct.
+  const headline = title => String(title || "").trim().replace(/\s+/g, " ").toLowerCase();
   function incidentMarks(title) {
     // LNG carriers are vessels. A bare "carrier" can also mean an airline.
     const words = headlineWords(String(title).replace(/\b(?:lng|gas|oil) carriers?\b/gi, "tanker"));
     return { places: new Set([...words].filter(word => INCIDENT_PLACES.has(word))),
       kinds: new Set([...words].map(word => INCIDENT_KINDS[word]).filter(Boolean)) };
   }
+  // A UKMTO attribution can put a Red Sea sinking under Hormuz. Require
+  // both the same vessel class and explicit offshore location to cross theatres.
+  function offshoreSinking(title) {
+    const sinking = /\b(tanker|freighter|vessel|ship)\s+(?:sinks|sunk|sank)\b.{0,48}?\boff\s+(djibouti|aden|hodeidah|fujairah|oman)\b/i;
+    const ship = sinking.exec(title);
+    return ship && (ship[1] + " " + ship[2]).toLowerCase();
+  }
   function sameIncident(a, b) {
     if (!a || !b) return false;
     if ((a.key && a.key === b.key) || a.items?.some(url => b.items?.includes(url))) return true;
-    if (!a.theatre || a.theatre !== b.theatre || Math.abs(rowTime(a) - rowTime(b)) > 24 * 3600e3) return false;
+    const start = rowTime(a), end = rowTime(b);
+    if (!start || !end || Math.abs(start - end) > 24 * 3600e3) return false;
+    const sinking = offshoreSinking(a.title);
+    if (sinking && sinking === offshoreSinking(b.title)) return true;
+    if (!a.theatre || a.theatre !== b.theatre) return false;
+    const title = headline(a.title);
+    if (title && title === headline(b.title)) return true;
     const x = incidentMarks(a.title), y = incidentMarks(b.title);
     return [...x.places].some(place => y.places.has(place)) && [...x.kinds].some(kind => y.kinds.has(kind));
   }

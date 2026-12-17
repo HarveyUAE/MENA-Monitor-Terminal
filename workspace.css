@@ -73,8 +73,7 @@ html.term .os-side h2 {font:600 16px/1.4 var(--font-reading);margin:12px 15px 4p
 }
 @media(max-width:370px){
  html.term .today-head time {font-size:11px}
- html.term .today-head .today-cta .public-sources-link {font-size:0}
- html.term .today-head .today-cta .public-sources-link::before {content:"Sources";font-size:12px}
+ html.term .today-head .today-cta .public-sources-link {font-size:12px}
 }
 .portwatch {padding:12px 14px;font:400 13px/1.4 var(--font-reading);overflow-wrap:anywhere}
 .pw-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
@@ -108,10 +107,10 @@ html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
 #deskSwitch button:hover {color:var(--ink)}
 #deskSwitch [aria-pressed=true] {border-color:var(--data);color:var(--data)}
 #todayDesk .monitor-wire {max-height:28rem}
-#todayDesk :is(.today-grid,.today-volume,.sev-strip) {margin:0}
+#todayDesk .today-grid {margin:0}
 #todayDesk .watch-panel-head {flex-wrap:wrap}
 @media(max-width:700px){
- #deskSwitch {display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ #deskSwitch {display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
  #deskSwitch button {font-size:13px;min-height:44px;padding:3px 0}
  #todayDesk .today-tools {width:100%}
  #todayDesk .layoutbar, #todayDesk .layoutbar span {min-width:0;max-width:100%;flex-wrap:wrap}
@@ -198,3 +197,33 @@ html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {
 }
 html.term .today-first .g60-dev:first-child .g60-k {color:var(--data)}
 html.term .today-first .g60-dev .briefing-link a {font-size:13px;font-weight:500}
+
+/* Keep location, severity and map action clear of the headline at any text size. */
+html.term .today-first .g60-dev {
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  row-gap:4px;
+  padding-block:8px;
+}
+html.term .g60-dev > * {grid-column:1/-1}
+html.term .g60-dev .g60-k {grid-area:1/1;padding:0;align-items:center}
+html.term .g60-dev .g60-lv {margin:0}
+html.term .g60-dev .g60-pin {position:static;grid-area:1/2}
+html.term .g60-dev .g60-chg-ongoing {display:none}
+html.term .g60-dev .gulf-update {margin:0}
+html.term #gulf60 .today-section-head {justify-content:start;gap:12px}
+html.term #gulf60 .more {order:1;color:var(--data);font:500 13px/1.4 var(--font-reading);text-decoration:none}
+html.term #gulf60 .more:hover {text-decoration:underline}
+html.term .today-hero:has(.today-brief-more[hidden]) {grid-template-columns:1fr;grid-template-areas:"lead"}
+html.term .today-hero .today-story h3 {text-wrap:pretty}
+html.term #todayStrip #tsLights:not(:has(.ts-th)) {flex:1 1 auto}
+html.term #todayStrip .ts-method {font-size:13px}
+@media(min-width:901px) {
+  html.term .today-first #g60List {scrollbar-width:thin}
+  html.term .today-hero,html.term .today-utility {align-items:stretch}
+  html.term .today-first .chg-row .chg-title {line-height:1.4}
+}
+@media(max-width:700px) {
+  html.term #gulf60 .today-section-head {gap:6px}
+  html.term .today-first .g60-dev .g60-pin {min-height:38px}
+}

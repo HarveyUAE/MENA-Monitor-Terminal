@@ -31,6 +31,26 @@ async function openDesk(page) {
     ...(proxy ? { proxy: { server: proxy, bypass: 'localhost,127.0.0.1' } } : {}),
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
   });
+  // Keep a complete history even when duplicate reports fit below the row limit.
+  const preview = await browser.newPage();
+  await preview.setContent('<div id="todayChanges"></div>');
+  await preview.evaluate(() => {
+    const now = new Date().toISOString();
+    const events = ['Oil prices climb', 'Oil prices climb', 'Talks resume'].map((title, i) =>
+      ({ title, key: 'test' + i, first: now, last: now, theatre: 'gulf', material: { kind: 'shipping-energy' } }));
+    window.menaSiteJson = async file => file === 'data/feed.json' ? { events } : { cols: {} };
+  });
+  for (const file of ['events.js', 'changes.js']) await preview.addScriptTag({ path: path.join(ROOT_DIR, file) });
+  await preview.waitForFunction(() => window.MenaChanges.isReady());
+  const titles = preview.locator('.chg-title');
+  check((await titles.allTextContents()).join('|') === 'Oil prices climb|Talks resume', 'Collapsed log shows each wire incident once');
+  await preview.evaluate(() => window.MenaChanges.setAbove([{ key: 'test2' }]));
+  check((await titles.allTextContents()).join('|') === 'Oil prices climb', 'Collapsed log skips briefing stories');
+  await preview.getByText('Show all 3').click();
+  check(await titles.count() === 3, 'Full log retains all wire reports');
+  await preview.getByText('Show fewer').click();
+  check(await titles.count() === 1, 'Short expanded log can still collapse');
+  await preview.close();
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
     await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }); } catch { await r.abort(); } });

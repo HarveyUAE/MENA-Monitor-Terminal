@@ -18,11 +18,10 @@ html.term .today-section-head {background:var(--panel2);padding-block:6px;border
 html.term .today-first {align-items:stretch;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
 html.term .today-first .today-map {grid-area:1/1;--watch-map-height:clamp(300px,26vw,440px)}
 html.term .today-first .today-g60 {grid-area:1/2}
-/* Beside the map, the Gulf in 60 seconds does not set the row height: the map does, at a height that fits the usual three developments.
-   A note that arrives late (a reviewed update under a development) then fills the card instead of pushing the page down; anything longer scrolls inside. */
+/* Let the briefing size the row, bounding unusually long source updates. */
 @media(min-width:901px){
- html.term .today-first .today-g60{contain:size;overflow:hidden;display:flex;flex-direction:column}
- html.term .today-first .today-g60 #g60List{flex:1 1 0;min-block-size:0;overflow-y:auto;overflow-x:hidden}
+ html.term .today-first .today-g60{display:flex;flex-direction:column}
+ html.term .today-first .today-g60 #g60List{max-block-size:640px;overflow-y:auto;overflow-x:hidden}
  html.term .today-first .today-map{--watch-map-height:clamp(300px,39vh,430px)}
 }
 /* One screen on wide displays: map, the Gulf in 60 seconds and What changed share the first row. What changed takes the row height the other two set and scrolls inside, so its late load cannot push the page down. Focus mode hides it and keeps two columns. */
@@ -141,7 +140,6 @@ html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[ar
 #todayStrip .ts-unchanged {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
 #todayStrip .ts-still {white-space:nowrap;color:var(--ink);font-size:13px}
 #todayStrip .ts-still b {font-family:var(--font-data);color:var(--data)}
-#todayStrip #tsChange {flex:1 1 65%;min-width:0}
 #todayStrip .ts-method {margin-block:0}
 #todayChanges .chg-meta {min-width:0;white-space:normal}
 #todayChanges .chg-meta .ev-chip {white-space:normal;overflow-wrap:anywhere;display:inline}
