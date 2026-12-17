@@ -830,6 +830,20 @@
       const [,y] = project([0,lat]);
       if (y>0 && y<height) grid.push(`<path d="M0 ${y}H${width}"/>`);
     }
+    // Keep the offline overview legible without a tile provider. Use interior
+    // label points and reserve room for the live markers and coastal labels.
+    const recent = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time).slice(0,45);
+    const markers = recent.map(item=>project(item.pt));
+    const names = [["Egypt",28,26],["Saudi Arabia",44,23],["Iran",54,32],["Iraq",43,33],
+      ["Türkiye",35,39],["Oman",56,20],["Yemen",47,15],["Sudan",29,16],["Libya",17,27]];
+    const labels = compact() ? names.map(([name,lon,lat])=>{
+      const [x,y]=project([lon,lat]);
+      const margin=name.length*5;
+      const yLabel=[y,y+18,y-18].find(baseline=>baseline>14 && baseline<height-14 &&
+        !markers.some(([mx,my])=>Math.abs(mx-x)<margin+5 && Math.abs(my-baseline+6)<13));
+      return x>margin && x<width-margin && yLabel
+        ? `<text x="${x}" y="${yLabel}" text-anchor="middle">${name}</text>` : "";
+    }).join("") : "";
     const corridors = state.layers.has("chokepoints") ? D.chokepoints.map(([name,lon,lat,,theatre])=>{
       const loc = project([lon,lat]);
       if (!inside(loc)) return "";
@@ -859,7 +873,6 @@
       const loc = project(feature.geometry.coordinates);
       return inside(loc) ? `<circle class="fallback-fire" cx="${loc[0]}" cy="${loc[1]}" r="2.5"><title>Satellite fire detection</title></circle>` : "";
     }).join("") : "";
-    const recent = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time).slice(0,45);
     const marks = recent.reverse().map(item=>{
       const [x,y] = project(item.pt);
       const coverage = coverageHref(item), url = coverage || safeUrl(item.url);
@@ -867,7 +880,7 @@
       const marker = `<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
     $("mapHome").hidden = false;
   }
 

@@ -78,7 +78,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=6e98a91e">
-<link rel="stylesheet" href="map.css?v=1f618e8b">
+<link rel="stylesheet" href="map.css?v=e48240d0">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -583,10 +583,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
 <link rel="stylesheet" href="changes.css?v=a23076bd" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=2a31f06a" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=422c3b7c">
+<link rel="stylesheet" href="compact.css?v=acb6ad65">
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
 <link rel="stylesheet" href="story.css?v=4c261365">
-<link rel="stylesheet" href="workspace.css?v=010fd0be">
+<link rel="stylesheet" href="workspace.css?v=0056200b">
 <link rel="stylesheet" href="news.css?v=fe230df0">
 </head>
 <body>
@@ -629,12 +629,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="overview">
   <header class="today-head">
-    <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time></div>
+    <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time><time id="shortDate"></time>
+      <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
+      <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a></div>
     <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
+  <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <div class="today-first">
   <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
-    <div class="today-section-head"><h2 id="g60Title">Gulf briefing</h2><a class="more" href="#wires">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
+    <div class="today-section-head"><h2 id="g60Title"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M3 4h14v16H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M7 9h6M7 13h6M7 17h3"/></svg>Gulf briefing</h2><a class="more" href="#wires">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
     <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
     <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
   </section>
@@ -655,12 +658,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </div>
     </section>
     <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
-      <div class="today-section-head"><h2 id="todayChangesTitle">What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
+      <div class="today-section-head"><h2 id="todayChangesTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></svg>What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
       <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
       <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
     </section>
   </div>
-  <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <section class="card today-strip" id="todayStrip" aria-label="Status">
     <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
     <p class="ts-item ts-method"><a href="#method">How levels are set</a> · <a href="#method/about">About</a></p>
@@ -789,7 +791,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div id="fullMapMount">
   <div class="mapview" id="mapWorkspace">
   <div class="map-bar">
-    <h2>Regional map</h2>
+    <h2><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3z M9 3v15M15 6v15"/></svg>Regional map</h2>
     <a class="btn sm pri map-open-full" href="#map" id="watchOpenMap">Explore map</a>
     <button class="btn sm" type="button" id="mapRefresh">Refresh</button>
     <button class="btn sm" type="button" id="mapLayerToggle" aria-controls="mapLayers" aria-expanded="false">Layers <b id="mapLayerCount"></b></button>
@@ -1400,7 +1402,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=f3297590"></script>
 <script src="situation.js?v=62076fba"></script>
 <script src="map-data.js?v=5156977e"></script>
-<script src="map.js?v=0002f5b1"></script>
+<script src="map.js?v=31d1ab38"></script>
 <script src="start-view.js?v=6a3ef153" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
 <script src="mobile-nav.js?v=79825cc1" defer onerror="this.remove()"></script>
@@ -1695,7 +1697,7 @@ function route(){
   }
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
-    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
+    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
@@ -1722,7 +1724,7 @@ document.addEventListener("click",e=>{
   const my=$("myMenu");
   if(my.open&&(!my.contains(e.target)||e.target.closest("a")))my.open=false;
 });
-const tick=()=>{const o={hour:"2-digit",minute:"2-digit",hour12:false};try{$("clkG").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"Asia/Dubai"});$("clkU").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"UTC"});[["clkT","Asia/Tehran"],["clkJ","Asia/Jerusalem"],["clkC","Africa/Cairo"]].forEach(([i,z])=>$(i).textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:z}))}catch(e){}};tick();setInterval(tick,30000);
+const tick=()=>{const o={hour:"2-digit",minute:"2-digit",hour12:false};try{$("clkG").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"Asia/Dubai"});$("clkU").textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:"UTC"});$("dubaiTime").textContent=$("clkG").textContent;$("utcTime").textContent=$("clkU").textContent;[["clkT","Asia/Tehran"],["clkJ","Asia/Jerusalem"],["clkC","Africa/Cairo"]].forEach(([i,z])=>$(i).textContent=new Date().toLocaleTimeString("en-GB",{...o,timeZone:z}))}catch(e){}};tick();setInterval(tick,30000);
 
 /* ---------- theatres ---------- */
 /* Names, kind and coordinates come from taxonomy.js (data/taxonomy.json), the one table every surface shares. */
@@ -1876,7 +1878,9 @@ function renderTodayMarkets(){
   tape.hidden=!indicators.length&&!liveBrentNow()&&!brentRef();tape.removeAttribute("aria-busy");
   $("tapeRest").innerHTML=indicators.map(x=>{
     const f=mkFacts(x);
-    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small></button>`;
+    const history=arr(x.spark).filter(p=>Number.isFinite(Array.isArray(p)?p[1]:p?.v));
+    const chart=history.length>=3?sparkSvg(history,"neutral",x.id):"";
+    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)} ${esc(x.unit||"")}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small>${chart}</button>`;
   }).join("");
   }
   const el=$("todayMk");if(!el)return;
@@ -3844,6 +3848,9 @@ function renderTodayLead(){
   const date=$("todayDate");
   date.dateTime=calendarDate(now);
   date.textContent=todayDateFormat.format(now);
+  const shortDate=$("shortDate");
+  shortDate.dateTime=date.dateTime;
+  shortDate.textContent=now.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
   $("todayPeriod").textContent=reviewedAt?"Since your last review":"Last 24 hours";
   const source=window.MenaEvents;
   if(!source?.ready()&&!news.length)return;
@@ -4048,7 +4055,17 @@ function updateTabTitle(){
   document.title=(todayChanges?"("+todayChanges+") ":"")+name+" · MENA Monitor";
 }
 document.addEventListener("mena:changes",e=>{
-  const n=Number(e.detail?.count);todayChanges=isFinite(n)?n:null;badges.changes=todayChanges||0;renderNav();stampSoon();
+  const n=Number(e.detail?.count);todayChanges=isFinite(n)?n:null;badges.changes=todayChanges||0;
+  // Once the log is clear, use its space for the reader's followed topics.
+  // Move the existing card so topic buttons and alerts retain their state.
+  const watch=$("todayWatchlist").closest("section");
+  const parent=todayChanges===0 && e.detail?.available
+    ? $("todayChanges").closest("section") : document.querySelector(".today-utility");
+  if(watch.parentNode!==parent && !watch.contains(document.activeElement))parent.append(watch);
+  const jump=$("jumpChanges");
+  jump.querySelector("b").textContent=todayChanges??"";
+  jump.setAttribute("aria-label",("Changes "+(todayChanges??"")+" · "+(e.detail?.reviewedAt?"since last review":"last 24 hours")));
+  renderNav();stampSoon();
   updateTabTitle();
 });
 for(const event of ["mena:desk-updated","mena:events-updated","mena:situation-updated","mena:following-changed"])document.addEventListener(event,stampSoon);
