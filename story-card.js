@@ -8,7 +8,7 @@
  * model: {key, eventId, idx, title, url, href, theatre:{id,name}, topic, sev (0-5), summary:{text,by,kind}|null,
  *   evidence:{status,tip,official,newsrooms,outlets,independent,partisanOnly}|null, reports, outlets (names), independent,
  *   time (ISO), first (ISO), updated (bool), spark:[n...], chips:[{text,href,kind,title}], also:[outlet names], alsoMore,
- *   read, isNew, saved, watch, lead (label of the lead outlet), leadUrl}
+ *   read, isNew, saved, watch, watchWhy:[rule labels], mapHref, lead (label of the lead outlet), leadUrl}
  * opts: {variant: "lead" | "row" | "wire" | "compact", cls, attrs, tail, detail, titleClass, now (ms)}
  * Output: window.MenaStoryCard = {render, evidenceShort, severityLabel, sparkline, fmtAge}. Also exported for node tests. */
 (function (root, factory) {
@@ -111,8 +111,10 @@
     const star = `<button type="button" class="sc-save" data-save="${m.idx >= 0 && m.idx != null ? Number(m.idx) : -1}" data-wire-url="${esc(m.url || "")}" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "Remove from saved" : "Save story"}" title="${m.saved ? "Remove from saved" : "Save story"}">${m.saved ? "\u2605" : "\u2606"}</button>`;
     const quick = link(m.href) ? `<a class="sc-act-btn sc-read" href="${esc(link(m.href))}" data-wire-url="${esc(m.url || "")}" aria-label="${esc("Read story: " + m.title)}">Read story</a>` : "";
     const orig = /^https:\/\//i.test(m.url || "") ? `<a class="sc-act-btn publisher-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" data-wire-url="${esc(m.url)}" aria-label="${esc((m.lead || "Publisher") + ": " + m.title + " (opens in new tab)")}">Original<span aria-hidden="true"> \u2197</span></a>` : "";
+    const mapUrl = link(m.mapHref);
+    const map = mapUrl ? `<a class="sc-act-btn sc-map" href="${esc(mapUrl)}" aria-label="${esc("Show on map: " + m.title)}">Map</a>` : "";
     const ask = `<button type="button" class="sc-act-btn" data-askabout="${esc(m.title)}" data-asksum="${esc(m.summary && m.summary.text ? m.summary.text : m.title)}" aria-label="${esc("Ask AI about: " + m.title)}">Ask AI</button>`;
-    return `<div class="sc-act">${quick}${orig}${ask}${star}</div>`;
+    return `<div class="sc-act">${quick}${orig}${map}${ask}${star}</div>`;
   }
 
   function summaryHtml(m) {
@@ -137,7 +139,9 @@
     const attrs = `data-news-key="${esc(m.key)}"${m.eventId ? ` data-event-id="${esc(m.eventId)}"` : ""} data-sev="${sev}"${o.attrs ? " " + o.attrs : ""}`;
     const chips = (m.chips || []).map(chipHtml).join("");
     const newDot = m.isNew && !m.read ? `<span class="sc-new" title="Reported since your last visit">New</span>` : "";
-    const watch = m.watch ? `<span class="sc-chip sc-watch" title="Matches your watchlist">Watchlist</span>` : "";
+    const why = Array.isArray(m.watchWhy) ? m.watchWhy.filter(Boolean) : [];
+    const watchText = "Watchlist" + (why.length ? ": " + why.slice(0, 2).join(", ") + (why.length > 2 ? " +" + (why.length - 2) : "") : "");
+    const watch = m.watch ? `<a class="sc-chip sc-watch" href="#following" title="${esc(why.length ? "Matches your watchlist rule: " + why.join(", ") : "Matches your watchlist")}">${esc(watchText)}</a>` : "";
     if (variant === "compact") {
       const outlet = o.showOutlet && m.lead ? `<span class="sc-lead-outlet">${esc(m.lead)}</span>` : "";
       const meta = [timeHtml(m, now), outlet, m.theatre && (m.theatre.short || m.theatre.name) ? `<span class="sc-th">${esc(m.theatre.short || m.theatre.name)}</span>` : "", m.evidence ? evidenceHtml(m) : (m.reports > 1 ? `<span class="sc-src">${m.reports} reports</span>` : ""), watch].filter(Boolean).join("");

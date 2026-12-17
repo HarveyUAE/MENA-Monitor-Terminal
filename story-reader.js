@@ -9,7 +9,7 @@
  *
  * The pure builders below take a model from briefings.js and a helper bag `h` ({esc, time, timeTag, link, shownPublisher,
  * safeUrl, evidenceText, evidenceTip}) so they run in node. Every dynamic value passes through h.esc; links pass h.safeUrl.
- * Hooks for Phase 5: window.MenaStoryLinks.for(story) may add Map, Markets, Scenario, Situation and TV hrefs; absent, the
+ * Cross-tab routes come from window.MenaStoryLinks.for(story) (story-links.js); absent, the
  * reader shows only the links it can build itself.
  * Exports: window.MenaStoryReader = {milestones, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel, ...}. */
 (function (root, factory) {
@@ -113,37 +113,57 @@
   }
 
   /* Why it matters: the impact block the collector computed (theatre, markets, scenarios, countries), as linked rows.
-     The So what join and market numbers (implications.js, commodities.js) are mounted below by briefings.js. */
+     Every row is an action: the theatre opens the filtered News list and the map, an instrument opens its chart in Markets,
+     a country opens its profile and the filtered News list, and the Follow row adds them to the watchlist.
+     The So what join and market numbers (implications.js, commodities.js) are mounted below by briefings.js.
+     Hrefs come from MenaStoryLinks (story-links.js) so every surface builds the same routes. */
+  const LINK_SAFE = /^#[\w\-./?=&%:,~]*$/;
   function impactHtml(model, h, names) {
     const { esc } = h;
+    const links = (root && root.MenaStoryLinks && model.linkStory && root.MenaStoryLinks.for) ? root.MenaStoryLinks.for(model.linkStory) : null;
+    const ok = (href) => (typeof href === "string" && LINK_SAFE.test(href) ? href : "");
+    const a = (href, text, cls, title) => (ok(href) ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}>${text}</a>` : text);
     const impact = (model.event && model.event.impact) || {};
     const rows = [];
-    const theatre = impact.theatre || model.topic;
+    const theatre = (links && links.theatreId) || impact.theatre || model.topic;
     const tname = (names && names.theatre) || model.scope || "";
     if (theatre && tname) {
-      rows.push(["Theatre", `<a href="#wires?theatre=${encodeURIComponent(theatre)}">${esc(tname)}</a> <span class="rd-sub"><a href="#theatres/${encodeURIComponent(theatre)}">Theatre profile</a></span>`]);
+      const feed = links ? links.feed : `#wires?theatre=${encodeURIComponent(theatre)}`;
+      const parts = [a(feed, esc(tname), "rd-act", "Show this theatre in News")];
+      if (links && links.map) parts.push(a(links.map, "On the map", "rd-pill", "Centre the map on this story"));
+      if (links && links.theatre) parts.push(a(links.theatre, "Theatre profile", "rd-pill"));
+      rows.push(["Theatre", parts.join(" ")]);
     }
-    const markets = (impact.markets || []).filter((m) => m && m.id);
-    if (markets.length) {
-      rows.push(["Markets", markets.map((m) => `<span class="rd-pill rd-market" title="${esc(m.why || "")}"><a href="#markets">${esc((names && names.market && names.market(m.id)) || String(m.id).toUpperCase())}</a>${m.why ? ` <span class="rd-sub">${esc(m.why)}</span>` : ""}</span>`).join(" ")]);
+    const instruments = links ? links.instruments : (impact.markets || []).filter((m) => m && m.id).map((m) => ({ id: m.id, why: m.why, label: (names && names.market && names.market(m.id)) || String(m.id).toUpperCase(), href: "#markets" }));
+    if (instruments.length) {
+      rows.push(["Markets", instruments.map((m) => `<span class="rd-pill rd-market">${a(m.href, esc(m.label), "", "Open " + m.label + " in Markets")}${m.why ? ` <span class="rd-sub">${esc(m.why)}</span>` : ""}</span>`).join(" ")]);
     }
-    const scn = (impact.scenarios || []).filter((s) => s && s.set);
+    const scn = links ? links.scenarios : (impact.scenarios || []).filter((x) => x && x.set).map((x) => ({ ...x, href: "#scenarios" }));
     // The So what join below lists the same indicators with their status; the pill row is only the fallback.
     if (scn.length && !model.impl) {
-      const seen = new Set();
-      const lines = scn.filter((s) => { const k = s.set + "|" + s.indicator; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3);
-      rows.push(["Scenario", lines.map((s) => `<span class="rd-pill rd-scn"><a href="#scenarios">${esc((names && names.set && names.set(s.set)) || s.set)}</a>${s.indicator ? ` \u203a ${esc(s.indicator)}` : ""} <span class="rd-sub">${s.direction === "lower" ? "would lower" : "would raise"}</span></span>`).join(" ")]);
+      const lines = scn.slice(0, 3);
+      rows.push(["Scenario", lines.map((x) => `<span class="rd-pill rd-scn">${a(x.href, esc((names && names.set && names.set(x.set)) || x.set), "", "Open this scenario and indicator")}${x.indicator ? ` \u203a ${esc(x.indicator)}` : ""} <span class="rd-sub">${x.direction === "lower" ? "would lower" : "would raise"}</span></span>`).join(" ")]);
     }
-    const countries = (impact.countries || (model.impl && model.impl.countries) || []).filter((id) => names && names.country && names.country(id));
-    if (countries.length) {
-      rows.push(["Countries", countries.slice(0, 6).map((id) => `<a class="rd-pill" href="#wires?country=${encodeURIComponent(id)}">${esc(names.country(id))}</a>`).join(" ")]);
+    const ids = (links ? links.countries.map((c) => c.id) : (impact.countries || (model.impl && model.impl.countries) || [])).filter((id) => names && names.country && names.country(id));
+    if (ids.length) {
+      rows.push(["Countries", ids.slice(0, 6).map((id) => {
+        const feed = root && root.MenaStoryLinks ? root.MenaStoryLinks.feedHref({ country: id }) : `#wires?country=${encodeURIComponent(id)}`;
+        const prof = root && root.MenaStoryLinks ? root.MenaStoryLinks.countryHref(id) : "";
+        return `<span class="rd-pill">${a(feed, esc(names.country(id)), "", "Show this country in News")}${prof ? ` <a class="rd-sub" href="${esc(prof)}" aria-label="${esc(names.country(id) + " country profile")}">Profile</a>` : ""}</span>`;
+      }).join(" ")]);
     }
-    const links = (root && root.MenaStoryLinks && model.linkStory && root.MenaStoryLinks.for) ? root.MenaStoryLinks.for(model.linkStory) : null;
     if (links) {
-      const out = [["map", "Show on map"], ["markets", "Markets"], ["scenario", "Scenarios"], ["situation", "Situation timeline"], ["tv", "Watch coverage"]]
-        .filter(([k]) => links[k] && /^#[\w\-./?=&%:,~]*$/.test(links[k]))
+      const out = [["situation", "Situation timeline"], ["tv", "Watch coverage"], ["changes", "Changes log"]]
+        .filter(([k]) => ok(links[k]))
         .map(([k, label]) => `<a class="rd-pill" href="${esc(links[k])}">${esc(label)}</a>`);
-      if (out.length) rows.push(["Open in terminal", out.join(" ")]);
+      if (out.length) rows.push(["Also in the terminal", out.join(" ")]);
+      const f = links.follow || {};
+      const btn = (group, value, label) => `<button type="button" class="rd-pill rd-follow" data-wl-follow="${esc(group + "|" + value)}" aria-pressed="false">${esc(label)}</button>`;
+      const buttons = [];
+      if (f.theatre && tname) buttons.push(btn("theatres", f.theatre, "Follow " + tname));
+      for (const id of (f.countries || []).filter((c) => names && names.country && names.country(c)).slice(0, 3)) buttons.push(btn("countries", id, "Follow " + names.country(id)));
+      for (const e of (f.entities || []).slice(0, 2)) buttons.push(btn("keywords", e, "Follow " + e));
+      if (buttons.length) rows.push(["Follow", buttons.join(" ") + ' <a class="rd-sub" href="#following">Watchlist</a>']);
     }
     const dl = rows.length ? `<dl class="rd-facts rd-impact">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "";
     return dl;

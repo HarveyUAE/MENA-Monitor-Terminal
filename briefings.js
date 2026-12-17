@@ -200,7 +200,8 @@
       const summary = archived ? null : window.MenaStorySummary?.forRows(sources, null) || null;
       return {...info, summary, archived, history, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
-        revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput};
+        revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput,
+        linkStory:window.MenaStoryLinks?.theatreStory(event.scope==="sanctions"?"iran":event.scope,window.MenaTaxonomy,{first:event.publishedAt,tag:event.scope==="sanctions"?"Sanctions":""})};
     }
     function coverageHistory(feed,event) {
       if(!event?.eventId || feed?.curatedOnly)return "";
@@ -400,7 +401,7 @@
       const contextLink = area ? "#signals/area="+encodeURIComponent(area) : "#signals";
       const hl=panel?"h3":"h2";
       const h={esc,time,timeTag,clock,link,shownPublisher,safeUrl,hl,evidenceText:window.MenaEvidenceText,evidenceTip:window.MenaEvidenceTip};
-      const names={theatre:model.scope,market:id=>({brent:"Brent"})[id],set:id=>window.MenaTaxonomy?.short?.(id,id)||id,country:id=>countryName(id)};
+      const names={theatre:model.scope,market:id=>window.MenaStoryLinks?.instrumentLabel(id)||String(id).toUpperCase(),set:id=>window.MenaTaxonomy?.short?.(id,id)||id,country:id=>countryName(id)};
       const sev=Number(model.event?.severity)||0;
       const sevLabel=window.MenaStoryCard?.severityLabel?.(sev)||"";
       const phase=({developing:"Developing",sustained:"Sustained",fading:"Fading"})[model.event?.phase]||"";

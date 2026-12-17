@@ -32,10 +32,12 @@ test("a fully described story gets every link of the contract", () => {
   assert.equal(l.changes, "#overview/changes?event=abc123def0");
 });
 
-test("the map layer follows the tag and the window follows the story's age", () => {
-  assert.match(L.for(story({ tag: "Conflict" }), { now: NOW }).map, /^#map\/24h\/conflict\//);
-  assert.match(L.for(story({ tag: "Energy" }), { now: NOW }).map, /\/energy\//);
-  assert.match(L.for(story({ tag: "Politics" }), { now: NOW }).map, /\/shipping\//, "falls back to the theatre's layer");
+test("the map layer is the theatre's own layer, else the story's topic, and the window follows the story's age", () => {
+  const plain = (tag) => story({ tag, impact: { ...story().impact, geo: { lat: 31.6, lon: 34.6, zoom: 5.5, layer: "default" } } });
+  assert.match(L.for(story({ tag: "Conflict" }), { now: NOW }).map, /^#map\/24h\/shipping\//, "a chokepoint theatre opens on shipping");
+  assert.match(L.for(plain("Conflict"), { now: NOW }).map, /^#map\/24h\/conflict\//);
+  assert.match(L.for(plain("Energy"), { now: NOW }).map, /\/energy\//);
+  assert.match(L.for(plain("Politics"), { now: NOW }).map, /\/default\//);
   assert.equal(L.windowFor("2026-12-17T06:00:00Z", NOW), "6h");
   assert.equal(L.windowFor("2026-12-16T00:00:00Z", NOW), "48h");
   assert.equal(L.windowFor("2026-12-01T00:00:00Z", NOW), "7d");

@@ -236,3 +236,10 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
   html.term .story-reader .story-actions .story-more > summary {width:100%}
 }
 .rd-out-reports .rd-sub { display: block; }
+
+/* So what sits inside "Why it matters" like any other row: same left edge, no extra padding or box, same heading as the section heads. */
+.rd-why .impl-wrap { margin: var(--sp-3, 12px) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.rd-why .impl-wrap .impl { margin: 0; padding: 0; }
+.rd-why .impl-wrap .impl-h { margin: 0 0 6px; font: 650 var(--fs-md) / 1.3 var(--font-reading); letter-spacing: .02em; color: var(--ink); }
+.rd-why .impl-wrap .impl-verdict { margin: 0 0 8px; }
+.rd-why .impl-wrap .impl-more { margin-top: 6px; }

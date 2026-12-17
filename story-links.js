@@ -81,8 +81,9 @@
   }
   const layerFor = (story) => {
     const geo = (story.impact && story.impact.geo) || {};
-    if (TAG_LAYER[story.tag]) return TAG_LAYER[story.tag];
-    return PRESETS.includes(geo.layer) ? geo.layer : "default";
+    // A chokepoint theatre opens on its own layer (shipping); elsewhere the story's topic picks it.
+    if (PRESETS.includes(geo.layer) && geo.layer !== "default") return geo.layer;
+    return TAG_LAYER[story.tag] || "default";
   };
 
   /* The query part of a hash as an object: "#map/24h/x?event=ab" -> {event:"ab"}. */
@@ -156,9 +157,17 @@
     return out;
   }
 
+  /* A story-shaped object for a place that has no news event of its own (a Situation topic, a theatre), so the same links resolve.
+     `taxonomy` is MenaTaxonomy (or anything with theatre(id) -> {map:{lat,lon,zoom,layer}, tvScope}). */
+  function theatreStory(id, taxonomy, extra = {}) {
+    const t = taxonomy && taxonomy.theatre ? taxonomy.theatre(id) : null;
+    if (!t) return { ...extra, theatre: String(id || ""), impact: { theatre: String(id || "") } };
+    return { ...extra, theatre: id, impact: { theatre: id, geo: t.map ? { lat: t.map.lat, lon: t.map.lon, zoom: t.map.zoom, layer: t.map.layer } : null, tv: t.tvScope || "" } };
+  }
+
   /* The watchlist group and value behind each follow target, for MenaWatchlist.toggle. */
   const followTarget = (kind, value) => ({ theatre: "theatres", country: "countries", entity: "keywords" }[kind] ? { group: { theatre: "theatres", country: "countries", entity: "keywords" }[kind], value } : null);
 
   return { for: forStory, feedHref, mapHref, instrumentHref, instrumentLabel, scenarioHref, storyHref, countryHref, theatreHref, tvHref,
-    windowFor, parseQuery, followTarget, SAFE, INSTRUMENTS, PRESETS };
+    windowFor, parseQuery, followTarget, theatreStory, SAFE, INSTRUMENTS, PRESETS };
 });
