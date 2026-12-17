@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { routeNewsFixtures, throttle } from "./lib/news_fixtures.mjs";
 
 /* News triage by keyboard: j/k move (aria-current), o/Enter open the reader, s saves, m marks read and advances, u toggles,
    Shift+A marks the visible stories read (with Undo), / searches, ? lists the keys; keys are ignored in text inputs; read and
@@ -20,14 +21,17 @@ for (const width of [1440, 390]) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.clock.setFixedTime(NOW);
-  await page.route(url => url.origin !== base.origin, r => r.abort());
-  for (const name of ["feed", "news", "impact-rules", "theatre-levels", "alerts"]) await page.route("**/data/" + name + ".json", r => r.fulfill({ contentType: "application/json", body: fixture(name + ".json") }));
-  await page.route("**/data/desk.json", async route => { const d = JSON.parse(fixture("desk.json")); if (d?.cols) d.cols.news = []; await route.fulfill({ json: d }); });
+  await throttle(page);
+  await routeNewsFixtures(page, base);
   const L = n => `${width}px ${n}`;
   const cards = () => page.locator("#feed > .sc");
   const current = () => page.locator('#feed > .sc[aria-current="true"]');
   const key = k => page.keyboard.press(k);
+  // The saved searches panel sits in the "more" menu: open whichever of the two is closed.
+  const openSearches = async () => {
+    if (!await page.locator("#nMore").evaluate(el => el.open)) await page.click("#nMore > summary");
+    if (!await page.locator("#nSearches").evaluate(el => el.open)) await page.click("#nSearches > summary");
+  };
   await page.goto(new URL("#wires", base).href);
   await page.waitForSelector("#feed > .sc");
 
@@ -158,7 +162,8 @@ for (const width of [1440, 390]) {
   await page.waitForSelector("#feed > .sc");
   const listKeys = () => page.$$eval("#feed > .sc", els => els.map(e => e.dataset.newsKey));
   const redsea = await listKeys();
-  await page.click("#nSearches > summary");
+  await openSearches();
+  await page.waitForFunction(() => /Red Sea/.test(document.getElementById("nSearchName")?.value || ""), null, { timeout: 15000 }); // the suggested name fills after the panel toggles
   assert.match(await page.inputValue("#nSearchName"), /Red Sea/);
   await page.fill("#nSearchName", "Red Sea watch");
   await page.check("#nSearchAlert");
@@ -170,7 +175,7 @@ for (const width of [1440, 390]) {
   await page.keyboard.press("Escape");
   await page.goto(new URL("#wires", base).href);
   await page.waitForSelector("#feed > .sc");
-  await page.click("#nSearches > summary");
+  await openSearches();
   await page.click("#nSearchList .news-search-open");
   await page.waitForFunction(() => location.hash === "#wires?theatre=redsea");
   await page.waitForSelector("#feed > .sc");
@@ -178,7 +183,7 @@ for (const width of [1440, 390]) {
   assert.ok(await page.locator("#feed .sc-watch").first().innerText().then(t => /Red Sea watch/.test(t)), "alert names the saved search on the card");
   ok(L("saved search reproduces its list and alerts"));
   // Alert off removes the hit; remove deletes it
-  await page.click("#nSearches > summary");
+  await openSearches();
   await page.click("[data-search-alert]");
   await page.waitForFunction(() => !document.querySelector("#feed .sc-watch"));
   await page.click("[data-search-del]");

@@ -113,7 +113,20 @@ test("Signal hides low-severity events, Everything shows them", () => {
   const low = [rep("Routine statement", { severity: 1 })];
   assert.equal(build(low, { triage: "signal" }).cl.length, 0);
   assert.equal(build(low, { triage: "all" }).cl.length, 1);
-  assert.match(build(low, { triage: "signal" }).empty, /No material stories/);
+  const empty = build(low, { triage: "signal" });
+  assert.match(empty.empty, /Signal hides 1 story of lower severity/);
+  assert.deepEqual(empty.emptyAction, { key: "triage-all", label: "Show them" });
+  assert.equal(empty.hiddenBySignal, 1);
+  assert.equal(build(low, { triage: "all" }).hiddenBySignal, 0);
+});
+
+test("an empty list says why and offers the one change that fills it", () => {
+  const news = [rep("A Hormuz tanker", { countries: ["IR"] })];
+  const none = build(news, { triage: "all", q: "zzzz-no-match" });
+  assert.match(none.empty, /No stories match/);
+  assert.deepEqual(none.emptyAction, { key: "clear", label: "Clear filters" });
+  assert.match(build([], { triage: "all" }).empty, /fills at the next refresh/);
+  assert.equal(build([], { triage: "all" }).emptyAction, null);
 });
 
 test("filters: topic, theatre, country, source type, aggregators, search and read state", () => {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { throttle } from "./lib/news_fixtures.mjs";
 
 /* Cross-tab connectivity: a story is the hub of the terminal. From the card and the reader one click reaches the Map, Markets
    (the instrument), Analysis (the scenario), the Situation timeline, Live TV, Following and the Changes log; from those tabs one
@@ -17,6 +18,7 @@ async function open(width) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
+  await throttle(page);
   await page.clock.setFixedTime(NOW);
   await page.route(url => url.origin !== base.origin, r => r.abort());
   // An empty basemap keeps the map offline and deterministic: the vendored library draws the app's own layers on it.
@@ -130,7 +132,7 @@ for (const width of [1440, 390]) {
   await scenario.click();
   await page.waitForFunction(() => /^#scenarios\?set=/.test(location.hash));
   const want = new URL(page.url()).hash.match(/set=([a-z-]+)/)[1];
-  await page.waitForFunction(s => document.querySelector(`#scPick [data-scs="${s}"][aria-pressed="true"]`) || document.querySelector("#scTitle")?.textContent, want);
+  await page.waitForSelector(`#scPick [data-scs="${want}"][aria-pressed="true"]`, { timeout: 15000 }); // the real target state, not just a rendered title
   assert.equal(await page.locator(`#scPick [data-scs="${want}"]`).getAttribute("aria-pressed"), "true", "the scenario set is selected");
   await page.goBack();
   await page.waitForFunction(h => location.hash === h, story);

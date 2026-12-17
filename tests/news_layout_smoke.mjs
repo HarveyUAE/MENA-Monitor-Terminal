@@ -1,11 +1,10 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import {routeNewsFixtures,throttle} from './lib/news_fixtures.mjs';
 
 // News layout budget at four widths: no horizontal overflow, enough stories in the first viewport, short mobile cards,
 // every card text at 14px or more, and the severity, evidence, summary and impact chips present on first-screen cards.
 // The data is a committed fixture (tests/fixtures/news-layout) so the story counts do not move with the day's headlines.
-const fixture=name=>fs.readFileSync(new URL('./fixtures/news-layout/'+name,import.meta.url),'utf8');
 const base=new URL(process.argv[2]||'http://localhost:8765/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
@@ -13,9 +12,8 @@ try{
     const page=await browser.newPage({viewport:{width,height}});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await page.clock.setFixedTime(new Date('2026-12-17T08:00:00Z')); // fixed clock: which stories are new since the last visit must not move with the day
-    await page.route(url=>url.origin!==base.origin,r=>r.abort());
-    for(const name of ['feed','news']) await page.route('**/data/'+name+'.json',r=>r.fulfill({contentType:'application/json',body:fixture(name+'.json')}));
+    await throttle(page);
+    await routeNewsFixtures(page,base); // fixed clock and every data file from tests/fixtures/news-layout
     for(const route of ['#wires','#wires/wire']){
       await page.goto(new URL(route,base).href);
       await page.waitForSelector('#feed .sc');

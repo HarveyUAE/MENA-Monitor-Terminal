@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {routeNewsFixtures,throttle} from './lib/news_fixtures.mjs';
 
 const base=new URL(process.argv[2]||'http://localhost:8765/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
@@ -10,7 +11,8 @@ try{
     const page=await browser.newPage({viewport:{width,height:900}});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    await throttle(page);
+    await routeNewsFixtures(page,base); // committed fixtures and a pinned clock, so facets and counts do not move with the day's data
     await page.goto(new URL('#wires',base).href);
     await page.waitForSelector('#feed .sc');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
@@ -22,7 +24,7 @@ try{
     const controls=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(el=>!el.closest('#feed')&&!el.closest('[hidden]')
       &&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
       &&el.getBoundingClientRect().left<innerWidth).length,CONTROLS); // phone chip rows scroll sideways; count what is on screen
-    assert.ok(controls<=22,`${width}px shows ${controls} controls`);
+    assert.ok(controls<=20,`${width}px shows ${controls} controls`);
     const theatre=async key=>{ // less busy theatres sit behind the rail's "more" toggle on wide screens
       if(!await page.isVisible(`[data-region=${key}]`))await page.click('.rail-more');
       await page.click(`[data-region=${key}]`);
