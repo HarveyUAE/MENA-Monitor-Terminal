@@ -40,6 +40,21 @@ SERVE_ROOT=$PWD AUDIT_STRICT=1 node tests/type_audit.mjs http://localhost:8765/ 
 
 `tv_smoke.mjs` opens the collapsed "Desk panels" section (`#todayDesk`) before it uses the Live TV card, because the card lives inside it.
 
+## News smokes and fixtures
+
+The News smokes never read the day's data. `tests/lib/news_fixtures.mjs` (`routeNewsFixtures`) serves every data file the page asks for (`feed.json`, `news.json`, `summaries.json`, theatre levels, markets and others) from `tests/fixtures/news-layout/`, with the clock pinned to 2026-12-17T08:00:00Z. Files with no fixture fall through to the real path. To refresh the fixtures, copy a consistent set of `data/*.json` files from a current checkout into that directory, keep the `news.json` and `summaries.json` story ids in step (`summaries.json` is built from the events in `news.json`), then run the four smokes below and adjust only if the assertions describe real regressions.
+
+- `news_layout_smoke.mjs`: first-screen cards at 1440, 390 and 320 px.
+- `news_keyboard_smoke.mjs`: j/k, Enter, Esc, saved searches and the `m` shortcut.
+- `wire_controls_smoke.mjs`: control budget (20 at 1440).
+- `connectivity_smoke.mjs`: cross-tab links and the scenario set.
+- `news_a11y_smoke.mjs`: axe-core (vendored under `vendor/axe-core/`, MPL-2.0, test use only) with 0 serious or critical issues on Stories, the overflow menu, the reader, Wire and Today, dark and light, at 1440, 390 and 320, plus keyboard and ARIA assertions.
+- `wire_clusters.test.mjs`: unit tests for `wire-clusters.js`.
+
+Set `SMOKE_CPU_THROTTLE=4` to run any of these with the CPU throttled four times (`Emulation.setCPUThrottlingRate`), which exposes timing races. `robustness_smoke.mjs` also asserts the performance budget: repaint median under 25 ms for 20 or more cards, first story card within 4.5 s at 390 px with 4x throttle, and layout shift under 0.1 on Markets.
+
+After editing any script or stylesheet, run `python3 scripts/bump_asset_versions.py` to refresh the `?v=` tags in `index.html` (`--check` lists stale ones; a pytest guards it).
+
 ## All smokes in one go (also run in CI)
 
 `bash tests/run_smokes.sh [outDir]` starts a static server on port 8765, runs every `tests/*smoke*.mjs` headless with `ROOT` and `SERVE_ROOT` set, and lists the failures at the end. Playwright must be installed (`npm i --no-save playwright && npx playwright install chromium`).

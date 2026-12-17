@@ -8,7 +8,14 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 Start with Today for the Gulf briefing and changes in the last 24 hours. Use the regional map to explore locations, or follow the [situation timeline](https://harveyuae.github.io/MENA-Monitor-Terminal/#situation) by day for Hormuz, the Red Sea and Suez, or Gulf sanctions.
 
-News groups reports under Stories. Expand a story to compare publishers or choose Headlines for individual reports. Open sources brings original public reports and social posts into the same workspace. These leads do not count toward corroboration or change risk scores.
+**News** is a reading desk. **Stories** (the default) groups reports about the same event into one card with its lead headline, a one-line summary, an evidence label, the publishers involved and a small activity spark. **Wire** lists the individual reports. Cards open the reader, a side panel on desktop and a bottom sheet on phones (swipe down on its header to close), with the story's timeline, the reporting origins, primary records and the originals. Open sources brings original public reports and social posts into the same workspace; these leads do not count toward corroboration or change risk scores.
+
+- **Evidence labels** replace letter grades. A card says "Official record", "Confirmed by 3 newsrooms", "Attributed, not independently confirmed", "Claim, not confirmed", "Partisan or state media only", "Reported by 2 independent newsrooms" or "Single source". The wording comes from the collector's own counts of independent reporting families, never from a publisher score. See [trust](trust/index.html).
+- **Milestones** mark the steps in a story's timeline: first report, official record, correction, number change, confirmation and update.
+- **Cross-tab links.** Cards link to the theatre, scenario, market and country they touch; Today, Markets and Scenarios show the stories that bear on them and open the same reader. Opening a story from another tab and pressing Back returns you where you were.
+- **Keyboard.** `j`/`k` move between stories, `Enter` opens the reader, `Esc` closes it, `s` saves, `m` marks the story read and moves on (on News only; everywhere else `m` opens the Map, and `Shift+M` opens the selected story's map), `/` searches, `?` lists every shortcut.
+- **Saved searches and alerts.** Save the current filters under a name from the overflow menu ("⋯", next to the unread count). A saved search can raise an unread count on the News tab badge (capped at "99+") when new matching stories arrive. Saved searches, read state and saved stories stay in this browser.
+- **Empty states give a reason.** For example "Signal hides 31 stories of lower severity that match these filters", with a button to show them.
 
 ## How it stays fresh
 
@@ -34,7 +41,7 @@ The wire focuses on geopolitical developments and material changes to trade, ene
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
 The wire collects directly from The Africa Report and MEED’s Algeria and Morocco feeds, with a publisher-specific Google News feed for Sudan Tribune. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
 
-Open a headline for the event briefing, linked evidence and the original publisher. Primary records appear first, and the reporting timeline identifies shared origins where available. **Quick read** in News opens the compact reader.
+Open a headline for the event briefing, linked evidence and the original publisher. Primary records appear first, and the reporting timeline identifies shared origins where available. **Quick read** in News opens the reader.
 
 
 Full coverage opens with a return link to the workspace that led to it. Back navigation restores the reading position and keyboard focus. Charts opened from an event return to the briefing when dismissed. The wire can render while secondary research, analysis and TV snapshots load. Headline, Situation and commodity refresh jobs run in independent queues and retry competing snapshot pushes.
