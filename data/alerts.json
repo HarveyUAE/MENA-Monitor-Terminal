@@ -1,6 +1,28 @@
 {
- "generated": "2026-12-18T13:30:53Z",
+ "generated": "2026-12-18T13:45:45Z",
  "alerts": [
+  {
+   "key": "9e76ef425f",
+   "eventId": "9e76ef425f",
+   "title": "Europeans host talks on Iran crisis",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "DE",
+    "EG",
+    "IR",
+    "PK",
+    "SA",
+    "TR"
+   ],
+   "severity": 2,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-18T13:35:39Z",
+   "updated": "2026-12-18T13:35:39Z",
+   "url": "https://www.thenationalnews.com/news/europe/2026/12/18/europeans-host-talks-on-iran-crisis/"
+  },
   {
    "key": "4e9b0fa66a",
    "eventId": "4e9b0fa66a",
@@ -188,7 +210,7 @@
     "LY"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-18T11:38:14Z",
@@ -205,7 +227,7 @@
     "PS"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-18T11:37:37Z",
@@ -249,9 +271,9 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9fMXBWX1FZb1RaY3RMTHB4cWx4OE9iWi0xbnQxSnZla1NRSWFwcjJfeFFkZWxsbkstc2ZWcWtaelo4SnJEV1E4cU1iaVlURmhZNDhxakZLa2VBZ0plUXJiSk9HSUp4ckdkR19FZ2t3?oc=5"
   },
   {
-   "key": "045d01d2f2",
+   "key": "3de974ff20",
    "eventId": "a769210f2f",
-   "title": "Syria says Israel threatens regional stability after UN attacks",
+   "title": "Israeli Strike Kills 4 Nepalese Peacekeepers at UN Facility in Syria • FRANCE 24 English",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -264,9 +286,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-17T16:35:17Z",
+   "first": "2026-12-17T16:54:39Z",
    "updated": "2026-12-18T10:27:31Z",
-   "url": "https://www.newarab.com/news/syria-says-israel-threatens-regional-stability-after-un-attacks"
+   "url": "https://syrianobserver.com/youtube/israeli-strike-kills-4-nepalese-peacekeepers-at-un-facility-in-syria-france-24-english.html"
   },
   {
    "key": "42a9f38db4",
@@ -287,19 +309,21 @@
    "url": "https://gulfnews.com/world/americas/iran-releases-first-footage-of-naval-mines-in-strait-of-hormuz-warns-shipping-1.500788053"
   },
   {
-   "key": "ca3727900d",
-   "eventId": "ca3727900d",
-   "title": "Eight Tankers Attacked in a Single Day Across the Middle East",
+   "key": "3b7adc77c9",
+   "eventId": "3b7adc77c9",
+   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
    "theatre": "hormuz",
    "tag": "Shipping",
-   "countries": [],
+   "countries": [
+    "IR"
+   ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-18T10:18:48Z",
+   "label": "Shipping and energy",
+   "first": "2026-12-18T00:00:00Z",
    "updated": "2026-12-18T10:18:48Z",
-   "url": "https://iranwire.com/en/news/161750-eight-tankers-attacked-in-a-single-day-across-the-middle-east/"
+   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
   },
   {
    "key": "1f3489aedf",
@@ -371,23 +395,6 @@
    "first": "2026-12-17T17:52:34Z",
    "updated": "2026-12-18T08:30:55Z",
    "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
-  },
-  {
-   "key": "3b7adc77c9",
-   "eventId": "3b7adc77c9",
-   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T00:00:00Z",
-   "updated": "2026-12-18T08:00:56Z",
-   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
   },
   {
    "key": "840ddeb66e",
