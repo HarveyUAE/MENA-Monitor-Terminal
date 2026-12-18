@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T15:45:46Z",
+ "generated": "2026-12-18T16:01:11Z",
  "alerts": [
   {
    "key": "7be1a5b141",
@@ -93,24 +93,6 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-18/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks"
   },
   {
-   "key": "a7aa98cc1a",
-   "eventId": "a7aa98cc1a",
-   "title": "Al-Zaidi Visits Jurf al-Sakhar Following Kataib Hezbollah Withdrawal",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "LB"
-   ],
-   "severity": 2,
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-18T13:55:00Z",
-   "updated": "2026-12-18T14:46:17Z",
-   "url": "https://english.aawsat.com/node/5354206"
-  },
-  {
    "key": "bc26a09e10",
    "eventId": "bc26a09e10",
    "title": "Beirut clears streets as Hezbollah continues landfill blockade",
@@ -161,60 +143,6 @@
    "first": "2026-12-17T17:10:27Z",
    "updated": "2026-12-18T14:06:19Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-two-houthi-drones-targeting-0"
-  },
-  {
-   "key": "8656fe906a",
-   "eventId": "8656fe906a",
-   "title": "Death of Khamenei’s doctor revives anger over Iran’s COVID vaccine ban",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "GB",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-18T13:51:50Z",
-   "updated": "2026-12-18T13:51:50Z",
-   "url": "https://www.iranintl.com/en/202612188163"
-  },
-  {
-   "key": "03ef7c31ae",
-   "eventId": "03ef7c31ae",
-   "title": "Israel strike on peacekeepers in Syria: What the investigation shows so far",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-18T13:45:57Z",
-   "updated": "2026-12-18T13:45:57Z",
-   "url": "https://www.aljazeera.com/news/2026/12/18/israel-strike-on-peacekeepers-in-syria-what-the-investigation-shows-so-far?traffic_source=rss"
-  },
-  {
-   "key": "4d22511b11",
-   "eventId": "4d22511b11",
-   "title": "Iran’s Supreme Court Upholds Death Sentences for Two Protesters in Yazd",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-18T13:45:57Z",
-   "updated": "2026-12-18T13:45:57Z",
-   "url": "https://iranwire.com/en/news/161767-irans-supreme-court-upholds-death-sentences-for-two-protesters-in-yazd/"
   },
   {
    "key": "35cf1b7928",
@@ -539,6 +467,58 @@
    "first": "2026-12-17T23:33:46Z",
    "updated": "2026-12-17T23:33:46Z",
    "url": "https://gulfnews.com/world/americas/tanker-hit-by-unidentified-projectile-off-djibouti-7-missing-as-ship-remains-on-fire-1.500787999"
+  },
+  {
+   "key": "975c19561e",
+   "eventId": "975c19561e",
+   "title": "Iran Asserts to IMO That US Blockade Is Unlawful and Endangers Safety",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T20:43:16Z",
+   "updated": "2026-12-17T20:43:16Z",
+   "url": "https://maritime-executive.com/article/iran-asserts-to-imo-that-us-blockade-is-unlawful-and-endangers-safety"
+  },
+  {
+   "key": "5244b312a0",
+   "eventId": "5244b312a0",
+   "title": "Iran attacks most tankers in single day since start of war",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T18:39:53Z",
+   "updated": "2026-12-17T19:44:09Z",
+   "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war?traffic_source=rss"
+  },
+  {
+   "key": "5ab7bdf31f",
+   "eventId": "5ab7bdf31f",
+   "title": "Iran Says Two Tankers Hit Mines during Oil Transfers as Part of New Hormuz Management Phase",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T11:47:24Z",
+   "updated": "2026-12-17T18:39:28Z",
+   "url": "https://english.aawsat.com/node/5353770"
   }
  ]
 }
