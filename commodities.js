@@ -33,7 +33,7 @@
     board.setAttribute("aria-label","Energy and gold futures");
     document.querySelector(".market-tape").before(board);
     const history=document.createElement("details");
-    history.innerHTML="<summary style=\"cursor:pointer;padding:10px;font-size:12px\">Dated snapshots · spot oil, shipping, FX and growth</summary>";
+    history.innerHTML='<summary class="market-snapshots-summary">Dated snapshots · spot oil, shipping, FX and growth</summary>';
     const tape=document.getElementById("tape");
     tape.before(history);history.append(tape);
     document.getElementById("marketEquitiesTitle").textContent="Regional indices · dated closes";

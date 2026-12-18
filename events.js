@@ -242,7 +242,7 @@
   #${MOUNT_ID} .ev-list{list-style:none;margin:0;padding:0}
   #${MOUNT_ID} .ev.sc-oneline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;min-block-size:34px;padding:2px 8px 2px 14px}
   #${MOUNT_ID} .ev.sc-oneline .sc-h{display:block;flex:none;min-width:0}
-  #${MOUNT_ID} .ev.sc-oneline .sc-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:1;font-size:14px;font-weight:550}
+  #${MOUNT_ID} .ev.sc-oneline .sc-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:1;font-size:14px;font-weight:600}
   #${MOUNT_ID} .ev.sc-oneline .sc-meta{flex-wrap:nowrap;white-space:nowrap}
   #${MOUNT_ID} .ev.open .sc-title{white-space:normal}
   #${MOUNT_ID} .ev-detail{grid-column:1/-1;padding:2px 8px 8px 0;color:var(--ink,#222)}

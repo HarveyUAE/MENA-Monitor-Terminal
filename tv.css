@@ -6,8 +6,8 @@
 .tv-stage iframe, .tv-stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
 .tv-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; text-align: center; color: #e9ece6; background: #101311; }
 .tv-cover > b { font-size: var(--fs-md, 14px); }
-.tv-cover .tv-play { background: #eef3ec; border-color: #eef3ec; color: #202721; }
-.tv-cover .tv-play:hover { background: #fff; }
+.tv-cover .tv-play { background: var(--data, #62d6c1); border-color: var(--data, #62d6c1); color: var(--onData, #06262b); }
+.tv-cover .tv-play:hover { background: var(--data, #62d6c1); filter: brightness(1.08); }
 .tv-cover-msg { margin: 0; font-size: var(--fs-sm, 12px); color: #b8beb4; max-width: 34ch; }
 .tv-cover .btn:not(.tv-play) { background: transparent; color: #e9ece6; border-color: #6b7268; }
 .tv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
@@ -28,7 +28,8 @@
 .tv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tv-h { margin: 0 0 3px; font-size: var(--fs-sm, 12px); text-transform: uppercase; letter-spacing: .04em; color: var(--mute, #555951); font-weight: 600; }
 .tv-lead p, .tv-heads .empty, .tv-lead .empty { margin: 0; font-size: var(--fs-md, 14px); }
-.tv-lead a, .tv-hl a { color: var(--ink, #20221f); }
+html.term .view .tv-lead a:not(.btn):not(.more), html.term .view .tv-hl a:not(.btn):not(.more) { color: var(--ink, #20221f); font-weight: 500; text-decoration: none; }
+html.term .view .tv-lead a:not(.btn):not(.more):hover, html.term .view .tv-hl a:not(.btn):not(.more):hover { color: var(--data); text-decoration: underline; }
 .tv-hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .tv-hl li { display: grid; gap: 0; font-size: var(--fs-md, 14px); line-height: 1.3; }
 .tv-src { font-size: var(--fs-xs, 11px); color: var(--mute, #555951); }
@@ -39,7 +40,7 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
 .tv-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--desk-inset, 9px); }
 .tv-slot { display: grid; gap: 4px; min-width: 0; align-content: start; }
 .tv-slot-head select { max-width: 100%; }
-.tv-slot-foot { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; min-height: 22px; }
+.tv-slot-foot { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: flex-start; align-content: flex-start; min-block-size: 2.6em; }
 .tv-note { padding: 6px var(--desk-inset, 9px) var(--desk-inset, 9px); margin: 0; }
 .tv-dir th, .tv-dir td { vertical-align: top; }
 .tv-slotname { font-size: var(--fs-xs, 11px); font-weight: 400; color: var(--mute, #555951); }

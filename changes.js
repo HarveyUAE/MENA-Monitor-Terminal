@@ -720,11 +720,18 @@
     return true;
   }
 
+  function alertVal(a) {
+    if (a.v == null) return "Breached";
+    const num = esc(fmtN(round1(a.v)));
+    if (String(a.metric || "").startsWith("scen:") || /%/.test(a.label || "")) return "now " + num + "%";
+    if (String(a.metric || "") === "kpi:brent") return "now $" + num;
+    return "now " + num;
+  }
   function alertBlock(alerts) {
     if (!S.cur) return "";
     if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#alerts">Manage alerts</a></p>`;
     return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#alerts">${esc(a.label)}</a>
-      <span class="chg-delta" data-dir="worse">${a.v != null ? "now " + esc(fmtN(round1(a.v))) : "Breached"}</span><span class="chg-meta">${a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
+      <span class="chg-delta" data-dir="worse">${alertVal(a)}</span><span class="chg-meta">${a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
   }
 
   /* ---------- digest ---------- */

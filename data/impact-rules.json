@@ -9,7 +9,7 @@
    "set": "iran",
    "label": "Tankers struck",
    "name": "tankers? struck",
-   "text": "tanker|vessel|\\bship|\\blng\\b|struck|strike|attack|projectile|drone|missile|\\bmine|explo|caught fire"
+   "text": "(?:tanker|vessel|\\bship|\\blng\\b)|(?:(?=.*(?:tanker|vessel|\\bship|\\blng\\b|hormuz|strait|port|maritime|sea|gulf of oman|red sea|aden))(?:struck|strike|attack|projectile|drone|missile|\\bmine|explo|caught fire))"
   },
   {
    "id": "tanker-transits",
@@ -90,8 +90,6 @@
    "text": "\\b(?:brent|crude|oil prices?|opec|barrels?)\\b|\\btankers?\\b",
    "theatres": [
     "hormuz",
-    "redsea",
-    "iran",
     "opec"
    ]
   },

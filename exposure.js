@@ -132,7 +132,7 @@
       const cases = [...(set.cases || [])].sort((a, b) => (b.prob || 0) - (a.prob || 0));
       const rows = cases.map(c => {
         const d = caseDelta(set, c);
-        const dTxt = d == null || d.delta === 0 ? "" : `<span class="${d.delta > 0 ? "up" : "down"}">${d.delta > 0 ? "+" : ""}${d.delta} pts since ${esc(sd(d.since))}</span>`;
+        const dTxt = d == null || d.delta === 0 ? "" : `<span class="${d.delta > 0 ? "up" : "down"}">${d.delta > 0 ? "+" : ""}${d.delta} ${Math.abs(d.delta) === 1 ? "pt" : "pts"} since ${esc(sd(d.since))}</span>`;
         const cells = sectors.map(s => {
           const text = c.impact?.[s];
           if (!text) return `<div><b>${esc(s)}</b> <span class="mute">n/a in source</span></div>`;

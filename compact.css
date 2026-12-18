@@ -12,7 +12,7 @@ html.term .today-head {display:flex;align-items:center;justify-content:space-bet
 html.term .today-head>div {display:flex;align-items:baseline;gap:12px;min-block-size:0}
 html.term .today-head .today-about {display:flex;flex:0 0 auto}
 html.term .today-head h1,html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2 {
- font:600 13px/1.35 var(--font-data);letter-spacing:.065em;text-transform:uppercase
+ font:600 12px/1.35 var(--font-data);letter-spacing:.065em;text-transform:uppercase
 }
 html.term .today-section-head {background:var(--panel2);padding-block:6px;border-bottom:1px solid var(--line);min-height:34px}
 html.term .today-first {align-items:stretch;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
@@ -52,14 +52,14 @@ html.term .today-questions a:hover{background:var(--panel2)}
 #regionalTape::-webkit-scrollbar{display:none}
 #regionalTape button:hover{background:var(--panel2)}
 #regionalTape .tape-hold{cursor:default;pointer-events:none}
-#regionalTape b{font:500 13px var(--font-data);color:var(--data);margin:0 8px}
+#regionalTape b{font:500 12px var(--font-data);color:var(--data);margin:0 8px}
 #regionalTape small{font-size:11px}
 #regionalTape .tape-rest{display:contents}
 #regionalTape .ts-brent{flex:1 0 auto;min-inline-size:21rem;margin:0;display:flex;font:12px var(--font-reading);color:var(--mute);white-space:nowrap}
 @media(max-width:900px){
  html.term .today-first{grid-template-columns:minmax(0,1fr)}
- html.term .today-first .today-g60{grid-area:2/1}
- html.term .today-first .today-map{--watch-map-height:clamp(205px,54vw,295px)}
+ html.term .today-first .today-g60{grid-area:1/1}
+ html.term .today-first .today-map{grid-area:2/1;--watch-map-height:clamp(205px,54vw,295px)}
  html.term .today-head>div{flex-wrap:wrap;gap:2px 8px}
  html.term .today-head h1{display:none}
  html.term .today-head .today-cta{gap:10px}
@@ -74,14 +74,17 @@ html.term .today-first .g60-head a{color:var(--ink)}
 @media(max-width:900px){
  .today-map-filter #todayMapKey{flex-wrap:wrap;padding-block:3px;gap:4px 10px}
  #todayMapKey li{max-width:100%;font-size:12px}
- html.term .today-map-filter #watchScopes{display:grid;grid-template-columns:auto auto;gap:4px}
+ html.term .today-map-filter #watchScopes{display:flex;flex-wrap:wrap;gap:4px}
  html.term .today-map-filter #watchScopes button{min-height:34px}
  html.term .today-head h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  html.term .today-head .today-cta a{min-height:36px;display:inline-flex;align-items:center}
 }
+@media(max-width:520px){
+ html.term .today-map-filter #watchScopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+}
 @media(max-width:370px){
  html.term .terminal-brand span:last-child{font-size:0}
- html.term .terminal-brand span:last-child::after{content:"MENA";font:600 13px var(--font-reading)}
+ html.term .terminal-brand span:last-child::after{content:"MENA";font:600 14px var(--font-reading)}
  html.term .terminal-actions .btn.sm{padding-inline:6px}
  html.term .today-map-filter #watchScopes{grid-template-columns:1fr 1fr;flex-basis:100%}
  html.term .today-map-filter #watchWindow{width:100%;min-height:34px}
@@ -99,14 +102,14 @@ html.term .today-utility .today-section-head h2 {
 html.term .today-first .map-bar,
 html.term .today-first .today-section-head {padding:5px 11px;min-height:40px}
 html.term #mainc .today-first :is(.g60-head a.g60-t,.chg-row a.chg-title) {
-  color:var(--ink);font:550 14px/1.35 var(--font-reading);text-decoration:none;
+  color:var(--ink);font:500 14px/1.35 var(--font-reading);text-decoration:none;
 }
 html.term #mainc .today-first :is(.g60-head a.g60-t,.chg-row a.chg-title):hover {color:var(--data);text-decoration:underline}
 html.term .today-first .chg-row {padding:8px 10px;column-gap:7px}
 .chg-row .chg-type {white-space:normal;overflow-wrap:anywhere;min-width:0}
 html.term .today-first .chg-row .chg-type {font:500 11px/1.3 var(--font-reading);letter-spacing:0;text-transform:none}
 html.term .today-first :is(.chg-row,.g60-dev):hover {background:var(--panel2)}
-html.term .today-first .g60-k {font:500 12px/1.4 var(--font-reading);text-transform:none;letter-spacing:0}
+html.term .today-first .g60-k {font:500 12px/1.35 var(--font-reading);text-transform:none;letter-spacing:0}
 html.term .today-first .g60-dev {gap:6px;padding-block:12px}
 .gulf-update summary {font-size:12px;color:var(--mute);cursor:pointer}
 .today-map #mapRange {display:none}
@@ -135,7 +138,7 @@ html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[ar
 }
 #todayStrip #tsLights:not(:has(.ts-th)) {display:flex;align-items:center;justify-content:space-between}
 #todayStrip .ts-unchanged {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
-#todayStrip .ts-still {display:flex;align-items:center;gap:6px;min-height:30px;color:var(--ink);font-size:13px}
+#todayStrip .ts-still {display:flex;align-items:center;gap:6px;min-height:30px;color:var(--ink);font-size:14px}
 #todayStrip .ts-still b {font:650 14px var(--font-data)}
 #todayStrip .ts-method {margin-block:0}
 #todayChanges .chg-meta {min-width:0;white-space:normal}
@@ -175,7 +178,7 @@ html.term .futures-note {font-size:12px;padding:5px 12px}
 }
 @media(max-width:900px){
  #scJump {display:grid;gap:2px;width:100%}
- #scJump button {display:flex;justify-content:space-between;text-align:left;color:var(--ink);background:var(--panel2);border:0;padding:9px;font:500 13px var(--font-reading)}
+ #scJump button {display:flex;justify-content:space-between;text-align:left;color:var(--ink);background:var(--panel2);border:0;padding:9px;font:500 14px var(--font-reading)}
  #scJump b {font-family:var(--font-data);color:var(--data)}
  html.term #scQ {display:block;white-space:normal}
  html.term #marketNav {flex-wrap:wrap}
@@ -188,12 +191,12 @@ html.term .futures-note {font-size:12px;padding:5px 12px}
 html.term :is([data-view="scorecards"],[data-view="theatres"]) .workspace-title {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 html.term #heat {border-spacing:2px;min-width:575px}
 html.term #heat.single {min-width:0}
-html.term #heat td {border-radius:2px;padding:4px 1px;font:500 13px/1.25 var(--font-data)}
+html.term #heat td {border-radius:2px;padding:4px 1px;font:500 12px/1.25 var(--font-data)}
 html.term #heat td.cn {padding:0;font:500 14px var(--font-reading)}
 html.term #heat td,html.term #heat td.cn,#thGrid td.th-now {font-variant-numeric:tabular-nums}
 html.term #heat td.cn button {padding:4px 2px}
 html.term #heat td.cn button:focus-visible {outline:2px solid var(--data)}
-html.term #heat td.ov {outline:none;font-weight:700}
+html.term #heat td.ov {outline:none;font-weight:650}
 html.term #heat td.risk-cell {background:color-mix(in srgb,var(--risk-color) 21%,var(--panel));color:var(--ink)}
 html.term #heat tr:has([aria-pressed=true]) .cn {box-shadow:inset 2px 0 var(--data);background:var(--panel2)}
 html.term #heat tr:hover td {box-shadow:inset 0 -1px var(--mute)}
@@ -221,10 +224,10 @@ html.term #thGrid .thtab td {vertical-align:top;white-space:normal;padding:9px 1
 #exposureMount .ex-head .ex-chip {border-color:var(--line)}
 #exposureMount .ex-set h4 {font:600 14px/1.4 var(--font-reading);text-transform:none;letter-spacing:normal}
 #exposureMount .ex-cases {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#exposureMount .ex-cases>li {padding:10px;background:var(--panel2);border:1px solid var(--line);font:400 13px/1.45 var(--font-reading)}
+#exposureMount .ex-cases>li {padding:10px;background:var(--panel2);border:1px solid var(--line);font:400 14px/1.45 var(--font-reading)}
 #exposureMount .ex-case {border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:7px}
 #exposureMount .ex-case .n {color:var(--data)}
-#exposureMount .ex-table tbody th {text-transform:none;letter-spacing:0;font:550 14px var(--font-reading)}
+#exposureMount .ex-table tbody th {text-transform:none;letter-spacing:0;font:600 14px var(--font-reading)}
 @media(max-width:960px){
  #thGrid .thtab :is(tbody,td),#exposureMount .ex-table tbody {display:block}
  #thGrid .thtab thead,#exposureMount .ex-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
