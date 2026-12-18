@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T05:15:55Z",
+ "generated": "2026-12-18T05:30:54Z",
  "alerts": [
   {
    "key": "4a59747966",
@@ -147,7 +147,7 @@
   {
    "key": "aaf5af5e89",
    "eventId": "aaf5af5e89",
-   "title": "US-Iran tensions: Strait of Hormuz tensions rise as tanker attacks fuel regional concerns",
+   "title": "US-Iran war: Strait of Hormuz tensions rise as tanker attacks fuel regional concerns",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -511,23 +511,6 @@
    "url": "https://english.pnn.ps/news/48421"
   },
   {
-   "key": "f4f5f9c65e",
-   "eventId": "f4f5f9c65e",
-   "title": "Iran may launch preemptive operation to break blockade",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-17T12:45:01Z",
-   "updated": "2026-12-17T12:45:01Z",
-   "url": "https://en.mehrnews.com/news/250187/Iran-may-launch-possible-to-break-blockade"
-  },
-  {
    "key": "756c180011",
    "eventId": "da39a2a7e8",
    "title": "Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
@@ -544,6 +527,26 @@
    "first": "2026-12-17T01:44:01Z",
    "updated": "2026-12-17T01:44:01Z",
    "url": "https://www.jpost.com/middle-east/article-918474"
+  },
+  {
+   "key": "96ccff5d05",
+   "eventId": "96ccff5d05",
+   "title": "Tankers Struck Off Iraq and Near Hormuz as Iran Accelerates Attacks",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "AE",
+    "IQ",
+    "SA"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-16T17:45:36Z",
+   "updated": "2026-12-16T18:35:49Z",
+   "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks"
   }
  ]
 }
