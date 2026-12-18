@@ -1,6 +1,24 @@
 {
- "generated": "2026-12-18T15:15:46Z",
+ "generated": "2026-12-18T15:30:56Z",
  "alerts": [
+  {
+   "key": "7be1a5b141",
+   "eventId": "7be1a5b141",
+   "title": "Iran says 4 tankers hit mines in Hormuz; UAE won't respond to insults: Today's key updates",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-18T15:23:33Z",
+   "updated": "2026-12-18T15:23:33Z",
+   "url": "https://gulfnews.com/uae/iran-says-4-tankers-hit-mines-in-hormuz-uae-wont-respond-to-insults-todays-key-updates-1.500788988"
+  },
   {
    "key": "aad0d48a3a",
    "eventId": "aad0d48a3a",
@@ -199,23 +217,6 @@
    "url": "https://iranwire.com/en/news/161767-irans-supreme-court-upholds-death-sentences-for-two-protesters-in-yazd/"
   },
   {
-   "key": "dedd591250",
-   "eventId": "dedd591250",
-   "title": "11 Wounded in Shooting After Friday Prayers in South Khorasan, Iran",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-18T13:18:38Z",
-   "updated": "2026-12-18T13:18:38Z",
-   "url": "https://iranwire.com/en/news/161765-11-wounded-in-shooting-after-friday-prayers-in-south-khorasan-iran/"
-  },
-  {
    "key": "35cf1b7928",
    "eventId": "35cf1b7928",
    "title": "Tanker Attacks Put Iraq’s Oil Lifeline in the Crosshairs",
@@ -368,7 +369,9 @@
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR"
+    "IR",
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "phase": "sustained",
