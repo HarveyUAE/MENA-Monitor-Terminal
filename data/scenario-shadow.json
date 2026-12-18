@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-18T05:48:02Z",
+ "generatedAt": "2026-12-18T13:14:35Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,88 +25,80 @@
    "cases": {
     "base": {
      "prob": 46,
-     "note": "Khaleej Times reports the Strait of Hormuz remains accessible to some commercial vessels, while Iran states messages were exchanged with the US but no serious negotiation process is underway.",
+     "note": "Semafor and Reuters report Iran's economy is shrinking under US trade pressure, maintaining stalemate conditions as economic siege continues without resolving the confrontation.",
      "refs": [
       {
-       "title": "Iran says messages exchanged but no serious negotiation process with US underway",
-       "url": "https://www.khaleejtimes.com/world/mena/us-iran-war-no-negotiations-underway-abbas-araghchi",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-18T03:38:52Z",
+       "title": "Iran’s economy shrinks sharply as war impact hits",
+       "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
+       "publisher": "Semafor",
+       "publishedAt": "2026-12-18T12:06:35Z",
        "grade": "B3"
       },
       {
-       "title": "Is Hormuz open today? What to know about the latest shipping disruptions",
-       "url": "https://www.khaleejtimes.com/world/mena/is-hormuz-open-today-what-to-know-about-the-latest-shipping-disruptions",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-18T02:12:35Z",
+       "title": "Iran's economy is under siege, but resisting collapse",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaHJCZkhaOTl3eGE0YVoyX0ZwLXhqd1UzaTcyblJnaFdiRFpuZVNkbEczRGtoWlNkaW1hS1JWMlk5aS1heDBpR3NtdHNPMEZSMllWZkt6MGg2UThrZkRWUk9zOGgxNDNncVJUVEFDUFk5YWoxXzZDcE5FdV9xaHlWdGU2YnQyMmt0a0lIT1VTMVlmMHRwRXBLU0UzRkRKY1NGRmpv?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-18T09:40:26Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 38,
-     "note": "Gulf News reports Iran released footage of naval mine-laying in the Strait of Hormuz and claimed oil tankers exploded near Khasab after striking naval mines, though full-scale war thresholds remain uncrossed.",
+     "note": "The National, WSJ and Splash247 report Iran escalated Hormuz attacks against tankers and other vessels, sustaining severe maritime tension without triggering multi-day campaigns on Iranian territory.",
      "refs": [
       {
-       "title": "US/Israel-Iran war: What UAE residents need to know today (Dec. 18)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-war-what-uae-residents-need-to-know-today-dec-18-1.500788105",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-18T04:47:32Z",
+       "title": "Iran Widens Strikes to Hit Vessels Carrying Everything From Gas to Goats",
+       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOEs0TTNQNzhpZVlHeDA3UUptdzMyVkFUbmxJWHNPTmJwQUFreVh2VEVoV0FzaVE2ckhWUGRqcHBYd0dfcXJJMlBEb09YT2V6clpLQVlTREw5NjB6RTI2Y25HTVNvOEp4eEdLSWdBMnFjNlItLTV5dkh1UUQzaWQwZ2wweFowTWFSQ0RPbV9IN3VyRVlfMnlSQXJ5WnRadzZTUW10UC01R1JmR0ZpbVdTYVZNR21PNUtYZ1Nn?oc=5",
+       "publisher": "The Wall Street Journal (via Google News)",
+       "publishedAt": "2026-12-18T09:31:30Z",
        "grade": "B3"
       },
       {
-       "title": "Iran releases first footage of naval mines in Strait of Hormuz, warns shipping",
-       "url": "https://gulfnews.com/world/americas/iran-releases-first-footage-of-naval-mines-in-strait-of-hormuz-warns-shipping-1.500788053",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-18T03:14:20Z",
+       "title": "Oil prices on pace for 5 per cent weekly gain as Iran escalates Hormuz attacks",
+       "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-18T08:30:55Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Eight tankers hit as Iran escalates Hormuz campaign",
+       "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/",
+       "publisher": "Splash247",
+       "publishedAt": "2026-12-18T08:00:56Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "Khaleej Times reports Iran sees no serious negotiation process underway with the US, while Reuters reports Britain's Miliband will visit Berlin for talks on Iran.",
+     "note": "The National and Doha News report Qatar's prime minister said Doha is continuing mediation efforts between the US and Iran to reach an agreement, though no formal easing or framework has emerged.",
      "refs": [
       {
-       "title": "Iran says messages exchanged but no serious negotiation process with US underway",
-       "url": "https://www.khaleejtimes.com/world/mena/us-iran-war-no-negotiations-underway-abbas-araghchi",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-18T03:38:52Z",
+       "title": "Qatari PM says mediation efforts between US and Iran continuing",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/18/qatari-pm-says-mediation-efforts-between-us-and-iran-continuing/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-18T11:42:38Z",
        "grade": "B3"
       },
       {
-       "title": "Britain's Miliband to visit Berlin for Iran talks",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd0tkWDgwcWFjV29qMDIyclZCM0RhQWt4MEZuV2lRZGxrOUp5YmlwYndPVWswaV9lUGl3Njc2U3NCTUZENTVvdXdad1FkQzYtZ1BITWhuLUZHd01FOWx6VFZTQ1BxYjkxSVlQazA4VERORExLNE01T0t6M0NhSnVCcUtVQ0I4a1BVYW5KS2tZSFNRWElreGhKRnoyeU1tV21RTjlhWDRR?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-18T01:06:26Z",
+       "title": "Qatar continues mediation efforts between U.S. and Iran, Qatar PM-FM says",
+       "url": "https://dohanews.co/qatar-continues-mediation-efforts-between-u-s-and-iran-qatar-pm-fm-says/",
+       "publisher": "Doha News",
+       "publishedAt": "2026-12-18T09:24:35Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Qatari PM says mediation efforts between US and Iran continuing",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/18/qatari-pm-says-mediation-efforts-between-us-and-iran-continuing/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-18T11:42:38Z",
        "grade": "B3"
       }
      ]
     }
    },
-   "signposts": [
-    {
-     "case": "settle",
-     "n": 11,
-     "text": "Araghchi: messages exchanged but no serious negotiation; Iran could adopt stricter conditions (17 Dec). Berlin R4/E3 meeting on 18 Dec offers a forum, not a US-Iran channel",
-     "published": "absent",
-     "proposed": "seen",
-     "refs": [
-      {
-       "title": "Iran says messages exchanged but no serious negotiation process with US underway",
-       "url": "https://www.khaleejtimes.com/world/mena/us-iran-war-no-negotiations-underway-abbas-araghchi",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-18T03:38:52Z"
-      },
-      {
-       "title": "Britain's Miliband to visit Berlin for Iran talks",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd0tkWDgwcWFjV29qMDIyclZCM0RhQWt4MEZuV2lRZGxrOUp5YmlwYndPVWswaV9lUGl3Njc2U3NCTUZENTVvdXdad1FkQzYtZ1BITWhuLUZHd01FOWx6VFZTQ1BxYjkxSVlQazA4VERORExLNE01T0t6M0NhSnVCcUtVQ0I4a1BVYW5KS2tZSFNRWElreGhKRnoyeU1tV21RTjlhWDRR?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-18T01:06:26Z"
-      }
-     ]
-    }
-   ],
+   "signposts": [],
    "title": "US–Iran war: the next three months",
    "names": {
     "base": "Armed stalemate",
@@ -129,27 +121,27 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Shipping costs remain elevated amid ongoing regional conflict as reported by Reuters and Zawya citing Goldman Sachs, while contained confrontation continues without a reported export outage.",
+     "note": "",
      "refs": [
       {
-       "title": "Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says",
-       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaGtKVmhqMGs4NU1RcVpuS0VzQ1FkQkpucmxXZVZWV1Z3b3ZGSWVISEYyMFRBeTlITjhHWHQxMGhiUUthU0lKdUJsNEo5Nl9CN0JMU1kzdFBpd29SSUxKWGFUTGp4VTcwUktjSUoybXNjOHVhalNyeEEtR1pQa3FLOTkwSURPc3p0NlRHLUJuVllvWU93azlnNlcwRTl4dzBVTG9DSWNYdHhxaTRDMjNUeWZQMG1WVXFHb1c4cTlxempGWGh2MHZV?oc=5",
-       "publisher": "Zawya (via Google News)",
-       "publishedAt": "2026-12-18T04:35:00Z",
-       "grade": "B3"
+       "title": "Houthi rebels tighten siege of key Yemeni city, Taiz",
+       "url": "https://www.france24.com/en/tv-shows/the-observers/20261218-houthi-rebels-tighten-siege-yemen-taiz",
+       "publisher": "France 24",
+       "publishedAt": "2026-12-18T12:30:26Z",
+       "grade": "B2"
       },
       {
-       "title": "Shipping costs to stay elevated until Mideast conflict ends, Goldman Sachs says",
-       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUjBYc2lrSUo1Yl9Ocm5VWElJeVBNTkRweXF2SkJfdFpzdFBaQm90NFNoSVMtZHQzaElubmtjdXZSckFRWjN6UlRXeUZJUDRVNmIwNDRZNUwzZ3hKTWZKNHI0N2R6dFNSUjBkcmZmTGRUWHRoaHZtdUp4TTE5OW0xdlo0dFZDMUV6S0x2NF85NFUwTnpfSC1Ca2J3X1k2UWUzU0JYZm5HVzh2dDlUbE9pa2daMHlwSG9aZE5XcTVfYjhvSHFlRlpj?oc=5",
+       "title": "Saudi economy reckons with impact of war as Houthis attack landmark towers",
+       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYkpCbUJIUWYzaXJ0UGg3SzdfRG1uTWxXbFZEZjFMaGxLeW8zZUpZSl95VHpmMV9PbzdmNFpvSUlaOHlVS3RfTXktQURzMVVnQmw5R0xqTzZfM2N3dmp0b1ZlNTk0ZVQzYk9qejZodDM2dE10dWxHLTA2bHFKVjBkRmtsbUNOUFI5MWRzT3UtX1M3QnB5dkE5MDRZX1RTaHgwUGZLXzFCT2NQYWx0akVySjJWOGpfQUhWTWtDZlN1bw?oc=5",
        "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-18T03:38:12Z",
+       "publishedAt": "2026-12-18T08:02:10Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "UKMTO and Maritime Executive report the attacked tanker Lilac remains on fire off Djibouti though it has not sunk, maintaining heightened shipping threats without meeting export outage thresholds.",
+     "note": "Gulf News reports a Saudi-linked tanker fire off Djibouti following a projectile strike, while Zawya notes renewed risk premiums, though Red Sea export infrastructure remains operational without corroborated shutdown.",
      "refs": [
       {
        "title": "Tanker hit by unidentified projectile off Djibouti — 7 missing as ship remains on fire",
@@ -159,37 +151,30 @@
        "grade": "B3"
       },
       {
-       "title": "Djibouti Reports on Rescue of Sailors from Tanker Attacked Offshore",
-       "url": "https://maritime-executive.com/article/djibouti-reports-on-rescue-of-sailors-from-tanker-attacked-offshore",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-17T19:25:58Z",
+       "title": "Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium",
+       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcVdfRU9Ta01TRkpPVEtTN0Fra2QyUUZlN25vNUdDdjk1RzZjd1ZSRWtmaWZOT3p5TVpDbFhEc0hseHg3OWppTm40M1JSRzZndHk2NHRRY1ZtSUY0VEtNSS1URS04UG1tVHdyOG05R21qZXpLZl9YUnZ5b253NFZrdnpWcWhPX2VYc1VkNHZseUVpRWhhcll5Umt3dEtjYkdUXzROSG1OYXB1RGlBQlg3VlZsM0NQWjhJNEN3?oc=5",
+       "publisher": "Zawya (via Google News)",
+       "publishedAt": "2026-12-18T04:51:24Z",
        "grade": "B3"
-      },
-      {
-       "title": "UKMTO #250 · Attack · Gulf of Aden",
-       "url": "https://www.ukmto.org/recent-incidents#6f3d64e5-e6b6-48a4-97e6-03ce21fcd0a2",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-17T20:12:38Z",
-       "grade": "A2"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Diplomatic contacts focus on broad regional stability per Asharq Al-Awsat, while Arab News reports the ongoing Houthi siege of Taiz, with no indication of cross-border truce negotiations.",
+     "note": "The National and Doha News report ongoing Qatari mediation between the US and Iran, but no bilateral Saudi-Houthi ceasefire or halt to cross-border strikes has been announced.",
      "refs": [
       {
-       "title": "Saudi-UK Commitment to Support Regional Security and Stability",
-       "url": "https://english.aawsat.com/node/5354019",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-18T04:08:15Z",
+       "title": "Qatari PM says mediation efforts between US and Iran continuing",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/18/qatari-pm-says-mediation-efforts-between-us-and-iran-continuing/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-18T11:42:38Z",
        "grade": "B3"
       },
       {
-       "title": "Taiz faces ‘humanitarian catastrophe’ as Houthi siege traps 1m Yemenis in city, UN rights chief warns",
-       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZUpJODAyRmE4enlXMWVMWG93dzVFU29DdkFrbFMwS25OT3ozUWd6ODB3TWxsUU5FYUZHSkRWMllWX185czh6YlBVMjlOQS1reENaa3Z6aExhaFltbFZ4MmlrZEdBYXZmRG1jZVJRLTM5ZFNIcktTZUN3aEtXcWtwdzRrdzRMZmc2SEt0S3RmN0lqTnNQbGhRN1dZMmxiX1F3UnFjcHVIOEl3YWhGa195cnA3cUVfWFdSYldPcENwOER0NVhud0NOV05vYXh2N21IUmlnQmZaSjIyVWM?oc=5",
-       "publisher": "Arab News (via Google News)",
-       "publishedAt": "2026-12-17T16:54:09Z",
+       "title": "Qatar continues mediation efforts between U.S. and Iran, Qatar PM-FM says",
+       "url": "https://dohanews.co/qatar-continues-mediation-efforts-between-u-s-and-iran-qatar-pm-fm-says/",
+       "publisher": "Doha News",
+       "publishedAt": "2026-12-18T09:24:35Z",
        "grade": "B3"
       }
      ]
