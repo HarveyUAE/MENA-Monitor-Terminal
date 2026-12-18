@@ -16,7 +16,8 @@
     function newsUpdate(item,withSource=true,fallback="Headline only"){
       const update=E.approvedNews(item);
       if(!update)return fallback?`<p class="s mute">${E.esc(fallback)}</p>`:"";
-      return `<p class="s" data-claim-id="${E.esc(update.claimId)}">${E.esc(update.text)}${withSource?window.MenaNewsEvidence.citations(item).map(source=>` <a href="${E.esc(source.url)}" target="_blank" rel="noopener">${E.esc(source.publisher.replace(/\s*\(via Google News\)$/i,""))}</a>`).join(""):""}</p>`;
+      const cites=withSource?window.MenaNewsEvidence.citations(item).map(source=>`<a href="${E.esc(source.url)}" target="_blank" rel="noopener">${E.esc(source.publisher.replace(/\s*\(via Google News\)$/i,""))}</a>`):[];
+      return `<p class="s" data-claim-id="${E.esc(update.claimId)}">${E.esc(update.text)}${cites.length?' <span class="cite-list">'+cites.join(" · ")+"</span>":""}</p>`;
     }
     function citedIn(url){if(!E.safeUrl(url))return [];const out=[];E.briefs.slice(0,1).forEach(b=>{if(E.arr(b.sources).some(s=>s.url===url))out.push(["Daily brief · "+(b.title||b.date),"brief/"+b.date])});E.reports.forEach(r=>{if(E.arr(r.evidence).some(e=>e.url===url))out.push(["Deep dive · "+r.title,"reports/"+r.id])});if(E.scen)E.arr(E.scen.cases).forEach(c=>E.arr(c.signposts).forEach(s=>{if(s.url===url)out.push([`Signpost · ${c.name}: ${s.text}`,"scenarios"])}));E.arr(E.snap?.signals).forEach(s=>{if(s.url===url)out.push(["Signal · "+s.text,"overview"])});E.arr(E.snap?.kpis).forEach(k=>{if(k.url===url)out.push(["Market tape · "+k.label,"overview"])});E.arr(E.score?.countries).forEach(c=>Object.entries(c.src||{}).forEach(([k,u])=>{if(u===url)out.push([`Score rationale · ${c.name} ${E.DN[k]||k}`,"scorecards"])}));return out}
     function storyMeta(item,includeTheatre=true){

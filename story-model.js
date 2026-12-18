@@ -83,9 +83,20 @@
     function storyListHtml(list,empty,tail){
       return list.length?list.map(c=>storyCard(c,"compact",{showOutlet:true,tail:tail?tail(c):""})).join(""):`<li class="empty">${E.esc(empty)}</li>`;
     }
+    const MARKET_RE=/\b(?:brent|crude|oil|opec|barrels?|tankers?|hormuz|shipping|vessel|lng|gas|wheat|grain|gold|rates?|central bank|fed|inflation|stocks?|equit\w*|markets?|sanctions?|exports?|pipeline|refiner\w*|freight|war-?risk|currency|pound|rial|gdp|debt|bonds?|sukuk|ipo|banks?|trade)\b/i;
+    const MARITIME_RE=/\b(?:tanker|vessel|ship\w*|lng|hormuz|strait|port|maritime|sea|gulf of oman|red sea|aden)\b/i;
+    const isMarketStory=r=>{
+      const mk=E.arr(r.impact?.markets);
+      if(!mk.length)return false;
+      return ["Energy","Shipping","Markets"].includes(r.tag)||["hormuz","opec"].includes(r.theatre)||MARKET_RE.test(r.title||"")||mk.some(m=>m.id!=="brent");
+    };
     function renderMarketNews(){
       const panel=E.$("marketNews");if(!panel)return;
-      const list=storiesWhere(r=>E.arr(r.impact?.markets).length>0,5);
+      const list=storiesWhere(isMarketStory,15).sort((a,b)=>{
+        const sa=(Number(a.ranked?.severity)>=3?1:0)+(MARKET_RE.test(a.ranked?.title||"")?1:0);
+        const sb=(Number(b.ranked?.severity)>=3?1:0)+(MARKET_RE.test(b.ranked?.title||"")?1:0);
+        return sb-sa||Date.parse(b.ranked?.last||0)-Date.parse(a.ranked?.last||0);
+      }).slice(0,5);
       panel.hidden=!list.length;
       if(!list.length)return;
       const html=storyListHtml(list,"",c=>`<span class="sc-links">${window.MenaStoryLinks.for(c.ranked).instruments.slice(0,2).map(i=>E.chipLink(i.href,i.label,i.why||"")).join("")}</span>`);
@@ -94,13 +105,14 @@
     function renderScenarioNews(){
       const panel=E.$("scNews");if(!panel)return;
       const set=E.scenSel,want=(window.__scenarioRoute?.indicator||"").toLowerCase();
-      const list=storiesWhere(r=>E.arr(r.impact?.scenarios).some(x=>x.set===set),5,24*14);
+      const validScenChip=(c,x)=>!(x.indicator==="Tankers struck"&&!MARITIME_RE.test(c.ranked?.title||""));
+      const list=storiesWhere(r=>E.arr(r.impact?.scenarios).some(x=>x.set===set&&validScenChip({ranked:r},x)),5,24*14);
       panel.hidden=!list.length;
       if(!list.length)return;
       const th=window.MenaTaxonomy.data.theatres.find(t=>t.scenario===set);
       E.$("scNewsAll").href=th?`#wires?theatre=${th.id}`:"#wires";
       E.$("scNewsAll").textContent=th?`All ${MenaTaxonomy.short(th.id,th.id)} stories`:"All stories";
-      const html=storyListHtml(list,"",c=>`<span class="sc-links">${window.MenaStoryLinks.for(c.ranked).scenarios.filter(x=>x.set===set).slice(0,2).map(x=>E.chipLink(x.href,x.indicator||"Scenario",x.direction==="lower"?"Would lower this indicator":"Would raise this indicator")).join("")}</span>`);
+      const html=storyListHtml(list,"",c=>`<span class="sc-links">${window.MenaStoryLinks.for(c.ranked).scenarios.filter(x=>x.set===set&&validScenChip(c,x)).slice(0,2).map(x=>E.chipLink(x.href,x.indicator||"Scenario",x.direction==="lower"?"Would lower this indicator":"Would raise this indicator")).join("")}</span>`);
       const box=E.$("scNewsList");if(box.innerHTML!==html)box.innerHTML=html;
     }
     function renderTodayLinks(scopeArg){

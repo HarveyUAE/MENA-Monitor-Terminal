@@ -107,7 +107,10 @@
     /* ---------- rail ---------- */
     /* Unread Signal stories per theatre (and in all), by the event theatre the card shows. Signal is the default list, so the
        rail, the storyline headings and the navigation badge count the same stories. */
-    const signalRows = rows => { const SL = window.MenaStorylines; return SL ? SL.signal(rows) : rows; };
+    const signalRows = rows => {
+      const SL = window.MenaStorylines;
+      return SL ? SL.group(SL.signal(rows)).flatMap(g => g.events) : rows;
+    };
     function unreadByTheatre(rows, eventTheatre) {
       const out = { all: 0 };
       for (const c of signalRows(rows)) {
@@ -235,7 +238,7 @@
         const remaining = g.events.filter(event => !leadRows.includes(event));
         if (!remaining.length) return "";
         const rows = slOpen.has(g.storyline.id) ? remaining : remaining.slice(0, SL_SHOWN), rest = remaining.length - rows.length;
-        return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span><span class="mute sl-unread" data-sl-unread="${esc(g.storyline.id)}">${unreadNote(g.events)}</span></li>`
+        return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span><span class="mute sl-unread" data-sl-unread="${esc(g.storyline.id)}">${unreadNote(remaining)}</span></li>`
           + withDivider(rows.map(c => [c, env.card(c, "row")])) + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
       };
       const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${withDivider(leadRows.map(c => [c, env.card(c, "lead")]))}` : "";
@@ -328,7 +331,8 @@
       regionMenu(lastModel.theatreRows, lastModel.eventTheatre);
       if (lastModel.groups) for (const g of lastModel.groups) {
         const el = feed.querySelector(`[data-sl-unread="${CSS.escape(g.storyline.id)}"]`);
-        if (el) el.textContent = unreadNote(g.events);
+        const remaining = lastModel.leadRows ? g.events.filter(event => !lastModel.leadRows.includes(event)) : g.events;
+        if (el) el.textContent = unreadNote(remaining);
       }
       const lead = feed.querySelector('[data-sl-unread="lead"]');
       if (lead && lastModel.leadRows) lead.textContent = unreadNote(lastModel.leadRows);

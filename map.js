@@ -1435,8 +1435,10 @@
     input.addEventListener("blur", () => setTimeout(close, 120));
   }
 
+  let attribPinned = false;
   // ---------- map ----------
   async function initMap() {
+    attribPinned = false;
     await loadLibrary();
     if (!isActive()) return;
     styleDark = isDark();
@@ -1451,6 +1453,11 @@
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
     $("mapHome").hidden = false;
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
+    collapseAttribution();
+    map.on("styledata", collapseAttribution);
+    $("mapCanvas").addEventListener("click", e => {
+      if (e.target.closest(".maplibregl-ctrl-attrib-button")) attribPinned = true;
+    }, {capture: true});
     await new Promise((resolve, reject) => {
       const activeMap = map;
       const timeout = setTimeout(() => reject(Error("Map style unavailable")), 12000);
@@ -1482,6 +1489,8 @@
         if (first) { first = false; return; }
         if (!mapReady) return;
         map.resize();
+        collapseAttribution();
+        requestAnimationFrame(collapseAttribution);
         if (!userMoved && !state.view) fitTo(fitTarget, {animate:false});
       });
       resizeObs.observe(view.querySelector(".map-stage"));
@@ -1490,6 +1499,8 @@
       applyProjection();
       addLayers();
       render();
+      collapseAttribution();
+      requestAnimationFrame(collapseAttribution);
     });
     syncMapTheme();
   }
@@ -1522,6 +1533,7 @@
   document.addEventListener("mena:scheme", syncMapTheme);
   osDark?.addEventListener?.("change", syncMapTheme);
   function collapseAttribution() {
+    if (attribPinned) return;
     const a = $("mapCanvas").querySelector(".maplibregl-ctrl-attrib");
     if (!a) return;
     a.classList.remove("maplibregl-compact-show");

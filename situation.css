@@ -65,7 +65,7 @@ html.watch-active .inner{max-width:1600px}
 @media(min-width:1001px){
   html.watch-active .app{grid-template-columns:176px minmax(0,1fr)}
   html.watch-active .rail{padding:10px 7px}
-  html.watch-active .rail .nav a{min-height:30px;font-size:.84rem;padding:4px 7px}
+  html.watch-active .rail .nav a{min-height:30px;font-size:var(--fs-md,14px);padding:4px 7px}
   html.watch-active .rail .grp{padding:8px 7px 2px}
   html.watch-active .rail .brand{padding:4px 4px 7px}
   html.watch-active .rail .brand span{font-size:.68rem;line-height:1.2}

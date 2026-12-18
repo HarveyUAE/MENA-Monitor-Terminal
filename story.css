@@ -60,7 +60,7 @@ a.rd-pill:is(:hover, :focus-visible), .rd-pill:has(a:is(:hover, :focus-visible))
 
 /* Timeline: oldest first, one rail */
 .rd-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius, 4px); overflow: hidden; }
-.rd-toggle button { border: 0; background: none; color: var(--mute); font: 550 var(--fs-sm) / 1 var(--font-reading); padding: 8px 12px; min-block-size: 36px; cursor: pointer; }
+.rd-toggle button { border: 0; background: none; color: var(--mute); font: 600 var(--fs-sm) / 1 var(--font-reading); padding: 8px 12px; min-block-size: 36px; cursor: pointer; }
 .rd-toggle button[aria-pressed="true"] { background: var(--data); color: var(--onData, #fff); }
 .rd-tl { list-style: none; margin: 8px 0 0; padding: 0; position: relative; }
 .rd-tl-item { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); column-gap: 14px; position: relative; padding: 0 0 14px; }
@@ -82,7 +82,7 @@ a.rd-pill:is(:hover, :focus-visible), .rd-pill:has(a:is(:hover, :focus-visible))
 .rd-tl[data-mode="milestones"] .rd-tl-item[data-ms="0"] { display: none; }
 .rd-tl[data-mode="all"] .rd-tl-more { display: none; }
 .rd-tl-when time { display: block; }
-.rd-tl-when .rd-d { display: block; color: var(--ink); font-weight: 550; }
+.rd-tl-when .rd-d { display: block; color: var(--ink); font-weight: 600; }
 .rd-tl-when .rd-h { display: block; font-family: var(--font-data); font-size: var(--fs-sm); }
 
 /* Who is reporting */
@@ -162,7 +162,7 @@ html.term .story-reader .story-actions .btn.pri { background: var(--data); borde
   display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;
   background:var(--panel);border:1px solid var(--line);margin-bottom:var(--desk-gap);
 }
-.reading-tools :is(input,select) {min-width:0;max-width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:6px 10px;font:500 13px var(--font-reading)}
+.reading-tools :is(input,select) {min-width:0;max-width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:6px 10px;font:500 var(--fs-sm,12px) var(--font-reading)}
 #librarySearch {flex:1 1 250px;max-width:35rem}
 #libraryCount,#researchChecked {color:var(--mute);font-size:12px}
 #briefJump {max-width:22rem}
@@ -172,7 +172,7 @@ html.term #bTitle {max-width:64ch;line-height:1.22}
 html.term #bBody .bl {font:400 14px/1.55 var(--font-reading);max-width:72ch;margin:6px 0 12px;padding:0 12px;border-width:2px}
 html.term #bBody .knum {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 html.term #bBody .knum>div {border-radius:2px;padding:8px 10px;overflow-wrap:anywhere}
-html.term #bBody .knum small {text-transform:none;letter-spacing:0;font:500 13px/1.3 var(--font-reading)}
+html.term #bBody .knum small {text-transform:none;letter-spacing:0;font:500 var(--fs-sm,12px)/1.3 var(--font-reading)}
 html.term #bBody .knum b {font:600 18px/1.35 var(--font-data);margin-block:2px}
 html.term .brief .side>.card {flex:none}
 html.term .brief .side :is(ol,ul) {padding-inline-start:19px}
@@ -185,12 +185,12 @@ html.term #guideLibrary:not([hidden]) {display:flex;flex-direction:column;gap:14
 #guideLibrary section+section {margin:0}
 #guideLibrary .guide-grid {gap:4px}
 #guideLibrary .guide-grid a {padding:8px 10px;gap:3px;border-radius:3px}
-#guideLibrary .guide-grid a span {font-size:13px;line-height:1.35}
+#guideLibrary .guide-grid a span {font-size:var(--fs-sm,12px);line-height:1.35}
 html.term #guideLibrary h2 {font-size:14px;margin:0 0 7px}
 #researchLibrary .filters {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
 #researchPublisher {max-width:100%}
 html.term #rfeed .res-line {padding-block:8px}
-html.term #rfeed .res-line .t {font:550 15px/1.35 var(--font-reading);white-space:normal}
+html.term #rfeed .res-line .t {font:600 var(--fs-md,14px)/1.35 var(--font-reading);white-space:normal}
 html.term #rfeed .res-line:hover {background:var(--panel2)}
 html.term .event-brief .workspace-controls:has(#eventFollowActions:empty):has(#eventBriefCopy[hidden]) {display:none}
 html.term .event-brief .workspace-head {padding:10px 0}
@@ -198,7 +198,7 @@ html.term .event-brief #eventBriefTitle {max-width:54ch}
 html.term .event-paper.story-view {padding:16px 20px}
 html.term .story-view .story-lead {margin-top:10px}
 html.term :is(.story-view,.story-reader) .story-summary {font:400 16px/1.55 var(--font-reading)}
-.summary-origin,.related-summary summary {color:var(--mute);font:500 13px/1.4 var(--font-reading);display:block;margin:6px 0}
+.summary-origin,.related-summary summary {color:var(--mute);font:500 var(--fs-sm,12px)/1.4 var(--font-reading);display:block;margin:6px 0}
 .related-summary summary {display:list-item;cursor:pointer}
 .related-summary[open] .summary-origin {display:none}
 @media(max-width:1000px){

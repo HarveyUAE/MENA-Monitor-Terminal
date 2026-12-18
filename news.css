@@ -5,7 +5,7 @@
 
 /* ---------- header and command bar ---------- */
 html.term [data-view="wires"] .news-head { align-items: center; row-gap: 0; }
-html.term [data-view="wires"] .news-head .wire-status { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; padding: 0; flex: 0 1 auto; }
+html.term [data-view="wires"] .news-head .wire-status { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; padding: 0; flex: 0 1 auto; background: none; border: 0; }
 html.term [data-view="wires"] .news-head .wire-status [data-wire-state]:empty { display: none; }
 html.term [data-view="wires"] .news-head .wire-status [data-wire-state] { color: var(--mute); font-size: 14px; }
 html.term [data-view="wires"] .news-head .wire-details { margin: 0; }

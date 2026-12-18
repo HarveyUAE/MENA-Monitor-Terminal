@@ -219,7 +219,10 @@ def impact(event, members):
         out["geo"] = dict(info["map"])
     markets = []
     for r in rule["markets"]:
-        if r["_text"].search(text) or theatre in (r.get("theatres") or ()):
+        auto_theatre = theatre in (r.get("theatres") or ()) or (
+            r["id"] == "brent" and theatre in {"iran", "redsea"} and event.get("tag") in {"Energy", "Shipping", "Markets"}
+        )
+        if r["_text"].search(text) or auto_theatre:
             markets.append({"id": r["id"], "why": r["why"]})
     out["markets"] = markets[:MAX_MARKETS]
     scenario = info.get("scenario") or ("iran" if event.get("tag") == "Sanctions" and IRAN.search(text) else "")
