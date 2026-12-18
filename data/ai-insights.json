@@ -1,106 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-18T10:03:36Z",
- "expiresAt": "2026-12-18T13:03:36Z",
+ "generatedAt": "2026-12-18T16:29:46Z",
+ "expiresAt": "2026-12-18T19:29:46Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Diplomacy Tested by Southern Lebanon Strikes and Western Talks",
+   "headline": "Stalled US-Iran talks and Israeli warnings on nuclear program",
    "what": {
-    "text": "Anadolu Agency reported Israeli strikes in southern Lebanon, while Al Arabiya English reported France's top diplomat will visit Israel as a new government seeks a thaw.",
+    "text": "Kurdistan24 reported Araghchi rejected serious US talks until Iran's terms are met, while Anadolu Agency said Israel told India's Modi that preventing an Iranian nuclear weapon is its top priority.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "why": {
-    "text": "Continued strikes could jeopardize existing ceasefire arrangements if fighting expands, complicating diplomatic efforts and talks over future foreign military assistance.",
+    "text": "If diplomatic dialogue between Washington and Tehran remains blocked, Israeli focus on Iran's nuclear capabilities could heighten regional security friction.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Subsequent statements regarding the E4-R4 meeting or official announcements outlining conditions for future negotiations.",
     "refs": [
      0,
      1
     ]
-   },
-   "watch": {
-    "text": "The outcome of France's ministerial visit to Israel and Eisenkot's reported meeting with Trump regarding an extension of US military aid.",
-    "refs": [
-     0,
-     2
-    ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Incidents Pressure Oil Markets and Supply Contracts",
+   "headline": "Hormuz tanker incidents lift Brent crude futures",
    "what": {
-    "text": "Splash247 and Gulf Today reported tanker explosions from mines in Hormuz, attributing an escalating maritime campaign to Iran.",
+    "text": "Gulf News reported Iran said four tankers struck mines in Hormuz, while Anadolu Agency noted Middle East tanker attacks pushed Brent futures above $90.",
     "refs": [
-     4,
-     7
+     3,
+     4
     ]
    },
    "why": {
-    "text": "Rising maritime transit risks could disrupt crude flows, with The National reporting higher oil prices and Reuters noting Asian refiners seeking altered Gulf contracts.",
+    "text": "If threats along the Hormuz corridor intensify, regional shipping routes could face elevated maritime insurance rates and disrupted crude flows.",
     "refs": [
-     5,
-     6
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Official statements to the International Maritime Organization following Iranian claims of US maritime emergency radio abuse, alongside shipping transit updates.",
+    "text": "Official incident verification notices or maritime transit advisories regarding navigation safety in the Strait of Hormuz.",
     "refs": [
-     3,
-     7
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/eisenkot-to-seek-extension-of-us-military-aid-to-israel-in-meeting-with-trump-report/4163606",
-   "title": "Eisenkot to seek extension of US military aid to Israel in meeting with Trump: Report",
+   "url": "https://www.kurdistan24.net/en/story/961140/araghchi-no-serious-us-talks-until-irans-conditions-met",
+   "title": "Araghchi: No Serious US Talks Until Iran's Conditions Met",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-18T15:52:24Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86353376/Araghchi-Nothing-positive-can-emerge-from-provocative-E4-R4",
+   "title": "Araghchi: Nothing positive can emerge from provocative E4-R4 meeting",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-18T15:49:13Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-premier-tells-modi-preventing-iran-from-acquiring-nuclear-weapons-is-israel-s-top-priority/4164053",
+   "title": "Israeli premier tells Modi preventing Iran from acquiring nuclear weapons is Israel’s top priority",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-18T09:55:33Z"
+   "publishedAt": "2026-12-18T15:41:10Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-launches-airstrikes-on-3-areas-in-southern-lebanon-in-fresh-ceasefire-violations/4163604",
-   "title": "Israel launches airstrikes on 3 areas in southern Lebanon in fresh ceasefire violations",
+   "url": "https://gulfnews.com/uae/iran-says-4-tankers-hit-mines-in-hormuz-uae-wont-respond-to-insults-todays-key-updates-1.500788988",
+   "title": "Iran says 4 tankers hit mines in Hormuz; UAE won't respond to insults: Today's key updates",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-18T15:23:33Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/economy/brent-futures-top-90-as-middle-east-tanker-attacks-lift-energy-markets/4164031",
+   "title": "Brent futures top $90 as Middle East tanker attacks lift energy markets",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-18T09:54:54Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQemNaQ0FtMmZmc3VfOV9HVFUxSUlub0dJSGRhVTNkbjhiRk1BUDVudVNBS0RxaU5aTFNCbjRpLWt0M0NLRk45M2JKYWNuaUd5N08yaFRMTW52RkRjMzIxTnBkUkxnLTVLRlRHc3oxMk9nZjlJRDY2eTRTN21zREdyQjB1SDZreG9DTGZKNlNFNDM3ekFtUHdyTC02X2ZvQ1JHb2tZbEcxa2wtTnBwWi0zQVJUYUkxZjjSAbwBQVVfeXFMT2lMbE04WjhfU1REaklSbEJsMkVuZlZZbVBWTm9vVDlTbS03LXZ2Uk5HSUdGekVQaGhSV1J5bF8tYmliZXFGUEFORmFmYnlodXlqcm1Qc0ZpLVpxSnVwS3R5cjR6NHF3b0xyMy1GRkVBajNPeUd5MW9kbkNUYXJZV0sza2VaSTJLNHdMMTY0RmVXRnI5cjdyZUphOEVVWVZla2RNZzNGbGEzbmx6c1hQcEtVZzZMcS1SUjNaczM?oc=5",
-   "title": "French top diplomat to visit Israel as new government seeks thaw",
-   "publisher": "Al Arabiya English (via Google News)",
-   "publishedAt": "2026-12-18T09:29:00Z"
-  },
-  {
-   "url": "https://en.mehrnews.com/news/250194/Iran-slams-US-abuse-of-maritime-emergency-radio-IMO",
-   "title": "Iran slams US abuse of maritime emergency radio, IMO",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-18T09:15:03Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV3NjWU4ycW5iQ1lCcnBpX0IwTnJmVWJ0bFRfUjhyRFlFY0RzR3FydXVVdi1MV2FGNkZ1dHhLYzFGU3pXU1BWdENzQzZlUGpJM2pFbEdDT2tVdmVMTjktMHpjVmxCTDI1dEVCRGVVX3I2ZmRwc2J4bTFiNXd6T2NNcnJNX1huWjlkVmltZklfZjU4R3ctQnl0aVdjOA?oc=5",
-   "title": "Four oil tankers explode 'after hitting mines' in Hormuz",
-   "publisher": "Gulf Today (via Google News)",
-   "publishedAt": "2026-12-18T08:57:20Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/",
-   "title": "Oil prices on pace for 5 per cent weekly gain as Iran escalates Hormuz attacks",
-   "publisher": "The National",
-   "publishedAt": "2026-12-18T08:30:55Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRFVsSEs4N1hmS3hrbE02QTJISm8tR2lYX3c3TmpENDEwNkN1b2t6UnFNMm0tMFh0NElXT0RRRU56alVxNjZlNTJPUERuVWpXYzF2RGxaeTdXTXhjVl9aNVFEZVNTSFJmX3NMeTVqT2t1ZVhtWmVrQlhycGhEVGJCb2NVS3dwMjFDckZwSkhBdy1EekJUNFRTcG16TlZJbWU2NXhJVmx3RFI1SGRHZGtIcWdR?oc=5",
-   "title": "EXCLUSIVE: Chinese, Indian refiners seek to loosen terms in Gulf oil contracts",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-18T08:08:14Z"
-  },
-  {
-   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/",
-   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
-   "publisher": "Splash247",
-   "publishedAt": "2026-12-18T08:00:56Z"
+   "publishedAt": "2026-12-18T15:21:29Z"
   }
  ]
 }
