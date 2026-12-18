@@ -1,6 +1,57 @@
 {
- "generated": "2026-12-18T07:16:10Z",
+ "generated": "2026-12-18T07:30:55Z",
  "alerts": [
+  {
+   "key": "70abc5179f",
+   "eventId": "70abc5179f",
+   "title": "Over 400,000 displaced by escalating hostilities in western Yemen: UN",
+   "theatre": "redsea",
+   "tag": "Humanitarian",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-18T07:28:23Z",
+   "updated": "2026-12-18T07:28:23Z",
+   "url": "https://www.aa.com.tr/en/middle-east/over-400-000-displaced-by-escalating-hostilities-in-western-yemen-un/4163398"
+  },
+  {
+   "key": "4db79ae06e",
+   "eventId": "4db79ae06e",
+   "title": "Strait of Hormuz crisis: Indian tanker carrying 15 seafarers targeted in projectile attack",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IN"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-18T07:19:49Z",
+   "updated": "2026-12-18T07:19:49Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQa09ud292cjg0a044Vmt0WWlfZ2FQbWJSaHdVelU2N2JiZkUzdDJkVVdrZl9zbUVNem52WjN2RjJEY3V1SlNBZHBaZ0I2X3lSWEhNT3oxV0hPNlpseE9BQTh5ZEM0OWRUcHBRSElscnpRSzEtVklWY0lhNkQ0WV9tYlVQNjhRM0pGOXdYZndUTFVvN2xJeUswUWx2alhldmZmMWNXdmlxWmFpcjVDRlZIVE1HdmJaeEXSAcwBQVVfeXFMTjRIeTJvY1JNMlpBSHVGTGNObW1GQk9TZWxEUHd0SUYwTTZMM2otN1ZyWXg3VVRWVEdmOUNRTFNkVDZlZEN5YTY4a0JZbU43S1dReDhwazI5ZEpUSUN5UEJsV3J4cjZFdGtMc3pvRm4wejYtU3RLUVpqakpCUTlhRTBLR3d0TzZsaVhITGxhR1hYWC1ab2xuRXFRckZxSHlpekppZXBuU21fWU4wSGNfc0hyUk11d1ZjVTVXNXJTbE9sclQ5SzNfaWF4M0Nf?oc=5"
+  },
+  {
+   "key": "3b7adc77c9",
+   "eventId": "3b7adc77c9",
+   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-18T00:00:00Z",
+   "updated": "2026-12-18T07:17:56Z",
+   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
+  },
   {
    "key": "8a693ea660",
    "eventId": "8a693ea660",
@@ -144,8 +195,8 @@
    "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-report-saudi-strike-on-power-station-in-al-hudaydah-province/4163310"
   },
   {
-   "key": "44fb31aa6a",
-   "eventId": "44fb31aa6a",
+   "key": "eba22f2235",
+   "eventId": "eba22f2235",
    "title": "Iran's Guards say four tankers exploded after hitting mines in Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
@@ -156,29 +207,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-17T12:05:55Z",
+   "first": "2026-12-18T03:34:20Z",
    "updated": "2026-12-18T03:34:20Z",
    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-18-2026"
-  },
-  {
-   "key": "b033afbeb8",
-   "eventId": "9cac3d41b0",
-   "title": "Iran hits at least eight oil tankers in a day, sources say",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "IL",
-    "US",
-    "GB"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-17T15:46:30Z",
-   "updated": "2026-12-18T00:00:00Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iran-hits-least-eight-oil-tankers-day-sources-say"
   },
   {
    "key": "d3398b54e9",
@@ -286,6 +317,26 @@
    "first": "2026-12-17T18:40:44Z",
    "updated": "2026-12-17T18:40:44Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-reports-multiple-unknown-projectile-debris-uaes-fujairah-anchorage"
+  },
+  {
+   "key": "b033afbeb8",
+   "eventId": "9cac3d41b0",
+   "title": "Iran hits at least eight oil tankers in a day, sources say",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "IL",
+    "US",
+    "GB"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-17T15:46:30Z",
+   "updated": "2026-12-17T18:40:11Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-hits-least-eight-oil-tankers-day-sources-say"
   },
   {
    "key": "5ab7bdf31f",
@@ -415,26 +466,6 @@
    "first": "2026-12-17T12:41:58Z",
    "updated": "2026-12-17T15:35:22Z",
    "url": "https://english.aawsat.com/node/5353854"
-  },
-  {
-   "key": "dbde4673e2",
-   "eventId": "dbde4673e2",
-   "title": "Arab League Condemns Israeli Occupation Forces' Shelling of UN Site in Southern Syria",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY",
-    "AE",
-    "LB"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-16T21:00:29Z",
-   "updated": "2026-12-17T15:22:08Z",
-   "url": "https://english.aawsat.com/node/5353845"
   },
   {
    "key": "a49501cbd0",
