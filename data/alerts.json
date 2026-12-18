@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-18T08:30:51Z",
+ "generated": "2026-12-18T08:45:44Z",
  "alerts": [
+  {
+   "key": "a4ba1360aa",
+   "eventId": "aaf5af5e89",
+   "title": "Middle East latest: Oil prices set for 5% weekly rise after Iran strikes on vessels",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T15:16:51Z",
+   "updated": "2026-12-18T08:30:55Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/18/live-us-iran-war-strikes-tankers-basra-uae-fujairah-hormuz/"
+  },
+  {
+   "key": "3b7adc77c9",
+   "eventId": "3b7adc77c9",
+   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-18T00:00:00Z",
+   "updated": "2026-12-18T08:00:56Z",
+   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
+  },
   {
    "key": "00066367a2",
    "eventId": "00066367a2",
@@ -76,21 +111,25 @@
    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-18-2026"
   },
   {
-   "key": "3b7adc77c9",
-   "eventId": "3b7adc77c9",
-   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "bc9794dfb9",
+   "eventId": "7f8a5062f6",
+   "title": "UN envoys demand Israeli withdrawal from Syria after peacekeepers killed",
+   "theatre": "levant",
+   "tag": "Conflict",
    "countries": [
-    "IR"
+    "IL",
+    "SY",
+    "FR",
+    "LB",
+    "RU"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T00:00:00Z",
-   "updated": "2026-12-18T07:45:24Z",
-   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
+   "label": "",
+   "first": "2026-12-17T15:31:02Z",
+   "updated": "2026-12-18T07:49:13Z",
+   "url": "https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed?traffic_source=rss"
   },
   {
    "key": "840ddeb66e",
@@ -145,23 +184,6 @@
    "url": "https://gulfnews.com/world/asia/india/indian-crew-safe-after-singapore-tanker-attack-in-strait-of-hormuz-1.500788311"
   },
   {
-   "key": "12ce9da922",
-   "eventId": "12ce9da922",
-   "title": "Thousands Protest in Tunisia Against Worsening Economic Conditions",
-   "theatre": "maghreb",
-   "tag": "Markets",
-   "countries": [
-    "TN"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-18T06:37:38Z",
-   "updated": "2026-12-18T06:37:38Z",
-   "url": "https://english.aawsat.com/node/5354042"
-  },
-  {
    "key": "08e6ada5a1",
    "eventId": "08e6ada5a1",
    "title": "Central Bank of Egypt keeps interest rates unchanged in final meeting of 2026",
@@ -194,24 +216,6 @@
    "first": "2026-12-18T06:15:15Z",
    "updated": "2026-12-18T06:15:15Z",
    "url": "https://www.hurriyetdailynews.com/at-least-217-women-killed-in-turkiye-this-year-despite-reported-drop-ministry-230692"
-  },
-  {
-   "key": "a4ba1360aa",
-   "eventId": "aaf5af5e89",
-   "title": "Middle East latest: Oil prices set for 5% weekly rise after Iran strikes on vessels",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-17T15:16:51Z",
-   "updated": "2026-12-18T05:50:00Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/18/live-us-iran-war-strikes-tankers-basra-uae-fujairah-hormuz/"
   },
   {
    "key": "617b0bcd82",
@@ -376,22 +380,23 @@
    "url": "https://english.aawsat.com/node/5353770"
   },
   {
-   "key": "f2f5e89450",
-   "eventId": "f2f5e89450",
-   "title": "How Iran Uses Billions in Gold to Evade U.S. Sanctions",
+   "key": "d43e38b434",
+   "eventId": "d43e38b434",
+   "title": "Iran says no negotiations ongoing with US, attacks Gulf tankers",
    "theatre": "iran",
-   "tag": "Sanctions",
+   "tag": "Shipping",
    "countries": [
     "IR",
-    "US"
+    "US",
+    "YE"
    ],
-   "severity": 3,
+   "severity": 4,
    "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-17T17:13:15Z",
-   "updated": "2026-12-17T17:17:26Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXd0dWlWWjV5YnZLRU9HY1JTRzhOLUlUR1V4VWlLQ1JhUzZZUk5VMTNCcnl4eXB6c1F1b2VYQ3pYQ0loMGdoVjBmSHlVemh3TlhBcmNYbkZQSzNrdU5lRGZORS1kLVJ1UHFZcjFnQUtVRG9obUUwOV9zYm5BNWh6WTBHNlRjaXF3S1VZUmdQYUtFelJKa1BVVjN3SDQxUQ?oc=5"
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T17:52:34Z",
+   "updated": "2026-12-17T17:52:34Z",
+   "url": "https://www.newarab.com/news/iran-says-no-negotiations-ongoing-us-attacks-gulf-tankers"
   },
   {
    "key": "2058e702ad",
@@ -467,26 +472,6 @@
    "first": "2026-12-17T16:18:59Z",
    "updated": "2026-12-17T16:18:59Z",
    "url": "https://gulfnews.com/world/mena/uae-residents-update-tanker-attacks-iran-warning-and-economic-impact-of-middle-east-conflict-1.500787780"
-  },
-  {
-   "key": "dbde4673e2",
-   "eventId": "dbde4673e2",
-   "title": "Arab League Condemns Israeli Occupation Forces' Shelling of UN Site in Southern Syria",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY",
-    "AE",
-    "LB"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-16T21:00:29Z",
-   "updated": "2026-12-17T15:22:08Z",
-   "url": "https://english.aawsat.com/node/5353845"
   },
   {
    "key": "a49501cbd0",
