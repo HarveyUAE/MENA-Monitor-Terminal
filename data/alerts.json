@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-18T05:30:54Z",
+ "generated": "2026-12-18T05:45:52Z",
  "alerts": [
+  {
+   "key": "6174e112ab",
+   "eventId": "6174e112ab",
+   "title": "Yemen: Fearing Drone Strikes, Houthi Leaders Vanish from the Streets of Sana’a",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-18T05:41:44Z",
+   "updated": "2026-12-18T05:41:44Z",
+   "url": "https://yemenonline.info/special-reports/14890"
+  },
+  {
+   "key": "43a7b35db0",
+   "eventId": "43a7b35db0",
+   "title": "US threatens to sanction three African states for Iran ties",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-18T03:49:39Z",
+   "updated": "2026-12-18T05:40:16Z",
+   "url": "https://en.mehrnews.com/news/250190/US-threatens-to-sanction-three-African-states-for-Iran-ties"
+  },
   {
    "key": "4a59747966",
    "eventId": "57d90c683e",
@@ -245,8 +280,7 @@
     "SY",
     "IL",
     "LB",
-    "AE",
-    "SA"
+    "AE"
    ],
    "severity": 3,
    "phase": "sustained",
@@ -329,22 +363,22 @@
    "url": "https://www.newarab.com/news/iran-says-no-negotiations-ongoing-us-attacks-gulf-tankers"
   },
   {
-   "key": "f2f5e89450",
-   "eventId": "ee1cd29ab9",
-   "title": "How Iran Uses Billions in Gold to Evade U.S. Sanctions",
-   "theatre": "iran",
-   "tag": "Sanctions",
+   "key": "2058e702ad",
+   "eventId": "2058e702ad",
+   "title": "UKMTO reclassifies Fujairah incident as an attack",
+   "theatre": "hormuz",
+   "tag": "Conflict",
    "countries": [
-    "IR",
-    "US"
+    "AE",
+    "GB"
    ],
-   "severity": 3,
+   "severity": 4,
    "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-17T17:13:15Z",
-   "updated": "2026-12-17T17:17:26Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXd0dWlWWjV5YnZLRU9HY1JTRzhOLUlUR1V4VWlLQ1JhUzZZUk5VMTNCcnl4eXB6c1F1b2VYQ3pYQ0loMGdoVjBmSHlVemh3TlhBcmNYbkZQSzNrdU5lRGZORS1kLVJ1UHFZcjFnQUtVRG9obUUwOV9zYm5BNWh6WTBHNlRjaXF3S1VZUmdQYUtFelJKa1BVVjN3SDQxUQ?oc=5"
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-17T17:15:45Z",
+   "updated": "2026-12-17T17:15:45Z",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8tSmFwQjBOWUk2WGlSX0R5aHdmMW5TVlBnZ3NfQm9LUWRfbTJCRUV3SlZzOU1fZDVIYjNWZlVDOEE4bVB0Z2lPcFRVWWNJU1l2Z1E?oc=5"
   },
   {
    "key": "47e49f0b35",
@@ -509,44 +543,6 @@
    "first": "2026-12-17T11:34:00Z",
    "updated": "2026-12-17T12:59:52Z",
    "url": "https://english.pnn.ps/news/48421"
-  },
-  {
-   "key": "756c180011",
-   "eventId": "da39a2a7e8",
-   "title": "Saudi Arabia says Houthi attack on Jazan power plant caused no casualties",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-17T01:44:01Z",
-   "updated": "2026-12-17T01:44:01Z",
-   "url": "https://www.jpost.com/middle-east/article-918474"
-  },
-  {
-   "key": "96ccff5d05",
-   "eventId": "96ccff5d05",
-   "title": "Tankers Struck Off Iraq and Near Hormuz as Iran Accelerates Attacks",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "AE",
-    "IQ",
-    "SA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-16T17:45:36Z",
-   "updated": "2026-12-16T18:35:49Z",
-   "url": "https://maritime-executive.com/article/tankers-struck-off-iraq-and-near-hormuz-as-iran-accelerates-attacks"
   }
  ]
 }
