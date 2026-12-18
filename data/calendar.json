@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-18T18:15:38Z",
+  "checkedAt": "2026-12-18T22:22:43Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-18T18:15:38Z",
+      "checkedAt": "2026-12-18T22:22:43Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
       "status": "ok",
-      "checkedAt": "2026-12-18T18:15:38Z",
+      "checkedAt": "2026-12-18T22:22:43Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-18T18:15:38Z",
+      "checkedAt": "2026-12-18T22:22:43Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -411,6 +411,17 @@
       "relevance": "high"
     },
     {
+      "id": "tcmb-rates-2027-07",
+      "date": "2027-07-22",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
       "id": "fed-2027-07",
       "date": "2027-07-28",
       "title": "Federal Reserve rate decision",
@@ -433,6 +444,17 @@
       "relevance": "high"
     },
     {
+      "id": "tcmb-inflation-2027-08",
+      "date": "2027-08-12",
+      "title": "Turkey central bank Inflation Report",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "The bank updates its inflation outlook and policy assumptions.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
       "id": "fed-2027-09",
       "date": "2027-09-15",
       "title": "Federal Reserve rate decision",
@@ -452,6 +474,28 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2027-09",
+      "date": "2027-09-16",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2027-10",
+      "date": "2027-10-21",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
       "relevance": "high"
     },
     {
@@ -485,6 +529,94 @@
       "theatre": "gulf",
       "context": "The UAE, Saudi, Qatari and Bahraini central banks usually announce matching moves within hours of the Fed, late evening or overnight Gulf time, and Oman usually follows. Kuwait pegs to a basket and decides separately.",
       "status": "tentative",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-inflation-2027-11",
+      "date": "2027-11-18",
+      "title": "Turkey central bank Inflation Report",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "The bank updates its inflation outlook and policy assumptions.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "tcmb-rates-2027-12",
+      "date": "2027-12-16",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2028-01",
+      "date": "2028-01-20",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-inflation-2028-02",
+      "date": "2028-02-10",
+      "title": "Turkey central bank Inflation Report",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "The bank updates its inflation outlook and policy assumptions.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "tcmb-rates-2028-03",
+      "date": "2028-03-16",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-rates-2028-04",
+      "date": "2028-04-27",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
+      "relevance": "high"
+    },
+    {
+      "id": "tcmb-inflation-2028-05",
+      "date": "2028-05-18",
+      "title": "Turkey central bank Inflation Report",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "The bank updates its inflation outlook and policy assumptions.",
+      "status": "scheduled",
+      "relevance": "medium"
+    },
+    {
+      "id": "tcmb-rates-2028-06",
+      "date": "2028-06-15",
+      "title": "Turkey central bank rate decision",
+      "source": "Central Bank of the Republic of Türkiye",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar",
+      "theatre": "turkey",
+      "context": "Policy rates affect lira financing costs and demand for local-currency assets.",
+      "status": "scheduled",
       "relevance": "high"
     }
   ]
