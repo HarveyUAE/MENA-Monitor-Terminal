@@ -1,87 +1,46 @@
 {
  "version": 1,
- "generatedAt": "2026-12-18T16:29:46Z",
- "expiresAt": "2026-12-18T19:29:46Z",
+ "generatedAt": "2026-12-18T20:48:33Z",
+ "expiresAt": "2026-12-18T23:48:33Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "watch": {
-   "headline": "Stalled US-Iran talks and Israeli warnings on nuclear program",
+  "markets": {
+   "headline": "Strait of Hormuz Tanker Mine Incident and Regional Attacks",
    "what": {
-    "text": "Kurdistan24 reported Araghchi rejected serious US talks until Iran's terms are met, while Anadolu Agency said Israel told India's Modi that preventing an Iranian nuclear weapon is its top priority.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "why": {
-    "text": "If diplomatic dialogue between Washington and Tehran remains blocked, Israeli focus on Iran's nuclear capabilities could heighten regional security friction.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Subsequent statements regarding the E4-R4 meeting or official announcements outlining conditions for future negotiations.",
+    "text": "An oil tanker caught fire after striking a naval mine east of Hormuz, Anadolu Agency cited Iran's navy as saying, while The New Arab reported increased tanker attacks.",
     "refs": [
      0,
      1
     ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz tanker incidents lift Brent crude futures",
-   "what": {
-    "text": "Gulf News reported Iran said four tankers struck mines in Hormuz, while Anadolu Agency noted Middle East tanker attacks pushed Brent futures above $90.",
-    "refs": [
-     3,
-     4
-    ]
    },
    "why": {
-    "text": "If threats along the Hormuz corridor intensify, regional shipping routes could face elevated maritime insurance rates and disrupted crude flows.",
+    "text": "If mine strikes and tanker attacks escalate along Gulf transit passages, commercial shipping security and crude transit flows through Hormuz could face disruption.",
     "refs": [
-     3,
-     4
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Official incident verification notices or maritime transit advisories regarding navigation safety in the Strait of Hormuz.",
+    "text": "Further maritime security advisories or regional naval statements on vessel safety east of Hormuz could signal the extent of navigation risks.",
     "refs": [
-     3
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.kurdistan24.net/en/story/961140/araghchi-no-serious-us-talks-until-irans-conditions-met",
-   "title": "Araghchi: No Serious US Talks Until Iran's Conditions Met",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-18T15:52:24Z"
-  },
-  {
-   "url": "https://en.irna.ir/news/86353376/Araghchi-Nothing-positive-can-emerge-from-provocative-E4-R4",
-   "title": "Araghchi: Nothing positive can emerge from provocative E4-R4 meeting",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-18T15:49:13Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-premier-tells-modi-preventing-iran-from-acquiring-nuclear-weapons-is-israel-s-top-priority/4164053",
-   "title": "Israeli premier tells Modi preventing Iran from acquiring nuclear weapons is Israel’s top priority",
+   "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-striking-naval-mine-east-of-strait-of-hormuz-iranian-navy/4164230",
+   "title": "Oil tanker catches fire after striking naval mine east of Strait of Hormuz: Iranian navy",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-18T15:41:10Z"
+   "publishedAt": "2026-12-18T19:56:45Z"
   },
   {
-   "url": "https://gulfnews.com/uae/iran-says-4-tankers-hit-mines-in-hormuz-uae-wont-respond-to-insults-todays-key-updates-1.500788988",
-   "title": "Iran says 4 tankers hit mines in Hormuz; UAE won't respond to insults: Today's key updates",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-18T15:23:33Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/economy/brent-futures-top-90-as-middle-east-tanker-attacks-lift-energy-markets/4164031",
-   "title": "Brent futures top $90 as Middle East tanker attacks lift energy markets",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-18T15:21:29Z"
+   "url": "https://www.newarab.com/news/houthis-target-saudi-energy-sites-iran-steps-tanker-attacks",
+   "title": "Houthis target Saudi energy sites; Iran steps up tanker attacks",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-18T17:45:41Z"
   }
  ]
 }
