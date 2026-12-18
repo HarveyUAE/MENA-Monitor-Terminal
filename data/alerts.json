@@ -1,10 +1,27 @@
 {
- "generated": "2026-12-18T19:38:19Z",
+ "generated": "2026-12-18T19:46:12Z",
  "alerts": [
   {
-   "key": "47e49f0b35",
-   "eventId": "47e49f0b35",
-   "title": "Saudi-led coalition says Houthi attacked electricity station in Jazan",
+   "key": "a5f21083e3",
+   "eventId": "a5f21083e3",
+   "title": "Oil Targeted in the Houthi Ports of Salif and Ras Isa",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-18T19:25:06Z",
+   "updated": "2026-12-18T19:25:06Z",
+   "url": "https://maritime-executive.com/article/oil-targeted-in-the-houthi-ports-of-salif-and-ras-isa"
+  },
+  {
+   "key": "8c16429292",
+   "eventId": "8c16429292",
+   "title": "Houthis attack electricity distribution station in Saudi Arabia’s Jazan: Coalition",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -12,12 +29,12 @@
     "YE"
    ],
    "severity": 4,
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-17T17:10:27Z",
+   "first": "2026-12-18T19:00:00Z",
    "updated": "2026-12-18T19:15:54Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-18-2026"
+   "url": "https://www.aa.com.tr/en/middle-east/houthis-attack-electricity-distribution-station-in-saudi-arabia-s-jazan-coalition/4164216"
   },
   {
    "key": "bcab2c17de",
@@ -52,9 +69,9 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/18-12-sv-nepal-protests-israel-un-peacekeepers-killed-syria?traffic_source=rss"
   },
   {
-   "key": "d1a385016a",
+   "key": "eba22f2235",
    "eventId": "eba22f2235",
-   "title": "US issues Iran-related sanctions and general license",
+   "title": "US issues Iran-related sanctions targeting petroleum and petrochemical products trade",
    "theatre": "iran",
    "tag": "Sanctions",
    "countries": [
@@ -65,9 +82,9 @@
    "phase": "sustained",
    "reason": "material",
    "label": "Sanctions",
-   "first": "2026-12-18T17:00:55Z",
+   "first": "2026-12-18T03:34:20Z",
    "updated": "2026-12-18T18:36:59Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVEptTjlOQW1hNGloU0JSMmRuaXVSbVU3aS1Xam9jeXdBM013VTNqTDcydE1zYnVvb1NVZ0M4UExYNWlPcTlnQXVfUUJqdF9rQkFWOVZSLU43Yl9MLWxSRHhJd01kbW10SjZ2ZkRyS1lTZS1ORTAzQ1hjSnVvdDJvd25QTkdkX2dBOW54Unp0RHZlRjdRREJsMUxtMjBPZG8?oc=5"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-18-2026"
   },
   {
    "key": "b5c3252313",
@@ -100,7 +117,7 @@
     "YE"
    ],
    "severity": 4,
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-18T17:45:41Z",
@@ -245,6 +262,24 @@
    "first": "2026-12-17T17:52:34Z",
    "updated": "2026-12-18T14:13:32Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/18/live-us-iran-war-strikes-tankers-basra-uae-fujairah-hormuz/"
+  },
+  {
+   "key": "47e49f0b35",
+   "eventId": "47e49f0b35",
+   "title": "Saudi-led coalition says it intercepted two Houthi drones targeting Riyadh region",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-17T17:10:27Z",
+   "updated": "2026-12-18T14:06:19Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-two-houthi-drones-targeting-0"
   },
   {
    "key": "35cf1b7928",
@@ -477,24 +512,6 @@
    "url": "https://www.hurriyetdailynews.com/at-least-217-women-killed-in-turkiye-this-year-despite-reported-drop-ministry-230692"
   },
   {
-   "key": "d3398b54e9",
-   "eventId": "d3398b54e9",
-   "title": "Saudi says shot down two Houthi missiles targeting kingdom",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-17T23:53:13Z",
-   "updated": "2026-12-17T23:53:13Z",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOa3RwSDVBbF94OFlPUXpjWHByUWRMZi1IYng0OUxBaVhLWlRzTm4wODliNFg4b1hNRVRCVjhJZm1GdVpZcnEyU3VrcF9sWG1lNS1FQjZJa1hmY3ltY0MzYzJ5UzY3UVlMZWxuem1LaXZGaXN2OHgtczVsa3lUMEdEU3pqRVFUSXprdXYtdEJwRk5VVkZXMk9IZkh3?oc=5"
-  },
-  {
    "key": "1ea2f337f7",
    "eventId": "1ea2f337f7",
    "title": "Tanker hit by unidentified projectile off Djibouti — 7 missing as ship remains on fire",
@@ -512,23 +529,6 @@
    "first": "2026-12-17T23:33:46Z",
    "updated": "2026-12-17T23:33:46Z",
    "url": "https://gulfnews.com/world/americas/tanker-hit-by-unidentified-projectile-off-djibouti-7-missing-as-ship-remains-on-fire-1.500787999"
-  },
-  {
-   "key": "5ab7bdf31f",
-   "eventId": "5ab7bdf31f",
-   "title": "Iran Says Two Tankers Hit Mines during Oil Transfers as Part of New Hormuz Management Phase",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-17T11:47:24Z",
-   "updated": "2026-12-17T11:47:24Z",
-   "url": "https://english.aawsat.com/node/5353770"
   }
  ]
 }
