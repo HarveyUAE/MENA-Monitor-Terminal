@@ -392,7 +392,7 @@ else {
 /* ---- News performance budget (Phase 7) ----
    1. A repaint of a full page of stories (up to 60 cards, Everything) stays within 35 ms when warm (median of 24 repaints after two warm-up toggles; 20 ms measured, the
       brief's target is 16 ms, see Future work in docs/NEWS-REVAMP.md). news-view.js logs each repaint's duration in window.menaPerf.render.
-   2. The first story card is in the DOM within 4.5 s of navigation at 390 px with the CPU throttled 4x (about 2.7 s measured here; the
+   2. The first story card is in the DOM within 4.5 s of navigation at 390 px with the CPU throttled 4x, median of three cold loads (about 2.7 s measured here; the
       brief's target of 1.5 s on a mid phone is not met, see Future work). Both limits guard against regressions on a slow runner. */
 {
   const ctx = await makeContext();
@@ -401,6 +401,8 @@ else {
   /* Two warm-up toggles are discarded, then 12 more give 24 timed repaints. A median of 24 moves far less from one run to
      the next than the median of 8 did, so the guard reflects the code rather than a busy moment on the runner. */
   for (let i = 0; i < 2; i++) { await page.click('[data-triage="signal"]'); await page.click('[data-triage="all"]'); }
+  const early = await page.evaluate(() => (window.menaPerf?.render || []).map(r => `${r.ms.toFixed(0)}/${r.cards}`));
+  console.log(`INFO performance: News repaints from load through warm-up (ms/cards): ${early.join(" ")}`);
   await page.evaluate(() => { if (window.menaPerf) window.menaPerf.render.length = 0; });
   for (let i = 0; i < 12; i++) { await page.click('[data-triage="signal"]'); await page.click('[data-triage="all"]'); }
   const runs = await page.evaluate(() => (window.menaPerf?.render || []).filter(r => r.cards >= 20).map(r => r.ms));
@@ -411,15 +413,21 @@ else {
   await page.close(); await ctx.close();
 }
 {
-  const ctx = await makeContext({ vp: { width: 390, height: 844 }, mobile: true });
-  const page = await ctx.newPage();
-  await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await page.addInitScript(() => { window.__first = 0; new MutationObserver(() => { if (!window.__first && document.querySelector('#feed > .sc')) window.__first = performance.now(); }).observe(document, { childList: true, subtree: true }); });
-  await page.goto(BASE + '#wires', { waitUntil: 'load' });
-  await page.locator('#feed > .sc').first().waitFor({ timeout: 20000 });
-  const first = await page.evaluate(() => window.__first);
-  check(first > 0 && first <= 4500, `performance: first News story on screen after ${Math.round(first)} ms at 4x CPU throttle (limit 4500 ms, target 1500 ms)`);
-  await page.close(); await ctx.close();
+  /* Three cold loads, each in a fresh context, and the median of the three: one slow moment on the runner no longer decides it. */
+  const times = [];
+  for (let run = 0; run < 3; run++) {
+    const ctx = await makeContext({ vp: { width: 390, height: 844 }, mobile: true });
+    const page = await ctx.newPage();
+    await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await page.addInitScript(() => { window.__first = 0; new MutationObserver(() => { if (!window.__first && document.querySelector('#feed > .sc')) window.__first = performance.now(); }).observe(document, { childList: true, subtree: true }); });
+    await page.goto(BASE + '#wires', { waitUntil: 'load' });
+    await page.locator('#feed > .sc').first().waitFor({ timeout: 20000 });
+    times.push(await page.evaluate(() => window.__first));
+    await page.close(); await ctx.close();
+  }
+  const first = [...times].sort((a, b) => a - b)[1];
+  console.log(`INFO performance: first News story at 4x CPU throttle over 3 cold loads: ${times.map(t => Math.round(t)).join(", ")} ms`);
+  check(times.every(t => t > 0) && first <= 4500, `performance: first News story on screen after ${Math.round(first)} ms (median of 3 cold loads) at 4x CPU throttle (limit 4500 ms, target 1500 ms)`);
 }
 
 await browser.close();
