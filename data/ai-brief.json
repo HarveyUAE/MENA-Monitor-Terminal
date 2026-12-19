@@ -1,35 +1,30 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-18T16:29:46Z",
+ "generatedAt": "2026-12-19T00:53:54Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "leadRefs": [
    0,
-   1,
-   4
+   3
   ],
   "title": "Daily brief",
-  "bottomLine": "AP News and Gulf News reported that a Saudi-linked tanker remained ablaze off Djibouti following a projectile attack that left seven crew members missing. Al-Monitor reported that foreign ministers from eight nations will meet in Berlin on Friday to discuss security for threatened shipping routes.",
-  "onePara": "AP News and Gulf News reported that a Saudi-linked tanker remained ablaze off Djibouti following a projectile attack that left seven crew members missing. Al-Monitor reported that foreign ministers from eight nations will meet in Berlin on Friday to discuss security for threatened shipping routes.",
+  "bottomLine": "A Saudi-linked oil tanker remained afloat but on fire off the coast of Djibouti. The Saudi-led coalition intercepted and destroyed two Houthi drones directed at Riyadh.",
+  "onePara": "A Saudi-linked oil tanker remained afloat but on fire off the coast of Djibouti. The Saudi-led coalition intercepted and destroyed two Houthi drones directed at Riyadh.",
   "keyJudgments": [
    {
-    "t": "A US-Iran armed stalemate remains roughly an even chance at 46% through February 2027, though renewed full-scale war is unlikely at 38% despite expanding tanker strikes.",
+    "t": "An armed stalemate between the United States and Iran remains the most likely trajectory at 46%, as diplomatic channels continue despite active maritime hostility.",
     "conf": "moderate"
    },
    {
-    "t": "Iran is almost certainly going to maintain maritime pressure against regional shipping routes to force negotiations over the blockade.",
-    "conf": "high"
-   },
-   {
-    "t": "A negotiated de-escalation is very unlikely at 16% in the near term given Tehran's preconditions for formal talks.",
+    "t": "Iran is very likely to continue targeting commercial tankers in the Strait of Hormuz and offshore Fujairah to pressure regional states and counter shipping blockades.",
     "conf": "moderate"
    },
    {
-    "t": "Houthi cross-border missile and drone operations against Saudi territory are very likely to persist under contained attrition at 48%.",
+    "t": "Houthi cross-border drone and missile strikes against Saudi energy and utility infrastructure are likely to persist.",
     "conf": "moderate"
    }
   ],
@@ -38,95 +33,53 @@
     "h": "Shipping and energy",
     "points": [
      {
-      "t": "AP News and Gulf News reported that a Saudi-linked tanker remained ablaze off Djibouti following a projectile attack that left seven crew members missing.",
+      "t": "A Saudi-linked oil tanker remained afloat but on fire off the coast of Djibouti.",
       "s": [
-       0,
-       1
+       0
       ]
      },
      {
-      "t": "Times of Oman reported that Shipping Minister Sonowal confirmed all 15 Indian seafarers aboard an attacked tanker in the Strait of Hormuz were safe.",
+      "t": "European Union naval forces boarded the sanctioned tanker MD Miranda in the Gulf of Aden, confirming it was operating without nationality.",
       "s": [
+       1,
        2
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Regional conflict and security",
+    "points": [
      {
-      "t": "Bloomberg reported that war insurance costs for Hormuz transits climbed following the latest wave of attacks on vessels.",
+      "t": "The Saudi-led coalition intercepted and destroyed two Houthi drones directed at Riyadh.",
       "s": [
        3
       ]
      }
     ]
-   },
-   {
-    "h": "Diplomacy and governance",
-    "points": [
-     {
-      "t": "Al-Monitor reported that foreign ministers from eight nations will meet in Berlin on Friday to discuss security for threatened shipping routes.",
-      "s": [
-       4
-      ]
-     },
-     {
-      "t": "Reuters and Asharq Al-Awsat reported that the Trump-led Board of Peace signed an agreement with Egypt to train a new police force for Gaza.",
-      "s": [
-       5,
-       6
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Regional security and conflict",
-    "points": [
-     {
-      "t": "Yemen Online and Jordan Times reported that the Saudi-led coalition intercepted two Houthi drones targeting Riyadh and two missiles targeting the kingdom.",
-      "s": [
-       7,
-       8
-      ]
-     },
-     {
-      "t": "Arab News reported that the Yemeni army registered heavy fighting and Houthi attacks against civilians in Taiz.",
-      "s": [
-       9
-      ]
-     }
-    ]
    }
   ],
-  "gulf": [
-   {
-    "channel": "security",
-    "t": "Saudi urban and economic infrastructure could face recurrent strikes from Houthi drone and ballistic missile salvos.",
-    "s": [
-     10,
-     7,
-     8
-    ]
-   }
-  ],
+  "gulf": [],
   "implications": {
    "investors": [
-    "Elevated war risk insurance premiums and recurring vessel strikes could increase operational costs for regional tanker operations.",
-    "Regional equity markets face continued volatility, following declines in UAE bourses tied to maritime disruptions."
+    "Escalating war insurance premiums and persistent tanker mining risks will increase freight and operational costs for crude moving out of the Persian Gulf.",
+    "Gulf equity markets face sustained downward pressure as maritime and infrastructure strikes expand."
    ],
    "policy": [
-    "Western and regional partners face mounting pressure to establish multilateral escort arrangements as shipping lanes face disruption.",
-    "Diplomatic mediation remains constrained until Washington and Tehran reach common ground on preconditions for formal engagement."
+    "Saudi Arabia requires heightened air defense readiness around Riyadh and critical energy assets in Jazan and the Eastern Province.",
+    "Enforcement actions by EU and partner navies against stateless and sanctioned vessels in the Gulf of Aden are set to increase friction along key corridors."
    ]
   },
   "watch": [
-   "Outcomes and joint maritime proposals from the eight-nation foreign ministers' meeting in Berlin.",
-   "Reports of additional naval mining activity or tanker boardings in the Strait of Hormuz.",
-   "Search and rescue operations or damage assessments for the burning tanker off Djibouti.",
-   "Further Houthi cross-border drone or missile launches directed at Saudi commercial centers.",
-   "Operational movements around Iraqi energy facilities following the weapons haul near Baghdad."
+   "Further mining incidents or vessel boardings in the Strait of Hormuz and offshore Fujairah.",
+   "Subsequent Houthi drone or missile strikes against Saudi Arabian energy or municipal infrastructure.",
+   "The operational status and salvage efforts regarding the tanker on fire off Djibouti.",
+   "US official response to Iranian maritime escalations and tanker strikes.",
+   "Public updates from Qatari mediators regarding US-Iran discussions."
   ],
   "questions": [
-   "Will the eight nations meeting in Berlin deploy additional maritime security assets to protect commercial shipping?",
-   "Did the projectile attack on the tanker off Djibouti originate from Houthi positions in Yemen?",
-   "Will Kataib Hezbollah's withdrawal from Jurf al-Sakhar reduce attacks on central Iraqi security sites?"
+   "Will international naval forces implement coordinated escort corridors through the Strait of Hormuz in response to mine warfare?",
+   "How will the latest US petroleum sanctions affect the continuity of Qatari-led diplomatic mediation with Iran?"
   ],
   "sources": [
    {
@@ -134,44 +87,16 @@
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTEJUbFBvQVdab2wwdmJhVnNMQVA2bzNHSnN5SUptbTNOX1lrNGdnMFFNVGNlQVNtejc3THBGLUlKUXQtRERCUUdYSmdiVjN5YkFXaHczTWpySkpleEh6LURCVEdPc1QtYmV1TEZZQmJfa0xsWlJsdHgyVmY2QlpKcHBlQldGWVU2TkxHMGQwdUhqWDg4?oc=5"
    },
    {
-    "t": "Gulf News: Tanker hit by unidentified projectile off Djibouti — 7 missing as ship remains on fire",
-    "url": "https://gulfnews.com/world/americas/tanker-hit-by-unidentified-projectile-off-djibouti-7-missing-as-ship-remains-on-fire-1.500787999"
+    "t": "gCaptain: EU Naval Forces Board Second Sanctioned Tanker in Gulf of Aden",
+    "url": "https://gcaptain.com/eu-naval-forces-board-second-sanctioned-tanker-in-gulf-of-aden/"
    },
    {
-    "t": "Times of Oman (via Google News): All 15 Indian seafarers safe after oil tanker targeted in Strait of Hormuz attack: Shipping Minister Sonowal",
-    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjFuY1VwcXZQcjluWGRWaVFmMHFLd3VHMlFwTnZFenctVFI2aXplUDBXYWFMdE5TZk9tazFZSmhod2dNWVRGWWcyWnZZT1I1RWwxRUJTVUlidDBKbjhZUEZaTWhHZVN6MnR5Njhyb1g2RzJXWHpGOFRCcVh4QWx5Tkg1bkJhQUF1WkVKTDBvS3BDTkRTOFJjLS16aXpyU2pUeFpoSDZKV1FKclBaMUp4V3BTLVRuckExMWJULUQ0NzM3T1dCbm5tWUxBQ0JseXBtYVg2eWlIbHNKdTN2OHQ4?oc=5"
-   },
-   {
-    "t": "Bloomberg: Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-18/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks"
-   },
-   {
-    "t": "Al-Monitor: Eight nations discuss shipping security in Berlin",
-    "url": "https://www.al-monitor.com/originals/2026/12/eight-nations-discuss-shipping-security-berlin"
-   },
-   {
-    "t": "Reuters (via Google News): Trump's Board of Peace signs Egypt deal to train new Gaza police force",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUjNidVRpWnlZV2RaVThzcmNjZHdsaFZveVJ4cDN5ME5vQ1p6aWh2bHcySTBQSjVFWklaX3RZMkdUZi16eEcxVUJweVBYdW1XYVIxLXhyd1VvYzFVWE5GOE1JZ1pXeGZGTmV0ZE5oSUt1ZzhwanluZ0J2dXV2c0pNNTBGamJUWXJyLU4zdXJZYlQ1Q3p1MlEzSE5melZ0ZHRJZWpmZjVfRzRQQkVaTTJWYlplR3ZvZw?oc=5"
-   },
-   {
-    "t": "Asharq Al-Awsat: Trump-led 'Board of Peace' Says Egypt to Help Train Gaza Police",
-    "url": "https://english.aawsat.com/node/5354055"
+    "t": "Maritime Executive: EU Forces Board Tanker in Gulf of Aden for Flag Verification",
+    "url": "https://maritime-executive.com/article/eu-forces-board-tanker-in-gulf-of-aden-for-flag-verification"
    },
    {
     "t": "Yemen Online: Saudi-Led Coalition Intercepts, Destroys Two Houthi Drones Targeting Riyadh",
     "url": "https://yemenonline.info/gulf-news/14893"
-   },
-   {
-    "t": "Jordan Times (via Google News): Saudi says shot down two Houthi missiles targeting kingdom",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOa3RwSDVBbF94OFlPUXpjWHByUWRMZi1IYng0OUxBaVhLWlRzTm4wODliNFg4b1hNRVRCVjhJZm1GdVpZcnEyU3VrcF9sWG1lNS1FQjZJa1hmY3ltY0MzYzJ5UzY3UVlMZWxuem1LaXZGaXN2OHgtczVsa3lUMEdEU3pqRVFUSXprdXYtdEJwRk5VVkZXMk9IZkh3?oc=5"
-   },
-   {
-    "t": "Arab News (via Google News): Yemeni army reports heavy fighting and Houthi attacks on civilians in Taiz",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeWpOa3pUZHZKdjlacG1aendORmd4M1U2eWFWZXI0eWY5T3N1RkZZVVZGLUNENC1XZDh3Ny00Z2RXYmZSTWtVbkNmb2FVd2RsWWtRYnRibm53T0c2ZURjQXFhTnVNc1QteU5PVkt5YXN0MFZCNnQxX2VXdnhsa3FIYWJ1a2JnQTFJcmsyS2xaSnZPekR3akQ3d195UTUwZUpXTENIVFVIY1hrWkxHYkJVVDZqYkZEMTd2cEtV?oc=5"
-   },
-   {
-    "t": "Zawya (via Google News): Saudi economy reckons with impact of war as Houthis attack landmark towers",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQS1FQ19meXpuTmY5dGxzbkE2U3dCZlNJUU9rdnRuMW9oVTdwYVE0dl9yYzYtWEZBd3dTR2pSWk15VFU1azlXMzdvZThNanNNSkp3SG5HbE9NRTV4NlN4Z05MUFJYeVhNSUdPWGdSR1JkNXFKMVJfeG5BandYM3JiU1ZhMUFqZVNkTWhjWTJCeXlESDU1SjZNcHdVRWtqaExZcG9vUV9QNkRkZ21EQ1ZvRVdJLXN6dw?oc=5"
    }
   ]
  },
