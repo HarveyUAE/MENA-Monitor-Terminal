@@ -96,9 +96,9 @@ for (const width of [1440, 390]) {
     assert.ok(await page.evaluate(() => !!document.activeElement?.closest("#wireRegions")), "g t focuses the theatre rail");
   }
   await key("g"); await key("s");
-  await page.waitForFunction(() => location.hash.includes("triage=saved"));
+  await page.waitForFunction(() => location.hash.startsWith("#wires/saved"));
   await page.goBack();
-  await page.waitForFunction(() => !location.hash.includes("triage=saved"));
+  await page.waitForFunction(() => !location.hash.startsWith("#wires/saved"));
   await page.waitForSelector("#feed > .sc");
   await key("j"); await key("k"); // a story is selected again for the reader checks below
   assert.equal(await current().count(), 1);
