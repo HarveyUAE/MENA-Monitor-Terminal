@@ -1,23 +1,42 @@
 {
- "generated": "2026-12-19T16:45:45Z",
+ "generated": "2026-12-19T17:01:04Z",
  "alerts": [
   {
-   "key": "771926697b",
-   "eventId": "771926697b",
-   "title": "Iraq Lures Exxon, Chevron With Oil Riches as OPEC Relations Sour",
-   "theatre": "iraq",
-   "tag": "Energy",
+   "key": "58c32d1bb8",
+   "eventId": "58c32d1bb8",
+   "title": "Ships in Hormuz hit by strikes, not mines: sources, AFP analysis",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "IQ",
-    "US"
+    "IR",
+    "GB"
    ],
-   "severity": 2,
-   "phase": "developing",
-   "reason": "developing",
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-19T00:00:00Z",
+   "updated": "2026-12-19T16:52:34Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis"
+  },
+  {
+   "key": "2e60650162",
+   "eventId": "2e60650162",
+   "title": "‘Palestinian prisoners’ protest Israel’s death penalty law outside embassy",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "GB",
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-19T14:56:56Z",
-   "updated": "2026-12-19T16:05:45Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with-oil-riches-as-opec-relations-sour"
+   "first": "2026-12-19T16:46:55Z",
+   "updated": "2026-12-19T16:46:55Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/palestinian-prisoners-protest-israels-death-penalty-law-outside-embassy?traffic_source=rss"
   },
   {
    "key": "7ac72d302f",
@@ -192,7 +211,7 @@
     "YE"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-19T14:51:20Z",
@@ -252,24 +271,6 @@
    "first": "2026-12-19T12:54:21Z",
    "updated": "2026-12-19T12:54:21Z",
    "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report"
-  },
-  {
-   "key": "58c32d1bb8",
-   "eventId": "58c32d1bb8",
-   "title": "Ships in Hormuz hit by strikes, not mines: sources, AFP analysis",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "GB"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-19T00:00:00Z",
-   "updated": "2026-12-19T12:39:57Z",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNDJ1MEhKazZZaFhPUkgtSVpZSktSb3gwc2VSa0t0ZlZ0Q0lQT2FjaTJRQllsbU80cmJrTlhKM1d2MEpkcFJjNkdtbm9BWXNTQktPMTJBWlUyc2NXTGhQUnBxTmRuU2ZJMGRKOHNEQkpuOHN1VWJsbEhySkttTmlpUTFVQUc?oc=5"
   },
   {
    "key": "9a1025b1b2",
@@ -418,24 +419,6 @@
    "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
   },
   {
-   "key": "a880955efd",
-   "eventId": "2b8ac1656b",
-   "title": "4 tankers on fire in Strait of Hormuz after explosions: Iran state media",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "OM"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T10:22:07Z",
-   "updated": "2026-12-19T03:27:24Z",
-   "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-19-2026"
-  },
-  {
    "key": "3f034f2c24",
    "eventId": "3f034f2c24",
    "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
@@ -537,6 +520,24 @@
    "first": "2026-12-18T16:34:26Z",
    "updated": "2026-12-18T16:34:26Z",
    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQemFrQ3RKSU45eEFRSGp2YkRCaUtYdmJlbllRS3ZLQWhCdUNqTUh3TDZxQW9mNlRVbE1WaEpPUW0tcjNCWWhXVmVEM2otY2JKQTRnV0VGZlkxeXkwY0lKUzE5eUd4aExvS0NWbzFsRTh2bS1uYjlLN3ptekhsNzF4S1ljT1drTndJaWNGZ0x5clEyNXFkMzZvU3l2cU5KOWstRUFjWUJ6cGF4R1pDbVQwUUVtS0NMMGctMk1SMG1JcTRDNjdZWm5jcGh0dkllalE?oc=5"
+  },
+  {
+   "key": "a880955efd",
+   "eventId": "2b8ac1656b",
+   "title": "Iran Says Four Oil Tankers Exploded After Hitting Mines in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-18T10:22:07Z",
+   "updated": "2026-12-18T15:37:05Z",
+   "url": "https://www.kurdistan24.net/en/story/961078/iran-says-four-oil-tankers-exploded-after-hitting-mines-in-strait-of-hormuz"
   }
  ]
 }
