@@ -1,46 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-18T20:48:33Z",
- "expiresAt": "2026-12-18T23:48:33Z",
+ "generatedAt": "2026-12-19T06:58:56Z",
+ "expiresAt": "2026-12-19T09:58:56Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "markets": {
-   "headline": "Strait of Hormuz Tanker Mine Incident and Regional Attacks",
+  "watch": {
+   "headline": "US Approves Israel Arms Deal as Long-Term Gaza Deployment Pledged",
    "what": {
-    "text": "An oil tanker caught fire after striking a naval mine east of Hormuz, Anadolu Agency cited Iran's navy as saying, while The New Arab reported increased tanker attacks.",
+    "text": "Kurdistan24 cited a US senator reporting approval of $6 billion in arms sales to Israel, while The Jerusalem Post reported PM Eisenkot pledged long-term troop deployment until Gaza is demilitarized.",
     "refs": [
      0,
-     1
+     4
     ]
    },
    "why": {
-    "text": "If mine strikes and tanker attacks escalate along Gulf transit passages, commercial shipping security and crude transit flows through Hormuz could face disruption.",
+    "text": "Sustained US arms supplies alongside an extended military footprint could heighten regional tensions and increase the risk of wider clashes across regional fronts.",
     "refs": [
      0,
-     1
+     4
     ]
    },
    "watch": {
-    "text": "Further maritime security advisories or regional naval statements on vessel safety east of Hormuz could signal the extent of navigation risks.",
+    "text": "Official announcements regarding Israeli force deployments in Gaza or formal diplomatic responses to the US arms package.",
     "refs": [
      0,
-     1
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker Blasts East of Hormuz Heighten Maritime Supply Risks",
+   "what": {
+    "text": "Mehr News reported a second non-compliant oil tanker blasted east of the Hormuz Strait, while CNN reported Iran is widening attacks beyond the waterway, threatening to choke oil supplies.",
+    "refs": [
+     1,
+     2
+    ]
+   },
+   "why": {
+    "text": "If attacks and naval mining outside the Strait of Hormuz escalate, commercial shipping risk premiums could rise and regional oil export flows may face disruptions.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Subsequent maritime security alerts regarding vessel incidents or official announcements on navigation conditions east of Hormuz.",
+    "refs": [
+     1,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-striking-naval-mine-east-of-strait-of-hormuz-iranian-navy/4164230",
-   "title": "Oil tanker catches fire after striking naval mine east of Strait of Hormuz: Iranian navy",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-18T19:56:45Z"
+   "url": "https://www.kurdistan24.net/en/story/961214/us-approves-6-billion-in-arms-sales-to-israel-senator-says",
+   "title": "U.S. Approves $6 Billion in Arms Sales to Israel, Senator Says",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-19T06:35:14Z"
   },
   {
-   "url": "https://www.newarab.com/news/houthis-target-saudi-energy-sites-iran-steps-tanker-attacks",
-   "title": "Houthis target Saudi energy sites; Iran steps up tanker attacks",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-18T17:45:41Z"
+   "url": "https://en.mehrnews.com/news/250208/2nd-non-compliant-otanker-explodes-in-east-of-Hormuz-Strait",
+   "title": "2nd non-compliant oil tanker blasts in east of Hormuz Strait",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-19T06:14:48Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmNNdEJmV1VhTzFBTjNhSS1GOVdCcmdiV0V6OTF1S3ZFZUE1UWw0ZGs1Ulk2dWxzOGp3Zi10X3ZLNzhoMzNDTTZLdXBXamV3UWVXcldxQW9ESl9TSUxMOUp3eWtFaTIxTmR5UmJjMmhQWEpRRzFBY1ZDejh4MG93X2ZtVFVva0drY0wzU3dxMnJNVUhDWnc?oc=5",
+   "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+   "publisher": "CNN (via Google News)",
+   "publishedAt": "2026-12-19T05:01:21Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/number-mines-equals-number-fish-iran-releases-video-hormuz-mines",
+   "title": "'Number of mines equals the number of fish': Iran releases video of Hormuz mines",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-19T05:00:56Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oMXF6R25JZDlYc3Q5VTYtQTJyM29ZWVlYSlRzRlRmc0pleGFFNFFFYktldmx0Y3k3X0htZHVYNnlmd0hWa3BUdDJBLWlBMDd3eXY3amE5VFdNQ0xCTVlhbzNQc1cwYjlRUnF6WGN3?oc=5",
+   "title": "PM Gadi Eisenkot vows long-term IDF deployment until Gaza is demilitarized",
+   "publisher": "The Jerusalem Post (via Google News)",
+   "publishedAt": "2026-12-19T04:44:33Z"
   }
  ]
 }

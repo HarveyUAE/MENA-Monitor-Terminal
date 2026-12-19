@@ -1,7 +1,7 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-19T00:53:54Z",
+ "generatedAt": "2026-12-19T06:58:56Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
@@ -9,51 +9,91 @@
   "date": "2026-12-19",
   "leadRefs": [
    0,
-   3
+   1,
+   6,
+   7
   ],
   "title": "Daily brief",
-  "bottomLine": "A Saudi-linked oil tanker remained afloat but on fire off the coast of Djibouti. The Saudi-led coalition intercepted and destroyed two Houthi drones directed at Riyadh.",
-  "onePara": "A Saudi-linked oil tanker remained afloat but on fire off the coast of Djibouti. The Saudi-led coalition intercepted and destroyed two Houthi drones directed at Riyadh.",
+  "bottomLine": "The cost of insuring tankers carrying oil cargoes from the Persian Gulf is climbing further as Iran expands strikes against commercial shipping. Yemen's Houthis claimed they launched attacks against energy sites and power stations across Saudi Arabia, including targets in Riyadh, Jazan, and the Eastern Province.",
+  "onePara": "The cost of insuring tankers carrying oil cargoes from the Persian Gulf is climbing further as Iran expands strikes against commercial shipping. Yemen's Houthis claimed they launched attacks against energy sites and power stations across Saudi Arabia, including targets in Riyadh, Jazan, and the Eastern Province.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the United States and Iran remains the most likely trajectory at 46%, as diplomatic channels continue despite active maritime hostility.",
+    "t": "An armed stalemate between the United States and Iran remains at a 46% probability, as expanded maritime attacks test naval protection without triggering direct ground conflict.",
     "conf": "moderate"
    },
    {
-    "t": "Iran is very likely to continue targeting commercial tankers in the Strait of Hormuz and offshore Fujairah to pressure regional states and counter shipping blockades.",
-    "conf": "moderate"
+    "t": "Iran is very likely to continue widening maritime attacks beyond Hormuz into offshore Fujairah to pressure regional energy transport.",
+    "conf": "high"
    },
    {
-    "t": "Houthi cross-border drone and missile strikes against Saudi energy and utility infrastructure are likely to persist.",
+    "t": "Houthi cross-border drone and projectile attacks against Saudi power and energy infrastructure are very likely to persist in the near term.",
+    "conf": "high"
+   },
+   {
+    "t": "A Red Sea export crisis carries a 40% probability as commercial tankers continue to sustain strikes off Djibouti and the Gulf of Aden.",
     "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Shipping and energy",
+    "h": "Maritime Attacks and Energy Transport",
     "points": [
      {
-      "t": "A Saudi-linked oil tanker remained afloat but on fire off the coast of Djibouti.",
+      "t": "The cost of insuring tankers carrying oil cargoes from the Persian Gulf is climbing further as Iran expands strikes against commercial shipping.",
       "s": [
-       0
+       0,
+       1
       ]
      },
      {
-      "t": "European Union naval forces boarded the sanctioned tanker MD Miranda in the Gulf of Aden, confirming it was operating without nationality.",
+      "t": "Iran has widened its maritime targets beyond Hormuz to waters offshore Fujairah, hitting vessels carrying diverse commercial cargoes.",
       "s": [
-       1,
-       2
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "t": "A Saudi-linked oil tanker remained afloat but on fire off Djibouti following an attack.",
+      "s": [
+       5
       ]
      }
     ]
    },
    {
-    "h": "Regional conflict and security",
+    "h": "Houthi Operations Against Saudi Infrastructure",
     "points": [
      {
-      "t": "The Saudi-led coalition intercepted and destroyed two Houthi drones directed at Riyadh.",
+      "t": "Yemen's Houthis claimed they launched attacks against energy sites and power stations across Saudi Arabia, including targets in Riyadh, Jazan, and the Eastern Province.",
       "s": [
-       3
+       6,
+       7
+      ]
+     },
+     {
+      "t": "A projectile hit a Saudi power distribution station in Jazan, igniting a fire in a transformer, marking the second strike on a power facility in the region within three days.",
+      "s": [
+       8,
+       9
+      ]
+     },
+     {
+      "t": "The Saudi-led coalition reported intercepting and destroying two Houthi drones directed at Riyadh.",
+      "s": [
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Sanctions and Regional Security",
+    "points": [
+     {
+      "t": "European Union naval forces under Operation Atalanta boarded the sanctioned tanker MD Miranda in the Gulf of Aden, confirming it was operating without nationality.",
+      "s": [
+       11,
+       12
       ]
      }
     ]
@@ -62,29 +102,69 @@
   "gulf": [],
   "implications": {
    "investors": [
-    "Escalating war insurance premiums and persistent tanker mining risks will increase freight and operational costs for crude moving out of the Persian Gulf.",
-    "Gulf equity markets face sustained downward pressure as maritime and infrastructure strikes expand."
+    "Persian Gulf crude liftings face higher war risk insurance premiums and potential transit delays.",
+    "Global crude benchmarks face upward price pressure stemming from repeated vessel strikes and refinery targeting."
    ],
    "policy": [
-    "Saudi Arabia requires heightened air defense readiness around Riyadh and critical energy assets in Jazan and the Eastern Province.",
-    "Enforcement actions by EU and partner navies against stateless and sanctioned vessels in the Gulf of Aden are set to increase friction along key corridors."
+    "Washington is maintaining secondary sanctions pressure on Iranian energy networks alongside US naval deployments in Hormuz.",
+    "European naval missions are enforcing vessel flag inspections to counter unsanctioned maritime traffic in the Gulf of Aden."
    ]
   },
   "watch": [
-   "Further mining incidents or vessel boardings in the Strait of Hormuz and offshore Fujairah.",
-   "Subsequent Houthi drone or missile strikes against Saudi Arabian energy or municipal infrastructure.",
-   "The operational status and salvage efforts regarding the tanker on fire off Djibouti.",
-   "US official response to Iranian maritime escalations and tanker strikes.",
-   "Public updates from Qatari mediators regarding US-Iran discussions."
+   "Further IRGC naval mining claims or verified vessel detonations in the Strait of Hormuz.",
+   "Operational assessments of damage to Saudi power stations and refineries following claimed Houthi strikes.",
+   "US carrier strike group movements and air patrol posture around the Hormuz chokepoint.",
+   "Enforcement actions by EU Operation Atalanta forces against flagless tankers in the Gulf of Aden.",
+   "Discussions and outcomes from the planned Trump-Eisenkot meeting regarding regional military aid and Gaza."
   ],
   "questions": [
-   "Will international naval forces implement coordinated escort corridors through the Strait of Hormuz in response to mine warfare?",
-   "How will the latest US petroleum sanctions affect the continuity of Qatari-led diplomatic mediation with Iran?"
+   "Are the reported tanker explosions in Hormuz resulting from newly laid IRGC minefields or remote projectile attacks?",
+   "Will Saudi Arabia activate additional air defense batteries around Jazan and Eastern Province energy facilities in response to recurrent Houthi strikes?"
   ],
   "sources": [
    {
+    "t": "gCaptain: Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+    "url": "https://gcaptain.com/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks/"
+   },
+   {
+    "t": "Bloomberg: Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-18/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks"
+   },
+   {
+    "t": "MEES (via Google News): Iran Escalates Tanker Attacks Offshore Fujairah",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQemFrQ3RKSU45eEFRSGp2YkRCaUtYdmJlbllRS3ZLQWhCdUNqTUh3TDZxQW9mNlRVbE1WaEpPUW0tcjNCWWhXVmVEM2otY2JKQTRnV0VGZlkxeXkwY0lKUzE5eUd4aExvS0NWbzFsRTh2bS1uYjlLN3ptekhsNzF4S1ljT1drTndJaWNGZ0x5clEyNXFkMzZvU3l2cU5KOWstRUFjWUJ6cGF4R1pDbVQwUUVtS0NMMGctMk1SMG1JcTRDNjdZWm5jcGh0dkllalE?oc=5"
+   },
+   {
+    "t": "CNN (via Google News): Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmNNdEJmV1VhTzFBTjNhSS1GOVdCcmdiV0V6OTF1S3ZFZUE1UWw0ZGs1Ulk2dWxzOGp3Zi10X3ZLNzhoMzNDTTZLdXBXamV3UWVXcldxQW9ESl9TSUxMOUp3eWtFaTIxTmR5UmJjMmhQWEpRRzFBY1ZDejh4MG93X2ZtVFVva0drY0wzU3dxMnJNVUhDWnc?oc=5"
+   },
+   {
+    "t": "The Wall Street Journal (via Google News): Iran Widens Strikes to Hit Vessels Carrying Everything From Gas to Goats",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOEs0TTNQNzhpZVlHeDA3UUptdzMyVkFUbmxJWHNPTmJwQUFreVh2VEVoV0FzaVE2ckhWUGRqcHBYd0dfcXJJMlBEb09YT2V6clpLQVlTREw5NjB6RTI2Y25HTVNvOEp4eEdLSWdBMnFjNlItLTV5dkh1UUQzaWQwZ2wweFowTWFSQ0RPbV9IN3VyRVlfMnlSQXJ5WnRadzZTUW10UC01R1JmR0ZpbVdTYVZNR21PNUtYZ1Nn?oc=5"
+   },
+   {
     "t": "AP News (via Google News): Saudi-linked oil tanker still afloat but on fire off Djibouti, maritime monitor says",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTEJUbFBvQVdab2wwdmJhVnNMQVA2bzNHSnN5SUptbTNOX1lrNGdnMFFNVGNlQVNtejc3THBGLUlKUXQtRERCUUdYSmdiVjN5YkFXaHczTWpySkpleEh6LURCVEdPc1QtYmV1TEZZQmJfa0xsWlJsdHgyVmY2QlpKcHBlQldGWVU2TkxHMGQwdUhqWDg4?oc=5"
+   },
+   {
+    "t": "The New Arab: Yemen's Houthis say they targeted energy facilities across Saudi",
+    "url": "https://www.newarab.com/news/yemens-houthis-say-they-targeted-energy-facilities-across-saudi"
+   },
+   {
+    "t": "OilPrice: Houthis Claim Attacks on Two Saudi Oil Refineries",
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html"
+   },
+   {
+    "t": "Arab News (via Google News): Houthis attack second power facility in space of 3 days in Saudi Arabia’s Jazan region",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObXZ6UTQyN2lDakFILTFwdk1mcV9aY196VzEzYkFNX2xpTF9HMXFQMVJfZ3VOdHJEZ2ZBaC04cWgwazhFWldBUGRuWWtpQnI3WlZQdnU2b3N0eGV5WGpWNkphLXNtdnJGTHZKV3BIZko2MmtpSXRxc2YtamlMQmkwdGxzTkJBcWhxaG0yLVo5cU1iaVRBRVlHTFp2VU84ZjFjNHVHR3ItZDBVNEpLdW1fRU1paVFMWVRNdXAyZFFpZEx2emI5TlZOQklFOA?oc=5"
+   },
+   {
+    "t": "Khaleej Times: Fire breaks out in transformer at Saudi power distribution station hit by projectile",
+    "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-19-2026"
+   },
+   {
+    "t": "Yemen Online: Saudi-Led Coalition Intercepts, Destroys Two Houthi Drones Targeting Riyadh",
+    "url": "https://yemenonline.info/gulf-news/14893"
    },
    {
     "t": "gCaptain: EU Naval Forces Board Second Sanctioned Tanker in Gulf of Aden",
@@ -93,10 +173,6 @@
    {
     "t": "Maritime Executive: EU Forces Board Tanker in Gulf of Aden for Flag Verification",
     "url": "https://maritime-executive.com/article/eu-forces-board-tanker-in-gulf-of-aden-for-flag-verification"
-   },
-   {
-    "t": "Yemen Online: Saudi-Led Coalition Intercepts, Destroys Two Houthi Drones Targeting Riyadh",
-    "url": "https://yemenonline.info/gulf-news/14893"
    }
   ]
  },
