@@ -13,6 +13,12 @@ from fetch_feeds import held_news_urls, mentions_held, news_url_allowed  # noqa:
 MAIN_PATH = "data/desk.json"
 HISTORY_PATH = "data/level-history.json"
 HISTORY_DAYS = 180
+# Every visitor downloads desk.json, so it carries only the newest briefs. Older editions move to a separate
+# archive that the page loads only when a reader opens the Brief view.
+BRIEF_ARCHIVE_PATH = "data/briefs-archive.json"
+BRIEFS_KEPT = 3
+BRIEF_ARCHIVE_DAYS = 120
+DESK_SIZE_WARN_BYTES = 650_000
 
 
 def _parse_ts(val):
@@ -231,6 +237,44 @@ def report_review_dates(doc, now=None):
         print(f"{prefix}{title} assessment date: {value or 'unavailable'}")
 
 
+def archive_old_briefs(doc, holds=None, path=BRIEF_ARCHIVE_PATH, keep=BRIEFS_KEPT, now=None):
+    """Keep the newest briefs in the desk and move older editions to the brief archive.
+
+    The archive keeps editions for BRIEF_ARCHIVE_DAYS, newest first, and never repeats an edition the desk still
+    carries. A brief that cites a held URL is dropped from the archive just as it is from the desk. Returns the
+    number of editions moved out of the desk.
+    """
+    now = now or datetime.now(timezone.utc)
+    cols = _cols(doc)
+    rows = sorted(_rows(cols.get("briefs")), key=lambda row: row[0], reverse=True)
+    recent, older = rows[:keep], rows[keep:]
+    try:
+        with open(path, encoding="utf8") as source:
+            previous = _rows(json.load(source).get("briefs"))
+    except (OSError, ValueError, AttributeError):
+        previous = []
+    archive = dict(previous)
+    archive.update(older)  # the desk's copy of an edition is the freshest one
+    kept = {key for key, _ in recent}
+    cutoff = (now - timedelta(days=BRIEF_ARCHIVE_DAYS)).date().isoformat()
+    archived = sorted(([key, row] for key, row in archive.items()
+                       if key not in kept and key >= cutoff and not mentions_held([key, row], holds or set())),
+                      key=lambda row: row[0], reverse=True)
+    if archived != previous or (archived and not os.path.exists(path)):
+        write_json(path, {"version": 1, "briefs": archived}, separators=(",", ":"), newline=False)
+    if isinstance(cols.get("briefs"), list):
+        cols["briefs"] = recent
+    return len(older)
+
+
+def warn_if_heavy(path=MAIN_PATH, limit=DESK_SIZE_WARN_BYTES):
+    size = os.path.getsize(path) if os.path.exists(path) else 0
+    if size > limit:
+        print(f"::warning::data/desk.json is {size:,} bytes, above the {limit:,} byte budget. "
+              "Every visitor downloads it; trim the largest collection.")
+    return size
+
+
 def enforce_holds_on_main(holds):
     """Apply the holds to the already published desk, so a hold takes effect even when no candidate arrives."""
     if not holds or not os.path.exists(MAIN_PATH):
@@ -238,6 +282,8 @@ def enforce_holds_on_main(holds):
     with open(MAIN_PATH, encoding="utf8") as source:
         cur = json.load(source)
     removed = apply_holds(cur, holds) if isinstance(cur, dict) else 0
+    if isinstance(cur, dict):
+        archive_old_briefs(cur, holds)
     if removed:
         write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)
         print(f"Held URLs: removed {removed} row(s) from data/desk.json.")
@@ -267,8 +313,10 @@ def main():
         return 0
     if not os.path.exists(MAIN_PATH):
         apply_holds(cand, holds)
+        archive_old_briefs(cand, holds)
         write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)
         print("Initialized data/desk.json from candidate.")
+        warn_if_heavy()
         return 0
 
     with open(MAIN_PATH, encoding="utf8") as source:
@@ -277,16 +325,21 @@ def main():
         cur = {}
     merged = merge_desk(cur, cand)
     apply_holds(merged, holds)
+    moved_briefs = archive_old_briefs(merged, holds)
     moved = stamp_level_changes(cur, merged)
     report_review_dates(merged)
     record_level_history(merged)
     if merged == cur:
         print("Candidate contains no newer publishable analysis; keeping main.")
+        warn_if_heavy()
         return 0
+    if moved_briefs:
+        print(f"Moved {moved_briefs} older brief(s) to {BRIEF_ARCHIVE_PATH}.")
     if moved:
         print(f"Theatre level changes recorded: {moved}.")
     write_json(MAIN_PATH, merged, separators=(",", ":"), newline=False)
     print(f"Synced analysis from candidate ({_latest_ts(cand).isoformat()}).")
+    warn_if_heavy()
     return 0
 
 
