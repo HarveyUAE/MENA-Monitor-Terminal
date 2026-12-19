@@ -390,7 +390,7 @@ else {
 }
 
 /* ---- News performance budget (Phase 7) ----
-   1. A repaint of a full page of stories (up to 60 cards, Everything) stays within 35 ms when warm (median of 8 repaints; 20 ms measured, the
+   1. A repaint of a full page of stories (up to 60 cards, Everything) stays within 35 ms when warm (median of 24 repaints after two warm-up toggles; 20 ms measured, the
       brief's target is 16 ms, see Future work in docs/NEWS-REVAMP.md). news-view.js logs each repaint's duration in window.menaPerf.render.
    2. The first story card is in the DOM within 4.5 s of navigation at 390 px with the CPU throttled 4x (about 2.7 s measured here; the
       brief's target of 1.5 s on a mid phone is not met, see Future work). Both limits guard against regressions on a slow runner. */
@@ -398,10 +398,16 @@ else {
   const ctx = await makeContext();
   const { page } = await open(ctx, '#wires?triage=all', { wait: '#feed .sc' });
   await page.waitForTimeout(800);
-  for (let i = 0; i < 4; i++) { await page.click('[data-triage="signal"]'); await page.click('[data-triage="all"]'); }
-  const runs = await page.evaluate(() => (window.menaPerf?.render || []).filter(r => r.cards >= 20).map(r => r.ms).slice(-8));
-  const median = [...runs].sort((a, b) => a - b)[Math.floor(runs.length / 2)];
-  check(runs.length >= 4 && median <= 35, `performance: News repaint median ${median?.toFixed(1)} ms over ${runs.length} repaints (limit 35 ms, target 16 ms)`);
+  /* Two warm-up toggles are discarded, then 12 more give 24 timed repaints. A median of 24 moves far less from one run to
+     the next than the median of 8 did, so the guard reflects the code rather than a busy moment on the runner. */
+  for (let i = 0; i < 2; i++) { await page.click('[data-triage="signal"]'); await page.click('[data-triage="all"]'); }
+  await page.evaluate(() => { if (window.menaPerf) window.menaPerf.render.length = 0; });
+  for (let i = 0; i < 12; i++) { await page.click('[data-triage="signal"]'); await page.click('[data-triage="all"]'); }
+  const runs = await page.evaluate(() => (window.menaPerf?.render || []).filter(r => r.cards >= 20).map(r => r.ms));
+  const sorted = [...runs].sort((a, b) => a - b);
+  const median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+  console.log(`INFO performance: News repaint over ${runs.length} repaints: min ${sorted[0]?.toFixed(1)} ms, median ${median?.toFixed(1)} ms, max ${sorted.at(-1)?.toFixed(1)} ms`);
+  check(runs.length >= 12 && median <= 35, `performance: News repaint median ${median?.toFixed(1)} ms over ${runs.length} repaints (limit 35 ms, target 16 ms)`);
   await page.close(); await ctx.close();
 }
 {

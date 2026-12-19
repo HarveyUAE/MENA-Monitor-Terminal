@@ -33,9 +33,13 @@ try {
   await page.route("**/data/feed.json", route => route.fulfill({json:legacyFeed}));
   await page.route("**/data/desk.json", route => deskDown ? route.fulfill({status:503}) : route.fulfill({json:desk}));
   await page.route("**/data/ai-brief.json", route => draftDown ? route.fulfill({status:503}) : route.fulfill({json:draft}));
+  const archivedEdition = {date:"2026-01-05", title:"Archived briefing fixture", bottomLine:"An older edition kept outside desk.json."};
+  let archiveRequests = 0;
+  await page.route("**/data/briefs-archive.json", route => { archiveRequests++; route.fulfill({json:{version:1, briefs:[[archivedEdition.date, archivedEdition]]}}); });
 
   await page.goto(new URL("#scenarios", base).href);
   await page.locator("#ledger th").nth(1).waitFor({state:"attached"});
+  assert.equal(archiveRequests, 0, "the brief archive is not downloaded before the Brief view opens");
   assert.equal(await page.locator("#ledger th").nth(1).textContent(), scenarios.iran.cases[0].name);
   await page.locator("#scPick [data-scs=redsea]").click();
   assert.equal(await page.locator("#ledger th").nth(1).textContent(), scenarios.redsea.cases[0].name);
@@ -49,6 +53,11 @@ try {
   // The hash changes before the archived briefing renders, so wait for the title to change rather than read it at once.
   await page.waitForFunction(title => document.getElementById("bTitle")?.textContent !== title, original.brief.title, {timeout:10000}).catch(() => {});
   assert.notEqual(await page.locator("#bTitle").textContent(), original.brief.title);
+  // Editions older than the desk's few come from the brief archive, fetched once when the Brief view opens.
+  await page.evaluate(date => { location.hash = "brief/" + date; }, archivedEdition.date);
+  await page.getByRole("heading",{name:archivedEdition.title,exact:true}).waitFor();
+  assert.ok(await page.locator(`#bArch a[href="#brief/${archivedEdition.date}"]`).count(), "the archived edition is listed");
+  assert.equal(archiveRequests, 1);
   await page.evaluate(() => { location.hash = "brief"; });
   await page.getByRole("heading",{name:original.brief.title,exact:true}).waitFor();
 
