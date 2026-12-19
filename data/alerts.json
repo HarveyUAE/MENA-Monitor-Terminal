@@ -1,10 +1,84 @@
 {
- "generated": "2026-12-19T12:01:05Z",
+ "generated": "2026-12-19T12:15:46Z",
  "alerts": [
   {
-   "key": "cec63d3f6a",
-   "eventId": "cec63d3f6a",
-   "title": "Israel kills several members of Gaza family in strike: hospital",
+   "key": "8c16429292",
+   "eventId": "8c16429292",
+   "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-18T19:00:00Z",
+   "updated": "2026-12-19T12:05:20Z",
+   "url": "https://english.aawsat.com/node/5354483"
+  },
+  {
+   "key": "f2315dbbcb",
+   "eventId": "f2315dbbcb",
+   "title": "Iran Warns of Offensive Operations to Counter US Naval Blockade",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T12:02:27Z",
+   "updated": "2026-12-19T12:02:27Z",
+   "url": "https://english.aawsat.com/node/5354522"
+  },
+  {
+   "key": "e865a6eeb6",
+   "eventId": "e865a6eeb6",
+   "title": "Iran's claims of naval mines in Hormuz lack evidence",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T12:01:33Z",
+   "updated": "2026-12-19T12:01:33Z",
+   "url": "https://gulfnews.com/world/mena/irans-claims-of-naval-mines-in-hormuz-lack-evidence-1.500789519"
+  },
+  {
+   "key": "dfd209235a",
+   "eventId": "dfd209235a",
+   "title": "Iran slams extreme rise in suicides in US Army due to attack",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T12:00:51Z",
+   "updated": "2026-12-19T12:00:51Z",
+   "url": "https://en.mehrnews.com/news/250218/Iran-slams-extreme-rise-in-suicides-in-US-Army-due-to-attack"
+  },
+  {
+   "key": "3ba60e1c7b",
+   "eventId": "3ba60e1c7b",
+   "title": "Israeli strike kills Palestinian family of three in central Gaza, hospital says",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -15,9 +89,27 @@
    "phase": "developing",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-19T10:52:05Z",
-   "updated": "2026-12-19T11:54:04Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-several-members-gaza-family-strike-hospital"
+   "first": "2026-12-19T10:43:02Z",
+   "updated": "2026-12-19T11:59:26Z",
+   "url": "https://www.khaleejtimes.com/world/mena/israeli-strike-palestinian-family-three-gaza-hospital"
+  },
+  {
+   "key": "0d8b296058",
+   "eventId": "0d8b296058",
+   "title": "Hamas accuses Eisenkot of ‘blatant disregard’ for Gaza ceasefire",
+   "theatre": "levant",
+   "tag": "Negotiations",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 2,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-19T11:11:43Z",
+   "updated": "2026-12-19T11:55:00Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOGQtV2pPNkQxQ3FOVGVXcWdCSndOaGVPMHg5endKVGI1V25IQWZsWjdOSUNtOWF1cDdSN3NkYUw5bkZXZkdOX05SSmd2ZDdibXVpUUdmWExXb0NDT2FHRDRMN3AxTDUweC1sSkdRdmFLMmtoM3plOTU5Qko5WnBGTW9zSmhScktXU3A0S0RCZUFOTzZFRWpudEkwOFhYLW9tV3lMbG9UZzlVVElv?oc=5"
   },
   {
    "key": "91939644a2",
@@ -35,24 +127,6 @@
    "first": "2026-12-19T11:46:29Z",
    "updated": "2026-12-19T11:46:29Z",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWU1vRmM1aThuS2ZFU1lmUkJMX2VaRm9qdGNEZGpxZW1PM2ZWVlVqTHktVnJrSnBoLW5DQ21Fcm1wQTlqTEJERW9YQzRCaHdMOVVudUJlYVhyV01tb0N4VFBPZDlNeGRQVld6UEh3OGRpbnZKb3dCY2puNFc0R2QwR01wU21VMUtSR2NqNk5rR0l0ekswLWlmd0QxQnHSAaIBQVVfeXFMTmtYcDM0X29Vb1RnSWxyX2I5UUp3RHFzMXRwTml3VnVVNmh3X21tVkJwX2xKTWVfYU1XNnhFN1kyc1p5X0tDRUNUai1kTXRLaVBvX29CZTM2LTlnU3ZtcExRSEdZd1JxMDI1SlFLR0p6MDZqN0hjTGFwNUlPUkV0WTE0WEM4QTllcGhUSDVjOVpSV2ZmM1YtdGJ6RmkzNkpzU3lB?oc=5"
-  },
-  {
-   "key": "0d8b296058",
-   "eventId": "0d8b296058",
-   "title": "Hamas accuses Eisenkot of ‘blatant disregard’ for Gaza ceasefire",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-19T11:11:43Z",
-   "updated": "2026-12-19T11:32:14Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOGQtV2pPNkQxQ3FOVGVXcWdCSndOaGVPMHg5endKVGI1V25IQWZsWjdOSUNtOWF1cDdSN3NkYUw5bkZXZkdOX05SSmd2ZDdibXVpUUdmWExXb0NDT2FHRDRMN3AxTDUweC1sSkdRdmFLMmtoM3plOTU5Qko5WnBGTW9zSmhScktXU3A0S0RCZUFOTzZFRWpudEkwOFhYLW9tV3lMbG9UZzlVVElv?oc=5"
   },
   {
    "key": "ed0b1c69a6",
@@ -91,23 +165,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/19/israeli-air-attack-on-central-gaza-kills-mother-and-her-teenage-daughter?traffic_source=rss"
   },
   {
-   "key": "767c282322",
-   "eventId": "767c282322",
-   "title": "Iran revisits protest, use-of-force laws ahead of crackdown anniversary",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T10:02:31Z",
-   "updated": "2026-12-19T10:02:31Z",
-   "url": "https://www.iranintl.com/en/202612198797"
-  },
-  {
    "key": "501d110421",
    "eventId": "501d110421",
    "title": "Ships in Hormuz hit by strikes, not mines: sources, AFP analysis",
@@ -124,23 +181,6 @@
    "first": "2026-12-19T05:34:20Z",
    "updated": "2026-12-19T10:00:42Z",
    "url": "https://www.al-monitor.com/originals/2026/12/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis"
-  },
-  {
-   "key": "9a1025b1b2",
-   "eventId": "9a1025b1b2",
-   "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
-   "theatre": "redsea",
-   "tag": "Energy",
-   "countries": [
-    "SA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-19T09:58:30Z",
-   "updated": "2026-12-19T09:58:30Z",
-   "url": "https://english.aawsat.com/node/5354483"
   },
   {
    "key": "311b25640a",
@@ -285,24 +325,6 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/garbage-piles-up-in-beirut-amid-hezbollah-protests?traffic_source=rss"
   },
   {
-   "key": "8c16429292",
-   "eventId": "8c16429292",
-   "title": "Houthis attack second power facility in space of 3 days in Saudi Arabia’s Jazan region",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-18T19:00:00Z",
-   "updated": "2026-12-19T06:45:51Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObXZ6UTQyN2lDakFILTFwdk1mcV9aY196VzEzYkFNX2xpTF9HMXFQMVJfZ3VOdHJEZ2ZBaC04cWgwazhFWldBUGRuWWtpQnI3WlZQdnU2b3N0eGV5WGpWNkphLXNtdnJGTHZKV3BIZko2MmtpSXRxc2YtamlMQmkwdGxzTkJBcWhxaG0yLVo5cU1iaVRBRVlHTFp2VU84ZjFjNHVHR3ItZDBVNEpLdW1fRU1paVFMWVRNdXAyZFFpZEx2emI5TlZOQklFOA?oc=5"
-  },
-  {
    "key": "070d22a1b7",
    "eventId": "070d22a1b7",
    "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
@@ -330,7 +352,6 @@
     "YE",
     "IR",
     "US",
-    "IL",
     "LB"
    ],
    "severity": 4,
@@ -340,23 +361,6 @@
    "first": "2026-12-18T17:45:41Z",
    "updated": "2026-12-19T03:37:20Z",
    "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
-  },
-  {
-   "key": "adcb123877",
-   "eventId": "adcb123877",
-   "title": "Fire breaks out in transformer at Saudi power distribution station hit by projectile",
-   "theatre": "gulf",
-   "tag": "Other",
-   "countries": [
-    "SA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T03:27:24Z",
-   "updated": "2026-12-19T03:27:24Z",
-   "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-19-2026"
   },
   {
    "key": "3f034f2c24",
