@@ -2743,11 +2743,14 @@ function applyScenarioRoute(){
 }
 function renderRanges(){const R=scen?.ranges;const cs=arr(scen?.cases);if(!R||!arr(R.rows).length){$("rngNote").textContent="";$("ranges").innerHTML=`<p class="empty">No ranges yet.</p>`;return}$("rngNote").textContent=R.note?"End-February 2027 ranges by case.":"";
   $("ranges").innerHTML=arr(R.rows).map((r,ri)=>`<div class="row"><div><b>${esc(r.asset)}</b><small>${esc(r.unit)} · now ${esc(r.now)}${r.nowNote?` <span>${esc(String(r.nowNote).replace(/^\s*stale:\s*/i,""))}</span>`:""}</small></div><svg data-ri="${ri}" role="img" aria-label="${esc(r.asset)} ranges by scenario"></svg></div>`).join("");drawRanges()}
-function drawRanges(){const R=scen?.ranges;if(!R)return;const cs=arr(scen.cases);document.querySelectorAll("#ranges svg[data-ri]").forEach(el=>{const r=R.rows[+el.dataset.ri];const W=el.clientWidth||600,H=58;const vals=cs.flatMap(c=>arr(r[c.id])).concat([Number(r.now)]).filter(isFinite);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;const x=v=>14+(v-lo)/(hi-lo)*(W-60);let s="";
+/* A chart inside a hidden view has no width to measure, and reading clientWidth there still forces a layout of the page.
+   Charts skip drawing while their view is hidden; the ResizeObservers below redraw them when the view is shown. */
+const offscreen=el=>!!el?.closest(".view")?.hidden;
+function drawRanges(){const R=scen?.ranges;if(!R||offscreen($("ranges")))return;const cs=arr(scen.cases);document.querySelectorAll("#ranges svg[data-ri]").forEach(el=>{const r=R.rows[+el.dataset.ri];const W=el.clientWidth||600,H=58;const vals=cs.flatMap(c=>arr(r[c.id])).concat([Number(r.now)]).filter(isFinite);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;const x=v=>14+(v-lo)/(hi-lo)*(W-60);let s="";
   if(isFinite(Number(r.now)))s+=`<line x1="${x(r.now)}" x2="${x(r.now)}" y1="2" y2="${H-2}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"/>`;
   cs.forEach((c,i)=>{const g=arr(r[c.id]);if(g.length<2)return;const y=6+i*16;s+=`<rect x="${x(g[0])}" y="${y}" width="${Math.max(3,x(g[1])-x(g[0]))}" height="11" rx="3" fill="${caseC(c)}"/><text class="halo2" x="${x(g[1])+5}" y="${y+9.5}" font-size="11" fill="var(--mute)">${g[0]}–${g[1]}</text>`});
   el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("xmlns","http://www.w3.org/2000/svg");el.innerHTML=s})}
-function drawScHist(){const box=$("scHistBox");if(!scen)return;const h=arr(scen.history),cs=arr(scen.cases);if(h.length<3){box.innerHTML=`<div class="pad"><p>Tracking since ${esc(fmtD(h[0]?.d||scen.asOf))}. The line chart appears after three daily assessments.</p><table class="t" style="margin-top:10px"><thead><tr><th>Date</th>${cs.map(c=>`<th>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>${h.map(p=>`<tr><td>${esc(fmtD(p.d))}</td>${cs.map(c=>`<td>${esc(p.p?.[c.id]??"—")}%</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;return}
+function drawScHist(){const box=$("scHistBox");if(!scen)return;const h=arr(scen.history),cs=arr(scen.cases);if(h.length<3){box.innerHTML=`<div class="pad"><p>Tracking since ${esc(fmtD(h[0]?.d||scen.asOf))}. The line chart appears after three daily assessments.</p><table class="t" style="margin-top:10px"><thead><tr><th>Date</th>${cs.map(c=>`<th>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>${h.map(p=>`<tr><td>${esc(fmtD(p.d))}</td>${cs.map(c=>`<td>${esc(p.p?.[c.id]??"—")}%</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;return}if(offscreen(box))return;
   box.innerHTML=`<div class="fig" id="scHist"></div>`;const el=$("scHist"),W=el.clientWidth,H=el.clientHeight;const m={l:36,r:120,t:16,b:28};const iw=W-m.l-m.r,ih=H-m.t-m.b,n=h.length;const x=i=>m.l+i*iw/(n-1),y=v=>m.t+ih-(v/100)*ih;let s="";[0,25,50,75,100].forEach(v=>{s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`});
   cs.forEach(c=>{const pts=h.map((p,i)=>p.p?.[c.id]==null?null:[x(i),y(Number(p.p[c.id]))]);const segs=pts.filter(Boolean);if(segs.length>1)s+=`<path d="${segs.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")}" fill="none" stroke="${caseC(c)}" stroke-width="2.5"/>`;const L=segs[segs.length-1];if(L)s+=`<circle cx="${L[0]}" cy="${L[1]}" r="4" fill="${caseC(c)}"/><text class="halo2" x="${L[0]+8}" y="${L[1]+4}" font-size="12" font-weight="600" fill="var(--ink)">${esc(c.name)}</text>`});
   h.forEach((p,i)=>{if(i%Math.ceil(n/6)===0)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${esc(fmtT(p.d+"T12:00:00"))}</text>`});el.innerHTML=`<svg role="img" aria-label="Scenario probabilities over time" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
@@ -2831,7 +2834,7 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
   const why=c.why||{},src=c.src||{};$("dimt").innerHTML=`<thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source">[src]</button>`:' <span class="mute">(judgment)</span>'}</td></tr>`).join("")}</tbody>`;
   $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">Confidence ${esc(c.confidence||"—")}${scoreHist()?" · trend vs last week "+(c.trend||"flat"):""}</p>`;
   drawRadar($("radar"),[{c,col:RC[sev(overall(c))],w:2.5,fill:true}],avg)}
-function drawRadar(el,series,avg){const W=el.clientWidth,H=el.clientHeight;if(!W)return;const D=dims();const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-46;const ang=i=>-Math.PI/2+i*2*Math.PI/D.length;const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];let s="";[2,4,6,8,10].forEach(v=>{s+=`<polygon points="${D.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
+function drawRadar(el,series,avg){if(offscreen(el))return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const D=dims();const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-46;const ang=i=>-Math.PI/2+i*2*Math.PI/D.length;const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];let s="";[2,4,6,8,10].forEach(v=>{s+=`<polygon points="${D.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
   D.forEach((k,i)=>{const e=pt(i,10),l=pt(i,11.9);s+=`<line x1="${cx}" y1="${cy}" x2="${e[0]}" y2="${e[1]}" stroke="var(--line)"/><text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">${DN[k]||k}</text>`});
   if(avg)s+=`<polygon points="${D.map((k,i)=>pt(i,avg[k]).join(",")).join(" ")}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   series.forEach(o=>{s+=`<polygon points="${D.map((k,i)=>pt(i,Number(o.c[k])||0).join(",")).join(" ")}" fill="${o.col}" fill-opacity="${o.fill?.25:.08}" stroke="${o.col}" stroke-width="${o.w}"/>`});
@@ -2849,6 +2852,7 @@ function renderCompare(){
   drawRadar($("cmpRadar"),sel.map((c,i)=>({c,col:CMPC[i],w:2.5})));
   $("cmpTable").innerHTML=`<thead><tr><th>Dimension</th>${sel.map((c,i)=>`<th style="color:${CMPC[i]}">${esc(c.name)}</th>`).join("")}<th>Spread</th></tr></thead><tbody>${[...D,"overall"].map(k=>{const v=sel.map(c=>k==="overall"?+overall(c).toFixed(1):Number(c[k]));const mx=Math.max(...v),mn=Math.min(...v);return `<tr><td><b>${k==="overall"?"Overall":DN[k]||k}</b></td>${v.map(x=>`<td style="${x===mx&&mx!==mn?"font-weight:var(--fw-bold,650);color:var(--bad)":""}">${esc(x)}</td>`).join("")}<td>${(mx-mn).toFixed(1)}</td></tr>`}).join("")}</tbody>`}
 function drawScoreHist(){const box=$("scoreHistBox");if(!score)return;const h=arr(score.history),cs=arr(score.countries);if(h.length<3){box.innerHTML=`<div class="pad"><p>Tracking since ${esc(fmtD(h[0]?.d||""))}. The trend chart appears after three weekly assessments; current overall scores are in the heatmap.</p></div>`;return}
+  if(offscreen(box))return;
   box.innerHTML=`<div class="fig" id="scoreHist" style="height:240px"></div>`;const el=$("scoreHist"),W=el.clientWidth,H=el.clientHeight;const m={l:30,r:110,t:14,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b,n=h.length;const x=i=>m.l+i*iw/(n-1),y=v=>m.t+ih-((v-1)/9)*ih;let s="";[2,4,6,8,10].forEach(v=>s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`);
   cs.forEach(c=>{const pts=h.map((p,i)=>p.o?.[c.id]==null?null:[x(i),y(Number(p.o[c.id]))]).filter(Boolean);const sel=c.id===selC||cmpSel.includes(c.id),col=sel?RC[sev(overall(c))]:"color-mix(in srgb,var(--mute) 45%,transparent)";if(pts.length>1)s+=`<path d="${pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")}" fill="none" stroke="${col}" stroke-width="${sel?3:1.3}"/>`;const L=pts[pts.length-1];if(L&&sel)s+=`<text class="halo2" x="${L[0]+8}" y="${L[1]+4}" font-size="12" font-weight="700" fill="var(--ink)">${esc(c.name)}</text>`});
   el.innerHTML=`<svg role="img" aria-label="Overall risk over time" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
@@ -4361,6 +4365,9 @@ function siteCollections(){
   cols.research=lastSiteResearch;
   return {asOf:D.asOf,cols};
 }
+/* Whether a freshly loaded snapshot differs from the one held. The loader returns the same object when the bytes are unchanged and
+   nothing is held on the first load, so the costly deep comparison (feed.json is over 1 MB) runs only when both exist and differ. */
+const differs=(next,held)=>next!==held&&(held==null||next==null||JSON.stringify(next)!==JSON.stringify(held));
 async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=false){
   // The slim story index loads alongside the wire; it never blocks it, and the page runs on feed.json when it is absent.
   if(!essentialsOnly)window.MenaNewsIndex?.load();
@@ -4382,7 +4389,7 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
     made<=Date.now()+5*60e3&&(!siteAiBrief||made>=Date.parse(siteAiBrief.generatedAt)))siteAiBrief=aiBrief;
   if(tv?.channels)siteTV=tv;
   if(Array.isArray(publications?.items)&&Array.isArray(publications.sources)&&
-    JSON.stringify(publications)!==JSON.stringify(siteResearch)){
+    differs(publications,siteResearch)){
     siteResearch=publications;
     renderResearch();
   }
@@ -4392,10 +4399,10 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   const newest=feeds.sort((a,b)=>wireChecked(b)-wireChecked(a)||Date.parse(b.checkedAt||b.updated)-Date.parse(a.checkedAt||a.updated))[0];
   const attempted=newest?.sources?.attempted||0;
   siteWireFailed=!newest||Boolean(attempted&&Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources.reachable*2<attempted);
-  if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&JSON.stringify(newest)!==JSON.stringify(siteFeed))siteFeed=newest;
+  if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&differs(newest,siteFeed))siteFeed=newest;
   const base=siteDeskSource||window.__DESK;
   const withBrief=siteFeed?.newsEvidenceSchema===2?withWireBrief(base):withAiBrief(base,siteAiBrief);
-  if(withBrief?.cols&&JSON.stringify(withBrief)!==JSON.stringify(siteDesk))siteDesk=withBrief;
+  if(withBrief?.cols&&differs(withBrief,siteDesk))siteDesk=withBrief;
   renderOverviewChanges();
   renderMarketInsights();
   return siteCollections();
