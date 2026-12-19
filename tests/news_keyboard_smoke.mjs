@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import { routeNewsFixtures, throttle } from "./lib/news_fixtures.mjs";
 
 /* News triage by keyboard: j/k move (aria-current), o/Enter open the reader, s saves, m marks read and advances, u toggles,
-   Shift+A marks the visible stories read (with Undo), / searches, ? lists the keys; keys are ignored in text inputs; read and
+   Shift+A marks the visible stories read (with Undo), f follows the theatre, g t / g s go to the rail / Saved, / searches, ? lists the keys; keys are ignored in text inputs; read and
    saved survive a reload; the nav badge equals the unread Signal stories; a saved search reproduces its list and, with
    alert on, flags matching stories as Watchlist hits. Fixture data (tests/fixtures/news-layout), pinned clock. */
 const base = new URL(process.argv[2] || "http://localhost:8765/");
@@ -79,6 +79,30 @@ for (const width of [1440, 390]) {
   await key("u");
   assert.ok(!(await current().evaluate(e => e.classList.contains("read"))), "u toggles back to unread");
   ok(L("s, m and u"));
+
+  // f follows the selected story's theatre, and a second f unfollows it
+  await page.evaluate(() => { window.__follow = []; document.addEventListener("mena:follow-toggled", e => window.__follow.push(e.detail)); });
+  await key("f");
+  const [f1] = await page.evaluate(() => window.__follow);
+  assert.ok(f1 && f1.group === "theatres" && f1.on === true, "f follows the story's theatre");
+  assert.ok(await page.evaluate(v => window.MenaWatchlist.has("theatres", v), f1.value));
+  await key("f");
+  assert.equal(await page.evaluate(v => window.MenaWatchlist.has("theatres", v), f1.value), false, "a second f unfollows");
+  ok(L("f follows and unfollows the theatre"));
+
+  // g then t focuses the theatre rail; g then s opens Saved (Back returns to the list)
+  if (width >= 1200) {
+    await key("g"); await key("t");
+    assert.ok(await page.evaluate(() => !!document.activeElement?.closest("#wireRegions")), "g t focuses the theatre rail");
+  }
+  await key("g"); await key("s");
+  await page.waitForFunction(() => location.hash.includes("triage=saved"));
+  await page.goBack();
+  await page.waitForFunction(() => !location.hash.includes("triage=saved"));
+  await page.waitForSelector("#feed > .sc");
+  await key("j"); await key("k"); // a story is selected again for the reader checks below
+  assert.equal(await current().count(), 1);
+  ok(L("g t and g s"));
 
   // o opens the reader; at desktop j keeps moving the list; Esc closes
   await key("o");

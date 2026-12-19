@@ -538,6 +538,33 @@
       if (again) select(again);
     }
     const press = (selector, card = selected()) => { const el = card && card.querySelector(selector); if (el) { el.click(); return true; } return false; };
+    /* f follows (or unfollows) the selected story's theatre, the same rule as the reader's Follow button. */
+    function followSelected() {
+      const card = selected(), WLS = window.MenaWatchlist;
+      if (!card) { env.toast("Select a story first (j or k)"); return; }
+      if (!WLS) { env.toast("Watchlist is not available"); return; }
+      const key = card.dataset.newsKey;
+      const story = lastModel && lastModel.cl.find(c => env.itemKey(c.lead) === key);
+      const report = reportOf(card);
+      const theatre = (story && env.eventTheatre ? env.eventTheatre(story) : null) || report?.theatre;
+      if (!theatre || !TM[theatre]) { env.toast("This story has no theatre to follow"); return; }
+      const on = WLS.toggle("theatres", theatre);
+      WLS.syncFollow?.();
+      const label = WLS.label ? WLS.label("theatres", theatre) : TM[theatre][1];
+      document.dispatchEvent(new CustomEvent("mena:follow-toggled", { detail: { group: "theatres", value: theatre, on, label } }));
+      env.toast(on ? `Following ${label}` : `Stopped following ${label}`);
+    }
+    /* g then t moves focus to the theatre rail; g then s opens Saved. g then c stays the global change-log shortcut. */
+    let chordG = 0;
+    function goChord(k) {
+      if (k === "t") {
+        const b = wireRegions.querySelector('[aria-pressed="true"]') || wireRegions.querySelector("button");
+        if (b) b.focus(); else env.toast("No theatres to browse yet");
+        return true;
+      }
+      if (k === "s") { apply({ triage: "saved" }); return true; }
+      return false;
+    }
 
     function onKey(e) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !onNews()) return;
@@ -549,6 +576,9 @@
       if (!env.singleKeys()) return;
       const k = e.key.length === 1 && /[a-z]/i.test(e.key) ? (e.shiftKey ? e.key.toUpperCase() : e.key.toLowerCase()) : e.key;
       const onButton = tag === "button" || tag === "summary" || tag === "a";
+      const chord = chordG && Date.now() - chordG < 1200;
+      chordG = k === "g" ? Date.now() : 0;
+      if (chord && goChord(k)) { e.preventDefault(); return; }
       switch (k) {
         case "j": e.preventDefault(); moveFocus(1); return;
         case "k": e.preventDefault(); moveFocus(-1); return;
@@ -557,6 +587,7 @@
           if (onButton || !selected()) return;
           e.preventDefault(); press(".sc-title"); return;
         case "s": if (!selected()) return; e.preventDefault(); press("[data-save]"); return;
+        case "f": e.preventDefault(); followSelected(); return;
         case "m": case "x": e.preventDefault(); readAndAdvance(); return; // in News m marks read; the Map tab is a click or Shift+M on a story away
         case "u": if (env.reviewUndoActive && env.reviewUndoActive()) return; if (!selected()) return; e.preventDefault(); toggleRead(); return;
         case "v": if (!selected()) return; e.preventDefault(); press(".publisher-link"); return;
