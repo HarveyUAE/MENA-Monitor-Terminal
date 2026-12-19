@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-18T22:22:15Z",
+ "generatedAt": "2026-12-19T05:39:57Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,40 +25,47 @@
    "cases": {
     "base": {
      "prob": 46,
-     "note": "gCaptain reports shipping attacks reached wartime highs while MEES and Reuters note persistent sanctions and trade disruption, keeping the confrontation within ongoing blockade conditions.",
+     "note": "Strait of Hormuz traffic remains about 80% below pre-war levels per UKMTO, while new US sanctions target petroleum trade, sustaining the armed stalemate without any agreement.",
      "refs": [
+      {
+       "title": "Middle East war: 7 things UAE residents need to know today, December 19",
+       "url": "https://gulfnews.com/uae/middle-east-war-7-things-uae-residents-need-to-know-today-december-19-1.500789327",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-19T04:10:40Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
+       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-19T03:37:20Z",
+       "grade": "B3"
+      },
       {
        "title": "US issues Iran-related sanctions targeting petroleum and petrochemical products trade",
        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbmJPTjIxWmU2dDI3VzJOV2JURGM1TzZmdWJJVnZPZ1NMWWwxaGYzZm9sb3dDbHNHdTZHTWhhbXpYZmpFVHRMN0lsMXZxTWNRYUQ5NTYwNjdnSlNlOVo0cHBFMjNrNkt5bnQxZDZIbl9JUzFwSjE5NU1lWkJaSWJ1VE9sdmZ1aGZYVUtJNUFHaElrenFITDE1Y0VaeWE3UlBWb0F4Uncta2FXSkQ3RlNDYjdSRTl2MV9ScEQ1WVg2eVJSQ1R3ZjMwUA?oc=5",
        "publisher": "Reuters (via Google News)",
        "publishedAt": "2026-12-18T18:11:49Z",
        "grade": "B3"
-      },
-      {
-       "title": "Gulf Shipping Attacks Reach Wartime High",
-       "url": "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/",
-       "publisher": "gCaptain",
-       "publishedAt": "2026-12-18T16:37:20Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Mideast Products Trade Remains Stifled Despite Crude Gain...",
-       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPekwzYUhlSUlDV3ZKTm1sbXVNbTlDLTFMUHJmRUd5MzRhUk82YlNrQ0NzdnNySnFxcThOWjhXeU5XSnVqMkZyQ1J5ZmxnNVVIS0xSVnhENlVZVDEycTQ2ZVpMSWNQWEVWVVZwbkhsZnVLU2praVh2X2xoRWJCQUpucjV4TEdWWm9DSlZjYmFlOEQyQWkxdkhpTkNLM2J6Rzc3UzlGSVdxZWRZdWhFZTl5VnJXVGtGcTZvR1NvUFd0MkNKcUZkTlhvWXk2MlNZMlJQeE1RdktXVS14MGtRVmc?oc=5",
-       "publisher": "MEES (via Google News)",
-       "publishedAt": "2026-12-18T16:34:17Z",
-       "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 38,
-     "note": "gCaptain and MEES report widened attacks on tankers, but neither several consecutive days of US strikes on Iran nor significant strikes on GCC soil have occurred, leaving full escalation unconfirmed.",
+     "note": "gCaptain reports tanker insurance costs rose as attacks widened, and a projectile hit a Saudi power distribution station transformer, but full-scale multi-day strikes have not resumed.",
      "refs": [
       {
-       "title": "Miliband warns US against renewing hostilities against Iran",
-       "url": "https://www.theguardian.com/world/2026/dec/18/miliband-warns-us-against-renewing-hostilities-against-iran",
-       "publisher": "The Guardian",
-       "publishedAt": "2026-12-18T17:17:44Z",
+       "title": "Fire breaks out in transformer at Saudi power distribution station hit by projectile",
+       "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-19-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-19T03:27:24Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
+       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-19T03:37:20Z",
        "grade": "B3"
       },
       {
@@ -67,19 +74,12 @@
        "publisher": "gCaptain",
        "publishedAt": "2026-12-18T17:06:54Z",
        "grade": "B3"
-      },
-      {
-       "title": "Gulf Shipping Attacks Reach Wartime High",
-       "url": "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/",
-       "publisher": "gCaptain",
-       "publishedAt": "2026-12-18T16:37:20Z",
-       "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "The Guardian reports UK diplomacy in Berlin seeking an end to conflict, but new US sanctions reported by Reuters indicate continued pressure rather than a signed framework easing the blockade.",
+     "note": "UK Foreign Secretary Miliband urged diplomacy to end the conflict by the start of 2027, but new US sanctions on petrochemical trade indicate no easing of the economic blockade.",
      "refs": [
       {
        "title": "US issues Iran-related sanctions targeting petroleum and petrochemical products trade",
@@ -121,53 +121,53 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "",
+     "note": "Houthis claimed strikes targeting energy facilities across Saudi Arabia and a projectile caused a fire at a Saudi power distribution station transformer, consistent with contained attrition, per Reuters and Khaleej Times.",
      "refs": [
       {
-       "title": "Iran-backed Houthi rebels say an airstrike in Yemen killed 2 children, and other Mideast news",
-       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbllBVWV3WEVqak8zQUpSLVU4NjFLc3NSLWswWnk3cXFoak9kc1BLbTFHeFJHSkxpcGVVVDMtUzhtVnh2Rm5nTXltM0pKWHpxQXVoN3cwVkNPcFo5emZfUG1IdWhpUW9LRXdOTTB2bnBRYWpiX0dHME55QW53NEVXMlBMcTJrS0UxNHBacjhia2Yxd2hyV0RJTWs3dXVOcE5CMklkQQ?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-18T19:24:00Z",
+       "title": "Fire breaks out in transformer at Saudi power distribution station hit by projectile",
+       "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-19-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-19T03:27:24Z",
        "grade": "B3"
       },
       {
-       "title": "Houthi rebels tighten siege of key Yemeni city, Taiz",
-       "url": "https://www.france24.com/en/tv-shows/the-observers/20261218-houthi-rebels-tighten-siege-yemen-taiz",
-       "publisher": "France 24",
-       "publishedAt": "2026-12-18T12:30:26Z",
-       "grade": "B2"
+       "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUW5wRElJS0ZhZ2RVMjVEdThDZVhKY2JybUxoTjBnRUZXcVFYYWRsSlB2YTZCay10TW0zaVZHN08zUlZxcDYzRVdoYnpRNGRzR3RxT2dFaFJnRlpKc1A5ZjdjLU9xZWRBNXo0alUxNll1MjRmZVRkaVVDV1lkTjlkcjVIcjFwcVdzcWtpb1hvcVZjZGJJSWJmOHZhNDlhSkxqRndfVXZ6Y2pPSlJ1aE43OS1WT0xnbVVxVUswOUc4c0Nudw?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-18T21:33:27Z",
+       "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "MEES reports the Houthi threat is the greatest in a decade, and AP News reports a Saudi-linked tanker remains on fire off Djibouti, maintaining escalation risks without confirmed export terminal closures.",
+     "note": "Houthis targeted Saudi energy facilities and an attacked tanker drifted off Djibouti, but no prolonged export halt or port closure was reported, per Reuters and Maritime Executive.",
      "refs": [
       {
-       "title": "Saudi-linked oil tanker still afloat but on fire off Djibouti, maritime monitor says",
-       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTEJUbFBvQVdab2wwdmJhVnNMQVA2bzNHSnN5SUptbTNOX1lrNGdnMFFNVGNlQVNtejc3THBGLUlKUXQtRERCUUdYSmdiVjN5YkFXaHczTWpySkpleEh6LURCVEdPc1QtYmV1TEZZQmJfa0xsWlJsdHgyVmY2QlpKcHBlQldGWVU2TkxHMGQwdUhqWDg4?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-18T10:12:00Z",
+       "title": "Photos: Tanker is Drifting off Djibouti as Firefight Continues",
+       "url": "https://maritime-executive.com/article/photos-tanker-is-drifting-off-djibouti-as-firefight-continues",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-18T23:09:04Z",
        "grade": "B3"
       },
       {
-       "title": "Houthi Threat Greatest In A Decade",
-       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPM2hWOFA3bWxLNVY5c2Q3bU1aS0t0S1BmSkh3XzI0dXhJWHREemNZNmRlTVJEQ085STJZSnZQZUk5ZGVDbXJkdk9OeGhrSm1WTEFYQ056ZE9FYldUY0t1dHRLRnpzdzBOTWNIWTNmNE9RdGxWaS1RNWJmQzNUMUlTQTMtS0lCVWpkOU9DYkNqcXBraUlxR29IR2dzaTJOcS1Rb2pFX3FyZFBxdGhITkhBSV9pbUdNSjd5SzNEYlFR?oc=5",
-       "publisher": "MEES (via Google News)",
-       "publishedAt": "2026-12-18T16:34:24Z",
+       "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUW5wRElJS0ZhZ2RVMjVEdThDZVhKY2JybUxoTjBnRUZXcVFYYWRsSlB2YTZCay10TW0zaVZHN08zUlZxcDYzRVdoYnpRNGRzR3RxT2dFaFJnRlpKc1A5ZjdjLU9xZWRBNXo0alUxNll1MjRmZVRkaVVDV1lkTjlkcjVIcjFwcVdzcWtpb1hvcVZjZGJJSWJmOHZhNDlhSkxqRndfVXZ6Y2pPSlJ1aE43OS1WT0xnbVVxVUswOUc4c0Nudw?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-18T21:33:27Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Clashes continue, with Arab News reporting heavy fighting in Taiz and AP News reporting airstrikes in Yemen, indicating no move toward a cross-border ceasefire.",
+     "note": "No truce indications as Houthis continue claiming strikes on Saudi energy infrastructure and heavy fighting persists in Taiz, per Reuters and Arab News.",
      "refs": [
       {
-       "title": "Iran-backed Houthi rebels say an airstrike in Yemen killed 2 children, and other Mideast news",
-       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbllBVWV3WEVqak8zQUpSLVU4NjFLc3NSLWswWnk3cXFoak9kc1BLbTFHeFJHSkxpcGVVVDMtUzhtVnh2Rm5nTXltM0pKWHpxQXVoN3cwVkNPcFo5emZfUG1IdWhpUW9LRXdOTTB2bnBRYWpiX0dHME55QW53NEVXMlBMcTJrS0UxNHBacjhia2Yxd2hyV0RJTWs3dXVOcE5CMklkQQ?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-18T19:24:00Z",
+       "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUW5wRElJS0ZhZ2RVMjVEdThDZVhKY2JybUxoTjBnRUZXcVFYYWRsSlB2YTZCay10TW0zaVZHN08zUlZxcDYzRVdoYnpRNGRzR3RxT2dFaFJnRlpKc1A5ZjdjLU9xZWRBNXo0alUxNll1MjRmZVRkaVVDV1lkTjlkcjVIcjFwcVdzcWtpb1hvcVZjZGJJSWJmOHZhNDlhSkxqRndfVXZ6Y2pPSlJ1aE43OS1WT0xnbVVxVUswOUc4c0Nudw?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-18T21:33:27Z",
        "grade": "B3"
       },
       {
