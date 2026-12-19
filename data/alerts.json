@@ -1,20 +1,58 @@
 {
- "generated": "2026-12-19T09:30:48Z",
+ "generated": "2026-12-19T09:45:41Z",
  "alerts": [
   {
-   "key": "f1450ca8c2",
-   "eventId": "f1450ca8c2",
+   "key": "302d1c1793",
+   "eventId": "302d1c1793",
+   "title": "US Treasury lifts Iran-related sanctions on six companies, nine tankers",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "Sanctions",
+   "first": "2026-12-19T09:39:40Z",
+   "updated": "2026-12-19T09:39:40Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-918688"
+  },
+  {
+   "key": "51068454c7",
+   "eventId": "51068454c7",
+   "title": "Tehran protests US restrictions on Iranian shipping at IMO meeting",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T09:32:43Z",
+   "updated": "2026-12-19T09:32:43Z",
+   "url": "https://en.irna.ir/news/86354012/Tehran-protests-US-restrictions-on-Iranian-shipping-at-IMO-meeting"
+  },
+  {
+   "key": "501d110421",
+   "eventId": "501d110421",
    "title": "Ships in Hormuz hit by strikes, not mines: sources, AFP analysis",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR"
+    "IR",
+    "GB"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-19T09:30:23Z",
+   "first": "2026-12-19T05:34:20Z",
    "updated": "2026-12-19T09:30:23Z",
    "url": "https://www.al-monitor.com/originals/2026/12/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis"
   },
@@ -141,23 +179,6 @@
    "first": "2026-12-19T07:55:00Z",
    "updated": "2026-12-19T07:55:00Z",
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOWjk0T0l2WnJ1aklYNVNlWHJheDNvaFlzcEpvX2hsNDNKcFI2TVl6eEY5VHVsU3g1dzhtOFgwYU5yTHAzbmhVdEdHdnk3MWl4dWI2U3B2TUNqTHVGYm1iR1VyaHlCOHRwRG1DVHBzbVFUd2lKeC1hVXBaU3kwemctNmxmNFRxVExzakFaLVc5ZU96aVhheWRVTktVeXlESE9OMm5ETzdEOHVPY1U4RFB1M3REbjUtclBGbkdrN0NVXy1zb1ZPcF8xZmx1SDViel9MNkZNSGZPNNIB3AFBVV95cUxNU1ktMnR3Wi12V3dlVHUwelA0LTdpcU00MmhKcVo3WXZJREtZVC1tdlR6WmtaUVpDd1lKcjJqWm1xd25BUXBJRnpkYk5FNDZranU3dmgzSVZVT0x6ODFUVllPYjdPbVJTdjhPeS1RMmdWaERuWEY3aWxIeTNzaGVVZTUwcnlpdjcwTWtFNHVvRXdRbGl4all1M2t0eE1JYXlZUHRJYzJBa2p3M2tZdnBhdi1ObW1wU2dFQlRXd0dqVE9rMTVwTnYwc0hzOVVTOUxGNTNVT0owUnF5RnRy?oc=5"
-  },
-  {
-   "key": "e97c070527",
-   "eventId": "e97c070527",
-   "title": "IRGC Says Fully Ready to Confront Potential Protests",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T07:45:21Z",
-   "updated": "2026-12-19T07:45:21Z",
-   "url": "https://english.aawsat.com/node/5354454"
   },
   {
    "key": "9be9726f60",
@@ -513,23 +534,6 @@
    "first": "2026-12-18T11:03:55Z",
    "updated": "2026-12-18T11:03:55Z",
    "url": "https://saudigazette.com.sa/article/667061/saudi-arabia/germany-affirms-full-solidarity-with-saudi-arabia-in-confronting-houthi-attacks"
-  },
-  {
-   "key": "93877f1f87",
-   "eventId": "93877f1f87",
-   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T08:00:56Z",
-   "updated": "2026-12-18T08:00:56Z",
-   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
   }
  ]
 }
