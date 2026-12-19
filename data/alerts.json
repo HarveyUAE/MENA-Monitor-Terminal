@@ -1,6 +1,46 @@
 {
- "generated": "2026-12-19T13:00:44Z",
+ "generated": "2026-12-19T13:15:49Z",
  "alerts": [
+  {
+   "key": "8c16429292",
+   "eventId": "8c16429292",
+   "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "BH",
+    "IL",
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-18T19:00:00Z",
+   "updated": "2026-12-19T13:13:00Z",
+   "url": "https://english.aawsat.com/node/5354483"
+  },
+  {
+   "key": "cdea17945c",
+   "eventId": "cdea17945c",
+   "title": "Bodies of 2 people recovered after Israeli strike in southern Lebanon",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T13:07:15Z",
+   "updated": "2026-12-19T13:07:15Z",
+   "url": "https://www.aa.com.tr/en/middle-east/bodies-of-2-people-recovered-after-israeli-strike-in-southern-lebanon/4164618"
+  },
   {
    "key": "7d7362f01d",
    "eventId": "7d7362f01d",
@@ -18,6 +58,24 @@
    "first": "2026-12-19T12:56:40Z",
    "updated": "2026-12-19T12:56:40Z",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcERreUhnNHJlajAydGVhYWFLeXhKNzBkTlh3amdaTzNsd2RsaTRhYjVtVktzNk1PWklLaXZGelIwZFFlOU9ZZG40RXduQWpucUpoMkcwcXhqXzNwNVhRM1pPTEtxbGJpSndNMW1WWERjUWp2MDhoR2ctX2hPbW1IRmlOMlN6WHZWUGxFRngxUVZ0WUhuRTRuaDZNQWtyNy1oWUZCOVBHYS04eVJVOFY5VVhMMUM5VUtfT0E0UENDdG1SWDU2b2c?oc=5"
+  },
+  {
+   "key": "5e9e85d00f",
+   "eventId": "5e9e85d00f",
+   "title": "Israel 'ready' to renew Gaza land invasion: report",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-19T12:54:21Z",
+   "updated": "2026-12-19T12:54:21Z",
+   "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report"
   },
   {
    "key": "9d651652ca",
@@ -164,27 +222,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRUtiN3JvMmdPemMzOHE1SFFhaElkZnNPTUpaM1ltTzJZa2JOWVVUQ0E2dDJhX3Joak9rMm1VMjhZbnZEUFQ3M2ZlU1kyRnl1UDQ5VVh6RTNNN3BMeXc3emxDb3VnZTUwbXA0T09FQjNWUXhIdV80dC16VFdVWjRzZzRIMjlId1NXQ19XSFNRTmRVdl8tQk01TGZZbUFnVm93SGNwYVZLLVVFRmlhaFVVMWpnb1o?oc=5"
   },
   {
-   "key": "8c16429292",
-   "eventId": "8c16429292",
-   "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-18T19:00:00Z",
-   "updated": "2026-12-19T12:05:20Z",
-   "url": "https://english.aawsat.com/node/5354483"
-  },
-  {
    "key": "e865a6eeb6",
    "eventId": "e865a6eeb6",
    "title": "Iran's claims of naval mines in Hormuz lack evidence",
@@ -236,24 +273,6 @@
    "first": "2026-12-19T10:14:00Z",
    "updated": "2026-12-19T11:59:26Z",
    "url": "https://www.khaleejtimes.com/world/mena/israeli-strike-palestinian-family-three-gaza-hospital"
-  },
-  {
-   "key": "0d8b296058",
-   "eventId": "0d8b296058",
-   "title": "Hamas accuses Eisenkot of ‘blatant disregard’ for Gaza ceasefire",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-19T11:11:43Z",
-   "updated": "2026-12-19T11:55:00Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOGQtV2pPNkQxQ3FOVGVXcWdCSndOaGVPMHg5endKVGI1V25IQWZsWjdOSUNtOWF1cDdSN3NkYUw5bkZXZkdOX05SSmd2ZDdibXVpUUdmWExXb0NDT2FHRDRMN3AxTDUweC1sSkdRdmFLMmtoM3plOTU5Qko5WnBGTW9zSmhScktXU3A0S0RCZUFOTzZFRWpudEkwOFhYLW9tV3lMbG9UZzlVVElv?oc=5"
   },
   {
    "key": "91939644a2",
@@ -521,23 +540,6 @@
    "first": "2026-12-18T16:49:15Z",
    "updated": "2026-12-18T16:49:15Z",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBqRThfTk9CUkEwRl9qQ1FjZTNRcV81SWw0MDd2MGptTU9rZ1IybjhENG9RVERZM0FGbnYtSzFZc1A3N2NOcElEVHZWNDFnd3lMMWI0Z2ktaFh5SXBWd3c?oc=5"
-  },
-  {
-   "key": "5d788fdd11",
-   "eventId": "5d788fdd11",
-   "title": "Gulf Shipping Attacks Reach Wartime High",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-18T16:37:20Z",
-   "updated": "2026-12-18T16:37:20Z",
-   "url": "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/"
   }
  ]
 }
