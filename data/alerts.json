@@ -1,6 +1,25 @@
 {
- "generated": "2026-12-19T15:30:56Z",
+ "generated": "2026-12-19T15:45:55Z",
  "alerts": [
+  {
+   "key": "2c75cb9408",
+   "eventId": "2c75cb9408",
+   "title": "US considers sanctions on Unrwa ahead of Eisenkot visit, Israeli media reports",
+   "theatre": "levant",
+   "tag": "Sanctions",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T15:44:10Z",
+   "updated": "2026-12-19T15:44:10Z",
+   "url": "https://www.middleeasteye.net/news/trump-dismantle-unrwa-ahead-eisenkot-talks-israeli-media-reports"
+  },
   {
    "key": "7b460ee879",
    "eventId": "7b460ee879",
@@ -74,6 +93,24 @@
    "first": "2026-12-18T15:14:02Z",
    "updated": "2026-12-19T15:18:23Z",
    "url": "https://www.khaleejtimes.com/world/gulf/uae-condemn-houthi-attack-power-plant-saudi-arabia-jazan"
+  },
+  {
+   "key": "a4c2f47532",
+   "eventId": "a4c2f47532",
+   "title": "Two Palestinians Martyred in Israeli Strike on Gaza Home",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-19T15:06:51Z",
+   "updated": "2026-12-19T15:06:51Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Two-Palestinians-Martyred-in-Israeli-Strike-on-Gaza-Home-60266"
   },
   {
    "key": "4d6ca0d5a5",
@@ -182,23 +219,6 @@
    "first": "2026-12-19T13:55:48Z",
    "updated": "2026-12-19T13:55:48Z",
    "url": "https://en.irna.ir/news/86354339/World-must-not-remain-silent-over-deaths-of-innocent-children"
-  },
-  {
-   "key": "58a3313a36",
-   "eventId": "58a3313a36",
-   "title": "Hezbollah Shifts Pressure from Street Protests to Disrupting Constitutional Institutions",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T13:35:54Z",
-   "updated": "2026-12-19T13:35:54Z",
-   "url": "https://english.aawsat.com/node/5354545"
   },
   {
    "key": "5e9e85d00f",
@@ -366,12 +386,13 @@
    "eventId": "1df76a6a15",
    "title": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
    "theatre": "redsea",
-   "tag": "Conflict",
+   "tag": "Shipping",
    "countries": [
     "IR",
     "US",
     "SA",
     "YE",
+    "IQ",
     "LB"
    ],
    "severity": 4,
@@ -520,23 +541,6 @@
    "first": "2026-12-18T15:23:33Z",
    "updated": "2026-12-18T15:23:33Z",
    "url": "https://gulfnews.com/uae/iran-says-4-tankers-hit-mines-in-hormuz-uae-wont-respond-to-insults-todays-key-updates-1.500788988"
-  },
-  {
-   "key": "93877f1f87",
-   "eventId": "93877f1f87",
-   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T08:00:56Z",
-   "updated": "2026-12-18T08:00:56Z",
-   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
   }
  ]
 }
