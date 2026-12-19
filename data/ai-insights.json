@@ -1,88 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-19T06:58:56Z",
- "expiresAt": "2026-12-19T09:58:56Z",
+ "generatedAt": "2026-12-19T13:36:16Z",
+ "expiresAt": "2026-12-19T16:36:16Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US Approves Israel Arms Deal as Long-Term Gaza Deployment Pledged",
+   "headline": "Regional Security Alert Follows Truce Dispute and Yemeni Strikes",
    "what": {
-    "text": "Kurdistan24 cited a US senator reporting approval of $6 billion in arms sales to Israel, while The Jerusalem Post reported PM Eisenkot pledged long-term troop deployment until Gaza is demilitarized.",
+    "text": "Al-Monitor reported Hamas accused Eisenkot of disregarding a Gaza truce, while Mehr News reported Yemeni strikes hit three power plants in southern Saudi Arabia.",
     "refs": [
      0,
-     4
+     1
     ]
    },
    "why": {
-    "text": "Sustained US arms supplies alongside an extended military footprint could heighten regional tensions and increase the risk of wider clashes across regional fronts.",
+    "text": "If ceasefire negotiations fail, regional armed factions could expand cross-border strikes on critical infrastructure, compounding regional security risks.",
     "refs": [
      0,
-     4
+     1
     ]
    },
    "watch": {
-    "text": "Official announcements regarding Israeli force deployments in Gaza or formal diplomatic responses to the US arms package.",
+    "text": "Reports on Israeli decisions regarding a renewed Gaza ground invasion or further official assessments of cross-border strikes would test escalation potential.",
     "refs": [
-     0,
-     4
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Blasts East of Hormuz Heighten Maritime Supply Risks",
+   "headline": "Hormuz Tanker Incidents and Mine Claims Pressure Oil Routes",
    "what": {
-    "text": "Mehr News reported a second non-compliant oil tanker blasted east of the Hormuz Strait, while CNN reported Iran is widening attacks beyond the waterway, threatening to choke oil supplies.",
+    "text": "Jordan News reported oil headed for weekly gains following Middle East tanker attacks, while Rudaw reported Iran's IRGC claimed two tankers hit mines in Hormuz.",
     "refs": [
-     1,
-     2
+     3,
+     6
     ]
    },
    "why": {
-    "text": "If attacks and naval mining outside the Strait of Hormuz escalate, commercial shipping risk premiums could rise and regional oil export flows may face disruptions.",
+    "text": "If navigation threats in the Strait of Hormuz escalate, marine insurance premiums and international shipping transit costs could rise conditionally.",
     "refs": [
-     2,
-     3
+     3,
+     6
     ]
    },
    "watch": {
-    "text": "Subsequent maritime security alerts regarding vessel incidents or official announcements on navigation conditions east of Hormuz.",
+    "text": "Independent verification of naval mine claims or diplomatic follow-ups to an eight-nation statement on maritime shipping attacks would test route security.",
     "refs": [
-     1,
-     2
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.kurdistan24.net/en/story/961214/us-approves-6-billion-in-arms-sales-to-israel-senator-says",
-   "title": "U.S. Approves $6 Billion in Arms Sales to Israel, Senator Says",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-19T06:35:14Z"
+   "url": "https://www.al-monitor.com/originals/2026/12/hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire",
+   "title": "Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-19T13:30:25Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250208/2nd-non-compliant-otanker-explodes-in-east-of-Hormuz-Strait",
-   "title": "2nd non-compliant oil tanker blasts in east of Hormuz Strait",
+   "url": "https://en.mehrnews.com/news/250221/Yemeni-strikes-3-power-plants-in-south-of-Saudi-Arabia",
+   "title": "Yemeni strikes 3 power plants in south of Saudi Arabia",
    "publisher": "Mehr News",
-   "publishedAt": "2026-12-19T06:14:48Z"
+   "publishedAt": "2026-12-19T13:23:25Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmNNdEJmV1VhTzFBTjNhSS1GOVdCcmdiV0V6OTF1S3ZFZUE1UWw0ZGs1Ulk2dWxzOGp3Zi10X3ZLNzhoMzNDTTZLdXBXamV3UWVXcldxQW9ESl9TSUxMOUp3eWtFaTIxTmR5UmJjMmhQWEpRRzFBY1ZDejh4MG93X2ZtVFVva0drY0wzU3dxMnJNVUhDWnc?oc=5",
-   "title": "Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
-   "publisher": "CNN (via Google News)",
-   "publishedAt": "2026-12-19T05:01:21Z"
+   "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report",
+   "title": "Israel 'ready' to renew Gaza land invasion: report",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-19T12:54:21Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/number-mines-equals-number-fish-iran-releases-video-hormuz-mines",
-   "title": "'Number of mines equals the number of fish': Iran releases video of Hormuz mines",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-19T05:00:56Z"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOGNfRXpLWlJxd3FLSm1EZUllVjhhTWJTTG1MQjJWSUd2UURIa2pWd3lwWFlDMVlJNGRGbTRzYV9VYkpGZldkUHFfQlhyS282UGxJd1RhQXQxNWlPb0RST2dpZDdXWkNQbk15TXNLUk5SZFpwbjRIRUd6ZmlDXy1Uc3NJQlp3TDQ3LVlDZHhXMWpkOVo1VHhEVEZFd1NJOG4zUzVEVXNQY2hFQ25UR0ZWY3lJb0NTUWRJ?oc=5",
+   "title": "Iran’s IRGC says two more oil tankers hit mines in Hormuz",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2026-12-19T12:39:57Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oMXF6R25JZDlYc3Q5VTYtQTJyM29ZWVlYSlRzRlRmc0pleGFFNFFFYktldmx0Y3k3X0htZHVYNnlmd0hWa3BUdDJBLWlBMDd3eXY3amE5VFdNQ0xCTVlhbzNQc1cwYjlRUnF6WGN3?oc=5",
-   "title": "PM Gadi Eisenkot vows long-term IDF deployment until Gaza is demilitarized",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-19T04:44:33Z"
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNUtvdTNKdks3Z3F6WHc0aXU5OHlkRzVTM2RFS1JBN1dBaFN3MnlPYV9qakpEejJyNXBPdm5JVS1HVFplYXdqbGJ3YTlPc1BERmZGQkxiNjNHSmN4OS1TNUtpUmIzMEplazU5Tk1DdHpWR1phYldZV2l1Q2Y2TUh6c29ZNUJOVy1HZnFGbTF4WXJGZ1pHaE1WSFdDRnllOHdMR3FabThmYUQ?oc=5",
+   "title": "Eight Nations Urge End to Attacks on Ships in Hormuz, Bab al-Mandab",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-19T12:05:02Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/irans-claims-of-naval-mines-in-hormuz-lack-evidence-1.500789519",
+   "title": "Iran's claims of naval mines in Hormuz lack evidence",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-19T12:01:33Z"
+  },
+  {
+   "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Set-for-Weekly-Gains-After-Tanker-Attacks-in-Middle-East-60250",
+   "title": "Oil Set for Weekly Gains After Tanker Attacks in Middle East",
+   "publisher": "Jordan News",
+   "publishedAt": "2026-12-19T11:04:24Z"
   }
  ]
 }
