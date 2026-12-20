@@ -104,7 +104,7 @@ def main(now=None):
     feed_limit = timedelta(minutes=float(os.environ.get("FEED_MAX_MINUTES", "90")))
     desk_limit = hours("DESK_MAX_HOURS", "72")
     data = ROOT / "data"
-    snapshot = lambda d: [body.get("updated") or body.get("asOf") for key, body in desk_rows(d, "snapshot") if key == "latest"]
+    snapshot = lambda d: [body.get("levelsAssessedAt") or body.get("updated") or body.get("asOf") for key, body in desk_rows(d, "snapshot") if key == "latest"]
     scores = lambda d: [body.get("asOf") for key, body in desk_rows(d, "scorecards") if key == "latest"]
     series = lambda d: [s.get("lastSuccessAt") or s.get("checkedAt") for s in d.get("series", []) if isinstance(s, dict)]
     successful_sources = lambda d: [s.get("checked") for s in d.get("sources", []) if isinstance(s, dict)]

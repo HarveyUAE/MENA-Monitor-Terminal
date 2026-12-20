@@ -17,7 +17,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   const feed = JSON.parse(fs.readFileSync(path.join(process.env.SERVE_ROOT, 'data/feed.json'), 'utf8'));
   // Wire and risk snapshots publish independently. A new wire never resets risk age.
   const desk = JSON.parse(fs.readFileSync(path.join(process.env.SERVE_ROOT, 'data/desk.json'), 'utf8'));
-  const snapshot = new Date(new Map(desk.cols.snapshot).get('latest').updated);
+  const latest = new Map(desk.cols.snapshot).get('latest');
+  const snapshot = new Date(latest.levelsAssessedAt || latest.updated);
   const checked = new Date(feed.lastSuccessfulCheck || feed.checkedAt);
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     for (const [label, offset] of [['fresh', 15 * 60000], ['stale', 5 * 864e5]]) {

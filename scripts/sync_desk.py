@@ -135,6 +135,15 @@ def merge_desk(current, incoming):
         merged_context = _merge_context(_theatres_of(old_context), _theatres_of(new_context), envelope_newer)
         if merged_context:
             cols["context"] = merged_context
+    # A later market snapshot can still predate the last independent regional review.
+    prior = dict(_rows(old.get("snapshot"))).get("latest", {})
+    selected = dict(_rows(cols.get("snapshot"))).get("latest", {})
+    reviewed = _parse_ts(prior.get("levelsAssessedAt"))
+    incoming_time = _parse_ts(selected.get("levelsAssessedAt") or selected.get("updated"))
+    if reviewed and (not incoming_time or reviewed > incoming_time):
+        for key in ("theatres", "levelsAssessedAt", "levelsModel"):
+            if key in prior:
+                selected[key] = deepcopy(prior[key])
     return merged
 
 
@@ -158,6 +167,21 @@ def apply_holds(doc, holds):
     cols = _cols(doc)
     if not holds:
         return removed
+    for _, snap in _rows(cols.get("snapshot")):
+        for row in (snap.get("theatres") or {}).values():
+            if mentions_held(row.get("refs"), holds):
+                row.update(refs=[], line="Evidence withdrawn pending review.", basis="structural")
+                removed += 1
+    for _, scores in _rows(cols.get("scorecards")):
+        for card in scores.get("countries", []):
+            if mentions_held(card.get("reviewSources"), holds):
+                card.update(reviewSources=[], note="Evidence withdrawn pending review.", confidence="low")
+                removed += 1
+            for dim, url in list((card.get("src") or {}).items()):
+                if mentions_held({"url": url}, holds):
+                    del card["src"][dim]
+                    card.setdefault("why", {})[dim] = "Source withdrawn pending review."
+                    removed += 1
     for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
         rows = cols.get(key)
         if not isinstance(rows, list):
@@ -190,7 +214,7 @@ def stamp_level_changes(cur, cand):
     """
     _, old = _snap_theatres(cur)
     snap, new = _snap_theatres(cand)
-    when = snap.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    when = snap.get("levelsAssessedAt") or snap.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     moved = 0
     for tid, t in new.items():
         if not isinstance(t, dict):

@@ -20,6 +20,7 @@ on:
       - scripts/gazetteer.json
       - scripts/archive_briefings.py
       - scripts/sync_desk.py
+      - scripts/refresh_risk.py
       - .github/workflows/refresh-headlines.yml
   workflow_dispatch:
 
@@ -33,7 +34,7 @@ concurrency:
 jobs:
   headlines:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -64,6 +65,18 @@ jobs:
           fi
           # Apply editorial holds even if the analysis branch is unavailable.
           python scripts/sync_desk.py "$candidate"
+      - name: Review regional levels and country scores when due
+        id: risk
+        timeout-minutes: 9
+        continue-on-error: true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_MODELS: ${{ vars.AI_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/refresh_risk.py
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"
@@ -80,3 +93,8 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"
           bash scripts/publish_snapshot.sh
+      - name: Report missed assessment after publishing the wire
+        if: steps.risk.outcome == 'failure'
+        run: |
+          echo "::error::Assessment incomplete. The next headline cycle will retry outstanding reviews."
+          exit 1

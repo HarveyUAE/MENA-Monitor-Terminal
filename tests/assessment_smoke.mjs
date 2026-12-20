@@ -14,12 +14,14 @@ try {
     const doc=structuredClone(original);
     const set=doc.cols.scenarios.find(([id])=>id==="iran")[1];
     const bad=width===390;
+    doc.cols.scorecards[0][1].asOf="27 Nov 2026";
     if(bad){
       set.cases[0].prob=120;
       delete set.asOf;
       delete doc.cols.scorecards[0][1].asOf;
     }
-    doc.cols.snapshot[0][1].updated="2026-12-19T11:40:00Z";
+    doc.cols.snapshot[0][1].updated="2026-12-20T16:00:00Z";
+    doc.cols.snapshot[0][1].levelsAssessedAt="2026-12-19T11:40:00Z";
     await page.clock.setFixedTime(new Date("2026-12-20T17:00:00Z"));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:doc}));
