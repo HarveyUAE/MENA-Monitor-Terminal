@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-20T12:45:45Z",
+ "generated": "2026-12-20T13:00:43Z",
  "alerts": [
+  {
+   "key": "36fe437be7",
+   "eventId": "36fe437be7",
+   "title": "Israel security minister accuses Netanyahu of fuelling ‘violence and chaos’ after protesters injure police – latest updates",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T12:57:25Z",
+   "updated": "2026-12-20T12:57:25Z",
+   "url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates"
+  },
+  {
+   "key": "61173fafd3",
+   "eventId": "61173fafd3",
+   "title": "Two cars explode near Iran's capital, cause not immediately known",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T11:33:30Z",
+   "updated": "2026-12-20T12:53:46Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-918762"
+  },
+  {
+   "key": "ea7fc1ab7f",
+   "eventId": "ea7fc1ab7f",
+   "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 1.29%",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T12:51:32Z",
+   "updated": "2026-12-20T12:51:32Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOOG1heUEySjd6eVgwZ25rMUJfaGhOVndLTGV5WFQ3dVp1eVN6aVdZVktCQjBKQ2FoOTRNbDBJZ21ad1ZDUDJOejcxeE91SjRFMEVLM1ByOUM1b0JNdjhUSnJkYmw2ZlRsM056SlFpRkNybHF4UmM4d3BoMmgycmZsc2xsRkRBNVVMM1RGVnhLWVlpVGhrZnNRQTZmNlhGUFVpMTZ5UlNaUEw5aFpyMnhRQ1hLV1RxQjdyb3JQRC1mT3ViT0R0?oc=5"
+  },
+  {
+   "key": "656ded0cc4",
+   "eventId": "656ded0cc4",
+   "title": "Drone attack in Sudan kills 13 civilians, rights group says",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T12:33:11Z",
+   "updated": "2026-12-20T12:33:11Z",
+   "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss"
+  },
   {
    "key": "cb635b1216",
    "eventId": "85ce21a94b",
@@ -29,7 +97,7 @@
     "SD"
    ],
    "severity": 4,
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T10:51:43Z",
@@ -54,23 +122,6 @@
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1tRC1jMm90ME9oRWNKT01fTHFtMUdPaG1jYlN5Nk5TQVJrTWNScjViNTF3SF9UTC1aT19EYW4zalYzSVZsbHM4b2VFVEQ4WVNa?oc=5"
   },
   {
-   "key": "36fe437be7",
-   "eventId": "36fe437be7",
-   "title": "Israel security minister accuses Netanyahu of fuelling ‘violence and chaos’ after protesters injure police – latest updates",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T12:18:54Z",
-   "updated": "2026-12-20T12:18:54Z",
-   "url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates"
-  },
-  {
    "key": "cf4b14f026",
    "eventId": "cf4b14f026",
    "title": "At least 57 Palestinians killed since Eisenkot took office 10 days ago",
@@ -89,6 +140,23 @@
    "url": "https://www.middleeasteye.net/news/least-57-palestinians-killed-eisenkot-took-office-10-days-ago"
   },
   {
+   "key": "54db0a8d39",
+   "eventId": "54db0a8d39",
+   "title": "Turkish captain missing after drone attacks on Black Sea vessels",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T11:13:42Z",
+   "updated": "2026-12-20T11:13:42Z",
+   "url": "https://www.hurriyetdailynews.com/turkish-captain-missing-after-drone-attacks-on-black-sea-vessels-230792"
+  },
+  {
    "key": "3f034f2c24",
    "eventId": "3f034f2c24",
    "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
@@ -96,7 +164,7 @@
    "tag": "Shipping",
    "countries": [],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-20T10:56:17Z",
@@ -276,7 +344,7 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "LB",
+    "IR",
     "PS",
     "SA",
     "YE"
@@ -307,16 +375,16 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   },
   {
-   "key": "5d3743c24a",
+   "key": "253d014ab0",
    "eventId": "aad0d48a3a",
-   "title": "UAE strongly condemns Houthi attack on Saudi power station in Jazan",
+   "title": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
-    "AE",
     "JO",
+    "AE",
     "QA",
     "BH"
    ],
@@ -324,9 +392,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-19T12:05:20Z",
+   "first": "2026-12-19T12:42:59Z",
    "updated": "2026-12-20T01:08:02Z",
-   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-saudi-power-station-in-jazan-1.500789695"
+   "url": "https://english.aawsat.com/node/5354573"
   },
   {
    "key": "501d110421",
