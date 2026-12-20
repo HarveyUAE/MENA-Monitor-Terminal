@@ -1,6 +1,27 @@
 {
- "generated": "2026-12-20T05:15:46Z",
+ "generated": "2026-12-20T05:30:56Z",
  "alerts": [
+  {
+   "key": "90aea49f88",
+   "eventId": "a5f21083e3",
+   "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "YE",
+    "SA",
+    "IR",
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-19T18:28:09Z",
+   "updated": "2026-12-20T05:26:07Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"
+  },
   {
    "key": "e33b207538",
    "eventId": "e33b207538",
@@ -74,27 +95,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/jordan-hangs-nine-terror-convicts-largest-mass-execution-2017"
   },
   {
-   "key": "90aea49f88",
-   "eventId": "a5f21083e3",
-   "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "YE",
-    "SA",
-    "IR",
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T18:28:09Z",
-   "updated": "2026-12-20T02:39:09Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"
-  },
-  {
    "key": "a880955efd",
    "eventId": "a880955efd",
    "title": "4 tankers on fire in Strait of Hormuz after explosions: Iran state media",
@@ -155,8 +155,8 @@
     "SA",
     "YE",
     "AE",
-    "IR",
     "JO",
+    "IR",
     "QA"
    ],
    "severity": 4,
