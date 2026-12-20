@@ -852,3 +852,12 @@ test("wire merge keeps the first fresh report and preserves distinct articles an
   const update = {...live,title:"Trade talks conclude"};
   assert.deepEqual(mergeWireRows([[live],[cached,other,update]]),[live,other,update]);
 });
+
+test("pitch invasions are sports features, real attacks at stadiums remain eligible", () => {
+  for (const title of ["13 year old Iranian girl invades pitch to hug favourite player",
+                       "Iran girl hailed over Tehran pitch invasion to hug player"]) {
+    assert.equal(relevanceDecision(title, "Al Jazeera English")[0], false);
+    assert.equal(wireNoise(title), true);
+  }
+  assert.equal(relevanceDecision("Missile strike on Tehran football stadium kills 60", "Al Jazeera English")[0], true);
+});

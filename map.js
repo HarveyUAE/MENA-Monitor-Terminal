@@ -266,7 +266,7 @@
     const groups = new Map();
     for (let report of reports) {
       if (report.tag === "Diplomacy" || !report.tag) report = {...report, tag: report.tag ? "Politics" : "Other"};
-      if (!window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
+      if (window.MenaEnglish.sportsFeature?.(report.title) || !window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
       const time = Date.parse(report.publishedAt || report.t);
       if (!Number.isFinite(time)) continue;
       // Match the coverage page: one pin per event, retaining all its sources.
@@ -714,7 +714,7 @@
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
       const n = countryWire(p.id);
-      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
+      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
         <div class="mp-meta">${n} related ${n === 1 ? "report" : "reports"}</div>
@@ -995,11 +995,15 @@
   }
   const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
   /* Layer captions show only "loading…" and "unavailable"; ages, delays and assessment dates are not shown. */
+  function riskDate() {
+    return window.MenaProv?.assessment("scores",data.scoresAsOf) || "Assessment date unavailable";
+  }
   function layerStatus(id, n, week) {
     const key = LOADED_KEY(id), loaded = Date.parse(data.loaded[key]);
     const fresh = Number.isFinite(loaded);
     if (id === "risk") {
-      return {text:data.scores ? "" : data.errors.risk ? "unavailable" : "loading…", warn:!data.scores && !!data.errors.risk};
+      return {text:data.scores ? riskDate() : data.errors.risk ? "unavailable" : "loading…",
+        warn:!!data.errors.risk || ["dated","unknown"].includes(window.MenaProv?.stale("scores",data.scoresAsOf))};
     }
     if (data.errors[key] && !pending.has(key)) return fresh ? {text:"", warn:false} : {text:"unavailable", warn:true};
     if (key === "air" && !pending.has(key)) {
@@ -1161,10 +1165,10 @@
   function renderTodayKey(active) {
     const key = $("todayMapKey");
     if (!key || !compact()) return;
-    const sig = active.map(l => l[0]).join(",");
+    const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
     if (sig === keySig) return;
     keySig = sig;
-    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Shading = country risk, green low to red high</li>`] : [];
+    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Country risk · ${esc(riskDate())}</li>`] : [];
     const items = risk.concat(active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`));
     if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = reports</li>`);
     if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
@@ -1175,12 +1179,12 @@
     if (!body) return;
     const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
     renderTodayKey(active);
-    const sig = active.map(l => l[0]).join(",") + "|" + data.scoresAsOf;
+    const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
     if (sig === legendSig) return;
     legendSig = sig;
     const rows = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label)}</li>`).join("");
     const watchNote = hasWatch() ? `<p class="ml-watch"><i></i>Amber outline: on your watchlist (${esc([...watch.countries].join(", ") || "keywords")})</p>` : "";
-    body.innerHTML = `${watchNote}${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
+    body.innerHTML = `${watchNote}${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)</span><b></b><small>2</small><small>6</small><small>10</small></div><p>${esc(riskDate())} · Automated, no human review</p>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
   }
 
   function saveLayers() {

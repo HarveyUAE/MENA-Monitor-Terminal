@@ -368,13 +368,21 @@ def merge_background(new, old, now):
     return out[:BACKGROUND_MAX]
 
 
+PITCH_INCIDENT = re.compile(r"\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|ing) (?:the |a )?(?:football |soccer |cricket )?pitch)\b", re.I)
+PUBLIC_DANGER = re.compile(r"\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b", re.I)
+
+
+def sports_feature(title):
+    return bool(PITCH_INCIDENT.search(title) and not PUBLIC_DANGER.search(title))
+
+
 def wire_noise(title, label=""):
     """True for a headline that is a feature rather than an event: explainers, profiles, obituaries, heritage,
     holiday pieces and newsletters. Question headlines are dropped too, except from analysis and official sources."""
     t = (title or "").strip()
     if not t:
         return True
-    if WIRE_NOISE.search(t):
+    if sports_feature(t) or WIRE_NOISE.search(t):
         return True
     if OBITUARY.search(t) and not STRONG.search(t):
         return True
@@ -574,6 +582,8 @@ def relevance_decision(title, source="", url="", summary="", label=""):
     then a topic score against the source's threshold (3, or 4 for STRICTEST outlets)."""
     base = norm_src((source or "").replace(" (via Google News)", ""))
     t = AHRAM_SUFFIX.sub("", title or "").strip()
+    if sports_feature(t):
+        return False, "sports"
     if GENERIC_HEADLINE.fullmatch(t):
         return False, "generic"
     if ACCIDENT.search(t):
@@ -1302,6 +1312,8 @@ def reporting_origin(source, desc):
     name = source.replace(" (via Google News)", "")
     if name in {"AP News", "Associated Press"}:
         return "Associated Press"
+    if re.search(r"^(?:by\s+)?AP\s*[-–—:]|\(AP\)\s*[-–—:]", clean(desc, 240), re.I):
+        return "Associated Press"
     for wire in ("Reuters", "Associated Press", "AFP"):
         # A credit in the lead signals syndication. A later quote of another outlet
         # does not establish which newsroom produced the story.
@@ -1624,7 +1636,7 @@ def evidence_of(members, lead, newsrooms):
     speaker = "" if official else attributed_speaker(lead.get("title", ""))
     if not credible or CLAIM.search(lead.get("title", "")):
         status = "claimed"
-    elif re.search(r"\b(?:reportedly|purportedly|allegedly|unconfirmed)\b", lead.get("title", ""), re.I):
+    elif re.search(r"\b(?:reportedly|purportedly|allegedly|unconfirmed|suspected|possible)\b", lead.get("title", ""), re.I):
         status = "reported"
     elif official or (newsrooms >= 2 and reliable):
         status = "attributed" if speaker else "confirmed"
@@ -1844,6 +1856,10 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     warnings) are capped at 2, unconfirmed claims at 3, goods smuggling at 2, retrospective pieces at 3, and
     commentary and think-tank pieces at 2. A strike on Gulf territory or Gulf energy assets is at least 4."""
     full = title or ""
+    if sports_feature(full):
+        return 1
+    # A pitch invasion is not a military invasion. Keep other harm in the same headline.
+    full = PITCH_INCIDENT.sub("sports incident", full)
     text = SUBORDINATE.sub("", full) or full
     # "Stocks decline as lower oil prices hit energy shares": an "as" clause is background when the main clause is an
     # event of its own. A main clause that matches no rule ("Eisenkot replaces Netanyahu as Israel PM") keeps it all.
@@ -1851,6 +1867,9 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     if main != text and len(main.split()) >= 3 and rule_level(main) >= 2:
         text = main
     level = rule_level(text)
+    if re.search(r"\b(?:forces|troops|army|military) (?:have |has )?invade[ds]? ", text, re.I) and not re.search(
+            r"\b(?:if|could|would|might|fear\w*|exercise|drill|simulation|scenario|what if)\b", text, re.I):
+        level = 5
     n = casualty_count(text) or casualty_count(summary)
     if n >= 50:
         level = max(level, 5)
@@ -1867,6 +1886,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     if reaction and (not kinetic or reaction.start() < kinetic.start()) and not COMPLETED_ACT.search(text) \
             and not casualty_count(text):
         level = min(level, 2)
+    if re.search(r"\b(?:suspected|possible|unconfirmed|alleged|reported)\s+(?:targeted\s+)?(?:assassination|invasion|coup)\b", text, re.I) and n < 50:
+        level = min(level, 4)
     if CLAIM.search(text) and not casualty_count(text):
         level = min(level, 3)
     if retrospective_feature(full):

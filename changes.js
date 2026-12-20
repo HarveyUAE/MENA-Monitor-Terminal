@@ -173,13 +173,14 @@
     /* data/alerts.json (scripts/build_atom.py): severity 4 or 5, developing or material events the material list above does
        not already carry, so the log also flags a serious story that has no material label. */
     const haveWire = new Set(cur.wire.map(w => w.key));
-    for (const a of arr(alerts?.alerts).filter(a => a?.key && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
+    const evidenceByKey = new Map(arr(feed?.events).map(e => [e.key, e.evidence]));
+    for (const a of arr(alerts?.alerts).filter(a => a?.key && !window.MenaEnglish?.sportsFeature?.(a.title) && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
       const url = safeExt(a.url);
       cur.wire.push({
         key: a.key, title: a.title || "", kind: "alert", label: a.label || a.tag || "", gulf: false, first: a.first || "", at: a.updated || a.first || "",
         theatre: a.theatre || "", countries: arr(a.countries),
         href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
-        grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: null,
+        grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: evidenceByKey.get(a.key) || a.evidence || null,
       });
     }
     cur.meta.wireAsOf = feed?.latestPublishedAt || feed?.updated || "";

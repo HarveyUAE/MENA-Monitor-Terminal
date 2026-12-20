@@ -20,5 +20,10 @@
       clockLabel:lead.clockLabel,materialReportAt:latest,latestReportAt:latest,insight:null,evidenceVersion:""}];
   }
 
-  window.MenaEnglish={text,event};
+  // Older published feeds may still carry a misclassified group until the next refresh.
+  function sportsFeature(title) {
+    return /\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|ing) (?:the |a )?(?:football |soccer |cricket )?pitch)\b/i.test(title) &&
+      !/\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b/i.test(title);
+  }
+  window.MenaEnglish={text,event,sportsFeature};
 })();

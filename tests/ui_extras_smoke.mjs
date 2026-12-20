@@ -32,12 +32,13 @@ async function open(vp, mobile, hash = '') {
 /* ---- desktop ---- */
 {
   const { ctx, page, errors } = await open({ width: 1440, height: 900 }, false);
-  const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title }));
-  check(!chip.hidden && /^Highest risk [1-5]\/5$/.test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
+  const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title, stale:e.dataset.stale }));
+  const suffix=chip.stale==="dated"?" · stale":chip.stale==="unknown"?" · date unavailable":"";
+  check(!chip.hidden && new RegExp("^Highest risk [1-5]/5"+suffix+"$").test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
   const cov = await page.locator('#footCoverage').evaluate(e => ({ hidden: e.hidden, text: e.textContent, state: e.dataset.state }));
   check(!cov.hidden && /^News coverage: (full|partial|limited) · \d+ of \d+ feeds usable/.test(cov.text), `desktop: footer coverage line (${cov.text})`);
   const upd = await page.evaluate(() => document.getElementById('footUpdated').textContent);
-  check(/^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(upd), 'desktop: the single "Updated" footnote is unchanged');
+  check(/^Wire last fetched \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(upd), 'desktop: the footnote identifies the successful wire fetch');
 
   // time-range bar and projection toggle (Today mini-map shares the same controls)
   await page.evaluate(() => { location.hash = 'map'; });

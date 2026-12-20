@@ -4,9 +4,9 @@
 feed.json is refreshed every 15 minutes (the page shows "delayed" after 20), so 90 minutes
 means several consecutive refreshes were missed. desk.json is edited less often, so it gets 72 hours.
 The scenario sets and the regional snapshot inside desk.json carry their own assessment dates and use the
-page's own limits (48 and 24 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
+page's own limits (48 and 8 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
 desk.json as a whole still looks fresh. The other collectors are checked against a few missed runs.
-Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS and SNAPSHOT_MAX_HOURS.
+Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS, SCORES_MAX_HOURS and SNAPSHOT_MAX_HOURS.
 """
 import json
 import os
@@ -29,7 +29,10 @@ def parse_time(value, now=None):
         return None
     text = value.strip()
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
-        return end_of_day(datetime.fromisoformat(text), now)
+        try:
+            return end_of_day(datetime.fromisoformat(text), now)
+        except ValueError:
+            return None
     try:
         return end_of_day(datetime.strptime(text, "%d %b %Y"), now)
     except ValueError:
@@ -101,7 +104,8 @@ def main(now=None):
     feed_limit = timedelta(minutes=float(os.environ.get("FEED_MAX_MINUTES", "90")))
     desk_limit = hours("DESK_MAX_HOURS", "72")
     data = ROOT / "data"
-    snapshot = lambda d: [row[1].get("asOf") or row[1].get("updated") for row in desk_rows(d, "snapshot")]
+    snapshot = lambda d: [body.get("updated") or body.get("asOf") for key, body in desk_rows(d, "snapshot") if key == "latest"]
+    scores = lambda d: [body.get("asOf") for key, body in desk_rows(d, "scorecards") if key == "latest"]
     series = lambda d: [s.get("lastSuccessAt") or s.get("checkedAt") for s in d.get("series", []) if isinstance(s, dict)]
     successful_sources = lambda d: [s.get("checked") for s in d.get("sources", []) if isinstance(s, dict)]
     problems = [p for p in (
@@ -110,7 +114,8 @@ def main(now=None):
         check("PortWatch observation", data / "portwatch.json", ("through",), timedelta(days=10), now),
         check("data/feed.json", data / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
         check("data/desk.json", data / "desk.json", ("asOf", "updated"), desk_limit, now),
-        check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "24"), now),
+        check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "8"), now),
+        check("data/desk.json scorecards.latest", data / "desk.json", (scores,), hours("SCORES_MAX_HOURS", "168"), now),
         # Collectors, with room for a few missed runs: situation every 15 minutes, research every 2 hours,
         # TV every 3 hours, calendar every 6 hours, commodities twice a day, theatre levels and AI brief every 6 hours.
         check("data/situation.json", data / "situation.json", ("checkedAt",), timedelta(hours=3), now),
@@ -124,7 +129,7 @@ def main(now=None):
     # The story index is written with feed.json by the headline job. Until the first run publishes it the page reads
     # feed.json instead, so a missing file is not stale; once it exists it must be as fresh as the wire.
     if (data / "news.json").exists():
-        problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck", "generatedAt"), feed_limit, now)
+        problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck",), feed_limit, now)
         problems += [problem] if problem else []
     problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     for problem in problems:

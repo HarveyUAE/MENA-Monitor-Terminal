@@ -38,7 +38,7 @@
   function evidenceShort(ev, n) {
     const k = Number(n) || 1;
     if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "1 report", status: "" };
-    const rooms = Number(ev.newsrooms) || 0;
+    const rooms = Number(ev.independentCount ?? ev.newsrooms) || 0;
     switch (ev.status) {
       case "confirmed":
         if (ev.official) return { text: "Official record", status: "confirmed" };

@@ -35,7 +35,7 @@
   // ----- provenance (shared helper when present, plain text otherwise) -----
   function prov(date,key) {
     const dated=window.MenaProv?.stale(key,date)==="dated";
-    return `<span class="assessment-date${dated?" dated":""}">${date?(dated?"Out of date · ":"Assessed ")+esc(date):"Date unavailable"}</span>`;
+    return `<span class="assessment-date${dated?" dated":""}">${esc(window.MenaProv?.assessment(key,date)||"Date unavailable")}</span>`;
   }
 
   // ----- data -----

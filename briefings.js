@@ -381,7 +381,7 @@
         return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
           ${story.url!==lead?.url?`<strong class="summary-origin">Related report \u00b7 ${esc(publisher)}</strong>`:""}
           <p class="story-summary">${esc(tidyText(story.text))}</p>
-          <p class="story-attribution">Summary by ${source}${story.note?` (${esc(story.note)})`:""}</p></div>`;
+          <p class="story-attribution">Summary by ${source}${story.t?" · "+timeTag({publishedAt:story.t}):""}${story.note?` (${esc(story.note)})`:""}</p></div>`;
       }
       if (model.analysis) return "";
       const text=cleanSummary(lead?.summary,lead?.title||model.title);
@@ -427,6 +427,10 @@
       const sev=Number(model.event?.severity)||0;
       const sevLabel=window.MenaStoryCard?.severityLabel?.(sev)||"";
       const phase=({developing:"Developing",sustained:"Sustained",fading:"Fading"})[model.event?.phase]||"";
+      const correction = "https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?" + new URLSearchParams({
+        title:"News correction request",
+        body:[model.title, openUrl || "", lead?.publishedAt || "", "What should change and why?", "Supporting source:"].join("\n")
+      });
       const evShort=model.evidence&&window.MenaStoryCard?window.MenaStoryCard.evidenceShort(model.evidence,count):null;
       const first=model.event?.first||model.sources.map(row=>row.publishedAt).filter(Boolean).sort()[0];
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
@@ -451,6 +455,9 @@
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
+          <p class="report-basis">${sev ? "Automated severity · " : ""}${esc(model.evidence?.label || evShort?.text || "Evidence not assessed")}
+            ${sev>=4 ? " · High impact, verify the source before acting." : ""}
+            <a href="${esc(correction)}" target="_blank" rel="noopener noreferrer">Report an error on GitHub (public) ↗</a></p>
           ${changes}
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>

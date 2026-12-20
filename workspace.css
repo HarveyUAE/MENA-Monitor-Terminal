@@ -379,3 +379,32 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   #regionalTape .tape-rest button b {white-space:nowrap}
   .today-map #mapFallback .fallback-map-note {bottom:4px;right:4px;font-size:11px}
 }
+
+/* Keep the assessment clock separate from the wire refresh. */
+.risk-clock,.report-basis,.desk-panel > .assessment-date {
+  display:block;padding:8px 12px;font:500 13px/1.5 var(--font-reading);color:var(--ink);
+  border-inline-start:3px solid var(--data);background:var(--panel2);margin:0 0 8px
+}
+.risk-clock[data-state="dated"],.risk-clock[data-state="unknown"],.desk-panel > .assessment-date.dated {
+  border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel));color:var(--ink)
+}
+.report-basis a {display:inline-block;text-decoration:underline;color:var(--ink);margin-inline-start:6px}
+html.term .assessment-date.dated {color:var(--ink);border-inline-start:3px solid var(--amber);padding-inline-start:8px}
+
+/* Briefing and map first. Readers can dock changes alongside them on wide screens. */
+#columnMode {display:none}
+@media(min-width:1280px){
+  html:not([data-focus]) #columnMode {display:inline-flex}
+  html.term .today-first:not(.three-columns) {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
+  html.term .today-first:not(.three-columns) .today-changes-lead {
+    grid-area:2/1/3/-1;contain:none;overflow:visible
+  }
+  html.term .today-first:not(.three-columns) .today-changes-lead .today-mount {flex:auto;max-height:260px}
+  html.term .today-first:not(.three-columns) .today-changes-lead::after {display:none}
+}
+#scBasis {order:-35}
+#scBarCard #scMethod,.case-triggers,.report-basis {font:400 14px/1.5 var(--font-reading);color:var(--ink)}
+.case-triggers summary,#scBasis summary {cursor:pointer;color:var(--data);padding-block:8px}
+.case-triggers ul {margin:4px 0 10px;padding-inline-start:20px}
+html.term :is(.today-first,.today-head,#scCases,#scBasis,.rd-what) :focus-visible,
+.risk-clock:focus-visible {outline:3px solid var(--ink);outline-offset:-2px}

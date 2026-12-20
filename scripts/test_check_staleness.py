@@ -36,6 +36,7 @@ def write_all(root, **override):
         "feed": {"lastSuccessfulCheck": ago(minutes=10)},
         "desk": {"asOf": ago(hours=5), "cols": {
             "snapshot": [["latest", {"asOf": ago(hours=5)}]],
+            "scorecards": [["latest", {"asOf": ago(days=3)}]],
             "scenarios": [["iran", {"asOf": ago(hours=20)}], ["redsea", {"asOf": ago(hours=20)}]],
         }},
         "situation": {"checkedAt": ago(minutes=20)},
@@ -132,3 +133,15 @@ def test_story_index_is_checked_once_it_exists(tmp_path, monkeypatch, capsys):
     write(tmp_path / "data" / "news.json", {"lastSuccessfulCheck": stamp(timedelta(hours=5))})
     assert cs.main(NOW) == 1
     assert "data/news.json:" in capsys.readouterr().out
+
+
+def test_assessments_do_not_inherit_file_freshness(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    doc = write_all(tmp_path)["desk"]
+    doc["cols"]["snapshot"][0][1]["updated"] = stamp(timedelta(hours=9))
+    for value in (None, "2026-02-31", stamp(timedelta(days=8))):
+        doc["cols"]["scorecards"][0][1]["asOf"] = value
+        write_all(tmp_path, desk=doc)
+        assert cs.main(NOW) == 1
+        out = capsys.readouterr().out
+        assert "scorecards.latest" in out and "snapshot" in out
