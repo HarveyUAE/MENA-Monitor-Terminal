@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T20:15:45Z",
+ "generated": "2026-12-20T20:30:44Z",
  "alerts": [
   {
    "key": "82a0adfbef",
@@ -9,27 +9,29 @@
    "tag": "Politics",
    "countries": [
     "FR",
-    "LB"
+    "LB",
+    "IL"
    ],
    "severity": 2,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
+    "status": "confirmed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24"
+     "France 24",
+     "Ahram Online"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
    "first": "2026-12-20T19:33:23Z",
-   "updated": "2026-12-20T20:05:02Z",
+   "updated": "2026-12-20T20:24:20Z",
    "url": "https://www.france24.com/en/middle-east/20261220-macron-expected-to-visit-french-un-peacekeepers-in-lebanon-on-monday"
   },
   {
@@ -70,10 +72,7 @@
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "IL",
-    "IR",
-    "PS"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
@@ -119,7 +118,7 @@
     "independentCount": 0,
     "label": "Partisan or state media only"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T18:17:12Z",
@@ -158,36 +157,6 @@
    "first": "2026-12-20T07:45:59Z",
    "updated": "2026-12-20T18:37:44Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
-  },
-  {
-   "key": "848450ad5b",
-   "eventId": "848450ad5b",
-   "title": "Jerusalem Daily: Israeli protests against Eisenkot government intensify",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T18:25:29Z",
-   "updated": "2026-12-20T18:25:29Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jerusalem-daily-israeli-protests-against-eisenkot-government-intensify?traffic_source=rss"
   },
   {
    "key": "2549164b5e",
@@ -377,7 +346,7 @@
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   },
   {
-   "key": "08b8fa9e59",
+   "key": "deb6eab462",
    "eventId": "85ce21a94b",
    "title": "Jordan executes three men for deadly church attack",
    "theatre": "levant",
@@ -403,7 +372,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T00:31:04Z",
+   "first": "2026-12-20T00:54:42Z",
    "updated": "2026-12-20T16:39:47Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say?traffic_source=rss"
   },
@@ -844,6 +813,39 @@
    "first": "2026-12-20T07:06:46Z",
    "updated": "2026-12-20T07:06:46Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/massacre-them-all-french-pupils-jewish-schools-sent-help-israeli-army"
+  },
+  {
+   "key": "1490f642f4",
+   "eventId": "1490f642f4",
+   "title": "Middle East crisis deepens with Jeddah attack, Iran's warning and fresh Gaza strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "PS",
+    "SA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T02:22:49Z",
+   "updated": "2026-12-20T02:22:49Z",
+   "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-issues-warning-after-jeddah-gas-facility-attack-israeli-attacks-on-gaza-continue-1.500790113"
   },
   {
    "key": "efbab39c9b",
