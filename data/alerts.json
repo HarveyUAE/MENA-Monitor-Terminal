@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T22:15:53Z",
+ "generated": "2026-12-20T22:30:48Z",
  "alerts": [
   {
    "key": "6e162a27e6",
@@ -58,36 +58,6 @@
    "first": "2026-12-20T21:11:33Z",
    "updated": "2026-12-20T21:11:33Z",
    "url": "https://yemenonline.info/middle-east/14922"
-  },
-  {
-   "key": "22a1a00340",
-   "eventId": "22a1a00340",
-   "title": "France talks friendship and sanctions relief as Israel continues killing Palestinians in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "FR",
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T20:53:24Z",
-   "updated": "2026-12-20T20:53:24Z",
-   "url": "https://www.middleeasteye.net/news/france-talks-friendship-and-sanctions-relief-israel-continues-killing-palestinians-gaza"
   },
   {
    "key": "02fb902915",
@@ -553,7 +523,7 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
   },
   {
-   "key": "2701768962",
+   "key": "bc8bf07a59",
    "eventId": "2701768962",
    "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
    "theatre": "redsea",
@@ -561,30 +531,27 @@
    "countries": [
     "SA",
     "YE",
-    "FR",
-    "IL",
-    "IR",
-    "LB"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
+    "status": "reported",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Arabian Business"
+     "Arabian Business",
+     "Saudi Gazette"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T02:22:49Z",
+   "first": "2026-12-20T08:34:11Z",
    "updated": "2026-12-20T14:28:02Z",
    "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
   },
@@ -839,39 +806,6 @@
    "first": "2026-12-20T08:23:54Z",
    "updated": "2026-12-20T08:23:54Z",
    "url": "https://saudigazette.com.sa/article/667094/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-and-drone-launched-toward-riyadh"
-  },
-  {
-   "key": "1490f642f4",
-   "eventId": "1490f642f4",
-   "title": "Middle East crisis deepens with Jeddah attack, Iran's warning and fresh Gaza strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "PS",
-    "SA",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T02:22:49Z",
-   "updated": "2026-12-20T02:22:49Z",
-   "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-issues-warning-after-jeddah-gas-facility-attack-israeli-attacks-on-gaza-continue-1.500790113"
   }
  ]
 }
