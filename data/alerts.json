@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-20T20:30:44Z",
+ "generated": "2026-12-20T20:45:50Z",
  "alerts": [
+  {
+   "key": "66e3197712",
+   "eventId": "af9726b513",
+   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 12,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 12,
+    "origins": 1,
+    "independentCount": 11,
+    "label": "Confirmed by 11 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T01:08:02Z",
+   "updated": "2026-12-20T20:30:32Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
+  },
   {
    "key": "82a0adfbef",
    "eventId": "82a0adfbef",
@@ -31,7 +63,7 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-20T19:33:23Z",
-   "updated": "2026-12-20T20:24:20Z",
+   "updated": "2026-12-20T20:25:20Z",
    "url": "https://www.france24.com/en/middle-east/20261220-macron-expected-to-visit-french-un-peacekeepers-in-lebanon-on-monday"
   },
   {
@@ -63,38 +95,6 @@
    "first": "2026-12-20T20:02:12Z",
    "updated": "2026-12-20T20:02:12Z",
    "url": "https://yemenonline.info/middle-east/14921"
-  },
-  {
-   "key": "66e3197712",
-   "eventId": "af9726b513",
-   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 11,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 11,
-    "origins": 1,
-    "independentCount": 11,
-    "label": "Confirmed by 11 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T01:08:02Z",
-   "updated": "2026-12-20T19:35:46Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "fc4b1692b7",
@@ -282,38 +282,6 @@
    "first": "2026-12-20T12:04:00Z",
    "updated": "2026-12-20T17:32:54Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
-  },
-  {
-   "key": "d7a1325b62",
-   "eventId": "0d8b296058",
-   "title": "Israeli forces kill 11 as Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T03:50:01Z",
-   "updated": "2026-12-20T17:13:31Z",
-   "url": "https://gulfnews.com/world/mena/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-1.500789769"
   },
   {
    "key": "d6bd4e0297",
@@ -752,6 +720,38 @@
    "first": "2026-12-20T11:13:42Z",
    "updated": "2026-12-20T11:13:42Z",
    "url": "https://www.hurriyetdailynews.com/turkish-captain-missing-after-drone-attacks-on-black-sea-vessels-230792"
+  },
+  {
+   "key": "d7a1325b62",
+   "eventId": "0d8b296058",
+   "title": "Israeli forces kill 11 as Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T03:50:01Z",
+   "updated": "2026-12-20T10:28:00Z",
+   "url": "https://gulfnews.com/world/mena/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-1.500789769"
   },
   {
    "key": "5d6ecfa4a6",
