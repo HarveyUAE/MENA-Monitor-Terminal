@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-19T21:38:56Z",
+ "generatedAt": "2026-12-20T05:33:34Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,20 +25,40 @@
    "cases": {
     "base": {
      "prob": 46,
-     "note": "The Washington Post and The Wall Street Journal report Iran stepped up attacks on shipping with little progress breaking the US blockade, keeping the confrontation within stalemate conditions.",
+     "note": "The Washington Post reports Iran escalated attacks amid little progress breaking the US blockade, while EnterpriseAM KSA reports US-Iran talks have stalled as Gulf states engage Tehran directly.",
      "refs": [
+      {
+       "title": "Riyadh opens its own diplomatic line with Tehran as US-Iran talks stall",
+       "url": "https://enterpriseam.com/ksa/2026/12/20/riyadh-opens-its-own-diplomatic-line-with-tehran-as-us-iran-talks-stall/",
+       "publisher": "EnterpriseAM KSA",
+       "publishedAt": "2026-12-19T22:00:00Z",
+       "grade": "B3"
+      },
       {
        "title": "With little progress breaking U.S. blockade, Iran escalates attacks",
        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPazFUZzhsbWxnczQ4SEdrSElLU2pyU1JkZ1cycmNVQ0pia3VnUXUzNERvNm1XNnFDRUZBNUVLS1FwbnJDdDAzQjBrbHZxZDZxejdPRGtNbVE4dlVSR0lNbG44LXkxSG12NWlaRTNiUTVSdDk5Y1RXeHlzR0NHamMtSW9UOUpoT25VT0NJMTlaTGU4V0VsTEdOOVp0TE5TajFyYjBZd3pObTBCWEJnOTFIR0piSkVUQ3pW?oc=5",
        "publisher": "The Washington Post (via Google News)",
        "publishedAt": "2026-12-19T18:00:00Z",
        "grade": "B3"
-      },
+      }
+     ]
+    },
+    "esc": {
+     "prob": 38,
+     "note": "The Wall Street Journal and The National report Iran stepped up attacks on shipping in the Strait of Hormuz, while Al Jazeera reports Tehran warned the US of greater risks if fighting resumes.",
+     "refs": [
       {
        "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping",
        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5",
        "publisher": "The Wall Street Journal (via Google News)",
-       "publishedAt": "2026-12-19T17:22:30Z",
+       "publishedAt": "2026-12-20T02:22:31Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Iran war live: Tehran warns US of ‘greater’ risks if fighting resumes",
+       "url": "https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-20T00:00:26Z",
        "grade": "B3"
       },
       {
@@ -50,42 +70,15 @@
       }
      ]
     },
-    "esc": {
-     "prob": 38,
-     "note": "The Jerusalem Post and Al-Monitor report Houthi strikes on Saudi power stations and threats against Red Sea ports, but confirmed major GCC damage or multi-day US strikes on Iranian territory have not occurred.",
-     "refs": [
-      {
-       "title": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region",
-       "url": "https://www.jpost.com/middle-east/article-918696",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-19T15:59:54Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-       "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-19T20:46:36Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region",
-       "url": "https://www.jpost.com/middle-east/article-918696",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-19T15:59:54Z",
-       "grade": "B3"
-      }
-     ]
-    },
     "settle": {
      "prob": 16,
-     "note": "Reuters reports a planned US Senate probe into how the war began, but no diplomatic framework or easing of the blockade has emerged.",
+     "note": "EnterpriseAM KSA reports direct US-Iran talks have stalled, leading Riyadh to establish its own diplomatic channel with Tehran to remain out of its line of fire.",
      "refs": [
       {
-       "title": "EXCLUSIVE: US Senate will probe how Trump took US to war in Iran, senior lawmaker says",
-       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSmVfZUJHRDhkLVhvMlVVRHo2NDJvQTdENFRTdUVQNHRHZFNqMWh4UEtWUWcxSTZFNkNMRlhoS0k4UXlqRmVVR3gzN2RON21VZHU2T2JZb0toa01BYldBamFoUEdHTWQwQVlHVXRkRkhnczNxWFpONkN3a0tEQjZ6NUc4N01tTWZ6VGFVWGJ3ZG1ldTNqdEdJRHd5a3E5VEFFdWJTMEhEdGtzNUNVcERyYnJtaw?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-19T15:26:28Z",
+       "title": "Riyadh opens its own diplomatic line with Tehran as US-Iran talks stall",
+       "url": "https://enterpriseam.com/ksa/2026/12/20/riyadh-opens-its-own-diplomatic-line-with-tehran-as-us-iran-talks-stall/",
+       "publisher": "EnterpriseAM KSA",
+       "publishedAt": "2026-12-19T22:00:00Z",
        "grade": "B3"
       }
      ]
@@ -114,40 +107,33 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Coalition airstrikes on Sanaa and Ras Isa alongside Houthi claims against Jazan power stations maintain ongoing cross-border strikes, keeping attrition contained without reported export outages.",
+     "note": "Strikes and threats continue between the coalition and Houthis following operations at Ras Isa, maintaining cross-border attrition without reports of halted export operations.",
      "refs": [
       {
-       "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-       "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-19T20:46:36Z",
+       "title": "Yemen’s Houthis Threaten Saudi Ports After Ras Isa Operation",
+       "url": "https://gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+       "publisher": "gCaptain",
+       "publishedAt": "2026-12-20T02:39:09Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-led strikes hit Sanaa as Houthis target Saudi power stations",
-       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss",
+       "title": "Houthis claim strikes on Saudi power stations, urge port evacuations",
+       "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations?traffic_source=rss",
        "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-19T17:19:35Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region",
-       "url": "https://www.jpost.com/middle-east/article-918696",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-19T15:59:54Z",
+       "publishedAt": "2026-12-19T20:02:06Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "Houthis threatened Saudi Red Sea ports following coalition strikes on Ras Isa, but no export halts have materialized, and authorities report the tanker struck off Djibouti is drifting rather than sunk.",
+     "note": "Houthis threatened Saudi Red Sea ports after coalition strikes on Ras Isa per gCaptain, while authorities clarified a struck tanker off Djibouti is drifting, not sunk, per Maritime Executive.",
      "refs": [
       {
-       "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-       "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-19T20:46:36Z",
+       "title": "Yemen’s Houthis Threaten Saudi Ports After Ras Isa Operation",
+       "url": "https://gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+       "publisher": "gCaptain",
+       "publishedAt": "2026-12-20T02:39:09Z",
        "grade": "B3"
       },
       {
@@ -161,20 +147,20 @@
     },
     "settle": {
      "prob": 12,
-     "note": "Active hostilities continue as the coalition strikes Sanaa and Ras Isa while Houthis threaten Saudi ports and claim power station strikes, leaving no evidence of a truce or cessation of attacks.",
+     "note": "Prospects for a truce remain subdued with active strikes on Ras Isa and new Houthi threats against Saudi ports reported by gCaptain and Al Jazeera English.",
      "refs": [
       {
-       "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-       "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-19T20:46:36Z",
+       "title": "Yemen’s Houthis Threaten Saudi Ports After Ras Isa Operation",
+       "url": "https://gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+       "publisher": "gCaptain",
+       "publishedAt": "2026-12-20T02:39:09Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-led strikes hit Sanaa as Houthis target Saudi power stations",
-       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss",
+       "title": "Houthis claim strikes on Saudi power stations, urge port evacuations",
+       "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations?traffic_source=rss",
        "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-19T17:19:35Z",
+       "publishedAt": "2026-12-19T20:02:06Z",
        "grade": "B3"
       }
      ]
