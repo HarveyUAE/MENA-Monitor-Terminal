@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T23:30:46Z",
+ "generated": "2026-12-20T23:45:56Z",
  "alerts": [
   {
    "key": "af9726b513",
@@ -14,24 +14,85 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 12,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Asharq Al-Awsat"
     ],
-    "outlets": 11,
+    "outlets": 12,
     "origins": 1,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
+    "independentCount": 11,
+    "label": "Confirmed by 11 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-20T06:58:42Z",
-   "updated": "2026-12-20T23:01:14Z",
+   "updated": "2026-12-20T23:38:47Z",
    "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
+  },
+  {
+   "key": "d1ae4fea47",
+   "eventId": "d1ae4fea47",
+   "title": "Bulk carrier struck by projectile in Strait of Hormuz, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T23:35:26Z",
+   "updated": "2026-12-20T23:35:26Z",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQnQxWFJGMHBCNjRrZm9Wc3pXMDZTaVRUX2tWMTdvSkZUVXdlSnpjRnZFU1pReHViamVweUh5RXdrbGpmWFZWMTNKejVVSjZwOTdqTE5zUENTamRxV2JTTE81Yy1UVFJJS2RrdVNkT1kwLU5OTk94NUJPOVNZbTV5RnhxYUIxTzhDZ3FDSDBYTzRmT0Q5QkI4M2xWOE1MdVdBZGdoZWx1RlFQdlMwYnV0a1RR?oc=5"
+  },
+  {
+   "key": "e0cde62c8e",
+   "eventId": "e0cde62c8e",
+   "title": "Lebanon’s PM reacts after shooting death at Hezbollah protest",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T23:32:15Z",
+   "updated": "2026-12-20T23:32:15Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/lebanons-pm-reacts-after-shooting-death-at-hezbollah-protest?traffic_source=rss"
   },
   {
    "key": "6e162a27e6",
@@ -651,6 +712,34 @@
    "first": "2026-12-20T13:25:00Z",
    "updated": "2026-12-20T13:25:00Z",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT2FVamNKV0xfZ3Z2eDFmdWtpa2tLc3Z2eGJmQ1VNd0FKeVlJQnYweHpKeFlMbXNpRXRjZThOcEdabUhjRUxmRS02VHdVSTV3QXJLQ3VXanF0Z2dwWUNpbnhpUER0YWdlU3J2eXZXdlMxZDl1NjM1TnVfaGtTbE1DS2JNSzVEbHlNNUVHZzRyV0FlUDR5OEMwSDZKeENPZDk3VXNENUM1Q0VXaHlfbVIzYlhNSFFYb0c2T0tJSWtEVXJ2NzR2MzJjeGdB?oc=5"
+  },
+  {
+   "key": "0badea1e38",
+   "eventId": "0badea1e38",
+   "title": "2 cars explode west of Iran's capital, 2 people assassinated",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T12:53:46Z",
+   "updated": "2026-12-20T12:53:46Z",
+   "url": "https://en.mehrnews.com/news/250246/2-cars-explode-west-of-Iran-s-capital-casualties-reported"
   },
   {
    "key": "656ded0cc4",
