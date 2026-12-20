@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T19:00:59Z",
+ "generated": "2026-12-20T19:11:57Z",
  "alerts": [
   {
    "key": "fc4b1692b7",
@@ -92,6 +92,41 @@
    "first": "2026-12-20T18:25:29Z",
    "updated": "2026-12-20T18:25:29Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jerusalem-daily-israeli-protests-against-eisenkot-government-intensify?traffic_source=rss"
+  },
+  {
+   "key": "1490f642f4",
+   "eventId": "af9726b513",
+   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IL",
+    "IQ",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 10,
+    "label": "Confirmed by 10 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T02:22:49Z",
+   "updated": "2026-12-20T18:20:37Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "5bd83c3cb4",
@@ -410,41 +445,6 @@
    "first": "2026-12-19T22:46:27Z",
    "updated": "2026-12-20T16:39:47Z",
    "url": "https://www.al-monitor.com/originals/2026/12/jordan-execute-three-men-over-deadly-church-attack-state-media-says"
-  },
-  {
-   "key": "1490f642f4",
-   "eventId": "af9726b513",
-   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IL",
-    "IR",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T02:22:49Z",
-   "updated": "2026-12-20T16:29:36Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "e8a348727d",
