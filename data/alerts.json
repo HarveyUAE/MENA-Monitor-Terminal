@@ -1,6 +1,77 @@
 {
- "generated": "2026-12-20T01:00:53Z",
+ "generated": "2026-12-20T01:16:02Z",
  "alerts": [
+  {
+   "key": "29cb61d44e",
+   "eventId": "29cb61d44e",
+   "title": "Atalanta Boarding in Gulf of Aden Confirms Sanctioned Tanker Has No Nationality",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T01:09:02Z",
+   "updated": "2026-12-20T01:09:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPRGJrOHNBU2tZektobTVuTXhCNl84SjJSOHd3aTNXN29zY0VqMkJfNmI1ZWdwVjRnbWM1N196d21yY05NYW15Zlo3bG9KdDVZQzVtd0UyOG9aR1ZUdHo1NUdYaUx5RXV5TTVjcXFOV1FzaFhrNlNodHg5OUVEdWZZSVl2YjRVR3YzaVJUdXhXY3Rkc1NfdF9XcFlPQlV3MllqSl9UdVd0cnpDNm93Y1FmVFQwbTFIN2NKUWc?oc=5"
+  },
+  {
+   "key": "aad0d48a3a",
+   "eventId": "aad0d48a3a",
+   "title": "UAE condemns Houthi attack on power plant in Saudi Arabia's Jazan region",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "IR",
+    "JO",
+    "QA"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-18T15:14:02Z",
+   "updated": "2026-12-20T01:08:02Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/uae-condemn-houthi-attack-power-plant-saudi-arabia-jazan"
+  },
+  {
+   "key": "efbab39c9b",
+   "eventId": "efbab39c9b",
+   "title": "Iran’s Guards Say Four More Tankers Exploded in Hormuz in One Day",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T01:08:02Z",
+   "updated": "2026-12-20T01:08:02Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMW51Q2R1TlNISG1SaWFlU2ZuVDVFTnAyak1sd3MwQWdTYUluejQyNDRxNGo5OHp4Sm5XX2o3S0l2ZVJ2SDNFY2F0UXNVQVhFTm5yWTU3NlRYZFNYYjBEelEtZDF3Qk5xSkNZQmZmTVFLb3dXYjN1S3pxSW1IdE1MVkxVM0cxQ2U5dVYtb0lsWVFIRXRnM0U1QlhzYjlJT1V3ZWc5SGxB?oc=5"
+  },
+  {
+   "key": "36b9dab00f",
+   "eventId": "36b9dab00f",
+   "title": "Iraqi militias protest government disarmament order",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T01:00:05Z",
+   "updated": "2026-12-20T01:00:05Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/iraqi-militias-protest-government-disarmament-order?traffic_source=rss"
+  },
   {
    "key": "9b07c4515f",
    "eventId": "9b07c4515f",
@@ -105,28 +176,6 @@
    "first": "2026-12-19T21:21:59Z",
    "updated": "2026-12-19T21:21:59Z",
    "url": "https://www.middleeasteye.net/news/massacre-them-all-we-want-videos-french-pupils-jewish-schools-sent-help-israeli-army-during"
-  },
-  {
-   "key": "aad0d48a3a",
-   "eventId": "aad0d48a3a",
-   "title": "UAE condemns Houthi attack on power plant in Saudi Arabia's Jazan region",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "IR",
-    "JO",
-    "QA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-18T15:14:02Z",
-   "updated": "2026-12-19T20:02:06Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/uae-condemn-houthi-attack-power-plant-saudi-arabia-jazan"
   },
   {
    "key": "3f034f2c24",
@@ -375,23 +424,6 @@
    "first": "2026-12-18T18:36:59Z",
    "updated": "2026-12-19T09:15:06Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-issues-new-iran-related-sanctions-targeting-petroleum-and"
-  },
-  {
-   "key": "98ba8063a0",
-   "eventId": "98ba8063a0",
-   "title": "Lebanon Moves to Clear Beirut’s Garbage as Hezbollah Blockade Stokes Tensions",
-   "theatre": "lebanon",
-   "tag": "Sanctions",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T07:12:04Z",
-   "updated": "2026-12-19T07:12:04Z",
-   "url": "https://english.aawsat.com/node/5354447"
   },
   {
    "key": "070d22a1b7",
