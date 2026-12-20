@@ -1,100 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T18:50:05Z",
- "expiresAt": "2026-12-20T21:50:05Z",
+ "generatedAt": "2026-12-20T22:51:06Z",
+ "expiresAt": "2026-12-21T01:51:06Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Faces Deadly Clashes in Beirut Amid External Truce Diplomacy",
+   "headline": "Diplomatic Jockeying Precedes Israeli-US Talks on Gaza",
    "what": {
-    "text": "Khaleej Times and L'Orient Today report two Hezbollah supporters were killed during a major anti-government rally in Beirut, while Lapid claimed progress toward a Lebanon agreement.",
+    "text": "Anadolu Agency reported Israel's premier met President Herzog ahead of talks with Trump, while The Jerusalem Post reported the PA pressed France on Gaza phase two and frozen funds.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "why": {
-    "text": "Internal political violence could destabilize Beirut and complicate external diplomatic efforts if factional conflict deepens alongside foreign troop presences.",
+    "text": "If discussions with Trump proceed while Palestinian tax revenues remain withheld, diplomatic coordination over Gaza phase two and West Bank stability could face immediate hurdles.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Further statements from Lebanese security forces on rally casualties or diplomatic readouts on French and Israeli positions will test prospects for a settlement.",
+    "text": "Public readouts from the Israeli premier's meetings with Trump and any diplomatic response from France will test whether positions on Gaza and funds shift.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Maritime Attacks Near Basra and Hormuz Threaten Regional Shipping",
+   "headline": "Maritime Incidents Near Iraq and Hormuz Threaten Tankers",
    "what": {
-    "text": "The New Arab reports two oil tankers were struck by drones at Basra ports, while IRNA quotes the IRGC as stating two additional tankers struck mines near the Strait of Hormuz.",
+    "text": "Bloomberg reported two tankers were hit off Iraq, while Anadolu Agency cited Iran's military stating another tanker caught fire after striking a mine east of the Strait of Hormuz.",
     "refs": [
-     4,
-     6
+     2,
+     3
     ]
    },
    "why": {
-    "text": "Continued strikes on vessels near vital loading terminals could prompt maritime insurers to raise war risk premiums or lead commercial operators to alter Gulf transit routes.",
+    "text": "If attacks and mine detonations against vessels multiply, shipping operators and regional energy exporters could face higher maritime transit hazards and logistical delays.",
     "refs": [
-     0,
-     4
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Damage assessments from Iraqi port authorities or further security advisories from naval agencies operating in the Gulf will indicate whether navigation faces wider delays.",
+    "text": "Further incident reports or updates from Oman-UN discussions on facilitating maritime navigation will indicate whether passage through regional corridors stabilizes.",
     "refs": [
-     5,
-     6
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores",
-   "title": "Two tankers explode off Iraqi Basra's shores",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-20T18:17:12Z"
+   "url": "https://www.jpost.com/middle-east/article-918824",
+   "title": "Hussein al-Sheikh urges French FM to push Gaza phase two, release PA tax funds",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-20T22:15:59Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQODJ4MTlIdmdtVWxoTFdJX3ZUM2xGV0pONnl6NGpOcXpFUTlVdGV4RHNpemowS0lsek5SNVZKR0d0V2J1UXppS1JJLUd1Smx2bVphUW8yQjNDaWtVbkFZaWR4ZzE2cWRPQXZoR3d2U2V3Wmd0S0hXVlpXWUh5Mm1za0hkNzV2MEk4WUY2a1hGNlNCRUY1aVVqRUE3MjkweUFsc2lnOTBrcjVpTmpTZ3pvOUJTYml5dlNWRldjZFJDN2N2X056UHZ6eFc0UW1iLTJyd1BVSEYyd2NHc1lSQ0tXTUlaS2E3emxFNFlfeEJHT0ZlQQ?oc=5",
-   "title": "Evening recap: 2 Hezbollah supporters killed in Beirut; Lapid says he is working on an agreement with Lebanon",
-   "publisher": "L'Orient Today (via Google News)",
-   "publishedAt": "2026-12-20T18:07:49Z"
-  },
-  {
-   "url": "https://www.khaleejtimes.com/world/mena/2-killed-hezbollah-largest-anti-government-rally-beirut",
-   "title": "2 killed after Hezbollah stages largest anti-government rally yet in Beirut",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-20T18:07:40Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/europe/french-foreign-minister-calls-for-withdrawal-of-israeli-forces-from-lebanon/4165358",
-   "title": "French foreign minister calls for withdrawal of Israeli forces from Lebanon",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-premier-meets-president-herzog-ahead-of-talks-with-trump/4165441",
+   "title": "Israeli premier meets President Herzog ahead of talks with Trump",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-20T18:05:02Z"
+   "publishedAt": "2026-12-20T21:59:21Z"
   },
   {
-   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC",
-   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-20T17:49:13Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iranian-army-says-another-oil-tanker-caught-fire-after-striking-naval-mine-east-of-strait-of-hormuz/4165437",
+   "title": "Iranian army says another oil tanker caught fire after striking naval mine east of Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-20T21:32:12Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5354933",
-   "title": "Drone Hits Oil Tanker off Iraq",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-20T17:36:35Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify",
+   "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-20T20:36:26Z"
   },
   {
-   "url": "https://www.newarab.com/news/two-oil-tankers-struck-drone-iraqs-basra-ports",
-   "title": "Two oil tankers struck by drone at Iraq's Basra ports",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-20T16:14:38Z"
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWG1TYzU2Mko4dEZiOEJVTFpKSzgzQVdHOGFzVGpiWEM2YlF2M3JLZ25VV2lqZ3Z4NUxPRnAwN2Vncnh2dkZWM3hLRV82RzBPYXB2cVhpejFlZzRablJ4bWIyWnR3Q190OVFwQzRNWncyZ2c3V0pyOWlEQ050R2hBakdnWlJHSjI2SVFrVkNBRVQ0WF9MRDNKWVdaYlhmWnA4V1R5SVVrVUhZcGZo?oc=5",
+   "title": "Oman, UN discuss efforts to facilitate maritime navigation",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-20T19:06:36Z"
   }
  ]
 }

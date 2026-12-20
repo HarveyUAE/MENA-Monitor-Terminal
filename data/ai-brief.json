@@ -1,175 +1,225 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-20T13:47:27Z",
+ "generatedAt": "2026-12-20T22:51:06Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "leadRefs": [
    0,
    1,
-   8,
-   9
+   5,
+   6
   ],
   "title": "Daily brief",
-  "bottomLine": "Sources reported two oil tankers were targeted by drones at Iraq's Basra ports. UKMTO separately received a report of an incident involving a distress call 22.5 nautical miles south of Al Faw. Two people were killed in a vehicle explosion near Tehran, with Iranian media alleging an assassination of a senior expert.",
-  "onePara": "Sources reported two oil tankers were targeted by drones at Iraq's Basra ports. UKMTO separately received a report of an incident involving a distress call 22.5 nautical miles south of Al Faw. Two people were killed in a vehicle explosion near Tehran, with Iranian media alleging an assassination of a senior expert.",
+  "bottomLine": "Al Jazeera English and The Defense Post reported that the Saudi-led coalition stated a Houthi drone hit a gas facility in Jeddah. Al Jazeera English noted that Khazeen gas company was struck after Houthis warned they would target Saudi Red Sea ports. Al Jazeera English reported that gunfire in Beirut killed one person and wounded several others following a Hezbollah rally. The Times of Israel reported that Hezbollah announced it would not be pulled into sedition.",
+  "onePara": "Al Jazeera English and The Defense Post reported that the Saudi-led coalition stated a Houthi drone hit a gas facility in Jeddah. Al Jazeera English noted that Khazeen gas company was struck after Houthis warned they would target Saudi Red Sea ports. Al Jazeera English reported that gunfire in Beirut killed one person and wounded several others following a Hezbollah rally. The Times of Israel reported that Hezbollah announced it would not be pulled into sedition.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the US and Iran remains the baseline scenario at 46%, but tanker strikes expanding toward Basra make ongoing disruption to Gulf shipping very likely.",
+    "t": "Disruptions to Gulf shipping routes are almost certainly to persist in the near term following drone strikes on tankers off Iraq and Iranian threats against ship-to-ship transfers.",
+    "conf": "high"
+   },
+   {
+    "t": "Houthi cross-border attacks against Saudi infrastructure are very likely to continue, maintaining a Red Sea export crisis risk assessed at 40%.",
     "conf": "moderate"
    },
    {
-    "t": "Houthi attacks against Saudi energy assets and Red Sea logistics are very likely to continue following coalition operations at Ras Isa, maintaining the Red Sea export crisis probability at 40%.",
+    "t": "A contained attrition scenario remains likely at 48%, as localized maritime and proxy strikes occur without expanding into renewed full-scale war (38%).",
     "conf": "moderate"
    },
    {
-    "t": "A negotiated de-escalation among regional adversaries is very unlikely at 16% as infrastructure targeting expands across both Gulf and Red Sea corridors.",
-    "conf": "low"
+    "t": "A US-Iran armed stalemate remains at roughly an even chance (46%), as Tehran manages fuel strain from the US blockade without entering direct confrontation.",
+    "conf": "moderate"
    }
   ],
   "sections": [
    {
-    "h": "Gulf Maritime and Infrastructure Attacks",
+    "h": "Shipping and Energy",
     "points": [
      {
-      "t": "Sources reported two oil tankers were targeted by drones at Iraq's Basra ports. UKMTO separately received a report of an incident involving a distress call 22.5 nautical miles south of Al Faw.",
+      "t": "Al Jazeera English and The Defense Post reported that the Saudi-led coalition stated a Houthi drone hit a gas facility in Jeddah. Al Jazeera English noted that Khazeen gas company was struck after Houthis warned they would target Saudi Red Sea ports.",
       "s": [
        0,
        1
       ]
      },
      {
-      "t": "The Saudi-led coalition stated a Houthi drone hit a Khazeen gas company facility in Jeddah. Saudi air defenses intercepted and destroyed a cruise missile and a drone launched toward the Riyadh region.",
+      "t": "Saudi Gazette reported that Saudi air defenses intercepted and destroyed a cruise missile and a drone launched toward the Riyadh region by Houthi forces.",
       "s": [
-       2,
-       3
+       2
       ]
      },
      {
-      "t": "Yemen's Houthis threatened to strike Saudi Red Sea ports after the coalition targeted three vessels at Ras Isa port. Saudi-led airstrikes hit targets in Sanaa, including gas facilities, following Houthi claims of strikes on Saudi power stations.",
+      "t": "Kurdistan24 and Bloomberg reported that Iran declared a nationwide government shutdown to conserve fuel. Bloomberg reported that energy saving measures accelerated under the US blockade.",
       "s": [
-       4,
-       5,
-       6,
-       7
+       3,
+       4
       ]
      }
     ]
    },
    {
-    "h": "Regional Security and Governance",
+    "h": "Regional Security and Clashes",
     "points": [
      {
-      "t": "Two people were killed in a vehicle explosion near Tehran, with Iranian media alleging an assassination of a senior expert.",
+      "t": "Al Jazeera English reported that gunfire in Beirut killed one person and wounded several others following a Hezbollah rally. The Times of Israel reported that Hezbollah announced it would not be pulled into sedition.",
       "s": [
+       5,
+       6
+      ]
+     },
+     {
+      "t": "Radio Dabanga and Al Jazeera English reported that drone strikes in Sudan killed civilians, including 13 people on a soccer field according to Yemen Online. Radio Dabanga noted that the UN raised alarm over civilian deaths in Darfur.",
+      "s": [
+       7,
        8,
        9
       ]
      },
      {
-      "t": "Iran's parliament approved Hamid Bovard as oil minister amid US export pressures. Iranian state television reported the government will close on Tuesday to conserve fuel.",
+      "t": "Al Jazeera English reported that Israeli raids in the West Bank resulted in the arrest of more than 60 Palestinians. Haaretz and The New Arab reported settler attacks in the West Bank that wounded five Palestinians, including an 11-year-old boy.",
       "s": [
        10,
        11,
-       12,
-       13
+       12
       ]
      },
      {
-      "t": "Thousands protested in Tel Aviv against Israeli Prime Minister Gadi Eisenkot, with Benjamin Netanyahu vowing to confront the government and Israel's security minister accusing Netanyahu of fueling chaos. Israeli strikes continued in Gaza as Hamas accused Eisenkot of disregarding the ceasefire.",
+      "t": "Arab News reported that Yemen's military rejected a Houthi claim of airstrikes targeting civilians in Taiz.",
+      "s": [
+       13
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Governance, Domestic Politics, and Markets",
+    "points": [
+     {
+      "t": "Reuters reported that two people were killed in a vehicle explosion near Iran's capital. The Jerusalem Post and The National reported that Iranian authorities examined assassination claims after a senior expert was killed near Tehran.",
       "s": [
        14,
        15,
-       16,
-       17
+       16
       ]
      },
      {
-      "t": "More than 150,000 protesters attended a Hezbollah rally in central Beirut.",
+      "t": "Khaleej Times and Hurriyet Daily News reported that Iranian lawmakers approved Hamid Bovard as oil minister following the resignation of the previous minister.",
       "s": [
+       17,
        18
+      ]
+     },
+     {
+      "t": "Reuters reported that Iraqi and Kurdish authorities struck an agreement on international borders following tensions.",
+      "s": [
+       19
+      ]
+     },
+     {
+      "t": "Reuters reported that most Gulf stock markets closed higher, with Saudi shares extending their rebound.",
+      "s": [
+       20
       ]
      }
     ]
    }
   ],
-  "gulf": [
-   {
-    "channel": "security",
-    "t": "Missile and drone launches directed toward Riyadh and Red Sea ports may trigger expanded Saudi-led military countermeasures in Yemen.",
-    "s": [
-     4,
-     19,
-     3
-    ]
-   }
-  ],
+  "gulf": [],
   "implications": {
    "investors": [
-    "Maritime insurance premiums and security costs for vessels calling at northern Arabian Gulf terminals face upward pressure following strikes at Basra and Hormuz.",
-    "Energy logistics relying on ship-to-ship lightering face operational uncertainty following explicit Iranian threats against transfer mechanisms."
+    "Maritime drone strikes near Basra and Iranian threats in the Strait of Hormuz elevate shipping risk premiums across Gulf waterways.",
+    "Attacks on energy infrastructure in Jeddah demonstrate persistent operational vulnerabilities for regional industrial facilities.",
+    "Public demonstrations in Tel Aviv indicate domestic political volatility that may affect Israeli asset stability."
    ],
    "policy": [
-    "Coalition naval task forces may need to broaden maritime monitoring northward toward Iraqi territorial approaches near Al Faw.",
-    "Reciprocal strikes on Ras Isa port and Jeddah gas facilities threaten to collapse existing de-escalation efforts between Saudi Arabia and the Houthis."
+    "Naval security missions face growing pressure to secure commercial tanker traffic near Iraqi export terminals and the Strait of Hormuz.",
+    "Saudi defense forces will likely maintain heightened interception postures against Houthi aerial threats targeting urban and industrial centers.",
+    "Diplomatic frameworks face mounting obstacles given security incidents across Iraq, Lebanon, and the Palestinian territories."
    ]
   },
   "watch": [
-   "Saudi-led coalition military responses following Houthi drone strikes on Jeddah and projectiles aimed at Riyadh",
-   "Further drone or mine incidents affecting commercial tankers near Basra and the Strait of Hormuz",
-   "Official Iranian statements regarding the vehicle explosion and alleged expert assassination near Tehran",
-   "Implementation and energy impact of Iran's Tuesday government shutdown to conserve fuel",
-   "Follow-up advisories from UKMTO regarding maritime security in the northern Arabian Gulf near Al Faw",
-   "Domestic unrest and political friction in Israel surrounding Prime Minister Eisenkot's administration"
+   "Further drone or missile attacks targeting commercial tankers in Iraqi waters or the Strait of Hormuz.",
+   "Houthi aerial operations directed against Saudi infrastructure in Jeddah or Riyadh.",
+   "Domestic unrest and political demonstrations in Tel Aviv concerning Prime Minister Eisenkot's administration.",
+   "Iranian government measures to manage nationwide fuel conservation under the US blockade.",
+   "Security reactions in Beirut following the fatal shooting at the Hezbollah rally."
   ],
   "questions": [
-   "Will Iranian forces attempt physical seizures or direct interdictions of ship-to-ship transfer operations outside the Strait of Hormuz?",
-   "Did the drone attacks against tankers at Basra originate from Iraqi territory or maritime launch points in the northern Gulf?",
-   "Will Houthi forces follow through on threatened strikes against commercial port facilities along Saudi Arabia's Red Sea coast?"
+   "Will drone strikes against tankers off Basra expand into systematic interdiction of Gulf crude export channels?",
+   "How will Iranian authorities handle domestic fuel shortages alongside security investigations into vehicle explosions near Tehran?",
+   "Will political protests in Tel Aviv alter Israeli military posture across Gaza and the West Bank?"
   ],
   "sources": [
    {
-    "t": "UKMTO: UKMTO #255 · Attack · Northern Arabian Gulf",
-    "url": "https://www.ukmto.org/recent-incidents#b1f6cd5b-1d74-4510-8be0-5930f2907df4"
-   },
-   {
-    "t": "Arab News (via Google News): Two oil tankers targeted by drones at Iraq’s Basra ports, say sources",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaFA5MUVsbEtkTFRQR0VMRnRyaUpuZm1URTBHc296Y3lBZ0U0X1E0eHJac0xicmNiNlpBNk5nR3BUeW5LVVBMSllMdnhoWmxSU280SUotVmktYktlSk9QZHRxNld2NDRjdEN6aHdyLUlpb0EwX2JjU0M1Tko4Sk51OEJzc2ptRzFXVmlLVjhJbXBCR3k3TDUyRG93Z3c3c2tMVzhFRXZheVM3amhQN08yTk9n?oc=5"
-   },
-   {
     "t": "Al Jazeera English: Saudi-led coalition says Houthi drone hits Jeddah gas facility",
     "url": "https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility?traffic_source=rss"
+   },
+   {
+    "t": "The Defense Post (via Google News): Saudi-Led Coalition Says Houthi Drone Hit Jeddah Gas Facility",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZEtpVkZxZVA0M1pPeWdOZXJ2M1JBdVFhQVhod0VrekxxcnhETGdoVnV0eEVkS1cyS0NrSjZMaHZRVVZJQ3V1QTBVa3FTOUVqdDVKc3p3MWllWHkyVjJMNXBUcUtyT2xrU3A5VmpraVBNUzZoeHp1NDF0TlZPY2Y4d1JuTjJWWlpudUhveERaaUdpelZaU0JPczNPSHpJMmFuSlE?oc=5"
    },
    {
     "t": "Saudi Gazette: Saudi air defenses intercept Houthi missile and drone launched toward Riyadh",
     "url": "https://saudigazette.com.sa/article/667094/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-and-drone-launched-toward-riyadh"
    },
    {
-    "t": "Al-Monitor: Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"
+    "t": "Kurdistan24: Iran Announces Nationwide Government Shutdown to Conserve Fuel",
+    "url": "https://www.kurdistan24.net/en/story/961620/iran-announces-nationwide-government-shutdown-to-conserve-fuel"
    },
    {
-    "t": "Al Jazeera English: Houthis claim strikes on Saudi power stations, urge port evacuations",
-    "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations?traffic_source=rss"
+    "t": "Bloomberg (via Google News): Iran Accelerates Energy Saving Actions as US Blockade Bites",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQN2VrWFgzal9taDJEa2lSalh0czJkelU2d3NjZW5wRi10dzV2ZXFIOUUzMkNFc1Fqa1NkUVBNSXQwcmh3Tm16Z0tJVGVOemYxTUl6LW8wZjA3enVZa2RxZWhQQ1c0MEVrZkFSeldaUGxkd2dZTENwM2w5UnZOVjV3R2JiR2s2a0dHZHI2X3dWSlQ0UHVyVUlZamNJckR5TkRiWk1kVTdJbkJmQjdqeE9B?oc=5"
    },
    {
-    "t": "Al Jazeera English: Saudi-led strikes hit Sanaa as Houthis target Saudi power stations",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss"
+    "t": "Al Jazeera English: Beirut shooting leaves one person dead after Hezbollah rally",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/beirut-shooting-leaves-one-person-dead-after-hezbollah-rally?traffic_source=rss"
    },
    {
-    "t": "Jordan News: Coalition Targets Houthi Assets at Yemen’s Ras Isa Port",
-    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Coalition-Targets-Houthi-Assets-at-Yemen-s-Ras-Isa-Port-60282"
+    "t": "The Times of Israel (via Google News): Hezbollah says will not get pulled into ‘sedition’ after supporter killed",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRzJNUVp3N3pWQ1VmVXJvOWNLQ05fcjc0bmRZQzIyX21Wd1E4eDNydG9oeFRTR0ZaTHdYeFpCYWF3NHdIbmsyNkplS1dCOEdUdkp3X3N3U01RZktzSzlkZ2VMOGtLOU5FVFZydmRnV2M5VXY2M0tNNW1PQnVfWlNVTFlrRlkwdV9mWlp6QW5mSng3ckpZUDV2R1M0eklhekEzcFNPVUxyVk1uUEIwYXotUV9UUXBIQzZl?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Two killed in vehicle explosion near Iran's capital",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOemptMHBQTGRmbUQ2VUU0SE1Kb3lkbEtlTGJIUzlFRDNGVTJ5TWRXMTFYSlpKVTJtM0stb3RrUjFmV0RMRHBZaWJDSnNrV1Q5ejZyZ0l3UlVacTd1bjdmandBNU1tdUhGVlc4WW5vZjJvdFNnZ1B0bGhZeTNhdTQ2OWJ6QnlPU0JQXzAxUExkamE2bW9DWEEwalpOWVBPQ1RyTGFF?oc=5"
+    "t": "Radio Dabanga: Sudan war: More civilians die in Darfur drone strikes, UN raises alarm",
+    "url": "https://www.dabangasudan.org/en/all-news/article/sudan-war-more-civilians-die-in-darfur-drone-strikes-un-raises-alarm"
+   },
+   {
+    "t": "Yemen Online: Sudanese Army Drone Strike Kills 13 Civilians on a Soccer Field",
+    "url": "https://yemenonline.info/middle-east/14921"
+   },
+   {
+    "t": "Al Jazeera English: Drone attack in Sudan kills 13 civilians, rights group says",
+    "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss"
+   },
+   {
+    "t": "Al Jazeera English: More than 60 Palestinians arrested in Israeli raids on occupied West Bank",
+    "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
+   },
+   {
+    "t": "Haaretz: Settlers attack West Bank village, wounding five Palestinians, including 11-year-old boy, medics say",
+    "url": "https://www.haaretz.com/west-bank/2026-12-20/ty-article/.premium/settlers-attack-palestinian-village-wounding-five-including-a-boy-medics-say/000001a2-94ed-d678-aff2-fffd76cc0000"
+   },
+   {
+    "t": "The New Arab: West Bank settler attacks continue despite Eisenkot pledge",
+    "url": "https://www.newarab.com/news/west-bank-settler-attacks-continue-despite-eisenkot-pledge"
+   },
+   {
+    "t": "Arab News (via Google News): Yemen’s military rejects Houthi claim of airstrikes on civilians in Taiz",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeHFGRC1TakhLYVBHRk9yQXUwNndtOHp5NU96d2thWHduREt6b2JiOW56M2VVT1NuZEk1QloyVjktakxfREdHcUI4bHdTa1IwMjVOWExDSTgxaldxcDVhejRjYTh2SUVfaTA3bHdBR0Z5T3NLM2d5bXk1SnNmLVE0Qm9EeFktemprTnp2UVQwNXJfTjhSTHYzTFRJbVNlNHBWbzdQdmYxc1FGUHY5YkowV1JxR2xhQnc?oc=5"
    },
    {
     "t": "The Jerusalem Post: Iranian media alleges assassination after 'senior expert' killed in car blast near Tehran - report",
     "url": "https://www.jpost.com/middle-east/iran-news/article-918762"
+   },
+   {
+    "t": "The National: Iran examines assassination claims after car explosion near Tehran",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/20/iran-examines-assassination-claims-after-car-explosion-near-tehran/"
+   },
+   {
+    "t": "Reuters (via Google News): Two killed in vehicle explosion near Iran's capital",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOemptMHBQTGRmbUQ2VUU0SE1Kb3lkbEtlTGJIUzlFRDNGVTJ5TWRXMTFYSlpKVTJtM0stb3RrUjFmV0RMRHBZaWJDSnNrV1Q5ejZyZ0l3UlVacTd1bjdmandBNU1tdUhGVlc4WW5vZjJvdFNnZ1B0bGhZeTNhdTQ2OWJ6QnlPU0JQXzAxUExkamE2bW9DWEEwalpOWVBPQ1RyTGFF?oc=5"
    },
    {
     "t": "Khaleej Times: Iran parliament approves Hamid Bovard as oil minister after predecessor's resigning",
@@ -180,36 +230,12 @@
     "url": "https://www.hurriyetdailynews.com/iranian-lawmakers-approve-new-oil-minister-230787"
    },
    {
-    "t": "Arab News (via Google News): Iran to shut government on Tuesday to conserve fuel: state TV",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa0dFZE5mbTg3cS00alg5Y052blJ5WEd3d3F6ZlhISGhXWUNMV1c4cW9oSF8ySDdXdDREckk4ZDFTeVltMTFMb0J5NXdNRWVBU2g5bDlpOF9EVWJzcWNGamc3d3AzVVBNb3VBSXFjSUtLWXJpWlZTbkVxX2pHd1EzNzFYbDFXd0tjbEFZdC0ybWN1NXdoRmtvODU3Z2lWTVFRRkExUGtXTlU?oc=5"
+    "t": "Reuters (via Google News): Iraqi, Kurdish authorities strike international borders deal after tensions",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaUMzOXhEdVE3RE1jWERHZWNTRGFoM3VXZ0tYbkNPX3dKUmU2OXU4WjdfN0lTSUQtam1FNks3c1h4N1piU1FFQXpYNTJxMFZSQnBpNDk2eEhaUUtzWUJ1SkVOVDlEZ3lNZmRUZFh4aUVMdmFvOG0tTFQ4ODhhMmp5ZWVBR0xBTTUzUlJ6MmhfMVNpVHJtaGQzd0lRanVjRHZWbUNWQVItdktjSXJJdkNPdlhJVDBfNm84LTktbGpFb3VzNXFN?oc=5"
    },
    {
-    "t": "Kurdistan24: Iran Names New Oil Minister as US Blockade Squeezes Energy Exports",
-    "url": "https://www.kurdistan24.net/en/story/961534/iran-names-new-oil-minister-as-us-blockade-squeezes-energy-exports"
-   },
-   {
-    "t": "Al Jazeera English: Gaza family mourns mother and daughter killed in Israeli strike",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss"
-   },
-   {
-    "t": "The New Arab: Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
-    "url": "https://www.newarab.com/news/hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire"
-   },
-   {
-    "t": "Kurdistan24: Netanyahu Vows to Fight Eisenkot Government 'Everywhere'",
-    "url": "https://www.kurdistan24.net/en/story/961449/netanyahu-vows-to-fight-eisenkot-government-everywhere"
-   },
-   {
-    "t": "Al Jazeera English: Anti-govt protests erupt in Israel",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/anti-govt-protests-erupt-in-israel?traffic_source=rss"
-   },
-   {
-    "t": "Naharnet: 'More than 150,000' protesters at Hezbollah rally in central Beirut",
-    "url": "https://www.naharnet.com/stories/en/324570-more-than-150-000-protesters-at-hezbollah-rally-in-central-beirut"
-   },
-   {
-    "t": "Gulf News: Middle East war: Saudi Arabia vows ‘firm response’ after Houthi attacks; Israeli strikes kill 11 in Gaza",
-    "url": "https://gulfnews.com/uae/middle-east-war-houthis-threaten-saudi-ports-israeli-strikes-kill-8-in-gaza-1.500790113"
+    "t": "Reuters (via Google News): Most Gulf stocks close higher, Saudi shares extend rebound",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPOV90NFBfMTIzak9XcGJnLVREaXgwUXNWajhVZTBRbGVzMmhMcGQ3cml1S1M4VmdEblVnckVhOTRBRENWZVdMRVlsb0JERHVKMkZ1UGxYbUpwUFNocFVGcTRldnM4aWx1Z3lpVUJZQkVLVl9DWEI5S2E5SkxkWVRfWkRZWHZUd3pxRVJ6R2JVb01HSmFUNXdsNENVVWFNMDhWY0Y4UUVoOFRKemthcy1abw?oc=5"
    }
   ]
  },
