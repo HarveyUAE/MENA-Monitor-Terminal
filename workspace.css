@@ -379,3 +379,14 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   #regionalTape .tape-rest button b {white-space:nowrap}
   .today-map #mapFallback .fallback-map-note {bottom:4px;right:4px;font-size:11px}
 }
+
+/* Keep the assessment clock separate from the wire refresh. */
+.risk-clock,.report-basis,.desk-panel > .assessment-date {
+  display:block;padding:8px 12px;font:500 13px/1.5 var(--font-reading);color:var(--ink);
+  border-inline-start:3px solid var(--data);background:var(--panel2);margin:0 0 8px
+}
+.risk-clock[data-state="dated"],.risk-clock[data-state="unknown"],.desk-panel > .assessment-date.dated {
+  border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel));color:var(--ink)
+}
+.report-basis a {display:inline-block;text-decoration:underline;color:var(--ink);margin-inline-start:6px}
+html.term .assessment-date.dated {color:var(--ink);border-inline-start:3px solid var(--amber);padding-inline-start:8px}

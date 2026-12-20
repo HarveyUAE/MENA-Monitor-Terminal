@@ -714,7 +714,7 @@
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
       const n = countryWire(p.id);
-      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
+      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
         <div class="mp-meta">${n} related ${n === 1 ? "report" : "reports"}</div>
@@ -995,11 +995,15 @@
   }
   const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
   /* Layer captions show only "loading…" and "unavailable"; ages, delays and assessment dates are not shown. */
+  function riskDate() {
+    return window.MenaProv?.assessment("scores",data.scoresAsOf) || "Assessment date unavailable";
+  }
   function layerStatus(id, n, week) {
     const key = LOADED_KEY(id), loaded = Date.parse(data.loaded[key]);
     const fresh = Number.isFinite(loaded);
     if (id === "risk") {
-      return {text:data.scores ? "" : data.errors.risk ? "unavailable" : "loading…", warn:!data.scores && !!data.errors.risk};
+      return {text:data.scores ? riskDate() : data.errors.risk ? "unavailable" : "loading…",
+        warn:!!data.errors.risk || ["dated","unknown"].includes(window.MenaProv?.stale("scores",data.scoresAsOf))};
     }
     if (data.errors[key] && !pending.has(key)) return fresh ? {text:"", warn:false} : {text:"unavailable", warn:true};
     if (key === "air" && !pending.has(key)) {

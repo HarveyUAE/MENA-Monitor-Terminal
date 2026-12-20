@@ -455,7 +455,7 @@
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
-          <p class="report-basis">${sev ? "Automated severity · " : ""}${esc(model.evidence?.label || evShort || "Evidence not assessed")}
+          <p class="report-basis">${sev ? "Automated severity · " : ""}${esc(model.evidence?.label || evShort?.text || "Evidence not assessed")}
             ${sev>=4 ? " · High impact, verify the source before acting." : ""}
             <a href="${esc(correction)}" target="_blank" rel="noopener noreferrer">Report an error on GitHub (public) ↗</a></p>
           ${changes}

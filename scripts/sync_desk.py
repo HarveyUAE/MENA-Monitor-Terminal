@@ -65,7 +65,11 @@ def _complete_scorecard(old, new):
     """Preserve a comparable release when a refresh submits only some countries."""
     old_ids = {row["id"] for row in old.get("countries", [])}
     new_ids = {row["id"] for row in new.get("countries", [])}
-    return old_ids <= new_ids
+    missing = old_ids - new_ids
+    if missing:
+        print(f"::warning::Incomplete scorecard for {new.get('asOf')}. Keeping {old.get('asOf')}. "
+              f"Missing {len(missing)} countries: {', '.join(sorted(missing))}")
+    return not missing
 
 
 def _merge_context(old, new, envelope_newer):
