@@ -1,6 +1,78 @@
 {
- "generated": "2026-12-20T08:30:43Z",
+ "generated": "2026-12-20T08:45:55Z",
  "alerts": [
+  {
+   "key": "0281f8741e",
+   "eventId": "0281f8741e",
+   "title": "Iran's parliament approves Hamid Bovard as oil minister",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T07:53:47Z",
+   "updated": "2026-12-20T08:41:44Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUWxSTTZXWjJkcER5ajhqMl80eUhlcV9vWHNvUVNaM3gzeDRDMEVPZk1MZ0FVaVdENDZVMnVLaUNNNGd1LURCYmlkQ2J2aUIzRTBsb3NKdllzWlY5QkVEWGRjbk1TaXFJR2o5VzVzc1ZLd3djYUkwNkZCSWRPS2lMMTYwb1NKSEUxU1hEdVRDdERHeERzM2dDbmVzSHgtVjRoU3hnZzln?oc=5"
+  },
+  {
+   "key": "7fa56bfddf",
+   "eventId": "7fa56bfddf",
+   "title": "Iran’s oil exports to continue via alternative routes",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T06:57:20Z",
+   "updated": "2026-12-20T08:40:11Z",
+   "url": "https://en.mehrnews.com/news/250236/Iran-s-oil-exports-to-continue-via-alternative-routes"
+  },
+  {
+   "key": "bde32569dd",
+   "eventId": "bde32569dd",
+   "title": "Lebanon’s death toll from Israeli attacks exceeds 8,960",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T08:31:38Z",
+   "updated": "2026-12-20T08:31:38Z",
+   "url": "https://en.irna.ir/news/86354871/Lebanon-s-death-toll-from-Israeli-attacks-exceeds-8-960"
+  },
+  {
+   "key": "c62246e550",
+   "eventId": "c62246e550",
+   "title": "Houthi drone attacks Jeddah's Khazeen gas company, Saudi-led coalition says",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-19T07:33:38Z",
+   "updated": "2026-12-20T08:14:52Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-20-2026"
+  },
   {
    "key": "a9632966ba",
    "eventId": "a9632966ba",
@@ -55,23 +127,6 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/10-Palestinians-Martyred-in-Gaza-Amid-West-Bank-Raids-60280"
   },
   {
-   "key": "0281f8741e",
-   "eventId": "0281f8741e",
-   "title": "Iran's parliament approves 'Hamid Bovard' as new oil minister",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T07:53:47Z",
-   "updated": "2026-12-20T07:53:47Z",
-   "url": "https://en.mehrnews.com/news/250237/Iran-s-oil-min-nominee-Bovard-receives-vote-of-confidence"
-  },
-  {
    "key": "9711627558",
    "eventId": "9711627558",
    "title": "Jordan executes nine convicted terrorists in high-profile cases",
@@ -81,7 +136,7 @@
     "JO"
    ],
    "severity": 4,
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T06:31:56Z",
@@ -109,24 +164,6 @@
    "first": "2026-12-19T18:28:09Z",
    "updated": "2026-12-20T07:50:59Z",
    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"
-  },
-  {
-   "key": "c62246e550",
-   "eventId": "c62246e550",
-   "title": "Houthi drone attacks Jeddah's Khazeen gas company, Saudi-led coalition says",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-19T07:33:38Z",
-   "updated": "2026-12-20T07:27:42Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-20-2026"
   },
   {
    "key": "cb635b1216",
@@ -252,7 +289,7 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   },
   {
-   "key": "3bbb897016",
+   "key": "cc9efece47",
    "eventId": "aad0d48a3a",
    "title": "UAE condemns Houthi attack on power plant in Saudi Arabia's Jazan region",
    "theatre": "redsea",
@@ -269,7 +306,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-18T21:30:00Z",
+   "first": "2026-12-19T09:06:18Z",
    "updated": "2026-12-20T01:08:02Z",
    "url": "https://www.khaleejtimes.com/world/gulf/uae-condemn-houthi-attack-power-plant-saudi-arabia-jazan"
   },
