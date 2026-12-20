@@ -173,7 +173,7 @@
     /* data/alerts.json (scripts/build_atom.py): severity 4 or 5, developing or material events the material list above does
        not already carry, so the log also flags a serious story that has no material label. */
     const haveWire = new Set(cur.wire.map(w => w.key));
-    for (const a of arr(alerts?.alerts).filter(a => a?.key && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
+    for (const a of arr(alerts?.alerts).filter(a => a?.key && !window.MenaEnglish?.sportsFeature?.(a.title) && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
       const url = safeExt(a.url);
       cur.wire.push({
         key: a.key, title: a.title || "", kind: "alert", label: a.label || a.tag || "", gulf: false, first: a.first || "", at: a.updated || a.first || "",

@@ -18,6 +18,7 @@
     function reportingOrigin(x){
       const source=String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,"");
       const named=source==="AP News"?"Associated Press":source;
+      if(!x.reportingOrigin && /^(?:by\s+)?AP\s*[-–—:]|\(AP\)\s*[-–—:]/i.test(String(x.summary||"").trim().slice(0,240)))return "Associated Press";
       return x.reportingOrigin||["Reuters","Associated Press","AFP"].find(name=>{
         const credit=new RegExp(String.raw`\(${name}\)\s*[-–—]|^\s*(?:by )?${name}\b`,"i");
         return named===name||credit.test(String(x.summary||"").slice(0,240));

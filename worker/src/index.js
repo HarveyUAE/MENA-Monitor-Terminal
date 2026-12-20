@@ -577,9 +577,14 @@ const WIRE_NOISE = new RegExp(String.raw`^(?:what (?:is|are|was|we know)|who (?:
   String.raw`|\b(?:hanukkah|christmas (?:tree|market|lights?|eve)|diwali|candle[- ]lightings?)\b` +
   String.raw`|\b(?:flying taxis?|air taxis?)\b|\bmilitary spectacle\b`, "i");
 const OBITUARY = /\b(?:dies|died|passes away|passed away|laid to rest)\b/i;
+function sportsFeature(title) {
+  return /\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|ing) (?:the |a )?(?:football |soccer |cricket )?pitch)\b/i.test(title) &&
+    !/\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b/i.test(title);
+}
+
 export function wireNoise(title, label = "") {
   const t = String(title || "").trim();
-  if (!t || SPONSORED.test(t) || WIRE_NOISE.test(t)) return true;
+  if (!t || sportsFeature(t) || SPONSORED.test(t) || WIRE_NOISE.test(t)) return true;
   if (OBITUARY.test(t) && !STRONG.test(t)) return true;
   return t.endsWith("?") && label !== "analysis" && label !== "official";
 }
@@ -639,6 +644,7 @@ export function relevanceDecision(title, source = "", url = "", summary = "") {
   const name = String(source).replace(" (via Google News)", "");
   const base = ALIAS[name] || name;
   const t = String(title).replace(AHRAM_SUFFIX, "").trim();
+  if (sportsFeature(t)) return [false, "sports"];
   if (GENERIC_HEADLINE.test(t)) return [false, "generic"];
   if (ACCIDENT.test(t)) return [false, "accident"];
   const exc = EXCEPTION.test(t);

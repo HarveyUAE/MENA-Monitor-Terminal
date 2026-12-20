@@ -55,7 +55,7 @@
       }catch{return false}
     }
     function retainNews(item){
-      if(!window.MenaEnglish.text(item?.title)||!item.title||E.GENERIC_WIRE_HEADLINE.test(item.title.trim())||!editorialKeep(item.title,item.source||item.org||""))return [];
+      if(window.MenaEnglish.sportsFeature?.(item?.title)||!window.MenaEnglish.text(item?.title)||!item.title||E.GENERIC_WIRE_HEADLINE.test(item.title.trim())||!editorialKeep(item.title,item.source||item.org||""))return [];
       if(item.summary&&(isLiveBlogReport(item.url)||!window.MenaEnglish.text(item.summary)))item={...item,summary:""};
       return [item.tag==="Regulation"?{...item,tag:publisherTag(item.title)}:item];
     }
