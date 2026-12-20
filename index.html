@@ -3431,7 +3431,9 @@ $("briefJump").addEventListener("change",e=>{
 });
 /* desk.json carries only the newest briefs; older editions live in data/briefs-archive.json, fetched the first time a
    reader opens the Brief view. allBriefs() is the newest-first union, with the desk's copy winning for any date. */
-function allBriefs(){if(!briefArchive.length)return briefs;const seen=new Set(briefs.map(x=>x.date));return [...briefs,...briefArchive.filter(x=>!seen.has(x.date))].sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
+function allBriefs(){if(!briefArchive.length)return briefs;const seen=new Set(briefs.map(x=>x.date)),newest=briefs[0]?.date;
+  /* The archive holds older editions only: one dated after the desk's latest brief never becomes the latest. */
+  return [...briefs,...briefArchive.filter(x=>!seen.has(x.date)&&(!newest||String(x.date)<String(newest)))].sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
 function loadBriefArchive(){
   if(briefArchiveRequest)return briefArchiveRequest;
   briefArchiveRequest=getSiteJson("data/briefs-archive.json").then(d=>{
