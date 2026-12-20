@@ -1,6 +1,23 @@
 {
- "generated": "2026-12-20T15:30:46Z",
+ "generated": "2026-12-20T15:45:47Z",
  "alerts": [
+  {
+   "key": "deda9dbaa1",
+   "eventId": "deda9dbaa1",
+   "title": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T14:09:47Z",
+   "updated": "2026-12-20T15:37:00Z",
+   "url": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed"
+  },
   {
    "key": "de0785012a",
    "eventId": "de0785012a",
@@ -184,6 +201,23 @@
    "url": "https://www.haaretz.com/west-bank/2026-12-19/ty-article/.premium/israel-arrests-over-230-palestinians-in-weeklong-west-bank-crackdown/000001a2-8f28-dbce-a3e2-ff6c4ae80000"
   },
   {
+   "key": "b9b97e351c",
+   "eventId": "b9b97e351c",
+   "title": "Sudan army drones target refugee camp and market in deadly Darfur attack",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T10:51:43Z",
+   "updated": "2026-12-20T13:44:50Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
+  },
+  {
    "key": "d47a64f63c",
    "eventId": "d47a64f63c",
    "title": "Baghdad, Beirut confront Iran’s proxy doctrine as Tehran faces blockade, encirclement",
@@ -218,23 +252,6 @@
    "first": "2026-12-20T12:33:11Z",
    "updated": "2026-12-20T12:33:11Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss"
-  },
-  {
-   "key": "b9b97e351c",
-   "eventId": "b9b97e351c",
-   "title": "Sudan army drones target refugee camp and market in deadly Darfur attack",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T10:51:43Z",
-   "updated": "2026-12-20T12:28:45Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
   },
   {
    "key": "3e826ac540",
@@ -359,9 +376,9 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/woman-child-among-10-palestinians-killed-israeli-attacks-gaza"
   },
   {
-   "key": "b45c05ac88",
-   "eventId": "b45c05ac88",
-   "title": "Saudi, Houthis trade strikes; Israeli forces kill 11 in Gaza",
+   "key": "a37bd512ee",
+   "eventId": "311b25640a",
+   "title": "Gaza family mourns mother and daughter killed in Israeli strike",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -373,10 +390,10 @@
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T08:39:48Z",
+   "label": "GCC security",
+   "first": "2026-12-19T17:20:20Z",
    "updated": "2026-12-20T08:39:48Z",
-   "url": "https://www.newarab.com/news/saudi-houthis-trade-strikes-israeli-forces-kill-11-gaza"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss"
   },
   {
    "key": "5d6ecfa4a6",
@@ -412,24 +429,6 @@
    "first": "2026-12-20T06:31:56Z",
    "updated": "2026-12-20T07:53:29Z",
    "url": "https://gulfnews.com/world/mena/jordan-executes-nine-convicted-terrorists-in-high-profile-cases-1.500790201"
-  },
-  {
-   "key": "a37bd512ee",
-   "eventId": "311b25640a",
-   "title": "Gaza family mourns mother and daughter killed in Israeli strike",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T17:20:20Z",
-   "updated": "2026-12-20T07:13:12Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss"
   },
   {
    "key": "56e805946c",
@@ -468,24 +467,22 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   },
   {
-   "key": "1185c59773",
+   "key": "82eec8b8e6",
    "eventId": "aad0d48a3a",
-   "title": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region",
+   "title": "Saudi-led strikes hit Sanaa as Houthis target Saudi power stations",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "AE",
-    "IR"
+    "YE"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-19T15:59:54Z",
+   "first": "2026-12-19T17:19:35Z",
    "updated": "2026-12-20T01:08:02Z",
-   "url": "https://www.jpost.com/middle-east/article-918696"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss"
   },
   {
    "key": "501d110421",
