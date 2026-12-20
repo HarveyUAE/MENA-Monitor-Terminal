@@ -1,22 +1,58 @@
 {
- "generated": "2026-12-20T13:46:02Z",
+ "generated": "2026-12-20T14:00:47Z",
  "alerts": [
   {
-   "key": "36fe437be7",
-   "eventId": "36fe437be7",
-   "title": "Israel security minister accuses Netanyahu of fuelling ‘violence and chaos’ after protesters injure police – latest updates",
+   "key": "48634a8e50",
+   "eventId": "48634a8e50",
+   "title": "10 Killed in Gaza Strip, Including 4 Hamas Police Officers, in Israeli Airstrike",
    "theatre": "levant",
-   "tag": "Politics",
+   "tag": "Conflict",
    "countries": [
-    "IL"
+    "IL",
+    "PS"
    ],
-   "severity": 3,
+   "severity": 4,
    "phase": "breaking",
-   "reason": "breaking",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-20T13:42:38Z",
-   "updated": "2026-12-20T13:42:38Z",
-   "url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates"
+   "first": "2026-12-20T13:58:15Z",
+   "updated": "2026-12-20T13:58:15Z",
+   "url": "https://yemenonline.info/middle-east/14915"
+  },
+  {
+   "key": "ce4e0767fa",
+   "eventId": "ce4e0767fa",
+   "title": "Israel arrests over 230 Palestinians in weeklong West Bank crackdown",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-19T16:50:36Z",
+   "updated": "2026-12-20T13:56:08Z",
+   "url": "https://www.haaretz.com/west-bank/2026-12-19/ty-article/.premium/israel-arrests-over-230-palestinians-in-weeklong-west-bank-crackdown/000001a2-8f28-dbce-a3e2-ff6c4ae80000"
+  },
+  {
+   "key": "ea7fc1ab7f",
+   "eventId": "ea7fc1ab7f",
+   "title": "Most Gulf stocks close higher, Saudi shares extend rebound",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T12:51:32Z",
+   "updated": "2026-12-20T13:26:09Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPOV90NFBfMTIzak9XcGJnLVREaXgwUXNWajhVZTBRbGVzMmhMcGQ3cml1S1M4VmdEblVnckVhOTRBRENWZVdMRVlsb0JERHVKMkZ1UGxYbUpwUFNocFVGcTRldnM4aWx1Z3lpVUJZQkVLVl9DWEI5S2E5SkxkWVRfWkRZWHZUd3pxRVJ6R2JVb01HSmFUNXdsNENVVWFNMDhWY0Y4UUVoOFRKemthcy1abw?oc=5"
   },
   {
    "key": "c7148da288",
@@ -105,23 +141,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
   },
   {
-   "key": "831343858e",
-   "eventId": "831343858e",
-   "title": "Drone strike on eastern Sudan army site kills and wounds allied fighters",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T12:24:16Z",
-   "updated": "2026-12-20T12:24:16Z",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1tRC1jMm90ME9oRWNKT01fTHFtMUdPaG1jYlN5Nk5TQVJrTWNScjViNTF3SF9UTC1aT19EYW4zalYzSVZsbHM4b2VFVEQ4WVNa?oc=5"
-  },
-  {
    "key": "3e93c23292",
    "eventId": "3e93c23292",
    "title": "2 killed in car explosion in Iran’s Tehran Province",
@@ -137,23 +156,6 @@
    "first": "2026-12-20T12:03:08Z",
    "updated": "2026-12-20T12:03:08Z",
    "url": "https://www.aa.com.tr/en/middle-east/2-killed-in-car-explosion-in-iran-s-tehran-province/4165122"
-  },
-  {
-   "key": "b9263877ec",
-   "eventId": "b9263877ec",
-   "title": "Iranian media alleges assassination after 'senior expert' killed in car blast near Tehran - report",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T11:49:08Z",
-   "updated": "2026-12-20T11:49:08Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918762"
   },
   {
    "key": "cf4b14f026",
@@ -206,9 +208,9 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   },
   {
-   "key": "3050a93863",
+   "key": "28a4720aad",
    "eventId": "0d8b296058",
-   "title": "Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire",
+   "title": "Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -219,9 +221,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-19T13:03:35Z",
+   "first": "2026-12-19T13:30:25Z",
    "updated": "2026-12-20T10:28:00Z",
-   "url": "https://www.france24.com/en/middle-east/20261219-hamas-accuses-israel-s-eisenkot-of-blatant-disregard-for-gaza-ceasefire"
+   "url": "https://www.al-monitor.com/originals/2026/12/hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire"
   },
   {
    "key": "af9726b513",
@@ -300,24 +302,6 @@
    "url": "https://saudigazette.com.sa/article/667094/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-and-drone-launched-toward-riyadh"
   },
   {
-   "key": "099e650dbe",
-   "eventId": "099e650dbe",
-   "title": "10 Palestinians Martyred in Gaza Amid West Bank Raids",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T07:45:59Z",
-   "updated": "2026-12-20T07:59:24Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/10-Palestinians-Martyred-in-Gaza-Amid-West-Bank-Raids-60280"
-  },
-  {
    "key": "9711627558",
    "eventId": "9711627558",
    "title": "Jordan executes nine convicted terrorists in high-profile cases",
@@ -378,7 +362,6 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "IR",
     "PS",
     "SA",
     "YE"
@@ -409,7 +392,7 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   },
   {
-   "key": "253d014ab0",
+   "key": "10d181bb92",
    "eventId": "aad0d48a3a",
    "title": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
    "theatre": "redsea",
@@ -417,16 +400,16 @@
    "countries": [
     "SA",
     "YE",
-    "JO",
     "AE",
     "QA",
-    "BH"
+    "EG",
+    "IR"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-19T12:42:59Z",
+   "first": "2026-12-19T13:50:57Z",
    "updated": "2026-12-20T01:08:02Z",
    "url": "https://english.aawsat.com/node/5354573"
   },
