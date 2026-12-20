@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-20T19:30:55Z",
+ "generated": "2026-12-20T19:45:13Z",
  "alerts": [
+  {
+   "key": "66e3197712",
+   "eventId": "af9726b513",
+   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IL",
+    "IQ",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "independentCount": 11,
+    "label": "Confirmed by 11 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T01:08:02Z",
+   "updated": "2026-12-20T19:35:46Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
+  },
   {
    "key": "9b7d1f2f1e",
    "eventId": "9b7d1f2f1e",
@@ -31,6 +66,36 @@
    "first": "2026-12-20T18:01:57Z",
    "updated": "2026-12-20T19:17:57Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-20/senate-passes-chip-export-controls-trump-to-host-new-israeli-pm"
+  },
+  {
+   "key": "52170dabe9",
+   "eventId": "52170dabe9",
+   "title": "Hezbollah Mobilizes Supporters; Lebanese State Faces a Test of Sovereignty",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T18:49:05Z",
+   "updated": "2026-12-20T18:49:05Z",
+   "url": "https://yemenonline.info/middle-east/14919"
   },
   {
    "key": "fc4b1692b7",
@@ -123,41 +188,6 @@
    "first": "2026-12-20T18:25:29Z",
    "updated": "2026-12-20T18:25:29Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jerusalem-daily-israeli-protests-against-eisenkot-government-intensify?traffic_source=rss"
-  },
-  {
-   "key": "1490f642f4",
-   "eventId": "af9726b513",
-   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IL",
-    "IQ",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T02:22:49Z",
-   "updated": "2026-12-20T18:20:37Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "5bd83c3cb4",
@@ -265,17 +295,17 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Oman Observer",
      "Investing.com"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -319,8 +349,8 @@
    "url": "https://english.aawsat.com/node/5354934"
   },
   {
-   "key": "c7148da288",
-   "eventId": "c7148da288",
+   "key": "7665384293",
+   "eventId": "7665384293",
    "title": "Drone Hits Oil Tanker off Iraq",
    "theatre": "iraq",
    "tag": "Shipping",
@@ -329,23 +359,22 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Arab News"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-20T13:14:44Z",
+   "first": "2026-12-20T17:36:35Z",
    "updated": "2026-12-20T17:36:35Z",
    "url": "https://english.aawsat.com/node/5354933"
   },
@@ -474,8 +503,8 @@
    "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say?traffic_source=rss"
   },
   {
-   "key": "e8a348727d",
-   "eventId": "e8a348727d",
+   "key": "c7148da288",
+   "eventId": "c7148da288",
    "title": "Two Oil Tankers Struck By Drone At Iraq’s Basra Ports",
    "theatre": "iraq",
    "tag": "Shipping",
@@ -909,37 +938,6 @@
    "first": "2026-12-20T07:06:46Z",
    "updated": "2026-12-20T07:06:46Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/massacre-them-all-french-pupils-jewish-schools-sent-help-israeli-army"
-  },
-  {
-   "key": "efbab39c9b",
-   "eventId": "a880955efd",
-   "title": "IRGC says four tankers on fire in Hormuz after explosions",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "IRGC",
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T01:08:02Z",
-   "updated": "2026-12-20T01:58:04Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   }
  ]
 }
