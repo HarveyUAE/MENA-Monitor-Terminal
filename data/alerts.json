@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-20T19:45:44Z",
+ "generated": "2026-12-20T20:00:42Z",
  "alerts": [
+  {
+   "key": "4c096c8ec7",
+   "eventId": "4c096c8ec7",
+   "title": "Sudanese Army Drone Strike Kills 13 Civilians on a Soccer Field",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T20:02:12Z",
+   "updated": "2026-12-20T20:02:12Z",
+   "url": "https://yemenonline.info/middle-east/14921"
+  },
   {
    "key": "66e3197712",
    "eventId": "af9726b513",
@@ -220,67 +250,6 @@
    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQODJ4MTlIdmdtVWxoTFdJX3ZUM2xGV0pONnl6NGpOcXpFUTlVdGV4RHNpemowS0lsek5SNVZKR0d0V2J1UXppS1JJLUd1Smx2bVphUW8yQjNDaWtVbkFZaWR4ZzE2cWRPQXZoR3d2U2V3Wmd0S0hXVlpXWUh5Mm1za0hkNzV2MEk4WUY2a1hGNlNCRUY1aVVqRUE3MjkweUFsc2lnOTBrcjVpTmpTZ3pvOUJTYml5dlNWRldjZFJDN2N2X056UHZ6eFc0UW1iLTJyd1BVSEYyd2NHc1lSQ0tXTUlaS2E3emxFNFlfeEJHT0ZlQQ?oc=5"
   },
   {
-   "key": "f494ff53c6",
-   "eventId": "f494ff53c6",
-   "title": "Four Pakistanis killed in attack in Iran's southeast",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "PK"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Ahram Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-20T17:55:02Z",
-   "updated": "2026-12-20T18:05:40Z",
-   "url": "https://www.khaleejtimes.com/world/mena/pakistanis-killed-attack-in-iran-december-20"
-  },
-  {
-   "key": "3f39256302",
-   "eventId": "3f39256302",
-   "title": "Iraq arrests 4 ISIS terrorists in northern Sulaymaniyah province",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T17:58:33Z",
-   "updated": "2026-12-20T17:58:33Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iraq-arrests-4-isis-terrorists-in-northern-sulaymaniyah-province/4165355"
-  },
-  {
    "key": "501d110421",
    "eventId": "a5f21083e3",
    "title": "Ships in Hormuz hit by strikes, not mines",
@@ -349,8 +318,8 @@
    "url": "https://english.aawsat.com/node/5354934"
   },
   {
-   "key": "7665384293",
-   "eventId": "7665384293",
+   "key": "b117f06c28",
+   "eventId": "b117f06c28",
    "title": "Drone Hits Oil Tanker off Iraq",
    "theatre": "iraq",
    "tag": "Shipping",
@@ -359,22 +328,23 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "Arab News"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-20T17:36:35Z",
+   "first": "2026-12-20T13:14:44Z",
    "updated": "2026-12-20T17:36:35Z",
    "url": "https://english.aawsat.com/node/5354933"
   },
@@ -700,7 +670,8 @@
     "IR",
     "PS",
     "SA",
-    "YE"
+    "YE",
+    "LB"
    ],
    "severity": 5,
    "evidence": {
@@ -938,6 +909,37 @@
    "first": "2026-12-20T07:06:46Z",
    "updated": "2026-12-20T07:06:46Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/massacre-them-all-french-pupils-jewish-schools-sent-help-israeli-army"
+  },
+  {
+   "key": "efbab39c9b",
+   "eventId": "a880955efd",
+   "title": "IRGC says four tankers on fire in Hormuz after explosions",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IRGC",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T01:08:02Z",
+   "updated": "2026-12-20T01:58:04Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   }
  ]
 }
