@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T21:45:43Z",
+ "generated": "2026-12-20T22:00:54Z",
  "alerts": [
   {
    "key": "6e162a27e6",
@@ -244,34 +244,36 @@
    "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
   },
   {
-   "key": "72edb9e3b4",
-   "eventId": "72edb9e3b4",
+   "key": "47c4215061",
+   "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 3,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
+   "label": "GCC security",
+   "first": "2026-12-20T07:13:12Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -806,39 +808,6 @@
    "first": "2026-12-20T03:50:01Z",
    "updated": "2026-12-20T10:28:00Z",
    "url": "https://gulfnews.com/world/mena/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-1.500789769"
-  },
-  {
-   "key": "b45c05ac88",
-   "eventId": "b45c05ac88",
-   "title": "Saudi, Houthis trade strikes; Israeli forces kill 11 in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T08:39:48Z",
-   "updated": "2026-12-20T08:39:48Z",
-   "url": "https://www.newarab.com/news/saudi-houthis-trade-strikes-israeli-forces-kill-11-gaza"
   },
   {
    "key": "5d6ecfa4a6",
