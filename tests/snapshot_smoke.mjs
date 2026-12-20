@@ -14,6 +14,9 @@ const scenarios = Object.fromEntries(desk.cols.scenarios);
 const midnight = Date.parse(brief.brief.date + "T00:00:00Z");
 const firstTime = new Date(Math.max(midnight, Date.parse(brief.generatedAt)) + 1e3);
 const nextTime = new Date(firstTime.getTime() + 24 * 36e5);
+// Pin an expired assessment independently of the collector and briefing clocks.
+const assessed = new Date(+firstTime - 10 * 864e5).toISOString();
+Object.fromEntries(desk.cols.scorecards).latest.asOf = assessed;
 const original = {...brief, generatedAt:firstTime.toISOString(), brief:{...brief.brief, title:"First briefing fixture"}};
 const next = {...brief, generatedAt:nextTime.toISOString(), brief:{...brief.brief,
   date:new Date(midnight + 24 * 36e5).toISOString().slice(0, 10), title:"Latest briefing fixture"}};
@@ -77,16 +80,20 @@ try {
   const status = page.locator("[data-ml-age=risk]");
   await page.waitForFunction(() => Number(document.querySelector("[data-ml-count=risk]")?.textContent) > 0);
   const expectedCount = await count.textContent();
-  assert.equal((await status.textContent()).trim(), "");
+  const label = await page.evaluate(at => MenaProv.assessment("scores", at), assessed);
+  assert.match(label, /^Out of date · Assessed/);
+  assert.equal((await status.textContent()).trim(), label);
   deskDown = true;
   await page.clock.setFixedTime(new Date(nextTime.getTime() + 5 * 60e3));
   await Promise.all([poll(page,"desk",503),page.locator("#mapRefresh").click()]);
   await page.waitForTimeout(500);
   assert.equal(await count.textContent(), expectedCount);
+  assert.equal((await status.textContent()).trim(), label);
 
   deskDown = false;
   await Promise.all([poll(page,"desk",200),page.locator("#mapRefresh").click()]);
   assert.equal(await count.textContent(), expectedCount);
+  assert.equal((await status.textContent()).trim(), label);
   assert.deepEqual(errors, []);
   console.log("Scenario ledger, daily brief rollover, and map failure and recovery passed.");
 } finally {

@@ -42,6 +42,10 @@ jobs:
   # Once they have run green for a while, drop continue-on-error to make them a required check.
   browser-smokes:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     timeout-minutes: 25
     continue-on-error: true
     steps:
@@ -54,4 +58,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Browser smokes
+        env:
+          SMOKE_SHARD: ${{ matrix.shard }}
+          SMOKE_SHARDS: ${{ strategy.job-total }}
         run: bash tests/run_smokes.sh "$RUNNER_TEMP/smoke-out"

@@ -385,6 +385,8 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   display:block;padding:8px 12px;font:500 13px/1.5 var(--font-reading);color:var(--ink);
   border-inline-start:3px solid var(--data);background:var(--panel2);margin:0 0 8px
 }
+/* Reserve the assessment line before the snapshot arrives. */
+.risk-clock {min-block-size:calc(1.5em + 16px)}
 .risk-clock[data-state="dated"],.risk-clock[data-state="unknown"],.desk-panel > .assessment-date.dated {
   border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel));color:var(--ink)
 }
