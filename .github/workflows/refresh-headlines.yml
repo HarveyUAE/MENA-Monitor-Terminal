@@ -55,15 +55,15 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
-          if git fetch --depth 1 origin claude/desk-data 2>/dev/null; then
-            if git show FETCH_HEAD:data/desk.json > /tmp/desk.json; then
-              python scripts/sync_desk.py /tmp/desk.json
-            else
-              echo "::warning::Analysis file missing upstream. Keeping previous assessments."
-            fi
-          else
+          candidate=$(mktemp)
+          if ! git fetch --depth 1 origin claude/desk-data; then
             echo "::warning::Analysis fetch failed. Keeping previous assessments."
+          elif ! git show FETCH_HEAD:data/desk.json > "$candidate"; then
+            echo "::warning::Analysis file missing upstream. Keeping previous assessments."
+            : > "$candidate"
           fi
+          # Apply editorial holds even if the analysis branch is unavailable.
+          python scripts/sync_desk.py "$candidate"
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"

@@ -26,7 +26,9 @@ try {
     await page.goto(new URL("#overview",base).href,{waitUntil:"domcontentloaded"});
     await page.locator('#riskClock[data-state="dated"]').waitFor();
     assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 11:40 UTC/);
-    assert.equal(await page.evaluate(()=>MenaProv.stale("scores",null)),"unknown");
+    for(const stamp of [null,"2026-02-31","31 Nov 2026","2027-01-03"]){
+      assert.equal(await page.evaluate(v=>MenaProv.stale("scores",v),stamp),"unknown");
+    }
     assert.equal(await page.evaluate(()=>MenaProv.stale("scores","14 Dec 2026")),"aging");
     assert.equal(await page.evaluate(()=>MenaEnglish.sportsFeature("Iran girl hailed over Tehran pitch invasion to hug player")),true);
     if(!bad){

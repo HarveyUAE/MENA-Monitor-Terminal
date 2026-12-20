@@ -176,3 +176,7 @@ class Precedence(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_zero_independent_origins_never_falls_back_to_outlet_count():
+    assert N.evidence_label({"status": "reported", "newsrooms": 3, "independentCount": 0}) == "Reported, no independent confirmation"

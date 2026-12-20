@@ -68,3 +68,10 @@ def test_main_writes_alerts_json_beside_the_feed(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["build_atom", "--feed", str(tmp_path / "feed.json"), "--brief", str(tmp_path / "none.json"), "--out", str(out), "--alerts", str(alerts)])
     assert A.main() == 0
     assert json.loads(alerts.read_text())["alerts"][0]["key"] == "a1"
+
+
+def test_high_severity_alert_keeps_the_claim_status():
+    claim = ev("a1", "Claim of missile strike in the Gulf", 4)
+    claim["evidence"] = {"status": "claimed", "independentCount": 0}
+    alert = A.build_alerts({"events": [claim]})["alerts"][0]
+    assert alert["evidence"] == claim["evidence"]

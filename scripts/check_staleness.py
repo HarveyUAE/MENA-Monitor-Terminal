@@ -4,9 +4,9 @@
 feed.json is refreshed every 15 minutes (the page shows "delayed" after 20), so 90 minutes
 means several consecutive refreshes were missed. desk.json is edited less often, so it gets 72 hours.
 The scenario sets and the regional snapshot inside desk.json carry their own assessment dates and use the
-page's own limits (48 and 24 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
+page's own limits (48 and 8 hours, THRESHOLDS in index.html), so a judgement panel cannot go stale while
 desk.json as a whole still looks fresh. The other collectors are checked against a few missed runs.
-Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS and SNAPSHOT_MAX_HOURS.
+Limits can be overridden with FEED_MAX_MINUTES, DESK_MAX_HOURS, SCENARIO_MAX_HOURS, SCORES_MAX_HOURS and SNAPSHOT_MAX_HOURS.
 """
 import json
 import os

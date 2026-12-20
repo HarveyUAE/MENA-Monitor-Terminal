@@ -56,10 +56,13 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
     if(v==null||v==="")return NaN;
     if(typeof v==="number")return v;
     var s=String(v).trim(),m;
-    if(/^\d{4}-\d{2}-\d{2}$/.test(s))return Date.parse(s+"T23:59:59Z");
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+      var stamp=Date.parse(s+"T23:59:59Z");
+      return isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===s?stamp:NaN;
+    }
     if(/^\d{4}-\d{2}$/.test(s))return Date.parse(s+"-28T23:59:59Z");
     m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})(.*)$/);
-    if(m){var mi=MON.indexOf(m[2][0].toUpperCase()+m[2].slice(1,3).toLowerCase());if(mi>=0){var base=Date.UTC(+m[3],mi,+m[1],23,59,59);var t=m[4].match(/(\d{1,2}):(\d{2})/);return t?Date.UTC(+m[3],mi,+m[1],+t[1],+t[2]):base}}
+    if(m){var mi=MON.indexOf(m[2][0].toUpperCase()+m[2].slice(1,3).toLowerCase());if(mi>=0){var base=Date.UTC(+m[3],mi,+m[1],23,59,59);if(new Date(base).getUTCDate()!==+m[1])return NaN;var t=m[4].match(/(\d{1,2}):(\d{2})/);return t?Date.UTC(+m[3],mi,+m[1],+t[1],+t[2]):base}}
     var d=Date.parse(s);return isFinite(d)?d:NaN;
   }
   function fmtDate(v){var t=toMs(v);if(!isFinite(t))return "";var d=new Date(t);return d.getUTCDate()+" "+MON[d.getUTCMonth()]}
@@ -69,7 +72,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
     var t=toMs(asOf),lim=THRESHOLDS[section];
     if(!isFinite(t))return "unknown";
     if(!lim)return "fresh";
-    var ms=(now||Date.now())-t;
+    var ms=(now??Date.now())-t;
     if(ms < -H && (typeof asOf==="number" || /T\d/.test(asOf) || ms < -D))return "unknown";
     return ms>lim?"dated":ms>lim*.5?"aging":"fresh";
   }
@@ -1389,7 +1392,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="taxonomy.js?v=9e4c2f18"></script>
 <script src="terminal-flow.js?v=9e1a5d26"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
-<script src="changes.js?v=d292c88f" defer onerror="this.remove()"></script>
+<script src="changes.js?v=0ba059f7" defer onerror="this.remove()"></script>
 <script src="events.js?v=a4b97858" defer onerror="this.remove()"></script>
 <script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=4d1d7f64" defer onerror="this.remove()"></script>
@@ -1403,7 +1406,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="story-model.js?v=3a575d5b"></script>
 <script src="site-data.js?v=dc427f36"></script>
 <script src="story-helpers.js?v=95c58897"></script>
-<script src="story-card.js?v=9290f3bf"></script>
+<script src="story-card.js?v=3ec8e4f2"></script>
 <script src="story-links.js?v=c5c89482"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=1d34723f"></script>
@@ -1417,7 +1420,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=18780899"></script>
 <script src="situation.js?v=62076fba"></script>
 <script src="map-data.js?v=5156977e"></script>
-<script src="map.js?v=39fa3ade"></script>
+<script src="map.js?v=96c18515"></script>
 <script src="start-view.js?v=c8739232" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
 <script src="mobile-nav.js?v=79825cc1" defer onerror="this.remove()"></script>
@@ -2391,7 +2394,7 @@ function renderChoke(){const C=snap?.chokepoints||{};const names={hormuz:"Strait
     return `<li><a href="${paths[id]}"><b>${name}</b><span class="corridor-status" data-status="${esc(status)}">${esc(status)}</span></a>
       ${c?.figure?`<p>${esc(c.figure)}</p>`:""}</li>`;
   }).join("");
-  $("cpLadder").innerHTML=Object.keys(names).filter(k=>C[k]).map(k=>{const c=C[k],cur=c.ladder||"";return `<div class="cprow"><div><b>${names[k]}</b><div class="mute">${c.since?"Since "+esc(fmtD(c.since)):""}</div><div class="hstrip">${arr(c.history).map(x=>`<i title="${esc(fmtD(x.d))}: ${esc(x.level)} — ${esc(x.why)}" style="background:${RC[LADN[x.level]||0]}"></i>`).join("")}<span>${arr(c.history).length} logged</span></div></div><div><div class="ladder" role="img" aria-label="Status ${esc(cur)}">${LAD.map(l=>`<span class="${l===cur?"on":""}" style="--c:${RC[LADN[l]]};--ci:${RI[LADN[l]]}">${l}</span>`).join("")}</div><p style="margin-top:6px">${esc(c.figure||"")}</p>${c.insurance?`<p class="t-meta" style="margin-top:6px"><b>Insurance:</b> ${esc(c.insurance.t)}${c.insurance.stale?' <span class="stale">STALE</span>':""} ${safeUrl(c.insurance.url)?`<button class="fn" data-url="${esc(c.insurance.url)}" data-title="Insurance">[src]</button>`:""}</p>`:""}${c.diversion?`<p class="t-meta" style="margin-top:4px"><b>Diversion:</b> ${esc(c.diversion.t)}</p>`:""}</div><div><ul>${arr(c.criteria).map(x=>`<li>${esc(x.t)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source">[src]</button>`:""}</li>`).join("")}</ul></div></div>`}).join("")||`<p class="empty">No chokepoint data yet.</p>`;
+  $("cpLadder").innerHTML=Object.keys(names).filter(k=>C[k]).map(k=>{const c=C[k],cur=c.ladder||"";return `<div class="cprow"><div><b>${names[k]}</b><div class="mute">${c.since?"Since "+esc(fmtD(c.since)):""}</div><div class="hstrip">${arr(c.history).map(x=>`<i title="${esc(fmtD(x.d))}: ${esc(x.level)} — ${esc(x.why)}" style="background:${RC[LADN[x.level]||0]}"></i>`).join("")}<span>${arr(c.history).length} logged</span></div></div><div><div class="ladder" role="img" aria-label="Status ${esc(cur)}">${LAD.map(l=>`<span class="${l===cur?"on":""}" style="--c:${RC[LADN[l]]};--ci:${RI[LADN[l]]}">${l}</span>`).join("")}</div><p style="margin-top:6px">${esc(c.figure||"")}</p>${c.insurance?`<p class="t-meta" style="margin-top:6px"><b>Insurance:</b> ${esc(c.insurance.t)}${c.insurance.stale?' <span class="stale">STALE</span>':""} ${safeUrl(c.insurance.url)?`<button class="fn" data-url="${esc(c.insurance.url)}" data-title="Insurance">[src]</button>`:""}</p>`:""}${c.diversion?`<p class="t-meta" style="margin-top:4px"><b>Diversion:</b> ${esc(c.diversion.t)}</p>`:""}</div><div><ul>${arr(c.criteria).map(x=>`<li>${esc(x.t)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source for ${esc(names[k])}">Source ↗</button>`:""}</li>`).join("")}</ul></div></div>`}).join("")||`<p class="empty">No chokepoint data yet.</p>`;
   const tr=snap?.transits;$("trHolder").hidden=!(tr&&arr(tr.sources).length);if($("trSum"))$("trSum").textContent=`Transits by source (${arr(tr?.sources).length})`;$("trNote").textContent=tr?.note||"";$("trTable").innerHTML=tr?`<thead><tr><th>Source</th><th>Scope</th><th>Latest</th><th>vs own baseline</th></tr></thead><tbody>${arr(tr.sources).map(x=>`<tr><td>${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?`<div class="mute">${esc(x.via)}</div>`:""}</td><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <span class="mute">${esc(x.unit)}</span></td><td>${x.pct!=null?`<div style="display:flex;gap:6px;align-items:center"><div style="width:80px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 18%,transparent)"><div style="width:${Math.min(100,x.pct)}%;height:8px;border-radius:4px;background:var(--bad)"></div></div><span>${esc(x.pct)}% of ${esc(x.baseline)}</span></div>`:'<span class="mute">no own baseline published</span>'}</td></tr>`).join("")}</tbody>`:""}
 let events=null,calendarPending=null,calendarFailed=false,calendarLastFetch=0;
 const DAY_MS=864e5;
@@ -2829,7 +2832,7 @@ $("toExposure").addEventListener("click",()=>{
   window.MenaExposure.select(cmpSel);
   location.hash="exposure";
 });
-function renderScore(){const s=score;if(!s){$("rankMini").innerHTML=`<p class="mute">No scorecards yet.</p>`;return}const D=dims();
+function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"scores",null);$("rankMini").innerHTML=`<p class="mute">No scorecards yet.</p>`;return}const D=dims();
   assessmentDate($("scoreDate"),"scores",s.asOf);
   const picker=$("heatDimension");
   if(picker.dataset.dims!==D.join()){
@@ -2856,7 +2859,7 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
   $("profT").textContent=c.name;
   $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div><p>${esc(c.note)}</p>`;
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
-  const why=c.why||{},src=c.src||{};$("dimt").innerHTML=`<thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source">[src]</button>`:' <span class="mute">(judgment)</span>'}</td></tr>`).join("")}</tbody>`;
+  const why=c.why||{},src=c.src||{};$("dimt").innerHTML=`<thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source for ${esc(c.name)} · ${esc(DN[k]||k)}">Source ↗</button>`:' <span class="mute">(judgment)</span>'}</td></tr>`).join("")}</tbody>`;
   $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">Confidence ${esc(c.confidence||"—")}${scoreHist()?" · trend vs last week "+(c.trend||"flat"):""}</p>`;
   drawRadar($("radar"),[{c,col:RC[sev(overall(c))],w:2.5,fill:true}],avg)}
 function drawRadar(el,series,avg){const W=el.clientWidth,H=el.clientHeight;if(!W)return;const D=dims();const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-46;const ang=i=>-Math.PI/2+i*2*Math.PI/D.length;const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];let s="";[2,4,6,8,10].forEach(v=>{s+=`<polygon points="${D.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
@@ -2897,7 +2900,7 @@ function evidenceText(ev){const who=(Array.isArray(ev.confirmers)?ev.confirmers:
   if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const what=ev.claim==="result"?"Result confirmed":"Confirmed";return who.length?what+" by "+joinNames(who):what}
   if(ev.status==="reported")return who[0]?"Reported by "+who[0]+" · not yet confirmed":"Reported · not yet confirmed";
   return ev.partisanOnly?"Claimed · partisan or state media only":"Claimed · not yet confirmed"}
-function evidenceTip(ev){const nr=Number(ev.newsrooms)||1,out=Number(ev.outlets)||0,org=Number(ev.origins)||0;
+function evidenceTip(ev){const nr=Number(ev.independentCount??ev.newsrooms)||1,out=Number(ev.outlets)||0,org=Number(ev.origins)||0;
   const what=ev.status==="attributed"?"The headline reports what "+(ev.speaker||"one party")+" says. Coverage establishes that the statement was made, not that the incident happened as described."
     :ev.status==="confirmed"?(ev.official?"An official record confirms this.":ev.claim==="result"?"The reported result is confirmed by independent newsrooms.":"Independent newsrooms confirm the event.")
     :ev.status==="claimed"?(ev.partisanOnly?"Only partisan or state media carry this.":"The lead report is a claim, not yet confirmed."):"One newsroom reports this. Nothing independent confirms it yet.";
@@ -3883,8 +3886,8 @@ function stampProv(root=document){
   }
 }
 let stampFrame=0;
-function renderThreat(){const b=$("threatChip");if(!b||!snap?.theatres)return;let top=0,ids=[];for(const id of Object.keys(TM)){const n=Number(lvl(id).level)||0;if(n>top){top=n;ids=[id]}else if(n&&n===top)ids.push(id)}
-  if(!top){b.hidden=true;return}b.hidden=false;b.dataset.lv=top;b.dataset.stale=MenaProv.stale("snapshot",snap.updated||snap.asOf);b.textContent="Highest risk "+top+"/5"+(b.dataset.stale==="dated"?" · stale":"");b.title="Highest theatre level: "+RN[top]+" in "+ids.map(i=>TM[i][1]).join(", ");b.setAttribute("aria-label",b.textContent+". "+b.title)}
+function renderThreat(){const b=$("threatChip");if(!b)return;if(!snap?.theatres){b.hidden=true;return}let top=0,ids=[];for(const id of Object.keys(TM)){const n=Number(lvl(id).level)||0;if(n>top){top=n;ids=[id]}else if(n&&n===top)ids.push(id)}
+  if(!top){b.hidden=true;return}b.hidden=false;b.dataset.lv=top;b.dataset.stale=MenaProv.stale("snapshot",snap.updated||snap.asOf);b.textContent="Highest risk "+top+"/5"+(b.dataset.stale==="dated"?" · stale":b.dataset.stale==="unknown"?" · date unavailable":"");b.title="Highest theatre level: "+RN[top]+" in "+ids.map(i=>TM[i][1]).join(", ");b.setAttribute("aria-label",b.textContent+". "+b.title)}
 const stampSoon=()=>{if(stampFrame)return;stampFrame=requestAnimationFrame(()=>{stampFrame=0;try{stampProv();renderToday();renderThreat()}catch(e){console.warn(e)}})};
 /* chip popover */
 document.addEventListener("click",e=>{
@@ -4104,7 +4107,7 @@ function nextCheck(row,shownLinks){
   const state=route&&snap?.chokepoints?.[route]?.ladder;
   if(state&&snap.asOf){
     const name={hormuz:"Hormuz",suez:"Suez",babelmandeb:"Bab el-Mandeb"}[route];
-    return link("markets/chokepoints",name+" transit · "+state+" · "+snap.asOf);
+    return link("markets/chokepoints",name+" transit · "+state+" · "+MenaProv.assessment("snapshot",snap.updated||snap.asOf));
   }
   if(/tanker|oil flows|shipping|freight/i.test(title))return link("markets/chokepoints","Compare shipping flows");
   if(type==="rate-decision"||/interest rate|central bank|inflation/i.test(title))return link("markets/calendar","Check the next decision date");
@@ -4115,7 +4118,7 @@ function nextCheck(row,shownLinks){
   }
   const country=arr(score?.countries).find(c=>arr(row.countries).includes(c.id)&&c.name&&title.toLowerCase().includes(c.name.toLowerCase()));
   if(country&&score.asOf&&overall(country)>0){
-    return link("country/"+country.id,country.name+" risk · "+overall(country).toFixed(1)+"/10 · "+score.asOf);
+    return link("country/"+country.id,country.name+" risk · "+overall(country).toFixed(1)+"/10 · "+MenaProv.assessment("scores",score.asOf));
   }
   if(type==="gcc-security"||type==="shipping-energy")return link("exposure","Compare country and sector exposure");
   return link("theatres","Compare regional risk levels");
