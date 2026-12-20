@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T22:00:54Z",
+ "generated": "2026-12-20T22:15:53Z",
  "alerts": [
   {
    "key": "6e162a27e6",
@@ -58,6 +58,36 @@
    "first": "2026-12-20T21:11:33Z",
    "updated": "2026-12-20T21:11:33Z",
    "url": "https://yemenonline.info/middle-east/14922"
+  },
+  {
+   "key": "22a1a00340",
+   "eventId": "22a1a00340",
+   "title": "France talks friendship and sanctions relief as Israel continues killing Palestinians in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "FR",
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T20:53:24Z",
+   "updated": "2026-12-20T20:53:24Z",
+   "url": "https://www.middleeasteye.net/news/france-talks-friendship-and-sanctions-relief-israel-continues-killing-palestinians-gaza"
   },
   {
    "key": "02fb902915",
@@ -144,42 +174,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T20:02:12Z",
    "updated": "2026-12-20T20:02:12Z",
    "url": "https://yemenonline.info/middle-east/14921"
-  },
-  {
-   "key": "4b745fd53d",
-   "eventId": "4b745fd53d",
-   "title": "Libya teachers’ strike over after more than three months",
-   "theatre": "libya",
-   "tag": "Conflict",
-   "countries": [
-    "LY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T20:01:53Z",
-   "updated": "2026-12-20T20:01:53Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQODJ3MEVfa2l1enlrU2JWTUh5Nmx0Sldha1UtOVNsOW9BcFp6QkxJUUQyU3RlRFdOazRKZnh6YXJTcWVnSGRkT0pBWHF1VnVoclhHSS1XOFg3MUFJODNRQTNRSU1Dd0pkVDVrOHZwMWtaQnVuZDVsQjFKX1B2cW5GNTEyZkNoSV9DSzd5XzVKVVNSSHgtekV3bVowcTJIQjdLRlE?oc=5"
   },
   {
    "key": "fc4b1692b7",
@@ -872,35 +872,6 @@
    "first": "2026-12-20T02:22:49Z",
    "updated": "2026-12-20T02:22:49Z",
    "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-issues-warning-after-jeddah-gas-facility-attack-israeli-attacks-on-gaza-continue-1.500790113"
-  },
-  {
-   "key": "520d1ce9f3",
-   "eventId": "520d1ce9f3",
-   "title": "IRGC says four tankers on fire in Hormuz after explosions",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IRGC",
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T01:58:04Z",
-   "updated": "2026-12-20T01:58:04Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   }
  ]
 }
