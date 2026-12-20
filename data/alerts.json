@@ -1,23 +1,39 @@
 {
- "generated": "2026-12-20T17:16:11Z",
+ "generated": "2026-12-20T17:23:11Z",
  "alerts": [
   {
-   "key": "5216bd401c",
-   "eventId": "5216bd401c",
-   "title": "Nepalese FM Visits UN Peacekeeper Base in Syria After Deadly Israeli Strike",
-   "theatre": "levant",
-   "tag": "Conflict",
+   "key": "501d110421",
+   "eventId": "a5f21083e3",
+   "title": "Ships in Hormuz hit by strikes, not mines",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "IL",
-    "SY"
+    "IR",
+    "SA",
+    "YE",
+    "GB"
    ],
-   "severity": 3,
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-20T16:19:08Z",
-   "updated": "2026-12-20T17:02:37Z",
-   "url": "https://english.aawsat.com/node/5354908"
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Oman Observer",
+     "Investing.com"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-19T05:34:20Z",
+   "updated": "2026-12-20T17:17:34Z",
+   "url": "https://www.omanobserver.om/article/1201352/oman/ships-in-hormuz-hit-by-strikes-not-mines"
   },
   {
    "key": "dcf37eb273",
@@ -30,15 +46,124 @@
     "PS"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Claim, not confirmed"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-19T19:45:00Z",
-   "updated": "2026-12-20T16:53:00Z",
+   "updated": "2026-12-20T17:13:31Z",
    "url": "https://gulfnews.com/world/mena/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-1.500789769"
   },
   {
-   "key": "85ce21a94b",
+   "key": "099e650dbe",
+   "eventId": "ce4e0767fa",
+   "title": "Israeli army arrests 63 Palestinians in West Bank raids",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Jordan News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T07:45:59Z",
+   "updated": "2026-12-20T17:10:46Z",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSDZpZ3EzdUlwQ0hwUk5qX1dTSDAtVjc0b0g1ZVlJMmxtbDU1ZkpHbDluZXhpMFozVXN4Yk5OMnRCVkZ3aDE0SHdpdlo2WXh5YVYySXhJV0s2UWJ5X3R0Nk1iemQ2LU5Jd3lQa2xicUZmSzJVcGthSG5WS2RKWV9LeVNqV0Y2RHR3Z0dscjkwdEJoR294dEFSSDNLY1RzQmtNS0E?oc=5"
+  },
+  {
+   "key": "5216bd401c",
+   "eventId": "5216bd401c",
+   "title": "Nepalese FM Visits UN Peacekeeper Base in Syria After Deadly Israeli Strike",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T16:19:08Z",
+   "updated": "2026-12-20T17:02:37Z",
+   "url": "https://english.aawsat.com/node/5354908"
+  },
+  {
+   "key": "1f895af9b5",
+   "eventId": "1f895af9b5",
+   "title": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "i24NEWS"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T15:37:00Z",
+   "updated": "2026-12-20T17:00:00Z",
+   "url": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed"
+  },
+  {
+   "key": "f260a3deb2",
    "eventId": "85ce21a94b",
    "title": "Jordan to execute three men over deadly church attack, state media says",
    "theatre": "levant",
@@ -48,12 +173,27 @@
     "EG"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Al Jazeera English"
+    ],
+    "outlets": 17,
+    "origins": 2,
+    "speaker": "state media",
+    "independentCount": 15,
+    "label": "Attributed to state media, not independently confirmed"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-19T21:15:29Z",
+   "first": "2026-12-19T22:46:27Z",
    "updated": "2026-12-20T16:39:47Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbHpWVHBTeFRyRnl3TkVhOW93MmRpY2lWN3kxN3JUbE1zSjNGd2Q2Y2R5QVpmUUNSbzFCUDFFQVBPOUp4TnF5Z2lqRVB5aFZDMlNjcmFQV2oxT21VYkMwd2hGWVh2TEJ3T1BJeVZWSno4VnRrSXktTDBRR0xyZ0RDakRwcHRiNmRvMEl2NEpHS19HelBKYUZubkVqNHFiRGY3SHBFTURSaGlqV29LWl80NlJJbmpCQQ?oc=5"
+   "url": "https://www.al-monitor.com/originals/2026/12/jordan-execute-three-men-over-deadly-church-attack-state-media-says"
   },
   {
    "key": "13f6ff4643",
@@ -66,29 +206,23 @@
     "IQ"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
    "phase": "breaking",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T16:36:05Z",
    "updated": "2026-12-20T16:36:05Z",
    "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-off-iraq-s-basra-uk-maritime-agency/4165305"
-  },
-  {
-   "key": "5ade198b30",
-   "eventId": "5ade198b30",
-   "title": "13 year old Iranian girl invades pitch to hug favourite player",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T01:41:09Z",
-   "updated": "2026-12-20T16:31:55Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/13-year-old-iranian-girl-invades-pitch-to-hug-favourite-player?traffic_source=rss"
   },
   {
    "key": "1490f642f4",
@@ -104,6 +238,20 @@
     "PS"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 10,
+    "label": "Confirmed by 10 newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
@@ -122,6 +270,20 @@
     "PS"
    ],
    "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
    "phase": "developing",
    "reason": "developing",
    "label": "",
@@ -140,6 +302,20 @@
     "GB"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
@@ -157,6 +333,19 @@
     "YE"
    ],
    "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
@@ -175,6 +364,19 @@
     "US"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "breaking",
    "reason": "severity",
    "label": "",
@@ -192,6 +394,20 @@
     "IR"
    ],
    "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -210,6 +426,20 @@
     "PK"
    ],
    "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Pakistan",
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
@@ -227,6 +457,19 @@
     "IQ"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "breaking",
    "reason": "severity",
    "label": "",
@@ -244,6 +487,19 @@
     "SD"
    ],
    "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Radio Dabanga"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
@@ -261,6 +517,17 @@
     "IQ"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -283,6 +550,20 @@
     "LB"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arabian Business"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
@@ -303,6 +584,21 @@
     "YE"
    ],
    "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The New Arab"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Iranian media",
+    "independentCount": 3,
+    "label": "Claim, not confirmed"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
@@ -321,30 +617,25 @@
     "PS"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T13:58:15Z",
    "updated": "2026-12-20T13:58:15Z",
    "url": "https://yemenonline.info/middle-east/14915"
-  },
-  {
-   "key": "099e650dbe",
-   "eventId": "ce4e0767fa",
-   "title": "10 Palestinians Martyred in Gaza Amid West Bank Raids",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T07:45:59Z",
-   "updated": "2026-12-20T13:56:08Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/10-Palestinians-Martyred-in-Gaza-Amid-West-Bank-Raids-60280"
   },
   {
    "key": "b9b97e351c",
@@ -356,6 +647,20 @@
     "SD"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "L'Orient Today"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -375,6 +680,19 @@
     "LB"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -392,6 +710,19 @@
     "DZ"
    ],
    "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -409,6 +740,20 @@
     "SD"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "rights group",
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -426,6 +771,19 @@
     "TR"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -441,6 +799,19 @@
    "tag": "Shipping",
    "countries": [],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Wall Street Journal"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
@@ -460,6 +831,17 @@
     "IR"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -468,9 +850,9 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/woman-child-among-10-palestinians-killed-israeli-attacks-gaza"
   },
   {
-   "key": "47c4215061",
-   "eventId": "311b25640a",
-   "title": "Israeli strikes on Gaza kill 11 people, including mother and daughter",
+   "key": "b45c05ac88",
+   "eventId": "b45c05ac88",
+   "title": "Saudi, Houthis trade strikes; Israeli forces kill 11 in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -480,12 +862,25 @@
     "YE"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T07:13:12Z",
+   "label": "",
+   "first": "2026-12-20T08:39:48Z",
    "updated": "2026-12-20T08:39:48Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYmV4a3JrM1k1eDByNlZnTUpnRzlSTVdLLTNFUXRoaER6dVh2ZVNsM0xnUnUwVkxNTnpzYlVjLTdRSmw2R3gzb184ZmdaaEdDLUFzcmNkalNUUHYzbnV4UUp2YUN3aHMxRndsOXY3eVI5S0wxMkJKU1BERFYtQlBFNWNwd29yaWktb29JQVE2Wm9aTExvdkFPMWtrbUQ5NnFSQlNwM3pOYzc0aHBlWXRMX1g1cVjSAboBQVVfeXFMTy1YUkszbTdVYVFCZGpVVG11ZjJpM1JZZ0FQWEh1TUhaSHZOYkMwTDcxMnBaZjRlUDNjMmlzeEtob3ZTNHg5NGZVMk91bXJSVks0dWJmSVJGQkZCWkwxRFVrbDk3M0RwbXJJX2pMVVltYUJLX3hfeGZnSkVWT0UyTlZsOU5pXy1vbDQzVS1OTzVnTUp0RUdOV2hwMnVJcnhaLVBwcmNBRER5MFdRdUFYZjFvY0ZSX1VsQVZn?oc=5"
+   "url": "https://www.newarab.com/news/saudi-houthis-trade-strikes-israeli-forces-kill-11-gaza"
   },
   {
    "key": "5d6ecfa4a6",
@@ -498,6 +893,19 @@
     "YE"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
@@ -506,40 +914,35 @@
    "url": "https://saudigazette.com.sa/article/667094/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-and-drone-launched-toward-riyadh"
   },
   {
-   "key": "56e805946c",
-   "eventId": "56e805946c",
-   "title": "‘Massacre them all’: French pupils from Jewish schools sent to help Israeli army during Gaza genocide",
+   "key": "47c4215061",
+   "eventId": "311b25640a",
+   "title": "Israeli strikes on Gaza kill 11 people, including mother and daughter",
    "theatre": "levant",
-   "tag": "Humanitarian",
+   "tag": "Conflict",
    "countries": [
-    "FR",
     "IL",
     "PS"
    ],
-   "severity": 5,
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T07:06:46Z",
-   "updated": "2026-12-20T07:06:46Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/massacre-them-all-french-pupils-jewish-schools-sent-help-israeli-army"
-  },
-  {
-   "key": "efbab39c9b",
-   "eventId": "a880955efd",
-   "title": "IRGC says four tankers on fire in Hormuz after explosions",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T01:08:02Z",
-   "updated": "2026-12-20T01:58:04Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
+   "first": "2026-12-20T07:13:12Z",
+   "updated": "2026-12-20T07:13:12Z",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYmV4a3JrM1k1eDByNlZnTUpnRzlSTVdLLTNFUXRoaER6dVh2ZVNsM0xnUnUwVkxNTnpzYlVjLTdRSmw2R3gzb184ZmdaaEdDLUFzcmNkalNUUHYzbnV4UUp2YUN3aHMxRndsOXY3eVI5S0wxMkJKU1BERFYtQlBFNWNwd29yaWktb29JQVE2Wm9aTExvdkFPMWtrbUQ5NnFSQlNwM3pOYzc0aHBlWXRMX1g1cVjSAboBQVVfeXFMTy1YUkszbTdVYVFCZGpVVG11ZjJpM1JZZ0FQWEh1TUhaSHZOYkMwTDcxMnBaZjRlUDNjMmlzeEtob3ZTNHg5NGZVMk91bXJSVks0dWJmSVJGQkZCWkwxRFVrbDk3M0RwbXJJX2pMVVltYUJLX3hfeGZnSkVWT0UyTlZsOU5pXy1vbDQzVS1OTzVnTUp0RUdOV2hwMnVJcnhaLVBwcmNBRER5MFdRdUFYZjFvY0ZSX1VsQVZn?oc=5"
   }
  ]
 }
