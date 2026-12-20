@@ -37,14 +37,14 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       await page.waitForFunction(() => /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
       await page.waitForFunction(() => document.querySelector('#scMini .wep'));
       const T = await page.evaluate(() => ({
-        stripStale: !!document.querySelector('#tsLights .ts-stale'),
-        scStale: !!document.querySelector('#scMini .stale-flag'),
+        stripStale: document.querySelector('#riskClock')?.dataset.state==='dated',
+        scStale: /Out of date/.test(document.querySelector('#scMini').textContent),
       }));
       if (label === 'stale') {
         check(T.stripStale, `${name}: status strip says the levels are out of date when the snapshot is old`);
         check(T.scStale, `${name}: the Today scenario card shows a stale flag when its assessment is old`);
         await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => document.querySelector('#scStale') && !document.querySelector('#scStale').hidden);
+        await page.waitForFunction(() => /Out of date/.test(document.querySelector('#scDate').textContent));
         check(true, `${name}: the Scenarios view shows a stale flag`);
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);

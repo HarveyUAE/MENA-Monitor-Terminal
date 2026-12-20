@@ -116,6 +116,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
     const brentText = '$' + obsValue.toFixed(2);
     await page.locator('.today-changes-lead :is(.chg-title, .chg-empty)').first().waitFor();
+    if(!mobile){
+      check(await page.evaluate(()=>document.querySelector('.today-changes-lead').getBoundingClientRect().top >= document.querySelector('#gulf60').getBoundingClientRect().bottom), "desktop changes follow the lead and map by default");
+      await page.locator("#columnMode").press("Space");
+    }
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {

@@ -70,7 +70,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
         noDate: [...document.querySelectorAll('[data-desk][data-prov]')].filter(e => !/\d/.test(e.dataset.asof || '')).length,
         tabs: [...document.querySelectorAll('#mtabs a')].map(a=>a.dataset.v).join(','),
         sw: document.documentElement.scrollWidth, iw: innerWidth,
-        stale: window.MenaProv?.stale('scores', '27 Nov 2026', Date.parse('2026-12-02T16:00:00Z')),
+        stale: window.MenaProv?.stale('scores', '23 Nov 2026', Date.parse('2026-12-02T16:00:00Z')),
         fresh: window.MenaProv?.stale('snapshot', '2026-12-02T15:25:00Z', Date.parse('2026-12-02T16:00:00Z')),
       };
     });
@@ -181,7 +181,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     // Change log link lands on the What changed block (no longer inside the collapsed desk panels); footnote: one quiet Updated time, no visible provenance chips
     await page.evaluate(() => { location.hash = 'overview/changes'; });
     await page.locator('#todayChanges').waitFor();
-    check(await page.evaluate(() => /^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
+    check(await page.evaluate(() => /^Wire last fetched \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
     check(await page.evaluate(() => document.querySelectorAll('main .prov').length === 0), `${name}: no visible provenance chips`);
     // The live page survives a mismatched RSS excerpt even if retained feed data bypasses normalisation.
     await page.evaluate(() => { location.hash = 'overview'; });

@@ -66,11 +66,12 @@
 
   /* Rows from events[]; or, for a feed without events[], one row per story from the latest graded items. */
   function rowsFrom(feed) {
-    const items = Array.isArray(feed?.items) ? feed.items : [];
+    const relevant = row => !window.MenaEnglish?.sportsFeature?.(row.title);
+    const items = Array.isArray(feed?.items) ? feed.items.filter(relevant) : [];
     if (Array.isArray(feed?.events) && feed.events.length) {
       const leads = new Map(items.map(item => [JSON.stringify([item.eventKey, item.title]), item]));
       const byUrl = new Map(items.map(item => [item.url, item]));
-      const rows = feed.events.slice(0, MAX_ROWS).map(ev => ({
+      const rows = feed.events.filter(relevant).slice(0, MAX_ROWS).map(ev => ({
         ...ev,
         lead: leads.get(JSON.stringify([ev.key, ev.title])) || ev.items?.map(url => byUrl.get(url)).find(item => item?.title === ev.title)
       }));

@@ -1,0 +1,58 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+
+const base = new URL(process.argv[2] || "http://localhost:8765/");
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+const original = JSON.parse(readFileSync(new URL("../data/desk.json",import.meta.url)));
+try {
+  for (const width of [1440,390]) {
+    const page = await browser.newPage({viewport:{width,height:920}});
+    const errors=[];
+    page.on("pageerror", e=>errors.push(e.message));
+    page.setDefaultTimeout(15000);
+    const doc=structuredClone(original);
+    const set=doc.cols.scenarios.find(([id])=>id==="iran")[1];
+    const bad=width===390;
+    if(bad){
+      set.cases[0].prob=120;
+      delete set.asOf;
+      delete doc.cols.scorecards[0][1].asOf;
+    }
+    doc.cols.snapshot[0][1].updated="2026-12-19T11:40:00Z";
+    await page.clock.setFixedTime(new Date("2026-12-20T17:00:00Z"));
+    await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    await page.route("**/data/desk.json*",r=>r.fulfill({json:doc}));
+    await page.goto(new URL("#overview",base).href,{waitUntil:"domcontentloaded"});
+    await page.locator('#riskClock[data-state="dated"]').waitFor();
+    assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 11:40 UTC/);
+    assert.equal(await page.evaluate(()=>MenaProv.stale("scores",null)),"unknown");
+    assert.equal(await page.evaluate(()=>MenaProv.stale("scores","14 Dec 2026")),"aging");
+    assert.equal(await page.evaluate(()=>MenaEnglish.sportsFeature("Iran girl hailed over Tehran pitch invasion to hug player")),true);
+    if(!bad){
+      await page.locator("#columnMode").press("Space");
+      assert.equal(await page.locator("#columnMode").getAttribute("aria-pressed"),"true");
+      await page.locator("#columnMode").press("Enter");
+    }
+    await page.locator("#riskClock").press("Enter");
+    await page.locator("#dataUpdateRows").waitFor();
+    assert.match(await page.locator("#dataUpdateRows").innerText(),/Last successful fetch/i);
+    await page.goto(new URL("#scenarios?set=iran",base).href);
+    await page.locator("#scCases .case").first().waitFor();
+    assert.match(await page.locator("#scMethod").innerText(),bad?/unavailable/i:/automated judgments/i);
+    const pct=await page.locator("#scCases .pp-pct").allTextContents();
+    assert.equal(pct.reduce((a,x)=>a+parseFloat(x),0),bad?0:100);
+    const trigger=page.locator(".case-triggers summary").first();
+    await trigger.press("Enter");
+    assert.match(await page.locator(".case-triggers").first().innerText(),/More likely[\s\S]*Less likely/i);
+    await page.locator("#scBasis summary").first().press("Space");
+    assert.ok(await page.locator("#scKac li").count());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.goto(new URL("#scorecards",base).href);
+    await page.locator("#scoreDate").waitFor();
+    assert.match(await page.locator("#scoreDate").innerText(),bad?/unavailable/i:/Out of date/i);
+    assert.deepEqual(errors,[]);
+    console.log("Passed",width);
+    await page.close();
+  }
+} finally {await browser.close()}
