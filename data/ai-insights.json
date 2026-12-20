@@ -1,100 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T07:06:16Z",
- "expiresAt": "2026-12-20T10:06:16Z",
+ "generatedAt": "2026-12-20T13:47:27Z",
+ "expiresAt": "2026-12-20T16:47:27Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Strains Mount Amid Scrutiny of US-Iran War",
+   "headline": "Political unrest mounts in Israel and Lebanon amid street demonstrations",
    "what": {
-    "text": "Asharq Al-Awsat reports the US Senate will probe how the US entered war with Iran, as The Times of Israel reports Hezbollah backers plan a major Beirut rally.",
+    "text": "Bloomberg reported ousted Netanyahu vowed to fight on amid Tel Aviv protests, while AP News reported Hezbollah supporters streamed into Beirut in the largest anti-government protest in weeks.",
     "refs": [
-     3,
-     1
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If legislative scrutiny questions executive war powers, regional deterrence could shift while peacekeeper deaths complicate Israel-Syria security arrangements.",
+    "text": "If street protests escalate in Tel Aviv and Beirut, embattled administrations could face worsening governance gridlock and heightened internal security strain.",
     "refs": [
-     3,
-     2
+     0,
+     4
     ]
    },
    "watch": {
-    "text": "Announcements of formal Senate hearings, diplomatic readouts from regional capitals, or United Nations reports on the Israel-Syria border monitoring mission.",
+    "text": "Further statements from Israel's security ministry and Lebanese authorities regarding ongoing demonstrations will test whether political turbulence deepens.",
     "refs": [
-     3,
-     2
+     0,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Red Sea and Gulf Shipping Risks Mount After Port Strikes",
+   "headline": "Drone attacks on tankers at Iraqi ports raise northern Gulf shipping risks",
    "what": {
-    "text": "Asharq Al-Awsat reported coalition strikes on Ras Isa port, and gCaptain reports Houthis threatened Saudi Red Sea ports in response.",
+    "text": "Arab News reported two oil tankers were targeted by drones at Iraq's Basra ports, while UKMTO reported an attack incident and distress call 22.5 nautical miles south of Al Faw.",
     "refs": [
-     4,
-     5
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If threats materialize into strikes on maritime hubs, crude transit and commercial shipping rates through the Red Sea and Hormuz could face disruption.",
+    "text": "If attacks on tankers in northern Gulf waters persist, commercial shipping could face elevated maritime insurance premiums and cargo disruption around Iraqi terminals.",
     "refs": [
-     5,
-     6
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "Notices to mariners from regional port authorities, commercial vessel tracking logs, or statements regarding alternative Iranian export routes.",
+    "text": "Further maritime security notifications from UKMTO and updates from Iraqi port authorities will test navigation safety along northern Gulf export channels.",
     "refs": [
-     0,
-     5
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250236/Iran-s-oil-exports-to-continue-via-alternative-routes",
-   "title": "Iran’s oil exports to continue via alternative routes",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-20T06:57:20Z"
+   "url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates",
+   "title": "Israel security minister accuses Netanyahu of fuelling ‘violence and chaos’ after protesters injure police – latest updates",
+   "publisher": "The Guardian",
+   "publishedAt": "2026-12-20T13:42:38Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQc3FUeFhZWGpXUGNQMVlCQnFCMFdNTUtaenpsREpsckZiYWZqYXpHQ2FyanVJaHJyNl9Gd1VtWlJ5WFVldkVTekhqcmMtNWRibEJzWnR4S3k4YW9iTk1LT3ZkcGtDai1LSm9QZnRvaTN5WFYycHZ5Mzl3V0tzTDJsY21sMjN4bTYwNzhuemt2Um1sYVNNRjlqVlN1YVVBWTRYWkhzMWZLQWR1ZExYREdLbjI2SWtKZ9IBuwFBVV95cUxQOUJFMm9vbEhBV0FxeHBpaU5NSDVYSS1Ob3dicl8xWXR0LWU4bE5QSHRMU05pS25sTlFvbVNWeGR2LW9ERmVKZDA4MXR0TTJaV0plLU90cEV1dkV4ZFBheDF5UVZFb3JLNzJSZFRQN1hHS1BjN1N1dDZaRUlPb1RhbmNjaXVham9nbnh6b0NObVdmTXBXdFQtb0dBSzEzdjM2bnFTbW9RZEltcFBJRFRSeVdwVTcxXzJ3MERr?oc=5",
-   "title": "Hezbollah backers set for show of force in major Beirut rally, amid mounting tensions",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-20T06:51:40Z"
+   "url": "https://www.bloomberg.com/news/videos/2026-12-20/netanyahu-vows-to-fight-on-as-protest-rocks-tel-aviv-video",
+   "title": "Freshly-Ousted Netanyahu Vows to Fight On as Right-Wing Protest Rocks Tel Aviv",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-20T13:41:47Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/article-918731",
-   "title": "Peacekeepers' deaths cloud prospects for monitoring Israel-Syria security deal",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-20T06:24:53Z"
+   "url": "https://www.ukmto.org/recent-incidents#b1f6cd5b-1d74-4510-8be0-5930f2907df4",
+   "title": "UKMTO #255 · Attack · Northern Arabian Gulf",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-20T13:39:46Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5354752",
-   "title": "US Senate Will Probe How Trump Took US to War in Iran, Senior Lawmaker Says",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-20T05:35:11Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaFA5MUVsbEtkTFRQR0VMRnRyaUpuZm1URTBHc296Y3lBZ0U0X1E0eHJac0xicmNiNlpBNk5nR3BUeW5LVVBMSllMdnhoWmxSU280SUotVmktYktlSk9QZHRxNld2NDRjdEN6aHdyLUlpb0EwX2JjU0M1Tko4Sk51OEJzc2ptRzFXVmlLVjhJbXBCR3k3TDUyRG93Z3c3c2tMVzhFRXZheVM3amhQN08yTk9n?oc=5",
+   "title": "Two oil tankers targeted by drones at Iraq’s Basra ports, say sources",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-20T13:14:44Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5354751",
-   "title": "Coalition Targets Vital Houthi Assets at Ras Isa Port",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-20T05:26:07Z"
-  },
-  {
-   "url": "https://gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
-   "title": "Yemen’s Houthis Threaten Saudi Ports After Ras Isa Operation",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-20T02:39:09Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMW51Q2R1TlNISG1SaWFlU2ZuVDVFTnAyak1sd3MwQWdTYUluejQyNDRxNGo5OHp4Sm5XX2o3S0l2ZVJ2SDNFY2F0UXNVQVhFTm5yWTU3NlRYZFNYYjBEelEtZDF3Qk5xSkNZQmZmTVFLb3dXYjN1S3pxSW1IdE1MVkxVM0cxQ2U5dVYtb0lsWVFIRXRnM0U1QlhzYjlJT1V3ZWc5SGxB?oc=5",
-   "title": "Iran’s Guards Say Four More Tankers Exploded in Hormuz in One Day",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-20T01:08:02Z"
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW5FSHpVZTY2M2hjVWc5elFhanpqeDd2WEtmQncwR1VKSzEtVzlOV1IzTXJxTjNxQ05RSUxYU3FxTzRTa2xoWWFCZ1RyTEluTzBkXzFhZkVJOG43b2VsMDA2YWNEYWtxTXJjZmxlczVrSERoQWhLYlg5ZkM3MnJyVXJIblB1ZWl2UjF5SWpLYVhaLUJFTWc?oc=5",
+   "title": "Hezbollah supporters stream into Beirut in biggest anti-government protest in weeks",
+   "publisher": "AP News (via Google News)",
+   "publishedAt": "2026-12-20T12:48:00Z"
   }
  ]
 }
