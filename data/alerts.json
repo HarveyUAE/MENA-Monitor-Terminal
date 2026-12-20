@@ -1,6 +1,132 @@
 {
- "generated": "2026-12-20T17:32:21Z",
+ "generated": "2026-12-20T17:45:45Z",
  "alerts": [
+  {
+   "key": "3ecc26cbdf",
+   "eventId": "3ecc26cbdf",
+   "title": "Iran Authorities Arrest 26 Ahead of Protest Anniversary",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T16:49:10Z",
+   "updated": "2026-12-20T17:44:39Z",
+   "url": "https://english.aawsat.com/node/5354936"
+  },
+  {
+   "key": "47c4215061",
+   "eventId": "311b25640a",
+   "title": "Israeli Drone Strikes Kill Three in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "The New Arab"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T07:13:12Z",
+   "updated": "2026-12-20T17:39:30Z",
+   "url": "https://english.aawsat.com/node/5354934"
+  },
+  {
+   "key": "7665384293",
+   "eventId": "7665384293",
+   "title": "Drone Hits Oil Tanker off Iraq",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T17:36:35Z",
+   "updated": "2026-12-20T17:36:35Z",
+   "url": "https://english.aawsat.com/node/5354933"
+  },
+  {
+   "key": "3e826ac540",
+   "eventId": "3e826ac540",
+   "title": "Explosion near Tehran kills two in suspected assassination",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T12:04:00Z",
+   "updated": "2026-12-20T17:32:54Z",
+   "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
+  },
   {
    "key": "501d110421",
    "eventId": "a5f21083e3",
@@ -132,97 +258,6 @@
    "url": "https://english.aawsat.com/node/5354908"
   },
   {
-   "key": "1f895af9b5",
-   "eventId": "1f895af9b5",
-   "title": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "i24NEWS"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-20T15:37:00Z",
-   "updated": "2026-12-20T17:00:00Z",
-   "url": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed"
-  },
-  {
-   "key": "d6bd4e0297",
-   "eventId": "d6bd4e0297",
-   "title": "Algeria: Over 3,000 killed in road accidents in 10 months",
-   "theatre": "maghreb",
-   "tag": "Conflict",
-   "countries": [
-    "DZ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T16:53:35Z",
-   "updated": "2026-12-20T16:53:35Z",
-   "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
-  },
-  {
-   "key": "3ecc26cbdf",
-   "eventId": "3ecc26cbdf",
-   "title": "Iran authorities arrest 26 ahead of protest anniversary",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-20T16:49:10Z",
-   "updated": "2026-12-20T16:49:10Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPS2NydG1ydzJjSVY0NkVGU2oxQXYyNUFnbHg1alNJdHBCVE1HZUtJSVFaRFJHT1Rvd0pnRk5hRUtLRkhoWVByLXZHMGY0VVZsYjhTM2VjZVR0VlhmUnJhenpudGVvSWpTZkk2bkpodjREaE9IaUpaeWh3dEdHSk9lUC1BbGdKbUlKMWpHbWtRVmFoZ2F4Qk1iRllQZFNnLTJQbnc?oc=5"
-  },
-  {
    "key": "f260a3deb2",
    "eventId": "85ce21a94b",
    "title": "Jordan to execute three men over deadly church attack, state media says",
@@ -320,38 +355,6 @@
    "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
-   "key": "3687e196a0",
-   "eventId": "3687e196a0",
-   "title": "Israeli attacks kill 4 in Gaza as Eisenkot continues Netanyahu’s policies",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-20T15:42:53Z",
-   "updated": "2026-12-20T16:17:54Z",
-   "url": "https://www.aljazeera.com/news/2026/12/20/israeli-attacks-kill-4-in-gaza-as-eisenkot-continues-netanyahus-policies?traffic_source=rss"
-  },
-  {
    "key": "c7148da288",
    "eventId": "c7148da288",
    "title": "Two Oil Tankers Struck By Drone At Iraq’s Basra Ports",
@@ -445,37 +448,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQN2VrWFgzal9taDJEa2lSalh0czJkelU2d3NjZW5wRi10dzV2ZXFIOUUzMkNFc1Fqa1NkUVBNSXQwcmh3Tm16Z0tJVGVOemYxTUl6LW8wZjA3enVZa2RxZWhQQ1c0MEVrZkFSeldaUGxkd2dZTENwM2w5UnZOVjV3R2JiR2s2a0dHZHI2X3dWSlQ0UHVyVUlZamNJckR5TkRiWk1kVTdJbkJmQjdqeE9B?oc=5"
   },
   {
-   "key": "3e826ac540",
-   "eventId": "3e826ac540",
-   "title": "Explosion near Tehran kills two in suspected assassination",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T12:04:00Z",
-   "updated": "2026-12-20T15:49:29Z",
-   "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
-  },
-  {
    "key": "d29640b709",
    "eventId": "d29640b709",
    "title": "Pakistan says four nationals killed in Iran",
@@ -506,6 +478,34 @@
    "first": "2026-12-20T15:47:30Z",
    "updated": "2026-12-20T15:47:30Z",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOejJiM2ZJREVSaUJJN3FPZFlwVW5qLTREMWJTTTZqRlM1Si1kSXNFYmJLLUlkSVlFVG00c2NvQ0JHM19JNGZWTlA3Vk5BWVNLYzM2c0hTdnhHNVNUeVY4QjZGQWY2LTRRTnJrU1llUF9WMjRKclhHbEdMSlFjUjhqdkRaX25HQ2xTZlhiS3VDQUo1UHBEc0VyakRWZw?oc=5"
+  },
+  {
+   "key": "3f034f2c24",
+   "eventId": "3f034f2c24",
+   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Wall Street Journal"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T15:26:17Z",
+   "updated": "2026-12-20T15:26:17Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   },
   {
    "key": "de0785012a",
@@ -731,6 +731,36 @@
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT2FVamNKV0xfZ3Z2eDFmdWtpa2tLc3Z2eGJmQ1VNd0FKeVlJQnYweHpKeFlMbXNpRXRjZThOcEdabUhjRUxmRS02VHdVSTV3QXJLQ3VXanF0Z2dwWUNpbnhpUER0YWdlU3J2eXZXdlMxZDl1NjM1TnVfaGtTbE1DS2JNSzVEbHlNNUVHZzRyV0FlUDR5OEMwSDZKeENPZDk3VXNENUM1Q0VXaHlfbVIzYlhNSFFYb0c2T0tJSWtEVXJ2NzR2MzJjeGdB?oc=5"
   },
   {
+   "key": "d6bd4e0297",
+   "eventId": "d6bd4e0297",
+   "title": "Algeria: Over 3,000 killed in road accidents in 10 months",
+   "theatre": "maghreb",
+   "tag": "Conflict",
+   "countries": [
+    "DZ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T12:56:12Z",
+   "updated": "2026-12-20T12:56:12Z",
+   "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
+  },
+  {
    "key": "656ded0cc4",
    "eventId": "656ded0cc4",
    "title": "Drone attack in Sudan kills 13 civilians, rights group says",
@@ -760,6 +790,35 @@
    "first": "2026-12-20T12:33:11Z",
    "updated": "2026-12-20T12:33:11Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss"
+  },
+  {
+   "key": "cf4b14f026",
+   "eventId": "cf4b14f026",
+   "title": "At least 57 Palestinians killed since Eisenkot took office 10 days ago",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T11:18:30Z",
+   "updated": "2026-12-20T11:18:30Z",
+   "url": "https://www.middleeasteye.net/news/least-57-palestinians-killed-eisenkot-took-office-10-days-ago"
   },
   {
    "key": "54db0a8d39",
@@ -792,34 +851,6 @@
    "url": "https://www.hurriyetdailynews.com/turkish-captain-missing-after-drone-attacks-on-black-sea-vessels-230792"
   },
   {
-   "key": "3f034f2c24",
-   "eventId": "3f034f2c24",
-   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Wall Street Journal"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T10:56:17Z",
-   "updated": "2026-12-20T10:56:17Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
-  },
-  {
    "key": "a9632966ba",
    "eventId": "a9632966ba",
    "title": "Woman, child among 10 Palestinians killed in Israeli attacks in Gaza",
@@ -848,40 +879,6 @@
    "first": "2026-12-20T01:42:05Z",
    "updated": "2026-12-20T09:55:26Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/woman-child-among-10-palestinians-killed-israeli-attacks-gaza"
-  },
-  {
-   "key": "47c4215061",
-   "eventId": "311b25640a",
-   "title": "Israeli strikes on Gaza kill 11 people, including mother and daughter",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T07:13:12Z",
-   "updated": "2026-12-20T08:39:48Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYmV4a3JrM1k1eDByNlZnTUpnRzlSTVdLLTNFUXRoaER6dVh2ZVNsM0xnUnUwVkxNTnpzYlVjLTdRSmw2R3gzb184ZmdaaEdDLUFzcmNkalNUUHYzbnV4UUp2YUN3aHMxRndsOXY3eVI5S0wxMkJKU1BERFYtQlBFNWNwd29yaWktb29JQVE2Wm9aTExvdkFPMWtrbUQ5NnFSQlNwM3pOYzc0aHBlWXRMX1g1cVjSAboBQVVfeXFMTy1YUkszbTdVYVFCZGpVVG11ZjJpM1JZZ0FQWEh1TUhaSHZOYkMwTDcxMnBaZjRlUDNjMmlzeEtob3ZTNHg5NGZVMk91bXJSVks0dWJmSVJGQkZCWkwxRFVrbDk3M0RwbXJJX2pMVVltYUJLX3hfeGZnSkVWT0UyTlZsOU5pXy1vbDQzVS1OTzVnTUp0RUdOV2hwMnVJcnhaLVBwcmNBRER5MFdRdUFYZjFvY0ZSX1VsQVZn?oc=5"
   },
   {
    "key": "5d6ecfa4a6",
