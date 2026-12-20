@@ -1,6 +1,63 @@
 {
- "generated": "2026-12-20T14:30:44Z",
+ "generated": "2026-12-20T14:45:48Z",
  "alerts": [
+  {
+   "key": "75e08be957",
+   "eventId": "75e08be957",
+   "title": "Oil tanker targeted by unidentified drone in Iraqi territorial waters",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T14:34:59Z",
+   "updated": "2026-12-20T14:34:59Z",
+   "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-targeted-by-unidentified-drone-in-iraqi-territorial-waters/4165242"
+  },
+  {
+   "key": "2701768962",
+   "eventId": "2701768962",
+   "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T02:22:49Z",
+   "updated": "2026-12-20T14:28:02Z",
+   "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
+  },
+  {
+   "key": "3bff6a8f46",
+   "eventId": "3bff6a8f46",
+   "title": "Baghdad and Erbil agree Iraqi army deployment on international borders",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "IQ",
+    "IR",
+    "TR"
+   ],
+   "severity": 1,
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T13:29:53Z",
+   "updated": "2026-12-20T14:27:43Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/baghdad-and-erbil-agree-iraqi-army-deployment-on-international-borders/"
+  },
   {
    "key": "ce5455b5b8",
    "eventId": "ce5455b5b8",
@@ -19,22 +76,21 @@
    "url": "https://english.enabbaladi.net/archives/2026/12/syria-and-poland-agree-to-upgrade-diplomatic-representation/"
   },
   {
-   "key": "cb635b1216",
-   "eventId": "85ce21a94b",
-   "title": "Jordan to execute three men over deadly church attack, state media says",
+   "key": "0d7c4ca926",
+   "eventId": "0d7c4ca926",
+   "title": "Jordan moves quickly to execute justice for church attack - analysis",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "JO",
-    "EG"
+    "JO"
    ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
+   "severity": 3,
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-19T21:15:29Z",
+   "first": "2026-12-20T14:13:03Z",
    "updated": "2026-12-20T14:13:03Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbHpWVHBTeFRyRnl3TkVhOW93MmRpY2lWN3kxN3JUbE1zSjNGd2Q2Y2R5QVpmUUNSbzFCUDFFQVBPOUp4TnF5Z2lqRVB5aFZDMlNjcmFQV2oxT21VYkMwd2hGWVh2TEJ3T1BJeVZWSno4VnRrSXktTDBRR0xyZ0RDakRwcHRiNmRvMEl2NEpHS19HelBKYUZubkVqNHFiRGY3SHBFTURSaGlqV29LWl80NlJJbmpCQQ?oc=5"
+   "url": "https://www.jpost.com/middle-east/article-918781"
   },
   {
    "key": "48634a8e50",
@@ -53,28 +109,6 @@
    "first": "2026-12-20T13:58:15Z",
    "updated": "2026-12-20T13:58:15Z",
    "url": "https://yemenonline.info/middle-east/14915"
-  },
-  {
-   "key": "2701768962",
-   "eventId": "2701768962",
-   "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "GB",
-    "IL",
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T02:22:49Z",
-   "updated": "2026-12-20T13:57:20Z",
-   "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
   },
   {
    "key": "ce4e0767fa",
@@ -118,10 +152,11 @@
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
-    "IQ"
+    "IQ",
+    "GB"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-20T13:14:44Z",
@@ -155,7 +190,7 @@
     "SD"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T12:33:11Z",
@@ -163,22 +198,22 @@
    "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss"
   },
   {
-   "key": "60825baad3",
-   "eventId": "60825baad3",
-   "title": "IDF: 2 gunmen who approached Yellow Line in south Gaza killed in strike",
+   "key": "cb635b1216",
+   "eventId": "85ce21a94b",
+   "title": "Jordan to execute three men over deadly church attack, state media says",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "PS"
+    "JO",
+    "EG"
    ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
+   "severity": 4,
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-20T12:31:40Z",
-   "updated": "2026-12-20T12:31:40Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNDVzUkRJczhWcVdIS25zUm1hOGRNVUM1emJENEZzSEQ0VjFQckkzTlBvRWJfYmZmRWNDOFhxWUYzZmtkYnp3ZWVmYU9vY0hheW5JN1F1cU1xTlUzdmlPYnZiZXItUVhoNmpaUGJLSUhIRnFDalZqTHQwRThyVVRDQW1qX1FFSGdxSDlHQlVIQXpaR2QwVVViQ1RiYjloeEZEZm1uMFo1Z2VYOHRXaHp5eUNya0lnQXM?oc=5"
+   "first": "2026-12-19T21:15:29Z",
+   "updated": "2026-12-20T12:32:17Z",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbHpWVHBTeFRyRnl3TkVhOW93MmRpY2lWN3kxN3JUbE1zSjNGd2Q2Y2R5QVpmUUNSbzFCUDFFQVBPOUp4TnF5Z2lqRVB5aFZDMlNjcmFQV2oxT21VYkMwd2hGWVh2TEJ3T1BJeVZWSno4VnRrSXktTDBRR0xyZ0RDakRwcHRiNmRvMEl2NEpHS19HelBKYUZubkVqNHFiRGY3SHBFTURSaGlqV29LWl80NlJJbmpCQQ?oc=5"
   },
   {
    "key": "b9b97e351c",
@@ -323,9 +358,9 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/woman-child-among-10-palestinians-killed-israeli-attacks-gaza"
   },
   {
-   "key": "b45c05ac88",
-   "eventId": "b45c05ac88",
-   "title": "Saudi, Houthis trade strikes; Israeli forces kill 11 in Gaza",
+   "key": "a37bd512ee",
+   "eventId": "311b25640a",
+   "title": "Gaza family mourns mother and daughter killed in Israeli strike",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -337,10 +372,10 @@
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T08:39:48Z",
+   "label": "GCC security",
+   "first": "2026-12-19T17:20:20Z",
    "updated": "2026-12-20T08:39:48Z",
-   "url": "https://www.newarab.com/news/saudi-houthis-trade-strikes-israeli-forces-kill-11-gaza"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss"
   },
   {
    "key": "5d6ecfa4a6",
@@ -376,24 +411,6 @@
    "first": "2026-12-20T06:31:56Z",
    "updated": "2026-12-20T07:53:29Z",
    "url": "https://gulfnews.com/world/mena/jordan-executes-nine-convicted-terrorists-in-high-profile-cases-1.500790201"
-  },
-  {
-   "key": "a37bd512ee",
-   "eventId": "311b25640a",
-   "title": "Gaza family mourns mother and daughter killed in Israeli strike",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T17:20:20Z",
-   "updated": "2026-12-20T07:13:12Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss"
   },
   {
    "key": "56e805946c",
@@ -449,7 +466,7 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-tankers-fire-hormuz-after-explosions"
   },
   {
-   "key": "6f315828ee",
+   "key": "54cb1d7148",
    "eventId": "aad0d48a3a",
    "title": "Qatar, UAE Strongly Condemn Houthi Attack on Electrical Load Distribution Station in Jazan Region",
    "theatre": "redsea",
@@ -458,15 +475,15 @@
     "SA",
     "YE",
     "AE",
-    "EG",
     "IR",
-    "JO"
+    "JO",
+    "QA"
    ],
    "severity": 4,
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-19T14:03:07Z",
+   "first": "2026-12-19T14:17:35Z",
    "updated": "2026-12-20T01:08:02Z",
    "url": "https://english.aawsat.com/node/5354573"
   },
@@ -524,24 +541,6 @@
    "first": "2026-12-19T16:54:10Z",
    "updated": "2026-12-19T16:54:10Z",
    "url": "https://www.iranintl.com/en/202612197211"
-  },
-  {
-   "key": "d738fead76",
-   "eventId": "3ba60e1c7b",
-   "title": "Israel kills several members of Gaza family in strike: hospital",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T14:29:23Z",
-   "updated": "2026-12-19T15:56:05Z",
-   "url": "https://www.newarab.com/news/israel-kills-several-members-gaza-family-strike-hospital"
   }
  ]
 }
