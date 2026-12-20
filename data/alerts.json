@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-20T18:30:55Z",
+ "generated": "2026-12-20T19:00:59Z",
  "alerts": [
   {
    "key": "fc4b1692b7",
    "eventId": "fc4b1692b7",
    "title": "Two tankers explode off Iraqi Basra's shores",
-   "theatre": "iraq",
+   "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IQ",
-    "IR"
+    "IR",
+    "IQ"
    ],
    "severity": 4,
    "evidence": {
@@ -23,12 +23,75 @@
     "independentCount": 0,
     "label": "Partisan or state media only"
    },
-   "phase": "breaking",
+   "phase": "developing",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T18:17:12Z",
-   "updated": "2026-12-20T18:17:12Z",
+   "updated": "2026-12-20T18:45:35Z",
    "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
+  },
+  {
+   "key": "099e650dbe",
+   "eventId": "ce4e0767fa",
+   "title": "More than 60 Palestinians arrested in Israeli raids on occupied West Bank",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "FR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T07:45:59Z",
+   "updated": "2026-12-20T18:37:44Z",
+   "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
+  },
+  {
+   "key": "848450ad5b",
+   "eventId": "848450ad5b",
+   "title": "Jerusalem Daily: Israeli protests against Eisenkot government intensify",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-20T18:25:29Z",
+   "updated": "2026-12-20T18:25:29Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jerusalem-daily-israeli-protests-against-eisenkot-government-intensify?traffic_source=rss"
   },
   {
    "key": "5bd83c3cb4",
@@ -192,37 +255,6 @@
    "url": "https://english.aawsat.com/node/5354934"
   },
   {
-   "key": "3ecc26cbdf",
-   "eventId": "3ecc26cbdf",
-   "title": "Iran Authorities Arrest 26 Ahead of Protest Anniversary",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Arab News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-20T16:49:10Z",
-   "updated": "2026-12-20T17:44:39Z",
-   "url": "https://english.aawsat.com/node/5354936"
-  },
-  {
    "key": "c7148da288",
    "eventId": "c7148da288",
    "title": "Drone Hits Oil Tanker off Iraq",
@@ -317,38 +349,6 @@
    "url": "https://gulfnews.com/world/mena/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-1.500789769"
   },
   {
-   "key": "099e650dbe",
-   "eventId": "ce4e0767fa",
-   "title": "Israeli army arrests 63 Palestinians in West Bank raids",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Jordan News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T07:45:59Z",
-   "updated": "2026-12-20T17:10:46Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSDZpZ3EzdUlwQ0hwUk5qX1dTSDAtVjc0b0g1ZVlJMmxtbDU1ZkpHbDluZXhpMFozVXN4Yk5OMnRCVkZ3aDE0SHdpdlo2WXh5YVYySXhJV0s2UWJ5X3R0Nk1iemQ2LU5Jd3lQa2xicUZmSzJVcGthSG5WS2RKWV9LeVNqV0Y2RHR3Z0dscjkwdEJoR294dEFSSDNLY1RzQmtNS0E?oc=5"
-  },
-  {
    "key": "d6bd4e0297",
    "eventId": "d6bd4e0297",
    "title": "Algeria: Over 3,000 killed in road accidents in 10 months",
@@ -371,7 +371,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T16:53:35Z",
@@ -764,6 +764,35 @@
    "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss"
   },
   {
+   "key": "cf4b14f026",
+   "eventId": "cf4b14f026",
+   "title": "At least 57 Palestinians killed since Eisenkot took office 10 days ago",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T11:18:30Z",
+   "updated": "2026-12-20T11:18:30Z",
+   "url": "https://www.middleeasteye.net/news/least-57-palestinians-killed-eisenkot-took-office-10-days-ago"
+  },
+  {
    "key": "54db0a8d39",
    "eventId": "54db0a8d39",
    "title": "Turkish captain missing after drone attacks on Black Sea vessels",
@@ -792,36 +821,6 @@
    "first": "2026-12-20T11:13:42Z",
    "updated": "2026-12-20T11:13:42Z",
    "url": "https://www.hurriyetdailynews.com/turkish-captain-missing-after-drone-attacks-on-black-sea-vessels-230792"
-  },
-  {
-   "key": "a9632966ba",
-   "eventId": "a9632966ba",
-   "title": "Woman, child among 10 Palestinians killed in Israeli attacks in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T01:42:05Z",
-   "updated": "2026-12-20T09:55:26Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/woman-child-among-10-palestinians-killed-israeli-attacks-gaza"
   },
   {
    "key": "5d6ecfa4a6",
