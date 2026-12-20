@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-20T19:14:03Z",
+ "generated": "2026-12-20T19:30:55Z",
  "alerts": [
+  {
+   "key": "9b7d1f2f1e",
+   "eventId": "9b7d1f2f1e",
+   "title": "Senate Passes Chip Export Controls, Trump to Host New Israeli PM",
+   "theatre": "gulf",
+   "tag": "Sanctions",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-20T18:01:57Z",
+   "updated": "2026-12-20T19:17:57Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-20/senate-passes-chip-export-controls-trump-to-host-new-israeli-pm"
+  },
   {
    "key": "fc4b1692b7",
    "eventId": "fc4b1692b7",
@@ -191,35 +222,33 @@
    "url": "https://www.khaleejtimes.com/world/mena/pakistanis-killed-attack-in-iran-december-20"
   },
   {
-   "key": "9b7d1f2f1e",
-   "eventId": "9b7d1f2f1e",
-   "title": "Senate Passes Chip Export Controls, Trump to Host New Israeli PM",
-   "theatre": "levant",
-   "tag": "Sanctions",
+   "key": "3f39256302",
+   "eventId": "3f39256302",
+   "title": "Iraq arrests 4 ISIS terrorists in northern Sulaymaniyah province",
+   "theatre": "iraq",
+   "tag": "Conflict",
    "countries": [
-    "IL",
-    "US"
+    "IQ",
+    "SY"
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
+    "status": "claimed",
     "newsrooms": 1,
-    "partisanOnly": false,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
+    "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "independentCount": 0,
+    "label": "Partisan or state media only"
    },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-20T18:01:57Z",
-   "updated": "2026-12-20T18:01:57Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-20/senate-passes-chip-export-controls-trump-to-host-new-israeli-pm"
+   "first": "2026-12-20T17:58:33Z",
+   "updated": "2026-12-20T17:58:33Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iraq-arrests-4-isis-terrorists-in-northern-sulaymaniyah-province/4165355"
   },
   {
    "key": "501d110421",
@@ -414,37 +443,35 @@
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   },
   {
-   "key": "f260a3deb2",
+   "key": "08b8fa9e59",
    "eventId": "85ce21a94b",
-   "title": "Jordan to execute three men over deadly church attack, state media says",
+   "title": "Jordan executes three men for deadly church attack",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "JO",
-    "EG"
+    "JO"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
+    "status": "confirmed",
     "newsrooms": 16,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Khaleej Times"
     ],
-    "outlets": 17,
+    "outlets": 16,
     "origins": 2,
-    "speaker": "state media",
     "independentCount": 15,
-    "label": "Attributed to state media, not independently confirmed"
+    "label": "Confirmed by 15 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-19T22:46:27Z",
+   "first": "2026-12-20T00:31:04Z",
    "updated": "2026-12-20T16:39:47Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/jordan-execute-three-men-over-deadly-church-attack-state-media-says"
+   "url": "https://www.aljazeera.com/news/2026/12/20/jordan-to-execute-three-men-for-deadly-church-attack-state-media-say?traffic_source=rss"
   },
   {
    "key": "e8a348727d",
@@ -568,6 +595,37 @@
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1fU0tRa1gzV0JUZHlyU0NGcmpfamtYcEFMWTQyNU5ubTJiTUFDa2lvSGg4QTRtQTliOGdhekxXQmtQWmhhNFh2UlE5QUt1eVo3MnE3andrRml5LTVyYWxROUcyQQ?oc=5"
   },
   {
+   "key": "b9b97e351c",
+   "eventId": "b9b97e351c",
+   "title": "Sudan army drones strike refugee camp and market in deadly Darfur attack",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Radio Dabanga"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T10:51:43Z",
+   "updated": "2026-12-20T15:25:00Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
+  },
+  {
    "key": "2701768962",
    "eventId": "2701768962",
    "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
@@ -668,37 +726,6 @@
    "first": "2026-12-20T13:58:15Z",
    "updated": "2026-12-20T13:58:15Z",
    "url": "https://yemenonline.info/middle-east/14915"
-  },
-  {
-   "key": "b9b97e351c",
-   "eventId": "b9b97e351c",
-   "title": "Sudan army drones target refugee camp and market in deadly Darfur attack",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "L'Orient Today"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T10:51:43Z",
-   "updated": "2026-12-20T13:44:50Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
   },
   {
    "key": "d47a64f63c",
