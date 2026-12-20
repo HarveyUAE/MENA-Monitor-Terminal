@@ -1,7 +1,7 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-19T21:42:10Z",
+ "generatedAt": "2026-12-20T07:06:16Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
@@ -11,76 +11,100 @@
    0,
    1,
    2,
-   3
+   3,
+   9,
+   10,
+   11
   ],
   "title": "Daily brief",
-  "bottomLine": "Yemen's Houthis threatened strikes on Saudi Red Sea ports and urged evacuations following coalition actions against three vessels at Ras Isa port, according to Al-Monitor and The Peninsula. Oil prices recorded weekly gains as tanker hostilities in the Middle East disrupted shipping corridors, reported Jordan News and The Wall Street Journal.",
-  "onePara": "Yemen's Houthis threatened strikes on Saudi Red Sea ports and urged evacuations following coalition actions against three vessels at Ras Isa port, according to Al-Monitor and The Peninsula. Oil prices recorded weekly gains as tanker hostilities in the Middle East disrupted shipping corridors, reported Jordan News and The Wall Street Journal.",
-  "keyJudgments": [],
-  "sections": [
+  "bottomLine": "The IRGC claimed four more tankers exploded in the Strait of Hormuz in one day, while industry sources and AFP analysis reported that ships in the strait were struck by drone and missile strikes rather than mines. Saudi-led airstrikes hit sites including gas facilities in Sanaa, and the coalition rejected Houthi claims that it ordered school evacuations.",
+  "onePara": "The IRGC claimed four more tankers exploded in the Strait of Hormuz in one day, while industry sources and AFP analysis reported that ships in the strait were struck by drone and missile strikes rather than mines. Saudi-led airstrikes hit sites including gas facilities in Sanaa, and the coalition rejected Houthi claims that it ordered school evacuations.",
+  "keyJudgments": [
    {
-    "h": "Red Sea and Yemen Conflict",
-    "points": [
-     {
-      "t": "Yemen's Houthis threatened strikes on Saudi Red Sea ports and urged evacuations following coalition actions against three vessels at Ras Isa port, according to Al-Monitor and The Peninsula.",
-      "s": [
-       0,
-       1
-      ]
-     }
-    ]
+    "t": "A US-Iran armed stalemate remains roughly an even chance at 46%, while renewed full-scale war is unlikely at 38% despite intensified strikes in the Strait of Hormuz.",
+    "conf": "moderate"
    },
    {
-    "h": "Strait of Hormuz and Energy Markets",
+    "t": "Houthi strikes targeting Saudi energy infrastructure and ports are very likely to persist following coalition operations at Ras Isa and Sanaa.",
+    "conf": "high"
+   },
+   {
+    "t": "A Red Sea export crisis is roughly an even chance at 40% as Houthis threaten Saudi commercial ports and demand evacuations.",
+    "conf": "moderate"
+   },
+   {
+    "t": "Domestic unrest against Israeli Prime Minister Eisenkot is likely to intensify following violent protests in Tel Aviv.",
+    "conf": "moderate"
+   }
+  ],
+  "sections": [
+   {
+    "h": "Maritime security and energy",
     "points": [
      {
-      "t": "Oil prices recorded weekly gains as tanker hostilities in the Middle East disrupted shipping corridors, reported Jordan News and The Wall Street Journal.",
+      "t": "The IRGC claimed four more tankers exploded in the Strait of Hormuz in one day, while industry sources and AFP analysis reported that ships in the strait were struck by drone and missile strikes rather than mines.",
       "s": [
+       0,
+       1,
        2,
        3
       ]
-     }
-    ]
-   },
-   {
-    "h": "Sanctions and Economic Measures",
-    "points": [
+     },
      {
-      "t": "The United States Department of State and regional media reported new US sanctions targeting Iranian petroleum and petrochemical trade, according to Jordan News and The Arab Weekly.",
+      "t": "The IRGC stated that tankers conducting ship-to-ship cargo transfers at sea will be monitored with greater sensitivity and seriousness.",
       "s": [
-       4,
-       5
+       4
       ]
      },
      {
-      "t": "The US Treasury Department lifted sanctions on six companies and nine tankers previously linked to an Iranian oil smuggling network, gCaptain and The Jerusalem Post reported.",
+      "t": "The US State Department announced new sanctions targeting trade in Iranian petroleum products and petrochemicals.",
       "s": [
-       6,
-       7
+       5,
+       6
       ]
      },
      {
-      "t": "Libya encountered import-financing pressure after the US Federal Reserve suspended transactions with the Central Bank of Libya, The New Arab reported.",
+      "t": "The US Treasury lifted sanctions on six companies and nine tankers linked to an Iranian oil smuggling network.",
       "s": [
+       7,
        8
       ]
      }
     ]
    },
    {
-    "h": "Levant and Israeli Domestic Politics",
+    "h": "Yemen and Saudi conflict",
     "points": [
      {
-      "t": "Hamas accused Israeli Prime Minister Eisenkot of disregarding the Gaza ceasefire after Eisenkot announced prolonged military deployment in the enclave, The New Arab reported.",
+      "t": "Saudi-led airstrikes hit sites including gas facilities in Sanaa, and the coalition rejected Houthi claims that it ordered school evacuations.",
       "s": [
-       9
+       9,
+       10,
+       11
       ]
      },
      {
-      "t": "Thousands joined demonstrations against Prime Minister Eisenkot's administration after former prime minister Netanyahu urged opponents to contest the government, AP News and Al-Monitor reported.",
+      "t": "The Saudi Energy Ministry stated an attack on a Jazan station briefly cut electricity to a few subscribers.",
       "s": [
-       10,
-       11
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Regional diplomacy and Israeli domestic unrest",
+    "points": [
+     {
+      "t": "Syria and Nepal pushed for an independent UN probe after Israeli fire killed four peacekeepers.",
+      "s": [
+       13
+      ]
+     },
+     {
+      "t": "Jordan executed nine convicted individuals, including three convicted of a church attack.",
+      "s": [
+       14,
+       15
       ]
      }
     ]
@@ -89,50 +113,54 @@
   "gulf": [],
   "implications": {
    "investors": [
-    "Maritime freight rates and war-risk insurance premiums for Red Sea and Gulf transit face upward pressure due to repeated attacks on commercial tankers and port threats.",
-    "Global crude benchmarks may price in higher risk premiums as Iranian enforcement actions target ship-to-ship petroleum transfers near Hormuz."
+    "Persisting maritime strikes in the Strait of Hormuz could keep crude price volatility and tanker insurance premiums elevated.",
+    "New US sanctions targeting Iranian petrochemical and petroleum networks may increase compliance risks for regional shipping entities."
    ],
    "policy": [
-    "Coalition naval enforcement under UNVIM guidelines risks triggering expanded Houthi missile strikes against commercial facilities in western Saudi Arabia.",
-    "Western regulatory actions against Iranian energy networks could prompt retaliatory maritime harassment by the Islamic Revolutionary Guard Corps in the Strait of Hormuz."
+    "Houthi threats against Red Sea commercial ports could compel Saudi Arabia and coalition partners to intensify defensive maritime patrols.",
+    "Scrutiny from the US Senate Foreign Relations Committee chair over war decisions regarding Iran could constrain US operational posture."
    ]
   },
   "watch": [
-   "Houthi missile launches directed at Saudi Red Sea commercial ports following evacuation warnings.",
-   "Islamic Revolutionary Guard Corps operations against commercial vessels conducting ship-to-ship transfers.",
-   "Damage assessments and vessel movements around Ras Isa port following coalition actions.",
-   "Domestic Israeli protest turnouts and security force responses under Prime Minister Eisenkot's cabinet.",
-   "United Nations Security Council deliberations regarding Nepal and Syria's demand for a peacekeeper inquiry."
+   "Houthi targeting of Saudi Red Sea ports following the coalition operation at Ras Isa.",
+   "IRGC enforcement against ship-to-ship transfers and vessel movements in the Strait of Hormuz.",
+   "Domestic political unrest in Israel and opposition pressure on Prime Minister Eisenkot.",
+   "Developments regarding the planned US Senate Foreign Relations Committee probe into Iran decisions.",
+   "Potential resumption of Israeli ground operations in Gaza."
   ],
   "questions": [
-   "Will Houthi forces target commercial vessels at berth in Saudi Red Sea ports or focus exclusively on state energy installations?",
-   "Does the US Treasury's delisting of nine tankers reflect a negotiated compliance settlement or an administrative restructuring of sanctions designations?",
-   "How will the US Federal Reserve's suspension of transactions affect the Central Bank of Libya's core import financing channels over the next quarter?"
+   "Will the Houthis follow through on threats to attack commercial ports on Saudi Arabia's Red Sea coast?",
+   "How will the IRGC enforce its surveillance warnings against ship-to-ship transfers near Hormuz?",
+   "Can Prime Minister Eisenkot's government withstand escalating street protests and political opposition?"
   ],
   "sources": [
    {
-    "t": "Al-Monitor: Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"
+    "t": "Al-Monitor: Ships in Hormuz hit by strikes, not mines: sources, AFP analysis",
+    "url": "https://www.al-monitor.com/originals/2026/12/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis"
    },
    {
-    "t": "The Peninsula (via Google News): Coalition to restore legitimacy in Yemen takes action against 3 vessels for violating UNVIM",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSnBuOGlWdm9KcjgxeEIxdHVnYzV0MFVNYTRldlFMeEVVLUs3dXpHY0RoZVV5Y1pnSkRqbjlCMHN4YlZTWFlTRDY2cE55Rk9VYmlJb0c1X2lXQnhqTGhMQ3ZzQ1VwSmdKN3RPTWltcWlnd1lpYzFBVWJhYUpBQk90dXRmV3g5eTlJNWM3NGdTVWhFaDY2NXl5cVc3RnV5YkJCRnVNem5lXzFPcTN6eHk3NVhZbnR0VFYyVEF2aXl1V19mU3dnTi1MT2M1dWMteS10V20wbXZwZw?oc=5"
+    "t": "The Defense Post (via Google News): Iran’s Guards Say Four More Tankers Exploded in Hormuz in One Day",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMW51Q2R1TlNISG1SaWFlU2ZuVDVFTnAyak1sd3MwQWdTYUluejQyNDRxNGo5OHp4Sm5XX2o3S0l2ZVJ2SDNFY2F0UXNVQVhFTm5yWTU3NlRYZFNYYjBEelEtZDF3Qk5xSkNZQmZmTVFLb3dXYjN1S3pxSW1IdE1MVkxVM0cxQ2U5dVYtb0lsWVFIRXRnM0U1QlhzYjlJT1V3ZWc5SGxB?oc=5"
    },
    {
-    "t": "Jordan News: Oil Set for Weekly Gains After Tanker Attacks in Middle East",
-    "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Set-for-Weekly-Gains-After-Tanker-Attacks-in-Middle-East-60250"
+    "t": "Rudaw (via Google News): Iran’s IRGC says two more oil tankers hit mines in Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOGNfRXpLWlJxd3FLSm1EZUllVjhhTWJTTG1MQjJWSUd2UURIa2pWd3lwWFlDMVlJNGRGbTRzYV9VYkpGZldkUHFfQlhyS282UGxJd1RhQXQxNWlPb0RST2dpZDdXWkNQbk15TXNLUk5SZFpwbjRIRUd6ZmlDXy1Uc3NJQlp3TDQ3LVlDZHhXMWpkOVo1VHhEVEZFd1NJOG4zUzVEVXNQY2hFQ25UR0ZWY3lJb0NTUWRJ?oc=5"
    },
    {
-    "t": "The Wall Street Journal (via Google News): Oil Extends Rally as Iran Steps Up Attacks on Shipping",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5"
+    "t": "The Wall Street Journal (via Google News): The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
    },
    {
-    "t": "The Arab Weekly (via Google News): US issues Iran-related sanctions targeting petroleum and petrochemical trade",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNT2hYMjMtQVMxMENXNjNzTTdXRHJ2T1RPWDNNRjBKN1V2NVlQVERKYjNzYXdNdmV1MUwzOU1xSi1VOXMzT2pSRThwU3NhVERoQ2ZOcUxZYnA5M2tKSE9pa1B0aGdZclhXZ0tpNW5SWS1EejAtU2pBODdWVElXWVJid3A1UWVxNU56WTJFUjMxV0xsOEFWb1AxLThqdjRPeDhWbXUtQw?oc=5"
+    "t": "Al Jazeera English: Iran targets ship-to-ship transfers – can it drive down Hormuz shipping?",
+    "url": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping?traffic_source=rss"
    },
    {
     "t": "Jordan News: US Imposes New Sanctions Targeting Iranian Oil Trade",
     "url": "https://www.jordannews.jo/Section-113/All/US-Imposes-New-Sanctions-Targeting-Iranian-Oil-Trade-60263"
+   },
+   {
+    "t": "The Arab Weekly (via Google News): US issues Iran-related sanctions targeting petroleum and petrochemical trade",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNT2hYMjMtQVMxMENXNjNzTTdXRHJ2T1RPWDNNRjBKN1V2NVlQVERKYjNzYXdNdmV1MUwzOU1xSi1VOXMzT2pSRThwU3NhVERoQ2ZOcUxZYnA5M2tKSE9pa1B0aGdZclhXZ0tpNW5SWS1EejAtU2pBODdWVElXWVJid3A1UWVxNU56WTJFUjMxV0xsOEFWb1AxLThqdjRPeDhWbXUtQw?oc=5"
    },
    {
     "t": "gCaptain: US Treasury Lifts Sanctions On Six Companies And Nine Tankers",
@@ -143,20 +171,32 @@
     "url": "https://www.jpost.com/middle-east/iran-news/article-918688"
    },
    {
-    "t": "The New Arab: Libya faces import-financing squeeze after US suspends central bank transfers",
-    "url": "https://www.newarab.com/news/libya-faces-import-financing-squeeze-after-us-suspends-central-bank-transfers"
+    "t": "Al Jazeera English: Houthis claim strikes on Saudi power stations, urge port evacuations",
+    "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations?traffic_source=rss"
    },
    {
-    "t": "The New Arab: Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
-    "url": "https://www.newarab.com/news/hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire"
+    "t": "Al Jazeera English: Saudi-led strikes hit Sanaa as Houthis target Saudi power stations",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss"
    },
    {
-    "t": "Al-Monitor: Netanyahu tells protesters to fight new Israeli govt 'everywhere'",
-    "url": "https://www.al-monitor.com/originals/2026/12/netanyahu-tells-protesters-fight-new-israeli-govt-everywhere"
+    "t": "Asharq Al-Awsat: Coalition Rejects Houthi Claims It Ordered Evacuation of Schools in Yemen",
+    "url": "https://english.aawsat.com/node/5354753"
    },
    {
-    "t": "AP News (via Google News): Thousands gather for Israel’s biggest protest yet since Prime Minister Eisenkot took office",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcUdweklsN3pabGVYcWYxMkl6UzhYaDBkSjJfOFlQX0pqSDAtOEFHV3NLcTFyVF9oQ0ZPY0dsZVJid2QxdUZRRm1IMTNQc05NMHVqQmswM2JXaHRlSlB1eHFGLVBZTERSU1lESThxaElscGltTFMtWnc4UThQRDF3WFZaZGRVSUphVHRaOGVLRTlWMU1jTlBBRzNKN1hON1pvWVFROF80RzU4dHV0cUJR?oc=5"
+    "t": "Asharq Al-Awsat: Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
+    "url": "https://english.aawsat.com/node/5354483"
+   },
+   {
+    "t": "The Times of Israel (via Google News): Syria, Nepal push for independent UN probe of errant Israeli fire that killed four peacekeepers",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUlViRGsxVlRlcGtWTjlnVUJ3MG1uVzBPV1pkNm1PcnJ1ZWJVcjNlenVEUzhXX3hZekVkc3M4Vl9rV19pby1TLUE5M3ZUamFnWFJkWjlXWTNWSEZlWk1SX1ZMY2h4aExucVlvWmpMd3FMQXZ6SmhHcnI3LUNDaDVBWS1HajB4eXk5SFZXM2pQaGdDTXkxa0N4YjVYVmJrZzAtaFdzZzNqWWljR0VlQ095MUV3ZlQtWmFjaEk0aXhVNGNNSGhBb1QtYzh2SmpFdldkVndIMHVnaw?oc=5"
+   },
+   {
+    "t": "The National: Jordan hangs nine including three convicted of church attack",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/20/jordan-hangs-nine-including-three-convicted-of-church-attack/"
+   },
+   {
+    "t": "Gulf News: Jordan executes nine convicted terrorists in high-profile cases",
+    "url": "https://gulfnews.com/world/mena/jordan-executes-nine-convicted-terrorists-in-high-profile-cases-1.500790201"
    }
   ]
  },

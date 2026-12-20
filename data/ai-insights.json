@@ -1,87 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T01:26:40Z",
- "expiresAt": "2026-12-20T04:26:40Z",
+ "generatedAt": "2026-12-20T07:06:16Z",
+ "expiresAt": "2026-12-20T10:06:16Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israeli Leadership Confronts Protests and Gaza Strategy",
+   "headline": "Regional Strains Mount Amid Scrutiny of US-Iran War",
    "what": {
-    "text": "Middle East Eye reports Israeli protests turned violent as Benjamin Netanyahu pledged to unseat the government, while The Defense Post reports Gadi Eisenkot said troops will stay in Gaza.",
+    "text": "Asharq Al-Awsat reports the US Senate will probe how the US entered war with Iran, as The Times of Israel reports Hezbollah backers plan a major Beirut rally.",
     "refs": [
-     1,
-     2
+     3,
+     1
     ]
    },
    "why": {
-    "text": "Domestic political friction could complicate Israeli policymaking as Donald Trump prepares to press Eisenkot on Gaza, Lebanon, Syria, and Iran, according to The Jerusalem Post.",
+    "text": "If legislative scrutiny questions executive war powers, regional deterrence could shift while peacekeeper deaths complicate Israel-Syria security arrangements.",
     "refs": [
-     2,
-     3
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "Public readouts or diplomatic statements following Eisenkot's Mar-a-Lago meeting with Trump will test whether Israeli regional posture shifts, per The Jerusalem Post.",
+    "text": "Announcements of formal Senate hearings, diplomatic readouts from regional capitals, or United Nations reports on the Israel-Syria border monitoring mission.",
     "refs": [
-     3
+     3,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Attacks and Port Threats Cloud Regional Shipping",
+   "headline": "Red Sea and Gulf Shipping Risks Mount After Port Strikes",
    "what": {
-    "text": "The Defense Post reports Iran's Guards claimed four tankers exploded in Hormuz, while Reuters reports Yemen's Houthis threatened Saudi Red Sea ports after an operation at Ras Isa.",
+    "text": "Asharq Al-Awsat reported coalition strikes on Ras Isa port, and gCaptain reports Houthis threatened Saudi Red Sea ports in response.",
     "refs": [
-     0,
-     4
+     4,
+     5
     ]
    },
    "why": {
-    "text": "If reported tanker explosions and threats against ports persist, commercial navigation through Hormuz and the Red Sea could face elevated transit risks and operational disruption.",
+    "text": "If threats materialize into strikes on maritime hubs, crude transit and commercial shipping rates through the Red Sea and Hormuz could face disruption.",
     "refs": [
-     0,
-     4
+     5,
+     6
     ]
    },
    "watch": {
-    "text": "Verified damage reports regarding the Hormuz tanker blasts and port security advisories from Saudi authorities will test the severity of disruptions, per The Defense Post and Reuters.",
+    "text": "Notices to mariners from regional port authorities, commercial vessel tracking logs, or statements regarding alternative Iranian export routes.",
     "refs": [
      0,
-     4
+     5
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://en.mehrnews.com/news/250236/Iran-s-oil-exports-to-continue-via-alternative-routes",
+   "title": "Iran’s oil exports to continue via alternative routes",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-20T06:57:20Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQc3FUeFhZWGpXUGNQMVlCQnFCMFdNTUtaenpsREpsckZiYWZqYXpHQ2FyanVJaHJyNl9Gd1VtWlJ5WFVldkVTekhqcmMtNWRibEJzWnR4S3k4YW9iTk1LT3ZkcGtDai1LSm9QZnRvaTN5WFYycHZ5Mzl3V0tzTDJsY21sMjN4bTYwNzhuemt2Um1sYVNNRjlqVlN1YVVBWTRYWkhzMWZLQWR1ZExYREdLbjI2SWtKZ9IBuwFBVV95cUxQOUJFMm9vbEhBV0FxeHBpaU5NSDVYSS1Ob3dicl8xWXR0LWU4bE5QSHRMU05pS25sTlFvbVNWeGR2LW9ERmVKZDA4MXR0TTJaV0plLU90cEV1dkV4ZFBheDF5UVZFb3JLNzJSZFRQN1hHS1BjN1N1dDZaRUlPb1RhbmNjaXVham9nbnh6b0NObVdmTXBXdFQtb0dBSzEzdjM2bnFTbW9RZEltcFBJRFRSeVdwVTcxXzJ3MERr?oc=5",
+   "title": "Hezbollah backers set for show of force in major Beirut rally, amid mounting tensions",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-20T06:51:40Z"
+  },
+  {
+   "url": "https://www.jpost.com/middle-east/article-918731",
+   "title": "Peacekeepers' deaths cloud prospects for monitoring Israel-Syria security deal",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-20T06:24:53Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5354752",
+   "title": "US Senate Will Probe How Trump Took US to War in Iran, Senior Lawmaker Says",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-20T05:35:11Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5354751",
+   "title": "Coalition Targets Vital Houthi Assets at Ras Isa Port",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-20T05:26:07Z"
+  },
+  {
+   "url": "https://gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+   "title": "Yemen’s Houthis Threaten Saudi Ports After Ras Isa Operation",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-20T02:39:09Z"
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMW51Q2R1TlNISG1SaWFlU2ZuVDVFTnAyak1sd3MwQWdTYUluejQyNDRxNGo5OHp4Sm5XX2o3S0l2ZVJ2SDNFY2F0UXNVQVhFTm5yWTU3NlRYZFNYYjBEelEtZDF3Qk5xSkNZQmZmTVFLb3dXYjN1S3pxSW1IdE1MVkxVM0cxQ2U5dVYtb0lsWVFIRXRnM0U1QlhzYjlJT1V3ZWc5SGxB?oc=5",
    "title": "Iran’s Guards Say Four More Tankers Exploded in Hormuz in One Day",
    "publisher": "The Defense Post (via Google News)",
    "publishedAt": "2026-12-20T01:08:02Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVC1iNnFhZVNkUURaWGNySGpNWHoxd2FGbE5rRVhmSmxyZlYxRTB4dUpZOXlvOVJzdmkwc1F1UmhDRVo1V0FpWFNKYTdwdGVRVXBwUWRqa0YxNVNLcE1KR3dRYmgtaHcxNkx4azFkWG53bGtmUU9oN1U4bFpWSkRBaF9sdnJ5VmZOM0ZCNG1SUzZhZDNuUUdNcHZBT0sta3VrVWxKdzdqUGpEbU9J?oc=5",
-   "title": "Israel’s Eisenkot Says Troops Will Stay in Gaza for Foreseeable Future",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-20T01:08:02Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-protests-turn-violent-netanyahu-vows-bring-down-eisenkots",
-   "title": "Israeli protests turn violent as Netanyahu vows to bring down Eisenkot’s government",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-20T00:16:09Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9aU3hjSzRxb2JUWHdQeS02MkJWUlF2QVJCbk1VREJmeFlPS2ZpLXhfNXJ6aUZOaWlJS0dYeEtpVEIwY0Z2T3h3S0JYaV9jR0JnbDVCWXhUYUR4ekx4ZFpkTkVWOEw?oc=5",
-   "title": "Donald Trump to press Gadi Eisenkot on Gaza, Lebanon, Syria, and Iran at Mar-a-Lago meeting",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-19T23:50:04Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZU1FZEtDTUFXOXFQR0JmN2d2aFpITTBtLTNrWTVQQ01ncld2WlhCSTF1NU91cGFGb3QyQnFlb0tIdzREY0lkSFVfNjlOdVFsOEtGQS13T1RJVEsxNEE1ekMyYl9uT2dmN1pwMFJiRlF0Q2k0V1prNHpVR0hhM1VGUUlRNnhwNG05Q2JiWWJtRXk5X2sxdzZGQVBPMXFDNS1hM1BoUl9BalM0ZkNQT29XOFJGZw?oc=5",
-   "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-19T22:28:08Z"
   }
  ]
 }
