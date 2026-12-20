@@ -1,88 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T13:47:27Z",
- "expiresAt": "2026-12-20T16:47:27Z",
+ "generatedAt": "2026-12-20T18:50:05Z",
+ "expiresAt": "2026-12-20T21:50:05Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Political unrest mounts in Israel and Lebanon amid street demonstrations",
+   "headline": "Lebanon Faces Deadly Clashes in Beirut Amid External Truce Diplomacy",
    "what": {
-    "text": "Bloomberg reported ousted Netanyahu vowed to fight on amid Tel Aviv protests, while AP News reported Hezbollah supporters streamed into Beirut in the largest anti-government protest in weeks.",
+    "text": "Khaleej Times and L'Orient Today report two Hezbollah supporters were killed during a major anti-government rally in Beirut, while Lapid claimed progress toward a Lebanon agreement.",
     "refs": [
      1,
-     4
+     2
     ]
    },
    "why": {
-    "text": "If street protests escalate in Tel Aviv and Beirut, embattled administrations could face worsening governance gridlock and heightened internal security strain.",
+    "text": "Internal political violence could destabilize Beirut and complicate external diplomatic efforts if factional conflict deepens alongside foreign troop presences.",
     "refs": [
-     0,
-     4
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Further statements from Israel's security ministry and Lebanese authorities regarding ongoing demonstrations will test whether political turbulence deepens.",
+    "text": "Further statements from Lebanese security forces on rally casualties or diplomatic readouts on French and Israeli positions will test prospects for a settlement.",
     "refs": [
-     0,
-     4
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Drone attacks on tankers at Iraqi ports raise northern Gulf shipping risks",
+   "headline": "Maritime Attacks Near Basra and Hormuz Threaten Regional Shipping",
    "what": {
-    "text": "Arab News reported two oil tankers were targeted by drones at Iraq's Basra ports, while UKMTO reported an attack incident and distress call 22.5 nautical miles south of Al Faw.",
+    "text": "The New Arab reports two oil tankers were struck by drones at Basra ports, while IRNA quotes the IRGC as stating two additional tankers struck mines near the Strait of Hormuz.",
     "refs": [
-     3,
-     2
+     4,
+     6
     ]
    },
    "why": {
-    "text": "If attacks on tankers in northern Gulf waters persist, commercial shipping could face elevated maritime insurance premiums and cargo disruption around Iraqi terminals.",
+    "text": "Continued strikes on vessels near vital loading terminals could prompt maritime insurers to raise war risk premiums or lead commercial operators to alter Gulf transit routes.",
     "refs": [
-     3,
-     2
+     0,
+     4
     ]
    },
    "watch": {
-    "text": "Further maritime security notifications from UKMTO and updates from Iraqi port authorities will test navigation safety along northern Gulf export channels.",
+    "text": "Damage assessments from Iraqi port authorities or further security advisories from naval agencies operating in the Gulf will indicate whether navigation faces wider delays.",
     "refs": [
-     2,
-     3
+     5,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates",
-   "title": "Israel security minister accuses Netanyahu of fuelling ‘violence and chaos’ after protesters injure police – latest updates",
-   "publisher": "The Guardian",
-   "publishedAt": "2026-12-20T13:42:38Z"
+   "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores",
+   "title": "Two tankers explode off Iraqi Basra's shores",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-20T18:17:12Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-20/netanyahu-vows-to-fight-on-as-protest-rocks-tel-aviv-video",
-   "title": "Freshly-Ousted Netanyahu Vows to Fight On as Right-Wing Protest Rocks Tel Aviv",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-20T13:41:47Z"
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQODJ4MTlIdmdtVWxoTFdJX3ZUM2xGV0pONnl6NGpOcXpFUTlVdGV4RHNpemowS0lsek5SNVZKR0d0V2J1UXppS1JJLUd1Smx2bVphUW8yQjNDaWtVbkFZaWR4ZzE2cWRPQXZoR3d2U2V3Wmd0S0hXVlpXWUh5Mm1za0hkNzV2MEk4WUY2a1hGNlNCRUY1aVVqRUE3MjkweUFsc2lnOTBrcjVpTmpTZ3pvOUJTYml5dlNWRldjZFJDN2N2X056UHZ6eFc0UW1iLTJyd1BVSEYyd2NHc1lSQ0tXTUlaS2E3emxFNFlfeEJHT0ZlQQ?oc=5",
+   "title": "Evening recap: 2 Hezbollah supporters killed in Beirut; Lapid says he is working on an agreement with Lebanon",
+   "publisher": "L'Orient Today (via Google News)",
+   "publishedAt": "2026-12-20T18:07:49Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#b1f6cd5b-1d74-4510-8be0-5930f2907df4",
-   "title": "UKMTO #255 · Attack · Northern Arabian Gulf",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-20T13:39:46Z"
+   "url": "https://www.khaleejtimes.com/world/mena/2-killed-hezbollah-largest-anti-government-rally-beirut",
+   "title": "2 killed after Hezbollah stages largest anti-government rally yet in Beirut",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-20T18:07:40Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaFA5MUVsbEtkTFRQR0VMRnRyaUpuZm1URTBHc296Y3lBZ0U0X1E0eHJac0xicmNiNlpBNk5nR3BUeW5LVVBMSllMdnhoWmxSU280SUotVmktYktlSk9QZHRxNld2NDRjdEN6aHdyLUlpb0EwX2JjU0M1Tko4Sk51OEJzc2ptRzFXVmlLVjhJbXBCR3k3TDUyRG93Z3c3c2tMVzhFRXZheVM3amhQN08yTk9n?oc=5",
-   "title": "Two oil tankers targeted by drones at Iraq’s Basra ports, say sources",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-20T13:14:44Z"
+   "url": "https://www.aa.com.tr/en/europe/french-foreign-minister-calls-for-withdrawal-of-israeli-forces-from-lebanon/4165358",
+   "title": "French foreign minister calls for withdrawal of Israeli forces from Lebanon",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-20T18:05:02Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW5FSHpVZTY2M2hjVWc5elFhanpqeDd2WEtmQncwR1VKSzEtVzlOV1IzTXJxTjNxQ05RSUxYU3FxTzRTa2xoWWFCZ1RyTEluTzBkXzFhZkVJOG43b2VsMDA2YWNEYWtxTXJjZmxlczVrSERoQWhLYlg5ZkM3MnJyVXJIblB1ZWl2UjF5SWpLYVhaLUJFTWc?oc=5",
-   "title": "Hezbollah supporters stream into Beirut in biggest anti-government protest in weeks",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-20T12:48:00Z"
+   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC",
+   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-20T17:49:13Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5354933",
+   "title": "Drone Hits Oil Tanker off Iraq",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-20T17:36:35Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/two-oil-tankers-struck-drone-iraqs-basra-ports",
+   "title": "Two oil tankers struck by drone at Iraq's Basra ports",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-20T16:14:38Z"
   }
  ]
 }
