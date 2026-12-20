@@ -1,103 +1,164 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-19T13:36:16Z",
- "model": "",
+ "generatedAt": "2026-12-19T21:42:10Z",
+ "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
  "brief": {
-  "date": "2026-12-19",
-  "title": "Regional wire brief",
-  "bottomLine": "OFAC’s 18 December General License II permits specified wind-down transactions involving U M Khona and Co through 12:01 a.m. EST on 16 January 2027. Payments to blocked persons must go to blocked interest-bearing accounts in the US. Other restrictions apply.",
+  "date": "2026-12-20",
   "leadRefs": [
    0,
-   1
+   1,
+   2,
+   3
   ],
+  "title": "Daily brief",
+  "bottomLine": "Yemen's Houthis threatened strikes on Saudi Red Sea ports and urged evacuations following coalition actions against three vessels at Ras Isa port, according to Al-Monitor and The Peninsula. Oil prices recorded weekly gains as tanker hostilities in the Middle East disrupted shipping corridors, reported Jordan News and The Wall Street Journal.",
+  "onePara": "Yemen's Houthis threatened strikes on Saudi Red Sea ports and urged evacuations following coalition actions against three vessels at Ras Isa port, according to Al-Monitor and The Peninsula. Oil prices recorded weekly gains as tanker hostilities in the Middle East disrupted shipping corridors, reported Jordan News and The Wall Street Journal.",
+  "keyJudgments": [],
   "sections": [
    {
-    "h": "What changed",
+    "h": "Red Sea and Yemen Conflict",
     "points": [
      {
-      "t": "OFAC’s 18 December General License II permits specified wind-down transactions involving U M Khona and Co through 12:01 a.m. EST on 16 January 2027. Payments to blocked persons must go to blocked interest-bearing accounts in the US. Other restrictions apply.",
+      "t": "Yemen's Houthis threatened strikes on Saudi Red Sea ports and urged evacuations following coalition actions against three vessels at Ras Isa port, according to Al-Monitor and The Peninsula.",
       "s": [
        0,
        1
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Strait of Hormuz and Energy Markets",
+    "points": [
      {
-      "t": "Iran’s navy said on 18 December that a fire prevented the tanker from continuing its voyage. Anadolu reported that the statement did not name the vessel, give casualty figures or identify who laid the mine.",
+      "t": "Oil prices recorded weekly gains as tanker hostilities in the Middle East disrupted shipping corridors, reported Jordan News and The Wall Street Journal.",
       "s": [
-       2
-      ]
-     },
-     {
-      "t": "Political tensions between Hezbollah and the Lebanese government have triggered a garbage crisis in Beirut.",
-      "s": [
+       2,
        3
       ]
-     },
+     }
+    ]
+   },
+   {
+    "h": "Sanctions and Economic Measures",
+    "points": [
      {
-      "t": "Libya's ability to finance imports is coming under strain after the US Federal Reserve suspended transactions with the Central Bank of Libya this autumn.",
+      "t": "The United States Department of State and regional media reported new US sanctions targeting Iranian petroleum and petrochemical trade, according to Jordan News and The Arab Weekly.",
       "s": [
-       4
-      ]
-     },
-     {
-      "t": "The Wall Street Journal’s 15 December account concerned the Tara Gas attack in November. It reported that all 25 seafarers went into the water about 12 hours after the first strike.",
-      "s": [
+       4,
        5
       ]
      },
      {
-      "t": "AFP counted at least 200 confirmed attacks on commercial vessels in and around the strait since the war began. Its 18 December report attributed at least 27 seafarer deaths and more than 60 injuries to the International Maritime Organization’s figures.",
+      "t": "The US Treasury Department lifted sanctions on six companies and nine tankers previously linked to an Iranian oil smuggling network, gCaptain and The Jerusalem Post reported.",
       "s": [
        6,
        7
+      ]
+     },
+     {
+      "t": "Libya encountered import-financing pressure after the US Federal Reserve suspended transactions with the Central Bank of Libya, The New Arab reported.",
+      "s": [
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Levant and Israeli Domestic Politics",
+    "points": [
+     {
+      "t": "Hamas accused Israeli Prime Minister Eisenkot of disregarding the Gaza ceasefire after Eisenkot announced prolonged military deployment in the enclave, The New Arab reported.",
+      "s": [
+       9
+      ]
+     },
+     {
+      "t": "Thousands joined demonstrations against Prime Minister Eisenkot's administration after former prime minister Netanyahu urged opponents to contest the government, AP News and Al-Monitor reported.",
+      "s": [
+       10,
+       11
       ]
      }
     ]
    }
   ],
+  "gulf": [],
+  "implications": {
+   "investors": [
+    "Maritime freight rates and war-risk insurance premiums for Red Sea and Gulf transit face upward pressure due to repeated attacks on commercial tankers and port threats.",
+    "Global crude benchmarks may price in higher risk premiums as Iranian enforcement actions target ship-to-ship petroleum transfers near Hormuz."
+   ],
+   "policy": [
+    "Coalition naval enforcement under UNVIM guidelines risks triggering expanded Houthi missile strikes against commercial facilities in western Saudi Arabia.",
+    "Western regulatory actions against Iranian energy networks could prompt retaliatory maritime harassment by the Islamic Revolutionary Guard Corps in the Strait of Hormuz."
+   ]
+  },
+  "watch": [
+   "Houthi missile launches directed at Saudi Red Sea commercial ports following evacuation warnings.",
+   "Islamic Revolutionary Guard Corps operations against commercial vessels conducting ship-to-ship transfers.",
+   "Damage assessments and vessel movements around Ras Isa port following coalition actions.",
+   "Domestic Israeli protest turnouts and security force responses under Prime Minister Eisenkot's cabinet.",
+   "United Nations Security Council deliberations regarding Nepal and Syria's demand for a peacekeeper inquiry."
+  ],
+  "questions": [
+   "Will Houthi forces target commercial vessels at berth in Saudi Red Sea ports or focus exclusively on state energy installations?",
+   "Does the US Treasury's delisting of nine tankers reflect a negotiated compliance settlement or an administrative restructuring of sanctions designations?",
+   "How will the US Federal Reserve's suspension of transactions affect the Central Bank of Libya's core import financing channels over the next quarter?"
+  ],
   "sources": [
    {
-    "t": "OFAC · Iran General License II, wind-down involving U M Khona and Co",
-    "url": "https://ofac.treasury.gov/system/files/100/iran_gl_ii.pdf"
+    "t": "Al-Monitor: Yemen's Houthis threaten Saudi ports after Ras Isa operation",
+    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation"
    },
    {
-    "t": "OFAC · 18 December 2026 designations and general licences",
-    "url": "https://ofac.treasury.gov/recent-actions/20261218"
+    "t": "The Peninsula (via Google News): Coalition to restore legitimacy in Yemen takes action against 3 vessels for violating UNVIM",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSnBuOGlWdm9KcjgxeEIxdHVnYzV0MFVNYTRldlFMeEVVLUs3dXpHY0RoZVV5Y1pnSkRqbjlCMHN4YlZTWFlTRDY2cE55Rk9VYmlJb0c1X2lXQnhqTGhMQ3ZzQ1VwSmdKN3RPTWltcWlnd1lpYzFBVWJhYUpBQk90dXRmV3g5eTlJNWM3NGdTVWhFaDY2NXl5cVc3RnV5YkJCRnVNem5lXzFPcTN6eHk3NVhZbnR0VFYyVEF2aXl1V19mU3dnTi1MT2M1dWMteS10V20wbXZwZw?oc=5"
    },
    {
-    "t": "Anadolu Agency · Oil tanker catches fire after striking naval mine east of Strait of Hormuz: Iranian navy",
-    "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-striking-naval-mine-east-of-strait-of-hormuz-iranian-navy/4164230"
+    "t": "Jordan News: Oil Set for Weekly Gains After Tanker Attacks in Middle East",
+    "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Set-for-Weekly-Gains-After-Tanker-Attacks-in-Middle-East-60250"
    },
    {
-    "t": "Al Jazeera English · Garbage piles up in Beirut amid Hezbollah protests",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/18/garbage-piles-up-in-beirut-amid-hezbollah-protests?traffic_source=rss"
+    "t": "The Wall Street Journal (via Google News): Oil Extends Rally as Iran Steps Up Attacks on Shipping",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5"
    },
    {
-    "t": "The New Arab · Libya faces import-financing squeeze after US suspends central bank transfers",
+    "t": "The Arab Weekly (via Google News): US issues Iran-related sanctions targeting petroleum and petrochemical trade",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNT2hYMjMtQVMxMENXNjNzTTdXRHJ2T1RPWDNNRjBKN1V2NVlQVERKYjNzYXdNdmV1MUwzOU1xSi1VOXMzT2pSRThwU3NhVERoQ2ZOcUxZYnA5M2tKSE9pa1B0aGdZclhXZ0tpNW5SWS1EejAtU2pBODdWVElXWVJid3A1UWVxNU56WTJFUjMxV0xsOEFWb1AxLThqdjRPeDhWbXUtQw?oc=5"
+   },
+   {
+    "t": "Jordan News: US Imposes New Sanctions Targeting Iranian Oil Trade",
+    "url": "https://www.jordannews.jo/Section-113/All/US-Imposes-New-Sanctions-Targeting-Iranian-Oil-Trade-60263"
+   },
+   {
+    "t": "gCaptain: US Treasury Lifts Sanctions On Six Companies And Nine Tankers",
+    "url": "https://gcaptain.com/us-treasury-lifts-sanctions-on-six-companies-and-nine-tankers/"
+   },
+   {
+    "t": "The Jerusalem Post: US Treasury lifts Iran-related sanctions on six companies, nine tankers",
+    "url": "https://www.jpost.com/middle-east/iran-news/article-918688"
+   },
+   {
+    "t": "The New Arab: Libya faces import-financing squeeze after US suspends central bank transfers",
     "url": "https://www.newarab.com/news/libya-faces-import-financing-squeeze-after-us-suspends-central-bank-transfers"
    },
    {
-    "t": "The Wall Street Journal via To Vima · The 12 Hours of Terror Aboard a Tanker Attacked Twice by Iran",
-    "url": "https://www.tovima.com/wsj/the-12-hours-of-terror-aboard-a-tanker-attacked-twice-by-iran"
+    "t": "The New Arab: Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
+    "url": "https://www.newarab.com/news/hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire"
    },
    {
-    "t": "Middle East Eye · At least 200 ships hit in Hormuz, 27 seafarers killed since Iran war started",
-    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/least-200-ships-hit-hormuz-27-seafarers-killed-iran-war-started-report"
+    "t": "Al-Monitor: Netanyahu tells protesters to fight new Israeli govt 'everywhere'",
+    "url": "https://www.al-monitor.com/originals/2026/12/netanyahu-tells-protesters-fight-new-israeli-govt-everywhere"
    },
    {
-    "t": "AFP via The Times of Israel · At least 200 ship attacks in Hormuz since start of war",
-    "url": "https://www.timesofisrael.com/liveblog_entry/at-least-200-ship-attacks-in-hormuz-since-start-of-war/"
+    "t": "AP News (via Google News): Thousands gather for Israel’s biggest protest yet since Prime Minister Eisenkot took office",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcUdweklsN3pabGVYcWYxMkl6UzhYaDBkSjJfOFlQX0pqSDAtOEFHV3NLcTFyVF9oQ0ZPY0dsZVJid2QxdUZRRm1IMTNQc05NMHVqQmswM2JXaHRlSlB1eHFGLVBZTERSU1lESThxaElscGltTFMtWnc4UThQRDF3WFZaZGRVSUphVHRaOGVLRTlWMU1jTlBBRzNKN1hON1pvWVFROF80RzU4dHV0cUJR?oc=5"
    }
-  ],
-  "onePara": "",
-  "gulf": [],
-  "watch": [],
-  "questions": [],
-  "keyJudgments": [],
-  "implications": {}
+  ]
  },
- "note": "Source-attributed wire updates."
+ "note": "AI-drafted from public reporting. Check the linked sources."
 }
