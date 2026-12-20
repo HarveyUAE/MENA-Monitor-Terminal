@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-20T23:00:47Z",
+ "generated": "2026-12-20T23:15:44Z",
  "alerts": [
+  {
+   "key": "af9726b513",
+   "eventId": "af9726b513",
+   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "independentCount": 10,
+    "label": "Confirmed by 10 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T06:58:42Z",
+   "updated": "2026-12-20T23:01:14Z",
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
+  },
   {
    "key": "6e162a27e6",
    "eventId": "6e162a27e6",
@@ -52,7 +84,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T21:11:33Z",
@@ -88,38 +120,6 @@
    "first": "2026-12-20T20:36:26Z",
    "updated": "2026-12-20T20:36:26Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
-  },
-  {
-   "key": "af9726b513",
-   "eventId": "af9726b513",
-   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 11,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 11,
-    "origins": 1,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T06:58:42Z",
-   "updated": "2026-12-20T20:30:32Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "4c096c8ec7",
@@ -338,9 +338,9 @@
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   },
   {
-   "key": "61c57f7c00",
+   "key": "2abeec2168",
    "eventId": "85ce21a94b",
-   "title": "Jordan executes perpetrators of deadly October church attack that killed nine",
+   "title": "Jordan Hangs Nine Convicted of Terrorism Offenses",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -353,8 +353,8 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "The National"
     ],
     "outlets": 14,
     "origins": 2,
@@ -364,9 +364,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T03:05:19Z",
+   "first": "2026-12-20T03:06:51Z",
    "updated": "2026-12-20T16:39:47Z",
-   "url": "https://www.jpost.com/middle-east/article-918720"
+   "url": "https://english.aawsat.com/node/5354754"
   },
   {
    "key": "c7148da288",
