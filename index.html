@@ -598,7 +598,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="story.css?v=9b86c502">
 <link rel="stylesheet" href="workspace.css?v=74e9ee3c">
 <link rel="stylesheet" href="news.css?v=03ddda13">
-<link rel="stylesheet" href="today-dense.css?v=9cfb9c92">
+<link rel="stylesheet" href="today-dense.css?v=952d0878">
 </head>
 <body>
 
@@ -2603,14 +2603,14 @@ function renderIndices(){
    A close more than four days behind the newest is marked, since several exchanges publish with a lag. */
 function renderTodayIndices(){
   const box=$("todayIdx");if(!box)return;
+  const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  const chg=v=>v==null||!isFinite(v)?'<span class="mute">—</span>':`<span class="t-data ${v<0?"pct-neg":"pct-pos"}">${v>0?"+":""}${v.toFixed(2)}%</span>`;
   const rows=arr(mk?.indices).map(row=>{
     const points=equitySeries(row).points,last=points.at(-1),prev=points.at(-2);
     return {row,last,prev,move:last&&prev&&prev[1]>0?(last[1]/prev[1]-1)*100:null};
   }).filter(r=>r.last);
   const newest=rows.map(r=>r.last[0]).sort().at(-1),newestAt=Date.parse(newest||"");
   $("todayMktNote").textContent=newest?`Latest close ${day(newest)}`:"Latest close";
-  const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-  const chg=v=>v==null||!isFinite(v)?'<span class="mute">—</span>':`<span class="t-data ${v<0?"pct-neg":"pct-pos"}">${v>0?"+":""}${v.toFixed(2)}%</span>`;
   const short={"DFM General Index":"DFM","FTSE ADX General (FADGI)":"ADX","QE Index":"Qatar","Boursa Kuwait Premier Market Index":"Kuwait Premier","Boursa Kuwait All-Share Index":"Kuwait All-Share","Bahrain All Share Index":"Bahrain"};
   box.innerHTML=`<caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><thead><tr><th scope="col">Index</th><th scope="col" class="num">Close</th><th scope="col" class="num">Chg</th><th scope="col" class="num">Date</th></tr></thead><tbody>`+
     (rows.length?rows.map(({row,last,prev,move})=>{
