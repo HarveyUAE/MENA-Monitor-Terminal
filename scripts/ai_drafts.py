@@ -843,23 +843,57 @@ def overlaps(a, b):
     return same_fact(a, b) or (shared / len(words_a | words_b) >= 0.25 and shared / min(len(words_a), len(words_b)) >= 0.5)
 
 
+def fact_sequence(text):
+    """Content words in order, each with whether it was written with a capital (a name or place)."""
+    out = []
+    for raw in re.findall(r"[A-Za-z][A-Za-z'-]+|\d[\d.,]*", str(text)):
+        word = raw.lower().strip(".,'-")
+        if not word or word in FACT_STOP or (len(word) < 3 and not word[0].isdigit()):
+            continue
+        if word[0].isalpha():
+            for suffix in ("ing", "ed", "es", "s"):
+                if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+                    word = word[:-len(suffix)]
+                    break
+        out.append((word, raw[:1].isupper()))
+    return out
+
+
+def shared_phrase(a, b):
+    """True when two lines share a run of three content words that is not just names, such as "war-risk insurance
+    premiums" or "pier at Jazan port". "Strait of Hormuz and Basra" alone is a place, not a point."""
+    def runs(text):
+        seq = fact_sequence(text)
+        return {tuple(w for w, _ in seq[i:i + 3]) for i in range(len(seq) - 2) if not all(c for _, c in seq[i:i + 3])}
+    return bool(runs(a) & runs(b))
+
+
+def echoes(text, other):
+    return overlaps(text, other) or shared_phrase(text, other) or bool(figures(text) & figures(other))
+
+
 def drop_implication_repeats(brief):
-    """"What it means for the Gulf" and "So what" are read one after the other, so a point made in one is not
-    made again in the other. Gulf points come first and are kept; then policy, then investors."""
-    seen = []
+    """"What it means for the Gulf" and "So what" add implications. A line there that restates the bottom line, a
+    key judgment, a section point or another implication line (shared wording, a shared phrase or a shared figure) is
+    dropped. Gulf points come first, then policy, then investors. A dropped line still counts as said, so a later
+    line making the same point is dropped too."""
+    seen = sentences(brief.get("bottomLine")) + [k.get("t", "") for k in brief.get("keyJudgments") or []
+                                                 if isinstance(k, dict)]
+    seen += [p.get("t", "") for s in brief.get("sections") or [] if isinstance(s, dict)
+             for p in s.get("points") or [] if isinstance(p, dict)]
     gulf = []
     for point in brief.get("gulf") or []:
         text = point.get("t") if isinstance(point, dict) else str(point)
-        if not any(overlaps(text, old) for old in seen):
-            seen.append(text)
+        if not any(echoes(text, old) for old in seen):
             gulf.append(point)
+        seen.append(text)
     implications = dict(brief.get("implications") or {})
     for key in ("policy", "investors"):
         kept = []
         for line in implications.get(key) or []:
-            if not any(overlaps(line, old) for old in seen):
-                seen.append(line)
+            if not any(echoes(line, old) for old in seen):
                 kept.append(line)
+            seen.append(line)
         if key in implications:
             implications[key] = kept
     out = {**brief}

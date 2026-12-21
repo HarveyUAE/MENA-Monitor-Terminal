@@ -59,3 +59,12 @@ def test_tidies_an_earlier_automated_edition_in_place():
     assert edition["title"] == "AI daily brief" and [s["h"] for s in edition["sections"]] == ["Shipping and energy"]
     assert edition["onePara"] == "Attacks spread."
     assert bf.fill(d, ai(made="2026-12-21T05:00:00Z"), NOW) is None        # nothing left to tidy
+
+
+def test_sources_keep_the_theatre_they_had_when_published():
+    sources = [{"t": "a", "url": "https://x/1"}, {"t": "b", "url": "https://x/2", "th": "iran"}, {"t": "c", "url": "https://x/3"}]
+    out = bf.stamp_theatres(sources, {"https://x/1": "hormuz", "https://x/2": "iraq"})
+    assert [s.get("th") for s in out] == ["hormuz", "iran", None]
+    d = desk("2026-12-19")
+    assert bf.fill(d, ai(sources=sources), NOW, theatres={"https://x/1": "hormuz"}) == "2026-12-21"
+    assert d["cols"]["briefs"][0][1]["sources"][0]["th"] == "hormuz"

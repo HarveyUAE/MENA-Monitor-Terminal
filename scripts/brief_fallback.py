@@ -49,16 +49,44 @@ def scenario_odds(desk):
     return sets
 
 
-def tidy(edition, prob_sets=()):
-    """Remove repeated points and sentences, and set the label and note of an automated edition."""
+def wire_theatres():
+    """URL -> theatre for the stories on the wire now (feed and news index)."""
+    found = {}
+    for name in ("feed.json", "news.json"):
+        try:
+            data = json.loads((DATA / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for item in data.get("items") or []:
+            if isinstance(item, dict) and item.get("url") and item.get("theatre"):
+                found.setdefault(item["url"], item["theatre"])
+    return found
+
+
+def stamp_theatres(sources, theatres):
+    """Record each source's theatre on the edition when it is published, so the page's reports-by-theatre bar
+    reads the same on every load instead of following the wire's later re-tagging."""
+    out = []
+    for source in sources or []:
+        if isinstance(source, dict) and not source.get("th") and theatres.get(source.get("url")):
+            source = {**source, "th": theatres[source["url"]]}
+        out.append(source)
+    return out
+
+
+def tidy(edition, prob_sets=(), theatres=None):
+    """Remove repeated points and sentences, record each source's theatre, and set the label and note of an
+    automated edition."""
     from ai_drafts import without_repeats
     out = {**without_repeats(edition, prob_sets), "automatedNote": NOTE}
+    if theatres and isinstance(out.get("sources"), list):
+        out["sources"] = stamp_theatres(out["sources"], theatres)
     if out.get("title") in OLD_TITLES:
         out["title"] = TITLE
     return out
 
 
-def fill(desk, ai, now, holds=frozenset(), mentions_held=None):
+def fill(desk, ai, now, holds=frozenset(), mentions_held=None, theatres=None):
     """Add today's open-model brief to desk briefs when the desk has none for today. Returns the date added."""
     today = now.astimezone(DUBAI)
     if today.hour < FROM_HOUR:
@@ -75,7 +103,7 @@ def fill(desk, ai, now, holds=frozenset(), mentions_held=None):
     earlier = parse_time(today_rows[0][1].get("generatedAt")) if today_rows else None
     # An automated edition published before the repetition check or the new label is tidied in place.
     if today_rows:
-        tidied = tidy(today_rows[0][1], scenario_odds(desk))
+        tidied = tidy(today_rows[0][1], scenario_odds(desk), theatres)
         if tidied != today_rows[0][1]:
             today_rows[0][1].clear()
             today_rows[0][1].update(tidied)
@@ -94,7 +122,7 @@ def fill(desk, ai, now, holds=frozenset(), mentions_held=None):
         return changed
     if holds and mentions_held and mentions_held(brief, holds):
         return changed
-    edition = tidy({**brief, "aiModel": str(ai["model"]), "generatedAt": ai["generatedAt"]}, scenario_odds(desk))
+    edition = tidy({**brief, "aiModel": str(ai["model"]), "generatedAt": ai["generatedAt"]}, scenario_odds(desk), theatres)
     cols["briefs"] = [[day, edition]] + [row for row in briefs if row not in today_rows]
     return day
 
@@ -108,7 +136,7 @@ def main():
     except (OSError, ValueError) as error:
         print(f"Brief fallback skipped: {type(error).__name__}")
         return 0
-    day = fill(desk, ai, datetime.now(timezone.utc), held_news_urls(), mentions_held)
+    day = fill(desk, ai, datetime.now(timezone.utc), held_news_urls(), mentions_held, wire_theatres())
     if day:
         write_json(DATA / "desk.json", desk, separators=(",", ":"), newline=False)
         print(f"::notice::No desk brief for {day}; published the open-model brief as that day's edition.")

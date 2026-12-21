@@ -415,3 +415,22 @@ def test_so_what_does_not_repeat_the_gulf_points():
     out = ai_drafts.drop_implication_repeats(brief)
     assert len(out["gulf"]) == 1 and out["implications"]["policy"] == brief["implications"]["policy"][1:]
     assert out["implications"]["investors"] == brief["implications"]["investors"]
+
+
+def test_implications_do_not_echo_the_bottom_line_judgments_or_sections():
+    brief = {
+        "bottomLine": "Projectiles struck vessels in the Strait of Hormuz and off Basra. The strikes may drive up regional war-risk insurance premiums.",
+        "keyJudgments": [{"t": "Houthi targeting of Saudi energy and transport infrastructure is very likely to persist following the attack on the pier at Jazan port.", "conf": "moderate"}],
+        "sections": [{"h": "Shipping and energy", "points": [{"t": "Brent reached $90.53 per barrel as attacks heightened supply risks.", "s": [1]}]}],
+        "gulf": [{"channel": "security", "t": "Houthi projectile strikes targeting the pier at Jazan port could heighten vulnerability for Saudi infrastructure.", "s": [4]},
+                 {"channel": "capital", "t": "Security risks across transit hubs could weigh on Gulf capital sentiment.", "s": [5]}],
+        "implications": {
+            "policy": ["Saudi-led coalition forces could reinforce air defence coverage following Houthi attacks on the pier at Jazan port.",
+                       "Maritime task forces may expand escort efforts near the Strait of Hormuz and Basra."],
+            "investors": ["Attacks on tankers could trigger sharp increases in marine war-risk insurance premiums.",
+                          "Oil volatility may intensify if disruptions push Brent further above $90.53.",
+                          "Hazards off Iraq may force operators to re-evaluate tanker routing."]}}
+    out = ai_drafts.drop_implication_repeats(brief)
+    assert [g["channel"] for g in out["gulf"]] == ["capital"]
+    assert out["implications"]["policy"] == brief["implications"]["policy"][1:]     # a shared place name is not an echo
+    assert out["implications"]["investors"] == brief["implications"]["investors"][2:]
