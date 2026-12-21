@@ -6,6 +6,7 @@
   else root.MenaNewsCoverage = api;
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
+  const LANGS = {ar:"Arabic · العربية",fa:"Persian · فارسی",fr:"French · Français",tr:"Turkish · Türkçe"};
   const HOUR = 3600000;
   const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit" });
   const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", day: "numeric", month: "short" });
@@ -46,17 +47,19 @@
     const { $, esc, TM, topicLabel, getFeed, getClusters, eventTheatre, topicOf } = env;
     const dialog = $("newsCoverage"), pulse = $("newsPulse"), body = $("coverageBody");
     const period = $("coverageWindow"), query = $("coverageQuery");
+    const language = $("coverageLanguage");
     const short = id => window.MenaTaxonomy.short(id, TM[id]?.[1] || id || "Unassigned");
     let memo, asOf, tab;
     const data = (hours, now) => measure(getClusters(), Object.keys(TM), hours, now, eventTheatre, topicOf);
     function refresh() {
       const feed = getFeed(), events = getClusters(), minute = Math.floor(Date.now()/60000);
       if (memo && memo.feed === feed && memo.events === events && memo.minute === minute) return;
+      if (dialog.open && tab === "languages" && memo?.feed !== feed) originals();
       memo = {feed, events, minute};
       const {total, outlets, topics, bins} = data(24, Date.now());
       const peak = Math.max(1, ...bins.map(b => b.n)), counts = feed?.sources;
-      const health = counts?.configured ? `${counts.usable ?? "?"} / ${counts.configured} feeds usable` : "Check feeds";
-      pulse.innerHTML = `<span class="pulse-title">Coverage <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      const health = counts?.configured ? `${counts.usable ?? "?"} / ${counts.configured - (counts.standby || 0)} feeds usable` : "Check feeds";
+      pulse.innerHTML = `<span class="pulse-title">Coverage &amp; languages <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
         <span class="pulse-total"><b>${total}</b> reports <span>· 24h</span></span>
         <span class="pulse-chart" aria-hidden="true">${bins.map(b => `<i style="--size:${100*b.n/peak}%" title="${clock.format(b.start)} GST · ${b.n} reports"></i>`).join("")}</span>
         <span class="pulse-axis"><span>24h ago</span><span>12h</span><span>Now</span></span>
@@ -90,29 +93,76 @@
     }
     function sources() {
       const feed = getFeed(), s = feed?.sources, edge = env.getEdge();
-      const rows = Object.values(feed?.health || {}).filter(x=>x && x.name);
+      const rows = Object.values(feed?.health || {}).filter(x=>x && x.name && !x.standby);
       const match = query.value.trim().toLowerCase();
-      const hits = rows.filter(x=>[x.name,x.status,statusLabel(x),x.error].join(" ").toLowerCase().includes(match));
+      const backup = x => {
+        if (!x.fallback) return "";
+        const via = (feed.items || []).filter(item=>item.source === x.name+" (via Google News)").length;
+        const n = Number(x.fallback.candidates)||0;
+        const status = x.fallback.status === "ok"
+          ? n+(n === 1 ? " candidate" : " candidates") : statusLabel(x.fallback);
+        return "Backup · "+status+" · "+via+" on wire via Google News";
+      };
+      const hits = rows.filter(x=>[x.name,x.status,statusLabel(x),x.error,backup(x)].join(" ").toLowerCase().includes(match));
       const ok = x => ["ok", "filtered", "partial-undated"].includes(x.status);
       const excluded = x => Object.entries(x.excluded || {}).filter(([,n])=>n>0)
         .map(([reason,n]) => String(n)+" "+reason.replace(/([A-Z])/g," $1").toLowerCase()).join(", ") || "–";
       const fast = edge.sources, checked = Date.parse(feed?.checkedAt);
-      const summary = s?.configured ? `${s.usable ?? "?"} of ${s.configured} feeds usable` : "Full feed check unavailable";
+      const summary = s?.configured ? `${s.usable ?? "?"} of ${s.configured - (s.standby || 0)} feeds usable` : "Full feed check unavailable";
       body.innerHTML = `<div class="cov-total"><strong>${esc(summary)}</strong><span>Full check · ${stamp(checked)} GST</span></div>
         ${fast?.attempted ? `<p>Fast feed · ${esc(fast.reachable)} of ${esc(fast.attempted)} reached · ${stamp(edge.checked)} GST${Number.isInteger(fast.contributingFeeds) ? ` · ${fast.contributingFeeds} contributing · ${Number(fast.omitted)||0} omitted by the display limit` : ""}</p>
           ${(fast.failures||[]).map(x=>`<p>${esc(x.displayName||x.source)} · ${esc(x.reason)}</p>`).join("")}` : ""}
+        ${s?.standby ? `<p>Backup feeds on standby · ${Number(s.standby)}. The total excludes standby feeds.</p>` : ""}
         <p>${rows.filter(x=>x.candidates>0 && ok(x)).length} feeds had candidates before final selection. Filtered feeds had no qualifying items. A publisher can supply several feeds. Exclusions appear where recorded.</p>
         ${!hits.length ? "<p>No matching feed records.</p>" : `<div class="cov-table cov-feeds"><table><thead><tr><th>Feed</th><th>Status</th><th>Candidates</th><th>Excluded entries</th><th>Last success · GST</th></tr></thead>
-        <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}</th>
+        <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}${x.fallback ? `<div class="cov-backup">${esc(backup(x))}</div>` : ""}</th>
           <td class="${ok(x)?"":"cov-warning"}">${x.error ? `<details><summary>${esc(statusLabel(x))}</summary>${esc(x.error)}</details>` : esc(statusLabel(x))}</td>
           <td data-label="Candidates">${ok(x)?esc(x.candidates ?? "–"):"–"}</td><td data-label="Excluded entries">${esc(excluded(x))}</td><td data-label="Last success · GST">${stamp(Date.parse(x.lastOk))}</td></tr>`).join("")}</tbody></table></div>`}`;
+    }
+    function originals() {
+      const feed = getFeed();
+      const regional = !feed?.curatedOnly && !feed?.coverage?.servedStale && feed?.regional;
+      if (!Array.isArray(regional?.items) || !Array.isArray(regional.health)) {
+        language.hidden = true;
+        body.innerHTML = "<p>Original-language coverage is unavailable for this edition.</p>";
+        return;
+      }
+      language.hidden = false;
+      const now = Date.now();
+      const valid = x => typeof x?.lang === "string" && Object.hasOwn(LANGS,x.lang)
+        && typeof x.source === "string" && x.source.trim();
+      const items = regional.items.filter(x => valid(x) && env.safeUrl(x.url)
+        && typeof x.title === "string" && x.title.trim() && typeof x.place === "string" && x.place.trim()
+        && typeof x.t === "string" && Date.parse(x.t) >= now - 24*HOUR && Date.parse(x.t) <= now);
+      const selected = language.value || "all";
+      const matches = (x, code=selected) => code === "all" || x.lang === code;
+      language.innerHTML = Object.entries({all:"All languages", ...LANGS}).map(([code,name])=>
+        `<option value="${code}">\u2066${name}\u2069 · ${items.filter(x=>matches(x,code)).length}</option>`).join("");
+      language.value = selected;
+      const rows = items.filter(x=>matches(x));
+      const health = regional.health.filter(x=>valid(x) && matches(x));
+      const failures = health.filter(x=>x.status==="failed").length;
+      const search = q => window.MenaNewsState.serialiseNewsRoute({q,triage:"all"},{mode:"wire"});
+      body.innerHTML = `<div class="cov-total"><strong>Original headlines · 24h</strong><span>Checked ${stamp(Date.parse(feed.checkedAt))} GST</span></div>
+        <p>Originals are excluded from English story counts, alerts and AI briefings. Place searches may include other events.</p>
+        <details class="original-health"><summary>Feed health · ${health.length} checked · ${failures} failed</summary>
+          ${health.map(x=>`<div><span>${esc(x.source)} · ${LANGS[x.lang]}</span><span class="${x.status==="failed"?"cov-warning":""}">${x.status==="ok"? (Number(x.count)||0)+" selected" : x.status==="quiet"?"No qualifying headlines":esc(statusLabel(x))}</span></div>`).join("")}
+        </details>
+        ${rows.length ? rows.map(x=>`<article class="original-row">
+          <div><span>${esc(x.source)}</span> · <bdi>${LANGS[x.lang]}</bdi> · <time datetime="${esc(x.t)}">${stamp(Date.parse(x.t))} GST</time></div>
+          <a class="original-title" href="${esc(env.safeUrl(x.url))}" lang="${x.lang}" dir="auto" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>
+          <a class="original-search" href="${esc(search(x.place))}">Search English wire for ${esc(x.place)} →</a>
+        </article>`).join("") : "<p>No qualifying headlines in the last 24 hours.</p>"}`;
     }
     function show(next) {
       tab = next;
       for (const button of dialog.querySelectorAll("[data-coverage]")) button.setAttribute("aria-pressed",String(button.dataset.coverage===tab));
       period.hidden = tab !== "reports";
       query.hidden = tab !== "sources";
-      if (tab === "reports") reports(); else sources();
+      language.hidden = tab !== "languages";
+      if (tab === "reports") reports();
+      else if (tab === "languages") originals();
+      else sources();
       body.scrollTop = 0;
     }
     pulse.addEventListener("click",()=>{
@@ -123,6 +173,7 @@
     const close = () => env.hideDeskDialog(dialog);
     env.bindDeskDialog(dialog, close);
     $("coverageClose").addEventListener("click", close);
+    language.addEventListener("change",()=>show("languages"));
     period.addEventListener("change", reports);
     query.addEventListener("input", sources);
     query.addEventListener("keydown", e=>{

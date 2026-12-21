@@ -234,18 +234,24 @@ class FeedConfig(unittest.TestCase):
         self.assertFalse(any("timesofisrael.com" in u and not u.startswith(F.G) for u in urls))
 
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
-        direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
+        excluded_from_open_search = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
                        "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
                        "The Spectator Index", "News of Bahrain", "IraqiNews", "Echorouk", "UN Press",
                        "African Manager", "The North Africa Post"}
-        self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
+        self.assertFalse(excluded_from_open_search & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
-                self.assertIn(F.norm_src(f[0]), F.TRUSTED_OUTLETS | direct_only | {"Bloomberg", "Radio Dabanga", "The Africa Report", "Semafor", "OFSI",
+                self.assertIn(F.norm_src(f[0]), F.TRUSTED_OUTLETS | excluded_from_open_search | {"Bloomberg", "Radio Dabanga", "The Africa Report", "Semafor", "OFSI",
                                                                        "UN News", "Gulf News", "CSIS", "The Cairo Review", "EnterpriseAM Egypt",
                                                                        "EnterpriseAM UAE", "EnterpriseAM KSA", "OilPrice", "BBC News", "France 24",
                                                                        "Middle East Economic Digest", "Amwaj.media", "Atlantic Council"}, f[0])
-        for dropped in ("english.aawsat.com", "middleeasteye.net", "iranwire.com", "hurriyetdailynews.com", "libyaherald.com", "english.enabbaladi.net"):
+        self.assertEqual(set(F.GN_FALLBACK.values()), {"Arab News", "Morocco World News", "Enab Baladi",
+                         "Arabian Business", "+972 Magazine", "News of Bahrain", "Offshore Energy", "The New Arab"})
+        for url, outlet in F.GN_FALLBACK.items():
+            host = F.FALLBACK_HOSTS[outlet]
+            self.assertEqual([f[1] for f in F.FEEDS if f[0] == "GN" and host in f[1]], [url])
+            self.assertEqual(url, F.G + "site:" + host + "+when:2d")
+        for dropped in ("english.aawsat.com", "middleeasteye.net", "iranwire.com", "hurriyetdailynews.com", "libyaherald.com"):
             self.assertFalse(any(dropped in f[1] for f in F.FEEDS if f[0] == "GN"), dropped)
 
     def test_new_direct_feeds_have_the_planned_grades(self):
@@ -277,6 +283,52 @@ class DirectFirst(unittest.TestCase):
         for url, name in F.GN_FALLBACK.items():
             self.assertIn(url, [f[1] for f in F.FEEDS])
             self.assertIn(name, {f[0] for f in F.FEEDS if f[0] != "GN"})
+
+    def test_fallback_uses_current_failure_and_requires_verifiable_publisher(self):
+        direct = next(f for f in F.FEEDS if f[0] == "+972 Magazine")
+        mirror = next(f for f in F.FEEDS if F.GN_FALLBACK.get(f[1]) == direct[0])
+        title = "Israel approves new military operation in Gaza"
+        [entry] = F.parse(f"""<rss><channel><item>
+          <title>{title} - +972 Magazine</title><pubDate>{F.iso(NOW)}</pubDate>
+          <link>https://news.google.com/rss/articles/id</link>
+          <source url="https://www.972mag.com">+972 Magazine</source>
+        </item></channel></rss>""")
+        entries = [entry, dict(entry, src="Reuters"), dict(entry, src=None),
+                   dict(entry, srcUrl="https://972mag.com.example"), dict(entry, srcUrl=None),
+                   dict(entry, link="https://example.org/not-google")]
+        key = F.feed_key(direct)
+        health = {key: {"lastOk": F.iso(NOW - timedelta(minutes=15)), "fails": 0}}
+        with patch.object(F, "FEEDS", [mirror, direct]), patch.object(F, "get", side_effect=[
+            (direct, None, "HTTP 403"), (mirror, entries, ""),
+            (direct, [dict(entry, title=title, link="https://www.972mag.com/gaza")], "")
+        ]) as get:
+            rows, reachable, attempted = F.collect(NOW, health)
+            self.assertEqual((reachable, attempted), (1, 2))
+            self.assertEqual(health[key]["status"], "failed")
+            self.assertEqual(health[key]["error"], "HTTP 403")
+            self.assertEqual(health[key]["fallback"]["candidates"], 1)
+            self.assertEqual(health[F.feed_key(mirror)]["excluded"]["publisher"], 5)
+            [row] = F.merge(rows, [], NOW)
+            self.assertEqual((row["source"], row["label"]), ("+972 Magazine (via Google News)", "analysis"))
+            self.assertFalse(F.news_url_allowed(row, F.Holds(titles=[F.title_key(title)])))
+            recovered, _, attempted = F.collect(NOW + timedelta(minutes=15), health)
+            self.assertEqual((get.call_count, attempted), (3, 1))
+            self.assertNotIn("fallback", health[key])
+            self.assertTrue(health[F.feed_key(mirror)]["standby"])
+            self.assertEqual(F.independent_sources(rows + recovered), [direct[0]])
+            self.assertEqual([r["source"] for r in F.merge(recovered, rows, NOW)], [direct[0]])
+
+    def test_failed_fallback_leaves_direct_outage_visible(self):
+        direct = next(f for f in F.FEEDS if f[0] == "Arabian Business")
+        mirror = next(f for f in F.FEEDS if F.GN_FALLBACK.get(f[1]) == direct[0])
+        health = {}
+        with patch.object(F, "FEEDS", [direct, mirror]), patch.object(F, "get", side_effect=[
+            (direct, None, "HTTP 403"), (mirror, None, "timeout")
+        ]):
+            self.assertEqual(F.collect(NOW, health), ([], 0, 2))
+        stats = health[F.feed_key(direct)]
+        self.assertEqual((stats["status"], stats["fallback"]["status"]), ("failed", "failed"))
+        self.assertEqual((stats["error"], stats["fallback"]["error"]), ("HTTP 403", "timeout"))
 
     def test_google_news_copies_of_a_working_direct_outlet_are_dropped(self):
         rows = [
@@ -948,6 +1000,10 @@ if __name__ == "__main__":
 
 def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch):
     import news_evidence
+    import regional_news
+
+    regional = {"health": [], "items": [{"title": "أنباء من ليبيا", "url": "https://example.org/ar"}]}
+    monkeypatch.setattr(regional_news, "collect", lambda *args, **kwargs: regional)
 
     target = tmp_path / "feed.json"
     monkeypatch.setattr(F, "FEED_OUT", str(target))
@@ -963,6 +1019,9 @@ def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch)
     doc = json.loads(target.read_text())
     assert doc["newsEvidenceSchema"] == 2
     assert doc["guideWithdrawals"] == {}
+    assert doc["regional"] == regional
+    assert doc["count"] == 1 and len(doc["items"]) == 1
+    assert "example.org/ar" not in (tmp_path / "news.json").read_text()
     assert doc["items"][0]["approvedUpdate"]["claimId"] in doc["briefClaimIds"]
 
     def fail(*_):
@@ -974,6 +1033,7 @@ def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch)
     assert degraded["items"][0]["title"] == doc["items"][0]["title"]
     assert "approvedUpdate" not in degraded["items"][0]
     assert degraded["briefClaimIds"] == []
+    assert "regional" not in degraded
 
 
 def test_digest_peak_and_clock():
@@ -1272,3 +1332,29 @@ class WireCoverage(unittest.TestCase):
         row["whyBy"] = "editor"
         [merged] = F.merge([], [row], NOW)
         self.assertEqual(merged["why"], "Old text")
+
+def test_khaleej_retries_truncated_xml_once_without_reusing_validators(monkeypatch):
+    from io import BytesIO
+
+    feed = next(f for f in F.FEEDS if f[0] == "Khaleej Times")
+    truncated = b"<rss><channel><item><title><![CDATA[Incomplete"
+    complete = b"<rss><channel><item><title>Full article</title><link>https://www.khaleejtimes.com/uae/story</link></item></channel></rss>"
+    requests, responses = [], [truncated, complete, truncated, truncated]
+
+    def fetch(request, timeout):
+        requests.append(dict(request.header_items()))
+        response = BytesIO(responses.pop(0))
+        response.geturl = lambda: feed[1]
+        response.headers = {"ETag": "current"}
+        return response
+
+    monkeypatch.setattr(F, "open_url", fetch)
+    cache = {"ETag": "old"}
+    _, rows, error = F.get(feed, cache)
+    assert not error and [x["title"] for x in rows] == ["Full article"]
+    assert cache == {"ETag": "current"}
+    assert "If-none-match" in requests[0] and "If-none-match" not in requests[1]
+    assert requests[1]["Accept-encoding"] == "identity"
+    _, rows, error = F.get(feed, cache)
+    assert rows is None and "ParseError" in error and cache == {}
+    assert len(requests) == 4
