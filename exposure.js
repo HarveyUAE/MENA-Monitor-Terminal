@@ -9,9 +9,6 @@
   const CHOKES = [["hormuz", "Hormuz"], ["redsea", "Red Sea"]];
   const EXPOSURE_OTHER = [["oilPrice", "Oil price"]];
   const WIN72 = 72 * 3600e3;
-  const DIMS = ["political", "security", "macro", "fx", "energy", "credit"];
-  const DIM_LABEL = {political:"Political", security:"Security", macro:"Macro", fx:"FX", energy:"Energy", credit:"Credit"};
-
   let mount = null, desk = null, feed = null, loading = null, loadError = false, sel = null, wired = false;
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -70,11 +67,6 @@
     }
     return base;
   }
-  function scoreDelta(c,sc,now){
-    const base=previous(sc,row=>row.o?.[c.id]);
-    return base&&now!=null?{delta:Math.round((now-base.value)*10)/10,since:base.since}:null;
-  }
-
   // ----- selection -----
   function watchlist() { const w = lsGet(WATCH_KEY); return w && typeof w === "object" ? w : {}; }
   const GCC = ["AE", "SA", "QA", "KW", "OM", "BH"];
@@ -102,22 +94,22 @@
     return terms.some(t => re(t).test(text));
   }
   function countryTable(cs, sc, profs) {
-    const hasHistory=cs.some(c=>previous(sc,row=>row.o?.[c.id]));
+    const hasHistory=cs.some(c=>MenaCountryRisk.change(sc,c));
     const rows = cs.map(c => {
-      const p = profs[c.id], now = Number(window.menaRiskScore(sc,c).toFixed(1)), d = scoreDelta(c, sc, now);
+      const p = profs[c.id], now = MenaCountryRisk.score(sc,c), d = MenaCountryRisk.change(sc,c);
       const dTxt = d == null ? `<span class="mute" title="Needs at least two dated observations">n/a</span>`
         : d.delta === 0 ? `<span class="mute">0.0 since ${esc(sd(d.since))}</span>`
         : `<span class="${d.delta > 0 ? "up" : "down"}" title="Higher score means more risk">${d.delta > 0 ? "▲ +" : "▼ "}${d.delta.toFixed(1)}</span> <span class="mute">since ${esc(sd(d.since))}</span>`;
       const exp = sel.chokes.map(k => [k, p?.exposure?.[k]]);
       const expTxt = [...exp, ...EXPOSURE_OTHER.map(([k]) => [k, p?.exposure?.[k]])];
-      const dimTxt = DIMS.map(k => num(c[k]) == null ? "" : `<span title="${DIM_LABEL[k]}">${DIM_LABEL[k][0]}${esc(c[k])}</span>`).join(" ");
+      const dimTxt = MenaCountryRisk.dimensions(sc).map(k => num(c[k]) == null ? "" : `<span title="${esc(MenaCountryRisk.names[k]||k)} · ${MenaCountryRisk.label(c[k])}">${esc(k[0].toUpperCase())}${esc(c[k])}</span>`).join(" ");
       return `<tr><th scope="row"><a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>
-        <td class="n">${now == null ? "n/a" : now.toFixed(1)}</td>${hasHistory?`<td class="ex-change">${dTxt}</td>`:""}
+        <td class="n" title="${MenaCountryRisk.label(now)}">${now == null ? "n/a" : now.toFixed(1)}</td>${hasHistory?`<td class="ex-change">${dTxt}</td>`:""}
         <td class="ex-trend">${esc(c.trend || "n/a")}</td><td class="dims">${dimTxt}</td>
         <td class="ex-detail">${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">n/a in source</span>'}</div>`).join("")}</td></tr>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Scores and profile exposure ${prov(sc?.asOf, "scores")}</h3>
-      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score</th>${hasHistory?"<th>Change</th>":""}<th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score / 10</th>${hasHistory?"<th>Change</th>":""}<th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
   function caseDelta(set, c) {
     const base=previous(set,row=>row.p?.[c.id]);

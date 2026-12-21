@@ -96,6 +96,7 @@
   };
 
   function overallScore(country, scoreCard) {
+    if(window.MenaCountryRisk)return MenaCountryRisk.score(scoreCard,country);
     const weights = obj(scoreCard?.weights);
     const dims = arr(scoreCard?.dims).length ? scoreCard.dims : DIMS;
     let s = 0, w = 0;
@@ -302,9 +303,10 @@
       if (!base) continue;
       const asOf = cur.meta.scores?.asOf;
       const emit = (dim, label) => {
-        const before = num(base[dim]), now = num(row[dim]);
+        const priorValue = num(base[dim]), now = num(row[dim]);
+        const before = dim==="o" && priorValue!=null ? round1(priorValue) : priorValue;
         if (before == null || now == null || before === now) return;
-        const delta = now - before, abs = Math.abs(delta);
+        const delta = round1(now - before), abs = Math.abs(delta);
         if (dim === "o" ? abs < 0.3 : abs < 1) return;
         add({
           type: "score", key: `score:${id}:${dim}`, severity: dim === "o" ? (abs >= 1 ? 4 : 3) : abs >= 2 ? 4 : 3,

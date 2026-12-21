@@ -23,6 +23,8 @@
     day:monthly?undefined:"numeric",month:"short",year:"numeric",timeZone:"UTC",
   }).format(new Date(day+"T00:00:00Z"));
 
+  // Both the Today tape and Markets must resolve the same futures contract.
+  window.menaFuturesUrl=symbol=>"https://finance.yahoo.com/quote/"+encodeURIComponent(symbol+"=F")+"/";
   window.startMenaCommodities=({getJson,esc,link,chart})=>{
     const tbody=document.getElementById("commodityRows");
     const filter=document.getElementById("commodityFilter");
@@ -56,7 +58,7 @@
     drawBoard(true);
     function quoteTile(symbol) {
       const q=quotes[symbol];
-      const url="https://finance.yahoo.com/quote/"+symbol+"%3DF/";
+      const url=window.menaFuturesUrl(symbol);
       const name=contracts[symbol];
       if(!Number.isFinite(q?.price)||!Number.isFinite(q.at)||q.at<=0||q.at*1000>Date.now()+120000)
         return `<a href="${url}" target="_blank" rel="noopener"><b>${name}</b><span class="num">—</span><small>Unavailable · Check source</small></a>`;
@@ -101,6 +103,9 @@
             rate:row.unit==="%",
             note:notes[row.id]||row.type,
           }));
+          // The two most recent Japan import averages are provisional.
+          const lng=rows.find(row=>row.id==="japan-lng");
+          if(lng)lng.labels=Object.fromEntries(lng.points.slice(-2).map(([date,value])=>[date,"~"+format.format(value)]));
           loadedAt=rows.length?Date.now():0;
         } else rows=rows.map(row=>({...row,status:"retained"}));
         return rows;
@@ -134,25 +139,30 @@
       const focus=["brent","wti","ttf","gold","wheat"];
       const keys=groups[filter.value] || (overview?focus:ids);
       const list=keys.map(id=>rows.find(row=>row.id===id) || (softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
+      for(const control of panel.querySelectorAll(".market-comparisons [data-commodity-chart]")){
+        const pair=comparisons[control.dataset.commodityChart];
+        control.disabled=!pair?.every(id=>rows.some(row=>row.id===id&&row.points.length));
+      }
       const html=list.length?list.map(row=>{
         if(!row.points.length)return `<tr><th scope="row">${esc(row.name)}</th><td colspan="2" class="mute">Unavailable</td></tr>`;
         const last=row.points.at(-1), before=baseline(row);
         // Rates move in basis points; a percent change of a rate would mislead.
-        const change=before?(row.rate?Math.round((last[1]-before[1])*100):before[1]>0?(last[1]/before[1]-1)*100:null):null;
+        const change=before&&!row.labels?.[last[0]]?(row.rate?Math.round((last[1]-before[1])*100):before[1]>0?(last[1]/before[1]-1)*100:null):null;
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
-          <td class="num">${format.format(last[1])}${step(row)}
+          <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])+step(row)}
           <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${stale(row,last)}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
-          ${before?`<small>${esc(date(before[0],row))}</small>`:""}</td></tr>`;
+          ${before&&change!==null?`<small>${esc(date(before[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(tbody.innerHTML!==html)tbody.innerHTML=html;
     }
     function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
-      const series=keys.map(key=>rows.find(row=>row.id===key)).filter(Boolean);
-      if(series.length) chart.open(series,{range:day&&series.every(row=>!row.monthly)?"event":"war",day,back,mark,aside:window.menaMarketNews?.(keys)||""});
+      const series=keys.map(key=>rows.find(row=>row.id===key)).filter(row=>row?.points.length);
+      if(series.length!==keys.length)return;
+      chart.open(series,{range:day&&series.every(row=>!row.monthly)?"event":"war",day,back,mark,aside:window.menaMarketNews?.(keys)||""});
     }
     async function enter() {
       const hash=location.hash;

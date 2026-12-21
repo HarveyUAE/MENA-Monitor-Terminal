@@ -64,6 +64,27 @@ class StampLevelChanges(unittest.TestCase):
 
 
 class MergeAnalysis(unittest.TestCase):
+    def test_later_desk_keeps_checked_indices_while_refreshing_gulf_aggregates(self):
+        current = doc("2026-12-21T11:00:00Z", {})
+        incoming = doc("2026-12-21T12:00:00Z", {})
+        checked = "2026-12-21T11:16:04Z"
+        indices = [{"id": key, "closeStatus": "closed", "preWarAnchor": ["2026-02-26", 100],
+                    "previousDate": "2026-12-17", "previousClose": 102, "value": 103}
+                   for key in ("tasi", "dfm", "fadgi", "qe", "egx30", "kw_premier", "kw_all", "bhb", "msx30")]
+        current["cols"]["markets"] = [["gulf", {"asOf": "21 Dec 2026", "indices": indices,
+                                               "autoCheckedAt": checked, "aggregates": ["old"]}]]
+        candidate = {"asOf": "21 Dec 2026", "indices": [{"id": "tasi", "value": 99}], "aggregates": ["fresh"]}
+        incoming["cols"]["markets"] = [["gulf", candidate]]
+        merged = sync_desk.merge_desk(current, incoming)
+        gulf = dict(merged["cols"]["markets"])["gulf"]
+        self.assertEqual(gulf["indices"], indices)
+        self.assertEqual(gulf["autoCheckedAt"], checked)
+        self.assertEqual(gulf["aggregates"], ["fresh"])
+        self.assertNotIn("autoCheckedAt", candidate)
+        candidate.update(indices=[{**row, "value": 104} for row in indices], autoCheckedAt="2026-12-21T11:59:00Z")
+        newer = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(dict(newer["cols"]["markets"])["gulf"], candidate)
+
     def test_equal_snapshot_preserves_coverage_and_recovers_newer_context(self):
         current = doc("2026-12-03T05:00:00Z", {})
         incoming = doc("2026-12-03T05:00:00Z", {})
