@@ -1,37 +1,6 @@
 {
- "generated": "2026-12-21T10:15:44Z",
+ "generated": "2026-12-21T10:29:17Z",
  "alerts": [
-  {
-   "key": "919e0dcd37",
-   "eventId": "919e0dcd37",
-   "title": "Lebanon arrests ex-army chief, three senior officials over 2020 Beirut port blast",
-   "theatre": "lebanon",
-   "tag": "Shipping",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Al Jazeera English"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T08:26:43Z",
-   "updated": "2026-12-21T09:52:35Z",
-   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
-  },
   {
    "key": "0532de68df",
    "eventId": "0532de68df",
@@ -315,9 +284,9 @@
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wYktBYUVQMmNfWkp0bkpONDM2MWlGblJrN3hwNGZ2SnVUQW5EcHZiVDhnQ1pVbEp5M2tmNTdEX1pIYWd6N3Q4SzNsN2tnTGNHRTA1elZiOEt0OGdwWlNFWDZXaEN4SFFsM3pfWElBWVRmNG1LSmZXaUdB?oc=5"
   },
   {
-   "key": "b9263877ec",
+   "key": "3e826ac540",
    "eventId": "3e826ac540",
-   "title": "Iranian media alleges assassination after 'senior expert' killed in car blast near Tehran - report",
+   "title": "Explosion near Tehran kills two in suspected assassination",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -325,26 +294,25 @@
    ],
    "severity": 5,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 8,
+    "status": "reported",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 0,
-    "speaker": "Iranian media",
-    "independentCount": 7,
-    "label": "Claim, not confirmed"
+    "independentCount": 6,
+    "label": "Reported by 6 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T11:49:08Z",
+   "first": "2026-12-20T12:04:00Z",
    "updated": "2026-12-21T08:56:51Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918762"
+   "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
   },
   {
    "key": "5f01684d7c",
@@ -494,7 +462,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-21T08:24:17Z",
@@ -927,6 +895,36 @@
    "first": "2026-12-21T02:25:07Z",
    "updated": "2026-12-21T02:25:07Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss"
+  },
+  {
+   "key": "42ff7908ee",
+   "eventId": "42ff7908ee",
+   "title": "Drone attack affects two tankers off Iraq as shipping risks mount",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Investing.com"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T02:00:05Z",
+   "updated": "2026-12-21T02:00:05Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNUpCMC1SV3VGdzZFX3loUC1vblRtUExQd25OeDRGY2hoT2gtTVJKUjhBTThoTERSR0tDUXN2THU3Y0xtZFNaNDNDOUxqY1kxUmxDZEFlVkVRbkpackJDaGl6dzFmSEg5aVc3OWJRM1E2Vm1TVk5LbXpfRXdtUmg2RVdiWWFPM3h2SGFnaDF1NTRaWjN2c05qS21peDN4QU5yTm9fWl92T3daMEw5eTI3RzI0d2JBdHVM?oc=5"
   }
  ]
 }
