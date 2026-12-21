@@ -607,7 +607,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="story.css?v=748815ad">
 <link rel="stylesheet" href="markets.css?v=1a322368">
 <link rel="stylesheet" href="workspace.css?v=74e9ee3c">
-<link rel="stylesheet" href="news.css?v=3b65f27d">
+<link rel="stylesheet" href="news.css?v=af1827fb">
 <link rel="stylesheet" href="today-dense.css?v=5cb06311">
 <link rel="stylesheet" href="today-hub.css?v=e51348a9">
 </head>
@@ -1109,7 +1109,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="news-bar">
         <input id="nq" type="search" placeholder="Search stories" aria-label="Search stories" autocomplete="off">
         <div class="news-triage" id="nTriage" role="group" aria-label="Show">
-          <button type="button" class="btn sm" data-triage="signal" title="Severity 3 and up, plus severity 2 carried by two or more outlets" aria-pressed="true">Signal</button>
+          <button type="button" class="btn sm" data-triage="signal" title="Severity 3 and up includes unverified claims. Severity 2 requires two independent reporting origins." aria-pressed="true">Signal</button>
           <button type="button" class="btn sm" data-triage="all" aria-pressed="false">All</button>
           <button type="button" class="btn sm" data-triage="unread" aria-pressed="false">Unread</button>
         </div>
@@ -1302,6 +1302,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <li><b>Highest criterion met.</b> One criterion is enough; a theatre takes the highest level whose criterion is met.</li>
 <li><b>Evidence.</b> The criterion must rest on dated reporting with at least one source graded B3 or better, or two independent sources. Partisan or state media alone cannot raise a level.</li>
 <li><b>Event severity.</b> Routine, Notable, Significant, Serious and Critical describe one event. Theatre levels describe the broader situation. The last change can predate an unchanged review.</li>
+<li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Explicit claim or allegation wording without casualties caps severity at 3. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
+<li><b>Publisher coverage.</b> “Confirmed by N newsrooms” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. Other criteria can raise the theatre above this minimum.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 14 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of the last level change on Today or latest review in Theatres · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: previous assessment retained until sufficient evidence is available · Change badge: the level moved.</li>
@@ -1464,22 +1466,22 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=2f1746b9" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=ff3505b9" defer onerror="this.remove()"></script>
-<script src="storylines.js?v=ee6075e8"></script>
+<script src="storylines.js?v=3c4d52d2"></script>
 <script src="wire-context.js?v=f32cf3fd"></script>
-<script src="news-evidence.js?v=2e10ff6f"></script>
+<script src="news-evidence.js?v=3f7cac02"></script>
 <script src="news-index.js?v=db599f7e"></script>
 <script src="story-summary.js?v=57678ff1"></script>
 <script src="wire-clusters.js?v=c996f363"></script>
-<script src="story-model.js?v=d2829c01"></script>
+<script src="story-model.js?v=7591e2ed"></script>
 <script src="site-data.js?v=212423d9"></script>
 <script src="story-helpers.js?v=95c58897"></script>
-<script src="story-card.js?v=237455e4"></script>
+<script src="story-card.js?v=476b8929"></script>
 <script src="story-links.js?v=c5c89482"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=1d34723f"></script>
 <script src="news-state.js?v=5d5884d4"></script>
 <script src="news-coverage.js?v=6ac94c92"></script>
-<script src="news-view.js?v=f9e267d5"></script>
+<script src="news-view.js?v=700cd1da"></script>
 <script src="story-reader.js?v=1febfd19"></script>
 <script src="briefings.js?v=9a4b7ef9"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
@@ -3196,18 +3198,23 @@ const TOPIC_LABEL={Conflict:"Security",Shipping:"Maritime",Markets:"Macro and ma
 /* Evidence in plain words, saying who stands behind it and what is established: Confirmed (with whom), a named party's account (the statement is established, the incident is not), Reported or Claimed. Coverage counts stay in the tooltip and the evidence drawer; the A-F grades stay in the methodology. */
 const EVIDENCE_WORD={confirmed:"Confirmed",attributed:"Attributed",reported:"Reported",claimed:"Claimed"};
 const joinNames=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
-function evidenceText(ev){const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
+function evidenceText(ev){ev=MenaStoryCard.normalizeEvidence(ev);
+  if(ev.partisanOnly)return MenaStoryCard.evidenceShort(ev).text;
+  const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
   if(ev.status==="attributed")return (ev.speaker?ev.speaker+"'s account":"A party's account")+" · independent confirmation pending";
   if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const what=ev.claim==="result"?"Result confirmed":"Confirmed";return who.length?what+" by "+joinNames(who):what}
   if(ev.status==="reported")return who[0]?"Reported by "+who[0]+" · not yet confirmed":"Reported · not yet confirmed";
-  return ev.partisanOnly?"Claimed · partisan or state media only":"Claimed · not yet confirmed"}
-function evidenceTip(ev){const nr=Number(ev.independentCount??ev.newsrooms)||1,out=Number(ev.outlets)||0,org=Number(ev.origins)||0;
-  const what=ev.status==="attributed"?"The headline reports what "+(ev.speaker||"one party")+" says. Coverage establishes that the statement was made, not that the incident happened as described."
-    :ev.status==="confirmed"?(ev.official?"An official record confirms this.":ev.claim==="result"?"The reported result is confirmed by independent newsrooms.":"Independent newsrooms confirm the event.")
-    :ev.status==="claimed"?(ev.partisanOnly?"Only partisan or state media carry this.":"The lead report is a claim, not yet confirmed."):"One newsroom reports this. Nothing independent confirms it yet.";
-  const counts=out?" Carried by "+out+" outlet"+(out===1?"":"s")+"; "+(org?org+" distinct reporting origin"+(org===1?"":"s")+" identified.":"no reporting origin identified, so the outlets may share one source."):" "+nr+" newsroom"+(nr===1?"":"s")+" carry it.";
-  return what+counts}
-function evidenceChip(ev,n){if(!ev||!EVIDENCE_WORD[ev.status]){const k=Number(n)||1;return `<span>${k} ${k===1?"report":"reports"}</span>`}return `<span class="ev-chip ev-${esc(ev.status)}" title="${esc(evidenceTip(ev))}">${esc(evidenceText(ev))}</span>`}
+  return "Claimed · not yet confirmed"}
+function evidenceTip(ev){
+  ev=MenaStoryCard.normalizeEvidence(ev);
+  const nr=ev.independentCount,out=Number(ev.outlets)||0;
+  const what=ev.status==="attributed"?"Coverage establishes what "+(ev.speaker||"one party")+" said. The incident remains unverified."
+    :ev.status==="confirmed"?(ev.official?"Official record.":"Independent newsrooms confirm the reported "+(ev.claim==="result"?"result.":"event."))
+    :"The incident remains unverified.";
+  return what+(out?" "+out+" publisher"+(out===1?"":"s")+".":"")+
+    (Number.isInteger(nr)?" "+nr+" independent reporting origin"+(nr===1?"":"s")+".":"")+
+    " Multiple publishers can repeat one claim."}
+function evidenceChip(ev,n){ev=MenaStoryCard.normalizeEvidence(ev);if(!ev||!EVIDENCE_WORD[ev.status]){const k=Number(n)||1;return `<span>${k} ${k===1?"report":"reports"}</span>`}return `<span class="ev-chip ev-${esc(ev.status)}" title="${esc(evidenceTip(ev))}">${esc(evidenceText(ev))}</span>`}
 window.MenaEvidenceText=evidenceText;window.MenaEvidenceTip=evidenceTip;
 /* Every age on the page says which time it is: the latest update to the event, or when it was first reported. */
 function whenTag(first,last){const f=Date.parse(first),l=Date.parse(last);if(!Number.isFinite(l)&&!Number.isFinite(f))return "";
@@ -4599,8 +4606,9 @@ function renderGulf60(){
     const theatre=row.origin||row.theatre,place=TM[theatre],on=selected===eventId;
     const pin=place?`<button type="button" class="g60-pin" data-g60-theatre="${esc(theatre)}" aria-pressed="${on}" aria-label="Map: show ${esc(place[1])} on the map">Map</button>`:"";
     const n=Number(row.severity),theatreLevel=lv(theatre);
-    const eventLabel=MenaStoryCard.severityLabel(n);
-    const eventRisk=eventLabel?`<span class="event-severity">Event ${n} · ${eventLabel}</span>`:"";
+    const ev=MenaStoryCard.normalizeEvidence(row.evidence);
+    const eventLabel=MenaStoryCard.severityLabel(n)+(n>=3&&ev&&ev.status!=="confirmed"?" if confirmed":"");
+    const eventRisk=eventLabel?`<span class="event-severity" title="Potential consequences if accurate. Evidence is assessed separately.">Event ${n} · ${eventLabel}</span>`:"";
     const theatreRisk=place&&theatreLevel?`<a class="g60-theatre" href="#theatres/${esc(theatre)}" title="${esc(place[1])}">Theatre ${theatreLevel} · ${RN[theatreLevel]}</a>`:"";
     const event=feedEvent(eventId),items=wireEvents().find(group=>group.lead.eventKey===event?.key)?.items||[];
     const update=event?window.MenaNewsEvidence.eventUpdates(items,event,{title:row.title})[0]:null;

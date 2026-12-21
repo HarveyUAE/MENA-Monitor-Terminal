@@ -35,7 +35,16 @@
   }
 
   /* The evidence chip is the collector's computed status in few words. Never a grade, never invented. */
+  function normalizeEvidence(ev) {
+    if (!ev || ev.official) return ev;
+    if (ev.partisanOnly) return { ...ev, status:"claimed", independentCount:0, confirmers:[] };
+    if (ev.status === "confirmed" && !(Number(ev.independentCount ?? ev.newsrooms) >= 2))
+      return { ...ev, status:"reported", confirmers:[], tip:"Insufficient independent reporting for confirmation." };
+    return ev;
+  }
+
   function evidenceShort(ev, n) {
+    ev = normalizeEvidence(ev);
     const k = Number(n) || 1;
     if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "1 report", status: "" };
     const rooms = Number(ev.independentCount ?? ev.newsrooms) || 0;
@@ -44,7 +53,7 @@
         if (ev.official) return { text: "Official record", status: "confirmed" };
         return { text: rooms > 1 ? "Confirmed by " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
       case "attributed": return { text: "Attributed, unconfirmed", status: "attributed" };
-      case "claimed": return { text: ev.partisanOnly ? "Partisan or state only" : "Claimed, unconfirmed", status: "claimed" };
+      case "claimed": return { text: ev.partisanOnly ? "Unverified claim · " + (ev.sourceScope || "Partisan or state media only") + " · 0 independent reporting origins" : "Claimed, unconfirmed", status: "claimed" };
       default: return { text: rooms > 1 || k > 1 ? "Reported, not confirmed" : "Single source", status: "reported" };
     }
   }
@@ -80,9 +89,11 @@
 
   function sevHtml(m) {
     const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
-    const name = sev ? `Severity ${sev} of 5, ${SEV[sev]}` : "Severity not rated";
-    const text = sev >= 3 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev])}</span>` : "";
-    return `<span class="sc-sev" title="${esc(name + " (rule-based on the headline)")}"><span class="sr">${esc(name)}</span>${text}</span>`;
+    const ev = normalizeEvidence(m.evidence);
+    const suffix = sev >= 3 && ev && ev.status !== "confirmed" ? " if confirmed" : "";
+    const name = sev ? `Severity ${sev} of 5, ${SEV[sev]}${suffix}` : "Severity not rated";
+    const text = sev >= 3 ? `<span class="sc-sevtext" aria-hidden="true">${esc(SEV[sev] + suffix)}</span>` : "";
+    return `<span class="sc-sev" title="${esc(name + " · Potential consequences inferred from the headline. Evidence is assessed separately.")}"><span class="sr">${esc(name)}</span>${text}</span>`;
   }
 
   function timeHtml(m, now) {
@@ -94,7 +105,8 @@
 
   function evidenceHtml(m) {
     const e = evidenceShort(m.evidence, m.reports);
-    const tip = m.evidence && m.evidence.tip ? m.evidence.tip : "How many reports carry this story. No independent confirmation is computed for it.";
+    const ev = normalizeEvidence(m.evidence);
+    const tip = ev?.partisanOnly ? e.text + ". Repeated coverage does not establish the incident." : ev?.tip || "How many reports carry this story. No independent confirmation is computed for it.";
     return `<span class="ev-chip sc-ev${e.status ? " ev-" + e.status : ""}" title="${esc(tip)}">${esc(e.text)}</span>`;
   }
 
@@ -157,5 +169,5 @@
       `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;
   }
 
-  return { render, evidenceShort, severityLabel, sparkline, fmtAge, link };
+  return { render, normalizeEvidence, evidenceShort, severityLabel, sparkline, fmtAge, link };
 });

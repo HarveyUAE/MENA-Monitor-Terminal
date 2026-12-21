@@ -48,6 +48,8 @@ class DecideTests(unittest.TestCase):
     def test_evidence_rule(self):
         self.assertEqual(self.decide(prior(3), claim(5), [row(1, "C3")])["level"], None)
         two = [row(1, "C3", origin="A"), row(2, "C3", origin="B")]
+        self.assertIsNone(self.decide(prior(3), claim(5, (1, 2)), two)["level"])
+        two[1]["title"] = "Witnesses report damage after air strike"
         self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), two)["level"], 5)
         partisan = [row(1, "C3", "partisan", "A"), row(2, "C3", "state", "B")]
         self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), partisan)["level"], None)

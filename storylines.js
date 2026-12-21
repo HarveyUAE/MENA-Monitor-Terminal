@@ -75,17 +75,18 @@
 
   const isRelay = (x) => lower(x.label) === "aggregator";
 
-  /* Signal keeps events at severity 3 and up, and severity 2 events only when two or more outlets carry them.
-     An event carried only by aggregator relays needs severity 3. */
-  const outlets = (event) => new Set((event.items || []).map((x) => lower(x.source || x.url))).size;
+  // Older feeds may lack a collector count. Never count relays or repeats of one wire.
+  const origins = event => new Set((event.items || [])
+    .filter(x => !isRelay(x) && !["state","partisan","analysis","social","osint"].includes(lower(x.label)))
+    .map(x => lower(x.reportingOrigin || x.source).replace(/ \(via google news\)$/, "")).filter(Boolean)).size;
   function signal(events) {
     return events.filter((event) => {
       const sev = severity(event), items = event.items || [];
       if (event.ranked?.digestEligible === false) return false;
       if (sev >= 3) return true;
       if (sev < 2) return false;
-      if (items.length && items.every(isRelay)) return false;
-      return (event.ranked?.evidence?.independentCount ?? outlets(event)) >= 2;
+      if (event.ranked?.evidence?.partisanOnly || (items.length && items.every(isRelay))) return false;
+      return (event.ranked?.evidence?.independentCount ?? origins(event)) >= 2;
     });
   }
 

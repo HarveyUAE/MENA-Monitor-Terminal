@@ -299,6 +299,11 @@ def scoped_updates(items, events, cutoff, limit=8, tags=None):
             continue
         for row in sorted(by_key.get(event.get("key"), []), key=lambda item: (item["approvedUpdate"]["kind"] == "reviewed-claim", item["t"]), reverse=True):
             claim = row["approvedUpdate"]
+            # A Signal alert alone never authorises an automated summary.
+            if claim["kind"] == "publisher-excerpt" and (
+                    (event.get("evidence") or {}).get("partisanOnly")
+                    or row.get("label") in {"partisan", "state", "social", "osint"}):
+                continue
             if (claim["kind"] == "publisher-excerpt" and event.get("title")
                     and lead_identity(row["title"]) != lead_identity(event["title"])):
                 continue

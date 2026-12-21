@@ -47,7 +47,7 @@ test("evidence wording never invents verification", () => {
   assert.equal(e("confirmed", { newsrooms: 4 }), "Confirmed by 4 newsrooms");
   assert.equal(e("confirmed", { official: true }), "Official record");
   assert.equal(e("attributed"), "Attributed, unconfirmed");
-  assert.equal(e("claimed", { partisanOnly: true }), "Partisan or state only");
+  assert.equal(e("claimed", { partisanOnly: true }), "Unverified claim · Partisan or state media only · 0 independent reporting origins");
   assert.equal(SC.evidenceShort({ status: "reported", newsrooms: 1 }, 1).text, "Single source");
   assert.equal(SC.evidenceShort(null, 1).text, "1 report");
   assert.equal(SC.evidenceShort(null, 5).text, "5 reports");
@@ -128,4 +128,18 @@ test("the sparkline needs a real shape and says what it shows", () => {
   assert.equal(SC.sparkline([1, 1], "t"), "");
   assert.match(SC.sparkline([1, 2, 0, 3], "4 reports"), /aria-label="4 reports"/);
   assert.equal(SC.sparkline([4, 0, 0, 0, 0, 0, 0, 0]), "", "one busy bucket is not a trend");
+});
+
+test("a state-only tanker warning keeps its severity without asserting confirmation", () => {
+  const evidence = {status:"confirmed", partisanOnly:true, sourceScope:"State media only", independentCount:0, newsrooms:5};
+  for (const variant of ["lead","row","wire","compact"]) {
+    const html = render(model({evidence,independent:0,summary:null}), {variant});
+    assert.match(html,/Serious if confirmed/);
+    assert.match(html,/Potential consequences/);
+    assert.match(html,/Unverified claim · State media only · 0 independent reporting origins/);
+    assert.doesNotMatch(html,/Confirmed by|ev-confirmed/);
+  }
+  for (const independentCount of [0,1]) {
+    assert.equal(SC.evidenceShort({status:"confirmed",newsrooms:5,independentCount}).status,"reported");
+  }
 });
