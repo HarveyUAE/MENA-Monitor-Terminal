@@ -32,17 +32,30 @@ jobs:
         working-directory: scripts
         run: |
           python - <<'PY'
-          import json, tempfile
+          import json
           from pathlib import Path
           import ai_drafts as a
           from fetch_feeds import held_news_urls
           root = Path("..")
-          out = Path(tempfile.mkdtemp()) / "ai-brief.json"
-          doc, status = a.update_brief(out, a.load_json(root / "data/feed.json", {}), a.load_json(root / "data/situation.json", {}),
-                                       a.Models(), a.now_utc(), 6, force=True, desk=a.load_json(root / "data/desk.json", {}),
-                                       holds=held_news_urls())
-          b = doc.get("brief", {})
-          print("STATUS", status, "MODEL", doc.get("model"), "SOURCES IN", doc.get("sourceCount"))
+          feed, situation = a.load_json(root / "data/feed.json", {}), a.load_json(root / "data/situation.json", {})
+          desk = a.load_json(root / "data/desk.json", {})
+          models, now = a.Models(), a.now_utc()
+          print("KEY PRESENT:", bool(models.gemini_key), "OPENROUTER:", bool(models.openrouter_key))
+          sources = a.brief_sources(feed, situation, now, held_news_urls())
+          scenarios, judgments = a.desk_context(desk)
+          print("SOURCES IN:", len(sources))
+          try:
+              text, model = models.complete(a.brief_prompt(sources, scenarios, judgments), max_tokens=12000)
+          except a.DraftError as error:
+              print("MODEL ERROR:", str(error)[:400]); raise SystemExit(1)
+          raw = a.extract_json(text)
+          print("MODEL:", model)
+          print("RAW TITLE:", raw.get("title"), raw.get("titleRefs"))
+          print("RAW BOTTOM:", raw.get("bottomLine"), raw.get("bottomRefs"))
+          print("RAW SECTIONS:", [(s.get("h"), len(s.get("points", []))) for s in raw.get("sections", [])])
+          b = a.valid_brief(raw, sources, [s["prob"] for s in scenarios])
+          if not b:
+              print("VALIDATION: rejected"); raise SystemExit(1)
           print("TITLE:", b.get("title"))
           print("BOTTOM LINE:", b.get("bottomLine"))
           print("ONE PARA:", b.get("onePara"))
