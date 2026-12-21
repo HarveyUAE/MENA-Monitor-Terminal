@@ -158,3 +158,75 @@ def test_ranking_a_single_crash_update_does_not_break_the_match():
     for suffix in ("Live updates on Emirates Road accident", "Latest updates across the UAE",
                    "Latest updates on Dubai Road accident", "Latest updates on another road accident"):
         assert not link([first + ": " + suffix, second])
+
+
+def crash_row(key, title, age, summary=""):
+    return dict(eventKey=key, title=title, summary=summary, t=(NOW - timedelta(minutes=age)).isoformat())
+
+
+GULF = crash_row("gulf", "Sharjah truck-bus crash kills 12, injures 31: Latest updates on Emirates Road accident", 296)
+ARAB = crash_row("arab", "12 killed, 31 injured as truck crashes into bus on Sharjah’s Emirates Road", 55)
+BBC = crash_row("bbc", "Twelve killed after lorry hits bus on highway in UAE's Sharjah", 557)
+SHORT = crash_row("short", "UAE's Sharjah road accident kills 12: police", 636,
+                  '"The accident killed 12 people and wounded 31 others, 11 of them seriously," police said in a statement.')
+
+
+@pytest.mark.parametrize("anchor", [GULF, ARAB])
+def test_mixed_crash_one_anchor_in_every_order(anchor):
+    from itertools import permutations
+    for rows in permutations([anchor, BBC, SHORT]):
+        [g] = link_incidents(rows, [], NOW)
+        assert g["keys"] == sorted([anchor["eventKey"], "bbc", "short"])
+        assert g["kind"] == "matched" and g["ai"] is False
+        assert all(word in g["reason"] for word in ("Sharjah", "12 dead", "31 injured"))
+    assert not link_incidents([BBC, SHORT], [], NOW)
+    assert link_incidents([anchor, SHORT], [], NOW)[0]["kind"] == "matched"
+
+
+@pytest.mark.parametrize("summary", [
+    "", "Police said 31 other passengers were injured.",
+    "Later details emerged. The accident killed 12 people and injured 31 others.",
+    "The accident killed 11 people and injured 31 others.",
+    "The accident killed 12 people and wounded 30 others.",
+    "The attack killed 12 people and wounded 31 others.",
+    "The accident killed 12 people and wounded 31 others in Dubai.",
+    "The accident killed 12 people and wounded 31 others when two cars hit a van.",
+    "The accident killed 12 people and wounded 31,000 others.",
+    "The accident killed 12 people and wounded 31 others, a figure authorities denied.",
+])
+def test_short_crash_needs_same_tally_in_publisher_first_sentence(summary):
+    short = dict(SHORT, summary=summary, why=SHORT["summary"], snippet=SHORT["summary"])
+    [group] = link_incidents([short, GULF, BBC], [], NOW)
+    assert set(group["keys"]) == {"gulf", "bbc"}
+
+
+@pytest.mark.parametrize("changes", [
+    dict(title="Dubai road accident kills 12"),
+    dict(title="Sharjah crash kills 12"),
+    dict(title="Sharjah road accident kills 11"),
+    dict(title="Sharjah road accident kills 12, injures 30"),
+    dict(title="Sharjah car accident kills 12"),
+    dict(title="Sharjah road accident on Creek Road kills 12"),
+    dict(t=(NOW-timedelta(hours=14)).isoformat()),
+])
+def test_mixed_crash_rejects_conflicting_or_incomplete_headlines(changes):
+    assert not link_incidents([ARAB, dict(SHORT, **changes)], [], NOW)
+
+
+def test_no_small_toll_no_transitive_crash_links_and_no_peer_conflicts():
+    anchor = crash_row("a", "Sharjah truck-bus collision kills 3, injures 31", 123)
+    other = crash_row("b", "Sharjah road accident kills 3, injures 31", 142)
+    assert not link_incidents([anchor, other], [], NOW)
+    # The generic report must not bridge two distinct crashes with the same toll.
+    from itertools import permutations
+    alternate = crash_row("alt", "Sharjah car-van collision kills 12, injures 31", 580)
+    for rows in permutations([ARAB, alternate, SHORT]):
+        assert not link_incidents(rows, [], NOW)
+    # Each partial agrees with the full lead yet they conflict with each other.
+    monday = dict(BBC, title=BBC["title"] + " on Monday")
+    sunday = dict(SHORT, title=SHORT["title"] + " on Sunday")
+    [group] = link_incidents([sunday, ARAB, monday], [], NOW)
+    assert set(group["keys"]) == {"arab", "bbc"}
+    [group] = link_incidents([GULF, dict(BBC, t=NOW.isoformat()),
+                              dict(SHORT, t=(NOW-timedelta(hours=13)).isoformat())], [], NOW)
+    assert set(group["keys"]) == {"gulf", "bbc"}
