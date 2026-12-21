@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-21T17:15:46Z",
+ "generated": "2026-12-21T17:30:43Z",
  "alerts": [
+  {
+   "key": "dd5969e2b0",
+   "eventId": "dd5969e2b0",
+   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Facilities",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Al Jazeera English"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T08:24:17Z",
+   "updated": "2026-12-21T17:28:48Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
+  },
   {
    "key": "7c0519025f",
    "eventId": "7c0519025f",
@@ -59,7 +92,7 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T07:04:00Z",
-   "updated": "2026-12-21T16:48:13Z",
+   "updated": "2026-12-21T16:47:53Z",
    "url": "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
   },
   {
@@ -198,17 +231,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 15,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "The National"
     ],
-    "outlets": 15,
+    "outlets": 14,
     "origins": 1,
-    "independentCount": 15,
-    "label": "Confirmed by 15 newsrooms"
+    "independentCount": 14,
+    "label": "Confirmed by 14 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -590,9 +623,9 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
   },
   {
-   "key": "85a508ee4b",
+   "key": "01ee8a2674",
    "eventId": "f44a5b4198",
-   "title": "Two Vessels Struck By Projectiles In Strait Of Hormuz",
+   "title": "Two Vessels Struck, Set Ablaze in Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -603,24 +636,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "Kurdistan24"
     ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-21T03:03:56Z",
+   "first": "2026-12-21T05:24:00Z",
    "updated": "2026-12-21T11:50:30Z",
-   "url": "https://gcaptain.com/two-vessels-struck-by-projectiles-in-strait-of-hormuz/"
+   "url": "https://english.aawsat.com/node/5355194"
   },
   {
    "key": "372188cbf7",
@@ -809,40 +842,8 @@
    "url": "https://www.egyptindependent.com/car-blast-kills-two-near-tehran-in-targeted-assassination-iranian-media-say/"
   },
   {
-   "key": "dd5969e2b0",
-   "eventId": "dd5969e2b0",
-   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Facilities",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T08:24:17Z",
-   "updated": "2026-12-21T08:47:03Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
-  },
-  {
-   "key": "de89be087c",
-   "eventId": "de89be087c",
+   "key": "4a3aba6ab6",
+   "eventId": "4a3aba6ab6",
    "title": "Two more ships attacked in Hormuz as Iran remains defiant",
    "theatre": "hormuz",
    "tag": "Shipping",
@@ -853,21 +854,21 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-21T02:30:02Z",
+   "first": "2026-12-21T08:37:50Z",
    "updated": "2026-12-21T08:37:50Z",
    "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
   },
