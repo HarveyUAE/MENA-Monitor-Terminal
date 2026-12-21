@@ -32,7 +32,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.clock.setFixedTime(new Date(+new Date(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor();
-    check(await page.locator('#gulf60 a[href="#wires"]').isVisible(), name + ' direct News entry');
+    check(await page.locator('#gulf60 a[href="#wires?triage=all"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
     check(await page.locator('#todayMapKey').evaluateAll(els => els.length === 1 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key fits');
     if (mobile) {

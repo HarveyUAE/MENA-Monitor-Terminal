@@ -13,6 +13,13 @@ try{
     page.on('pageerror',error=>errors.push(error.message));
     await throttle(page);
     await routeNewsFixtures(page,base); // committed fixtures and a pinned clock, so facets and counts do not move with the day's data
+    await page.goto(new URL('#overview',base).href);
+    await page.locator('#gulf60').getByRole('link',{name:/All news/}).click();
+    await page.waitForSelector('#feed .sc');
+    assert.equal(await page.getAttribute('[data-triage=all]','aria-pressed'),'true');
+    const allMena=page.locator('#wireRegions [data-region=all]');
+    assert.match(await allMena.locator('.rail-unread').getAttribute('title'),/unread Signal/);
+    assert.match(await allMena.locator('b').getAttribute('title'),/reports/);
     await page.goto(new URL('#wires',base).href);
     await page.waitForSelector('#feed .sc');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(width));
