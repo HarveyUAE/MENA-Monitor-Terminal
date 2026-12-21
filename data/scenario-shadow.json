@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-21T06:06:09Z",
+ "generatedAt": "2026-12-21T15:58:35Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,74 +25,74 @@
    "cases": {
     "base": {
      "prob": 46,
-     "note": "Gulf News and UKMTO report the US naval blockade continues with 174 commercial vessels redirected and 122 permitted on humanitarian grounds, while intermittent attacks on tankers in the Strait of Hormuz persist.",
+     "note": "UKMTO and WSJ report continued tanker strikes, while Bloomberg notes a Saudi port was attacked. The Jerusalem Post reports Iran's oil exports remain crippled by the US naval blockade.",
      "refs": [
       {
-       "title": "UKMTO #257 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#d7bf1f76-893b-48da-a2a3-91cb46833e9f",
+       "title": "UKMTO #258 · Attack · Gulf of Oman",
+       "url": "https://www.ukmto.org/recent-incidents#91df3430-d43c-478d-a47f-0b96bfdca531",
        "publisher": "UKMTO",
-       "publishedAt": "2026-12-21T00:38:53Z",
+       "publishedAt": "2026-12-21T11:43:03Z",
        "grade": "A2"
       },
       {
-       "title": "174 ships turned back: US tightens naval blockade on Iran as USS Levin patrols Arabian Sea",
-       "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-21T03:05:29Z",
-       "grade": "B3"
+       "title": "Stocks Rise on Year-End Rally Hopes; Senate Passes AI Chip Export Controls; Saudi Port Attacked",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-21/bloomberg-brief-12-21-2026-video",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-21T12:46:02Z",
+       "grade": "B2"
       },
       {
-       "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
-       "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-21T02:29:55Z",
+       "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping",
+       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5",
+       "publisher": "The Wall Street Journal (via Google News)",
+       "publishedAt": "2026-12-21T09:52:32Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 38,
-     "note": "UKMTO and Gulf News report tanker strikes in the Strait of Hormuz, and Khaleej Times reports a Houthi attack on a Saudi port pier, but no multi-day US bombing campaign or major Iranian strike on GCC territory has occurred.",
+     "note": "Iran's army claims it can hit US targets outside West Asia, per The Jerusalem Post, amid stepped-up shipping attacks reported by WSJ and UKMTO, though multi-day strike campaigns remain absent.",
      "refs": [
       {
-       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-21T03:22:07Z",
-       "grade": "B3"
-      },
-      {
-       "title": "UKMTO #257 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents#d7bf1f76-893b-48da-a2a3-91cb46833e9f",
+       "title": "UKMTO #258 · Attack · Gulf of Oman",
+       "url": "https://www.ukmto.org/recent-incidents#91df3430-d43c-478d-a47f-0b96bfdca531",
        "publisher": "UKMTO",
-       "publishedAt": "2026-12-21T00:38:53Z",
+       "publishedAt": "2026-12-21T11:43:03Z",
        "grade": "A2"
       },
       {
-       "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
-       "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-21T02:29:55Z",
+       "title": "Stocks Rise on Year-End Rally Hopes; Senate Passes AI Chip Export Controls; Saudi Port Attacked",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-21/bloomberg-brief-12-21-2026-video",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-21T12:46:02Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Iran's army can strike US interests beyond Middle East, Iranian army spokesperson claims",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-918896",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-21T14:43:36Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "Gulf News reports US forces continue actively enforcing the naval blockade, with no diplomatic movement or framework agreement to restore normal commercial transit through the Strait of Hormuz.",
+     "note": "The Jerusalem Post reports Trump claims Iran is desperate for a deal, but the US naval blockade continues and no formal talks or framework have been agreed.",
      "refs": [
       {
-       "title": "174 ships turned back: US tightens naval blockade on Iran as USS Levin patrols Arabian Sea",
-       "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-21T03:05:29Z",
+       "title": "Trump says Iran 'desperate for deal,' accuses Democrats of undermining US pressure on regime",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-918903",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-21T15:35:11Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
-       "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-21T02:29:55Z",
+       "title": "Tehran announces third government shutdown this month as Iran struggles to conserve fuel",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-918840",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-21T09:50:32Z",
        "grade": "B3"
       }
      ]
@@ -121,74 +121,67 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Khaleej Times reported a Houthi strike on a Jazan port pier, Al Jazeera showed coalition interceptions, and Reuters reported a drone strike on a Saudi gas firm, continuing contained attrition.",
+     "note": "Contained strikes continue with an attack on Jazan port killing one person and wounding two, fitting ongoing attrition without a sustained export outage.",
      "refs": [
       {
-       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-21T03:22:07Z",
+       "title": "Attacks on Ships, Facilities Intensify in Mideast",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-21T11:30:56Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Filipino worker killed in Houthi attack on Saudi port of Jazan",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/21/filipino-worker-killed-and-two-others-injured-in-houthi-attack-on-saudi-port-of-jazan/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-21T09:36:00Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-led coalition releases video of Houthi missile interceptions",
-       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-21T02:25:07Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Yemen's Houthis hit Saudi gas company with drone",
-       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
+       "title": "Saudi Arabia says one killed, two wounded in attack on Jazan port",
+       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0Q3Y2cwcGo5cmhMdm1CazBlQ0NWLWFOQkhmUjhWd21wMW04UXFfQkJlWi1QdGtSZ0lZeTdJZG4xNnZLSXVoVFF1SnJzemNaZVNBN1R4ODU5Z0l3SHFuUkhOeUVWX3Z1RHhRTEFUTFpwYW9kLUxSTVljOU5lUUdmS1RqRWJKYWNrMkxCZlA2ZmpuUUpLSGw5N1E4U3h2S1Y2eFE?oc=5",
        "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-20T18:20:37Z",
+       "publishedAt": "2026-12-21T09:16:22Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "",
+     "note": "Attacks on regional maritime and port infrastructure continue, including Jazan port and a tanker hit off Oman, but export crisis thresholds have not been met.",
      "refs": [
       {
-       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-21T03:22:07Z",
-       "grade": "B3"
+       "title": "UKMTO #258 · Attack · Gulf of Oman",
+       "url": "https://www.ukmto.org/recent-incidents#91df3430-d43c-478d-a47f-0b96bfdca531",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-21T11:43:03Z",
+       "grade": "A2"
       },
       {
-       "title": "Latest Oil Market News and Analysis for Dec. 21",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-20/latest-oil-market-news-and-analysis-for-dec-21",
+       "title": "Attacks on Ships, Facilities Intensify in Mideast",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video",
        "publisher": "Bloomberg",
-       "publishedAt": "2026-12-20T23:05:12Z",
+       "publishedAt": "2026-12-21T11:30:56Z",
        "grade": "B2"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Asharq Al-Awsat reported repelled Houthi assaults in Taiz, while new Houthi attacks on Jazan and a gas firm reported by Khaleej Times and Reuters confirm cross-border strikes continue without a truce.",
+     "note": "Ongoing strikes on Saudi infrastructure, including the Jazan port attack, indicate active conflict with no public truce announced.",
      "refs": [
       {
-       "title": "Yemeni Government Forces Repel Houthi Attacks on Taiz",
-       "url": "https://english.aawsat.com/node/5355074",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-21T05:34:04Z",
-       "grade": "B3"
+       "title": "Attacks on Ships, Facilities Intensify in Mideast",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-21T11:30:56Z",
+       "grade": "B2"
       },
       {
-       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
-       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
-       "publisher": "Khaleej Times",
-       "publishedAt": "2026-12-21T03:22:07Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Yemen's Houthis hit Saudi gas company with drone",
-       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
+       "title": "Saudi Arabia says one killed, two wounded in attack on Jazan port",
+       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0Q3Y2cwcGo5cmhMdm1CazBlQ0NWLWFOQkhmUjhWd21wMW04UXFfQkJlWi1QdGtSZ0lZeTdJZG4xNnZLSXVoVFF1SnJzemNaZVNBN1R4ODU5Z0l3SHFuUkhOeUVWX3Z1RHhRTEFUTFpwYW9kLUxSTVljOU5lUUdmS1RqRWJKYWNrMkxCZlA2ZmpuUUpLSGw5N1E4U3h2S1Y2eFE?oc=5",
        "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-20T18:20:37Z",
+       "publishedAt": "2026-12-21T09:16:22Z",
        "grade": "B3"
       }
      ]
