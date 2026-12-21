@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-21T12:45:52Z",
+ "generated": "2026-12-21T13:00:55Z",
  "alerts": [
+  {
+   "key": "5271506f93",
+   "eventId": "5271506f93",
+   "title": "Iran formally protests UAE over former official’s remarks",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "AE",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T12:47:22Z",
+   "updated": "2026-12-21T12:47:22Z",
+   "url": "https://en.mehrnews.com/news/250270/Iran-formally-protests-UAE-over-former-official-s-remarks"
+  },
   {
    "key": "72edb9e3b4",
    "eventId": "47c4215061",
@@ -32,6 +63,39 @@
    "first": "2026-12-20T17:21:00Z",
    "updated": "2026-12-21T12:47:21Z",
    "url": "https://english.aawsat.com/node/5354934"
+  },
+  {
+   "key": "31721115ea",
+   "eventId": "31721115ea",
+   "title": "IRGC says ‘multifaceted’ operation underway to break US naval blockade",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Rudaw"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IRGC",
+    "independentCount": 2,
+    "label": "Attributed to IRGC, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T00:00:00Z",
+   "updated": "2026-12-21T12:45:08Z",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPckpzSVZIcWhIWVZaRU8tOVhvc05tXzk1cUtrUVFhQVJ4V0RDT01HQmJIX0tGRzJkWDM5blV5Yjl4SldGRXMzQWhsOUhZQWI2WFBkZklJc0xpRlhlOWx2TlAtcHAtc2JCLTVYMkpFZWNBMEVsd2hNRG5wRG9QbnlXSVRqU0dzM3RYT0ZDV0tQb1drT0UtZmY0WE1JeXltWkFzRzJxYjJ6MlNVR0diN09KN005MkRfWWdLcHNpdFQtWQ?oc=5"
   },
   {
    "key": "1442128360",
@@ -192,8 +256,7 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "US"
+    "PS"
    ],
    "severity": 3,
    "evidence": {
@@ -250,34 +313,6 @@
    "first": "2026-12-20T19:35:46Z",
    "updated": "2026-12-21T12:06:26Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
-  },
-  {
-   "key": "0d6fc5f2a6",
-   "eventId": "0d6fc5f2a6",
-   "title": "Iranian families mark first Yalda without loved ones killed in January protests",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T12:06:26Z",
-   "updated": "2026-12-21T12:06:26Z",
-   "url": "https://www.iranintl.com/en/202612214690"
   },
   {
    "key": "5e03420707",
@@ -408,36 +443,6 @@
    "url": "https://www.newarab.com/news/israeli-blockade-and-bitter-cold-kill-fourth-baby-gaza"
   },
   {
-   "key": "256f78e08d",
-   "eventId": "256f78e08d",
-   "title": "Russia invokes freedom of navigation as Black Sea attacks escalate",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "RU"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Lloyd's List"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T11:24:29Z",
-   "updated": "2026-12-21T11:24:29Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdFZQSmQ2STY4RDFxN3NpZ2dMZnNrdVNraHJhYy1qZTdQVTRvNUhfbWs0OURIaWd5RFJCdkgxU0tHSS1RZWtfanJsdkhWaXZvdmRreTFGYWV2TVlKRWNFcFZ6WmpmMHV4TUo0blNuUXJzYkFDUFJIQnpsT3pieTc4SVRPS2IwU1NQRHlrODZoUEtkS3Z5ODgwaWRNa0Q0ZDJhVnhNUFNn?oc=5"
-  },
-  {
    "key": "8d009496d4",
    "eventId": "8d009496d4",
    "title": "Iran Airs Images of IRGC Mine-Laying as U.S. Naval Blockade Continues",
@@ -560,36 +565,68 @@
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NRHlwSjVndUd4V2Ryc1d1WHYwZTFndU1FbXRId0lXME1tYkdYa1RaR29TSW81VlJiLVVpSFF4YVVOVFNSVG5ZY1U4THN5NDFUUnpsOElhNzFZYUMt?oc=5"
   },
   {
-   "key": "631766cf78",
-   "eventId": "3e826ac540",
-   "title": "Iran Local Media Label Explosion Near Tehran as Assassination",
+   "key": "ae8127bc76",
+   "eventId": "ae8127bc76",
+   "title": "Israel suspected in Iranian scientist assassination",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
-    "IL"
+    "IL",
+    "IR"
    ],
    "severity": 5,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "The National"
+     "Al Jazeera English",
+     "The New Arab"
     ],
-    "outlets": 5,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T15:49:29Z",
+   "first": "2026-12-21T04:47:03Z",
    "updated": "2026-12-21T09:04:48Z",
-   "url": "https://english.aawsat.com/node/5354893"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss"
+  },
+  {
+   "key": "a9776e4a4a",
+   "eventId": "a9776e4a4a",
+   "title": "Iran examines assassination claims after car explosion near Tehran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Egypt Independent"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran examines assassination",
+    "independentCount": 2,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T17:32:54Z",
+   "updated": "2026-12-21T08:56:51Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/iran-examines-assassination-claims-after-car-explosion-near-tehran/"
   },
   {
    "key": "4a3aba6ab6",
@@ -783,37 +820,9 @@
    "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
   },
   {
-   "key": "c67fcef2dd",
-   "eventId": "6e162a27e6",
-   "title": "Violating tanker catches fire east of Strait of Hormuz: Iranian Army",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T05:31:24Z",
-   "updated": "2026-12-21T06:42:02Z",
-   "url": "https://en.irna.ir/news/86355674/Violating-tanker-catches-fire-east-of-Strait-of-Hormuz-Iranian"
-  },
-  {
-   "key": "e793639c87",
-   "eventId": "e793639c87",
-   "title": "4 more tankers burned in Strait of Hormuz after hitting mines",
+   "key": "ebb4dd3b88",
+   "eventId": "ebb4dd3b88",
+   "title": "Two violating oil tankers hit mines in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -834,9 +843,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-21T05:52:58Z",
-   "updated": "2026-12-21T05:52:58Z",
-   "url": "https://en.mehrnews.com/news/250256/4-more-tankers-burned-in-Strait-of-Hormuz-Iran-s-Navy"
+   "first": "2026-12-21T06:42:02Z",
+   "updated": "2026-12-21T06:42:02Z",
+   "url": "https://en.mehrnews.com/news/250257/Two-violating-oil-tankers-hit-mines-in-Strait-of-Hormuz"
   },
   {
    "key": "727475e7de",
