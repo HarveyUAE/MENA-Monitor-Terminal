@@ -97,6 +97,22 @@ try {
     assert.equal(await reader.locator(".rd-tl-item").count(),2);
     assert.equal(await reader.locator(".rd-tl-item").first().getAttribute("data-kind"),"first");
     assert.equal(await page.locator("#feed").count(),1, "the list stays behind the reader");
+    // Jump straight to a section without changing history or placing the heading beneath a sticky bar.
+    const storyAddress=page.url();
+    await reader.locator("details.rd-more-detail > summary").click();
+    for(const id of ["rdTlH","rdEvH","rdWhyH","rdCovH","rdRelH","rdBrief"]){
+      await reader.locator(`.rd-jumps [data-rd-jump="${id}"]`).click();
+      const head=await reader.locator("#"+id).boundingBox();
+      const nav=await reader.locator(".rd-jumps").boundingBox();
+      const actions=await reader.locator(".rd-actions").boundingBox();
+      assert(head.y>=nav.y+nav.height-1 && head.y+head.height<=actions.y+1, id+" is visible");
+      assert.equal(page.url(),storyAddress);
+      assert.equal(await page.evaluate(()=>document.activeElement.id),id);
+    }
+    await reader.locator("details.event-more > summary").click();
+    await page.keyboard.press("Escape");
+    assert.equal(await reader.locator("details.event-more").evaluate(el=>el.open),false);
+    assert(await reader.isVisible());
     // Reading order, headline down: what happened, why it matters, evidence, how it developed, who is reporting.
     const order = await reader.locator(".rd-sec-head > :is(h2, h3)").allTextContents();
     assert.deepEqual(order.slice(0,4),["Impact","Evidence","How it developed","Who is reporting"]);

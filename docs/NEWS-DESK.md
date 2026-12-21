@@ -1,0 +1,50 @@
+# News desk review · 21 December 2026
+
+## What readers can do
+
+**Stories** starts with five ranked developments where available. Use **All** to see lower-severity reporting, or **Wire** to sort by the latest matching report. A story still opens with the full set of evidence, even when only one report matched. The reader separates the lead article’s publication time from the latest report in the cluster. Use the arrows to move between stories and Escape to return to the list.
+
+**Coverage** opens the reporting timeline and a theatre-by-topic table for 6, 24 or 72 hours. The table covers the available wire, independent of the current filters. Each report counts once, under its story’s theatre and its own topic. Some reports have no classified topic. A count measures available coverage. An empty cell cannot establish that nothing happened. Select a time bar or table count to open that slice in Wire. Those links carry fixed start and end times in the URL. The underlying archive keeps rolling. The Published filter instead follows a rolling window.
+
+**Feed health** shows the scheduled check separately from the fast check. A feed can respond normally yet provide no qualifying articles. A publisher may have several feeds. Candidate counts precede duplicate removal and final selection. Check the date, recorded exclusions and source failures before interpreting a coverage gap. Searches in News run locally. **Search 7 days** explicitly sends the keywords to the Worker for a broader headline search.
+
+## Findings and measurements
+
+The starting point was [299686f](https://github.com/HarveyUAE/MENA-Monitor-Terminal/tree/299686f), with the full feed checked at 18:30:49 UTC. The scheduled replay combined those published reports with the XML of 11 newly sampled feeds. Existing sources were not all refetched. It used cached publisher links and disabled fresh article retrieval and AI generation. This is a one-edition comparison. Live performance may vary.
+
+| Measure | Published snapshot | Local replay |
+|---|---:|---:|
+| Configured scheduled feeds | 113 | 124 |
+| Retained reports | 580 | 576 |
+| Direct publisher names | 57 | 65 |
+| All publisher names, Google relay suffix removed | 91 | 97 |
+| Maghreb reports | 6 | 12 |
+| Events carrying evidence and impact | 60 | 160 |
+| Reports with event IDs | 203 | 334 |
+| Theatres represented by indexed events | 9 | 15 |
+| Indexed events with primary records | 0 | 20 |
+
+The replay introduced 26 URLs. Boundaries between Jeddah and Jazan strikes, and between Saudi and Yemeni port targets, now prevent two observed false joins. Court proceedings over a historical blast no longer trigger a fresh military alert. Road casualties are distinguished from attacks.
+
+The [deployed Worker](https://mena-desk.mena-terminal.workers.dev/health) reported revision 86f18b47, matching [deployment 50851097145](https://github.com/HarveyUAE/MENA-Monitor-Terminal/actions/runs/50851097145). Its 18:42 UTC edition reported 28 direct sources, two quiet and two failed, with 248 headlines. Arab News and The New Arab returned 403 in the sample. The separate Worker replay used the same publisher responses for both selectors. Publisher names rose from 37 to 47 in the 250-row edition. Searchable URLs in the edition rose from 250 to 541. The Worker list grows from 32 feeds to 39. Direct and scheduled catalogs overlap.
+
+The repository declares one Worker with a shared NewsWire Durable Object. The three-minute cron and 15-minute headline dispatch were operating. Public checks cannot show private account-wide inventory, cost or logs. Separate aircraft endpoints returned 502 and the optional fire and internet-outage layers were unconfigured during the check. These are outside News ingestion.
+
+## Comparison and remaining gaps
+
+* The [fixed publisher replay](https://github.com/HarveyUAE/MENA-Monitor-Terminal/actions/runs/50841545925) reached 13 panel feeds. Seven of the 20 selected URLs appeared in the published MENA feed. A three-run comparison should track both URL overlap and human-checked event matches. A different publisher may cover the same event.
+* [World Monitor](https://www.worldmonitor.app/docs/data-sources/news-and-feed-aggregation.md) separates direct collection, digest caching and unverified leads. Its [regional catalog](https://raw.githubusercontent.com/koala73/worldmonitor/main/scripts/shared/news-catalog.json) includes Arabic, French, Turkish and Persian feeds. The terminal retains its English publication rule. A future translation pilot should keep original text, source link, timestamp and language together, measure errors with bilingual review, and exclude translations from independent corroboration.
+* [GDELT](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) links volume changes to supporting reporting and separates source geography from subject geography. The new heatmap uses event location, with no claim about publisher nationality. [Ground News](https://ground.news/blindspot) highlights uneven coverage. The reader compares attributed headlines and reporting origins without assigning political labels.
+* The seven-day evidence-quality record for 14–20 December met the eight-of-ten target in only 24 of 672 readings. A primary record or a machine-written note cannot substitute for an approved claim or eligible excerpt. Continue tracking this separately from feed reach and publisher count. The replay does not establish a higher reviewed-evidence rate.
+
+## From publisher to downstream use
+
+1. The Worker reads a fast subset. The scheduled job runs the more complete collection, applies holds, publication windows, language and relevance rules, then prefers direct publisher links over duplicate distribution. Feed diagnostics retain exclusions and latest publication times where available.
+2. The collector groups incident reports and computes severity and reporting origins. It keeps the original top 60 ranking slots, then reserves evidence capacity for quieter theatres, topics, primary sources and multi-report clusters up to 160. Single-source stories can remain on Wire below the Signal threshold.
+3. Story notes use up to four source records, including the lead and latest. The model sees bounded text. A revision binds the exact inputs and references. Changed inputs invalidate the draft. A hold or retained stale edition suppresses notes. The model can fill classification gaps but cannot establish corroboration. The existing budget is two batches of eight per scheduled run. Rebuilding 160 notes would require at least ten runs if every draft succeeded and nothing changed.
+4. The reader shows source evidence, related developments and links to the corresponding markets, countries or scenarios. Shared entities represent associations. They do not prove causality. The browser only displays supported AI drafts and keeps the dated input links. **Brief me** sends at most five visible leads to the existing API when selection is needed. It accepts only valid row IDs and falls back to list order. Displayed headlines and excerpts come from the source rows.
+5. The Worker retains eligible headline history for seven days independently of the 250-row display cap. Older missing editions are not backfilled. Held and stale snapshots cannot seed new search entries. Live health, the next published feed and the benchmark workflow must be checked after release.
+
+## Release checks
+
+The existing main-branch workflows deploy the Worker, verify the revision, and publish the next snapshots. No new infrastructure or keys are required. Check the next two editions for fresh timestamps, direct and contributing feed counts, per-feed errors, search results and valid AI references. Compare the next scheduled panel runs with the same publisher set. Keep differences in source mix separate from any change in independent corroboration.

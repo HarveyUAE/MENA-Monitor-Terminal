@@ -8,7 +8,7 @@ import {recordEdition,searchHistory} from "./history.js";
 //   /adsb/point/:lat/:lon/:nm     aircraft in a circle; lat/lon rounded to 0.1 degree, nm to 50 (50..250), cached 5 min
 //   /firms                        NASA FIRMS VIIRS fire detections over MENA, last 24 h, GeoJSON, cached 30 min
 //   /outages                      Cloudflare Radar internet outages in MENA, last 7 days, cached 15 min
-//   /wire                         live MENA headlines from ~30 fast feeds, refreshed at most every 2.5 min
+//   /wire                         live MENA headlines from 39 fast feeds, refreshed at most every 2.5 min
 //   POST /ask                     Ask the desk: structured input from the page, answered by Gemini under a server-side prompt, streamed
 // Cron: dispatches the repository's refresh workflows, because GitHub's own scheduler skips many runs.
 //
@@ -69,7 +69,9 @@ export default {
         const stub = env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
         const res = await stub.fetch("https://wire.internal/search?q=" + encodeURIComponent(query));
         if (!res.ok) return json({error:"History unavailable"},cors,0,503);
-        return json(applyHolds(await res.json(),env),cors,0);
+        const history = await res.json();
+        try { return json(applyHolds(history,env),cors,0); }
+        catch { return json({error:"holds misconfigured"},cors,0,503); }
       }
       if (path === "/wire" && request.method === "GET") {
         let data;
@@ -451,7 +453,7 @@ export function applyHolds(data, env) {
 const G = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=";
 // Every entry is a direct publisher feed. The Google News queries were removed: they sat at the end of the queue
 // and timed out against WIRE_DEADLINE_MS. Google News headlines still reach the live wire through
-// fullWireGoogleHeadlines(), which reads the scheduled wire. Wire-like feeds come first, analysis feeds last.
+// fullWireBackup(), which reads the scheduled wire. Wire-like feeds come first, analysis feeds last.
 export const WIRE_FEEDS = [
   ["BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"],
   ["Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2", "Bloomberg Politics"],
@@ -478,6 +480,14 @@ export const WIRE_FEEDS = [
   ["gCaptain", "https://gcaptain.com/feed/", "business", "B3"],
   ["Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"],
   ["Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"],
+  // Local desks. Preserve the scheduled collector's source labels and grades.
+  ["Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"],
+  ["Kurdistan24", "https://www.kurdistan24.net/en/rss.xml", "regional", "C3"],
+  ["Naharnet", "https://www.naharnet.com/tags/lebanon/en/feed.atom", "regional", "C3"],
+  ["Saudi Gazette", "https://saudigazette.com.sa/rssFeed/74", "regional", "C3"],
+  ["Libya Herald", "https://libyaherald.com/feed/", "regional", "C3"],
+  ["Hurriyet Daily News", "https://www.hurriyetdailynews.com/rss/news", "regional", "C3"],
+  ["Enab Baladi", "https://english.enabbaladi.net/feed/", "regional", "C3"],
   // Verified English, publisher-operated analysis feeds.  Keep these aligned with
   // scripts/fetch_feeds.py so the live wire does not lose the scheduled wire's coverage.
   ["ECFR", "https://ecfr.eu/feed/", "analysis", "B3"],
@@ -520,8 +530,8 @@ const EXCEPTION = new RegExp(String.raw`\b(new (?:federal )?law|federal law|decr
 const STATE_ANCHOR = new RegExp(String.raw`\b(UNRWA|UNIFIL|Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Bab el-Mandeb|Bab al-Mandab|Saudi\w*|UAE|Emirat\w*|Qatar\w*|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|countries|markets|stocks|bourses|banks|economies|Arab|allies|airlines|shipping|oil|exports|of Oman|of Aden)|Arabian Gulf|Persian Gulf|Egypt\w*|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Kurd\w*|Turkey|Turkish|T[uü]rkiye|Libya\w*|Sudan\w*|Jordan\w*|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Middle East|Mideast|MENA|Arab League|OPEC|Aramco|ADNOC|QatarEnergy|PIF|Mubadala|ADIA|ADQ|QIA|ADGM|DIFC|DFSA|FSRA|CBUAE|SAMA|Hamas|IRGC|CENTCOM|UKMTO|Netanyahu|Eisenkot|Erdo[gğ]an|Araghchi|Khamenei|Pezeshkian|Sharaa|Aoun|Sisi|Haftar|Fujairah|Ras Laffan|Musandam|Jebel Ali)\b`, "i");
 const CITY_ANCHOR = new RegExp(String.raw`\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b`, "i");
 const GLOBAL_ENERGY = new RegExp(String.raw`\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b`, "i");
-const STRONG = new RegExp(String.raw`\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b`, "i");
-const MEDIUM = new RegExp(String.raw`\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:field|output|exports|shortage|supply)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b`, "i");
+const STRONG = new RegExp(String.raw`\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|kidnap\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b`, "i");
+const MEDIUM = new RegExp(String.raw`\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:fields?|output|exports?|imports?|shortage|supply|transit|flows?)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b`, "i");
 const CONFLICT_ACTOR = new RegExp(String.raw`\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Eisenkot|Araghchi|Khamenei|Pezeshkian|Sharaa)\b`, "i");
 const LOCAL_MARKET = new RegExp(String.raw`\b(ADX|DFM|Tadawul|QSE|Boursa|EGX|Abu Dhabi Securities Exchange|Dubai Financial Market|stock (?:market|exchange)|exchange|IPO\w*|listings?|ETFs?|24-hour trading|foreign investors?|investment inflows|borrowing costs|interest rates?|VAT|corporate tax|income tax|excise|customs|Jebel Ali|Khalifa Port|Cepas?|trade agreements?|new law|federal law|decree|regulat\w*|rules for|licen[cs]\w*|bankruptcy|DFSA|FSRA|SCA\b|CBUAE|central bank|airspace|flights? (?:resume|suspend\w*|cancel\w*|divert\w*)|resumes? .{0,30}flights|GPS jamming|civil defence|residents need to know)\b`, "i");
 const TRANSMISSION = new RegExp(String.raw`\b(rate (?:hike|cut)s?|interest rates?|central bank|ECB|Fed\b|inflation|bond yields?|oil|crude|LNG|gas prices?|freight|shipping|tankers?|sanctions?|insurance premiums?|war-risk)\b`, "i");
@@ -540,7 +550,7 @@ const SUPERVISORY_ACTION = /\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforc
 const ROUTINE_COMPLIANCE = /\b(?:AML|CFT|KYC|anti[- ]money laundering|money laundering|terrorist financing|know your customer|FATF|MENAFATF|financial crime|compliance (?:officers?|failures?|requirements?|updates?)|capital requirements?|jurisdiction clause|investment fraud|Ponzi scheme\w*)\b/i;
 const DISCIPLINARY_ACTION = /\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement action|revok\w*|suspend\w*)\b/i;
 const ECONOMIC_STATECRAFT = /\b(?:OFAC|OFSI|(?:US|U\.S\.|UK|U\.K\.|UN|EU)\s+(?:economic\s+)?sanctions|export controls?|asset freez\w*|shadow (?:fleet|banking)|sanctions evasion)\b/i;
-const STRATEGIC_ECONOMICS = /\b(?:capital (?:controls?|flows?)|cross[- ]border (?:capital|payments?|settlement|investment|trade)|foreign (?:direct investment|ownership|investment access)|market access|trade agreement|interest rates?|(?:policy|benchmark|key) rates?|free zones?.{0,85}(?:mainland|onshore)|(?:DIFC|ADGM|financial firms).{0,85}(?:operate|business|settle).{0,45}(?:mainland|onshore|dirham))\b/i;
+const STRATEGIC_ECONOMICS = /\b(?:(?:caps?|limits?|restricts?) cash (?:transactions|payments)|capital (?:controls?|flows?)|cross[- ]border (?:capital|payments?|settlement|investment|trade)|foreign (?:direct investment|ownership|investment access)|market access|trade agreement|interest rates?|(?:policy|benchmark|key) rates?|free zones?.{0,85}(?:mainland|onshore)|(?:DIFC|ADGM|financial firms).{0,85}(?:operate|business|settle).{0,45}(?:mainland|onshore|dirham))\b/i;
 
 function editorialKeep(title, source) {
   const supervisorySource = FINANCIAL_SUPERVISOR.test(source);
@@ -555,7 +565,7 @@ const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["reds
   ["opec", /\b(OPEC\+?|Brent|oil price|crude price)\b/gi], ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
   ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL)\b/gi],
   ["syria", /\b(Syria\w*|Damascus|Aleppo|Idlib)\b/gi], ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
-  ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara)\b/gi],
+  ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara)\b/gi],
   ["horn", /\b(Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti)\b/gi], ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar)\b/gi],
   ["nile", /\b(Egypt\w*|Cairo|Nile|GERD)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
   // A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
@@ -694,13 +704,23 @@ function wireSummary(entry, limit=300) {
   return decode(entry.desc).slice(0, limit);
 }
 
+// Mirror judicial_followup() in the scheduled collector. An arrest over
+// an old blast is a legal update. A new strike followed by arrests is not.
+const LEGAL_ACTION = /\b(?:indict\w*|arrests?|arrested|detained|warrants?|legal action|charged|sentenc\w*|convict\w*|trial|verdict|prosecution)\b/i;
+const PRIOR_INCIDENT = /\b(?:over|for|in|into|to|after|of|from|following)\b.{0,65}\b(?:blasts?|explosions?|attacks?|bombings?|assassination|massacre)\b|\b(?:19|20)\d{2}\b.{0,35}\b(?:blasts?|explosions?|attacks?|bombings?|assassination|massacre)\b|\b(?:blast|explosion|attack|bombing|assassination|massacre) (?:indictment|trial|verdict|case)\b/i;
+function judicialFollowup(title) {
+  const legal = LEGAL_ACTION.exec(title);
+  if (!legal || /\b(?:kills?|wounds?|strikes?|hits?|attacks?)\b/i.test(title.slice(0,legal.index))) return false;
+  return PRIOR_INCIDENT.test(title) || /\barrest warrants?\b/i.test(title);
+}
+
 export function wireItems(feed, entries, now = Date.now()) {
   const [name, url, label = "aggregator", grade = null] = feed;
   const open = name === "GN" && !url.includes("site:");
   const rows = [];
   for (const e of entries.slice(0, 60)) {
     const t = Date.parse(e.date);
-    if (!t || t > now + 5 * 60e3 || now - t > 24 * 36e5 || !/^https:\/\//.test(e.link)) continue;
+    if (!t || t > now + 5 * 60e3 || now - t > 24 * 36e5 || !canonicalUrl(e.link)) continue;
     let title = e.title.slice(0, 300), source = name, gr = grade, lab = label;
     if (name === "GN") {
       const raw = e.source || (title.includes(" - ") ? title.split(" - ").pop() : "");
@@ -712,10 +732,13 @@ export function wireItems(feed, entries, now = Date.now()) {
     const summary = name === "GN" ? "" : wireSummary(e);
     const snippet = name === "GN" || !e.snippet ? "" : wireSummary({...e,desc:e.snippet},400);
     if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || wireNoise(title, lab) || !relevanceKeep(title, source, e.link, summary)) continue;
-    const tag = classify(title, TAGS, "Other");
+    const proceedings = judicialFollowup(title);
+    const collision = /\b(?:(?:bus|truck|lorry|vehicle|road|traffic|highway) (?:collision|crash|accident)|(?:lorry|bus|truck) (?:hits|collides with) (?:a )?(?:bus|truck|lorry))\b/i.test(title) &&
+      !/\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush)\w*\b/i.test(title);
+    const tag = proceedings ? "Politics" : collision ? "Humanitarian" : infrastructureDecision(title) ? "Markets" : classify(title, TAGS, "Other");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
       url: e.link, theatre: classifyTheatre(title, summary), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
-      summary, ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
+      summary, ...(proceedings && {severity:2}), ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
   }
   return rows;
 }
@@ -825,23 +848,19 @@ async function reuseGoogleFeeds(feeds, results, ctx) {
 
 // Same 12-digit URL lookup as the scheduled collector's feed_key. This
 // identifies a specific feed even when an outlet has several sections.
-async function scheduledRows(feed, failed, now) {
+async function scheduledRows(health, items, failed, now) {
   const recovered = [];
-  if (!feed.health || feed.curatedOnly || feed.coverage?.servedStale) return recovered;
+  if (!health) return recovered;
   for (const [name,url] of failed) {
     const bytes = await crypto.subtle.digest("SHA-1",new TextEncoder().encode(url));
     const key = Array.from(new Uint8Array(bytes,0,6),v=>v.toString(16).padStart(2,"0")).join("");
-    const h = feed.health[key], age = now - Date.parse(h?.lastOk);
+    const h = health[key], age = now - Date.parse(h?.lastOk);
     if (h?.name!==name || h.fails || !(age>=-60000 && age<=1800000)) continue;
     const host = new URL(url).hostname.replace(/^(?:www|feeds?)\./,"");
-    for (const row of feed.items) {
-      if (row.source!==name || !row.title || !row.url || !row.t) continue;
-      const age = now-Date.parse(row.publishedAt || row.t);
-      if (!(age>=-300000 && age<86400000)) continue;
-      let link;
-      try { link=new URL(row.url); } catch { continue; }
-      if (link.protocol!=="https:" || link.username || link.password ||
-          (link.hostname!==host && !link.hostname.endsWith("."+host))) continue;
+    for (const row of items) {
+      if (row.source!==name) continue;
+      const link = new URL(row.url);
+      if (link.hostname!==host && !link.hostname.endsWith("."+host)) continue;
       recovered.push({...row, delivery:"scheduled", collectedAt:h.lastOk});
     }
   }
@@ -857,18 +876,25 @@ async function fullWireBackup(failed, includeGoogle, now = Date.now()) {
     }
     const feed = await response.json();
     const age = now - Date.parse(feed.lastSuccessfulCheck);
-    if (!(age >= -60e3 && age <= 30 * 60e3) || !Array.isArray(feed.items)) return null;
-    const direct = await scheduledRows(feed, failed, now);
-    const rows = feed.items.filter(item => {
-      if (!includeGoogle) return false;
-      const match = item.source?.match(/^(.+) \(via Google News\)$/);
+    if (!(age >= -60e3 && age <= 30 * 60e3) || !Array.isArray(feed.items) ||
+        feed.curatedOnly || feed.coverage?.servedStale) return null;
+    // Search includes scheduled-only publishers beyond the 60-row Google
+    // supplement. The larger history never raises live source counts.
+    const recent = t => {
+      const age = now - Date.parse(t);
+      return typeof t === "string" && age >= -5 * 60e3 && age < 24 * 36e5;
+    };
+    const history = feed.items.filter(item => recent(item?.t) && recent(item.publishedAt || item.t) &&
+      typeof item.title === "string" && item.title && typeof item.source === "string" &&
+      item.source && typeof item.url === "string" && canonicalUrl(item.url) &&
+      !item.cachedAt && !item.contentOnly && !NON_ENGLISH_SCRIPT.test(item.title));
+    const direct = await scheduledRows(feed.health, history, failed, now);
+    const rows = includeGoogle ? history.filter(item => {
+      const match = item.source.match(/^(.+) \(via Google News\)$/);
       const base = match && (ALIAS[match[1]] || match[1]);
-      const publishedAge = now - Date.parse(item.publishedAt || item.t);
-      return base && TRUSTED.has(base) && typeof item.title === "string" && item.title &&
-        publishedAge >= -5 * 60e3 && publishedAge <= 24 * 36e5 &&
-        /^https:\/\/news\.google\.com\//.test(item.url);
-    }).slice(0, 60);
-    return rows.length || direct.length ? {rows, direct, collectedAt: feed.lastSuccessfulCheck} : null;
+      return base && TRUSTED.has(base) && /^https:\/\/news\.google\.com\//.test(item.url);
+    }).slice(0, 60) : [];
+    return {rows, direct, history, collectedAt: feed.lastSuccessfulCheck};
   } catch {
     return null;
   }
@@ -886,6 +912,26 @@ export function mergeWireRows(batches) {
     items.push(row);
   }
   return items;
+}
+
+// Input sorted newest first. A syndicated copy under the same publisher
+// name receives no extra slot. Keep the final list in chronological order.
+export function selectEdition(items, limit = 250) {
+  if (items.length <= limit) return items;
+  const publishers = new Set(), keep = new Set();
+  for (const item of items) {
+    const source = item.source.replace(/ \(via Google News\)$/, "");
+    if (!publishers.has(source)) {
+      publishers.add(source);
+      keep.add(item);
+      if (keep.size === limit) break;
+    }
+  }
+  for (const item of items) {
+    if (keep.size === limit) break;
+    keep.add(item);
+  }
+  return items.filter(item => keep.has(item));
 }
 
 export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
@@ -955,10 +1001,16 @@ export async function buildWire(feeds = WIRE_FEEDS, ctx, shared) {
       reason: result.failure, attempted: !result.skipped,
       ...(result.retryAt && {retryAt: result.retryAt}), ...(result.cachedAt && {cachedAt: result.cachedAt})}];
   });
-  const visible = items.slice(0,250);
+  // A burst at a large desk should not evict the only update from a smaller
+  // publisher. Reserve one per newsroom and fill remaining slots by recency.
+  const visible = selectEdition(items);
+  // Keep uncapped history ephemeral. Only archive once the edition commits.
+  if (shared) shared.history = [...(backup?.history || []), ...items];
   const recovered = visible.filter(row=>row.delivery==="scheduled");
   return {generatedAt: new Date(Date.now()).toISOString(), sources: {configured: feeds.length,
     attempted: results.filter(r => !r.skipped).length, reachable: results.filter(r => r.rows).length,
+    contributingFeeds: results.filter(r => r.rows?.length).length,
+    eligible:items.length, omitted:items.length-visible.length,
     scheduledReports:recovered.length, scheduledPublishers:[...new Set(recovered.map(r=>r.source))],
     quiet:results.filter(r=>r.quiet).length,
     unchanged: results.filter(r => r.unchanged).length,
@@ -978,8 +1030,8 @@ async function newsHealth(env) {
   // /read. Never include an edition (or held articles) in health output.
   const data=await res.json();
   if (!["warming","current","stale","degraded"].includes(data?.status)) return {status:"warming"};
-  const {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports}=data;
-  return {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports};
+  const {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports,contributingFeeds,omitted}=data;
+  return {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports,contributingFeeds,omitted};
 }
 
 async function sharedWire(env, refresh = false) {
@@ -1043,7 +1095,7 @@ export class NewsWire {
     await this.state.storage.put(record);
     this.snapshot = next;
     if (accepted === candidate && this.state.storage.sql) {
-      this.archive(accepted);
+      this.archive({generatedAt:accepted.generatedAt, items:batch.history});
     }
   }
 
@@ -1063,10 +1115,11 @@ export class NewsWire {
       const age=healthyAt ? Math.floor((Date.now()-healthyAt)/1000) : null;
       const s=accepted?.sources;
       return Response.json({
-        status:age===null?(attemptedAt?"degraded":"warming"):age>=540?"stale":!lastAttemptAccepted?"degraded":"current",
+        status:age===null?(attemptedAt?"degraded":"warming"):age>=540?"stale":!lastAttemptAccepted||healthyAt!==attemptedAt?"degraded":"current",
         healthyAgeSeconds:age, lastAttempt:attemptedAt?new Date(attemptedAt).toISOString():null,
         editionAt:accepted?.generatedAt || null, sequence:sequence||0,
         reports:accepted?.count||0, configured:s?.configured||0, direct:s?.reachable||0,
+        contributingFeeds:s?.contributingFeeds, omitted:s?.omitted,
         quiet:s?.quiet||0, failed:s?.failures?.length||0, scheduledReports:s?.scheduledReports||0
       });
     }

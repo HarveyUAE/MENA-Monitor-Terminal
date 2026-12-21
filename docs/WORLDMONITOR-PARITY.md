@@ -26,19 +26,15 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 
 ## Refresh cadence (checked 21 December 2026)
 
-worldmonitor.app's documentation says it polls each feed every 5 minutes (2 minutes for breaking news, 10 for
-opinion), puts failing feeds on a cool-down, and caches AI classifications for 24 hours and panel summaries for
-10 minutes.
+[World Monitor’s collection documentation](https://www.worldmonitor.app/docs/data-sources/news-and-feed-aggregation.md)
+describes a 900-second digest cache and a 3,600-second healthy-feed cache. Cache lifetimes alone cannot establish
+time to publication. The [News desk review](NEWS-DESK.md) separates feed reach, article selection and coverage.
 
-| Layer | worldmonitor.app | MENA Monitor |
-|---|---|---|
-| Live headlines | every 5 min (2 min breaking) | Worker `/wire`: about 30 fast feeds every 3 min, failing feeds rest 5 to 60 min |
-| Full collection | same poll | GitHub job every 15 min, dispatched by the Worker cron because GitHub's own scheduler skips runs |
-| AI note per story | classifier cached 24 h | Gemini summary, why it matters, theatre and topic, once per story, cached by story and URL (`scripts/story_notes.py`) |
-
-The full collection stays at 15 minutes on purpose. Each run commits about 5 MB of JSON (feed, archive, index),
-so a 5-minute cycle would triple repository growth and Pages deploys, and GitHub's cron does not keep a 5-minute
-beat. The 3-minute Worker wire already keeps the page ahead of a 5-minute poll.
+| Layer | MENA Monitor |
+|---|---|
+| Live headlines | Worker checks the 39-feed fast catalog on a three-minute cycle, with backoff on failures |
+| Full collection | Worker dispatches the scheduled job every 15 minutes, with an hourly GitHub fallback |
+| AI note per story | Two batches of up to eight per run, reused only for matching evidence and prompt inputs |
 
 ## Not adopted, by design
 

@@ -45,6 +45,19 @@ def signatures(title):
     lower = title.casefold()
     # Split differently described incidents even when the location, actors
     # and timing match. Mixed headlines do not establish either subtype.
+    # Distinguish the target from the attacker. A Saudi-led strike at a
+    # Yemeni port is not a strike on a Saudi port, even with the same actors.
+    # Mixed roundups cannot establish a single target.
+    if re.search(r"\b(?:blast\w*|attacks?|attacked|strikes?|struck|hits?|ablaze|target\w*|drone\w*|missiles?)\b", lower):
+        cities = {name.replace("jizan", "jazan") for name in re.findall(
+            r"\b(?:jizan|jazan|jeddah|yanbu|fujairah|ras tanura|ras laffan|hodeidah|aden|basra|duqm)\b", lower)}
+        if len(cities) == 1:
+            facts["incident-city"] = next(iter(cities))
+        owners = set(re.findall(
+            r"\b(saudi|yemen|iran|iraq|oman|emirat|kuwait|qatar|bahrain)(?:i|ian)?(?: arabia)?(?:['’]s)? "
+            r"(?:red sea |gulf |oil |commercial )?ports?\b", lower))
+        if len(owners) == 1:
+            facts["port-country"] = next(iter(owners))
     incident_types = [key for key, pattern in (
         ("drone", r"\b(?:drones?|uavs?)\b"),
         ("missile", r"\bmissiles?\b"),
@@ -122,7 +135,7 @@ def _copy_signature(title, summary):
     return frozenset(zip(tokens, tokens[1:], tokens[2:]))
 
 
-FAMILIES = {"AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",
+FAMILIES = {"UN Press":"UN News", "AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",
             "Reuters Business":"Reuters", "EnterpriseAM Egypt":"EnterpriseAM",
             "EnterpriseAM UAE":"EnterpriseAM", "EnterpriseAM KSA":"EnterpriseAM",
             "Al Jazeera":"Al Jazeera English", "Al Arabiya":"Al Arabiya English"}

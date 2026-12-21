@@ -41,6 +41,16 @@
       render({ reset });
     }
 
+    const coverage = window.MenaNewsCoverage.create(env, next => {
+      routeMode = "wire";
+      headline = true;
+      apply(next);
+      // Move to the result without raising a phone keyboard over it.
+      const target = feed.querySelector(".sc-title") || $("nfilToggle");
+      target.focus({preventScroll:true});
+      $("newsActive").scrollIntoView({block:"nearest"});
+    });
+
     /* ---------- command bar ---------- */
     function initFilters() {
       const bar = $("nfilBody");
@@ -51,6 +61,8 @@
       $("nlab").innerHTML = `<option value="all">All source types</option>${NS.SOURCE_TYPES.map(l => `<option value="${l}">${l}</option>`).join("")}`;
     }
     const FACETS = [
+      ["hours", s => s.hours, s => s.start ? window.MenaNewsCoverage.range(s.start, s.hours) :
+        s.hours === 1 ? "Last hour" : "Last " + s.hours + " hours", { hours: 0, start: 0 }],
       ["tag", s => s.tag !== "All", s => topicLabel(s.tag), { tag: "All" }],
       ["country", s => s.country !== "all", s => env.countryName(s.country), { country: "all" }],
       ["label", s => s.label !== "all", s => s.label + " sources", { label: "all" }],
@@ -69,10 +81,17 @@
         if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Severity 3 and up, plus severity 2 carried by two or more outlets"; }
       });
       if ($("nctry").value !== state.country) $("nctry").value = state.country;
+      const hours = $("nHours");
+      hours.querySelector('[value="fixed"]')?.remove();
+      if (state.start) hours.add(new Option("Selected interval", "fixed"));
+      hours.value = state.start ? "fixed" : String(state.hours);
       $("ntag").value = state.tag;
       $("nlab").value = state.label;
       $("nevid").value = state.multi ? "multi" : state.primaryOnly ? "primary" : "any";
       $("nHideAgg").checked = state.hideAgg;
+      const query = state.q.trim();
+      $("newsArchive").hidden = query.length < 3 || query.length > 100 || query.split(/\s+/).length > 8 ||
+        !env.askWorker() || !!env.getFeed()?.curatedOnly;
       if ($("nq").value !== state.q) $("nq").value = state.q;
       const n = facetCount(state);
       $("nfilToggle").textContent = n ? `Filters (${n})` : "Filters";
@@ -123,12 +142,12 @@
     }
     function regionMenu(rows, eventTheatre) {
       const counts = NS.theatreCountsByEvent(rows, state.theatre, eventTheatre);
-      const daily = NS.dailyByTheatre(env.getNews(), Date.now());
+      const peak = Math.max(1, ...counts.slice(1).map(([,n])=>n));
       const unread = unreadByTheatre(rows, eventTheatre);
       const rows2 = counts.map(([key, n], i) => {
-        const name = key === "all" ? "All MENA" : TM[key]?.[1] || "Other";
+        const name = key === "all" ? "All MENA" : window.MenaTaxonomy.short(key, TM[key]?.[1] || "Other");
         const extra = i > RAIL_SHOWN && key !== state.theatre;
-        const spark = key === "all" ? "" : MenaStoryCard.sparkline(daily[key], `${name}: reports per day, last 7 days`);
+        const spark = key === "all" ? "" : `<i class="rail-meter" aria-hidden="true"><i style="--size:${100*n/peak}%"></i></i>`;
         const u = unread[key] || 0;
         const priority = `${u} unread Signal ${u === 1 ? "story" : "stories"}`;
         const reports = `${n} ${n === 1 ? "report" : "reports"}`;
@@ -138,7 +157,7 @@
       });
       const hidden = counts.filter(([key], i) => i > RAIL_SHOWN && key !== state.theatre).length;
       const more = hidden ? `<button type="button" class="rail-more" data-rail-more aria-expanded="${railOpen}">${railOpen ? "Fewer theatres" : `${hidden} more theatres`}</button>` : "";
-      const html = `<span>Theatres<small>Unread Signal stories · Total reports</small></span>${rows2.join("")}${more}`;
+      const html = `<span>Theatres<small>Unread · Reports</small></span>${rows2.join("")}${more}`;
       wireRegions.classList.toggle("open", railOpen);
       if (wireRegions.dataset.signature !== html + railOpen) {
         wireRegions.innerHTML = html;
@@ -151,28 +170,29 @@
     function bindPanelDigest(events) {
       const panel = $("panelDigest"), button = $("summarizePanel"), body = $("panelReadout");
       const feedData = env.getFeed();
-      const rows = events.slice(0, 5).map(({ lead: x }) => {
+      const rows = events.slice(0, 5).map(c => {
+        const x = c.lead;
         const preview = env.publisherPreview(x) ? feedData.publisherPreviews[x.sourceId][2] : "";
         const update = env.reportUpdate(x) && env.approvedNews(x);
-        return { title: x.title, source: x.source, url: x.url, t: x.t, version: x.sourceVersion,
+        return { key: c.ranked?.eventId || x.url, title: x.title, source: x.source, url: x.url, t: x.t, version: x.sourceVersion,
           text: update?.text || preview || "", kind: update?.kind === "reviewed-claim" ? "Reviewed update" : update ? "Publisher excerpt" : preview ? "Publisher preview" : "Headline" };
       }).filter(x => env.safeUrl(x.url));
       /* The button keeps its place from the first paint; with fewer than two leads it is only disabled, so the list below never jumps. */
-      if (rows.length < 2) { panel.signature = ""; panel.controller?.abort(); body.hidden = true; body.replaceChildren(); button.disabled = true; button.setAttribute("aria-expanded", "false"); return; }
+      if (rows.length < 2) { panel.signature = ""; panel.controller?.abort(); body.hidden = true; body.replaceChildren(); button.disabled = true; button.textContent = "Brief me"; button.setAttribute("aria-expanded", "false"); return; }
       const signature = JSON.stringify(rows);
       if (panel.signature === signature) return;
       panel.signature = signature;
       panel.controller?.abort();
       body.hidden = true; body.replaceChildren(); button.disabled = false;
-      button.textContent = "Top stories"; button.setAttribute("aria-expanded", "false");
+      button.textContent = "Brief me"; button.setAttribute("aria-expanded", "false");
       button.onclick = async () => {
         if (!body.hidden) {
-          body.hidden = true; button.textContent = "Top stories"; button.setAttribute("aria-expanded", "false"); return;
+          body.hidden = true; button.textContent = "Brief me"; button.setAttribute("aria-expanded", "false"); return;
         }
         const controller = panel.controller = new AbortController();
         const count = Math.min(3, rows.length);
         const fresh = () => panel.signature === signature && panel.controller === controller;
-        button.disabled = true; button.textContent = "Summarising…";
+        button.disabled = true; button.textContent = "Selecting…";
         const valid = ids => Array.isArray(ids) && ids.length === count && new Set(ids).size === count && ids.every(i => Number.isInteger(i) && i >= 1 && i <= rows.length);
         let ids, model = false;
         const timer = setTimeout(() => controller.abort(), 12000);
@@ -194,7 +214,7 @@
         body.innerHTML = `<small class="mute">${model ? "AI selection" : "In panel order"} · ${count} of ${rows.length} reports</small>` +
           ids.map(id => {
             const row = rows[id - 1];
-            return `<p><a href="${esc(row.url)}" target="_blank" rel="noopener">${esc(row.title)}</a><br>${row.text ? esc(row.text) + "<br>" : ""}<small class="mute">${esc(row.source)} · ${esc(row.kind)}</small></p>`;
+            return `<p><a href="${esc(storyHref(row.key))}">${esc(row.title)}</a><br>${row.text ? esc(row.text) + "<br>" : ""}<small class="mute"><a href="${esc(row.url)}" target="_blank" rel="noopener">${esc(row.source)}</a> · ${esc(row.kind)}</small></p>`;
           }).join("");
         body.hidden = false; button.disabled = false; button.textContent = "Close summary"; button.setAttribute("aria-expanded", "true");
       };
@@ -204,7 +224,7 @@
     function deps() {
       const feedData = env.getFeed();
       return {
-        isRead: env.isRead, isSaved: env.isSaved, publisherPreview: env.publisherPreview, reportUpdate: env.reportUpdate,
+        now: Date.now(), isRead: env.isRead, isSaved: env.isSaved, publisherPreview: env.publisherPreview, reportUpdate: env.reportUpdate,
         approvedNews: env.approvedNews, inCtry: env.inCtry, topicOf: env.topicOf, eventPrimaryRecords: env.eventPrimaryRecords,
         broadEvents: new Set((feedData?.events || []).filter(e => e.publisherCoverage?.label === "Multiple families").map(e => e.eventId).filter(Boolean)),
         events: env.filteredEvents, storylines: window.MenaStorylines, visibleEventUpdate: env.visibleEventUpdate,
@@ -242,6 +262,7 @@
         cap = pageSize();
       }
       syncFilters();
+      coverage.refresh();
       const live = headline, news = env.getNews();
       const saved = state.triage === "saved";
       $("newsBriefingMode").setAttribute("aria-pressed", String(!live && !saved));
@@ -250,9 +271,9 @@
       const model = NS.buildStories({ news, state, live, cap, narrow: true, deps: deps() });
       lastModel = model;
       const note = saved ? "Saved stories · Your bookmarks in this browser" :
-        live ? "Wire · All matching events by latest update. Signal is off." :
-        model.signalOn ? "Signal · Priority stories by theme. All includes lower-severity events." :
-        "Stories · Matching events. Wire shows latest updates first.";
+        live ? "Every story by latest update" :
+        model.signalOn ? "Priority stories grouped by theme" :
+        "All matching stories";
       if ($("newsModeNote").textContent !== note) $("newsModeNote").textContent = note;
       const card = (c, variant) => env.card(c, variant, {detail: relatedLinks(c)});
       $("newsCount").textContent = model.count.text;
@@ -260,6 +281,7 @@
       const { cl, shown, groups, leadRows } = model;
       const moreRow = shown.length < cl.length ? `<li class="more-row"><button class="btn sm" id="newsMore" type="button">Show ${Math.min(pageSize(), cl.length - shown.length)} more</button><span class="mute">${shown.length} of ${cl.length} stories shown</span></li>` : "";
       bindPanelDigest(live ? [] : groups ? leadRows : shown);
+      $("summarizePanel").hidden = live;
       const slBody = g => {
         const remaining = g.events.filter(event => !leadRows.includes(event));
         if (!remaining.length) return "";
@@ -267,7 +289,9 @@
         return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span><span class="mute sl-unread" data-sl-unread="${esc(g.storyline.id)}">${unreadNote(remaining)}</span></li>`
           + withDivider(rows.map(c => [c, card(c, "row")])) + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
       };
-      const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${withDivider(leadRows.map(c => [c, card(c, "lead")]))}` : "";
+      const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${leadRows.map(c => card(c, "lead")).join("")}` : "";
+      // Keep the five stories as direct feed children for keyboard navigation and Back.
+      feed.classList.toggle("front-page", leadRows.length === 5);
       const publicRow = model.withPublicRow ? '<li id="newsPublic" hidden></li>' : "";
       let body;
       if (groups) body = lead + groups.map(slBody).join("") + publicRow;
@@ -468,10 +492,12 @@
       if (b.dataset.clear === "all") apply({ ...NS.defaultState(), triage: state.triage === "saved" ? "signal" : state.triage, q: state.q });
       else apply(clearPatch(b.dataset.clear));
     });
+    $("newsArchive").addEventListener("click", () => env.searchHistory(state.q.trim()));
     $("nq").addEventListener("input", e => apply({ q: e.target.value }, { push: false }));
     $("nfilBody").addEventListener("change", e => {
       const id = e.target.id;
-      if (id === "ntag") apply({ tag: e.target.value });
+      if (id === "nHours") apply({hours: Number(e.target.value) || 0, start: 0});
+      else if (id === "ntag") apply({ tag: e.target.value });
       else if (id === "nlab") apply({ label: e.target.value });
       else if (id === "nctry") apply({ country: e.target.value });
       else if (id === "nevid") apply({ multi: e.target.value === "multi", primaryOnly: e.target.value === "primary" });

@@ -28,7 +28,7 @@ test("the default state serialises to the bare route and parses back", () => {
 });
 
 test("every filter survives a serialise and parse round trip", () => {
-  const state = { tag: "Energy", theatre: "hormuz", label: "wire", country: "IR", triage: "unread", q: "tanker & crew / 100%", hideAgg: true, primaryOnly: true, multi: true };
+  const state = { hours: 6, start: now, tag: "Energy", theatre: "hormuz", label: "wire", country: "IR", triage: "unread", q: "tanker & crew / 100%", hideAgg: true, primaryOnly: true, multi: true };
   for (const mode of [null, "stories", "wire"]) {
     const hash = NS.serialiseNewsRoute(state, { mode });
     assert.match(hash, /^#wires/);

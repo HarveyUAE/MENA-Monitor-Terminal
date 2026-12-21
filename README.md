@@ -8,13 +8,17 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 Start with Today for the Gulf briefing and changes in the last 24 hours. Use the regional map to explore locations, or follow the [situation timeline](https://harveyuae.github.io/MENA-Monitor-Terminal/#situation) by day for Hormuz, the Red Sea and Suez, or Gulf sanctions.
 
+[News desk review and coverage measurements](docs/NEWS-DESK.md)
+
+Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time bar or a theatre and topic to see its reporting in Wire. **Feed health** shows failures and exclusions. **Brief me** selects up to three visible leads and links to the reader and publishers. Search locally or choose **Search 7 days** for the Worker archive.
+
 **News** is a reading desk. **Stories** (the default) groups reports about the same event into one card with its lead headline, a one-line summary, an evidence label, the publishers involved and a small activity spark. **Wire** sorts events by latest update and bypasses Signal. Both views cluster reports and link to the underlying sources. Related conversations can appear under one headline, with separate evidence labels and reader links. Cards open the reader, a side panel on desktop and a bottom sheet on phones (swipe down on its header to close), with the story's timeline, the reporting origins, primary records and the originals. Open sources brings original public reports and social posts into the same workspace; these leads do not count toward corroboration or change risk scores.
 
 - **Evidence labels** replace letter grades. A card says "Official record", "Confirmed by 3 newsrooms", "Attributed, not independently confirmed", "Claim, not confirmed", "Partisan or state media only", "Reported by 2 independent newsrooms" or "Single source". The wording comes from the collector's own counts of independent reporting families, never from a publisher score. See [trust](trust/index.html).
 - **Milestones** mark the steps in a story's timeline: first report, official record, correction, number change, confirmation and update.
 - **Cross-tab links.** Cards link to the theatre, scenario, market and country they touch; Today, Markets and Scenarios show the stories that bear on them and open the same reader. Opening a story from another tab and pressing Back returns you where you were.
 - **Keyboard.** `j`/`k` move between stories, `Enter` opens the reader, `Esc` closes it, `s` saves, `m` marks the story read and moves on (on News only; everywhere else `m` opens the Map, and `Shift+M` opens the selected story's map), `/` searches, `?` lists every shortcut.
-- **Saved searches and alerts.** Save the current filters under a name from the overflow menu ("⋯", next to the unread count). A saved search can raise an unread count on the News tab badge (capped at "99+") when new matching stories arrive. Saved searches, read state and saved stories stay in this browser.
+- **Saved searches and alerts.** Save the current filters under a name from the overflow menu ("⋯", beside the story count). A saved search can raise an unread count on the News tab badge (capped at "99+") when new matching stories arrive. Saved searches, read state and saved stories stay in this browser.
 - **Empty states give a reason.** For example "Signal hides 31 stories of lower severity that match these filters", with a button to show them.
 
 ## How it stays fresh

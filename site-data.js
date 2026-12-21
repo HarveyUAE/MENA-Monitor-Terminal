@@ -4,14 +4,15 @@
 (function(root){
   /* create(E): E exposes the page bindings these functions read (getters, so values are always current). */
   function create(E){
-    function deskDb(data){
+    function deskDb(data, priorityColumn=null){
       let cols=data.cols||{};
       const watchers=[];
       const key=x=>String(x&&(x.t||x.date||x.published)||"");
       const subscribe=(column,notify)=>{
         const watcher={column,notify};
         watchers.push(watcher);
-        setTimeout(notify,0);
+        if (column === priorityColumn) queueMicrotask(notify);
+        else setTimeout(notify,0);
         return ()=>watchers.splice(watchers.indexOf(watcher),1);
       };
       return {

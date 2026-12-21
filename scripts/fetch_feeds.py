@@ -40,6 +40,7 @@ FEEDS = [
     ("Haaretz", "https://www.haaretz.com/news-sitemap-content.xml", "regional", "B3"),
     ("Naharnet", "https://www.naharnet.com/tags/lebanon/en/feed.atom", "regional", "C3"),
     ("Egypt Independent", "https://www.egyptindependent.com/feed/", "regional", "C3"),
+    ("Egypt Independent", "https://www.egyptindependent.com/category/business/feed/", "business", "C3"),
     ("Jordan News", "https://www.jordannews.jo/rss", "regional", "C3"),
     ("Syria Direct", "https://syriadirect.org/feed/", "regional", "C3"),
     ("The Syrian Observer", "https://syrianobserver.com/feed", "regional", "C3"),
@@ -50,6 +51,15 @@ FEEDS = [
     ("Sana'a Center", "https://sanaacenter.org/feed/", "analysis", "C3"),
     ("+972 Magazine", "https://www.972mag.com/feed/", "analysis", "C3"),
     ("The Public Source", "https://thepublicsource.org/feed/", "analysis", "C3"),
+    # Publisher-operated English editions. Keep local reporting discoverable even
+    # when a Google News bundle is throttled or dominated by a single country.
+    ("Arab Times", "https://www.arabtimesonline.com/rssfeed/1/", "regional", "C3"),
+    ("News of Bahrain", "https://www.newsofbahrain.com/rss/en.xml", "regional", "C3"),
+    ("IraqiNews", "https://www.iraqinews.com/feed/", "regional", "C3"),
+    ("Echorouk", "https://www.echoroukonline.com/english/feed", "regional", "C3"),
+    ("African Manager", "https://en.africanmanager.com/feed/", "regional", "C3"),
+    ("The North Africa Post", "https://northafricapost.com/feed", "regional", "C3"),
+    ("Morocco World News", "https://www.moroccoworldnews.com/feed/", "regional", "C3"),
     ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
     ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
     ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
@@ -103,6 +113,7 @@ FEEDS = [
     ("EnterpriseAM UAE", "https://enterpriseam.com/uae/feed/", "business", "B3"),
     ("EnterpriseAM KSA", "https://enterpriseam.com/ksa/feed/", "business", "B3"),
     ("Arabian Business", "https://www.arabianbusiness.com/feed", "business", "C3"),
+    ("Offshore Energy", "https://www.offshore-energy.biz/feed", "business", "C3"),
     ("OilPrice", "https://oilprice.com/rss/main", "business", "C3"),
     ("Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"),
     ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/category/shipping-news/oil-energy/feed/", "business", "C3"),
@@ -121,6 +132,8 @@ FEEDS = [
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
     # --- Official and international bodies (primary sources) ---
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
+    ("UN News", "https://news.un.org/feed/subscribe/en/news/region/africa/feed/rss.xml", "official", "A2"),
+    ("UN Press", "https://press.un.org/en/rss.xml", "official", "A2"),
     ("OFSI", "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom", "official", "A1"),
     ("Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"),
     ("Gulf Times", "https://www.gulf-times.com/rssFeed/2", "regional", "C3"),
@@ -165,6 +178,7 @@ FEEDS = [
 # while it works the outlet's Google News copies are dropped, so readers land on the publisher's own link.
 GN_FALLBACK = {
     G + "site:arabnews.com+when:1d": "Arab News",
+    G + "site:moroccoworldnews.com+when:2d": "Morocco World News",
 }
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
@@ -217,6 +231,8 @@ RELIABLE = {
     "U.S. Department of State": "A2", "U.S. Central Command": "A2",
 }
 SRC_ALIAS = {
+    "Arab Times Kuwait": "Arab Times", "Iraqi News": "IraqiNews",
+    "North Africa Post": "The North Africa Post", "Echorouk Online": "Echorouk",
     "International Monetary Fund | IMF": "IMF",
     "Crude Oil Prices Today | OilPrice.com": "OilPrice",
     "www.thenationalnews.com": "The National",
@@ -291,7 +307,7 @@ ECONOMIC_STATECRAFT = re.compile(
     r"\b(?:OFAC|OFSI|(?:US|U\.S\.|UK|U\.K\.|UN|EU)\s+(?:economic\s+)?sanctions|export controls?|asset freez\w*|shadow (?:fleet|banking)|sanctions evasion)\b", re.I,
 )
 STRATEGIC_ECONOMICS = re.compile(
-    r"\b(?:capital (?:controls?|flows?)|cross[- ]border (?:capital|payments?|settlement|investment|trade)|foreign (?:direct investment|ownership|investment access)|market access|trade agreement|interest rates?|(?:policy|benchmark|key) rates?|free zones?.{0,85}(?:mainland|onshore)|(?:DIFC|ADGM|financial firms).{0,85}(?:operate|business|settle).{0,45}(?:mainland|onshore|dirham))\b", re.I,
+    r"\b(?:(?:caps?|limits?|restricts?) cash (?:transactions|payments)|capital (?:controls?|flows?)|cross[- ]border (?:capital|payments?|settlement|investment|trade)|foreign (?:direct investment|ownership|investment access)|market access|trade agreement|interest rates?|(?:policy|benchmark|key) rates?|free zones?.{0,85}(?:mainland|onshore)|(?:DIFC|ADGM|financial firms).{0,85}(?:operate|business|settle).{0,45}(?:mainland|onshore|dirham))\b", re.I,
 )
 
 
@@ -300,6 +316,11 @@ def editorial_keep(title, source=""):
     supervisory_source = FINANCIAL_SUPERVISOR.search(source)
     supervisory_title = FINANCIAL_SUPERVISOR.search(title) or re.search(r"\b(?:ADGM|DIFC)\b", title, re.I)
     if (supervisory_source or supervisory_title) and DISCIPLINARY_ACTION.search(title):
+        return False
+    # Local crime roundups often contain "arrest" or "seizure". Do not
+    # mistake them for strategic security developments.
+    if re.search(r"\b(?:reckless driving|stolen vehicles?|drug cases?|bank card fraud|security campaign targeting .{0,20}farms)\b",
+                 title, re.I) and not (PUBLIC_DANGER.search(title) or ECONOMIC_STATECRAFT.search(title)):
         return False
     if ECONOMIC_STATECRAFT.search(title):
         return True
@@ -392,6 +413,8 @@ def wire_noise(title, label=""):
     t = (title or "").strip()
     if not t:
         return True
+    if re.fullmatch(r"(?:[a-z]+(?:-[a-z]+)*[- ]\d{1,2}[- ]?\d{1,2}[- ]?\d{4}|[a-z]+|(?:defen[cs]e|business|politics) - [a-z]+)", t, re.I):
+        return True
     if sports_feature(t) or WIRE_NOISE.search(t):
         return True
     if OBITUARY.search(t) and not STRONG.search(t):
@@ -413,8 +436,49 @@ def infrastructure_decision(title):
     return bool(INFRASTRUCTURE_ASSET.search(title) and INFRASTRUCTURE_DECISION.search(title))
 
 
+# A court decision can mention hundreds of casualties from the underlying
+# incident. Keep the new decision, but do not issue a fresh strike alert.
+LEGAL_ACTION = re.compile(
+    r"\b(?:indict\w*|arrests?|arrested|detained|warrants?|legal action|charged|sentenc\w*|convict\w*|trial|verdict|prosecution)\b", re.I)
+PRIOR_INCIDENT = re.compile(
+    r"\b(?:over|for|in|into|to|after|of|from|following)\b.{0,65}\b(?:blasts?|explosions?|attacks?|bombings?|assassination|massacre)\b"
+    r"|\b(?:19|20)\d{2}\b.{0,35}\b(?:blasts?|explosions?|attacks?|bombings?|assassination|massacre)\b"
+    r"|\b(?:blast|explosion|attack|bombing|assassination|massacre) (?:indictment|trial|verdict|case)\b", re.I)
+
+
+def judicial_followup(title):
+    legal = LEGAL_ACTION.search(title)
+    if not legal:
+        return False
+    prior = PRIOR_INCIDENT.search(title)
+    # Do not suppress an attack on a court or arrests reported alongside a new strike.
+    if re.search(r"\b(?:kills?|wounds?|strikes?|hits?|attacks?)\b", title[:legal.start()], re.I):
+        return False
+    return bool(prior or re.search(r"\barrest warrants?\b", title, re.I))
+
+
+ROAD_INCIDENT = re.compile(r"\b(?:(?:bus|truck|lorry|vehicle|road|traffic|highway) (?:collision|crash|accident)|(?:lorry|bus|truck) (?:hits|collides with) (?:a )?(?:bus|truck|lorry))\b", re.I)
+ATTACK_CONTEXT = re.compile(r"\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush)\w*\b", re.I)
+
+
+def road_incident(title):
+    return ROAD_INCIDENT.search(title) and not ATTACK_CONTEXT.search(title)
+
+
 def report_tag(title, desc):
-    return "Markets" if infrastructure_decision(title) else classify_scored(title, desc, TAGS, "Other")
+    if road_incident(title):
+        return "Humanitarian"
+    if judicial_followup(title):
+        return "Politics"
+    # Commodity words can otherwise route food exports to crude markets
+    # and air cargo to the maritime desk.
+    tag = classify_scored(title, desc, TAGS, "Other")
+    if tag == "Shipping" and re.search(r"\bgas transit\b", title, re.I):
+        return "Energy"
+    if tag in {"Energy", "Shipping", "Other"} and re.search(
+            r"\b(?:olive|palm|sunflower|cooking|vegetable) oil\b|\bair freight\b", title, re.I):
+        return "Markets"
+    return "Markets" if infrastructure_decision(title) else tag
 
 
 # The terminal is English reader-facing. We do not machine-translate a headline:
@@ -444,7 +508,7 @@ THEATRES = [
     ("syria", r"\b(Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
     ("iraq", r"\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra|Kirkuk)\b"),
     ("sudan", r"\b(Sudan\w*|Khartoum|RSF|SAF|Darfur|El Fasher|Port Sudan)\b"),
-    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdogan|Ankara|PKK|lira)\b"),
+    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara|PKK|lira)\b"),
     ("horn", r"\b(Somalia|Somaliland|Ethiopia\w*|Eritrea\w*|Djibouti|Addis Ababa|Mogadishu)\b"),
     ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC)\b"),
     ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound)\b"),
@@ -537,10 +601,10 @@ GLOBAL_ENERGY = re.compile(
     r"\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b",
     re.I)
 STRONG = re.compile(
-    r"\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b",
+    r"\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|kidnap\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b",
     re.I)
 MEDIUM = re.compile(
-    r"\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:field|output|exports|shortage|supply)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b",
+    r"\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:fields?|output|exports?|imports?|shortage|supply|transit|flows?)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b",
     re.I)
 CONFLICT_ACTOR = re.compile(
     r"\b(Iran\w*|Tehran|Israel\w*|Gaza|West Bank|Palestin\w*|Syria\w*|Iraq\w*|Leban\w*|Hezbollah|Yemen\w*|Houthi\w*|Sudan\w*|Libya\w*|Somali\w*|Hamas|IRGC|Kurd\w*|Hormuz|Red Sea|UNRWA|UNIFIL|Netanyahu|Eisenkot|Araghchi|Khamenei|Pezeshkian|Sharaa)\b",
@@ -915,7 +979,8 @@ def gn_label(src_base):
 def direct_healthy(name, health):
     """True when every direct feed of this outlet worked on its last attempt."""
     rows = [health.get(feed_key(f)) or {} for f in FEEDS if f[0] == name]
-    return bool(rows) and all(h.get("lastOk") and not h.get("fails") for h in rows)
+    return bool(rows) and all(h.get("lastOk") and not h.get("fails")
+                              and h.get("status") not in {"empty", "all-undated", "expired"} for h in rows)
 
 
 def wanted(f, health, now):
@@ -1020,6 +1085,7 @@ def collect(now, health, background=None):
             if error == "provider-deferred":
                 deferred += 1
                 stats = health.setdefault(feed_key(f), {})
+                stats.pop("excluded", None)
                 stats.update(name=stats.get("name", "Google News"), status="deferred",
                              deferredAt=iso(now), unchanged=False, candidates=0, entries=0,
                              error="Shared provider unavailable")
@@ -1038,6 +1104,7 @@ def collect(now, health, background=None):
             if not stats["unchanged"]:
                 stats["entries"] = len(entries or [])
             if entries is None:
+                stats.pop("excluded", None)
                 stats.update(status="failed", candidates=0, invalidDates=0)
                 continue
             reachable += 1
@@ -1047,15 +1114,27 @@ def collect(now, health, background=None):
             keep = keep or (ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
             cut = now - timedelta(hours=keep)
             if stats["unchanged"]:
+                # A 304 confirms the document is unchanged, not that its
+                # contents are still inside the rolling publication window.
+                last = to_utc(stats.get("latestPublishedAt"))
+                if last and last < cut:
+                    stats.update(status="expired", candidates=0)
+                    stats["excluded"] = {"expired": stats.get("entries", 0) - stats.get("invalidDates", 0)}
                 continue
-            before, invalid = len(items), 0
+            before, invalid, latest = len(items), 0, None
+            excluded = defaultdict(int)
             for it in entries:
                 it = publisher_entry(name, it)
                 d = to_utc(it.get("date"))
                 if not d or d > now + PUBLICATION_SKEW:
                     invalid += 1
                     continue
+                latest = max(latest, d) if latest else d
                 if d < cut:
+                    excluded["expired"] += 1
+                    continue
+                if not canonical_url(it.get("link")):
+                    excluded["invalidLink"] += 1
                     continue
                 title = clean(it.get("title"), 300)
                 desc = report_summary(it.get("desc"), title, it.get("link", ""))
@@ -1065,24 +1144,28 @@ def collect(now, health, background=None):
                     if title.endswith(" - " + raw_src):
                         title = title[: -len(raw_src) - 3]
                     src_base = norm_src(raw_src)
-                    if BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS):
-                        continue
-                    if site_bundle_stray(url, src_base):
+                    if (BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS)
+                            or site_bundle_stray(url, src_base)):
+                        excluded["publisher"] += 1
                         continue
                     desc = ""
                     gr = RELIABLE.get(src_base, "C3")
                     lab = "analysis" if label == "analysis" else gn_label(src_base)
                     src = src_base + " (via Google News)"
                 if not reader_safe_title(title) or not editorial_keep(title, src):
+                    excluded["editorial"] += 1
                     continue
                 if wire_noise(title, lab):
+                    excluded["features"] += 1
                     if background is not None and wire_background(title, lab) and relevance_keep(title, src, it.get("link", ""), desc, lab):
                         background.append(background_row({"title": title, "source": src, "url": it.get("link", ""),
                                                           "publishedAt": iso(d), "theatre": classify_theatre(title, desc),
                                                           "tag": report_tag(title, desc)}))
                     continue
                 # The title must name the region (or a global energy driver) and clear the topic score.
-                if not relevance_keep(title, src, it.get("link", ""), desc, lab):
+                keep_report, reason = relevance_decision(title, src, it.get("link", ""), desc, lab)
+                if not keep_report:
+                    excluded["lowScore" if reason.startswith("score=") else reason] += 1
                     continue
                 tg = report_tag(title, desc)
                 th = classify_theatre(title, desc)
@@ -1109,7 +1192,10 @@ def collect(now, health, background=None):
                 })
             stats["candidates"] = len(items) - before
             stats["invalidDates"] = invalid
+            stats["latestPublishedAt"] = iso(latest) if latest else None
+            stats["excluded"] = dict(excluded)
             stats["status"] = ("empty" if not entries else "all-undated" if invalid == len(entries)
+                               else "expired" if latest and latest < cut
                                else "partial-undated" if invalid else "filtered" if not stats["candidates"] else "ok")
             if stats["status"] in {"all-undated", "partial-undated"}:
                 stats.pop("validator", None)
@@ -1402,6 +1488,17 @@ def prefer_context(rows, priority):
     return result
 
 
+# Headline mentions only. A background reference in a summary should never
+# make a missing country appear covered when allocating the wire budget.
+WIRE_COUNTRIES = frozenset("AE SA QA KW OM BH EG IQ IR IL JO LB LY MA PS SD SY TN TR DZ YE".split())
+
+
+def direct_countries(row):
+    if row.get("label") not in {"regional", "global", "business"} or row["source"].endswith(" (via Google News)"):
+        return set()
+    return WIRE_COUNTRIES.intersection(tag_geo(row["title"])[0])
+
+
 def merge(new, old, now, reviews=None, blocked=()):
     byurl = {}
     seen_urls = {canonical_url(row.get("url")): row for row in old}
@@ -1436,6 +1533,11 @@ def merge(new, old, now, reviews=None, blocked=()):
             lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else (raw.get("label") or "regional")
             src = src_base
         x = dict(raw)
+        # An amended article can keep its URL. Only story_notes may restore
+        # model-derived text after checking the current report and cluster.
+        if x.get("auto", True) and x.get("whyBy") in (None, "ai"):
+            for key in ("why", "whyBy", "tagBy", "theatreBy", "aiOverrides"):
+                x.pop(key, None)
         previous = seen_urls.get(url)
         x["firstSeenAt"] = (previous or {}).get("firstSeenAt") or raw.get("firstSeenAt") or iso(now)
         if (previous or {}).get("storyFirstSeenAt"):
@@ -1505,19 +1607,33 @@ def merge(new, old, now, reviews=None, blocked=()):
         for row in selected:
             if local(row):
                 counts[row["source"]] += 1
-        reserve = []
-        for row in capped[MAX_ITEMS:]:
-            if local(row) and counts[row["source"]] < 5:
-                reserve.append((counts[row["source"]], row))
-                counts[row["source"]] += 1
-        replacements = iter(row for _, row in sorted(reserve, key=lambda pair: pair[0])[:max(1, MAX_ITEMS // 20)])
-        first = {}
+        # Give a missing country one direct report before allocating extra
+        # slots per outlet. This uses the same 5% pool and existing caps.
+        first, countries = {}, {}
         for i, row in enumerate(selected):
             if not row["source"].endswith(" (via Google News)"):
                 first.setdefault(row["source"], i)
+            for country in direct_countries(row):
+                countries.setdefault(country, i)
+        protected = set(first.values())
+        if MAX_ITEMS > len(WIRE_COUNTRIES):
+            protected.update(countries.values())
+        missing = set(WIRE_COUNTRIES).difference(countries)
+        reserve = []
+        for row in capped[MAX_ITEMS:]:
+            added = missing.intersection(direct_countries(row)) if missing else set()
+            if added:
+                reserve.append((-1, row))
+                missing.difference_update(added)
+            elif local(row) and counts[row["source"]] < 5:
+                reserve.append((counts[row["source"]], row))
+            else:
+                continue
+            counts[row["source"]] += 1
+        replacements = iter(row for _, row in sorted(reserve, key=lambda pair: pair[0])[:max(1, MAX_ITEMS // 20)])
         for i in reversed(range(len(selected))):
             row = selected[i]
-            if i == first.get(row["source"]) or (reviews and reviewed(row)):
+            if i in protected or (reviews and reviewed(row)):
                 continue
             replacement = next(replacements, None)
             if replacement is None:
@@ -1531,7 +1647,10 @@ def merge(new, old, now, reviews=None, blocked=()):
 # Wire intelligence: country and entity tagging, severity, source type, event clustering (additive, optional fields).
 # ---------------------------------------------------------------------------------------------------------------
 GAZETTEER_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gazetteer.json")
-MAX_EVENTS = 60
+# Keep the existing briefing leaders intact. Budget the rest for evidence,
+# including quieter theatres and official releases that rarely win by volume.
+BRIEFING_EVENTS = 60
+MAX_EVENTS = 160
 MAX_COUNTRIES = 6
 # Gulf states are principals in most regional stories, but only about one feed item in six names one.
 # Events that involve a GCC state rank a little higher. This is a ranking nudge only: it never admits an item,
@@ -1895,6 +2014,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     full = title or ""
     if sports_feature(full):
         return 1
+    if judicial_followup(full):
+        return 2
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)
     text = SUBORDINATE.sub("", full) or full
@@ -1935,7 +2056,7 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if (CORPORATE.search(text) or OPINION.search(text)) and not casualty_count(text):
         level = min(level, 2)
-    if DISASTER.search(text) and not kinetic:
+    if road_incident(full) or (DISASTER.search(text) and not kinetic):
         level = min(level, 3)
     if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
         level = min(level, 2)
@@ -2289,6 +2410,29 @@ ROUNDUP_TITLE = re.compile(r";\s|\band other (?:middle east|mideast|regional|wor
                            r"\bnews (?:roundup|round-up|wrap)\b|,\s*(?:and\s+)?more\s*$", re.I)
 
 
+def select_events(ranked, limit):
+    """Widen the evidence index without changing scores or the briefing order."""
+    if len(ranked) <= limit or limit <= BRIEFING_EVENTS:
+        return ranked[:limit]
+    selected = {e["key"] for e in ranked[:BRIEFING_EVENTS]}
+    # One leading event per theatre and topic, even if it has a single report.
+    seen = set()
+    for event in ranked:
+        for field in ("theatre", "tag"):
+            facet = field, event.get(field)
+            if facet[1] and facet not in seen and len(selected) < limit:
+                selected.add(event["key"])
+                seen.add(facet)
+    for keep in (lambda e: e["evidence"].get("official") or e.get("primaryRecords"),
+                 lambda e: e["size"] > 1, lambda e: True):
+        for event in ranked:
+            if len(selected) >= limit:
+                break
+            if keep(event):
+                selected.add(event["key"])
+    return [e for e in ranked if e["key"] in selected]
+
+
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     """Top clusters by rank = severity x source diversity x recency x best grade."""
     gn = " (via Google News)"
@@ -2407,12 +2551,13 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         news_index.annotate_event(event, members)
         events.append(event)
     events.sort(key=lambda e: (-e["score"], e["first"]))
-    for event in events[:limit]:
+    events = select_events(events, limit)
+    for event in events:
         if profile := event.get("development"):
             members = clusters_by_key[event["key"]]
             profile["paths"] = coverage(profile, members, candidates)
             news_index.add_path_scenarios(event)
-    return events[:limit]
+    return events
 
 
 def enrich(items, now, gaz=None):
@@ -2570,7 +2715,7 @@ def refresh_headlines():
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
-    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated"}
+    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated", "expired"}
                    for h in health.values())
     usable = max(0, reachable - unusable)
     healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)

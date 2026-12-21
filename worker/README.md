@@ -10,16 +10,22 @@ Worker routes
 |---|---|---|
 | Runs the headline and situation refreshes every 15 minutes, because GitHub's own scheduler skips many runs | cron | `GITHUB_TOKEN` |
 | Live **Ask the desk** on the public site, answered by Gemini and streamed | `POST /ask` | `GEMINI_API_KEY` |
-| Live headlines between the 15-minute full checks: ~30 fast feeds, filtered like the main wire, shared across regions; failing feeds rest 5 to 60 minutes | `/wire` | NEWS_WIRE in production |
+| Live headlines between the 15-minute full checks: 39 fast feeds, filtered like the main wire, shared across regions; failing feeds rest 5 to 60 minutes | `/wire` | NEWS_WIRE in production |
 | Flight data for the map without the public relay | `/adsb/...` | nothing |
 | Satellite fire detections layer | `/firms` | `FIRMS_MAP_KEY` (optional) |
 | Internet outages layer | `/outages` | `RADAR_TOKEN` (optional) |
 
 Keys live only in the Worker's secrets. The browser never sees them. Each optional route answers `501` until its key is set, and the map hides that layer.
 
+### Reading news coverage
+
+The fast path adds local reporting from Radio Dabanga, Kurdistan24, Naharnet, Saudi Gazette, Libya Herald, Hurriyet Daily News and Enab Baladi. There are up to 39 feed requests and one request for the scheduled snapshot. This leaves ten requests for redirects under the 50-subrequest budget. The six parallel readers share a 9.5-second deadline.
+
+On `/wire`, `sources.reachable` counts direct feeds that responded successfully, including empty feeds. `contributingFeeds` counts those returning at least one eligible report. `eligible` counts the combined, deduplicated reports before the display cap. When `omitted` is positive, the 250-row edition retains the most recent report per publisher, then fills the remaining slots by recency. Google News distribution of the same publisher gets no extra slot. Editorial holds are applied after selection. A new edition with only fallback reports appears as degraded in `/health`.
+
 ## Automatic deploys
 
-Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The workflow checks the deployed commit revision and that the site's origin can access a recent `/wire` result. If either deployment credential is missing, the workflow reports the missing secret. The worker's own secrets stay in Cloudflare.
+Add two repository secrets on GitHub (**Settings → Secrets and variables → Actions**): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Create Token → **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID` (shown on the right of Workers & Pages). From then on, every change to `worker/` on `main` is tested and deployed by `.github/workflows/deploy-worker.yml`. The workflow checks the deployed commit revision and that the site's origin can access a recent `/wire` result and query `/wire/search`. If either deployment credential is missing, the workflow reports the missing secret. The worker's own secrets stay in Cloudflare.
 
 ## Deploy from the Cloudflare dashboard (about 10 minutes)
 
@@ -65,4 +71,4 @@ To turn it off again, delete the secret. Never put the secret key in the reposit
 
 ### Headline history
 
-GET `/wire/search?q=confidence%20vote` searches the last seven days of accepted live headlines. All terms must appear in the title. Queries accept 3–100 characters and up to eight terms. Results include up to 50 distinct URLs with the latest matching wording. The archive starts on deployment, tracks hours in UTC and excludes per-feed fallback rows. Current editorial holds apply at read time. The endpoint is independent of the full editorial archive.
+GET `/wire/search?q=confidence%20vote` searches the last seven days of accepted live headlines. All terms must appear in the title. Queries accept 3–100 characters and up to eight terms. Results include up to 50 distinct URLs with the latest matching wording. Results are ordered by publication time. The archive keeps seven days of observations in UTC hours and excludes per-feed cached copies. Current URL holds apply at read time. On every accepted edition, the Worker indexes direct reports before the 250-row display limit plus the last 24 hours of published headlines from a fresh scheduled snapshot. The snapshot must be at most 30 minutes old and neither retained nor curated-only. Search uses the same download as recovery. These extra rows never raise live source counts. Coverage accumulates from deployment without historical backfill.

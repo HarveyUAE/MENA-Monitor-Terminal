@@ -32,6 +32,11 @@ async function verify() {
   assert.ok(wire.sources?.reachable > 0, "/wire reached at least one publisher");
   assert.ok(Array.isArray(wire.items), "/wire contains an items array");
   assert.equal(wire.count, wire.items.length, "/wire item count matches the items array");
+  const history = await get("/wire/search?q=Iran");
+  assert.equal(history.windowHours,168,"Headline history window");
+  assert.ok(Array.isArray(history.items) && history.items.length <= 50,"Headline history response");
+  assert.equal(history.count,history.items.length,"Headline history count");
+  assert.ok(history.items.every(item => /iran/i.test(item.title)), "History matches the query");
   console.log(`Verified ${health.revision.slice(0, 12)}: ${wire.sources.reachable}/${wire.sources.configured} sources reachable, ${wire.count} headlines.`);
 }
 

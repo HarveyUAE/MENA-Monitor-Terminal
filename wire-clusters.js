@@ -92,7 +92,7 @@
       const included=new Set(articles);
       return wireEvents().flatMap(event=>{
         const match=event.items.filter(x=>included.has(x));
-        return match.length?[{...event,matchCount:match.length,lead:included.has(event.lead)?event.lead:pickLead(match)}]:[];
+        return match.length?[{...event,matchCount:match.length,matchItems:match,lead:included.has(event.lead)?event.lead:pickLead(match)}]:[];
       });
     }
     return {eventKey,reportingOrigin,pickLead,eventHeadline,sameHeadlineEvent,headlineSimilarity,clusterNews,wireEvents,filteredEvents,invalidate};

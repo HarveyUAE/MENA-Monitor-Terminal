@@ -349,7 +349,7 @@
       const {href,topic}=currentEvent;
       if (location.hash!==href) return;
       const isSaved=state.saved.some(row=>row.href===href);
-      const saveHtml=`<button class="btn sm" type="button" data-follow-save aria-pressed="${isSaved}" aria-label="Save briefing">${isSaved?"Saved":"Save"}</button>`;
+      const saveHtml=`<button class="btn sm" type="button" data-follow-save aria-pressed="${isSaved}" aria-label="Save briefing">${isSaved?"Saved briefing":"Save briefing"}</button>`;
       const followHtml=isTopic(topic)?followButton(topic):"";
       const set=(node,html,selector)=>{
         if (!node || html===node.innerHTML) return;

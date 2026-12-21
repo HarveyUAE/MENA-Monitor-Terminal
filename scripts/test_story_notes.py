@@ -74,7 +74,7 @@ def test_writes_once_and_attaches():
     assert pif["tag"] == "Markets" and agbi["tag"] == "Markets" and agbi["theatre"] == "gulf"
 
 
-def test_note_found_by_url_after_rekey():
+def test_identical_inputs_can_reuse_note_after_rekey():
     store = sn.empty_store()
     sn.write_notes(feed(), store, FakeModels(), NOW)
     f = feed()
@@ -120,13 +120,120 @@ def test_prune_drops_old_notes():
     assert list(store["notes"]) == ["new"]
 
 
-def test_cli_rebuilds_news_index(tmp_path):
+def test_cli_rebuilds_news_index(tmp_path, monkeypatch):
     path, notes = tmp_path / "feed.json", tmp_path / "story-notes.json"
     store = sn.empty_store()
     sn.write_notes(feed(), store, FakeModels(), NOW)
-    store["notes"] = {k: dict(v, at="2099-01-01T00:00:00Z") for k, v in store["notes"].items()}
+    monkeypatch.setattr(sn, "now_utc", lambda: NOW)
     notes.write_text(json.dumps(store))
     path.write_text(json.dumps(feed()))
     assert sn.main(["--feed", str(path), "--notes", str(notes), "--attach-only"]) == 0
     news = json.loads((tmp_path / "news.json").read_text())
     assert any(event.get("note", {}).get("kind") == "ai" for event in news["events"])
+
+
+def test_revision_tracks_report_versions_publisher_text_and_lead():
+    for field, value in (("sourceVersion", "revision2"), ("summary", "Fire contained by crew."), ("title", "Revised")):
+        store, f = sn.empty_store(), feed()
+        sn.write_notes(f, store, FakeModels(), NOW)
+        sn.attach(f, store)
+        f["items"][0][field] = value
+        assert sn.attach(f, store) == 1
+        assert "note" not in f["events"][0] and f["events"][0]["key"] not in store["notes"]
+        assert all("why" not in r for r in f["items"][:2])
+        assert f["items"][1]["theatre"] == "gulf" and f["items"][1]["tag"] == "Other"
+        assert "theatreBy" not in f["items"][1] and "tagBy" not in f["items"][1]
+        assert sn.attach(f, store) == 1
+    f["events"][1]["title"] = "The fund denies opening the office"
+    assert sn.attach(f, store) == 0
+    assert f["events"][1]["tag"] == "Other"
+
+
+def test_rekey_with_one_common_url_is_not_a_match():
+    store, f = sn.empty_store(), feed()
+    sn.write_notes(f, store, FakeModels(), NOW)
+    f["events"][0].update(key="rekey", items=[f["items"][0]["url"]])
+    f["items"][0]["eventKey"] = "rekey"
+    assert sn.attach(f, store) == 1
+    assert "note" not in f["events"][0]
+    assert len(store["notes"]) == 1
+
+
+def test_input_links_cover_lead_latest_correction_and_publisher_excerpt():
+    store, f, models = sn.empty_store(), feed(), FakeModels()
+    event = f["events"][0]
+    lead, correction = f["items"][:2]
+    event["title"] = lead["title"]
+    correction.update(correction={"previousVersion": "old"}, sourceVersion="fixed")
+    for i in range(21):
+        f["items"].append(dict(lead, url=f"https://example.com/{i}", title=f"New update {i}",
+                               t=f"2026-12-21T04:{i:02}:00Z"))
+    event["last"], event["size"] = f["items"][-1]["t"], 23
+    event["summary"] = {"url": f["items"][4]["url"], "text": "Publisher context"}
+    assert sn.write_notes(f, store, models, NOW) == (2, 2)
+    assert sn.attach(f, store) == 2
+    assert sn.write_notes(f, store, models, NOW) == (0, 0)
+    assert sn.attach(f, store) == 2
+    note = event["note"]
+    assert note["at"] == sn.iso(NOW) and len(note["inputRevision"]) == 64
+    assert [ref["url"] for ref in note["refs"]] == [
+        lead["url"], f["items"][-1]["url"], correction["url"], f["items"][4]["url"]]
+    assert note["refs"][2]["sourceVersion"] == "fixed"
+    assert "New update 20" in models.prompts[0] and "Publisher context" in models.prompts[0]
+    assert "New update 19" not in models.prompts[0]
+    event["summary"]["text"] = "Publisher retracted the original statement"
+    assert sn.attach(f, store) == 1
+
+
+def test_holds_and_stale_editions_clear_notes_including_orphans(monkeypatch):
+    for flags, holds in (({"curatedOnly": True}, "[]"), ({"coverage": {"servedStale": True}}, "[]"),
+                         ({}, '["https://gulfnews.com/a"]'), ({}, "invalid")):
+        monkeypatch.delenv("MENA_HELD_NEWS_URLS", raising=False)
+        store, f = sn.empty_store(), feed()
+        sn.write_notes(f, store, FakeModels(), NOW)
+        sn.attach(f, store)
+        f["items"] += [{"auto": True, "why": "Legacy draft"}, {"whyBy": "desk", "why": "Reviewed"}]
+        f.update(flags)
+        monkeypatch.setenv("MENA_HELD_NEWS_URLS", holds)
+        assert sn.attach(f, store) == 0
+        assert not store["notes"] and not any(e.get("note") for e in f["events"])
+        assert not any(r.get("why") for r in f["items"][:-1])
+        assert f["items"][-1]["why"] == "Reviewed"
+        assert sn.write_notes(f, store, FakeModels(), NOW) == (0, 0)
+
+
+def test_failed_or_disabled_model_does_not_restore_stale_material():
+    store, f = sn.empty_store(), feed()
+    sn.write_notes(f, store, FakeModels(), NOW)
+    sn.attach(f, store)
+    f["events"][0]["evidenceRevision"] = "next"
+    assert sn.write_notes(f, store, FakeModels(error="429"), NOW) == (0, 1)
+    assert sn.attach(f, store) == 1
+    assert "why" not in f["items"][0]
+    f["events"][0]["evidenceRevision"] = "correction"
+    assert sn.write_notes(f, store, FakeModels(), NOW) == (1, 1)
+    f["events"][0]["evidenceRevision"] = "newer"
+    assert sn.write_notes(f, store, None, NOW) == (0, 0)
+    assert sn.attach(f, store) == 1
+
+
+def test_drafting_budget_and_quota_stop():
+    f = feed()
+    for i in range(20):
+        key, url = str(i), f"https://example.com/{i}"
+        f["events"].append(dict(f["events"][0], key=key, items=[url]))
+        f["items"].append(dict(f["items"][0], eventKey=key, url=url))
+    models = FakeModels()
+    assert sn.write_notes(f, sn.empty_store(), models, NOW)[1] == 16
+    assert len(models.prompts) == 2
+    limited = FakeModels(error="HTTP 429")
+    assert sn.write_notes(f, sn.empty_store(), limited, NOW)[1] == 8
+    assert len(limited.prompts) == 1
+
+
+def test_numbers_must_come_from_actual_publisher_text():
+    f = feed()
+    f["items"][0]["source"] = "France 24"
+    for count in (24, 21):  # publisher and publication day
+        reply = dict(GOOD["s1"], summary=GOOD["s1"]["summary"].replace("2 projectiles", f"{count} projectiles"))
+        assert sn.valid_note(reply, f["events"][0], f["items"][:2]) is None

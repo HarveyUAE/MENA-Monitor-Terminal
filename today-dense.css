@@ -333,7 +333,8 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
   html.term .today-head .today-cta {gap:4px}
   html.term .today-head .today-cta :is(#openDives,a[href="#brief"]) {padding-inline:6px;font-size:12px}
 }
-@media(max-width:355px){
+/* Reserve the second line before the News change count and alerts arrive. */
+@media(max-width:470px){
   html.term .today-head > div {flex-basis:100%;justify-content:space-between}
   html.term .today-head .today-about {flex-basis:100%}
 }

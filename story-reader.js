@@ -20,7 +20,7 @@
   "use strict";
 
   const KIND_LABEL = {
-    first: "First report", confirmation: "Second newsroom confirms", official: "Official record",
+    first: "First report", confirmation: "Second newsroom reports", official: "Official record",
     correction: "Correction", "number-change": "Figure changed", update: "Report", latest: "Latest report",
   };
   const TYPE_LABEL = {
@@ -79,25 +79,105 @@
     return TYPE_ORDER.filter((k) => counts.has(k)).map((k) => ({ type: k, name: TYPE_LABEL[k], count: counts.get(k) }));
   }
 
+  // Related is a reading path only. Keep reports and corroboration separate. Match the
+  // entire visible feed by eventKey because event.items can stop after twenty reports.
+  function relatedStories(feed, sources, canonicalUrl) {
+    if (!feed || feed.curatedOnly || !Array.isArray(feed.events) || !Array.isArray(feed.items)) return [];
+    const urls = new Set(sources.map(s => canonicalUrl(s.url)).filter(Boolean));
+    const own = new Set(), leads = new Map();
+    const titles = new Map(feed.events.map(e => [e.key, e.title]));
+    for (const row of feed.items) {
+      if (!row.eventKey) continue;
+      if (urls.has(canonicalUrl(row.url))) own.add(row.eventKey);
+      if (titles.get(row.eventKey) === row.title && !leads.has(row.eventKey)) leads.set(row.eventKey, row);
+    }
+    const here = feed.events.filter(e => own.has(e.key));
+    const linked = new Set(here.flatMap(e => e.relatedEvents || []));
+    const tags = new Set(here.flatMap(e => e.entities || []));
+    const candidates = [];
+    for (const event of feed.events) {
+      const lead = leads.get(event.key);
+      if (!lead || own.has(event.key) || !canonicalUrl(lead.url)) continue;
+      const shared = (event.entities || []).filter(tag => tag && tags.has(tag));
+      const topic = linked.has(event.key);
+      if (!topic && !shared.length) continue;
+      candidates.push({lead, shared, topic});
+    }
+    return candidates.sort((a,b) => Number(b.topic) - Number(a.topic) || b.shared.length - a.shared.length ||
+      stamp(b.lead.t) - stamp(a.lead.t)).slice(0, 3);
+  }
+
+  // An AI draft is secondary context. Every input must still belong to this exact version
+  // of the story, including the newest report. Never revive notes from an old snapshot.
+  function supportedNote(event, items, safeUrl) {
+    const note = event?.note;
+    const valid = v => typeof v === "string" && v.trim().length >= 30 && v.length <= 420 && !/https?:|[<>]/.test(v);
+    if (note?.kind !== "ai" || !valid(note.summary) || !valid(note.why) || !/^[0-9a-f]{64}$/.test(note.inputRevision)
+        || !Number.isFinite(stamp(note.at)) || !Array.isArray(note.refs) || !note.refs.length || note.refs.length > 4) return null;
+    const bound = ref => ref && safeUrl(ref.url) && ref.title && ref.source && Number.isFinite(stamp(ref.t))
+      && items.some(row => row.eventKey === event.key && row.url === ref.url && row.title === ref.title
+        && row.source === ref.source && row.t === ref.t && (row.sourceVersion || "") === (ref.sourceVersion || ""));
+    if (!note.refs.every(bound) || Math.max(...note.refs.map(ref => stamp(ref.t))) !== stamp(event.last)) return null;
+    return note;
+  }
+
+  // One bar per Dubai clock interval. Keep undated and day-only records out of an intraday chart.
+  function activity(rows) {
+    const times = (rows || []).filter(r => r.kind !== "official" && r.precision !== "day")
+      .map(r => stamp(r.publishedAt)).filter(Number.isFinite);
+    if (times.length < 3) return null;
+    const first = Math.min(...times), last = Math.max(...times);
+    if (last - first < 60000) return null;
+    const minutes = [1, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440].find(n => last - first <= n * 60000 * 23);
+    if (!minutes) return null;
+    const period = minutes * 60000, offset = 4 * 3600000;
+    const start = Math.floor((first + offset) / period) * period - offset;
+    const bin = t => Math.floor((t - start) / period);
+    const bins = new Array(bin(last) + 1).fill(0);
+    for (const t of times) bins[bin(t)]++;
+    return {first, last, start, period, bins, minutes};
+  }
+
+  function activityHtml(model, h) {
+    const a = activity(model.sources);
+    if (!a) return "";
+    const {esc} = h;
+    const label = a.minutes < 60 ? a.minutes + " min" : a.minutes === 60 ? "hour" : a.minutes / 60 + " hours";
+    const fmt = t => {
+      const c = h.clock(new Date(t).toISOString());
+      return c.date + " " + c.hm;
+    };
+    const peak = Math.max(...a.bins);
+    const bars = a.bins.map((count, i) => {
+      const tip = fmt(a.start + i * a.period) + " Dubai · " + count + (count === 1 ? " report" : " reports");
+      return `<span title="${esc(tip)}"><i style="height:${count ? Math.max(10, Math.round(count * 100 / peak)) : 0}%"></i></span>`;
+    }).join("");
+    const range = esc(fmt(a.first) + " – " + fmt(a.last) + " Dubai");
+    return `<button type="button" class="rd-activity" data-rd-jump="rdTlH" aria-label="Reports per ${esc(label)} ${range}. Open timeline. Counts starting ${esc(fmt(a.start))} Dubai: ${a.bins.join(", ")}">
+      <span>Reports per ${esc(label)}</span><span class="rd-bars">${bars}</span>
+      <span class="rd-range">${range}</span></button>`;
+  }
+
   function timelineHtml(model, h) {
     const all = milestones(model);
     if (!all.length) return "";
     const { esc } = h;
     const ms = all.filter((e) => e.milestone).length;
     const single = all.length === 1;
-    let lastDay = "";
+    let lastDay = "", lastMilestoneDay = "";
     const items = all.map((e) => {
       let when = "";
       const c = e.t && h.clock ? h.clock(e.t, e.precision) : null;
       if (c) {
-        const showDate = c.day !== lastDay;
+        // The first report on a new day may itself be hidden in milestones mode.
+        const showDate = c.day !== lastDay || (e.milestone && c.day !== lastMilestoneDay);
+        if (e.milestone) lastMilestoneDay = c.day;
         lastDay = c.day;
         when = `<time datetime="${esc(e.t)}" title="${esc(c.title)}">${showDate ? `<span class="rd-d">${esc(c.date)}</span>` : ""}${c.hm ? `<span class="rd-h">${esc(c.hm)}</span>` : ""}</time>`;
       } else if (e.t) when = h.timeTag({ publishedAt: e.t, precision: e.precision });
       const lang = e.language === "ar" ? ' lang="ar" dir="rtl"' : "";
       const title = `<span${lang}>${esc(e.title)}</span>`;
-      const meta = [e.publisher ? esc(h.shownPublisher(e.publisher)) : "", e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : "",
-        e.kind === "official" ? "Official record" : ""].filter(Boolean).join(" \u00b7 ");
+      const meta = [e.publisher ? esc(h.shownPublisher(e.publisher)) : "", e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
       const more = e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report" : "reports"} follow${e.after === 1 ? "s" : ""}</p>` : "";
       return `<li class="rd-tl-item" data-kind="${esc(e.kind)}" data-ms="${e.milestone ? 1 : 0}"><span class="rd-tl-dot" aria-hidden="true"></span>`
         + `<div class="rd-tl-when">${when}</div><div class="rd-tl-what"><strong class="rd-tl-kind">${esc(KIND_LABEL[e.kind] || "Report")}</strong>`
@@ -107,7 +187,7 @@
       ? `<div class="rd-toggle" role="group" aria-label="Timeline detail"><button type="button" data-rd-tl="milestones" aria-pressed="true">Milestones (${ms})</button>`
         + `<button type="button" data-rd-tl="all" aria-pressed="false">All reports (${all.length})</button></div>` : "";
     const lede = single ? '<p class="rd-note">Only one report so far. The timeline fills as outlets follow.</p>'
-      : '<p class="rd-note">Oldest first, times in Dubai. Milestones are the first report, a second newsroom confirming, official records, corrections and changed figures.</p>';
+      : '<p class="rd-note">Oldest first · Dubai time. Updates track publication, not the time of the event.</p>';
     return `<section class="rd-sec rd-timeline" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">How it developed</h3>${toggle}</div>${lede}`
       + `<ol class="rd-tl" data-mode="milestones">${items}</ol></section>`;
   }
@@ -235,7 +315,7 @@
   /* ---------- panel chrome (DOM only) ---------- */
   const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
   const panelApi = (() => {
-    let el = null, bodyEl, titleEl, scopeEl, opener = null, onClose = null, trap = null;
+    let el = null, bodyEl, titleEl, scopeEl, opener = null, onClose = null;
     const doc = () => (typeof document !== "undefined" ? document : null);
     function ensure() {
       const d = doc();
@@ -254,11 +334,40 @@
         + '<button type="button" class="btn sm" id="storyReaderClose" aria-label="Close story reader">Close</button></div></div>'
         + '<h2 id="storyReaderTitle" tabindex="-1" dir="auto">Loading story</h2></header><div class="rd-body" id="storyReaderBody"></div>';
       d.body.append(el);
+      matchMedia("(min-width:1200px)").addEventListener("change", () => {
+        if (el.hidden) return;
+        syncSheet();
+        if (isSheet() && !el.contains(d.activeElement)) titleEl.focus({preventScroll: true});
+      });
       bodyEl = el.querySelector("#storyReaderBody");
       titleEl = el.querySelector("#storyReaderTitle");
       scopeEl = el.querySelector("#storyReaderScope");
+      // Follow the section in view during both keyboard jumps and ordinary scrolling.
+      bodyEl.addEventListener("scroll", () => {
+        const nav = bodyEl.querySelector(".rd-jumps");
+        if (!nav) return;
+        const sections = [...nav.children];
+        const top = nav.getBoundingClientRect().bottom + 22;
+        let current = sections[0];
+        for (const button of sections) {
+          const section = d.getElementById(button.dataset.rdJump);
+          if (section?.getClientRects().length && section.getBoundingClientRect().top < top) current = button;
+        }
+        if (bodyEl.querySelector(".rd-more-detail[open]") && bodyEl.scrollHeight - bodyEl.clientHeight - bodyEl.scrollTop < 2)
+          current = sections[sections.length - 1];
+        for (const button of sections) {
+          if (button === current) button.setAttribute("aria-current", "location");
+          else button.removeAttribute("aria-current");
+        }
+      }, {passive: true});
       el.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); if (onClose) onClose(); return; }
+        if (e.key === "Escape") {
+          e.stopPropagation(); e.preventDefault();
+          const menu = bodyEl.querySelector(".event-more[open]");
+          if (menu) { menu.open = false; menu.querySelector("summary").focus(); }
+          else if (onClose) onClose();
+          return;
+        }
         if (e.key !== "Tab" || !isSheet()) return;
         const f = [...el.querySelectorAll(FOCUSABLE)].filter((n) => n.getClientRects().length && !n.closest("[hidden]"));
         if (!f.length) return;
@@ -295,11 +404,14 @@
       onClose = close;
       if (node.hidden) opener = origin || doc().activeElement;
       node.hidden = false;
-      node.setAttribute("aria-modal", isSheet() ? "true" : "false");
       doc().documentElement.classList.add("reader-open");
+      syncSheet();
+      return node;
+    }
+    function syncSheet() {
+      el.setAttribute("aria-modal", isSheet() ? "true" : "false");
       doc().documentElement.classList.toggle("reader-sheet", isSheet());
       setInert(isSheet());
-      return node;
     }
     function setInert(on) {
       for (const sel of ["main", ".terminal-bar", "header.terminal-bar", "#mobileNav", "#mtabs", "footer"]) {
@@ -338,5 +450,5 @@
     });
   }
 
-  return { milestones, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, relatedStories, supportedNote, activity, activityHtml, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });
