@@ -726,7 +726,8 @@ def parse(data):
                     d.setdefault("content", val)
             elif ct == "source":
                 d["src"] = (c.text or "").strip()
-        if not d.get("title") and d.get("desc"):
+        has_publisher_title = bool(d.get("title"))
+        if not has_publisher_title and d.get("desc"):
             lines = [plain(ln) for ln in re.split(r"[\r\n]+", d["desc"]) if plain(ln)]
             if lines:
                 title = lines[0]
@@ -736,9 +737,7 @@ def parse(data):
                 elif len(title) > 220:
                     title = title[:219].rsplit(" ", 1)[0].rstrip(" ·,;") + "…"
                 d["title"] = title
-                d["snippet"] = ""
-        else:
-            d["snippet"] = feed_snippet(d.get("title"), d.get("desc"), d.get("content"))
+        d["snippet"] = feed_snippet(d.get("title"), d.get("desc") if has_publisher_title else "", d.get("content"))
         if not d.get("desc") and d.get("content"):
             d["desc"] = d["content"]
             d["contentOnly"] = True

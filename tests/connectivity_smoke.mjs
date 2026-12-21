@@ -199,21 +199,27 @@ for (const width of [1440, 390]) {
   await page.goto(new URL("#overview", base).href);
   await page.waitForSelector("#g60List h3 a, #todayLead h3 a");
   await page.locator("#g60List h3 a, #todayLead h3 a").first().click();
-  await page.waitForFunction(() => /^#(?:event|wires\/story)\//.test(location.hash));
-  await returns("#overview", "Today lead story opens the reader; Back returns to Today");
+  await page.waitForSelector("#storyReader .rd-more-detail");
+  assert.equal(new URL(page.url()).hash, "#overview");
+  await page.click("#storyReaderClose");
+  await page.locator("#storyReader").waitFor({state:"hidden"});
+  ok("Today lead story opens and closes in place");
   // A "What changed" row opens the reader too (the event-timeline list that repeated it is gone from Today).
   await page.locator("#todayChanges a[href^='#event/']").first().click();
-  await page.waitForFunction(() => /^#(?:event|wires\/story)\//.test(location.hash));
-  await returns("#overview", "Today change row opens the reader; Back returns to Today");
+  await page.waitForSelector("#storyReader .rd-more-detail");
+  assert.equal(new URL(page.url()).hash, "#overview");
+  await page.click("#storyReaderClose");
+  await page.locator("#storyReader").waitFor({state:"hidden"});
+  ok("Today change row opens and closes in place");
   await page.evaluate(() => { const s = document.getElementById("ovCtry"); s.value = "YE"; s.dispatchEvent(new Event("change", { bubbles: true })); });
   assert.equal(await page.locator("#countryNewsAll").getAttribute("href"), "#wires?country=YE", "Today country link carries the filter");
   await page.evaluate(() => document.getElementById("countryNewsAll").click());
   await page.waitForFunction(() => location.hash === "#wires?country=YE");
   assert.ok(await page.locator("#feed .sc").count() > 0);
   await returns("#overview", "Today country headlines to the filtered News list; Back returns to Today");
-  await page.evaluate(() => { const b = document.querySelector('[data-watch-scope="hormuz"]'); b?.click(); });
-  await page.waitForFunction(() => document.getElementById("watchWireAll").getAttribute("href") === "#wires?theatre=hormuz", null, { timeout: 5000 });
-  ok("Today watch wire link follows the scope (Hormuz)");
+  await page.locator('#tsLights [data-dive="hormuz"]').click();
+  await page.locator('#diveDetail a[href="#wires?theatre=hormuz"]').waitFor();
+  ok("Today dossier news link follows the selected theatre (Hormuz)");
 
   // Markets: the news panel and a story open the reader; Back returns to Markets.
   await page.goto(new URL("#markets", base).href);
@@ -249,7 +255,12 @@ for (const width of [1440, 390]) {
   await page.waitForSelector('.view[data-view="situation"]:not([hidden])');
   const row = page.locator("#sitList a.sit-row").first();
   if (await row.count()) {
+    const href = await row.getAttribute("href");
     await row.click();
+    assert.equal(await row.getAttribute("aria-current"), "true");
+    const coverage = page.locator('#sitInsight a[href^="#event/"]');
+    assert.equal(await coverage.getAttribute("href"), href);
+    await coverage.click();
     await page.waitForFunction(() => /^#event\/situation\//.test(location.hash));
     await returns("#situation/redsea/7d", "Situation event opens the reader; Back returns to Situation");
   } else ok("Situation event opens the reader (no events in today's snapshot)", "skipped");

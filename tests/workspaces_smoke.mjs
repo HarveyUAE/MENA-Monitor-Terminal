@@ -71,7 +71,7 @@ try {
       await page.locator('.view:visible .analysis-tabs a[href="#scorecards"]').click();
       await page.waitForURL("**/#scorecards");
       await fits();
-      await page.locator('.view:visible .analysis-tabs a[href="#scenarios"]').click();
+      await page.locator('.view:visible .analysis-tabs:has([href="#scorecards"][aria-current="page"]) a[href="#scenarios"]').click();
       await page.waitForURL("**/#scenarios");
     } else {
       const section = page.locator(".view:visible .analysis-nav select");

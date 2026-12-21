@@ -207,7 +207,7 @@
         const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}Yahoo delayed</small>${spark}`;
         items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}">${inner}</span>`);
       }
-      if (items.length) tapeRest.insertAdjacentHTML("afterbegin", items.join(""));
+      if (items.length) tapeRest.insertAdjacentHTML("beforeend", items.join(""));
     }
     const hzBtn = tapeRest.querySelector('[data-kpi="hormuz"]');
     if (hzBtn && portwatchData?.rows?.length && !hzBtn.dataset.pwStamped) {
@@ -216,7 +216,7 @@
         const d = formatPortwatchDelta(hz);
         const sm = hzBtn.querySelector("small");
         if (sm && d.pct !== null) {
-          sm.textContent = `PortWatch ${d.current}/wk (${d.pct > 0 ? "+" : ""}${d.pct.toFixed(0)}%)`;
+          sm.textContent += ` · PortWatch ${d.current}/wk (${d.pct > 0 ? "+" : ""}${d.pct.toFixed(0)}%)`;
           hzBtn.dataset.pwStamped = "1";
         }
       }
@@ -451,7 +451,7 @@
     enhancePriorityLights();
     const myTok = ++diveToken;
     let guide = guideCache.get(id) || null;
-    if (!guide && cfg.getJson) {
+    if (!guide && cfg.getJson && document.getElementById("diveDetail")?.getClientRects().length) {
       // Paint immediately with desk data, then enrich once the lazy guide JSON resolves.
       paintDossier(buildDossier(id, null));
       guide = await cfg.getJson(`data/guides/${id}.json`, { maxAgeMs: 300000 }).catch(() => null);
@@ -482,10 +482,10 @@
     if (!host || !cfg) return;
     const reports = arr(cfg.reports?.());
     const research = arr(cfg.research?.()).slice(0, 4);
-    const tabs = `<div class="hub-shelf-tabs" role="tablist" aria-label="Research library">
+    const tabs = `<div class="hub-shelf-tabs"><div role="tablist" aria-label="Research library">
       <button type="button" role="tab" data-shelf-tab="flagship" aria-selected="${shelfTab === "flagship"}">Flagship deep dives (${reports.length})</button>
       <button type="button" role="tab" data-shelf-tab="external" aria-selected="${shelfTab === "external"}">Latest think-tank research</button>
-      <a class="more" href="#reports">Full research archive →</a>
+      </div><a class="more" href="#reports">Full research archive →</a>
     </div>`;
     const body = shelfTab === "flagship"
       ? (reports.length ? `<div class="hub-reports-grid">${reports.map(r => `<article class="hub-report-card">
@@ -538,7 +538,7 @@
     const pos = v => ((v / mx) * 100).toFixed(1) + "%";
     const overCount = rows.filter(r => r.over).length;
     if (sub) sub.textContent = `${fiscal.year || 2026} IMF · Brent spot $${brent.toFixed(2)} · ${overCount} above breakeven`;
-    box.innerHTML = `<p class="be-key">Line: Brent spot $${brent.toFixed(2)}/bbl. Hatched bars need higher oil to balance the budget.</p>
+    box.innerHTML = `<p class="be-key">Line: Brent spot $${brent.toFixed(2)}/bbl (EIA). Hatched bars need higher oil to balance the budget.</p>
       <div class="hub-be-bars">${rows.map(r => `<div class="be-row">
         <button type="button" class="hub-be-country" data-c="${esc(r.id)}">${esc(r.name)}</button>
         <div class="be-track"><i class="be-bar${r.over ? " over" : ""}" style="inline-size:${pos(r.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div>

@@ -75,7 +75,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.leadTop && T.leadTop < T.nextTop, `${name}: the Gulf in 60 seconds opens the page above the fold, then more reporting before upcoming decisions`);
+    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.nextTop && T.nextTop < T.leadTop, `${name}: the Gulf in 60 seconds opens the page above the fold, then upcoming decisions before more reporting`);
     check(await page.locator(".g60-dev").evaluateAll(rows => rows.every(row => !row.querySelector(".g60-pin") || row.querySelector(".g60-pin").getBoundingClientRect().bottom <= row.querySelector("h3").getBoundingClientRect().top)), name + " map actions clear of headlines");
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
     check(Number.isFinite(T.mapTop) && T.mapTop < T.leadTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
@@ -90,7 +90,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await headline.click();
     await page.locator('details.rd-more-detail > summary').first().click();
     await page.getByRole('heading',{name:'How it developed'}).waitFor();
-    await page.getByRole('link',{name:'Back to Today'}).click();
+    await page.locator('#storyReaderClose').click();
     check(await headline.evaluate(el => document.activeElement === el), `${name}: Back to Today restores headline focus`);
     await page.locator('[data-watch-scope="hormuz"]').click();
     check((await page.locator('#watchOpenMap').getAttribute('href')).startsWith('#map/'), `${name}: map preview has a shareable focused view`);

@@ -393,3 +393,11 @@ html.term[data-focus] .today-utility,
 html.term[data-focus] .regional-roundup { display: none !important; }
 html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
 @media (max-width: 900px) { html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reserve the desktop footprint while the market feed and briefing load. */
+@media (min-width: 1100px) {
+  html.term #regionalTape { min-height: 84px; }
+  html.term:not([data-focus]) #todayFirst { min-height: 520px; }
+  html.term #todayStrip { min-height: 285px; }
+}
+.hub-shelf-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; }

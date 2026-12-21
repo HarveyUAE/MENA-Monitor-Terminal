@@ -332,7 +332,7 @@
     // De-duplicate once So what has rendered: scenario indicators appear only if So what found none,
     // and market numbers appear only if So what did not already list them (the chart links always stay).
     function applyContext() {
-      if (!rendered || rendered.hash!==location.hash) return;
+      if (!rendered || rendered.hash!==activeRoute) return;
       const slot = document.getElementById("eventImplications");
       const fallback = document.getElementById("eventScenarioFallback");
       const market = document.getElementById("eventMarket");
@@ -401,7 +401,7 @@
     }
     window.MenaBriefings.summaryBlock = summaryBlock;
     async function paint(model, hash, revision, host=pageHost) {
-      if (revision!==generation || hash!==location.hash) return;
+      if (revision!==generation || hash!==activeRoute) return;
       rendered={model,hash,host};
       marketHtml="";
       const panel=host.mode==="panel";
@@ -460,6 +460,7 @@
         stamped?`<time datetime="${esc(stamped)}" title="${esc(time(stamped,"minute"))}">${esc(relative(stamped))}</time>`:(model.clocks||""),
         count>1?`<span>${count} reports${outlets>1?` from ${outlets} outlets`:""}</span>`:"",
         openUrl?"":'<span class="event-nolink">No source link</span>',model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
+      const detailLabel=count>1?`Coverage, evidence and context (${count} reports)`:"Evidence and context";
       host.body.innerHTML=`<article class="rd story-view${panel?"":" card event-paper"}" data-reader="${panel?"panel":"page"}">
         <div class="event-clocks story-meta story-byline rd-byline">${meta}</div>
         <section class="rd-sec rd-what story-lead event-lead" aria-label="Summary">
@@ -472,6 +473,7 @@
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
         ${significance}
+        <details class="rd-more-detail"><summary>${esc(detailLabel)}</summary>
         <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">Impact</${hl}></div>
           ${window.MenaStoryReader.impactHtml(model,h,names)}
           ${consequences}
@@ -487,6 +489,7 @@
           <div id="eventRelated">${renderRelated(model)}</div>
           <p class="rd-links">${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
         </section>
+        </details>
         <div class="rd-actions" role="group" aria-label="Story actions">
           ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
@@ -677,9 +680,9 @@
     const readerClick=event=>{
       if (event.target.closest("#eventBriefRetry")) {
         cache.clear();
-        enter({force:true});
+        enter({force:true, overrideHref:inlinePanelMode ? activeRoute : ""});
       }
-      if (event.target.closest("#copyBriefLink")) copyText(location.href);
+      if (event.target.closest("#copyBriefLink")) copyText(new URL(activeRoute, location.href).href);
       if (event.target.closest("#copyBriefEvidence") && rendered) {
         const {model,hash}=rendered;
         const rows=[...model.official,...model.sources];
@@ -711,7 +714,7 @@
     });
     document.addEventListener("mena:reports",()=>{
       const related=document.getElementById("eventRelated");
-      if (rendered?.hash===location.hash && related) related.innerHTML=renderRelated(rendered.model);
+      if (rendered?.hash===activeRoute && related) related.innerHTML=renderRelated(rendered.model);
     });
     document.addEventListener("mena:implications-filled",event=>{
       if (event.detail?.el?.id==="eventImplications") applyContext();

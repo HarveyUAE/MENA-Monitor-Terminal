@@ -63,7 +63,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await lead.click();
   await page.locator('details.rd-more-detail > summary').first().click();
   await page.getByRole('heading', {name:'How it developed'}).waitFor();
-  await page.getByRole('link', {name:'Back to Today'}).click();
+  await page.locator('#storyReaderClose').click();
   await lead.waitFor();
   check(await lead.evaluate(link => document.activeElement === link), `${name}: Today lead keeps its focus on return`);
   // The ranked event list no longer shows on Today (it repeated the Gulf briefing and change log, which use the
