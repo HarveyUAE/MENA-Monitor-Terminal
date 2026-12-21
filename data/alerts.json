@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:00:48Z",
+ "generated": "2026-12-21T18:15:43Z",
  "alerts": [
   {
    "key": "22ec867c8d",
@@ -18,18 +18,18 @@
     "official": false,
     "confirmers": [
      "France 24",
-     "Al Jazeera English"
+     "Financial Times"
     ],
     "outlets": 20,
     "origins": 2,
-    "independentCount": 18,
-    "label": "Confirmed by 18 newsrooms"
+    "independentCount": 19,
+    "label": "Confirmed by 19 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-21T08:25:00Z",
-   "updated": "2026-12-21T17:48:45Z",
+   "updated": "2026-12-21T17:49:47Z",
    "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
   },
   {
@@ -60,6 +60,39 @@
    "first": "2026-12-21T17:42:25Z",
    "updated": "2026-12-21T17:42:25Z",
    "url": "https://en.mehrnews.com/news/250277/Iran-to-take-UAE-s-admission-of-involvement-in-attack-to-UNSC"
+  },
+  {
+   "key": "bd89c1608c",
+   "eventId": "bd89c1608c",
+   "title": "US strike in southern Iraq reportedly kills Iran-backed militia figures",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "LB",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T17:40:42Z",
+   "updated": "2026-12-21T17:40:42Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/us-strike-southern-iraq-reportedly-kills-iran-backed-militia-figures"
   },
   {
    "key": "dd5969e2b0",
@@ -281,39 +314,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/21/live-iran-war-ship-attack/"
   },
   {
-   "key": "15fa4e7ee4",
-   "eventId": "15fa4e7ee4",
-   "title": "Netanyahu says Israel must strike Iran ‘with or without the US’",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Netanyahu",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T16:08:03Z",
-   "updated": "2026-12-21T16:08:03Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss"
-  },
-  {
    "key": "3a66f8726f",
    "eventId": "3a66f8726f",
    "title": "Saudi Arabia attacks vessels in Yemen as insecurity spreads",
@@ -337,7 +337,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-21T16:04:26Z",
@@ -653,35 +653,31 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
   },
   {
-   "key": "01ee8a2674",
-   "eventId": "f44a5b4198",
+   "key": "f181391fbf",
+   "eventId": "f181391fbf",
    "title": "Two Vessels Struck, Set Ablaze in Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IR",
-    "US"
-   ],
+   "countries": [],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
-     "Kurdistan24"
+     "Ahram Online"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-21T05:24:00Z",
+   "first": "2026-12-21T07:36:15Z",
    "updated": "2026-12-21T11:50:30Z",
    "url": "https://english.aawsat.com/node/5355194"
   },
@@ -903,35 +899,38 @@
    "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
   },
   {
-   "key": "8b8ecb735b",
-   "eventId": "8b8ecb735b",
-   "title": "Jordan executes nine convicted of terrorism offences",
-   "theatre": "levant",
-   "tag": "Conflict",
+   "key": "01ee8a2674",
+   "eventId": "f44a5b4198",
+   "title": "Two Vessels Struck by Unknown Projectiles in Strait of Hormuz, Fires Reported",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "GR",
-    "JO"
+    "GB",
+    "IR",
+    "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 1,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24"
+     "Kurdistan24",
+     "Jordan News"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "speaker": "Fires",
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T07:41:45Z",
-   "updated": "2026-12-21T07:41:45Z",
-   "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences"
+   "label": "Shipping and energy",
+   "first": "2026-12-21T05:24:00Z",
+   "updated": "2026-12-21T07:58:24Z",
+   "url": "https://www.kurdistan24.net/en/story/961656/two-vessels-struck-by-unknown-projectiles-in-strait-of-hormuz-fires-reported"
   }
  ]
 }
