@@ -1006,4 +1006,4 @@ details.opara:not([open]) { padding-block: 6px; }
 .today-aibrief .tab-lead .kj { gap: 8px; }
 .today-aibrief .tab-lead .kj li { font-size: var(--fs-sm, 13px); line-height: 1.4; }
 .today-aibrief .tab-foot { grid-column: 1 / -1; margin: 0; color: var(--mute); font-size: var(--fs-xs, 11px); }
-@media (max-width: 760px) { .today-aibrief .tab-body { grid-template-columns: 1fr; } .today-aibrief .tab-lead .kj li:nth-child(n+3), .today-aibrief .tab-watch li:nth-child(n+3) { display: none; } }
+@media (max-width: 760px) { .today-aibrief .tab-body { grid-template-columns: 1fr; } .today-aibrief .tab-lead .kj li:nth-child(n+3), .today-aibrief .tab-side > .bt-h, .today-aibrief .tab-watch { display: none; } }
