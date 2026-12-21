@@ -4309,7 +4309,7 @@ function renderTodayStrip(){
     const changed=prev&&n&&prev!==n&&days!=null&&days<=7;
     const move=changed?`${prev} → ${n} · ${days<1?"Changed in the last 24h":days+(days===1?" day":" days")+" ago"}`:"";
     return `<li><button type="button" data-dive="${id}" aria-controls="diveDetail">
-      <span>${esc(name)}</span><b>${n||"–"}</b>
+      <span>${esc(name)}</span> <b>${n||"–"}</b>
       <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
       ${move?`<small>${move}</small>`:""}
       <span class="watch-sr">${n?esc(RN[n]):"Level unavailable"} · Explore theatre</span></button></li>`;
