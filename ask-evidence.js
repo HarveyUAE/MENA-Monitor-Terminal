@@ -38,5 +38,70 @@
     const ids=new Set([...text.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1])));
     return references(refs).filter(r=>ids.has(r.n));
   }
-  root.MenaEvidence={pack,references,metadata,copy,cited};
+  // Check one claim per line against the exact request snapshot. Matching tokens
+  // cannot establish that a publisher's account is true or independently sourced.
+  const amounts=text=>[...String(text).replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/−/g,"-")
+    .matchAll(/(?<![\d.])[-+]?\d+(?:\.\d+)?\s*(?:%|percent\b)?/gi)]
+    .map(m=>m[0].trim().replace(/\s*(?:percent|%)$/i,"%"));
+  function validate(text,records){
+    const refs=references(records),byId=new Map(refs.map(r=>[r.n,r]));
+    let section="",warnings=0;
+    const warn=reason=>{warnings++;return "Evidence gap — "+reason;};
+    const checked=text.split(/\r?\n/).map(line=>{
+      if(!line.trim())return line;
+      const claim=line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,"").replace(/\*\*/g,"");
+      const heading=claim.match(/^(terminal forecasts?|forecasts?|market observations?|observations?|facts?|reported claims?|ai judg(?:e)?ments?|uncertainties|indicators|bottom line|assumptions|analysis)(?:\s*[:—-]|\s*$)/i);
+      if(heading)section=heading[1].toLowerCase();
+      const ids=[...new Set([...claim.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1])))];
+      const body=claim.replace(/\[\d+\]/g,"");
+      if(ids.some(id=>!byId.has(id))||/\[[^\]]*\d/.test(body))return warn("Invalid reference. Claim withheld.");
+      const cited=ids.map(n=>byId.get(n));
+      const numbers=amounts(body);
+      const forecast=/forecast/.test(section);
+      const fact=/fact|observation/.test(section);
+      const recordsOfType=k=>cited.filter(r=>r.k===k);
+      const scenarios=recordsOfType("Terminal forecast");
+      const markets=recordsOfType("Market observation");
+      if(heading&&!claim.slice(heading[0].length).trim())return line;
+      if(!cited.length&&(numbers.length||fact||forecast||section.startsWith("reported")))
+        return warn("No citation for this claim. Check the source before relying on it.");
+      if(scenarios.length&&fact)return warn("A scenario estimate was presented as an observation. Claim withheld.");
+      if(!numbers.length)return line;
+      const percentages=numbers.filter(n=>n.endsWith("%"));
+      if(scenarios.length||forecast||(/\b(probability|chance|likelihood|scenario|odds)\b/i.test(body)&&percentages.length)){
+        if(!forecast||scenarios.length!==1||cited.length!==1)
+          return warn("A probability needs a separate terminal forecast and citation.");
+        const r=scenarios[0];
+        if(!r.horizon||!r.confidence||!r.at||!Number.isFinite(r.probability)||
+           percentages.length!==1||percentages[0]!==r.probability+"%")
+          return warn("The probability or its assessment details do not match the cited forecast.");
+        // Render the terminal's term and dates, never a generated probability band.
+        return "Terminal forecast — "+r.t+" · "+r.detail+" · assessed "+r.at+" ["+r.n+"]";
+      }
+      if(markets.length){
+        if(cited.length!==1)return warn("Separate the market readings and cite each instrument.");
+        const r=markets[0];
+        if(!r.at||!r.s||!r.unit||!r.status||["Undated","Future date","No data"].includes(r.status))
+          return warn("Market observation lacks a usable date or source.");
+        if((/\bfutures?\b/i.test(body)&&!/future/i.test(r.instrument))||
+           (/\bspot\b/i.test(body)&&!/spot/i.test(r.instrument))||
+           (/\bBrent\b/i.test(body)&&!/brent/i.test(r.instrument)))
+          return warn("The instrument does not match its citation.");
+        const values=amounts(r.value);
+        if(!values.length||!values.every(v=>numbers.some(n=>Number(n.replace("%",""))===Number(v.replace("%","")))))
+          return warn("The figure does not match the cited observation.");
+        const old=r.status!=="Latest observation";
+        if(old&&/\b(now|current(?:ly)?|today|live)\b/i.test(body))
+          return warn("The cited reading cannot establish a current value.");
+        return (old?"Historical observation — ":"Market observation — ")+r.t+" · "+r.s+" · "+r.at+" · "+r.status+" ["+r.n+"]";
+      }
+      if(/\bbrent\b/i.test(body)&&/\b(now|today|current(?:ly)?|live)\b/i.test(body))
+        return warn("A current Brent price requires a dated market observation.");
+      const supported=new Set(cited.flatMap(r=>amounts(r.t)));
+      if(numbers.some(n=>!supported.has(n)))return warn("The cited records do not establish all figures in this claim.");
+      return line;
+    }).join("\n");
+    return {a:checked,warnings,refs:cited(checked,refs)};
+  }
+  root.MenaEvidence={validate,pack,references,metadata,copy,cited};
 })(globalThis);
