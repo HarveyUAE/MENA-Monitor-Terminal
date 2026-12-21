@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-21T09:45:59Z",
+ "generated": "2026-12-21T10:01:02Z",
  "alerts": [
+  {
+   "key": "0532de68df",
+   "eventId": "0532de68df",
+   "title": "Oil Climbs as Iran Steps Up Tanker Attacks in Mideast",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "The Wall Street Journal"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-21T06:56:22Z",
+   "updated": "2026-12-21T09:52:32Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video"
+  },
+  {
+   "key": "919e0dcd37",
+   "eventId": "919e0dcd37",
+   "title": "Lebanon arrests ex-army chief, three senior officials over 2020 Beirut port blast",
+   "theatre": "lebanon",
+   "tag": "Shipping",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T08:26:43Z",
+   "updated": "2026-12-21T09:50:55Z",
+   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
+  },
   {
    "key": "301fa7d1bc",
    "eventId": "301fa7d1bc",
@@ -157,70 +221,6 @@
    "url": "https://www.newarab.com/news/uaes-sharjah-road-accident-kills-12-police"
   },
   {
-   "key": "4de3aee278",
-   "eventId": "4de3aee278",
-   "title": "French diplomat Barrot enters Gaza briefly, first for a foreign minister since war",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "FR",
-    "PS",
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T08:10:36Z",
-   "updated": "2026-12-21T09:14:45Z",
-   "url": "https://www.khaleejtimes.com/world/europe/france-jean-noel-barrot-enter-gaza-first-for-foreign-minister-since-war"
-  },
-  {
-   "key": "919e0dcd37",
-   "eventId": "919e0dcd37",
-   "title": "Lebanon judge issues arrest warrant for ex-army chief over Beirut blast",
-   "theatre": "lebanon",
-   "tag": "Shipping",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T08:26:43Z",
-   "updated": "2026-12-21T09:11:00Z",
-   "url": "https://www.aljazeera.com/news/2026/12/21/lebanon-judge-issues-arrest-warrant-for-ex-army-chief-over-beirut-blast?traffic_source=rss"
-  },
-  {
    "key": "e0e43d9567",
    "eventId": "e0e43d9567",
    "title": "France moves to lift Israel sanctions, strengthen cooperation against Iran",
@@ -283,6 +283,38 @@
    "first": "2026-12-21T04:47:03Z",
    "updated": "2026-12-21T09:04:48Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss"
+  },
+  {
+   "key": "b9263877ec",
+   "eventId": "3e826ac540",
+   "title": "Iranian media alleges assassination after 'senior expert' killed in car blast near Tehran - report",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "speaker": "Iranian media",
+    "independentCount": 7,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T11:49:08Z",
+   "updated": "2026-12-21T08:56:51Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-918762"
   },
   {
    "key": "5f01684d7c",
@@ -471,37 +503,6 @@
    "first": "2026-12-20T23:44:57Z",
    "updated": "2026-12-21T07:58:24Z",
    "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
-  },
-  {
-   "key": "a77f2cbae0",
-   "eventId": "a77f2cbae0",
-   "title": "3 reported killed in Israeli airstrike on Gaza City",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T07:51:43Z",
-   "updated": "2026-12-21T07:51:43Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX29Wa2RiamE0RXYycEhlSllJeUU0ZjZIVGF0NDNaVFk4b3NOSE9TSDVxSmJ6aW92aXFvMU5CUXB0VlhGWHhiZ1JGQ2h6b0NwUUFxYWdOLXkxeU1NbmJiUzN5NXVkZWhvY3BhS0RoU05oVUZzMllBZUJhcnpzRVQ2LVBoTmkyTmpMY1VNX0RpUlZLRmowd1I2Y3dQNHluUQ?oc=5"
   },
   {
    "key": "5980c78cf1",
