@@ -21,7 +21,8 @@ const LAST_DAY_RECORDS = [
 ];
 async function openDesk(page) {
   const desk = page.locator('#todayDesk');
-  if (await desk.count() && !await desk.evaluate(el => el.open)) await desk.locator(':scope > summary').click();
+  // The old "More panels" drawer is hidden now; its useful panels sit on Today itself.
+  if (await desk.count() && await desk.isVisible() && !await desk.evaluate(el => el.open)) await desk.locator(':scope > summary').click();
 }
 
 (async () => {

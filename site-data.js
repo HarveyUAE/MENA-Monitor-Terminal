@@ -92,13 +92,16 @@
       const items=wireClaims(E.siteFeed.briefClaimIds);
       if(!items.length)return D;
       const date=E.calendarDate(new Date(from));
+      // A full brief for the day (the desk's or the AI daily brief) stands; the reviewed-claims list only fills a
+      // day that has none. Before, one reviewed claim could replace the whole day's brief with a one-line stub.
+      if((D.cols.briefs||[]).some(([id,b])=>id===date&&b?.bottomLine&&E.arr(b.sections).length))return D;
       const sources=[];
       const points=items.map(row=>({t:row.approvedUpdate.text,s:window.MenaNewsEvidence.citations(row).map(ref=>{
         const idx=sources.length;
         sources.push({t:ref.publisher+" · "+ref.title,url:ref.url,claimId:row.approvedUpdate.claimId});
         return idx;
       })}));
-      const brief={date,title:"Regional wire brief",generatedAt:from,bottomLine:"Source-attributed developments from the past 24 hours.",
+      const brief={date,title:"Regional wire brief",wire:true,generatedAt:from,bottomLine:"Source-attributed developments from the past 24 hours.",
         sections:[{h:"What changed",points}],sources};
       const rows=(D.cols.briefs||[]).filter(([id])=>id!==date);
       return {...D,cols:{...D.cols,briefs:[[date,brief],...rows]}};
