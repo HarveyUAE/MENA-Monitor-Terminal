@@ -80,3 +80,27 @@ test("UKMTO attribution does not split the same offshore tanker sinking across t
   }
   assert.ok(!sameIncident(first, { ...update, last: "2026-12-16T12:00:00Z" }));
 });
+
+test("assassination updates use the named location in a supporting headline within 24 hours", () => {
+  const a = row("blast", "Explosion near Tehran kills two in suspected assassination", "iran");
+  const b = row("report", "Israel suspected in Iranian scientist assassination", "iran", later);
+  const report = {eventKey:b.key, url:b.items[0], title:"Suspected assassination of scientist near Tehran"};
+  const ranked = window.MenaEvents.rowsFrom({events:[a,b], items:[report]}).rows;
+  assert.ok(sameIncident(...ranked));
+  assert.ok(!sameIncident(a,b), "country alone is insufficient");
+  assert.ok(!sameIncident(a,{...ranked[1],last:"2026-12-16T09:00:00Z"}));
+  assert.ok(!sameIncident(a,{...ranked[1],incidentTitles:["Assassination near Natanz"]}));
+});
+
+test("group a conversation across feed keys and spelling variants without changing evidence", () => {
+  const one = {t, title:"Eisenkot and Sisi discuss Gaza in phone call", entities:["Gadi Eisenkot","Abdel Fattah al-Sisi"], eventKey:"one"};
+  const two = {t:later, title:"Sissi congratulates Eizenkot", eventKey:"two"};
+  const other = {t:later, title:"Eisenkot and Sisi meeting expected", eventKey:"three"};
+  const tomorrow = {...two,t:"2026-12-15T02:00:00Z",eventKey:"four"};
+  const reports = window.MenaEvents.relatedGroups([one,two,other,tomorrow]);
+  assert.equal(reports.length,3);
+  assert.equal(reports[0].first,one);
+  assert.equal(reports[0].related[0],two);
+  assert.equal(one.eventKey,"one");
+  assert.equal(two.eventKey,"two");
+});

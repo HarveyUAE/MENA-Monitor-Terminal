@@ -55,7 +55,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     // Mount points and fold
     const T = await page.evaluate(() => {
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
-      const links = [...document.querySelectorAll('#todayLead h3 a, #todayLeadMore h3 a')];
+      const links = [...document.querySelectorAll('#todayLead h3 a')];
       return {
         mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
         g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
@@ -199,8 +199,8 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:{events, items}}));
     });
     await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
-    check(await page.locator('#todayLead .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
-    check(await page.locator('#todayLeadMore .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
+    check(await page.locator('#todayLead li:first-child .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
+    check(await page.locator('#todayLead li:not(:first-child) .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);
     await ctx.close();
   }

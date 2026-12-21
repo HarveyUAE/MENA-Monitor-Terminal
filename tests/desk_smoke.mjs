@@ -40,7 +40,12 @@ try{
     assert.equal(await page.evaluate(()=>window.MenaTV.state().channel),pick,'a channel chip switches the player');
     assert.equal(await page.locator('#watchBroadcastCard :is(iframe,video)').count(),1,'one active player');
     const item=page.locator('#soWhat li').first();
-    if(await item.count()){await item.locator('span').nth(1).click();assert.ok(await item.evaluate(li=>li.classList.contains('open')),'an implication opens in full on click')}
+    if(await item.locator('summary').count()){
+      assert.ok(await item.locator('details p').isHidden(),'automated wording stays collapsed');
+      assert.ok(await item.locator('small').isVisible(),'source visible before expanding');
+      await item.locator('summary').click();
+      assert.ok(await item.locator('details p').isVisible(),'note opens in full');
+    }
     assert.equal(await page.locator('#todayEvents:visible, #todayMk:visible, #signals:visible, #monitorWireTitle:visible, .today-questions').count(),0,'repeated panels are not shown');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     if(process.env.DESK_SHOTS)await page.screenshot({path:'/tmp/today'+width+'.png',fullPage:true});

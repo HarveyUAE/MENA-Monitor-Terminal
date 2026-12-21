@@ -36,3 +36,5 @@
   .guide-select {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
   .guide-timeline li {grid-template-columns:minmax(0,1fr);gap:.1rem}
 }
+#thGrid .th-dive {color:var(--data);white-space:nowrap;font-weight:500}
+#guide-research .fn-link {text-align:start;white-space:normal;line-height:1.4}

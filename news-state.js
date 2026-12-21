@@ -168,16 +168,27 @@
     if (signalOn) cl = SL.signal(cl);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
     if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
-    const groups = signalOn ? SL.group(cl) : null;
+    let groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
+    // Group only after applying filters and ranking. Each linked story keeps
+    // its own reader and evidence. Never aggregate independent-source counts.
+    const bundles = state.triage === "saved" ? null : deps.relatedGroups?.(cl, c => c.items);
+    if (bundles && bundles.length < cl.length) {
+      const primary = new Map(bundles.map(({first,related}) => [first, related.length ? {...first, related} : first]));
+      cl = [...primary.values()];
+      if (groups) groups = groups.map(g => ({...g, events:g.events.map(c => primary.get(c)).filter(Boolean)})).filter(g => g.events.length);
+    }
     const shown = narrow ? cl.slice(0, cap) : cl;
     const score = c => Number(c.ranked?.score) || SL.severity(c);
     const hasUpdate = c => Number(!!deps.visibleEventUpdate(c));
     const rankedLeads = groups ? [...cl].sort((a, b) => score(b) - score(a) || hasUpdate(b) - hasUpdate(a) || Date.parse(b.lead.t) - Date.parse(a.lead.t)) : [];
     // Diversify only the lead slots. Other coverage stays in its storyline.
-    const leadRows = [];
+    const leadRows = [], incidents = [];
     for (const candidate of rankedLeads) {
-      if (leadRows.some(other => deps.sameIncident?.(candidate.lead, other.lead))) continue;
+      // A secondary headline may identify the location omitted by the lead.
+      const incident = { ...candidate.lead, theatre: eventTheatre(candidate), incidentTitles: candidate.items.map(x => x.title) };
+      if (incidents.some(other => deps.sameIncident?.(incident, other))) continue;
+      incidents.push(incident);
       leadRows.push(candidate);
       if (leadRows.length === 5) break;
     }

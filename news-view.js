@@ -205,7 +205,7 @@
         approvedNews: env.approvedNews, inCtry: env.inCtry, topicOf: env.topicOf, eventPrimaryRecords: env.eventPrimaryRecords,
         broadEvents: new Set((feedData?.events || []).filter(e => e.publisherCoverage?.label === "Multiple families").map(e => e.eventId).filter(Boolean)),
         events: env.filteredEvents, storylines: window.MenaStorylines, visibleEventUpdate: env.visibleEventUpdate,
-        sameIncident: window.MenaEvents?.sameIncident, eventTheatre: env.eventTheatre,
+        relatedGroups: window.MenaEvents?.relatedGroups, sameIncident: window.MenaEvents?.sameIncident, eventTheatre: env.eventTheatre,
       };
     }
     /* Repaints the News list and its controls. It never touches the Today panels: index.html does that when data changes. */
@@ -218,6 +218,19 @@
         if (log.length > 40) log.shift();
       }
     }
+    function relatedLinks(c) {
+      if (!c.related?.length) return "";
+      const links = c.related.map(other => {
+        const m = env.relatedModel(other);
+        const source = m.outlets.join(" · ") || m.lead;
+        const status = m.evidence ? window.MenaStoryCard.evidenceShort(m.evidence,m.reports).text : "Verification unavailable";
+        const href = window.MenaStoryCard.link(m.href || m.url);
+        const link = href ? `<a href="${esc(href)}" data-wire-url="${esc(m.url)}">${esc(m.title)}</a>` : esc(m.title);
+        return `<div>${link}<small>${esc(source)} · <time datetime="${esc(m.time)}" title="${esc(m.time)}">${esc(window.MenaStoryCard.fmtAge(m.time))}</time> · ${esc(status)}</small></div>`;
+      });
+      return `<details class="related-reports"><summary>${links.length} related ${links.length === 1 ? "story" : "stories"}</summary>${links.join("")}</details>`;
+    }
+
     function paint({ reset = false } = {}) {
       if (reset) {
         // Reset before updating filters so the browser can lay out the new
@@ -233,6 +246,12 @@
       feed.dataset.newsMode = live ? "live" : "briefings";
       const model = NS.buildStories({ news, state, live, cap, narrow: true, deps: deps() });
       lastModel = model;
+      const note = saved ? "Saved stories · Your bookmarks in this browser" :
+        live ? "Wire · All matching events by latest update. Signal is off." :
+        model.signalOn ? "Signal · Priority stories by theme. All includes lower-severity events." :
+        "Stories · Matching events. Wire shows latest updates first.";
+      if ($("newsModeNote").textContent !== note) $("newsModeNote").textContent = note;
+      const card = (c, variant) => env.card(c, variant, {detail: relatedLinks(c)});
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
       const { cl, shown, groups, leadRows } = model;
@@ -243,9 +262,9 @@
         if (!remaining.length) return "";
         const rows = slOpen.has(g.storyline.id) ? remaining : remaining.slice(0, SL_SHOWN), rest = remaining.length - rows.length;
         return `<li class="sl-head" data-storyline="${esc(g.storyline.id)}"><h3>${esc(g.storyline.name)}</h3><span class="mute">${remaining.length}</span><span class="mute sl-unread" data-sl-unread="${esc(g.storyline.id)}">${unreadNote(remaining)}</span></li>`
-          + withDivider(rows.map(c => [c, env.card(c, "row")])) + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
+          + withDivider(rows.map(c => [c, card(c, "row")])) + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
       };
-      const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${withDivider(leadRows.map(c => [c, env.card(c, "lead")]))}` : "";
+      const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${withDivider(leadRows.map(c => [c, card(c, "lead")]))}` : "";
       const publicRow = model.withPublicRow ? '<li id="newsPublic" hidden></li>' : "";
       let body;
       if (groups) body = lead + groups.map(slBody).join("") + publicRow;
@@ -257,9 +276,9 @@
           let pre = "";
           if (fresh) sawNew = true;
           else if (sawNew && !divided) { divided = true; pre = `<li class="sc-divider" role="separator"><span>Earlier than your last visit</span></li>`; }
-          return pre + env.card(c, "wire");
+          return pre + card(c, "wire");
         }).join("") + moreRow;
-      } else body = withDivider(shown.map(c => [c, env.card(c, "row")])) + moreRow;
+      } else body = withDivider(shown.map(c => [c, card(c, "row")])) + moreRow;
       const opened = reset ? new Set() : new Set([...feed.querySelectorAll("details[open]")].map(d => d.closest("li")?.dataset.newsKey));
       /* Signal's hidden stories are counted at the foot of the list, so the filter never hides material silently. */
       const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length

@@ -309,7 +309,10 @@ def annotate_feed(feed):
 EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
                 "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
                 "primaryRecords", "arabicCount", "material", "digestEligible", "note")
-ITEM_FIELDS = ("t", "title", "source", "label", "url", "theatre", "tag", "grade", "eventKey", "severity", "countries",
+# The reader resolves milestones from these reports. Keep theatre for brief_fallback
+# and attribution for reviewed updates. Per-report filter tags, country lists and
+# severity already travel in feed.json, which is what the filters use.
+ITEM_FIELDS = ("t", "title", "source", "url", "theatre", "grade", "eventKey",
                "reportingOrigin", "approvedUpdate")
 
 

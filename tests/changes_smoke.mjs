@@ -80,6 +80,7 @@ async function openDesk(page) {
         }),
       } }));
       await page.addInitScript(() => {
+        if (window !== window.top) return; // The embedded player has its own storage policy.
         if (!localStorage.getItem('menaLastVisit')) localStorage.setItem('menaLastVisit', JSON.stringify(Date.now() - 4 * 864e5));
       });
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });

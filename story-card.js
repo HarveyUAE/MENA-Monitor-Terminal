@@ -151,9 +151,9 @@
       const names = (m.outlets || []).slice(0, 3).map(esc).join(" \u00b7 ");
       const rest = (m.outlets || []).length - 3;
       const outlets = names ? `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${names}${rest > 0 ? " +" + rest : ""}</span>` : "";
-      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div></div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
+      return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
     }
-    return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div></div>` +
+    return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div>${o.detail || ""}</div>` +
       `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;
   }
 

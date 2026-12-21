@@ -211,3 +211,35 @@ test("the theatre filter uses the event theatre the card shows, and the rail cou
   const m = model({});
   assert.deepEqual(NS.theatreCountsByEvent(m.theatreRows, "all", m.eventTheatre), [["all", 3], ["redsea", 2], ["gulf", 1]]);
 });
+
+test("Wire groups after sorting, preserves evidence per story and retains every report", () => {
+  const older = rep("Earlier account", {t:iso(3)});
+  const newest = rep("Latest account", {t:iso(1)});
+  const separate = rep("Another event", {t:iso(2)});
+  const evidence = {status:"attributed"};
+  const d = deps({
+    events: pool => pool.map(x=>({...wrap([x]),ranked:{evidence:x===newest?evidence:{status:"confirmed"}}})),
+    relatedGroups: ([a,b,c]) => [{first:a,related:[c]}, {first:b,related:[]}],
+  });
+  const model=NS.buildStories({news:[older,newest,separate],state:NS.defaultState(),live:true,deps:d});
+  assert.deepEqual(model.cl.map(c=>c.lead), [newest,separate]);
+  assert.deepEqual(model.cl[0].items,[newest]);
+  assert.equal(model.cl[0].ranked.evidence,evidence);
+  assert.equal(model.cl[0].related[0].lead,older);
+  assert.equal(model.cl[0].related[0].ranked.evidence.status,"confirmed");
+  assert.equal(model.L.length,3);
+});
+
+test("top slots compare secondary locations without hiding accounts from storylines", () => {
+  const a = rep("Suspected assassination of scientist", { severity: 4 });
+  const b = rep("Suspected assassination near Tehran", { severity: 4 });
+  const c = rep("Assassination near Tehran under investigation", { severity: 4 });
+  const model = build([a, b, c], { triage: "signal" }, { deps: deps({
+    events: () => [wrap([a, b]), wrap([c])],
+    eventTheatre: () => "iran",
+    sameIncident: (x, y) => [x, y].every(r => r.theatre === "iran" && r.incidentTitles.some(t => t.includes("Tehran"))),
+  }) });
+  assert.equal(model.leadRows.length, 1);
+  assert.equal(model.groups.flatMap(g => g.events).length, 2);
+  assert.equal(a.incidentTitles, undefined);
+});

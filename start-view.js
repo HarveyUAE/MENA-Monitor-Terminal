@@ -1,7 +1,6 @@
-/* "Start with a view": first-visit chooser (idea borrowed from worldmonitor.app). Remembered in localStorage; reopen with the Views button. */
+/* The Views menu opens on demand. Saved views stay local to this browser. */
 (function () {
   "use strict";
-  var KEY = "menaStartView.v1";
   var VIEWS = [
     ["Today's developments", "The Gulf briefing and changes in the last 24 hours.", "#overview"],
     ["News", "Compare reporting, scan headlines and check public sources.", "#wires"],
@@ -12,8 +11,6 @@
   ];
   var CHIPS = [["Iran", "IR"], ["Saudi Arabia", "SA"], ["UAE", "AE"], ["Israel", "IL"], ["Egypt", "EG"], ["Yemen", "YE"], ["Iraq", "IQ"]];
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); };
-  var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return "x"; } };
-  var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
   var SAVED = "menaSavedViews.v1", MAX_SAVED = 8;
   var saved = function () {
     try { var v = JSON.parse(localStorage.getItem(SAVED)); return Array.isArray(v) ? v.filter(function (x) { return x && typeof x.name === "string" && /^#[\w\-./,%]*$/.test(x.hash || ""); }).slice(0, MAX_SAVED) : []; } catch (e) { return []; }
@@ -32,11 +29,11 @@
     dlg = document.createElement("dialog");
     dlg.className = "sv-dialog";
     dlg.setAttribute("aria-labelledby", "svTitle");
-    dlg.innerHTML = '<p class="sv-kicker">Start with a view</p><h2 id="svTitle">What do you want to watch?</h2><ul class="sv-list">' +
+    dlg.innerHTML = '<h2 id="svTitle">Views</h2><ul class="sv-list">' +
       VIEWS.map(function (v) { return '<li><a href="' + v[2] + '" data-sv="' + esc(v[0]) + '"><b>' + esc(v[0]) + '</b><span>' + esc(v[1]) + '</span></a></li>'; }).join("") +
       '</ul><p class="sv-kicker">Saved views</p><div id="svSaved"></div><p class="sv-kicker">Quick country brief</p><div class="sv-chips">' +
       CHIPS.map(function (c) { return '<a href="#scorecards/' + c[1] + '" data-sv="' + esc(c[0]) + '">' + esc(c[0]) + '</a>'; }).join("") +
-      '</div><div class="sv-foot"><button type="button" class="btn sm" id="svKeep">Keep default view</button></div>';
+      '</div><div class="sv-foot"><button type="button" class="btn sm" id="svKeep">Close</button></div>';
     document.body.appendChild(dlg);
     var refresh = function () { dlg.querySelector("#svSaved").innerHTML = savedHtml(); };
     dlg.refreshSaved = refresh; refresh();
@@ -53,9 +50,9 @@
       var list = saved(); list.splice(Number(d.dataset.del), 1); putSaved(list); refresh();
     });
     dlg.addEventListener("click", function (e) {
-      if (e.target === dlg || e.target.closest("#svKeep")) { set("default"); dlg.close(); return; }
+      if (e.target === dlg || e.target.closest("#svKeep")) { dlg.close(); return; }
       var a = e.target.closest("[data-sv]");
-      if (a) { if (a.dataset.sv !== "saved") set(a.getAttribute("href")); dlg.close(); }
+      if (a) dlg.close();
     });
     return dlg;
   }
@@ -94,8 +91,6 @@
   function init() {
     addButton();
     addFocus();
-    var h = location.hash.slice(1);
-    if (!navigator.webdriver && !get() && (!h || h === "overview") && innerWidth > 700) setTimeout(open, 1200);
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();

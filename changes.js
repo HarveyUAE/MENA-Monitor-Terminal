@@ -551,9 +551,10 @@
   const asEvent = item => ({ key: String(item.key || "").replace(/^wire:/, ""), title: item.title, theatre: item.theatre, at: item.at });
   function previewChanges(items, limit) {
     const seen = above.slice(), preview = [];
+    const ranked = window.MenaEvents?.latest?.() || [];
     for (const item of items) {
       if (item.type === "wire") {
-        const event = asEvent(item);
+        const event = ranked.find(row => row.key === item.eventId) || asEvent(item);
         if (seen.some(row => window.MenaEvents?.sameIncident?.(event, row))) continue;
         seen.push(event);
       }
@@ -608,8 +609,8 @@
   function actionsHtml() {
     const disabled = S.cur ? "" : " disabled";
     return `<span class="chg-actions">
-        <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
-        <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
+        <button type="button" class="btn sm" data-chg-action="digest-copy" title="Copy digest" aria-label="Copy digest"${disabled}><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 6h10v11H6z M3 13V3h9"/></svg></button>
+        <button type="button" class="btn sm" data-chg-action="digest-print" title="Print digest" aria-label="Print digest"${disabled}><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 7V2h10v5 M5 14H2V7h16v7h-3 M5 11h10v7H5z M14 9h2"/></svg></button>
         <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
       </span>`;
   }
@@ -856,8 +857,8 @@
       const ok = await copyDigest();
       S.announce = ok ? "Digest copied to the clipboard." : "Could not copy the digest. Use Print instead.";
       const live = document.getElementById("chgLive"); if (live) live.textContent = S.announce;
-      const prev = button.textContent; button.textContent = ok ? "Copied" : "Copy failed";
-      setTimeout(() => { if (button.isConnected) button.textContent = prev; }, 1800);
+      button.dataset.feedback = ok ? "✓" : "!";
+      setTimeout(() => { delete button.dataset.feedback; }, 1800);
     } else if (action === "digest-print" && S.cur) printDigest();
   });
 
