@@ -38,6 +38,7 @@ def write_all(root, **override):
             "snapshot": [["latest", {"asOf": ago(hours=5)}]],
             "scorecards": [["latest", {"asOf": ago(days=3)}]],
             "scenarios": [["iran", {"asOf": ago(hours=20)}], ["redsea", {"asOf": ago(hours=20)}]],
+            "briefs": [["2026-12-06", {"date": "2026-12-06"}], ["2026-12-05", {"date": "2026-12-05"}]],
         }},
         "situation": {"checkedAt": ago(minutes=20)},
         "signals": {"sources": [{"checked": ago(hours=1)}]},
@@ -145,3 +146,33 @@ def test_assessments_do_not_inherit_file_freshness(tmp_path, monkeypatch, capsys
         assert cs.main(NOW) == 1
         out = capsys.readouterr().out
         assert "scorecards.latest" in out and "snapshot" in out
+
+
+def test_missed_daily_brief_is_flagged(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    docs = write_all(tmp_path)
+    cols = dict(docs["desk"]["cols"], briefs=[["2026-12-04", {"date": "2026-12-04"}]])
+    write_all(tmp_path, desk=dict(docs["desk"], cols=cols))
+    assert cs.main(NOW) == 1
+    assert "daily brief" in capsys.readouterr().out
+
+
+def test_story_notes_are_checked_once_they_exist(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    write_all(tmp_path)
+    notes = lambda run, newest: {"updated": stamp(run), "notes": {"k": {"at": stamp(newest)}}}
+    write(tmp_path / "data" / "story-notes.json", notes(timedelta(minutes=10), timedelta(hours=2)))
+    assert cs.main(NOW) == 0
+    write(tmp_path / "data" / "story-notes.json", notes(timedelta(minutes=10), timedelta(hours=20)))
+    assert cs.main(NOW) == 1
+    assert "newest Gemini note" in capsys.readouterr().out
+
+
+def test_report_file_lists_problems_or_is_empty(tmp_path, monkeypatch):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    report = tmp_path / "report.md"
+    monkeypatch.setenv("STALENESS_REPORT", str(report))
+    docs = write_all(tmp_path)
+    assert cs.main(NOW) == 0 and report.read_text() == ""
+    write_all(tmp_path, feed={"lastSuccessfulCheck": stamp(timedelta(hours=4))})
+    assert cs.main(NOW) == 1 and report.read_text().startswith("- data/feed.json")

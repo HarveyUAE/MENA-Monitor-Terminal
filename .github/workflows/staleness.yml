@@ -1,7 +1,11 @@
 name: Data staleness check
 
-# Fails (and so emails the repository watchers) when the published data stops refreshing.
-# Limits live in scripts/check_staleness.py: feed.json 90 minutes, desk.json 72 hours, scenario sets 48 hours, snapshot 8 hours, country scores 7 days, and the collectors a few missed runs.
+# Hourly check that the published data is still refreshing. It costs no Claude usage.
+# Limits live in scripts/check_staleness.py: feed.json 90 minutes, desk.json 72 hours, scenario sets 48 hours,
+# snapshot 8 hours, daily brief 36 hours after its day, newest Gemini story note 12 hours, country scores 7 days,
+# and the collectors a few missed runs.
+# When something is stale the run fails and one issue titled "Data staleness alert" is opened (its text is then
+# updated quietly while it stays open). When everything is fresh again the issue is closed with a note.
 on:
   schedule:
     - cron: "23 * * * *"
@@ -9,10 +13,14 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: staleness
   cancel-in-progress: true
+
+env:
+  ISSUE_TITLE: Data staleness alert
 
 jobs:
   check:
@@ -23,4 +31,35 @@ jobs:
         with:
           ref: main
       - name: Check data freshness
+        id: check
+        env:
+          STALENESS_REPORT: ${{ runner.temp }}/staleness.md
         run: python3 scripts/check_staleness.py
+      - name: Open, update or close the staleness issue
+        if: ${{ always() && (steps.check.outcome == 'success' || steps.check.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ runner.temp }}/staleness.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number,title \
+            --jq '.[] | select(.title == env.ISSUE_TITLE) | .number' | head -n 1)
+          if [ -s "$REPORT" ]; then
+            {
+              echo "The hourly check found data on the site that has stopped refreshing."
+              echo
+              cat "$REPORT"
+              echo
+              echo "Checked $(date -u '+%d %b %Y %H:%M UTC'). [Run log]($RUN_URL)."
+              echo
+              echo "This issue updates itself every hour and closes when everything is fresh again."
+            } > "$RUNNER_TEMP/body.md"
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "All published data is fresh again ($(date -u '+%d %b %Y %H:%M UTC'))."
+          fi
