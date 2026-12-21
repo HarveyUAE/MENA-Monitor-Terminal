@@ -329,3 +329,17 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
 .rd-next button:hover { text-decoration: underline; }
 .rd-next a, .rd-match + a { display: block; color: var(--ink); font-size: var(--fs-md); line-height: 1.45; }
 .rd-match { margin: 16px 0 4px; color: var(--data); }
+
+/* Compare linked events without folding other stories into the evidence list. */
+.rd-incidents { margin:10px 0 4px; background:var(--panel2); padding-inline:12px; color:var(--mute); overflow-wrap:anywhere; font:400 var(--fs-sm)/1.5 var(--font-reading) }
+.rd-incidents > summary { display:list-item; cursor:pointer; color:var(--data); font-weight:600; padding-block:11px }
+.rd-incidents > summary span, .rd-incidents li > span { display:inline-block; color:var(--mute); margin-inline-start:4px; font-weight:400 }
+.rd-incidents > summary:hover { text-decoration:underline }
+.rd-incidents ul { margin:0; padding:0; list-style:none }
+.rd-incidents li { padding-block:10px; border-top:1px solid var(--line) }
+.rd-incidents strong { font-weight:600; color:var(--ink) }
+.rd-incidents [data-match="possible"] strong { color:var(--amber) }
+.rd-incidents .rd-incident-title { display:block; color:var(--ink); font-size:var(--fs-md); font-weight:600; line-height:1.4; padding-block:6px }
+.rd-incident-source { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px }
+.rd-incident-source a { display:inline-block; padding-block:3px; color:var(--data) }
+.rd-incident-source time { white-space:nowrap }

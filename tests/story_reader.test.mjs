@@ -110,3 +110,29 @@ test("explicit topic links and shared entity tags connect separate stories only 
   assert.deepEqual(matches.map(x=>[x.lead.title,x.shared,x.topic]), [["C",[],true],["B",["Hormuz"],false]]);
   assert.deepEqual(SR.relatedStories({...feed,curatedOnly:true},[items[0]],h.safeUrl), []);
 });
+
+test("incident comparisons stay separate from related topics and never traverse another possible link", () => {
+  const items = ["a","b","b","c","d","e"].map((eventKey,i)=>({
+    eventKey, title:"Story "+i, url:"https://e.test/"+i, source:"Outlet "+i, t:`2026-12-16T1${i}:00:00Z`
+  }));
+  const events = [{key:"a",title:"Story 0",relatedEvents:["b","d"]}, {key:"b",title:"Story 1"},{key:"d",title:"Story 4"}];
+  const feed = {items,events,incidentLinks:[
+    {kind:"possible",keys:["a","c"],reason:"Shared route",ai:true},
+    {kind:"possible",keys:["c","e"],reason:"Same vessel"},
+    {kind:"matched",keys:["b","a"],reason:"Same notice ID",ai:false}
+  ]};
+  const sources = [items[0]];
+  const matches = SR.incidentStories(feed,sources,h.safeUrl);
+  assert.deepEqual(matches.map(x=>[x.lead.title,x.kind,x.ai]), [["Story 1","matched",false],["Story 3","possible",true]]);
+  assert.equal(SR.incidentStories(feed,[items[3]],h.safeUrl).length,2,"unranked links work in both directions");
+  const omitted = new Set(matches.map(x=>x.lead.eventKey));
+  assert.deepEqual(SR.relatedStories(feed,sources,h.safeUrl,omitted).map(x=>x.lead.title),["Story 4"]);
+  assert.equal(sources.length,1);
+  assert.deepEqual(SR.incidentStories({...feed,curatedOnly:true},sources,h.safeUrl),[]);
+  assert.deepEqual(SR.incidentStories({...feed,coverage:{servedStale:true}},sources,h.safeUrl),[]);
+  const unsafe = [{...items[1],url:"javascript:alert(1)"}, {...items[2],t:"unknown"}];
+  assert.deepEqual(SR.incidentStories({...feed,items:[...sources,...unsafe]},sources,h.safeUrl),[]);
+  assert.deepEqual(SR.incidentStories(feed,sources,h.safeUrl,x=>x!==items[1]).map(x=>x.lead),[items[3]],
+    "a withheld lead cannot be replaced by another headline from the same story");
+  assert.deepEqual(SR.incidentStories(feed,[items[0],items[1],items[3],items[5]],h.safeUrl),[]);
+});

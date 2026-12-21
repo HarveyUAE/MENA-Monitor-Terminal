@@ -207,7 +207,7 @@
       const items = reports(row);
       const stamp = Math.max(...items.map(rowTime));
       const lead = row.lead || items[0];
-      const event = row.ranked?.eventId || lead?.eventId || lead?.eventKey;
+      const event = row.ranked?.incidentKey || lead?.incidentKey || row.ranked?.eventId || lead?.eventId || lead?.eventKey;
       const title = wire?.headlineKey?.(lead);
       const repeats = title && byHeadline.get(title);
       const pair = items.map(item => conversation(item, names)).find(Boolean);
@@ -240,6 +240,7 @@
   }
   function sameIncident(a, b) {
     if (!a || !b) return false;
+    if (a.incidentKey && a.incidentKey === b.incidentKey) return true;
     if ((a.key && a.key === b.key) || a.items?.some(url => b.items?.includes(url))) return true;
     const start = rowTime(a), end = rowTime(b);
     if (!start || !end || Math.abs(start - end) > 24 * 3600e3) return false;
@@ -266,6 +267,7 @@
       if (selected.length >= limit) break;
       const words = headlineWords(event.title);
       const same = selected.some(({event: prior, words: previous}) => {
+        if (event.incidentKey && event.incidentKey === prior.incidentKey) return true;
         if ((event.key && event.key === prior.key) || event.items?.some(url => prior.items?.includes(url))) return true;
         if (options.incidents && sameIncident(event, prior)) return true;
         if (event.theatre !== prior.theatre || Math.abs(ms(event.last) - ms(prior.last)) > 24 * 3600e3) return false;

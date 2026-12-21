@@ -8,6 +8,15 @@
 
 **Feed health** shows the scheduled check separately from the fast check. A feed can respond normally yet provide no qualifying articles. A publisher may have several feeds. Candidate counts precede duplicate removal and final selection. Check the date, recorded exclusions and source failures before interpreting a coverage gap. Searches in News run locally. **Search 7 days** explicitly sends the keywords to the Worker for a broader headline search.
 
+## Comparing different headlines about one incident
+
+Open **Compare headlines** on the wire, **Compare incident coverage** in the reader, or the links in a map popup. Each story retains its own publisher links, event ID, timeline and evidence. A link never counts as a second newsroom. Selecting a headline leads to its own coverage.
+
+* **Same incident** can share a wire slot and map marker. The collector looks for a shared UKMTO reference, a named or numbered vessel with matching action and place, or a crash with matching city, vehicle types and death toll. Where these selectors apply, Today, Analysis, Markets, alert context, Ask and briefing inputs can use the shared identifier to avoid repeat selections.
+* **Possible match** keeps stories separate. Two vessels hit in Hormuz within hours may describe different attacks. A recent, high title similarity score can extend the comparison window from four to eight hours. The same model can suggest a comparison for talks involving two named people and a place within six hours, or reports of an assassination and blast in one place within an hour. The interface labels these suggestions **AI-assisted**.
+* The existing batch covers up to 60 English headlines. Scores expire after two hours and must match both titles. Minimum cosine similarity is 0.90 for Gemini or 0.80 for OpenAI. This comparison makes no new API requests. Missing or malformed scores leave the rules for named incidents and short-window vessel comparisons available.
+* Each scheduled edition compares eligible English leads from the last day. A group holds at most five leads and every pair must agree. The collector rejects detected conflicts such as different ship counts, places or actions. It omits links on held or stale editions. Original-language headlines and new Worker-only reports remain outside this pass.
+
 ## Reading original reports
 
 **Languages** offers up to four dated reports per feed across twelve Arabic, French, Persian and Turkish feeds. Each headline links to the publisher. The collector checks the publisher host, an explicit geographic reference and a topic match. Place searches lead to English coverage and can surface unrelated developments. The filters can miss local idioms, secondary locations and updates without a geographic reference.

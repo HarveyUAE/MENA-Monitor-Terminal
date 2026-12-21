@@ -170,7 +170,7 @@
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
       return {
         history: archive ? "" : coverageHistory(feed,event),
-        event, updates, neighbours: archive ? [] : neighbours(feed,sources),
+        event, updates, ...connections(archive ? null : feed,sources),
         comparison: archive ? "" : comparisonPanel(event,group.items),
         background: archive ? "" : storyBackground(lead,feed),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
@@ -204,7 +204,7 @@
       const matches = wire?.events?.filter(e=>e.items?.some(url=>ids.has(canonicalUrl(url))))||[];
       const history = !archived && matches.length===1 ? coverageHistory(wire,matches[0]) : "";
       const summary = archived ? null : window.MenaStorySummary?.forRows(sources, null) || null;
-      return {...info, summary, archived, history, neighbours: archived ? [] : neighbours(wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
+      return {...info, summary, archived, history, ...connections(archived ? null : wire,sources), topic:event.scope, market:energyScopes.has(event.scope)?"energy":"",
         publishedAt:event.publishedAt, sources, official:sources.filter(row=>row.kind==="official"),
         revisions:Array.isArray(event.revisions)?event.revisions:[], impl:info.implInput,
         linkStory:window.MenaStoryLinks?.theatreStory(event.scope==="sanctions"?"iran":event.scope,window.MenaTaxonomy,{first:event.publishedAt,tag:event.scope==="sanctions"?"Sanctions":""})};
@@ -262,8 +262,28 @@
         ${detail}`;
       return inner.replace(/\s/g,"") ? `<details class="rd-method story-sourcing"><summary>How we know</summary>${inner}</details>` : "";
     }
-    function neighbours(feed,sources) {
-      return SR.relatedStories(feed,sources,canonicalUrl).filter(({lead})=>wireHref(lead.url));
+    function connections(feed,sources) {
+      const incidents = SR.incidentStories(feed,sources,canonicalUrl,row=>wireHref(row.url) && retainNews(row).length);
+      const exclude = new Set(incidents.map(({lead})=>lead.eventKey));
+      const neighbours = SR.relatedStories(feed,sources,canonicalUrl,exclude).filter(({lead})=>wireHref(lead.url));
+      return {incidents,neighbours};
+    }
+    function renderIncidents(rows) {
+      if (!rows?.length) return "";
+      const matched = rows.filter(row=>row.kind==="matched").length;
+      const counts = [matched && matched+" matched", rows.length>matched && (rows.length-matched)+" possible"].filter(Boolean);
+      return `<details class="rd-incidents"><summary>Compare incident coverage <span>${counts.join(" · ")}</span></summary>
+        <p class="rd-note">Each story keeps its own evidence. These links add no independent confirmation.</p>
+        <ul>${rows.map(({lead,kind,reason,ai})=>{
+          const report = wireSource(lead), c = clock(report.publishedAt);
+          return `<li data-match="${kind}">
+            <strong>${kind==="matched"?"Same incident":"Possibly the same incident"}</strong>${ai?' <span>AI-assisted match</span>':""}
+            <a class="rd-incident-title" href="${esc(wireHref(report.url))}">${articleTitle(report)}</a>
+            <div class="rd-incident-source">${link(report,"Read "+esc(report.publisher))}
+              <time datetime="${esc(report.publishedAt)}" title="${esc(c.title)}">${esc(c.date+" · "+c.hm)} Dubai</time></div>
+            <p class="rd-note"><b>Why linked</b> · ${esc(reason)}</p>
+          </li>`;
+        }).join("")}</ul></details>`;
     }
     function renderRelated(model) {
       const related = findReports(model);
@@ -471,6 +491,7 @@
         </section>
         ${significance}
         ${inputs}
+        ${renderIncidents(model.incidents)}
         ${SR.activityHtml(model,h)}
         ${model.comparison||""}
         ${!model.comparison&&model.neighbours?.length?`<div class="rd-next"><button type="button" data-rd-jump="rdRelH">Related developments (${model.neighbours.length}) →</button><a href="${esc(wireHref(model.neighbours[0].lead.url))}">${esc(model.neighbours[0].lead.title)}</a></div>`:""}
@@ -650,7 +671,8 @@
         }
         if (route.kind==="eventId") {
           const event=feed?.events?.find(row=>row.key===route.id||row.eventId===route.id||row.aliases?.includes(route.id));
-          const url=event?.timeline?.find(row=>row.title===event.title)?.url||event?.timeline?.[0]?.url||event?.items?.[0];
+          const url=event?.timeline?.find(row=>row.title===event.title)?.url||event?.timeline?.[0]?.url||event?.items?.[0]||
+            published.find(row=>(row.eventKey===route.id || row.eventId===route.id) && wireHref(row.url) && retainNews(row).length)?.url;
           if (url && canonicalUrl(url)) { route.kind="wire"; route.url=canonicalUrl(url); }
           else route.kind="";
         }

@@ -1,0 +1,160 @@
+"""No network, training or changes to evidence are needed to link a headline."""
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import sys
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from incident_links import link_incidents
+from story_links import key
+
+NOW = datetime(2026, 12, 21, 20, tzinfo=timezone.utc)
+HORMUZ = ["Two Vessels Struck, Set Ablaze in Hormuz",
+          "Two more ships attacked in Hormuz as Iran remains defiant",
+          "Two Ships Hit by Unknown Projectiles in Strait of Hormuz"]
+
+
+def link(titles, ages=None, cache=None):
+    rows = [dict(title=title, eventKey=f"k{i}", t=(NOW - timedelta(hours=age)).isoformat())
+            for i, (title, age) in enumerate(zip(titles, ages or range(len(titles))))]
+    return link_incidents(rows, [], NOW, cache)
+
+
+def cached(titles, **patch):
+    return {**dict(at=NOW.timestamp(), keys=list(map(key, titles)),
+                   edges=[[0, 1, .96]], model="gemini-embedding-2"), **patch}
+
+
+def test_current_hormuz_reports_include_unranked_and_keep_evidence_separate():
+    rows = [dict(title=t, eventKey=str(i), eventId="old" + str(i),
+                 publishedAt=(NOW - timedelta(hours=i * 1.9)).isoformat()) for i, t in enumerate(HORMUZ)]
+    rows.insert(0, dict(rows[0], title="Another story from the same topic"))
+    events = [dict(title=HORMUZ[0], key="0", items=["one", "two"])]
+    original = deepcopy((rows, events))
+    [g] = link_incidents(rows, events, NOW)
+    assert set(g["keys"]) == {"0", "1", "2"}
+    assert g["kind"] == "possible" and not g["ai"] and "2 vessels" in g["reason"]
+    assert (rows, events) == original
+    assert link_incidents(rows[:1] + rows[2:3], events, NOW) == []
+
+
+@pytest.mark.parametrize("titles,detail", [
+    (["UKMTO #258 · Attack · Gulf of Oman", "UKMTO incident 258: tanker hit in Gulf of Oman"], "258"),
+    (["UKMTO Warning No. 258-26: tanker struck off Sohar", "UKMTO #258/26 Oil tanker hit near Sohar"], "258-26"),
+    (["Tanker IMO 9387421 attacked in Hormuz", "Ship struck in Strait of Hormuz (IMO: 9387421)"], "9387421"),
+    (["MV Ocean Star seized off Fujairah", "Vessel named Ocean Star detained near Fujairah"], "Ocean Star"),
+    (["Tanker Ocean Star seized off Fujairah", "Ship ‘Ocean Star’ detained near Fujairah"], "Ocean Star"),
+    (["12 dead, 31 injured in Sharjah truck-bus collision on Emirates Road",
+      "Twelve killed after lorry hits bus on highway in UAE's Sharjah"], "12 dead"),
+])
+def test_distinct_identifiers_or_specific_vehicle_collision(titles, detail):
+    [group] = link(titles, [1, 8])
+    assert group["kind"] == "matched" and detail in group["reason"]
+    assert group["keys"] == ["k0", "k1"] and not group["ai"]
+
+
+@pytest.mark.parametrize("a,b", [
+    (HORMUZ[0], "3 ships attacked in Hormuz"),
+    (HORMUZ[1], "2 ships seized in Hormuz"),
+    (HORMUZ[2], "Two ships attacked in the Gulf of Oman"),
+    (HORMUZ[1], "Two vessels lift oil exports in the Strait of Hormuz"),
+    (HORMUZ[0], "Two ships hit in Hormuz and Jeddah port attacked"),
+    (HORMUZ[0], "Likely Houthi attack kills 1 at Saudi port, 2 vessels struck in Hormuz"),
+    (HORMUZ[0], "Iran denies two vessels struck in Hormuz"),
+    (HORMUZ[0], "Two ships attacked in Hormuz?"),
+    (HORMUZ[0], "Two ships hit in Hormuz as six sailors missing after separate raid"),
+    (HORMUZ[1], "Two vessels strike a terminal in Hormuz"),
+    ("UKMTO #258: Ship seized in Hormuz", "UKMTO #259: ship seized in Hormuz"),
+    ("UKMTO #258: Ship seized in Hormuz", "UKMTO #258: ship released in Hormuz"),
+    ("UKMTO #258: MV Dawn attacked in Hormuz", "UKMTO #258: MV Star attacked in Hormuz"),
+    ("Ship IMO 1000001 seized in Hormuz", "Vessel IMO 2000002 seized in Hormuz"),
+    ("Two tankers hit by missiles off Fujairah", "2 tankers hit by drones off Fujairah"),
+    ("Two tankers hit near Fujairah", "Two container ships hit near Fujairah"),
+    ("MV Sun hit near Sohar", "MV Sun struck off Fujairah"),
+    ("Houthi drones hit two ships near Jeddah", "Iranian drones hit two ships near Jeddah"),
+    ("Sharjah truck-bus crash kills 12", "Sharjah truck-bus collision kills 13"),
+    ("12 dead, 31 injured in Sharjah truck-bus crash", "12 dead, 30 injured in Sharjah truck-bus collision"),
+    ("Sharjah truck-bus crash kills 12", "Sharjah car-bus collision kills 12"),
+    ("Two gold mines collapse in Sudan", "Two mines in Sudan hit by heavy rains"),
+    ("Iran seizes ship in Strait of Hormuz", "Tanker detained near Hormuz"),
+])
+def test_embedding_cannot_override_conflicting_or_weak_facts(a, b):
+    assert link([a, b], cache=cached([a, b])) == []
+
+
+def test_cache_is_optional_fresh_and_bound_to_both_titles():
+    titles = HORMUZ[:2]
+    assert not link(titles, [0, 5])
+    assert link(titles, [0, 5], cached(titles))[0]["ai"]
+    for invalid in (dict(at=NOW.timestamp()-7200), dict(at=NOW.timestamp()+10),
+                    dict(keys=[key(titles[0]), key("Correction")]), dict(model="unknown"),
+                    dict(edges=[[0, 1, .99], [0, 4, .99]]), dict(edges=[[0, 1, float("nan")]]),
+                    dict(edges=[[0, 1, True]]), dict(edges=[[0, 1, .79]])):
+        assert not link(titles, [0, 5], cached(titles, **invalid))
+    assert not link(titles, [0, 25], cached(titles))
+    assert not link(titles, [-1, 0], cached(titles))
+
+
+def test_no_chaining_or_duplicate_members():
+    [group] = link(HORMUZ, [0, 3, 6])
+    assert group["keys"] == ["k0", "k1"]
+
+
+@pytest.mark.parametrize("a,b", [
+    ("UKMTO 2026: vessel attacked in Hormuz", "UKMTO 2026: ship struck in Hormuz"),
+    ("UKMTO 2 vessels attacked", "UKMTO 2 tankers hit"),
+    ("UKMTO #258 and #259: tankers attacked in Hormuz", "UKMTO #258: tanker hit in Hormuz"),
+    ("UKMTO Warning 258-26: tanker hit off Sohar", "UKMTO advisory 258-26: tanker struck off Sohar"),
+    ("UKMTO #258: two more ships attacked near Sohar", "UKMTO #258: two ships attacked near Sohar"),
+    ("UKMTO #258: tanker hit in Hormuz", "UKMTO #258: warning of likely tanker attack in Hormuz"),
+    ("UKMTO #258: tanker attacked off Sohar in Hormuz", "UKMTO #258: ship hit off Sohar"),
+    ("UKMTO #258: MV Blue Star hit on Monday", "UKMTO #258: MV Blue Star struck on Sunday"),
+    ("UKMTO #258: IMO 1234567 hit off Fujairah", "UKMTO #258: IMO 7654321 hit off Fujairah"),
+    ("Two vessels attacked in Hormuz", "Two ships attack near Hormuz"),
+    ("12 dead in Sharjah truck-bus crash on Emirates Road", "12 killed in Sharjah truck-bus crash on Creek Road"),
+    ("Sisi and Eisenkot discuss Gaza", "Sisi and Netanyahu discuss Gaza"),
+    ("Sisi and Eisenkot discuss Gaza", "Eisenkot rejects talks with Sisi on Gaza"),
+    ("Sisi and Eisenkot discuss Gaza", "Eisenkot calls for talks with Sisi on Gaza"),
+    ("Sisi and Eisenkot discuss Gaza by phone", "Sisi and Eisenkot meet in person on Gaza"),
+    ("Sisi discusses Gaza with Eisenkot", "Eisenkot discusses Hormuz with Sisi"),
+    ("Tehran car blast kills two in assassination", "Assassination near Tehran kills three in explosion"),
+    ("Assassination of judge in Tehran blast", "Tehran scientist killed in assassination blast"),
+    ("Tehran car blast kills two in assassination", "Assassination in Tehran leaves two shot"),
+    ("Tehran car blast kills two in assassination", "Two die in Tehran car explosion"),
+])
+def test_reference_reuse_and_non_maritime_vetoes(a, b):
+    assert not link([a, b], cache=cached([a, b]))
+
+
+def test_two_named_participants_shared_subject_and_talks_require_fresh_support():
+    titles = ["Eisenkot and Egypt's Sissi discuss Gaza in first call, seek to deepen ties",
+              "Sisi Urges Implementation of Trump's Gaza Plan in Talks with Eisenkot"]
+    assert not link(titles)
+    [group] = link(titles, cache=cached(titles))
+    assert group["kind"] == "possible" and group["ai"] and "Gaza" in group["reason"]
+    assert not link(titles, cache=cached(titles, at=NOW.timestamp()-7200))
+
+
+def test_rare_action_requires_nearby_time_blast_location_and_cache():
+    titles = ["Israel suspected in assassination of Iran scientist near Tehran",
+              "Car blast kills two near Tehran in ‘targeted assassination,’ Iranian media say"]
+    rows = [dict(title=t, eventKey=str(i), t=NOW.isoformat()) for i, t in enumerate(titles)]
+    assert not link_incidents(rows, [], NOW, cached(titles))
+    rows[0]["summary"] = "Israel is suspected of assassinating a senior scientist in an explosion near Tehran."
+    assert not link_incidents(rows, [], NOW)
+    [group] = link_incidents(rows, [], NOW, cached(titles))
+    assert group["kind"] == "possible" and group["ai"] and "Tehran" in group["reason"]
+    rows[0]["t"] = (NOW-timedelta(hours=2)).isoformat()
+    assert not link_incidents(rows, [], NOW, cached(titles))
+
+
+def test_ranking_a_single_crash_update_does_not_break_the_match():
+    first = "Sharjah truck-bus crash kills 12, injures 31"
+    second = "Twelve killed after lorry hits bus on highway in UAE's Sharjah"
+    lead = first + ": Latest updates on Emirates Road accident"
+    assert link([lead, second])[0]["kind"] == "matched"
+    for suffix in ("Live updates on Emirates Road accident", "Latest updates across the UAE",
+                   "Latest updates on Dubai Road accident", "Latest updates on another road accident"):
+        assert not link([first + ": " + suffix, second])

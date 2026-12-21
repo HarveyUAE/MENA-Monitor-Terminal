@@ -402,7 +402,7 @@ def insight_sources(feed, situation, now, holds):
             "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
             "publishedAt": row.get("publishedAt") or row.get("t"),
             "origin": row.get("reportingOrigin"), "tag": row.get("tag") or "Regional",
-            "story": row.get("eventKey") or row.get("story"), "note": wire_note(row, holds, now), "grade": row.get("grade"),
+            "story": row.get("incidentKey") or row.get("eventKey") or row.get("story"), "note": wire_note(row, holds, now), "grade": row.get("grade"),
         })
     for event in situation.get("events", []):
         reports = event.get("reports", [])
@@ -594,7 +594,8 @@ def brief_sources(feed, situation, now, holds=frozenset()):
     for report in feed.get("items", []):
         key = report.get("eventKey")
         if key and report.get("url"):
-            story_by_link[moderation_url(report["url"])] = events.get(key, {}).get("eventId") or key
+            story_by_link[moderation_url(report["url"])] = (report.get("incidentKey")
+                                                          or events.get(key, {}).get("eventId") or key)
     blocked = {r.get("eventKey") for r in feed.get("items", []) if r.get("eventKey") and not news_url_allowed(r, holds)}
     for row in feed.get("items", []):
         when = parse_time(row.get("publishedAt") or row.get("t"))
@@ -1088,14 +1089,20 @@ def wire_fallback(feed, now, holds):
                   and r["approvedUpdate"].get("version") == 2 and r.get("t","") <= iso(now)
                   and claim_current(r["approvedUpdate"], now)
                   and news_url_allowed(r, holds) and not mentions_held(r["approvedUpdate"], holds)]
-    rows = scoped_updates(candidates, feed.get("events", []), cutoff, 6)
-    sources, points = [], []
+    rows = scoped_updates(candidates, feed.get("events", []), cutoff, len(candidates))
+    sources, points, incidents = [], [], set()
     for r in rows:
+        if len(points) == 6:
+            break
+        if r.get("incidentKey") in incidents:
+            continue
         refs = []
         for ref in citations(r):
             refs.append(len(sources))
             sources.append({"t": ref["publisher"] + " · " + ref["title"], "url": ref["url"]})
         if refs:
+            if r.get("incidentKey"):
+                incidents.add(r["incidentKey"])
             points.append({"t":r["approvedUpdate"]["text"], "s":refs})
     if len(points) < 3:
         return None

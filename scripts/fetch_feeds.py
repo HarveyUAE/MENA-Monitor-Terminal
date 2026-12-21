@@ -2771,6 +2771,28 @@ def invalidate_missing_publishers(health, old):
             status.pop("validator", None)
 
 
+def attach_incidents(feed, now, cache):
+    """Add presentation links only. Evidence, event IDs, ranks and revisions stay independent."""
+    from incident_links import link_incidents
+    items, events = feed["items"], feed["events"]
+    links = link_incidents(items, events, now, cache)
+    incident_ids = {}
+    for group in links:
+        if group["kind"] != "matched":
+            continue
+        # Only strong matches share a display slot. Never follow a chain of possible links.
+        identifier = "incident:" + min(group["keys"])
+        for key in group["keys"]:
+            if key in incident_ids:
+                raise ValueError("Overlapping incident groups")
+            incident_ids[key] = identifier
+    for rows, field in ((items, "eventKey"), (events, "key")):
+        for row in rows:
+            if row.get(field) in incident_ids:
+                row["incidentKey"] = incident_ids[row[field]]
+    feed["incidentLinks"] = links
+
+
 def refresh_headlines():
     try:
         with open(FEED_OUT, encoding="utf8") as f:
@@ -2779,6 +2801,10 @@ def refresh_headlines():
         previous = {}
     now = datetime.now(timezone.utc)
     old = previous.get("items", [])
+    # Links belong to a single edition. Retained reports and stale fallback events
+    # must not inherit yesterday's conclusions, even when a source returns 304.
+    for row in old + (previous.get("events") or []):
+        row.pop("incidentKey", None)
     keys = {feed_key(f) for f in FEEDS}
     health = {k: v for k, v in (previous.get("health") or {}).items() if k in keys}
     holds = held_news_urls()
@@ -2882,6 +2908,11 @@ def refresh_headlines():
                 feed["storyLinks"] = link_events(events, items, now)
         except Exception as error:
             print(f"Related coverage unavailable: {type(error).__name__}", file=sys.stderr)
+        if healthy and reviews is not None and not coverage_status["servedStale"]:
+            try:
+                attach_incidents(feed, now, cache)
+            except Exception as error:
+                print(f"Incident links unavailable: {type(error).__name__}", file=sys.stderr)
     from news_evidence import publisher_previews
     if reviews is not None and not holds:
         feed["publisherPreviews"] = publisher_previews(items, set(reviews) | set(blocked))
