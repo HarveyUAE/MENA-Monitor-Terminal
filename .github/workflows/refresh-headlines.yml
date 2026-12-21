@@ -10,6 +10,7 @@ on:
       - scripts/news_evidence.py
       - scripts/story_summaries.py
       - scripts/story_notes.py
+      - scripts/gulf_indices.py
       - scripts/news_index.py
       - data/impact-rules.json
       - data/primary-records.json
@@ -79,6 +80,10 @@ jobs:
           fi
           # Apply editorial holds even if the analysis branch is unavailable.
           python scripts/sync_desk.py "$candidate"
+      - name: Update Gulf index closes (hourly, public delayed quotes)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/gulf_indices.py
       - name: Review regional levels and country scores when due
         id: risk
         timeout-minutes: 9
