@@ -691,15 +691,44 @@
     const src = map.getSource("wire"), id = cluster.properties.cluster_id;
     let z = Infinity;
     try { z = await src.getClusterExpansionZoom(id); } catch {}
+    if (!isActive() || map?.getSource("wire") !== src) return;
     if (map.getZoom() < 6 && z <= 7) { map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3, duration:durationFor(420)}); return; }
-    let leaves = [];
-    try { leaves = await src.getClusterLeaves(id, 10, 0); } catch {}
-    const items = leaves.map(l => itemById(l.properties.id)).filter(Boolean).sort((a, b) => b.time - a.time);
     const total = cluster.properties.point_count;
-    const html = `<div class="mp-tag">${esc(total)} wire stories here</div><ul class="mp-leaves">${items.map(i =>
+    let leaves = [];
+    try { leaves = await src.getClusterLeaves(id, total, 0); } catch {}
+    if (!isActive() || map?.getSource("wire") !== src) return;
+    const byId = new Map(data.wire.map(item => [item.id, item]));
+    const items = leaves.map(l => byId.get(l.properties.id)).filter(Boolean).sort((a, b) => b.time - a.time);
+    if (!items.length) {
+      openPopup(cluster.geometry.coordinates, "<p>Stories changed. Select the cluster again.</p>", "Stories updated");
+      return;
+    }
+    const html = `<div class="mp-tag">${esc(items.length)} wire ${items.length === 1 ? "story" : "stories"} here</div><ul class="mp-leaves" aria-label="Wire stories" tabindex="0">${items.map(i =>
       `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></button></li>`).join("")}</ul>
-      ${total > items.length ? `<div class="mp-meta">Showing ${items.length} of ${total}. Zoom in or use the list for the rest.</div>` : ""}`;
-    openPopup(cluster.geometry.coordinates, html, `${total} wire stories`, {focus:false});
+      ${total > items.length ? `<div class="mp-meta">Some stories have moved since the last update.</div>` : ""}`;
+    // Keep the cluster position and reading order while inspecting its stories.
+    function listStories(position = 0, selected = "") {
+      const panel = openPopup(cluster.geometry.coordinates, html, `${items.length} wire stories`, {cluster:true});
+      const list = panel.getElement().querySelector(".mp-leaves");
+      list.scrollTop = position;
+      if (selected) list.querySelector(`[data-map-item="${CSS.escape(selected)}"]`)?.focus({preventScroll:true});
+      list.addEventListener("click", event => {
+        const button = event.target.closest("[data-map-item]");
+        if (!button) return;
+        event.stopPropagation();
+        const item = byId.get(button.dataset.mapItem), top = list.scrollTop;
+        const story = showItem(item, map.getCanvas(), false);
+        if (!story) return;
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "btn sm mp-back";
+        back.textContent = "← All stories here";
+        back.addEventListener("click", () => listStories(top, item.id));
+        story.getElement().querySelector(".maplibregl-popup-content").prepend(back);
+        back.focus({preventScroll:true});
+      });
+    }
+    listStories();
   }
 
   const itemById = id => allItems().find(i => i.id === id);
@@ -782,13 +811,17 @@
     return w <= e ? [[w, s2], [e, n]] : null;
   };
   // Popups open with keyboard focus when they come from the list, search or a keyboard; the opener gets focus back on close.
-  function openPopup(lngLat, html, label, {focus = false, opener = null} = {}) {
+  function openPopup(lngLat, html, label, {focus = false, opener = null, cluster = false} = {}) {
     if (popup) { popupSuppressReturn = true; popup.remove(); popupSuppressReturn = false; }
     popupOpener = opener || (focus ? document.activeElement : null);
-    const p = popup = new maplibregl.Popup({maxWidth:"320px", className:"mp-popup", focusAfterOpen:focus}).setLngLat(lngLat).setHTML(html).addTo(map);
+    const p = popup = new maplibregl.Popup({maxWidth:"320px", className:"mp-popup" + (cluster ? " mp-cluster" : ""), focusAfterOpen:focus}).setLngLat(lngLat).setHTML(html).addTo(map);
     const el = p.getElement();
     el?.setAttribute("role", "dialog");
     el?.setAttribute("aria-label", label || "Map details");
+    if (cluster) {
+      popupOpener = map.getCanvas();
+      el.querySelector(".mp-leaves").focus({preventScroll:true});
+    }
     p.on("close", () => {
       if (popup !== p) return;
       popup = null;
@@ -1263,7 +1296,7 @@
   function showItem(item, opener, focus) {
     if (!isActive()) return;
     const layer = item.layer.startsWith("w-") ? "wire" : item.live ? "aircraft" : item.layer;
-    showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""},
+    return showPopup({layer:{id:layer}, properties:{id:item.id, title:item.title, color:TAG_COLORS[item.tag] || ""},
       geometry:{type:"Point", coordinates:item.pt}}, null, {focus, opener});
   }
   // Runs fn once the camera stops; a timer covers moves that fire no moveend (already there).

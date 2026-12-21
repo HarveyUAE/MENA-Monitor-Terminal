@@ -138,11 +138,15 @@
       if(filter.options.length)filter.options[0].textContent=overview?"Highlights":"All";
       const focus=["brent","wti","ttf","gold","wheat"];
       const keys=groups[filter.value] || (overview?focus:ids);
-      const list=keys.map(id=>rows.find(row=>row.id===id) || (softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
       for(const control of panel.querySelectorAll(".market-comparisons [data-commodity-chart]")){
         const pair=comparisons[control.dataset.commodityChart];
         control.disabled=!pair?.every(id=>rows.some(row=>row.id===id&&row.points.length));
       }
+      renderRows(tbody,keys);
+      if(todayAsset.value)renderRows(todayPrices,groups[todayAsset.value]);
+    }
+    function renderRows(target,keys) {
+      const list=keys.map(id=>rows.find(row=>row.id===id) || (softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
       const html=list.length?list.map(row=>{
         if(!row.points.length)return `<tr><th scope="row">${esc(row.name)}</th><td colspan="2" class="mute">Unavailable</td></tr>`;
         const last=row.points.at(-1), before=baseline(row);
@@ -156,7 +160,7 @@
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
           ${before&&change!==null?`<small>${esc(date(before[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
-      if(tbody.innerHTML!==html)tbody.innerHTML=html;
+      if(target.innerHTML!==html)target.innerHTML=html;
     }
     function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
@@ -181,13 +185,29 @@
     filter.innerHTML=Object.entries(categories).map(([key,value])=>`<option value="${key}">${value}</option>`).join("");
     filter.addEventListener("change",render);
     panel.querySelector(".market-expand").addEventListener("click",()=>{filter.value="all"});
-    panel.addEventListener("click",async event=>{
+    // Both views use the same observation dates, price bases and chart drawer.
+    const todayAsset=document.getElementById("todayAsset");
+    const todayPrices=document.getElementById("todayPrices");
+    for(const key of Object.keys(groups))todayAsset.add(new Option(categories[key],key));
+    todayAsset.addEventListener("change",async()=>{
+      const key=todayAsset.value;
+      document.getElementById("todayMktNote").hidden=!!key;
+      document.getElementById("todayIdx").hidden=!!key;
+      document.getElementById("todayBenchmarks").hidden=!key;
+      document.getElementById("todayMarketLink").href=key?"#markets/commodities":"#markets/indices";
+      if(!key)return;
+      await load();
+      if(todayAsset.value===key)renderRows(todayPrices,groups[key]);
+    });
+    async function onPriceClick(event){
       const button=event.target.closest("[data-commodity-chart],[data-commodity-retry]");
       if(!button)return;
       if(button.hasAttribute("data-commodity-retry")) loadedAt=0;
       await load();
       if(button.dataset.commodityChart)show(button.dataset.commodityChart);
-    });
+    }
+    panel.addEventListener("click",onPriceClick);
+    todayPrices.addEventListener("click",onPriceClick);
     document.addEventListener("mena:view",enter);
     enter();
     return {

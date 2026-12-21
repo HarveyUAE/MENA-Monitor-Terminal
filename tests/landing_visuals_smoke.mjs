@@ -103,7 +103,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(B.rows >= 8 && /Brent spot/.test(B.key) && /EIA/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent spot line (${B.rows} rows)`);
     // Order: the brief beside the map, then what changed, then the levels that moved, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#tsLights :is(a.ts-light, a.ts-still)').first().waitFor();
+    await page.locator('#tsLights button[data-dive]').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
@@ -122,7 +122,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         stripInView: innerWidth < 1280 || top('#todayStrip') < innerHeight,
         changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
-        lights: [...document.querySelectorAll('#tsLights :is(a.ts-light, a.ts-still)')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
+        lights: [...document.querySelectorAll('#tsLights button[data-dive]')].map(a => ({ id: a.dataset.dive, text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
         brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
         brentCount: document.querySelectorAll('[data-view="overview"] [data-kpi="brent"]').length,
         brentInTape: !!document.querySelector('#regionalTape > #tsBrent [data-kpi="brent"]') && document.querySelector('#regionalTape').firstElementChild?.id === 'tsBrent',
