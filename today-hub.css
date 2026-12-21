@@ -48,6 +48,7 @@ html.term #todayFirst .g60-dev .event-severity {
   font: 600 11px/1.35 var(--font-reading); color: var(--ink);
 }
 html.term #todayFirst .g60-dev .g60-theatre {
+  display: inline-flex; align-items: center; min-height: 24px;
   font: 500 11.5px/1.3 var(--font-reading); color: var(--data); text-decoration: none;
 }
 html.term #todayFirst .g60-dev .g60-theatre:hover { text-decoration: underline; }
