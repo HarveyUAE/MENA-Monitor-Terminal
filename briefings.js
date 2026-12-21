@@ -154,6 +154,10 @@
           ${refs[i].family!==publisher?`<small>Reporting family · ${esc(refs[i].family)}</small>`:""}</article>`;
       }).join("")}</div></section>`;
     }
+    function aiNote(note) {
+      const ok = v => typeof v==="string" && v.trim().length>=30 && v.length<=420 && !/https?:|[<>]/.test(v);
+      return note && note.kind==="ai" && ok(note.summary) && ok(note.why) ? note : null;
+    }
     function wireModel(group, archive, requestedUrl, events, feed) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(wireSource);
@@ -181,6 +185,9 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
+        // AI-drafted note (scripts/story_notes.py): shown only where the publishers give no summary, and labelled.
+        note: aiNote(event?.note),
+        significance: aiNote(event?.note)?.why || "",
         summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
         analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
@@ -381,10 +388,11 @@
         return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
           ${story.url!==lead?.url?`<strong class="summary-origin">Related report \u00b7 ${esc(publisher)}</strong>`:""}
           <p class="story-summary">${esc(tidyText(story.text))}</p>
-          <p class="story-attribution">Summary by ${source}${story.note?` (${esc(story.note)})`:""}</p></div>`;
+          <p class="story-attribution">Summary by ${source}${story.t?" · "+timeTag({publishedAt:story.t}):""}${story.note?` (${esc(story.note)})`:""}</p></div>`;
       }
       if (model.analysis) return "";
       const text=cleanSummary(lead?.summary,lead?.title||model.title);
+      if (!text && model.note) return `<div class="story-summary-block" data-summary-kind="ai"><p class="story-summary">${esc(tidyText(model.note.summary))}</p><p class="story-attribution">AI-drafted from the reports below, not the publishers' words. Check the sources.</p></div>`;
       if (!text) return "";
       const publisher=shownPublisher(lead.publisher);
       return `<div class="story-summary-block" data-summary-kind="feed"><p class="story-summary">${esc(tidyText(text))}</p>${publisher?`<p class="story-attribution">Summary by ${esc(publisher)}</p>`:""}</div>`;
@@ -427,7 +435,14 @@
       const sev=Number(model.event?.severity)||0;
       const sevLabel=window.MenaStoryCard?.severityLabel?.(sev)||"";
       const phase=({developing:"Developing",sustained:"Sustained",fading:"Fading"})[model.event?.phase]||"";
+      const correction = "https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?" + new URLSearchParams({
+        title:"News correction request",
+        body:[model.title, openUrl || "", lead?.publishedAt || "", "What should change and why?", "Supporting source:"].join("\n")
+      });
       const evShort=model.evidence&&window.MenaStoryCard?window.MenaStoryCard.evidenceShort(model.evidence,count):null;
+      // Show how far the reporting is confirmed only when it has been assessed, plus a caution on high-impact
+      // stories. A placeholder ("not assessed") told readers nothing, and the correction link lives in More.
+      const evidenceLine=[model.evidence?.label||evShort?.text||"",sev>=4?"High impact, verify the source before acting.":""].filter(Boolean).join(" · ");
       const first=model.event?.first||model.sources.map(row=>row.publishedAt).filter(Boolean).sort()[0];
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
       const clocks=first?`<span>First reported ${timeTag({publishedAt:first})}</span>${last&&last!==first?`<span>Updated ${timeTag({publishedAt:last})}</span>`:""}`:(model.clocks || timeTag(model));
@@ -435,7 +450,7 @@
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
       if (saveRow) markRead(saveRow);
-      const significance=model.significance?`<p class="rd-sig rd-why-line"><strong>Why it matters.</strong> ${esc(model.significance)}</p>`:"";
+      const significance=model.significance?`<p class="rd-sig rd-why-line"><strong>Why it matters.</strong> ${esc(model.significance)}${model.note?' <span class="rd-sub">AI-drafted</span>':""}</p>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
         return m>=0&&m<60?Math.max(1,Math.round(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};
       const stamped=last||first;
@@ -451,6 +466,7 @@
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
+          ${evidenceLine?`<p class="report-basis">${esc(evidenceLine)}</p>`:""}
           ${changes}
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
@@ -475,7 +491,7 @@
         <div class="rd-actions" role="group" aria-label="Story actions">
           ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
-          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>${saveButton?'<span id="eventSaveMount" class="event-save-mount"></span>':""}<span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details>
+          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>${saveButton?'<span id="eventSaveMount" class="event-save-mount"></span>':""}<span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button><a class="btn" href="${esc(correction)}" target="_blank" rel="noopener noreferrer">Report an error (GitHub, public)</a></div></details>
         </div>
       </article>`;
       document.dispatchEvent(new Event("mena:event-actions"));

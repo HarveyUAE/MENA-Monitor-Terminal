@@ -7,15 +7,16 @@
  * Data: data/tv.json (built by scripts/refresh_tv.py), data/feed.json, data/desk.json (optional desk.tv).
  * Storage: menaTv.v1 {mode:"youtube"|"direct", slots:[name x4], autoScope:true}; migrates menaTvMode/menaTvWall.
  * Events in: mena:scope / mena:watch-filter {scope}, mena:view, mena:feed-updated, mena:desk-updated.
- * Never loads YouTube until the viewer presses play. Direct HLS is opt-in and allowlisted in tv.json.
+ * Today autoplays muted, preferring allowlisted HLS. The TV wall stays click-to-play.
  */
 (() => {
   "use strict";
   if (window.MenaTV) return;
 
-  const SLOT_LABEL = { "regional-en": "Regional (English)", "gulf-ar": "Gulf (Arabic)", markets: "Markets", intl: "International" };
+  const SLOT_LABEL = { "regional-en": "Regional", "gulf-ar": "Gulf", markets: "Markets", intl: "International" };
   const SLOT_ORDER = ["regional-en", "gulf-ar", "markets", "intl"];
   const DEFAULT_SLOTS = ["Al Jazeera English", "CNBC Arabia", "Bloomberg TV", "Asharq Bloomberg"];
+  const QUICK_LABEL = { "Al Jazeera English": "Al Jazeera", "Al Jazeera Arabic": "Al Jazeera Ar.", "Bloomberg TV": "Bloomberg", "Asharq Bloomberg": "Asharq", "i24NEWS English": "i24NEWS" };
   // Channels removed or renamed in the catalogue. Saved walls are rewritten through this map (keep in step with index.html).
   const TV_RENAMED = { "France 24 English": "Asharq Bloomberg", "Al Arabiya": "CNBC Arabia", "Asharq News": "Asharq Bloomberg" };
   const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
@@ -54,7 +55,7 @@
     tv: null, feed: null, desk: null,
     scope: "all",
     mode: "youtube", slots: DEFAULT_SLOTS.slice(), auto: true,
-    cardName: null, cardPlaying: false, cardStop: null, cardNote: "",
+    cardName: null, cardPlaying: false, cardStop: null,
     wallPlaying: [false, false, false, false], wallStops: [null, null, null, null], wallNotes: ["", "", "", ""],
     loadedAt: 0,
   };
@@ -114,9 +115,10 @@
   const names = () => Object.keys(channels());
   const playable = () => names().filter(canEmbed);
 
+  const canWatch = (n) => canHls(n) || canEmbed(n);
   function pickForScope(scope) {
     const s = SCOPES[scope] || SCOPES.all;
-    const ok = s.channels.find(canEmbed);
+    const ok = s.channels.find(canWatch);
     if (ok) return ok;
     return playable()[0] || s.channels[0];
   }
@@ -125,18 +127,48 @@
   function ytSrc(c) {
     return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.video)}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
   }
-  function mountYouTube(box, name, c) {
+  function mountYouTube(box, name, c, onFail) {
     const f = document.createElement("iframe");
-    f.src = ytSrc(c);
+    f.src = ytSrc(c) + (onFail ? `&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` : "");
     f.title = `${name} live (YouTube, muted)`;
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.referrerPolicy = "strict-origin-when-cross-origin";
     f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox");
-    f.setAttribute("loading", "lazy");
+    f.setAttribute("loading", onFail ? "eager" : "lazy");
     f.dataset.tvFrame = name;
     box.replaceChildren(f);
-    return () => { f.src = "about:blank"; f.remove(); };
+    // Cross-origin iframe load alone cannot confirm playback. Subscribe only
+    // on Today, and ignore messages from other players (including the wall).
+    const origin = new URL(f.src).origin;
+    let timer, handshake;
+    function receive(e) {
+      if (e.source !== f.contentWindow || e.origin !== origin) return;
+      let msg;
+      try { msg = JSON.parse(e.data); } catch { return; }
+      if (msg?.event === "onError" || msg?.event === "onAutoplayBlocked") return onFail();
+      const state = msg?.event === "onStateChange" ? msg.info : msg?.info?.playerState;
+      if (state === 0) return onFail();
+      if (state === 1 || state === 2) {
+        clearTimeout(timer); timer = null;
+        clearInterval(handshake);
+      } else if (state === 3 && !timer) timer = setTimeout(onFail, 20000);
+    }
+    if (onFail) {
+      window.addEventListener("message", receive);
+      timer = setTimeout(onFail, 20000);
+      handshake = setInterval(() => {
+        const send = (msg) => f.contentWindow?.postMessage(JSON.stringify(msg), origin);
+        send({ event: "listening" });
+        for (const event of ["onStateChange", "onError", "onAutoplayBlocked"])
+          send({ event: "command", func: "addEventListener", args: [event] });
+      }, 1000);
+    }
+    return () => {
+      clearTimeout(timer); clearInterval(handshake);
+      window.removeEventListener("message", receive);
+      f.src = "about:blank"; f.remove();
+    };
   }
   let hlsLoading = null;
   function loadHlsJs() {
@@ -148,7 +180,7 @@
       s.onerror = () => res(null);
       document.head.appendChild(s);
     });
-    return hlsLoading;
+    return hlsLoading.then((lib) => { if (!lib) hlsLoading = null; return lib; });
   }
   function mountHls(box, name, c, onFail) {
     const v = document.createElement("video");
@@ -165,9 +197,20 @@
       v.remove();
     };
     v.addEventListener("playing", () => clearTimeout(timer));
+    v.addEventListener("waiting", () => {
+      if (dead || v.paused) return;
+      clearTimeout(timer);
+      timer = setTimeout(fail, 15000);
+    });
+    v.addEventListener("pause", () => { if (!v.error) clearTimeout(timer); });
+    v.addEventListener("ended", fail);
     v.addEventListener("error", fail);
+    const start = () => v.play().catch((e) => {
+      // A restrictive device policy should leave the native play control usable.
+      if (e.name === "NotAllowedError") clearTimeout(timer);
+    });
     if (v.canPlayType("application/vnd.apple.mpegurl")) {
-      v.src = c.hls; v.play().catch(() => {});
+      v.src = c.hls; start();
     } else {
       loadHlsJs().then((Hls) => {
         if (dead) return;
@@ -176,8 +219,8 @@
         player.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
         player.loadSource(c.hls);
         player.attachMedia(v);
-        v.play().catch(() => {});
-      });
+        start();
+      }).catch(fail);
     }
     return stop;
   }
@@ -200,7 +243,7 @@
       return;
     }
     const mode = st.mode === "direct" && canHls(name) ? "direct stream" : "YouTube";
-    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play ${esc(name)} muted via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
+    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play muted: ${esc(name)} via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
   }
   function startStage(box, name, onFail) {
     const c = info(name);
@@ -230,10 +273,10 @@
   function modeToggle() {
     return `<div class="tv-modes" role="group" aria-label="Playback source"><button class="btn sm" type="button" data-tv-mode="youtube" aria-pressed="${st.mode === "youtube"}">YouTube</button><button class="btn sm" type="button" data-tv-mode="direct" aria-pressed="${st.mode === "direct"}" title="${esc(directTitle())}">Direct</button></div>`;
   }
-  function chanOptions(sel) {
+  function chanOptions(sel, watch = false) {
     const by = {};
     names().forEach((n) => { const s = info(n).slot || "intl"; (by[s] = by[s] || []).push(n); });
-    return SLOT_ORDER.filter((s) => by[s]).map((s) => `<optgroup label="${esc(SLOT_LABEL[s])}">${by[s].map((n) => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${esc(n)}${canEmbed(n) ? "" : " (link-out)"}</option>`).join("")}</optgroup>`).join("");
+    return SLOT_ORDER.filter((s) => by[s]).map((s) => `<optgroup label="${esc(SLOT_LABEL[s])}">${by[s].map((n) => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${esc(n)}${canEmbed(n) || (watch && canHls(n)) ? "" : " (link-out)"}</option>`).join("")}</optgroup>`).join("");
   }
 
   /* ---------- Watch card ---------- */
@@ -260,14 +303,29 @@
     const box = $("tvCardStage");
     if (!box) return;
     stopCard();
-    stageCover(box, st.cardName, st.cardNote, "data-tv-cardplay");
+    if (shown(box) && canWatch(st.cardName)) return playCard();
+    stageCover(box, st.cardName, "", "data-tv-cardplay");
   }
   function playCard() {
-    const box = $("tvCardStage");
-    if (!box || !st.cardName) return;
+    const box = $("tvCardStage"), name = st.cardName, c = info(name);
+    if (!shown(box) || !canWatch(name)) return;
     stopCard();
-    const stop = startStage(box, st.cardName, (msg) => { st.mode = "youtube"; st.cardNote = msg; renderCardStage(); renderCardMeta(); });
-    if (stop) { st.cardStop = stop; st.cardPlaying = true; }
+    // Keep the requested broadcaster and the wall preferences intact. A
+    // failed session retries at a low rate, or immediately on user input.
+    const unavailable = () => {
+      stopCard();
+      box.innerHTML = `<div class="tv-cover"><p class="tv-cover-msg" role="status">Stream unavailable. Retrying in one minute.</p><button class="btn tv-play" type="button" data-tv-cardplay>Retry muted</button><div>${linkButtons(name)}</div></div>`;
+      const retry = setTimeout(() => { if (shown(box)) loadTv().then(() => { if (st.cardStop === cancelRetry && shown(box)) renderAll(); }); }, 60000);
+      const cancelRetry = () => clearTimeout(retry);
+      st.cardStop = cancelRetry;
+    };
+    const embed = () => {
+      if (!canEmbed(name)) return unavailable();
+      st.cardStop = mountYouTube(box, name, c, unavailable);
+    };
+    st.cardPlaying = true;
+    if (canHls(name)) st.cardStop = mountHls(box, name, c, embed);
+    else embed();
   }
   function altsFor(name) {
     const slot = info(name)?.slot;
@@ -284,11 +342,15 @@
     $("tvCardTitle").textContent = n ? `Live TV: ${n}` : "Live TV";
     if (!c) { m.innerHTML = `<p class="empty">Live TV channel data is not available right now.</p>`; return; }
     const alts = altsFor(n);
+    // One-click switching between the scope's channels and the default wall, as on other live dashboards; the
+    // select below still lists every channel.
+    const quick = [...new Set([...(SCOPES[st.scope] || SCOPES.all).channels, ...DEFAULT_SLOTS])].filter((q) => info(q)).slice(0, 4);
     m.innerHTML = `
-      <div class="tv-row">${ownership(n)}${checkedChip(n)}${c.liveTitle && canEmbed(n) ? `<span class="tv-title" title="${esc(c.liveTitle)}">${esc(c.liveTitle)}</span>` : ""}</div>
+      <div class="tv-row tv-quick" role="group" aria-label="Switch channel">${quick.map((q) => `<button class="btn sm" type="button" data-tv-pick="${esc(q)}" aria-pressed="${q === n}">${esc(QUICK_LABEL[q] || q)}</button>`).join("")}</div>
+      <div class="tv-row tv-credit">${ownership(n)}${checkedChip(n)}${c.liveTitle && canEmbed(n) ? `<span class="tv-title" title="${esc(c.liveTitle)}">${esc(c.liveTitle)}</span>` : ""}</div>
       <p class="tv-persp">${esc(c.perspective || "")}</p>
       <div class="tv-row tv-controls">
-        <label class="tv-sel"><span class="tv-sr">Channel</span><select class="btn sm" id="tvCardSel" aria-label="Channel">${chanOptions(n)}</select></label>
+        <label class="tv-sel"><span class="tv-sr">Channel</span><select class="btn sm" id="tvCardSel" aria-label="Channel">${chanOptions(n, true)}</select></label>
         ${alts.length ? `<span class="tv-alts"><span class="tv-lab">Compare perspective:</span>${alts.map((a) => `<button class="btn sm" type="button" data-tv-pick="${esc(a)}" title="${esc(info(a).funding || "")}">${esc(a)}</button>`).join("")}</span>` : ""}
       </div>
       <div class="tv-row tv-controls">${modeToggle()}<label class="tv-auto"><input type="checkbox" id="tvAuto"${st.auto ? " checked" : ""}> Follow scope</label><span class="tv-links">${linkButtons(n)}</span></div>`;
@@ -312,7 +374,7 @@
   function scopeFeedHref(scope) {
     const tax = window.MenaTaxonomy, links = window.MenaStoryLinks;
     const theatre = tax?.data?.scopes?.[scope]?.theatre || (scope === "levant" ? "levant" : "");
-    if (!links) return "#wires";
+    if (!links || scope === "all") return "#wires/wire";
     return links.feedHref(theatre ? { theatre } : scope === "sanctions" ? { topic: "Sanctions" } : {});
   }
   function renderWallHeads() {
@@ -323,10 +385,18 @@
     if (all) { all.href = scopeFeedHref(st.scope); all.textContent = st.scope === "all" ? "Full wire" : `All ${sc.label} stories`; }
     for (const b of document.querySelectorAll("[data-tv-scope]")) b.setAttribute("aria-pressed", String(b.dataset.tvScope === st.scope));
     if (!st.feed) { h.innerHTML = `<li class="empty">Wire headlines are not available.</li>`; return; }
-    const rows = itemsForScope(6);
-    h.innerHTML = rows.length
-      ? rows.map((x) => `<li>${headlineLink(x)}<span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))} · ${esc(age(x.t))}</span></li>`).join("")
+    const rows = itemsForScope(Infinity);
+    const groups = window.MenaEvents?.relatedGroups?.(rows) || rows.map(first => ({first, related:[]}));
+    const evidence = new Map((Array.isArray(st.feed.events) ? st.feed.events : []).map(event => [event.key, event.evidence?.label]));
+    const report = x => {
+      const status = evidence.get(x.eventKey);
+      const source = (x.source || "Source unavailable").replace(/ \(via Google News\)$/, "");
+      return `${headlineLink(x)}<span class="tv-src">${esc(source)} · <time datetime="${esc(x.t)}" title="${esc(x.t)}">${esc(age(x.t))}</time>${status ? " · "+esc(status) : ""}</span>`;
+    };
+    h.innerHTML = groups.length
+      ? groups.slice(0,6).map(({first,related}) => `<li>${report(first)}${related.length ? `<details class="related-reports"><summary>${related.length} related report${related.length===1?"":"s"}</summary>${related.map(x=>`<div>${report(x)}</div>`).join("")}</details>` : ""}</li>`).join("")
       : `<li class="empty">No ${esc(sc.label)} headlines in the current wire.</li>`;
+
   }
   function renderCardHeads() {
     renderWallHeads();
@@ -357,14 +427,13 @@
     if (manual) { st.auto = false; savePrefs(); }
     const changed = name !== st.cardName;
     st.cardName = name;
-    if (changed) { st.cardNote = ""; renderCardStage(); }
+    if (changed || (manual && !st.cardPlaying)) renderCardStage();
     renderCardMeta(); renderCardLead(); renderCardHeads();
   }
   function applyScope(scope, { force = false } = {}) {
     st.scope = SCOPES[scope] ? scope : "all";
     if (st.auto || force || !st.cardName) setCardChannel(pickForScope(st.scope));
     else { renderCardMeta(); renderCardHeads(); }
-    renderWallScopeNote();
     document.dispatchEvent(new CustomEvent("mena:tv", { detail: { scope: st.scope, channel: st.cardName } }));
   }
 
@@ -385,13 +454,14 @@
     document.documentElement.classList.add("tv-modern");
     m.innerHTML = `
       <section class="card tv-wall-card" aria-labelledby="tvWallTitle">
-        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span><button type="button" class="btn sm" id="tvBrowse">Channels ↓</button></div>
+        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><button type="button" class="btn sm" id="tvBrowse">Channel directory ↓</button></div>
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
       <section class="card tv-news-card" aria-labelledby="tvNewsTitle">
-        <div class="ch"><h2 id="tvNewsTitle">Stories behind the coverage</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
-        <div class="tv-scopes" role="group" aria-label="TV scope">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
+        <div class="ch"><h2 id="tvNewsTitle">Regional wire</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
+        <p class="desk-caption">Wire reports follow the selected topic, independently of the channels playing.</p>
+        <div class="tv-scopes" role="group" aria-label="Regional wire topic">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
         <ul class="tv-hl" id="tvWallHeads"><li class="empty">Loading headlines…</li></ul>
       </section>
       <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
@@ -412,11 +482,6 @@
     if (!b) return;
     b.innerHTML = `${modeToggle()}<button class="btn sm" type="button" id="tvPlayAll">Play all</button><button class="btn sm" type="button" id="tvStopAll">Stop all</button><button class="btn sm" type="button" id="tvResetSlots">Reset</button>`;
   }
-  function renderWallScopeNote() {
-    const s = $("tvWallScope");
-    if (s) s.textContent = (SCOPES[st.scope] || SCOPES.all).label;
-    renderWallHeads();
-  }
   function renderSlotStage(i) {
     const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
     if (!box) return;
@@ -434,7 +499,7 @@
     const w = $("tvWallGrid");
     if (!w) return;
     stopWall();
-    renderWallBar(); renderWallScopeNote();
+    renderWallBar(); renderWallHeads();
     w.innerHTML = st.slots.map((n, i) => {
       const c = info(n);
       return `<div class="tv-slot" data-tv-slot="${i}">
@@ -511,7 +576,10 @@
   function sync() {
     scopeFromHash();
     const card = $("watchBroadcastCard");
-    if (card?.dataset.tvReady && !shown(card) && st.cardPlaying) { stopCard(); renderCardStage(); }
+    if (card?.dataset.tvReady) {
+      if (!shown(card) && st.cardStop) renderCardStage();
+      else if (shown(card) && !st.cardStop && canWatch(st.cardName)) playCard();
+    }
     const wall = $("tvWallMount");
     if (wall?.dataset.tvReady && !shown(wall) && st.wallPlaying.some(Boolean)) { st.slots.forEach((_, i) => { if (st.wallPlaying[i]) renderSlotStage(i); }); }
     if (shown(card) || shown(wall)) {
@@ -547,8 +615,7 @@
     const mode = t.closest("[data-tv-mode]");
     if (mode) {
       st.mode = mode.dataset.tvMode; savePrefs();
-      const wasCard = st.cardPlaying;
-      renderCardMeta(); renderCardStage(); if (wasCard) playCard();
+      renderCardMeta();
       if (ensureWall() && $("tvWallGrid")) renderWall();
       return;
     }
@@ -610,12 +677,15 @@
     document.addEventListener("mena:watch-filter", onScope);
     document.addEventListener("mena:view", () => setTimeout(sync, 0));
     document.addEventListener("mena:desk-panel", sync);
+    new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ["data-focus"] });
     window.addEventListener("hashchange", () => setTimeout(sync, 0));
     document.addEventListener("mena:feed-updated", (e) => {
       if (Array.isArray(e.detail?.items)) st.feed = Object.assign({}, st.feed, { items: e.detail.items });
       renderCardHeads();
     });
     document.addEventListener("mena:desk-updated", () => { loadSide().then(() => renderCardLead()); });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) sync(); });
+    window.addEventListener("online", () => { if (shown($("tvCardStage")) && !st.cardPlaying) refresh(); });
     window.addEventListener("pagehide", () => { stopCard(); stopWall(); });
     scopeFromHash();
     refresh();

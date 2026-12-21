@@ -33,7 +33,7 @@ async function axe(page, label, include) {
 for (const scheme of ["dark", "light"]) {
   for (const width of [1440, 390, 320]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 500, hasTouch: width < 500, colorScheme: scheme });
-    await context.addInitScript(s => localStorage.setItem("color-scheme", s), scheme);
+    await context.addInitScript(s => window === window.top && localStorage.setItem("color-scheme", s), scheme);
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));

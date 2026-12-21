@@ -35,13 +35,20 @@ try {
   const page = await browser.newPage({viewport:{width:390,height:844}});
   await page.clock.setFixedTime(new Date(stamp));
   await page.route(url=>url.origin!==base.origin, route=>route.abort());
-  // Keep later daily editions out of this fixed-time evidence scenario.
+  // The reviewed-claims brief fills a day that has no brief, so keep that day and later editions out of this
+  // fixed-time scenario. A full brief for the day stands (checked below).
+  let keepDay=false,deskWithDay=0;
   await page.route("**/data/desk.json",async route=>{
     const desk=await (await route.fetch()).json();
-    desk.cols.briefs=desk.cols.briefs.filter(([date])=>date<=stamp.slice(0,10));
+    const day=stamp.slice(0,10);
+    desk.cols.briefs=desk.cols.briefs.filter(([date])=>date<day);
+    if(keepDay)deskWithDay++;
+    if(keepDay)desk.cols.briefs.unshift([day,{date:day,title:"Desk brief for the day",bottomLine:"A full brief.",sections:[{h:"What changed",points:[{t:"A point.",s:[]}]}],sources:[]}]);
     await route.fulfill({json:desk});
   });
   await page.route("**/data/feed.json", route=>route.fulfill({json:feed}));
+  // The live AI daily brief in data/ would outrank this fixed-time scenario's editions.
+  await page.route("**/data/ai-brief.json", route=>route.fulfill({status:404,body:""}));
 
   const route = item => new URL("#event/wire/"+encodeURIComponent(item.url),base).href;
   await page.goto(route(lead));
@@ -57,6 +64,13 @@ try {
   await page.goto(new URL("#brief",base).href);
   await page.getByRole("heading",{name:"Regional wire brief",exact:true}).waitFor();
   assert((await page.locator("#bBody").textContent()).includes(exact));
+  keepDay=true;
+  await page.goto(new URL("#overview",base).href);
+  await page.goto(new URL("#brief",base).href);
+  await page.reload();
+  // A full brief for the day stands over the reviewed-claims list.
+  await page.waitForFunction(()=>document.getElementById("bTitle")?.textContent==="Desk brief for the day");
+  assert.equal(deskWithDay>0,true);
   console.log("Versioned brief and article-specific evidence scope passed.");
 } finally {
   await browser.close();

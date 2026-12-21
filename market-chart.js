@@ -3,6 +3,7 @@
 
   const DAY = 86400000;
   const PREWAR = "2026-02-27";
+  const MONTH_OFFSETS = {"30":1,"90":3,"365":12};
   const dates = value=>Date.parse(/^\d{4}-\d\d$/.test(value)?value+"-01":value);
   const iso = number=>new Date(number).toISOString().slice(0,10);
   const price = value=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:2}).format(value);
@@ -20,19 +21,40 @@
     return [...rows].sort(([a],[b])=>dates(a)-dates(b));
   }
   function baseline(series) {
+    if (Object.hasOwn(series,"prewar")) return series.prewar;
     if (series.monthly) return series.points.find(([day])=>day.slice(0,7)==="2026-01");
     return series.points.filter(([day])=>dates(day)<=dates(PREWAR) && dates(day)>=dates(PREWAR)-14*DAY).at(-1);
   }
 
-  window.MenaMarketChart={baseline,observations,start};
+  // The spark stores numeric plotting coordinates. Preserve the published
+  // wording separately so a bound or range never becomes an exact return.
+  function snapshot(row) {
+    const points=observations(row.spark), last=points.at(-1);
+    if (!last) return null;
+    const [day,value]=last, quote=String(row.value??"").trim();
+    const labels={...row.labels};
+    const range=quote.match(/^(\d+(?:\.\d+)?)\s*[–—-]\s*(\d+(?:\.\d+)?)$/);
+    if (range) {
+      const mid=(Number(range[1])+Number(range[2]))/2;
+      if (Math.abs(mid-value)>0.001) return null;
+      labels[day]=quote+" (est. midpoint "+price(value)+")";
+    } else if (/^[~≈<>≤≥]|\+$/.test(quote)) {
+      labels[day]=quote;
+    }
+    return {name:row.label,unit:row.unit,points,sparse:true,labels,
+      source:row.source,url:row.url,note:[row.delta,row.note].filter(Boolean).join(" · ")};
+  }
+  window.MenaMarketChart={baseline,observations,snapshot,start};
 
   function start({esc,openDrawer,saveFile,chartPng,toast,formatDate}) {
     const drawer=document.getElementById("drawer");
     const moneyLabel=(day,monthly)=>formatDate(monthly?day.slice(0,7):day);
+    const label=(row,day,value)=>row.labels?.[day]??price(value);
     let current=null;
 
     function open(series,{range="war",day,back,mark,aside=""}={}) {
-      const list=series.map(row=>({...row,points:observations(row.points)}));
+      const list=series.map(row=>({...row,points:observations(row.prewar?[...row.points,row.prewar]:row.points)}));
+      const qualified=list.some(row=>Object.keys(row.labels||{}).length>0);
       if (!list.length) return;
       const stamps=list.flatMap(row=>row.points.map(([date])=>dates(date)));
       const latest=stamps.length?Math.max(...stamps):Date.now();
@@ -44,13 +66,13 @@
       const markTs=mark?dates(mark.date):NaN;
       const validMark=mark&&Number.isFinite(markTs)&&Number.isFinite(Number(mark.value))&&list.length===1&&!list[0].monthly?
         {...mark,value:Number(mark.value),ts:markTs}:null;
-      current={list,title,latest,earliest,eventDay,back,allowed,mark:validMark,range:allowed.some(([id])=>id===range)?range:"war",
-        view:"chart", scale:comparison && !list.every(row=>row.unit===list[0].unit)?"indexed":"value"};
+      current={list,title,qualified,latest,earliest,eventDay,back,allowed,mark:validMark,range:allowed.some(([id])=>id===range)?range:"war",
+        view:"chart", scale:!qualified && comparison && !list.every(row=>row.unit===list[0].unit)?"indexed":"value"};
       const chartMarkup=`<h2 id="drT" class="rt">${esc(title)}</h2>
         <div class="market-chart-controls">
           <div><label for="marketChartRange">Range</label><select id="marketChartRange" class="btn sm">${[...allowed,["custom","Custom"]].map(([value,label])=>
             `<option value="${value}"${value===current.range?" selected":""}>${label}</option>`).join("")}</select></div>
-          <div><label for="marketChartScale">Scale</label><select id="marketChartScale" class="btn sm"><option value="value"${current.scale==="indexed"?" disabled":""}>Value</option><option value="indexed"${current.scale==="indexed"?" selected":""}>Indexed to 100</option><option value="change">% change</option></select></div>
+          <div><label for="marketChartScale">Scale</label><select id="marketChartScale" class="btn sm"${qualified?" disabled":""}><option value="value"${current.scale==="indexed"?" disabled":""}>Value</option><option value="indexed"${current.scale==="indexed"?" selected":""}>Indexed to 100</option><option value="change">% change</option></select></div>
           <div><label for="marketChartView">Display</label><select id="marketChartView" class="btn sm"><option value="chart">Chart</option><option value="table">Table</option></select></div>
           <button type="button" class="btn sm" id="marketChartCsv">CSV</button>
           <button type="button" class="btn sm" id="marketChartPng">PNG</button>
@@ -73,10 +95,18 @@
       const to=range==="event"?eventDay+7*DAY:range==="custom"?dates(document.getElementById("marketChartEnd").value):latest;
       const mark=current.mark;
       const markShown=mark&&scale==="value"&&mark.ts>=from&&(range==="event"||range==="custom"?mark.ts<=to:true)?mark:null;
+      // Use a common calendar window for monthly comparisons. A missing
+      // reference month cannot be replaced by the next available price.
+      const end=new Date(latest), months=MONTH_OFFSETS[range];
+      const monthStart=months?Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-months,1):null;
+      const monthKey=months?iso(monthStart).slice(0,7):null;
       return list.map(row=>{
         const prewar=range==="war"?baseline(row):null;
-        const points=row.points.filter(([date])=>dates(date)>=(prewar?dates(prewar[0]):from) && dates(date)<=to);
-        const base=prewar || (range==="war"?null:points[0]);
+        const monthlyPreset=row.monthly && monthKey!==null;
+        const start=prewar?dates(prewar[0]):monthlyPreset?monthStart:from;
+        const points=row.points.filter(([date])=>dates(date)>=start && dates(date)<=to);
+        let base=range==="war"?prewar:points[0];
+        if(monthlyPreset && base?.[0].slice(0,7)!==monthKey)base=null;
         const transformed=scale==="value"?points:base && base[1]>0 ? points.map(([day,value])=>
           [day,scale==="change"?(value/base[1]-1)*100:value/base[1]*100]):[];
         return {...row,base,shown:transformed,mark:markShown};
@@ -107,6 +137,12 @@
       if (!all.length) return '<p class="empty">No observations in this range or no valid baseline.</p>';
       const marked=series.find(row=>row.mark)?.mark||null;
       const ts=all.map(([day])=>dates(day)), values=all.map(([,value])=>value);
+      const monthly=series.every(row=>row.monthly);
+      // Never reconstruct a full date from a month-only key on a mixed timeline.
+      const periods=new Map(all.map(([day])=>[dates(day),day]));
+      const axisDate=t=>moneyLabel(periods.get(t)||iso(t),monthly);
+      const notes=series.flatMap(row=>row.shown.flatMap(([day])=>
+        row.labels?.[day]?[(series.length>1?row.name+" · ":"")+moneyLabel(day,row.monthly)+" · "+row.labels[day]]:[]));
       if (marked) {ts.push(marked.ts);values.push(marked.value)}
       const eventRange=current.range==="event";
       const start=eventRange?current.eventDay-10*DAY:Math.min(...ts);
@@ -114,7 +150,7 @@
       const low=Math.min(...values), high=Math.max(...values);
       const margin=(high-low)*.12 || Math.max(Math.abs(high)*.05,1);
       const bottom=low-margin, top=high+margin;
-      const width=Math.max(300,Math.min(620,document.getElementById("marketChartBody").clientWidth)), height=235;
+      const width=Math.max(300,Math.min(620,document.getElementById("marketChartBody").clientWidth)), height=235+notes.length*17;
       const left=59,right=width-20;
       const x=t=>left+(right-left)*(t-start)/(end-start||DAY);
       const y=v=>16+(top-v)/(top-bottom)*175;
@@ -132,9 +168,9 @@
         const dots=row.shown.map(([day,value])=>[x(dates(day)),y(value)]);
         const points=dots.map(([px,py])=>px.toFixed(1)+","+py.toFixed(1)).join(" ");
         const annotations=row.shown.length>90?[row.shown.length-1]:row.shown.map((_,n)=>n);
-        tracks.push({name:row.name,color:colors[i],monthly:row.monthly,pts:row.shown.map(([day,value],n)=>({t:dates(day),day,value,px:dots[n][0],py:dots[n][1]}))});
+        tracks.push({name:row.name,color:colors[i],monthly:row.monthly,pts:row.shown.map(([day,value],n)=>({t:dates(day),day,value,label:label(row,day,value),px:dots[n][0],py:dots[n][1]}))});
         return `<polyline points="${points}" fill="none" stroke="${colors[i]}" stroke-width="2.4"${row.sparse?' stroke-dasharray="4 4"':""}/>
-          ${annotations.map(n=>`<circle cx="${dots[n][0]}" cy="${dots[n][1]}" r="3" fill="${colors[i]}"><title>${esc(moneyLabel(row.shown[n][0],row.monthly))} · ${esc(price(row.shown[n][1]))}</title></circle>`).join("")}`;
+          ${annotations.map(n=>`<circle cx="${dots[n][0]}" cy="${dots[n][1]}" r="3" fill="${colors[i]}"><title>${esc(moneyLabel(row.shown[n][0],row.monthly))} · ${esc(label(row,...row.shown[n]))}</title></circle>`).join("")}`;
       }).join("");
       let markSvg="";
       if (marked) {
@@ -148,14 +184,14 @@
       const event=current.eventDay;
       const marker=Number.isFinite(event)&&event>=start&&event<=end?
         `<line x1="${x(event)}" x2="${x(event)}" y1="10" y2="191" stroke="var(--mute)" stroke-dasharray="4 4"><title>Event date</title></line>`:"";
-      const monthly=series.every(row=>row.monthly);
       hover={tracks,start,end,left,right,width,height,x,monthly,
         stamps:[...new Set(tracks.flatMap(track=>track.pts.map(pt=>pt.t)))].sort((a,b)=>a-b),idx:-1};
       return `<svg viewBox="0 0 ${width} ${height}" role="img" tabindex="0" aria-label="${esc(current.title+" history, "+unit+". Use left and right arrow keys to read values.")}" xmlns="http://www.w3.org/2000/svg" style="touch-action:pan-y;outline-offset:2px">
         <g fill="var(--mute)" font-family="monospace" font-size="12">${grid.join("")}${paths}${markSvg}${marker}
-          <text x="${left}" y="212">${esc(moneyLabel(iso(start),monthly))}</text>
-          ${end>start?`<text x="${right}" y="212" text-anchor="end">${esc(moneyLabel(iso(end),monthly))}</text>`:""}
-          <text x="${left}" y="230">${esc(unit)}</text></g>
+          <text x="${left}" y="212">${esc(axisDate(start))}</text>
+          ${end>start?`<text x="${right}" y="212" text-anchor="end">${esc(axisDate(end))}</text>`:""}
+          <text x="${left}" y="230">${esc(unit)}</text>
+          ${notes.map((note,i)=>`<text x="8" y="${248+i*17}" fill="var(--ink)">${esc(note)}</text>`).join("")}</g>
         <g class="mc-cross" data-export-hide pointer-events="none" visibility="hidden"></g></svg>
         <span class="mc-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></span>`;
     }
@@ -175,10 +211,10 @@
         const picks=state.tracks.map(track=>({track,pt:nearest(track,t)}));
         const anchor=picks.reduce((a,b)=>Math.abs(a.pt.t-t)<=Math.abs(b.pt.t-t)?a:b).pt;
         const lines=[moneyLabel(anchor.day,state.monthly),...picks.map(({track,pt})=>
-          `${picks.length>1?track.name+" ":""}${price(pt.value)}${pt.t!==anchor.t?" ("+moneyLabel(pt.day,track.monthly)+")":""}`)];
+          `${picks.length>1?track.name+" ":""}${pt.label??price(pt.value)}${pt.t!==anchor.t?" ("+moneyLabel(pt.day,track.monthly)+")":""}`)];
         const w=Math.max(...lines.map(line=>line.length))*7.4+14, h=lines.length*15+8;
         const ax=anchor.px;
-        const bx=ax>state.left+(state.right-state.left)*.55?ax-w-10:ax+10;
+        const bx=Math.max(0,Math.min(state.width-w,ax>state.left+(state.right-state.left)*.55?ax-w-10:ax+10));
         const by=Math.max(4,Math.min(picks[0].pt.py-h/2,185-h));
         cross.innerHTML=`<line x1="${ax}" x2="${ax}" y1="10" y2="191" stroke="var(--mute)" stroke-width="1"/>
           ${picks.map(({track,pt})=>`<circle cx="${pt.px}" cy="${pt.py}" r="4.5" fill="${track.color}" stroke="var(--panel,#000)" stroke-width="1.5"/>`).join("")}
@@ -216,7 +252,7 @@
       const rows=series.flatMap(row=>row.shown.map(([date,value])=>({date,value,row}))).sort((a,b)=>dates(b.date)-dates(a.date));
       return rows.length?`<div class="scroll market-chart-table" role="region" tabindex="0" aria-label="Observations">
         <table class="t"><thead><tr><th>Date</th><th>Series</th><th>${esc(unit)}</th></tr></thead>
-        <tbody>${rows.map(({date,value,row})=>`<tr><td>${esc(moneyLabel(date,row.monthly))}</td><td>${esc(row.name)}</td><td class="num">${esc(price(value))}</td></tr>`).join("")}</tbody></table></div>`:
+        <tbody>${rows.map(({date,value,row})=>`<tr><td>${esc(moneyLabel(date,row.monthly))}</td><td>${esc(row.name)}</td><td class="num">${esc(label(row,date,value))}</td></tr>`).join("")}</tbody></table></div>`:
         '<p class="empty">No observations in this range or no valid baseline.</p>';
     }
 
@@ -230,14 +266,16 @@
       document.getElementById("marketChartCsv").disabled=!some;
       document.getElementById("marketChartPng").disabled=!some;
       const legend=series.length>1?`<ul class="price-legend">${series.map((row,i)=>`<li><i style="--price-color:${colors[i]}"></i>${esc(row.name)}</li>`).join("")}</ul>`:"";
-      const basis=current.range==="war"||scale!=="value"?series.map(row=>row.base?
+      const showBase=current.range==="war"||scale!=="value"||(MONTH_OFFSETS[current.range]&&series.some(row=>row.monthly));
+      const basis=showBase?series.map(row=>row.base?
         `${row.name}: ${moneyLabel(row.base[0],row.monthly)}`:`${row.name}: baseline unavailable`).join(" · "):"";
       body.innerHTML=legend+(current.view==="chart"?lineChart(series,unit):table(series,unit));
       if (current.view==="chart") bindHover();
-      const lastObs=series.flatMap(row=>row.shown.map(([day])=>dates(day))).reduce((a,b)=>Math.max(a,b),-Infinity);
-      const lastNote=Number.isFinite(lastObs)?"Last observation "+formatDate(iso(lastObs))+". ":"";
+      const lastObs=series.flatMap(row=>row.shown.slice(-1)).sort(([a],[b])=>dates(b)-dates(a))[0];
+      const lastNote=lastObs?"Last observation "+moneyLabel(lastObs[0],series.every(row=>row.monthly))+". ":"";
+      const caveat=current.qualified?"Quoted bounds, estimates and ranges are shown as published. Returns unavailable. ":"";
       const markNote=series.some(row=>row.mark)?"Dashed point: "+(current.mark.label||"marked value")+" ("+formatDate(current.mark.date)+(current.mark.source?", "+current.mark.source:"")+"), not part of the published series. ":"";
-      document.getElementById("marketChartBasis").textContent=lastNote+markNote+(basis?"Baseline · "+basis+". ":"")+
+      document.getElementById("marketChartBasis").textContent=lastNote+caveat+markNote+(basis?"Baseline · "+basis+". ":"")+
         (series.some(row=>row.sparse)?"Dashed lines connect selected observations.":"");
     }
 
@@ -245,6 +283,7 @@
       if (!current) return;
       const fields={marketChartRange:"range",marketChartScale:"scale",marketChartView:"view"};
       const key=fields[event.target.id];
+      if (key==="scale" && current.qualified) return;
       if (key) current[key]=event.target.value;
       if (key || ["marketChartStart","marketChartEnd"].includes(event.target.id)) paint();
     });
@@ -256,7 +295,8 @@
       const csvCell=value=>{let t=String(value??"");if(/^[=+\-@\t\r]/.test(t)&&!/^-?\d+(\.\d+)?$/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
       if (button.id==="marketChartCsv") {
         const lines=rows.flatMap(row=>row.shown.map(([day,value])=>
-          [day,row.name,scale==="value"?row.unit:scale,value.toFixed(4),row.source,row.url].map(csvCell).join(",")));
+          [row.monthly?day.slice(0,7):day,row.name,scale==="value"?row.unit:scale,row.labels?.[day]??value.toFixed(4),
+           row.sources?.[day]?.source??row.source,row.sources?.[day]?.url??row.url].map(csvCell).join(",")));
         saveFile("mena-market-history.csv",new Blob(["date,series,unit,value,source,source_url\n"+lines.join("\n")+"\n"],{type:"text/csv"}));
         return;
       }
@@ -268,7 +308,7 @@
       document.querySelectorAll("#marketChartBody .mc-cross").forEach(g=>g.setAttribute("visibility","hidden"));
       const last=rows.flatMap(row=>row.shown.slice(-1)).sort(([a],[b])=>dates(b)-dates(a))[0];
       chartPng(document.getElementById("marketChartBody"),title,"Source: "+[...new Set(rows.map(row=>row.source))].join(" / "),
-        last?formatDate(last[0]):"").catch(()=>toast("Could not export the chart"));
+        last?moneyLabel(last[0],rows.every(row=>row.monthly)):"").catch(()=>toast("Could not export the chart"));
     });
 
     return {open};

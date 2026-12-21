@@ -1100,3 +1100,31 @@ class ContextOrdering(unittest.TestCase):
         rows[5]["t"] = F.iso(NOW - timedelta(hours=3))
         actual = F.prefer_context(rows, {"3": .1, "4": .5, "5": .6, "6": .2})
         self.assertEqual([r["url"] for r in actual], list("0163452"))
+
+
+def test_pitch_coverage_cannot_escalate_a_cluster():
+    for title in ("13 year old Iranian girl invades pitch to hug favourite player",
+                  "Iran girl hailed over Tehran pitch invasion to hug player",
+                  "Iranian pitch invader meets favourite player"):
+        assert not F.relevance_decision(title, "Al Jazeera English")[0]
+        assert F.wire_noise(title)
+        assert F.severity_of(title) == 1
+        assert not F.tidy([item(title, "Al Jazeera English", "https://example.org/a")])
+
+
+def test_real_violence_and_uncertainty():
+    for title in ("Iranian troops invade Iraq", "Iran launches full-scale invasion of Iraq",
+                  "Missile strike on Tehran football stadium kills 60"):
+        assert F.relevance_decision(title, "Al Jazeera English")[0]
+        assert F.severity_of(title) == 5
+    assert F.severity_of("Iran claims its troops invade Iraq") <= 3
+    assert F.severity_of("Blast in Tehran kills two in suspected assassination") == 4
+    assert F.severity_of("Pitch invasion leaves 12 injured in Tehran") == 3
+
+
+def test_ap_reprints_are_one_origin():
+    reports = [item("Iran raises oil prices", outlet, "https://example.org/"+outlet,
+                    summary="TEHRAN (AP) — The government announced new prices.")
+               for outlet in ("Daily", "Times")]
+    F.enrich(F.group_stories(reports), NOW)
+    assert F.independent_sources(reports) == ["Associated Press"]

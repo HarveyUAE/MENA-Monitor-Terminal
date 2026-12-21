@@ -18,7 +18,7 @@
       const row = Number.isInteger(entry.i) ? data.items[entry.i] : null;
       const out = { ...entry };
       delete out.i;
-      if (row) Object.assign(out, { source: row.source, title: row.title, url: row.url, grade: row.grade || "C3" });
+      if (row) Object.assign(out, { t: entry.t ?? row.t, source: row.source, title: row.title, url: row.url, grade: row.grade || "C3" });
       return out;
     });
   }
@@ -52,7 +52,7 @@
     const news = lookup.get(feedEvent.key);
     if (!news) return feedEvent;
     const out = { ...feedEvent };
-    for (const key of ["impact", "summary", "primaryRecords", "arabicCount"]) if (out[key] == null && news[key] != null) out[key] = news[key];
+    for (const key of ["impact", "summary", "primaryRecords", "arabicCount", "note"]) if (out[key] == null && news[key] != null) out[key] = news[key];
     if (news.evidence && news.evidence.label && !(feedEvent.evidence && feedEvent.evidence.label)) out.evidence = { ...feedEvent.evidence, label: news.evidence.label };
     if (!(feedEvent.timeline || []).some((entry) => entry.kind) && news.timeline && news.timeline.length) out.timeline = resolveTimeline(news, doc);
     decorated.set(feedEvent, out);

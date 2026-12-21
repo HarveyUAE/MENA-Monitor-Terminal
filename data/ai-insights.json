@@ -1,100 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-19T13:36:16Z",
- "expiresAt": "2026-12-19T16:36:16Z",
+ "generatedAt": "2026-12-21T09:45:20Z",
+ "expiresAt": "2026-12-21T12:45:20Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Regional Security Alert Follows Truce Dispute and Yemeni Strikes",
+   "headline": "Diplomatic moves on Gaza and US ties amid regional tensions",
    "what": {
-    "text": "Al-Monitor reported Hamas accused Eisenkot of disregarding a Gaza truce, while Mehr News reported Yemeni strikes hit three power plants in southern Saudi Arabia.",
+    "text": "The National reports French FM Barrot entered Gaza, saying the blockade was lifted, while Asharq Al-Awsat reports a new Israeli leader is traveling to Florida for talks with Donald Trump.",
     "refs": [
-     0,
-     1
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If ceasefire negotiations fail, regional armed factions could expand cross-border strikes on critical infrastructure, compounding regional security risks.",
-    "refs": [
-     0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Reports on Israeli decisions regarding a renewed Gaza ground invasion or further official assessments of cross-border strikes would test escalation potential.",
+    "text": "If high-level US talks occur, bilateral policy coordination could shift, potentially affecting regional humanitarian access alongside Israeli military service extensions reported by The Defense Post.",
     "refs": [
      1,
      2
     ]
+   },
+   "watch": {
+    "text": "Official readouts from the Florida meeting or verified changes in Gaza border crossings could test whether humanitarian and diplomatic shifts occur.",
+    "refs": [
+     2,
+     3
+    ]
    }
   },
   "markets": {
-   "headline": "Hormuz Tanker Incidents and Mine Claims Pressure Oil Routes",
+   "headline": "Gulf equities and oil react to maritime attacks and supply concerns",
    "what": {
-    "text": "Jordan News reported oil headed for weekly gains following Middle East tanker attacks, while Rudaw reported Iran's IRGC claimed two tankers hit mines in Hormuz.",
+    "text": "Zawya reports most Gulf markets retreated on Houthi attacks and maritime risks, while Al Jazeera reports two more ships were attacked in the Strait of Hormuz.",
     "refs": [
-     3,
-     6
+     0,
+     4
     ]
    },
    "why": {
-    "text": "If navigation threats in the Strait of Hormuz escalate, marine insurance premiums and international shipping transit costs could rise conditionally.",
-    "refs": [
-     3,
-     6
-    ]
-   },
-   "watch": {
-    "text": "Independent verification of naval mine claims or diplomatic follow-ups to an eight-nation statement on maritime shipping attacks would test route security.",
+    "text": "If attacks on maritime lanes persist, heightened shipping risks could disrupt regional trade flows and sustain supply concerns that Anadolu Agency reports pushed oil prices higher.",
     "refs": [
      4,
      5
+    ]
+   },
+   "watch": {
+    "text": "Subsequent shipping incident reports in Hormuz or fresh market releases on Gulf equities would show the extent of ongoing maritime and market disruptions.",
+    "refs": [
+     0,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire",
-   "title": "Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-19T13:30:25Z"
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRWtRY2V5c0JERFdPSW8tQlE5WjFXanhmUFUxcEJSb0VHWFlfMFZ0RE51TE1pT285MS1ZXzl5U2lGTXBUVC1yYWgzbENLSl9kMkRZSkxpR1J5amZkWU9CVVd3ZFdBaWhUaDdxaGxQVENIb28tbEE0TkNHa3lBY1F5NlUxbTk1STd3VlNxUG95bHFiOHROUHJlbTVOdDZKNl93aW5JbmM1dWR1Rjdma3N5U1JIOGxxY3ZzQVlTbmdfTkJZWGgw?oc=5",
+   "title": "Mideast Stocks: Most Gulf markets retreat on Houthi attacks and maritime risks",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-21T09:24:00Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250221/Yemeni-strikes-3-power-plants-in-south-of-Saudi-Arabia",
-   "title": "Yemeni strikes 3 power plants in south of Saudi Arabia",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-19T13:23:25Z"
-  },
-  {
-   "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report",
-   "title": "Israel 'ready' to renew Gaza land invasion: report",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-19T12:54:21Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOGNfRXpLWlJxd3FLSm1EZUllVjhhTWJTTG1MQjJWSUd2UURIa2pWd3lwWFlDMVlJNGRGbTRzYV9VYkpGZldkUHFfQlhyS282UGxJd1RhQXQxNWlPb0RST2dpZDdXWkNQbk15TXNLUk5SZFpwbjRIRUd6ZmlDXy1Uc3NJQlp3TDQ3LVlDZHhXMWpkOVo1VHhEVEZFd1NJOG4zUzVEVXNQY2hFQ25UR0ZWY3lJb0NTUWRJ?oc=5",
-   "title": "Iran’s IRGC says two more oil tankers hit mines in Hormuz",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-19T12:39:57Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNUtvdTNKdks3Z3F6WHc0aXU5OHlkRzVTM2RFS1JBN1dBaFN3MnlPYV9qakpEejJyNXBPdm5JVS1HVFplYXdqbGJ3YTlPc1BERmZGQkxiNjNHSmN4OS1TNUtpUmIzMEplazU5Tk1DdHpWR1phYldZV2l1Q2Y2TUh6c29ZNUJOVy1HZnFGbTF4WXJGZ1pHaE1WSFdDRnllOHdMR3FabThmYUQ?oc=5",
-   "title": "Eight Nations Urge End to Attacks on Ships in Hormuz, Bab al-Mandab",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMFRiVFVJMUZ2Wm1xRXZ1NUR5NG14M0RuU2JfWGl1RjNSWkxxUHNkQjFmWUFhUVZhZ0FGdEM0ZWhjdmpNcHZJVnp3dG9KUXNxTjhGTGFFTzY2ajNPemxhQVdiMFpYZUx2RGd2VDhPYVFUcWxfaDczLVd6R2VuZFNXZTRheXhNR28?oc=5",
+   "title": "Israel Moves to Extend Compulsory Military Service to Three Years",
    "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-19T12:05:02Z"
+   "publishedAt": "2026-12-21T09:22:37Z"
   },
   {
-   "url": "https://gulfnews.com/world/mena/irans-claims-of-naval-mines-in-hormuz-lack-evidence-1.500789519",
-   "title": "Iran's claims of naval mines in Hormuz lack evidence",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-19T12:01:33Z"
+   "url": "https://english.aawsat.com/node/5355123",
+   "title": "New Israeli Leader Heads to Florida to Rebuild US Support at High-Stakes Meeting with Trump",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-21T08:51:30Z"
   },
   {
-   "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Set-for-Weekly-Gains-After-Tanker-Attacks-in-Middle-East-60250",
-   "title": "Oil Set for Weekly Gains After Tanker Attacks in Middle East",
-   "publisher": "Jordan News",
-   "publishedAt": "2026-12-19T11:04:24Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/21/french-fm-enters-gaza-netanyahus-blockade-has-been-lifted/",
+   "title": "French FM enters Gaza: Netanyahu’s blockade 'has been lifted'",
+   "publisher": "The National",
+   "publishedAt": "2026-12-21T08:50:18Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss",
+   "title": "Two more ships attacked in Hormuz as Iran remains defiant",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-21T08:37:50Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNS3ZCQ1liSFZBOVNmMUJubmc2dl9uVkEtSHR1TVZaallUZWZWZExRNks0NVZxT2JRZnlLdlRPVWJFZjZIOU1WMFhmR3RUaDFfODVzcjdwaTdSVEpVM3Y2UDhWU2VQb3RXTTdqM3h6dlAybGxuMTVFaFlPSnY1UUpNbUdfZ0tzMGRvbUF4bEtmTFdtVnJlZEJFbUlTTFFUTWVLSDkzTnpvNA?oc=5",
+   "title": "Oil prices rise as Middle East tensions revive supply concerns",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-21T08:28:56Z"
   }
  ]
 }

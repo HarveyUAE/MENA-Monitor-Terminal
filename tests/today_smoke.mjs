@@ -55,7 +55,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     // Mount points and fold
     const T = await page.evaluate(() => {
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
-      const links = [...document.querySelectorAll('#todayLead h3 a, #todayLeadMore h3 a')];
+      const links = [...document.querySelectorAll('#todayLead h3 a')];
       return {
         mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
         g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
@@ -70,7 +70,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
         noDate: [...document.querySelectorAll('[data-desk][data-prov]')].filter(e => !/\d/.test(e.dataset.asof || '')).length,
         tabs: [...document.querySelectorAll('#mtabs a')].map(a=>a.dataset.v).join(','),
         sw: document.documentElement.scrollWidth, iw: innerWidth,
-        stale: window.MenaProv?.stale('scores', '27 Nov 2026', Date.parse('2026-12-02T16:00:00Z')),
+        stale: window.MenaProv?.stale('scores', '23 Nov 2026', Date.parse('2026-12-02T16:00:00Z')),
         fresh: window.MenaProv?.stale('snapshot', '2026-12-02T15:25:00Z', Date.parse('2026-12-02T16:00:00Z')),
       };
     });
@@ -83,7 +83,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
-    check(T.tabs === 'overview,wires,map,scenarios,markets,tv', `${name}: direct primary routes (${T.tabs})`);
+    check(T.tabs === 'overview,wires,scenarios,markets,tv', `${name}: direct primary routes (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
     const headline = page.locator('#todayLead h3 a').first();
@@ -181,7 +181,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     // Change log link lands on the What changed block (no longer inside the collapsed desk panels); footnote: one quiet Updated time, no visible provenance chips
     await page.evaluate(() => { location.hash = 'overview/changes'; });
     await page.locator('#todayChanges').waitFor();
-    check(await page.evaluate(() => /^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
+    check(await page.evaluate(() => /^Wire last fetched \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(document.getElementById('footUpdated')?.textContent || '')), `${name}: footnote shows a single Updated time`);
     check(await page.evaluate(() => document.querySelectorAll('main .prov').length === 0), `${name}: no visible provenance chips`);
     // The live page survives a mismatched RSS excerpt even if retained feed data bypasses normalisation.
     await page.evaluate(() => { location.hash = 'overview'; });
@@ -199,8 +199,8 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:{events, items}}));
     });
     await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
-    check(await page.locator('#todayLead .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
-    check(await page.locator('#todayLeadMore .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
+    check(await page.locator('#todayLead li:first-child .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
+    check(await page.locator('#todayLead li:not(:first-child) .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);
     await ctx.close();
   }

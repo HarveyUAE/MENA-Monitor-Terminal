@@ -82,7 +82,24 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
  #tvLanguage{max-width:39%}
 }
 
-/* Stories behind the coverage: scope buttons and the headlines that open the story reader. */
-.tv-news-card .tv-scopes { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
-.tv-news-card .tv-hl { padding: 10px 12px 12px; }
-.tv-news-card .tv-hl .empty { color: var(--mute, #555); }
+/* Keep the news topic controls separate from the player controls. */
+.tv-news-card .tv-scopes { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; }
+.tv-news-card .tv-hl { grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 0; }
+.tv-news-card .tv-hl li { min-width: 0; overflow-wrap: anywhere; padding: 7px 10px; align-content: start; gap: 3px; border-top: 1px solid var(--line); }
+.tv-news-card .tv-hl .empty { grid-column: 1/-1; color: var(--mute); }
+.tv-news-card .tv-src { font-size: var(--fs-sm,12px); }
+@media (min-width: 1140px) {
+  .tv-news-card .tv-hl { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .tv-news-card .tv-hl li:not(:nth-child(3n+1)) { border-inline-start: 1px solid var(--line); }
+  .tv-news-card { display: grid; grid-template-columns: 1fr auto; }
+  .tv-news-card :is(.ch,.tv-hl) { grid-column: 1/-1; }
+  .tv-news-card .desk-caption { align-self: center; }
+}
+
+/* Today keeps the channel list alongside its funding label. */
+.today-tv .tv-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.today-tv .tv-quick { flex: 1 0 100%; }
+.today-tv .tv-credit { flex: 1 1 105px; min-width: 0; overflow-wrap: anywhere; }
+.today-tv .tv-controls, .today-tv .tv-sel { min-width: 0; }
+.today-tv #tvCardSel { width: min(155px, 100%); }
+.today-tv .tv-cover { overflow: auto; }

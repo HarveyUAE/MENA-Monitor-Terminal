@@ -64,6 +64,27 @@ class StampLevelChanges(unittest.TestCase):
 
 
 class MergeAnalysis(unittest.TestCase):
+    def test_later_desk_keeps_checked_indices_while_refreshing_gulf_aggregates(self):
+        current = doc("2026-12-21T11:00:00Z", {})
+        incoming = doc("2026-12-21T12:00:00Z", {})
+        checked = "2026-12-21T11:16:04Z"
+        indices = [{"id": key, "closeStatus": "closed", "preWarAnchor": ["2026-02-26", 100],
+                    "previousDate": "2026-12-17", "previousClose": 102, "value": 103}
+                   for key in ("tasi", "dfm", "fadgi", "qe", "egx30", "kw_premier", "kw_all", "bhb", "msx30")]
+        current["cols"]["markets"] = [["gulf", {"asOf": "21 Dec 2026", "indices": indices,
+                                               "autoCheckedAt": checked, "aggregates": ["old"]}]]
+        candidate = {"asOf": "21 Dec 2026", "indices": [{"id": "tasi", "value": 99}], "aggregates": ["fresh"]}
+        incoming["cols"]["markets"] = [["gulf", candidate]]
+        merged = sync_desk.merge_desk(current, incoming)
+        gulf = dict(merged["cols"]["markets"])["gulf"]
+        self.assertEqual(gulf["indices"], indices)
+        self.assertEqual(gulf["autoCheckedAt"], checked)
+        self.assertEqual(gulf["aggregates"], ["fresh"])
+        self.assertNotIn("autoCheckedAt", candidate)
+        candidate.update(indices=[{**row, "value": 104} for row in indices], autoCheckedAt="2026-12-21T11:59:00Z")
+        newer = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(dict(newer["cols"]["markets"])["gulf"], candidate)
+
     def test_equal_snapshot_preserves_coverage_and_recovers_newer_context(self):
         current = doc("2026-12-03T05:00:00Z", {})
         incoming = doc("2026-12-03T05:00:00Z", {})
@@ -178,3 +199,69 @@ class PartialCollections(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BriefArchive(unittest.TestCase):
+    NOW = sync_desk.datetime(2026, 12, 19, tzinfo=sync_desk.timezone.utc)
+
+    def brief_doc(self, dates):
+        return {"cols": {"briefs": [[d, {"date": d, "bottomLine": f"Brief {d}"}] for d in dates]}}
+
+    def test_keeps_newest_briefs_and_archives_the_rest(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "archive.json")
+            desk = self.brief_doc(["2026-12-10", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-14"])
+            moved = sync_desk.archive_old_briefs(desk, path=path, keep=3, now=self.NOW)
+            self.assertEqual(moved, 2)
+            self.assertEqual([k for k, _ in desk["cols"]["briefs"]], ["2026-12-19", "2026-12-18", "2026-12-17"])
+            archive = json.load(open(path))
+            self.assertEqual([k for k, _ in archive["briefs"]], ["2026-12-14", "2026-12-10"])
+
+    def test_archive_grows_without_repeating_desk_editions(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "archive.json")
+            json.dump({"version": 1, "briefs": [["2026-12-18", {"bottomLine": "old copy"}],
+                                                ["2026-12-01", {"bottomLine": "Brief 2026-12-01"}]]}, open(path, "w"))
+            desk = self.brief_doc(["2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16"])
+            sync_desk.archive_old_briefs(desk, path=path, keep=3, now=self.NOW)
+            archive = dict((k, v) for k, v in json.load(open(path))["briefs"])
+            self.assertEqual(sorted(archive), ["2026-12-01", "2026-12-16"])
+
+    def test_old_and_held_editions_leave_the_archive(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "archive.json")
+            held = "https://example.com/held"
+            json.dump({"version": 1, "briefs": [["2026-07-01", {"bottomLine": "too old"}],
+                                                ["2026-12-02", {"sources": [{"t": "Held", "url": held}]}],
+                                                ["2026-12-01", {"bottomLine": "kept"}]]}, open(path, "w"))
+            desk = self.brief_doc(["2026-12-19"])
+            sync_desk.archive_old_briefs(desk, holds={held}, path=path, keep=3, now=self.NOW)
+            self.assertEqual([k for k, _ in json.load(open(path))["briefs"]], ["2026-12-01"])
+
+    def test_desk_without_briefs_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "archive.json")
+            desk = {"cols": {"news": []}}
+            self.assertEqual(sync_desk.archive_old_briefs(desk, path=path, now=self.NOW), 0)
+            self.assertNotIn("briefs", desk["cols"])
+            self.assertFalse(os.path.exists(path))
+
+    def test_main_trims_the_published_desk_even_from_an_older_candidate(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = os.getcwd()
+            os.chdir(d)
+            try:
+                os.makedirs("data")
+                published = doc("2026-12-19T07:00:00Z", {"iraq": 4})
+                published["cols"]["briefs"] = self.brief_doc(
+                    ["2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15"])["cols"]["briefs"]
+                json.dump(published, open("data/desk.json", "w"))
+                json.dump(doc("2026-12-18T07:00:00Z", {"iraq": 4}), open("cand.json", "w"))
+                sys.argv = ["sync_desk.py", "cand.json"]
+                sync_desk.main()
+                out = json.load(open("data/desk.json"))
+                self.assertEqual(len(out["cols"]["briefs"]), sync_desk.BRIEFS_KEPT)
+                archived = [k for k, _ in json.load(open(sync_desk.BRIEF_ARCHIVE_PATH))["briefs"]]
+                self.assertEqual(archived, ["2026-12-16", "2026-12-15"])
+            finally:
+                os.chdir(old)

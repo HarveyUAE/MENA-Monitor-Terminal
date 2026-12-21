@@ -15,7 +15,10 @@ trap 'kill "$SERVER" 2>/dev/null' EXIT
 sleep 1
 export ROOT="$PWD" SERVE_ROOT="$PWD"
 failed=()
-for file in tests/*smoke*.mjs; do
+# Each CI runner gets a disjoint subset. A local run still executes every file.
+files=(tests/*smoke*.mjs)
+for ((i=${SMOKE_SHARD:-0}; i<${#files[@]}; i+=${SMOKE_SHARDS:-1})); do
+  file=${files[i]}
   name=$(basename "$file" .mjs)
   echo "::group::$name"
   if timeout 300 node "$file" "$BASE" "$OUT/$name"; then

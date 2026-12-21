@@ -9,6 +9,9 @@ on:
       - scripts/fetch_feeds.py
       - scripts/news_evidence.py
       - scripts/story_summaries.py
+      - scripts/story_notes.py
+      - scripts/gulf_indices.py
+      - scripts/brief_fallback.py
       - scripts/news_index.py
       - data/impact-rules.json
       - data/primary-records.json
@@ -20,6 +23,7 @@ on:
       - scripts/gazetteer.json
       - scripts/archive_briefings.py
       - scripts/sync_desk.py
+      - scripts/refresh_risk.py
       - .github/workflows/refresh-headlines.yml
   workflow_dispatch:
 
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   headlines:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -51,14 +55,54 @@ jobs:
         run: |
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
+      - name: Draft story notes (Gemini, once per new story)
+        # Summary, why it matters, theatre and topic for each new story, cached in data/story-notes.json for 4 days.
+        # Re-attaches cached notes every run. A model failure never holds back the wire.
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_MODELS: ${{ vars.AI_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/story_notes.py
       - name: Pick up the latest desk analysis
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
-          if git fetch --depth 1 origin claude/desk-data 2>/dev/null; then
-            git show FETCH_HEAD:data/desk.json > /tmp/desk.json 2>/dev/null || true
-            python scripts/sync_desk.py /tmp/desk.json
+          candidate=$(mktemp)
+          if ! git fetch --depth 1 origin claude/desk-data; then
+            echo "::warning::Analysis fetch failed. Keeping previous assessments."
+          elif ! git show FETCH_HEAD:data/desk.json > "$candidate"; then
+            echo "::warning::Analysis file missing upstream. Keeping previous assessments."
+            : > "$candidate"
           fi
+          # Apply editorial holds even if the analysis branch is unavailable.
+          python scripts/sync_desk.py "$candidate"
+      - name: Update Gulf index closes (hourly, public delayed quotes)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/gulf_indices.py
+      - name: Fill a missing daily brief with the open-model draft
+        # Only from 09:00 Dubai, only for a day with no desk brief; the desk's own edition replaces it if it arrives.
+        continue-on-error: true
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/brief_fallback.py
+      - name: Review regional levels and country scores when due
+        id: risk
+        timeout-minutes: 9
+        continue-on-error: true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_MODELS: ${{ vars.AI_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/refresh_risk.py
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"
@@ -69,8 +113,15 @@ jobs:
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi
+          if [ -f data/story-notes.json ]; then git add data/story-notes.json; fi
           if [ -f data/evidence-quality.json ]; then git add data/evidence-quality.json; fi
           if [ -f data/level-history.json ]; then git add data/level-history.json; fi
+          if [ -f data/briefs-archive.json ]; then git add data/briefs-archive.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"
           bash scripts/publish_snapshot.sh
+      - name: Report missed assessment after publishing the wire
+        if: steps.risk.outcome == 'failure'
+        run: |
+          echo "::error::Assessment incomplete. The next headline cycle will retry outstanding reviews."
+          exit 1

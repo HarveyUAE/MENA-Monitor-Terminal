@@ -13,6 +13,12 @@ from fetch_feeds import held_news_urls, mentions_held, news_url_allowed  # noqa:
 MAIN_PATH = "data/desk.json"
 HISTORY_PATH = "data/level-history.json"
 HISTORY_DAYS = 180
+# Every visitor downloads desk.json, so it carries only the newest briefs. Older editions move to a separate
+# archive that the page loads only when a reader opens the Brief view.
+BRIEF_ARCHIVE_PATH = "data/briefs-archive.json"
+BRIEFS_KEPT = 3
+BRIEF_ARCHIVE_DAYS = 120
+DESK_SIZE_WARN_BYTES = 650_000
 
 
 def _parse_ts(val):
@@ -59,7 +65,11 @@ def _complete_scorecard(old, new):
     """Preserve a comparable release when a refresh submits only some countries."""
     old_ids = {row["id"] for row in old.get("countries", [])}
     new_ids = {row["id"] for row in new.get("countries", [])}
-    return old_ids <= new_ids
+    missing = old_ids - new_ids
+    if missing:
+        print(f"::warning::Incomplete scorecard for {new.get('asOf')}. Keeping {old.get('asOf')}. "
+              f"Missing {len(missing)} countries: {', '.join(sorted(missing))}")
+    return not missing
 
 
 def _merge_context(old, new, envelope_newer):
@@ -96,6 +106,23 @@ def _cols(doc):
     return cols if isinstance(cols, dict) else {}
 
 
+def _preserve_index_release(current, candidate):
+    """A later desk assessment need not include the independent close collector's release."""
+    def managed_ids(row):
+        indices = row.get("indices")
+        if not isinstance(indices, list):
+            return set()
+        return {item["id"] for item in indices if isinstance(item, dict) and isinstance(item.get("id"), str)
+                and item.get("closeStatus") in ("closed", "unverified") and "preWarAnchor" in item}
+
+    published = managed_ids(current)
+    checked = _parse_ts(current.get("autoCheckedAt"))
+    incoming = _parse_ts(candidate.get("autoCheckedAt"))
+    if published and (published - managed_ids(candidate) or (checked and (not incoming or incoming <= checked))):
+        return {**candidate, "indices": deepcopy(current["indices"]), "autoCheckedAt": current.get("autoCheckedAt")}
+    return candidate
+
+
 def merge_desk(current, incoming):
     """Merge a candidate desk into the published one, collection by collection.
 
@@ -119,12 +146,25 @@ def merge_desk(current, incoming):
                 # A mismatched country or malformed economy must not replace a dated profile.
                 candidates = [(code, row) for code, row in candidates
                               if row.get("id") == code and isinstance(row.get("economy", {}), dict)]
+            if key == "markets":
+                gulf = dict(_rows(old.get(key))).get("gulf", {})
+                candidates = [(code, _preserve_index_release(gulf, row) if code == "gulf" else row)
+                              for code, row in candidates]
             cols[key] = _merge_rows(_rows(old.get(key)), candidates, envelope_newer, rule)
     old_context, new_context = dict(_rows(old.get("context"))), dict(_rows(new.get("context")))
     if old_context or new_context:
         merged_context = _merge_context(_theatres_of(old_context), _theatres_of(new_context), envelope_newer)
         if merged_context:
             cols["context"] = merged_context
+    # A later market snapshot can still predate the last independent regional review.
+    prior = dict(_rows(old.get("snapshot"))).get("latest", {})
+    selected = dict(_rows(cols.get("snapshot"))).get("latest", {})
+    reviewed = _parse_ts(prior.get("levelsAssessedAt"))
+    incoming_time = _parse_ts(selected.get("levelsAssessedAt") or selected.get("updated"))
+    if reviewed and (not incoming_time or reviewed > incoming_time):
+        for key in ("theatres", "levelsAssessedAt", "levelsModel"):
+            if key in prior:
+                selected[key] = deepcopy(prior[key])
     return merged
 
 
@@ -148,6 +188,21 @@ def apply_holds(doc, holds):
     cols = _cols(doc)
     if not holds:
         return removed
+    for _, snap in _rows(cols.get("snapshot")):
+        for row in (snap.get("theatres") or {}).values():
+            if mentions_held(row.get("refs"), holds):
+                row.update(refs=[], line="Evidence withdrawn pending review.", basis="structural")
+                removed += 1
+    for _, scores in _rows(cols.get("scorecards")):
+        for card in scores.get("countries", []):
+            if mentions_held(card.get("reviewSources"), holds):
+                card.update(reviewSources=[], note="Evidence withdrawn pending review.", confidence="low")
+                removed += 1
+            for dim, url in list((card.get("src") or {}).items()):
+                if mentions_held({"url": url}, holds):
+                    del card["src"][dim]
+                    card.setdefault("why", {})[dim] = "Source withdrawn pending review."
+                    removed += 1
     for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
         rows = cols.get(key)
         if not isinstance(rows, list):
@@ -180,7 +235,7 @@ def stamp_level_changes(cur, cand):
     """
     _, old = _snap_theatres(cur)
     snap, new = _snap_theatres(cand)
-    when = snap.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    when = snap.get("levelsAssessedAt") or snap.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     moved = 0
     for tid, t in new.items():
         if not isinstance(t, dict):
@@ -231,6 +286,44 @@ def report_review_dates(doc, now=None):
         print(f"{prefix}{title} assessment date: {value or 'unavailable'}")
 
 
+def archive_old_briefs(doc, holds=None, path=BRIEF_ARCHIVE_PATH, keep=BRIEFS_KEPT, now=None):
+    """Keep the newest briefs in the desk and move older editions to the brief archive.
+
+    The archive keeps editions for BRIEF_ARCHIVE_DAYS, newest first, and never repeats an edition the desk still
+    carries. A brief that cites a held URL is dropped from the archive just as it is from the desk. Returns the
+    number of editions moved out of the desk.
+    """
+    now = now or datetime.now(timezone.utc)
+    cols = _cols(doc)
+    rows = sorted(_rows(cols.get("briefs")), key=lambda row: row[0], reverse=True)
+    recent, older = rows[:keep], rows[keep:]
+    try:
+        with open(path, encoding="utf8") as source:
+            previous = _rows(json.load(source).get("briefs"))
+    except (OSError, ValueError, AttributeError):
+        previous = []
+    archive = dict(previous)
+    archive.update(older)  # the desk's copy of an edition is the freshest one
+    kept = {key for key, _ in recent}
+    cutoff = (now - timedelta(days=BRIEF_ARCHIVE_DAYS)).date().isoformat()
+    archived = sorted(([key, row] for key, row in archive.items()
+                       if key not in kept and key >= cutoff and not mentions_held([key, row], holds or set())),
+                      key=lambda row: row[0], reverse=True)
+    if archived != previous or (archived and not os.path.exists(path)):
+        write_json(path, {"version": 1, "briefs": archived}, separators=(",", ":"), newline=False)
+    if isinstance(cols.get("briefs"), list):
+        cols["briefs"] = recent
+    return len(older)
+
+
+def warn_if_heavy(path=MAIN_PATH, limit=DESK_SIZE_WARN_BYTES):
+    size = os.path.getsize(path) if os.path.exists(path) else 0
+    if size > limit:
+        print(f"::warning::data/desk.json is {size:,} bytes, above the {limit:,} byte budget. "
+              "Every visitor downloads it; trim the largest collection.")
+    return size
+
+
 def enforce_holds_on_main(holds):
     """Apply the holds to the already published desk, so a hold takes effect even when no candidate arrives."""
     if not holds or not os.path.exists(MAIN_PATH):
@@ -238,6 +331,8 @@ def enforce_holds_on_main(holds):
     with open(MAIN_PATH, encoding="utf8") as source:
         cur = json.load(source)
     removed = apply_holds(cur, holds) if isinstance(cur, dict) else 0
+    if isinstance(cur, dict):
+        archive_old_briefs(cur, holds)
     if removed:
         write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)
         print(f"Held URLs: removed {removed} row(s) from data/desk.json.")
@@ -267,8 +362,10 @@ def main():
         return 0
     if not os.path.exists(MAIN_PATH):
         apply_holds(cand, holds)
+        archive_old_briefs(cand, holds)
         write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)
         print("Initialized data/desk.json from candidate.")
+        warn_if_heavy()
         return 0
 
     with open(MAIN_PATH, encoding="utf8") as source:
@@ -277,16 +374,21 @@ def main():
         cur = {}
     merged = merge_desk(cur, cand)
     apply_holds(merged, holds)
+    moved_briefs = archive_old_briefs(merged, holds)
     moved = stamp_level_changes(cur, merged)
     report_review_dates(merged)
     record_level_history(merged)
     if merged == cur:
         print("Candidate contains no newer publishable analysis; keeping main.")
+        warn_if_heavy()
         return 0
+    if moved_briefs:
+        print(f"Moved {moved_briefs} older brief(s) to {BRIEF_ARCHIVE_PATH}.")
     if moved:
         print(f"Theatre level changes recorded: {moved}.")
     write_json(MAIN_PATH, merged, separators=(",", ":"), newline=False)
     print(f"Synced analysis from candidate ({_latest_ts(cand).isoformat()}).")
+    warn_if_heavy()
     return 0
 
 

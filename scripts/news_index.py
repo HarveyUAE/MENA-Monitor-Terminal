@@ -107,7 +107,7 @@ def evidence_label(evidence):
     """The plain-language line a card shows for an event's evidence, from the collector's own status and counts."""
     evidence = evidence or {}
     status = evidence.get("status")
-    count = evidence.get("independentCount") or evidence.get("newsrooms") or 0
+    count = evidence.get("independentCount", evidence.get("newsrooms")) or 0
     if evidence.get("official") and status in {"confirmed", "attributed"}:
         return "Official record"
     if status == "confirmed":
@@ -118,6 +118,8 @@ def evidence_label(evidence):
     if status == "claimed":
         return "Partisan or state media only" if evidence.get("partisanOnly") else "Claim, not confirmed"
     if status == "reported":
+        if not count and "independentCount" in evidence:
+            return "Reported, no independent confirmation"
         outlets = evidence.get("outlets") or 0
         return f"Reported by {count} independent newsrooms" if count >= 2 else (
             f"Reported by {outlets} outlets, one origin" if outlets >= 2 else "Single source")
@@ -306,8 +308,11 @@ def annotate_feed(feed):
 
 EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
                 "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
-                "primaryRecords", "arabicCount", "material", "digestEligible")
-ITEM_FIELDS = ("t", "title", "source", "label", "url", "theatre", "tag", "grade", "eventKey", "severity", "countries",
+                "primaryRecords", "arabicCount", "material", "digestEligible", "note")
+# The reader resolves milestones from these reports. Keep theatre for brief_fallback
+# and attribution for reviewed updates. Per-report filter tags, country lists and
+# severity already travel in feed.json, which is what the filters use.
+ITEM_FIELDS = ("t", "title", "source", "url", "theatre", "grade", "eventKey",
                "reportingOrigin", "approvedUpdate")
 
 
@@ -352,6 +357,8 @@ def build(feed, now=None):
                 slim.update({k: entry[k] for k in ("source", "title", "url", "grade") if entry.get(k)})
             else:
                 slim["i"] = position
+                if "t" in slim and slim["t"] == items[position].get("t"):
+                    del slim["t"]
             timeline.append(slim)
         row["timeline"] = timeline
         events.append(row)

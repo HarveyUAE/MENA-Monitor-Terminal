@@ -201,13 +201,10 @@ for (const width of [1440, 390]) {
   await page.locator("#g60List h3 a, #todayLead h3 a").first().click();
   await page.waitForFunction(() => /^#(?:event|wires\/story)\//.test(location.hash));
   await returns("#overview", "Today lead story opens the reader; Back returns to Today");
-  await page.click("#todayDesk > summary");
-  await page.click('#deskSwitch [aria-controls="todayGrid"]');
-  await page.waitForSelector("#todayEvents .sc a.sc-title");
-  assert.equal(await page.locator("#todayEventsAll").getAttribute("href"), "#wires", "no scope chosen: the whole wire");
-  await page.locator("#todayEvents .sc a.sc-title").first().click();
+  // A "What changed" row opens the reader too (the event-timeline list that repeated it is gone from Today).
+  await page.locator("#todayChanges a[href^='#event/']").first().click();
   await page.waitForFunction(() => /^#(?:event|wires\/story)\//.test(location.hash));
-  await returns("#overview", "Today event row opens the reader; Back returns to Today");
+  await returns("#overview", "Today change row opens the reader; Back returns to Today");
   await page.evaluate(() => { const s = document.getElementById("ovCtry"); s.value = "YE"; s.dispatchEvent(new Event("change", { bubbles: true })); });
   assert.equal(await page.locator("#countryNewsAll").getAttribute("href"), "#wires?country=YE", "Today country link carries the filter");
   await page.evaluate(() => document.getElementById("countryNewsAll").click());

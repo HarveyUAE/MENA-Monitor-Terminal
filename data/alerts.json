@@ -1,10 +1,295 @@
 {
- "generated": "2026-12-19T18:00:58Z",
+ "generated": "2026-12-21T12:00:55Z",
  "alerts": [
   {
-   "key": "aad0d48a3a",
-   "eventId": "aad0d48a3a",
-   "title": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
+   "key": "5e03420707",
+   "eventId": "f44a5b4198",
+   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T23:44:57Z",
+   "updated": "2026-12-21T11:50:30Z",
+   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
+  },
+  {
+   "key": "f9612702a6",
+   "eventId": "f9612702a6",
+   "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Gaza civil defence",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T11:24:10Z",
+   "updated": "2026-12-21T11:46:27Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5"
+  },
+  {
+   "key": "cb42327c53",
+   "eventId": "cb42327c53",
+   "title": "Eisenkot and Egypt's Sissi discuss Gaza and regional stability in phone call",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "PS",
+    "IL",
+    "AE",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz",
+     "Reuters"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T10:10:07Z",
+   "updated": "2026-12-21T11:46:27Z",
+   "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000"
+  },
+  {
+   "key": "4c096c8ec7",
+   "eventId": "4c096c8ec7",
+   "title": "Sudanese Army Drone Strike Kills 13 Civilians on a Soccer Field",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T20:02:12Z",
+   "updated": "2026-12-21T11:42:37Z",
+   "url": "https://yemenonline.info/middle-east/14921"
+  },
+  {
+   "key": "cedb218f16",
+   "eventId": "c7148da288",
+   "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "GB",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Reuters"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T15:02:52Z",
+   "updated": "2026-12-21T11:30:56Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
+  },
+  {
+   "key": "ffcac46ceb",
+   "eventId": "ffcac46ceb",
+   "title": "Israeli blockade and bitter cold kill fourth baby in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T11:25:06Z",
+   "updated": "2026-12-21T11:25:06Z",
+   "url": "https://www.newarab.com/news/israeli-blockade-and-bitter-cold-kill-fourth-baby-gaza"
+  },
+  {
+   "key": "a4ce2f3e22",
+   "eventId": "a4ce2f3e22",
+   "title": "Iran’s push for expanded shipment attacks faces fresh limits",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T11:25:00Z",
+   "updated": "2026-12-21T11:25:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamxfcHR1c1Y4WUoycFc5MlpINDFwOTFidVR6NjdPRURWUzN5ZFV0TVFWeXZ2LV9McUFKeklQN0xKZE8tZmlTZV82SHlKRWhULVQxNlBDUF80NkpFMm9IRklwT1pVSk1sUjNUOVhsUGVVQmlMZWJzUWVOaVg0YnozMU1xOUlhZWs4MWp2U3pJTkVIMTZtUENzd2c3LW1BSmxjMUM5OG5iQ0lhMFXSAbABQVVfeXFMT0U2QlVMZHVlZ043Nm5uZWg4WkpoVGlkaHQ2ZF9TOVpHcXAwUlhLeWl3T3ZEMEc5QUtYSGdodUlTMHBWVTk2SUFaN2paUWpQYXkwTGQydTF0Xy1HenplbGUzYnluc05zZGtZRTlJTGExT3d3WUREZVdKMldfZUdmWW9fWTFjQV84WTRIWHhzUDBhTEdYU20ycmR4UFNfUGpJRWNGNFQtb0Qxem9RaTBsX3Q?oc=5"
+  },
+  {
+   "key": "256f78e08d",
+   "eventId": "256f78e08d",
+   "title": "Russia invokes freedom of navigation as Black Sea attacks escalate",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "RU"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T11:24:29Z",
+   "updated": "2026-12-21T11:24:29Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdFZQSmQ2STY4RDFxN3NpZ2dMZnNrdVNraHJhYy1qZTdQVTRvNUhfbWs0OURIaWd5RFJCdkgxU0tHSS1RZWtfanJsdkhWaXZvdmRreTFGYWV2TVlKRWNFcFZ6WmpmMHV4TUo0blNuUXJzYkFDUFJIQnpsT3pieTc4SVRPS2IwU1NQRHlrODZoUEtkS3Z5ODgwaWRNa0Q0ZDJhVnhNUFNn?oc=5"
+  },
+  {
+   "key": "8d009496d4",
+   "eventId": "8d009496d4",
+   "title": "Iran Airs Images of IRGC Mine-Laying as U.S. Naval Blockade Continues",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T11:21:44Z",
+   "updated": "2026-12-21T11:21:44Z",
+   "url": "https://iranwire.com/en/news/161866-iran-airs-images-of-irgc-mine-laying-as-us-naval-blockade-continues/"
+  },
+  {
+   "key": "025ba5073a",
+   "eventId": "301fa7d1bc",
+   "title": "1 Filipino killed, 2 others injured in attack on Saudi's Jazan port",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -12,196 +297,35 @@
     "YE",
     "IR",
     "AE",
-    "JO",
-    "QA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-18T15:14:02Z",
-   "updated": "2026-12-19T17:41:21Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
-  },
-  {
-   "key": "042a681a62",
-   "eventId": "042a681a62",
-   "title": "Intelligence Reports Suggest Iran Plotting Chemical or ‘Dirty Bomb’ Attacks on US Officials",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T17:36:28Z",
-   "updated": "2026-12-19T17:36:28Z",
-   "url": "https://english.aawsat.com/node/5354632"
-  },
-  {
-   "key": "c3d13ede42",
-   "eventId": "c3d13ede42",
-   "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T17:22:30Z",
-   "updated": "2026-12-19T17:22:30Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5"
-  },
-  {
-   "key": "a37bd512ee",
-   "eventId": "a37bd512ee",
-   "title": "Gaza family mourns mother and daughter killed in Israeli strike",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T17:20:20Z",
-   "updated": "2026-12-19T17:20:20Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/gaza-family-mourns-mother-and-daughter-killed-in-israeli-strike?traffic_source=rss"
-  },
-  {
-   "key": "88b2de5a4c",
-   "eventId": "88b2de5a4c",
-   "title": "Oil tanker catches fire after striking naval mine east of Strait of Hormuz: Iranian navy",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T19:56:45Z",
-   "updated": "2026-12-19T17:11:36Z",
-   "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-catches-fire-after-striking-naval-mine-east-of-strait-of-hormuz-iranian-navy/4164230"
-  },
-  {
-   "key": "ddce1fc704",
-   "eventId": "ddce1fc704",
-   "title": "Morocco, BRVM and Rwanda Bourses Sign Pact to Mobilize African Savings for Industry",
-   "theatre": "maghreb",
-   "tag": "Other",
-   "countries": [
-    "MA"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T17:08:54Z",
-   "updated": "2026-12-19T17:08:54Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPXy05YTl4TzlSQ3RTNTNIR0x1V1hJakhnaWVXMGdqNjJrdXUzNEJ6S0lTSThFemJMQ01zbnpia2pOV3REUFhfek81eGRtVHhZUE9ROWhGcURzandVMm5CUy1PZTRYNmJVRUpFSnNmVEdLZ3BtQmNxdWtyLXFiLXhkLUp0Q1BzOWJuamo4VjZLT3VTU1V2cjd1bUM2T3BOeXlWMklGbmt4NzZYRzFZa3cycHpqTllndWRXYWxuMk1fcHlUckNFanAtOHpXZw?oc=5"
-  },
-  {
-   "key": "bd33349443",
-   "eventId": "bd33349443",
-   "title": "Iran’s missiles and drones, not mines, disrupt oil shipments through Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T16:54:10Z",
-   "updated": "2026-12-19T16:54:10Z",
-   "url": "https://www.iranintl.com/en/202612197211"
-  },
-  {
-   "key": "58c32d1bb8",
-   "eventId": "58c32d1bb8",
-   "title": "Ships in Hormuz hit by strikes, not mines: sources, AFP analysis",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "GB"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-19T00:00:00Z",
-   "updated": "2026-12-19T16:52:34Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis"
-  },
-  {
-   "key": "2e60650162",
-   "eventId": "2e60650162",
-   "title": "‘Palestinian prisoners’ protest Israel’s death penalty law outside embassy",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
     "GB",
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-19T16:46:55Z",
-   "updated": "2026-12-19T16:46:55Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/palestinian-prisoners-protest-israels-death-penalty-law-outside-embassy?traffic_source=rss"
-  },
-  {
-   "key": "1d164eeb1e",
-   "eventId": "1d164eeb1e",
-   "title": "Four tankers on fire in Strait of Hormuz after explosions, Iran state media says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
+    "OM"
    ],
    "severity": 4,
-   "phase": "breaking",
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "independentCount": 13,
+    "label": "Confirmed by 13 newsrooms"
+   },
+   "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T16:35:00Z",
-   "updated": "2026-12-19T16:35:00Z",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQLVc0OHlrdW5TcGgxd2tNeVhkdzlJQWt6OTNlWmc1N0dNUXhfbzN0aVU3QjBpUUVOWXNsMFZKTndSUUtUaXRoUmtuMVhwUVFuenhyMl9jNHRPX0FYbVZScGl1d2d1dUViQy1FdFFLNkFKZW44Y2JlamRId09LZW1CZTNGM1cxQXZVS1Bud1NsTmNzWkxuTjNuYlc1ZjJJTGdHZmV2b0E2bTBWQmxCUVFjZTI4dDFDUlhXSzJWNnZrcWcwSW0yQm9MUzhZMFEyYTZZWUZV0gHYAUFVX3lxTE5rV3g4cjZHQTVmNXg0bnNmcGJ3OXNEb3VRSlFCR25VT3Y4aTJMZHRKblhtV2tlaVhrZnhYaVZtQ1hZNG50R3NwQmRRcEJNS2NLZEhxamsza3V4NDBJNXBESGdDN0JnU1J1emNRWVRkUDBFdU5YSlRMYWRSTUxnU1lBSE9EcENsSzhPWWh5U19kV0VOd3M3QVlOeHNUaFozWnR0YU15bWx2YmNLaG5EQm5Jcm51LVItTjB3R1ZHZ3BlMjdRV3RWRW1oTEZZN2x0TFN2TXpQbThqZQ?oc=5"
+   "label": "GCC security",
+   "first": "2026-12-20T16:29:36Z",
+   "updated": "2026-12-21T11:01:47Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026"
   },
   {
-   "key": "7ac72d302f",
-   "eventId": "7ac72d302f",
-   "title": "Yemeni army claims 402 Houthis killed in 1,323 operations on multiple fronts",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T16:01:02Z",
-   "updated": "2026-12-19T16:01:02Z",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVk9yVHJEbWtiaHY1ekNqNXNBbk84NWJlWUpVemdrcjQ3MFJhMVdoTG5pcXUtYVl6enF4Q3MwaWxPMjJNb2FxWVlhb2JKM3o3S21VUDZKWnlHRlRVMzBZVHdtZTNscFh1amZrdlc5Ukdrc1RsMTJJd3M1eFNUaVl0bG1XOUVmQlNsbHVtR1VGU1k0emJxSm9UQVdYYUJVVkJkT3UtZTAzNUt5Y05TZ3ZBODZ3bkVsd0NGSEhucA?oc=5"
-  },
-  {
-   "key": "45b99bbf3d",
-   "eventId": "3ba60e1c7b",
-   "title": "Israeli strike kills Palestinian family of three in central Gaza, hospital says",
+   "key": "72edb9e3b4",
+   "eventId": "47c4215061",
+   "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -209,259 +333,610 @@
     "PS"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-19T10:14:00Z",
-   "updated": "2026-12-19T15:56:05Z",
-   "url": "https://www.khaleejtimes.com/world/mena/israeli-strike-palestinian-family-three-gaza-hospital"
+   "first": "2026-12-20T17:21:00Z",
+   "updated": "2026-12-21T10:54:00Z",
+   "url": "https://english.aawsat.com/node/5354934"
   },
   {
-   "key": "4d6ca0d5a5",
-   "eventId": "4d6ca0d5a5",
-   "title": "GCC Sec-Gen: Continued Houthi Attacks on Civilian Facilities in Saudi Arabia Are Criminal, Terrorist Acts",
+   "key": "ab7c0f5bf5",
+   "eventId": "ab7c0f5bf5",
+   "title": "Twelve killed after lorry hits bus on highway in UAE's Sharjah",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T10:43:28Z",
+   "updated": "2026-12-21T10:43:28Z",
+   "url": "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "0532de68df",
+   "eventId": "0532de68df",
+   "title": "Oil Climbs as Iran Steps Up Tanker Attacks in Mideast",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
     "SA",
     "YE"
    ],
-   "severity": 4,
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "The Wall Street Journal"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
    "phase": "sustained",
-   "reason": "severity",
+   "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-19T14:51:20Z",
-   "updated": "2026-12-19T14:51:20Z",
-   "url": "https://english.aawsat.com/node/5354579"
+   "first": "2026-12-21T06:56:22Z",
+   "updated": "2026-12-21T09:52:32Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video"
   },
   {
-   "key": "e51fedb628",
-   "eventId": "e51fedb628",
-   "title": "US Imposes New Sanctions Targeting Iranian Oil Trade",
+   "key": "e0e43d9567",
+   "eventId": "e0e43d9567",
+   "title": "France moves to lift Israel sanctions, strengthen cooperation against Iran",
    "theatre": "iran",
    "tag": "Sanctions",
    "countries": [
-    "IR",
-    "US"
+    "FR",
+    "IL",
+    "IR"
    ],
    "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "material",
    "label": "Sanctions",
-   "first": "2026-12-19T06:54:46Z",
-   "updated": "2026-12-19T14:05:17Z",
-   "url": "https://www.jordannews.jo/Section-113/All/US-Imposes-New-Sanctions-Targeting-Iranian-Oil-Trade-60263"
+   "first": "2026-12-21T09:07:41Z",
+   "updated": "2026-12-21T09:07:41Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NRHlwSjVndUd4V2Ryc1d1WHYwZTFndU1FbXRId0lXME1tYkdYa1RaR29TSW81VlJiLVVpSFF4YVVOVFNSVG5ZY1U4THN5NDFUUnpsOElhNzFZYUMt?oc=5"
   },
   {
-   "key": "5e9e85d00f",
-   "eventId": "5e9e85d00f",
-   "title": "Israel 'ready' to renew Gaza land invasion: report",
-   "theatre": "levant",
+   "key": "ffd18ae445",
+   "eventId": "3e826ac540",
+   "title": "Explosion near Tehran kills two in suspected assassination",
+   "theatre": "iran",
    "tag": "Conflict",
    "countries": [
+    "IR",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Reported by 5 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T14:51:26Z",
+   "updated": "2026-12-21T09:04:48Z",
+   "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
+  },
+  {
+   "key": "5f01684d7c",
+   "eventId": "5f01684d7c",
+   "title": "French FM enters Gaza and says Netanyahu’s blockade 'has been lifted'",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "FR",
     "IL",
     "PS"
    ],
-   "severity": 5,
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-19T12:54:21Z",
-   "updated": "2026-12-19T12:54:21Z",
-   "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report"
+   "first": "2026-12-21T08:50:18Z",
+   "updated": "2026-12-21T08:50:18Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/21/french-fm-enters-gaza-netanyahus-blockade-has-been-lifted/"
   },
   {
-   "key": "9a1025b1b2",
-   "eventId": "9a1025b1b2",
-   "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
+   "key": "dd5969e2b0",
+   "eventId": "dd5969e2b0",
+   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Facilities",
    "theatre": "redsea",
-   "tag": "Energy",
-   "countries": [
-    "SA"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-19T09:58:30Z",
-   "updated": "2026-12-19T09:58:30Z",
-   "url": "https://english.aawsat.com/node/5354483"
-  },
-  {
-   "key": "311b25640a",
-   "eventId": "311b25640a",
-   "title": "Israeli Strike in Gaza Kills 2",
-   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "PS",
     "SA",
     "YE"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Al Jazeera English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-18T21:44:32Z",
-   "updated": "2026-12-19T09:49:31Z",
-   "url": "https://english.aawsat.com/node/5354481"
+   "first": "2026-12-21T08:24:17Z",
+   "updated": "2026-12-21T08:47:03Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
   },
   {
-   "key": "302d1c1793",
-   "eventId": "302d1c1793",
-   "title": "US Treasury lifts Iran-related sanctions on six companies, nine tankers",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-19T09:39:40Z",
-   "updated": "2026-12-19T09:39:40Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918688"
-  },
-  {
-   "key": "d1a385016a",
-   "eventId": "eba22f2235",
-   "title": "US issues Iran-related sanctions and general license",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-18T17:00:55Z",
-   "updated": "2026-12-19T09:15:06Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVEptTjlOQW1hNGloU0JSMmRuaXVSbVU3aS1Xam9jeXdBM013VTNqTDcydE1zYnVvb1NVZ0M4UExYNWlPcTlnQXVfUUJqdF9rQkFWOVZSLU43Yl9MLWxSRHhJd01kbW10SjZ2ZkRyS1lTZS1ORTAzQ1hjSnVvdDJvd25QTkdkX2dBOW54Unp0RHZlRjdRREJsMUxtMjBPZG8?oc=5"
-  },
-  {
-   "key": "98ba8063a0",
-   "eventId": "98ba8063a0",
-   "title": "Lebanon Moves to Clear Beirut’s Garbage as Hezbollah Blockade Stokes Tensions",
-   "theatre": "lebanon",
-   "tag": "Sanctions",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-19T07:12:04Z",
-   "updated": "2026-12-19T07:12:04Z",
-   "url": "https://english.aawsat.com/node/5354447"
-  },
-  {
-   "key": "3f034f2c24",
-   "eventId": "3f034f2c24",
-   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
+   "key": "4a3aba6ab6",
+   "eventId": "4a3aba6ab6",
+   "title": "Two more ships attacked in Hormuz as Iran remains defiant",
    "theatre": "hormuz",
    "tag": "Shipping",
-   "countries": [],
+   "countries": [
+    "IR",
+    "US"
+   ],
    "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-19T03:26:14Z",
-   "updated": "2026-12-19T03:26:14Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
+   "first": "2026-12-21T08:37:50Z",
+   "updated": "2026-12-21T08:37:50Z",
+   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
   },
   {
-   "key": "3ed64fbd2f",
-   "eventId": "3ed64fbd2f",
-   "title": "OFFICE OF FOREIGN ASSETS CONTROL Executive Order 13846 of August 6, 2018 (“Reimposing Certain Sanctions with Respect to Iran G",
+   "key": "aba7cf473e",
+   "eventId": "aba7cf473e",
+   "title": "Baqaei: UAE faces greater international responsibility over admission of role in Iran attacks",
    "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-18T20:07:19Z",
-   "updated": "2026-12-18T20:07:19Z",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yN19JTXg1YzJwbUljYTR4M0tiN2FKZy1LeUhEZUlXQ2EzR3l1UldHelJCV3l2QllBYkhGQzk4ajROQkpUOW85ZktackJSRUQ4SmNrRVBEbjQ0WUVJYXJIXzgtMG8?oc=5"
-  },
-  {
-   "key": "a5f21083e3",
-   "eventId": "a5f21083e3",
-   "title": "Oil Targeted in the Houthi Ports of Salif and Ras Isa",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-18T19:25:06Z",
-   "updated": "2026-12-18T19:25:06Z",
-   "url": "https://maritime-executive.com/article/oil-targeted-in-the-houthi-ports-of-salif-and-ras-isa"
-  },
-  {
-   "key": "64caa0b4e5",
-   "eventId": "64caa0b4e5",
-   "title": "Counter Terrorism, Cuba, Iran-related, and Transnational Criminal Organization Designations, Updates, and Removals; Issuance of Iran-related and Amended Russia-related General Licenses and Frequently Asked Questions",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "RU"
-   ],
-   "severity": 3,
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-18T16:49:15Z",
-   "updated": "2026-12-18T16:49:15Z",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBqRThfTk9CUkEwRl9qQ1FjZTNRcV81SWw0MDd2MGptTU9rZ1IybjhENG9RVERZM0FGbnYtSzFZc1A3N2NOcElEVHZWNDFnd3lMMWI0Z2ktaFh5SXBWd3c?oc=5"
-  },
-  {
-   "key": "64c89202fd",
-   "eventId": "64c89202fd",
-   "title": "Iran Escalates Tanker Attacks Offshore Fujairah",
-   "theatre": "hormuz",
    "tag": "Conflict",
    "countries": [
     "AE",
-    "IR"
+    "IL",
+    "IR",
+    "US"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T08:35:52Z",
+   "updated": "2026-12-21T08:35:52Z",
+   "url": "https://en.irna.ir/news/86355937/Baqaei-UAE-faces-greater-international-responsibility-over-admission"
+  },
+  {
+   "key": "dfeebc62dd",
+   "eventId": "dfeebc62dd",
+   "title": "Jordan executes nine convicted of terrorism offences",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "JO",
+    "GR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T16:39:47Z",
+   "updated": "2026-12-21T07:41:45Z",
+   "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences"
+  },
+  {
+   "key": "674863640d",
+   "eventId": "674863640d",
+   "title": "12 dead, 31 injured in Sharjah truck-bus collision on Emirates Road",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T07:25:04Z",
+   "updated": "2026-12-21T07:28:45Z",
+   "url": "https://www.khaleejtimes.com/uae/12-dead-31-injured-in-sharjah-truck-bus-collision-on-emirates-road"
+  },
+  {
+   "key": "d4eba66b9b",
+   "eventId": "d4eba66b9b",
+   "title": "Two Tankers Hit Off Iraq, Houthi Strikes Target Saudi Energy Sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IQ",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-18T16:34:26Z",
-   "updated": "2026-12-18T16:34:26Z",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQemFrQ3RKSU45eEFRSGp2YkRCaUtYdmJlbllRS3ZLQWhCdUNqTUh3TDZxQW9mNlRVbE1WaEpPUW0tcjNCWWhXVmVEM2otY2JKQTRnV0VGZlkxeXkwY0lKUzE5eUd4aExvS0NWbzFsRTh2bS1uYjlLN3ptekhsNzF4S1ljT1drTndJaWNGZ0x5clEyNXFkMzZvU3l2cU5KOWstRUFjWUJ6cGF4R1pDbVQwUUVtS0NMMGctMk1SMG1JcTRDNjdZWm5jcGh0dkllalE?oc=5"
+   "first": "2026-12-21T07:12:07Z",
+   "updated": "2026-12-21T07:12:07Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
   },
   {
-   "key": "93877f1f87",
-   "eventId": "93877f1f87",
-   "title": "Eight tankers hit as Iran escalates Hormuz campaign",
+   "key": "c67fcef2dd",
+   "eventId": "6e162a27e6",
+   "title": "Violating tanker catches fire east of Strait of Hormuz: Iranian Army",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "IR"
    ],
    "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-18T08:00:56Z",
-   "updated": "2026-12-18T08:00:56Z",
-   "url": "https://splash247.com/eight-tankers-hit-as-iran-escalates-hormuz-campaign/"
+   "first": "2026-12-21T05:31:24Z",
+   "updated": "2026-12-21T06:42:02Z",
+   "url": "https://en.irna.ir/news/86355674/Violating-tanker-catches-fire-east-of-Strait-of-Hormuz-Iranian"
+  },
+  {
+   "key": "e793639c87",
+   "eventId": "e793639c87",
+   "title": "4 more tankers burned in Strait of Hormuz after hitting mines",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T05:52:58Z",
+   "updated": "2026-12-21T05:52:58Z",
+   "url": "https://en.mehrnews.com/news/250256/4-more-tankers-burned-in-Strait-of-Hormuz-Iran-s-Navy"
+  },
+  {
+   "key": "727475e7de",
+   "eventId": "727475e7de",
+   "title": "CENTCOM says 174 vessels redirected as tanker struck in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "CENTCOM",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T05:00:12Z",
+   "updated": "2026-12-21T05:00:12Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxON296ekN2RXoyTloxM1poWmhyTTVnbDNtbkVycUhqTjljbHAxR2Z2Yk5DRGc1Q24yLW9kWnMtS3hIRHZzTUpJbmVsUzYtMkJWX0kxbWpRQ1VmVTBTYUdjYlNUMDhNZ3dkUllSR2g0WVBGQlVMUUxWMzc3T1JWWjhYY25IMkQzNGFOa1dKd1ptRHNZUy10Sl9tZ2ZfLWpXckFvV2lHc0J0TmNkNU5zZFV6YzM2WFFsckZPOXktaWxuYUExM01XVXl4Mk01dTY?oc=5"
+  },
+  {
+   "key": "560fc04d0b",
+   "eventId": "560fc04d0b",
+   "title": "Four vessels struck off Iraq and in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Seatrade Maritime News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T03:53:59Z",
+   "updated": "2026-12-21T03:53:59Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR1ZCZTBfNWNWMUk4RzdTWUZ1cmVxNVBQaUFNNkRLN1ppbHpXak9pdjhJM3gydzhGbW43NjZrT0FROU1WSUUxdDh6Wlc5eFZSOWRVSHYtcDRMYlZPQlNLWmpfY1Uta3JPa0ZFVG4tMWxnTEoyTWMxMkpnR2lUWVJQaEg1RlVVVHMzMXV2SzdfbG1LUnM4dV9BN3d5bw?oc=5"
+  },
+  {
+   "key": "3efc2180b2",
+   "eventId": "3efc2180b2",
+   "title": "“We Should Build a Nuclear Weapon”: Iran’s Open Debate Over Leaving the NPT",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T03:41:48Z",
+   "updated": "2026-12-21T03:41:48Z",
+   "url": "https://iranwire.com/en/features/161841-we-should-build-a-nuclear-weapon-irans-open-debate-over-leaving-the-npt/"
+  },
+  {
+   "key": "d7b6e02a5f",
+   "eventId": "d7b6e02a5f",
+   "title": "Iran imported gold at start of conflict in preparation for weathering economic blockade - report",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T03:19:47Z",
+   "updated": "2026-12-21T03:19:47Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-918829"
+  },
+  {
+   "key": "c897b2f257",
+   "eventId": "c897b2f257",
+   "title": "174 ships turned back: US tightens naval blockade on Iran as USS Levin patrols Arabian Sea",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T03:05:29Z",
+   "updated": "2026-12-21T03:05:29Z",
+   "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
+  },
+  {
+   "key": "de89be087c",
+   "eventId": "de89be087c",
+   "title": "More ships hit in Hormuz as Iran seeks new routes to evade US blockade",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T02:30:02Z",
+   "updated": "2026-12-21T02:30:02Z",
+   "url": "https://www.iranintl.com/en/202612212278"
   }
  ]
 }

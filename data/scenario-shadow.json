@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-19T12:39:38Z",
+ "generatedAt": "2026-12-21T06:06:09Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,81 +25,74 @@
    "cases": {
     "base": {
      "prob": 46,
-     "note": "The naval blockade continues amid Iranian threats of offensive counter-operations. Tanker attacks in Hormuz persist, driving oil prices higher, while US lawmakers deadlock over attempts to curb military action.",
+     "note": "Gulf News and UKMTO report the US naval blockade continues with 174 commercial vessels redirected and 122 permitted on humanitarian grounds, while intermittent attacks on tankers in the Strait of Hormuz persist.",
      "refs": [
       {
-       "title": "Iran Warns of Offensive Operations to Counter US Naval Blockade",
-       "url": "https://english.aawsat.com/node/5354522",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-19T12:02:27Z",
+       "title": "UKMTO #257 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#d7bf1f76-893b-48da-a2a3-91cb46833e9f",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-21T00:38:53Z",
+       "grade": "A2"
+      },
+      {
+       "title": "174 ships turned back: US tightens naval blockade on Iran as USS Levin patrols Arabian Sea",
+       "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-21T03:05:29Z",
        "grade": "B3"
       },
       {
-       "title": "Iran stand-off threatens to derail US defence bill for first time in 65 years",
-       "url": "https://www.ft.com/content/b008e5bd-df29-46ec-962d-5b5c22b5ca2b?syn-25a6b1a6=1",
-       "publisher": "Financial Times",
-       "publishedAt": "2026-12-19T11:00:00Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Oil prices post 5 per cent weekly gain as Iran escalates Hormuz attacks",
-       "url": "https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-19T09:11:26Z",
+       "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
+       "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-21T02:29:55Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 38,
-     "note": "Asharq Al-Awsat reports Iran warned of offensive operations against the blockade. A Houthi strike hit a Jazan power station, but Saudi Arabia reported power was only briefly cut to few subscribers, keeping damage limited.",
+     "note": "UKMTO and Gulf News report tanker strikes in the Strait of Hormuz, and Khaleej Times reports a Houthi attack on a Saudi port pier, but no multi-day US bombing campaign or major Iranian strike on GCC territory has occurred.",
      "refs": [
       {
-       "title": "UAE strongly condemns Houthi attack on Saudi power station in Jazan",
-       "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-saudi-power-station-in-jazan-1.500789695",
+       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-21T03:22:07Z",
+       "grade": "B3"
+      },
+      {
+       "title": "UKMTO #257 · Attack · Strait of Hormuz",
+       "url": "https://www.ukmto.org/recent-incidents#d7bf1f76-893b-48da-a2a3-91cb46833e9f",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-21T00:38:53Z",
+       "grade": "A2"
+      },
+      {
+       "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
+       "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905",
        "publisher": "Gulf News",
-       "publishedAt": "2026-12-19T12:05:20Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
-       "url": "https://english.aawsat.com/node/5354483",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-19T09:58:30Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Iran Warns of Offensive Operations to Counter US Naval Blockade",
-       "url": "https://english.aawsat.com/node/5354522",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-19T12:02:27Z",
+       "publishedAt": "2026-12-21T02:29:55Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "The US Senate plans to probe how the war began, and Treasury lifted sanctions on nine aged tankers for recycling, but no diplomatic channel or signed framework to lift the blockade has materialized.",
+     "note": "Gulf News reports US forces continue actively enforcing the naval blockade, with no diplomatic movement or framework agreement to restore normal commercial transit through the Strait of Hormuz.",
      "refs": [
       {
-       "title": "Exclusive-US Senate will probe how Trump took US to war in Iran, senior lawmaker says",
-       "url": "https://www.al-monitor.com/originals/2026/12/exclusive-us-senate-will-probe-how-trump-took-us-war-iran-senior-lawmaker-says",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-19T11:46:27Z",
+       "title": "174 ships turned back: US tightens naval blockade on Iran as USS Levin patrols Arabian Sea",
+       "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-21T03:05:29Z",
        "grade": "B3"
       },
       {
-       "title": "Iran stand-off threatens to derail US defence bill for first time in 65 years",
-       "url": "https://www.ft.com/content/b008e5bd-df29-46ec-962d-5b5c22b5ca2b?syn-25a6b1a6=1",
-       "publisher": "Financial Times",
-       "publishedAt": "2026-12-19T11:00:00Z",
-       "grade": "B2"
-      },
-      {
-       "title": "US Treasury lifts Iran-related sanctions on six companies, nine tankers",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-918688",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-19T09:39:40Z",
+       "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
+       "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-21T02:29:55Z",
        "grade": "B3"
       }
      ]
@@ -128,60 +121,74 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Asharq Al-Awsat and Gulf News report Saudi Arabia confirmed a Houthi strike briefly cut electricity to subscribers in Jazan, reflecting ongoing contained cross-border attrition.",
+     "note": "Khaleej Times reported a Houthi strike on a Jazan port pier, Al Jazeera showed coalition interceptions, and Reuters reported a drone strike on a Saudi gas firm, continuing contained attrition.",
      "refs": [
       {
-       "title": "UAE strongly condemns Houthi attack on Saudi power station in Jazan",
-       "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-saudi-power-station-in-jazan-1.500789695",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-19T12:05:20Z",
+       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-21T03:22:07Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi Energy Ministry: Attack on Jazan Station Briefly Cuts Electricity to Few Subscribers",
-       "url": "https://english.aawsat.com/node/5354483",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-19T09:58:30Z",
+       "title": "Saudi-led coalition releases video of Houthi missile interceptions",
+       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-21T02:25:07Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Yemen's Houthis hit Saudi gas company with drone",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-20T18:20:37Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "Maritime Executive reports the tanker struck off Djibouti is drifting rather than sunk, while Gulf News reports Houthis continue targeting Saudi energy facilities without triggering threshold outages.",
+     "note": "",
      "refs": [
       {
-       "title": "Photos: Tanker is Drifting off Djibouti as Firefight Continues",
-       "url": "https://maritime-executive.com/article/photos-tanker-is-drifting-off-djibouti-as-firefight-continues",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-18T23:09:04Z",
+       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-21T03:22:07Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
-       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-19T03:37:20Z",
-       "grade": "B3"
+       "title": "Latest Oil Market News and Analysis for Dec. 21",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-20/latest-oil-market-news-and-analysis-for-dec-21",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-20T23:05:12Z",
+       "grade": "B2"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Arab News reports Al-Alimi said Yemen will not become a platform for cross-border terrorism, while Gulf News reports continued attacks on Saudi energy facilities, showing no truce in effect.",
+     "note": "Asharq Al-Awsat reported repelled Houthi assaults in Taiz, while new Houthi attacks on Jazan and a gas firm reported by Khaleej Times and Reuters confirm cross-border strikes continue without a truce.",
      "refs": [
       {
-       "title": "Al-Alimi: Yemen will not become a platform for cross-border terrorism",
-       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTFB3dEs0SGYwZmtfb09jbnk4anlaSmNaNEpac2VJTVFCay10QjlDT2JWQ3Zvb0NPOFN0WTQzMU1xNjJ4S0htZUd3MlpHTy14bVhJTWFUVllxYTl4cEhfbzN5SDYxSGFTUWlIckZuRzBUTENrdm9SZVVnYkRIb0tQTUxkekQxaGlFUG5RVHlXeVBLTUZzam94YlBEdWM2Z3JnRmpRSlV6cFlYX2hDci00S1hEVQ?oc=5",
-       "publisher": "Arab News (via Google News)",
-       "publishedAt": "2026-12-19T07:11:46Z",
+       "title": "Yemeni Government Forces Repel Houthi Attacks on Taiz",
+       "url": "https://english.aawsat.com/node/5355074",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-21T05:34:04Z",
        "grade": "B3"
       },
       {
-       "title": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
-       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-19T03:37:20Z",
+       "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-21T03:22:07Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Yemen's Houthis hit Saudi gas company with drone",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWFN0V21fMG9ITE55eXQ5MEZGSWgwU19ERHFMT3dlVFdQSWFEZVlPMDBPT2dsYnV4MFpGQmhacVpZMFE0X1FESXJwbG9kd1NRZlZlMlZrS0lUSHVwNnoxamNRdGIta2J0akFfMnB3WHk4anBkNkJCSGJYdkRiUDBBVW5ET0Q2bkFPVVFEVURmWTJpeERGVUhlWEQtS3RNTXdaRkwxSmlGUm1oZFJjWWh6ZU5OSTVZSXYz?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-20T18:20:37Z",
        "grade": "B3"
       }
      ]

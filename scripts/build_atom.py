@@ -165,6 +165,7 @@ def alert_entry(event: dict) -> dict | None:
         "tag": event.get("tag") or "",
         "countries": [c for c in event.get("countries") or [] if isinstance(c, str)][:6],
         "severity": int(event.get("severity") or 0),
+        "evidence": event.get("evidence"),
         "phase": event.get("phase") or "",
         "reason": reason,
         "label": (event.get("material") or {}).get("label") or "",

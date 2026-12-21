@@ -364,7 +364,7 @@ async function ask(request, env, cors, origin) {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: `Bearer ${env.GEMINI_API_KEY}`},
     signal: AbortSignal.timeout(input.panel ? 10000 : 30000),
-    body: JSON.stringify({model, stream: true, temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens,
+    body: JSON.stringify({model, stream: true, temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens, ...(model === "gemini-helium" ? {reasoning_effort: "medium"} : {}),
       messages: [{role: "system", content: input.system}, {role: "user", content: input.user}]}),
   });
   if (!r.ok || !r.body) return json({error: "model unavailable", status: r.status}, cors, 0, 502);
@@ -382,6 +382,8 @@ export async function dispatchRefresh(env, scheduledAt) {
   const minute = scheduledAt?.getUTCMinutes();
   if (minute === 45) workflows.push("refresh-signals.yml");
   if (minute === 0 && hour % 2 === 0) workflows.push("refresh-research.yml");
+  // Stagger with GitHub's 00:17, 03:17, ... schedule.
+  if (minute === 45 && hour % 3 === 1) workflows.push("refresh-tv.yml");
   if (minute === 15 && hour % 6 === 0) workflows.push("refresh-calendar.yml");
   if (minute === 30 && (hour === 9 || hour === 16)) workflows.push("refresh-commodities.yml");
   const results = [];
@@ -577,9 +579,14 @@ const WIRE_NOISE = new RegExp(String.raw`^(?:what (?:is|are|was|we know)|who (?:
   String.raw`|\b(?:hanukkah|christmas (?:tree|market|lights?|eve)|diwali|candle[- ]lightings?)\b` +
   String.raw`|\b(?:flying taxis?|air taxis?)\b|\bmilitary spectacle\b`, "i");
 const OBITUARY = /\b(?:dies|died|passes away|passed away|laid to rest)\b/i;
+function sportsFeature(title) {
+  return /\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|ing) (?:the |a )?(?:football |soccer |cricket )?pitch)\b/i.test(title) &&
+    !/\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b/i.test(title);
+}
+
 export function wireNoise(title, label = "") {
   const t = String(title || "").trim();
-  if (!t || SPONSORED.test(t) || WIRE_NOISE.test(t)) return true;
+  if (!t || sportsFeature(t) || SPONSORED.test(t) || WIRE_NOISE.test(t)) return true;
   if (OBITUARY.test(t) && !STRONG.test(t)) return true;
   return t.endsWith("?") && label !== "analysis" && label !== "official";
 }
@@ -639,6 +646,7 @@ export function relevanceDecision(title, source = "", url = "", summary = "") {
   const name = String(source).replace(" (via Google News)", "");
   const base = ALIAS[name] || name;
   const t = String(title).replace(AHRAM_SUFFIX, "").trim();
+  if (sportsFeature(t)) return [false, "sports"];
   if (GENERIC_HEADLINE.test(t)) return [false, "generic"];
   if (ACCIDENT.test(t)) return [false, "accident"];
   const exc = EXCEPTION.test(t);

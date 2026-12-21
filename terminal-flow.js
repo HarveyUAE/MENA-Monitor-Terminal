@@ -71,10 +71,10 @@
     else list.scrollTop+=row.getBoundingClientRect().top-list.getBoundingClientRect().top-saved.offset;
   }
 
-  function updateList(list,html,{reset=false}={}) {
+  function updateList(list,html,{reset=false,scrollReset=false}={}) {
     const same=markup.get(list)===html;
     if(same) {
-      if(reset)list.scrollTop=0;
+      if(reset&&!scrollReset)list.scrollTop=0;
       return;
     }
     const active=document.activeElement;
@@ -82,9 +82,12 @@
     const restoreFocus=list.contains(active);
     const state=reset?{top:0}:listPosition(list,restoreFocus?active.closest(rowSelector):null);
     const view=routeView(), focus=focusKey(active,view);
+    // Reset before replacing the rows. Writing scrollTop just after innerHTML
+    // forces layout of the entire new feed before its ARIA updates finish.
+    if(reset&&!scrollReset)list.scrollTop=0;
     list.innerHTML=html;
     markup.set(list,html);
-    restoreList(list,state);
+    if(!reset)restoreList(list,state);
     if(restoreFocus) {
       const target=findFocus(focus,view) || list;
       if(target===list && !list.hasAttribute("tabindex"))list.tabIndex=-1;

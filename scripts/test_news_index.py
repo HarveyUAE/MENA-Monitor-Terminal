@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timezone
 
@@ -144,12 +145,31 @@ class SlimIndex(unittest.TestCase):
         self.assertEqual(event["arabicCount"], 1)
         self.assertEqual(event["evidence"]["label"], "Confirmed by 2 newsrooms")
 
-    def test_the_committed_index_stays_small(self):
+    def test_index_generated_from_committed_feed_stays_small(self):
+        # Exercise the same writer as the headline job. The checked-in snapshot
+        # may still have been produced by the previous release of the generator.
+        with open(os.path.join(ROOT, "data", "feed.json"), encoding="utf-8") as f:
+            feed = json.load(f)
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "news.json")
+            N.refresh(feed, path, NOW)
+            self.assertLess(os.path.getsize(path), 200_000)
+            with open(path, encoding="utf-8") as f:
+                doc = json.load(f)
+        self.assertEqual([e["key"] for e in doc["events"]], [e["key"] for e in feed["events"]])
+        self.assertGreaterEqual(sum(bool(e.get("summary")) for e in doc["events"]), .75 * len(doc["events"]))
+        reports = {r["url"]: r for r in feed["items"]}
+        for item in doc["items"]:
+            for key in ("t", "title", "source", "theatre", "grade", "eventKey", "reportingOrigin", "approvedUpdate"):
+                if reports[item["url"]].get(key):
+                    self.assertEqual(item[key], reports[item["url"]][key])
+
+    def test_committed_index_has_summary_coverage(self):
         path = os.path.join(ROOT, "data", "news.json")
         if not os.path.exists(path):
             self.skipTest("data/news.json is written by the headline job")
-        self.assertLess(os.path.getsize(path), 200_000)
-        doc = json.load(open(path))
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
         self.assertEqual(doc["version"], 1)
         listed = sum(1 for e in doc["events"] if e.get("summary"))
         self.assertGreaterEqual(listed / max(1, len(doc["events"])), 0.75)
@@ -176,3 +196,7 @@ class Precedence(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_zero_independent_origins_never_falls_back_to_outlet_count():
+    assert N.evidence_label({"status": "reported", "newsrooms": 3, "independentCount": 0}) == "Reported, no independent confirmation"

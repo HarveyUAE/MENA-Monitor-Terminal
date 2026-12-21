@@ -253,12 +253,20 @@
   readWatch();
 
   // ---------- data ----------
+  const bandColors=["#2e7d32","#c0ca33","#fb8c00","#e53935","#8e0000"];
+  function riskLegend(){
+    const entries=MenaCountryRisk.ceilings.map((max,i)=>{
+      const min=i?(MenaCountryRisk.ceilings[i-1]+.1).toFixed(1):"1";
+      return `<li><i class="fl" style="--c:${bandColors[i]}"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
+    });
+    return `<div class="ml-legend"><span>Country risk / 10</span></div><ul>${entries.join("")}</ul>`;
+  }
   function riskScores(release) {
     const out = {};
     for (const c of release.countries) {
       const score = window.menaRiskScore(release,c);
-      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score:Math.round(score * 10) / 10, id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade,
-        political:c.political, security:c.security, macro:c.macro, fx:c.fx, energy:c.energy, credit:c.credit, asOf:release.asOf || ""};
+      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score, band:MenaCountryRisk.band(score), id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade,
+        ...Object.fromEntries(MenaCountryRisk.dimensions(release).map(k=>[k,c[k]])), asOf:release.asOf || ""};
     }
     return out;
   }
@@ -266,7 +274,7 @@
     const groups = new Map();
     for (let report of reports) {
       if (report.tag === "Diplomacy" || !report.tag) report = {...report, tag: report.tag ? "Politics" : "Other"};
-      if (!window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
+      if (window.MenaEnglish.sportsFeature?.(report.title) || !window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
       const time = Date.parse(report.publishedAt || report.t);
       if (!Number.isFinite(time)) continue;
       // Match the coverage page: one pin per event, retaining all its sources.
@@ -587,7 +595,7 @@
     const add = (id, src, layer) => { if (!map.getSource(id)) map.addSource(id, src); };
     add("risk", {type:"geojson", data:data.risk || {type:"FeatureCollection", features:[]}});
     map.addLayer({id:"risk-fill", type:"fill", source:"risk", paint:{
-      "fill-color":["interpolate", ["linear"], ["get", "score"], 2, "#2e7d32", 4, "#c0ca33", 6, "#fb8c00", 8, "#e53935", 10, "#8e0000"],
+      "fill-color":["match", ["get", "band"], ...bandColors.flatMap((color,i)=>[i+1,color]), "#808080"],
       "fill-opacity":0.34}});
     map.addLayer({id:"risk-line", type:"line", source:"risk", paint:{"line-color":"#ffffff", "line-opacity":0.18, "line-width":0.6}});
     map.addLayer({id:"risk-watch", type:"line", source:"risk", filter:["==", ["get", "watch"], 1], paint:{"line-color":"#ffb000", "line-opacity":0.95, "line-width":2.4}});
@@ -710,12 +718,12 @@
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
     if (COUNTRY_LAYERS.includes(layer)) {
-      const dims = [["political", "Political"], ["security", "Security"], ["macro", "Macro"], ["fx", "FX"], ["energy", "Energy"], ["credit", "Credit"]];
+      const dims = Object.entries(MenaCountryRisk.names);
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
       const n = countryWire(p.id);
-      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${esc(p.score)}</strong>/10 · ${esc(p.trend || "")}</div>
-        ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 low to 10 severe">${bars}</div>` : ""}
+      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${Number(p.score).toFixed(1)}</strong>/10 · ${MenaCountryRisk.label(p.score)} · ${esc(p.trend || "")}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
+        ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 minimal to 10 critical">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
         <div class="mp-meta">${n} related ${n === 1 ? "report" : "reports"}</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
@@ -763,7 +771,7 @@
       <div class="mp-meta">${layer === "cables" ? "Source: TeleGeography Submarine Cable Map (CC BY-NC-SA)" : "Approximate location from public sources"}</div>`;
   }
   // Colour of a 1..10 dimension score on the same ramp as the map.
-  const riskColor = v => v >= 8 ? "#e53935" : v >= 6 ? "#fb8c00" : v >= 4 ? "#c0ca33" : "#2e7d32";
+  const riskColor = v => bandColors[MenaCountryRisk.band(v)-1] || "#808080";
   const countryWire = id => data.wire.filter(item => inWindow(item) && item.countries.includes(id)).length;
   const countryFeature = name => data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
   const geoBounds = name => {
@@ -827,10 +835,10 @@
     const points = (ring) => ring.map(pt=>project(pt).map(n=>n.toFixed(1)).join(",")).join("L");
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
-      const risk = score && state.layers.has("risk") ? Math.min(4,Math.floor(score.score/2)) : -1;
+      const risk = score && state.layers.has("risk") ? score.band-1 : -1;
       const path = country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join("");
       const watched = score && watch.countries.has(score.id);
-      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score+"/10" : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
+      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score.toFixed(1)+"/10 · "+MenaCountryRisk.label(score.score) : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
       return score ? `<a href="#country/${esc(score.id)}" aria-label="${esc(country.n)} risk profile">${shape}</a>` : shape;
     }).join("");
     const grid = [];
@@ -989,17 +997,21 @@
         `<label class="ml-row"><input type="checkbox" data-map-layer="${id}">
         <i style="--c:${color}"></i><span class="ml-text"><span>${esc(label)}${LAYER_INFO[id] || id.startsWith("w-") ? `<span class="ml-i" role="button" tabindex="0" title="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label)}" data-tip="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label + ", placed from place names in the headline.")}" aria-label="${esc(LAYER_INFO[id] || "Grouped wire stories tagged " + label)}">i</span>` : ""}</span><em class="ml-age" data-ml-age="${id}"></em></span><small data-ml-count="${id}">0</small></label>`).join("")}</fieldset>` : "";
     }).join("") +
-      `<div class="ml-legend"><span>Risk score</span><b></b><small>2</small><small>6</small><small>10</small></div>
+      `${riskLegend()}
        <div class="ml-legend ml-gps"><span>GPS interference (share of aircraft with degraded accuracy)</span><i style="--c:#ffea00"></i><small>2–10%</small><i style="--c:#ff1744"></i><small>over 10%</small></div>
        <p class="ml-note" id="mapNote"></p>`;
   }
   const setText = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
   /* Layer captions show only "loading…" and "unavailable"; ages, delays and assessment dates are not shown. */
+  function riskDate() {
+    return window.MenaProv?.assessment("scores",data.scoresAsOf) || "Assessment date unavailable";
+  }
   function layerStatus(id, n, week) {
     const key = LOADED_KEY(id), loaded = Date.parse(data.loaded[key]);
     const fresh = Number.isFinite(loaded);
     if (id === "risk") {
-      return {text:data.scores ? "" : data.errors.risk ? "unavailable" : "loading…", warn:!data.scores && !!data.errors.risk};
+      return {text:data.scores ? riskDate() : data.errors.risk ? "unavailable" : "loading…",
+        warn:!!data.errors.risk || ["dated","unknown"].includes(window.MenaProv?.stale("scores",data.scoresAsOf))};
     }
     if (data.errors[key] && !pending.has(key)) return fresh ? {text:"", warn:false} : {text:"unavailable", warn:true};
     if (key === "air" && !pending.has(key)) {
@@ -1161,10 +1173,10 @@
   function renderTodayKey(active) {
     const key = $("todayMapKey");
     if (!key || !compact()) return;
-    const sig = active.map(l => l[0]).join(",");
+    const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
     if (sig === keySig) return;
     keySig = sig;
-    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Shading = country risk, green low to red high</li>`] : [];
+    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Country risk · ${esc(riskDate())}</li>`] : [];
     const items = risk.concat(active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`));
     if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = reports</li>`);
     if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
@@ -1175,12 +1187,12 @@
     if (!body) return;
     const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
     renderTodayKey(active);
-    const sig = active.map(l => l[0]).join(",") + "|" + data.scoresAsOf;
+    const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
     if (sig === legendSig) return;
     legendSig = sig;
     const rows = active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label)}</li>`).join("");
     const watchNote = hasWatch() ? `<p class="ml-watch"><i></i>Amber outline: on your watchlist (${esc([...watch.countries].join(", ") || "keywords")})</p>` : "";
-    body.innerHTML = `${watchNote}${state.layers.has("risk") ? `<div class="ml-legend"><span>Risk score (1 low, 10 severe)</span><b></b><small>2</small><small>6</small><small>10</small></div>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
+    body.innerHTML = `${watchNote}${state.layers.has("risk") ? `${riskLegend()}<p>${esc(riskDate())} · Automated, no human review</p>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
   }
 
   function saveLayers() {

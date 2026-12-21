@@ -32,12 +32,13 @@ async function open(vp, mobile, hash = '') {
 /* ---- desktop ---- */
 {
   const { ctx, page, errors } = await open({ width: 1440, height: 900 }, false);
-  const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title }));
-  check(!chip.hidden && /^Highest risk [1-5]\/5$/.test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
+  const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title, stale:e.dataset.stale }));
+  const suffix=chip.stale==="dated"?" · stale":chip.stale==="unknown"?" · date unavailable":"";
+  check(!chip.hidden && new RegExp("^Highest risk [1-5]/5"+suffix+"$").test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
   const cov = await page.locator('#footCoverage').evaluate(e => ({ hidden: e.hidden, text: e.textContent, state: e.dataset.state }));
   check(!cov.hidden && /^News coverage: (full|partial|limited) · \d+ of \d+ feeds usable/.test(cov.text), `desktop: footer coverage line (${cov.text})`);
   const upd = await page.evaluate(() => document.getElementById('footUpdated').textContent);
-  check(/^Updated \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(upd), 'desktop: the single "Updated" footnote is unchanged');
+  check(/^Wire last fetched \d{1,2} [A-Z][a-z]{2}, \d{2}:\d{2} Dubai$/.test(upd), 'desktop: the footnote identifies the successful wire fetch');
 
   // time-range bar and projection toggle (Today mini-map shares the same controls)
   await page.evaluate(() => { location.hash = 'map'; });
@@ -112,8 +113,8 @@ async function open(vp, mobile, hash = '') {
   check(hidden, 'phone: Views, Focus and the peak chip are hidden to keep the header clear');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
   await page.click('#mobileNav [data-mn="map"]');
-  await page.waitForFunction(() => /^#map/.test(location.hash) && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});
-  check(await page.evaluate(() => /^#map/.test(location.hash) && document.querySelector('#mobileNav .on')?.dataset.mn === 'map'), 'phone: Map item navigates and highlights');
+  await page.waitForFunction(() => location.hash==="#overview/map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});
+  check(await page.evaluate(() => location.hash==="#overview/map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map'), 'phone: Map item navigates and highlights');
   await page.click('#mobileNav [data-mn="search"]');
   check(await page.evaluate(() => document.getElementById('cmd').open), 'phone: Search item opens the command bar');
   check(!errors.length, `phone: no page errors ${errors.join(' | ')}`);

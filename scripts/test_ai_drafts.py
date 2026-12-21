@@ -318,3 +318,119 @@ def test_exit_is_nonzero_only_when_nothing_attempted_was_usable(monkeypatch, tmp
     # Insights-only run that fails is red; one that is fresh is green.
     assert run_main(monkeypatch, tmp_path, DraftError("x"), idle_store, ({}, "fresh"), ("ai_drafts.py", "--insights-only")) == 1
     assert run_main(monkeypatch, tmp_path, "fresh", idle_store, ({}, "fresh"), ("ai_drafts.py", "--insights-only")) == 0
+
+
+def test_brief_keeps_grounded_headline_and_overview_and_falls_back_to_the_lead_headline():
+    sources = [{"title": "Drone hits tanker off Basra", "url": "https://x/1", "publisher": "Reuters", "note": ""},
+               {"title": "Houthis strike Jeddah gas site", "url": "https://x/2", "publisher": "AP", "note": ""},
+               {"title": "Hezbollah rally turns deadly in Beirut", "url": "https://x/3", "publisher": "BBC", "note": ""}]
+    raw = {"title": "Drone hits tanker off Basra as Houthis strike Jeddah", "titleRefs": [1, 2],
+           "bottomLine": "A drone hit a tanker off Basra. Gulf shipping costs could rise.", "bottomRefs": [1],
+           "onePara": "A drone hit a tanker off Basra. Houthis struck a Jeddah gas site. A Hezbollah rally in Beirut turned deadly.",
+           "oneRefs": [1, 2, 3],
+           "sections": [{"h": "Shipping and energy", "points": [{"t": "A drone hit a tanker off Basra.", "s": [1]}]},
+                        {"h": "Iran and the Gulf", "points": [{"t": "Houthis struck a Jeddah gas site.", "s": [2]}]},
+                        {"h": "Levant", "points": [{"t": "A Hezbollah rally in Beirut turned deadly.", "s": [3]}]}]}
+    brief = valid_brief(raw, sources)
+    assert brief["title"] == raw["title"]
+    assert brief["bottomLine"] == raw["bottomLine"] and brief["onePara"] == raw["onePara"]
+    assert brief["onePara"] != brief["bottomLine"]
+    assert [brief["sources"][i]["url"] for i in brief["leadRefs"]] == ["https://x/1"]
+    # A headline with names the sources do not carry is dropped for the lead report's own headline.
+    raw.update(title="Iran Escalates Across The Region", bottomLine="Tehran ordered the strikes.")
+    brief = valid_brief(raw, sources)
+    assert brief["title"] == "Drone hits tanker off Basra"
+    assert brief["bottomLine"] == "A drone hit a tanker off Basra. Houthis struck a Jeddah gas site."
+
+
+def test_sentence_opening_words_are_not_taken_as_names():
+    from ai_drafts import grounded_point
+    sources = [{"title": "Drone strikes hit tankers off Basra", "url": "https://x/1", "publisher": "Reuters", "note": ""}]
+    assert grounded_point("Expanded strikes on tankers off Basra could raise Gulf insurance costs.", [1], sources)
+    assert grounded_point("Attacks on tankers off Basra continued.", [1], sources)
+    assert not grounded_point("Tehran ordered the strikes off Basra.", [1], sources)
+    assert not grounded_point("Drone strikes hit tankers off Basra, Kuwait says.", [1], sources)
+
+
+def test_citation_marks_in_text_are_stripped_and_used_as_refs():
+    from ai_drafts import split_refs
+    assert split_refs("Drones hit two tankers off Basra [4, 5].", []) == ("Drones hit two tankers off Basra.", [4, 5])
+    assert split_refs("Drones hit two tankers [4].", [2]) == ("Drones hit two tankers.", [2])
+    sources = [{"title": "Drones hit two tankers off Basra", "url": "https://x/1", "publisher": "Reuters", "note": ""}]
+    raw = {"bottomLine": "x", "sections": [{"h": "Shipping", "points": [{"t": f"Drones hit two tankers off Basra [1]."}
+                                                                        for _ in range(3)]}]}
+    brief = valid_brief(raw, sources)
+    assert brief["sections"][0]["points"][0] == {"t": "Drones hit two tankers off Basra.", "s": [0]}
+
+
+def test_repeated_points_are_dropped_across_sections():
+    sections = [
+        {"h": "What changed since yesterday", "points": [
+            {"t": "Unknown projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires on board both vessels.", "s": [0, 1, 2, 3]}]},
+        {"h": "Iran and the Gulf", "points": [
+            {"t": "CENTCOM and US naval forces turned back 174 ships as the USS Levin patrolled the Arabian Sea.", "s": [13, 14]}]},
+        {"h": "Shipping and energy", "points": [
+            {"t": "A bulk carrier and an oil tanker caught fire after being struck by unknown projectiles within the Strait of Hormuz.", "s": [0, 1, 2, 3]},
+            {"t": "Crude oil prices gained ground with Brent reaching $90.53 per barrel as attacks heightened supply risks.", "s": [15, 16]}]},
+        {"h": "Markets and investment implications", "points": [
+            {"t": "Brent crude rose to $90.53 per barrel as Middle East maritime attacks stoked supply uncertainty.", "s": [15, 16]},
+            {"t": "Tanker strikes off Iraq and in the Strait of Hormuz led to the redirection of 174 vessels.", "s": [13, 19]}]},
+        {"h": "Levant", "points": [
+            {"t": "Gunfire erupted following a Hezbollah rally in Beirut, leaving casualties.", "s": [17, 18]}]},
+    ]
+    kept = ai_drafts.drop_repeats(sections)
+    assert [s["h"] for s in kept] == ["What changed since yesterday", "Iran and the Gulf", "Shipping and energy", "Levant"]
+    assert [p["t"][:5] for p in kept[2]["points"]] == ["Crude"]
+
+
+def test_distinct_points_and_detail_under_the_bottom_line_are_kept():
+    sections = [{"h": "A", "points": [
+        {"t": "Iran announced a nationwide shutdown to conserve fuel amid power cuts.", "s": [11, 12]},
+        {"t": "Gunfire erupted following a Hezbollah rally in Beirut, leaving casualties.", "s": [17, 18, 12]}]},
+        {"h": "B", "points": [{"t": "Unknown projectiles struck a bulk carrier and a tanker in the Strait of Hormuz, causing fires.", "s": [0]}]}]
+    bottom = ai_drafts.sentences("Projectiles and drones struck commercial vessels in the Strait of Hormuz and off Basra. Insurance costs may rise.")
+    assert ai_drafts.drop_repeats(sections, bottom) == sections
+
+
+def test_summary_paragraph_keeps_each_fact_once():
+    text = ("Unknown projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires on board both vessels. "
+            "Iran is investigating a vehicle explosion near Tehran. "
+            "A bulk carrier and an oil tanker caught fire after being struck by unknown projectiles within the Strait of Hormuz.")
+    assert ai_drafts.unique_sentences(text) == " ".join(ai_drafts.sentences(text)[:2])
+
+
+def test_a_judgment_mixing_two_scenario_sets_is_dropped():
+    iran, redsea = {46, 38, 16}, {48, 40, 12}
+    mixed = "US-Iran armed stalemate remains at a roughly even chance (46%), but renewed maritime strikes make contained attrition likely (48%)."
+    assert ai_drafts.mixes_scenario_sets(mixed, [iran, redsea])
+    assert not ai_drafts.mixes_scenario_sets("Stalemate (46%) is likelier than full-scale war (38%).", [iran, redsea])
+    assert not ai_drafts.mixes_scenario_sets("Stalemate is the likeliest case (46%).", [iran, redsea])
+
+
+def test_so_what_does_not_repeat_the_gulf_points():
+    brief = {"gulf": [{"channel": "security", "t": "Houthi projectile strikes targeting the pier at Jazan port could heighten vulnerability for Saudi infrastructure and may necessitate expanded air defence intercepts.", "s": [4]}],
+             "implications": {"policy": ["Saudi-led coalition forces could reinforce air defence coverage over coastal infrastructure following Houthi attacks on Jazan port.",
+                                         "The suspected assassination in Tehran could prompt retaliatory measures."],
+                              "investors": ["Oil market volatility may intensify if disruptions push Brent higher."]}}
+    out = ai_drafts.drop_implication_repeats(brief)
+    assert len(out["gulf"]) == 1 and out["implications"]["policy"] == brief["implications"]["policy"][1:]
+    assert out["implications"]["investors"] == brief["implications"]["investors"]
+
+
+def test_implications_do_not_echo_the_bottom_line_judgments_or_sections():
+    brief = {
+        "bottomLine": "Projectiles struck vessels in the Strait of Hormuz and off Basra. The strikes may drive up regional war-risk insurance premiums.",
+        "keyJudgments": [{"t": "Houthi targeting of Saudi energy and transport infrastructure is very likely to persist following the attack on the pier at Jazan port.", "conf": "moderate"}],
+        "sections": [{"h": "Shipping and energy", "points": [{"t": "Brent reached $90.53 per barrel as attacks heightened supply risks.", "s": [1]}]}],
+        "gulf": [{"channel": "security", "t": "Houthi projectile strikes targeting the pier at Jazan port could heighten vulnerability for Saudi infrastructure.", "s": [4]},
+                 {"channel": "capital", "t": "Security risks across transit hubs could weigh on Gulf capital sentiment.", "s": [5]}],
+        "implications": {
+            "policy": ["Saudi-led coalition forces could reinforce air defence coverage following Houthi attacks on the pier at Jazan port.",
+                       "Maritime task forces may expand escort efforts near the Strait of Hormuz and Basra."],
+            "investors": ["Attacks on tankers could trigger sharp increases in marine war-risk insurance premiums.",
+                          "Oil volatility may intensify if disruptions push Brent further above $90.53.",
+                          "Hazards off Iraq may force operators to re-evaluate tanker routing."]}}
+    out = ai_drafts.drop_implication_repeats(brief)
+    assert [g["channel"] for g in out["gulf"]] == ["capital"]
+    assert out["implications"]["policy"] == brief["implications"]["policy"][1:]     # a shared place name is not an echo
+    assert out["implications"]["investors"] == brief["implications"]["investors"][2:]

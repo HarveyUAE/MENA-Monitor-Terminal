@@ -32,9 +32,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.clock.setFixedTime(new Date(+new Date(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor();
-    check(await page.locator('#gulf60 a[href="#wires"]').isVisible(), name + ' direct News entry');
+    check(await page.locator('#gulf60 a[href="#wires?triage=all"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
-    check(await page.locator('.today-questions, #todayMapKey').evaluateAll(els => els.length === 2 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key and regional shortcuts fit');
+    check(await page.locator('#todayMapKey').evaluateAll(els => els.length === 1 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key fits');
     if (mobile) {
       const tape = page.locator('#regionalTape');
       await page.click('#nextQuotes');
@@ -46,23 +46,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     if (!mobile) check(await page.locator('.today-about a[href="#brief"]').isVisible(), `${name}: call to action visible`);
     const foot = (await page.locator('footer.terminal-foot').textContent()).replace(/\s+/g, ' ').trim();
     check(await page.locator('#todayTrust').count() === 0 && /^For information only\. Public sources; not investment advice or credit ratings\./.test(foot), `${name}: no trust line; footnote carries the disclaimer (${foot})`);
-    await page.click('#todayDesk > summary');
-    check(await page.locator('#todayGrid').isVisible(), name + ' timelines open first');
-    await page.click('[aria-controls="deskMarkets"]');
-    // 3. markets
-    await page.locator('#todayMk').scrollIntoViewIfNeeded();
-    await page.locator('#todayMk button.mk-tile').first().waitFor();
-    const M = await page.evaluate(() => [...document.querySelectorAll('#todayMk button.mk-tile')].map(b => ({
-      id: b.dataset.kpi, lab: b.querySelector('.lab')?.textContent, spark: !!b.querySelector('svg.spark'), basis: b.getAttribute('title'), basisEl: b.querySelectorAll('.mk-basis').length, chg: b.querySelector('.mk-chg')?.textContent,
-      color: getComputedStyle(b.querySelector('.mk-chg')).color, ink: getComputedStyle(b).color, aria: b.getAttribute('aria-label'),
-    })));
-    check(M.length === 5, `${name}: five market tiles (${M.length})`);
-    check(M.every(t => t.basisEl === 1) && M.every(t => / vs .+ reading|No earlier reading/.test(t.chg)), `${name}: every tile shows its observation date, source and baseline on its face (${M.map(t => t.chg).join(' | ')})`);
-    check(!M.some(t => t.id === 'brent'), `${name}: Brent is shown in the status strip`);
-    check(M.filter(t => t.spark).length === 3 && M.filter(t => !t.spark).map(t => t.id).sort().join() === 'hormuz,strikes', `${name}: sparklines only where 3 or more readings exist (${M.filter(t => t.spark).map(t => t.id)})`);
-    check(M.every(t => t.color === t.ink), `${name}: price change uses neutral ink, not green or red`);
+    // 3. markets: the indicator tiles that repeated the strip at the top of Today are gone; Markets keeps them.
+    check(await page.locator('#todayDesk').isHidden() && await page.locator('#todayScen').isVisible() && await page.locator('#todayRisk').isVisible(), `${name}: scenarios and risk sit on Today, with no "More panels" drawer`);
     // 4. scenarios
-    await page.click('[aria-controls="deskScenarios"]');
     await page.locator('#scMini .scm').first().waitFor();
     const S = await page.evaluate(() => ({ rows: document.querySelectorAll('#scMini .plegend > div').length, wep: [...document.querySelectorAll('#scMini .wep')].map(e => e.textContent), pct: [...document.querySelectorAll('#scMini .pp-pct')].map(e => e.textContent), vis: [...document.querySelectorAll('#scMini .wep')].every(e => e.offsetParent !== null), drift: document.querySelectorAll('#scMini .drift').length, barText: [...document.querySelectorAll('#scMini .pbar div')].map(e => e.textContent).join('') }));
     check(S.rows >= 6 && S.vis && S.wep.every(w => /chance|likely|certain|Unlikely/i.test(w)), `${name}: scenario rows show ICD 203 words (${S.wep.slice(0, 3)})`);
@@ -82,6 +68,11 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(BM.word.join() === 'Roughly even chance,Likely,Unlikely,Very unlikely,Almost certain', `${name}: ICD 203 bands (${BM.word})`);
     const lead = await page.evaluate(() => document.querySelector('#scMini .scm-change')?.textContent || '');
     check(/What would change this assessment/.test(lead) && /More likely if/.test(lead), `${name}: lead scenario shows what would change the assessment`);
+    await page.locator("#freightRates tbody tr").first().waitFor();
+    const rates = JSON.parse(fs.readFileSync(path.join(ROOT,"data/shipping.json"),"utf8")).rates;
+    const moves = await page.locator("#freightRates tbody td:last-child").allTextContents();
+    check(moves.length===rates.length && moves.every((v,i)=>parseFloat(v)===rates[i].changePct),name+": freight moves match the published baseline");
+    if (!mobile) check(await page.evaluate(()=>Math.abs(document.querySelector("#watchBroadcastCard").offsetTop-document.querySelector("#gulf60").offsetTop)<5),"TV and Gulf briefing share the first row");
     // map key + frame
     const key = await page.locator('#todayMapKey li').allTextContents();
     check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key visible with ${key.length} entries`);
@@ -90,9 +81,11 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 7 days shows no past start dates (${tn.join(', ')})`);
     // P2
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
-    await page.click('[aria-controls="todayGrid"]');
-    await page.locator('#todayGrid').scrollIntoViewIfNeeded();
-    check(await page.locator('#todayGrid').isVisible() && !(await page.locator('#todayVolume, #sevStrip').count()), `${name}: desk opens on timelines without duplicate theatre panels`);
+    check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
+    // Impact by scenario is open on wider screens and folded on phones, where one tap opens it.
+    check(await page.locator('#todayImpact').evaluate(d => d.open) === !mobile, `${name}: impact by scenario is ${mobile ? 'folded' : 'open'}`);
+    if (mobile) await page.locator('#todayImpact > summary').click();
+    check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario shows on Today`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
     await page.goto(BASE + '#scenarios'); 
@@ -116,6 +109,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
     const brentText = '$' + obsValue.toFixed(2);
     await page.locator('.today-changes-lead :is(.chg-title, .chg-empty)').first().waitFor();
+    if(!mobile){
+      check(await page.evaluate(()=>document.querySelector('.today-changes-lead').getBoundingClientRect().top >= document.querySelector('#gulf60').getBoundingClientRect().bottom), "desktop changes follow the lead and map by default");
+      await page.locator("#columnMode").press("Space");
+    }
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {

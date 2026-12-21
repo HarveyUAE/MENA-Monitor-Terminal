@@ -1,11 +1,14 @@
+import {withIndexCloses} from './equity_fixture.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 const base=new URL(process.argv[2]||'http://localhost:8765/');
 const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
 try {
   for(const width of [1440,390,320]){
     const page=await browser.newPage({viewport:{width,height:900}});
+    await withIndexCloses(page);
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
@@ -17,6 +20,12 @@ try {
     await page.locator('.futures-strip').getByText(/Last available/).first().waitFor();
     assert.match(await page.locator('.futures-strip .num').first().textContent(),/—/);
     assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
+    assert.match(await page.locator('.futures-board').innerText(),/Delayed futures[\s\S]*Yahoo Finance[\s\S]*UTC/);
+    assert.equal(await page.locator('.futures-strip a').filter({hasText:"Unavailable"}).count(),2);
+    assert.equal(await page.locator('.move-context a[href^="#wires?q="]').count(),2);
+    await page.locator('#mkIdx tbody tr:first-child small a').first().waitFor();
+    await page.locator('#commodityRows button[data-commodity-chart=brent]').waitFor();
+    assert.match(await page.locator('#commodityRows').textContent(),/spot[\s\S]*USD\/bbl[\s\S]*EIA via FRED[\s\S]*Monthly avg/);
     for(const order of ['gain','loss']){
       await page.selectOption('#indexOrder',order);
       const numbers=(await page.locator('#mkIdx tbody td:last-child > span').allTextContents()).map(x=>parseFloat(x)).filter(Number.isFinite);
@@ -39,6 +48,17 @@ try {
       await page.locator('#'+id+' h2').first().waitFor();
       assert.equal(await page.isVisible('.futures-board'),false);
       assert.equal(await page.locator('#marketIndices:visible,#marketCommodities:visible,#eventCalendar:visible,#marketFinance:visible,#marketChokepoints:visible').count(),1);
+      if(target==="commodities"){
+        await page.locator('#commodityRows [data-commodity-chart=sugar]').waitFor();
+        await page.selectOption('#commodityFilter','softs');
+        assert.equal(await page.locator('#commodityRows tr').count(),3);
+        for(const id of ['coffee','cocoa','sugar']){
+          const row=page.locator(`#commodityRows tr:has([data-commodity-chart="${id}"])`);
+          assert.match(await row.textContent(),/USD\/kg[\s\S]*World Bank[\s\S]*Monthly avg/);
+          assert.match(await row.locator('small a').getAttribute('href'),/^https:\/\//);
+        }
+        await page.selectOption('#commodityFilter','all');
+      }
       await tablesFit();
       await page.waitForFunction(id=>document.getElementById(id).getBoundingClientRect().top<innerHeight,id);
       await fits();
@@ -68,4 +88,67 @@ try {
     console.log('Passed',width);
     await page.close();
   }
+  // The chart, observation table and export must use the same reference
+  // month. November is 31 days from October and 92 from August.
+  {
+    const chart=await browser.newPage();
+    await chart.clock.setFixedTime(new Date("2026-12-21T10:00:00Z"));
+    await chart.route(url=>url.origin!==base.origin,r=>r.abort());
+    await chart.route('**/data/commodities.json*',r=>r.fulfill({json:{version:1,series:[
+      {id:"coffee",title:"Coffee",frequency:"Monthly",unit:"USD/kg",observations:[
+        ["2025-11-01",9.05],["2026-01-01",8.02],["2026-08-01",7.97],["2026-09-01",7.26],
+        ["2026-10-01",7.40],["2026-11-01",7.05]
+      ]},
+      {id:"brent",title:"Brent",frequency:"Daily",unit:"USD/bbl",observations:[
+        ["2026-10-01",70],["2026-10-02",77],["2026-11-01",80]
+      ]}
+    ]}}));
+    await chart.goto(new URL("#markets/chart/coffee",base).href);
+    const basis=chart.locator("#marketChartBasis");
+    await basis.waitFor();
+    assert.match(await basis.innerText(),/Last observation Nov 2026.*Jan 2026/);
+    await chart.selectOption("#marketChartScale","change");
+    for(const [range,month,move] of [["30","Oct 2026","-4.73"],["90","Aug 2026","-11.54"],["365","Nov 2025","-22.1"]]){
+      await chart.selectOption("#marketChartRange",range);
+      assert.ok((await basis.innerText()).includes(month));
+      assert.equal(await chart.locator("#marketChartBody circle title").last().textContent(),"Nov 2026 · "+move);
+    }
+    await chart.selectOption("#marketChartRange","30");
+    await chart.selectOption("#marketChartView","table");
+    const cells=chart.locator(".market-chart-table tbody td");
+    assert.deepEqual(await cells.allTextContents(),["Nov 2026","Coffee","-4.73","Oct 2026","Coffee","0"]);
+    const [download]=await Promise.all([chart.waitForEvent("download"),chart.click("#marketChartCsv")]);
+    const csv=await readFile(await download.path(),"utf8");
+    assert.deepEqual(csv.trim().split("\n").slice(1),['"2026-10","Coffee","change","0.0000","",""','"2026-11","Coffee","change","-4.7297","",""']);
+    await chart.selectOption("#marketChartRange","custom");
+    await chart.fill("#marketChartStart","2026-09-01");
+    await chart.fill("#marketChartEnd","2026-10-01");
+    assert.deepEqual((await cells.allTextContents()).map(s=>s.replace("Sept ","Sep ")),["Oct 2026","Coffee","1.93","Sep 2026","Coffee","0"]);
+    // Daily series keep the original 30-day window, starting on 2 October.
+    await chart.goto(new URL("#markets/chart/brent",base).href);
+    await chart.locator("#drawer #drTitle").filter({hasText:"Brent"}).waitFor();
+    await chart.selectOption("#marketChartRange","30");
+    await chart.selectOption("#marketChartView","table");
+    assert.deepEqual(await cells.allTextContents(),["1 Nov 2026","Brent spot","80","2 Oct 2026","Brent spot","77"]);
+    await chart.close();
+  }
+  // Source gaps must not turn a previous observation into a fresh price.
+  const page=await browser.newPage();
+  await page.route(url=>url.origin!==base.origin,r=>r.abort());
+  await page.route('**/data/commodities.json*',r=>r.fulfill({json:{version:1,series:[
+    {id:"coffee",title:"Coffee",frequency:"Monthly",unit:"USD/kg",status:"retained",observations:[["2020-01-01",1]]},
+    {id:"cocoa",title:"Cocoa",frequency:"Monthly",unit:"USD/kg",observations:[]}
+  ]}}));
+  await page.goto(new URL('#markets/commodities',base).href);
+  await page.selectOption('#commodityFilter','softs');
+  await page.locator('#commodityRows [data-commodity-chart=coffee]').waitFor();
+  assert.match(await page.locator('#commodityRows .age-badge').textContent(),/Retained.*months old/);
+  assert.equal(await page.locator('#commodityRows td[colspan]').filter({hasText:"Unavailable"}).count(),2);
+  await page.click('#commodityRows [data-commodity-chart=coffee]');
+  await page.selectOption("#marketChartRange","30");
+  assert.match(await page.locator("#marketChartBasis").innerText(),/baseline unavailable/);
+  await page.selectOption("#marketChartScale","change");
+  assert.equal(await page.locator("#marketChartBody circle").count(),0);
+  assert.ok(await page.locator("#marketChartCsv").isDisabled());
+  await page.close();
 } finally { await browser.close(); }

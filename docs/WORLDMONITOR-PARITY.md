@@ -11,7 +11,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Full-screen map button | Full-screen button in the map controls | Added |
 | Layer panel with an (i) explanation per layer | (i) on each layer: native tooltip, click or Enter for inline text | Added |
 | Layer toggles, legend, regional presets | Layer groups, legend, presets, "Jump to…" | Already had |
-| "What do you want to watch?" first-visit chooser | "Start with a view" dialog, reopenable from **Views** | Added |
+| "What do you want to watch?" first-visit chooser | On-demand **Views** menu with saved views | Added |
 | DEFCON-style threat chip | **Peak L5** chip: highest theatre level, names the theatres on hover | Added |
 | Cmd/Ctrl-K search | Cmd/Ctrl-K and `/` command bar, with a command language | Already had |
 | Footer news-coverage status | Footer line: coverage state, feeds usable, stories | Added |
@@ -23,6 +23,22 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | AI world brief with citations | "The Gulf in 60 seconds" and the daily brief, with sources | Already had |
 | Country instability index (four component scores) | Six-dimension scorecards for 20 economies: heatmap, radar, comparison, rationale and source per score, history | Exceeds |
 | Credibility chips on news items | Admiralty grading, publisher coverage and confirmation states on each item | Already had |
+
+## Refresh cadence (checked 21 December 2026)
+
+worldmonitor.app's documentation says it polls each feed every 5 minutes (2 minutes for breaking news, 10 for
+opinion), puts failing feeds on a cool-down, and caches AI classifications for 24 hours and panel summaries for
+10 minutes.
+
+| Layer | worldmonitor.app | MENA Monitor |
+|---|---|---|
+| Live headlines | every 5 min (2 min breaking) | Worker `/wire`: about 30 fast feeds every 3 min, failing feeds rest 5 to 60 min |
+| Full collection | same poll | GitHub job every 15 min, dispatched by the Worker cron because GitHub's own scheduler skips runs |
+| AI note per story | classifier cached 24 h | Gemini summary, why it matters, theatre and topic, once per story, cached by story and URL (`scripts/story_notes.py`) |
+
+The full collection stays at 15 minutes on purpose. Each run commits about 5 MB of JSON (feed, archive, index),
+so a 5-minute cycle would triple repository growth and Pages deploys, and GitHub's cron does not keep a 5-minute
+beat. The 3-minute Worker wire already keeps the page ahead of a 5-minute poll.
 
 ## Not adopted, by design
 

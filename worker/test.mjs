@@ -114,6 +114,11 @@ test("cron dispatches secondary collectors only at their UTC slots", async () =>
   assert.deepEqual(await secondary("2026-12-03T06:15:00Z"), [["refresh-calendar.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T09:30:00Z"), [["refresh-commodities.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T09:45:00Z"), [["refresh-signals.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T10:30:00Z"), []);
+  for (let hour = 1; hour < 24; hour += 3) {
+    const time = "2026-12-03T" + String(hour).padStart(2, "0") + ":45:00Z";
+    assert.deepEqual(await secondary(time), [["refresh-signals.yml", 204], ["refresh-tv.yml", 204]]);
+  }
 });
 
 const iso = m => new Date(Date.now() - m * 60e3).toUTCString();
@@ -851,4 +856,13 @@ test("wire merge keeps the first fresh report and preserves distinct articles an
   const other = {...live,url:"https://example.org/a?id=5"};
   const update = {...live,title:"Trade talks conclude"};
   assert.deepEqual(mergeWireRows([[live],[cached,other,update]]),[live,other,update]);
+});
+
+test("pitch invasions are sports features, real attacks at stadiums remain eligible", () => {
+  for (const title of ["13 year old Iranian girl invades pitch to hug favourite player",
+                       "Iran girl hailed over Tehran pitch invasion to hug player"]) {
+    assert.equal(relevanceDecision(title, "Al Jazeera English")[0], false);
+    assert.equal(wireNoise(title), true);
+  }
+  assert.equal(relevanceDecision("Missile strike on Tehran football stadium kills 60", "Al Jazeera English")[0], true);
 });

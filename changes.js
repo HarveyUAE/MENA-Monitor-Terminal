@@ -96,6 +96,7 @@
   };
 
   function overallScore(country, scoreCard) {
+    if(window.MenaCountryRisk)return MenaCountryRisk.score(scoreCard,country);
     const weights = obj(scoreCard?.weights);
     const dims = arr(scoreCard?.dims).length ? scoreCard.dims : DIMS;
     let s = 0, w = 0;
@@ -173,13 +174,14 @@
     /* data/alerts.json (scripts/build_atom.py): severity 4 or 5, developing or material events the material list above does
        not already carry, so the log also flags a serious story that has no material label. */
     const haveWire = new Set(cur.wire.map(w => w.key));
-    for (const a of arr(alerts?.alerts).filter(a => a?.key && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
+    const evidenceByKey = new Map(arr(feed?.events).map(e => [e.key, e.evidence]));
+    for (const a of arr(alerts?.alerts).filter(a => a?.key && !window.MenaEnglish?.sportsFeature?.(a.title) && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
       const url = safeExt(a.url);
       cur.wire.push({
         key: a.key, title: a.title || "", kind: "alert", label: a.label || a.tag || "", gulf: false, first: a.first || "", at: a.updated || a.first || "",
         theatre: a.theatre || "", countries: arr(a.countries),
         href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
-        grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: null,
+        grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: evidenceByKey.get(a.key) || a.evidence || null,
       });
     }
     cur.meta.wireAsOf = feed?.latestPublishedAt || feed?.updated || "";
@@ -301,9 +303,10 @@
       if (!base) continue;
       const asOf = cur.meta.scores?.asOf;
       const emit = (dim, label) => {
-        const before = num(base[dim]), now = num(row[dim]);
+        const priorValue = num(base[dim]), now = num(row[dim]);
+        const before = dim==="o" && priorValue!=null ? round1(priorValue) : priorValue;
         if (before == null || now == null || before === now) return;
-        const delta = now - before, abs = Math.abs(delta);
+        const delta = round1(now - before), abs = Math.abs(delta);
         if (dim === "o" ? abs < 0.3 : abs < 1) return;
         add({
           type: "score", key: `score:${id}:${dim}`, severity: dim === "o" ? (abs >= 1 ? 4 : 3) : abs >= 2 ? 4 : 3,
@@ -550,9 +553,10 @@
   const asEvent = item => ({ key: String(item.key || "").replace(/^wire:/, ""), title: item.title, theatre: item.theatre, at: item.at });
   function previewChanges(items, limit) {
     const seen = above.slice(), preview = [];
+    const ranked = window.MenaEvents?.latest?.() || [];
     for (const item of items) {
       if (item.type === "wire") {
-        const event = asEvent(item);
+        const event = ranked.find(row => row.key === item.eventId) || asEvent(item);
         if (seen.some(row => window.MenaEvents?.sameIncident?.(event, row))) continue;
         seen.push(event);
       }
@@ -607,8 +611,8 @@
   function actionsHtml() {
     const disabled = S.cur ? "" : " disabled";
     return `<span class="chg-actions">
-        <button type="button" class="btn sm" data-chg-action="digest-copy"${disabled}>Copy digest</button>
-        <button type="button" class="btn sm" data-chg-action="digest-print"${disabled}>Print</button>
+        <button type="button" class="btn sm" data-chg-action="digest-copy" title="Copy digest" aria-label="Copy digest"${disabled}><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 6h10v11H6z M3 13V3h9"/></svg></button>
+        <button type="button" class="btn sm" data-chg-action="digest-print" title="Print digest" aria-label="Print digest"${disabled}><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 7V2h10v5 M5 14H2V7h16v7h-3 M5 11h10v7H5z M14 9h2"/></svg></button>
         <button type="button" class="btn sm" data-chg-action="reviewed"${disabled}>Mark all reviewed</button>
       </span>`;
   }
@@ -855,8 +859,8 @@
       const ok = await copyDigest();
       S.announce = ok ? "Digest copied to the clipboard." : "Could not copy the digest. Use Print instead.";
       const live = document.getElementById("chgLive"); if (live) live.textContent = S.announce;
-      const prev = button.textContent; button.textContent = ok ? "Copied" : "Copy failed";
-      setTimeout(() => { if (button.isConnected) button.textContent = prev; }, 1800);
+      button.dataset.feedback = ok ? "✓" : "!";
+      setTimeout(() => { delete button.dataset.feedback; }, 1800);
     } else if (action === "digest-print" && S.cur) printDigest();
   });
 
