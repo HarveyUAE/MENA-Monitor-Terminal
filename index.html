@@ -587,7 +587,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=859fb6fa">
+<link rel="stylesheet" href="terminal.css?v=d6886056">
 <link rel="stylesheet" href="overlays.css?v=93a7181c">
 <link rel="stylesheet" href="reading.css?v=f8cdd9f6">
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
@@ -712,7 +712,26 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
     </section>
   </div>
-  <details class="card today-desk" id="todayDesk">
+  <!-- Formerly behind "More panels": the scenario odds and their book impact, the desk's implications, and
+       chokepoint and country risk, on the page itself. Panels that repeated the rest of Today (event timelines,
+       market tiles, signals, regional signal, developments, triggered alerts, live TV, regional wire) were dropped. -->
+  <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
+    <div class="today-section-head"><h2 id="todayScenTitle">Scenarios</h2><span>Next three months</span><a class="more" href="#scenarios">All scenarios</a></div>
+    <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+    <div class="today-impact"><p class="bt-h">Impact by scenario</p><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></div>
+  </section>
+  <div class="today-pair">
+    <section class="card today-impl" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
+      <div class="today-section-head"><h2 id="todayImplTitle">What to act on</h2><a class="more" href="#brief">Daily brief</a></div>
+      <ul class="list" id="soWhat"></ul>
+    </section>
+    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
+      <div class="today-section-head"><h2 id="todayRiskTitle">Chokepoints and country risk</h2><a class="more" href="#scorecards">All 20 countries</a></div>
+      <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
+      <div class="pad today-rank"><div id="rankMini"></div></div>
+    </section>
+  </div>
+  <details class="card today-desk" id="todayDesk" hidden>
     <summary class="today-section-head"><h2>More panels</h2><span id="deskSummary">Timelines</span></summary>
     <div class="today-desk-body">
       <div class="desk-toolbar">
@@ -737,11 +756,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="today-section-head"><h2 id="todayMkTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets</a></div>
       <p class="mk-note" id="todayMkNote"></p>
       <ul class="mk-strip" id="todayMk" aria-busy="true"><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li></ul>
-      <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
     </section>
     <section hidden id="deskScenarios" class="card today-scen" data-desk="scenarios" aria-labelledby="todayScTitle">
       <div class="today-section-head"><h2 id="todayScTitle">Scenarios</h2><a class="more" href="#scenarios">All scenarios</a></div>
-      <div class="pad" id="scMini"><p class="mute">Loading…</p></div>
     </section>
       <div id="myPanels" hidden>
       <div class="panel-options"><span id="panelCount" role="status"></span>
@@ -749,8 +766,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </div>
       <div class="layoutbar" id="layoutBar" hidden><span><b>Arrange panels</b> · use Earlier or Later to reorder panels, or drag on desktop</span><span style="display:flex;gap:6px;flex-wrap:wrap"><select class="btn sm" id="addPanel" aria-label="Add a panel"></select><button class="btn sm" id="resetLayout">Reset</button><button class="btn sm pri" id="doneLayout">Done</button></span></div>
       <div class="grid ovgrid" id="ovgrid">
-        <section class="card c4 desk-panel" data-pid="implications" data-ptitle="Implications" data-desk="snapshot" aria-labelledby="soWhatTitle"><div class="ch"><h2 id="soWhatTitle">Implications</h2><a class="more" href="#brief">Daily brief</a></div><ul class="list" id="soWhat"></ul></section>
-        <section class="card c4 desk-panel" data-ptitle="Country risk" data-pid="rank" data-desk="scores"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scorecards</a></div><div class="pad"><div id="rankMini"></div></div></section>
+        <section class="card c4 desk-panel" data-pid="implications" data-ptitle="Implications" data-desk="snapshot" aria-labelledby="soWhatTitle"><div class="ch"><h2 id="soWhatTitle">Implications</h2><a class="more" href="#brief">Daily brief</a></div></section>
+        <section class="card c4 desk-panel" data-ptitle="Country risk" data-pid="rank" data-desk="scores"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scorecards</a></div></section>
         <section class="card c4 desk-panel" data-pid="choke" data-ptitle="Chokepoints" data-desk="snapshot">
           <div class="ch"><h2>Chokepoints</h2><a class="more" href="#markets/chokepoints">Transit evidence</a></div>
           <ul class="list corridor-list" id="watchChokes"><li class="empty">Loading passage assessments…</li></ul>
@@ -782,7 +799,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
             <a href="https://www.aljazeera.com/video/live/" target="_blank" rel="noopener">Broadcaster</a>
           </div>
         </section>
-        <section class="card c12 desk-panel" data-ptitle="Book impact by scenario" data-pid="impact" data-desk="scenarios"><div class="ch"><h2>Impact by scenario</h2><a class="more" href="#scenarios">Scenario ranges</a></div><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></section>
+        <section class="card c12 desk-panel" data-ptitle="Book impact by scenario" data-pid="impact" data-desk="scenarios"><div class="ch"><h2>Impact by scenario</h2><a class="more" href="#scenarios">Scenario ranges</a></div></section>
         <section class="card c12 desk-panel monitor-wire" data-pid="wire" data-ptitle="Regional wire" aria-labelledby="monitorWireTitle">
           <div class="watch-panel-head ch">
             <h2 id="monitorWireTitle">Regional wire</h2>
@@ -1408,7 +1425,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="story-summary.js?v=57678ff1"></script>
 <script src="wire-clusters.js?v=837f8285"></script>
 <script src="story-model.js?v=3a575d5b"></script>
-<script src="site-data.js?v=dc427f36"></script>
+<script src="site-data.js?v=37ffeb15"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=3ec8e4f2"></script>
 <script src="story-links.js?v=c5c89482"></script>
@@ -1417,7 +1434,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-state.js?v=7673c0c9"></script>
 <script src="news-view.js?v=60fca4fb"></script>
 <script src="story-reader.js?v=4be1c803"></script>
-<script src="briefings.js?v=681d983e"></script>
+<script src="briefings.js?v=c3c6b2cc"></script>
 <script src="theatre-guides.js?v=a828685e"></script>
 <script src="following.js?v=9e4ab411"></script>
 <script src="market-chart.js?v=c3db92c9"></script>
@@ -1425,7 +1442,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=62076fba"></script>
 <script src="map-data.js?v=5156977e"></script>
 <script src="map.js?v=96c18515"></script>
-<script src="start-view.js?v=c8739232" defer onerror="this.remove()"></script>
+<script src="start-view.js?v=5e08f80f" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
 <script src="mobile-nav.js?v=79825cc1" defer onerror="this.remove()"></script>
 
@@ -2894,6 +2911,7 @@ function drawScoreHist(){const box=$("scoreHistBox");if(!score)return;const h=ar
   el.innerHTML=`<svg role="img" aria-label="Overall risk over time" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
 $("heat").addEventListener("click",e=>{const cb=e.target.closest("input[data-cmp]");if(cb){e.stopPropagation();const id=cb.dataset.cmp;if(cb.checked){if(cmpSel.length>=4){cb.checked=false;toast("Compare up to four countries");return}cmpSel=[...cmpSel,id]}else cmpSel=cmpSel.filter(x=>x!==id);store.set("menaCmp",cmpSel);renderCompare();return}const th=e.target.closest("th button[data-k]");if(th){sortKey=th.dataset.k;store.set("menaSort",sortKey);renderScore();$("heat").querySelector("th[aria-sort] button")?.focus({preventScroll:true});return}const b=e.target.closest("td.cn button");if(b){selC=b.dataset.c;renderScore();openCountry(selC)}});
 $("cmpClear").addEventListener("click",()=>{cmpSel=[];store.set("menaCmp",cmpSel);renderScore()});
+$("soWhat").addEventListener("click",e=>{const li=e.target.closest("li");if(li&&!e.target.closest("button,a"))li.classList.toggle("open")});
 $("rankMini").addEventListener("click",e=>{const r=e.target.closest("[data-c]");if(r){selC=r.dataset.c;renderScore();openCountry(selC)}});
 const ro3=new ResizeObserver(()=>{if(score){renderProfile();renderCompare();drawScoreHist()}});ro3.observe($("radar"));ro3.observe($("cmpRadar"));ro3.observe($("scoreHistBox"));
 function renderAnchors(){const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;const wn=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":"";const sm=analysisLanguage(score?.method||"");$("weightNote").textContent=[wn,sm].filter(Boolean).join(" ")}

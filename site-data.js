@@ -92,6 +92,9 @@
       const items=wireClaims(E.siteFeed.briefClaimIds);
       if(!items.length)return D;
       const date=E.calendarDate(new Date(from));
+      // A full brief for the day (the desk's or the AI daily brief) stands; the reviewed-claims list only fills a
+      // day that has none. Before, one reviewed claim could replace the whole day's brief with a one-line stub.
+      if((D.cols.briefs||[]).some(([id,b])=>id===date&&b?.bottomLine&&E.arr(b.sections).length))return D;
       const sources=[];
       const points=items.map(row=>({t:row.approvedUpdate.text,s:window.MenaNewsEvidence.citations(row).map(ref=>{
         const idx=sources.length;

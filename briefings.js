@@ -440,6 +440,9 @@
         body:[model.title, openUrl || "", lead?.publishedAt || "", "What should change and why?", "Supporting source:"].join("\n")
       });
       const evShort=model.evidence&&window.MenaStoryCard?window.MenaStoryCard.evidenceShort(model.evidence,count):null;
+      // Show how far the reporting is confirmed only when it has been assessed, plus a caution on high-impact
+      // stories. A placeholder ("not assessed") told readers nothing, and the correction link lives in More.
+      const evidenceLine=[model.evidence?.label||evShort?.text||"",sev>=4?"High impact, verify the source before acting.":""].filter(Boolean).join(" · ");
       const first=model.event?.first||model.sources.map(row=>row.publishedAt).filter(Boolean).sort()[0];
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
       const clocks=first?`<span>First reported ${timeTag({publishedAt:first})}</span>${last&&last!==first?`<span>Updated ${timeTag({publishedAt:last})}</span>`:""}`:(model.clocks || timeTag(model));
@@ -463,9 +466,7 @@
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
-          <p class="report-basis">${sev ? "Automated severity · " : ""}${esc(model.evidence?.label || evShort?.text || "Evidence not assessed")}
-            ${sev>=4 ? " · High impact, verify the source before acting." : ""}
-            <a href="${esc(correction)}" target="_blank" rel="noopener noreferrer">Report an error on GitHub (public) ↗</a></p>
+          ${evidenceLine?`<p class="report-basis">${esc(evidenceLine)}</p>`:""}
           ${changes}
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
@@ -490,7 +491,7 @@
         <div class="rd-actions" role="group" aria-label="Story actions">
           ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
-          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>${saveButton?'<span id="eventSaveMount" class="event-save-mount"></span>':""}<span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button></div></details>
+          <details class="event-more"><summary aria-label="More actions">More</summary><div class="event-more-menu"><button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>${saveButton?'<span id="eventSaveMount" class="event-save-mount"></span>':""}<span id="eventFollowMount" class="event-follow-mount"></span><button class="btn" type="button" id="copyBriefLink">Copy link</button><button class="btn" type="button" id="copyBriefEvidence">Copy evidence note</button><a class="btn" href="${esc(correction)}" target="_blank" rel="noopener noreferrer">Report an error (GitHub, public)</a></div></details>
         </div>
       </article>`;
       document.dispatchEvent(new Event("mena:event-actions"));

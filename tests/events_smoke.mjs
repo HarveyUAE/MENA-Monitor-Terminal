@@ -66,10 +66,10 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await page.getByRole('link', {name:'Back to Today'}).click();
   await lead.waitFor();
   check(await lead.evaluate(link => document.activeElement === link), `${name}: Today lead keeps its focus on return`);
-  const desk = page.locator('#todayDesk');
-  if (await desk.count() && await desk.getAttribute('open') === null) await desk.locator('summary').first().click();
-  await page.click('#deskSwitch [aria-controls=todayGrid]');
-  await page.evaluate(() => document.getElementById('todayEvents')?.scrollIntoView({ block: 'start' }));
+  // The ranked event list no longer shows on Today (it repeated the Gulf briefing and change log, which use the
+  // same ranking). Lift its mount out of the hidden drawer so the ranking, timelines and links stay covered.
+  await page.evaluate(() => { const m = document.getElementById('todayEvents'); if (m) { document.querySelector('main, body').prepend(m); window.MenaEvents?.render?.(); m.scrollIntoView({ block: 'start' }); } });
+  await page.locator('#todayEvents .ev').first().waitFor();
   const rows = await page.$$eval('#todayEvents .ev', els => els.map(e => ({ sev: e.dataset.sev, hit: e.classList.contains('hit'), h: e.getBoundingClientRect().height, text: e.textContent })));
   check(rows.length >= 8, `${name}: >=8 event rows from fixture events[] (${rows.length})`);
   check(rows.every(r => /^[1-5]$/.test(r.sev)), `${name}: every row carries a severity 1-5`);

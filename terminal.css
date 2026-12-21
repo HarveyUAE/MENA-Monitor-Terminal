@@ -1007,3 +1007,21 @@ details.opara:not([open]) { padding-block: 6px; }
 .today-aibrief .tab-lead .kj li { font-size: var(--fs-sm, 13px); line-height: 1.4; }
 .today-aibrief .tab-foot { grid-column: 1 / -1; margin: 0; color: var(--mute); font-size: var(--fs-xs, 11px); }
 @media (max-width: 760px) { .today-aibrief .tab-body { grid-template-columns: 1fr; } .today-aibrief .tab-lead .kj li:nth-child(n+3), .today-aibrief .tab-side > .bt-h, .today-aibrief .tab-watch { display: none; } }
+
+/* Today, below the briefing: scenarios with their book impact, what to act on, and chokepoint and country risk.
+   These were behind "More panels"; they sit on the page now, kept short. */
+.today-desk[hidden] { display: none !important; }
+.today-scen, .today-pair { margin: 0; }
+.today-scen-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 10px 24px; }
+#scMini.today-scen-body .scm { margin: 0; }
+.today-impact { padding: 0 var(--desk-inset) var(--sp-2, 10px); }
+.today-impact table.impact { font-size: var(--fs-sm, 12.5px); }
+.today-impact table.impact :is(th, td) { padding: 4px 8px; vertical-align: top; line-height: 1.35; }
+.today-pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--desk-gap, 8px); }
+.today-pair > .card { margin: 0; min-width: 0; }
+.today-impl #soWhat { margin: 0; padding: 4px var(--desk-inset) 8px; }
+.today-impl #soWhat li > span:nth-child(2) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.today-impl #soWhat li.open > span:nth-child(2) { -webkit-line-clamp: unset; display: block; }
+.today-risk .ladder-mini { border-block-start: 0; }
+.today-rank #rankMini .rrow:nth-child(n+9) { display: none; }
+@media (max-width: 760px) { .today-pair { grid-template-columns: 1fr; } }
