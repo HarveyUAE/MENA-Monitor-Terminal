@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T06:54:29Z",
+ "generated": "2026-12-21T06:55:09Z",
  "alerts": [
   {
    "key": "37d1d7e60f",
@@ -228,17 +228,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The Jerusalem Post"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 1,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -399,42 +399,6 @@
    "url": "https://iranwire.com/en/features/161841-we-should-build-a-nuclear-weapon-irans-open-debate-over-leaving-the-npt/"
   },
   {
-   "key": "74e2edea67",
-   "eventId": "74e2edea67",
-   "title": "Saudi-led coalition says Houthi drone struck gas company in Red Sea city of Jeddah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IN",
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 8,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T09:00:57Z",
-   "updated": "2026-12-21T03:22:07Z",
-   "url": "https://www.jpost.com/middle-east/article-918747"
-  },
-  {
    "key": "d7b6e02a5f",
    "eventId": "d7b6e02a5f",
    "title": "Iran imported gold at start of conflict in preparation for weathering economic blockade - report",
@@ -496,33 +460,72 @@
    "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
   },
   {
-   "key": "de89be087c",
-   "eventId": "de89be087c",
-   "title": "More ships hit in Hormuz as Iran seeks new routes to evade US blockade",
+   "key": "6e162a27e6",
+   "eventId": "6e162a27e6",
+   "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "IR",
-    "US"
+    "SA",
+    "US",
+    "YE",
+    "IN"
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 1,
+    "confirmers": [
+     "Gulf News",
+     "The New Arab"
+    ],
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T02:30:02Z",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T17:49:13Z",
    "updated": "2026-12-21T02:30:02Z",
-   "url": "https://www.iranintl.com/en/202612212278"
+   "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
+  },
+  {
+   "key": "74e2edea67",
+   "eventId": "74e2edea67",
+   "title": "Saudi-led coalition says Houthi drone struck gas company in Red Sea city of Jeddah",
+   "theatre": "redsea",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 4,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T09:00:57Z",
+   "updated": "2026-12-21T02:25:07Z",
+   "url": "https://www.jpost.com/middle-east/article-918747"
   },
   {
    "key": "42ff7908ee",
@@ -616,6 +619,40 @@
    "first": "2026-12-20T12:20:00Z",
    "updated": "2026-12-21T00:51:23Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/hezbollah-chief-naim-qassem-says-10000-killed-by-israel?traffic_source=rss"
+  },
+  {
+   "key": "301fa7d1bc",
+   "eventId": "301fa7d1bc",
+   "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 6,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T13:57:20Z",
+   "updated": "2026-12-20T23:38:47Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPYUlnRTQ5YXRuazZYOXZZbTJTMVlSTjBDc3Z3X1RsdE1GUEpLaGJfNWY5NlhmUkZ2VG5mbDF0d1JsSkszaXpRLXlSRVQxQnlVR0xUNFZ0c3FkY2FXbTFrVzBIUHY0d2k2Zm1jLXBoRzJ5RGpHVTFnLXpnaUxnYWlvTkZPUEM2aHhjMlhqbVU0SXM2bi1PMjhPd1FaXzM4ZjRONTd3N0hMSmlfMUdIVTFIR25QRkF3b1hJWDBKaE4zRWtjLXM?oc=5"
   },
   {
    "key": "2fcc6619a5",
@@ -767,64 +804,34 @@
    "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
   },
   {
-   "key": "6e162a27e6",
-   "eventId": "6e162a27e6",
-   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:49:13Z",
-   "updated": "2026-12-20T17:49:13Z",
-   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
-  },
-  {
-   "key": "b45c05ac88",
+   "key": "72edb9e3b4",
    "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "SA",
-    "YE"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T08:39:48Z",
+   "label": "",
+   "first": "2026-12-20T17:21:00Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
