@@ -5,6 +5,15 @@ import {readFileSync} from "node:fs";
 const base = new URL(process.argv[2] || "http://localhost:8765/");
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 const original = JSON.parse(readFileSync(new URL("../data/desk.json",import.meta.url)));
+// The page clock is pinned below, so pin the wire's fetch times too: a stamp more than an hour after the pinned
+// clock reads as "Date unavailable", and the committed wire moves forward every 15 minutes.
+const wireAt = "2026-12-20T16:50:00Z";
+const pinWire = name => {
+  const doc = JSON.parse(readFileSync(new URL(`../data/${name}`,import.meta.url)));
+  for (const key of ["updated","checkedAt","lastSuccessfulCheck"]) if (key in doc) doc[key] = wireAt;
+  return doc;
+};
+const wire = {"feed.json": pinWire("feed.json"), "news.json": pinWire("news.json")};
 try {
   for (const width of [1440,390]) {
     const page = await browser.newPage({viewport:{width,height:920}});
@@ -25,6 +34,7 @@ try {
     await page.clock.setFixedTime(new Date("2026-12-20T17:00:00Z"));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:doc}));
+    for (const [name,json] of Object.entries(wire)) await page.route(`**/data/${name}*`,r=>r.fulfill({json}));
     await page.goto(new URL("#overview",base).href,{waitUntil:"domcontentloaded"});
     await page.locator('#riskClock[data-state="dated"]').waitFor();
     assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 11:40 UTC/);
