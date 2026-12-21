@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:30:45Z",
+ "generated": "2026-12-21T23:45:53Z",
  "alerts": [
   {
    "key": "f0556d76bf",
@@ -160,6 +160,37 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNREFwUnNINW9kWkNVblhhWTVoWnBLWlVQa3hmUExFQnE1TURFM2JZcFNwNElyVWRrWFRSNWM5OGxOUUN6UDlieUV4Xzh2a3Q3TjFHdXJ3RlVEZ0JxNl9YY29UNWJHaDVQbFVxQkZKdkxKN2s4djNNTDdwUVdfRWpLYzBLQVJxMWJWZVdtOWlxbk1VWXMxNENBNUQ2U1ViR1RBNjdNcGlvSVlUcVg4YzBBaVVjSXprTUtzWkVTQnlOdF9QZkw5UjNF?oc=5"
   },
   {
+   "key": "be3e8ea8ec",
+   "eventId": "be3e8ea8ec",
+   "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T22:44:35Z",
+   "updated": "2026-12-21T22:44:35Z",
+   "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss"
+  },
+  {
    "key": "ce277b64c6",
    "eventId": "ce277b64c6",
    "title": "Saudi coalition intercepts Houthi ballistic missile targeting eastern region",
@@ -315,66 +346,6 @@
    "first": "2026-12-21T03:22:07Z",
    "updated": "2026-12-21T21:43:00Z",
    "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes"
-  },
-  {
-   "key": "6fe136c63a",
-   "eventId": "6fe136c63a",
-   "title": "Famine threatens South Sudan as millions face worsening hunger",
-   "theatre": "sudan",
-   "tag": "Humanitarian",
-   "countries": [
-    "SS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T21:41:29Z",
-   "updated": "2026-12-21T21:41:29Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger?traffic_source=rss"
-  },
-  {
-   "key": "2c08e167f7",
-   "eventId": "2c08e167f7",
-   "title": "Baghdad condemns 'assassination' of Iranian citizens in Iraq",
-   "theatre": "iraq",
-   "tag": "Diplomacy",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T21:36:58Z",
-   "updated": "2026-12-21T21:36:58Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/baghdad-condemns-killing-iranian-citizens-iraq"
   },
   {
    "key": "838fbe2b22",
@@ -931,6 +902,34 @@
    "first": "2026-12-21T12:17:05Z",
    "updated": "2026-12-21T12:17:05Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
+  },
+  {
+   "key": "f1f9608f0d",
+   "eventId": "f1f9608f0d",
+   "title": "Two Vessels Struck, Set Ablaze in Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T11:50:30Z",
+   "updated": "2026-12-21T11:50:30Z",
+   "url": "https://english.aawsat.com/node/5355194"
   }
  ]
 }
