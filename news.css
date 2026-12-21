@@ -535,3 +535,10 @@ html.term #newsCoverage td:has(a) { padding:0 }
   #newsCoverage .coverage-tools { gap:5px }
   #newsCoverage [data-coverage] { padding-inline:6px; flex:1 }
 }
+
+/* Related headlines are opt-in. Keep the distinction visible without relying on colour. */
+html.term #feed .sc-incident { margin-top:6px; padding:2px 8px; border-inline-start:2px solid var(--data); background:var(--panel2) }
+html.term #feed .sc-incident[data-match="possible"] { border-inline-start-color:var(--amber) }
+html.term #feed .sc-incident summary { color:var(--data); font-weight:600 }
+html.term #feed .sc-incident[open] { padding-bottom:6px }
+html.term #feed .sc-incident > div { border:0; padding-inline:0 }

@@ -270,7 +270,50 @@
     }
     return out;
   }
-  function groupWire(reports, events) {
+  function incidentGroups(feed, groups, ranked) {
+    const matches = new Map(), peers = new Map();
+    const age = Date.now() - Date.parse(feed.lastSuccessfulCheck || feed.checkedAt);
+    if (!Array.isArray(feed.incidentLinks) || feed.curatedOnly || feed.coverage?.servedStale ||
+        ["stale", "unavailable"].includes(feed.coverage?.state) || !(age >= -60000 && age <= 3600000))
+      return {matches, peers};
+
+    // Resolve the supplied event keys only against eligible reports in this edition.
+    // Durable IDs can span several keys. Never infer an edge via an alias or a title.
+    const byEvent = new Map();
+    for (const [id, rows] of groups) {
+      for (const {report} of rows) {
+        const key = report.eventKey;
+        if (!key) continue;
+        // The collector compares ranked leads, or the first row for an unranked event.
+        if (!byEvent.has(key) || ranked.get(key)?.title === report.title)
+          byEvent.set(key, {id, report});
+      }
+    }
+    for (const link of feed.incidentLinks) {
+      if (!Array.isArray(link?.keys) || !link.keys.every(k => byEvent.has(k)) ||
+          typeof link.reason !== "string" || !link.reason.trim()) continue;
+      const keys = [...new Set(link.keys)];
+      const ids = [...new Set(keys.map(k => byEvent.get(k).id))];
+      if (ids.length < 2) continue;
+      if (link.kind === "matched") {
+        // A+B and B+C do not establish A+C. Only merge a complete, disjoint set.
+        if (ids.some(id => matches.has(id))) continue;
+        for (const id of ids) matches.set(id, link);
+        groups.set(ids[0], ids.flatMap(id => groups.get(id)));
+        for (const id of ids.slice(1)) groups.delete(id);
+      } else if (link.kind === "possible") {
+        for (const key of keys) {
+          const related = peers.get(key) || [];
+          for (const other of keys) if (other !== key)
+            related.push({link, report:byEvent.get(other).report});
+          peers.set(key, related);
+        }
+      }
+    }
+    return {matches, peers};
+  }
+  function groupWire(feed) {
+    const {items:reports, events} = feed;
     const {headlineKey, sameHeadline} = window.MenaWireClusters;
     const ranked = new Map((Array.isArray(events) ? events : []).map(e => [e.key, e]));
     const groups = new Map();
@@ -289,6 +332,7 @@
     // assigning a report to a different event on its evidence page.
     const sortRank = report => report.label === "official" ? 2 : Number(isStrongSource(report));
     const order = (a, b) => sortRank(b.report) - sortRank(a.report) || b.time - a.time;
+    const {matches, peers} = incidentGroups(feed, groups, ranked);
     const mapped = [];
     for (const [key, group] of groups) {
       for (const row of group.sort(order)) {
@@ -305,7 +349,10 @@
     for (const {key, group, lead, loc} of mapped.sort((a,b) => b.lead.time - a.lead.time)) {
       const title = headlineKey(lead.report);
       const candidates = byHeadline.get(title) || [];
-      let pin = title && candidates.find(p => p.loc.where === loc.where && sameHeadline(p.anchor, lead.report));
+      const match = matches.get(key);
+      const linked = !!match || group.some(row => peers.has(row.report.eventKey));
+      let pin = title && candidates.find(p => !(p.linked && linked) &&
+        p.loc.where === loc.where && sameHeadline(p.anchor, lead.report));
       if (!pin) {
         pin = {anchor:lead.report, lead, loc, key, rows:[], ids:new Set()};
         pins.push(pin);
@@ -316,17 +363,26 @@
       } else if (order(lead, pin.lead) < 0) {
         pin.lead = lead;
       }
+      if (match) pin.match = match;
+      if (linked) pin.linked = true;
       for (const row of group) {
         const {report} = row;
         const event = ranked.get(report.eventKey);
-        for (const id of [key, report.eventKey, report.eventId, report.url,
+        for (const id of [key, event?.eventId, report.eventKey, report.eventId, report.url,
                           ...(Array.isArray(event?.aliases) ? event.aliases : [])]) {
           if (id) pin.ids.add(id);
         }
         pin.rows.push(row);
       }
     }
-    return pins.map(({key, rows, ids, loc, lead}) => {
+    return pins.map(({key, rows, ids, loc, lead, match}) => {
+      const possible = new Map();
+      for (const {report} of rows) {
+        for (const peer of peers.get(report.eventKey) || []) {
+          const {url, eventKey} = peer.report;
+          if (!ids.has(eventKey) && !ids.has(url)) possible.set(url, peer);
+        }
+      }
       // A publisher URL repeated by two snapshots is still a single report.
       const unique = new Map();
       for (const row of rows.sort(order)) {
@@ -344,7 +400,7 @@
           Date.parse(report.storyFirstSeenAt || report.firstSeenAt) || time)),
         publishedAt:time, tag:report.tag, grade:report.grade, severity:Math.max(...group.map(row => Number(row.report.severity) || 0)),
         where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
-        reports:group.length, theatre:report.theatre, eventIds:ids, originals:group,
+        reports:group.length, theatre:report.theatre, eventIds:ids, originals:group, match, possible:[...possible.values()],
         materialAt:Math.max(0, ...materialTimes),
         firstMaterialAt:Math.min(...materialTimes),
         countries:[...new Set(group.flatMap(({report:row}) => countries(row)))],
@@ -358,7 +414,7 @@
     ]);
     if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
       const previous = new Set(data.wire.map(i => i.id));
-      data.wire = groupWire(feed.value.items, feed.value.events);
+      data.wire = groupWire(feed.value);
       const now = Date.now();
       // Allow for publication delay between collection and the next snapshot.
       const since = Math.max(now - 30 * 60e3, Date.parse(data.loaded.wire) || now - 5 * 60e3);
@@ -797,7 +853,17 @@
   // share a marker. Each coverage link points to its own unmodified record.
   const externalMark = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   function reportLinks(item) {
-    if (!item.originals || item.originals.length < 2) return "";
+    if (!item.originals) return "";
+    const explanation = (label, link) => `<strong>${label}${link.ai === true ? " · AI-assisted" : ""}</strong>
+      <span>${esc(link.reason)}</span>`;
+    const match = item.match ? `<div class="mp-link mp-match">${explanation("One incident", item.match)}</div>` : "";
+    const possible = item.possible.map(({link, report}) => {
+      const href = window.MenaBriefings.wireHref(report.url);
+      if (!href) return "";
+      return `<div class="mp-link mp-possible">${explanation("Possible link · separate story", link)}
+        <a href="${esc(href)}">${esc(report.title)}</a></div>`;
+    }).join("");
+    if (item.originals.length < 2) return match + possible;
     const links = item.originals.map(({report, time}) => {
       const original = safeUrl(window.menaPublisherUrl?.(report.url)) || safeUrl(report.url);
       const publisher = String(report.source || new URL(original).hostname).replace(/\s*\(via Google News\)\s*$/i, "");
@@ -805,9 +871,10 @@
       return `<div class="mp-report">
         <a href="${esc(original)}" target="_blank" rel="noopener" aria-label="Original at ${esc(publisher)}" title="${esc(report.title)}">${esc(publisher)} ${externalMark}</a>
         ${coverage ? `<a class="btn sm" href="${esc(coverage)}" aria-label="Full coverage of ${esc(report.title)} from ${esc(publisher)}">Coverage</a>` : ""}
-        <small>${esc(timeFmt.format(time))} Dubai</small></div>`;
+        <small>${esc(timeFmt.format(time))} Dubai</small>
+        ${item.match ? `<span class="mp-wording">${esc(report.title)}</span>` : ""}</div>`;
     }).join("");
-    return `<details class="mp-meta mp-reports"><summary>Compare ${item.originals.length} reports</summary>${links}</details>`;
+    return `${match}<details class="mp-meta mp-reports"><summary>Compare ${item.originals.length} reports</summary>${links}</details>${possible}`;
   }
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
@@ -914,7 +981,8 @@
     }
     const reports = shown.getElement().querySelector(".mp-reports");
     // The compact and cluster layouts provide a bounded, scrollable panel.
-    reports?.addEventListener("toggle", () => shown.getElement().classList.toggle("mp-cluster", reports.open));
+    if (item?.match || item?.possible?.length) shown.getElement().classList.add("mp-cluster");
+    else reports?.addEventListener("toggle", () => shown.getElement().classList.toggle("mp-cluster", reports.open));
     if (item) shown.getElement().addEventListener("click", event => {
       if (!fullMapActive() || !event.target.closest('a[href^="#event/"]') ||
           event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -1265,7 +1333,7 @@
       const when = i.live ? "live" : ago(i.time);
       const isNew = state.preset === "default" && isHighlight(i);
       const meta = [String(i.source || "").replace(/\s*\(via Google News\)\s*$/i, ""), when,
-        i.reports > 1 ? `${i.reports} reports` : ""].filter(Boolean).join(" · ");
+        i.reports > 1 ? `${i.reports} reports` : "", i.possible?.length ? "Possible link" : ""].filter(Boolean).join(" · ");
       const label = `<i style="--c:${color}"></i><span class="mi-title">${isNew ? '<span class="map-new">New</span> ' : ""}${esc(i.title)}</span>
         <span class="mi-meta">${esc(meta)}</span>`;
       if (mapReady) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;

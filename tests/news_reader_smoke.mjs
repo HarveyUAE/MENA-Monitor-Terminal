@@ -210,6 +210,62 @@ try {
     await profile.getByRole("heading",{name:"Oman",exact:true}).waitFor();
     assert.equal(await profile.getByText("Omani officials discuss tariffs in Muscat",{exact:true}).count(),1);
     assert.equal(await profile.getByText("Türkiye, Syria and Jordan sign Ottoman-era rail deal",{exact:true}).count(),0);
+    // A published event can link to an unranked group and a tentative match.
+    // Follow both directions and keep each reader's evidence independent.
+    const keys = ["wheat","wheat","imports","recap","meeting","trade"];
+    const rows = items.map((row,i)=>({...row,eventKey:keys[i]}));
+    rows[2].title = "Jordan and Morocco conclude a bilateral wheat import pact";
+    rows[4].title = "Jordan hosts Moroccan delegation to discuss grain imports";
+    const incidentLinks = [
+      {kind:"matched",keys:["wheat","imports"],reason:"Shared agreement and meeting date",ai:false},
+      {kind:"possible",keys:["wheat","meeting"],reason:"Shared delegation (date uncertain)",ai:true}
+    ];
+    await page.route("**/data/feed.json", route=>route.fulfill({json:{
+      checkedAt:now.toISOString(), items:rows, incidentLinks, coverage:{state:"fresh"},
+      events:[{key:"wheat",title:titles[0],items:[items[0].url,items[1].url],relatedEvents:["meeting"]},
+        {key:"meeting",title:rows[4].title,items:[items[4].url]}]
+    }}));
+    await page.goto(new URL("#wires/story/wheat",base).href);
+    await page.reload();
+    const linked = reader.locator(".rd-incidents");
+    await linked.locator("summary").click();
+    assert.match(await linked.textContent(),/1 matched · 1 possible/);
+    const exact = linked.locator('[data-match="matched"]');
+    const possible = linked.locator('[data-match="possible"]');
+    assert.match(await exact.innerText(),/Same incident/);
+    assert.match(await exact.innerText(),/Shared agreement and meeting date/);
+    assert.match(await possible.innerText(),/Possibly the same incident\s+AI-assisted match/);
+    assert.match(await possible.innerText(),/Shared delegation \(date uncertain\)/);
+    assert.equal(await exact.locator(".rd-incident-source a").getAttribute("href"),items[2].url);
+    assert.equal(await exact.locator("time").getAttribute("datetime"),items[2].t);
+    assert.equal(await reader.locator("#eventRelated a").filter({hasText:rows[4].title}).count(),0);
+    assert.equal(await reader.locator(".rd-tl-item").count(),2);
+    assert.ok(await linked.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await exact.locator(".rd-incident-title").click();
+    await page.locator("#eventBriefBody .rd-incidents summary").click();
+    assert.equal(await page.locator("#eventBriefBody .rd-incident-title").innerText(),titles[0]);
+    assert.equal(await page.locator("#eventBriefBody .rd-tl-item").count(),1);
+    await page.goto(new URL("#wires/story/imports",base).href);
+    await linked.locator("summary").waitFor();
+    assert.equal(await page.locator("#storyReaderTitle").innerText(),rows[2].title);
+    // Exercise the wire with the disjoint groups published by the collector.
+    for (const row of rows.slice(0,3)) row.incidentKey = "incident:imports";
+    await page.route("**/data/feed.json", route=>route.fulfill({json:{
+      checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(), items:rows, coverage:{state:"fresh"},
+      incidentLinks:[incidentLinks[0], {...incidentLinks[1], keys:["meeting","trade"]}],
+      events:[{key:"wheat",title:titles[0],items:[items[0].url,items[1].url],incidentKey:"incident:imports"}]
+    }}));
+    await page.goto(new URL("#wires/wire?triage=all",base).href);
+    await page.reload();
+    const comparison = page.locator('#feed .sc-incident[data-match="matched"]');
+    await comparison.locator("summary").click();
+    assert.match(await comparison.innerText(),/Same incident · Compare 2 headlines/);
+    assert.equal(await comparison.locator("a").count(),1);
+    assert.equal(await page.locator('#feed .sc-incident[data-match="possible"]').count(),2);
+    assert.ok(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await comparison.locator("a").click();
+    await linked.locator("summary").waitFor();
+    assert.equal(await linked.locator('[data-match="matched"]').count(),1);
     assert.deepEqual(errors,[]);
     console.log(`${width}px: reader, publisher fallback, saved navigation, and country profile passed.`);
     await page.close();

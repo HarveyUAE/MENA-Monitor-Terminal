@@ -455,3 +455,17 @@ def test_daily_brief_matches_situation_to_wire_even_with_a_different_lead():
     feed = {"items":[wire,other], "events":[{"key":key, "eventId":"stable"} for key in ("abc","def")]}
     sources = ai_drafts.brief_sources(feed, {"events":[first]}, NOW)
     assert [s["title"] for s in sources] == [first["title"]]
+
+
+def test_one_slot_for_matched_incident_in_briefs_and_insights():
+    first = dict(title="Bus and truck collide in Sharjah, killing 12", source="Reuters",
+                 t=ai_drafts.iso(NOW), eventKey="a", url="https://example.org/a",
+                 incidentKey="incident:a", tag="Regional", grade="B2")
+    other = dict(first, title="Twelve die after lorry hits bus in Sharjah",
+                 eventKey="b", url="https://example.org/b", source="BBC News")
+    possible = dict(first, title="Sharjah road closure follows fatal crash",
+                    eventKey="c", url="https://example.org/c", source="AP News")
+    possible.pop("incidentKey")
+    feed = {"items":[first, other, possible]}
+    for sources in (ai_drafts.brief_sources(feed, {}, NOW), ai_drafts.insight_sources(feed, {}, NOW, set())):
+        assert {s["url"] for s in sources} == {first["url"], possible["url"]}

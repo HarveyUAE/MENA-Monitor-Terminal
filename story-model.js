@@ -10,7 +10,7 @@
     for(const row of rows){
       if(kept.length>=limit)break;
       const lead=row.lead||row, event=row.ranked||row;
-      const id=event.eventId||event.key||lead.eventKey;
+      const id=event.incidentKey||lead.incidentKey||event.eventId||event.key||lead.eventKey;
       const key=wire?.headlineKey?.(lead)||lead.title;
       const prior=titles.get(key);
       if((id&&ids.has(id))||(lead.url&&urls.has(lead.url))||

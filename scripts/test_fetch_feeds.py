@@ -1057,6 +1057,7 @@ def test_digest_outage_rollback_and_expiration(tmp_path, monkeypatch):
     previous = item("Libya election commission extends voter registration", "Associated Press",
                     "https://apnews.com/article/polling", t=F.iso(now), theatre="libya")
     stamp = F.iso(now - timedelta(minutes=20))
+    previous["incidentKey"] = "incident:old"
     doc = dict(lastSuccessfulCheck=stamp, updated=stamp, items=[previous],
                health={F.feed_key(F.FEEDS[0]): {"validator": "a"}})
     target.write_text(json.dumps(doc))
@@ -1066,6 +1067,7 @@ def test_digest_outage_rollback_and_expiration(tmp_path, monkeypatch):
     assert stale["coverage"]["servedStale"] and stale["count"] == 1
     assert stale["updated"] == stale["lastSuccessfulCheck"] == stamp
     assert stale["coverage"]["staleAgeSeconds"] >= 1200
+    assert "incidentLinks" not in stale and "incidentKey" not in stale["items"][0]
     assert "validator" not in stale["health"][F.feed_key(F.FEEDS[0])]
     stale["digestGuard"]["acceptedAt"] = F.iso(now - timedelta(hours=7))
     target.write_text(json.dumps(stale))
@@ -1390,3 +1392,18 @@ def test_asharq_only_accepts_one_known_empty_beacon_after_valid_rss(monkeypatch)
     assert read(xml + beacon, final="https://example.org/feed")[0] is None
     assert read(xml + beacon, (feed[0], feed[1] + "/other", *feed[2:]))[0] is None
     assert read(xml + beacon, ("Other", *feed[1:]))[0] is None
+
+
+def test_only_matched_incidents_share_display_slots():
+    titles = ["Sharjah truck-bus crash kills 12", "12 dead in Sharjah bus and lorry collision",
+              "Two vessels struck in Hormuz", "2 ships hit in the Strait of Hormuz"]
+    items = [dict(title=t, eventKey=str(i), t=F.iso(NOW)) for i, t in enumerate(titles)]
+    events = [dict(key=r["eventKey"], title=r["title"], eventId="original-" + r["eventKey"],
+                   evidence={"independentCount": 1}) for r in items[:3]]
+    feed = dict(items=items, events=events)
+    F.attach_incidents(feed, NOW, None)
+    assert [g["kind"] for g in feed["incidentLinks"]] == ["matched", "possible"]
+    assert [r.get("incidentKey") for r in items] == ["incident:0", "incident:0", None, None]
+    assert [e.get("incidentKey") for e in events] == ["incident:0", "incident:0", None]
+    assert [e["eventId"] for e in events] == ["original-0", "original-1", "original-2"]
+    assert all(e["evidence"] == {"independentCount": 1} for e in events)

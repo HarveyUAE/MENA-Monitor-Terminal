@@ -241,17 +241,58 @@
         if (log.length > 40) log.shift();
       }
     }
-    function relatedLinks(c) {
-      if (!c.related?.length) return "";
-      const links = c.related.map(other => {
+    // Index this edition once per paint. A possible match remains a separate
+    // story in the list, even when the two headlines share every search term.
+    function incidentIndex() {
+      const snapshot = env.getFeed(), index = new Map();
+      if (snapshot?.curatedOnly || snapshot?.coverage?.servedStale || !Array.isArray(snapshot?.incidentLinks) || !snapshot.incidentLinks.length) return index;
+      // Bind explanations to the lead the collector compared. Search may
+      // select a different report in a cluster, even on another subject.
+      const titles = new Map((snapshot.events || []).map(e=>[e.key,e.title]));
+      for (const row of snapshot.items || []) {
+        if (row.eventKey && !titles.has(row.eventKey)) titles.set(row.eventKey,row.title);
+      }
+      const events = new Map();
+      for (const cluster of env.getClusters()) {
+        const key = cluster.lead.eventKey;
+        if (!key || !titles.has(key)) continue;
+        const lead = cluster.items.find(row=>row.title===titles.get(key));
+        if (lead) events.set(key,{...cluster,lead});
+      }
+      for (const link of snapshot.incidentLinks) {
+        if (!["matched","possible"].includes(link?.kind) || !Array.isArray(link.keys) ||
+            typeof link.reason !== "string" || !link.reason) continue;
+        const peers = [...new Set(link.keys)].filter(key=>events.has(key));
+        for (const key of peers) {
+          const others = peers.filter(k=>k!==key).map(k=>events.get(k));
+          if (others.length) index.set(key,{link,others,title:titles.get(key)});
+        }
+      }
+      return index;
+    }
+    function relatedLinks(c, index) {
+      function render(other) {
         const m = env.relatedModel(other);
         const source = m.outlets.join(" · ") || m.lead;
         const status = m.evidence ? window.MenaStoryCard.evidenceShort(m.evidence,m.reports).text : "Verification unavailable";
         const href = window.MenaStoryCard.link(m.href || m.url);
         const link = href ? `<a href="${esc(href)}" data-wire-url="${esc(m.url)}">${esc(m.title)}</a>` : esc(m.title);
         return `<div>${link}<small>${esc(source)} · <time datetime="${esc(m.time)}" title="${esc(m.time)}">${esc(window.MenaStoryCard.fmtAge(m.time))}</time> · ${esc(status)}</small></div>`;
-      });
-      return `<details class="related-reports"><summary>${links.length} related ${links.length === 1 ? "story" : "stories"}</summary>${links.join("")}</details>`;
+      }
+      const match = index.get(c.lead.eventKey);
+      const incident = match?.title === c.lead.title ? match : null;
+      let html = "";
+      if (incident) {
+        const {link,others} = incident;
+        const label = link.kind==="matched" ? "Same incident" : "Possible match";
+        html = `<details class="related-reports sc-incident" data-match="${link.kind}">
+          <summary>${label} · Compare ${others.length+1} headlines</summary>
+          <small>${esc(link.reason)}${link.ai===true ? " · AI-assisted" : ""} · Evidence counted separately</small>
+          ${others.map(render).join("")}</details>`;
+      }
+      const links = (c.related || []).filter(other=>!incident?.link.keys.includes(other.lead.eventKey));
+      if (links.length) html += `<details class="related-reports"><summary>${links.length} related ${links.length === 1 ? "story" : "stories"}</summary>${links.map(render).join("")}</details>`;
+      return html;
     }
 
     function paint({ reset = false } = {}) {
@@ -275,7 +316,8 @@
         model.signalOn ? "Priority stories grouped by theme" :
         "All matching stories";
       if ($("newsModeNote").textContent !== note) $("newsModeNote").textContent = note;
-      const card = (c, variant) => env.card(c, variant, {detail: relatedLinks(c)});
+      const incidents = incidentIndex();
+      const card = (c, variant) => env.card(c, variant, {detail: relatedLinks(c, incidents)});
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
       const { cl, shown, groups, leadRows } = model;

@@ -19,11 +19,12 @@ try {
       key,eventId,title,last,first:last,items:[url],theatre:"hormuz",tag:"Shipping",aliases:["former-"+i]
     }));
     const reports = [...copies,{...copies[1],url:copies[1].url+"?utm_source=repeat"}];
+    const feed = {checkedAt:now,items:reports,events};
     await page.route("**/*", route => {
       const url = route.request().url();
       if (url.endsWith("/style.json")) return route.fulfill({json:{version:8,sources:{},layers:[{id:"base",type:"background"}]}});
       if (!url.startsWith(base) || fallback && url.includes("maplibre-gl.js")) return route.abort();
-      if (url.includes("data/feed.json")) return route.fulfill({json:{checkedAt:now,items:reports,events}});
+      if (url.includes("data/feed.json")) return route.fulfill({json:feed});
       if (url.includes("data/situation.json")) return route.fulfill({json:{events:[]}});
       return route.continue();
     });
@@ -75,6 +76,53 @@ try {
     assert.equal(await page.locator("#mapList > li").count(),2);
     assert.equal(await page.locator("#mapList .mi-title").filter({hasText:/shipping resumes/i}).count(),1);
     assert.equal(await page.locator("#mapList .mi-title").filter({hasText:/shipping suspended/i}).count(),1);
+    // Distinct wordings on one incident keep their own evidence. A possible
+    // link to the second report must not become a third report on this pin.
+    feed.items = [
+      "Cargo vessel struck in Strait of Hormuz",
+      "Hormuz tanker hit by projectile, maritime agency says",
+      "Second vessel reports smoke near Hormuz"
+    ].map((title,i)=>({...copies[i],title,eventId:undefined,url:"https://example.com/ship-"+i}));
+    feed.events = events.slice(0,3).map((e,i)=>({...e,title:feed.items[i].title,items:[feed.items[i].url]}));
+    feed.incidentLinks = [
+      {kind:"matched",keys:["current-0","current-1"],reason:"Same vessel and incident time",ai:false},
+      {kind:"possible",keys:["current-1","current-2"],reason:"Nearby reports, vessel unknown",ai:true}
+    ];
+    await page.goto(mapRoute+"durable-1");
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator("#mapActivity").getByText("2 news stories · 3 reports").waitFor({timeout:12000});
+    const linked = fallback ? panel.locator("li").filter({has:page.locator(".mp-match")}) : panel;
+    await linked.locator(".mp-match").waitFor();
+    assert.match(await linked.locator(".mp-match").innerText(), /Same vessel and incident time/);
+    assert.match(await linked.locator(".mp-possible").innerText(), /Possible link.*AI-assisted[\s\S]*Nearby reports, vessel unknown/);
+    const peer = linked.locator(".mp-possible a");
+    assert.equal(await peer.innerText(),feed.items[2].title);
+    const wireUrl = link => link.evaluate(a=>decodeURIComponent(a.hash.slice("#event/wire/".length)));
+    assert.equal(await wireUrl(peer),feed.items[2].url);
+    await linked.locator(".mp-reports summary").click();
+    assert.deepEqual(await linked.locator(".mp-wording").allTextContents(),feed.items.slice(0,2).map(r=>r.title));
+    assert.deepEqual(await linked.locator('.mp-reports a[target="_blank"]').evaluateAll(as=>as.map(a=>a.href)),
+      feed.items.slice(0,2).map(r=>r.url));
+    if (!fallback) {
+      await peer.click({timeout:4000});
+      await page.waitForURL("**/#event/wire/**");
+      await page.goBack();
+      await linked.locator(".mp-match").waitFor();
+      await page.keyboard.press("Escape");
+      await panel.waitFor({state:"detached"});
+      await page.goto(mapRoute+"former-2");
+      await panel.locator(".mp-possible").waitFor();
+      assert.equal(await panel.locator(".mp-reports").count(),0);
+      assert.equal(await wireUrl(panel.locator(".mp-possible a")),feed.items[1].url);
+    }
+    // An overlapping match cannot silently turn a pair into a chain.
+    feed.incidentLinks[1].kind = "matched";
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator("#mapActivity").getByText("2 news stories · 3 reports").waitFor({timeout:12000});
+    feed.coverage = {servedStale:true};
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator("#mapActivity").getByText("3 news stories · 3 reports").waitFor({timeout:12000});
+    assert.equal(await page.locator(".mp-link").count(),0);
     assert.deepEqual(errors,[]);
     await page.close();
     console.log("Passed",fallback?"reduced motion fallback":"interactive map");

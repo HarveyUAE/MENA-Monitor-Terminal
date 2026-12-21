@@ -6,6 +6,8 @@ import vm from "node:vm";
 
 const window={MenaWireClusters:createRequire(import.meta.url)("../wire-clusters.js")};
 vm.runInNewContext(readFileSync(new URL("../story-model.js",import.meta.url),"utf8"),{window});
+const document={readyState:"loading",addEventListener(){}};
+vm.runInNewContext(readFileSync(new URL("../events.js",import.meta.url),"utf8"),{window,document});
 const {distinct,references,alertMatch,create}=window.MenaStoryModel;
 const now=Date.now();
 const row=(i,title,age=1)=>({url:"https://example.org/"+i,t:new Date(now-age*36e5).toISOString(),
@@ -40,11 +42,23 @@ test("metric context requires an explicit matching link or named chokepoint",()=
 });
 
 test("News and TV retain each repeated headline as a separate reader link under one story",()=>{
-  const document={readyState:"loading",addEventListener(){}};
-  vm.runInNewContext(readFileSync(new URL("../events.js",import.meta.url),"utf8"),{window,document});
   const bundles=window.MenaEvents.relatedGroups(all,c=>c.items);
   assert.equal(bundles.length,3);
   assert.equal(bundles[0].first,copies[0]);
   assert.deepEqual(Array.from(bundles[0].related),copies.slice(1));
   assert.equal(window.MenaEvents.relatedGroups(all.map(c=>c.lead)).length,3);
+});
+
+test("matched paraphrases share one display and Ask slot without pooling evidence",()=>{
+  const a=group({...row(60,"Tanker seized off Sohar"),incidentKey:"incident:60"});
+  const b=group({...row(61,"Boarders take merchant vessel near Sohar"),incidentKey:"incident:60"});
+  const c=group(row(62,"Second vessel seized off Sohar"));
+  const cards=[a,b,c];
+  assert.deepEqual(Array.from(distinct(cards),x=>x.lead.eventKey),["60","62"]);
+  assert.deepEqual(Array.from(references(cards,()=>1,()=>true),x=>x.url),[a.lead.url,c.lead.url]);
+  const bundles=window.MenaEvents.relatedGroups(cards,x=>x.items);
+  assert.equal(bundles.length,2);
+  assert.equal(bundles[0].related[0],b);
+  assert.deepEqual(a.items,[a.lead]);
+  assert.equal(window.MenaEvents.relatedGroups([b,c],x=>x.items).length,2);
 });

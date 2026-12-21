@@ -79,10 +79,44 @@
     return TYPE_ORDER.filter((k) => counts.has(k)).map((k) => ({ type: k, name: TYPE_LABEL[k], count: counts.get(k) }));
   }
 
+  // Compare separate event groups without changing the evidence set. Resolve only
+  // explicit links to the current story, never a chain of possible matches.
+  function incidentStories(feed, sources, canonicalUrl, eligible = () => true) {
+    if (!feed || feed.curatedOnly || feed.coverage?.servedStale || !Array.isArray(feed.items)
+        || !Array.isArray(feed.incidentLinks) || !feed.incidentLinks.length) return [];
+    const urls = new Set(sources.map(s => canonicalUrl(s.url)).filter(Boolean));
+    const own = new Set(feed.items.filter(row => row?.eventKey && urls.has(canonicalUrl(row.url))).map(row => row.eventKey));
+    const links = new Map();
+    for (const group of feed.incidentLinks) {
+      if (!["matched","possible"].includes(group?.kind) || typeof group.reason !== "string" || !group.reason.trim()
+          || !Array.isArray(group.keys) || !group.keys.some(key => own.has(key))) continue;
+      for (const key of group.keys) {
+        if (typeof key !== "string" || !key || own.has(key) || links.get(key)?.kind === "matched") continue;
+        links.set(key, group);
+      }
+    }
+    if (!links.size) return [];
+    // Use exactly the lead assessed by scripts/incident_links.py. Unranked
+    // keys use their first published row. Never substitute another report.
+    const titles = new Map((feed.events || []).map(event => [event.key,event.title]));
+    const results = [];
+    for (const lead of feed.items) {
+      const key = lead?.eventKey;
+      if (!links.has(key) || (titles.has(key) && titles.get(key) !== lead.title)) continue;
+      const {kind,reason,ai} = links.get(key);
+      links.delete(key);
+      const url = canonicalUrl(lead.url);
+      if (!url || urls.has(url) || !lead.title || !lead.source || !Number.isFinite(stamp(lead.t)) || !eligible(lead)) continue;
+      urls.add(url);
+      results.push({lead, kind, reason, ai:ai===true});
+    }
+    return results.sort((a,b) => Number(a.kind==="possible") - Number(b.kind==="possible") || stamp(b.lead.t) - stamp(a.lead.t));
+  }
+
   // Related is a reading path only. Keep reports and corroboration separate. Match the
   // entire visible feed by eventKey because event.items can stop after twenty reports.
-  function relatedStories(feed, sources, canonicalUrl) {
-    if (!feed || feed.curatedOnly || !Array.isArray(feed.events) || !Array.isArray(feed.items)) return [];
+  function relatedStories(feed, sources, canonicalUrl, exclude = new Set()) {
+    if (!feed || feed.curatedOnly || feed.coverage?.servedStale || !Array.isArray(feed.events) || !Array.isArray(feed.items)) return [];
     const urls = new Set(sources.map(s => canonicalUrl(s.url)).filter(Boolean));
     const own = new Set(), leads = new Map();
     const titles = new Map(feed.events.map(e => [e.key, e.title]));
@@ -97,7 +131,7 @@
     const candidates = [];
     for (const event of feed.events) {
       const lead = leads.get(event.key);
-      if (!lead || own.has(event.key) || !canonicalUrl(lead.url)) continue;
+      if (!lead || own.has(event.key) || exclude.has(event.key) || !canonicalUrl(lead.url)) continue;
       const shared = (event.entities || []).filter(tag => tag && tags.has(tag));
       const topic = linked.has(event.key);
       if (!topic && !shared.length) continue;
@@ -450,5 +484,5 @@
     });
   }
 
-  return { milestones, relatedStories, supportedNote, activity, activityHtml, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });
