@@ -16,6 +16,7 @@
   const SLOT_LABEL = { "regional-en": "Regional (English)", "gulf-ar": "Gulf (Arabic)", markets: "Markets", intl: "International" };
   const SLOT_ORDER = ["regional-en", "gulf-ar", "markets", "intl"];
   const DEFAULT_SLOTS = ["Al Jazeera English", "CNBC Arabia", "Bloomberg TV", "Asharq Bloomberg"];
+  const QUICK_LABEL = { "Al Jazeera English": "Al Jazeera", "Al Jazeera Arabic": "Al Jazeera Ar.", "Bloomberg TV": "Bloomberg", "Asharq Bloomberg": "Asharq", "i24NEWS English": "i24NEWS" };
   // Channels removed or renamed in the catalogue. Saved walls are rewritten through this map (keep in step with index.html).
   const TV_RENAMED = { "France 24 English": "Asharq Bloomberg", "Al Arabiya": "CNBC Arabia", "Asharq News": "Asharq Bloomberg" };
   const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
@@ -200,7 +201,7 @@
       return;
     }
     const mode = st.mode === "direct" && canHls(name) ? "direct stream" : "YouTube";
-    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play ${esc(name)} muted via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
+    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play muted: ${esc(name)} via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
   }
   function startStage(box, name, onFail) {
     const c = info(name);
@@ -284,7 +285,11 @@
     $("tvCardTitle").textContent = n ? `Live TV: ${n}` : "Live TV";
     if (!c) { m.innerHTML = `<p class="empty">Live TV channel data is not available right now.</p>`; return; }
     const alts = altsFor(n);
+    // One-click switching between the scope's channels and the default wall, as on other live dashboards; the
+    // select below still lists every channel.
+    const quick = [...new Set([...(SCOPES[st.scope] || SCOPES.all).channels, ...DEFAULT_SLOTS])].filter((q) => info(q)).slice(0, 5);
     m.innerHTML = `
+      <div class="tv-row tv-quick" role="group" aria-label="Switch channel">${quick.map((q) => `<button class="btn sm" type="button" data-tv-pick="${esc(q)}" aria-pressed="${q === n}">${esc(QUICK_LABEL[q] || q)}</button>`).join("")}</div>
       <div class="tv-row">${ownership(n)}${checkedChip(n)}${c.liveTitle && canEmbed(n) ? `<span class="tv-title" title="${esc(c.liveTitle)}">${esc(c.liveTitle)}</span>` : ""}</div>
       <p class="tv-persp">${esc(c.perspective || "")}</p>
       <div class="tv-row tv-controls">

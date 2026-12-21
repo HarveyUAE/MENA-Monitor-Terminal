@@ -1,0 +1,76 @@
+/* Today, terminal density. Loaded last, so these rules settle the landing page's lower half: scenarios beside
+   Live TV and the Gulf market monitor, tighter panel heads, and no blank space under short lists. */
+
+/* Lower panel heads match the first row: one line, 32px. */
+html.term .view[data-view="overview"] :is(.today-hero, .today-utility, .today-split, .today-pair) .today-section-head {
+  min-height: 32px; padding: 3px 10px; gap: 8px;
+}
+html.term .view[data-view="overview"] .today-section-head > span { font: 400 12px/1.3 var(--font-reading); }
+
+/* More developments: the lead story reads as a headline, not a poster. */
+html.term #mainc .today-briefing .today-story-lead h3 { font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+
+/* Short lists size their card; no reserved blank rows. */
+html.term .today-utility, html.term .today-utility > .card { min-block-size: 0; }
+html.term .today-utility { align-items: stretch; }
+
+/* Scenarios beside a side column (Live TV, then Gulf markets). */
+.today-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--desk-gap, 8px); margin-block-end: var(--desk-gap, 8px); }
+.today-split > .card, .today-side > .card { margin: 0; min-width: 0; }
+.today-side { display: flex; flex-direction: column; gap: var(--desk-gap, 8px); min-width: 0; }
+@media (min-width: 1100px) {
+  .today-split { grid-template-columns: minmax(0, 1fr) clamp(330px, 30vw, 480px); align-items: start; }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .today-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+/* On phones the market monitor comes before the player. */
+@media (max-width: 760px) { .today-side .today-mkt { order: -1; } }
+
+/* Impact table: a disclosure, open on wider screens and folded on phones. */
+.today-impact > summary { cursor: pointer; padding-block: 4px; list-style-position: inside; }
+.today-impact:not([open]) { padding-block-end: 6px; }
+
+/* Live TV, compact: player, one-click channel row, ownership. Perspective notes and playback options stay on the TV wall. */
+html.term .today-tv { padding: 0; }
+html.term .today-tv .ch { min-height: 32px; padding: 3px 10px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+html.term .today-tv .ch h2 { font: 600 14px/1.3 var(--font-reading); display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.term .today-tv .ch h2::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--bad, #e5484d); box-shadow: 0 0 0 0 color-mix(in srgb, var(--bad, #e5484d) 60%, transparent); animation: tv-live 2s ease-out infinite; }
+@keyframes tv-live { 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { html.term .today-tv .ch h2::before { animation: none; } }
+html.term .today-tv .tv-body { padding: 6px 8px 8px; gap: 5px; }
+html.term .today-tv :is(.tv-persp, .tv-title, .tv-scope) { display: none; }
+html.term .today-tv .tv-meta > .tv-controls:last-child { display: none; }
+html.term .today-tv .tv-quick { gap: 4px; }
+html.term .today-tv .tv-quick .btn.sm { min-height: 24px; padding: 1px 7px; font-size: 12px; }
+html.term .today-tv .tv-quick .btn[aria-pressed="true"] { background: var(--data); border-color: var(--data); color: var(--onData, #06262b); }
+html.term .today-tv .tv-row { gap: 4px 6px; font-size: 12px; }
+
+/* Gulf markets: a dense quote table. */
+html.term .today-mkt table.today-idx { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+html.term .today-mkt .today-idx :is(th, td) { padding: 3px 10px; height: 24px; border-top: 1px solid var(--line); white-space: nowrap; }
+html.term .today-mkt .today-idx thead th { border-top: 0; font: 500 11px/1.2 var(--font-reading); color: var(--mute); text-align: left; }
+html.term .today-mkt .today-idx thead th.num, html.term .today-mkt .today-idx td.num { text-align: right; font-family: var(--font-data, var(--font-reading)); font-variant-numeric: tabular-nums; }
+html.term .today-mkt .today-idx tbody th { font-weight: 500; text-align: left; }
+html.term .today-mkt .today-idx .market-name { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; min-height: 24px; text-align: left; }
+html.term .today-mkt .today-idx .market-name:hover { color: var(--data); text-decoration: underline; }
+
+/* Chokepoints and country risk: every row visible, with its move since the last assessment. */
+html.term .today-rank #rankMini { max-height: none; overflow: visible; }
+html.term .today-rank #rankMini .rrow { grid-template-columns: 88px minmax(0, 1fr) 28px 34px; gap: 8px; padding: 1px 0; font-size: 12.5px; min-height: 24px; }
+html.term .today-rank #rankMini .rrow .b { height: 9px; }
+.rk-d { font: normal 500 11px/1 var(--font-data, var(--font-reading)); font-variant-numeric: tabular-nums; text-align: right; color: var(--mute); }
+.rk-d.up { color: var(--amber); }
+.rk-d.dn { color: var(--good, var(--data)); }
+.today-rank-note { margin: 0 0 2px; font: 400 11px/1.3 var(--font-reading); color: var(--mute); text-align: right; }
+.today-rank-note:empty { display: none; }
+
+/* Assessment dates on the lower panels: one slim line. */
+html.term .today-pair .desk-panel > .assessment-date, html.term .today-pair .today-rank > .assessment-date {
+  padding: 3px 10px; font-size: 12px; line-height: 1.4; margin-block-end: 4px;
+}
+html.term .today-impl > .assessment-date { margin: 6px 10px 0; }
+html.term .today-impl #soWhat { padding-block: 2px 6px; }
+html.term .today-impl #soWhat li { padding-block: 5px; }
+html.term .today-rank p.today-rank-note, html.term #todayRankNote { margin: 0 0 2px; font: 400 11px/1.3 var(--font-reading); color: var(--mute); text-align: right; }
+@media (max-width: 760px) { .today-impact > summary { min-height: 36px; display: flex; align-items: center; } }

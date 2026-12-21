@@ -34,7 +34,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#todayLead h3 a').first().waitFor();
     check(await page.locator('#gulf60 a[href="#wires"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
-    check(await page.locator('.today-questions, #todayMapKey').evaluateAll(els => els.length === 2 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key and regional shortcuts fit');
+    check(await page.locator('#todayMapKey').evaluateAll(els => els.length === 1 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key fits');
     if (mobile) {
       const tape = page.locator('#regionalTape');
       await page.click('#nextQuotes');
@@ -77,6 +77,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // P2
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
+    // Impact by scenario is open on wider screens and folded on phones, where one tap opens it.
+    check(await page.locator('#todayImpact').evaluate(d => d.open) === !mobile, `${name}: impact by scenario is ${mobile ? 'folded' : 'open'}`);
+    if (mobile) await page.locator('#todayImpact > summary').click();
     check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario shows on Today`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
