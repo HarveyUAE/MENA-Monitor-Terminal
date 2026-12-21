@@ -130,12 +130,15 @@
         const extra = i > RAIL_SHOWN && key !== state.theatre;
         const spark = key === "all" ? "" : MenaStoryCard.sparkline(daily[key], `${name}: reports per day, last 7 days`);
         const u = unread[key] || 0;
-        const dot = u ? `<i class="rail-unread" title="${u} unread ${u === 1 ? "story" : "stories"}"><span aria-hidden="true">${u}</span><span class="sr">${u} unread ${u === 1 ? "story" : "stories"}</span></i>` : "";
-        return `<button type="button" class="${extra ? "rail-extra" : ""}" data-region="${esc(key)}" aria-pressed="${key === state.theatre}"><span>${esc(name)}</span>${spark}${dot}<b>${n}</b></button>`;
+        const priority = `${u} unread Signal ${u === 1 ? "story" : "stories"}`;
+        const reports = `${n} ${n === 1 ? "report" : "reports"}`;
+        const dot = u ? `<i class="rail-unread" title="${priority}"><span aria-hidden="true">${u}</span><span class="sr">${priority}</span></i>` : "";
+        const hint = label => key === "all" ? `<small aria-hidden="true">${label}</small>` : "";
+        return `<button type="button" class="${extra ? "rail-extra" : ""}" data-region="${esc(key)}" aria-pressed="${key === state.theatre}"><span>${esc(name)}</span>${spark}${dot}${u ? hint("unread Signal") : ""}<b title="${reports}" aria-hidden="true">${n}</b><span class="sc-readsr">${reports}</span>${hint(n === 1 ? "report" : "reports")}</button>`;
       });
       const hidden = counts.filter(([key], i) => i > RAIL_SHOWN && key !== state.theatre).length;
       const more = hidden ? `<button type="button" class="rail-more" data-rail-more aria-expanded="${railOpen}">${railOpen ? "Fewer theatres" : `${hidden} more theatres`}</button>` : "";
-      const html = `<span>Theatres</span>${rows2.join("")}${more}`;
+      const html = `<span>Theatres<small>Unread Signal stories · Total reports</small></span>${rows2.join("")}${more}`;
       wireRegions.classList.toggle("open", railOpen);
       if (wireRegions.dataset.signature !== html + railOpen) {
         wireRegions.innerHTML = html;

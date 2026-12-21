@@ -362,3 +362,8 @@ html.term .news-bar #newsCount {font:13px/1.3 var(--font-reading);font-variant-n
   html.term #feed .sc {padding:7px 9px}
   html.term #feed .sc a.sc-read.sc-act-btn:not(.btn):not(.more) {border-color:transparent;padding-inline:4px}
 }
+
+/* The horizontal theatre list puts the count key in its first button. */
+#wireRegions small {font:400 12px/1.35 var(--font-reading); color:var(--mute); letter-spacing:0; text-transform:none}
+#wireRegions > span small {display:block; margin-top:2px}
+@media(min-width:1101px) { #wireRegions button small {display:none} }

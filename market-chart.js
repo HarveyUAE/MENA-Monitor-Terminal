@@ -3,6 +3,7 @@
 
   const DAY = 86400000;
   const PREWAR = "2026-02-27";
+  const MONTH_OFFSETS = {"30":1,"90":3,"365":12};
   const dates = value=>Date.parse(/^\d{4}-\d\d$/.test(value)?value+"-01":value);
   const iso = number=>new Date(number).toISOString().slice(0,10);
   const price = value=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:2}).format(value);
@@ -73,10 +74,18 @@
       const to=range==="event"?eventDay+7*DAY:range==="custom"?dates(document.getElementById("marketChartEnd").value):latest;
       const mark=current.mark;
       const markShown=mark&&scale==="value"&&mark.ts>=from&&(range==="event"||range==="custom"?mark.ts<=to:true)?mark:null;
+      // Use a common calendar window for monthly comparisons. A missing
+      // reference month cannot be replaced by the next available price.
+      const end=new Date(latest), months=MONTH_OFFSETS[range];
+      const monthStart=months?Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-months,1):null;
+      const monthKey=months?iso(monthStart).slice(0,7):null;
       return list.map(row=>{
         const prewar=range==="war"?baseline(row):null;
-        const points=row.points.filter(([date])=>dates(date)>=(prewar?dates(prewar[0]):from) && dates(date)<=to);
-        const base=prewar || (range==="war"?null:points[0]);
+        const monthlyPreset=row.monthly && monthKey!==null;
+        const start=prewar?dates(prewar[0]):monthlyPreset?monthStart:from;
+        const points=row.points.filter(([date])=>dates(date)>=start && dates(date)<=to);
+        let base=range==="war"?prewar:points[0];
+        if(monthlyPreset && base?.[0].slice(0,7)!==monthKey)base=null;
         const transformed=scale==="value"?points:base && base[1]>0 ? points.map(([day,value])=>
           [day,scale==="change"?(value/base[1]-1)*100:value/base[1]*100]):[];
         return {...row,base,shown:transformed,mark:markShown};
@@ -230,12 +239,13 @@
       document.getElementById("marketChartCsv").disabled=!some;
       document.getElementById("marketChartPng").disabled=!some;
       const legend=series.length>1?`<ul class="price-legend">${series.map((row,i)=>`<li><i style="--price-color:${colors[i]}"></i>${esc(row.name)}</li>`).join("")}</ul>`:"";
-      const basis=current.range==="war"||scale!=="value"?series.map(row=>row.base?
+      const showBase=current.range==="war"||scale!=="value"||(MONTH_OFFSETS[current.range]&&series.some(row=>row.monthly));
+      const basis=showBase?series.map(row=>row.base?
         `${row.name}: ${moneyLabel(row.base[0],row.monthly)}`:`${row.name}: baseline unavailable`).join(" · "):"";
       body.innerHTML=legend+(current.view==="chart"?lineChart(series,unit):table(series,unit));
       if (current.view==="chart") bindHover();
       const lastObs=series.flatMap(row=>row.shown.map(([day])=>dates(day))).reduce((a,b)=>Math.max(a,b),-Infinity);
-      const lastNote=Number.isFinite(lastObs)?"Last observation "+formatDate(iso(lastObs))+". ":"";
+      const lastNote=Number.isFinite(lastObs)?"Last observation "+moneyLabel(iso(lastObs),series.every(row=>row.monthly))+". ":"";
       const markNote=series.some(row=>row.mark)?"Dashed point: "+(current.mark.label||"marked value")+" ("+formatDate(current.mark.date)+(current.mark.source?", "+current.mark.source:"")+"), not part of the published series. ":"";
       document.getElementById("marketChartBasis").textContent=lastNote+markNote+(basis?"Baseline · "+basis+". ":"")+
         (series.some(row=>row.sparse)?"Dashed lines connect selected observations.":"");
@@ -256,7 +266,7 @@
       const csvCell=value=>{let t=String(value??"");if(/^[=+\-@\t\r]/.test(t)&&!/^-?\d+(\.\d+)?$/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
       if (button.id==="marketChartCsv") {
         const lines=rows.flatMap(row=>row.shown.map(([day,value])=>
-          [day,row.name,scale==="value"?row.unit:scale,value.toFixed(4),row.source,row.url].map(csvCell).join(",")));
+          [row.monthly?day.slice(0,7):day,row.name,scale==="value"?row.unit:scale,value.toFixed(4),row.source,row.url].map(csvCell).join(",")));
         saveFile("mena-market-history.csv",new Blob(["date,series,unit,value,source,source_url\n"+lines.join("\n")+"\n"],{type:"text/csv"}));
         return;
       }
@@ -268,7 +278,7 @@
       document.querySelectorAll("#marketChartBody .mc-cross").forEach(g=>g.setAttribute("visibility","hidden"));
       const last=rows.flatMap(row=>row.shown.slice(-1)).sort(([a],[b])=>dates(b)-dates(a))[0];
       chartPng(document.getElementById("marketChartBody"),title,"Source: "+[...new Set(rows.map(row=>row.source))].join(" / "),
-        last?formatDate(last[0]):"").catch(()=>toast("Could not export the chart"));
+        last?moneyLabel(last[0],rows.every(row=>row.monthly)):"").catch(()=>toast("Could not export the chart"));
     });
 
     return {open};
