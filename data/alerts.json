@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-21T14:51:52Z",
+ "generated": "2026-12-21T15:00:56Z",
  "alerts": [
+  {
+   "key": "f36b6005c3",
+   "eventId": "f36b6005c3",
+   "title": "Yemen Conflict Escalates on Multiple Fronts as Houthi Attack Kills One in Saudi Arabia , Rights Group Reports 1,093 Violations in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T15:00:48Z",
+   "updated": "2026-12-21T15:00:48Z",
+   "url": "https://yemenonline.info/special-reports/14926"
+  },
+  {
+   "key": "856a2234ff",
+   "eventId": "856a2234ff",
+   "title": "Israel defense minister says Lebanon peacekeepers should shift to Syria border",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Naharnet"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Israel defense minister",
+    "independentCount": 3,
+    "label": "Attributed to Israel defense minister, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T13:02:24Z",
+   "updated": "2026-12-21T14:46:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOeGNwNHp2NG9sM0dtTXJPOFBlM01sZDY3TTNMbThGZ0N4alRXU2YzdC1yVTNSd052NE9UZG01azZrbWtWeE5ncElXSm8xaFoxSUJtOXQxVVdzNDJuRWtJbm9XSndKYkNncmg3V3BpS1hEbnBscG1DdmhjckpVaUt1ZU9Ed0VQRHJoVFdZbXY0WWMyZ0lWRTBOajlYdm1wWE9zeW5PeFFqYmtLdDM4MVNRUjl0VUdHZW8xdnVrWGNLNWY?oc=5"
+  },
   {
    "key": "22ec867c8d",
    "eventId": "919e0dcd37",
@@ -72,22 +137,23 @@
    "tag": "Conflict",
    "countries": [
     "IR",
-    "US"
+    "US",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
-     "Rudaw"
+     "Gulf News"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -155,38 +221,6 @@
    "first": "2026-12-21T13:36:47Z",
    "updated": "2026-12-21T14:26:59Z",
    "url": "https://en.mehrnews.com/news/250272/Iran-air-defense-shoots-down-yet-another-US-drone"
-  },
-  {
-   "key": "7ca1cfc379",
-   "eventId": "7ca1cfc379",
-   "title": "'I'm not getting out of the car': French FM clashes with Israeli officials over entry to Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "FR",
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T14:17:33Z",
-   "updated": "2026-12-21T14:17:33Z",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4tVXppR3JsX3FvRkNTS3BJU0ZNU29rWU1FV3p0dnE1cnJhVmxUd1ZUZ0ViQWpYVW9KQUM1TVJlS2kwV0ZzaFhQWm85Z0hNWmxud3dEVVpTQ0lscE9id25fSmJZZlNCMHVHYlNuWi1oSUt1bjdvTVVmRlZ4SQ?oc=5"
   },
   {
    "key": "161d64fa8c",
@@ -905,39 +939,6 @@
    "first": "2026-12-21T07:25:04Z",
    "updated": "2026-12-21T07:28:45Z",
    "url": "https://www.khaleejtimes.com/uae/12-dead-31-injured-in-sharjah-truck-bus-collision-on-emirates-road"
-  },
-  {
-   "key": "d4eba66b9b",
-   "eventId": "d4eba66b9b",
-   "title": "Two Tankers Hit Off Iraq, Houthi Strikes Target Saudi Energy Sites",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IQ",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T07:12:07Z",
-   "updated": "2026-12-21T07:12:07Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
   }
  ]
 }
