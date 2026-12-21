@@ -45,6 +45,8 @@
     }
     const valid = group.filter(row => row.eventKey === event.key && row.eventId === event.eventId
       && row.evidenceRevision === event.evidenceRevision && versions.get(row.sourceId) === row.sourceVersion && update(row)
+      && (update(row).kind==="reviewed-claim" || (!event.evidence?.partisanOnly
+        && !["partisan","state","social","osint"].includes(row.label)))
       && matchesDisplay(row));
     const seen = new Set();
     return valid.sort((a, b) => Number(update(b).kind==="reviewed-claim")-Number(update(a).kind==="reviewed-claim")

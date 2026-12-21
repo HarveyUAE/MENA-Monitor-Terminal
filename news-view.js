@@ -78,7 +78,7 @@
       const shown = headline && state.triage === "signal" ? "all" : state.triage;
       $("nTriage").querySelectorAll("[data-triage]").forEach(b => {
         b.setAttribute("aria-pressed", String(b.dataset.triage === shown));
-        if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Severity 3 and up, plus severity 2 carried by two or more outlets"; }
+        if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Severity 3 and up includes unverified claims. Severity 2 requires two independent reporting origins."; }
       });
       if ($("nctry").value !== state.country) $("nctry").value = state.country;
       const hours = $("nHours");

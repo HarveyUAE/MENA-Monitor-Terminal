@@ -78,9 +78,11 @@
       const outlets=[...new Set(c.items.map(E.outletName))];
       const coverage=window.MenaBriefings.wireHref(x.url);
       const eventKey=r?.eventId||E.cachedFeedEventId(x)||(coverage?E.canonicalWireUrl(x.url):"");
-      const ev=r?.evidence&&E.EVIDENCE_WORD[r.evidence.status]?{...r.evidence,tip:E.evidenceTip(r.evidence),independent:r.evidence.independentCount}:null;
+      const raw=r?.evidence || (c.items.every(y=>["state","partisan"].includes(y.label)) ? {status:"claimed",partisanOnly:true} : null);
+      const evidence=window.MenaStoryCard.normalizeEvidence(raw);
+      const ev=evidence&&E.EVIDENCE_WORD[evidence.status]?{...evidence,tip:E.evidenceTip(evidence),independent:evidence.independentCount}:null;
       let text=null;
-      if(summary){
+      if(summary&&!ev?.partisanOnly){
         const update=window.MenaNewsEvidence.visibleEventUpdate(c.items,E.feedEvent(x.eventKey),E.approvedNews,x);
         const approved=update&&E.approvedNews(update);
         if(approved){const cites=window.MenaNewsEvidence.citations(update).map(s=>s.publisher.replace(/\s*\(via Google News\)$/i,""));

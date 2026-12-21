@@ -20,6 +20,7 @@ from pathlib import Path
 
 from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json, now_utc, parse_time,
                        tidy, write_json)
+from digest_quality import independent_sources
 from fetch_feeds import THEATRES, held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +50,7 @@ MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
 METHOD = 2
 HISTORY_WINDOW = timedelta(days=120)
-WEAK_LABELS = {"partisan", "state"}
+WEAK_LABELS = {"partisan", "state", "social", "osint"}
 CHANNELS = {"energy", "shipping", "trade", "capital", "security"}
 GRADE_RANK = {"A": 0, "B": 1, "C": 2}
 
@@ -68,8 +69,9 @@ def strong(row):
 def evidence_ok(rows):
     if any(strong(row) for row in rows):
         return True
-    independent = {row["origin"].casefold() for row in rows if not is_weak(row)}
-    return len(independent) >= 2
+    candidates = [{"source": row["origin"], "title": row.get("title") or "", "summary": row.get("note")}
+                  for row in rows if not is_weak(row)]
+    return len({name.casefold() for name in independent_sources(candidates)}) >= 2
 
 
 def gather_evidence(feed, archive, situation, holds, now):

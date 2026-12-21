@@ -291,7 +291,7 @@ SECONDARY_AGGREGATORS = {"The Spectator Index"}
 
 def is_secondary_aggregator(row):
     src = (row.get("source") or "").replace(" (via Google News)", "")
-    return src in SECONDARY_AGGREGATORS or (
+    return row.get("label") in {"osint", "social"} or src in SECONDARY_AGGREGATORS or (
         row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(" (via Google News)")
     )
 
@@ -2087,7 +2087,8 @@ def rule_level(text):
 
 def severity_of(title, summary="", theatre="", label="", gr=""):
     """Rule-table severity 1-5 by consequence. The headline's main clause sets the level. Reactions (denials, vows,
-    warnings) are capped at 2, unconfirmed claims at 3, goods smuggling at 2, retrospective pieces at 3, and
+    warnings) are capped at 2, explicit CLAIM wording without casualties at 3, goods smuggling at 2,
+    retrospective pieces at 3, and
     commentary and think-tank pieces at 2. A strike on Gulf territory or Gulf energy assets is at least 4."""
     full = title or ""
     if sports_feature(full):
@@ -2610,6 +2611,12 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
                                            if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)])
         evidence = event["evidence"]
         evidence["independentCount"] = len(independent)
+        if evidence["partisanOnly"]:
+            labels = {m.get("label") for m in members}
+            evidence["sourceScope"] = ("State media only" if labels == {"state"} else
+                                       "Partisan media only" if labels == {"partisan"} else
+                                       "Partisan or state media only" if labels <= {"partisan", "state"} else
+                                       "No independent reporting")
         if not evidence["official"]:
             evidence["confirmers"] = independent[:2]
             if evidence["status"] == "confirmed" and (len(independent) < 2 or not eligible_leads

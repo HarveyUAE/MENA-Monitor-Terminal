@@ -34,7 +34,7 @@ class EvidenceLabel(unittest.TestCase):
         self.assertEqual(label({"status": "confirmed", "independentCount": 3}), "Confirmed by 3 newsrooms")
         self.assertEqual(label({"status": "confirmed", "official": True}), "Official record")
         self.assertEqual(label({"status": "attributed", "speaker": "Iran"}), "Attributed to Iran, not independently confirmed")
-        self.assertEqual(label({"status": "claimed", "partisanOnly": True}), "Partisan or state media only")
+        self.assertEqual(label({"status": "claimed", "partisanOnly": True}), "Unverified claim · Partisan or state media only")
         self.assertEqual(label({"status": "claimed"}), "Claim, not confirmed")
         self.assertEqual(label({"status": "reported", "independentCount": 1, "outlets": 1}), "Single source")
         self.assertEqual(label({"status": "reported", "independentCount": 1, "outlets": 4}), "Reported by 4 outlets, one origin")

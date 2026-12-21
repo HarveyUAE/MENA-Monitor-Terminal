@@ -20,6 +20,7 @@ test("events with no theatre and no keyword land in Unassigned, shown last", () 
 
 test("signal keeps severity 3 and up, severity 2 only with two outlets, and relay-only events need 3", () => {
   const two = ev("Iran parliament debates budget", "iran", 2);
+  two.items[0].source = "First outlet";
   two.items.push({ ...two.items[0], source: "Second outlet" });
   const kept = S.signal([
     ev("Minor opinion piece", "iran", 1),
@@ -76,4 +77,12 @@ test("Signal honours backend independence and excludes rolling teasers",()=>{
   copy.items.push({...copy.items[0],source:"Second outlet"});
   const live=ev("Live updates", "gulf", 4, {ranked:{digestEligible:false}});
   assert.equal(S.signal([live,copy]).length,0);
+});
+
+test("Signal keeps a serious unverified tanker warning but cannot promote reprints at level two", () => {
+  const warning = ev("Oil tanker catches fire after hitting mine in Strait of Hormuz: Iran", "hormuz", 4,
+    {label:"state",ranked:{severity:4,digestEligible:true,evidence:{partisanOnly:true,independentCount:0}}});
+  const copies = ev("Tanker update", "hormuz", 2);
+  copies.items = ["A","B"].map(source=>({...copies.items[0],source,reportingOrigin:"Reuters"}));
+  assert.deepEqual(S.signal([warning,copies]),[warning]);
 });

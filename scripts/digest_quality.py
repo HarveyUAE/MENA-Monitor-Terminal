@@ -126,7 +126,8 @@ def copy_signature(row):
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
     if not summary:
-        return frozenset()
+        # With headline-only feeds an identical headline supplies no new evidence.
+        return frozenset({tuple(words(title))}) if title.strip() else frozenset()
     head, lead = words(title), words(summary)[:60]
     existing = set(head)
     if sum(w not in existing for w in lead) < 12:
@@ -175,5 +176,6 @@ def retrospective_feature(title):
 
 
 def digest_eligible(row):
+    """Topical eligibility for Signal. Editorial summaries require separate approval."""
     title = row.get("title") or ""
     return row.get("label") != "analysis" and not LIVE.search(title) and not retrospective_feature(title)

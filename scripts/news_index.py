@@ -15,6 +15,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from digest_quality import independent_sources
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 VERSION = 1
@@ -94,10 +96,6 @@ def parse_time(value):
     return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
 
 
-def newsroom(row):
-    return row.get("reportingOrigin") or str(row.get("source") or "").replace(GN, "")
-
-
 def canonical(url):
     return re.split(r"[?#]", str(url or ""), maxsplit=1)[0]
 
@@ -111,13 +109,15 @@ def evidence_label(evidence):
     count = evidence.get("independentCount", evidence.get("newsrooms")) or 0
     if evidence.get("official") and status in {"confirmed", "attributed"}:
         return "Official record"
+    if evidence.get("partisanOnly"):
+        return "Unverified claim · " + (evidence.get("sourceScope") or "Partisan or state media only")
     if status == "confirmed":
-        return f"Confirmed by {count} newsrooms" if count >= 2 else "Confirmed"
+        return f"Confirmed by {count} newsrooms" if count >= 2 else "Reported, no independent confirmation"
     if status == "attributed":
         who = evidence.get("speaker")
         return f"Attributed to {who}, not independently confirmed" if who else "Attributed, not independently confirmed"
     if status == "claimed":
-        return "Partisan or state media only" if evidence.get("partisanOnly") else "Claim, not confirmed"
+        return "Claim, not confirmed"
     if status == "reported":
         if not count and "independentCount" in evidence:
             return "Reported, no independent confirmation"
@@ -145,13 +145,13 @@ def milestones(members):
 
     first: the earliest report. official: the first primary record. correction: a report that says it corrects or
     retracts. number-change: a stated figure that differs from the last stated one (delta says which). confirmation:
-    the first later report from a different newsroom that is not partisan or state media. Every other report is an update.
+    the second independent reporting origin. Every other report is an update.
     """
     ordered = sorted((m for m in members if m.get("url")), key=lambda m: str(m.get("t") or ""))
     marks = {}
     if not ordered:
         return marks
-    first = ordered[0]
+    eligible = []
     seen_counts, official_done, confirmed_done = {}, False, False
     for i, m in enumerate(ordered):
         kind, delta = "update", ""
@@ -159,7 +159,11 @@ def milestones(members):
         # Outlets quote different tolls at the same time, so only a figure above every earlier one is a change.
         changes = [f"{unit} {seen_counts[unit]} to {n}" for unit, n in counts.items() if unit in seen_counts and n > seen_counts[unit]]
         is_direct_agg = m.get("label") == "aggregator" and not str(m.get("source") or "").endswith(" (via Google News)")
-        other = i > 0 and newsroom(m) != newsroom(first) and m.get("label") not in {"partisan", "state"} and not is_direct_agg
+        other = False
+        if (not confirmed_done and not is_direct_agg
+                and m.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"}):
+            eligible.append(m)
+            other = len(independent_sources(eligible)) >= 2
         if i == 0:
             kind = "first"
         elif m.get("label") == "official" and not official_done:
@@ -180,6 +184,10 @@ def milestones(members):
 def milestone_timeline(event, members):
     """Event timeline, oldest first, with each entry's kind (and delta). Milestone reports are always kept."""
     marks = milestones(members)
+    evidence = event.get("evidence") or {}
+    if (evidence.get("status") != "confirmed" or evidence.get("partisanOnly")
+            or (evidence.get("independentCount", evidence.get("newsrooms")) or 0) < 2):
+        marks = {url: ("update", "") if mark[0] == "confirmation" else mark for url, mark in marks.items()}
     rows = {m["url"]: m for m in members if m.get("url")}
     have = {row.get("url"): row for row in event.get("timeline") or ()}
     keep = list(have)

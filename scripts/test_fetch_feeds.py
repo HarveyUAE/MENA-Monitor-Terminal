@@ -1433,3 +1433,52 @@ def test_north_africa_post_backup_checks_source_and_preserves_original():
         assert attempted == 1 and health[F.feed_key(backup)]["standby"]
         [row] = F.merge(recovered, relayed, later)
         assert row["url"] == original["link"] and row["source"] == name
+
+
+def test_hormuz_warning_is_not_automatically_editorial_or_assessment_evidence():
+    from news_evidence import scoped_updates
+    from theatre_levels import evidence_ok
+
+    title = "Oil tanker catches fire after hitting mine in Strait of Hormuz: Iran"
+    report = item(title, "Anadolu Agency", "https://example.org/tanker", label="state",
+                  grade="B2", tag="Shipping", theatre="hormuz")
+    event, = F.enrich([report], NOW)
+    assert event["digestEligible"] and event["severity"] == 4
+    evidence = event["evidence"]
+    assert evidence["status"] == "claimed" and evidence["independentCount"] == 0
+    assert evidence["sourceScope"] == "State media only"
+    assert not evidence_ok([report])
+    # Even a stale excerpt approval must not promote this warning.
+    report["approvedUpdate"] = {"kind": "publisher-excerpt", "text": title}
+    for tags in (None, {"Markets", "Energy", "Shipping"}):
+        assert not scoped_updates([report], [event], "", tags=tags)
+        independent = dict(report, label="regional")
+        assert not scoped_updates([independent], [event], "", tags=tags)
+        assert scoped_updates([independent], [dict(event, evidence={"status":"reported"})],
+                              "", tags=tags) == [independent]
+
+
+def test_repeated_headlines_and_social_leads_cannot_confirm_a_story():
+    title = "Oil tanker struck in Strait of Hormuz"
+    rows = [item(title, source, f"https://example.org/{i}", label=label, _ts=NOW, eventKey="same")
+            for i, (source, label) in enumerate([("One", "regional"), ("Two", "regional"),
+                                                ("Lead", "osint"), ("Post", "social")])]
+    rows[2]["title"] = "Unverified local footage of tanker fire"
+    rows[3]["title"] = "Video from the strait"
+    event, = F.build_events([{"identity": None, "members": rows}], NOW)
+    assert event["evidence"]["outlets"] == 4
+    assert event["evidence"]["independentCount"] == 1
+    assert event["evidence"]["status"] != "confirmed"
+    assert all(entry["kind"] != "confirmation" for entry in event["timeline"])
+
+
+def test_reprint_does_not_supply_second_origin_for_assessment_or_timeline():
+    from theatre_levels import evidence_ok
+    from news_index import milestones
+
+    rows = [item("Tanker struck off Oman", name, f"https://example.org/{i}",
+                 grade="C3", minutes=10-i, origin=name) for i, name in enumerate(["One", "Two", "Three"])]
+    rows[-1]["title"] = "Oman reports damage to vessel near Muscat"
+    assert not evidence_ok(rows[:2])
+    assert evidence_ok(rows)
+    assert [mark[0] for mark in milestones(rows).values()] == ["first", "update", "confirmation"]

@@ -455,7 +455,7 @@ html.term #feed .sc-row .sc-chip { flex:none }
 @media(max-width:800px) {
   #newsModeNote { display:none }
   .pulse-chart { display:none }
-  html.term #feed .sc { padding:10px 12px; row-gap:3px }
+  html.term #feed .sc { padding:8px 12px; row-gap:3px }
   html.term #feed .sc-lead:nth-child(2) { background:color-mix(in srgb,var(--data) 4%,var(--panel)) }
   html.term #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font:600 20px/1.16 "Source Serif 4",Georgia,serif; letter-spacing:-.01em }
   #panelReadout:not([hidden]) { grid-template-columns:1fr }
@@ -542,3 +542,7 @@ html.term #feed .sc-incident[data-match="possible"] { border-inline-start-color:
 html.term #feed .sc-incident summary { color:var(--data); font-weight:600 }
 html.term #feed .sc-incident[open] { padding-bottom:6px }
 html.term #feed .sc-incident > div { border:0; padding-inline:0 }
+
+/* Allow evidence and conditional severity to wrap in the narrow side column. */
+.sc .sc-side .sc-ev, .sc .sc-ev.ev-claimed, .sc .sc-sevtext { white-space: normal; overflow-wrap: anywhere; }
+.sc .sc-top { flex-wrap: wrap; }
