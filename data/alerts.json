@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T07:45:46Z",
+ "generated": "2026-12-21T07:51:03Z",
  "alerts": [
   {
    "key": "caa8ca1f5c",
@@ -66,9 +66,39 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
   },
   {
-   "key": "74e2edea67",
-   "eventId": "74e2edea67",
-   "title": "Saudi-led coalition says Houthi drone struck gas company in Red Sea city of Jeddah",
+   "key": "674863640d",
+   "eventId": "674863640d",
+   "title": "12 dead, 31 injured in Sharjah truck-bus collision on Emirates Road",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T07:25:04Z",
+   "updated": "2026-12-21T07:25:04Z",
+   "url": "https://www.khaleejtimes.com/uae/12-dead-31-injured-in-sharjah-truck-bus-collision-on-emirates-road"
+  },
+  {
+   "key": "301fa7d1bc",
+   "eventId": "301fa7d1bc",
+   "title": "Coalition Vows Response to Houthis Attack on Jazan Port",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -78,37 +108,36 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
+    "status": "confirmed",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
+     "Asharq Al-Awsat",
+     "Reuters"
     ],
-    "outlets": 9,
+    "outlets": 7,
     "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 9,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T09:00:57Z",
+   "first": "2026-12-20T13:57:20Z",
    "updated": "2026-12-21T07:16:17Z",
-   "url": "https://www.jpost.com/middle-east/article-918747"
+   "url": "https://english.aawsat.com/node/5355095"
   },
   {
    "key": "6e162a27e6",
    "eventId": "6e162a27e6",
    "title": "Two Tankers Hit Off Iraq, Houthi Strikes Target Saudi Energy Sites",
    "theatre": "hormuz",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
-    "IR",
     "SA",
     "YE",
+    "IR",
     "AE",
     "IN",
     "IQ"
@@ -116,53 +145,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Gulf News"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
+   "label": "GCC security",
    "first": "2026-12-20T17:49:13Z",
    "updated": "2026-12-21T07:12:07Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
-  },
-  {
-   "key": "c59da3d2a9",
-   "eventId": "c59da3d2a9",
-   "title": "3 Palestinians in Gaza killed in fresh Israeli attacks amid ceasefire violations",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T06:58:18Z",
-   "updated": "2026-12-21T06:58:18Z",
-   "url": "https://www.aa.com.tr/en/middle-east/3-palestinians-in-gaza-killed-5-injured-in-fresh-israeli-attacks-amid-ceasefire-violations/4165552"
   },
   {
    "key": "f56f2a87e4",
@@ -257,40 +257,6 @@
    "url": "https://english.aawsat.com/node/5355087"
   },
   {
-   "key": "7a2fbed59f",
-   "eventId": "7a2fbed59f",
-   "title": "Two killed at Hezbollah rally, Eisenkot seeks America's trust and power cut as Iranian general decries West",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "LB",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T05:50:37Z",
-   "updated": "2026-12-21T05:50:37Z",
-   "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/21/two-killed-at-hezbollah-rally-eisenkot-seeks-americas-trust-and-power-cut-as-iranian-general-decries-west/"
-  },
-  {
    "key": "b9b97e351c",
    "eventId": "b9b97e351c",
    "title": "Sudan army drones strike refugee camp and market in deadly Darfur attack",
@@ -363,17 +329,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The Jerusalem Post"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 1,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -622,6 +588,39 @@
    "first": "2026-12-21T02:30:02Z",
    "updated": "2026-12-21T02:30:02Z",
    "url": "https://www.iranintl.com/en/202612212278"
+  },
+  {
+   "key": "74e2edea67",
+   "eventId": "74e2edea67",
+   "title": "Saudi-led coalition says Houthi drone struck gas company in Red Sea city of Jeddah",
+   "theatre": "redsea",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 4,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T09:00:57Z",
+   "updated": "2026-12-21T02:25:07Z",
+   "url": "https://www.jpost.com/middle-east/article-918747"
   },
   {
    "key": "42ff7908ee",
