@@ -1426,7 +1426,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="story-summary.js?v=57678ff1"></script>
 <script src="wire-clusters.js?v=837f8285"></script>
 <script src="story-model.js?v=3a575d5b"></script>
-<script src="site-data.js?v=37ffeb15"></script>
+<script src="site-data.js?v=ba5001fe"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=3ec8e4f2"></script>
 <script src="story-links.js?v=c5c89482"></script>
@@ -3521,7 +3521,8 @@ function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(Strin
 const dubaiISO=(days=0)=>new Date(Date.now()+4*36e5+days*864e5).toISOString().slice(0,10);
 /* Today: the latest brief as a compact panel. Shown only while the brief is from today or yesterday (Dubai). */
 function renderTodayBrief(){const card=$("todayBrief"),body=$("todayBriefBody");if(!card||!body)return;
-  const b=allBriefs()[0];const fresh=b?.date&&b.date>=dubaiISO(-1)&&b.bottomLine;card.hidden=!fresh;if(!fresh)return;
+  // The reviewed-claims wire list is not a written brief, so it never takes this panel (News already carries it).
+  const b=allBriefs().find(x=>!x.wire);const fresh=b?.date&&b.date>=dubaiISO(-1)&&b.bottomLine;card.hidden=!fresh;if(!fresh)return;
   const t=$("todayBriefDate");t.textContent=b.date===dubaiISO()?"Today":fmtD(b.date);t.setAttribute("datetime",b.date);
   // The headline and judgments only: the facts behind them already lead the Gulf briefing above this panel.
   const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,3),src=arr(b.sources).length;

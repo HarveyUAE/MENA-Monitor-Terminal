@@ -101,7 +101,7 @@
         sources.push({t:ref.publisher+" · "+ref.title,url:ref.url,claimId:row.approvedUpdate.claimId});
         return idx;
       })}));
-      const brief={date,title:"Regional wire brief",generatedAt:from,bottomLine:"Source-attributed developments from the past 24 hours.",
+      const brief={date,title:"Regional wire brief",wire:true,generatedAt:from,bottomLine:"Source-attributed developments from the past 24 hours.",
         sections:[{h:"What changed",points}],sources};
       const rows=(D.cols.briefs||[]).filter(([id])=>id!==date);
       return {...D,cols:{...D.cols,briefs:[[date,brief],...rows]}};
