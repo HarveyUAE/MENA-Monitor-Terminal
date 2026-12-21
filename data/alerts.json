@@ -1,6 +1,34 @@
 {
- "generated": "2026-12-21T00:30:45Z",
+ "generated": "2026-12-21T00:45:53Z",
  "alerts": [
+  {
+   "key": "bcb748bf1f",
+   "eventId": "bcb748bf1f",
+   "title": "Syria’s Constitutional Court suspends Assad-era counterterrorism law",
+   "theatre": "syria",
+   "tag": "Politics",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T00:28:46Z",
+   "updated": "2026-12-21T00:28:46Z",
+   "url": "https://www.aa.com.tr/en/middle-east/syria-s-constitutional-court-suspends-assad-era-counterterrorism-law/4165463"
+  },
   {
    "key": "ad84b65302",
    "eventId": "ad84b65302",
@@ -32,7 +60,7 @@
   {
    "key": "3f034f2c24",
    "eventId": "3f034f2c24",
-   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
+   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -45,8 +73,8 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Wall Street Journal",
-     "Reuters"
+     "Gulf News",
+     "The Wall Street Journal"
     ],
     "outlets": 5,
     "origins": 1,
@@ -58,7 +86,7 @@
    "label": "Shipping and energy",
    "first": "2026-12-20T15:26:17Z",
    "updated": "2026-12-20T23:51:27Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
+   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
   },
   {
    "key": "3def6d3dff",
@@ -834,9 +862,9 @@
    "url": "https://www.hurriyetdailynews.com/turkish-captain-missing-after-drone-attacks-on-black-sea-vessels-230792"
   },
   {
-   "key": "d7a1325b62",
+   "key": "e70b0eb7b8",
    "eventId": "0d8b296058",
-   "title": "Israeli forces kill 11 as Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
+   "title": "Israel kills 11 including child as Hamas accuses Eisenkot of 'disregard' for Gaza truce",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -846,24 +874,24 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
+     "Khaleej Times",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 3,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T03:50:01Z",
+   "first": "2026-12-20T04:37:45Z",
    "updated": "2026-12-20T10:28:00Z",
-   "url": "https://gulfnews.com/world/mena/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-1.500789769"
+   "url": "https://www.khaleejtimes.com/world/mena/israel-kills-11-hamas-accuses-eisenkot-disregard-gaza-truce"
   },
   {
    "key": "b45c05ac88",
@@ -897,37 +925,6 @@
    "first": "2026-12-20T08:39:48Z",
    "updated": "2026-12-20T08:39:48Z",
    "url": "https://www.newarab.com/news/saudi-houthis-trade-strikes-israeli-forces-kill-11-gaza"
-  },
-  {
-   "key": "5d6ecfa4a6",
-   "eventId": "5d6ecfa4a6",
-   "title": "Saudi air defenses intercept Houthi missile and drone launched toward Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T08:23:54Z",
-   "updated": "2026-12-20T08:23:54Z",
-   "url": "https://saudigazette.com.sa/article/667094/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-and-drone-launched-toward-riyadh"
   }
  ]
 }
