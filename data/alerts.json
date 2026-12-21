@@ -1,6 +1,101 @@
 {
- "generated": "2026-12-21T14:30:50Z",
+ "generated": "2026-12-21T14:45:54Z",
  "alerts": [
+  {
+   "key": "22ec867c8d",
+   "eventId": "919e0dcd37",
+   "title": "Lebanon arrests former army chief, issues warrant for ex-PM over 2020 Beirut port blast",
+   "theatre": "lebanon",
+   "tag": "Shipping",
+   "countries": [
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 16,
+    "origins": 2,
+    "independentCount": 16,
+    "label": "Confirmed by 16 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T08:25:00Z",
+   "updated": "2026-12-21T14:45:56Z",
+   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
+  },
+  {
+   "key": "31721115ea",
+   "eventId": "31721115ea",
+   "title": "Iran Airs Images of IRGC Mine-Laying as U.S. Naval Blockade Continues",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Gulf News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T00:00:00Z",
+   "updated": "2026-12-21T14:39:20Z",
+   "url": "https://iranwire.com/en/news/161866-iran-airs-images-of-irgc-mine-laying-as-us-naval-blockade-continues/"
+  },
+  {
+   "key": "daf35042cf",
+   "eventId": "daf35042cf",
+   "title": "Syrian border guards seize 281 sheep headed for Lebanon, arrest 3",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "LB",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T14:34:40Z",
+   "updated": "2026-12-21T14:34:40Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUTQ3NXJfbjB5WTJwa2xxUDBlejUzMDhaWURFaGZ2Vnd5aUFUTGlUaV9IZVBNTVd2eDJQUzRFSldLV3FYdmtFMGRRWDlDWHJKTWxtSkNQbVNPakpXalVXRVhPcTN0OWhTc25RMEVGOXktcndJWlItLXBYWkNsS1BzT0I3bHhuQThiRUFhQWtNN0RvcTZoZmVjQlNHekcxT0JSX2xXRVdQTlFOcnYzakE?oc=5"
+  },
   {
    "key": "db59a0bb47",
    "eventId": "db59a0bb47",
@@ -63,37 +158,6 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4tVXppR3JsX3FvRkNTS3BJU0ZNU29rWU1FV3p0dnE1cnJhVmxUd1ZUZ0ViQWpYVW9KQUM1TVJlS2kwV0ZzaFhQWm85Z0hNWmxud3dEVVpTQ0lscE9id25fSmJZZlNCMHVHYlNuWi1oSUt1bjdvTVVmRlZ4SQ?oc=5"
   },
   {
-   "key": "22ec867c8d",
-   "eventId": "919e0dcd37",
-   "title": "Lebanon arrests former army chief, issues warrant for ex-PM over 2020 Beirut port blast",
-   "theatre": "lebanon",
-   "tag": "Shipping",
-   "countries": [
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Al Jazeera English"
-    ],
-    "outlets": 15,
-    "origins": 2,
-    "independentCount": 15,
-    "label": "Confirmed by 15 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T08:25:00Z",
-   "updated": "2026-12-21T14:10:56Z",
-   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
-  },
-  {
    "key": "6030e84ee1",
    "eventId": "6030e84ee1",
    "title": "Strait of Hormuz ship attacks reach new weekly record",
@@ -122,8 +186,8 @@
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4tb0VKSkxjc3JidW44SFR2NzV0Nkw5QlVieVl3Z3VuR2paOGY3TXNzdm1zRjVqa3BUZHZkYy1RQU40WDg3T001NmpQWVRIYmJFTi1xdUxjMzlKYzg?oc=5"
   },
   {
-   "key": "011360c91e",
-   "eventId": "011360c91e",
+   "key": "5b9043a8a6",
+   "eventId": "5b9043a8a6",
    "title": "Saudi Stock Market Closes Slightly Lower",
    "theatre": "gulf",
    "tag": "Markets",
@@ -132,22 +196,23 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "Investing.com"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-21T13:49:51Z",
+   "first": "2026-12-21T12:47:04Z",
    "updated": "2026-12-21T13:49:51Z",
    "url": "https://english.aawsat.com/node/5355250"
   },
@@ -280,68 +345,6 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-20/senate-passes-chip-export-controls-trump-to-host-new-israeli-pm"
   },
   {
-   "key": "31721115ea",
-   "eventId": "31721115ea",
-   "title": "IRGC says ‘multifaceted’ operation underway to break US naval blockade",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Gulf News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "IRGC",
-    "independentCount": 3,
-    "label": "Attributed to IRGC, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T00:00:00Z",
-   "updated": "2026-12-21T12:45:08Z",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPckpzSVZIcWhIWVZaRU8tOVhvc05tXzk1cUtrUVFhQVJ4V0RDT01HQmJIX0tGRzJkWDM5blV5Yjl4SldGRXMzQWhsOUhZQWI2WFBkZklJc0xpRlhlOWx2TlAtcHAtc2JCLTVYMkpFZWNBMEVsd2hNRG5wRG9QbnlXSVRqU0dzM3RYT0ZDV0tQb1drT0UtZmY0WE1JeXltWkFzRzJxYjJ6MlNVR0diN09KN005MkRfWWdLcHNpdFQtWQ?oc=5"
-  },
-  {
-   "key": "1442128360",
-   "eventId": "1442128360",
-   "title": "The Week in Charts: Tanker rates still far exceed pre-crisis levels as historic boom goes on | Red Sea attack lifts container futures",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Lloyd's List"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T12:42:18Z",
-   "updated": "2026-12-21T12:42:18Z",
-   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQbGl1WGhKMzY2Wndib3NnVTh1NWN5YXVfaE5oTEVRbk40Y2Ntcy1rUzlyZnpwczhpNjJBRE8zUUkzQV80WEt0UTRSS29YT2VlM2hRc0lJZm5aS3pfaFFjaTFzS3BlLVRZWkdVcnVYSE1FRzBfY2N0M0EtdmlfZzBhd3Fmc2lGZjltMGZXS3VYWnN4dTctYjVkMDlaUGt3NGRNNmhNUEh5Q1o4M1FrYmlnalU5SkN2VTByaVNvakQ4YW13RU9SWDNzWXk3WmJiczRpNnAwUEpGVVhqcFRMRnFvX3dnczd0clBPclhsMnR1VEFIejJGTWVkNk5LQUM?oc=5"
-  },
-  {
    "key": "41fc90809a",
    "eventId": "41fc90809a",
    "title": "UKMTO says tanker struck by projectile north of Oman's Sohar",
@@ -392,7 +395,7 @@
     "independentCount": 0,
     "label": "Partisan or state media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T12:32:49Z",
@@ -423,7 +426,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T12:31:39Z",
@@ -454,7 +457,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T12:30:45Z",
@@ -623,35 +626,6 @@
    "first": "2026-12-20T18:37:42Z",
    "updated": "2026-12-21T11:25:06Z",
    "url": "https://www.newarab.com/news/israeli-blockade-and-bitter-cold-kill-fourth-baby-gaza"
-  },
-  {
-   "key": "8d009496d4",
-   "eventId": "8d009496d4",
-   "title": "Iran Airs Images of IRGC Mine-Laying as U.S. Naval Blockade Continues",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T11:21:44Z",
-   "updated": "2026-12-21T11:21:44Z",
-   "url": "https://iranwire.com/en/news/161866-iran-airs-images-of-irgc-mine-laying-as-us-naval-blockade-continues/"
   },
   {
    "key": "ab7c0f5bf5",
@@ -840,37 +814,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
   },
   {
-   "key": "aba7cf473e",
-   "eventId": "aba7cf473e",
-   "title": "Baqaei: UAE faces greater international responsibility over admission of role in Iran attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T08:35:52Z",
-   "updated": "2026-12-21T08:35:52Z",
-   "url": "https://en.irna.ir/news/86355937/Baqaei-UAE-faces-greater-international-responsibility-over-admission"
-  },
-  {
    "key": "301fa7d1bc",
    "eventId": "301fa7d1bc",
    "title": "Coalition Vows Response to Houthi Attack on Jazan Port",
@@ -933,6 +876,70 @@
    "first": "2026-12-21T07:41:45Z",
    "updated": "2026-12-21T07:41:45Z",
    "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences"
+  },
+  {
+   "key": "674863640d",
+   "eventId": "674863640d",
+   "title": "12 dead, 31 injured in Sharjah truck-bus collision on Emirates Road",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T07:25:04Z",
+   "updated": "2026-12-21T07:28:45Z",
+   "url": "https://www.khaleejtimes.com/uae/12-dead-31-injured-in-sharjah-truck-bus-collision-on-emirates-road"
+  },
+  {
+   "key": "d4eba66b9b",
+   "eventId": "d4eba66b9b",
+   "title": "Two Tankers Hit Off Iraq, Houthi Strikes Target Saudi Energy Sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IQ",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T07:12:07Z",
+   "updated": "2026-12-21T07:12:07Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
   }
  ]
 }
