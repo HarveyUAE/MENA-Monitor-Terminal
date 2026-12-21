@@ -54,8 +54,6 @@ html.term .today-mkt .today-idx thead th.num, html.term .today-mkt .today-idx td
 html.term .today-mkt .today-idx tbody th { font-weight: 500; text-align: left; }
 html.term .today-mkt .today-idx .market-name { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; min-height: 24px; text-align: left; }
 html.term .today-mkt .today-idx .market-name:hover { color: var(--data); text-decoration: underline; }
-html.term .today-mkt .today-idx tr.lag :is(th, td) { color: var(--mute); }
-html.term .today-mkt .today-idx tr.lag td:last-child { color: var(--amber); }
 
 /* Chokepoints and country risk: every row visible, with its move since the last assessment. */
 html.term .today-rank #rankMini { max-height: none; overflow: visible; }
