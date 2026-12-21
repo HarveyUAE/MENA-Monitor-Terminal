@@ -1,52 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T06:54:20Z",
- "expiresAt": "2026-12-21T09:54:20Z",
+ "generatedAt": "2026-12-21T07:50:58Z",
+ "expiresAt": "2026-12-21T10:50:58Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Israel Issues Disarmament Ultimatum to Hamas Amid Regional Maneuvers",
+   "headline": "Gulf and Red Sea Security Risks Grow Amid Multi-Front Strikes",
    "what": {
-    "text": "Bloomberg reports Israel gave Hamas a three-month disarmament ultimatum, while Kurdistan24 notes Eisenkot sought to build trust ahead of a first meeting with Donald Trump.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "why": {
-    "text": "If Hamas rejects the disarmament terms, renewed military action could escalate regional friction and test emerging US-Israel alignment under the incoming administration.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Diplomatic movements, including Macron's planned visit to UN peacekeepers in Lebanon reported by Asharq Al-Awsat, will indicate whether international mediation materializes.",
+    "text": "Asharq Al-Awsat reported a coalition vowed to respond to a Houthi attack on Jazan Port, while OilPrice reported drones hit two oil tankers off Iraq.",
     "refs": [
      0,
      1
+    ]
+   },
+   "why": {
+    "text": "If coalition forces conduct retaliatory operations while attacks off Iraq intensify, regional security postures could face simultaneous strain across multiple maritime theaters.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "watch": {
+    "text": "Official announcements or operational releases from coalition military commands regarding response actions would test whether armed retaliations materialize.",
+    "refs": [
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Crude Climbs as Strait of Hormuz Vessel Incidents Intensify",
+   "what": {
+    "text": "Bloomberg reported oil climbed as Iran stepped up tanker attacks, while Kurdistan24 reported two vessels were struck by unknown projectiles in the Strait of Hormuz.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "why": {
+    "text": "If projectile strikes and tanker seizures continue, commercial maritime insurance premiums and crude freight rates could rise conditionally on elevated transit risks.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Shipping incident notices or formal statements from Iranian authorities defining maritime measures would indicate further disruption to Strait of Hormuz flows.",
+    "refs": [
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-21/israel-gives-hamas-three-months-to-disarm-or-face-action-video",
-   "title": "Israel Gives Hamas Three Months to Disarm or Face Action",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-21T06:25:45Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
+   "title": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-21T07:30:00Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5355086",
-   "title": "Macron to Visit French UN Peacekeepers in Lebanon, Sources Say",
+   "url": "https://english.aawsat.com/node/5355095",
+   "title": "Coalition Vows Response to Houthis Attack on Jazan Port",
    "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-21T06:19:57Z"
+   "publishedAt": "2026-12-21T07:16:17Z"
   },
   {
-   "url": "https://www.kurdistan24.net/en/story/961668/i-want-to-build-trust-eisenkots-message-to-trump-ahead-of-first-meeting",
-   "title": "'I Want to Build Trust': Eisenkot's Message to Trump Ahead of First Meeting",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video",
+   "title": "Oil Climbs as Iran Steps Up Tanker Attacks in Mideast",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-21T06:56:22Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86355681/Iran-s-measures-in-Strait-of-Hormuz-part-of-national-security",
+   "title": "Iran’s measures in Strait of Hormuz part of national security: Deputy FM",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-21T06:10:30Z"
+  },
+  {
+   "url": "https://www.kurdistan24.net/en/story/961656/two-vessels-struck-by-unknown-projectiles-in-strait-of-hormuz-fires-reported",
+   "title": "Two Vessels Struck by Unknown Projectiles in Strait of Hormuz, Fires Reported",
    "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-21T06:04:52Z"
+   "publishedAt": "2026-12-21T05:24:00Z"
   }
  ]
 }
