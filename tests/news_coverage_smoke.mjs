@@ -2,7 +2,7 @@
 // Time, theatre and topic must survive a round trip through the story reader.
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
-import {routeNewsFixtures} from "./lib/news_fixtures.mjs";
+import {routeNewsFixtures, fixtureText, NEWS_FIXTURE_NOW} from "./lib/news_fixtures.mjs";
 const base = new URL(process.argv[2]||"http://localhost:8765/");
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
@@ -11,6 +11,16 @@ try {
     const errors = [];
     page.on("pageerror",e=>errors.push(e.message));
     await routeNewsFixtures(page,base);
+    const feed = JSON.parse(fixtureText("feed.json"));
+    const items = [["ar","ارتفاع أسعار النفط في إيران"],["fa","تجارت دریایی در ایران"],["fr","Les négociations en Iran"],["tr","İran'da diplomasi"]]
+      .map(([lang,title])=>({lang,title,source:"Publisher "+lang,place:"Iran",t:NEWS_FIXTURE_NOW.toISOString(),url:"https://example.com/"+lang}));
+    feed.health = {...feed.health, blocked:{name:"Test publisher", status:"failed", error:"HTTPError 403",
+      fallback:{status:"ok",candidates:5}}};
+    feed.regional = {
+      items:[...items, {...items[0],url:"javascript:alert(1)"}, {...items[0],t:"2020-01-01"}, {...items[0],t:"2030-01-01"}],
+      health:[...items.map(({lang,source})=>({lang,source,status:"ok",count:1})),{lang:"ar",source:"Example feed",status:"failed"}]
+    };
+    await page.route("**/data/feed.json", r=>r.fulfill({json:feed}));
     await page.goto(new URL("#wires",base).href);
     await page.waitForSelector("#feed .sc");
     await page.click("#newsPulse");
@@ -23,8 +33,24 @@ try {
       assert.deepEqual(violations,[]);
     }
     await checkDialog();
+    await page.click('[data-coverage="languages"]');
+    await checkDialog();
+    assert.equal(await page.locator(".original-title").count(),4);
+    assert.match(await page.innerText("#coverageBody"),/5 checked · 1 failed/);
+    await page.selectOption("#coverageLanguage","ar");
+    await page.click(".original-health summary");
+    assert.match(await page.innerText("#coverageBody"),/Example feed/);
+    assert.equal(await page.locator(".original-title").count(),1);
+    const arabic = page.locator(".original-title");
+    assert.equal(await arabic.getAttribute("href"),items[0].url);
+    assert.equal(await arabic.getAttribute("lang"),"ar");
+    assert.equal(await arabic.evaluate(el=>getComputedStyle(el).direction),"rtl");
+    await checkDialog();
     await page.click('[data-coverage="sources"]');
     await checkDialog();
+    await page.fill("#coverageQuery","backup");
+    assert.match(await page.innerText("#coverageBody"),/Backup · 5 candidates · 0 on wire via Google News/);
+    assert.match(await page.innerText("#coverageBody"),/HTTP 403/);
     await page.fill("#coverageQuery","absent publisher 101");
     assert.match(await page.innerText("#coverageBody"),/No matching/);
     await page.keyboard.press("Escape");
@@ -48,15 +74,27 @@ try {
     await bar.click();
     assert.match(page.url(),/hours=(6|12)&start=/);
     assert.ok((await page.innerText("#newsCount")).includes("from "+count+" report"));
+    await page.click("#newsPulse");
+    await page.click('[data-coverage="languages"]');
+    await page.selectOption("#coverageLanguage","tr");
+    await page.click(".original-search");
+    assert.match(page.url(),/#wires\/wire\?triage=all&q=Iran$/);
+    assert.equal(await page.locator("#newsCoverage").isVisible(),false);
     if (width===1440) {
       const archive = [];
       await page.route("**/wire/search?*",r=>{
         archive.push(new URL(r.request().url()).searchParams.get("q"));
         return r.fulfill({json:{items:[]}});
       });
+      feed.coverage.servedStale = true;
       await page.goto(new URL("#wires?q=tanker",base).href);
       await page.reload();
       await page.waitForSelector("#feed .sc,#feed .empty");
+      await page.click("#newsPulse");
+      await page.click('[data-coverage="languages"]');
+      assert.match(await page.innerText("#coverageBody"),/unavailable/);
+      assert.equal(await page.locator(".original-title").count(),0);
+      await page.keyboard.press("Escape");
       assert.deepEqual(archive,[]);
       await page.click("#newsArchive");
       await page.locator("#archiveStatus").filter({hasText:"0 matching"}).waitFor();

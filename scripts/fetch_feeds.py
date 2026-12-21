@@ -124,7 +124,6 @@ FEEDS = [
     ("The Spectator Index", "https://bsky.app/profile/spectatorindexen.bsky.social/rss", "aggregator", "C3"),
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
-    ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
     ("GN", G + "site:lloydslist.com+when:2d", "aggregator", None),
     ("GN", G + "site:spglobal.com+(oil+OR+Hormuz+OR+OPEC+OR+LNG)+when:2d", "aggregator", None),
     ("GN", G + "site:mees.com+when:7d", "aggregator", None),
@@ -169,17 +168,25 @@ FEEDS = [
     ("GN", G + "site:zawya.com+(sukuk+OR+%22central+bank%22+OR+IPO+OR+Tadawul+OR+ADX+OR+DFM+OR+sanctions+OR+oil)+when:1d", "aggregator", None),
     ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
     ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
-    ("GN", G + "site:moroccoworldnews.com+when:2d", "aggregator", None),
     # --- Defence and analysis (slower, deeper) ---
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
     ("GN", G + "(site:crisisgroup.org+OR+site:mei.edu+OR+site:washingtoninstitute.org+OR+site:agsi.org+OR+site:carnegieendowment.org+OR+site:ecfr.eu+OR+site:chathamhouse.org+OR+site:atlanticcouncil.org)+(Iran+OR+Gulf+OR+Saudi+OR+UAE+OR+Yemen+OR+Iraq+OR+Syria+OR+Lebanon+OR+Israel+OR+Sudan+OR+Libya+OR+Egypt)+when:7d", "analysis", None),
 ]
-# Google News site: searches that only stand in for a direct feed. They run while the direct feed is failing, and
-# while it works the outlet's Google News copies are dropped, so readers land on the publisher's own link.
-GN_FALLBACK = {
-    G + "site:arabnews.com+when:1d": "Arab News",
-    G + "site:moroccoworldnews.com+when:2d": "Morocco World News",
+# Only query a mirror after checking its own publisher. Keep these routes
+# in the normal catalog so backoff, diagnostics and source limits apply.
+FALLBACK_HOSTS = {
+    "Arab News": "arabnews.com",
+    "Morocco World News": "moroccoworldnews.com",
+    "Arabian Business": "arabianbusiness.com",
+    "Enab Baladi": "english.enabbaladi.net",
+    "+972 Magazine": "972mag.com",
+    "News of Bahrain": "newsofbahrain.com",
+    "Offshore Energy": "offshore-energy.biz",
+    "The New Arab": "newarab.com",
 }
+GN_FALLBACK = {G + f"site:{host}+when:2d": name for name, host in FALLBACK_HOSTS.items()}
+FEEDS.extend(("GN", url, "analysis" if name == "+972 Magazine" else "aggregator", None)
+             for url, name in GN_FALLBACK.items())
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
 TRUSTED_OUTLETS = {
@@ -790,6 +797,8 @@ def parse(data):
                     d.setdefault("content", val)
             elif ct == "source":
                 d["src"] = (c.text or "").strip()
+                if c.get("url"):
+                    d["srcUrl"] = c.get("url").strip()
         has_publisher_title = bool(d.get("title"))
         if not has_publisher_title and d.get("desc"):
             lines = [plain(ln) for ln in re.split(r"[\r\n]+", d["desc"]) if plain(ln)]
@@ -937,10 +946,12 @@ def note_health(f, health, now, ok, error=""):
     health[k] = h
 
 
-def get(f, cache=None):
+def get(f, cache=None, *, retry_truncated=True):
     """Use a short-lived publisher validator. On 304 merge() rechecks the retained rows."""
     cache = cache if cache is not None else {}
     headers = {"User-Agent": UA, "Accept-Encoding": "gzip, deflate", "Accept-Language": "en-US,en;q=0.9"}
+    if not retry_truncated:
+        headers.update({"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     for header in ("ETag", "Last-Modified"):
         value = cache.get(header)
         if value and re.fullmatch(r"[ -~]{1,160}", value):
@@ -967,6 +978,12 @@ def get(f, cache=None):
         return f, entries, ""
     except Exception as e:
         cache.clear()
+        # The Khaleej Times section feeds intermittently stop inside an
+        # article. Request one complete copy without validators or compression.
+        # Never try to fill in missing XML or accept a partial article.
+        if (retry_truncated and f[0] == "Khaleej Times" and isinstance(e, ET.ParseError)
+                and str(e).startswith(("unclosed CDATA section", "unclosed token", "no element found"))):
+            return get(f, cache, retry_truncated=False)
         print("feed failed:", f[0], f[1][:60], repr(e)[:80], file=sys.stderr)
         return f, None, repr(e)
 
@@ -1048,6 +1065,34 @@ def publisher_entry(source, entry):
     return entry
 
 
+def verified_mirror(entry, publisher):
+    """A title credit alone is not proof that a Google result is the requested outlet."""
+    host = FALLBACK_HOSTS[publisher]
+    return (norm_src(entry.get("src")) == publisher
+            and (entry.get("srcUrl") or "").rstrip("/") in {f"https://{host}", f"https://www.{host}"}
+            and entry.get("link", "").startswith("https://news.google.com/rss/articles/"))
+
+
+def fallback_health(health):
+    """Show recovery attempts on the original row without clearing its failure or rest."""
+    by_name = {f[0]: health[feed_key(f)] for f in FEEDS
+               if f[0] in FALLBACK_HOSTS and feed_key(f) in health}
+    for feed in FEEDS:
+        name = GN_FALLBACK.get(feed[1])
+        if name not in by_name:
+            continue
+        direct = by_name[name]
+        direct.pop("fallback", None)
+        key = feed_key(feed)
+        row = health.setdefault(key, {"name": f"Google News backup for {name}"})
+        row["standby"] = direct_healthy(name, health)
+        if not row["standby"]:
+            direct["fallback"] = {"feed": key, "status": row.get("status", "unknown"),
+                                  "entries": row.get("entries", 0), "candidates": row.get("candidates", 0)}
+            if row.get("error"):
+                direct["fallback"]["error"] = row["error"]
+
+
 def fetch_batch(active, caches, direct, aggregator):
     """Isolate the shared provider and consume results in stable catalog order."""
     tasks = {feed: direct.submit(get, feed, caches[feed]) for feed in active if feed[0] != "GN"}
@@ -1067,13 +1112,14 @@ def fetch_batch(active, caches, direct, aggregator):
             break
     for feed in active:
         yield tasks[feed].result() if feed in tasks else (feed, None, "provider-deferred")
+    return failures >= 4
 
 
 def collect(now, health, background=None):
     """Read every feed. Explainers that leave the wire are added to `background` when a list is given."""
     items, reachable = [], 0
     direct_ok = set()
-    active = [f for f in FEEDS if wanted(f, health, now)]
+    active = [f for f in FEEDS if f[1] not in GN_FALLBACK and due(f, health, now)]
     deferred = 0
     with ThreadPoolExecutor(14) as direct, ThreadPoolExecutor(2) as aggregator:
         caches = {}
@@ -1081,7 +1127,20 @@ def collect(now, health, background=None):
             prior = (health.get(feed_key(feed)) or {}).get("validator") or {}
             at = to_utc(prior.get("at"))
             caches[feed] = dict(prior) if at and timedelta(0) <= now - at < timedelta(hours=1) else {}
-        for f, entries, error in fetch_batch(active, caches, direct, aggregator):
+
+        def results():
+            # Decide from this run, including a first failure or recovery. A
+            # provider outage must not cause another round of mirror requests.
+            unavailable = yield from fetch_batch(active, caches, direct, aggregator)
+            mirrors = [f for f in FEEDS if f[1] in GN_FALLBACK and wanted(f, health, now)]
+            active.extend(mirrors)
+            if unavailable:
+                yield from ((f, None, "provider-deferred") for f in mirrors)
+            else:
+                caches.update((f, {}) for f in mirrors)
+                yield from fetch_batch(mirrors, caches, direct, aggregator)
+
+        for f, entries, error in results():
             if error == "provider-deferred":
                 deferred += 1
                 stats = health.setdefault(feed_key(f), {})
@@ -1144,7 +1203,11 @@ def collect(now, health, background=None):
                     if title.endswith(" - " + raw_src):
                         title = title[: -len(raw_src) - 3]
                     src_base = norm_src(raw_src)
-                    if (BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS)
+                    publisher = GN_FALLBACK.get(url)
+                    if ((publisher and src_base != publisher)
+                            or (src_base in FALLBACK_HOSTS and not verified_mirror(it, src_base))
+                            or (src_base in {"+972 Magazine", "News of Bahrain"} and not publisher)
+                            or BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS)
                             or site_bundle_stray(url, src_base)):
                         excluded["publisher"] += 1
                         continue
@@ -1199,6 +1262,7 @@ def collect(now, health, background=None):
                                else "partial-undated" if invalid else "filtered" if not stats["candidates"] else "ok")
             if stats["status"] in {"all-undated", "partial-undated"}:
                 stats.pop("validator", None)
+    fallback_health(health)
     return prefer_direct(items, direct_ok), reachable, len(active) - deferred
 
 
@@ -2738,8 +2802,10 @@ def refresh_headlines():
     deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
     # Freshness and provider availability are independent. Report both and
     # keep the last successful collection clock for a usable partial build.
-    coverage_status["partialSources"] = usable < len(FEEDS)
-    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < len(FEEDS) * 4)
+    standby = sum(bool(h.get("standby")) for h in health.values())
+    expected = len(FEEDS) - standby
+    coverage_status["partialSources"] = usable < expected
+    coverage_status["providerDegraded"] = bool(deferred or usable * 5 < expected * 4)
     if healthy and coverage_status["providerDegraded"]:
         coverage_status["state"] = "partial"
     from news_evidence import SCHEMA, prepare, scoped_updates
@@ -2771,7 +2837,7 @@ def refresh_headlines():
         "updated": checked if not coverage_status["servedStale"] and items != old else previous.get("updated"),
         "checkedAt": checked,
         "lastSuccessfulCheck": checked if healthy else previous.get("lastSuccessfulCheck", previous.get("updated")),
-        "sources": {"usable": usable, "deferred": deferred, "unchanged": unchanged, "reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
+        "sources": {"usable": usable, "standby": standby, "deferred": deferred, "unchanged": unchanged, "reachable": reachable, "configured": len(FEEDS), "attempted": attempted,
                     "resting": [{"name": n, "until": u} for n, u in resting]},
         "curatedOnly": bool(holds),
         "heldTitleKeys": sorted(getattr(holds, "titles", ())),
@@ -2841,6 +2907,15 @@ def refresh_headlines():
                           held=bool(holds) or bool(feed.get("curatedOnly")) or reviews is None)
     except Exception as error:  # A missing summary never stops the wire.
         print(f"Story summaries unavailable: {type(error).__name__}", file=sys.stderr)
+    # Discovery only. Never pass original-language headlines to event ranking,
+    # alerts, model prompts or the digest freshness calculation. Do not carry
+    # this section forward from a previous edition when checks fail.
+    if healthy and not holds and reviews is not None:
+        try:
+            import regional_news
+            feed["regional"] = regional_news.collect(now, get, to_utc, canonical_url, blocked=blocked)
+        except Exception as error:
+            print(f"Regional headlines unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     try:
         # The slim story index the News tab reads first (data/news.json); feed.json stays for Status and fallback.

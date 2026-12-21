@@ -4,9 +4,21 @@
 
 **Stories** starts with five ranked developments where available. Use **All** to see lower-severity reporting, or **Wire** to sort by the latest matching report. A story still opens with the full set of evidence, even when only one report matched. The reader separates the lead article’s publication time from the latest report in the cluster. Use the arrows to move between stories and Escape to return to the list.
 
-**Coverage** opens the reporting timeline and a theatre-by-topic table for 6, 24 or 72 hours. The table covers the available wire, independent of the current filters. Each report counts once, under its story’s theatre and its own topic. Some reports have no classified topic. A count measures available coverage. An empty cell cannot establish that nothing happened. Select a time bar or table count to open that slice in Wire. Those links carry fixed start and end times in the URL. The underlying archive keeps rolling. The Published filter instead follows a rolling window.
+**Coverage & languages** opens the reporting timeline and a theatre-by-topic table for 6, 24 or 72 hours. The table covers the available wire, independent of the current filters. Each report counts once, under its story’s theatre and its own topic. Some reports have no classified topic. A count measures available coverage. An empty cell cannot establish that nothing happened. Select a time bar or table count to open that slice in Wire. Those links carry fixed start and end times in the URL. The underlying archive keeps rolling. The Published filter instead follows a rolling window.
 
 **Feed health** shows the scheduled check separately from the fast check. A feed can respond normally yet provide no qualifying articles. A publisher may have several feeds. Candidate counts precede duplicate removal and final selection. Check the date, recorded exclusions and source failures before interpreting a coverage gap. Searches in News run locally. **Search 7 days** explicitly sends the keywords to the Worker for a broader headline search.
+
+## Reading original reports
+
+**Languages** offers up to four dated reports per feed across twelve Arabic, French, Persian and Turkish feeds. Each headline links to the publisher. The collector checks the publisher host, an explicit geographic reference and a topic match. Place searches lead to English coverage and can surface unrelated developments. The filters can miss local idioms, secondary locations and updates without a geographic reference.
+
+The scheduled snapshot stores these reports in a separate `regional` section of `feed.json`. The section is absent during editorial holds, a failed review check or a stale edition. Original headlines do not feed automatic event matching, evidence counts, alerts or AI prompts. Any translated claim for the English wire still requires the existing review process.
+
+## When a publisher fails
+
+The scheduled collector checks direct feeds first. A failed or unusable feed can activate a publisher-specific Google News search in the same cycle. The eight supported outlets are Arab News, Arabian Business, Morocco World News, Enab Baladi, +972 Magazine, News of Bahrain, Offshore Energy and The New Arab. Each match requires the publisher name, its declared HTTPS domain and a Google News article URL. Publisher backoff and the shared provider circuit breaker still apply.
+
+Feed health keeps the direct error visible. Search for **backup** to compare available candidates with how many reports from the outlet reached the wire through Google News, including open search. A healthy direct feed returns its backup to standby. Khaleej Times gets one fresh request after a truncated XML response. If that fails, the feed stays marked as failed.
 
 ## Findings and measurements
 
