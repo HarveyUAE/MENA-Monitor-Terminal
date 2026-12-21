@@ -7,7 +7,8 @@ const base = new URL(process.argv[2] || "http://localhost:8765/");
 const fixture = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 const desk = fixture("desk");
 const legacyFeed = {...fixture("feed"), newsEvidenceSchema:1};
-const brief = fixture("ai-brief");
+// This exercises a completed draft, even when the published file is a source-only fallback.
+const brief = {...fixture("ai-brief"), model:"fixture-model"};
 // Simulate the desk archive as of the original draft, before the next edition.
 desk.cols.briefs=desk.cols.briefs.filter(([date])=>date<=brief.brief.date);
 const scenarios = Object.fromEntries(desk.cols.scenarios);

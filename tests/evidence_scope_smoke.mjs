@@ -64,8 +64,13 @@ try {
   await page.goto(new URL("#brief",base).href);
   await page.getByRole("heading",{name:"Regional wire brief",exact:true}).waitFor();
   assert((await page.locator("#bBody").textContent()).includes(exact));
-  keepDay=true;
+  assert.equal(await page.textContent("#bTag"),"Wire brief");
+  assert.doesNotMatch(await page.textContent("#bReview"),/\bAI\b/);
   await page.goto(new URL("#overview",base).href);
+  await page.locator("#todayBrief").waitFor();
+  assert.equal(await page.textContent("#todayBriefKind"),"Wire brief");
+  assert.equal(await page.getAttribute("#todayBriefLink","href"),"#brief/"+stamp.slice(0,10));
+  keepDay=true;
   await page.goto(new URL("#brief",base).href);
   await page.reload();
   // A full brief for the day stands over the reviewed-claims list.
