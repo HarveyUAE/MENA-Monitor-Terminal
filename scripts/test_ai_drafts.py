@@ -361,3 +361,47 @@ def test_citation_marks_in_text_are_stripped_and_used_as_refs():
                                                                         for _ in range(3)]}]}
     brief = valid_brief(raw, sources)
     assert brief["sections"][0]["points"][0] == {"t": "Drones hit two tankers off Basra.", "s": [0]}
+
+
+def test_repeated_points_are_dropped_across_sections():
+    sections = [
+        {"h": "What changed since yesterday", "points": [
+            {"t": "Unknown projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires on board both vessels.", "s": [0, 1, 2, 3]}]},
+        {"h": "Iran and the Gulf", "points": [
+            {"t": "CENTCOM and US naval forces turned back 174 ships as the USS Levin patrolled the Arabian Sea.", "s": [13, 14]}]},
+        {"h": "Shipping and energy", "points": [
+            {"t": "A bulk carrier and an oil tanker caught fire after being struck by unknown projectiles within the Strait of Hormuz.", "s": [0, 1, 2, 3]},
+            {"t": "Crude oil prices gained ground with Brent reaching $90.53 per barrel as attacks heightened supply risks.", "s": [15, 16]}]},
+        {"h": "Markets and investment implications", "points": [
+            {"t": "Brent crude rose to $90.53 per barrel as Middle East maritime attacks stoked supply uncertainty.", "s": [15, 16]},
+            {"t": "Tanker strikes off Iraq and in the Strait of Hormuz led to the redirection of 174 vessels.", "s": [13, 19]}]},
+        {"h": "Levant", "points": [
+            {"t": "Gunfire erupted following a Hezbollah rally in Beirut, leaving casualties.", "s": [17, 18]}]},
+    ]
+    kept = ai_drafts.drop_repeats(sections)
+    assert [s["h"] for s in kept] == ["What changed since yesterday", "Iran and the Gulf", "Shipping and energy", "Levant"]
+    assert [p["t"][:5] for p in kept[2]["points"]] == ["Crude"]
+
+
+def test_distinct_points_and_detail_under_the_bottom_line_are_kept():
+    sections = [{"h": "A", "points": [
+        {"t": "Iran announced a nationwide shutdown to conserve fuel amid power cuts.", "s": [11, 12]},
+        {"t": "Gunfire erupted following a Hezbollah rally in Beirut, leaving casualties.", "s": [17, 18, 12]}]},
+        {"h": "B", "points": [{"t": "Unknown projectiles struck a bulk carrier and a tanker in the Strait of Hormuz, causing fires.", "s": [0]}]}]
+    bottom = ai_drafts.sentences("Projectiles and drones struck commercial vessels in the Strait of Hormuz and off Basra. Insurance costs may rise.")
+    assert ai_drafts.drop_repeats(sections, bottom) == sections
+
+
+def test_summary_paragraph_keeps_each_fact_once():
+    text = ("Unknown projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires on board both vessels. "
+            "Iran is investigating a vehicle explosion near Tehran. "
+            "A bulk carrier and an oil tanker caught fire after being struck by unknown projectiles within the Strait of Hormuz.")
+    assert ai_drafts.unique_sentences(text) == " ".join(ai_drafts.sentences(text)[:2])
+
+
+def test_a_judgment_mixing_two_scenario_sets_is_dropped():
+    iran, redsea = {46, 38, 16}, {48, 40, 12}
+    mixed = "US-Iran armed stalemate remains at a roughly even chance (46%), but renewed maritime strikes make contained attrition likely (48%)."
+    assert ai_drafts.mixes_scenario_sets(mixed, [iran, redsea])
+    assert not ai_drafts.mixes_scenario_sets("Stalemate (46%) is likelier than full-scale war (38%).", [iran, redsea])
+    assert not ai_drafts.mixes_scenario_sets("Stalemate is the likeliest case (46%).", [iran, redsea])

@@ -24,7 +24,9 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 DUBAI = timezone(timedelta(hours=4))
 FROM_HOUR = 9           # Dubai time; the desk brief and its sync normally land by about 07:40
 MAX_AGE = timedelta(hours=18)
-NOTE = "Automated draft by an open model from public reporting, published because the desk brief for this day did not arrive. Check the linked sources."
+NOTE = "AI daily brief: written by an AI model from public reporting. No one reviewed it before it went up. Check the linked sources."
+TITLE = "AI daily brief"
+OLD_TITLES = (None, "", "Daily brief", "Daily brief (automated draft)")
 
 
 def parse_time(value):
@@ -33,6 +35,27 @@ def parse_time(value):
     except ValueError:
         return None
     return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
+def scenario_odds(desk):
+    """The probabilities of each scenario set on the desk, one set per theatre."""
+    sets = []
+    for row in ((desk.get("cols") or {}).get("scenarios") or []) if isinstance(desk, dict) else []:
+        if isinstance(row, list) and len(row) > 1 and isinstance(row[1], dict):
+            probs = {c.get("prob") for c in row[1].get("cases") or [] if isinstance(c, dict)
+                     and isinstance(c.get("prob"), (int, float))}
+            if probs:
+                sets.append(probs)
+    return sets
+
+
+def tidy(edition, prob_sets=()):
+    """Remove repeated points and sentences, and set the label and note of an automated edition."""
+    from ai_drafts import without_repeats
+    out = {**without_repeats(edition, prob_sets), "automatedNote": NOTE}
+    if out.get("title") in OLD_TITLES:
+        out["title"] = TITLE
+    return out
 
 
 def fill(desk, ai, now, holds=frozenset(), mentions_held=None):
@@ -50,19 +73,28 @@ def fill(desk, ai, now, holds=frozenset(), mentions_held=None):
     if any(not (len(row) > 1 and isinstance(row[1], dict) and row[1].get("automatedNote")) for row in today_rows):
         return None
     earlier = parse_time(today_rows[0][1].get("generatedAt")) if today_rows else None
+    # An automated edition published before the repetition check or the new label is tidied in place.
+    if today_rows:
+        tidied = tidy(today_rows[0][1], scenario_odds(desk))
+        if tidied != today_rows[0][1]:
+            today_rows[0][1].clear()
+            today_rows[0][1].update(tidied)
+            changed = day
+        else:
+            changed = None
+    else:
+        changed = None
     brief = ai.get("brief") if isinstance(ai, dict) else None
     made = parse_time(ai.get("generatedAt")) if isinstance(ai, dict) else None
     if (not isinstance(brief, dict) or ai.get("version") != 2 or not ai.get("model") or brief.get("date") != day
             or not brief.get("bottomLine") or not isinstance(brief.get("sections"), list) or not made
             or not timedelta(0) <= now - made <= MAX_AGE):
-        return None
+        return changed
     if earlier and made <= earlier:
-        return None
+        return changed
     if holds and mentions_held and mentions_held(brief, holds):
-        return None
-    edition = {**brief, "aiModel": str(ai["model"]), "generatedAt": ai["generatedAt"], "automatedNote": NOTE}
-    if edition.get("title") in (None, "", "Daily brief"):
-        edition["title"] = "Daily brief (automated draft)"
+        return changed
+    edition = tidy({**brief, "aiModel": str(ai["model"]), "generatedAt": ai["generatedAt"]}, scenario_odds(desk))
     cols["briefs"] = [[day, edition]] + [row for row in briefs if row not in today_rows]
     return day
 
