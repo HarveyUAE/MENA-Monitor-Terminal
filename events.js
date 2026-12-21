@@ -73,6 +73,8 @@
       const byUrl = new Map(items.map(item => [item.url, item]));
       const rows = feed.events.filter(relevant).slice(0, MAX_ROWS).map(ev => ({
         ...ev,
+        // A secondary headline can supply the missing location on the lead.
+        incidentTitles: (Array.isArray(ev.items) ? ev.items : []).map(url => byUrl.get(url)?.title).filter(Boolean),
         lead: leads.get(JSON.stringify([ev.key, ev.title])) || ev.items?.map(url => byUrl.get(url)).find(item => item?.title === ev.title)
       }));
       return { rows, degraded: false };
@@ -170,6 +172,61 @@
     const ship = sinking.exec(title);
     return ship && (ship[1] + " " + ship[2]).toLowerCase();
   }
+  // Presentation only. A matching conversation is a navigation shortcut, never
+  // additional evidence. Keep each report's own event, source and timestamp.
+  const contactWords = /\b(?:discuss(?:es|ed)?|congratulat(?:es|ed)|phone|calls?|called|spoke|speaks?)\b/i;
+  // Resolve spelling variants only against names tagged by the collector.
+  // Restrict this vocabulary to the current batch of reports.
+  const spelling = name => name.toLowerCase().replace(/ss/g, "s").replace(/z/g, "s");
+  function participants(rows) {
+    const names = new Set();
+    for (const row of rows) {
+      if (!contactWords.test(row.title)) continue;
+      for (const entity of Array.isArray(row.entities) ? row.entities : []) {
+        if (typeof entity !== "string" || !entity.includes(" ")) continue;
+        const surname = entity.split(/[ -]/).pop();
+        if (/^[A-Z][a-z]{3,}$/.test(surname)) names.add(spelling(surname));
+      }
+    }
+    return names;
+  }
+  function conversation(row, names) {
+    if (!contactWords.test(row.title) ||
+        /\b(?:will|expected|plans?|scheduled|visit|meeting|met|denies|denied)\b/i.test(row.title)) return "";
+    const pair = new Set(spelling(row.title).split(/[^a-z]+/).filter(word => names.has(word)));
+    return pair.size === 2 ? [...pair].sort().join("/") : "";
+  }
+
+  function relatedGroups(rows, reports = row => [row]) {
+    const names = participants(rows.flatMap(reports));
+    const groups = [], byEvent = new Map(), contacts = new Map();
+    for (const row of rows) {
+      const items = reports(row);
+      const stamp = Math.max(...items.map(rowTime));
+      const event = items[0]?.eventKey;
+      const pair = items.map(item => conversation(item, names)).find(Boolean);
+      let group = event && byEvent.get(event);
+      const prior = pair && contacts.get(pair);
+      if (!group && prior && stamp && Math.abs(prior.stamp - stamp) <= 6 * 3600e3) group = prior;
+      if (!group) {
+        group = { first: row, stamp, related: [] };
+        groups.push(group);
+      } else group.related.push(row);
+      if (event) byEvent.set(event, group);
+      if (pair && stamp) contacts.set(pair, group);
+    }
+    return groups;
+  }
+
+  function targetedLocations(row) {
+    const places = new Set();
+    for (const title of [row.title, ...(row.incidentTitles || [])]) {
+      if (/\bassassinat(?:ion|ed|es?)\b/i.test(title)) {
+        for (const place of incidentMarks(title).places) places.add(place);
+      }
+    }
+    return places;
+  }
   function sameIncident(a, b) {
     if (!a || !b) return false;
     if ((a.key && a.key === b.key) || a.items?.some(url => b.items?.includes(url))) return true;
@@ -180,6 +237,13 @@
     if (!a.theatre || a.theatre !== b.theatre) return false;
     const title = headline(a.title);
     if (title && title === headline(b.title)) return true;
+    const names = participants([a, b]);
+    const pair = conversation(a, names);
+    if (pair && pair === conversation(b, names) && Math.abs(start - end) <= 6 * 3600e3) return true;
+    if (/assassinat/i.test(a.title) && /assassinat/i.test(b.title)) {
+      const places = targetedLocations(b);
+      if ([...targetedLocations(a)].some(name => places.has(name))) return true;
+    }
     const x = incidentMarks(a.title), y = incidentMarks(b.title);
     return [...x.places].some(place => y.places.has(place)) && [...x.kinds].some(kind => y.kinds.has(kind));
   }
@@ -377,7 +441,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, gulfFirst, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, relatedGroups, gulfFirst, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

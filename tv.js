@@ -374,7 +374,7 @@
   function scopeFeedHref(scope) {
     const tax = window.MenaTaxonomy, links = window.MenaStoryLinks;
     const theatre = tax?.data?.scopes?.[scope]?.theatre || (scope === "levant" ? "levant" : "");
-    if (!links) return "#wires";
+    if (!links || scope === "all") return "#wires/wire";
     return links.feedHref(theatre ? { theatre } : scope === "sanctions" ? { topic: "Sanctions" } : {});
   }
   function renderWallHeads() {
@@ -385,10 +385,18 @@
     if (all) { all.href = scopeFeedHref(st.scope); all.textContent = st.scope === "all" ? "Full wire" : `All ${sc.label} stories`; }
     for (const b of document.querySelectorAll("[data-tv-scope]")) b.setAttribute("aria-pressed", String(b.dataset.tvScope === st.scope));
     if (!st.feed) { h.innerHTML = `<li class="empty">Wire headlines are not available.</li>`; return; }
-    const rows = itemsForScope(6);
-    h.innerHTML = rows.length
-      ? rows.map((x) => `<li>${headlineLink(x)}<span class="tv-src">${esc((x.source || "").replace(/ \(via Google News\)$/, ""))} · ${esc(age(x.t))}</span></li>`).join("")
+    const rows = itemsForScope(Infinity);
+    const groups = window.MenaEvents?.relatedGroups?.(rows) || rows.map(first => ({first, related:[]}));
+    const evidence = new Map((Array.isArray(st.feed.events) ? st.feed.events : []).map(event => [event.key, event.evidence?.label]));
+    const report = x => {
+      const status = evidence.get(x.eventKey);
+      const source = (x.source || "Source unavailable").replace(/ \(via Google News\)$/, "");
+      return `${headlineLink(x)}<span class="tv-src">${esc(source)} · <time datetime="${esc(x.t)}" title="${esc(x.t)}">${esc(age(x.t))}</time>${status ? " · Story: "+esc(status) : ""}</span>`;
+    };
+    h.innerHTML = groups.length
+      ? groups.slice(0,6).map(({first,related}) => `<li>${report(first)}${related.length ? `<details class="related-reports"><summary>${related.length} related report${related.length===1?"":"s"}</summary>${related.map(x=>`<div>${report(x)}</div>`).join("")}</details>` : ""}</li>`).join("")
       : `<li class="empty">No ${esc(sc.label)} headlines in the current wire.</li>`;
+
   }
   function renderCardHeads() {
     renderWallHeads();
@@ -447,12 +455,13 @@
     document.documentElement.classList.add("tv-modern");
     m.innerHTML = `
       <section class="card tv-wall-card" aria-labelledby="tvWallTitle">
-        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span><button type="button" class="btn sm" id="tvBrowse">Channels ↓</button></div>
+        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span><button type="button" class="btn sm" id="tvBrowse">Channel directory ↓</button></div>
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
       <section class="card tv-news-card" aria-labelledby="tvNewsTitle">
-        <div class="ch"><h2 id="tvNewsTitle">Stories behind the coverage</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
+        <div class="ch"><h2 id="tvNewsTitle">Regional wire</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
+        <p class="desk-caption">Latest wire reports by topic. Channel selection does not determine these headlines.</p>
         <div class="tv-scopes" role="group" aria-label="TV scope">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
         <ul class="tv-hl" id="tvWallHeads"><li class="empty">Loading headlines…</li></ul>
       </section>

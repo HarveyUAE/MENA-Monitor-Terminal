@@ -15,6 +15,16 @@ try {
     page.on("pageerror",error=>errors.push(error.message));
     const loaded=[];
     await page.route(url=>url.origin!==base.origin,route=>route.abort());
+    // Keep report and research routing checks independent of the rolling archive.
+    await page.route("**/data/desk.json*",async route=>{
+      const response=await route.fetch();
+      const json=await response.json();
+      json.cols.reports=["iran","hormuz"].map(id=>[id,{id,title:id+" analysis",summary:"Test report",date:"2026-12-01"}]);
+      await route.fulfill({response,json});
+    });
+    await page.route("**/data/research.json*",route=>route.fulfill({json:{
+      version:1,sources:[],items:[{title:"Trade through Hormuz",org:"Example",date:"2026-12-10",url:"https://example.org/trade"}]
+    }}));
     page.on("request",request=>{
       if(request.url().includes("/data/guides/"))loaded.push(new URL(request.url()).pathname);
     });
@@ -50,11 +60,39 @@ try {
     await page.getByRole("dialog").getByText(/Maghreb/).first().waitFor();
     await page.goBack();
     await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
+    await page.goto(new URL("#theatres",base).href);
+    const links=page.locator("#thGrid tr[data-th] .th-dive");
+    await links.first().waitFor();
+    const targets=await links.evaluateAll(els=>els.map(a=>[a.closest("tr").dataset.th,a.hash]));
+    assert.equal(targets.length,16);
+    for(const [id,hash] of targets)assert.equal(hash,"#reports/theatre/"+id);
+    await page.locator('#thGrid [data-th="iran"] .th-dive').click();
+    await page.waitForURL("**/#reports/theatre/iran");
+    assert.equal(await page.locator("dialog[open]").count(),0);
+    await page.locator('.guide-header a[href$="/research"]').click();
+    await page.waitForFunction(()=>document.activeElement?.id==="guide-research");
+    const published=page.locator('#guide-research a[href="#reports/iran"]');
+    await published.waitFor();
+    assert.equal(await page.locator('#guide-research a[href="#reports/hormuz"]').count(),0);
+    await published.click();
+    await page.locator('#rbody a[href="#reports/theatre/iran"]').click();
+    await page.goto(new URL("#theatres",base).href);
+    await page.locator('#thGrid [data-th="hormuz"] .theatre-name').click();
+    const drawer=page.getByRole("dialog");
+    await drawer.getByRole("link",{name:"Related research"}).click();
+    await page.waitForURL("**/#reports/theatre/hormuz/research");
+    await page.locator('#guide-research a[href="#reports/hormuz"]').waitFor();
+    const publication=page.locator('#guide-research button[data-wire-url="https://example.org/trade"]');
+    await publication.waitFor();
+    const title=await publication.innerText();
+    await publication.click();
+    await drawer.getByText(title,{exact:true}).first().waitFor();
+    await page.keyboard.press("Escape");
     await page.route("**/data/guides/invalid-test.json",route=>route.fulfill({status:404}));
     await page.goto(new URL("#reports/theatre/invalid-test",base).href);
     await page.getByText("Theatre guide unavailable.",{exact:false}).waitFor();
     assert.deepEqual(errors,[]);
-    console.log(`${width}px: guide library, lazy loading, keyboard navigation, direct links, return and failure handling passed.`);
+    console.log(`${width}px: guide library, lazy loading, keyboard navigation, direct links, related research, return and failure handling passed.`);
     await page.close();
   }
 } finally { await browser.close(); }

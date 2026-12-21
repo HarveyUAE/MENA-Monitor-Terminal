@@ -1,0 +1,41 @@
+/* Overview reads across by price basis, then across the two news panels. */
+html.term [data-market=overview] .market-stack { display: contents; }
+html.term [data-market=overview] :is(#marketIndices,#marketCommodities,#marketInsights,#marketNews) { grid-column: span 6; min-width: 0; }
+html.term [data-market=overview] :is(#marketInsights,#marketNews) { order: 2; }
+html.term [data-market=overview] .market-stack:not(:has(#marketInsights:not([hidden]) ~ #marketNews:not([hidden]))) :is(#marketInsights,#marketNews) { grid-column: 1/-1; }
+html.term [data-market=overview] .market-tape { min-block-size: 0; }
+html.term [data-market=overview] .market-snapshots-summary { padding: 5px 10px; }
+html.term [data-market=overview] .market-expand { padding: 6px 10px; }
+html.term [data-market] .futures-strip a { padding: 7px 10px; gap: 2px; }
+html.term [data-market] .futures-strip svg { max-height: 46px; }
+.move-context { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; border-top: 1px solid var(--line); padding: 3px 10px; font: 12px/1.4 var(--font-reading); }
+.move-context a, html.term [data-market] .market-rows small a { color: var(--data); text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }
+.move-context a:hover, html.term [data-market] .market-rows small a:hover { text-decoration: underline; }
+html.term [data-market] .market-rows .age-badge { display: inline-block; color: var(--amber); background: none; padding: 0; font-size: 11px; }
+html.term [data-market] .market-rows .step { font-size: 12px; white-space: nowrap; }
+html.term [data-market] .market-rows { width: 100%; table-layout: fixed; }
+html.term [data-market] .market-rows :is(th,td) { white-space: normal; overflow-wrap: anywhere; padding: 4px 8px; }
+html.term [data-market] .market-rows thead th:first-child { width: 39%; }
+html.term [data-market] .market-rows thead th:last-child { width: 23%; }
+html.term [data-market] .market-name { text-align: start; white-space: normal; max-width: 100%; min-height: 24px; }
+@media (max-width: 980px) {
+  html.term [data-market=overview] :is(#marketIndices,#marketCommodities,#marketInsights,#marketNews) { grid-column: 1/-1; }
+}
+@media (max-width: 540px) {
+  html.term [data-market] .market-rows thead th:first-child { width: 34%; }
+  html.term [data-market] .market-rows thead th:last-child { width: 25%; }
+  html.term [data-market] .market-rows :is(th,td) { padding: 4px; }
+  html.term [data-market] .market-rows small { font-size: 12px; }
+  html.term [data-market] .futures-strip a { grid-template-columns: minmax(0,1fr) auto 19%; gap: 3px; }
+  html.term [data-market] .futures-strip a>small { grid-column: 1/-1; }
+}
+html.term .view[data-market] table.market-rows tbody th { text-transform: none; letter-spacing: normal; }
+html.term [data-market] .market-rows small a { font-weight: 400; color: var(--mute); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line); }
+html.term [data-market] .market-rows small a:hover { color: var(--data); }
+html.term [data-market] .market-rows th small { line-height: 1.2; }
+html.term [data-market] .market-panel .market-basis { font-size: 12px; line-height: 1.35; }
+html.term [data-market=overview] :is(#marketIndices,#marketCommodities):has(.scroll .empty) .scroll { min-block-size: 286px; }
+@media (max-width: 540px) {
+  html.term [data-market=overview] :is(#marketIndices,#marketCommodities):has(.scroll .empty) .scroll { min-block-size: 347px; }
+  html.term [data-market] .futures-strip svg { padding-left: 5px; }
+}

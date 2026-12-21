@@ -168,8 +168,16 @@
     if (signalOn) cl = SL.signal(cl);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
     if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
-    const groups = signalOn ? SL.group(cl) : null;
+    let groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
+    // Group only after applying filters and ranking. Each linked story keeps
+    // its own reader and evidence. Never aggregate independent-source counts.
+    const bundles = state.triage === "saved" ? null : deps.relatedGroups?.(cl, c => c.items);
+    if (bundles && bundles.length < cl.length) {
+      const primary = new Map(bundles.map(({first,related}) => [first, related.length ? {...first, related} : first]));
+      cl = [...primary.values()];
+      if (groups) groups = groups.map(g => ({...g, events:g.events.map(c => primary.get(c)).filter(Boolean)})).filter(g => g.events.length);
+    }
     const shown = narrow ? cl.slice(0, cap) : cl;
     const score = c => Number(c.ranked?.score) || SL.severity(c);
     const hasUpdate = c => Number(!!deps.visibleEventUpdate(c));

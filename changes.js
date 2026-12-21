@@ -551,9 +551,10 @@
   const asEvent = item => ({ key: String(item.key || "").replace(/^wire:/, ""), title: item.title, theatre: item.theatre, at: item.at });
   function previewChanges(items, limit) {
     const seen = above.slice(), preview = [];
+    const ranked = window.MenaEvents?.latest?.() || [];
     for (const item of items) {
       if (item.type === "wire") {
-        const event = asEvent(item);
+        const event = ranked.find(row => row.key === item.eventId) || asEvent(item);
         if (seen.some(row => window.MenaEvents?.sameIncident?.(event, row))) continue;
         seen.push(event);
       }

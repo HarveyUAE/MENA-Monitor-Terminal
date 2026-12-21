@@ -95,7 +95,7 @@
     const previousRead = current?.guide.id===guide.id ? current.previousRead : read[guide.id];
     current = {guide, previousRead};
     if (!read[guide.id] || Date.now()-read[guide.id]>30*60000) store.set("menaGuideRead", {...read, [guide.id]:Date.now()});
-    const chapters = [...guide.chapters.map(({id,title})=>[id,title]),["timeline","Timeline"],["recent","Recent updates"],["sources","Sources"]];
+    const chapters = [...guide.chapters.map(({id,title})=>[id,title]),["timeline","Timeline"],["recent","Recent updates"],["research","Related research"],["sources","Sources"]];
     const hash = id=>guideHref(guide.id,id);
     const scenarioSet = scenario(guide.id);
     sheet.innerHTML = `<header class="guide-header"><div class="guide-breadcrumb">
@@ -106,7 +106,7 @@
       <p class="guide-question">${esc(guide.question)}</p>
       <p class="note">Sources reviewed ${esc(labelDate(guide.reviewed))}${last?" · Latest dated source "+esc(labelDate(last)):""}</p>
       <div class="guide-breadcrumb"><a href="${hash("origins")}">Read the background</a><a href="${hash("recent")}">Catch up</a>
-        <a href="${hash("disagreements")}">Compare accounts</a><button class="btn sm" type="button" data-guide-copy>Copy brief</button></div></header>
+        <a href="${hash("disagreements")}">Compare accounts</a><a href="${hash("research")}">Related research</a><button class="btn sm" type="button" data-guide-copy>Copy brief</button></div></header>
       <div class="guide-layout"><nav class="guide-chapters" aria-label="Guide chapters">
         <label class="guide-select">Jump to chapter <select>${chapters.map(([id,title])=>
           `<option value="${esc(id)}"${id===(chapter||"summary")?" selected":""}>${esc(title)}</option>`).join("")}</select></label>
@@ -120,6 +120,7 @@
         <section id="guide-timeline" tabindex="-1" class="guide-chapter"><h2>Timeline</h2>
           <ol class="guide-timeline">${guide.milestones.map(row=>milestone(row,guide)).join("")}</ol></section>
         <section id="guide-recent" tabindex="-1" class="guide-chapter"><h2>Recent updates</h2><div data-guide-recent></div></section>
+        <section id="guide-research" tabindex="-1" class="guide-chapter"><h2>Related research</h2><div data-guide-research></div></section>
         <section id="guide-sources" tabindex="-1" class="guide-chapter"><h2>Sources</h2>
           ${["Document","Reporting","Dataset","Analysis"].map(kind=>{
             const records=Object.entries(known).filter(([,r])=>r.kind===kind);
@@ -133,6 +134,7 @@
           ${guide.related.map(id=>`<a class="btn sm" href="${guideHref(id)}">${esc(name(id))}</a>`).join("")}</nav>
       </div></div>`;
     paintRecent();
+    refreshResearch();
     if (focusChapter) {
       const target = chapter && idPattern.test(chapter) ? document.getElementById("guide-"+chapter) :
         document.getElementById("guideTitle");
@@ -140,6 +142,18 @@
         target.scrollIntoView({block:"start",behavior:"instant"});
         target.focus({preventScroll:true});
       }
+    }
+  }
+
+  function refreshResearch() {
+    if (!current || sheet.hidden) return;
+    const box = sheet.querySelector("[data-guide-research]");
+    if (!box) return;
+    const id = current.guide.id;
+    const markup = config.guideResearch(id) || `<p class="note">No matching publications. <a href="${guideHref(id,"sources")}">View guide sources</a></p>`;
+    if (current.research !== markup) {
+      box.innerHTML = markup;
+      current.research = markup;
     }
   }
 
@@ -163,10 +177,11 @@
     }
     if (showGuide) {
       const id = parts[2], chapter = parts[3];
-      if (current?.guide.id===id && cached.has(id) && current.chapter===chapter) return;
+      if (current?.guide.id===id && cached.has(id) && current.chapter===chapter) return refreshResearch();
       const doc = cached.get(id);
       if (!doc) sheet.innerHTML='<p role="status">Loading theatre guide…</p>';
-      const data = doc || (idPattern.test(id || "") ? await config.getJson(compiled+id+".json", {maxAgeMs:300000}).catch(()=>null) : null);
+      // Let route() finish focusing the page heading before focusing a cached chapter.
+      const data = await (doc || (idPattern.test(id || "") ? config.getJson(compiled+id+".json", {maxAgeMs:300000}).catch(()=>null) : null));
       if (request!==token || sheet.hidden || location.hash.slice(1)!==parts.join("/")) return;
       if (data?.version!==1 || data.id!==id || !data.sources || !Array.isArray(data.chapters)) {
         sheet.innerHTML='<p role="status">Theatre guide unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button> <a href="#reports">Back to Deep dives</a></p>';
@@ -224,5 +239,5 @@
       }
     });
   }
-  window.MenaTheatreGuides={guideHref,render,start,entries:()=>index||[]};
+  window.MenaTheatreGuides={guideHref,render,start,refreshResearch,entries:()=>index||[]};
 })();
