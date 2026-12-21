@@ -318,3 +318,26 @@ def test_exit_is_nonzero_only_when_nothing_attempted_was_usable(monkeypatch, tmp
     # Insights-only run that fails is red; one that is fresh is green.
     assert run_main(monkeypatch, tmp_path, DraftError("x"), idle_store, ({}, "fresh"), ("ai_drafts.py", "--insights-only")) == 1
     assert run_main(monkeypatch, tmp_path, "fresh", idle_store, ({}, "fresh"), ("ai_drafts.py", "--insights-only")) == 0
+
+
+def test_brief_keeps_grounded_headline_and_overview_and_falls_back_to_the_lead_headline():
+    sources = [{"title": "Drone hits tanker off Basra", "url": "https://x/1", "publisher": "Reuters", "note": ""},
+               {"title": "Houthis strike Jeddah gas site", "url": "https://x/2", "publisher": "AP", "note": ""},
+               {"title": "Hezbollah rally turns deadly in Beirut", "url": "https://x/3", "publisher": "BBC", "note": ""}]
+    raw = {"title": "Drone hits tanker off Basra as Houthis strike Jeddah", "titleRefs": [1, 2],
+           "bottomLine": "A drone hit a tanker off Basra. Gulf shipping costs could rise.", "bottomRefs": [1],
+           "onePara": "A drone hit a tanker off Basra. Houthis struck a Jeddah gas site. A Hezbollah rally in Beirut turned deadly.",
+           "oneRefs": [1, 2, 3],
+           "sections": [{"h": "Shipping and energy", "points": [{"t": "A drone hit a tanker off Basra.", "s": [1]}]},
+                        {"h": "Iran and the Gulf", "points": [{"t": "Houthis struck a Jeddah gas site.", "s": [2]}]},
+                        {"h": "Levant", "points": [{"t": "A Hezbollah rally in Beirut turned deadly.", "s": [3]}]}]}
+    brief = valid_brief(raw, sources)
+    assert brief["title"] == raw["title"]
+    assert brief["bottomLine"] == raw["bottomLine"] and brief["onePara"] == raw["onePara"]
+    assert brief["onePara"] != brief["bottomLine"]
+    assert [brief["sources"][i]["url"] for i in brief["leadRefs"]] == ["https://x/1"]
+    # A headline with names the sources do not carry is dropped for the lead report's own headline.
+    raw.update(title="Iran Escalates Across The Region", bottomLine="Tehran ordered the strikes.")
+    brief = valid_brief(raw, sources)
+    assert brief["title"] == "Drone hits tanker off Basra"
+    assert brief["bottomLine"] == "A drone hit a tanker off Basra. Houthis struck a Jeddah gas site."
