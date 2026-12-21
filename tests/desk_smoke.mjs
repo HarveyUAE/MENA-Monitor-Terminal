@@ -26,10 +26,10 @@ try{
     // Gulf markets: one row per index with its close and its move on the previous close.
     await page.locator('#todayIdx tbody tr th').first().waitFor();
     assert.ok(await page.locator('#todayIdx tbody tr').count()>=3,'Gulf markets lists the index closes');
-    // Closes more than four days behind the newest are left out rather than shown stale.
+    // An index that has missed more than one trading session is left out rather than shown stale.
     const dates=await page.$$eval('#todayIdx tbody tr td:last-child',tds=>tds.map(td=>td.textContent.trim()));
     const ages=dates.map(d=>Date.parse(d+' 2026'));
-    assert.ok(Math.max(...ages)-Math.min(...ages)<=4*864e5,'no stale index rows ('+dates.join(', ')+')');
+    assert.ok(Math.max(...ages)-Math.min(...ages)<=3*864e5,'no stale index rows ('+dates.join(', ')+')');
     // Country risk shows each score's move since the previous assessment.
     assert.ok(await page.locator('#rankMini .rk-d').count()>=8,'country risk rows carry their change');
     // Live TV: one click switches channel, and nothing loads from YouTube before play.
