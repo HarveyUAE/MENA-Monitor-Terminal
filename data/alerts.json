@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-21T02:30:52Z",
+ "generated": "2026-12-21T02:45:43Z",
  "alerts": [
+  {
+   "key": "5ddcb0644b",
+   "eventId": "5ddcb0644b",
+   "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "LB",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T02:29:55Z",
+   "updated": "2026-12-21T02:29:55Z",
+   "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
+  },
   {
    "key": "42ff7908ee",
    "eventId": "42ff7908ee",
@@ -337,34 +370,6 @@
    "first": "2026-12-20T07:45:59Z",
    "updated": "2026-12-20T18:37:44Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
-  },
-  {
-   "key": "6e162a27e6",
-   "eventId": "6e162a27e6",
-   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:49:13Z",
-   "updated": "2026-12-20T17:49:13Z",
-   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
   },
   {
    "key": "72edb9e3b4",
