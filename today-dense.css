@@ -67,7 +67,7 @@ html.term .today-rank p.today-rank-note, html.term #todayRankNote { margin: 0 0 
 /* Keep the map, headlines and broadcast visible together on a laptop. */
 html.term #todayFirst {gap:4px}
 html.term #todayFirst > .card {min-width:0; margin:0}
-html.term #todayFirst :is(.today-section-head,.map-bar,.ch) {min-height:30px;padding:3px 8px;gap:6px}
+html.term #todayFirst :is(.today-section-head,.ch) {min-height:30px;padding:3px 8px;gap:6px}
 html.term #todayFirst .today-map {scroll-margin-top:var(--terminal-height)}
 html.term #todayFirst .g60-dev {padding-block:5px;gap:3px}
 html.term #mainc #todayFirst .g60-dev .g60-head a.g60-t {font-size:14px;line-height:1.28}
@@ -141,3 +141,4 @@ html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:
 }
 html.term #todayFirst #todayMapKey li {font:400 12px/1.3 var(--font-reading)}
 html.term #freightRates tbody th {text-transform:none;letter-spacing:0}
+html.term #todayFirst #mapLayerToggle {min-block-size:36px}

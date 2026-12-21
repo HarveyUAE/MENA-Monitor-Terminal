@@ -62,6 +62,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 {
   const ctx = await makeContext();
   await ctx.addInitScript(() => {
+    if (window !== window.top) return;
     const bad = { menaRead: '{"a":1}', menaSaved: '7', menaKw: '"x"', menaCmp: '5', menaUserAlerts: '{"a":1}', menaAlerted: '"s"', menaNotes: '3', menaLayers: '[1]', menaSort: '5', menaTvSel: '{"a":1}', menaLocalChallenges: '9' };
     for (const [k, v] of Object.entries(bad)) localStorage.setItem(k, v);
   });
@@ -109,7 +110,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
     }),
   };
   const ctx = await makeContext({ overrides });
-  await ctx.addInitScript(at => localStorage.setItem('menaSeen.v1', JSON.stringify({ at, scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] })), +FIXED - 864e5);
+  await ctx.addInitScript(at => window === window.top && localStorage.setItem('menaSeen.v1', JSON.stringify({ at, scen: {}, scores: {}, theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] })), +FIXED - 864e5);
   const { page, errors } = await open(ctx);
   await page.waitForFunction(() => window.MenaChanges?.isReady(), null, { timeout: 20000 });
   await page.waitForFunction(() => document.querySelectorAll('#todayChanges .chg-row').length > 0, null, { timeout: 20000 });
@@ -170,7 +171,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const sit = readJson('data/situation.json');
   const ev = sit.events.find(e => e.scope === 'hormuz' && /^UKMTO/.test(e.title)) || sit.events.find(e => e.scope === 'hormuz');
   await page.goto(BASE + '#event/situation/' + ev.id, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('#eventImplications [data-implications="ready"]', { timeout: 30000 }).catch(() => {});
+  await page.waitForSelector('#eventImplications [data-implications="ready"]', { state: 'attached', timeout: 30000 }).catch(() => {});
   // So what sits in the closed "Background and context" fold; open it so innerText reads the rendered text.
   await page.evaluate(() => document.querySelector('#eventImplications')?.closest('details')?.setAttribute('open', ''));
   const t = await page.locator('#eventImplications').innerText().catch(() => '');
@@ -199,6 +200,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   let brent = 91;
   const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const o = d.series.find(x => x.id === 'brent').observations; o[o.length - 1][1] = brent; return d; } } });
   await ctx.addInitScript(() => {
+    if (window !== window.top) return;
     class N { constructor(title, o) { const a = JSON.parse(localStorage.getItem('__notes') || '[]'); a.push(o && o.body); localStorage.setItem('__notes', JSON.stringify(a)); } static requestPermission() { return Promise.resolve('granted'); } }
     N.permission = 'granted';
     window.Notification = N;
@@ -224,7 +226,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 {
   const ctx = await makeContext();
   const prior = +FIXED - 4 * 864e5;
-  await ctx.addInitScript(p => { if (!localStorage.getItem('menaLastVisit')) localStorage.setItem('menaLastVisit', JSON.stringify(p)); }, prior);
+  await ctx.addInitScript(p => { if (window === window.top && !localStorage.getItem('menaLastVisit')) localStorage.setItem('menaLastVisit', JSON.stringify(p)); }, prior);
   const { page, errors } = await open(ctx);
   await page.waitForFunction(() => window.MenaChanges?.isReady(), null, { timeout: 20000 });
   await page.waitForTimeout(500);
@@ -309,11 +311,11 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const local = [...html.matchAll(/<script src="([^"]+\.js[^"]*)"/g)].map(m => m[1]).filter(s => !/^https?:/.test(s));
   check(local.length >= 12 && local.every(s => /\?v=/.test(s)), `cache busters: every local script has ?v= (${local.filter(s => !/\?v=/.test(s)).join(', ') || 'all ' + local.length})`);
   const navHtml = html.match(/<nav class="terminal-nav" id="mtabs"[^>]*>(.*?)<\/nav>/s)?.[1] || '';
-  check((navHtml.match(/<a /g) || []).length === 6, 'static nav: six primary links are in the HTML');
+  check((navHtml.match(/<a /g) || []).length === 5, 'static nav: five primary links are in the HTML');
   const ctx = await makeContext({ js: false });
   const page = await ctx.newPage();
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  check((await page.locator('#mtabs a').count()) === 6, 'static nav: the primary nav is present with JavaScript disabled');
+  check((await page.locator('#mtabs a').count()) === 5, 'static nav: the primary nav is present with JavaScript disabled');
   await page.close(); await ctx.close();
 }
 

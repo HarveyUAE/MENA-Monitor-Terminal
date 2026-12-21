@@ -315,8 +315,9 @@
     const unavailable = () => {
       stopCard();
       box.innerHTML = `<div class="tv-cover"><p class="tv-cover-msg" role="status">Stream unavailable. Retrying in one minute.</p><button class="btn tv-play" type="button" data-tv-cardplay>Retry muted</button><div>${linkButtons(name)}</div></div>`;
-      const retry = setTimeout(() => { if (shown(box)) refresh(); }, 60000);
-      st.cardStop = () => clearTimeout(retry);
+      const retry = setTimeout(() => { if (shown(box)) loadTv().then(() => { if (st.cardStop === cancelRetry && shown(box)) renderAll(); }); }, 60000);
+      const cancelRetry = () => clearTimeout(retry);
+      st.cardStop = cancelRetry;
     };
     const embed = () => {
       if (!canEmbed(name)) return unavailable();

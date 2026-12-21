@@ -382,6 +382,8 @@ export async function dispatchRefresh(env, scheduledAt) {
   const minute = scheduledAt?.getUTCMinutes();
   if (minute === 45) workflows.push("refresh-signals.yml");
   if (minute === 0 && hour % 2 === 0) workflows.push("refresh-research.yml");
+  // Stagger with GitHub's 00:17, 03:17, ... schedule.
+  if (minute === 45 && hour % 3 === 1) workflows.push("refresh-tv.yml");
   if (minute === 15 && hour % 6 === 0) workflows.push("refresh-calendar.yml");
   if (minute === 30 && (hour === 9 || hour === 16)) workflows.push("refresh-commodities.yml");
   const results = [];
