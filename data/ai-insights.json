@@ -1,92 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T16:52:52Z",
- "expiresAt": "2026-12-21T19:52:52Z",
+ "generatedAt": "2026-12-21T20:01:13Z",
+ "expiresAt": "2026-12-21T23:01:13Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "UNIFIL mandate faces scrutiny amid regional border tensions",
+   "headline": "Militia Rallies and Deadly Blast in Iraq Raise Security Risks",
    "what": {
-    "text": "French President Macron visited French UN peacekeepers in southern Lebanon ahead of UNIFIL's mandate expiring, The Jerusalem Post reported.",
+    "text": "Iran International reported three Iranians died in a reported US strike in Iraq, while Kurdistan24 reported thousands of Kataib Hezbollah backers rallied in Baghdad around Abu Hussein al-Hamidawi.",
     "refs": [
+     1,
      0
     ]
    },
    "why": {
-    "text": "Border peacekeeping could be disrupted if Israel opposes renewing UNIFIL's mandate or demands shifting personnel to the Syrian frontier, as reported by Asharq Al-Awsat.",
+    "text": "If militia mobilization expands following fatalities among Iranian nationals, Iraq could face renewed domestic political friction and security strains surrounding foreign military personnel.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Any diplomatic decision on whether to extend UNIFIL's mandate or alter peacekeeper deployment will test future border security, per The Times of Israel.",
+    "text": "Official findings or statements from Iraqi security commands and Iranian consular authorities clarifying the blast would test escalation risks.",
     "refs": [
-     0,
+     1,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker attacks and port strikes raise regional shipping risks",
+   "headline": "Iraq Explores LNG Imports Amid Iranian Sanctions Headwinds",
    "what": {
-    "text": "Iraq is seeking to bolster maritime security following an increase in drone attacks targeting oil tankers, Rudaw reported.",
+    "text": "IraqiNews reported Iraq is eyeing gas imports from Qatar and Oman via its first LNG terminal, while Upstream Online reported Iran approved a US-sanctioned official to lead its oil ministry.",
     "refs": [
+     3,
      4
     ]
    },
    "why": {
-    "text": "Continued attacks on commercial tankers and port infrastructure could escalate maritime disruption fears and place upward pressure on oil prices, Jordan News reported.",
-    "refs": [
-     4,
-     5
-    ]
-   },
-   "watch": {
-    "text": "Future official maritime security notices or reports of attacks on oil vessels and port piers would indicate shipping risk levels, per The Peninsula and Rudaw.",
+    "text": "If Iraq secures Qatari and Omani LNG, it could diversify regional gas flows and reduce exposure to operational and financial risks tied to sanctioned Iranian energy channels.",
     "refs": [
      3,
      4
+    ]
+   },
+   "watch": {
+    "text": "Announcements of formal bilateral import terms or project agreements between Iraqi, Qatari, or Omani authorities would signal progress on LNG procurement.",
+    "refs": [
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.jpost.com/middle-east/article-918907",
-   "title": "Macron visits French UN troops deployed in southern Lebanon as UNIFIL mandate set to expire",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-21T16:31:23Z"
+   "url": "https://www.kurdistan24.net/en/story/961856/baghdad-protest-grows-as-kataib-hezbollah-backers-fill-street",
+   "title": "Baghdad Protest Grows as Kataib Hezbollah Backers Fill Street",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-21T19:44:10Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5355326",
-   "title": "Israel Defense Minister Says Lebanon Peacekeepers Should Shift to Syria Border",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-21T16:26:22Z"
+   "url": "https://www.iranintl.com/en/202612211687",
+   "title": "Three Iranians killed in reported US strike on vehicle in southern Iraq",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-21T19:32:03Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcXVCWkt6aTlkSU53ejFTQkxKTEo0Z29UUXd6TGdtRnlUbjdrVzVzaDZ3d1JMamZwVDczeVZ1ODFEUHJDanY4dUhJN3hkLXFCX3hEOGQxekxUejZSRlhIdlAtV3JMRFk0Z3pCM2toMElYQ3hKVXMxaWtrS2I0WFVMbktPaWJqZk4waUsxZXVJR1hzSHdJY181VTd2SVBnQ0RYcTZwUXgwYVcxZUZRTklwUl9XMkXSAboBQVVfeXFMT0xTbjJGRjVCdE1vdlFHRFI2MWR1RkJ1d2dEWkduSW5iQmpVZFVEb2gwZGtUN21zQnlDQndLMGM4WnNaZ1RFd0hzR1dVNldoT3Y3azkyZXNpWWY0ZUtaZ2Jrc3VOOWlYUERzUk5GSjlERFEyNDgwMURRRlNfSXJBX1lLZ0JuQWRjanZnMjNnR045LWlGWnhyczIxTVZoUEdRQzlHcVpPZzdsOHlSaGdha0o0UXlSd19aWlNn?oc=5",
-   "title": "Liberman accuses UNIFIL of collaborating with Hezbollah, rules out extending mandate",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-21T16:20:22Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-consul-three-iranians-dead-car-explosion-iraq",
+   "title": "Iranian consul: Three Iranians dead in car explosion in Iraq",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-21T19:30:51Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNblRRS3Mxb2RGSzFOT2lQRVotcW1OQVQxdG5vOUNOeUdRb1drVTc3MUxVUHF1bDFFYXhlZC1XOFN5Zk9SZm5YWlJWZ1hlWmx4TEpaN3ViTFNvYWhYOS12QS1fQVNKV3NGZUc5cTRGeVRocVlLZjl6ODhPdW51WXlpX2FNWWdHNGdSeDR4cGZpOFREdUVCa1JMX0hqWDE0VVl3MldUNm5veGdQYjc0X3FqWkRsV0dXa0JLUnVwcTBveWltOUkwV0F0V3hhVQ?oc=5",
-   "title": "GCC Secretary-General condemns Houthi targeting of Jazan Port pier in Saudi Arabia",
-   "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-21T16:05:06Z"
+   "url": "https://www.iraqinews.com/iraq/iraq-eyes-qatari-and-omani-gas-imports-through-first-lng-terminal/",
+   "title": "Iraq eyes Qatari and Omani gas imports through first LNG terminal",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-21T18:30:59Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1JNGx2QkRObHE1VGxPZF9wdTRkdjBsdVozNXNWaXVLaWhYUVBTRUxaWEV5SmpRTVVnR0tzeFVMYUtWb0M2LVRzYU9CcXZNTllOa2VTR2hNT1BIR2JiZVZLdGhQMA?oc=5",
-   "title": "Iraq seeks to bolster maritime security amid surge in drone attacks on oil tankers",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-21T15:00:30Z"
-  },
-  {
-   "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Prices-Rise-Amid-Supply-Disruption-Fears-60355",
-   "title": "Oil Prices Rise Amid Supply Disruption Fears",
-   "publisher": "Jordan News",
-   "publishedAt": "2026-12-21T14:43:02Z"
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNREFwUnNINW9kWkNVblhhWTVoWnBLWlVQa3hmUExFQnE1TURFM2JZcFNwNElyVWRrWFRSNWM5OGxOUUN6UDlieUV4Xzh2a3Q3TjFHdXJ3RlVEZ0JxNl9YY29UNWJHaDVQbFVxQkZKdkxKN2s4djNNTDdwUVdfRWpLYzBLQVJxMWJWZVdtOWlxbk1VWXMxNENBNUQ2U1ViR1RBNjdNcGlvSVlUcVg4YzBBaVVjSXprTUtzWkVTQnlOdF9QZkw5UjNF?oc=5",
+   "title": "Iran rubberstamps appointment of US-sanctioned official to head oil ministry",
+   "publisher": "Upstream Online (via Google News)",
+   "publishedAt": "2026-12-21T17:11:11Z"
   }
  ]
 }
