@@ -288,3 +288,77 @@ tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, tran
 #since .btn { min-block-size: 28px; }
 /* Cards below the fold skip layout until they scroll near (cuts a 60-story repaint to a few milliseconds); 110 px is the typical card height. */
 #feed > .sc { content-visibility: auto; contain-intrinsic-block-size: auto 110px; }
+
+/* News and Markets use the same section hierarchy and neutral secondary text. */
+html.term .view:is([data-view=wires],[data-market]) > .workspace-head {
+  min-height:0; margin-block:0 6px; padding-block:0; align-items:center;
+}
+html.term .view[data-market] #marketNav a:not([aria-current]):not(:hover) { color:var(--mute) }
+html.term .view:is([data-view=wires],[data-market]) :is(.sc-compact,.sc)::before {
+  inset-block:8px; inline-size:2px;
+}
+html.term .view:is([data-view=wires],[data-market]) .sc.sev2::before { background:transparent }
+html.term .view:is([data-view=wires],[data-market]) .sc.sev5::before { inline-size:3px }
+html.term .view:is([data-view=wires],[data-market]) .sc .sc-chip:not(.btn):not(.more) {
+  border:none; border-radius:0; background:none; padding:0; font-weight:400;
+}
+html.term .view:is([data-view=wires],[data-market]) .sc .sc-chip:not(.btn):not(.more):is(:hover,:focus-visible) {
+  color:var(--data); text-decoration:underline; text-underline-offset:3px;
+}
+#feed .sc-chips { column-gap:0 }
+#feed .sc-chips .sc-chip {min-height:24px}
+#feed .sc-chips .sc-chip + .sc-chip::before {
+  content:""; height:.8em; margin-inline:8px; border-inline-start:1px solid var(--line);
+}
+html.term #feed .sc-chips .sc-theatre:not(.btn):not(.more) {color:color-mix(in srgb,var(--data) 50%,var(--mute))}
+html.term #feed .sc-chips .sc-chip.sc-watch {color:var(--amber)}
+html.term #feed .sc { row-gap:1px; column-gap:12px; padding-inline:12px }
+html.term #feed .sc-body { gap:1px }
+html.term #feed .sc-sum { color:color-mix(in srgb,var(--ink) 34%,var(--mute)); line-height:1.35 }
+html.term #feed .sc-by {color:inherit;font-weight:500}
+html.term #feed .sc-side {gap:2px 9px}
+html.term #feed > .sc-divider {
+  color:var(--ink); background:var(--panel2); padding:0 12px; min-height:26px;
+  font-weight:600; letter-spacing:0;
+}
+html.term [data-view=wires] #since {
+  border:0; border-radius:0; border-bottom:1px solid var(--line); background:none;
+  margin:0; padding:1px 10px; gap:6px;
+}
+html.term #since button.btn:not(:hover) {background:none;border-color:transparent;color:var(--data)}
+html.term #since #markCaughtUp.btn:not(:hover) { color:var(--mute) }
+html.term .news-bar #nq { border-radius:3px }
+html.term .news-bar #newsCount {font:13px/1.3 var(--font-reading);font-variant-numeric:tabular-nums}
+@media(min-width:761px){
+  html.term .news-bar {padding:5px 9px}
+  html.term #feed .sc {padding-block:4px}
+  html.term #feed .sc-wire {padding-block:5px}
+  html.term #feed .sc-wire .sc-when {justify-content:end}
+}
+@media(min-width:1101px){
+  html.term .wire-layout {grid-template-columns:clamp(245px,20vw,300px) minmax(0,1fr)}
+  html.term #wireRegions {padding:0 5px 5px}
+  html.term #wireRegions > span {padding-block:4px; font-size:12px}
+  html.term #wireRegions button {gap:5px; padding:6px}
+  html.term #wireRegions .sc-spark {width:32px}
+}
+@media(min-width:801px) and (max-width:1100px){
+  html.term .wire-layout {display:block}
+  html.term .wire-stream {border:0}
+  html.term #wireRegions {
+    flex-direction:row; overflow:auto; background:var(--panel); gap:4px; padding:4px;
+    z-index:3; border-bottom:1px solid var(--line);
+  }
+  html.term #wireRegions :is(.sc-spark,.rail-more), html.term #wireRegions > span {display:none}
+  html.term #wireRegions button:not(.rail-more) {display:flex;white-space:nowrap;padding:5px 8px}
+}
+@media(max-width:800px){
+  html.term .view[data-view=wires] .news-head {column-gap:6px; padding-bottom:4px}
+  html.term #newsModeNote {font:12px/1.35 var(--font-reading)}
+  html.term .view[data-view=wires] .news-head .wire-status [data-wire-state] {font-size:12px}
+  html.term .news-bar {padding:5px 6px; gap:4px}
+  html.term #wireRegions button {border:0;border-radius:3px;padding-inline:8px}
+  html.term #wireRegions button[aria-pressed=true] {box-shadow:inset 0 -2px var(--data)}
+  html.term #feed .sc {padding:7px 9px}
+  html.term #feed .sc a.sc-read.sc-act-btn:not(.btn):not(.more) {border-color:transparent;padding-inline:4px}
+}

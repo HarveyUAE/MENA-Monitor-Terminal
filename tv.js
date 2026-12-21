@@ -13,7 +13,7 @@
   "use strict";
   if (window.MenaTV) return;
 
-  const SLOT_LABEL = { "regional-en": "Regional (English)", "gulf-ar": "Gulf (Arabic)", markets: "Markets", intl: "International" };
+  const SLOT_LABEL = { "regional-en": "Regional", "gulf-ar": "Gulf", markets: "Markets", intl: "International" };
   const SLOT_ORDER = ["regional-en", "gulf-ar", "markets", "intl"];
   const DEFAULT_SLOTS = ["Al Jazeera English", "CNBC Arabia", "Bloomberg TV", "Asharq Bloomberg"];
   const QUICK_LABEL = { "Al Jazeera English": "Al Jazeera", "Al Jazeera Arabic": "Al Jazeera Ar.", "Bloomberg TV": "Bloomberg", "Asharq Bloomberg": "Asharq", "i24NEWS English": "i24NEWS" };
@@ -344,7 +344,7 @@
     const alts = altsFor(n);
     // One-click switching between the scope's channels and the default wall, as on other live dashboards; the
     // select below still lists every channel.
-    const quick = [...new Set([...(SCOPES[st.scope] || SCOPES.all).channels, ...DEFAULT_SLOTS])].filter((q) => info(q)).slice(0, 5);
+    const quick = [...new Set([...(SCOPES[st.scope] || SCOPES.all).channels, ...DEFAULT_SLOTS])].filter((q) => info(q)).slice(0, 4);
     m.innerHTML = `
       <div class="tv-row tv-quick" role="group" aria-label="Switch channel">${quick.map((q) => `<button class="btn sm" type="button" data-tv-pick="${esc(q)}" aria-pressed="${q === n}">${esc(QUICK_LABEL[q] || q)}</button>`).join("")}</div>
       <div class="tv-row tv-credit">${ownership(n)}${checkedChip(n)}${c.liveTitle && canEmbed(n) ? `<span class="tv-title" title="${esc(c.liveTitle)}">${esc(c.liveTitle)}</span>` : ""}</div>
@@ -391,7 +391,7 @@
     const report = x => {
       const status = evidence.get(x.eventKey);
       const source = (x.source || "Source unavailable").replace(/ \(via Google News\)$/, "");
-      return `${headlineLink(x)}<span class="tv-src">${esc(source)} · <time datetime="${esc(x.t)}" title="${esc(x.t)}">${esc(age(x.t))}</time>${status ? " · Story: "+esc(status) : ""}</span>`;
+      return `${headlineLink(x)}<span class="tv-src">${esc(source)} · <time datetime="${esc(x.t)}" title="${esc(x.t)}">${esc(age(x.t))}</time>${status ? " · "+esc(status) : ""}</span>`;
     };
     h.innerHTML = groups.length
       ? groups.slice(0,6).map(({first,related}) => `<li>${report(first)}${related.length ? `<details class="related-reports"><summary>${related.length} related report${related.length===1?"":"s"}</summary>${related.map(x=>`<div>${report(x)}</div>`).join("")}</details>` : ""}</li>`).join("")
@@ -434,7 +434,6 @@
     st.scope = SCOPES[scope] ? scope : "all";
     if (st.auto || force || !st.cardName) setCardChannel(pickForScope(st.scope));
     else { renderCardMeta(); renderCardHeads(); }
-    renderWallScopeNote();
     document.dispatchEvent(new CustomEvent("mena:tv", { detail: { scope: st.scope, channel: st.cardName } }));
   }
 
@@ -455,14 +454,14 @@
     document.documentElement.classList.add("tv-modern");
     m.innerHTML = `
       <section class="card tv-wall-card" aria-labelledby="tvWallTitle">
-        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><span class="tv-scope" id="tvWallScope"></span><button type="button" class="btn sm" id="tvBrowse">Channel directory ↓</button></div>
+        <div class="ch"><h2 id="tvWallTitle">Watch wall</h2><button type="button" class="btn sm" id="tvBrowse">Channel directory ↓</button></div>
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
       <section class="card tv-news-card" aria-labelledby="tvNewsTitle">
         <div class="ch"><h2 id="tvNewsTitle">Regional wire</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
-        <p class="desk-caption">Latest wire reports by topic. Channel selection does not determine these headlines.</p>
-        <div class="tv-scopes" role="group" aria-label="TV scope">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
+        <p class="desk-caption">Wire reports follow the selected topic, independently of the channels playing.</p>
+        <div class="tv-scopes" role="group" aria-label="Regional wire topic">${Object.entries(SCOPES).map(([id, sc]) => `<button class="btn sm" type="button" data-tv-scope="${id}" aria-pressed="${id === st.scope}">${esc(sc.label)}</button>`).join("")}</div>
         <ul class="tv-hl" id="tvWallHeads"><li class="empty">Loading headlines…</li></ul>
       </section>
       <section class="card tv-dir-card" aria-labelledby="tvDirTitle">
@@ -483,11 +482,6 @@
     if (!b) return;
     b.innerHTML = `${modeToggle()}<button class="btn sm" type="button" id="tvPlayAll">Play all</button><button class="btn sm" type="button" id="tvStopAll">Stop all</button><button class="btn sm" type="button" id="tvResetSlots">Reset</button>`;
   }
-  function renderWallScopeNote() {
-    const s = $("tvWallScope");
-    if (s) s.textContent = (SCOPES[st.scope] || SCOPES.all).label;
-    renderWallHeads();
-  }
   function renderSlotStage(i) {
     const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
     if (!box) return;
@@ -505,7 +499,7 @@
     const w = $("tvWallGrid");
     if (!w) return;
     stopWall();
-    renderWallBar(); renderWallScopeNote();
+    renderWallBar(); renderWallHeads();
     w.innerHTML = st.slots.map((n, i) => {
       const c = info(n);
       return `<div class="tv-slot" data-tv-slot="${i}">

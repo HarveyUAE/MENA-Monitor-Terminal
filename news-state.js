@@ -183,9 +183,12 @@
     const hasUpdate = c => Number(!!deps.visibleEventUpdate(c));
     const rankedLeads = groups ? [...cl].sort((a, b) => score(b) - score(a) || hasUpdate(b) - hasUpdate(a) || Date.parse(b.lead.t) - Date.parse(a.lead.t)) : [];
     // Diversify only the lead slots. Other coverage stays in its storyline.
-    const leadRows = [];
+    const leadRows = [], incidents = [];
     for (const candidate of rankedLeads) {
-      if (leadRows.some(other => deps.sameIncident?.(candidate.lead, other.lead))) continue;
+      // A secondary headline may identify the location omitted by the lead.
+      const incident = { ...candidate.lead, theatre: eventTheatre(candidate), incidentTitles: candidate.items.map(x => x.title) };
+      if (incidents.some(other => deps.sameIncident?.(incident, other))) continue;
+      incidents.push(incident);
       leadRows.push(candidate);
       if (leadRows.length === 5) break;
     }

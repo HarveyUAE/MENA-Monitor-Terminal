@@ -126,7 +126,7 @@
       const days=Math.floor((now-asOf)/864e5);
       const age=row.monthly ? (months>1 ? months+" months old" : "") : (days>3 ? days+" days old" : "");
       const label=[row.status==="retained"?"Retained":"",age].filter(Boolean).join(" · ");
-      return label?`<small class="age-badge">${label}</small>`:"";
+      return label?` · <span class="age-badge">${label}</span>`:"";
     }
     function render() {
       const overview=panel.closest("[data-market]")?.dataset.market==="overview";
@@ -141,9 +141,9 @@
         const change=before?(row.rate?Math.round((last[1]-before[1])*100):before[1]>0?(last[1]/before[1]-1)*100:null):null;
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
-          <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel || row.source || "Source unavailable")}</small></th>
+          <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
           <td class="num">${format.format(last[1])}${step(row)}
-          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}</small>${stale(row,last)}</td>
+          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${stale(row,last)}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
           ${before?`<small>${esc(date(before[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';

@@ -11,7 +11,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Full-screen map button | Full-screen button in the map controls | Added |
 | Layer panel with an (i) explanation per layer | (i) on each layer: native tooltip, click or Enter for inline text | Added |
 | Layer toggles, legend, regional presets | Layer groups, legend, presets, "Jump to…" | Already had |
-| "What do you want to watch?" first-visit chooser | "Start with a view" dialog, reopenable from **Views** | Added |
+| "What do you want to watch?" first-visit chooser | On-demand **Views** menu with saved views | Added |
 | DEFCON-style threat chip | **Peak L5** chip: highest theatre level, names the theatres on hover | Added |
 | Cmd/Ctrl-K search | Cmd/Ctrl-K and `/` command bar, with a command language | Already had |
 | Footer news-coverage status | Footer line: coverage state, feeds usable, stories | Added |

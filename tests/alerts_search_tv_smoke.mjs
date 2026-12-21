@@ -57,6 +57,8 @@ try{
     await page.selectOption('#tvLanguage','Arabic');
     const langs=await page.locator('#tvDir tbody tr:visible td:first-of-type').allTextContents();
     assert.ok(langs.length&&langs.every(lang=>lang==='Arabic'));
+    const labels=await page.locator('#tvDir tbody tr:visible .tv-slotname').allTextContents();
+    assert.ok(labels.every(label=>!label.includes('English')), 'Arabic channels have no English group label');
     await fits();
     assert.deepEqual(errors,[]);
     await page.close();

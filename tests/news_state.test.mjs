@@ -229,3 +229,17 @@ test("Wire groups after sorting, preserves evidence per story and retains every 
   assert.equal(model.cl[0].related[0].ranked.evidence.status,"confirmed");
   assert.equal(model.L.length,3);
 });
+
+test("top slots compare secondary locations without hiding accounts from storylines", () => {
+  const a = rep("Suspected assassination of scientist", { severity: 4 });
+  const b = rep("Suspected assassination near Tehran", { severity: 4 });
+  const c = rep("Assassination near Tehran under investigation", { severity: 4 });
+  const model = build([a, b, c], { triage: "signal" }, { deps: deps({
+    events: () => [wrap([a, b]), wrap([c])],
+    eventTheatre: () => "iran",
+    sameIncident: (x, y) => [x, y].every(r => r.theatre === "iran" && r.incidentTitles.some(t => t.includes("Tehran"))),
+  }) });
+  assert.equal(model.leadRows.length, 1);
+  assert.equal(model.groups.flatMap(g => g.events).length, 2);
+  assert.equal(a.incidentTitles, undefined);
+});
