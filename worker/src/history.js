@@ -23,9 +23,14 @@ export function searchHistory(sql, query, now) {
   if (!sql.exec("SELECT name FROM sqlite_master WHERE name='headlines'").toArray().length) return [];
   const words = query.toLowerCase().split(/\s+/).slice(0,8);
   const matches = words.map(() => "instr(lower(title),?) > 0").join(" AND ");
-  const rows = sql.exec(`SELECT url,title,source,published AS t,theatre,seen AS seenHour
+  // A feed is inserted newest first. A descending rowid sort across the
+  // entire hour would favour the oldest articles when the edition is large.
+  // Collapse matching revisions per URL before applying the result limit.
+  return sql.exec(`WITH revisions AS (
+    SELECT url,title,source,published AS t,theatre,seen AS seenHour,
+      row_number() OVER (PARTITION BY url ORDER BY seen DESC,rowid DESC) AS revision
     FROM headlines WHERE seen >= ? AND ${matches}
-    ORDER BY seen DESC,rowid DESC LIMIT 300`,now - WINDOW,...words).toArray();
-  const seen = new Set();
-  return rows.filter(row => !seen.has(row.url) && seen.add(row.url)).slice(0,50);
+  ) SELECT url,title,source,t,theatre,seenHour FROM revisions
+    WHERE revision = 1 ORDER BY julianday(t) DESC,seenHour DESC,url LIMIT 50`,
+    now - WINDOW,...words).toArray();
 }

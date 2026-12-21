@@ -1,0 +1,136 @@
+/* The coverage explorer counts available reports (including low-severity ones).
+   Use the same event theatre and report topic as News, so each cell can be opened in Wire. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MenaNewsCoverage = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  const HOUR = 3600000;
+  const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit" });
+  const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", day: "numeric", month: "short" });
+  const stamp = t => Number.isFinite(t) ? date.format(t) + " " + clock.format(t) : "Unknown";
+  const range = (start, hours) => stamp(start) + " – " + stamp(start + hours * HOUR) + " GST";
+  function measure(events, theatres, hours, now, eventTheatre, topicOf, narrow = false) {
+    const step = hours === 72 ? (narrow ? 12 : 6) : hours === 24 && narrow ? 3 : 1, start = now + 1 - hours * HOUR;
+    const bins = Array.from({length: hours / step}, (_, i) => ({ start: start + step * i * HOUR, n: 0 }));
+    const rows = new Map(), topics = new Map(), outlets = new Set();
+    const add = id => rows.set(id, {id, n: 0, tags: new Map()});
+    theatres.forEach(add);
+    let total = 0;
+    for (const c of events) {
+      const id = eventTheatre(c) || "";
+      for (const x of c.items) {
+        const index = Math.floor((Date.parse(x.t) - start) / (step * HOUR));
+        if (!bins[index]) continue;
+        if (!rows.has(id)) add(id);
+        const row = rows.get(id), topic = topicOf(x.tag);
+        row.n++; total++; bins[index].n++;
+        row.tags.set(topic, (row.tags.get(topic) || 0) + 1);
+        topics.set(topic, (topics.get(topic) || 0) + 1);
+        if (x.source) outlets.add(x.source.replace(/\s*\(via Google News\)$/i, ""));
+      }
+    }
+    return { total, outlets: outlets.size, rows: [...rows.values()].sort((a,b) => b.n - a.n),
+      topics: [...topics].sort((a,b) => b[1] - a[1]), bins, start, step };
+  }
+
+  function create(env, openWire) {
+    const { $, esc, TM, topicLabel, getFeed, getClusters, eventTheatre, topicOf } = env;
+    const dialog = $("newsCoverage"), pulse = $("newsPulse"), body = $("coverageBody");
+    const period = $("coverageWindow"), query = $("coverageQuery");
+    const short = id => window.MenaTaxonomy.short(id, TM[id]?.[1] || id || "Unassigned");
+    let memo, asOf, tab;
+    const data = (hours, now) => measure(getClusters(), Object.keys(TM), hours, now, eventTheatre, topicOf);
+    function refresh() {
+      const feed = getFeed(), events = getClusters(), minute = Math.floor(Date.now()/60000);
+      if (memo && memo.feed === feed && memo.events === events && memo.minute === minute) return;
+      memo = {feed, events, minute};
+      const {total, outlets, topics, bins} = data(24, Date.now());
+      const peak = Math.max(1, ...bins.map(b => b.n)), counts = feed?.sources;
+      const health = counts?.configured ? `${counts.usable ?? "?"} / ${counts.configured} feeds usable` : "Check feeds";
+      pulse.innerHTML = `<span class="pulse-title">Coverage <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span class="pulse-total"><b>${total}</b> reports <span>· 24h</span></span>
+        <span class="pulse-chart" aria-hidden="true">${bins.map(b => `<i style="--size:${100*b.n/peak}%" title="${clock.format(b.start)} GST · ${b.n} reports"></i>`).join("")}</span>
+        <span class="pulse-axis"><span>24h ago</span><span>12h</span><span>Now</span></span>
+        <span class="pulse-check">${outlets} outlets · ${esc(health)}</span>`;
+      const mix = topics.filter(([key]) => window.MenaNewsState.TAGS.includes(key)).slice(0, 6);
+      $("newsMix").innerHTML = mix.length ? '<h3>Topics <span>24h reports</span></h3>' + mix.map(([key,n]) =>
+        `<div><span>${esc(topicLabel(key))}</span><i><b style="--size:${100*n/mix[0][1]}%"></b></i><span>${n}</span></div>`).join("") : "";
+    }
+    function reports() {
+      const hours = Number(period.value);
+      const { total, outlets, rows, topics, bins, start, step } = measure(getClusters(), Object.keys(TM), hours, asOf, eventTheatre, topicOf, window.innerWidth < 760);
+      const peak = Math.max(1, ...bins.map(b => b.n));
+      const tags = topics.filter(([tag]) => window.MenaNewsState.TAGS.includes(tag));
+      const max = Math.max(1, ...rows.flatMap(r => [...r.tags.values()]));
+      const href = opts => window.MenaNewsState.serialiseNewsRoute({hours, start, triage:"all", ...opts}, {mode:"wire"});
+      const cell = (r, tag, n) => {
+        const name = short(r.id) + (tag === "All" ? "" : " · " + topicLabel(tag)) + " · " + n + " reports";
+        return !n || !r.id ? `<td class="mute">${n || "–"}</td>` :
+          `<td><a href="${esc(href({theatre:r.id,tag}))}" aria-label="${esc(name)}" title="${esc(name)}" style="--heat:${tag==="All"?0:8+32*Math.sqrt(n/max)}%">${n}</a></td>`;
+      };
+      body.innerHTML = `<div class="cov-total"><strong>${total} reports · ${outlets} outlets</strong><span>${esc(range(start,hours))}</span></div>
+        <p>All available reports, including stories below Signal. Open a bar or a number to read the matching wire.</p>
+        <div class="cov-bars">${bins.map(b => {
+          const label = range(b.start, step) + " · " + b.n + " reports";
+          return `<a href="${esc(href({start:b.start,hours:step}))}" title="${esc(label)}" aria-label="${esc(label)}" style="--size:${Math.round(100*b.n/peak)}%"><span>${b.n}</span><i></i></a>`;
+        }).join("")}</div>
+        <div class="pulse-axis"><span>${hours}h ago</span><span>Reports per ${step===1?"hour":step+" hours"}</span><span>Now</span></div>
+        <div class="cov-table"><table><thead><tr><th scope="col">Theatre</th><th scope="col">Total</th>${tags.map(([t])=>`<th scope="col">${esc(topicLabel(t))}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(r=>`<tr><th scope="row">${esc(short(r.id))}</th>${cell(r,"All",r.n)}${tags.map(([t])=>cell(r,t,r.tags.get(t))).join("")}</tr>`).join("")}</tbody></table></div>
+        <p>Totals include unclassified topics. A dash means no report in this window. Counts measure reporting volume. Assess risk and corroboration separately.</p>`;
+    }
+    function sources() {
+      const feed = getFeed(), s = feed?.sources, edge = env.getEdge();
+      const rows = Object.values(feed?.health || {}).filter(x=>x && x.name);
+      const match = query.value.trim().toLowerCase();
+      const hits = rows.filter(x=>[x.name,x.status,x.error].join(" ").toLowerCase().includes(match));
+      const ok = x => ["ok", "filtered", "partial-undated"].includes(x.status);
+      const excluded = x => Object.entries(x.excluded || {}).filter(([,n])=>n>0)
+        .map(([reason,n]) => String(n)+" "+reason.replace(/([A-Z])/g," $1").toLowerCase()).join(", ") || "–";
+      const fast = edge.sources, checked = Date.parse(feed?.checkedAt);
+      const summary = s?.configured ? `${s.usable ?? "?"} of ${s.configured} feeds usable` : "Full feed check unavailable";
+      body.innerHTML = `<div class="cov-total"><strong>${esc(summary)}</strong><span>Full check · ${stamp(checked)} GST</span></div>
+        ${fast?.attempted ? `<p>Fast feed · ${esc(fast.reachable)} of ${esc(fast.attempted)} reached · ${stamp(edge.checked)} GST${Number.isInteger(fast.contributingFeeds) ? ` · ${fast.contributingFeeds} contributing · ${Number(fast.omitted)||0} omitted by the display limit` : ""}</p>
+          ${(fast.failures||[]).map(x=>`<p>${esc(x.displayName||x.source)} · ${esc(x.reason)}</p>`).join("")}` : ""}
+        <p>${rows.filter(x=>x.candidates>0 && ok(x)).length} feeds had candidates before final selection. Filtered feeds had no qualifying items. A publisher can supply several feeds. Exclusions appear where recorded.</p>
+        ${!hits.length ? "<p>No matching feed records.</p>" : `<div class="cov-table"><table><thead><tr><th>Feed</th><th>Status</th><th>Candidates</th><th>Excluded entries</th><th>Last success · GST</th></tr></thead>
+        <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}</th>
+          <td class="${ok(x)?"":"cov-warning"}">${esc(x.status || "Unknown")}${x.error ? " · "+esc(x.error) : ""}</td>
+          <td>${ok(x)?esc(x.candidates ?? "–"):"–"}</td><td>${esc(excluded(x))}</td><td>${stamp(Date.parse(x.lastOk))}</td></tr>`).join("")}</tbody></table></div>`}`;
+    }
+    function show(next) {
+      tab = next;
+      for (const button of dialog.querySelectorAll("[data-coverage]")) button.setAttribute("aria-pressed",String(button.dataset.coverage===tab));
+      period.hidden = tab !== "reports";
+      query.hidden = tab !== "sources";
+      if (tab === "reports") reports(); else sources();
+      body.scrollTop = 0;
+    }
+    pulse.addEventListener("click",()=>{
+      asOf = Date.now();
+      show("reports");
+      env.showDeskDialog(dialog,$("coverageClose"),pulse);
+    });
+    const close = () => env.hideDeskDialog(dialog);
+    env.bindDeskDialog(dialog, close);
+    $("coverageClose").addEventListener("click", close);
+    period.addEventListener("change", reports);
+    query.addEventListener("input", sources);
+    query.addEventListener("keydown", e=>{
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+    });
+    dialog.addEventListener("click", e=>{
+      const b = e.target.closest("[data-coverage]");
+      if (b) show(b.dataset.coverage);
+      const a = e.target.closest('a[href^="#wires/wire?"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      close();
+      openWire(window.MenaNewsState.parseNewsRoute(a.hash).state);
+    });
+    return { refresh };
+  }
+  return { measure, range, create };
+});

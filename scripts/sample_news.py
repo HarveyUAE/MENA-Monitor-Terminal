@@ -26,7 +26,10 @@ def capture(directory, feed):
 
 
 def sample(world):
-    feeds = [row for row in f.FEEDS if row[0] in PANEL]
+    # Egypt Independent also has a business feed. Keep the comparison panel
+    # fixed to its original general feed so the time series stays comparable.
+    feeds = [row for row in f.FEEDS if row[0] in PANEL and
+             (row[0] != "Egypt Independent" or row[1] == "https://www.egyptindependent.com/feed/")]
     if len(feeds) != len(PANEL) or {x[0] for x in feeds} != PANEL:
         raise ValueError("Verify changed panel membership")
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(6) as pool:

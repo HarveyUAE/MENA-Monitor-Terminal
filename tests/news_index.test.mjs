@@ -61,3 +61,9 @@ test("summaryDoc hands story-summary.js the summaries keyed by event", () => {
   assert.equal(doc.version, 1);
   assert.equal(doc.stories.k1.text, "A tanker sank.");
 });
+
+test("reused keys cannot reattach withdrawn AI notes or stale context", () => {
+  api.adopt({ ...index, generatedAt: "next", events: [{ ...index.events[0], title: "Earlier", note: {why:"stale"} }] });
+  assert.equal(api.decorate({key:"k1", title:"Earlier"}).note, undefined);
+  assert.equal(api.decorate({key:"k1", title:"Revised"}).impact, undefined);
+});

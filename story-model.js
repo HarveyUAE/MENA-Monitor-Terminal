@@ -22,8 +22,8 @@
     }
     function storyModel(c,{summary=true,reader=false}={}){
       const x=c.lead,r=c.ranked,th=r?.theatre&&E.TM[r.theatre]?r.theatre:x.theatre;
-      const latest=c.items.reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,x.t);
-      const earliest=c.items.reduce((m,y)=>Date.parse(y.t)<Date.parse(m)?y.t:m,x.t);
+      const latest=(c.matchItems || c.items).reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,x.t);
+      const earliest=(c.matchItems || c.items).reduce((m,y)=>Date.parse(y.t)<Date.parse(m)?y.t:m,x.t);
       const outlets=[...new Set(c.items.map(E.outletName))];
       const coverage=window.MenaBriefings.wireHref(x.url);
       const eventKey=r?.eventId||E.cachedFeedEventId(x)||(coverage?E.canonicalWireUrl(x.url):"");

@@ -198,7 +198,8 @@ test("wire keeps open Google News results only from trusted outlets", () => {
 });
 
 test("wire route stays under the free plan request cap, rests failing feeds and caches", async () => {
-  assert.ok(WIRE_FEEDS.length <= 32, "stay well under the 50 subrequest cap and the 9.5 s deadline");
+  assert.ok(WIRE_FEEDS.length + 1 <= 40, "reserve ten subrequests for redirects including the scheduled feed");
+  assert.equal(new Set(WIRE_FEEDS.map(f => f[1])).size, WIRE_FEEDS.length, "no duplicate direct feeds");
   assert.ok(WIRE_FEEDS.every(([name]) => name !== "GN"), "every live-wire feed is a direct publisher feed");
   store.clear(); calls.length = 0;
   let failedBodyCancelled = false;
@@ -765,6 +766,7 @@ test("SQLite headline history retains earlier wording, bounds writes, expires an
   assert.equal((await search("schedules")).items[0].title,x.title);
   assert.equal((await search("vote",{...cfg,MENA_HELD_NEWS_URLS:JSON.stringify([x.url])})).count,0);
   assert.equal((await get("/wire/search?q=a",cfg)).status,400);
+  assert.equal((await get("/wire/search?q=vote",{...cfg,MENA_HELD_NEWS_URLS:"bad"})).status,503);
   recordEdition(sql,[],now+169*3600000);
   assert.equal((await search("vote")).count,0);
   db.close();
@@ -865,4 +867,102 @@ test("pitch invasions are sports features, real attacks at stadiums remain eligi
     assert.equal(wireNoise(title), true);
   }
   assert.equal(relevanceDecision("Missile strike on Tehran football stadium kills 60", "Al Jazeera English")[0], true);
+});
+
+test("a burst retains one report per publisher without promoting duplicate distribution channels", () => {
+  const rows = ["A","A","A","A (via Google News)","B","C"].map((source,i)=>({source,i}));
+  assert.deepEqual(mod.selectEdition(rows,4).map(r=>r.i),[0,1,4,5]);
+  assert.deepEqual(mod.selectEdition(rows,2).map(r=>r.i),[0,4]);
+  assert.deepEqual(mod.selectEdition(rows),rows);
+});
+
+test("regional editions assign Turkey and distinguish Beirut blast proceedings from a new attack", () => {
+  const entry = title=>({title,link:"https://example.org/report",date:iso(5)});
+  const [turkey] = wireItems(WIRE_FEEDS.find(f=>f[0]==="Hurriyet Daily News"),
+    [entry("Erdoğan says new charter must shed coup residue")]);
+  assert.equal(turkey.theatre,"turkey");
+  const [followUp,attack] = wireItems(WIRE_FEEDS.find(f=>f[0]==="Naharnet"),[
+    entry("Former Lebanese Army Chief and Intelligence Head Detained Over Beirut Port Blast"),
+    entry("Lebanese army reports missile attack on Beirut, arrests made after blast")
+  ]);
+  assert.equal(followUp.tag,"Politics");
+  assert.equal(followUp.severity,2);
+  assert.equal(attack.tag,"Conflict");
+});
+
+test("search spans fresh scheduled-only and uncapped fast reports without inflating live coverage",
+  {skip: Number(process.versions.node.split(".")[0]) < 22 && "SQLite runs in the Node 22 deployment suite"}, async () => {
+  const {DatabaseSync} = await import("node:sqlite");
+  const db = new DatabaseSync(":memory:");
+  const sql = {exec:(stmt,...args) => {
+    const rows = db.prepare(stmt).all(...args);
+    return {toArray:()=>rows};
+  }};
+  const state = {waitUntil:ctx.waitUntil, storage:{get:async()=>undefined,put:async()=>{},sql}};
+  const regional = {source:"Scheduled desk",title:"Sudan regional talks resume",t:iso(10),
+    theatre:"sudan",url:"https://example.org/sudan"};
+  const feed = {lastSuccessfulCheck:iso(5),items:[regional,
+    {...regional,url:"https://example.org/stale",t:iso(1500)},
+    {...regional,url:"https://example.org/cached",cachedAt:iso(5)},
+    {...regional,url:"https://example.org/context",contentOnly:true},
+    {...regional,url:"http://example.org/insecure"}]};
+  let run = 0;
+  upstreamReply = url => {
+    if (url.includes("/data/feed.json")) return Response.json(feed);
+    const base = run++ * 10;
+    return new Response(RSS(Array.from({length:10},(_,i)=>
+      `<item><title>Iran holds talks in Riyadh ${base+i}</title><link>https://example.org/${base+i}</link><pubDate>${iso(base+i+1)}</pubDate></item>`)));
+  };
+  const obj = new mod.NewsWire(state);
+  const read = async path=>(await obj.fetch(new Request("https://wire.internal/"+path))).json();
+  const edition = await read("refresh");
+  assert.equal(edition.count,250);
+  assert.equal(edition.sources.scheduledReports,0);
+  assert.equal(edition.sources.eligible,run*10);
+  assert.equal(edition.sources.omitted,run*10-250);
+  assert.equal((await read("health")).contributingFeeds,run);
+  assert.ok(!edition.items.some(x=>x.source===regional.source));
+  assert.deepEqual((await read("search?q=Sudan")).items.map(x=>x.url),[regional.url]);
+  const iran = (await read("search?q=Iran")).items;
+  assert.equal(iran.length,50);
+  assert.equal(iran[0].url,"https://example.org/0");
+  assert.equal(iran.at(-1).url,"https://example.org/49");
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM headlines").get().n,run*10+1);
+  db.close();
+});
+
+test("health distinguishes a working feed from cached-only content after an outage",async t=>{
+  let now=Date.now();
+  t.mock.method(Date,"now",()=>now);
+  const obj = new mod.NewsWire({waitUntil:ctx.waitUntil, storage:{get:async()=>undefined, put:async()=>{}}});
+  const read = async path=>(await obj.fetch(new Request("https://wire.internal/"+path))).json();
+  upstreamReply = url=>new Response(RSS(url===WIRE_FEEDS[0][1] ?
+    [`<item><title>Iran holds talks with Saudi Arabia</title><link>https://example.org/report</link><pubDate>${iso(1)}</pubDate></item>`] : []));
+  await read("refresh");
+  assert.equal((await read("health")).status,"current");
+  now += 360000;
+  upstreamReply = url=>url===WIRE_FEEDS[0][1] ? new Response(null,{status:503}) : new Response(RSS([]));
+  const next = await read("refresh");
+  assert.equal(next.sources.cached,1);
+  assert.equal(next.sources.contributingFeeds,0);
+  assert.equal((await read("health")).status,"degraded");
+});
+
+test("retained or curated-only feeds cannot populate search or the Google supplement",async()=>{
+  const report={title:"Iran talks resume",source:"Reuters (via Google News)",t:iso(30),url:"https://news.google.com/r/test"};
+  for (const state of [{coverage:{servedStale:true}}, {curatedOnly:true}, {lastSuccessfulCheck:iso(40)}]) {
+    upstreamReply = url=>url.includes("/data/feed.json")
+      ? Response.json({items:[report],lastSuccessfulCheck:iso(2),...state}) : new Response(RSS([]));
+    const shared = {breaker:new Map()};
+    const result = await buildWire([WIRE_FEEDS[0]],ctx,shared);
+    assert.equal(result.sources.fullWireBackup,0);
+    assert.equal(result.count,0);
+    assert.deepEqual(shared.history,[]);
+  }
+});
+
+test("road casualty reports are not categorised as Gulf conflict", () => {
+  const [row] = wireItems(["Gulf News","https://example.org/feed","regional","B3"],
+    [{title:"12 dead, 31 injured in Sharjah bus-truck collision on Emirates Road",link:"https://example.org/report",date:iso(5)}]);
+  assert.equal(row.tag,"Humanitarian");
 });

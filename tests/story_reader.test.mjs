@@ -63,3 +63,50 @@ test("source types are counted from report labels", () => {
   const mix = SR.typeMix([{ label: "wire" }, { label: "wire" }, { label: "state" }, { label: "bogus" }, {}]);
   assert.deepEqual(mix.map(m => [m.type, m.count]), [["wire", 2], ["state", 1]]);
 });
+
+test("activity uses dated reporting only and preserves quiet intervals", () => {
+  const sources = [
+    src(1, "2026-12-16T09:02:33Z"), src(2, "2026-12-16T09:00:23Z"), src(3, "2026-12-16T09:02:00Z"),
+    src(4, null), src(5, "2026-12-16", {precision:"day"}), src(6, "2026-12-16T04:00:00Z", {kind:"official"}),
+  ];
+  const a = SR.activity(sources);
+  assert.equal(a.minutes, 1);
+  assert.deepEqual(a.bins, [1, 0, 2]);
+  assert.equal(a.start, Date.parse("2026-12-16T09:00:00Z"));
+  assert.match(SR.activityHtml({sources},h), /data-rd-jump="rdTlH"/);
+  assert.equal(SR.activityHtml({sources:sources.slice(1)},h), "");
+  assert.equal(SR.activity([sources[0],sources[0],sources[0]]), null);
+});
+
+test("milestones retain date when an intermediate report starts the day", () => {
+  const sources = [src(1,"2026-12-15T20:00:00Z"), src(2,"2026-12-16T08:00:00Z"), src(3,"2026-12-16T12:00:00Z")];
+  assert.match(SR.timelineHtml({sources},h).split('data-kind="latest"')[1], /class="rd-d">12-16/);
+});
+
+test("AI notes must match exact report versions and include the latest report", () => {
+  const ref = {source:"Outlet", title:"Title", url:"https://e.test/1", t:"2026-12-16T12:00:00Z", sourceVersion:"v1"};
+  const row = {...ref, eventKey:"event"};
+  const note = {kind:"ai", summary:"A report on the shipping situation.", why:"The shipping route could change.",
+    at:ref.t, inputRevision:"f".repeat(64), refs:[ref]};
+  const event = {key:"event", last:ref.t, note};
+  const check = (e, r=row) => SR.supportedNote(e, [r], h.safeUrl);
+  assert.equal(check(event), note);
+  assert.equal(check(event, {...row,sourceVersion:"v2"}), null);
+  assert.equal(check(event, {...row,eventKey:"other"}), null);
+  assert.equal(check({...event,last:"2026-12-16T13:00:00Z"}), null);
+  assert.equal(check({...event,note:{...note,inputRevision:null}}), null);
+  assert.equal(check({...event,note:{...note,refs:undefined}}), null);
+  assert.equal(check({...event,note:{...note,refs:[{...ref,url:"javascript:alert(1)"}]}}), null);
+});
+
+test("explicit topic links and shared entity tags connect separate stories only with a present lead", () => {
+  const events = [
+    {key:"a",title:"A",entities:["Hormuz"],relatedEvents:["c"]},
+    {key:"b",title:"B",entities:["Hormuz"]}, {key:"c",title:"C"}, {key:"d",title:"D",entities:["Hormuz"]},
+  ];
+  const items = events.slice(0,3).map(e=>({eventKey:e.key,title:e.title,url:"https://e.test/"+e.key}));
+  const feed = {events,items};
+  const matches = SR.relatedStories(feed,[items[0]],h.safeUrl);
+  assert.deepEqual(matches.map(x=>[x.lead.title,x.shared,x.topic]), [["C",[],true],["B",["Hormuz"],false]]);
+  assert.deepEqual(SR.relatedStories({...feed,curatedOnly:true},[items[0]],h.safeUrl), []);
+});

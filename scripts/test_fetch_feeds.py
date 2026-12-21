@@ -236,7 +236,8 @@ class FeedConfig(unittest.TestCase):
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
         direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
                        "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
-                       "The Spectator Index"}
+                       "The Spectator Index", "News of Bahrain", "IraqiNews", "Echorouk", "UN Press",
+                       "African Manager", "The North Africa Post"}
         self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
@@ -1161,3 +1162,113 @@ def test_spectator_index_parse_cleanup_and_corroboration_isolation():
     assert ev["evidence"]["independentCount"] == 1
     assert F.evidence_of([m1, m2], m1, 2)["status"] != "confirmed"
 
+
+
+class WireCoverage(unittest.TestCase):
+    def test_local_and_official_routes_are_distinct_and_google_mirrors_are_fallback_only(self):
+        self.assertEqual(len(F.FEEDS), len({F.feed_key(feed) for feed in F.FEEDS}))
+        for outlet in ("African Manager", "Echorouk", "Arab Times", "News of Bahrain", "The North Africa Post",
+                       "IraqiNews", "Morocco World News", "Offshore Energy", "UN Press"):
+            [feed] = [row for row in F.FEEDS if row[0] == outlet]
+            self.assertTrue(feed[1].startswith("https://"))
+            self.assertEqual(feed[3], "A2" if outlet == "UN Press" else "C3")
+        self.assertEqual(sum(row[0] == "UN News" for row in F.FEEDS), 2)
+        self.assertIn("Morocco World News", F.GN_FALLBACK.values())
+
+    def test_each_input_is_accounted_for_before_deduplication(self):
+        [feed] = [row for row in F.FEEDS if row[0] == "African Manager"]
+        base = dict(title="Tunisia’s royalties from Algerian gas transit continue to shrink",
+                    date=F.iso(NOW), link="https://en.africanmanager.com/energy")
+        entries = [base, dict(base, date=F.iso(NOW - timedelta(days=4))), dict(base, date="invalid"),
+                   dict(base, link=""), dict(base, title="Italy opens a new trade office"),
+                   dict(base, title="Tunisia: Annual festival returns"), dict(base, title="Kuwait drug cases: arrests")]
+        health = {}
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, entries, "")):
+            reports, _, _ = F.collect(NOW, health)
+        [stats] = health.values()
+        self.assertEqual(stats["entries"], stats["candidates"] + stats["invalidDates"] + sum(stats["excluded"].values()))
+        self.assertEqual(stats["excluded"], dict(expired=1, invalidLink=1, no_title_anchor=1, hard_exclude=1, editorial=1))
+        self.assertEqual(stats["latestPublishedAt"], F.iso(NOW))
+        self.assertEqual([(x["theatre"], x["tag"]) for x in reports], [("maghreb", "Energy")])
+
+    def test_stale_direct_document_does_not_disable_discovery(self):
+        [feed] = [row for row in F.FEEDS if row[0] == "Morocco World News"]
+        [fallback] = [row for row in F.FEEDS if F.GN_FALLBACK.get(row[1]) == feed[0]]
+        entry = dict(title="Morocco approves national budget", date=F.iso(NOW - timedelta(hours=71, minutes=59)),
+                     link="https://www.moroccoworldnews.com/budget")
+        health = {}
+        def fetch(_, cache):
+            if cache:
+                cache["unchanged"] = True
+                return feed, [], ""
+            cache["ETag"] = "test"
+            return feed, [entry], ""
+        later = NOW + timedelta(minutes=15)
+        with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", side_effect=fetch):
+            F.collect(NOW, health)
+            self.assertFalse(F.wanted(fallback, health, NOW))
+            F.collect(later, health)
+            self.assertTrue(F.wanted(fallback, health, later))
+        [stats] = health.values()
+        self.assertEqual((stats["status"], stats["excluded"], stats["candidates"]), ("expired", {"expired": 1}, 0))
+
+    def test_direct_country_coverage_survives_a_busy_cycle(self):
+        # Older news from the same outlet can be the only report on Kuwait.
+        rows = [item(f"Iran approves budget measure {i}", f"Outlet {i % 4}", f"https://example.org/{i}", minutes=i)
+                for i in range(30)]
+        # Avoid duplicate folding so the reserve pool is actually exercised.
+        for i, row in enumerate(rows):
+            row["title"] = f"Iran budget {i}project {i}finance {i}proposal {i}debate"
+        rows.extend([item("Kuwait cabinet approves tax reform", "Outlet 1", "https://example.org/kw", minutes=300),
+                     item("Bahrain parliament adopts new budget", "Outlet 2", "https://example.org/bh", minutes=5000)])
+        with patch.object(F, "MAX_ITEMS", 25):
+            result = F.merge(rows, [], NOW)
+        self.assertEqual(len(result), 25)
+        self.assertEqual(result[-1]["url"], "https://example.org/kw")
+        self.assertNotIn("https://example.org/bh", [r["url"] for r in result])
+
+    def test_legal_followup_is_not_a_new_maritime_emergency(self):
+        for title in ("Lebanese judge issues long-awaited indictment over 2020 port blast",
+                      "2020 Beirut port blast: Lebanon arrests former army chief, senior officers",
+                      "Lebanon's ex-president Aoun among officials targeted in 2020 Beirut port blast indictment",
+                      "Lebanon arrests top former officials over Beirut port blast",
+                      "Beirut Port: Arrest Warrants Issued for Senior Security Officials"):
+            summary = "Families of more than 200 people killed in the explosion in 2020 await justice."
+            self.assertEqual(F.severity_of(title, summary), 2, title)
+            self.assertEqual(F.report_tag(title, summary), "Politics", title)
+        self.assertGreaterEqual(F.severity_of("Missile strike hits Beirut port, kills 50 after arrests"), 4)
+        self.assertEqual(F.tag_geo("Ex-president Aoun referred to parliament")[1], ["Michel Aoun"])
+        self.assertEqual(F.tag_geo("Michel Aoun and President Joseph Aoun")[1], ["Michel Aoun", "Joseph Aoun"])
+        self.assertNotIn("Joseph Aoun", F.tag_geo("Aoun speaks")[1])
+
+    def test_conflicting_targets_survive_every_clustering_pass(self):
+        pairs = [
+            ("Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
+             "Coalition Vows Response to Houthi Attack on Jazan Port"),
+            ("Ship ablaze at Yemeni port after reported Saudi-led strike",
+             "Saudi Port Attacked as Houthis Step Up Strikes on Facilities"),
+        ]
+        for left, right in pairs:
+            self.assertTrue(F.conflict(left, right))
+            rows = [item(t, f"Outlet {i}", f"https://example.org/{i}", theatre="redsea", story="same")
+                    for i, t in enumerate((left, right))]
+            F.enrich(rows, NOW)
+            self.assertNotEqual(rows[0]["eventKey"], rows[1]["eventKey"])
+        self.assertFalse(F.conflict("Missile hits Jizan port", "Missile strikes Jazan port"))
+
+    def test_new_routes_do_not_mislead_the_reader(self):
+        self.assertEqual(F.classify_theatre("Erdoğan discusses defence budget", ""), "turkey")
+        self.assertTrue(F.relevance_keep("Algeria caps cash transactions at 1 million dinars"))
+        self.assertEqual(F.report_tag("Tunisia increases olive oil exports", ""), "Markets")
+        self.assertTrue(F.wire_noise("sna-iran-16112019"))
+        self.assertTrue(F.wire_noise("Kurdistan 17-12-2026"))
+        self.assertTrue(F.wire_noise("Israel"))
+
+    def test_recycled_notes_require_a_new_evidence_check(self):
+        row = item("Kuwait cabinet approves new budget", "Arab Times", "https://example.org/budget",
+                   auto=True, why="Old text", whyBy="ai", tagBy="ai", theatreBy="ai", aiOverrides={"tag": "Energy"})
+        [merged] = F.merge([], [row], NOW)
+        self.assertTrue({"why", "whyBy", "tagBy", "theatreBy", "aiOverrides"}.isdisjoint(merged))
+        row["whyBy"] = "editor"
+        [merged] = F.merge([], [row], NOW)
+        self.assertEqual(merged["why"], "Old text")

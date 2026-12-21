@@ -604,11 +604,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="tv.css?v=3995cbc4" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=dfc621cb">
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
-<link rel="stylesheet" href="story.css?v=a3bcdbc8">
+<link rel="stylesheet" href="story.css?v=010a2528">
 <link rel="stylesheet" href="markets.css?v=1a322368">
 <link rel="stylesheet" href="workspace.css?v=74e9ee3c">
-<link rel="stylesheet" href="news.css?v=80504bbf">
-<link rel="stylesheet" href="today-dense.css?v=47002143">
+<link rel="stylesheet" href="news.css?v=96c16778">
+<link rel="stylesheet" href="today-dense.css?v=5cb06311">
 <link rel="stylesheet" href="today-hub.css?v=e51348a9">
 </head>
 <body>
@@ -1072,13 +1072,24 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </section>
 
+<dialog id="newsCoverage" class="desk-dialog" aria-labelledby="coverageTitle" hidden>
+  <header><h2 id="coverageTitle">News coverage</h2><button type="button" class="btn sm" id="coverageClose">Close</button></header>
+  <div class="coverage-tools">
+    <button type="button" class="btn sm" data-coverage="reports" aria-pressed="true">Reporting</button>
+    <button type="button" class="btn sm" data-coverage="sources" aria-pressed="false">Feed health</button>
+    <select id="coverageWindow" class="btn sm" aria-label="Reporting window">
+      <option value="6">Last 6 hours</option><option value="24" selected>Last 24 hours</option><option value="72">Last 72 hours</option>
+    </select>
+    <input type="search" id="coverageQuery" placeholder="Find a feed" aria-label="Find a feed" hidden>
+  </div>
+  <div id="coverageBody"></div>
+</dialog>
 <section class="view" data-view="wires" hidden>
   <header class="workspace-head news-head">
     <div class="workspace-title"><h1 tabindex="-1">News</h1></div>
     <div class="news-modes" role="group" aria-label="News view">
       <button type="button" class="btn sm" id="newsBriefingMode" aria-describedby="newsModeNote" aria-pressed="true">Stories</button>
       <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
-      <a class="btn sm" href="#situation">Timeline</a>
       <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
       <a class="btn sm" href="#signals">Sources</a>
     </div>
@@ -1101,10 +1112,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <button type="button" class="btn sm" data-triage="unread" aria-pressed="false">Unread</button>
         </div>
         <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
+        <button class="btn sm" type="button" id="summarizePanel" title="Three stories from this view. AI can select from up to five headlines and excerpts." disabled aria-controls="panelReadout" aria-expanded="false">Brief me</button>
+        <button class="btn sm" type="button" id="newsArchive" hidden aria-haspopup="dialog" title="Search the full headline archive using these keywords">Search 7 days</button>
         <p id="newsCount" role="status"></p>
         <details class="news-more" id="nMore">
-          <summary class="btn sm" aria-label="More actions: mark visible read, saved searches" title="More actions">⋯</summary>
+          <summary class="btn sm" aria-label="More actions: timeline, mark caught up, mark visible read, saved searches" title="More actions">⋯</summary>
           <div class="news-more-panel">
+            <a class="btn sm" href="#situation">Situation timeline</a>
+            <button class="btn sm" type="button" id="markCaughtUp">Mark caught up across the desk</button>
             <button type="button" class="btn sm" id="nMarkRead" title="Mark every unread story in view as read (Shift+A). Undo is offered." aria-keyshortcuts="Shift+A">Mark visible read</button>
             <details class="news-searches" id="nSearches">
               <summary class="btn sm">Saved searches<span id="nSearchCount"></span></summary>
@@ -1123,17 +1138,21 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         </details>
       </div>
       <div class="nfil-body" id="nfilBody">
+        <label>Published <select class="btn sm" id="nHours"><option value="0">Any time</option><option value="1">Last hour</option><option value="6">Last 6 hours</option><option value="24">Last 24 hours</option><option value="72">Last 72 hours</option></select></label>
         <label>Topic <select class="btn sm" id="ntag"></select></label>
         <label>Country <select class="btn sm" id="nctry"></select></label>
         <label>Source type <select class="btn sm" id="nlab"></select></label>
         <label>Evidence <select class="btn sm" id="nevid"><option value="any">Any</option><option value="multi">Several independent outlets</option><option value="primary">Has a primary record</option></select></label>
         <label class="news-check"><input type="checkbox" id="nHideAgg"> Hide aggregator relays</label>
-        <button class="btn sm" type="button" id="summarizePanel" disabled aria-controls="panelReadout" aria-expanded="false">Summarise top stories</button>
       </div>
       <div class="news-active" id="newsActive" aria-label="Active filters" hidden></div>
       <div class="since" id="since" hidden></div>
       <div class="wire-layout">
-        <nav id="wireRegions" aria-label="Browse news by theatre"></nav>
+        <div class="news-rail">
+          <button type="button" id="newsPulse" aria-haspopup="dialog" aria-controls="newsCoverage">Explore coverage</button>
+          <nav id="wireRegions" aria-label="Browse news by theatre"></nav>
+          <div id="newsMix"></div>
+        </div>
         <div class="wire-stream">
           <div id="panelDigest"><div id="panelReadout" aria-live="polite" hidden></div></div>
           <ul class="list feed" id="feed" data-news-mode="briefings" aria-label="Stories"><li class="empty feed-loading" role="status">Loading the wire…</li><li class="sc-skel" aria-hidden="true"></li><li class="sc-skel" aria-hidden="true"></li><li class="sc-skel" aria-hidden="true"></li></ul>
@@ -1444,22 +1463,23 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="storylines.js?v=ee6075e8"></script>
 <script src="wire-context.js?v=f32cf3fd"></script>
 <script src="news-evidence.js?v=2e10ff6f"></script>
-<script src="news-index.js?v=a98259f4"></script>
+<script src="news-index.js?v=db599f7e"></script>
 <script src="story-summary.js?v=57678ff1"></script>
-<script src="wire-clusters.js?v=837f8285"></script>
-<script src="story-model.js?v=3a575d5b"></script>
-<script src="site-data.js?v=ba5001fe"></script>
+<script src="wire-clusters.js?v=6fd42cb9"></script>
+<script src="story-model.js?v=b8e7c821"></script>
+<script src="site-data.js?v=93b6f462"></script>
 <script src="story-helpers.js?v=95c58897"></script>
-<script src="story-card.js?v=4610a052"></script>
+<script src="story-card.js?v=237455e4"></script>
 <script src="story-links.js?v=c5c89482"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=1d34723f"></script>
-<script src="news-state.js?v=f0990f37"></script>
-<script src="news-view.js?v=31df9ed2"></script>
-<script src="story-reader.js?v=4be1c803"></script>
-<script src="briefings.js?v=69972688"></script>
+<script src="news-state.js?v=5d5884d4"></script>
+<script src="news-coverage.js?v=bce462a9"></script>
+<script src="news-view.js?v=60937047"></script>
+<script src="story-reader.js?v=a7a571c4"></script>
+<script src="briefings.js?v=b0a807d6"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
-<script src="following.js?v=9e4ab411"></script>
+<script src="following.js?v=877d5a5c"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="commodities.js?v=243f1f82"></script>
 <script src="situation.js?v=b876f6fe"></script>
@@ -1571,6 +1591,8 @@ const stPill=s=>{const k=["holding","strain","broken"].includes(s)?s:"holding";r
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast("Copy is not available here")}};
 let notifyOk=false;
 const SITE=!window.claude;
+// Shared by the live wire, archive search and on-demand requests.
+const ASK_WORKER=(()=>{try{const u=new URL(document.querySelector('meta[name="mena-worker"]')?.content||"");return u.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(u.hostname)?u.href.replace(/\/+$/,""):""}catch{return ""}})();
 if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_STALE=60*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
@@ -1746,6 +1768,7 @@ function route(){
   else if(dialog?.id==="cmd")closeCmd();
   else if(dialog?.id==="kbdDlg")closeKbd();
   else if(dialog?.id==="exportDialog")closeExport();
+  else if(dialog?.id==="newsCoverage")hideDeskDialog(dialog,{restore:false});
   const parts=location.hash.slice(1).split("?")[0].split("/");document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);document.documentElement.removeAttribute("data-boot-view");markNav();$("deskMenu").open=false;$("myMenu").open=false;
   if(v==="markets")showMarketSection(parts);
   if(v==="countries")showCountrySection(parts);
@@ -2129,9 +2152,9 @@ function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").
   badges.wires=nN.length+nR.length||0;badges.brief=nb?1:0;
   const chip=(key,L,lab)=>L.length?`<button class="btn sm" type="button" data-newlist="${key}" aria-haspopup="dialog">${L.length} ${lab}</button>`:"";
   const parts=[chip("news",nN,"new reports"),chip("research",nR,"research"),chip("brief",nB,"curated"),nb?'<a class="t-body" href="#brief">New brief</a>':"",sc?`<a class="t-body" href="#scenarios">Scenario moves: ${esc(sc)}</a>`:""].filter(Boolean);
-  $("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit).replace(/^on /,"")):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}<button class="btn sm" id="markCaughtUp" style="margin-left:auto;min-block-size:max(var(--target-size),24px);padding:1px 8px">Mark caught up</button>`:"";renderNav()}
+  $("markCaughtUp").hidden=!parts.length;$("since").hidden=!parts.length;$("since").innerHTML=parts.length?`<span class="lbl2">${prevVisit?"Since "+esc(fmtAgo(prevVisit).replace(/^on /,"")):"Since the brief"}</span>${parts.join('<span class="mute">·</span>')}`:"";renderNav()}
 function openNewList(kind){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():0;const L=kind==="brief"?news.map((x,i)=>[x,i]).filter(([x])=>!x.auto&&new Date(x.t).getTime()>bt):kind==="news"?news.map((x,i)=>[x,i]).filter(([x])=>isNew(x.t)):research.map((x,i)=>[x,i]).filter(([x])=>isNew(x.date+"T23:00:00"));if(kind==="brief")kind="news";openDrawer(kind==="news"?"What\u2019s new":"New research",`<h2 class="rt" id="drT">${L.length} new ${kind==="news"?"report":"research piece"}${L.length===1?"":"s"}</h2><ul class="rel">${L.map(([x,i])=>`<li><button data-rd="${kind==="news"?"n":"t"}:${i}">${esc(x.title)}</button><div class="mute">${esc(x.source||x.org||"")} · ${esc(x.t?fmtT(x.t):fmtD(x.date))} </div></li>`).join("")||"<li>Nothing new.</li>"}</ul><div class="acts2"><a class="btn" href="#wires" data-go="wires">Open the full wire</a></div>`)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();toast("Caught up — baseline updated to now")}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-newlist]");if(b){openNewList(b.dataset.newlist);return}if(e.target.closest("#markCaughtUp")){$("nMore").open=false;prevVisit=Date.now();store.set("menaLastVisit",prevVisit);renderSince();renderNews();renderResearch();toast("Caught up — baseline updated to now")}});
 
 /* ---------- layout manager ---------- */
 const LDEF={implications:[4,1],scen:[4,1],rank:[4,1],choke:[4,1],signals:[4,1],brief:[4,1],developments:[4,1],alerts:[4,1],"live-news":[4,1],impact:[12,1],wire:[12,1]};
@@ -3097,8 +3120,10 @@ const ctryOpts=sel=>`<option value="all">All countries</option>${Object.entries(
 const NV=window.MenaNewsView.create({
   $,esc,store,TM,topicLabel,terminalFlow,ctryOpts,curView,
   getNews:()=>news,getFeed:()=>siteFeed,
+  searchHistory:query=>{openCmd();cmdInput.value=query;$("cmdScope").value="Headlines";cmdRender();$("archiveSearch").click()},
+  getClusters:wireEvents,getEdge:()=>({sources:edgeWireSources,checked:edgeWireChecked}),showDeskDialog,hideDeskDialog,bindDeskDialog,
   countryName:id=>CNAME[id]||id,theatreGuideHref:id=>theatreGuideHref(id),
-  isNewStory:c=>!!isNew(c.items.reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,c.lead.t)),
+  isNewStory:c=>!!isNew((c.matchItems || c.items).reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,c.lead.t)),
   isRead,isSaved,itemKey,toggleSaved,toast,toastUndo,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
   markRead:markReadMany,markUnread,readVersion:()=>readVersion,feedVersion:()=>wireEvents(),singleKeys:()=>singleKeysOn(),
   modalOpen:()=>!!activeModal()||!$("drawer").hidden||!$("cmd").hidden,reviewUndoActive:()=>!!reviewUndo&&Date.now()<reviewUndo.until,
@@ -4617,7 +4642,14 @@ window.MenaTheatreGuides.start({esc,safeUrl,copyText,store,getJson:window.menaSi
   canUseSource:(source,guide,id)=>Boolean(safeUrl(source.url))&&
     (!siteFeed?.curatedOnly||Boolean(siteFeed.guideWithdrawals)&&!arr(siteFeed.guideWithdrawals[guide]).includes(id)),
 });
-applyPreset();renderKw();renderNav();route();renderLayers();renderTheatres();renderC();renderS();renderTape();renderNews();renderResearch();renderTV();renderReview();
+applyPreset();renderKw();renderNav();route();
+// A direct News visit should not wait for initial draws of every other view.
+// The subscriptions below populate those views normally once the desk arrives.
+function drawInitialPanels(){
+  renderLayers();renderTheatres();renderC();renderS();renderTape();renderResearch();renderTV();renderReview();
+}
+const newsFirst=SITE && curView()==="wires";
+if(!newsFirst){drawInitialPanels();renderNews()}
 const browserDownloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
 use("downloads").then(d=>{downloads=d||browserDownloads});
 use("desktop").then(async d=>{desktop=d;if(d?.permissions?.state){try{const ps=await d.permissions.state();notifyOk=ps.notifications==="granted";if(ps["full-access"]==="granted")findBrowser().then(renderTV)}catch(e){}}if(!d?.childProcess&&d?.install){try{if((await d.install.state())==="available")$("installBox").hidden=false}catch(e){}}renderTV();renderAlerts()});
@@ -4625,7 +4657,7 @@ use("user").then(async u=>{if(!u)return;try{myId=await u.id();canEdit=!!(await u
 use("db").then(async db=>{
   if(!db&&SITE){
     const initial=await loadSiteSnapshots(false,true,true);
-    const sdb=deskDb(initial);
+    const sdb=deskDb(initial,newsFirst?"news":null);
     db=sdb;
     snapMode=true;
     let lastAttempt=0,lastContextAttempt=0,lastFastAttempt=0,pending=null,retryTimer=0,retryCount=0;
@@ -4677,12 +4709,23 @@ use("db").then(async db=>{
     db=deskDb(window.__DESK);
     snapMode=true;
   }
+  if(newsFirst)setTimeout(drawInitialPanels,0);
   dbRef=snapMode?null:db;
   if(!db){renderFresh("nodb");["tape","topNews","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince()},()=>{});
-  db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{news=q.docs.flatMap(d=>retainNews(d.data()));document.dispatchEvent(new CustomEvent("mena:feed-updated",{detail:{items:news,events:siteFeed?.events||null,updated:siteFeed?.updated,latestPublishedAt:siteFeed?.latestPublishedAt}}));renderNews();renderSince();renderKw();renderFreshBar();if(briefs.length)renderBrief()},()=>{});
+  db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
+    news=q.docs.flatMap(d=>retainNews(d.data()));
+    const notify=()=>{
+      document.dispatchEvent(new CustomEvent("mena:feed-updated",{detail:{items:news,events:siteFeed?.events||null,updated:siteFeed?.updated,latestPublishedAt:siteFeed?.latestPublishedAt}}));
+      renderSince();renderKw();renderFreshBar();if(briefs.length)renderBrief();
+    };
+    if(newsFirst && curView()==="wires" && !$("feed").querySelector(".sc")){
+      NV.render();
+      setTimeout(()=>{notify();renderTopNews();renderMarketNews();renderScenarioNews();renderTodayLinks()},0);
+    }else{notify();renderNews()}
+  },()=>{});
   db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{stampSoon();reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
   db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderSince();renderFreshBar()},()=>{});
   db.collection("scenarios").onSnapshot(q=>{stampSoon();scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";reconcileRanges();renderScenarios();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
@@ -5137,8 +5180,6 @@ $("aStop").addEventListener("click",()=>{
   $("aq").focus();
 });
 updateQuestion();
-// On the public site, the edge worker (meta "mena-worker") answers with Gemini, streaming the reply.
-const ASK_WORKER=(()=>{try{const u=new URL(document.querySelector('meta[name="mena-worker"]')?.content||"");return u.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(u.hostname)?u.href.replace(/\/+$/,""):""}catch{return ""}})();
 /* Optional Cloudflare Turnstile. Off while the "mena-turnstile" meta has no site key (the public key is safe to publish; the secret lives only in the worker). */
 const TURNSTILE_KEY=(()=>{const k=(document.querySelector('meta[name="mena-turnstile"]')?.content||"").trim();return /^[0-9A-Za-z_-]{8,64}$/.test(k)?k:""})();
 let tsWidget=null,tsPending=null;

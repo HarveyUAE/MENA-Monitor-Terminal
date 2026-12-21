@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
 """Short AI-drafted notes for each story on the wire: a summary, why it matters, theatre and topic.
 
-Runs inside the headline job (every 15 minutes) right after the wire is collected. Before this, the "why it
-matters" line on a story came only from the Claude desk routine. Now Gemini writes it, once per story:
+Runs inside the headline job (every 15 minutes) after wire collection. Drafts are reused only for the
+same evidence and prompt inputs. Reports are selected across the full event, including newer reporting
+beyond the collector's capped list. References record the model inputs, not verification of each claim.
+Failures back off for six hours and are retried once per revision. A hold withdraws all generated notes.
+Every run re-attaches eligible notes and rebuilds the slim news index. Generated tags only fill gaps.
 
-* A story is a feed event (its ``key``). Each new story is sent to the model once, in small batches, with its
-  headline and the publishers' own feed text. The note is cached in ``data/story-notes.json`` by story key and
-  by the URLs of its reports, so a story that is re-keyed later still finds its note. A story that has a note is
-  never sent again; a story whose reply failed the checks is retried at most twice, 6 hours apart.
-* Every run re-attaches the cached notes to ``feed.json`` (``events[].note``, and ``why`` on the story's reports)
-  and rebuilds ``news.json``, because the collector writes both files from scratch.
-* The theatre and topic the model suggests only fill gaps: they replace a report's topic when the rules said
-  "Other", and its theatre when no theatre rule matched. Rule-based tags are otherwise kept.
-
-The note is labelled on the page as AI-drafted and never replaces a publisher's own summary. Numbers in the
-note must appear in the source text, and the reply is length-checked, so the model cannot add figures.
+The reader labels drafts separately from publisher summaries. Validate length and reject numeric figures
+missing from the underlying text. These checks do not establish that the model interpreted a source correctly.
 Without a model key the run only re-attaches cached notes. A failed model call never stops the wire.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -31,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 NOTES_PATH = DATA / "story-notes.json"
-VERSION = 1
+VERSION = 2
 BATCH = 8               # stories per model call
 MAX_CALLS = 2           # model calls per run (each run is about 15 minutes apart)
 BUDGET_SECONDS = 150    # stop starting new calls after this
@@ -51,6 +46,8 @@ PROMPT = """You write short notes for a MENA geopolitical risk monitor. Its read
 risk and geopolitical analysts, energy and shipping desks, and people who brief others.
 
 For each story below, using ONLY the headlines and publisher text given for it:
+Address the lead headline. Prioritize corrections and the latest reporting. Never combine distinct
+incidents, places or times into one claim. Omit a story if the reports cannot be reconciled.
 - "summary": what happened, in 1 or 2 plain sentences (at most 60 words). Attribute claims ("X says", "according
   to Y") when only one side or one outlet reports them. No speculation.
 - "why": why it matters to those readers, in 1 sentence (at most 40 words): the effect on Gulf security, energy or
@@ -90,10 +87,6 @@ def load_json(path, default):
         return default
 
 
-def canonical(url):
-    return str(url or "").strip().split("#")[0].rstrip("/")
-
-
 def clean(text, limit=400):
     text = re.sub(r"<[^>]*>", " ", str(text or ""))
     text = re.sub(r"\s+", " ", text).strip()
@@ -122,28 +115,96 @@ def load_store(path=NOTES_PATH):
 def prune(store, now):
     cutoff = now - timedelta(days=KEEP_DAYS)
     store["notes"] = {k: v for k, v in store["notes"].items()
-                      if isinstance(v, dict) and (parse_time(v.get("at")) or now) >= cutoff}
+                      if isinstance(v, dict) and (at := parse_time(v.get("at"))) and cutoff <= at <= now}
     store["failed"] = {k: v for k, v in store["failed"].items()
                        if isinstance(v, dict) and (parse_time(v.get("at")) or now) >= now - timedelta(days=2)}
 
 
-def reports_for(event, items_by_url):
-    rows = [items_by_url.get(url) for url in event.get("items") or ()]
-    return [row for row in rows if row and row.get("eventKey") == event.get("key")]
+def select_reports(event, members):
+    """event.items can stop at the oldest 20. Use the complete set matched by eventKey."""
+    from news_index import CORRECTION
+    newest = sorted(members, key=lambda r: (r.get("t") or "", r["url"]), reverse=True)
+    lead = next((r for r in newest if r.get("title") == event.get("title")), None)
+    correction = next((r for r in newest if r.get("correction") or CORRECTION.search(r.get("title") or "")), None)
+    summary = event.get("summary")
+    summary_url = summary.get("url") if isinstance(summary, dict) else None
+    excerpt = next((r for r in newest if r["url"] == summary_url), None)
+    picks = {}
+    for row in (lead, *newest[:1], correction, excerpt, *newest):
+        if row:
+            picks[row["url"]] = row
+        if len(picks) == REPORTS_PER_STORY:
+            break
+    return list(picks.values())
 
 
-def find_note(event, reports, store, url_index):
-    """The cached note for a story: by its key, or by the URL of any of its reports (a story can be re-keyed)."""
-    note = store["notes"].get(event.get("key"))
-    if note:
-        return note
-    for row in reports:
-        key = url_index.get(canonical(row.get("url")))
-        if key and key in store["notes"]:
-            note = dict(store["notes"][key], key=event.get("key"))
-            store["notes"][event.get("key")] = note
-            return note
-    return None
+def references(reports):
+    return [{key: row.get(key) or "" for key in ("url", "source", "title", "t", "sourceVersion")}
+            for row in reports]
+
+
+def input_revision(event, reports):
+    # Include the exact model inputs, source identities and any changes to the wider event.
+    inputs = [VERSION, PROMPT, THEATRES, TAGS, story_block("story", event, reports), references(reports),
+              event.get("evidenceRevision"), event.get("last"), event.get("size")]
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def clear_overlays(feed):
+    """Retract previous model output before comparing inputs, including reports no longer ranked."""
+    old = {e["note"]["why"] for e in feed.get("events") or () if (e.get("note") or {}).get("why")}
+    for event in feed.get("events") or ():
+        event.pop("note", None)
+    for row in [*(feed.get("events") or ()), *(feed.get("items") or ())]:
+        # v1 copied unmarked AI implications forward even after the parent event dropped off the list.
+        legacy = not row.get("whyBy") and (row.get("auto") or row.get("why") in old)
+        if row.get("whyBy") == "ai" or legacy:
+            row.pop("why", None)
+            row.pop("whyBy", None)
+        overrides = row.pop("aiOverrides", {})
+        for key in ("tag", "theatre"):
+            if row.get(key + "By") == "ai":
+                row.pop(key + "By", None)
+                if key in overrides:
+                    row[key] = overrides[key]
+                else:  # v1 did not preserve the original classification
+                    row[key] = "Other" if key == "tag" else ""
+
+
+def prepare(feed, store):
+    """Bind successes and retry limits to this edition. A stable key or one common URL proves nothing."""
+    clear_overlays(feed)
+    try:
+        holds = json.loads(os.environ.get("MENA_HELD_NEWS_URLS") or "[]")
+    except ValueError:
+        holds = None
+    if (holds != [] or feed.get("curatedOnly") or feed.get("moderationRevision") or feed.get("heldTitleKeys")
+            or (feed.get("coverage") or {}).get("servedStale")):
+        store.update(empty_store())
+        return []
+    members = {}
+    for row in feed.get("items") or ():
+        if row.get("url") and row.get("eventKey"):
+            members.setdefault(row["eventKey"], []).append(row)
+    cached = {note.get("inputRevision"): note for note in store["notes"].values()}
+    failures = store["failed"]
+    store["notes"], store["failed"] = {}, {}
+    current = []
+    for event in feed.get("events") or ():
+        key = event.get("key")
+        rows = members.get(key)
+        if not rows:
+            continue
+        reports = select_reports(event, rows)
+        revision = input_revision(event, reports)
+        note = cached.get(revision)
+        if (note and note.get("refs") == references(reports) and parse_time(note.get("at"))
+                and note.get("model") and valid_note(note, event, reports)):
+            store["notes"][key] = dict(note, key=key)
+        if failures.get(key, {}).get("inputRevision") == revision:
+            store["failed"][key] = failures[key]
+        current.append((event, reports, rows))
+    return current
 
 
 def due(event, store, now):
@@ -154,27 +215,25 @@ def due(event, store, now):
     return failed.get("attempts", 0) < MAX_ATTEMPTS and now - last >= RETRY_AFTER
 
 
+def report_text(row, summary):
+    body = clean(summary_text(row.get("summary")), 400)
+    if isinstance(summary, dict) and summary.get("url") == row["url"]:
+        excerpt = clean(summary_text(summary), 400)
+        if excerpt and excerpt not in body:
+            body = f"{body} | Excerpt: {excerpt}" if body else excerpt
+    title = clean(row.get("title"), 300)
+    return f"{title} | {body}" if body else title
+
+
 def story_block(sid, event, reports):
     lines = [f"[{sid}] Headline: {clean(event.get('title'), 300)}",
              f"Current theatre: {event.get('theatre') or 'none'}; topic: {event.get('tag') or 'none'}"]
-    text = clean(summary_text(event.get("summary")), 400)
-    if text:
-        lines.append(f"Story summary: {text}")
+    summary = event.get("summary")
     for row in reports[:REPORTS_PER_STORY]:
         source = clean(row.get("source"), 80)
-        line = f"- {source} ({row.get('label') or 'source'}, {str(row.get('t') or '')[:16]}): {clean(row.get('title'), 300)}"
-        body = clean(row.get("summary"), 400)
-        if body:
-            line += f" | {body}"
-        lines.append(line)
+        when = str(row.get("t") or "")[:16]
+        lines.append(f"- {source} ({row.get('label') or 'source'}, {when}): {report_text(row, summary)}")
     return "\n".join(lines)
-
-
-def source_text(event, reports):
-    parts = [event.get("title") or "", summary_text(event.get("summary"))]
-    for row in reports[:REPORTS_PER_STORY]:
-        parts += [row.get("title") or "", row.get("summary") or "", str(row.get("t") or "")]
-    return " ".join(parts)
 
 
 def numbers_grounded(text, source):
@@ -191,7 +250,9 @@ def valid_note(raw, event, reports):
         return None
     if any(re.search(r"https?://|www\.|[<>{}]", text) for text in (summary, why)):
         return None
-    source = source_text(event, reports)
+    # Publisher names (France 24) and the clock cannot substantiate a casualty count.
+    source = " ".join([clean(event.get("title"), 300),
+                       *(report_text(row, event.get("summary")) for row in reports)])
     if not (numbers_grounded(summary, source) and numbers_grounded(why, source)):
         return None
     theatre = raw.get("theatre") if raw.get("theatre") in THEATRES else None
@@ -213,80 +274,72 @@ def draft(batch, models):
 
 def write_notes(feed, store, models, now, max_calls=MAX_CALLS, budget=BUDGET_SECONDS):
     """Draft notes for stories that have none yet. Returns (written, attempted)."""
-    if feed.get("curatedOnly") or not models or not getattr(models, "available", False):
+    current = prepare(feed, store)
+    if not models or not getattr(models, "available", False):
         return 0, 0
-    items_by_url = {row.get("url"): row for row in feed.get("items") or () if row.get("url")}
-    url_index = {canonical(u): k for k, note in store["notes"].items() for u in note.get("urls") or ()}
-    todo = []
-    for event in feed.get("events") or ():
-        if not event.get("key"):
-            continue
-        reports = reports_for(event, items_by_url)
-        if find_note(event, reports, store, url_index) or not due(event, store, now):
-            continue
-        todo.append((event, reports))
+    todo = [(event, reports) for event, reports, _ in current
+            if event["key"] not in store["notes"] and due(event, store, now)]
     # The biggest and most severe stories first, then the newest.
     todo.sort(key=lambda pair: str(pair[0].get("last") or ""), reverse=True)
     todo.sort(key=lambda pair: (-(pair[0].get("severity") or 0), -(pair[0].get("size") or 0)))
     written = attempted = 0
     started = time.monotonic()
     for start in range(0, min(len(todo), BATCH * max_calls), BATCH):
-        if time.monotonic() - started > budget:
+        if time.monotonic() - started >= budget:
             break
         batch = todo[start:start + BATCH]
         attempted += len(batch)
+        quota_exhausted = False
         try:
             results, model = draft(batch, models)
         except Exception as error:  # a model failure never stops the wire
-            print(f"::warning::Story notes unavailable this run: {str(error)[:200]}")
-            for event, _ in batch:
-                prior = store["failed"].get(event["key"], {})
-                store["failed"][event["key"]] = {"at": iso(now), "attempts": prior.get("attempts", 0) + 1}
-            if "429" in str(error):
-                break
-            continue
+            print(f"::warning::Story notes unavailable this run: {type(error).__name__}")
+            results, model = {}, ""
+            quota_exhausted = "429" in str(error)
         for event, reports in batch:
             note = results.get(event["key"])
             if not note:
                 prior = store["failed"].get(event["key"], {})
-                store["failed"][event["key"]] = {"at": iso(now), "attempts": prior.get("attempts", 0) + 1}
+                store["failed"][event["key"]] = {
+                    "at": iso(now), "attempts": prior.get("attempts", 0) + 1,
+                    "inputRevision": input_revision(event, reports)}
                 continue
             store["failed"].pop(event["key"], None)
             store["notes"][event["key"]] = {
                 "key": event["key"], "title": clean(event.get("title"), 300), **note,
-                "urls": [row["url"] for row in reports if row.get("url")][:12],
-                "sources": [clean(row.get("source"), 80) for row in reports[:REPORTS_PER_STORY]],
+                "refs": references(reports), "inputRevision": input_revision(event, reports),
                 "model": model, "at": iso(now)}
             written += 1
+        if quota_exhausted:
+            break
     return written, attempted
 
 
+def fill_classification(row, note, *, event=False):
+    for key in ("tag", "theatre"):
+        if key == "tag":
+            missing = row.get(key) in (None, "", "Other")
+        else:
+            missing = not row.get(key) if event else row.get("theatreAssigned") is False
+        if missing and note.get(key) and note[key] != row.get(key):
+            row.setdefault("aiOverrides", {})[key] = row.get(key)
+            row[key], row[key + "By"] = note[key], "ai"
+
+
 def attach(feed, store):
-    """Put cached notes on the feed: events[].note, and why (plus gap-filling theatre and topic) on reports."""
-    if feed.get("curatedOnly"):
-        return 0
-    items_by_url = {row.get("url"): row for row in feed.get("items") or () if row.get("url")}
-    url_index = {canonical(u): k for k, note in store["notes"].items() for u in note.get("urls") or ()}
+    """Reconcile even in attach-only mode and withdraw stale output before publishing."""
     attached = 0
-    for event in feed.get("events") or ():
-        reports = reports_for(event, items_by_url)
-        note = find_note(event, reports, store, url_index) if event.get("key") else None
+    for event, _, members in prepare(feed, store):
+        note = store["notes"].get(event["key"])
         if not note:
-            event.pop("note", None)
             continue
-        event["note"] = {"summary": note["summary"], "why": note["why"], "model": note.get("model", ""),
-                         "at": note.get("at"), "kind": "ai"}
-        if not event.get("theatre") and note.get("theatre"):
-            event["theatre"] = note["theatre"]
-        if event.get("tag") in (None, "", "Other") and note.get("tag"):
-            event["tag"] = note["tag"]
-        for row in reports:
+        event["note"] = {key: note[key] for key in ("summary", "why", "model", "at", "inputRevision", "refs")}
+        event["note"]["kind"] = "ai"
+        fill_classification(event, note, event=True)
+        for row in members:
             if not row.get("why"):
-                row["why"] = note["why"]
-            if row.get("tag") in (None, "", "Other") and note.get("tag"):
-                row["tag"], row["tagBy"] = note["tag"], "ai"
-            if row.get("theatreAssigned") is False and note.get("theatre") and note["theatre"] != row.get("theatre"):
-                row["theatre"], row["theatreBy"] = note["theatre"], "ai"
+                row["why"], row["whyBy"] = note["why"], "ai"
+            fill_classification(row, note)
         attached += 1
     return attached
 

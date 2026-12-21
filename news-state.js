@@ -22,7 +22,7 @@
   const ID = /^[A-Za-z0-9_-]{1,40}$/;
 
   const defaultState = () => ({
-    tag: "All", theatre: "all", label: "all", country: "all", triage: "signal", q: "",
+    tag: "All", theatre: "all", label: "all", country: "all", triage: "signal", q: "", hours: 0, start: 0,
     hideAgg: false, primaryOnly: false, multi: false,
   });
   const clone = state => ({ ...defaultState(), ...state });
@@ -31,7 +31,7 @@
   /* The number of filters that differ from the default, as shown on the Filters button. */
   function activeCount(state) {
     return [state.multi, state.tag !== "All", state.theatre !== "all", state.label !== "all", state.country !== "all",
-      state.triage !== "signal", state.hideAgg, state.primaryOnly, state.q.trim().length > 0].filter(Boolean).length;
+      state.triage !== "signal", state.hours, state.hideAgg, state.primaryOnly, state.q.trim().length > 0].filter(Boolean).length;
   }
 
   /* "#wires/saved?theatre=hormuz" -> {state, mode} or null when the hash is not a News route. mode is "stories",
@@ -43,6 +43,11 @@
     if (path[0] !== "wires") return null;
     const params = new URLSearchParams(cut < 0 ? "" : raw.slice(cut + 1));
     const state = defaultState();
+    const hours = Number(params.get("hours")), start = Number(params.get("start"));
+    if ([1, 6, 24, 72].includes(hours) || ([3, 12].includes(hours) && Number.isSafeInteger(start) && start > 0 && start < 1e13)) {
+      state.hours = hours;
+      if (Number.isSafeInteger(start) && start > 0 && start < 1e13) state.start = start;
+    }
     const topic = params.get("topic");
     if (topic && TAGS.includes(topic)) state.tag = topic;
     const theatre = params.get("theatre");
@@ -76,6 +81,10 @@
     if (s.country !== "all") params.set("country", s.country);
     if (s.label !== "all") params.set("src", s.label);
     if (s.triage !== "signal" && s.triage !== "saved") params.set("triage", s.triage);
+    if (s.hours) {
+      params.set("hours", s.hours);
+      if (s.start) params.set("start", s.start);
+    }
     if (s.q.trim()) params.set("q", s.q.trim());
     if (s.hideAgg) params.set("noagg", "1");
     if (s.primaryOnly) params.set("primary", "1");
@@ -93,6 +102,11 @@
      topicOf, broadEvents (Set of eventIds). */
   function matches(x, state, deps) {
     const q = state.q.trim().toLowerCase();
+    if (state.hours) {
+      const end = state.start ? state.start + state.hours * 36e5 : (deps.now ?? Date.now()) + 1;
+      const t = Date.parse(x.t);
+      if (!(t >= end - state.hours * 36e5 && t < end)) return false;
+    }
     if (state.multi && !deps.broadEvents.has(x.eventId)) return false;
     if (state.triage === "tier1" && !/^[AB]/.test(String(x.grade || ""))) return false;
     if (state.triage === "unread" && deps.isRead(x)) return false;
@@ -119,7 +133,7 @@
     const counts = new Map();
     let total = 0;
     for (const c of rows) {
-      const id = eventTheatre(c), n = c.items.length;
+      const id = eventTheatre(c), n = c.matchCount ?? c.items.length;
       total += n;
       if (id) counts.set(id, (counts.get(id) || 0) + n);
     }
@@ -161,9 +175,12 @@
     const eventTheatre = deps.eventTheatre || defaultEventTheatre;
     const allRows = deps.events(pool);
     const rows = state.theatre === "all" ? allRows : allRows.filter(c => eventTheatre(c) === state.theatre);
-    const L = state.theatre === "all" ? pool : rows.flatMap(c => c.items);
+    // filteredEvents deliberately retains the complete cluster for the reader.
+    // Only count the reports that passed the active filters.
+    const included = new Set(pool);
+    const L = state.theatre === "all" ? pool : rows.flatMap(c => c.items.filter(x => included.has(x)));
     let cl = rows.filter(c => !state.primaryOnly || deps.eventPrimaryRecords(c).length);
-    const updated = c => Math.max(...c.items.map(x => Date.parse(x.t) || 0));
+    const updated = c => Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0));
     const beforeSignal = cl.length;
     if (signalOn) cl = SL.signal(cl);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
@@ -194,7 +211,7 @@
     }
     const q = state.q.trim();
     const unfiltered = state.theatre === "all" && state.tag === "All" && state.label === "all" && state.country === "all" &&
-      !q && !state.multi && !state.hideAgg && !state.primaryOnly;
+      !q && !state.hours && !state.multi && !state.hideAgg && !state.primaryOnly;
     const num = n => n.toLocaleString("en-GB");
     const stories = n => `${num(n)} ${n === 1 ? "story" : "stories"}`, reports = n => `${num(n)} ${n === 1 ? "report" : "reports"}`;
     const count = {
