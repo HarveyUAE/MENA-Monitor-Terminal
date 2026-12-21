@@ -7,7 +7,8 @@ edition in the Brief view and its archive. From 09:00 Dubai this step puts the o
 ai-drafts workflow already writes (data/ai-brief.json) into data/desk.json as that day's edition, marked with its
 model, so the Brief view and archive keep a daily edition.
 
-It never replaces a desk brief: it only fills a day that has none. When the desk brief for that day arrives
+It never replaces a desk brief: it only fills a day that has none, and refreshes its own automated edition for
+that day when ai-drafts writes a newer draft. When the desk brief for that day arrives
 later, the desk sync replaces the briefs collection and the desk's own edition wins. A draft that cites a held
 URL, a source-only fallback (no model), or a draft for another day is not used.
 """
@@ -44,20 +45,25 @@ def fill(desk, ai, now, holds=frozenset(), mentions_held=None):
     if not isinstance(cols, dict):
         return None
     briefs = cols.get("briefs") if isinstance(cols.get("briefs"), list) else []
-    if any(isinstance(row, list) and row and row[0] == day for row in briefs):
+    today_rows = [row for row in briefs if isinstance(row, list) and row and row[0] == day]
+    # A desk brief for today always stands. An automated edition published earlier today is replaced by a newer draft.
+    if any(not (len(row) > 1 and isinstance(row[1], dict) and row[1].get("automatedNote")) for row in today_rows):
         return None
+    earlier = parse_time(today_rows[0][1].get("generatedAt")) if today_rows else None
     brief = ai.get("brief") if isinstance(ai, dict) else None
     made = parse_time(ai.get("generatedAt")) if isinstance(ai, dict) else None
     if (not isinstance(brief, dict) or ai.get("version") != 2 or not ai.get("model") or brief.get("date") != day
             or not brief.get("bottomLine") or not isinstance(brief.get("sections"), list) or not made
             or not timedelta(0) <= now - made <= MAX_AGE):
         return None
+    if earlier and made <= earlier:
+        return None
     if holds and mentions_held and mentions_held(brief, holds):
         return None
     edition = {**brief, "aiModel": str(ai["model"]), "generatedAt": ai["generatedAt"], "automatedNote": NOTE}
     if edition.get("title") in (None, "", "Daily brief"):
         edition["title"] = "Daily brief (automated draft)"
-    cols["briefs"] = [[day, edition]] + briefs
+    cols["briefs"] = [[day, edition]] + [row for row in briefs if row not in today_rows]
     return day
 
 

@@ -21,7 +21,10 @@ def test_fills_a_missing_day_with_the_model_brief():
     assert day == "2026-12-21" and edition["aiModel"].startswith("google/")
     assert edition["title"] == "Daily brief (automated draft)" and "did not arrive" in edition["automatedNote"]
     assert [r[0] for r in d["cols"]["briefs"]] == ["2026-12-21", "2026-12-19", "2026-12-18"]
-    assert bf.fill(d, ai(), NOW) is None                      # once only
+    assert bf.fill(d, ai(), NOW) is None                      # the same draft is not added twice
+    assert bf.fill(d, ai(made="2026-12-21T05:00:00Z", title="Tanker strikes spread"), NOW) == "2026-12-21"
+    assert [r[0] for r in d["cols"]["briefs"]] == ["2026-12-21", "2026-12-19", "2026-12-18"]
+    assert d["cols"]["briefs"][0][1]["title"] == "Tanker strikes spread"   # newer draft replaced the earlier one
 
 
 def test_never_replaces_a_desk_brief():
