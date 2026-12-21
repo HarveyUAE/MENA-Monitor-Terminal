@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-21T20:31:03Z",
+ "generated": "2026-12-21T20:38:16Z",
  "alerts": [
+  {
+   "key": "e566c89f9a",
+   "eventId": "e566c89f9a",
+   "title": "Netanyahu left Eisenkot, US in dark over Iran strike plan, reports say",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T20:28:13Z",
+   "updated": "2026-12-21T20:28:13Z",
+   "url": "https://www.iranintl.com/en/202612218682"
+  },
   {
    "key": "79b740c558",
    "eventId": "79b740c558",
@@ -312,36 +342,6 @@
    "url": "https://www.kurdistan24.net/en/story/961856/baghdad-protest-grows-as-kataib-hezbollah-backers-fill-street"
   },
   {
-   "key": "e566c89f9a",
-   "eventId": "e566c89f9a",
-   "title": "Netanyahu left Eisenkot, US in dark over Iran strike plan, reports say",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T19:34:13Z",
-   "updated": "2026-12-21T19:34:13Z",
-   "url": "https://www.iranintl.com/en/202612218682"
-  },
-  {
    "key": "f7fb1a8cc2",
    "eventId": "f7fb1a8cc2",
    "title": "Kuwait Municipality and Ministry of Commerce and Industry need an upgrade",
@@ -537,17 +537,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 13,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Gulf News"
     ],
-    "outlets": 13,
+    "outlets": 14,
     "origins": 1,
-    "independentCount": 13,
-    "label": "Confirmed by 13 newsrooms"
+    "independentCount": 14,
+    "label": "Confirmed by 14 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -651,6 +651,36 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n577xfhakd2c"
   },
   {
+   "key": "7f96cca10d",
+   "eventId": "7f96cca10d",
+   "title": "UN warns of Sudan war drawing in neighbouring countries as fighting intensifies",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "SD"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T18:47:14Z",
+   "updated": "2026-12-21T18:47:14Z",
+   "url": "https://www.thenationalnews.com/news/2026/12/21/un-warns-of-sudan-war-drawing-in-neighbouring-countries-as-fighting-intensifies/"
+  },
+  {
    "key": "22403f059c",
    "eventId": "22403f059c",
    "title": "Oil prices choppy as market assesses Middle East attacks and supply expectations",
@@ -709,38 +739,6 @@
    "first": "2026-12-21T18:42:20Z",
    "updated": "2026-12-21T18:42:20Z",
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4wbFgzSktIOUtkeXRUVE9USjBOVGZmVFdIU0YzZnVvSks1eEFYSXBPM0dTRG5sMmY3YTliem9rUks2YTVrckhFdzI4WWJBZk90akFmdzBtQlo?oc=5"
-  },
-  {
-   "key": "f14d606158",
-   "eventId": "f14d606158",
-   "title": "Iraq eyes Qatari and Omani gas imports through first LNG terminal",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "IQ",
-    "OM",
-    "QA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T18:30:59Z",
-   "updated": "2026-12-21T18:30:59Z",
-   "url": "https://www.iraqinews.com/iraq/iraq-eyes-qatari-and-omani-gas-imports-through-first-lng-terminal/"
   },
   {
    "key": "8ea8345f57",
