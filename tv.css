@@ -86,3 +86,11 @@ html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
 .tv-news-card .tv-scopes { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
 .tv-news-card .tv-hl { padding: 10px 12px 12px; }
 .tv-news-card .tv-hl .empty { color: var(--mute, #555); }
+
+/* Today keeps the channel list alongside its funding label. */
+.today-tv .tv-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.today-tv .tv-quick { flex: 1 0 100%; }
+.today-tv .tv-credit { flex: 1 1 105px; min-width: 0; overflow-wrap: anywhere; }
+.today-tv .tv-controls, .today-tv .tv-sel { min-width: 0; }
+.today-tv #tvCardSel { width: min(155px, 100%); }
+.today-tv .tv-cover { overflow: auto; }

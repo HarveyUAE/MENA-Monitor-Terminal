@@ -68,6 +68,11 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(BM.word.join() === 'Roughly even chance,Likely,Unlikely,Very unlikely,Almost certain', `${name}: ICD 203 bands (${BM.word})`);
     const lead = await page.evaluate(() => document.querySelector('#scMini .scm-change')?.textContent || '');
     check(/What would change this assessment/.test(lead) && /More likely if/.test(lead), `${name}: lead scenario shows what would change the assessment`);
+    await page.locator("#freightRates tbody tr").first().waitFor();
+    const rates = JSON.parse(fs.readFileSync(path.join(ROOT,"data/shipping.json"),"utf8")).rates;
+    const moves = await page.locator("#freightRates tbody td:last-child").allTextContents();
+    check(moves.length===rates.length && moves.every((v,i)=>parseFloat(v)===rates[i].changePct),name+": freight moves match the published baseline");
+    if (!mobile) check(await page.evaluate(()=>Math.abs(document.querySelector("#watchBroadcastCard").offsetTop-document.querySelector("#gulf60").offsetTop)<5),"TV and Gulf briefing share the first row");
     // map key + frame
     const key = await page.locator('#todayMapKey li').allTextContents();
     check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key visible with ${key.length} entries`);

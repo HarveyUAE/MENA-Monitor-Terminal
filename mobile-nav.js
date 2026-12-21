@@ -17,7 +17,7 @@
     const el=document.createElement(search?"button":"a");
     el.dataset.mn=id;
     if(search) el.onclick=()=>document.getElementById("openCmd").click();
-    else el.href="#"+id;
+    else el.href=id==="map"?"#overview/map":"#"+id;
     el.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${path}"/></svg>${name}`;
     nav.append(el);
   }
@@ -25,12 +25,13 @@
   const sync=()=>{
     const current=document.querySelector("#mtabs [aria-current]");
     for(const el of nav.querySelectorAll("a")){
-      const active=el.dataset.mn===current?.dataset.v;
+      const active=el.dataset.mn===(location.hash==="#overview/map"?"map":current?.dataset.v);
       el.classList.toggle("on",active);
       if(active)el.setAttribute("aria-current",current.getAttribute("aria-current"));
       else el.removeAttribute("aria-current");
     }
   };
   new MutationObserver(sync).observe(document.getElementById("mtabs"),{subtree:true,attributes:true,attributeFilter:["aria-current"]});
+  window.addEventListener("hashchange",sync);
   sync();
 })();
