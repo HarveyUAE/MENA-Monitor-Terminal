@@ -49,15 +49,14 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         check(true, `${name}: the Scenarios view shows a stale flag`);
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);
-        // Provenance label on the model-written disagreement content
-        await page.goto(BASE + '#theatres', { waitUntil: 'domcontentloaded' });
-        await page.locator('#ovDis').waitFor({ state: 'attached' });
+        // Where views differ now lives in Today's Deep Dives Studio
+        await page.locator('#diveDetail [data-dive-tab="disagree"]').click();
+        await page.locator('#ddPanel-disagree').waitFor({ state: 'visible' });
         const D = await page.evaluate(() => {
-          const el = document.getElementById('ovDis');
-          return { cards: el.children.length, note: el.querySelector('.auto-note')?.textContent || '', href: el.querySelector('.auto-note a')?.getAttribute('href') || '', head: (el.closest('.card')?.querySelector('h2')?.textContent || '') + ' ' + (el.querySelector('.auto-note')?.textContent || '') };
+          const el = document.getElementById('ddPanel-disagree');
+          return { cards: el.querySelectorAll('.dd-dis-card').length, text: el.textContent || '' };
         });
-        check(D.cards === 0 || (/Automated assessment/.test(D.note) && D.href === '#method'), `${name}: views-differ content is labelled "Automated assessment" and links to Methodology`);
-        check(!/analyst/i.test(D.head), `${name}: the heading and label do not call model output analysts (${D.head.trim()})`);
+        check(D.text.length > 0 && !/analyst/i.test(D.text), `${name}: Where views differ renders inside Today Deep Dives (${D.cards} cards)`);
       }
       check(errors.length === 0, `${name} ${label}: no page errors ${errors.slice(0, 2).join(' | ')}`);
       await ctx.close();

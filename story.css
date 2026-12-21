@@ -265,3 +265,4 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
 .rd-more-detail > summary:hover { color: var(--ink); }
 .rd-more-detail > .rd-sec:first-of-type { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .rd-more-detail > summary::before { transition: none; } }
+.rd-why .impl-issues > summary { min-height: 24px; }

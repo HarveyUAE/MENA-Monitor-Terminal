@@ -65,13 +65,23 @@ try {
     }
     await page.goto(new URL('#scenarios',base).href);
     await page.locator('#scCases .case').first().waitFor();
-    const section=page.locator(".view:visible .analysis-nav select");
-    assert.equal(await section.locator("option").count(),7);
-    await section.selectOption("scorecards");
-    await page.waitForURL("**/#scorecards");
-    await fits();
-    await section.selectOption("scenarios");
-    await page.waitForURL("**/#scenarios");
+    if (width > 900) {
+      const tabs = page.locator(".view:visible .analysis-tabs a");
+      assert.equal(await tabs.count(), 7);
+      await page.locator('.view:visible .analysis-tabs a[href="#scorecards"]').click();
+      await page.waitForURL("**/#scorecards");
+      await fits();
+      await page.locator('.view:visible .analysis-tabs:has([href="#scorecards"][aria-current="page"]) a[href="#scenarios"]').click();
+      await page.waitForURL("**/#scenarios");
+    } else {
+      const section = page.locator(".view:visible .analysis-nav select");
+      assert.equal(await section.locator("option").count(), 7);
+      await section.selectOption("scorecards");
+      await page.waitForURL("**/#scorecards");
+      await fits();
+      await section.selectOption("scenarios");
+      await page.waitForURL("**/#scenarios");
+    }
     await page.click("#scExtraCard summary");
     await page.waitForSelector("#scExtra table");
     await fits();

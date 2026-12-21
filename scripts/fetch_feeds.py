@@ -110,6 +110,7 @@ FEEDS = [
     ("Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"),
     ("Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"),
     ("Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"),
+    ("The Spectator Index", "https://bsky.app/profile/spectatorindexen.bsky.social/rss", "aggregator", "C3"),
     ("GN", G + "site:reuters.com+(Iran+OR+Hormuz+OR+Houthi+OR+Gulf+OR+Saudi+OR+Kuwait+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:apnews.com+(Iran+OR+Hormuz+OR+Houthi+OR+Kuwait+OR+Saudi+OR+Israel)+when:1d", "aggregator", None),
     ("GN", G + "site:arabnews.com+when:1d", "aggregator", None),  # fallback for Arab News
@@ -259,7 +260,16 @@ PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co"}
 # relevance score (4 instead of 3). Gulf News and Khaleej Times are trusted and keep the default: their
 # noise is removed by section feeds and URL-path rules instead.
 STRICTEST = {"Gulf Times", "The Peninsula", "Daily News Egypt", "Hellenic Shipping News", "Splash247",
-             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya"}
+             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya",
+             "The Spectator Index"}
+SECONDARY_AGGREGATORS = {"The Spectator Index"}
+
+
+def is_secondary_aggregator(row):
+    src = (row.get("source") or "").replace(" (via Google News)", "")
+    return src in SECONDARY_AGGREGATORS or (
+        row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(" (via Google News)")
+    )
 
 BLOCKED_SRC = re.compile(
     r"\b(Facebook|Instagram|TikTok|YouTube|Reddit|Pinterest|MSN|Yahoo|AOL|Barchart\.com|KRDO|NL Times|Muslim Network TV|Vietnam\.vn|Daily Sun|livetube\.tv|debuglies\.com|Cineuropa|Kursiv Media|WGAL|ABC27)\b|巴士的報|联合早报",
@@ -651,11 +661,13 @@ def tag(e):
     return e.split("}", 1)[-1]
 
 
+def plain(raw):
+    text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", raw or "", flags=re.S)
+    return " ".join(re.sub(r"<[^>]+>", " ", html.unescape(text)).split())
+
+
 def feed_snippet(title, *fields):
     """World Monitor digest contract, kept separate from the evidence path."""
-    def plain(raw):
-        text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", raw or "", flags=re.S)
-        return " ".join(re.sub(r"<[^>]+>", " ", html.unescape(text)).split())
     best = max(map(plain, fields), key=len, default="")
     if len(best) < 40 or best.casefold() == plain(title).casefold():
         return ""
@@ -714,7 +726,18 @@ def parse(data):
                     d.setdefault("content", val)
             elif ct == "source":
                 d["src"] = (c.text or "").strip()
-        d["snippet"] = feed_snippet(d.get("title"), d.get("desc"), d.get("content"))
+        has_publisher_title = bool(d.get("title"))
+        if not has_publisher_title and d.get("desc"):
+            lines = [plain(ln) for ln in re.split(r"[\r\n]+", d["desc"]) if plain(ln)]
+            if lines:
+                title = lines[0]
+                if len(title) < 90 and len(lines) > 1:
+                    joined = " · ".join(lines)
+                    title = joined if len(joined) <= 220 else joined[:219].rsplit(" ", 1)[0].rstrip(" ·,;") + "…"
+                elif len(title) > 220:
+                    title = title[:219].rsplit(" ", 1)[0].rstrip(" ·,;") + "…"
+                d["title"] = title
+        d["snippet"] = feed_snippet(d.get("title"), d.get("desc") if has_publisher_title else "", d.get("content"))
         if not d.get("desc") and d.get("content"):
             d["desc"] = d["content"]
             d["contentOnly"] = True
@@ -943,6 +966,20 @@ def publisher_entry(source, entry):
             r"http://yemenonline\.info/[A-Za-z0-9%-]+/[0-9]+", entry.get("link") or ""):
         return dict(entry, link="https:" + entry["link"][5:],
                     title=(entry.get("title") or "").removeprefix("[").strip())
+    if source == "The Spectator Index":
+        raw_desc = str(entry.get("desc") or "")
+        # Drop pure multi-line stat/ranking trivia posts (>=3 "Name: Number" pairs with no clear news verb).
+        pairs = re.findall(r"[A-Za-z][A-Za-z\s.'-]{1,28}:\s*\$?[\d,.]+%?", raw_desc)
+        news_verb = re.search(r"\b(?:says?|said|reports?|warns?|announces?|strikes?|struck|kills?|killed|attack\w*|closes?|launches?|suspends?|signs?|cuts?|hikes?|falls?|rises?|drops?|halts?|seizes?|designates?|imposes?|approves?|orders?)\b", raw_desc, re.I)
+        if len(pairs) >= 3 and not news_verb:
+            return dict(entry, title="")
+        t = entry.get("title") or raw_desc
+        t = re.sub(r"[\U0001F1E0-\U0001FAFF\u2600-\u27BF\uFE0F]", "", plain(t))
+        t = re.sub(r"^(?:BREAKING|JUST IN|URGENT|UPDATE|NEW|REPORT|WATCH)\s*[:\-–—]\s*", "", t, flags=re.I)
+        t = re.sub(r"\s+", " ", t).strip(" ,;·")
+        if len(t) > 220:
+            t = t[:219].rsplit(" ", 1)[0].rstrip(" ·,;") + "…"
+        return dict(entry, title=t, desc="", snippet="")
     return entry
 
 
@@ -1452,8 +1489,8 @@ def merge(new, old, now, reviews=None, blocked=()):
             gn_c3 += 1
         k = x["source"].removesuffix(" (via Google News)")
         per[k] = per.get(k, 0) + 1
-        # Limit high-volume state feeds so they cannot crowd out local reporting.
-        if per[k] <= (8 if x.get("label") == "state" else PER_SOURCE):
+        # Limit high-volume state feeds and secondary aggregators so they cannot crowd out local reporting.
+        if per[k] <= (8 if x.get("label") == "state" or is_secondary_aggregator(x) else PER_SOURCE):
             capped.append(x)
     # A busy news cycle can otherwise evict every article from a lower-volume
     # regional publisher. Redistribute at most 5% of slots in round-robin
@@ -1630,22 +1667,22 @@ def evidence_of(members, lead, newsrooms):
     outlets can carry one newsroom's report, and only identified reporting origins count as independent.
     The A-F grades stay internal; they still decide leads and theatre levels."""
     gn = " (via Google News)"
-    credible = [m for m in members if m.get("label") not in {"partisan", "state"}]
+    credible = [m for m in members if m.get("label") not in {"partisan", "state"} and not is_secondary_aggregator(m)]
     official = any(m.get("label") == "official" for m in members)
     reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible)
     speaker = "" if official else attributed_speaker(lead.get("title", ""))
+    def newsroom(row):
+        name = (row.get("source") or "").replace(gn, "")
+        return row.get("reportingOrigin") or reporting_origin(row.get("source") or "", row.get("summary", "")) or name
+
     if not credible or CLAIM.search(lead.get("title", "")):
         status = "claimed"
     elif re.search(r"\b(?:reportedly|purportedly|allegedly|unconfirmed|suspected|possible)\b", lead.get("title", ""), re.I):
         status = "reported"
-    elif official or (newsrooms >= 2 and reliable):
+    elif official or (newsrooms >= 2 and len(credible) >= 2 and reliable):
         status = "attributed" if speaker else "confirmed"
     else:
         status = "reported"
-
-    def newsroom(row):
-        name = (row.get("source") or "").replace(gn, "")
-        return row.get("reportingOrigin") or reporting_origin(row.get("source") or "", row.get("summary", "")) or name
 
     confirmers = []
     pool = [m for m in members if m.get("label") == "official"] if official else (credible or members)
@@ -2265,7 +2302,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         if c["identity"]:
             # A weakly sourced claim cannot replace credible live coverage on Today.
             eligible = [row for row in members if str(row.get("grade") or "")[:1] in {"A", "B"}
-                        and row.get("label") not in {"partisan", "state"}]
+                        and row.get("label") not in {"partisan", "state"} and not is_secondary_aggregator(row)]
             profiled = [row for row in members if row.get("development")]
             tracked = min([row for row in eligible if row.get("development")] or profiled, key=lambda m: (
                 -STAGE_RANK[m["development"]["stage"]], grade_rank(m), -m["_ts"].timestamp()
@@ -2280,8 +2317,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             s = (m.get("source") or "").replace(gn, "")
             if s and s not in sources:
                 sources.append(s)
-        # Severity comes from credible reporting: a partisan, state or commentary headline cannot set it alone.
-        credible = [m for m in members if m.get("label") not in {"partisan", "state", "analysis"}] or members
+        # Severity comes from credible reporting: a partisan, state, commentary or secondary aggregator headline cannot set it alone.
+        credible = [m for m in members if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)] or members
         sev = max(int(m.get("severity") or 1) for m in credible)
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
@@ -2348,7 +2385,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "evidence": evidence_of(members, lead, diversity),
         }
         independent = independent_sources([m for m in sorted(members, key=grade_rank)
-                                           if m.get("label") not in {"partisan", "state", "analysis"}])
+                                           if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)])
         evidence = event["evidence"]
         evidence["independentCount"] = len(independent)
         if not evidence["official"]:

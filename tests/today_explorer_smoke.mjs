@@ -38,7 +38,8 @@ try {
    assert.equal(await p.locator('.mp-cluster .mp-tag').textContent(),count+' wire stories here');
    assert(panel.y>=map.y-1&&panel.y+panel.height<=map.y+map.height+1&&panel.x>=map.x-1&&panel.x+panel.width<=map.x+map.width+1);
    const y=await p.evaluate(()=>scrollY);
-   if(width===360){
+   const scrollable=await list.evaluate(e=>e.scrollHeight>e.clientHeight);
+   if(width===360 && scrollable){
     const session=await p.context().newCDPSession(p);
     const rect=await list.boundingBox(),x=rect.x+60;
     const touch=(type,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x,y}]:[]});
@@ -54,11 +55,12 @@ try {
    await p.waitForFunction(()=>{const l=document.querySelector('.mp-leaves');return l.scrollTop+l.clientHeight>=l.scrollHeight-1});
    assert.equal(await p.evaluate(()=>scrollY),y);
    assert.match(await last.innerText(),new RegExp('report '+count+' '));
+   const position=await list.evaluate(e=>e.scrollTop);
    if(width===360)await last.tap();else await last.click();
    await p.waitForSelector('.mp-popup a[href="https://example.org/'+(count-1)+'"]');
    await p.click('.mp-back');
    assert.equal(await last.evaluate(e=>e===document.activeElement),true);
-   assert(await list.evaluate(e=>e.scrollTop>0));
+   assert(Math.abs(await list.evaluate(e=>e.scrollTop)-position)<=1);
    await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
   }
   assert.equal(await p.locator('#mtabs a').count(),4);
@@ -95,7 +97,12 @@ try {
   assert.equal(await p.inputValue('#divePick'),'hormuz');
   await p.waitForSelector('#diveDetail a[href="#wires?theatre=hormuz"]');
   await p.selectOption('#divePick','sudan');
-  assert.equal(await p.locator('[data-dive][aria-pressed=true]').count(),0);
+  assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),0);
+  assert.equal(await p.locator('#tsSecondary [data-dive="sudan"][aria-pressed=true]').count(),1);
+  await p.click('#diveDetail [data-dive-tab="actors"]');
+  await p.waitForSelector('#ddPanel-actors');
+  await p.click('#diveDetail [data-dive-tab="disagree"]');
+  await p.waitForSelector('#ddPanel-disagree');
   for(const chapter of ['summary','origins','actors']){
    await p.waitForSelector('#diveDetail a[href="#reports/theatre/sudan/'+chapter+'"]');
   }

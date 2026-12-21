@@ -1,0 +1,711 @@
+/* Today Hub: flagship executive landing page modules & interactive Deep Dives studio.
+   Pure helpers are exposed on MenaTodayHub.pure for Node unit testing; DOM wiring runs only in browser. */
+(function (root) {
+  "use strict";
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const safeUrl = u => {
+    if (typeof u !== "string" || /[\r\n]/.test(u)) return "";
+    try { const p = new URL(u); return p.protocol === "https:" && !p.username && !p.password ? p.href : ""; } catch { return ""; }
+  };
+  const arr = v => Array.isArray(v) ? v : [];
+  const clip = (t, n) => {
+    t = String(t || "").trim();
+    if (t.length <= n) return t;
+    const cut = t.slice(0, n - 1);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > n * 0.6 ? cut.slice(0, sp) : cut).trimEnd().replace(/[,;:\-]+$/, "") + "…";
+  };
+
+  /* ---------- Pure data & formatting helpers (unit-tested in tests/today_hub.test.mjs) ---------- */
+
+  function attentionSeries(attDays, theatreId, maxDays = 19) {
+    const days = arr(attDays).slice(-maxDays);
+    return days.map(d => ({ d: d?.d || "", v: Number(d?.counts?.[theatreId]) || 0 }));
+  }
+
+  function attentionSparkSvg(series, colorVar = "var(--data)") {
+    const pts = arr(series).map(p => Number(Array.isArray(p) ? p[1] : p?.v) || 0);
+    if (pts.length < 2 || pts.every(v => v === 0)) return "";
+    const mx = Math.max(...pts, 1), w = 64, h = 16, pad = 1.5;
+    const step = (w - pad * 2) / (pts.length - 1);
+    const coords = pts.map((v, i) => [pad + i * step, h - pad - (v / mx) * (h - pad * 2)]);
+    const line = coords.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    const area = line + ` L${coords.at(-1)[0].toFixed(1)} ${h} L${coords[0][0].toFixed(1)} ${h}Z`;
+    const peak = Math.max(...pts), latest = pts.at(-1);
+    return `<svg class="th-att-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><title>Reporting attention (${pts.length}d): latest ${latest}, peak ${peak}</title><path d="${area}" fill="${colorVar}" fill-opacity="0.14"/><path d="${line}" fill="none" stroke="${colorVar}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  }
+
+  function formatPortwatchDelta(row) {
+    const cur = Number(row?.current), prior = Number(row?.prior);
+    if (!Number.isFinite(cur)) return { name: String(row?.name || ""), current: "—", prior: "—", pct: null, dir: "flat", text: "Unavailable" };
+    if (!Number.isFinite(prior) || prior <= 0) return { name: String(row?.name || ""), current: cur, prior: Number.isFinite(prior) ? prior : null, pct: null, dir: "flat", text: `${cur} transits` };
+    const pct = ((cur - prior) / prior) * 100;
+    const dir = pct > 0.5 ? "up" : pct < -0.5 ? "dn" : "flat";
+    const sign = pct > 0 ? "+" : "";
+    return { name: String(row?.name || ""), current: cur, prior, pct, dir, text: `${sign}${pct.toFixed(0)}% vs prior 7d` };
+  }
+
+  function buildHoldLabel(levelRow, nowMs = Date.now()) {
+    const reasons = arr(levelRow?.reasons);
+    const holdText = reasons.find(r => /hold until/i.test(String(r)));
+    if (holdText) return String(holdText);
+    const since = Date.parse(levelRow?.since || "");
+    if (!Number.isFinite(since)) return "";
+    const days = Math.max(0, Math.floor((nowMs - since) / 864e5));
+    return days < 1 ? "Changed in the last 24h" : `At this level for ${days} ${days === 1 ? "day" : "days"}`;
+  }
+
+  function computeBreakevenRows(estimates, exporters, brentSpot) {
+    return arr(exporters).map(([id, name]) => {
+      const raw = estimates?.[id];
+      if (raw == null || raw === "") return null;
+      const val = Number(raw);
+      if (!Number.isFinite(val)) return null;
+      const diff = Number.isFinite(brentSpot) ? brentSpot - val : null;
+      return { id, name, val, diff, over: diff !== null && val > brentSpot };
+    }).filter(Boolean).sort((a, b) => b.val - a.val);
+  }
+
+  function filterOsintItems(items, sourcesById, filter = "all") {
+    const rows = arr(items).filter(it => it && typeof it.title === "string" && it.title.trim());
+    if (filter === "spectator") return rows.filter(it => it.source === "spectatorindexen.bsky.social" || /spectator/i.test(sourcesById?.[it.source]?.name || ""));
+    if (filter === "institutional") return rows.filter(it => it.source !== "spectatorindexen.bsky.social" && !/spectator/i.test(sourcesById?.[it.source]?.name || ""));
+    return rows;
+  }
+
+  function filterImpactKeys(keys, scope) {
+    const list = arr(keys);
+    if (!scope || scope === "all") return list;
+    const rx = {
+      banks: /bank/i,
+      deals: /deal|m&a|ipo|swf/i,
+      fx: /fx|peg|currenc|egp/i,
+      sovereigns: /sovereign|spread|debt|credit|fiscal/i,
+    }[scope];
+    if (rx) {
+      const hit = list.filter(k => rx.test(String(k)));
+      return hit.length ? hit : list;
+    }
+    return list;
+  }
+
+  function filterImpactText(text, scope) {
+    const s = String(text || "");
+    const rx = { gcc: /\b(GCC|Gulf|Saudi|UAE|Qatar|Kuwait|Oman|Bahrain|AED|SAR)\b/i, sa: /\b(Saudi|Riyadh|SAR|PIF|Tadawul)\b/i, ae: /\b(UAE|Emirat|Abu Dhabi|Dubai|AED|ADIB|ADGM|DIFC)\b/i, eg: /\b(Egypt|Cairo|EGP)\b/i }[scope];
+    return rx ? rx.test(s) : true;
+  }
+
+  function assembleDossier({ id, name, levelObj, guide, context, shadow, stories, research, reports, nowMs }) {
+    const chapters = {};
+    for (const ch of arr(guide?.chapters)) chapters[ch.id] = ch;
+    const lvlNum = Number(levelObj?.level) || Number(shadow?.published) || Number(shadow?.level) || 0;
+    return {
+      id,
+      name: name || id,
+      level: lvlNum,
+      line: String(levelObj?.line || shadow?.criterion || levelObj?.criterion || "").trim(),
+      holdLabel: buildHoldLabel(shadow || { since: levelObj?.changedAt }, nowMs),
+      question: String(guide?.question || "").trim(),
+      reviewed: String(guide?.reviewed || "").trim(),
+      gulf: shadow?.gulf && shadow.gulf.text ? shadow.gulf : null,
+      deskView: String(context?.deskView || "").trim(),
+      actors: arr(context?.actors),
+      disagree: arr(context?.disagree),
+      chapters,
+      milestones: arr(guide?.milestones),
+      sources: guide?.sources || {},
+      stories: arr(stories).slice(0, 3),
+      reports: arr(reports).slice(0, 3),
+      research: arr(research).slice(0, 6),
+    };
+  }
+
+  const pure = {
+    attentionSeries,
+    attentionSparkSvg,
+    formatPortwatchDelta,
+    buildHoldLabel,
+    computeBreakevenRows,
+    filterOsintItems,
+    filterImpactKeys,
+    filterImpactText,
+    assembleDossier,
+  };
+
+  /* ---------- Browser runtime ---------- */
+  if (typeof document === "undefined") {
+    if (typeof module !== "undefined" && module.exports) module.exports = { pure };
+    root.MenaTodayHub = { pure };
+    return;
+  }
+
+  let cfg = null;
+  let signalsData = null, portwatchData = null, theatreLevelsData = null, insightsData = null;
+  let osintFilter = "all", railTab = "changes", activeDiveTab = "overview", shelfTab = "flagship";
+  let scenTabId = "iran", exposureScope = "all", rankDim = "overall", rankAll = false;
+  let currentDiveId = "gulf", diveToken = 0;
+  const guideCache = new Map();
+
+  const SECONDARY_THEATRES = ["lebanon", "sudan", "syria", "opec", "horn", "turkey", "libya", "eastmed", "nile", "maghreb"];
+  const PRIORITY_THEATRES = ["gulf", "hormuz", "iran", "redsea", "iraq", "levant"];
+
+  const safeAgo = iso => {
+    const ms = Date.parse(iso || "");
+    if (!Number.isFinite(ms)) return "";
+    const mins = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + "m ago";
+    const hrs = Math.round(mins / 60);
+    return hrs < 48 ? hrs + "h ago" : Math.round(hrs / 24) + "d ago";
+  };
+
+  async function fetchAux() {
+    if (!cfg?.getJson) return;
+    const [sig, pw, tl, ins] = await Promise.all([
+      cfg.getJson("data/signals.json", { maxAgeMs: 120000 }).catch(() => null),
+      cfg.getJson("data/portwatch.json", { maxAgeMs: 300000 }).catch(() => null),
+      cfg.getJson("data/theatre-levels.json", { maxAgeMs: 300000 }).catch(() => null),
+      cfg.getJson("data/ai-insights.json", { maxAgeMs: 180000 }).catch(() => null),
+    ]);
+    if (sig?.items) signalsData = sig;
+    if (pw?.rows) portwatchData = pw;
+    if (tl?.theatres) theatreLevelsData = tl;
+    if (ins?.cards) insightsData = ins;
+    renderAll();
+  }
+
+  /* ---- Band 1: Enriched tape (WTI, Gold + PortWatch Hormuz context) & Alert Pill ---- */
+  function renderAlertPill() {
+    const pill = document.getElementById("todayAlertPill");
+    if (!pill || !cfg) return;
+    const breached = arr(cfg.breachedAlerts?.());
+    pill.hidden = !breached.length;
+    if (breached.length) {
+      pill.textContent = `${breached.length} ${breached.length === 1 ? "alert" : "alerts"} active`;
+      pill.title = breached.slice(0, 4).map(a => a.label || a.name || "").filter(Boolean).join(" · ");
+    }
+  }
+
+  function renderExtraQuotes() {
+    const tapeRest = document.getElementById("tapeRest");
+    if (!tapeRest || !cfg) return;
+    const quotes = cfg.marketQuotes?.() || {};
+    const existing = tapeRest.querySelectorAll("[data-hub-quote]");
+    if (!existing.length) {
+      const items = [];
+      for (const [sym, label, unit] of [["CL", "WTI futures", "$/bbl"], ["GC", "Gold futures", "$/oz"]]) {
+        const q = quotes[sym];
+        if (!q || !Number.isFinite(q.price)) continue;
+        const ch = Number(q.change);
+        const hasMove = Number.isFinite(ch);
+        const dir = ch > 0.05 ? "up" : ch < -0.05 ? "dn" : "flat";
+        const move = hasMove ? `${ch > 0 ? "+" : ""}${ch.toFixed(2)}%` : "";
+        const trend = arr(q.trend).slice(-24).map((v, i) => [i, Number(v)]).filter(p => Number.isFinite(p[1]));
+        const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)") : "";
+        const url = typeof window.menaFuturesUrl === "function" ? window.menaFuturesUrl(sym) : "";
+        const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}Yahoo delayed</small>${spark}`;
+        items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}">${inner}</span>`);
+      }
+      if (items.length) tapeRest.insertAdjacentHTML("beforeend", items.join(""));
+    }
+    const hzBtn = tapeRest.querySelector('[data-kpi="hormuz"]');
+    if (hzBtn && portwatchData?.rows?.length && !hzBtn.dataset.pwStamped) {
+      const hz = portwatchData.rows.find(r => /hormuz/i.test(r.name));
+      if (hz) {
+        const d = formatPortwatchDelta(hz);
+        const sm = hzBtn.querySelector("small");
+        if (sm && d.pct !== null) {
+          sm.textContent += ` · PortWatch ${d.current}/wk (${d.pct > 0 ? "+" : ""}${d.pct.toFixed(0)}%)`;
+          hzBtn.dataset.pwStamped = "1";
+        }
+      }
+    }
+    cfg.syncTapePager?.();
+  }
+
+  /* ---- Band 2: Right Rail OSINT / Spectator Index Stream ---- */
+  function renderOsintRail() {
+    const box = document.getElementById("todayOsint");
+    if (!box) return;
+    const sourcesById = Object.fromEntries(arr(signalsData?.sources).map(s => [s.id, s]));
+    const items = filterOsintItems(signalsData?.items, sourcesById, osintFilter).slice(0, 12);
+    const pills = [["all", "All"], ["spectator", "Spectator Index"], ["institutional", "Institutional"]]
+      .map(([k, lab]) => `<button type="button" class="hub-pill" data-osint-filter="${k}" aria-pressed="${osintFilter === k}">${esc(lab)}</button>`).join("");
+    const rowsHtml = items.length ? items.map(it => {
+      const src = sourcesById[it.source] || { name: it.source };
+      const isSpec = it.source === "spectatorindexen.bsky.social";
+      const url = safeUrl(it.url);
+      const areas = arr(it.areas).slice(0, 2).join(" · ");
+      const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+      return `<li class="osint-row${isSpec ? " is-spectator" : ""}">
+        <div class="osint-meta">
+          <span class="osint-src${isSpec ? " spec-badge" : ""}">${esc(src.name)}${isSpec ? " · Lead" : ""}</span>
+          ${areas ? `<span class="osint-area">${esc(areas)}</span>` : ""}
+          <time datetime="${esc(it.at || "")}">${esc(safeAgo(it.at))}</time>
+        </div>
+        <p class="osint-title">${title}</p>
+      </li>`;
+    }).join("") : `<li class="empty">No recent alerts in this filter.</li>`;
+    box.innerHTML = `<div class="hub-osint-bar" role="group" aria-label="Filter OSINT leads">${pills}<a class="hub-osint-more" href="#signals">All sources →</a></div>
+      <p class="hub-osint-note">Unranked public leads (Bluesky &amp; official feeds). Excluded from newsroom confirmation.</p>
+      <ul class="osint-list">${rowsHtml}</ul>`;
+  }
+
+  function setRailTab(tab) {
+    railTab = tab === "osint" ? "osint" : "changes";
+    const chg = document.getElementById("todayChanges");
+    const osint = document.getElementById("todayOsint");
+    const title = document.getElementById("todayChangesTitle");
+    if (chg) chg.hidden = railTab !== "changes";
+    if (osint) osint.hidden = railTab !== "osint";
+    document.querySelectorAll("[data-rail-tab]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.railTab === railTab)));
+    const nextLabel = railTab === "osint" ? "Live alerts & OSINT" : "What changed";
+    const span = title?.querySelector(".rail-title-text");
+    if (span) span.textContent = nextLabel;
+    else if (title) title.textContent = nextLabel;
+    if (railTab === "osint") renderOsintRail();
+  }
+
+  /* ---- Band 3: Live Desk Pulse (rescues data/ai-insights.json) ---- */
+  function renderInsightsPulse() {
+    const host = document.getElementById("todayInsightsPulse");
+    if (!host) return;
+    const cards = insightsData?.cards || {};
+    const textOf = v => typeof v === "string" ? v : (v && typeof v.text === "string" ? v.text : "");
+    const list = [["Watch", cards.watch], ["Markets", cards.markets]].filter(([, c]) => c && (c.headline || textOf(c.what)));
+    host.hidden = !list.length;
+    if (!list.length) return;
+    const age = safeAgo(insightsData?.generatedAt);
+    host.innerHTML = `<div class="hub-pulse-head"><span>Live desk pulse</span>${age ? `<small>Updated ${esc(age)}</small>` : ""}</div>
+      <div class="hub-pulse-grid">${list.map(([k, c]) => {
+        const why = textOf(c.why);
+        const watch = textOf(c.watch);
+        return `<div class="hub-pulse-card">
+          <span class="hub-pulse-k">${esc(k)}</span>
+          <p class="hub-pulse-h">${esc(c.headline || "")}</p>
+          ${why ? `<p class="hub-pulse-b">${esc(clip(why, 185))}</p>` : ""}
+          ${watch ? `<p class="hub-pulse-w"><b>Watch:</b> ${esc(clip(watch, 145))}</p>` : ""}
+        </div>`;
+      }).join("")}</div>`;
+  }
+
+  /* ---- Band 4: Crown-Jewel Deep Dives & Theatre Intelligence Hub ---- */
+  function renderSecondaryLights() {
+    const host = document.getElementById("tsSecondary");
+    if (!host || !cfg) return;
+    host.innerHTML = SECONDARY_THEATRES.map(id => {
+      const name = cfg.shortName(id);
+      const n = cfg.levelOf(id);
+      const active = currentDiveId === id;
+      const high = n >= 4;
+      return `<button type="button" class="th-sec-pill${high ? " is-high" : ""}" data-dive="${esc(id)}" aria-controls="diveDetail" aria-pressed="${active}">
+        <span>${esc(name)}</span><b class="th-sec-lv" data-lv="${n || 0}">${n || "–"}</b>
+      </button>`;
+    }).join("");
+  }
+
+  function enhancePriorityLights() {
+    const ul = document.getElementById("tsLights");
+    if (!ul || !cfg) return;
+    const att = cfg.attentionDays?.() || [];
+    for (const btn of ul.querySelectorAll("[data-dive]")) {
+      const id = btn.dataset.dive;
+      btn.setAttribute("aria-pressed", String(id === currentDiveId));
+      const existing = btn.querySelector(".th-att-spark");
+      if (!existing && att.length >= 2) {
+        const series = attentionSeries(att, id);
+        const svg = attentionSparkSvg(series, `var(--lv${cfg.levelOf(id) || 3})`);
+        if (svg) btn.insertAdjacentHTML("beforeend", svg);
+      }
+    }
+  }
+
+  function refsHtml(ids, sources) {
+    return arr(ids).flatMap(sid => {
+      const r = sources?.[sid];
+      const url = r && safeUrl(r.url);
+      return url ? [`<a class="guide-ref" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(r.title || sid)}">${esc(r.publisher || sid)}</a>`] : [];
+    }).join(" ");
+  }
+
+  function paintDossier(d) {
+    const box = document.getElementById("diveDetail");
+    if (!box || !cfg) return;
+    const channels = cfg.channelsOf?.(d.id) || [];
+    const tabs = [
+      ["overview", "Overview & Gulf Impact"],
+      ["actors", "Actors & Redlines"],
+      ["disagree", `Where Views Differ${d.disagree.length ? ` (${d.disagree.length})` : ""}`],
+      ["timeline", "Timeline & Outlook"],
+      ["research", "Research & Sources"],
+    ];
+    const chSummary = d.chapters.summary;
+    const chOrigins = d.chapters.origins;
+    const chActors = d.chapters.actors;
+    const chDisagree = d.chapters.disagreements;
+    const chSpill = d.chapters.spillovers;
+    const chOutlook = d.chapters.outlook;
+
+    const overviewPanel = `<div class="dd-panel-grid">
+      <div class="dd-col">
+        ${d.gulf ? `<div class="dd-gulf-box"><span class="dd-kicker">Gulf transmission · ${esc(d.gulf.channel || "Regional")}</span><p>${esc(d.gulf.text)}</p></div>` : ""}
+        <p class="dd-lead">${esc(d.line || d.deskView || "No current level rationale available.")}</p>
+        ${chSummary ? arr(chSummary.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("") : ""}
+      </div>
+      <div class="dd-col">
+        <h4 class="dd-sub">Latest reporting in ${esc(d.name)}</h4>
+        ${d.stories.length ? `<ul class="dd-stories">${d.stories.map(s => {
+          const href = cfg.coverageHref?.(s) || "#wires?theatre=" + encodeURIComponent(d.id);
+          return `<li><a class="dd-story-link" href="${esc(href)}">${esc(s.title)}</a><small>${esc(s.sources?.[0] || "Wire")} · ${esc(safeAgo(s.last))}${s.evidence?.label ? " · " + esc(s.evidence.label) : ""}</small></li>`;
+        }).join("")}</ul>` : `<p class="mute">No recent ranked reports in this theatre.</p>`}
+      </div>
+    </div>`;
+
+    const actorsPanel = `${d.actors.length ? `<div class="dd-actors-grid">${d.actors.map(a => `<article class="dd-actor">
+      <h4>${esc(a.name)}</h4>
+      <dl>
+        ${a.aims ? `<dt>Aims</dt><dd>${esc(a.aims)}</dd>` : ""}
+        ${a.redlines && a.redlines !== "—" ? `<dt>Red line</dt><dd>${esc(a.redlines)}</dd>` : ""}
+        ${a.leverage ? `<dt>Leverage</dt><dd>${esc(a.leverage)}</dd>` : ""}
+      </dl>
+    </article>`).join("")}</div>` : `<p class="mute">No actor matrix recorded for this theatre yet.</p>`}
+    ${chActors ? arr(chActors.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("") : ""}`;
+
+    const disagreePanel = `${d.disagree.length ? `<div class="dd-disagree-grid">${d.disagree.map(item => {
+      const label = item.who || item.source || item.side || item.label || "Published view";
+      const stanceText = item.view || item.text || item.position || item.note || "";
+      return `<article class="dd-dis-card">
+        <div class="dd-dis-head"><strong>${esc(label)}</strong>${item.stance ? `<small class="dd-stance">${esc(item.stance)}</small>` : ""}</div>
+        <p>${esc(stanceText)}</p>
+        ${item.evidence ? `<p class="dd-dis-ev"><b>Evidence:</b> ${esc(item.evidence)}</p>` : ""}
+        ${safeUrl(item.url) ? `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener">Source ↗</a>` : ""}
+      </article>`;
+    }).join("")}</div>` : `<p class="mute">No competing published views recorded for this theatre.</p>`}
+    ${d.deskView ? `<p class="dd-prose"><b>Assessment:</b> ${esc(d.deskView)}</p>` : ""}
+    ${chDisagree ? arr(chDisagree.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("") : ""}`;
+
+    const timelinePanel = `<div class="dd-panel-grid">
+      <div class="dd-col">
+        <h4 class="dd-sub">Key milestones</h4>
+        ${d.milestones.length ? `<ol class="dd-timeline">${d.milestones.slice().reverse().map(m => `<li><time>${esc(m.date)}</time><div><strong>${esc(m.title)}</strong><p>${esc(m.text)} ${refsHtml(m.sources, d.sources)}</p></div></li>`).join("")}</ol>` : `<p class="mute">No timeline milestones listed.</p>`}
+      </div>
+      <div class="dd-col">
+        ${chOrigins ? `<h4 class="dd-sub">How we got here</h4>${arr(chOrigins.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("")}` : ""}
+        ${chSpill ? `<h4 class="dd-sub">Regional spillover</h4>${arr(chSpill.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("")}` : ""}
+        ${chOutlook ? `<h4 class="dd-sub">What could change next</h4>${arr(chOutlook.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("")}` : ""}
+      </div>
+    </div>`;
+
+    const srcEntries = Object.entries(d.sources);
+    const researchPanel = `<div class="dd-panel-grid">
+      <div class="dd-col">
+        <h4 class="dd-sub">Related research &amp; reports</h4>
+        ${d.reports.length || d.research.length ? `<ul class="dd-stories">
+          ${d.reports.map(r => `<li><button type="button" class="dd-link-btn" data-open-report="${esc(r.id)}">${esc(r.title)}</button><small>MENA Monitor Flagship · ${esc(r.date || "")}</small></li>`).join("")}
+          ${d.research.map(x => `<li><button type="button" class="dd-link-btn" data-rd="t:${x.idx}" data-wire-url="${esc(x.item.url || "")}">${esc(x.item.title)}</button><small>${esc(x.item.org || "")}${x.item.author ? " · " + esc(x.item.author) : ""}${x.item.date ? " · " + esc(x.item.date) : ""}</small></li>`).join("")}
+        </ul>` : `<p class="mute">No matching publications indexed.</p>`}
+      </div>
+      <div class="dd-col">
+        <h4 class="dd-sub">Primary &amp; dossier sources</h4>
+        ${srcEntries.length ? `<ul class="dd-stories">${srcEntries.map(([, r]) => {
+          const url = safeUrl(r.url);
+          return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>` : esc(r.title)}<small>${esc([r.publisher, r.kind, r.date].filter(Boolean).join(" · "))}</small></li>`;
+        }).join("")}</ul>` : `<p class="mute">No guide sources loaded.</p>`}
+      </div>
+    </div>`;
+
+    const panels = { overview: overviewPanel, actors: actorsPanel, disagree: disagreePanel, timeline: timelinePanel, research: researchPanel };
+    const lvLabel = d.level ? `${d.level}/5 · ${esc(cfg.levelWord(d.level))}` : "Level unavailable";
+    const guideBase = `#reports/theatre/${encodeURIComponent(d.id)}`;
+    const html = `<div class="dd-stage">
+      <div class="dd-stage-head">
+        <div class="dd-title-wrap">
+          <div class="dd-badges">
+            <a class="dd-lv-badge" data-lv="${d.level || 0}" href="#theatres/${esc(d.id)}">${lvLabel}</a>
+            ${d.holdLabel ? `<span class="dd-hold">${esc(d.holdLabel)}</span>` : ""}
+            ${channels.map(c => `<span class="dd-chn">${esc(c)}</span>`).join("")}
+          </div>
+          <h3>${esc(cfg.fullName(d.id))}</h3>
+          ${d.question ? `<p class="dd-question">${esc(d.question)}</p>` : ""}
+        </div>
+        <nav class="dd-pivots" aria-label="${esc(d.name)} deep dive links">
+          <a href="${guideBase}/summary">Overview</a>
+          <a href="${guideBase}/origins">How it started</a>
+          <a href="${guideBase}/actors">Who’s involved</a>
+          <a href="#wires?theatre=${esc(d.id)}">News →</a>
+        </nav>
+      </div>
+      <div class="dd-tabs" role="tablist" aria-label="Theatre dossier sections">
+        ${tabs.map(([k, lab]) => `<button type="button" role="tab" id="ddTab-${k}" aria-controls="ddPanel-${k}" aria-selected="${activeDiveTab === k}" data-dive-tab="${k}">${esc(lab)}</button>`).join("")}
+      </div>
+      <div class="dd-tabpanel" role="tabpanel" id="ddPanel-${activeDiveTab}" aria-labelledby="ddTab-${activeDiveTab}">${panels[activeDiveTab] || overviewPanel}</div>
+    </div>`;
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+  }
+
+  async function selectTheatreDossier(id) {
+    if (!cfg || !id) return;
+    currentDiveId = id;
+    renderSecondaryLights();
+    enhancePriorityLights();
+    const myTok = ++diveToken;
+    let guide = guideCache.get(id) || null;
+    if (!guide && cfg.getJson && document.getElementById("diveDetail")?.getClientRects().length) {
+      // Paint immediately with desk data, then enrich once the lazy guide JSON resolves.
+      paintDossier(buildDossier(id, null));
+      guide = await cfg.getJson(`data/guides/${id}.json`, { maxAgeMs: 300000 }).catch(() => null);
+      if (guide?.version === 1 && guide.id === id) guideCache.set(id, guide);
+      else guide = null;
+      if (myTok !== diveToken) return;
+    }
+    paintDossier(buildDossier(id, guide));
+  }
+
+  function buildDossier(id, guide) {
+    return assembleDossier({
+      id,
+      name: cfg.shortName(id),
+      levelObj: cfg.theatreLevelObj(id),
+      guide,
+      context: cfg.theatreContext(id),
+      shadow: theatreLevelsData?.theatres?.[id] || null,
+      stories: cfg.storiesForTheatre?.(id) || [],
+      research: cfg.researchForTheatre?.(id) || [],
+      reports: cfg.reportsForTheatre?.(id) || [],
+    });
+  }
+
+  /* ---- Band 4b: Flagship Deep-Dive Reports Shelf ---- */
+  function renderReportsShelf() {
+    const host = document.getElementById("todayReportsShelf");
+    if (!host || !cfg) return;
+    const reports = arr(cfg.reports?.());
+    const research = arr(cfg.research?.()).slice(0, 4);
+    const tabs = `<div class="hub-shelf-tabs"><div role="tablist" aria-label="Research library">
+      <button type="button" role="tab" data-shelf-tab="flagship" aria-selected="${shelfTab === "flagship"}">Flagship deep dives (${reports.length})</button>
+      <button type="button" role="tab" data-shelf-tab="external" aria-selected="${shelfTab === "external"}">Latest think-tank research</button>
+      </div><a class="more" href="#reports">Full research archive →</a>
+    </div>`;
+    const body = shelfTab === "flagship"
+      ? (reports.length ? `<div class="hub-reports-grid">${reports.map(r => `<article class="hub-report-card">
+          <div class="hub-report-meta"><span>${esc(r.kind || "Deep dive")}</span><time>${esc(r.date || "")}</time>${r.confidence ? `<span class="hub-conf">${esc(r.confidence)} confidence</span>` : ""}</div>
+          <h3>${esc(r.title)}</h3>
+          <p>${esc(clip(r.summary || "", 190))}</p>
+          ${arr(r.keyFindings).length ? `<ul class="hub-kf">${r.keyFindings.slice(0, 2).map(k => `<li>${esc(clip(k, 145))}</li>`).join("")}</ul>` : ""}
+          <div class="hub-report-acts">
+            <button type="button" class="btn sm pri" data-open-report="${esc(r.id)}">Read full deep dive</button>
+            <a class="btn sm" href="#reports/${esc(r.id)}">Standalone page ↗</a>
+          </div>
+        </article>`).join("")}</div>` : `<p class="mute">No flagship reports published yet.</p>`)
+      : `<div class="hub-research-grid">${research.map(x => `<article class="hub-report-card is-ext">
+          <div class="hub-report-meta"><span>${esc(x.item.org || "Think tank")}</span><time>${esc(x.item.date || "")}</time></div>
+          <h3><button type="button" class="dd-link-btn" data-rd="t:${x.idx}" data-wire-url="${esc(x.item.url || "")}">${esc(x.item.title)}</button></h3>
+          ${x.item.author ? `<small class="hub-author">${esc(x.item.author)}</small>` : ""}
+          ${x.item.summary ? `<p>${esc(clip(x.item.summary, 150))}</p>` : ""}
+        </article>`).join("")}</div>`;
+    host.innerHTML = tabs + body;
+  }
+
+  /* ---- Band 5: IMF PortWatch Transits + IMF Fiscal Breakevens on Today ---- */
+  function renderPortwatchPanel() {
+    const host = document.getElementById("todayPortwatch");
+    if (!host) return;
+    const rows = arr(portwatchData?.rows);
+    if (!rows.length) { host.hidden = true; return; }
+    host.hidden = false;
+    const thru = portwatchData?.through ? `7d through ${portwatchData.through}` : "";
+    host.innerHTML = `<div class="hub-pw-head"><span>IMF PortWatch weekly transits</span><small>${esc(thru)}</small></div>
+      <div class="hub-pw-grid">${rows.map(r => {
+        const d = formatPortwatchDelta(r);
+        return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;
+      }).join("")}</div>`;
+  }
+
+  function renderTodayBreakevens() {
+    const box = document.getElementById("todayBreakevensBody");
+    const sub = document.getElementById("todayBeSub");
+    if (!box || !cfg) return;
+    const fiscal = cfg.fiscalData?.();
+    const brentObj = cfg.brentRef?.();
+    const brent = Number(brentObj?.value);
+    const rows = computeBreakevenRows(fiscal?.estimates, cfg.exportersList?.() || [], brent);
+    if (!rows.length || !Number.isFinite(brent)) {
+      box.innerHTML = `<p class="mute">Fiscal breakeven data loading…</p>`;
+      return;
+    }
+    const mx = Math.max(brent, ...rows.map(r => r.val)) * 1.08;
+    const pos = v => ((v / mx) * 100).toFixed(1) + "%";
+    const overCount = rows.filter(r => r.over).length;
+    if (sub) sub.textContent = `${fiscal.year || 2026} IMF · Brent spot $${brent.toFixed(2)} · ${overCount} above breakeven`;
+    box.innerHTML = `<p class="be-key">Line: Brent spot $${brent.toFixed(2)}/bbl (EIA). Hatched bars need higher oil to balance the budget.</p>
+      <div class="hub-be-bars">${rows.map(r => `<div class="be-row">
+        <button type="button" class="hub-be-country" data-c="${esc(r.id)}">${esc(r.name)}</button>
+        <div class="be-track"><i class="be-bar${r.over ? " over" : ""}" style="inline-size:${pos(r.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div>
+        <b class="num">$${r.val.toFixed(0)}${r.over ? " · deficit" : ""}</b>
+      </div>`).join("")}</div>`;
+  }
+
+  /* ---- Band 6: Scenario Set Switcher + Traffic Lights + Exposure Filter ---- */
+  function renderScenarioControls() {
+    const box = document.getElementById("todayScenControls");
+    const indBox = document.getElementById("todayScenIndicators");
+    if (!box || !cfg) return;
+    const sets = cfg.scenarioSets?.() || {};
+    const ids = Object.keys(sets).sort((a, b) => a === "iran" ? -1 : b === "iran" ? 1 : 0);
+    if (!ids.includes(scenTabId)) scenTabId = ids[0] || "iran";
+    const cur = sets[scenTabId];
+    box.innerHTML = `<div class="hub-pill-row" role="group" aria-label="Choose scenario impact set">
+      ${ids.slice(0, 2).map(id => `<button type="button" class="hub-pill" data-hub-scen="${esc(id)}" aria-pressed="${id === scenTabId}">${esc(id === "iran" ? "Iran war" : id === "redsea" ? "Red Sea & Houthis" : (sets[id]?.title || id))}</button>`).join("")}
+      <span class="hub-ctrl-sep" aria-hidden="true"></span>
+      ${[["all", "All sectors"], ["banks", "Banks"], ["deals", "Deals"], ["fx", "FX"], ["sovereigns", "Sovereigns"], ["gcc", "GCC"], ["sa", "Saudi"], ["ae", "UAE"], ["eg", "Egypt"]].map(([k, lab]) =>
+        `<button type="button" class="hub-pill sm" data-hub-exp="${k}" aria-pressed="${exposureScope === k}">${esc(lab)}</button>`).join("")}
+      <a class="hub-osint-more" href="#exposure">Full exposure matrix →</a>
+    </div>`;
+
+    if (indBox) {
+      const inds = arr(cur?.indicators).slice(0, 5);
+      indBox.innerHTML = inds.length ? `<div class="hub-ind-head"><span>Key indicator triggers · ${esc(scenTabId === "iran" ? "Iran war" : "Red Sea")}</span><a href="#scenarios?set=${encodeURIComponent(scenTabId)}">All indicators →</a></div>
+        <ul class="hub-ind-list">${inds.map(ind => {
+          const st = ["red", "amber", "green"].includes(ind.status) ? ind.status : "amber";
+          const stWord = st === "red" ? "Escalation" : st === "green" ? "Easing" : "Watch";
+          return `<li data-ind="${st}"><span class="hub-ind-dot" aria-hidden="true"></span><div><b>${esc(ind.name)}</b><small>${esc(stWord)} · ${esc(clip(ind.threshold || ind.current || "", 120))}</small></div></li>`;
+        }).join("")}</ul>` : "";
+    }
+    applyImpactFilter();
+  }
+
+  function applyImpactFilter() {
+    const tbl = document.getElementById("ovImpact");
+    if (!tbl || !cfg) return;
+    const set = cfg.scenarioSets?.()?.[scenTabId];
+    if (!set) return;
+    const cs = arr(set.cases).filter(c => c.impact);
+    const allKeys = [...new Set(cs.flatMap(c => Object.keys(c.impact)))];
+    const keys = filterImpactKeys(allKeys, exposureScope);
+    const isCountry = ["gcc", "sa", "ae", "eg"].includes(exposureScope);
+    const sum = document.getElementById("todayImpact")?.querySelector("summary");
+    if (sum) sum.textContent = `Impact by scenario · ${scenTabId === "iran" ? "Iran war" : scenTabId === "redsea" ? "Red Sea & Houthis" : (set.title || scenTabId)}`;
+    tbl.innerHTML = cs.length ? `<thead><tr><th>Exposure</th>${cs.map(c => `<th class="cs" style="--c:${cfg.caseColor(c)}">${esc(c.name)} · ${esc(cfg.wep(c.prob))}</th>`).join("")}</tr></thead><tbody>${keys.map(k => {
+      const dim = isCountry && !cs.some(c => filterImpactText(c.impact[k], exposureScope));
+      return `<tr${dim ? ' class="is-dimmed"' : ""}><td><b>${esc(k)}</b></td>${cs.map(c => `<td>${esc(c.impact[k] || "—")}</td>`).join("")}</tr>`;
+    }).join("")}</tbody>` : "";
+  }
+
+  /* ---- Band 6b: 20-Country Risk Scorecard Dimension Switcher + Expand Toggle ---- */
+  function renderRankMiniControls() {
+    const box = document.getElementById("todayRiskControls");
+    const rankEl = document.getElementById("rankMini");
+    if (!box || !rankEl || !cfg) return;
+    const dims = [["overall", "Overall"], ["security", "Security"], ["political", "Political"], ["macro", "Macro"], ["fx", "FX"], ["energy", "Energy"], ["credit", "Credit"]];
+    const total = arr(cfg.scoreData?.()?.countries).length || 20;
+    box.innerHTML = `<select class="btn sm" id="todayRankDim" aria-label="Rank countries by dimension">${dims.map(([k, l]) => `<option value="${k}"${k === rankDim ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+      <button type="button" class="btn sm" id="todayRankToggle" aria-expanded="${rankAll}">${rankAll ? "Show top 8" : `Show all ${total}`}</button>`;
+    rankEl.classList.toggle("is-expanded", rankAll);
+    if (rankDim !== "overall") {
+      const s = cfg.scoreData?.();
+      if (s?.countries?.length) {
+        const sorted = [...s.countries].map(c => ({ ...c, val: Number(c[rankDim]) || 0 })).sort((a, b) => b.val - a.val);
+        rankEl.innerHTML = sorted.map(c => `<button class="rrow" data-c="${esc(c.id)}"><span>${esc(c.name)}</span><div aria-hidden="true"><div class="b" style="width:${c.val * 10}%;background:${cfg.scoreColor(c.val)}"></div></div><b>${c.val.toFixed(1)}</b><i class="rk-d">${esc(rankDim.toUpperCase().slice(0, 3))}</i></button>`).join("");
+      }
+    }
+  }
+
+  function renderAll() {
+    if (!cfg) return;
+    renderAlertPill();
+    renderExtraQuotes();
+    if (railTab === "osint") renderOsintRail();
+    renderInsightsPulse();
+    renderSecondaryLights();
+    enhancePriorityLights();
+    if (currentDiveId && document.getElementById("diveDetail")) {
+      paintDossier(buildDossier(currentDiveId, guideCache.get(currentDiveId) || null));
+    }
+    renderReportsShelf();
+    renderPortwatchPanel();
+    renderTodayBreakevens();
+    renderScenarioControls();
+    renderRankMiniControls();
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", e => {
+      const rt = e.target.closest("[data-rail-tab]");
+      if (rt) { setRailTab(rt.dataset.railTab); return; }
+
+      const of = e.target.closest("[data-osint-filter]");
+      if (of) { osintFilter = of.dataset.osintFilter; renderOsintRail(); return; }
+
+      const dt = e.target.closest("[data-dive-tab]");
+      if (dt) { activeDiveTab = dt.dataset.diveTab; selectTheatreDossier(currentDiveId); return; }
+
+      const st = e.target.closest("[data-shelf-tab]");
+      if (st) { shelfTab = st.dataset.shelfTab; renderReportsShelf(); return; }
+
+      const sc = e.target.closest("[data-hub-scen]");
+      if (sc) { scenTabId = sc.dataset.hubScen; renderScenarioControls(); return; }
+
+      const ex = e.target.closest("[data-hub-exp]");
+      if (ex) { exposureScope = ex.dataset.hubExp; renderScenarioControls(); return; }
+
+      const rtog = e.target.closest("#todayRankToggle");
+      if (rtog) { rankAll = !rankAll; renderRankMiniControls(); return; }
+
+      const rbtn = e.target.closest("[data-open-report]");
+      if (rbtn) { cfg?.openReportDrawer?.(rbtn.dataset.openReport); return; }
+
+      const beC = e.target.closest(".hub-be-country[data-c]");
+      if (beC) { cfg?.openCountryDrawer?.(beC.dataset.c); return; }
+
+      const secDive = e.target.closest("#tsSecondary [data-dive]");
+      if (secDive) {
+        const id = secDive.dataset.dive;
+        const pick = document.getElementById("divePick");
+        if (pick) pick.value = id;
+        selectTheatreDossier(id);
+      }
+    });
+
+    document.addEventListener("change", e => {
+      if (e.target.id === "todayRankDim") {
+        rankDim = e.target.value;
+        if (rankDim === "overall") cfg?.rerenderScore?.();
+        renderRankMiniControls();
+      }
+    });
+
+    // In-place Story Reader intercept on Today links (preserving href for middle-click/new tab/SEO).
+    document.addEventListener("click", e => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const a = e.target.closest('.view[data-view="overview"] a.g60-t, .view[data-view="overview"] #todayLead h3 a, .view[data-view="overview"] .chg-title, .view[data-view="overview"] a.dd-story-link');
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      if (!/^#(?:event\/|wires\/story\/)/.test(href)) return;
+      if (cfg?.openStoryInDrawer?.(href, a)) e.preventDefault();
+    });
+
+    document.addEventListener("mena:desk-updated", renderAll);
+    document.addEventListener("mena:events-updated", renderAll);
+    document.addEventListener("mena:feed-updated", renderAll);
+    document.addEventListener("mena:changes", renderAlertPill);
+  }
+
+  function start(options) {
+    cfg = options;
+    bindEvents();
+    fetchAux();
+    setTimeout(renderAll, 250);
+  }
+
+  root.MenaTodayHub = {
+    pure,
+    start,
+    selectTheatreDossier,
+    renderAll,
+    renderExtraQuotes,
+    renderTodayBreakevens,
+    renderScenarioControls,
+    renderRankMiniControls,
+  };
+})(typeof window !== "undefined" ? window : globalThis);

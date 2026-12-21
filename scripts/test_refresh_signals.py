@@ -55,3 +55,18 @@ class Signals(unittest.TestCase):
         self.assertEqual(state["items"], rows)
         self.assertFalse(snapshot(old, NOW, {rows[0]["url"]}, offline)["items"])
         self.assertFalse(snapshot(old, NOW.replace(day=31), set(), offline)["items"])
+
+    def test_spectator_index_account(self):
+        spec_key = "spectatorindexen.bsky.social"
+        spec_did = "did:plc:" + ACCOUNTS[spec_key][1]
+        raw = json.dumps({"feed": [{"post": {
+            "author": {"did": spec_did, "handle": spec_key},
+            "uri": f"at://{spec_did}/app.bsky.feed.post/spec123",
+            "record": {"text": "BREAKING: \U0001f1ee\U0001f1f7 Iran closes offices due to gas shortage", "createdAt": NOW.isoformat()},
+        }}]})
+        rows = collect(spec_key, raw, NOW)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["areas"], ["Iran"])
+        self.assertNotIn("\U0001f1ee", rows[0]["title"])
+        self.assertEqual(rows[0]["url"], f"https://bsky.app/profile/{spec_did}/post/spec123")
+

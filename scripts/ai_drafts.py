@@ -583,7 +583,8 @@ def brief_sources(feed, situation, now, holds=frozenset()):
         event = events.get(key, {})
         if (not when or not cutoff < when <= now or not row.get("url") or key in blocked
                 or not news_url_allowed(row, holds) or not digest_eligible(row)
-                or event.get("digestEligible") is False or row.get("label") in {"state", "partisan"}):
+                or event.get("digestEligible") is False or row.get("label") in {"state", "partisan"}
+                or (row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(" (via Google News)"))):
             continue
         note = wire_note(row, holds, now)
         items.append({"title": row.get("title", ""), "url": row["url"],

@@ -38,7 +38,9 @@
     document.head.append(tag);
   };
 
-  window.MenaBriefings = {wireHref,situationHref,start};
+  let openPanelImpl = null;
+  const openHrefInPanel = (href, originEl) => openPanelImpl ? openPanelImpl(href, originEl) : false;
+  window.MenaBriefings = {wireHref,situationHref,openHrefInPanel,start};
   function start({tidyText,storyBackground=()=>"",sourceDetail=()=>"",esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
     loadFastWire, theatreName, onEvent, terminalFlow, countryName=()=>"", isSaved=()=>false, markRead=()=>{}}) {
@@ -99,8 +101,8 @@
     const shownPublisher = value => String(value || "").replace(/\s*\(via Google News\)\s*$/i, "");
     const origin = row => row.origin || (row.kind==="official" ? row.publisher : "");
     const originCount = rows => new Set(rows.map(origin).filter(Boolean)).size;
-    function readRoute() {
-      const [view, kind, raw] = location.hash.slice(1).split("?")[0].split("/");
+    function readRoute(hashStr = location.hash) {
+      const [view, kind, raw] = hashStr.slice(1).split("?")[0].split("/");
       if (view==="wires" && kind==="story") {
         // #wires/story/<eventId> or #wires/story/<encoded report url>: the reader panel over the News list
         if (raw && /^https%3A/i.test(raw) && raw.length<=6000) {
@@ -330,7 +332,7 @@
     // De-duplicate once So what has rendered: scenario indicators appear only if So what found none,
     // and market numbers appear only if So what did not already list them (the chart links always stay).
     function applyContext() {
-      if (!rendered || rendered.hash!==location.hash) return;
+      if (!rendered || rendered.hash!==activeRoute) return;
       const slot = document.getElementById("eventImplications");
       const fallback = document.getElementById("eventScenarioFallback");
       const market = document.getElementById("eventMarket");
@@ -399,7 +401,7 @@
     }
     window.MenaBriefings.summaryBlock = summaryBlock;
     async function paint(model, hash, revision, host=pageHost) {
-      if (revision!==generation || hash!==location.hash) return;
+      if (revision!==generation || hash!==activeRoute) return;
       rendered={model,hash,host};
       marketHtml="";
       const panel=host.mode==="panel";
@@ -498,7 +500,7 @@
       fillImplications(model);
       if (model.market && model.publishedAt) {
         const market = await commodities.eventContext(model.publishedAt.slice(0,10),hash,model.market);
-        if (revision===generation && hash===location.hash) {
+        if (revision===generation && (inlinePanelMode || hash===location.hash)) {
           marketHtml = market;
           applyContext();
         }
@@ -550,9 +552,17 @@
     function archivedPilot(archive, curatedOnly, policy) {
       return allowedArchive(archive,curatedOnly,policy) && Array.isArray(archive.events) ? archive.events.flatMap(window.MenaEnglish.event) : [];
     }
+    let inlinePanelMode = false;
     function closePanel() {
       /* Close and hand focus back now, not after the history change settles: the opener must hold focus as soon as Esc is pressed. */
-      if (SR.panel.isOpen()) { SR.panel.hide(); SR.panel.returnFocus(document.querySelector('[data-view="wires"] h1')); }
+      if (SR.panel.isOpen()) { SR.panel.hide(); SR.panel.returnFocus(document.querySelector(inlinePanelMode ? '[data-view="overview"] h1' : '[data-view="wires"] h1')); }
+      if (inlinePanelMode) {
+        inlinePanelMode = false;
+        activeRoute = "";
+        onEvent(null);
+        rendered = null;
+        return;
+      }
       if (terminalFlow.storyReturn?.()) { history.back(); return; }
       const query = location.hash.split("?")[1];
       location.replace("#wires" + (query ? "?" + query : ""));
@@ -564,10 +574,15 @@
       const target = links[at < 0 ? (direction>0 ? 0 : links.length-1) : at + direction];
       if (target) { target.scrollIntoView({block:"nearest"}); target.click(); }
     }
-    async function enter({force=false}={}) {
-      const route=readRoute(), hash=location.hash;
+    async function enter({force=false, overrideHref="", originEl=null}={}) {
+      const hash=overrideHref||location.hash;
+      const route=readRoute(hash);
+      if (overrideHref && route) { route.panel = true; inlinePanelMode = true; }
+      else if (!overrideHref && route) { inlinePanelMode = false; }
       if (!route || hash===activeRoute && !force) {
         if (!route) {
+          inlinePanelMode=false;
+          generation++;
           activeRoute="";
           onEvent(null);
           rendered=null;
@@ -576,6 +591,7 @@
         return;
       }
       const panel=Boolean(route.panel);
+      const stillCurrent=()=>revision===generation && (inlinePanelMode || hash===location.hash);
       activeRoute=hash;
       const revision=++generation;
       rendered=null;
@@ -586,7 +602,7 @@
         body.replaceChildren();
         host=panelHost();
         const first=!SR.panel.isOpen();
-        SR.panel.show({origin:document.activeElement,close:closePanel});
+        SR.panel.show({origin:originEl||document.activeElement,close:closePanel});
         host.title.textContent="Loading story";
         host.scope.textContent="";
         host.body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';
@@ -612,7 +628,7 @@
         if (route.kind==="legacy") {
           const event=feed?.events?.find(row=>row.key===route.id||row.eventId===route.id||row.aliases?.includes(route.id));
           const archived=event?null:await getArchive("wire");
-          if(revision!==generation||hash!==location.hash)return;
+          if(!stillCurrent())return;
           const reports=allowedArchive(archived,curatedOnly,feed?.moderationRevision)?archived.items:[];
           const url=event?.timeline?.find(row=>row.title===event.title)?.url||event?.timeline?.[0]?.url||
             reports?.find(row=>row.eventId===route.id||row.eventKey===route.id)?.url;
@@ -625,7 +641,7 @@
           else route.kind="";
         }
         const [wire]=await Promise.all([route.kind==="wire"?getWire(route.url,curatedOnly,published,feed?.events,feed?.moderationRevision):null,situationReady]);
-        if (revision!==generation || hash!==location.hash) return;
+        if (!stillCurrent()) return;
         if (route.kind==="situation") {
           const event=situation.byId(route.id,curatedOnly);
           if (event) return paint(situationModel(event,false,published,feed),hash,revision,host);
@@ -634,14 +650,14 @@
           if (match) return paint(situationModel(match,true,published),hash,revision,host);
         } else if (wire) {
           const {group, archived}=wire;
-          if (revision!==generation || hash!==location.hash) return;
+          if (!stillCurrent()) return;
           const urls=group?.items.map(row=>row.url) || [route.url];
           if (!panel) {
             const match=situation.byUrls(urls,curatedOnly);
             if (match) return terminalFlow.replaceCoverage(situationHref(match.id));
             if (archived) {
               const archive=archivedPilot(await getArchive("situation"),curatedOnly,feed?.moderationRevision);
-              if (revision!==generation || hash!==location.hash) return;
+              if (!stillCurrent()) return;
               const keys=new Set(urls.map(canonicalUrl));
               const older=archive.find(event=>event.reports.some(row=>keys.has(canonicalUrl(row.url))));
               if (older) return terminalFlow.replaceCoverage(situationHref(older.id));
@@ -650,7 +666,7 @@
           if (group) return paint(wireModel(group,archived,route.url,feed?.events,feed),hash,revision,host);
         }
       }
-      if (revision===generation && hash===location.hash) {
+      if (stillCurrent()) {
         host.title.textContent="Story not found";
         host.body.innerHTML='<p class="empty" role="status">This story could not be found in the available coverage. <button type="button" class="btn sm" id="eventBriefRetry">Retry</button></p>';
       }
@@ -664,9 +680,9 @@
     const readerClick=event=>{
       if (event.target.closest("#eventBriefRetry")) {
         cache.clear();
-        enter({force:true});
+        enter({force:true, overrideHref:inlinePanelMode ? activeRoute : ""});
       }
-      if (event.target.closest("#copyBriefLink")) copyText(location.href);
+      if (event.target.closest("#copyBriefLink")) copyText(new URL(activeRoute, location.href).href);
       if (event.target.closest("#copyBriefEvidence") && rendered) {
         const {model,hash}=rendered;
         const rows=[...model.official,...model.sources];
@@ -698,7 +714,7 @@
     });
     document.addEventListener("mena:reports",()=>{
       const related=document.getElementById("eventRelated");
-      if (rendered?.hash===location.hash && related) related.innerHTML=renderRelated(rendered.model);
+      if (rendered?.hash===activeRoute && related) related.innerHTML=renderRelated(rendered.model);
     });
     document.addEventListener("mena:implications-filled",event=>{
       if (event.detail?.el?.id==="eventImplications") applyContext();
@@ -719,6 +735,11 @@
       const slot = document.getElementById("eventImplications");
       if (slot?._implModel && !slot.dataset.implFilled) fillImplications(slot._implModel);
     });
+    openPanelImpl = (href, originEl) => {
+      if (!readRoute(href)) return false;
+      enter({force: true, overrideHref: href, originEl});
+      return true;
+    };
     enter();
   }
 })();

@@ -238,12 +238,16 @@
     }
     function renderHome() {
       if (!homeActive()) return;
+      const riskEventsEl = byId("riskEvents");
+      if (!riskEventsEl) return;
       const health = coverage(watchScope);
-      showCoverage(byId("riskCoverage"), health);
-      $riskCheck.disabled = Boolean(loading);
-      $riskCheck.textContent = loading ? "Refreshing…" : "Refresh";
+      if (byId("riskCoverage")) showCoverage(byId("riskCoverage"), health);
+      if ($riskCheck) {
+        $riskCheck.disabled = Boolean(loading);
+        $riskCheck.textContent = loading ? "Refreshing…" : "Refresh";
+      }
       const range = $watchWindow.value;
-      byId("watchSituation").href = hashFor(watchScope, range);
+      if (byId("watchSituation")) byId("watchSituation").href = hashFor(watchScope, range);
       const strength = {official:3, corroborated:2, multiple:1, single:0};
       const recent = filtered({scope:watchScope, window:range})
         .sort((a,b) => Date.parse(b.materialReportAt || b.latestReportAt) - Date.parse(a.materialReportAt || a.latestReportAt));
@@ -254,7 +258,7 @@
         if (!existing || (strength[event.status] ?? 0) > (strength[existing.status] ?? 0)) priority.set(event.scope, event);
       }
       const events = [...new Set([...priority.values(), ...recent])].slice(0,7);
-      rendering(byId("riskEvents"), events.length ? `<ul class="watch-event-list">${events.map(ev => {
+      rendering(riskEventsEl, events.length ? `<ul class="watch-event-list">${events.map(ev => {
         const lead = primary(ev);
         return `<li><a href="${window.MenaBriefings.situationHref(ev.id)}" data-watch-event="${esc(ev.id)}" class="watch-event">
           <span class="watch-event-title">${sourceTitle(lead || ev)}</span>
@@ -341,7 +345,7 @@
         `<li>${evidenceLink(info.name,info.url)} · ${esc(sourceLabels[info.status])}
         <div class="sit-meta">${info.lastSuccessAt ? "Last success "+esc(date(info.lastSuccessAt)) : "No successful check yet"}</div></li>`).join("")}</ul>` :
         '<p class="mute">Source coverage is unavailable.</p>');
-      if (state.id) location.replace(window.MenaBriefings.situationHref(state.id));
+      if (state.id && current) selected = current.id;
     }
     function implInput(event, wire) {
       return {
@@ -421,9 +425,9 @@
       title.scrollIntoView({block:"center"});
     });
     $check.addEventListener("click",refresh);
-    $riskCheck.addEventListener("click",()=>{
+    $riskCheck?.addEventListener("click",()=>{
       refresh();
-      byId("mapRefresh").click();
+      byId("mapRefresh")?.click();
       document.querySelector("#wireStatus [data-check-wire]")?.click();
     });
     $watchWindow.addEventListener("change",()=>filterWatch(false));
@@ -440,7 +444,16 @@
     document.addEventListener("mena:implications-ready",()=>{if (locationState().active) render();});
     $list.addEventListener("click", event=>{
       const link=event.target.closest("[data-sit-event]");
-      if (link) selected=link.dataset.sitEvent;
+      if (!link) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        selected=link.dataset.sitEvent;
+        return;
+      }
+      event.preventDefault();
+      selected=link.dataset.sitEvent;
+      render();
+      const panel=byId("sitInsight");
+      if (panel && innerWidth <= 900) panel.scrollIntoView({block:"start", behavior:"smooth"});
     });
     addEventListener("hashchange",enter);
     document.addEventListener("visibilitychange",()=>{

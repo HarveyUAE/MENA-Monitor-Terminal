@@ -256,8 +256,6 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       ['chart drawer', 'dialog#drawer[open]', async () => { await go('markets'); await page.locator('.view[data-view="markets"] [data-equity-chart]').first().click(); }],
       ['what is new drawer', 'dialog#drawer[open]', async () => { await go('overview'); await page.evaluate(() => openNewList('news')); }],
       ['toast', '.toast', async () => { await go('brief'); await page.locator('#bEmail').click(); }],
-      ['theatre map card', '#mapinfo', async () => { await go('theatres'); await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700); await page.locator('#map svg g.mk').first().click({ force: true }); }],
-      ['theatre map tooltip', '#mtip', async () => { await go('theatres'); await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700); const b = await page.locator('#map svg g.mk').first().boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); }],
     ];
     for (const [label, root, open] of OVERLAYS) {
       if (mobile && label === 'theatre map tooltip') { info(`${name} overlay ${label}: hover only, not exercised on touch`); continue; }
@@ -366,38 +364,17 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     check(!!toastPage && toastPage.sig === toastDlg && /^14px\/1\.35\/400\//.test(toastDlg), `${name} toast: 14px/1.35/400 on the page (${toastPage && toastPage.sig}) and over a dialog (${toastDlg})`);
     await closeAll();
 
-    // Compact popups (theatre map card and tooltip): 12px/1.35/400 base, 14px/650 title, no off-scale weight.
-    for (const [label, sel] of [['theatre map card', '#mapinfo'], ['theatre map tooltip', '#mtip']]) {
-      if (mobile && label.endsWith('tooltip')) continue; // hover only
-      await go('theatres');
-      await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700);
-      const b = await page.locator('#map svg g.mk').first().boundingBox();
-      if (label.endsWith('card')) await page.locator('#map svg g.mk').first().click({ force: true }); else await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-      await page.waitForTimeout(400);
-      const pop = await page.evaluate(sel => {
-        const r = document.querySelector(sel); if (!r || !r.getClientRects().length) return null;
-        const f = e => { const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize); return `${fs}/${(parseFloat(cs.lineHeight) / fs).toFixed(2)}/${cs.fontWeight}`; };
-        const t = r.querySelector('b, h3'), p = r.querySelector('p');
-        return { base: f(r), title: t ? f(t) : null, p: p ? f(p) : null };
-      }, sel);
-      check(!!pop && pop.base === '12/1.35/400', `${name} ${label}: compact base 12px/1.35/400 (${pop && pop.base})`);
-      check(!!pop && (!pop.title || /^14\/1\.2\d?\/650$/.test(pop.title)), `${name} ${label}: title 14px/650 (${pop && pop.title})`);
-      check(!!pop && (!pop.p || pop.p === '12/1.35/400'), `${name} ${label}: paragraph stays on the compact size (${pop && pop.p})`);
-    }
-    await closeAll();
-
     // Export: the page keeps every type rule while a chart is exported (no flash back to the legacy typography).
-    await go('theatres');
-    await page.evaluate(() => { const d = document.getElementById('theatreMap'); if (d) d.open = true; }); await page.waitForTimeout(700);
-    // chartPng is not global, so the real button drives it; observers record the page typography at every class change and animation frame.
+    await go('scorecards');
+    await page.locator('#radar svg').first().waitFor({ timeout: 5000 }).catch(() => {});
     await page.evaluate(() => {
-      const root = document.documentElement, probe = () => { const b = document.querySelector('#bBody .bl'), p = document.querySelector('.view[data-view="theatres"] td'); const f = e => { const cs = getComputedStyle(e); return `${cs.fontSize}/${cs.lineHeight}/${cs.fontWeight}/${cs.fontFamily}`; }; return { term: root.classList.contains('term'), exporting: root.classList.contains('exporting'), bl: f(b), td: f(p) }; };
+      const root = document.documentElement, probe = () => { const b = document.querySelector('#bBody .bl'), p = document.querySelector('.view[data-view="scorecards"] td'); const f = e => { const cs = getComputedStyle(e); return `${cs.fontSize}/${cs.lineHeight}/${cs.fontWeight}/${cs.fontFamily}`; }; return { term: root.classList.contains('term'), exporting: root.classList.contains('exporting'), bl: b ? f(b) : '', td: p ? f(p) : '' }; };
       const X = window.__exp = { before: probe(), samples: [], on: true };
       X.mo = new MutationObserver(() => X.samples.push(probe())); X.mo.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
       (function tick() { if (X.on) { X.samples.push(probe()); requestAnimationFrame(tick); } })();
       window.__probe = probe;
     });
-    await page.locator('#theatreMap [data-png="map"]').click();
+    await page.locator('[data-png="radar"]').click();
     await page.waitForTimeout(1500);
     const exp = await page.evaluate(() => { const X = window.__exp; X.on = false; X.mo.disconnect(); return { before: X.before, samples: X.samples, after: window.__probe() }; });
     const during = exp.samples.filter(s => s.exporting);
