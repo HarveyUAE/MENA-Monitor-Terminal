@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-21T06:15:57Z",
+ "generated": "2026-12-21T06:33:58Z",
  "alerts": [
+  {
+   "key": "37d1d7e60f",
+   "eventId": "37d1d7e60f",
+   "title": "On International Human Solidarity Day, Saudi Arabia Highlights Aid to 175 Countries Through 9,163 Projects",
+   "theatre": "gulf",
+   "tag": "Humanitarian",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T06:31:20Z",
+   "updated": "2026-12-21T06:31:20Z",
+   "url": "https://english.aawsat.com/node/5355087"
+  },
   {
    "key": "7a2fbed59f",
    "eventId": "7a2fbed59f",
@@ -311,64 +341,34 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss"
   },
   {
-   "key": "5cb8bdad73",
-   "eventId": "5cb8bdad73",
-   "title": "Brent crude at $90.53/barrel: Mid-East tensions fuel oil market rally, tanker attacks raise concerns",
-   "theatre": "opec",
-   "tag": "Energy",
+   "key": "560fc04d0b",
+   "eventId": "560fc04d0b",
+   "title": "Four vessels struck off Iraq and in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "AE"
+    "IQ"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News"
+     "Seatrade Maritime News"
     ],
     "outlets": 1,
     "origins": 0,
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-21T04:33:29Z",
-   "updated": "2026-12-21T04:33:29Z",
-   "url": "https://gulfnews.com/business/energy/brent-crude-at-9053barrel-mid-east-tensions-fuel-oil-market-rally-tanker-attacks-raise-concerns-1.500790960"
-  },
-  {
-   "key": "698513072a",
-   "eventId": "698513072a",
-   "title": "Saudi e-commerce platform Salla targets 2027 IPO: Report",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T04:22:00Z",
-   "updated": "2026-12-21T04:22:00Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQN3hHLXlla3lWbEtUdFpfUlNFc3NqNlE2UkROMlQwM0RQbG9aaGVEZVJyVE1leHFGWkZQLS1YeWZrVDlhMWtXdXVWR3FfSHJ0dWM0ZkhPcDFIcGgzaWt5MnZ0Q0psdGpfSGlsdHp0VVNRRG56QW9fNkZSd29VM0l0QjNHLU1nRFZYUnFKMnlwR04zZ2U4V2VILU56QVJkeURyYXRHbm5Tdw?oc=5"
+   "first": "2026-12-21T03:53:59Z",
+   "updated": "2026-12-21T03:53:59Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR1ZCZTBfNWNWMUk4RzdTWUZ1cmVxNVBQaUFNNkRLN1ppbHpXak9pdjhJM3gydzhGbW43NjZrT0FROU1WSUUxdDh6Wlc5eFZSOWRVSHYtcDRMYlZPQlNLWmpfY1Uta3JPa0ZFVG4tMWxnTEoyTWMxMkpnR2lUWVJQaEg1RlVVVHMzMXV2SzdfbG1LUnM4dV9BN3d5bw?oc=5"
   },
   {
    "key": "3efc2180b2",
@@ -399,7 +399,7 @@
    "url": "https://iranwire.com/en/features/161841-we-should-build-a-nuclear-weapon-irans-open-debate-over-leaving-the-npt/"
   },
   {
-   "key": "fa2c4611f6",
+   "key": "74e2edea67",
    "eventId": "74e2edea67",
    "title": "Saudi-led coalition says Houthi drone struck gas company in Red Sea city of Jeddah",
    "theatre": "redsea",
@@ -407,28 +407,30 @@
    "countries": [
     "SA",
     "YE",
-    "IR"
+    "IR",
+    "US",
+    "IN"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 9,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 9,
+    "outlets": 10,
     "origins": 1,
     "speaker": "Saudi-led coalition",
-    "independentCount": 9,
+    "independentCount": 8,
     "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T08:12:17Z",
+   "first": "2026-12-20T09:00:57Z",
    "updated": "2026-12-21T03:22:07Z",
    "url": "https://www.jpost.com/middle-east/article-918747"
   },
@@ -492,69 +494,6 @@
    "first": "2026-12-21T03:05:29Z",
    "updated": "2026-12-21T03:05:29Z",
    "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
-  },
-  {
-   "key": "de89be087c",
-   "eventId": "de89be087c",
-   "title": "More ships hit in Hormuz as Iran seeks new routes to evade US blockade",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T02:30:02Z",
-   "updated": "2026-12-21T02:30:02Z",
-   "url": "https://www.iranintl.com/en/202612212278"
-  },
-  {
-   "key": "6e162a27e6",
-   "eventId": "6e162a27e6",
-   "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "IN",
-    "SA",
-    "US",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T17:49:13Z",
-   "updated": "2026-12-21T02:29:55Z",
-   "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
   },
   {
    "key": "42ff7908ee",
@@ -799,34 +738,36 @@
    "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
   },
   {
-   "key": "72edb9e3b4",
+   "key": "b45c05ac88",
    "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
+   "label": "GCC security",
+   "first": "2026-12-20T08:39:48Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -920,6 +861,69 @@
    "first": "2026-12-20T16:53:35Z",
    "updated": "2026-12-20T16:53:35Z",
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
+  },
+  {
+   "key": "c9d2e36c50",
+   "eventId": "85ce21a94b",
+   "title": "Jordan executes three men over church attack that left nine dead",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "JO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz",
+     "The Jerusalem Post"
+    ],
+    "outlets": 8,
+    "origins": 2,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T08:56:00Z",
+   "updated": "2026-12-20T16:39:47Z",
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-20/ty-article/jordan-executes-three-men-over-church-attack-that-left-nine-dead/000001a2-92c1-dbce-a3e2-f3edf8cd0000"
+  },
+  {
+   "key": "a724cdafc1",
+   "eventId": "301fa7d1bc",
+   "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette",
+     "Yemen Online"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T10:03:00Z",
+   "updated": "2026-12-20T16:29:36Z",
+   "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
   }
  ]
 }
