@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T16:53:28Z",
+ "generated": "2026-12-21T17:00:44Z",
  "alerts": [
   {
    "key": "9a93433787",
@@ -31,6 +31,70 @@
    "first": "2026-12-21T16:43:04Z",
    "updated": "2026-12-21T16:43:04Z",
    "url": "https://www.jpost.com/middle-east/article-918909"
+  },
+  {
+   "key": "22ec867c8d",
+   "eventId": "919e0dcd37",
+   "title": "Lebanon's ex-president Aoun among officials targeted in 2020 Beirut port blast indictment",
+   "theatre": "lebanon",
+   "tag": "Shipping",
+   "countries": [
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 18,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 19,
+    "origins": 2,
+    "independentCount": 17,
+    "label": "Confirmed by 17 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T08:25:00Z",
+   "updated": "2026-12-21T16:42:26Z",
+   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
+  },
+  {
+   "key": "4de3aee278",
+   "eventId": "4de3aee278",
+   "title": "France's Barrot first FM to enter Gaza since war",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "FR",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Khaleej Times"
+    ],
+    "outlets": 14,
+    "origins": 0,
+    "independentCount": 13,
+    "label": "Confirmed by 13 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T07:04:00Z",
+   "updated": "2026-12-21T16:41:50Z",
+   "url": "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
   },
   {
    "key": "dc899bda94",
@@ -93,35 +157,32 @@
    "url": "https://www.dabangasudan.org/en/all-news/article/sudan-35-miners-killed-in-kassala-shaft-collapse"
   },
   {
-   "key": "22ec867c8d",
-   "eventId": "919e0dcd37",
-   "title": "Lebanon's ex-president Aoun among officials targeted in 2020 Beirut port blast indictment",
-   "theatre": "lebanon",
+   "key": "8922f884b2",
+   "eventId": "8922f884b2",
+   "title": "Three More Ships Attacked as Gulf Shipping Security Crisis Deepens",
+   "theatre": "hormuz",
    "tag": "Shipping",
-   "countries": [
-    "LB"
-   ],
-   "severity": 5,
+   "countries": [],
+   "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 18,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "Al Jazeera English"
+     "gCaptain"
     ],
-    "outlets": 18,
-    "origins": 2,
-    "independentCount": 17,
-    "label": "Confirmed by 17 newsrooms"
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-21T08:25:00Z",
-   "updated": "2026-12-21T16:12:14Z",
-   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
+   "first": "2026-12-21T16:18:40Z",
+   "updated": "2026-12-21T16:18:40Z",
+   "url": "https://gcaptain.com/three-more-ships-attacked-as-gulf-shipping-security-crisis-deepens/"
   },
   {
    "key": "301fa7d1bc",
@@ -222,39 +283,6 @@
    "first": "2026-12-21T16:04:26Z",
    "updated": "2026-12-21T16:04:26Z",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5"
-  },
-  {
-   "key": "4de3aee278",
-   "eventId": "4de3aee278",
-   "title": "France's Barrot first FM to enter Gaza since war",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "FR",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Khaleej Times"
-    ],
-    "outlets": 14,
-    "origins": 0,
-    "independentCount": 13,
-    "label": "Confirmed by 13 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T07:04:00Z",
-   "updated": "2026-12-21T15:49:40Z",
-   "url": "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
   },
   {
    "key": "266ad6cd33",
@@ -848,8 +876,8 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
   },
   {
-   "key": "de89be087c",
-   "eventId": "de89be087c",
+   "key": "4a3aba6ab6",
+   "eventId": "4a3aba6ab6",
    "title": "Two more ships attacked in Hormuz as Iran remains defiant",
    "theatre": "hormuz",
    "tag": "Shipping",
@@ -860,76 +888,11 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T02:30:02Z",
-   "updated": "2026-12-21T08:37:50Z",
-   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
-  },
-  {
-   "key": "42ff7908ee",
-   "eventId": "42ff7908ee",
-   "title": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "OilPrice",
-     "Investing.com"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T02:00:05Z",
-   "updated": "2026-12-21T07:30:00Z",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html"
-  },
-  {
-   "key": "d4eba66b9b",
-   "eventId": "d4eba66b9b",
-   "title": "Two Tankers Hit Off Iraq, Houthi Strikes Target Saudi Energy Sites",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IQ",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg"
+     "Al Jazeera English"
     ],
     "outlets": 1,
     "origins": 0,
@@ -938,10 +901,41 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T07:12:07Z",
-   "updated": "2026-12-21T07:12:07Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
+   "label": "Shipping and energy",
+   "first": "2026-12-21T08:37:50Z",
+   "updated": "2026-12-21T08:37:50Z",
+   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
+  },
+  {
+   "key": "8b8ecb735b",
+   "eventId": "8b8ecb735b",
+   "title": "Jordan executes nine convicted of terrorism offences",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "GR",
+    "JO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T07:41:45Z",
+   "updated": "2026-12-21T07:41:45Z",
+   "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences"
   }
  ]
 }
