@@ -946,6 +946,15 @@ def note_health(f, health, now, ok, error=""):
     health[k] = h
 
 
+# The English Asharq feed sometimes ends with this empty analytics tag
+# outside the XML document. Accept only the observed shape in a small tail.
+ASHARQ_BEACON = re.compile(
+    rb'''[ \r\n]{0,8}<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/v[a-f0-9]{45}" '''
+    rb'''integrity="sha512-[A-Za-z0-9+/]{86}==" data-cf-beacon='\{"version":"\d{4}\.\d{1,2}\.\d{1,2}",'''
+    rb'''"token":"[a-f0-9]{32}","spa":2\}' crossorigin="anonymous"></script>[ \r\n]{0,8}'''
+)
+
+
 def get(f, cache=None, *, retry_truncated=True):
     """Use a short-lived publisher validator. On 304 merge() rechecks the retained rows."""
     cache = cache if cache is not None else {}
@@ -968,6 +977,10 @@ def get(f, cache=None, *, retry_truncated=True):
         with response:
             body = bounded_decompress(read_capped(response, MAX_BODY_BYTES),
                                       response.headers.get("Content-Encoding", "").lower())
+            if f[:2] == ("Asharq Al-Awsat", "https://english.aawsat.com/feed") and response.geturl() == f[1]:
+                end = body.rfind(b"</rss>", -512)
+                if end >= 0 and ASHARQ_BEACON.fullmatch(body, end + 6):
+                    body = body[:end + 6]
             entries = parse(body)
             cache.clear()
             if entries and f[0] != "GN" and response.geturl() == f[1]:
