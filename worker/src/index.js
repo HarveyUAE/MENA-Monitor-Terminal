@@ -364,7 +364,7 @@ async function ask(request, env, cors, origin) {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: `Bearer ${env.GEMINI_API_KEY}`},
     signal: AbortSignal.timeout(input.panel ? 10000 : 30000),
-    body: JSON.stringify({model, stream: true, temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens,
+    body: JSON.stringify({model, stream: true, temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens, ...(model === "gemini-helium" ? {reasoning_effort: "medium"} : {}),
       messages: [{role: "system", content: input.system}, {role: "user", content: input.user}]}),
   });
   if (!r.ok || !r.body) return json({error: "model unavailable", status: r.status}, cors, 0, 502);
