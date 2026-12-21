@@ -1,9 +1,73 @@
 {
- "generated": "2026-12-21T11:30:52Z",
+ "generated": "2026-12-21T11:45:46Z",
  "alerts": [
   {
-   "key": "45a9865105",
-   "eventId": "45a9865105",
+   "key": "4c096c8ec7",
+   "eventId": "4c096c8ec7",
+   "title": "Sudanese Army Drone Strike Kills 13 Civilians on a Soccer Field",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T20:02:12Z",
+   "updated": "2026-12-21T11:42:37Z",
+   "url": "https://yemenonline.info/middle-east/14921"
+  },
+  {
+   "key": "d30df629e6",
+   "eventId": "c7148da288",
+   "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "GB",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Reuters"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T14:37:00Z",
+   "updated": "2026-12-21T11:30:56Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
+  },
+  {
+   "key": "ffcac46ceb",
+   "eventId": "ffcac46ceb",
    "title": "Israeli blockade and bitter cold kill fourth baby in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
@@ -28,9 +92,9 @@
    "phase": "breaking",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-21T11:26:17Z",
-   "updated": "2026-12-21T11:26:17Z",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUkNqN3RadnB0cjVLOEl4MWpMT2tzNnBZcjktU3dvT2FlQThneUtsQ3ZGWnVIRDNuc3VIb3FxVmVUNy11ZlNRMndDZ0dvSVFwMnNHYmtMYzlCUTFmZ2FJZ3lYS290NWNwTThjTHF0ZVJUdm9nX2tZcDhuTVVzZ2VfQ2VsMi1mZVpuWEdr0gGQAUFVX3lxTFBmZ213dlN3bk1WbkhpSkVHdEdTUG1idkotbTNBR1hGZElJeDRyVGg3WVlEUzJGNjN5aGNXR3p3RGlMTXRyUzdLZ1N3Y3RSSEV0UHc3bTM5bFE2UlpsaV9vcnVsbWMxOVdVaTFIbzZ1TmpHNkpTQkM3a3B3WWV2RDFfVGhBelJKVzBqQW1wMkF3bA?oc=5"
+   "first": "2026-12-21T11:25:06Z",
+   "updated": "2026-12-21T11:25:06Z",
+   "url": "https://www.newarab.com/news/israeli-blockade-and-bitter-cold-kill-fourth-baby-gaza"
   },
   {
    "key": "256f78e08d",
@@ -61,6 +125,38 @@
    "first": "2026-12-21T11:24:29Z",
    "updated": "2026-12-21T11:24:29Z",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdFZQSmQ2STY4RDFxN3NpZ2dMZnNrdVNraHJhYy1qZTdQVTRvNUhfbWs0OURIaWd5RFJCdkgxU0tHSS1RZWtfanJsdkhWaXZvdmRreTFGYWV2TVlKRWNFcFZ6WmpmMHV4TUo0blNuUXJzYkFDUFJIQnpsT3pieTc4SVRPS2IwU1NQRHlrODZoUEtkS3Z5ODgwaWRNa0Q0ZDJhVnhNUFNn?oc=5"
+  },
+  {
+   "key": "f9612702a6",
+   "eventId": "f9612702a6",
+   "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Gaza civil defence",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T11:24:10Z",
+   "updated": "2026-12-21T11:24:10Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5"
   },
   {
    "key": "8d009496d4",
@@ -125,7 +221,7 @@
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000"
   },
   {
-   "key": "301fa7d1bc",
+   "key": "7ce7def277",
    "eventId": "301fa7d1bc",
    "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
    "theatre": "redsea",
@@ -155,7 +251,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T13:57:20Z",
+   "first": "2026-12-20T14:28:02Z",
    "updated": "2026-12-21T11:01:47Z",
    "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
   },
@@ -287,45 +383,14 @@
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NRHlwSjVndUd4V2Ryc1d1WHYwZTFndU1FbXRId0lXME1tYkdYa1RaR29TSW81VlJiLVVpSFF4YVVOVFNSVG5ZY1U4THN5NDFUUnpsOElhNzFZYUMt?oc=5"
   },
   {
-   "key": "ae8127bc76",
-   "eventId": "ae8127bc76",
-   "title": "Israel suspected in Iranian scientist assassination",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T04:47:03Z",
-   "updated": "2026-12-21T09:04:48Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss"
-  },
-  {
-   "key": "cf9cbd99f0",
+   "key": "ffd18ae445",
    "eventId": "3e826ac540",
    "title": "Explosion near Tehran kills two in suspected assassination",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR"
+    "IR",
+    "IL"
    ],
    "severity": 5,
    "evidence": {
@@ -345,8 +410,8 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T14:08:34Z",
-   "updated": "2026-12-21T08:56:51Z",
+   "first": "2026-12-20T14:51:26Z",
+   "updated": "2026-12-21T09:04:48Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
   },
   {
@@ -539,38 +604,6 @@
    "first": "2026-12-20T16:39:47Z",
    "updated": "2026-12-21T07:41:45Z",
    "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences"
-  },
-  {
-   "key": "d30df629e6",
-   "eventId": "c7148da288",
-   "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Reuters"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T14:37:00Z",
-   "updated": "2026-12-21T07:30:00Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
   },
   {
    "key": "674863640d",
@@ -901,36 +934,6 @@
    "first": "2026-12-21T02:25:07Z",
    "updated": "2026-12-21T02:25:07Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss"
-  },
-  {
-   "key": "42ff7908ee",
-   "eventId": "42ff7908ee",
-   "title": "Drone attack affects two tankers off Iraq as shipping risks mount",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T02:00:05Z",
-   "updated": "2026-12-21T02:00:05Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNUpCMC1SV3VGdzZFX3loUC1vblRtUExQd25OeDRGY2hoT2gtTVJKUjhBTThoTERSR0tDUXN2THU3Y0xtZFNaNDNDOUxqY1kxUmxDZEFlVkVRbkpackJDaGl6dzFmSEg5aVc3OWJRM1E2Vm1TVk5LbXpfRXdtUmg2RVdiWWFPM3h2SGFnaDF1NTRaWjN2c05qS21peDN4QU5yTm9fWl92T3daMEw5eTI3RzI0d2JBdHVM?oc=5"
   }
  ]
 }
