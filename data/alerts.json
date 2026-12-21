@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-21T05:15:47Z",
+ "generated": "2026-12-21T05:30:57Z",
  "alerts": [
+  {
+   "key": "f44a5b4198",
+   "eventId": "f44a5b4198",
+   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T23:44:57Z",
+   "updated": "2026-12-21T05:24:00Z",
+   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
+  },
+  {
+   "key": "7ab06fe17a",
+   "eventId": "7ab06fe17a",
+   "title": "Middle East latest: 21 Indian seafarers safe after drone attack on tanker off Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IN",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T05:22:45Z",
+   "updated": "2026-12-21T05:22:45Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/21/live-iran-war-ship-attack/"
+  },
   {
    "key": "727475e7de",
    "eventId": "727475e7de",
@@ -302,7 +366,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T03:19:47Z",
@@ -339,37 +403,6 @@
    "first": "2026-12-21T03:05:29Z",
    "updated": "2026-12-21T03:05:29Z",
    "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
-  },
-  {
-   "key": "f44a5b4198",
-   "eventId": "f44a5b4198",
-   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The Jerusalem Post"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T23:44:57Z",
-   "updated": "2026-12-21T03:03:56Z",
-   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
   },
   {
    "key": "de89be087c",
@@ -769,34 +802,36 @@
    "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
   },
   {
-   "key": "72edb9e3b4",
-   "eventId": "72edb9e3b4",
+   "key": "47c4215061",
+   "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 3,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
+   "label": "GCC security",
+   "first": "2026-12-20T07:13:12Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -891,37 +926,6 @@
    "first": "2026-12-20T16:53:35Z",
    "updated": "2026-12-20T16:53:35Z",
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
-  },
-  {
-   "key": "7c372059db",
-   "eventId": "85ce21a94b",
-   "title": "Jordan executes three men over church attack that left nine dead",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "JO"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "The Jerusalem Post"
-    ],
-    "outlets": 9,
-    "origins": 2,
-    "independentCount": 9,
-    "label": "Confirmed by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T07:41:15Z",
-   "updated": "2026-12-20T16:39:47Z",
-   "url": "https://www.haaretz.com/middle-east-news/2026-12-20/ty-article/jordan-executes-three-men-over-church-attack-that-left-nine-dead/000001a2-92c1-dbce-a3e2-f3edf8cd0000"
   }
  ]
 }
