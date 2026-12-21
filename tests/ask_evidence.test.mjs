@@ -19,3 +19,42 @@ test("copy includes stable numbered sources and legacy notes reject unsafe links
   assert.doesNotMatch(result,/javascript/);
   assert.equal(copy({a:"Old answer"}),"Old answer");
 });
+
+const {validate}=globalThis.MenaEvidence;
+const forecast={...report,n:1,k:"Terminal forecast",t:"Iran · Armed stalemate · 46%",at:"19 Dec 2026",
+  horizon:"Dec 2026 – Feb 2027",confidence:"moderate",probability:46,
+  detail:"Roughly even chance · Dec 2026 – Feb 2027 · moderate confidence · Automated judgment"};
+const spot={...report,n:2,k:"Market observation",t:"Brent spot · 83.33 $/bbl",s:"EIA via FRED",at:"2026-12-15",
+  instrument:"Brent spot",value:"83.33",unit:"$/bbl",status:"Retained"};
+const future={...spot,n:3,instrument:"Brent futures",t:"Brent futures · 88.70 USD/bbl",
+  value:88.7,s:"Yahoo Finance BZ=F",status:"Latest observation",at:"2026-12-21T20:35:00Z"};
+const all=[forecast,spot,future,{...report,n:4}];
+test("forecast text uses the source's band, confidence, horizon and assessment date",()=>{
+  const checked=validate("Terminal forecasts\nArmed stalemate almost certain at 46% [1]",all);
+  assert.equal(checked.warnings,0);
+  assert.doesNotMatch(checked.a,/almost certain/i);
+  for(const phrase of ["46%","Roughly even chance",forecast.horizon,"moderate confidence",forecast.at])assert.ok(checked.a.includes(phrase));
+  assert.deepEqual(checked.refs,[forecast]);
+});
+test("uncited, misclassified and conflicting figures are withheld before copy",()=>{
+  for(const line of ["Fact: 46% probability, 26 transits and 10% premium",
+    "Facts\nArmed stalemate at 46% [1]","Observation: 46% [1]","Forecast: 47% [1]",
+    "Forecast: 46% [4]","Forecast: 46% [1] and oil [2]","Brent spot $91 [2]",
+    "Brent is now $83.33 [2]","Brent futures $83.33 [2]","$88.70 [2][3]",
+    "Market observations\n$88.70 [999]","No evidence [0]","99 ships [4]",
+    "No evidence [2,9]","Fact: No matching publisher"]){
+    const result=validate(line,all);
+    assert.equal(result.warnings,1,line);
+    assert.deepEqual(result.refs,[]);
+    assert.match(copy(result),/Evidence gap/);
+    assert.doesNotMatch(result.a,/46%|\$91|99 ships/);
+  }
+});
+test("different instruments remain dated, historical and separate",()=>{
+  const result=validate("Market observations\nBrent spot $83.33 [2]\nBrent futures $88.70 [3]",all);
+  assert.equal(result.warnings,0);
+  assert.match(result.a,/Historical observation.*83.33.*EIA via FRED.*2026-12-15.*Retained/);
+  assert.match(result.a,/Brent futures.*88.70.*Yahoo Finance.*20:35/);
+  assert.equal(result.refs.length,2);
+  assert.equal(validate("Brent spot $83.33 [2]",[{...spot,at:null}]).warnings,1);
+});
