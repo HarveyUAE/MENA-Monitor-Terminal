@@ -106,15 +106,15 @@ for (const width of [1440, 390]) {
     // The story's own pin opens, and its info box leads to the same reader and to the theatre's filtered News list.
     await page.waitForSelector(".mp-popup", { timeout: 15000 });
     assert.equal(await page.locator('.mp-popup a[href="#wires?theatre=redsea"]').count(), 1, "info box links to all stories in the theatre");
-    const full = page.locator('.mp-popup a[href^="#event/wire/"]');
+    const full = page.locator('.mp-popup a.pri[href^="#event/wire/"]');
     assert.equal(await full.count(), 1, "info box links to the reader");
   });
   // Map pin to the reader and Back: the user lands on the map again, with the same view.
   await page.goto(new URL("#map/72h/shipping/15.50,42.50,5.5?event=" + id, base).href);
-  await page.waitForSelector('.mp-popup a[href^="#event/wire/"]', { timeout: 15000 });
+  await page.waitForSelector('.mp-popup a.pri[href^="#event/wire/"]', { timeout: 15000 });
   const mapHash = hashOf(page);
   // The pin may sit anywhere on the canvas (and under the list overlay on a phone), so click through the DOM.
-  await page.locator('.mp-popup a[href^="#event/wire/"]').evaluate(a => a.click());
+  await page.locator('.mp-popup a.pri[href^="#event/wire/"]').evaluate(a => a.click());
   await page.waitForFunction(() => location.hash.startsWith("#event/wire/"));
   await page.waitForSelector("#eventBriefBody .rd-more-detail");
   await page.evaluate(() => { document.querySelector("#eventBriefBody .rd-more-detail").open = true; });

@@ -170,7 +170,7 @@
     function bindPanelDigest(events) {
       const panel = $("panelDigest"), button = $("summarizePanel"), body = $("panelReadout");
       const feedData = env.getFeed();
-      const rows = events.slice(0, 5).map(c => {
+      const rows = window.MenaStoryModel.distinct(events, 5).map(c => {
         const x = c.lead;
         const preview = env.publisherPreview(x) ? feedData.publisherPreviews[x.sourceId][2] : "";
         const update = env.reportUpdate(x) && env.approvedNews(x);

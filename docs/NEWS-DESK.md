@@ -48,3 +48,13 @@ The repository declares one Worker with a shared NewsWire Durable Object. The th
 ## Release checks
 
 The existing main-branch workflows deploy the Worker, verify the revision, and publish the next snapshots. No new infrastructure or keys are required. Check the next two editions for fresh timestamps, direct and contributing feed counts, per-feed errors, search results and valid AI references. Compare the next scheduled panel runs with the same publisher set. Keep differences in source mix separate from any change in independent corroboration.
+
+## One story and its reports
+
+When readers see five copies of a headline, the map should show one story. Its popup offers **Compare 5 reports**, with links to each publisher and the coverage for that report. The map first uses the durable event ID and keeps the older keys for deep links. Separate events with matching lead headlines can share a pin when the location agrees and publication times fall within 24 hours. The comparison ignores case, common punctuation and a trailing credit matching the publisher. A different action, figure or place can still produce a separate pin. Paraphrases without a shared event ID may remain separate.
+
+News and Live TV group matching leads with access to the separate records. Today, the market panels and Analysis select distinct stories before filling their lists. Analysis gives priority to reporting tied to the selected scenario indicator. These display rules leave original evidence and source counts intact.
+
+The keyword watchlist counts distinct stories in the last 24 hours. **Distinct stories matching** lets a reader set a threshold on developments. **Wire items matching** measures report volume and retains the meaning of previously saved rules. Breached market, country, scenario and chokepoint alerts can show related reporting. The measured value alone determines the breach.
+
+Ask picks the best matching original in each story and preserves its date. The daily brief checks the same publisher links across Situation and the wire, then removes repeated headlines before assigning citation numbers. A story's prominence or the number of copies never establishes independent corroboration.

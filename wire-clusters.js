@@ -1,9 +1,34 @@
 /* Wire clusters: reports grouped into stories. Published events (feed.json events[], via eventKey) are the clusters; rows with no
    eventKey (desk rows, live Worker rows) fall back to headline similarity. Pure of the DOM; the page passes in its data getters.
-   Outputs: window.MenaWireClusters = {create}; create(env) returns {eventKey, reportingOrigin, pickLead, eventHeadline,
+   Outputs: window.MenaWireClusters = {create, headlineKey, sameHeadline}; create(env) returns {eventKey, reportingOrigin, pickLead, eventHeadline,
    headlineSimilarity, clusterNews, wireEvents, filteredEvents, invalidate}. env = {feed(), rows(), toks, arr, HOUR}. */
 (function(root){
   "use strict";
+  // A presentation match, never evidence of independent reporting. Preserve
+  // word order, negation, places, questions, signed figures and decimal units.
+  const plain = text => String(text || "").normalize("NFKC").toLowerCase()
+    .replace(/[‘’]/g,"'").replace(/[‐‑–—−]/g,"-").replace(/\s+/g," ").trim();
+  const outlet = text => plain(text).replace(/\s*\(via google news\)$/, "").trim();
+  function headlineKey(row) {
+    let title = plain(row?.title);
+    const source = outlet(row?.source);
+    // Only strip a trailing credit matching this item's actual publisher.
+    const credit = title.match(/^(.+)(?:\s+-\s+|\s*\|\s*)([^|]+)$/);
+    if (source && credit && outlet(credit[2]) === source) title = credit[1];
+    const key = title.replace(/\b(?:[a-z]\.)+[a-z]\.?(\s|$)/g,s=>s.replaceAll(".",""))
+      .replace(/["“”«»()[\]{}!:;…]/g," ")
+      .replace(/(?<!\d)[.,]|[.,](?!\d)|-(?!\d)/g," ").replace(/\s+/g," ").trim();
+    return (key.match(/[\p{L}\p{N}]+/gu) || []).length >= 3 ? key : "";
+  }
+  function headlineTime(row) {
+    const stamp = row?.t || row?.last || row?.publishedAt;
+    return typeof stamp === "number" ? stamp : Date.parse(stamp);
+  }
+  function sameHeadline(a,b) {
+    if (!(Math.abs(headlineTime(a) - headlineTime(b)) <= 24 * 36e5)) return false;
+    const key = headlineKey(a);
+    return !!key && key === headlineKey(b);
+  }
   function create(env){
     const {arr,toks,HOUR}=env;
     let eventNews,eventGroups,eventSnapshot;
@@ -97,7 +122,7 @@
     }
     return {eventKey,reportingOrigin,pickLead,eventHeadline,sameHeadlineEvent,headlineSimilarity,clusterNews,wireEvents,filteredEvents,invalidate};
   }
-  const api={create};
+  const api={create,headlineKey,sameHeadline};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

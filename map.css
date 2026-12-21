@@ -291,3 +291,13 @@
 .mp-cluster .mp-leaves button {white-space:normal;text-align:start;min-height:44px}
 .mp-cluster .mp-leaves :focus-visible {outline-offset:-2px}
 .mp-popup .mp-back {align-self:flex-start;flex:none;margin:0 0 6px}
+
+/* Repeated reports on one pin. Keep the publisher and date together. */
+.mp-reports {margin-top:9px;border-top:1px solid var(--line)}
+.mp-reports summary {cursor:pointer;padding:8px 0;color:var(--data);font-weight:600}
+.mp-report {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 8px;padding:5px 0;border-top:1px solid var(--line)}
+.mp-report a:first-child {color:var(--ink);font-size:14px;line-height:1.4;min-height:24px;text-decoration:none;overflow-wrap:anywhere}
+.mp-report a:first-child:hover {color:var(--data);text-decoration:underline}
+.mp-report svg {color:var(--data)}
+.mp-report .btn {grid-column:2;grid-row:1/3}
+.mp-report small {grid-column:1;font:400 12px/1.3 var(--font-data)}

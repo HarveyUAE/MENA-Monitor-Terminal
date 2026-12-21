@@ -434,3 +434,24 @@ def test_implications_do_not_echo_the_bottom_line_judgments_or_sections():
     assert [g["channel"] for g in out["gulf"]] == ["capital"]
     assert out["implications"]["policy"] == brief["implications"]["policy"][1:]     # a shared place name is not an echo
     assert out["implications"]["investors"] == brief["implications"]["investors"][2:]
+
+
+def test_daily_brief_gives_syndication_one_slot_and_preserves_changed_figures():
+    rows = [dict(title="Dubai raises port fees by +2%"+suffix, source="Example", t=ai_drafts.iso(NOW),
+                 tag="Shipping", url=f"https://example.org/{i}", eventKey=str(i))
+            for i, suffix in enumerate(["", ".", " — Example", " | Example", "!"])]
+    rows.append(dict(rows[0], eventKey="other", title="Dubai raises port fees by +3%", url="https://example.org/b"))
+    sources = ai_drafts.brief_sources({"items":rows}, {}, NOW)
+    assert len(sources) == 2
+    assert "3%" in sources[1]["title"]
+    assert ai_drafts.brief_headline("Oil rises +2.7%", "") != ai_drafts.brief_headline("Oil rises -2.7%", "")
+
+
+def test_daily_brief_matches_situation_to_wire_even_with_a_different_lead():
+    first = event()
+    wire = dict(title="Tanker hijacked near Yemen", source="Reuters", t=ai_drafts.iso(NOW),
+                url=first["reports"][0]["url"], eventKey="abc")
+    other = dict(wire, title="Officials investigate ship seizure", url="https://example.org/c", eventKey="def")
+    feed = {"items":[wire,other], "events":[{"key":key, "eventId":"stable"} for key in ("abc","def")]}
+    sources = ai_drafts.brief_sources(feed, {"events":[first]}, NOW)
+    assert [s["title"] for s in sources] == [first["title"]]

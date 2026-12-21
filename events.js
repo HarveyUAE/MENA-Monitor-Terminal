@@ -71,7 +71,9 @@
     if (Array.isArray(feed?.events) && feed.events.length) {
       const leads = new Map(items.map(item => [JSON.stringify([item.eventKey, item.title]), item]));
       const byUrl = new Map(items.map(item => [item.url, item]));
-      const rows = feed.events.filter(relevant).slice(0, MAX_ROWS).map(ev => ({
+      const ranked = feed.events.filter(relevant);
+      const selected = window.MenaStoryModel?.distinct(ranked,MAX_ROWS) || ranked.slice(0,MAX_ROWS);
+      const rows = selected.map(ev => ({
         ...ev,
         // A secondary headline can supply the missing location on the lead.
         incidentTitles: (Array.isArray(ev.items) ? ev.items : []).map(url => byUrl.get(url)?.title).filter(Boolean),
@@ -199,18 +201,27 @@
 
   function relatedGroups(rows, reports = row => [row]) {
     const names = participants(rows.flatMap(reports));
-    const groups = [], byEvent = new Map(), contacts = new Map();
+    const groups = [], byEvent = new Map(), contacts = new Map(), byHeadline = new Map();
+    const wire = window.MenaWireClusters;
     for (const row of rows) {
       const items = reports(row);
       const stamp = Math.max(...items.map(rowTime));
-      const event = items[0]?.eventKey;
+      const lead = row.lead || items[0];
+      const event = row.ranked?.eventId || lead?.eventId || lead?.eventKey;
+      const title = wire?.headlineKey?.(lead);
+      const repeats = title && byHeadline.get(title);
       const pair = items.map(item => conversation(item, names)).find(Boolean);
       let group = event && byEvent.get(event);
+      if (!group && repeats) group = repeats.find(g => wire.sameHeadline(lead, g.first.lead || reports(g.first)[0]));
       const prior = pair && contacts.get(pair);
       if (!group && prior && stamp && Math.abs(prior.stamp - stamp) <= 6 * 3600e3) group = prior;
       if (!group) {
         group = { first: row, stamp, related: [] };
         groups.push(group);
+        if (title) {
+          if (repeats) repeats.push(group);
+          else byHeadline.set(title, [group]);
+        }
       } else group.related.push(row);
       if (event) byEvent.set(event, group);
       if (pair && stamp) contacts.set(pair, group);
@@ -234,6 +245,7 @@
     if (!start || !end || Math.abs(start - end) > 24 * 3600e3) return false;
     const sinking = offshoreSinking(a.title);
     if (sinking && sinking === offshoreSinking(b.title)) return true;
+    if (window.MenaWireClusters?.sameHeadline?.(a,b)) return true;
     if (!a.theatre || a.theatre !== b.theatre) return false;
     const title = headline(a.title);
     if (title && title === headline(b.title)) return true;

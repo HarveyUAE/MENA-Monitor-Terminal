@@ -105,7 +105,7 @@
   const PRESET_LABELS = {default:"Developments", overview:"Developments and risk", risk:"Country risk", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username ? u.href : ""; } catch { return ""; } };
+  const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username && !u.password ? u.href : ""; } catch { return ""; } };
   const coverageHref = item => item.event ? window.MenaBriefings.situationHref(item.event) :
     item.layer?.startsWith("w-") ? window.MenaBriefings.wireHref(item.url) : "";
   const timeFmt = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
@@ -270,41 +270,85 @@
     }
     return out;
   }
-  function groupWire(reports) {
+  function groupWire(reports, events) {
+    const {headlineKey, sameHeadline} = window.MenaWireClusters;
+    const ranked = new Map((Array.isArray(events) ? events : []).map(e => [e.key, e]));
     const groups = new Map();
     for (let report of reports) {
       if (report.tag === "Diplomacy" || !report.tag) report = {...report, tag: report.tag ? "Politics" : "Other"};
-      if (window.MenaEnglish.sportsFeature?.(report.title) || !window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !report.url) continue;
+      if (window.MenaEnglish.sportsFeature?.(report.title) || !window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !safeUrl(report.url)) continue;
       const time = Date.parse(report.publishedAt || report.t);
       if (!Number.isFinite(time)) continue;
-      // Match the coverage page: one pin per event, retaining all its sources.
-      const key = report.eventKey || report.story || report.url;
+      const key = ranked.get(report.eventKey)?.eventId || report.eventId || report.eventKey || report.story || report.url;
       const group = groups.get(key) || [];
       group.push({report, time});
       groups.set(key, group);
     }
-    return [...groups].flatMap(([key, group]) => {
-      const sortRank = report => report.label === "official" ? 2 : Number(isStrongSource(report));
-      const ordered = group.sort((a, b) => sortRank(b.report) - sortRank(a.report) || b.time - a.time);
+    // Compare published leads at the same place against a fixed anchor. This
+    // folds repeated headlines without chaining matches beyond a day or
+    // assigning a report to a different event on its evidence page.
+    const sortRank = report => report.label === "official" ? 2 : Number(isStrongSource(report));
+    const order = (a, b) => sortRank(b.report) - sortRank(a.report) || b.time - a.time;
+    const mapped = [];
+    for (const [key, group] of groups) {
+      for (const row of group.sort(order)) {
+        const {report} = row;
+        const loc = locate(report.title, "") || locate(report.summary || "", report.theatre);
+        if (!loc) continue;
+        mapped.push({key, group, lead:row, loc});
+        break;
+      }
+    }
+    const pins = [], byHeadline = new Map();
+    // Start with the newest lead so even three staggered copies cannot
+    // bridge a gap of more than 24 hours between the first and last.
+    for (const {key, group, lead, loc} of mapped.sort((a,b) => b.lead.time - a.lead.time)) {
+      const title = headlineKey(lead.report);
+      const candidates = byHeadline.get(title) || [];
+      let pin = title && candidates.find(p => p.loc.where === loc.where && sameHeadline(p.anchor, lead.report));
+      if (!pin) {
+        pin = {anchor:lead.report, lead, loc, key, rows:[], ids:new Set()};
+        pins.push(pin);
+        if (title) {
+          candidates.push(pin);
+          byHeadline.set(title, candidates);
+        }
+      } else if (order(lead, pin.lead) < 0) {
+        pin.lead = lead;
+      }
+      for (const row of group) {
+        const {report} = row;
+        const event = ranked.get(report.eventKey);
+        for (const id of [key, report.eventKey, report.eventId, report.url,
+                          ...(Array.isArray(event?.aliases) ? event.aliases : [])]) {
+          if (id) pin.ids.add(id);
+        }
+        pin.rows.push(row);
+      }
+    }
+    return pins.map(({key, rows, ids, loc, lead}) => {
+      // A publisher URL repeated by two snapshots is still a single report.
+      const unique = new Map();
+      for (const row of rows.sort(order)) {
+        const url = window.MenaBriefings.wireHref(row.report.url) || row.report.url;
+        if (!unique.has(url)) unique.set(url, row);
+      }
+      const group = [...unique.values()];
+      const {report, time} = lead;
       const materialTimes = group.filter(({report}) => report.label === "official" ||
         isStrongSource(report) && (report.why || isMaterial(report))).map(row => row.time);
-      for (const {report, time} of ordered) {
-        const loc = locate(`${report.title} ${report.summary || ""}`, report.theatre);
-        if (!loc) continue;
-        return [{
-          id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
-          source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
-          arrived:Math.min(...group.map(({report,time}) =>
-            Date.parse(report.storyFirstSeenAt || report.firstSeenAt) || time)),
-          publishedAt:time, tag:report.tag, grade:report.grade, severity:Math.max(...group.map(row => Number(row.report.severity) || 0)),
-          where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
-          reports:group.length, theatre:report.theatre, eventKey:group.map(row => row.report.eventKey).find(Boolean) || "",
-          materialAt:Math.max(0, ...materialTimes),
-          firstMaterialAt:Math.min(...materialTimes),
-          countries:[...new Set(group.flatMap(({report:row}) => countries(row)))],
-        }];
-      }
-      return [];
+      return {
+        id:"w" + hash(key), layer:"w-" + report.tag.toLowerCase(), title:report.title,
+        source:report.source, url:report.url, time:Math.max(...group.map(row => row.time)),
+        arrived:Math.min(...group.map(({report,time}) =>
+          Date.parse(report.storyFirstSeenAt || report.firstSeenAt) || time)),
+        publishedAt:time, tag:report.tag, grade:report.grade, severity:Math.max(...group.map(row => Number(row.report.severity) || 0)),
+        where:loc.where, approx:loc.approx, pt:jitter(loc.pt, key, loc.approx ? 0.6 : 0.15),
+        reports:group.length, theatre:report.theatre, eventIds:ids, originals:group,
+        materialAt:Math.max(0, ...materialTimes),
+        firstMaterialAt:Math.min(...materialTimes),
+        countries:[...new Set(group.flatMap(({report:row}) => countries(row)))],
+      };
     });
   }
   async function loadCore() {
@@ -314,7 +358,7 @@
     ]);
     if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
       const previous = new Set(data.wire.map(i => i.id));
-      data.wire = groupWire(feed.value.items);
+      data.wire = groupWire(feed.value.items, feed.value.events);
       const now = Date.now();
       // Allow for publication delay between collection and the next snapshot.
       const since = Math.max(now - 30 * 60e3, Date.parse(data.loaded.wire) || now - 5 * 60e3);
@@ -698,13 +742,13 @@
     try { leaves = await src.getClusterLeaves(id, total, 0); } catch {}
     if (!isActive() || map?.getSource("wire") !== src) return;
     const byId = new Map(data.wire.map(item => [item.id, item]));
-    const items = leaves.map(l => byId.get(l.properties.id)).filter(Boolean).sort((a, b) => b.time - a.time);
+    const items = [...new Set(leaves.map(l => byId.get(l.properties.id)).filter(Boolean))].sort((a, b) => b.time - a.time);
     if (!items.length) {
       openPopup(cluster.geometry.coordinates, "<p>Stories changed. Select the cluster again.</p>", "Stories updated");
       return;
     }
     const html = `<div class="mp-tag">${esc(items.length)} wire ${items.length === 1 ? "story" : "stories"} here</div><ul class="mp-leaves" aria-label="Wire stories" tabindex="0">${items.map(i =>
-      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></button></li>`).join("")}</ul>
+      `<li><button type="button" data-map-item="${esc(i.id)}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}${i.reports > 1 ? ` · ${i.reports} reports` : ""}</small></button></li>`).join("")}</ul>
       ${total > items.length ? `<div class="mp-meta">Some stories have moved since the last update.</div>` : ""}`;
     // Keep the cluster position and reading order while inspecting its stories.
     function listStories(position = 0, selected = "") {
@@ -744,6 +788,22 @@
     return `<ul class="mp-leaves mp-stories" aria-label="Latest stories here">${rows.map(i =>
       `<li><a href="${esc(coverageHref(i))}"><i style="--c:${esc(TAG_COLORS[i.tag] || "#fff")}"></i><span>${esc(i.title)}</span><small>${esc(i.source || "")} · ${esc(ago(i.time))}</small></a></li>`).join("")}</ul>`;
   }
+  // Keep every source inspectable, including when distinct published events
+  // share a marker. Each coverage link points to its own unmodified record.
+  const externalMark = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  function reportLinks(item) {
+    if (!item.originals || item.originals.length < 2) return "";
+    const links = item.originals.map(({report, time}) => {
+      const original = safeUrl(window.menaPublisherUrl?.(report.url)) || safeUrl(report.url);
+      const publisher = String(report.source || new URL(original).hostname).replace(/\s*\(via Google News\)\s*$/i, "");
+      const coverage = window.MenaBriefings.wireHref(report.url);
+      return `<div class="mp-report">
+        <a href="${esc(original)}" target="_blank" rel="noopener" aria-label="Original at ${esc(publisher)}" title="${esc(report.title)}">${esc(publisher)} ${externalMark}</a>
+        ${coverage ? `<a class="btn sm" href="${esc(coverage)}" aria-label="Full coverage of ${esc(report.title)} from ${esc(publisher)}">Coverage</a>` : ""}
+        <small>${esc(timeFmt.format(time))} Dubai</small></div>`;
+    }).join("");
+    return `<details class="mp-meta mp-reports"><summary>Compare ${item.originals.length} reports</summary>${links}</details>`;
+  }
   function popupHtml(f) {
     const p = f.properties, layer = f.layer.id;
     if (COUNTRY_LAYERS.includes(layer)) {
@@ -754,7 +814,7 @@
       return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${Number(p.score).toFixed(1)}</strong>/10 · ${MenaCountryRisk.label(p.score)} · ${esc(p.trend || "")}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 minimal to 10 critical">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
-        <div class="mp-meta">${n} related ${n === 1 ? "report" : "reports"}</div>
+        <div class="mp-meta">${n} related ${n === 1 ? "story" : "stories"}</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
         <a class="btn sm" href="#wires?country=${esc(p.id)}">Country news</a><a class="btn sm" href="#scorecards/${esc(p.id)}">Country profile</a></div>`;
     }
@@ -790,8 +850,8 @@
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
         <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${coverage ? `<a class="btn sm pri" href="${esc(coverage)}">Full coverage</a>` : ""}
-        ${url ? `<a class="btn sm${coverage ? "" : " pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open source ↗</a>` : ""}
-        ${theatreNews(item.theatre)}</div>`;
+        ${url ? `<a class="btn sm${coverage ? "" : " pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open source ${externalMark}</a>` : ""}
+        ${theatreNews(item.theatre)}</div>${reportLinks(item)}`;
     }
     const kind = {chokepoints:"Chokepoint", energy:"Energy terminal", bases:"Military base", nuclear:"Nuclear site", pipelines:"Pipeline", cables:"Undersea cable"}[layer] || "";
     return `<div class="mp-tag">${esc(kind)}</div><b>${esc(p.title || p.name)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ""}
@@ -836,6 +896,9 @@
     const item = itemById(f.properties.id);
     const label = COUNTRY_LAYERS.includes(f.layer.id) ? f.properties.name : f.properties.title || f.properties.name || item?.title;
     const shown = openPopup(f.geometry.type === "Point" ? f.geometry.coordinates : at, popupHtml(f), label, opts);
+    const reports = shown.getElement().querySelector(".mp-reports");
+    // The compact and cluster layouts provide a bounded, scrollable panel.
+    reports?.addEventListener("toggle", () => shown.getElement().classList.toggle("mp-cluster", reports.open));
     if (item) shown.getElement().addEventListener("click", event => {
       if (!fullMapActive() || !event.target.closest('a[href^="#event/"]') ||
           event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -976,7 +1039,7 @@
     renderControls();
     if (!compact()) renderList();
     if (!mapReady) fallbackMap();
-    if (!map || !map.getSource("wire")) return;
+    if (!map || !map.getSource("wire")) { if (mapUnavailable) focusStory(); return; }
     const s = sources();
     for (const [id, fc] of Object.entries(s)) map.getSource(id)?.setData(fc);
     if (data.risk) map.getSource("risk")?.setData({...data.risk, features:data.risk.features.map(feature => ({
@@ -990,11 +1053,12 @@
   }
   // A map opened from a story (?event=<id>) keeps the view the link set and opens that story's pin once the wire has loaded.
   function focusStory() {
-    if (!state.focusEvent || !fullMapActive() || !mapReady || !data.loaded.wire) return;
-    const id = state.focusEvent;
+    if (!state.focusEvent || !fullMapActive() || !data.loaded.wire) return;
+    const item = data.wire.find(i => i.eventIds?.has(state.focusEvent));
+    if (!item) return;
     state.focusEvent = null;
-    const item = data.wire.find(i => i.eventKey === id);
-    if (item) { showItem(item, null, false); }
+    if (mapReady) showItem(item, null, false);
+    else $("mapList").querySelector(`[data-map-item="${CSS.escape(item.id)}"]`)?.focus();
   }
 
   // ---------- panels ----------
@@ -1167,7 +1231,8 @@
       title="${(12-i)*interval}–${(11-i)*interval} ${unit} ago · ${n}"></span>`).join("");
     const mix = [...topics].sort((a,b) => b[1]-a[1]).map(([tag,n]) =>
       `<span style="--topic:${TAG_COLORS[tag]}">${esc(tag)} <b>${n}</b></span>`).join("");
-    box.innerHTML = `<strong>${stories.length} news ${stories.length===1?"story":"stories"}</strong>
+    const reports = stories.reduce((n, story) => n + story.reports, 0);
+    box.innerHTML = `<strong>${stories.length} news ${stories.length===1?"story":"stories"} · ${reports} ${reports===1?"report":"reports"}</strong>
       <div class="activity-bars" role="img" aria-label="Stories by latest report, oldest first, every ${interval} ${unit}: ${bins.join(", ")}">${bars}</div>
       <div class="activity-axis"><span>${state.window} ago</span><span>Latest report</span><span>Now</span></div>
       <div class="activity-mix">${mix}</div>`;
@@ -1189,7 +1254,7 @@
         <span class="mi-meta">${esc(meta)}</span>`;
       if (mapReady) return `<li><button type="button" data-map-item="${esc(i.id)}">${label}</button></li>`;
       const coverage = coverageHref(i), source = coverage || safeUrl(i.url);
-      return source ? `<li><a class="map-list-source" href="${esc(source)}"${coverage ? "" : ' target="_blank" rel="noopener"'}>${label}</a></li>` :
+      return source ? `<li><a data-map-item="${esc(i.id)}" class="map-list-source" href="${esc(source)}"${coverage ? "" : ' target="_blank" rel="noopener"'}>${label}</a>${reportLinks(i)}</li>` :
         `<li><div class="map-list-source">${label}</div></li>`;
     }).join("") : `<li class="mute" style="padding:12px">${esc(eventStatus(0))}.</li>`;
     if (html === listHtml) return;
@@ -1211,7 +1276,7 @@
     keySig = sig;
     const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Country risk · ${esc(riskDate())}</li>`] : [];
     const items = risk.concat(active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`));
-    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = reports</li>`);
+    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = stories</li>`);
     if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
     key.innerHTML = items.join("");
   }

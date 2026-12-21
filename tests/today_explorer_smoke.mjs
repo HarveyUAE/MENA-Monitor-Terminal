@@ -18,7 +18,8 @@ try {
       data.wire.push(...rows);
       const src=map.getSource('wire');
       src.getClusterExpansionZoom=async()=>9;
-      src.getClusterLeaves=async(id,limit)=>rows.slice(0,limit).map(({id})=>({properties:{id}}));
+      // A duplicate leaf must not duplicate a story in the popup.
+      src.getClusterLeaves=async(id,limit)=>[...rows.slice(0,limit),rows[0]].map(({id})=>({properties:{id}}));
       map.queryRenderedFeatures=(_,options)=>options?.layers?.includes('wire-clusters')
         ? [{geometry:{coordinates:pt},properties:{cluster_id:1,point_count:count}}] : [];
     };`);
