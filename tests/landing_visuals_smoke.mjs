@@ -34,7 +34,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#todayLead h3 a').first().waitFor();
     check(await page.locator('#gulf60 a[href="#wires"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
-    check(await page.locator('.today-questions, #todayMapKey').evaluateAll(els => els.length === 2 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key and regional shortcuts fit');
+    check(await page.locator('#todayMapKey').evaluateAll(els => els.length === 1 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key fits');
     if (mobile) {
       const tape = page.locator('#regionalTape');
       await page.click('#nextQuotes');

@@ -1,8 +1,8 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
-// Today's former "More panels": scenarios with their book impact, what to act on, and chokepoint and country risk
-// sit on the page; the drawer and the panels that repeated the rest of Today are gone.
+// Today's former "More panels": scenarios with their book impact, Live TV, the Gulf market monitor, what to act on,
+// and chokepoint and country risk sit on the page; the drawer and the panels that repeated the rest of Today are gone.
 const base=new URL(process.argv[2]||'http://localhost:4173/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
@@ -15,7 +15,7 @@ try{
     await page.waitForSelector('#g60List h3 a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
-    for(const id of ['todayScen','todayImpl','todayRisk']){
+    for(const id of ['todayScen','watchBroadcastCard','todayMkt','todayImpl','todayRisk']){
       await page.locator('#'+id).scrollIntoViewIfNeeded();
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
     }
@@ -23,9 +23,21 @@ try{
     assert.ok(await page.locator('#scMini .scm').count()>=1);
     await page.locator('#todayLadder li').first().waitFor();
     assert.ok(await page.locator('#rankMini .rrow:visible').count()<=8,'country risk keeps to the top eight');
+    // Gulf markets: one row per index with its close and its move on the previous close.
+    await page.locator('#todayIdx tbody tr th').first().waitFor();
+    assert.ok(await page.locator('#todayIdx tbody tr').count()>=5,'Gulf markets lists the index closes');
+    // Country risk shows each score's move since the previous assessment.
+    assert.ok(await page.locator('#rankMini .rk-d').count()>=8,'country risk rows carry their change');
+    // Live TV: one click switches channel, and nothing loads from YouTube before play.
+    const chip=page.locator('#watchBroadcastCard .tv-quick [data-tv-pick][aria-pressed="false"]').first();
+    await chip.waitFor();
+    const pick=await chip.getAttribute('data-tv-pick');
+    await chip.click();
+    assert.equal(await page.evaluate(()=>window.MenaTV.state().channel),pick,'a channel chip switches the player');
+    assert.equal(await page.locator('#watchBroadcastCard iframe').count(),0,'no player before play');
     const item=page.locator('#soWhat li').first();
     if(await item.count()){await item.locator('span').nth(1).click();assert.ok(await item.evaluate(li=>li.classList.contains('open')),'an implication opens in full on click')}
-    assert.equal(await page.locator('#todayEvents:visible, #todayMk:visible, #signals:visible, #monitorWireTitle:visible').count(),0,'repeated panels are not shown');
+    assert.equal(await page.locator('#todayEvents:visible, #todayMk:visible, #signals:visible, #monitorWireTitle:visible, .today-questions').count(),0,'repeated panels are not shown');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     if(process.env.DESK_SHOTS)await page.screenshot({path:'/tmp/today'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
