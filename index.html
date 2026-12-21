@@ -587,7 +587,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=3961b077">
+<link rel="stylesheet" href="terminal.css?v=859fb6fa">
 <link rel="stylesheet" href="overlays.css?v=93a7181c">
 <link rel="stylesheet" href="reading.css?v=f8cdd9f6">
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
@@ -680,6 +680,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <section class="card today-strip" id="todayStrip" aria-label="Regional risk">
     <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
     <p class="ts-item ts-method"><a href="#method">How levels are set</a> <span class="ts-sep" aria-hidden="true">·</span> <a href="#theatres">All theatres →</a></p>
+  </section>
+  <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
+    <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg>AI daily brief</h2><time id="todayBriefDate"></time><a class="more" href="#brief">Read the brief →</a></div>
+    <div class="tab-body" id="todayBriefBody"></div>
   </section>
   <div class="today-hero">
     <section class="card today-briefing" aria-labelledby="todayLeadTitle">
@@ -1104,9 +1108,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><span class="ai-tag" id="bTag">AI daily brief</span><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
-  <p class="assessment-date">Automated brief · No human review before publication. Check dated sources below.</p>
+  <p class="assessment-date" id="bReview">Written by AI from public reporting. No one reviews it before it goes up. Check the dated sources below.</p>
   <nav class="reading-tools" aria-label="Brief navigation">
     <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
     <select id="briefJump" class="btn sm" aria-label="Jump to brief section"></select>
@@ -3475,20 +3479,46 @@ function loadBriefArchive(){
   }).catch(()=>{}).finally(()=>{briefArchiveDone=true;renderBrief()});
   return briefArchiveRequest;
 }
+/* Visual summary of a brief. Theatres: which theatres the cited reports cover (bar width = share of reports),
+   coloured by each theatre's current level. Odds: when a key judgment quotes scenario odds, the scenario set it
+   quotes, so the figure can be read in context. Both are drawn only from data already on the site. */
+function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].filter(x=>x?.url&&x.theatre).map(x=>[x.url,x.theatre]));
+  const src=arr(b.sources),counts=new Map();let found=0;
+  for(const x of src){const th=x.th||byUrl.get(x.url);if(!th||!MenaTaxonomy.theatre(th))continue;found++;counts.set(th,(counts.get(th)||0)+1)}
+  if(!src.length||found<Math.max(3,src.length*0.5))return [];
+  return [...counts].sort((a,c)=>c[1]-a[1]||lv(c[0])-lv(a[0])).map(([id,n])=>({id,n,name:MenaTaxonomy.short(id),level:lv(id)}))}
+function briefTheatreBar(b,max=6){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
+  const col=r=>r.level?RC[r.level]:"var(--mute)";const word=r=>r.level?`level ${r.level}, ${RN[r.level]}`:"level not assessed";
+  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" aria-label="${esc(`${r.name}, ${word(r)}, ${r.n} reports`)}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n} ${r.n===1?"report":"reports"}</span></a></li>`).join("")}</ul></div>`}
+function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(String(k.t).match(/\b\d{1,3}(?=\s?%)/g)||[]).map(Number)));if(!quoted.size)return "";
+  for(const [id,set] of Object.entries(scenSets)){const cs=arr(set.cases).filter(c=>typeof c.prob==="number");const sum=cs.reduce((a,c)=>a+c.prob,0);
+    if(cs.length<2||Math.abs(sum-100)>0.5||![...quoted].every(p=>cs.some(c=>c.prob===p)))continue;
+    return `<div class="b-odds"><p class="bt-h">${esc(SCSHORT[id]||set.title||"Scenarios")} scenarios <span class="mute">· ${esc(MenaProv.assessment("scenarios",set.asOf))}</span> <a href="#scenarios" data-scs="${esc(id)}">Scenarios →</a></p><div class="bt-bar" role="img" aria-label="${esc(cs.map(c=>`${c.name} ${c.prob}%`).join("; "))}">${cs.map(c=>`<i style="flex:${c.prob};background:${caseC(c)}" title="${esc(c.name)} ${c.prob}%"></i>`).join("")}</div><ul class="bt-key">${cs.map(c=>`<li><i style="background:${caseC(c)}"></i>${esc(c.name)} <b>${c.prob}%</b></li>`).join("")}</ul></div>`}
+  return ""}
+const dubaiISO=(days=0)=>new Date(Date.now()+4*36e5+days*864e5).toISOString().slice(0,10);
+/* Today: the latest brief as a compact panel. Shown only while the brief is from today or yesterday (Dubai). */
+function renderTodayBrief(){const card=$("todayBrief"),body=$("todayBriefBody");if(!card||!body)return;
+  const b=allBriefs()[0];const fresh=b?.date&&b.date>=dubaiISO(-1)&&b.bottomLine;card.hidden=!fresh;if(!fresh)return;
+  const t=$("todayBriefDate");t.textContent=b.date===dubaiISO()?"Today":fmtD(b.date);t.setAttribute("datetime",b.date);
+  // The headline and judgments only: the facts behind them already lead the Gulf briefing above this panel.
+  const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,3),src=arr(b.sources).length;
+  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(b.title&&b.title!=="AI daily brief"&&b.title!=="Daily brief"?b.title:"Today's brief")}</a>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:`<p class="tab-bl">${esc(b.bottomLine)}</p>`}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">Written by AI from public reporting · no human review${src?` · ${src} sources`:""}</p>`;
+  if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}}
 function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
   $("briefNotice").textContent=selDate&&selDate!==b.date?(briefArchiveRequest&&!briefArchiveDone?"Loading this edition…":"Edition unavailable. Showing the latest brief."):"";
-  $("bTitle").textContent=b.title||"Daily brief";{const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
+  $("bTitle").textContent=b.title||"AI daily brief";$("bTag").hidden=!b.title||b.title==="AI daily brief";{const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
   const sources=arr(b.sources);
   $("briefEdition").replaceChildren(...list.map((item,i)=>new Option((i?"":"Latest · ")+fmtD(item.date),i?"brief/"+item.date:"brief",false,item===b)));
   $("briefSources").textContent="Sources ("+sources.length+")";
   $("briefSources").disabled=!sources.length;
   const fns=s=>arr(s).filter(i=>Number.isInteger(i)&&sources[i]&&safeUrl(sources[i].url)).map(i=>`<button class="fn" data-src="${+i}" title="${esc(sources[i].t)}" aria-label="Source ${i+1}, ${esc(sources[i].t)}">[${+i+1}]</button>`).join("");
-  $("bBody").innerHTML=`<p class="bl">${esc(b.bottomLine)}</p>${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul></section>`:""}${soWhat(b)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map(p=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map(s=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map(p=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`).join("")+briefTail(b);
+  $("bBody").innerHTML=`<p class="bl">${esc(b.bottomLine)}</p>${briefTheatreBar(b)}${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>${briefOdds(b)}</section>`:""}${soWhat(b)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map(p=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map(s=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map(p=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${fns(p.s)}</li>`).join("")}</ul></section>`).join("")+briefTail(b);
   const watchRows=arr(b.watch),watchCard=$("bWatch")?.closest(".card");if(watchCard)watchCard.hidden=!watchRows.length;
   $("bWatch").innerHTML=watchRows.map(x=>`<li>${esc(x)}</li>`).join("");{const srcRow=(x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn srclink" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?`<span class="mute">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`};const SRC=arr(b.sources),CAP=8,srcCard=$("bSrcCard");if(srcCard)srcCard.hidden=!SRC.length;$("bSrc").innerHTML=SRC.slice(0,CAP).map(srcRow).join("")+(SRC.length>CAP?`<li class="src-more"><details><summary>All ${SRC.length} sources</summary><ol start="${CAP+1}">${SRC.slice(CAP).map((x,i)=>srcRow(x,i+CAP)).join("")}</ol></details></li>`:"")}
   renderRH(b);$("bArchCard").hidden=list.length<2;$("bArch").innerHTML=list.map(x=>`<a class="btn sm" href="#brief/${esc(x.date)}" ${x.date===b.date?'aria-current="page"':""}>${esc(fmtD(x.date))}</a>`).join("");
   const sections=document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > h3");
   $("briefJump").replaceChildren(new Option("Jump to section",""),...Array.from(sections,(h,i)=>new Option(h.textContent.trim(),i)));
+  renderTodayBrief();
 }
 $("bCite").addEventListener("click",()=>{const b=allBriefs().find(x=>x.date===selDate)||briefs[0];if(b)copyText(`MENA Monitor, "${b.title}", daily brief, ${fmtD(b.date)}.`)});
 const theatreGuideHref=(id,chapter)=>TM[id]?window.MenaTheatreGuides.guideHref(id,chapter):"";
@@ -3860,7 +3890,7 @@ function provInfo(section){
     case "markets":return {asOf:mk?.asOf||null,pipeline:PIPE_DESK};
     case "alerts":return {asOf:alertsCfg?.asOf||siteDesk?.asOf||null,pipeline:PIPE_DESK};
     case "reports":return {asOf:reports[0]?.date||null,pipeline:PIPE_DESK};
-    case "briefs":{const b=curBrief();return b?.aiModel?{asOf:b.generatedAt||b.date,pipeline:"AI drafts",model:b.aiModel}:{asOf:b?.date||null,pipeline:PIPE_DESK}}
+    case "briefs":{const b=curBrief();return b?.aiModel?{asOf:b.generatedAt||b.date,pipeline:"AI daily brief",model:b.aiModel}:{asOf:b?.date||null,pipeline:PIPE_DESK}}
     case "sitassess":return {asOf:sitAssessAsOf,pipeline:"AI drafts"};
     case "insight":return {asOf:siteInsights?.generatedAt||null,pipeline:"AI drafts",model:siteInsights?.model};
   }
@@ -4171,7 +4201,7 @@ function renderGulf60(){
   list.toggleAttribute("aria-busy",!source?.ready()&&!source?.failed?.());
   const asof=$("g60AsOf");if(asof)asof.textContent=rows.length&&siteFeed?.lastSuccessfulCheck?"Fetched "+fmtT(siteFeed.lastSuccessfulCheck):"";
 }
-function renderToday(){renderGulf60();renderTodayLead();renderTodayStatus();renderTodayStrip();renderTodayNext()}
+function renderToday(){renderGulf60();renderTodayBrief();renderTodayLead();renderTodayStatus();renderTodayStrip();renderTodayNext()}
 loadLevelNotes();setInterval(()=>{if(!document.hidden)loadLevelNotes()},10*60e3);
 function updateTabTitle(){
   const view=curView(), group=workspaceFor(view);
@@ -4661,7 +4691,8 @@ function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(i
 function briefTail(b){let o="";
   if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></section>`;
   o+=reviewNoteHtml(b);
-  if(b.onePara)o+=`<div class="opara"><h4><span>Reusable summary paragraph</span><button class="btn sm" id="bPara">Copy paragraph</button></h4>${esc(b.onePara)}</div>`;
+  // The paragraph restates the brief for pasting into email, so it is folded away rather than read twice.
+  if(b.onePara)o+=`<details class="opara"><summary><span>Summary paragraph to copy</span></summary><p>${esc(b.onePara)}</p><button class="btn sm" id="bPara">Copy paragraph</button></details>`;
   return o}
 const curBrief=()=>allBriefs().find(x=>x.date===selDate)||briefs[0];
 document.addEventListener("click",e=>{if(e.target.closest("#bPara")){const b=curBrief();if(b?.onePara)copyText(b.onePara+` (MENA Monitor, ${fmtD(b.date)})`)}

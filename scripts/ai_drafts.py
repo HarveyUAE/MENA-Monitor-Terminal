@@ -610,11 +610,11 @@ def desk_context(desk):
     """Scenario probabilities and the last brief's judgments, so the draft stays consistent with the desk."""
     cols = desk.get("cols", {}) if isinstance(desk, dict) else {}
     scenarios = []
-    for _, theatre in cols.get("scenarios", []) or []:
+    for set_id, theatre in cols.get("scenarios", []) or []:
         for case in (theatre or {}).get("cases", []) or []:
             if isinstance(case.get("prob"), (int, float)) and case.get("name"):
                 scenarios.append({"name": case["name"], "prob": case["prob"],
-                                  "confidence": case.get("confidence", "")})
+                                  "confidence": case.get("confidence", ""), "set": set_id})
     previous = next((b for _, b in sorted(cols.get("briefs", []) or [], key=lambda r: r[0], reverse=True)
                      if isinstance(b, dict) and not b.get("aiModel")), {})
     return scenarios, [k.get("t", "") for k in previous.get("keyJudgments", []) if isinstance(k, dict)][:5]
@@ -640,7 +640,8 @@ def brief_prompt(sources, scenarios, judgments):
         "must not repeat the bottomLine sentence by sentence. oneRefs: the headline numbers it rests on.\n"
         "- keyJudgments: 3 to 5 judgments using ICD 203 words (almost certainly, very likely, likely, "
         "roughly even chance, unlikely, very unlikely), each with conf low, moderate or high. Only use a "
-        "percentage if it appears in the desk scenarios above; never invent one.\n"
+        "percentage if it appears in the desk scenarios above, and only with the case it belongs to; each scenario "
+        "has a set (iran or redsea), so never quote two sets' odds in one judgment; never invent one.\n"
         "- sections: 4 to 6 sections, in this order and only where the headlines support them: 'What changed "
         "since yesterday', 'Iran and the Gulf', 'Shipping and energy', 'Economic statecraft and the Gulf economy', "
         "'Levant', 'Africa', 'Markets and investment implications'. Each has 2 to 5 points of one or two sentences, "
@@ -652,7 +653,9 @@ def brief_prompt(sources, scenarios, judgments):
         "(headline numbers). Use no numbers that are not in the cited headlines.\n"
         "- watch: up to 6 things to watch in the next 72 hours.\n"
         "- questions: up to 3 open questions the desk should answer.\n"
-        "Group reports of the same development. Skip items that are not about the Middle East or North Africa.\n"
+        "Group reports of the same development. State each fact once in the whole brief: a development, price or "
+        "figure that appears in one section must not appear again in another; put it where it fits best. Skip "
+        "items that are not about the Middle East or North Africa.\n"
         'Reply as {"title":"...","titleRefs":[1],"bottomLine":"...","bottomRefs":[1,2],"onePara":"...","oneRefs":[1,3],"keyJudgments":[{"t":"...","conf":"moderate"}],'
         '"sections":[{"h":"...","points":[{"t":"...","s":[1,2]}]}],"implications":{"investors":["..."],'
         '"policy":["..."]},"gulf":[{"channel":"energy","t":"...","s":[1]}],"watch":["..."],"questions":["..."]}'
@@ -746,7 +749,154 @@ def grounded_point(text, refs, sources, generic=frozenset()):
     return True
 
 
-def valid_brief(raw, sources, allowed_probs=()):
+# Repetition. A reader should meet each fact once. Two points state the same fact when their wording mostly
+# overlaps, when they cite the same reports and share a fair part of their wording, or when they cite a common
+# report and share a distinctive figure (a price, a count). Gemini often repeats the lead story in two sections
+# and a market figure under both "Shipping and energy" and "Markets", so the later copy is dropped.
+FACT_STOP = frozenset("""a an the and or of in on at to for from by with as is are was were be been being has have had
+it its this that these those after before over under into amid while which who whom whose than then there their they
+them following near off per also both each other such said says""".split())
+FIGURE = re.compile(r"\d[\d,]*\.\d+|\d{2,}(?:,\d{3})*")
+
+
+def fact_words(text):
+    words = set()
+    for word in re.findall(r"[a-z][a-z'-]+|\d[\d.,]*", str(text).lower()):
+        word = word.strip(".,'-")
+        if not word or word in FACT_STOP or (len(word) < 3 and not word[0].isdigit()):
+            continue
+        if word[0].isalpha():
+            for suffix in ("ing", "ed", "es", "s"):
+                if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+                    word = word[:-len(suffix)]
+                    break
+        words.add(word)
+    return words
+
+
+def figures(text):
+    return {f.replace(",", "") for f in FIGURE.findall(str(text)) if not re.fullmatch(r"(?:19|20)\d\d", f)}
+
+
+def same_fact(a, b, refs_a=(), refs_b=()):
+    """True when two sentences state the same fact (see the note above)."""
+    words_a, words_b = fact_words(a), fact_words(b)
+    if not words_a or not words_b:
+        return False
+    shared = len(words_a & words_b)
+    overlap = shared / len(words_a | words_b)
+    if overlap >= 0.45 or shared / min(len(words_a), len(words_b)) >= 0.7:
+        return True
+    refs_a, refs_b = set(refs_a or ()), set(refs_b or ())
+    if refs_a and refs_a == refs_b and overlap >= 0.2:
+        return True
+    return bool(refs_a & refs_b and figures(a) & figures(b))
+
+
+def restates(text, summary):
+    """A point nearly restates a summary sentence. Lighter overlap is detail under the summary, which is kept."""
+    words, other = fact_words(text), fact_words(summary)
+    return bool(words and other) and len(words & other) / len(words | other) >= 0.45
+
+
+def drop_repeats(sections, against=()):
+    """Remove section points that repeat an earlier point or nearly restate a line in `against` (the bottom line).
+
+    The first statement of a fact, in desk order, is kept. A section left empty is dropped."""
+    seen = [(line, (), True) for line in against if line]
+    kept = []
+    for section in sections:
+        points = []
+        for point in section.get("points", []):
+            text = point.get("t") if isinstance(point, dict) else point
+            refs = point.get("s", []) if isinstance(point, dict) else []
+            if any(restates(text, old) if summary else same_fact(text, old, refs, old_refs)
+                   for old, old_refs, summary in seen):
+                continue
+            seen.append((text, refs, False))
+            points.append(point)
+        if points:
+            kept.append({**section, "points": points})
+    return kept
+
+
+def sentences(text):
+    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", str(text or "").strip()) if s]
+
+
+def unique_sentences(text):
+    """Drop a sentence that repeats an earlier sentence of the same paragraph."""
+    kept = []
+    for sentence in sentences(text):
+        if not any(same_fact(sentence, old) for old in kept):
+            kept.append(sentence)
+    return " ".join(kept)
+
+
+def overlaps(a, b):
+    """Two implication lines that make the same point from the same story (looser than same_fact, as these lines
+    are short and conditional)."""
+    words_a, words_b = fact_words(a), fact_words(b)
+    if not words_a or not words_b:
+        return False
+    shared = len(words_a & words_b)
+    return same_fact(a, b) or (shared / len(words_a | words_b) >= 0.25 and shared / min(len(words_a), len(words_b)) >= 0.5)
+
+
+def drop_implication_repeats(brief):
+    """"What it means for the Gulf" and "So what" are read one after the other, so a point made in one is not
+    made again in the other. Gulf points come first and are kept; then policy, then investors."""
+    seen = []
+    gulf = []
+    for point in brief.get("gulf") or []:
+        text = point.get("t") if isinstance(point, dict) else str(point)
+        if not any(overlaps(text, old) for old in seen):
+            seen.append(text)
+            gulf.append(point)
+    implications = dict(brief.get("implications") or {})
+    for key in ("policy", "investors"):
+        kept = []
+        for line in implications.get(key) or []:
+            if not any(overlaps(line, old) for old in seen):
+                seen.append(line)
+                kept.append(line)
+        if key in implications:
+            implications[key] = kept
+    out = {**brief}
+    if "gulf" in brief:
+        out["gulf"] = gulf
+    if "implications" in brief:
+        out["implications"] = implications
+    return out
+
+
+def without_repeats(brief, prob_sets=()):
+    """Return a published brief with repeated points and sentences removed, and judgments that mix scenario sets
+    dropped. Used again when it is published."""
+    if not isinstance(brief, dict) or not isinstance(brief.get("sections"), list):
+        return brief
+    out = {**brief, "sections": drop_repeats(brief["sections"], sentences(brief.get("bottomLine")))}
+    if isinstance(out.get("keyJudgments"), list):
+        judgments = []
+        for item in out["keyJudgments"]:
+            text = item.get("t") if isinstance(item, dict) else ""
+            if not mixes_scenario_sets(text, prob_sets) and not any(same_fact(text, k["t"]) for k in judgments):
+                judgments.append(item)
+        out["keyJudgments"] = judgments
+    if out.get("onePara"):
+        out["onePara"] = unique_sentences(out["onePara"])
+    return drop_implication_repeats(out)
+
+
+def mixes_scenario_sets(text, prob_sets):
+    """A judgment that quotes odds from two different scenario sets (say the Iran war and the Red Sea) mixes them up."""
+    found = {float(p) for p in percentages(text)}
+    if len(found) < 2 or not prob_sets:
+        return False
+    return not any(found <= {float(p) for p in group} for group in prob_sets)
+
+
+def valid_brief(raw, sources, allowed_probs=(), prob_sets=()):
     allowed = {int(p) for p in allowed_probs}
     bottom = tidy(raw.get("bottomLine"), 700)
     if not bottom or unknown_percentages(bottom, allowed) or leaks_ids(bottom):
@@ -791,6 +941,7 @@ def valid_brief(raw, sources, allowed_probs=()):
             cited.append(r)
     if sum(len(s["points"]) for s in sections) < 3:
         return None
+    sections = drop_repeats(sections, sentences(model_bottom))
     # Optional: a weak Gulf point is dropped without rejecting the brief.
     gulf = []
     for point in raw.get("gulf", []) if isinstance(raw.get("gulf"), list) else []:
@@ -812,7 +963,9 @@ def valid_brief(raw, sources, allowed_probs=()):
     for item in raw.get("keyJudgments", []) if isinstance(raw.get("keyJudgments"), list) else []:
         if isinstance(item, dict):
             text, conf = tidy(item.get("t")), str(item.get("conf", "")).lower()
-            if text and conf in CONFIDENCE and not unknown_percentages(text, allowed):
+            if (text and conf in CONFIDENCE and not unknown_percentages(text, allowed)
+                    and not mixes_scenario_sets(text, prob_sets)
+                    and not any(same_fact(text, k["t"]) for k in judgments)):
                 judgments.append({"t": text, "conf": conf})
     implications = raw.get("implications") if isinstance(raw.get("implications"), dict) else {}
     one = tidy(raw.get("onePara"), 1200)
@@ -840,13 +993,14 @@ def valid_brief(raw, sources, allowed_probs=()):
         bottom = " ".join(p["t"] for p in leads[:2])
         lead_refs = list(dict.fromkeys(i for p in leads[:2] for i in p["s"]))
     one = model_one if model_one and model_one != bottom else " ".join(p["t"] for p in leads[:5])
+    one = unique_sentences(one)
     if one == bottom:
         one = ""
     # A headline that failed grounding falls back to the lead report's own headline, never a generic label.
     title = model_title
     if not title and lead_refs:
         title = tidy(sources[cited[lead_refs[0]] - 1]["title"], 120)
-    return {
+    return drop_implication_repeats({
         "leadRefs": lead_refs,
         "title": title or "Daily brief",
         "bottomLine": bottom,
@@ -860,7 +1014,7 @@ def valid_brief(raw, sources, allowed_probs=()):
         "questions": text_list(raw.get("questions"), 3, 300, allowed),
         "sources": [{"t": f"{sources[r - 1]['publisher']}: {sources[r - 1]['title']}", "url": sources[r - 1]["url"]}
                     for r in cited],
-    }
+    })
 
 
 def wire_fallback(feed, now, holds):
@@ -906,7 +1060,10 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
     scenarios, judgments = desk_context(desk or {})
     try:
         text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000)
-        brief = valid_brief(extract_json(text), sources, [s["prob"] for s in scenarios])
+        sets = {}
+        for case in scenarios:
+            sets.setdefault(case.get("set"), set()).add(case["prob"])
+        brief = valid_brief(extract_json(text), sources, [s["prob"] for s in scenarios], list(sets.values()))
     except (DraftError, ValueError, OSError):
         brief = None
     if not brief:
