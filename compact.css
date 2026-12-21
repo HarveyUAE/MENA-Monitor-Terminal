@@ -263,6 +263,8 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
 #alertList .actx ul{max-height:none;overflow:visible}
 #alertList .rule-value{display:flex;align-items:center;gap:6px}
 #alertCount{margin-left:auto}
+.rule-basis{grid-column:1/-1;color:var(--mute);font-size:var(--fs-sm);line-height:1.45;overflow-wrap:anywhere}
+#afCur{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
 #kwIn,#afVal,#afMetric,.af-row label{min-width:0}
 #kwList mark{overflow-wrap:anywhere}
 @media(max-width:760px){

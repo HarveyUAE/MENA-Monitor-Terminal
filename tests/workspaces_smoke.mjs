@@ -17,7 +17,7 @@ try {
     }}));
     await page.goto(new URL('#markets',base).href);
     await page.locator('#mkIdx [data-equity-chart]').first().waitFor();
-    await page.locator('.futures-strip').getByText(/Last available/).first().waitFor();
+    await page.locator('.futures-strip').getByText(/Retained/).first().waitFor();
     assert.match(await page.locator('.futures-strip .num').first().textContent(),/—/);
     assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
     assert.match(await page.locator('.futures-board').innerText(),/Delayed futures[\s\S]*Yahoo Finance[\s\S]*UTC/);

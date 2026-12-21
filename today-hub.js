@@ -192,7 +192,14 @@
     if (!tapeRest || !cfg) return;
     const quotes = cfg.marketQuotes?.() || {};
     const existing = tapeRest.querySelectorAll("[data-hub-quote]");
-    if (!existing.length) {
+    // Replace existing tiles on polling, including when retrieval fails.
+    const revision = JSON.stringify(["CL","GC"].map(sym=>{
+      const q=quotes[sym];
+      return q && [q.price,q.change,q.at,q.retained,Date.now()-q.at*1000>3600e3];
+    }));
+    if (!existing.length || revision !== tapeRest.dataset.quoteRevision) {
+      tapeRest.dataset.quoteRevision = revision;
+      existing.forEach(el => el.remove());
       const items = [];
       for (const [sym, label, unit] of [["CL", "WTI futures", "$/bbl"], ["GC", "Gold futures", "$/oz"]]) {
         const q = quotes[sym];
@@ -204,8 +211,12 @@
         const trend = arr(q.trend).slice(-24).map((v, i) => [i, Number(v)]).filter(p => Number.isFinite(p[1]));
         const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)") : "";
         const url = typeof window.menaFuturesUrl === "function" ? window.menaFuturesUrl(sym) : "";
-        const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}Yahoo delayed</small>${spark}`;
-        items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}">${inner}</span>`);
+        const stamp = new Date(q.at*1000);
+        if (!Number.isFinite(+stamp)) continue;
+        const date = stamp.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"});
+        const state = q.retained ? "Retained" : Date.now()-stamp>3600e3 ? "Stale" : "Delayed";
+        const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}${state} · ${date} UTC</small>${spark}`;
+        items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} UTC · ${state}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} UTC · ${state}">${inner}</span>`);
       }
       if (items.length) tapeRest.insertAdjacentHTML("beforeend", items.join(""));
     }
