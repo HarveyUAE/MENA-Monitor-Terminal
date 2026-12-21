@@ -77,6 +77,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // P2
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
+    // Impact by scenario is open on wider screens and folded on phones, where one tap opens it.
+    check(await page.locator('#todayImpact').evaluate(d => d.open) === !mobile, `${name}: impact by scenario is ${mobile ? 'folded' : 'open'}`);
+    if (mobile) await page.locator('#todayImpact > summary').click();
     check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario shows on Today`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible

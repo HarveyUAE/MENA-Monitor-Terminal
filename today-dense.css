@@ -59,7 +59,7 @@ html.term .today-mkt .today-idx tr.lag td:last-child { color: var(--amber); }
 
 /* Chokepoints and country risk: every row visible, with its move since the last assessment. */
 html.term .today-rank #rankMini { max-height: none; overflow: visible; }
-html.term .today-rank #rankMini .rrow { grid-template-columns: 88px minmax(0, 1fr) 28px 34px; gap: 8px; padding: 1px 0; font-size: 12.5px; min-height: 22px; }
+html.term .today-rank #rankMini .rrow { grid-template-columns: 88px minmax(0, 1fr) 28px 34px; gap: 8px; padding: 1px 0; font-size: 12.5px; min-height: 24px; }
 html.term .today-rank #rankMini .rrow .b { height: 9px; }
 .rk-d { font: normal 500 11px/1 var(--font-data, var(--font-reading)); font-variant-numeric: tabular-nums; text-align: right; color: var(--mute); }
 .rk-d.up { color: var(--amber); }

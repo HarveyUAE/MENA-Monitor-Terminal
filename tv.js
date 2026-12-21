@@ -201,7 +201,7 @@
       return;
     }
     const mode = st.mode === "direct" && canHls(name) ? "direct stream" : "YouTube";
-    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play ${esc(name)} muted via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
+    box.innerHTML = `<div class="tv-cover"><b>${esc(name)}</b><button aria-label="Play muted: ${esc(name)} via ${mode}" class="btn tv-play" type="button" ${playAttr}>Play muted</button>${note ? `<p class="tv-cover-msg">${esc(note)}</p>` : ""}</div>`;
   }
   function startStage(box, name, onFail) {
     const c = info(name);
