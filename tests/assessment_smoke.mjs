@@ -23,6 +23,15 @@ try {
     const doc=structuredClone(original);
     const set=doc.cols.scenarios.find(([id])=>id==="iran")[1];
     const bad=width===390;
+    const views=doc.cols.context.find(([id])=>id==="theatres")[1].theatres;
+    for(const id of ["sudan","libya","iran","redsea"]){
+      views[id]={...views[id],asOf:"27 Nov 2026",disagree:[
+        {who:"Local report",stance:"neutral",view:"Local evidence",supports:"base"},
+        {who:"Other report",stance:"neutral",view:"Another account",supports:"unknown-case"}
+      ]};
+    }
+    const red=doc.cols.scenarios.find(([id])=>id==="redsea")[1];
+    red.method="Cases are conditional on the Iran set's current base case.";
     doc.cols.scorecards[0][1].asOf="27 Nov 2026";
     if(bad){
       set.cases[0].prob=120;
@@ -62,6 +71,22 @@ try {
     await page.locator("#scBasis summary").first().press("Space");
     assert.ok(await page.locator("#scKac li").count());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.locator("#scPick [data-scs=redsea]").click();
+    assert.equal(new URL(page.url()).hash,"#scenarios?set=redsea");
+    assert.match(await page.locator("#scQ").innerText(),/Assumes the Iran base case/);
+    await page.locator("#scPick [data-scs=iran]").click();
+    assert.equal(new URL(page.url()).hash,"#scenarios?set=iran");
+    await page.goto(new URL("#theatres",base).href);
+    for(const [id,scenario] of [["sudan",null],["libya",null],["iran",set],["redsea",red]]){
+      const row=page.locator(`#ovDis > div:has([data-th="${id}"])`);
+      await row.waitFor({state:"attached"});
+      assert.match(await row.textContent(),/27 Nov 2026/);
+      assert.match(await row.textContent(),/Local evidence/);
+      assert.doesNotMatch(await row.textContent(),/Views broadly converge/);
+      assert.equal(await row.locator(".to").count(),scenario?1:0);
+      assert.equal(await row.locator(".sup").count(),scenario?1:0);
+      if(scenario)assert.ok((await row.locator(".sup").textContent()).includes(scenario.cases.find(c=>c.id==="base").name));
+    }
     await page.goto(new URL("#scorecards",base).href);
     await page.locator("#scoreDate").waitFor();
     assert.match(await page.locator("#scoreDate").innerText(),bad?/unavailable/i:/Out of date/i);

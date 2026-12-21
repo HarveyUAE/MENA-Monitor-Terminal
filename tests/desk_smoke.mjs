@@ -1,3 +1,4 @@
+import {withIndexCloses} from './equity_fixture.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
@@ -8,6 +9,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
   for(const width of [1440,390,320]){
     const page=await browser.newPage({viewport:{width,height:820},deviceScaleFactor:0.65});
+    await withIndexCloses(page);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());

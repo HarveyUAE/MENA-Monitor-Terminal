@@ -106,6 +106,23 @@ def _cols(doc):
     return cols if isinstance(cols, dict) else {}
 
 
+def _preserve_index_release(current, candidate):
+    """A later desk assessment need not include the independent close collector's release."""
+    def managed_ids(row):
+        indices = row.get("indices")
+        if not isinstance(indices, list):
+            return set()
+        return {item["id"] for item in indices if isinstance(item, dict) and isinstance(item.get("id"), str)
+                and item.get("closeStatus") in ("closed", "unverified") and "preWarAnchor" in item}
+
+    published = managed_ids(current)
+    checked = _parse_ts(current.get("autoCheckedAt"))
+    incoming = _parse_ts(candidate.get("autoCheckedAt"))
+    if published and (published - managed_ids(candidate) or (checked and (not incoming or incoming <= checked))):
+        return {**candidate, "indices": deepcopy(current["indices"]), "autoCheckedAt": current.get("autoCheckedAt")}
+    return candidate
+
+
 def merge_desk(current, incoming):
     """Merge a candidate desk into the published one, collection by collection.
 
@@ -129,6 +146,10 @@ def merge_desk(current, incoming):
                 # A mismatched country or malformed economy must not replace a dated profile.
                 candidates = [(code, row) for code, row in candidates
                               if row.get("id") == code and isinstance(row.get("economy", {}), dict)]
+            if key == "markets":
+                gulf = dict(_rows(old.get(key))).get("gulf", {})
+                candidates = [(code, _preserve_index_release(gulf, row) if code == "gulf" else row)
+                              for code, row in candidates]
             cols[key] = _merge_rows(_rows(old.get(key)), candidates, envelope_newer, rule)
     old_context, new_context = dict(_rows(old.get("context"))), dict(_rows(new.get("context")))
     if old_context or new_context:
