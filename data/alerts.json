@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-21T12:15:47Z",
+ "generated": "2026-12-21T12:30:45Z",
  "alerts": [
+  {
+   "key": "41fc90809a",
+   "eventId": "41fc90809a",
+   "title": "UKMTO says tanker struck by projectile north of Oman's Sohar",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T00:52:09Z",
+   "updated": "2026-12-21T12:17:05Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
+  },
   {
    "key": "139686c3c9",
    "eventId": "f9612702a6",
@@ -35,39 +65,66 @@
    "url": "https://www.al-monitor.com/originals/2026/12/israeli-shells-hit-un-warehouse-gaza-killing-three-gaza-civil-defence-says"
   },
   {
-   "key": "301fa7d1bc",
-   "eventId": "301fa7d1bc",
-   "title": "1 Filipino killed, 2 others injured in attack on Saudi's Jazan port",
+   "key": "3ea909980c",
+   "eventId": "3ea909980c",
+   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Facilities",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
     "IR",
-    "AE",
-    "US"
+    "AE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 15,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
+     "Bloomberg",
      "Khaleej Times"
     ],
-    "outlets": 15,
+    "outlets": 11,
     "origins": 1,
-    "independentCount": 14,
-    "label": "Confirmed by 14 newsrooms"
+    "independentCount": 10,
+    "label": "Confirmed by 10 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T13:57:20Z",
+   "first": "2026-12-20T19:35:46Z",
    "updated": "2026-12-21T12:06:26Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
+  },
+  {
+   "key": "0d6fc5f2a6",
+   "eventId": "0d6fc5f2a6",
+   "title": "Iranian families mark first Yalda without loved ones killed in January protests",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T12:06:26Z",
+   "updated": "2026-12-21T12:06:26Z",
+   "url": "https://www.iranintl.com/en/202612214690"
   },
   {
    "key": "5e03420707",
@@ -133,7 +190,7 @@
    "url": "https://yemenonline.info/middle-east/14921"
   },
   {
-   "key": "97f48780ec",
+   "key": "821c443e21",
    "eventId": "c7148da288",
    "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
    "theatre": "iraq",
@@ -147,22 +204,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Reuters"
+     "The New Arab"
     ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-20T15:13:55Z",
+   "first": "2026-12-20T16:14:38Z",
    "updated": "2026-12-21T11:30:56Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
   },
@@ -349,37 +406,35 @@
    "url": "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss"
   },
   {
-   "key": "0532de68df",
-   "eventId": "0532de68df",
-   "title": "Oil Climbs as Iran Steps Up Tanker Attacks in Mideast",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "a7e4625d51",
+   "eventId": "a7e4625d51",
+   "title": "Likely Houthi attack kills 1 at Saudi port, 2 vessels struck in Hormuz | Daily Sabah",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "IR",
     "SA",
     "YE"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "The Wall Street Journal"
+     "Daily Sabah"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-21T06:56:22Z",
-   "updated": "2026-12-21T09:52:32Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video"
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T10:12:00Z",
+   "updated": "2026-12-21T10:12:00Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOU9JWFpKanZfSFJVdEV3dVhBaEV4WFU4RXl1U2hzR0lRWGRfcjRmVTNoRUxGQVllRUpPZzhDZHBxQUM5WTg4SE9xMG94RlVIWHlhMjlFa0M5V2FYeGNVRnkxeXJxSVQtNVVENjhwLXFFMXFLdS1lNUtWaS11ZjRnQU9nVVRQcHM2Qi1oOFZfVmhNYmZ3MDFVdDFUeWQxMk5aZEtBXzR0VGttZVpXNzJTdtIBtgFBVV95cUxOYVdqZERhbl83WlVwdktZQ3QyMDA2LUxWMFNjYlJXRjBsVHgyY2NYdlpldlNidXNocGM2LVJIMzdzZHhJTkpyLTZXY1U3MGdkUHpoUWRHbUJ2QjVEM0hZMjB4cUY5bzNoU2hHclE2dGtaMjRjdUZQVGVDUXJfRTZIY3dwOExEZUd1eFN6bVFJSk5DQzZwdURnaE5KU2xKc2pyRmhpQnViTkR2ZkM2cnM0bkZadkRkZw?oc=5"
   },
   {
    "key": "e0e43d9567",
@@ -446,38 +501,6 @@
    "url": "https://english.aawsat.com/node/5354893"
   },
   {
-   "key": "dd5969e2b0",
-   "eventId": "dd5969e2b0",
-   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Facilities",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T08:24:17Z",
-   "updated": "2026-12-21T08:47:03Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
-  },
-  {
    "key": "4a3aba6ab6",
    "eventId": "4a3aba6ab6",
    "title": "Two more ships attacked in Hormuz as Iran remains defiant",
@@ -538,6 +561,39 @@
    "first": "2026-12-21T08:35:52Z",
    "updated": "2026-12-21T08:35:52Z",
    "url": "https://en.irna.ir/news/86355937/Baqaei-UAE-faces-greater-international-responsibility-over-admission"
+  },
+  {
+   "key": "301fa7d1bc",
+   "eventId": "301fa7d1bc",
+   "title": "Coalition Vows Response to Houthi Attack on Jazan Port",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Reuters"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T13:57:20Z",
+   "updated": "2026-12-21T08:00:05Z",
+   "url": "https://english.aawsat.com/node/5355095"
   },
   {
    "key": "dfeebc62dd",
@@ -869,67 +925,6 @@
    "first": "2026-12-21T02:30:02Z",
    "updated": "2026-12-21T02:30:02Z",
    "url": "https://www.iranintl.com/en/202612212278"
-  },
-  {
-   "key": "3ee5532828",
-   "eventId": "3ee5532828",
-   "title": "Saudi-led coalition releases video of Houthi missile interceptions",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T02:25:07Z",
-   "updated": "2026-12-21T02:25:07Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss"
-  },
-  {
-   "key": "3f034f2c24",
-   "eventId": "3f034f2c24",
-   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Wall Street Journal"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T15:26:17Z",
-   "updated": "2026-12-21T00:52:09Z",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   }
  ]
 }
