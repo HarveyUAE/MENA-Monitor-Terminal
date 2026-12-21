@@ -1,7 +1,7 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-21T06:54:20Z",
+ "generatedAt": "2026-12-21T06:56:03Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
@@ -11,31 +11,29 @@
    0,
    1,
    2,
-   3,
-   9,
-   10,
-   12,
-   11
+   24,
+   21,
+   22
   ],
-  "title": "Maritime projectile and drone strikes hit commercial vessels off Iran and Iraq",
-  "bottomLine": "Projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires aboard both vessels. Iranian media alleged an assassination after a senior expert was killed in a car blast near Tehran, with suspicion focused on Israel.",
-  "onePara": "Projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires aboard both vessels. Iranian media alleged an assassination after a senior expert was killed in a car blast near Tehran, with suspicion focused on Israel. UKMTO and maritime reporting confirmed that a bulk carrier and a tanker were struck by unknown projectiles in the Strait of Hormuz. Iran's parliament approved Hamid Bovard as oil minister following the resignation of his predecessor. Gunfire erupted after a Hezbollah rally in Beirut, resulting in deaths and injuries, after which Hezbollah stated it would not be drawn into sedition.",
+  "title": "Strait of Hormuz and Iraq tanker attacks escalate regional maritime disruption",
+  "bottomLine": "Projectiles and drones struck commercial vessels in the Strait of Hormuz and off Basra, causing onboard fires and triggering naval traffic diversions. The expanding maritime strikes could disrupt crude supply operations through Gulf chokepoints and may drive up regional war-risk insurance premiums.",
+  "onePara": "Unknown projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires on board both vessels. Iranian authorities are investigating an alleged assassination after a vehicle explosion near Tehran killed two people, described by local media as a senior expert. A bulk carrier and an oil tanker caught fire after being struck by unknown projectiles within the Strait of Hormuz. Gunfire erupted following a Hezbollah rally in Beirut, leaving casualties and prompting Hezbollah to state it will not be pulled into sedition. Brent crude rose to $90.53 per barrel as Middle East maritime attacks stoked supply uncertainty.",
   "keyJudgments": [
    {
-    "t": "Iran is almost certain to continue targeting tankers and ship-to-ship oil transfers in the Strait of Hormuz and off Basra over the coming weeks.",
+    "t": "Iran is almost certainly continuing its campaign against commercial shipping and ship-to-ship transfers across the Strait of Hormuz and northern Gulf waters following recent strikes.",
     "conf": "high"
    },
    {
-    "t": "A US-Iran armed stalemate is roughly an even chance at 46%, though renewed full-scale war at 38% remains an elevated risk as maritime strikes expand.",
+    "t": "US-Iran armed stalemate remains at a roughly even chance (46%), but renewed maritime strikes make contained attrition likely (48%).",
     "conf": "moderate"
    },
    {
-    "t": "Houthi strikes against Saudi energy and industrial infrastructure are very likely to continue following the drone attack on the Jeddah gas facility.",
+    "t": "Houthi targeting of Saudi energy and transport infrastructure is very likely to persist following the attack on the pier at Jazan port.",
     "conf": "moderate"
    },
    {
-    "t": "Further civil unrest in Beirut is likely following fatal gunfire after the Hezbollah rally, though armed escalation into wider civil conflict remains unlikely.",
-    "conf": "moderate"
+    "t": "A negotiated de-escalation remains very unlikely (16%) as regional military actions and suspected assassinations inside Iran undermine diplomatic channels.",
+    "conf": "low"
    }
   ],
   "sections": [
@@ -43,7 +41,7 @@
     "h": "What changed since yesterday",
     "points": [
      {
-      "t": "Projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires aboard both vessels.",
+      "t": "Unknown projectiles struck a bulk carrier and a tanker in separate incidents in the Strait of Hormuz, causing fires on board both vessels.",
       "s": [
        0,
        1,
@@ -52,26 +50,11 @@
       ]
      },
      {
-      "t": "Two oil tankers were struck by drones off Iraq's Basra ports.",
+      "t": "The Saudi-led coalition stated that Houthis attacked a pier at Jazan port, releasing footage of missile and drone interceptions.",
       "s": [
        4,
        5,
        6
-      ]
-     },
-     {
-      "t": "The Saudi-led coalition stated that a Houthi drone struck a gas facility in Jeddah and released footage of intercepted projectiles.",
-      "s": [
-       7,
-       8
-      ]
-     },
-     {
-      "t": "Two people were killed in a vehicle explosion near Tehran, prompting Iranian media and authorities to investigate claims of a targeted assassination.",
-      "s": [
-       9,
-       10,
-       11
       ]
      }
     ]
@@ -80,18 +63,26 @@
     "h": "Iran and the Gulf",
     "points": [
      {
-      "t": "Iranian media alleged an assassination after a senior expert was killed in a car blast near Tehran, with suspicion focused on Israel.",
+      "t": "Iranian authorities are investigating an alleged assassination after a vehicle explosion near Tehran killed two people, described by local media as a senior expert.",
       "s": [
+       7,
+       8,
        9,
-       10,
-       12,
-       11
+       10
       ]
      },
      {
-      "t": "Iraqi and Kurdish authorities agreed to establish a joint command to coordinate security operations along international borders.",
+      "t": "The Iranian government announced a nationwide shutdown to conserve fuel amid power cuts and energy strain.",
       "s": [
-       13
+       11,
+       12
+      ]
+     },
+     {
+      "t": "CENTCOM and US naval forces turned back 174 ships as the USS Levin patrolled the Arabian Sea.",
+      "s": [
+       13,
+       14
       ]
      }
     ]
@@ -100,7 +91,7 @@
     "h": "Shipping and energy",
     "points": [
      {
-      "t": "UKMTO and maritime reporting confirmed that a bulk carrier and a tanker were struck by unknown projectiles in the Strait of Hormuz.",
+      "t": "A bulk carrier and an oil tanker caught fire after being struck by unknown projectiles within the Strait of Hormuz.",
       "s": [
        0,
        1,
@@ -109,49 +100,10 @@
       ]
      },
      {
-      "t": "Drone strikes hit two oil tankers off Iraq's Basra ports, with 21 Indian seafarers reported safe following an attack on an oil products carrier.",
+      "t": "Crude oil prices gained ground with Brent reaching $90.53 per barrel as attacks across Gulf shipping corridors heightened supply disruption risks.",
       "s": [
-       14,
-       4,
-       5,
-       15
-      ]
-     },
-     {
-      "t": "CENTCOM reported 174 vessels redirected, and Gulf News reported 174 ships were turned back as the US tightened a naval blockade with the USS Levin patrolling the Arabian Sea.",
-      "s": [
-       16,
-       17
-      ]
-     },
-     {
-      "t": "Seatrade Maritime News reported that four vessels were struck off Iraq and in the Strait of Hormuz.",
-      "s": [
-       18
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Economic statecraft and the Gulf economy",
-    "points": [
-     {
-      "t": "Iran's parliament approved Hamid Bovard as oil minister following the resignation of his predecessor.",
-      "s": [
-       19
-      ]
-     },
-     {
-      "t": "Iran announced a nationwide government shutdown to conserve fuel and accelerated energy-saving measures under US blockade pressure.",
-      "s": [
-       20,
-       21
-      ]
-     },
-     {
-      "t": "The Jerusalem Post reported that Iran imported gold at the start of the conflict to weather an economic blockade.",
-      "s": [
-       22
+       15,
+       16
       ]
      }
     ]
@@ -160,30 +112,11 @@
     "h": "Levant",
     "points": [
      {
-      "t": "Gunfire erupted after a Hezbollah rally in Beirut, resulting in deaths and injuries, after which Hezbollah stated it would not be drawn into sedition.",
+      "t": "Gunfire erupted following a Hezbollah rally in Beirut, leaving casualties and prompting Hezbollah to state it will not be pulled into sedition.",
       "s": [
-       23,
-       24,
-       25
-      ]
-     },
-     {
-      "t": "Israeli forces arrested 63 Palestinians during West Bank raids, and settler attacks in a West Bank village wounded five Palestinians including an 11-year-old boy.",
-      "s": [
-       26,
-       27
-      ]
-     },
-     {
-      "t": "Jordan executed nine individuals convicted of terrorism-related crimes.",
-      "s": [
-       28
-      ]
-     },
-     {
-      "t": "Israeli drone strikes killed three people in Gaza according to civil defense and hospital sources.",
-      "s": [
-       29
+       17,
+       18,
+       12
       ]
      }
     ]
@@ -192,39 +125,65 @@
     "h": "Markets and investment implications",
     "points": [
      {
-      "t": "Brent crude rose to $90.53 per barrel as regional attacks intensified supply uncertainty.",
+      "t": "Brent crude rose to $90.53 per barrel as Middle East maritime attacks stoked supply uncertainty.",
       "s": [
-       30,
-       31
+       15,
+       16
+      ]
+     },
+     {
+      "t": "Tanker strikes off Iraq and in the Strait of Hormuz led to the redirection of 174 vessels and heightened operational risks for Gulf shipping.",
+      "s": [
+       13,
+       19
       ]
      }
     ]
    }
   ],
-  "gulf": [],
+  "gulf": [
+   {
+    "channel": "security",
+    "t": "Houthi projectile strikes targeting the pier at Jazan port could heighten vulnerability for Saudi infrastructure and may necessitate expanded air defence intercepts.",
+    "s": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "channel": "capital",
+    "t": "Heightened security risks across regional transit hubs could weigh on Gulf capital sentiment, though local equity benchmarks may retain selective stability.",
+    "s": [
+     20,
+     16
+    ]
+   }
+  ],
   "implications": {
    "investors": [
-    "Tanker attacks in the Strait of Hormuz and off Iraq's Basra ports could raise maritime insurance premiums and increase shipping freight rates for Gulf oil.",
-    "Oil market volatility may persist if supply threats push Brent crude higher from $90.53 per barrel.",
-    "Iranian fuel rationing and economic blockade measures could signal deepening macroeconomic stress in Iran."
+    "Escalating attacks on tankers in the Strait of Hormuz and Basra could trigger sharp increases in marine war-risk insurance premiums for vessels entering Gulf waters.",
+    "Oil market volatility may intensify if persistent disruptions push Brent crude further above $90.53 per barrel.",
+    "Heightened transit hazards off Iraq may force operators to re-evaluate ship-to-ship transfer operations and tanker routing."
    ],
    "policy": [
-    "Western and regional navies face immediate pressure to enhance defensive patrols and escort frameworks for commercial shipping in the Strait of Hormuz and northern Gulf waters.",
-    "The Houthi drone strike on Jeddah demonstrates ongoing cross-border strike capability, complicating diplomatic engagement with Riyadh.",
-    "Tel Aviv political friction and West Bank raids could complicate regional security coordination and diplomatic initiatives."
+    "Western and regional maritime task forces may expand escort and interception efforts to secure energy corridors near the Strait of Hormuz and Al Faw.",
+    "Saudi-led coalition forces could reinforce air defence coverage over coastal infrastructure following Houthi attacks on Jazan port.",
+    "The suspected assassination in Tehran and unrest in Beirut could prompt retaliatory measures, complicating diplomatic stabilization efforts."
    ]
   },
   "watch": [
-   "Further projectile or drone attacks against commercial vessels transiting the Strait of Hormuz or operating off Basra.",
-   "Damage reports and potential operational disruptions at the Jeddah gas facility following the Houthi drone strike.",
-   "Iranian state announcements or retaliatory actions regarding the fatal vehicle explosion near Tehran.",
-   "Security conditions and potential factional clashes in Beirut after the Hezbollah rally shooting.",
-   "Implementation of the joint border security command agreed between Iraqi and Kurdish authorities."
+   "Further retaliatory drone or projectile strikes targeting tankers and ship-to-ship transfers off Basra and the Strait of Hormuz.",
+   "Operational measures and vessel traffic flow following the redirection of 174 ships by naval forces.",
+   "Iranian official attribution and potential response regarding the vehicle explosion that killed two near Tehran.",
+   "Houthi cross-border launch activity targeting Saudi ports and energy facilities in Jazan.",
+   "Lebanese security developments and potential clashes following the fatal shooting at the Beirut Hezbollah rally.",
+   "French President Emmanuel Macron's planned visit to French UN peacekeepers in Lebanon."
   ],
   "questions": [
-   "Will Iran formally attribute the vehicle explosion near Tehran to Israeli intelligence and launch a direct military or proxy response?",
-   "How will international maritime forces respond to drone attacks targeting ship-to-ship oil transfer operations off Basra?",
-   "Will the Houthi drone strike in Jeddah lead to retaliatory coalition airstrikes inside Yemen?"
+   "Will drone strikes on Iraqi transfer zones prompt international naval escorts to expand directly into the northern Arabian Gulf?",
+   "How will the appointment of Hamid Bovard influence Iran's oil export operations amid tightening US naval enforcement?",
+   "To what extent will domestic political protests against the Eisenkot government alter Israel's operational posture in Lebanon and Gaza?"
   ],
   "sources": [
    {
@@ -244,24 +203,16 @@
     "url": "https://www.kurdistan24.net/en/story/961656/two-vessels-struck-by-unknown-projectiles-in-strait-of-hormuz-fires-reported"
    },
    {
-    "t": "The New Arab: Two oil tankers struck by drone at Iraq's Basra ports",
-    "url": "https://www.newarab.com/news/two-oil-tankers-struck-drone-iraqs-basra-ports"
-   },
-   {
-    "t": "Bloomberg: Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
-   },
-   {
-    "t": "Investing.com (via Google News): Drone attack affects two tankers off Iraq as shipping risks mount",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNUpCMC1SV3VGdzZFX3loUC1vblRtUExQd25OeDRGY2hoT2gtTVJKUjhBTThoTERSR0tDUXN2THU3Y0xtZFNaNDNDOUxqY1kxUmxDZEFlVkVRbkpackJDaGl6dzFmSEg5aVc3OWJRM1E2Vm1TVk5LbXpfRXdtUmg2RVdiWWFPM3h2SGFnaDF1NTRaWjN2c05qS21peDN4QU5yTm9fWl92T3daMEw5eTI3RzI0d2JBdHVM?oc=5"
+    "t": "Gulf News: Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
+    "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
    },
    {
     "t": "Al Jazeera English: Saudi-led coalition releases video of Houthi missile interceptions",
     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss"
    },
    {
-    "t": "Yemen Online: Saudi-Led Coalition Says Houthi Drone Strikes Gas Facility in Jeddah",
-    "url": "https://yemenonline.info/gulf-news/14917"
+    "t": "Arab News (via Google News): Pier at Jazan port attacked by Houthis: Coalition",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbC1JaW5HYm5yWWpkWXFYSG9vREFiZVo3R0dWQzFhVnh0Y3dPbU05YVNob2VzTWtfOFpVaXFobHphYlZOMFlOSk42SEpIZzQ0UTl0Y1dJZVBqUkF5N0g5emlTaTd0V0wwVUZUU0ZzS0ZIeXFVdlVqdG4xcnFLeUpaMDVMLXJQNm9jNDl3T2JXeE1qWGJTZUxrc1Rn?oc=5"
    },
    {
     "t": "The Jerusalem Post: Iranian media alleges assassination after 'senior expert' killed in car blast near Tehran - report",
@@ -272,24 +223,20 @@
     "url": "https://www.thenationalnews.com/news/mena/2026/12/20/iran-examines-assassination-claims-after-car-explosion-near-tehran/"
    },
    {
-    "t": "Reuters (via Google News): Two killed in vehicle explosion near Iran's capital",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOemptMHBQTGRmbUQ2VUU0SE1Kb3lkbEtlTGJIUzlFRDNGVTJ5TWRXMTFYSlpKVTJtM0stb3RrUjFmV0RMRHBZaWJDSnNrV1Q5ejZyZ0l3UlVacTd1bjdmandBNU1tdUhGVlc4WW5vZjJvdFNnZ1B0bGhZeTNhdTQ2OWJ6QnlPU0JQXzAxUExkamE2bW9DWEEwalpOWVBPQ1RyTGFF?oc=5"
-   },
-   {
     "t": "Al Jazeera English: Israel suspected in Iranian scientist assassination",
     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss"
    },
    {
-    "t": "Al Jazeera English: Iraq, Kurdish authorities reach border deal amid tensions",
-    "url": "https://www.aljazeera.com/news/2026/12/21/iraq-kurdish-authorities-reach-border-deal-amid-tensions?traffic_source=rss"
+    "t": "Reuters (via Google News): Two killed in vehicle explosion near Iran's capital",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOemptMHBQTGRmbUQ2VUU0SE1Kb3lkbEtlTGJIUzlFRDNGVTJ5TWRXMTFYSlpKVTJtM0stb3RrUjFmV0RMRHBZaWJDSnNrV1Q5ejZyZ0l3UlVacTd1bjdmandBNU1tdUhGVlc4WW5vZjJvdFNnZ1B0bGhZeTNhdTQ2OWJ6QnlPU0JQXzAxUExkamE2bW9DWEEwalpOWVBPQ1RyTGFF?oc=5"
    },
    {
-    "t": "The National: Iran issues threat over ship-to-ship oil transfers in Strait of Hormuz escalation",
-    "url": "https://www.thenationalnews.com/news/gulf/2026/12/20/iran-issues-threat-over-ship-to-ship-oil-transfers-in-strait-of-hormuz-escalation/"
+    "t": "Kurdistan24: Iran Announces Nationwide Government Shutdown to Conserve Fuel",
+    "url": "https://www.kurdistan24.net/en/story/961620/iran-announces-nationwide-government-shutdown-to-conserve-fuel"
    },
    {
-    "t": "The National: Middle East latest: 21 Indian seafarers safe after drone attack on tanker off Iraq",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/21/live-iran-war-ship-attack/"
+    "t": "The National: Two killed at Hezbollah rally, Eisenkot seeks America's trust and power cut as Iranian general decries West",
+    "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/21/two-killed-at-hezbollah-rally-eisenkot-seeks-americas-trust-and-power-cut-as-iranian-general-decries-west/"
    },
    {
     "t": "Rudaw (via Google News): CENTCOM says 174 vessels redirected as tanker struck in Strait of Hormuz",
@@ -300,24 +247,12 @@
     "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
    },
    {
-    "t": "Seatrade Maritime News (via Google News): Four vessels struck off Iraq and in Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR1ZCZTBfNWNWMUk4RzdTWUZ1cmVxNVBQaUFNNkRLN1ppbHpXak9pdjhJM3gydzhGbW43NjZrT0FROU1WSUUxdDh6Wlc5eFZSOWRVSHYtcDRMYlZPQlNLWmpfY1Uta3JPa0ZFVG4tMWxnTEoyTWMxMkpnR2lUWVJQaEg1RlVVVHMzMXV2SzdfbG1LUnM4dV9BN3d5bw?oc=5"
+    "t": "Khaleej Times: Oil prices up as Middle East attacks stoke supply uncertainty",
+    "url": "https://www.khaleejtimes.com/business/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
    },
    {
-    "t": "Khaleej Times: Iran parliament approves Hamid Bovard as oil minister after predecessor's resigning",
-    "url": "https://www.khaleejtimes.com/world/mena/iran-parliament-approve-hamid-bovard-oil-minister"
-   },
-   {
-    "t": "Kurdistan24: Iran Announces Nationwide Government Shutdown to Conserve Fuel",
-    "url": "https://www.kurdistan24.net/en/story/961620/iran-announces-nationwide-government-shutdown-to-conserve-fuel"
-   },
-   {
-    "t": "Bloomberg (via Google News): Iran Accelerates Energy Saving Actions as US Blockade Bites",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQN2VrWFgzal9taDJEa2lSalh0czJkelU2d3NjZW5wRi10dzV2ZXFIOUUzMkNFc1Fqa1NkUVBNSXQwcmh3Tm16Z0tJVGVOemYxTUl6LW8wZjA3enVZa2RxZWhQQ1c0MEVrZkFSeldaUGxkd2dZTENwM2w5UnZOVjV3R2JiR2s2a0dHZHI2X3dWSlQ0UHVyVUlZamNJckR5TkRiWk1kVTdJbkJmQjdqeE9B?oc=5"
-   },
-   {
-    "t": "The Jerusalem Post: Iran imported gold at start of conflict in preparation for weathering economic blockade - report",
-    "url": "https://www.jpost.com/middle-east/iran-news/article-918829"
+    "t": "Gulf News: Brent crude at $90.53/barrel: Mid-East tensions fuel oil market rally, tanker attacks raise concerns",
+    "url": "https://gulfnews.com/business/energy/brent-crude-at-9053barrel-mid-east-tensions-fuel-oil-market-rally-tanker-attacks-raise-concerns-1.500790960"
    },
    {
     "t": "Al Jazeera English: Beirut shooting leaves one person dead after Hezbollah rally",
@@ -328,32 +263,28 @@
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRzJNUVp3N3pWQ1VmVXJvOWNLQ05fcjc0bmRZQzIyX21Wd1E4eDNydG9oeFRTR0ZaTHdYeFpCYWF3NHdIbmsyNkplS1dCOEdUdkp3X3N3U01RZktzSzlkZ2VMOGtLOU5FVFZydmRnV2M5VXY2M0tNNW1PQnVfWlNVTFlrRlkwdV9mWlp6QW5mSng3ckpZUDV2R1M0eklhekEzcFNPVUxyVk1uUEIwYXotUV9UUXBIQzZl?oc=5"
    },
    {
-    "t": "The National: Two killed at Hezbollah rally, Eisenkot seeks America's trust and power cut as Iranian general decries West",
-    "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/21/two-killed-at-hezbollah-rally-eisenkot-seeks-americas-trust-and-power-cut-as-iranian-general-decries-west/"
+    "t": "Investing.com (via Google News): Drone attack affects two tankers off Iraq as shipping risks mount",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNUpCMC1SV3VGdzZFX3loUC1vblRtUExQd25OeDRGY2hoT2gtTVJKUjhBTThoTERSR0tDUXN2THU3Y0xtZFNaNDNDOUxqY1kxUmxDZEFlVkVRbkpackJDaGl6dzFmSEg5aVc3OWJRM1E2Vm1TVk5LbXpfRXdtUmg2RVdiWWFPM3h2SGFnaDF1NTRaWjN2c05qS21peDN4QU5yTm9fWl92T3daMEw5eTI3RzI0d2JBdHVM?oc=5"
    },
    {
-    "t": "Arab News (via Google News): Israeli army arrests 63 Palestinians in West Bank raids",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSDZpZ3EzdUlwQ0hwUk5qX1dTSDAtVjc0b0g1ZVlJMmxtbDU1ZkpHbDluZXhpMFozVXN4Yk5OMnRCVkZ3aDE0SHdpdlo2WXh5YVYySXhJV0s2UWJ5X3R0Nk1iemQ2LU5Jd3lQa2xicUZmSzJVcGthSG5WS2RKWV9LeVNqV0Y2RHR3Z0dscjkwdEJoR294dEFSSDNLY1RzQmtNS0E?oc=5"
+    "t": "Zawya (via Google News): Qatar Stock Exchange index closes 0.37% higher",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdXFwdjhUWFQtREJQM21jU1ZHZU94d1hLYUFUOXFmNGJUbDRQc0dQR08tMVc3TFJDS2RBTXBwcVJzWjZVM0I1dDlPcHF2YTBJZFAtdlI4Qm5zMFZ0TjAteFZEY2tEdkNOeTNvU2lwTktzRzh0VkVUMnp0Z0h1UDA0UktMUndjekRnUFBKOGZqWVRvTFFNQnh4Qy1B?oc=5"
    },
    {
-    "t": "Haaretz: Settlers attack West Bank village, wounding five Palestinians, including 11-year-old boy, medics say",
-    "url": "https://www.haaretz.com/west-bank/2026-12-20/ty-article/.premium/settlers-attack-palestinian-village-wounding-five-including-a-boy-medics-say/000001a2-94ed-d678-aff2-fffd76cc0000"
+    "t": "The National: Iran issues threat over ship-to-ship oil transfers in Strait of Hormuz escalation",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/12/20/iran-issues-threat-over-ship-to-ship-oil-transfers-in-strait-of-hormuz-escalation/"
    },
    {
-    "t": "Al Jazeera English: Jordan executes nine convicted of ‘terrorist’ crimes",
-    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/jordan-executes-nine-convicted-of-terrorist-crimes?traffic_source=rss"
+    "t": "The New Arab: Two oil tankers struck by drone at Iraq's Basra ports",
+    "url": "https://www.newarab.com/news/two-oil-tankers-struck-drone-iraqs-basra-ports"
    },
    {
-    "t": "Arab News (via Google News): Israeli drone strikes kill three in Gaza: civil defense, hospital",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeW9fYjlIaVl3SGhBMEQtbnpTNUw2dnVJbWxaM3h2Tk5iM1Q5dVNmdmp3bHg5cUlsVXl4ZXAwRkM3dGdlN29ibW13MVhwOXZmdnhXR3pyZXNzQk9iNWZLN1FFcXFFd0twclpYVklscEVGMGtIUkVqUmJ6enVJVjVIbC1pT0o1MkduUm9WQUVQNEl1RGJSUTl1UmFFemlLb0Y5MkEyck43cG8wQmRk?oc=5"
+    "t": "Bloomberg: Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
    },
    {
-    "t": "Khaleej Times: Oil prices up as Middle East attacks stoke supply uncertainty",
-    "url": "https://www.khaleejtimes.com/business/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
-   },
-   {
-    "t": "Gulf News: Brent crude at $90.53/barrel: Mid-East tensions fuel oil market rally, tanker attacks raise concerns",
-    "url": "https://gulfnews.com/business/energy/brent-crude-at-9053barrel-mid-east-tensions-fuel-oil-market-rally-tanker-attacks-raise-concerns-1.500790960"
+    "t": "UKMTO: UKMTO #255 · Attack · Northern Arabian Gulf",
+    "url": "https://www.ukmto.org/recent-incidents#b1f6cd5b-1d74-4510-8be0-5930f2907df4"
    }
   ]
  },
