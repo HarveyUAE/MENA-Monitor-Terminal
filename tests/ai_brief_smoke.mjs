@@ -61,6 +61,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check((await panel.locator('h2').textContent())?.includes('AI daily brief'), `${name}: panel is labelled AI daily brief`);
     check((await panel.locator('.tab-title').textContent()) === brief.title, `${name}: panel leads with the brief's headline`);
     check(await panel.locator('.bt-bar').count() === 1, `${name}: panel draws the reports-by-theatre bar`);
+    check(await panel.locator('.tab-bl').count() === 0, `${name}: panel leaves the bottom line to the brief, as the Gulf briefing already has the facts`);
     check(await panel.locator('.kj li:visible').count() === (mobile ? 2 : 3), `${name}: panel shows the top ${mobile ? 2 : 3} judgments`);
     check(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), `${name}: panel fits the screen`);
     await panel.scrollIntoViewIfNeeded();

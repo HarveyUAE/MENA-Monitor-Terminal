@@ -405,3 +405,13 @@ def test_a_judgment_mixing_two_scenario_sets_is_dropped():
     assert ai_drafts.mixes_scenario_sets(mixed, [iran, redsea])
     assert not ai_drafts.mixes_scenario_sets("Stalemate (46%) is likelier than full-scale war (38%).", [iran, redsea])
     assert not ai_drafts.mixes_scenario_sets("Stalemate is the likeliest case (46%).", [iran, redsea])
+
+
+def test_so_what_does_not_repeat_the_gulf_points():
+    brief = {"gulf": [{"channel": "security", "t": "Houthi projectile strikes targeting the pier at Jazan port could heighten vulnerability for Saudi infrastructure and may necessitate expanded air defence intercepts.", "s": [4]}],
+             "implications": {"policy": ["Saudi-led coalition forces could reinforce air defence coverage over coastal infrastructure following Houthi attacks on Jazan port.",
+                                         "The suspected assassination in Tehran could prompt retaliatory measures."],
+                              "investors": ["Oil market volatility may intensify if disruptions push Brent higher."]}}
+    out = ai_drafts.drop_implication_repeats(brief)
+    assert len(out["gulf"]) == 1 and out["implications"]["policy"] == brief["implications"]["policy"][1:]
+    assert out["implications"]["investors"] == brief["implications"]["investors"]

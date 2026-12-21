@@ -833,6 +833,43 @@ def unique_sentences(text):
     return " ".join(kept)
 
 
+def overlaps(a, b):
+    """Two implication lines that make the same point from the same story (looser than same_fact, as these lines
+    are short and conditional)."""
+    words_a, words_b = fact_words(a), fact_words(b)
+    if not words_a or not words_b:
+        return False
+    shared = len(words_a & words_b)
+    return same_fact(a, b) or (shared / len(words_a | words_b) >= 0.25 and shared / min(len(words_a), len(words_b)) >= 0.5)
+
+
+def drop_implication_repeats(brief):
+    """"What it means for the Gulf" and "So what" are read one after the other, so a point made in one is not
+    made again in the other. Gulf points come first and are kept; then policy, then investors."""
+    seen = []
+    gulf = []
+    for point in brief.get("gulf") or []:
+        text = point.get("t") if isinstance(point, dict) else str(point)
+        if not any(overlaps(text, old) for old in seen):
+            seen.append(text)
+            gulf.append(point)
+    implications = dict(brief.get("implications") or {})
+    for key in ("policy", "investors"):
+        kept = []
+        for line in implications.get(key) or []:
+            if not any(overlaps(line, old) for old in seen):
+                seen.append(line)
+                kept.append(line)
+        if key in implications:
+            implications[key] = kept
+    out = {**brief}
+    if "gulf" in brief:
+        out["gulf"] = gulf
+    if "implications" in brief:
+        out["implications"] = implications
+    return out
+
+
 def without_repeats(brief, prob_sets=()):
     """Return a published brief with repeated points and sentences removed, and judgments that mix scenario sets
     dropped. Used again when it is published."""
@@ -848,9 +885,7 @@ def without_repeats(brief, prob_sets=()):
         out["keyJudgments"] = judgments
     if out.get("onePara"):
         out["onePara"] = unique_sentences(out["onePara"])
-    if isinstance(out.get("gulf"), list):
-        out["gulf"] = drop_repeats([{"points": out["gulf"]}])[0]["points"] if out["gulf"] else []
-    return out
+    return drop_implication_repeats(out)
 
 
 def mixes_scenario_sets(text, prob_sets):
@@ -965,7 +1000,7 @@ def valid_brief(raw, sources, allowed_probs=(), prob_sets=()):
     title = model_title
     if not title and lead_refs:
         title = tidy(sources[cited[lead_refs[0]] - 1]["title"], 120)
-    return {
+    return drop_implication_repeats({
         "leadRefs": lead_refs,
         "title": title or "Daily brief",
         "bottomLine": bottom,
@@ -979,7 +1014,7 @@ def valid_brief(raw, sources, allowed_probs=(), prob_sets=()):
         "questions": text_list(raw.get("questions"), 3, 300, allowed),
         "sources": [{"t": f"{sources[r - 1]['publisher']}: {sources[r - 1]['title']}", "url": sources[r - 1]["url"]}
                     for r in cited],
-    }
+    })
 
 
 def wire_fallback(feed, now, holds):

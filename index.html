@@ -587,7 +587,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=3b69d0ac">
+<link rel="stylesheet" href="terminal.css?v=c2b5e5e2">
 <link rel="stylesheet" href="overlays.css?v=93a7181c">
 <link rel="stylesheet" href="reading.css?v=f8cdd9f6">
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
@@ -3489,7 +3489,7 @@ function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].
   return [...counts].sort((a,c)=>c[1]-a[1]||lv(c[0])-lv(a[0])).map(([id,n])=>({id,n,name:MenaTaxonomy.short(id),level:lv(id)}))}
 function briefTheatreBar(b,max=6){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
   const col=r=>r.level?RC[r.level]:"var(--mute)";const word=r=>r.level?`level ${r.level}, ${RN[r.level]}`:"level not assessed";
-  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· colour shows today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}"><i style="background:${col(r)}"></i>${esc(r.name)} <b>${r.level||"–"}</b> <span class="mute">${r.n}</span></a></li>`).join("")}</ul></div>`}
+  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· bar length is the share of reports, colour and L the theatre's level today</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" aria-label="${esc(`${r.name}, ${word(r)}, ${r.n} reports`)}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n} ${r.n===1?"report":"reports"}</span></a></li>`).join("")}</ul></div>`}
 function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(String(k.t).match(/\b\d{1,3}(?=\s?%)/g)||[]).map(Number)));if(!quoted.size)return "";
   for(const [id,set] of Object.entries(scenSets)){const cs=arr(set.cases).filter(c=>typeof c.prob==="number");const sum=cs.reduce((a,c)=>a+c.prob,0);
     if(cs.length<2||Math.abs(sum-100)>0.5||![...quoted].every(p=>cs.some(c=>c.prob===p)))continue;
@@ -3500,8 +3500,9 @@ const dubaiISO=(days=0)=>new Date(Date.now()+4*36e5+days*864e5).toISOString().sl
 function renderTodayBrief(){const card=$("todayBrief"),body=$("todayBriefBody");if(!card||!body)return;
   const b=allBriefs()[0];const fresh=b?.date&&b.date>=dubaiISO(-1)&&b.bottomLine;card.hidden=!fresh;if(!fresh)return;
   const t=$("todayBriefDate");t.textContent=b.date===dubaiISO()?"Today":fmtD(b.date);t.setAttribute("datetime",b.date);
-  const kj=arr(b.keyJudgments).slice(0,3),src=arr(b.sources).length;
-  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(b.title&&b.title!=="AI daily brief"&&b.title!=="Daily brief"?b.title:"Today's brief")}</a><p class="tab-bl">${esc(b.bottomLine)}</p>${briefTheatreBar(b,5)}</div>${kj.length?`<div class="tab-kj"><p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul></div>`:""}<p class="tab-foot">Written by AI from public reporting · no human review${src?` · ${src} sources`:""}</p>`;
+  // The headline and judgments only: the facts behind them already lead the Gulf briefing above this panel.
+  const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,3),src=arr(b.sources).length;
+  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(b.title&&b.title!=="AI daily brief"&&b.title!=="Daily brief"?b.title:"Today's brief")}</a>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:`<p class="tab-bl">${esc(b.bottomLine)}</p>`}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">Written by AI from public reporting · no human review${src?` · ${src} sources`:""}</p>`;
   if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}}
 function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
   $("briefNotice").textContent=selDate&&selDate!==b.date?(briefArchiveRequest&&!briefArchiveDone?"Loading this edition…":"Edition unavailable. Showing the latest brief."):"";
