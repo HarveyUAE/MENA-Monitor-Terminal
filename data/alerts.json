@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T08:01:06Z",
+ "generated": "2026-12-21T08:16:04Z",
  "alerts": [
   {
    "key": "301fa7d1bc",
@@ -66,6 +66,37 @@
    "first": "2026-12-20T23:44:57Z",
    "updated": "2026-12-21T07:58:24Z",
    "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
+  },
+  {
+   "key": "6a88ddbfd5",
+   "eventId": "6a88ddbfd5",
+   "title": "Australia Accelerates Missile Production as Iran and Ukraine Wars Deplete Global Supplies",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "UA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T07:55:00Z",
+   "updated": "2026-12-21T07:55:00Z",
+   "url": "https://www.kurdistan24.net/en/story/961708/australia-accelerates-missile-production-as-iran-and-ukraine-wars-deplete-global-supplies"
   },
   {
    "key": "a77f2cbae0",
@@ -162,7 +193,7 @@
    "url": "https://www.newarab.com/news/despite-harsh-us-sanctions-bites-iran-doubles-down"
   },
   {
-   "key": "c7148da288",
+   "key": "a19c58de5c",
    "eventId": "c7148da288",
    "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
    "theatre": "iraq",
@@ -174,22 +205,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Reuters"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-20T13:14:44Z",
+   "first": "2026-12-20T13:40:39Z",
    "updated": "2026-12-21T07:30:00Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
   },
@@ -322,6 +353,62 @@
    "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video"
   },
   {
+   "key": "6e162a27e6",
+   "eventId": "6e162a27e6",
+   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T17:49:13Z",
+   "updated": "2026-12-21T06:42:02Z",
+   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
+  },
+  {
+   "key": "e793639c87",
+   "eventId": "e793639c87",
+   "title": "4 more tankers burned in Strait of Hormuz after hitting mines",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T05:52:58Z",
+   "updated": "2026-12-21T05:52:58Z",
+   "url": "https://en.mehrnews.com/news/250256/4-more-tankers-burned-in-Strait-of-Hormuz-Iran-s-Navy"
+  },
+  {
    "key": "b9b97e351c",
    "eventId": "b9b97e351c",
    "title": "Sudan army drones strike refugee camp and market in deadly Darfur attack",
@@ -351,34 +438,6 @@
    "first": "2026-12-20T10:51:43Z",
    "updated": "2026-12-21T05:43:46Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
-  },
-  {
-   "key": "679e83304e",
-   "eventId": "679e83304e",
-   "title": "Two more tankers explode in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T18:45:35Z",
-   "updated": "2026-12-21T05:31:24Z",
-   "url": "https://en.mehrnews.com/news/250251/Two-more-tankers-explode-in-Strait-of-Hormuz"
   },
   {
    "key": "7ab06fe17a",
@@ -806,63 +865,6 @@
    "first": "2026-12-20T19:25:28Z",
    "updated": "2026-12-20T19:25:28Z",
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPaGZIdGhZeXVOWDMyRGZ0YkpFM2c4V3QtcFJKa3pLNHBDSTd5RGdPTGpTUV91OGw5LThRQTFfeEdkQ1NDWmhOaEJxZHZCczMzdllpT3MxejJRV2hXdHFYWU9QSkk4N0NUOUxaeUJnemRmY2h2Z3RFRlYzZThRWkhIVTFjdTBKdjFGYjdRY1c2dHM4a210bEhfZDVWZUlqOUUtMnpKNENMQ0tMNGR2VXQ3bERDc1AzaXgtQU5xVXEwYUdFX215cDR2S2d2SFhXR0JIRFF6ZDFB?oc=5"
-  },
-  {
-   "key": "fc4b1692b7",
-   "eventId": "fc4b1692b7",
-   "title": "Two tankers explode off Iraqi Basra's shores",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T18:17:12Z",
-   "updated": "2026-12-20T18:17:12Z",
-   "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
-  },
-  {
-   "key": "6e162a27e6",
-   "eventId": "6e162a27e6",
-   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:49:13Z",
-   "updated": "2026-12-20T17:49:13Z",
-   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
   },
   {
    "key": "72edb9e3b4",
