@@ -1,53 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T09:45:20Z",
- "expiresAt": "2026-12-21T12:45:20Z",
+ "generatedAt": "2026-12-21T16:52:52Z",
+ "expiresAt": "2026-12-21T19:52:52Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Diplomatic moves on Gaza and US ties amid regional tensions",
+   "headline": "UNIFIL mandate faces scrutiny amid regional border tensions",
    "what": {
-    "text": "The National reports French FM Barrot entered Gaza, saying the blockade was lifted, while Asharq Al-Awsat reports a new Israeli leader is traveling to Florida for talks with Donald Trump.",
+    "text": "French President Macron visited French UN peacekeepers in southern Lebanon ahead of UNIFIL's mandate expiring, The Jerusalem Post reported.",
     "refs": [
-     2,
-     3
+     0
     ]
    },
    "why": {
-    "text": "If high-level US talks occur, bilateral policy coordination could shift, potentially affecting regional humanitarian access alongside Israeli military service extensions reported by The Defense Post.",
+    "text": "Border peacekeeping could be disrupted if Israel opposes renewing UNIFIL's mandate or demands shifting personnel to the Syrian frontier, as reported by Asharq Al-Awsat.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Official readouts from the Florida meeting or verified changes in Gaza border crossings could test whether humanitarian and diplomatic shifts occur.",
+    "text": "Any diplomatic decision on whether to extend UNIFIL's mandate or alter peacekeeper deployment will test future border security, per The Times of Israel.",
     "refs": [
-     2,
-     3
+     0,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Gulf equities and oil react to maritime attacks and supply concerns",
+   "headline": "Tanker attacks and port strikes raise regional shipping risks",
    "what": {
-    "text": "Zawya reports most Gulf markets retreated on Houthi attacks and maritime risks, while Al Jazeera reports two more ships were attacked in the Strait of Hormuz.",
+    "text": "Iraq is seeking to bolster maritime security following an increase in drone attacks targeting oil tankers, Rudaw reported.",
     "refs": [
-     0,
      4
     ]
    },
    "why": {
-    "text": "If attacks on maritime lanes persist, heightened shipping risks could disrupt regional trade flows and sustain supply concerns that Anadolu Agency reports pushed oil prices higher.",
+    "text": "Continued attacks on commercial tankers and port infrastructure could escalate maritime disruption fears and place upward pressure on oil prices, Jordan News reported.",
     "refs": [
      4,
      5
     ]
    },
    "watch": {
-    "text": "Subsequent shipping incident reports in Hormuz or fresh market releases on Gulf equities would show the extent of ongoing maritime and market disruptions.",
+    "text": "Future official maritime security notices or reports of attacks on oil vessels and port piers would indicate shipping risk levels, per The Peninsula and Rudaw.",
     "refs": [
-     0,
+     3,
      4
     ]
    }
@@ -55,40 +53,40 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRWtRY2V5c0JERFdPSW8tQlE5WjFXanhmUFUxcEJSb0VHWFlfMFZ0RE51TE1pT285MS1ZXzl5U2lGTXBUVC1yYWgzbENLSl9kMkRZSkxpR1J5amZkWU9CVVd3ZFdBaWhUaDdxaGxQVENIb28tbEE0TkNHa3lBY1F5NlUxbTk1STd3VlNxUG95bHFiOHROUHJlbTVOdDZKNl93aW5JbmM1dWR1Rjdma3N5U1JIOGxxY3ZzQVlTbmdfTkJZWGgw?oc=5",
-   "title": "Mideast Stocks: Most Gulf markets retreat on Houthi attacks and maritime risks",
-   "publisher": "Zawya (via Google News)",
-   "publishedAt": "2026-12-21T09:24:00Z"
+   "url": "https://www.jpost.com/middle-east/article-918907",
+   "title": "Macron visits French UN troops deployed in southern Lebanon as UNIFIL mandate set to expire",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-21T16:31:23Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMFRiVFVJMUZ2Wm1xRXZ1NUR5NG14M0RuU2JfWGl1RjNSWkxxUHNkQjFmWUFhUVZhZ0FGdEM0ZWhjdmpNcHZJVnp3dG9KUXNxTjhGTGFFTzY2ajNPemxhQVdiMFpYZUx2RGd2VDhPYVFUcWxfaDczLVd6R2VuZFNXZTRheXhNR28?oc=5",
-   "title": "Israel Moves to Extend Compulsory Military Service to Three Years",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-21T09:22:37Z"
-  },
-  {
-   "url": "https://english.aawsat.com/node/5355123",
-   "title": "New Israeli Leader Heads to Florida to Rebuild US Support at High-Stakes Meeting with Trump",
+   "url": "https://english.aawsat.com/node/5355326",
+   "title": "Israel Defense Minister Says Lebanon Peacekeepers Should Shift to Syria Border",
    "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-21T08:51:30Z"
+   "publishedAt": "2026-12-21T16:26:22Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/21/french-fm-enters-gaza-netanyahus-blockade-has-been-lifted/",
-   "title": "French FM enters Gaza: Netanyahu’s blockade 'has been lifted'",
-   "publisher": "The National",
-   "publishedAt": "2026-12-21T08:50:18Z"
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcXVCWkt6aTlkSU53ejFTQkxKTEo0Z29UUXd6TGdtRnlUbjdrVzVzaDZ3d1JMamZwVDczeVZ1ODFEUHJDanY4dUhJN3hkLXFCX3hEOGQxekxUejZSRlhIdlAtV3JMRFk0Z3pCM2toMElYQ3hKVXMxaWtrS2I0WFVMbktPaWJqZk4waUsxZXVJR1hzSHdJY181VTd2SVBnQ0RYcTZwUXgwYVcxZUZRTklwUl9XMkXSAboBQVVfeXFMT0xTbjJGRjVCdE1vdlFHRFI2MWR1RkJ1d2dEWkduSW5iQmpVZFVEb2gwZGtUN21zQnlDQndLMGM4WnNaZ1RFd0hzR1dVNldoT3Y3azkyZXNpWWY0ZUtaZ2Jrc3VOOWlYUERzUk5GSjlERFEyNDgwMURRRlNfSXJBX1lLZ0JuQWRjanZnMjNnR045LWlGWnhyczIxTVZoUEdRQzlHcVpPZzdsOHlSaGdha0o0UXlSd19aWlNn?oc=5",
+   "title": "Liberman accuses UNIFIL of collaborating with Hezbollah, rules out extending mandate",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-21T16:20:22Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss",
-   "title": "Two more ships attacked in Hormuz as Iran remains defiant",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-21T08:37:50Z"
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNblRRS3Mxb2RGSzFOT2lQRVotcW1OQVQxdG5vOUNOeUdRb1drVTc3MUxVUHF1bDFFYXhlZC1XOFN5Zk9SZm5YWlJWZ1hlWmx4TEpaN3ViTFNvYWhYOS12QS1fQVNKV3NGZUc5cTRGeVRocVlLZjl6ODhPdW51WXlpX2FNWWdHNGdSeDR4cGZpOFREdUVCa1JMX0hqWDE0VVl3MldUNm5veGdQYjc0X3FqWkRsV0dXa0JLUnVwcTBveWltOUkwV0F0V3hhVQ?oc=5",
+   "title": "GCC Secretary-General condemns Houthi targeting of Jazan Port pier in Saudi Arabia",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-21T16:05:06Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNS3ZCQ1liSFZBOVNmMUJubmc2dl9uVkEtSHR1TVZaallUZWZWZExRNks0NVZxT2JRZnlLdlRPVWJFZjZIOU1WMFhmR3RUaDFfODVzcjdwaTdSVEpVM3Y2UDhWU2VQb3RXTTdqM3h6dlAybGxuMTVFaFlPSnY1UUpNbUdfZ0tzMGRvbUF4bEtmTFdtVnJlZEJFbUlTTFFUTWVLSDkzTnpvNA?oc=5",
-   "title": "Oil prices rise as Middle East tensions revive supply concerns",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-21T08:28:56Z"
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1JNGx2QkRObHE1VGxPZF9wdTRkdjBsdVozNXNWaXVLaWhYUVBTRUxaWEV5SmpRTVVnR0tzeFVMYUtWb0M2LVRzYU9CcXZNTllOa2VTR2hNT1BIR2JiZVZLdGhQMA?oc=5",
+   "title": "Iraq seeks to bolster maritime security amid surge in drone attacks on oil tankers",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2026-12-21T15:00:30Z"
+  },
+  {
+   "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Prices-Rise-Amid-Supply-Disruption-Fears-60355",
+   "title": "Oil Prices Rise Amid Supply Disruption Fears",
+   "publisher": "Jordan News",
+   "publishedAt": "2026-12-21T14:43:02Z"
   }
  ]
 }
