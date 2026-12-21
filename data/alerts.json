@@ -1,6 +1,95 @@
 {
- "generated": "2026-12-21T14:00:47Z",
+ "generated": "2026-12-21T14:16:11Z",
  "alerts": [
+  {
+   "key": "6030e84ee1",
+   "eventId": "6030e84ee1",
+   "title": "Strait of Hormuz ship attacks reach new weekly record",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T14:02:10Z",
+   "updated": "2026-12-21T14:02:10Z",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4tb0VKSkxjc3JidW44SFR2NzV0Nkw5QlVieVl3Z3VuR2paOGY3TXNzdm1zRjVqa3BUZHZkYy1RQU40WDg3T001NmpQWVRIYmJFTi1xdUxjMzlKYzg?oc=5"
+  },
+  {
+   "key": "011360c91e",
+   "eventId": "011360c91e",
+   "title": "Saudi Stock Market Closes Slightly Lower",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T13:49:51Z",
+   "updated": "2026-12-21T13:49:51Z",
+   "url": "https://english.aawsat.com/node/5355250"
+  },
+  {
+   "key": "22ec867c8d",
+   "eventId": "919e0dcd37",
+   "title": "Lebanon arrests former army chief, issues warrant for ex-PM over 2020 Beirut port blast",
+   "theatre": "lebanon",
+   "tag": "Shipping",
+   "countries": [
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 15,
+    "origins": 2,
+    "independentCount": 15,
+    "label": "Confirmed by 15 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T08:25:00Z",
+   "updated": "2026-12-21T13:03:07Z",
+   "url": "https://www.france24.com/en/middle-east/20261221-lebanon-arrests-ex-army-chief-three-senior-officials-over-2020-beirut-port-blast"
+  },
   {
    "key": "5271506f93",
    "eventId": "5271506f93",
@@ -137,22 +226,23 @@
    "tag": "Conflict",
    "countries": [
     "IR",
-    "US"
+    "US",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
-     "Rudaw"
+     "Gulf News"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "IRGC",
-    "independentCount": 2,
+    "independentCount": 3,
     "label": "Attributed to IRGC, not independently confirmed"
    },
    "phase": "sustained",
@@ -848,95 +938,6 @@
    "first": "2026-12-21T07:12:07Z",
    "updated": "2026-12-21T07:12:07Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
-  },
-  {
-   "key": "727475e7de",
-   "eventId": "727475e7de",
-   "title": "CENTCOM says 174 vessels redirected as tanker struck in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "CENTCOM",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T05:00:12Z",
-   "updated": "2026-12-21T05:00:12Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxON296ekN2RXoyTloxM1poWmhyTTVnbDNtbkVycUhqTjljbHAxR2Z2Yk5DRGc1Q24yLW9kWnMtS3hIRHZzTUpJbmVsUzYtMkJWX0kxbWpRQ1VmVTBTYUdjYlNUMDhNZ3dkUllSR2g0WVBGQlVMUUxWMzc3T1JWWjhYY25IMkQzNGFOa1dKd1ptRHNZUy10Sl9tZ2ZfLWpXckFvV2lHc0J0TmNkNU5zZFV6YzM2WFFsckZPOXktaWxuYUExM01XVXl4Mk01dTY?oc=5"
-  },
-  {
-   "key": "560fc04d0b",
-   "eventId": "560fc04d0b",
-   "title": "Four vessels struck off Iraq and in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Seatrade Maritime News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T03:53:59Z",
-   "updated": "2026-12-21T03:53:59Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR1ZCZTBfNWNWMUk4RzdTWUZ1cmVxNVBQaUFNNkRLN1ppbHpXak9pdjhJM3gydzhGbW43NjZrT0FROU1WSUUxdDh6Wlc5eFZSOWRVSHYtcDRMYlZPQlNLWmpfY1Uta3JPa0ZFVG4tMWxnTEoyTWMxMkpnR2lUWVJQaEg1RlVVVHMzMXV2SzdfbG1LUnM4dV9BN3d5bw?oc=5"
-  },
-  {
-   "key": "3efc2180b2",
-   "eventId": "3efc2180b2",
-   "title": "“We Should Build a Nuclear Weapon”: Iran’s Open Debate Over Leaving the NPT",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T03:41:48Z",
-   "updated": "2026-12-21T03:41:48Z",
-   "url": "https://iranwire.com/en/features/161841-we-should-build-a-nuclear-weapon-irans-open-debate-over-leaving-the-npt/"
   }
  ]
 }
