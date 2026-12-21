@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-21T01:15:44Z",
+ "generated": "2026-12-21T01:30:45Z",
  "alerts": [
+  {
+   "key": "3f034f2c24",
+   "eventId": "3f034f2c24",
+   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Wall Street Journal"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T15:26:17Z",
+   "updated": "2026-12-21T01:29:07Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
+  },
+  {
+   "key": "f44a5b4198",
+   "eventId": "f44a5b4198",
+   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T23:44:57Z",
+   "updated": "2026-12-21T01:27:50Z",
+   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
+  },
   {
    "key": "825988faae",
    "eventId": "825988faae",
@@ -89,37 +150,6 @@
    "first": "2026-12-21T00:08:44Z",
    "updated": "2026-12-21T00:08:44Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-21/senate-passes-chip-curbs-oil-extends-gains-on-mideast-attacks"
-  },
-  {
-   "key": "3f034f2c24",
-   "eventId": "3f034f2c24",
-   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The Wall Street Journal"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T15:26:17Z",
-   "updated": "2026-12-20T23:51:27Z",
-   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
   },
   {
    "key": "3def6d3dff",
@@ -397,34 +427,36 @@
    "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
   },
   {
-   "key": "72edb9e3b4",
-   "eventId": "72edb9e3b4",
+   "key": "47c4215061",
+   "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 3,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
+   "label": "GCC security",
+   "first": "2026-12-20T07:13:12Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -893,38 +925,6 @@
    "first": "2026-12-20T11:13:42Z",
    "updated": "2026-12-20T11:13:42Z",
    "url": "https://www.hurriyetdailynews.com/turkish-captain-missing-after-drone-attacks-on-black-sea-vessels-230792"
-  },
-  {
-   "key": "e70b0eb7b8",
-   "eventId": "0d8b296058",
-   "title": "Israel kills 11 including child as Hamas accuses Eisenkot of 'disregard' for Gaza truce",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T04:37:45Z",
-   "updated": "2026-12-20T10:28:00Z",
-   "url": "https://www.khaleejtimes.com/world/mena/israel-kills-11-hamas-accuses-eisenkot-disregard-gaza-truce"
   }
  ]
 }
