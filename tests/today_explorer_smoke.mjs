@@ -1,0 +1,110 @@
+// Run against a local static server. Use the real MapLibre popup and map, with
+// deterministic co-located leaves so this doesn't depend on today's headlines.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base=process.argv[2]||'http://localhost:8765/';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']});
+try {
+ for(const width of [1440,360]){
+  const p=await browser.newPage({viewport:{width,height:width===360?640:900},isMobile:width===360,hasTouch:width===360,reducedMotion:'reduce'});
+  p.setDefaultTimeout(14000);
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.route(url=>url.origin!==new URL(base).origin,r=>r.abort());
+  const code=fs.readFileSync('map.js','utf8').replace('mapReady = true;',`mapReady = true;
+    window.testCluster = count => {
+      const pt=map.unproject([map.getContainer().clientWidth-14, map.getContainer().clientHeight-14]).toArray();
+      const rows=Array.from({length:count},(_,i)=>({id:'test-'+i,pt,title:'Regional shipping report '+(i+1)+' about disruptions to trade across the Red Sea and the Gulf of Aden',source:'Test outlet',time:Date.now()-i*60000,layer:'w-shipping',tag:'Shipping',theatre:'redsea',url:'https://example.org/'+i}));
+      data.wire.push(...rows);
+      const src=map.getSource('wire');
+      src.getClusterExpansionZoom=async()=>9;
+      src.getClusterLeaves=async(id,limit)=>rows.slice(0,limit).map(({id})=>({properties:{id}}));
+      map.queryRenderedFeatures=(_,options)=>options?.layers?.includes('wire-clusters')
+        ? [{geometry:{coordinates:pt},properties:{cluster_id:1,point_count:count}}] : [];
+    };`);
+  await p.route(/\/map\.js(\?|$)/,r=>r.fulfill({body:code,contentType:'application/javascript'}));
+  await p.route('https://basemaps.cartocdn.com/**',r=>r.fulfill({json:{version:8,sources:{},layers:[]},headers:{'access-control-allow-origin':'*'}}));
+  await p.goto(base,{waitUntil:'domcontentloaded'});
+  await p.waitForSelector('#mapCanvas.map-ready');
+  await p.locator('#mapCanvas').evaluate(e=>e.scrollIntoView({block:'center'}));
+  await p.waitForFunction(()=>window.testCluster);
+  for(const count of [3,15]){
+   await p.evaluate(n=>window.testCluster(n),count);
+   await p.locator('#mapCanvas canvas.maplibregl-canvas').click();
+   const list=p.locator('.mp-leaves'),last=list.locator('button').last();
+   await last.waitFor({state:'attached'});
+   assert.equal(await list.locator('button').count(),count);
+   const panel=await p.locator('.mp-popup').boundingBox(),map=await p.locator('#mapCanvas').boundingBox();
+   assert.equal(await p.locator('.mp-cluster .mp-tag').textContent(),count+' wire stories here');
+   assert(panel.y>=map.y-1&&panel.y+panel.height<=map.y+map.height+1&&panel.x>=map.x-1&&panel.x+panel.width<=map.x+map.width+1);
+   const y=await p.evaluate(()=>scrollY);
+   if(width===360){
+    const session=await p.context().newCDPSession(p);
+    const rect=await list.boundingBox(),x=rect.x+60;
+    const touch=(type,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x,y}]:[]});
+    await touch('touchStart',rect.y+rect.height-5);
+    for(let i=1;i<=6;i++)await touch('touchMove',rect.y+rect.height-5-(rect.height-10)*i/6);
+    await touch('touchEnd');
+    await p.waitForFunction(()=>document.querySelector('.mp-leaves').scrollTop>0);
+    await session.detach();
+    await list.press('End');
+   }else{
+    await list.hover();await p.mouse.wheel(0,5000);
+   }
+   await p.waitForFunction(()=>{const l=document.querySelector('.mp-leaves');return l.scrollTop+l.clientHeight>=l.scrollHeight-1});
+   assert.equal(await p.evaluate(()=>scrollY),y);
+   assert.match(await last.innerText(),new RegExp('report '+count+' '));
+   if(width===360)await last.tap();else await last.click();
+   await p.waitForSelector('.mp-popup a[href="https://example.org/'+(count-1)+'"]');
+   await p.click('.mp-back');
+   assert.equal(await last.evaluate(e=>e===document.activeElement),true);
+   assert(await list.evaluate(e=>e.scrollTop>0));
+   await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
+  }
+  assert.equal(await p.locator('#mtabs a').count(),4);
+  await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();
+  assert(await p.locator('#tvCardMeta select').count());
+  if(width===1440)assert((await p.locator('#tvCardStage').boundingBox()).width>420);
+  await p.selectOption('#todayAsset','softs');
+  await p.waitForSelector('#todayPrices [data-commodity-chart=coffee]');
+  assert.equal(await p.locator('#todayPrices tr').count(),3);
+  await p.locator('#todayMkt').scrollIntoViewIfNeeded();
+  if(process.env.SHOTS)await p.screenshot({path:'/tmp/mkt'+width+'.png'});
+  await p.click('#todayPrices [data-commodity-chart=coffee]');
+  await p.waitForSelector('#marketChartBody svg');
+  await p.click('#drX');
+  await p.selectOption('#todayAsset','');
+  await p.waitForSelector('#todayIdx [data-equity-chart=tasi]');
+  const freight=await p.evaluate(()=>{
+    const now=new Date().toISOString();
+    const titles=['Election results in Morocco','Cairo budget talks','Reconstruction begins in Sudan',
+      'Trial over 2020 Beirut port blast','Container freight costs rise on Asia routes'];
+    const events=titles.map((title,i)=>({key:'fixture'+i,items:['https://example.org/story-'+i],title,theatre:'gulf',last:now,tag:i>2?'Shipping':'Politics',severity:1}));
+    const original=MenaEvents.latest;
+    MenaEvents.latest=()=>events;
+    try{
+      renderTodayLead();
+      return document.querySelector('#freightStory a')?.textContent;
+    }finally{MenaEvents.latest=original;renderTodayLead()}
+  });
+  assert.equal(freight,'Container freight costs rise on Asia routes');
+  await p.click('#openDives');
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'divePick');
+  assert.equal(await p.locator('#divePick option').count(),16);
+  await p.locator('[data-dive=hormuz]').press('Enter');
+  assert.equal(await p.inputValue('#divePick'),'hormuz');
+  await p.waitForSelector('#diveDetail a[href="#wires?theatre=hormuz"]');
+  await p.selectOption('#divePick','sudan');
+  assert.equal(await p.locator('[data-dive][aria-pressed=true]').count(),0);
+  for(const chapter of ['summary','origins','actors']){
+   await p.waitForSelector('#diveDetail a[href="#reports/theatre/sudan/'+chapter+'"]');
+  }
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.SHOTS)await p.screenshot({path:'/tmp/dives'+width+'.png'});
+  await p.click('#diveDetail a[href$="/actors"]');
+  await p.waitForSelector('#guide-actors');
+  assert.deepEqual(errors,[]);
+  console.log('PASS Today explorer',width);
+  await p.close();
+ }
+}finally{await browser.close()}

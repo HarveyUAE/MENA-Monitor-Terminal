@@ -88,7 +88,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=f7527470">
-<link rel="stylesheet" href="map.css?v=2c148555">
+<link rel="stylesheet" href="map.css?v=9f2007a0">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -609,7 +609,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="markets.css?v=1a322368">
 <link rel="stylesheet" href="workspace.css?v=74e9ee3c">
 <link rel="stylesheet" href="news.css?v=80504bbf">
-<link rel="stylesheet" href="today-dense.css?v=d36ff3a9">
+<link rel="stylesheet" href="today-dense.css?v=47002143">
 </head>
 <body>
 
@@ -620,7 +620,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <span class="terminal-mark" aria-hidden="true"><i></i><i></i><i></i></span>
     <span>MENA Monitor</span>
   </a>
-  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a><a href="#tv" data-v="tv">Live TV</a></nav>
+  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a></nav>
   <div class="terminal-actions">
 
     <a class="btn sm ask-chip" id="askChip" href="#ask">Ask AI</a>
@@ -654,7 +654,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time><time id="shortDate"></time>
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a></div>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst" title="Swap the positions of What changed and Live TV" aria-label="Dock changes beside map"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M12 3v14M2 10h10"/></svg> Dock changes</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst" title="Swap the positions of What changed and Live TV" aria-label="Dock changes beside map"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M12 3v14M2 10h10"/></svg> Dock changes</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <div class="quote-row">
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
@@ -706,17 +706,28 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <section class="card freight" aria-labelledby="freightHeading">
       <div class="today-section-head"><h2 id="freightHeading">Asia–Europe &amp; global freight</h2><a class="more" href="#map/7d/shipping">Maritime incidents</a></div>
       <div id="freightRates" aria-live="polite">Loading rates…</div>
+      <div id="freightStory" hidden></div>
     </section>
     <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
-      <div class="today-section-head"><h2 id="todayMktTitle">Gulf markets</h2><span id="todayMktNote">Latest close</span><a class="more" href="#markets/indices">Markets</a></div>
+      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
+        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf markets</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">Markets</a></div>
       <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
+      <div id="todayBenchmarks" class="scroll" hidden>
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
+        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
+      </div>
     </section>
   </div>
   <section class="card today-strip" id="todayStrip" aria-label="Regional risk">
-    <div class="risk-head"><h2>Regional risk</h2><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="risk-clock" id="riskClock" href="#method/freshness"></a>
+    <div class="risk-head"><h2>Regional risk &amp; deep dives</h2><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="risk-clock" id="riskClock" href="#method/freshness"></a>
       <a class="more" href="#method">Method</a><a class="more" href="#theatres">All theatres →</a>
     </div>
-    <ul class="ts-lights" id="tsLights" aria-label="Theatre risk levels"><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Gulf states</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Hormuz</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iran</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Red Sea</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Iraq</span> <b>–</b></span></li><li class="ts-th"><span class="ts-light"><i></i><span class="ts-name">Israel and Gaza</span> <b>–</b></span></li></ul>
+    <ul class="ts-lights" id="tsLights" aria-label="Select a theatre by risk level, from 1 to 5"></ul>
+    <div class="dive-row">
+      <label for="divePick">Deep dives</label>
+      <select id="divePick" aria-label="Choose a theatre for a deep dive"></select>
+      <div id="diveDetail" aria-live="polite" aria-atomic="true"></div>
+    </div>
   </section>
   <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
     <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg>AI daily brief</h2><time id="todayBriefDate"></time><a class="more" href="#brief">Read the brief →</a></div>
@@ -1465,10 +1476,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="theatre-guides.js?v=fb9b63d7"></script>
 <script src="following.js?v=9e4ab411"></script>
 <script src="market-chart.js?v=efce7945"></script>
-<script src="commodities.js?v=51e98001"></script>
+<script src="commodities.js?v=243f1f82"></script>
 <script src="situation.js?v=62076fba"></script>
 <script src="map-data.js?v=5156977e"></script>
-<script src="map.js?v=838f2808"></script>
+<script src="map.js?v=79f6ec25"></script>
 <script src="start-view.js?v=a0463573" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
 <script src="mobile-nav.js?v=78afefbf" defer onerror="this.remove()"></script>
@@ -4186,6 +4197,20 @@ function renderTodayLead(){
   const seenAbove=row=>shownAbove.some(prior=>source?.sameIncident?source.sameIncident(row,prior):prior.key===row.key);
   const remaining=(candidates.length?candidates:fallback).filter(row=>!seenAbove(row));
   const leadRows=source?.distinctRows?source.distinctRows(remaining,3,{incidents:true}):remaining.slice(0,3);
+  // Use the same ranked feed and incident matching as the briefing. Show a
+  // shipping report only when it adds coverage beyond the other Today lists.
+  // A port mention alone can describe an unrelated court or political story.
+  const transit=/\b(?:freight|shipping|container(?:s|ship|ships)?|cargo|vessels?|tankers?|ships?|bulk carriers?|blockade|port closures?|suez canal|transit fees?)\b/i;
+  const shipping=remaining.find(row=>row.tag==="Shipping" && transit.test(row.title) && Date.parse(row.last)>=+now-DAY_MS &&
+    !leadRows.some(lead=>source?.sameIncident?source.sameIncident(lead,row):lead.key===row.key));
+  const freight=$("freightStory");
+  freight.hidden=!shipping;
+  if(shipping){
+    const report=shipping.report||source?.leadReport(shipping);
+    const html=`<span>Shipping news · ${esc(report?.source||shipping.sources?.[0]||"Source unavailable")} · ${esc(fmtAgo(shipping.last))}</span>
+      <a href="${esc(shipping.href||source.coverageHref(shipping))}">${esc(shipping.title)}</a>`;
+    if(freight.dataset.html!==html){freight.innerHTML=html;freight.dataset.html=html}
+  }
   const story=(row,lead)=>{
     const href=row.href||source.coverageHref(row);
     const report=row.report||source?.leadReport(row);
@@ -4237,24 +4262,60 @@ const STRIP_THEATRES=["gulf","hormuz","iran","redsea","iraq","levant"].map(id=>[
 /* The comparison model runs independently. Only published levels establish a change date. */
 
 const daysSince=t=>{const ms=Date.parse(t);return Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/864e5)):null};
-function stripDriver(id,n){const note=lvl(id);if(Number(note.level)!==n)return "";const line=String(note.line||note.criterion||"").replace(/\s+/g," ").trim();return line.length>140?line.slice(0,137).replace(/\s+\S*$/,"")+"…":line}
+// Theatre risk is ordinal. Each step represents one published level.
+const divePick=$("divePick");
+divePick.innerHTML=T.map(([id,name])=>`<option value="${id}">${esc(name)}</option>`).join("");
+divePick.value="gulf";
+function selectDive(id){
+  if(!TM[id])return;
+  divePick.value=id;
+  for(const button of $("tsLights").querySelectorAll("[data-dive]")){
+    button.setAttribute("aria-pressed",String(button.dataset.dive===id));
+  }
+  const t=lvl(id),n=lv(id),history=daysSince(t.changedAt);
+  const duration=history==null?"":history<1?"Changed in the last 24h":history+(history===1?" day":" days")+" at this level";
+  const html=`<div><a href="#theatres/${id}">${esc(MenaTaxonomy.short(id))} · ${n?n+"/5 · "+esc(RN[n]):"Level unavailable"}</a>
+    ${duration?`<small>${esc(duration)}</small>`:""}
+    <p>${esc(t.line||t.criterion||"No current assessment available.")}</p></div>
+    <nav aria-label="${esc(TM[id][1])} deep dive">
+      <a href="${theatreGuideHref(id,"summary")}">Overview</a>
+      <a href="${theatreGuideHref(id,"origins")}">How it started</a>
+      <a href="${theatreGuideHref(id,"actors")}">Who’s involved</a>
+      <a href="#wires?theatre=${id}">News →</a>
+    </nav>`;
+  const detail=$("diveDetail");
+  if(detail.dataset.html!==html){detail.innerHTML=html;detail.dataset.html=html}
+}
+$("tsLights").addEventListener("click",event=>{
+  const button=event.target.closest("[data-dive]");
+  if(button)selectDive(button.dataset.dive);
+});
+divePick.addEventListener("change",()=>selectDive(divePick.value));
+$("openDives").addEventListener("click",()=>{
+  $("todayStrip").scrollIntoView({block:"center"});
+  divePick.focus({preventScroll:true});
+});
 function renderTodayStrip(){
   const at=regionalStamp();
   const clock=$("riskClock");
   clock.dataset.state=MenaProv.stale("snapshot",at);
   clock.textContent=MenaProv.assessment("snapshot",at)+" · Automated, no human review";
   const lights=$("tsLights"),brent=$("tsBrent"),strip=$("todayStrip");if(!lights||!brent)return;
-  const have=Boolean(snap?.theatres),snapAsOf=regionalStamp(),snapStale=have&&window.MenaProv?.stale("snapshot",snapAsOf)==="dated";
+  const snapAsOf=regionalStamp(),snapStale=snap?.theatres&&window.MenaProv?.stale("snapshot",snapAsOf)==="dated";
   const set=(el,html)=>{if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}};
-  const movedRecently=id=>{const t=lvl(id),prev=Number(t.prev)||0,days=daysSince(t.changedAt);return have&&((prev&&prev!==lv(id)&&(days==null||days<=7))||(days!=null&&days<1))};
-  const shown=STRIP_THEATRES.filter(([id])=>!have||movedRecently(id)),still=have?STRIP_THEATRES.filter(([id])=>!movedRecently(id)):[];
-  const stillHtml=still.length?`<li class="ts-unchanged"><span class="ts-k">${shown.length?"Other theatres":"Current levels"}</span> ${still.map(([id,name])=>`<a class="ts-still" title="${esc(RN[lv(id)])}" href="#theatres/${id}" aria-label="${esc(name)} ${lv(id)}: level ${lv(id)}, ${esc(RN[lv(id)])}">${esc(name)} <b style="color:${RC[lv(id)]}">${lv(id)}</b></a>`).join("")}</li>`:"";
-  set(lights,shown.map(([id,name])=>{const n=have?lv(id):0,t=lvl(id),prev=Number(t.prev)||0;
-    const dir=prev&&prev!==n?(n>prev?"up":"down"):"";const days=daysSince(t.changedAt);const driver=have?stripDriver(id,n):"";
-    const arrow=dir?`<span class="ts-dir ts-${dir}" aria-hidden="true">${dir==="up"?"▲":"▼"}</span>`:"";
-    const held=days==null?"":`${dir?prev+" → "+n+" · ":""}${days<1?"Changed in the last 24h":days+" "+(days===1?"day":"days")+" at this level"}`;
-    return `<li class="ts-th"><a class="ts-light" href="#theatres/${id}" aria-label="${esc(name)}: ${have?`level ${n}, ${RN[n]}${dir?`, ${dir==="up"?"up":"down"} from ${prev}`:""}${held?", "+held:""}`:"level unavailable"}"><i style="background:${have&&n?RC[n]:"var(--mute)"}"></i><span class="ts-name">${esc(name)}</span> <b>${have?n:"–"}</b>${have?` <span class="ts-word">${esc(RN[n])}</span>${arrow}`:""}</a>${held?`<small class="ts-held">${esc(held)}</small>`:""}${driver?`<small class="ts-driver">${esc(driver)}</small>`:""}</li>`}).join("")+
-    stillHtml);
+  const focused=lights.contains(document.activeElement)?document.activeElement.dataset.dive:null;
+  set(lights,STRIP_THEATRES.map(([id,name])=>{
+    const n=lv(id),t=lvl(id),prev=Number(t.prev),days=daysSince(t.changedAt);
+    const changed=prev&&n&&prev!==n&&days!=null&&days<=7;
+    const move=changed?`${prev} → ${n} · ${days<1?"Changed in the last 24h":days+(days===1?" day":" days")+" ago"}`:"";
+    return `<li><button type="button" data-dive="${id}" aria-controls="diveDetail">
+      <span>${esc(name)}</span> <b>${n||"–"}</b>
+      <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
+      ${move?`<small>${move}</small>`:""}
+      <span class="watch-sr">${n?esc(RN[n]):"Level unavailable"} · Explore theatre</span></button></li>`;
+  }).join(""));
+  selectDive(divePick.value);
+  if(focused)lights.querySelector(`[data-dive="${focused}"]`)?.focus({preventScroll:true});
   const r=brentRef(),fut=liveBrentNow();
   /* Lead with the live futures quote when there is one; the dated EIA spot figure stays beside it as the reference. */
   const brentStale=fut?fut.late:r&&window.MenaProv?.stale("markets",r.date)==="dated";

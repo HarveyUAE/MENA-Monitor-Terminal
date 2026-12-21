@@ -255,3 +255,39 @@
 .activity-axis{justify-content:space-between;color:var(--mute);font-size:11px}
 .activity-mix{flex-wrap:wrap;gap:6px 12px;margin-top:9px}
 .activity-mix span{border-left:3px solid var(--topic);padding-left:5px}
+
+/* MapLibre anchors to a point even when neither side has enough room.
+   Keep the list and its follow-up story inside the compact map. */
+.watch-map .mp-popup, .maplibregl-popup.mp-cluster {
+  inset: 6px;
+  transform: none !important;
+  margin: auto;
+  width: calc(100% - 12px);
+  height: fit-content;
+  max-height: min(70dvh, calc(100% - 12px));
+  z-index: 5;
+}
+.watch-map .mp-popup .maplibregl-popup-content, .mp-cluster .maplibregl-popup-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+.mp-cluster .mp-tag {padding-right:24px;flex:none}
+.mp-cluster .mp-leaves {
+  display:block;
+  min-height:0;
+  max-height: min(48dvh, 380px);
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  scrollbar-gutter:stable;
+  font: 13px/1.4 var(--font-reading);
+}
+.mp-cluster .mp-leaves li+li {border-top:1px solid var(--line)}
+.mp-cluster .mp-leaves button {white-space:normal;text-align:start;min-height:44px}
+.mp-cluster .mp-leaves :focus-visible {outline-offset:-2px}
+.mp-popup .mp-back {align-self:flex-start;flex:none;margin:0 0 6px}
