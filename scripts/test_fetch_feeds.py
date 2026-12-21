@@ -1358,3 +1358,35 @@ def test_khaleej_retries_truncated_xml_once_without_reusing_validators(monkeypat
     _, rows, error = F.get(feed, cache)
     assert rows is None and "ParseError" in error and cache == {}
     assert len(requests) == 4
+
+
+def test_asharq_only_accepts_one_known_empty_beacon_after_valid_rss(monkeypatch):
+    from io import BytesIO
+
+    feed = next(f for f in F.FEEDS if f[0] == "Asharq Al-Awsat")
+    xml = b"<rss><channel><item><title>Complete</title><link>https://english.aawsat.com/node/1</link></item></channel></rss>"
+    beacon = (b'\n<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v'
+              + b"a" * 45 + b'" integrity="sha512-' + b"A" * 86
+              + b'''==" data-cf-beacon='{"version":"2024.11.0","token":"''' + b"0" * 32
+              + b'''","spa":2}' crossorigin="anonymous"></script>\n''')
+
+    def read(body, route=feed, final=None):
+        response = BytesIO(body)
+        response.geturl = lambda: final or route[1]
+        response.headers = {}
+        monkeypatch.setattr(F, "open_url", lambda request, timeout: response)
+        return F.get(route)[1:]
+
+    rows, error = read(xml + beacon)
+    assert not error and [r["title"] for r in rows] == ["Complete"]
+    assert read(xml) == (rows, "")
+    for bad in (b"junk", beacon + beacon, beacon + b"junk", b" " * 600 + beacon,
+                beacon.replace(b"cloudflareinsights.com", b"cloudflareinsights.com.example"),
+                beacon.replace(b"</script>", b"alert(1)</script>"),
+                beacon.replace(b"crossorigin", b'onload="alert(1)" crossorigin')):
+        assert read(xml + bad)[0] is None
+    assert read(xml.replace(b"</item>", b"") + beacon)[0] is None
+    assert read(b"<!DOCTYPE rss>" + xml + beacon)[0] is None
+    assert read(xml + beacon, final="https://example.org/feed")[0] is None
+    assert read(xml + beacon, (feed[0], feed[1] + "/other", *feed[2:]))[0] is None
+    assert read(xml + beacon, ("Other", *feed[1:]))[0] is None
