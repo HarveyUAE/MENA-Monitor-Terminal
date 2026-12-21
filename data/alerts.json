@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-21T04:15:45Z",
+ "generated": "2026-12-21T04:30:54Z",
  "alerts": [
+  {
+   "key": "698513072a",
+   "eventId": "698513072a",
+   "title": "Saudi e-commerce platform Salla targets 2027 IPO: Report",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Zawya"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T04:22:00Z",
+   "updated": "2026-12-21T04:22:00Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQN3hHLXlla3lWbEtUdFpfUlNFc3NqNlE2UkROMlQwM0RQbG9aaGVEZVJyVE1leHFGWkZQLS1YeWZrVDlhMWtXdXVWR3FfSHJ0dWM0ZkhPcDFIcGgzaWt5MnZ0Q0psdGpfSGlsdHp0VVNRRG56QW9fNkZSd29VM0l0QjNHLU1nRFZYUnFKMnlwR04zZ2U4V2VILU56QVJkeURyYXRHbm5Tdw?oc=5"
+  },
   {
    "key": "d87c98dd42",
    "eventId": "d87c98dd42",
@@ -205,7 +235,7 @@
     "independentCount": 0,
     "label": "Partisan or state media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T02:30:02Z",
@@ -238,7 +268,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-21T02:29:55Z",
@@ -317,14 +347,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The Jerusalem Post"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 1,
     "independentCount": 4,
     "label": "Confirmed by 4 newsrooms"
@@ -612,34 +642,36 @@
    "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
   },
   {
-   "key": "72edb9e3b4",
-   "eventId": "72edb9e3b4",
+   "key": "47c4215061",
+   "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 3,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
+   "label": "GCC security",
+   "first": "2026-12-20T07:13:12Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -736,9 +768,9 @@
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   },
   {
-   "key": "9711627558",
+   "key": "7c372059db",
    "eventId": "85ce21a94b",
-   "title": "Jordan executes nine convicted terrorists in high-profile cases",
+   "title": "Jordan executes three men over church attack that left nine dead",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -747,24 +779,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Haaretz"
+     "Haaretz",
+     "The Jerusalem Post"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 2,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T06:31:56Z",
+   "first": "2026-12-20T07:41:15Z",
    "updated": "2026-12-20T16:39:47Z",
-   "url": "https://gulfnews.com/world/mena/jordan-executes-nine-convicted-terrorists-in-high-profile-cases-1.500790201"
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-20/ty-article/jordan-executes-three-men-over-church-attack-that-left-nine-dead/000001a2-92c1-dbce-a3e2-f3edf8cd0000"
   },
   {
    "key": "c7148da288",
@@ -891,42 +923,6 @@
    "first": "2026-12-20T13:57:20Z",
    "updated": "2026-12-20T14:28:02Z",
    "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
-  },
-  {
-   "key": "77918af54f",
-   "eventId": "77918af54f",
-   "title": "Iranian media alleges assassination after 'senior expert' killed in car blast near Tehran - report",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "PS",
-    "SA",
-    "YE",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iranian media",
-    "independentCount": 3,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T08:39:48Z",
-   "updated": "2026-12-20T14:08:34Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918762"
   }
  ]
 }
