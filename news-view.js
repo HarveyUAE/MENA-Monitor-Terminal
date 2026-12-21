@@ -219,7 +219,12 @@
       }
     }
     function paint({ reset = false } = {}) {
-      if (reset) cap = pageSize();
+      if (reset) {
+        // Reset before updating filters so the browser can lay out the new
+        // controls, cards and accessibility attributes together.
+        feed.scrollTop = 0;
+        cap = pageSize();
+      }
       syncFilters();
       const live = headline, news = env.getNews();
       const saved = state.triage === "saved";
@@ -228,7 +233,6 @@
       feed.dataset.newsMode = live ? "live" : "briefings";
       const model = NS.buildStories({ news, state, live, cap, narrow: true, deps: deps() });
       lastModel = model;
-      regionMenu(model.theatreRows, model.eventTheatre);
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
       const { cl, shown, groups, leadRows } = model;
@@ -261,7 +265,7 @@
       const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length
         ? `<li class="sc-hidden-note"><span>Signal hides ${model.hiddenBySignal} lower-severity ${model.hiddenBySignal === 1 ? "story" : "stories"}.</span> <button type="button" class="btn sm" data-empty-act="triage-all">Show them</button></li>` : "";
       const emptyRow = `<li class="empty"><span>${esc(model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
-      terminalFlow.updateList(feed, cl.length ? body + hiddenNote : emptyRow, { reset });
+      terminalFlow.updateList(feed, cl.length ? body + hiddenNote : emptyRow, { reset, scrollReset: reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(d.closest("li")?.dataset.newsKey);
       semantics(cl.length > shown.length || !!feed.querySelector(".sl-more"));

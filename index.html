@@ -592,13 +592,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="reading.css?v=f8cdd9f6">
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
 <link rel="stylesheet" href="changes.css?v=a23076bd" onerror="this.remove()">
-<link rel="stylesheet" href="tv.css?v=8425741b" onerror="this.remove()">
+<link rel="stylesheet" href="tv.css?v=66da8a80" onerror="this.remove()">
 <link rel="stylesheet" href="compact.css?v=dfc621cb">
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
 <link rel="stylesheet" href="story.css?v=9b86c502">
 <link rel="stylesheet" href="workspace.css?v=74e9ee3c">
 <link rel="stylesheet" href="news.css?v=03ddda13">
-<link rel="stylesheet" href="today-dense.css?v=d3ddc816">
+<link rel="stylesheet" href="today-dense.css?v=c4ec4b4c">
 </head>
 <body>
 
@@ -609,7 +609,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <span class="terminal-mark" aria-hidden="true"><i></i><i></i><i></i></span>
     <span>MENA Monitor</span>
   </a>
-  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#map" data-v="map">Map</a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a><a href="#tv" data-v="tv">Live TV</a></nav>
+  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a><a href="#tv" data-v="tv">Live TV</a></nav>
   <div class="terminal-actions">
 
     <a class="btn sm ask-chip" id="askChip" href="#ask">Ask AI</a>
@@ -643,7 +643,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time><time id="shortDate"></time>
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a></div>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst">Three columns</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst">Dock changes</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <a class="risk-clock" id="riskClock" href="#method/freshness"></a>
   <div class="quote-row">
@@ -672,10 +672,32 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <select class="btn sm" id="watchWindow"><option value="24h">24h</option><option value="72h">72h</option><option value="7d">7d</option></select>
       </div>
     </section>
+    <section class="card desk-panel watch-tv today-tv" id="watchBroadcastCard" aria-labelledby="watchBroadcastTitle">
+      <div class="ch"><h2 id="watchBroadcastTitle">Al Jazeera English</h2><a class="more" href="#tv">TV wall</a></div>
+      <div class="watch-tv-stage">
+        <video id="watchBroadcastVideo" controls playsinline muted preload="none" aria-label="Al Jazeera English live broadcast" hidden></video>
+        <div class="watch-tv-cover" id="watchBroadcastCover">
+          <button class="btn" type="button" id="watchBroadcastPlay">Watch live</button>
+        </div>
+      </div>
+      <div class="watch-tv-footer">
+        <div id="watchBroadcastState" role="status">Live news</div>
+        <button class="btn sm" type="button" id="watchBroadcastStop" hidden>Stop</button>
+        <a href="https://www.aljazeera.com/video/live/" target="_blank" rel="noopener">Broadcaster</a>
+      </div>
+    </section>
     <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
       <div class="today-section-head"><h2 id="todayChangesTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></svg>What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
       <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
       <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
+    </section>
+    <section class="card freight" aria-labelledby="freightHeading">
+      <div class="today-section-head"><h2 id="freightHeading">Container freight</h2><a class="more" href="#map/7d/shipping">Shipping map</a></div>
+      <div id="freightRates" aria-live="polite">Loading rates…</div>
+    </section>
+    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
+      <div class="today-section-head"><h2 id="todayMktTitle">Gulf markets</h2><span id="todayMktNote">Latest close</span><a class="more" href="#markets/indices">Markets</a></div>
+      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
     </section>
   </div>
   <section class="card today-strip" id="todayStrip" aria-label="Regional risk">
@@ -720,26 +742,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <details class="today-impact" id="todayImpact" open><summary class="bt-h">Impact by scenario</summary><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></details>
     <script>try{if(matchMedia("(max-width:760px)").matches)document.getElementById("todayImpact").open=false}catch(e){}</script>
   </section>
-  <div class="today-side">
-    <section class="card desk-panel watch-tv today-tv" id="watchBroadcastCard" aria-labelledby="watchBroadcastTitle">
-      <div class="ch"><h2 id="watchBroadcastTitle">Al Jazeera English</h2><a class="more" href="#tv">TV wall</a></div>
-      <div class="watch-tv-stage">
-        <video id="watchBroadcastVideo" controls playsinline muted preload="none" aria-label="Al Jazeera English live broadcast" hidden></video>
-        <div class="watch-tv-cover" id="watchBroadcastCover">
-          <button class="btn" type="button" id="watchBroadcastPlay">Watch live</button>
-        </div>
-      </div>
-      <div class="watch-tv-footer">
-        <div id="watchBroadcastState" role="status">Live news</div>
-        <button class="btn sm" type="button" id="watchBroadcastStop" hidden>Stop</button>
-        <a href="https://www.aljazeera.com/video/live/" target="_blank" rel="noopener">Broadcaster</a>
-      </div>
-    </section>
-    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
-      <div class="today-section-head"><h2 id="todayMktTitle">Gulf markets</h2><span id="todayMktNote">Latest close</span><a class="more" href="#markets/indices">Markets</a></div>
-      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
-    </section>
-  </div>
   </div>
   <div class="today-pair">
     <section class="card today-impl desk-panel" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
@@ -1293,7 +1295,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <tr><td><b>Market tiles</b></td><td>Each tile is one series with its own source and date (hover a tile to see it). The tape uses the latest quote; tables use benchmark series. Change is shown against the previous reading, not as good or bad. Pre-war change compares with 27 Feb 2026 (daily) or Jan 2026 (monthly).</td></tr>
       <tr><td><b>Scenarios</b></td><td>Probability words follow ICD 203. Probabilities are judgments, updated as signposts change. Trend lines show the last 10 assessments.</td></tr>
       <tr><td><b>Exposure</b></td><td>Events are matched on country tags, otherwise on country names and profile keywords. Fiscal breakevens are annual projections; outcomes also depend on volumes, realised prices, non-oil revenue and spending.</td></tr>
-      <tr><td><b>Live TV</b></td><td>Embeds use YouTube's privacy-enhanced player and load only when you press play, muted. Direct streams are opt-in for channels that publish one. Broadcaster lead stories are captured at each refresh; Arabic headlines are translated automatically.</td></tr>
+      <tr><td><b>Live TV</b></td><td>Today starts muted, using the broadcaster’s direct stream where available or YouTube’s privacy-enhanced player. The TV wall loads players on request and offers optional direct streams. Broadcaster lead stories are captured at each refresh; Arabic headlines are translated automatically.</td></tr>
       <tr><td><b>Your data</b></td><td>Watchlist, alerts, keywords, saved briefings and notes are stored only in this browser.</td></tr></tbody></table></div>
   </div>
   <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>Feed audit</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="Feed audit" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
@@ -1420,17 +1422,17 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </dialog>
 
 <script src="taxonomy.js?v=9e4c2f18"></script>
-<script src="terminal-flow.js?v=9e1a5d26"></script>
+<script src="terminal-flow.js?v=337920f0"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
 <script src="changes.js?v=0ba059f7" defer onerror="this.remove()"></script>
 <script src="events.js?v=a4b97858" defer onerror="this.remove()"></script>
 <script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
-<script src="tv.js?v=f0878d32" defer onerror="this.remove()"></script>
+<script src="tv.js?v=28a91bbb" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=b906af59" defer onerror="this.remove()"></script>
-<script src="storylines.js?v=13a71b6e"></script>
+<script src="storylines.js?v=ee6075e8"></script>
 <script src="wire-context.js?v=f32cf3fd"></script>
 <script src="news-evidence.js?v=2e10ff6f"></script>
-<script src="news-index.js?v=45f56f8f"></script>
+<script src="news-index.js?v=a98259f4"></script>
 <script src="story-summary.js?v=57678ff1"></script>
 <script src="wire-clusters.js?v=837f8285"></script>
 <script src="story-model.js?v=3a575d5b"></script>
@@ -1441,7 +1443,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=1d34723f"></script>
 <script src="news-state.js?v=7673c0c9"></script>
-<script src="news-view.js?v=60fca4fb"></script>
+<script src="news-view.js?v=42917b15"></script>
 <script src="story-reader.js?v=4be1c803"></script>
 <script src="briefings.js?v=c3c6b2cc"></script>
 <script src="theatre-guides.js?v=a828685e"></script>
@@ -1453,7 +1455,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="map.js?v=96c18515"></script>
 <script src="start-view.js?v=5e08f80f" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
-<script src="mobile-nav.js?v=79825cc1" defer onerror="this.remove()"></script>
+<script src="mobile-nav.js?v=78afefbf" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -1599,7 +1601,7 @@ const WORKSPACES=[
   {home:"tv",label:"TV",hidden:true},
   {home:"following",label:"My",hidden:true,sections:[["following","Watchlist"],["alerts","Alerts"]]}
 ];
-const MORE_VIEWS=[["situation","Situation timeline"],["map","Map"],["tv","Live TV"],["ask","Ask AI"],["method","Methodology"],["method/sources","Source directory"],["method/about","About"]];
+const MORE_VIEWS=[["situation","Situation timeline"],["tv","Live TV"],["ask","Ask AI"],["method","Methodology"],["method/sources","Source directory"],["method/about","About"]];
 const MORE_ICONS={
   map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
   tv:"M3 6h18v11H3zM8 21h8M12 17v4",
@@ -1666,7 +1668,7 @@ function renderNav(){
 }
 function markNav(){
   const view=curView();
-  const home=workspaceFor(view)?.home||(view==="event"?"wires":"");
+  const home=view==="map"?"overview":workspaceFor(view)?.home||(view==="event"?"wires":"");
   const mine=view==="alerts"||view==="following";
   document.querySelector("#myMenu > summary")?.toggleAttribute("data-current",mine);
   document.querySelector("#deskMenu > summary")?.toggleAttribute("data-current",view==="method"||view==="review");
@@ -1756,7 +1758,7 @@ function route(){
   if(v==="overview"&&parts[1]==="live-tv")$("watchBroadcastCard").hidden=false;
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
-    const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
+    const detail=v==="overview"&&parts[1]==="map"?$("overviewMapMount").closest("section"):v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
     const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
@@ -3643,7 +3645,7 @@ function renderTV(){const canPlay=!!desktop?.childProcess;const canClaude=!canPl
   const L=CH.filter(c=>tvLang==="All"||(tvLang==="Business"?/Business|Markets/.test(c[2]+c[3]):["Arabic","English"].includes(tvLang)?c[1]===tvLang:tvLang==="Gulf"?/Gulf|Abu Dhabi|Saudi|Qatar/.test(c[2]+c[3]):tvLang==="Levant"?/Levant|Israel|Iran|Turkey/.test(c[2]+c[3]):/Global|Regional|Security/.test(c[2])));
   $("tvTable").innerHTML=`<thead><tr>${canPlay?"<th>Wall</th>":""}<th>Channel</th><th>Language</th><th>Focus</th><th></th></tr></thead><tbody>${L.map(c=>{const i=CH.indexOf(c);return `<tr class="tvrow">${canPlay?`<td><input type="checkbox" data-tvsel="${i}" ${tvSel.includes(i)?"checked":""} aria-label="Add ${esc(c[0])} to watch wall"></td>`:""}<td><b>${esc(c[0])}</b> ${c[6]?`<span class="label">${esc(c[6])} media</span>`:""}<div class="mute">${esc(c[3])}</div>${tvLead(c)}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td style="text-align:right;white-space:nowrap">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button> `:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button> `:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch</button> `:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a> <a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a></td></tr>`}).join("")}</tbody>`;
   {const hc=$("tvHow").closest(".card");if(hc)hc.hidden=SITE}
-  $("tvHow").innerHTML=SITE?`<div class="tier on"><i>1</i><div><b>YouTube embeds (default)</b><p class="mute t-body">Plays each broadcaster's own YouTube live stream through the privacy-enhanced player, muted until you press play. Funding and ownership labels are shown for every channel.</p></div></div><div class="tier"><i>2</i><div><b>Direct streams and site links</b><p class="mute t-body">Direct streams are an opt-in for a few channels that publish one. Otherwise use Broadcaster ↗ to open the official live page.</div></div><p class="note">Streams are the broadcasters' own YouTube live streams or links. Channels marked State, Qatar-funded or Partisan are labelled for context.</p>`:`<div class="tier ${canPlay?"on":""}"><i>1</i><div><b>Mac app (best)</b><p class="mute t-body">The installed terminal opens channels in compact player windows; Dock mode puts the terminal on the left and stacks players on the right; watch walls tile four.</p></div></div><div class="tier ${canClaude?"on":""}"><i>2</i><div><b>Claude desktop app</b><p class="mute t-body">"Watch in Claude" plays the stream in Claude's built-in browser beside this page (asks once).</p></div></div><div class="tier ${!canPlay&&!canClaude?"on":""}"><i>3</i><div><b>Any browser</b><p class="mute t-body">Site ↗ or YouTube ↗ opens the channel's live stream in a new tab.</p></div></div><p class="note">Why: this page runs in a security sandbox that blocks embedded video players, so playback happens in a real browser window managed by the terminal.</p>`+(canPlay?`<p>Player windows open as compact, frameless windows of ${esc(browserApp?browserApp.name:"your browser")}, sized and placed next to the terminal. The watch wall tiles up to four channels in a grid.</p><p class="note">Streams are the broadcasters' own YouTube live streams or links. Channels marked State, Qatar-funded or Partisan are labelled for context.</p>`:`<p>This web view can't embed video players, for security reasons. In the <b>Mac app</b> the terminal opens each channel in a compact player window beside it, and can tile four channels as a watch wall.</p>${desktop?.install?`<p style="margin-top:10px"><button class="btn pri" id="tvInstall">Install as Mac app</button></p>`:`<p class="note">Install from the artifact's menu in the Claude desktop app.</p>`}<p class="note">Until then, Site ↗ plays the channel on the broadcaster's site.</p>`)}
+  $("tvHow").innerHTML=SITE?`<div class="tier on"><i>1</i><div><b>YouTube embeds (default)</b><p class="mute t-body">Plays each broadcaster's own YouTube live stream through the privacy-enhanced player, muted by default. Funding and ownership labels are shown for every channel.</p></div></div><div class="tier"><i>2</i><div><b>Direct streams and site links</b><p class="mute t-body">Direct streams are an opt-in for a few channels that publish one. Otherwise use Broadcaster ↗ to open the official live page.</div></div><p class="note">Streams are the broadcasters' own YouTube live streams or links. Channels marked State, Qatar-funded or Partisan are labelled for context.</p>`:`<div class="tier ${canPlay?"on":""}"><i>1</i><div><b>Mac app (best)</b><p class="mute t-body">The installed terminal opens channels in compact player windows; Dock mode puts the terminal on the left and stacks players on the right; watch walls tile four.</p></div></div><div class="tier ${canClaude?"on":""}"><i>2</i><div><b>Claude desktop app</b><p class="mute t-body">"Watch in Claude" plays the stream in Claude's built-in browser beside this page (asks once).</p></div></div><div class="tier ${!canPlay&&!canClaude?"on":""}"><i>3</i><div><b>Any browser</b><p class="mute t-body">Site ↗ or YouTube ↗ opens the channel's live stream in a new tab.</p></div></div><p class="note">Why: this page runs in a security sandbox that blocks embedded video players, so playback happens in a real browser window managed by the terminal.</p>`+(canPlay?`<p>Player windows open as compact, frameless windows of ${esc(browserApp?browserApp.name:"your browser")}, sized and placed next to the terminal. The watch wall tiles up to four channels in a grid.</p><p class="note">Streams are the broadcasters' own YouTube live streams or links. Channels marked State, Qatar-funded or Partisan are labelled for context.</p>`:`<p>This web view can't embed video players, for security reasons. In the <b>Mac app</b> the terminal opens each channel in a compact player window beside it, and can tile four channels as a watch wall.</p>${desktop?.install?`<p style="margin-top:10px"><button class="btn pri" id="tvInstall">Install as Mac app</button></p>`:`<p class="note">Install from the artifact's menu in the Claude desktop app.</p>`}<p class="note">Until then, Site ↗ plays the channel on the broadcaster's site.</p>`)}
 $("tvFil").addEventListener("click",e=>{const b=e.target.closest("[data-tvl]");if(b){tvLang=b.dataset.tvl;renderTV()}});
 const shq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
 async function findBrowser(){if(browserApp!==null)return browserApp;browserApp=false;try{const p=await desktop.os.platform();isMac=p==="darwin";if(!isMac)return browserApp;for(const [name,path] of [["Google Chrome","/Applications/Google Chrome.app"],["Microsoft Edge","/Applications/Microsoft Edge.app"],["Brave Browser","/Applications/Brave Browser.app"],["Chromium","/Applications/Chromium.app"]]){const r=await desktop.childProcess.exec(`test -d ${shq(path)} && echo yes || echo no`);if(r.stdout.trim()==="yes"){browserApp={name};break}}}catch(e){}return browserApp}
@@ -5161,5 +5163,6 @@ window.MenaBriefings.start({
 }
 </script>
 
+<script src="freight.js?v=fa65b7bb" defer></script>
 </body>
 </html>

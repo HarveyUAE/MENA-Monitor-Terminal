@@ -354,6 +354,8 @@ def build(feed, now=None):
                 slim.update({k: entry[k] for k in ("source", "title", "url", "grade") if entry.get(k)})
             else:
                 slim["i"] = position
+                if "t" in slim and slim["t"] == items[position].get("t"):
+                    del slim["t"]
             timeline.append(slim)
         row["timeline"] = timeline
         events.append(row)

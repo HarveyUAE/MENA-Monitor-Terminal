@@ -90,19 +90,29 @@
   }
 
   const words = (s) => new Set(lower(s).replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 3));
-  function overlap(a, b) {
-    const A = words(a), B = words(b);
+  function overlap(A, B) {
     if (!A.size || !B.size) return 0;
     let n = 0;
     for (const w of A) if (B.has(w)) n++;
     return n / Math.min(A.size, B.size);
   }
-  const time = (event) => Math.max(0, ...(event.items || []).map((x) => Date.parse(x.t) || 0));
+
 
   /* Group events by storyline. Inside a storyline, events whose headlines share most of their words within 24 hours
      are folded into the stronger one, so the same development does not show twice. Storylines keep the order of the
      config (Gulf first), so readers find them in the same place every day; Unassigned always goes last. */
   function group(events, { storylines = STORYLINES, fold = 0.6 } = {}) {
+    // Each comparison reuses the same headline and timestamp. Merged events
+    // get new identities, so their timestamps include the folded reports.
+    const times = new Map(), tokens = new Map();
+    function time(event) {
+      if (!times.has(event)) times.set(event, Math.max(0, ...(event.items || []).map(x => Date.parse(x.t) || 0)));
+      return times.get(event);
+    }
+    function terms(title) {
+      if (!tokens.has(title)) tokens.set(title, words(title));
+      return tokens.get(title);
+    }
     const by = new Map();
     for (const raw of events) {
       const { storyline: s, reason } = explain(raw, storylines);
@@ -110,7 +120,7 @@
       if (!by.has(s.id)) by.set(s.id, { storyline: s, events: [] });
       const bucket = by.get(s.id).events;
       const title = leadOf(event).title;
-      const twin = bucket.find((other) => Math.abs(time(other) - time(event)) < 24 * 3600e3 && overlap(leadOf(other).title, title) >= fold);
+      const twin = bucket.find((other) => Math.abs(time(other) - time(event)) < 24 * 3600e3 && overlap(terms(leadOf(other).title), terms(title)) >= fold);
       if (twin) {
         const keep = severity(event) > severity(twin) ? event : twin, drop = keep === event ? twin : event;
         const merged = { ...keep, items: [...keep.items, ...drop.items], folded: (keep.folded || 0) + 1 + (drop.folded || 0) };

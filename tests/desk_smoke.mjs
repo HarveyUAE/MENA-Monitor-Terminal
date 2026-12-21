@@ -32,13 +32,13 @@ try{
     assert.ok(Math.max(...ages)-Math.min(...ages)<=3*864e5,'no stale index rows ('+dates.join(', ')+')');
     // Country risk shows each score's move since the previous assessment.
     assert.ok(await page.locator('#rankMini .rk-d').count()>=8,'country risk rows carry their change');
-    // Live TV: one click switches channel, and nothing loads from YouTube before play.
+    // Live TV: one click switches the autoplaying player.
     const chip=page.locator('#watchBroadcastCard .tv-quick [data-tv-pick][aria-pressed="false"]').first();
     await chip.waitFor();
     const pick=await chip.getAttribute('data-tv-pick');
     await chip.click();
     assert.equal(await page.evaluate(()=>window.MenaTV.state().channel),pick,'a channel chip switches the player');
-    assert.equal(await page.locator('#watchBroadcastCard iframe').count(),0,'no player before play');
+    assert.equal(await page.locator('#watchBroadcastCard :is(iframe,video)').count(),1,'one active player');
     const item=page.locator('#soWhat li').first();
     if(await item.count()){await item.locator('span').nth(1).click();assert.ok(await item.evaluate(li=>li.classList.contains('open')),'an implication opens in full on click')}
     assert.equal(await page.locator('#todayEvents:visible, #todayMk:visible, #signals:visible, #monitorWireTitle:visible, .today-questions').count(),0,'repeated panels are not shown');
