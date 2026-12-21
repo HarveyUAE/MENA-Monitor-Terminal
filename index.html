@@ -4199,7 +4199,9 @@ function renderTodayLead(){
   const leadRows=source?.distinctRows?source.distinctRows(remaining,3,{incidents:true}):remaining.slice(0,3);
   // Use the same ranked feed and incident matching as the briefing. Show a
   // shipping report only when it adds coverage beyond the other Today lists.
-  const shipping=remaining.find(row=>row.tag==="Shipping" && Date.parse(row.last)>=+now-DAY_MS &&
+  // A port mention alone can describe an unrelated court or political story.
+  const transit=/\b(?:freight|shipping|container(?:s|ship|ships)?|cargo|vessels?|tankers?|ships?|bulk carriers?|blockade|port closures?|suez canal|transit fees?)\b/i;
+  const shipping=remaining.find(row=>row.tag==="Shipping" && transit.test(row.title) && Date.parse(row.last)>=+now-DAY_MS &&
     !leadRows.some(lead=>source?.sameIncident?source.sameIncident(lead,row):lead.key===row.key));
   const freight=$("freightStory");
   freight.hidden=!shipping;

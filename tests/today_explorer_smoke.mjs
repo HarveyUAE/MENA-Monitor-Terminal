@@ -75,6 +75,19 @@ try {
   await p.click('#drX');
   await p.selectOption('#todayAsset','');
   await p.waitForSelector('#todayIdx [data-equity-chart=tasi]');
+  const freight=await p.evaluate(()=>{
+    const now=new Date().toISOString();
+    const titles=['Election results in Morocco','Cairo budget talks','Reconstruction begins in Sudan',
+      'Trial over 2020 Beirut port blast','Container freight costs rise on Asia routes'];
+    const events=titles.map((title,i)=>({key:'fixture'+i,items:['https://example.org/story-'+i],title,theatre:'gulf',last:now,tag:i>2?'Shipping':'Politics',severity:1}));
+    const original=MenaEvents.latest;
+    MenaEvents.latest=()=>events;
+    try{
+      renderTodayLead();
+      return document.querySelector('#freightStory a')?.textContent;
+    }finally{MenaEvents.latest=original;renderTodayLead()}
+  });
+  assert.equal(freight,'Container freight costs rise on Asia routes');
   await p.click('#openDives');
   assert.equal(await p.evaluate(()=>document.activeElement.id),'divePick');
   assert.equal(await p.locator('#divePick option').count(),16);
