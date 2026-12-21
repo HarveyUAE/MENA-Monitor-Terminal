@@ -10,13 +10,13 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.locator('#todayBrief').waitFor({ state: 'visible', timeout: 30000 }).catch(() => console.log('panel not visible'));
   await page.waitForTimeout(2500);
-  await page.screenshot({ path: OUT + `real-today-${name}.png`, fullPage: true });
+  await page.screenshot({ path: OUT + `real-today-${name}.jpg`, type: 'jpeg', quality: 70, fullPage: true });
   if (await page.locator('#todayBrief').isVisible()) await page.locator('#todayBrief').screenshot({ path: OUT + `real-panel-${name}.png` });
   await page.goto(BASE + '#brief', { waitUntil: 'domcontentloaded' });
   await page.locator('#bBody .bl').waitFor();
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: OUT + `real-brief-${name}.png`, fullPage: true });
-  console.log(name, await page.locator('#bBody h3').allTextContents());
+  await page.screenshot({ path: OUT + `real-brief-${name}.jpg`, type: 'jpeg', quality: 70, fullPage: true });
+  console.log(name, JSON.stringify(await page.locator('#bBody h3').allTextContents()));
   await ctx.close();
 }
 await browser.close();

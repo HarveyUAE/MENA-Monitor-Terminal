@@ -5,7 +5,7 @@ on:
     branches: [ai-daily-brief-panel]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -37,7 +37,8 @@ jobs:
           sleep 1
           SERVE_ROOT="$PWD" node tests/ai_brief_smoke.mjs http://localhost:8765/ "$RUNNER_TEMP/out" || echo "smoke failed"
           node .github/preview/shots.mjs "$RUNNER_TEMP/out"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preview-shots
-          path: ${{ runner.temp }}/out
+      - name: Publish the shots to a throwaway branch
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b preview-shots-ai-brief && git add . && git -c user.name=preview -c user.email=preview@users.noreply.github.com commit -qm "Preview shots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" preview-shots-ai-brief
