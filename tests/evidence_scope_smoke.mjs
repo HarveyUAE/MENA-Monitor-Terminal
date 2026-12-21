@@ -68,10 +68,9 @@ try {
   await page.goto(new URL("#overview",base).href);
   await page.goto(new URL("#brief",base).href);
   await page.reload();
-  await page.getByRole("heading",{name:"Desk brief for the day",exact:true}).waitFor({timeout:15000}).catch(async error=>{
-    console.log("brief view shows:",await page.locator("#bTitle").textContent(),"|",await page.locator("#bDate").textContent(),"| desk served with the day:",deskWithDay);
-    throw error;
-  });
+  // A full brief for the day stands over the reviewed-claims list.
+  await page.locator("#bTitle").filter({hasText:/^Desk brief for the day$/}).waitFor();
+  assert.equal(deskWithDay>0,true);
   console.log("Versioned brief and article-specific evidence scope passed.");
 } finally {
   await browser.close();
