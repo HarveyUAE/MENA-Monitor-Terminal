@@ -1,6 +1,126 @@
 {
- "generated": "2026-12-21T20:25:32Z",
+ "generated": "2026-12-21T20:31:03Z",
  "alerts": [
+  {
+   "key": "79b740c558",
+   "eventId": "79b740c558",
+   "title": "'This regional conflict is a dead end,' French president says in Lebanon",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "FR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T20:26:45Z",
+   "updated": "2026-12-21T20:26:45Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbUtKNGN2NWpDYUNQV0RUX2JrcnM0WFBOd1dCQ3pNNW11Mk9EYkZ0RmNsNmdFNlVLcjFsMWdhNmF5dWNvMm1TLVJ0NHNQcHIzTEwtR1dOMmRpSTJZN0FIZVAzY09OVHBjZUxzanIzZ29ObHdsY1oyQnhmUTZUNjhoWW15MDl6Q01yRVkwU2hxdldXV1VZLXBSeUJFU3NZREs0UmdYSG81Y3N6dlJUaGc?oc=5"
+  },
+  {
+   "key": "f3dcaf2777",
+   "eventId": "f3dcaf2777",
+   "title": "Security Council Sanctions Committee Concerning South Sudan Discusses Interim Report of Panel of Experts",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "SS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UN Press"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T20:25:31Z",
+   "updated": "2026-12-21T20:25:31Z",
+   "url": "https://press.un.org/en/2026/sc16553.doc.htm"
+  },
+  {
+   "key": "7c2bf33e5e",
+   "eventId": "7c2bf33e5e",
+   "title": "Iran vows to break US blockade in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T20:23:56Z",
+   "updated": "2026-12-21T20:23:56Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-vows-to-break-us-blockade-in-strait-of-hormuz/4166549"
+  },
+  {
+   "key": "af6177eb86",
+   "eventId": "af6177eb86",
+   "title": "Kuwait Amir receives written message from Bahraini King",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "KW",
+    "BH"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "News of Bahrain"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T19:39:00Z",
+   "updated": "2026-12-21T20:13:50Z",
+   "url": "https://www.arabtimesonline.com/news/kuwait-amir-receives-written-message-from-bahraini-king/"
+  },
   {
    "key": "71773cae60",
    "eventId": "71773cae60",
@@ -93,6 +213,39 @@
    "first": "2026-12-21T19:58:49Z",
    "updated": "2026-12-21T19:58:49Z",
    "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "c5a386a536",
+   "eventId": "4de3aee278",
+   "title": "France's Barrot first FM to enter Gaza since war",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "FR",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Khaleej Times"
+    ],
+    "outlets": 15,
+    "origins": 0,
+    "independentCount": 14,
+    "label": "Confirmed by 14 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T08:10:41Z",
+   "updated": "2026-12-21T19:54:12Z",
+   "url": "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
   },
   {
    "key": "f649307b5b",
@@ -368,9 +521,9 @@
    "url": "https://www.aa.com.tr/en/middle-east/6-children-among-casualties-as-houthi-attacks-hit-besieged-taiz/4166484"
   },
   {
-   "key": "9457eb8abf",
+   "key": "6efae110ee",
    "eventId": "d9adc44c58",
-   "title": "Filipino worker killed, two injured in attack on Saudi Arabia’s Jazan Port",
+   "title": "1 Filipino killed, 2 others injured in attack on Saudi's Jazan port",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -384,24 +537,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 12,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "The National"
+     "Khaleej Times",
+     "Gulf News"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 1,
-    "independentCount": 12,
-    "label": "Confirmed by 12 newsrooms"
+    "independentCount": 13,
+    "label": "Confirmed by 13 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T08:00:05Z",
+   "first": "2026-12-21T03:22:07Z",
    "updated": "2026-12-21T19:13:42Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/filipino-worker-killed-two-injured-in-attack-on-saudi-arabias-jazan-port-1.500791234"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026"
   },
   {
    "key": "182b4fe6e8",
@@ -498,36 +651,6 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n577xfhakd2c"
   },
   {
-   "key": "7f96cca10d",
-   "eventId": "7f96cca10d",
-   "title": "UN warns of Sudan war drawing in neighbouring countries as fighting intensifies",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T18:47:14Z",
-   "updated": "2026-12-21T18:47:14Z",
-   "url": "https://www.thenationalnews.com/news/2026/12/21/un-warns-of-sudan-war-drawing-in-neighbouring-countries-as-fighting-intensifies/"
-  },
-  {
    "key": "22403f059c",
    "eventId": "22403f059c",
    "title": "Oil prices choppy as market assesses Middle East attacks and supply expectations",
@@ -618,37 +741,6 @@
    "first": "2026-12-21T18:30:59Z",
    "updated": "2026-12-21T18:30:59Z",
    "url": "https://www.iraqinews.com/iraq/iraq-eyes-qatari-and-omani-gas-imports-through-first-lng-terminal/"
-  },
-  {
-   "key": "507940acc1",
-   "eventId": "507940acc1",
-   "title": "US Forces Strike Iraq, Axios Reports as Baghdad Tension Rises",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T18:26:56Z",
-   "updated": "2026-12-21T18:26:56Z",
-   "url": "https://www.kurdistan24.net/en/story/961844/us-forces-strike-iraq-axios-reports-as-baghdad-tension-rises"
   },
   {
    "key": "8ea8345f57",
@@ -746,39 +838,6 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
   },
   {
-   "key": "a77f2cbae0",
-   "eventId": "4de3aee278",
-   "title": "France's Barrot first FM to enter Gaza since war",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "FR",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Khaleej Times"
-    ],
-    "outlets": 15,
-    "origins": 0,
-    "independentCount": 14,
-    "label": "Confirmed by 14 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T07:51:43Z",
-   "updated": "2026-12-21T16:47:53Z",
-   "url": "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
-  },
-  {
    "key": "dc899bda94",
    "eventId": "dc899bda94",
    "title": "Eisenkot: We will not allow Iran to have nuclear weapon",
@@ -865,68 +924,6 @@
    "first": "2026-12-21T16:04:26Z",
    "updated": "2026-12-21T16:04:26Z",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5"
-  },
-  {
-   "key": "266ad6cd33",
-   "eventId": "266ad6cd33",
-   "title": "Sudan drone attack kills more than 40 civilians, says MSF",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "MSF",
-    "independentCount": 2,
-    "label": "Attributed to MSF, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T11:57:52Z",
-   "updated": "2026-12-21T15:48:12Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/sudan-drone-attack-kills-more-than-40-civilians-says-msf?traffic_source=rss"
-  },
-  {
-   "key": "9c2bc65331",
-   "eventId": "9c2bc65331",
-   "title": "Saudi crude oil exports hit eight-month high in October, data shows",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T15:09:08Z",
-   "updated": "2026-12-21T15:09:08Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSm1mWHF5WVVDSkJoWC0xQ2JweWM2dUlHZnF4X1dQSWdMdHg2bzQ3aXgxX0F5ck9RREt1LTVDTkx2QldnQXdSdV9aV2g4XzVxU2J5aVNRVDlYWS1zUGFlZm9fUGtNTnlnOTF0WWhFRjhSb0JRY05DYVpiYTJWTGF2NnM3Qm5rajY5elNMcC1OR2tBUThYNkQ2dnR4R3otbk5ULVYxcUVJSGgzdkdCSWFiZVVpak5odw?oc=5"
   }
  ]
 }
