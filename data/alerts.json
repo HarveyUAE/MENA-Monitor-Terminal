@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-21T09:30:46Z",
+ "generated": "2026-12-21T09:45:59Z",
  "alerts": [
+  {
+   "key": "301fa7d1bc",
+   "eventId": "301fa7d1bc",
+   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Key Facilities",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "AE",
+    "UA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Gulf News"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "independentCount": 13,
+    "label": "Confirmed by 13 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T13:57:20Z",
+   "updated": "2026-12-21T09:36:00Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
+  },
+  {
+   "key": "27215dff8c",
+   "eventId": "27215dff8c",
+   "title": "Iran Parliament approves agreement with Russia to recognize authorized economic operators",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR",
+    "RU"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T09:33:32Z",
+   "updated": "2026-12-21T09:33:32Z",
+   "url": "https://en.irna.ir/news/86355996/Iran-Parliament-approves-agreement-with-Russia-to-recognize-authorized"
+  },
   {
    "key": "5b0dd81915",
    "eventId": "5b0dd81915",
@@ -91,41 +155,6 @@
    "first": "2026-12-21T09:23:35Z",
    "updated": "2026-12-21T09:23:35Z",
    "url": "https://www.newarab.com/news/uaes-sharjah-road-accident-kills-12-police"
-  },
-  {
-   "key": "301fa7d1bc",
-   "eventId": "301fa7d1bc",
-   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Key Facilities",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR",
-    "AE",
-    "UA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Gulf News"
-    ],
-    "outlets": 14,
-    "origins": 1,
-    "independentCount": 13,
-    "label": "Confirmed by 13 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T13:57:20Z",
-   "updated": "2026-12-21T09:16:22Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
   },
   {
    "key": "4de3aee278",
@@ -444,37 +473,6 @@
    "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
   },
   {
-   "key": "6a88ddbfd5",
-   "eventId": "6a88ddbfd5",
-   "title": "Australia Accelerates Missile Production as Iran and Ukraine Wars Deplete Global Supplies",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "UA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T07:55:00Z",
-   "updated": "2026-12-21T07:55:00Z",
-   "url": "https://www.kurdistan24.net/en/story/961708/australia-accelerates-missile-production-as-iran-and-ukraine-wars-deplete-global-supplies"
-  },
-  {
    "key": "a77f2cbae0",
    "eventId": "a77f2cbae0",
    "title": "3 reported killed in Israeli airstrike on Gaza City",
@@ -634,9 +632,9 @@
    "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video"
   },
   {
-   "key": "6e162a27e6",
+   "key": "c67fcef2dd",
    "eventId": "6e162a27e6",
-   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
+   "title": "Violating tanker catches fire east of Strait of Hormuz: Iranian Army",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -657,9 +655,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-20T17:49:13Z",
+   "first": "2026-12-21T05:31:24Z",
    "updated": "2026-12-21T06:42:02Z",
-   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
+   "url": "https://en.irna.ir/news/86355674/Violating-tanker-catches-fire-east-of-Strait-of-Hormuz-Iranian"
   },
   {
    "key": "e793639c87",
