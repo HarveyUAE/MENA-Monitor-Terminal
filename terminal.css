@@ -1023,5 +1023,8 @@ details.opara:not([open]) { padding-block: 6px; }
 .today-impl #soWhat li > span:nth-child(2) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
 .today-impl #soWhat li.open > span:nth-child(2) { -webkit-line-clamp: unset; display: block; }
 .today-risk .ladder-mini { border-block-start: 0; }
+.today-impl > .assessment-date { margin: 6px var(--desk-inset) 0; }
+.today-rank.desk-panel { border: 0; }
+.today-rank > .assessment-date { margin: 0 0 6px; }
 .today-rank #rankMini .rrow:nth-child(n+9) { display: none; }
-@media (max-width: 760px) { .today-pair { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .today-pair { grid-template-columns: 1fr; } .today-impact table.impact { min-width: 40rem; } }

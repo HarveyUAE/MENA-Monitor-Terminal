@@ -587,7 +587,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=d6886056">
+<link rel="stylesheet" href="terminal.css?v=8fa59050">
 <link rel="stylesheet" href="overlays.css?v=93a7181c">
 <link rel="stylesheet" href="reading.css?v=f8cdd9f6">
 <link rel="stylesheet" href="theatre-guides.css?v=84927a5d">
@@ -721,14 +721,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="today-impact"><p class="bt-h">Impact by scenario</p><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></div>
   </section>
   <div class="today-pair">
-    <section class="card today-impl" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
+    <section class="card today-impl desk-panel" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
       <div class="today-section-head"><h2 id="todayImplTitle">What to act on</h2><a class="more" href="#brief">Daily brief</a></div>
+      <p class="assessment-date"></p>
       <ul class="list" id="soWhat"></ul>
     </section>
     <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
       <div class="today-section-head"><h2 id="todayRiskTitle">Chokepoints and country risk</h2><a class="more" href="#scorecards">All 20 countries</a></div>
       <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
-      <div class="pad today-rank"><div id="rankMini"></div></div>
+      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><div id="rankMini"></div></div>
     </section>
   </div>
   <details class="card today-desk" id="todayDesk" hidden>
