@@ -52,6 +52,12 @@ try {
       await page.locator(".mp-popup").waitFor({state:"detached"});
       await page.goto(mapRoute+"durable-2");
       await page.locator(".mp-popup .mp-reports").waitFor();
+      await page.setViewportSize({width:390,height:844});
+      await panel.locator(".mp-reports summary").click();
+      await page.locator(".mp-popup.mp-cluster").waitFor();
+      // A real click must reach the close button above the 2D/3D controls.
+      await panel.locator(".maplibregl-popup-close-button").click({timeout:4000});
+      await panel.waitFor({state:"detached"});
     }
     assert.equal(await page.locator(".activity-bars span").count(),12);
     await ring.first().waitFor({state:"detached",timeout:8000});
