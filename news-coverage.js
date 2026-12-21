@@ -98,8 +98,9 @@
       const backup = x => {
         if (!x.fallback) return "";
         const via = (feed.items || []).filter(item=>item.source === x.name+" (via Google News)").length;
+        const n = Number(x.fallback.candidates)||0;
         const status = x.fallback.status === "ok"
-          ? (Number(x.fallback.candidates)||0)+" candidates" : statusLabel(x.fallback);
+          ? n+(n === 1 ? " candidate" : " candidates") : statusLabel(x.fallback);
         return "Backup · "+status+" · "+via+" on wire via Google News";
       };
       const hits = rows.filter(x=>[x.name,x.status,statusLabel(x),x.error,backup(x)].join(" ").toLowerCase().includes(match));
@@ -111,7 +112,7 @@
       body.innerHTML = `<div class="cov-total"><strong>${esc(summary)}</strong><span>Full check · ${stamp(checked)} GST</span></div>
         ${fast?.attempted ? `<p>Fast feed · ${esc(fast.reachable)} of ${esc(fast.attempted)} reached · ${stamp(edge.checked)} GST${Number.isInteger(fast.contributingFeeds) ? ` · ${fast.contributingFeeds} contributing · ${Number(fast.omitted)||0} omitted by the display limit` : ""}</p>
           ${(fast.failures||[]).map(x=>`<p>${esc(x.displayName||x.source)} · ${esc(x.reason)}</p>`).join("")}` : ""}
-        ${s?.standby ? `<p>${Number(s.standby)} backup feeds on standby while their publishers are reachable. These feeds are excluded from the total.</p>` : ""}
+        ${s?.standby ? `<p>Backup feeds on standby · ${Number(s.standby)}. The total excludes standby feeds.</p>` : ""}
         <p>${rows.filter(x=>x.candidates>0 && ok(x)).length} feeds had candidates before final selection. Filtered feeds had no qualifying items. A publisher can supply several feeds. Exclusions appear where recorded.</p>
         ${!hits.length ? "<p>No matching feed records.</p>" : `<div class="cov-table cov-feeds"><table><thead><tr><th>Feed</th><th>Status</th><th>Candidates</th><th>Excluded entries</th><th>Last success · GST</th></tr></thead>
         <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}${x.fallback ? `<div class="cov-backup">${esc(backup(x))}</div>` : ""}</th>

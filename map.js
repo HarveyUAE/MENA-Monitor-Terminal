@@ -724,19 +724,24 @@
       const cluster = map.queryRenderedFeatures(e.point, {layers:["wire-clusters"]})[0];
       if (cluster && !hits.some(h => !COUNTRY_LAYERS.includes(h.layer.id))) { openCluster(cluster); return; }
       const f = hits.find(h => !COUNTRY_LAYERS.includes(h.layer.id) && h.layer.id !== "gps") || hits[0];
-      if (f) showPopup(f, e.lngLat);
+      if (f) {
+        const nearby = ["chokepoints", "energy", "bases", "nuclear"].includes(f.layer.id) ? cluster : null;
+        showPopup(f, e.lngLat, {nearby});
+      }
     });
     map.on("moveend", saveHash);
     // A drag or wheel zoom by the user stops automatic re-fitting when the container resizes.
     for (const ev of ["dragstart", "zoomstart", "rotatestart", "pitchstart"]) map.on(ev, e => { if (e.originalEvent) userMoved = true; });
   }
   // Clusters: zoom in while that still separates the stories, otherwise list the stories in a popup.
-  async function openCluster(cluster) {
+  async function openCluster(cluster, {listOnly = false} = {}) {
     const src = map.getSource("wire"), id = cluster.properties.cluster_id;
-    let z = Infinity;
-    try { z = await src.getClusterExpansionZoom(id); } catch {}
-    if (!isActive() || map?.getSource("wire") !== src) return;
-    if (map.getZoom() < 6 && z <= 7) { map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3, duration:durationFor(420)}); return; }
+    if (!listOnly) {
+      let z = Infinity;
+      try { z = await src.getClusterExpansionZoom(id); } catch {}
+      if (!isActive() || map?.getSource("wire") !== src) return;
+      if (map.getZoom() < 6 && z <= 7) { map.easeTo({center:cluster.geometry.coordinates, zoom:z + 0.3, duration:durationFor(420)}); return; }
+    }
     const total = cluster.properties.point_count;
     let leaves = [];
     try { leaves = await src.getClusterLeaves(id, total, 0); } catch {}
@@ -896,6 +901,17 @@
     const item = itemById(f.properties.id);
     const label = COUNTRY_LAYERS.includes(f.layer.id) ? f.properties.name : f.properties.title || f.properties.name || item?.title;
     const shown = openPopup(f.geometry.type === "Point" ? f.geometry.coordinates : at, popupHtml(f), label, opts);
+    if (opts.nearby) {
+      // A static pin can cover a numbered dot. Use the exact cluster hit
+      // here, independent of the three latest stories for the wider theatre.
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn sm pri mp-back";
+      button.textContent = `View ${opts.nearby.properties.point_count} nearby stories`;
+      button.addEventListener("click", () => openCluster(opts.nearby, {listOnly:true}));
+      shown.getElement().classList.add("mp-cluster");
+      shown.getElement().querySelector("b").after(button);
+    }
     const reports = shown.getElement().querySelector(".mp-reports");
     // The compact and cluster layouts provide a bounded, scrollable panel.
     reports?.addEventListener("toggle", () => shown.getElement().classList.toggle("mp-cluster", reports.open));

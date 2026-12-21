@@ -14,7 +14,8 @@ try {
     const feed = JSON.parse(fixtureText("feed.json"));
     const items = [["ar","ارتفاع أسعار النفط في إيران"],["fa","تجارت دریایی در ایران"],["fr","Les négociations en Iran"],["tr","İran'da diplomasi"]]
       .map(([lang,title])=>({lang,title,source:"Publisher "+lang,place:"Iran",t:NEWS_FIXTURE_NOW.toISOString(),url:"https://example.com/"+lang}));
-    feed.health = {...feed.health, blocked:{name:"Test publisher", status:"failed", error:"HTTPError 403",
+    feed.sources = {...feed.sources,standby:1};
+    feed.health = {...feed.health, standby:{name:"Idle backup",standby:true}, blocked:{name:"Test publisher", status:"failed", error:"HTTPError 403",
       fallback:{status:"ok",candidates:5}}};
     feed.regional = {
       items:[...items, {...items[0],url:"javascript:alert(1)"}, {...items[0],t:"2020-01-01"}, {...items[0],t:"2030-01-01"}],
@@ -49,6 +50,8 @@ try {
     await page.click('[data-coverage="sources"]');
     await checkDialog();
     await page.fill("#coverageQuery","backup");
+    assert.match(await page.innerText("#coverageBody"),/Backup feeds on standby · 1/);
+    assert.doesNotMatch(await page.innerText("#coverageBody"),/Idle backup/);
     assert.match(await page.innerText("#coverageBody"),/Backup · 5 candidates · 0 on wire via Google News/);
     assert.match(await page.innerText("#coverageBody"),/HTTP 403/);
     await page.fill("#coverageQuery","absent publisher 101");

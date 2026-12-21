@@ -17,11 +17,14 @@ try {
       const rows=Array.from({length:count},(_,i)=>({id:'test-'+i,pt,title:'Regional shipping report '+(i+1)+' about disruptions to trade across the Red Sea and the Gulf of Aden',source:'Test outlet',time:Date.now()-i*60000,layer:'w-shipping',tag:'Shipping',theatre:'redsea',url:'https://example.org/'+i}));
       data.wire.push(...rows);
       const src=map.getSource('wire');
-      src.getClusterExpansionZoom=async()=>9;
+      const overlap=count===6;
+      src.getClusterExpansionZoom=async()=>overlap?5:9;
       // A duplicate leaf must not duplicate a story in the popup.
       src.getClusterLeaves=async(id,limit)=>[...rows.slice(0,limit),rows[0]].map(({id})=>({properties:{id}}));
       map.queryRenderedFeatures=(_,options)=>options?.layers?.includes('wire-clusters')
-        ? [{geometry:{coordinates:pt},properties:{cluster_id:1,point_count:count}}] : [];
+        ? [{geometry:{coordinates:pt},properties:{cluster_id:1,point_count:count}}]
+        : overlap ? [{geometry:{type:'Point',coordinates:pt},layer:{id:'chokepoints'},
+            properties:{title:'Strait of Hormuz',link:'hormuz'}}] : [];
     };`);
   await p.route(/\/map\.js(\?|$)/,r=>r.fulfill({body:code,contentType:'application/javascript'}));
   await p.route('https://basemaps.cartocdn.com/**',r=>r.fulfill({json:{version:8,sources:{},layers:[]},headers:{'access-control-allow-origin':'*'}}));
@@ -29,9 +32,14 @@ try {
   await p.waitForSelector('#mapCanvas.map-ready');
   await p.locator('#mapCanvas').evaluate(e=>e.scrollIntoView({block:'center'}));
   await p.waitForFunction(()=>window.testCluster);
-  for(const count of [3,15]){
+  for(const count of [3,6,15]){
    await p.evaluate(n=>window.testCluster(n),count);
    await p.locator('#mapCanvas canvas.maplibregl-canvas').click();
+   if(count===6){
+    const pin=p.getByRole('dialog',{name:'Strait of Hormuz'});
+    await pin.locator('a[href="#theatres/hormuz"]').waitFor({state:'attached'});
+    await pin.getByRole('button',{name:'View 6 nearby stories'}).click();
+   }
    const list=p.locator('.mp-leaves'),last=list.locator('button').last();
    await last.waitFor({state:'attached'});
    assert.equal(await list.locator('button').count(),count);
