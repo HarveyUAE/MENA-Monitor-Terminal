@@ -10,6 +10,7 @@ on:
       - scripts/news_evidence.py
       - scripts/story_summaries.py
       - scripts/story_notes.py
+      - scripts/brief_fallback.py
       - scripts/news_index.py
       - data/impact-rules.json
       - data/primary-records.json
@@ -79,6 +80,12 @@ jobs:
           fi
           # Apply editorial holds even if the analysis branch is unavailable.
           python scripts/sync_desk.py "$candidate"
+      - name: Fill a missing daily brief with the open-model draft
+        # Only from 09:00 Dubai, only for a day with no desk brief; the desk's own edition replaces it if it arrives.
+        continue-on-error: true
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/brief_fallback.py
       - name: Review regional levels and country scores when due
         id: risk
         timeout-minutes: 9

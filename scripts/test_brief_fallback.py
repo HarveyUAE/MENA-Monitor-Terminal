@@ -1,0 +1,43 @@
+from datetime import datetime, timezone
+
+import brief_fallback as bf
+
+NOW = datetime(2026, 12, 21, 6, 0, tzinfo=timezone.utc)      # 10:00 Dubai
+
+
+def desk(*dates):
+    return {"cols": {"briefs": [[d, {"date": d, "title": "Desk brief"}] for d in dates]}}
+
+
+def ai(date="2026-12-21", model="google/gemini-flash-latest", made="2026-12-21T02:00:00Z", **brief):
+    return {"version": 2, "model": model, "generatedAt": made,
+            "brief": {"date": date, "title": "Daily brief", "bottomLine": "Point.", "sections": [], **brief}}
+
+
+def test_fills_a_missing_day_with_the_model_brief():
+    d = desk("2026-12-19", "2026-12-18")
+    assert bf.fill(d, ai(), NOW) == "2026-12-21"
+    day, edition = d["cols"]["briefs"][0]
+    assert day == "2026-12-21" and edition["aiModel"].startswith("google/")
+    assert edition["title"] == "Daily brief (automated draft)" and "did not arrive" in edition["automatedNote"]
+    assert [r[0] for r in d["cols"]["briefs"]] == ["2026-12-21", "2026-12-19", "2026-12-18"]
+    assert bf.fill(d, ai(), NOW) is None                      # once only
+
+
+def test_never_replaces_a_desk_brief():
+    d = desk("2026-12-21")
+    assert bf.fill(d, ai(), NOW) is None
+    assert d["cols"]["briefs"][0][1]["title"] == "Desk brief"
+
+
+def test_waits_until_nine_dubai():
+    assert bf.fill(desk(), ai(), datetime(2026, 12, 21, 4, 30, tzinfo=timezone.utc)) is None
+
+
+def test_rejects_wrong_day_stale_source_only_or_held():
+    assert bf.fill(desk(), ai(date="2026-12-20"), NOW) is None
+    assert bf.fill(desk(), ai(made="2026-12-20T06:00:00Z"), NOW) is None
+    assert bf.fill(desk(), ai(model=""), NOW) is None
+    held = lambda value, holds: "https://held.example/a" in str(value)
+    draft = ai(sources=[{"t": "x", "url": "https://held.example/a"}])
+    assert bf.fill(desk(), draft, NOW, frozenset({"https://held.example/a"}), held) is None
