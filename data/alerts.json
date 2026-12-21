@@ -1,6 +1,107 @@
 {
- "generated": "2026-12-21T11:45:46Z",
+ "generated": "2026-12-21T11:54:44Z",
  "alerts": [
+  {
+   "key": "5e03420707",
+   "eventId": "f44a5b4198",
+   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T23:44:57Z",
+   "updated": "2026-12-21T11:50:30Z",
+   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
+  },
+  {
+   "key": "f9612702a6",
+   "eventId": "f9612702a6",
+   "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Gaza civil defence",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T11:24:10Z",
+   "updated": "2026-12-21T11:46:27Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5"
+  },
+  {
+   "key": "cb42327c53",
+   "eventId": "cb42327c53",
+   "title": "Eisenkot and Egypt's Sissi discuss Gaza and regional stability in phone call",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "PS",
+    "IL",
+    "AE",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz",
+     "Reuters"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T10:10:07Z",
+   "updated": "2026-12-21T11:46:27Z",
+   "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000"
+  },
   {
    "key": "4c096c8ec7",
    "eventId": "4c096c8ec7",
@@ -97,6 +198,36 @@
    "url": "https://www.newarab.com/news/israeli-blockade-and-bitter-cold-kill-fourth-baby-gaza"
   },
   {
+   "key": "a4ce2f3e22",
+   "eventId": "a4ce2f3e22",
+   "title": "Iran’s push for expanded shipment attacks faces fresh limits",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T11:25:00Z",
+   "updated": "2026-12-21T11:25:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamxfcHR1c1Y4WUoycFc5MlpINDFwOTFidVR6NjdPRURWUzN5ZFV0TVFWeXZ2LV9McUFKeklQN0xKZE8tZmlTZV82SHlKRWhULVQxNlBDUF80NkpFMm9IRklwT1pVSk1sUjNUOVhsUGVVQmlMZWJzUWVOaVg0YnozMU1xOUlhZWs4MWp2U3pJTkVIMTZtUENzd2c3LW1BSmxjMUM5OG5iQ0lhMFXSAbABQVVfeXFMT0U2QlVMZHVlZ043Nm5uZWg4WkpoVGlkaHQ2ZF9TOVpHcXAwUlhLeWl3T3ZEMEc5QUtYSGdodUlTMHBWVTk2SUFaN2paUWpQYXkwTGQydTF0Xy1HenplbGUzYnluc05zZGtZRTlJTGExT3d3WUREZVdKMldfZUdmWW9fWTFjQV84WTRIWHhzUDBhTEdYU20ycmR4UFNfUGpJRWNGNFQtb0Qxem9RaTBsX3Q?oc=5"
+  },
+  {
    "key": "256f78e08d",
    "eventId": "256f78e08d",
    "title": "Russia invokes freedom of navigation as Black Sea attacks escalate",
@@ -125,38 +256,6 @@
    "first": "2026-12-21T11:24:29Z",
    "updated": "2026-12-21T11:24:29Z",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdFZQSmQ2STY4RDFxN3NpZ2dMZnNrdVNraHJhYy1qZTdQVTRvNUhfbWs0OURIaWd5RFJCdkgxU0tHSS1RZWtfanJsdkhWaXZvdmRreTFGYWV2TVlKRWNFcFZ6WmpmMHV4TUo0blNuUXJzYkFDUFJIQnpsT3pieTc4SVRPS2IwU1NQRHlrODZoUEtkS3Z5ODgwaWRNa0Q0ZDJhVnhNUFNn?oc=5"
-  },
-  {
-   "key": "f9612702a6",
-   "eventId": "f9612702a6",
-   "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Gaza civil defence",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T11:24:10Z",
-   "updated": "2026-12-21T11:24:10Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5"
   },
   {
    "key": "8d009496d4",
@@ -188,39 +287,6 @@
    "url": "https://iranwire.com/en/news/161866-iran-airs-images-of-irgc-mine-laying-as-us-naval-blockade-continues/"
   },
   {
-   "key": "3833043caa",
-   "eventId": "cb42327c53",
-   "title": "Eisenkot and Egypt's Sissi discuss Gaza and regional stability in phone call",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T10:22:45Z",
-   "updated": "2026-12-21T11:04:43Z",
-   "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000"
-  },
-  {
    "key": "7ce7def277",
    "eventId": "301fa7d1bc",
    "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
@@ -231,7 +297,7 @@
     "YE",
     "IR",
     "AE",
-    "US"
+    "UA"
    ],
    "severity": 4,
    "evidence": {
@@ -539,39 +605,6 @@
    "first": "2026-12-21T08:35:52Z",
    "updated": "2026-12-21T08:35:52Z",
    "url": "https://en.irna.ir/news/86355937/Baqaei-UAE-faces-greater-international-responsibility-over-admission"
-  },
-  {
-   "key": "5e03420707",
-   "eventId": "f44a5b4198",
-   "title": "UKMTO reports projectile strike on bulk carrier in Strait of Hormuz, fire breaks out",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The Jerusalem Post"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-20T23:44:57Z",
-   "updated": "2026-12-21T07:58:24Z",
-   "url": "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
   },
   {
    "key": "dfeebc62dd",
@@ -903,37 +936,6 @@
    "first": "2026-12-21T02:30:02Z",
    "updated": "2026-12-21T02:30:02Z",
    "url": "https://www.iranintl.com/en/202612212278"
-  },
-  {
-   "key": "3ee5532828",
-   "eventId": "3ee5532828",
-   "title": "Saudi-led coalition releases video of Houthi missile interceptions",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T02:25:07Z",
-   "updated": "2026-12-21T02:25:07Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/saudi-led-coalition-releases-video-of-houthi-missile-interceptions?traffic_source=rss"
   }
  ]
 }
