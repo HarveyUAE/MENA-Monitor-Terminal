@@ -34,6 +34,8 @@ try {
     await page.goto(new URL("#ask", base).href);
     await page.locator("#ago").waitFor({state:"visible"});
     await page.waitForFunction(() => document.querySelector("#ago").textContent.includes("Ask"));
+    await page.waitForFunction(()=>buildRefs("Hormuz").some(x=>x?.k==="Terminal forecast") &&
+      buildRefs("Hormuz").some(x=>x?.k==="Country assessment"));
     await page.locator("#ago").click();
     await page.waitForFunction(() => document.querySelector("#aout").textContent.includes("test answer"));
     const label = siteKey ? "with a site key" : "without a site key";
@@ -42,6 +44,14 @@ try {
     assert.equal(body.mode, "ask", `${label}: structured mode`);
     assert.ok(typeof body.question === "string" && /Hormuz/.test(body.question), `${label}: the question is sent on its own`);
     assert.ok(typeof body.context === "string" && body.context.includes("SOURCE RECORDS"), `${label}: desk context is sent as data`);
+    const records=body.context.split("\n").slice(1).map((line,i)=>{
+      assert.ok(line.startsWith("["+(i+1)+"] "));
+      return JSON.parse(line.slice(line.indexOf(" ")+1));
+    });
+    const forecast=records.find(x=>x.k==="Terminal forecast");
+    assert.ok(forecast.horizon && forecast.confidence && forecast.at && forecast.method && forecast.u.includes("#scenarios"));
+    assert.ok(records.some(x=>x.k==="Country assessment" && x.at && x.u.includes("#scorecards")));
+    assert.ok(records.some(x=>x.k==="Market observation" && x.at && x.s && x.unit));
     assert.ok(!("prompt" in body) && !("system" in body) && !("messages" in body), `${label}: no client-written prompt`);
     assert.ok(!JSON.stringify(body).includes("You are a senior MENA geopolitics"), `${label}: instructions stay on the server`);
     if (siteKey) {
