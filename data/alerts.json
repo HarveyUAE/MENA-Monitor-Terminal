@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T02:15:42Z",
+ "generated": "2026-12-21T02:30:52Z",
  "alerts": [
   {
    "key": "42ff7908ee",
@@ -154,37 +154,37 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/hezbollah-chief-naim-qassem-says-10000-killed-by-israel?traffic_source=rss"
   },
   {
-   "key": "3def6d3dff",
-   "eventId": "3def6d3dff",
-   "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
+   "key": "af9726b513",
+   "eventId": "af9726b513",
+   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE"
+    "YE",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
+    "status": "confirmed",
+    "newsrooms": 12,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Arab News"
+     "Gulf News",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 2,
+    "outlets": 12,
     "origins": 1,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 2,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 12,
+    "label": "Confirmed by 12 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T23:01:14Z",
+   "first": "2026-12-20T06:58:42Z",
    "updated": "2026-12-20T23:38:47Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPYUlnRTQ5YXRuazZYOXZZbTJTMVlSTjBDc3Z3X1RsdE1GUEpLaGJfNWY5NlhmUkZ2VG5mbDF0d1JsSkszaXpRLXlSRVQxQnlVR0xUNFZ0c3FkY2FXbTFrVzBIUHY0d2k2Zm1jLXBoRzJ5RGpHVTFnLXpnaUxnYWlvTkZPUEM2aHhjMlhqbVU0SXM2bi1PMjhPd1FaXzM4ZjRONTd3N0hMSmlfMUdIVTFIR25QRkF3b1hJWDBKaE4zRWtjLXM?oc=5"
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "2fcc6619a5",
@@ -275,38 +275,6 @@
    "first": "2026-12-20T20:02:12Z",
    "updated": "2026-12-20T20:02:12Z",
    "url": "https://yemenonline.info/middle-east/14921"
-  },
-  {
-   "key": "af9726b513",
-   "eventId": "af9726b513",
-   "title": "Saudi Arabia reports Houthi drone attack on Jeddah gas company",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T06:58:42Z",
-   "updated": "2026-12-20T19:35:46Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-reports-houthi-drone-attack-on-jeddah-gas-company-1.500790256"
   },
   {
    "key": "fc4b1692b7",
@@ -678,35 +646,34 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
   },
   {
-   "key": "bc8bf07a59",
+   "key": "301fa7d1bc",
    "eventId": "2701768962",
    "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "IR"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arabian Business",
-     "Saudi Gazette"
+     "Saudi Gazette",
+     "The Defense Post"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T08:34:11Z",
+   "first": "2026-12-20T13:57:20Z",
    "updated": "2026-12-20T14:28:02Z",
    "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
   },
@@ -928,6 +895,37 @@
    "first": "2026-12-20T08:39:48Z",
    "updated": "2026-12-20T08:39:48Z",
    "url": "https://www.newarab.com/news/saudi-houthis-trade-strikes-israeli-forces-kill-11-gaza"
+  },
+  {
+   "key": "5d6ecfa4a6",
+   "eventId": "5d6ecfa4a6",
+   "title": "Saudi air defenses intercept Houthi missile and drone launched toward Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T08:23:54Z",
+   "updated": "2026-12-20T08:23:54Z",
+   "url": "https://saudigazette.com.sa/article/667094/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-and-drone-launched-toward-riyadh"
   }
  ]
 }
