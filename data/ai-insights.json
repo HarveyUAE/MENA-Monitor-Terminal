@@ -1,52 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T07:50:58Z",
- "expiresAt": "2026-12-21T10:50:58Z",
+ "generatedAt": "2026-12-21T09:45:20Z",
+ "expiresAt": "2026-12-21T12:45:20Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf and Red Sea Security Risks Grow Amid Multi-Front Strikes",
+   "headline": "Diplomatic moves on Gaza and US ties amid regional tensions",
    "what": {
-    "text": "Asharq Al-Awsat reported a coalition vowed to respond to a Houthi attack on Jazan Port, while OilPrice reported drones hit two oil tankers off Iraq.",
+    "text": "The National reports French FM Barrot entered Gaza, saying the blockade was lifted, while Asharq Al-Awsat reports a new Israeli leader is traveling to Florida for talks with Donald Trump.",
     "refs": [
-     0,
-     1
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If coalition forces conduct retaliatory operations while attacks off Iraq intensify, regional security postures could face simultaneous strain across multiple maritime theaters.",
+    "text": "If high-level US talks occur, bilateral policy coordination could shift, potentially affecting regional humanitarian access alongside Israeli military service extensions reported by The Defense Post.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Official announcements or operational releases from coalition military commands regarding response actions would test whether armed retaliations materialize.",
+    "text": "Official readouts from the Florida meeting or verified changes in Gaza border crossings could test whether humanitarian and diplomatic shifts occur.",
     "refs": [
-     1
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Crude Climbs as Strait of Hormuz Vessel Incidents Intensify",
+   "headline": "Gulf equities and oil react to maritime attacks and supply concerns",
    "what": {
-    "text": "Bloomberg reported oil climbed as Iran stepped up tanker attacks, while Kurdistan24 reported two vessels were struck by unknown projectiles in the Strait of Hormuz.",
+    "text": "Zawya reports most Gulf markets retreated on Houthi attacks and maritime risks, while Al Jazeera reports two more ships were attacked in the Strait of Hormuz.",
     "refs": [
-     2,
+     0,
      4
     ]
    },
    "why": {
-    "text": "If projectile strikes and tanker seizures continue, commercial maritime insurance premiums and crude freight rates could rise conditionally on elevated transit risks.",
+    "text": "If attacks on maritime lanes persist, heightened shipping risks could disrupt regional trade flows and sustain supply concerns that Anadolu Agency reports pushed oil prices higher.",
     "refs": [
-     2,
-     4
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Shipping incident notices or formal statements from Iranian authorities defining maritime measures would indicate further disruption to Strait of Hormuz flows.",
+    "text": "Subsequent shipping incident reports in Hormuz or fresh market releases on Gulf equities would show the extent of ongoing maritime and market disruptions.",
     "refs": [
-     3,
+     0,
      4
     ]
    }
@@ -54,34 +55,40 @@
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
-   "title": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-21T07:30:00Z"
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRWtRY2V5c0JERFdPSW8tQlE5WjFXanhmUFUxcEJSb0VHWFlfMFZ0RE51TE1pT285MS1ZXzl5U2lGTXBUVC1yYWgzbENLSl9kMkRZSkxpR1J5amZkWU9CVVd3ZFdBaWhUaDdxaGxQVENIb28tbEE0TkNHa3lBY1F5NlUxbTk1STd3VlNxUG95bHFiOHROUHJlbTVOdDZKNl93aW5JbmM1dWR1Rjdma3N5U1JIOGxxY3ZzQVlTbmdfTkJZWGgw?oc=5",
+   "title": "Mideast Stocks: Most Gulf markets retreat on Houthi attacks and maritime risks",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-21T09:24:00Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5355095",
-   "title": "Coalition Vows Response to Houthis Attack on Jazan Port",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMFRiVFVJMUZ2Wm1xRXZ1NUR5NG14M0RuU2JfWGl1RjNSWkxxUHNkQjFmWUFhUVZhZ0FGdEM0ZWhjdmpNcHZJVnp3dG9KUXNxTjhGTGFFTzY2ajNPemxhQVdiMFpYZUx2RGd2VDhPYVFUcWxfaDczLVd6R2VuZFNXZTRheXhNR28?oc=5",
+   "title": "Israel Moves to Extend Compulsory Military Service to Three Years",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-21T09:22:37Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5355123",
+   "title": "New Israeli Leader Heads to Florida to Rebuild US Support at High-Stakes Meeting with Trump",
    "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-21T07:16:17Z"
+   "publishedAt": "2026-12-21T08:51:30Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video",
-   "title": "Oil Climbs as Iran Steps Up Tanker Attacks in Mideast",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-21T06:56:22Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/21/french-fm-enters-gaza-netanyahus-blockade-has-been-lifted/",
+   "title": "French FM enters Gaza: Netanyahu’s blockade 'has been lifted'",
+   "publisher": "The National",
+   "publishedAt": "2026-12-21T08:50:18Z"
   },
   {
-   "url": "https://en.irna.ir/news/86355681/Iran-s-measures-in-Strait-of-Hormuz-part-of-national-security",
-   "title": "Iran’s measures in Strait of Hormuz part of national security: Deputy FM",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-21T06:10:30Z"
+   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss",
+   "title": "Two more ships attacked in Hormuz as Iran remains defiant",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-21T08:37:50Z"
   },
   {
-   "url": "https://www.kurdistan24.net/en/story/961656/two-vessels-struck-by-unknown-projectiles-in-strait-of-hormuz-fires-reported",
-   "title": "Two Vessels Struck by Unknown Projectiles in Strait of Hormuz, Fires Reported",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-21T05:24:00Z"
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNS3ZCQ1liSFZBOVNmMUJubmc2dl9uVkEtSHR1TVZaallUZWZWZExRNks0NVZxT2JRZnlLdlRPVWJFZjZIOU1WMFhmR3RUaDFfODVzcjdwaTdSVEpVM3Y2UDhWU2VQb3RXTTdqM3h6dlAybGxuMTVFaFlPSnY1UUpNbUdfZ0tzMGRvbUF4bEtmTFdtVnJlZEJFbUlTTFFUTWVLSDkzTnpvNA?oc=5",
+   "title": "Oil prices rise as Middle East tensions revive supply concerns",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-21T08:28:56Z"
   }
  ]
 }
