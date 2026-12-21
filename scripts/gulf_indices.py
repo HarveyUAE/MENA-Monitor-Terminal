@@ -81,8 +81,15 @@ def fetch_chart(symbol):
     return None
 
 
-def daily_closes(payload, symbol, currency, offset):
-    """[(local date, close)] from a Yahoo chart payload, oldest first, or [] if it does not validate."""
+CLOSED_AFTER = 16   # local hour after which a session dated today counts as closed when Yahoo gives no hours
+
+
+def daily_closes(payload, symbol, currency, offset, now=None):
+    """[(local date, close)] for finished sessions, oldest first, or [] if the payload does not validate.
+
+    Yahoo's daily series includes the session still trading, priced intraday. That bar is left out until the
+    session has ended (by Yahoo's own trading-period end, or after 16:00 local when it gives none)."""
+    now = now or datetime.now(timezone.utc)
     try:
         chart = payload["chart"]["result"][0]
         meta = chart["meta"]
@@ -92,10 +99,17 @@ def daily_closes(payload, symbol, currency, offset):
     except (KeyError, IndexError, TypeError):
         return []
     zone = timezone(timedelta(hours=offset))
+    today = now.astimezone(zone).date().isoformat()
+    regular = ((meta.get("currentTradingPeriod") or {}).get("regular") or {}) if isinstance(meta, dict) else {}
+    end = regular.get("end") if isinstance(regular.get("end"), (int, float)) else None
+    session_open = now.timestamp() < end if end else now.astimezone(zone).hour < CLOSED_AFTER
     out = {}
     for stamp, close in zip(stamps, closes):
         if type(close) in (int, float) and math.isfinite(close) and close > 0:
-            out[datetime.fromtimestamp(stamp, zone).date().isoformat()] = round(close, 2)
+            day = datetime.fromtimestamp(stamp, zone).date().isoformat()
+            if day == today and session_open:
+                continue
+            out[day] = round(close, 2)
     return sorted(out.items())
 
 
@@ -137,7 +151,7 @@ def update_indices(desk, now, fetch=fetch_chart):
         result = None
         for symbol in symbols:
             payload = fetch(symbol)
-            closes = daily_closes(payload, symbol, currency, offset) if payload else []
+            closes = daily_closes(payload, symbol, currency, offset, now) if payload else []
             if closes:
                 result = symbol, closes
                 break
@@ -145,8 +159,11 @@ def update_indices(desk, now, fetch=fetch_chart):
             skipped.append(f"{row['id']}: no valid quote")
             continue
         symbol, closes = result
+        print(f"  {row['id']} {symbol}: last sessions {closes[-3:]}")
         day, close = closes[-1]
-        if day <= (row.get("date") or ""):
+        published = row.get("date") or ""
+        # A later session replaces the published one; the same session is corrected if its close changed.
+        if day < published or (day == published and close == row.get("value")):
             continue
         if abs(close / row["value"] - 1) > MAX_MOVE:
             skipped.append(f"{row['id']}: {symbol} close {close} is too far from published {row['value']}")

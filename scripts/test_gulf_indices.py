@@ -15,8 +15,11 @@ def desk():
     }}
 
 
-def chart(symbol, currency, points):
-    return {"chart": {"result": [{"meta": {"symbol": symbol, "currency": currency},
+def chart(symbol, currency, points, end=None):
+    meta = {"symbol": symbol, "currency": currency}
+    if end:
+        meta["currentTradingPeriod"] = {"regular": {"start": end - 5 * 3600, "end": end}}
+    return {"chart": {"result": [{"meta": meta,
                                   "timestamp": [int(datetime.fromisoformat(d + "T12:00:00+00:00").timestamp()) for d, _ in points],
                                   "indicators": {"quote": [{"close": [v for _, v in points]}]}}]}}
 
@@ -52,3 +55,27 @@ def test_older_session_is_not_applied():
     payloads = {"DFMGI.AE": chart("DFMGI.AE", "AED", [("2026-12-17", 6864.24), ("2026-12-18", 6863.3)])}
     changed, _ = df.update_indices(d, NOW, fetch=payloads.get)
     assert not changed
+
+
+def test_session_still_trading_is_left_out_then_corrected_after_the_close():
+    d = desk()
+    morning = datetime(2026, 12, 21, 6, 30, tzinfo=timezone.utc)          # 10:30 Dubai, DFM open
+    close_at = int(datetime(2026, 12, 21, 11, 0, tzinfo=timezone.utc).timestamp())
+    payload = chart("DFMGI.AE", "AED", [("2026-12-19", 6880.0), ("2026-12-21", 6950.0)], end=close_at)
+    changed, _ = df.update_indices(d, morning, fetch={"DFMGI.AE": payload}.get)
+    dfm = d["cols"]["markets"][0][1]["indices"][0]
+    assert changed and dfm["date"] == "2026-12-19" and dfm["value"] == 6880.0     # today's intraday bar skipped
+    evening = datetime(2026, 12, 21, 12, 30, tzinfo=timezone.utc)
+    changed, _ = df.update_indices(d, evening, fetch={"DFMGI.AE": payload}.get)
+    assert changed and dfm["date"] == "2026-12-21" and dfm["value"] == 6950.0
+    assert dfm["chg1d"] == round((6950 / 6880 - 1) * 100, 2)
+
+
+def test_same_session_published_intraday_is_corrected_to_the_close():
+    d = desk()
+    dfm = d["cols"]["markets"][0][1]["indices"][0]
+    dfm.update(value=6863.79, date="2026-12-21")
+    later = datetime(2026, 12, 21, 13, 0, tzinfo=timezone.utc)
+    payload = chart("DFMGI.AE", "AED", [("2026-12-18", 6863.3), ("2026-12-21", 6900.0)])
+    changed, _ = df.update_indices(d, later, fetch={"DFMGI.AE": payload}.get)
+    assert changed and dfm["value"] == 6900.0 and dfm["date"] == "2026-12-21"
