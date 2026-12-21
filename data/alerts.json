@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T05:59:31Z",
+ "generated": "2026-12-21T06:01:08Z",
  "alerts": [
   {
    "key": "7a2fbed59f",
@@ -369,37 +369,6 @@
    "first": "2026-12-21T04:22:00Z",
    "updated": "2026-12-21T04:22:00Z",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQN3hHLXlla3lWbEtUdFpfUlNFc3NqNlE2UkROMlQwM0RQbG9aaGVEZVJyVE1leHFGWkZQLS1YeWZrVDlhMWtXdXVWR3FfSHJ0dWM0ZkhPcDFIcGgzaWt5MnZ0Q0psdGpfSGlsdHp0VVNRRG56QW9fNkZSd29VM0l0QjNHLU1nRFZYUnFKMnlwR04zZ2U4V2VILU56QVJkeURyYXRHbm5Tdw?oc=5"
-  },
-  {
-   "key": "d87c98dd42",
-   "eventId": "d87c98dd42",
-   "title": "UAE investors eye AI, gold and global stocks as 2027 opportunities widen",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "AE",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T04:00:00Z",
-   "updated": "2026-12-21T04:00:00Z",
-   "url": "https://www.khaleejtimes.com/business/uae-investors-eye-ai-gold-and-global-stocks-as-2027-opportunities-widen"
   },
   {
    "key": "3efc2180b2",
@@ -830,36 +799,34 @@
    "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
   },
   {
-   "key": "b45c05ac88",
+   "key": "72edb9e3b4",
    "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "SA",
-    "YE"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T08:39:48Z",
+   "label": "",
+   "first": "2026-12-20T17:21:00Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -924,6 +891,36 @@
    "first": "2026-12-20T12:04:00Z",
    "updated": "2026-12-20T17:32:54Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
+  },
+  {
+   "key": "d6bd4e0297",
+   "eventId": "d6bd4e0297",
+   "title": "Algeria: Over 3,000 killed in road accidents in 10 months",
+   "theatre": "maghreb",
+   "tag": "Conflict",
+   "countries": [
+    "DZ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T16:53:35Z",
+   "updated": "2026-12-20T16:53:35Z",
+   "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   }
  ]
 }
