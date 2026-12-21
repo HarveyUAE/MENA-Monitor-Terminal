@@ -20,6 +20,7 @@ DATA = ROOT / "data"
 VERSION = 1
 GN = " (via Google News)"
 MAX_TIMELINE = 8
+INDEX_BUDGET = 200_000
 MAX_MARKETS = 4
 ARABIC = re.compile(r"[؀-ۿݐ-ݿ]")
 CORRECTION = re.compile(r"\b(?:correction|corrects?|corrected|retracts?|retracted|clarif(?:ies|ied|ication)|"
@@ -322,6 +323,58 @@ def slim_development(event):
     return {k: dev[k] for k in ("type", "stage", "title", "subject") if k in dev} if isinstance(dev, dict) else None
 
 
+def compact_index(doc):
+    """Keep every event and attributed summary in the first download.
+
+    The full feed already supplies the complete timelines, reports, notes and
+    ranking inputs. On a large edition duplicate only the fields used by
+    news-index.js, then fit complete timelines in priority order.
+    """
+    def size(value):
+        return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode())
+
+    if size(doc) < INDEX_BUDGET:
+        return doc
+    rows = []
+    for event in doc["events"]:
+        row = {k: event[k] for k in ("key", "eventId", "title", "last", "summary", "impact",
+                                    "primaryRecords", "arabicCount") if event.get(k)}
+        label = (event.get("evidence") or {}).get("label")
+        if label:
+            row["evidence"] = {"label": label}
+        rows.append(row)
+    slim = {**doc, "events": rows, "items": [], "details": "feed.json"}
+    # Unusually large source records can exhaust the budget before timelines.
+    # Drop redundant fields first. Never truncate a citation or detach its URL.
+    for field in ("impact", "primaryRecords", "evidence"):
+        if size(slim) < INDEX_BUDGET:
+            break
+        for row in rows:
+            row.pop(field, None)
+    used = size(slim)
+    positions = {}
+    for row, event in zip(rows, doc["events"]):
+        if not event.get("timeline"):
+            continue
+        pending, timeline = {}, []
+        for entry in event["timeline"]:
+            point = dict(entry)
+            if "i" in entry:
+                old = entry["i"]
+                if old not in positions and old not in pending:
+                    pending[old] = len(positions) + len(pending)
+                point["i"] = positions.get(old, pending.get(old))
+            timeline.append(point)
+        extra = [doc["items"][i] for i in pending]
+        cost = size({"timeline": timeline}) - 1 + sum(size(item) + 1 for item in extra)
+        if used + cost < INDEX_BUDGET:
+            positions.update(pending)
+            slim["items"].extend(extra)
+            row["timeline"] = timeline
+            used += cost
+    return slim
+
+
 def build(feed, now=None):
     """The slim story index: events with their impact, evidence, milestones and summary, and the reports they cite.
 
@@ -329,7 +382,6 @@ def build(feed, now=None):
     report by position (``i``), so long publisher links are not repeated."""
     annotate_feed(feed)
     by_url = {x.get("url"): x for x in feed.get("items") or () if x.get("url")}
-    keys = {event.get("key") for event in feed.get("events") or ()}
     items, index = [], {}
 
     def keep(url):
@@ -364,7 +416,7 @@ def build(feed, now=None):
         row["timeline"] = timeline
         events.append(row)
     sources = feed.get("sources") or {}
-    return {
+    return compact_index({
         "version": VERSION,
         "generatedAt": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated": feed.get("updated"),
@@ -375,7 +427,7 @@ def build(feed, now=None):
         "sources": {k: sources[k] for k in ("usable", "reachable", "attempted", "configured") if k in sources},
         "events": events,
         "items": items,
-    }
+    })
 
 
 def refresh(feed, path, now=None):

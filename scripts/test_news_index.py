@@ -145,6 +145,18 @@ class SlimIndex(unittest.TestCase):
         self.assertEqual(event["arabicCount"], 1)
         self.assertEqual(event["evidence"]["label"], "Confirmed by 2 newsrooms")
 
+    def test_large_index_keeps_summaries_and_only_complete_resolvable_timelines(self):
+        feed = self.feed()
+        event = feed["events"][0]
+        event["note"] = {"text": "x" * 210000}
+        event["summary"] = {"text": "Tanker sinks", "url": feed["items"][0]["url"]}
+        doc = N.build(feed, NOW)
+        self.assertEqual(doc["details"], "feed.json")
+        self.assertEqual(doc["events"][0]["summary"], event["summary"])
+        self.assertEqual(len(event["note"]["text"]), 210000)
+        self.assertEqual([doc["items"][p["i"]]["url"] for p in doc["events"][0]["timeline"]],
+                         [p["url"] for p in event["timeline"]])
+
     def test_index_generated_from_committed_feed_stays_small(self):
         # Exercise the same writer as the headline job. The checked-in snapshot
         # may still have been produced by the previous release of the generator.
