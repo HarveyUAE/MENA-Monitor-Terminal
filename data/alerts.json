@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-21T16:15:44Z",
+ "generated": "2026-12-21T16:30:46Z",
  "alerts": [
+  {
+   "key": "ebf228a8d7",
+   "eventId": "ebf228a8d7",
+   "title": "Sudan: 35 miners killed in Kassala shaft collapse",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Radio Dabanga",
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T15:00:56Z",
+   "updated": "2026-12-21T16:27:57Z",
+   "url": "https://www.dabangasudan.org/en/all-news/article/sudan-35-miners-killed-in-kassala-shaft-collapse"
+  },
   {
    "key": "301fa7d1bc",
    "eventId": "301fa7d1bc",
@@ -36,6 +67,39 @@
    "first": "2026-12-20T13:57:20Z",
    "updated": "2026-12-21T16:09:37Z",
    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-21-2026"
+  },
+  {
+   "key": "15fa4e7ee4",
+   "eventId": "15fa4e7ee4",
+   "title": "Netanyahu says Israel must strike Iran ‘with or without the US’",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Netanyahu",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T16:08:03Z",
+   "updated": "2026-12-21T16:08:03Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss"
   },
   {
    "key": "22ec867c8d",
@@ -163,37 +227,6 @@
    "first": "2026-12-21T11:57:52Z",
    "updated": "2026-12-21T15:48:12Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/sudan-drone-attack-kills-more-than-40-civilians-says-msf?traffic_source=rss"
-  },
-  {
-   "key": "ebf228a8d7",
-   "eventId": "ebf228a8d7",
-   "title": "Sudan: 35 miners killed in Kassala shaft collapse",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Radio Dabanga",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T15:00:56Z",
-   "updated": "2026-12-21T15:09:28Z",
-   "url": "https://www.dabangasudan.org/en/all-news/article/sudan-35-miners-killed-in-kassala-shaft-collapse"
   },
   {
    "key": "9c2bc65331",
@@ -910,36 +943,6 @@
    "first": "2026-12-21T05:00:12Z",
    "updated": "2026-12-21T05:00:12Z",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxON296ekN2RXoyTloxM1poWmhyTTVnbDNtbkVycUhqTjljbHAxR2Z2Yk5DRGc1Q24yLW9kWnMtS3hIRHZzTUpJbmVsUzYtMkJWX0kxbWpRQ1VmVTBTYUdjYlNUMDhNZ3dkUllSR2g0WVBGQlVMUUxWMzc3T1JWWjhYY25IMkQzNGFOa1dKd1ptRHNZUy10Sl9tZ2ZfLWpXckFvV2lHc0J0TmNkNU5zZFV6YzM2WFFsckZPOXktaWxuYUExM01XVXl4Mk01dTY?oc=5"
-  },
-  {
-   "key": "560fc04d0b",
-   "eventId": "560fc04d0b",
-   "title": "Four vessels struck off Iraq and in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Seatrade Maritime News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T03:53:59Z",
-   "updated": "2026-12-21T03:53:59Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR1ZCZTBfNWNWMUk4RzdTWUZ1cmVxNVBQaUFNNkRLN1ppbHpXak9pdjhJM3gydzhGbW43NjZrT0FROU1WSUUxdDh6Wlc5eFZSOWRVSHYtcDRMYlZPQlNLWmpfY1Uta3JPa0ZFVG4tMWxnTEoyTWMxMkpnR2lUWVJQaEg1RlVVVHMzMXV2SzdfbG1LUnM4dV9BN3d5bw?oc=5"
   }
  ]
 }
