@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-21T22:00:44Z",
+ "generated": "2026-12-21T22:15:47Z",
  "alerts": [
+  {
+   "key": "6061192afb",
+   "eventId": "f7bc3c56a6",
+   "title": "Exclusive-An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "AE",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T21:46:32Z",
+   "updated": "2026-12-21T22:00:18Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-emirati-firm-trump-family-ties-wanted-venezuela-gold-mine-white-houses"
+  },
   {
    "key": "16e785223d",
    "eventId": "16e785223d",
@@ -32,37 +63,6 @@
    "url": "https://www.arabtimesonline.com/news/kuwait-air-defenses-are-currently-responding-to-missile-and-drone-threats/"
   },
   {
-   "key": "f7bc3c56a6",
-   "eventId": "f7bc3c56a6",
-   "title": "Exclusive-An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T21:17:49Z",
-   "updated": "2026-12-21T21:46:32Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-emirati-firm-trump-family-ties-wanted-venezuela-gold-mine-white-houses"
-  },
-  {
    "key": "6efae110ee",
    "eventId": "d9adc44c58",
    "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
@@ -71,8 +71,8 @@
    "countries": [
     "SA",
     "YE",
-    "AE",
     "IR",
+    "AE",
     "BH",
     "QA"
    ],
@@ -390,39 +390,6 @@
    "first": "2026-12-21T20:23:56Z",
    "updated": "2026-12-21T20:23:56Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-vows-to-break-us-blockade-in-strait-of-hormuz/4166549"
-  },
-  {
-   "key": "71773cae60",
-   "eventId": "71773cae60",
-   "title": "Iran says 3 ‘citizens’ killed in suspected US airstrike near Basra",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T20:10:21Z",
-   "updated": "2026-12-21T20:10:21Z",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLWZ0SFhnUXFqdDRNNjdiY3N4YjNqaEhEQUt4VFRZbjNjYmptQV9GWmkydDVBNVMxTGI5Z3NrNVpFd1lpZFRfaDdwSGVHb0ZxdlJkeFctN3JNRkFtNk9VNzV2ejZEYmlaRzZ6WGZ4bnh1Vkdpem9uYUtpNk5MOUxudWJwbUlHM3VWWk5pTjNuZXRmTVM2c1NucUtNYlFEYV9UYnZuUkpMeUdkeE00dE8zb083NWZsUnJKcEE?oc=5"
   },
   {
    "key": "182b4fe6e8",
@@ -913,6 +880,34 @@
    "first": "2026-12-21T12:17:05Z",
    "updated": "2026-12-21T12:17:05Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
+  },
+  {
+   "key": "f1f9608f0d",
+   "eventId": "f1f9608f0d",
+   "title": "Two Vessels Struck, Set Ablaze in Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T11:50:30Z",
+   "updated": "2026-12-21T11:50:30Z",
+   "url": "https://english.aawsat.com/node/5355194"
   }
  ]
 }
