@@ -81,19 +81,16 @@
   const plainProv = (kind, asOf) => (kind === "official" ? "Official record" : "Automated" + (isoDay(asOf) ? " · " + dayText(asOf) : ""));
 
   /* ---------- current state ---------- */
-  const numOf = s => {
-    if (s == null) return null;
-    const raw = String(s).trim().replace(/[−—]/g, "-").replace(/,/g, "");
-    if (!raw) return null;
-    const parts = raw.split(/(?<=\d)[–-]/);
-    const m = parts[parts.length - 1].match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);
-    if (!m) return null;
-    let x = parseFloat(m[0]);
-    if (!Number.isFinite(x)) return null;
-    const suf = (m[1] || "").toLowerCase();
-    if (suf === "bn" || suf === "b") x *= 1e9; else if (suf === "m") x *= 1e6; else if (suf === "k") x *= 1e3;
-    return x;
-  };
+  // Market rules use the terminal's dated observations. Desk commentary may quote another instrument.
+  let marketBreaches = [];
+  function syncMarketAlerts(rules) {
+    const next = rules.filter(a => a.observation && a.on);
+    if (JSON.stringify(next) === JSON.stringify(marketBreaches)) return;
+    marketBreaches = next;
+    if (!S.cur) return;
+    S.cur.alerts = [...S.cur.alerts.filter(a => !a.observation), ...marketBreaches];
+    rerender();
+  }
 
   function overallScore(country, scoreCard) {
     if(window.MenaCountryRisk)return MenaCountryRisk.score(scoreCard,country);
@@ -188,7 +185,7 @@
     const upcoming = deskRow(desk, "events", "upcoming");
     cur.meta.calAsOf = upcoming?.asOf || "";
     cur.cal = arr(upcoming?.items).map(i => ({ key: (i.date || "") + "|" + (i.title || ""), ...i }));
-    cur.alerts = evalAlerts(desk, snap, cur, feed).filter(a => a.on);
+    cur.alerts = evalAlerts(desk, snap, cur, feed).filter(a => a.on).concat(marketBreaches);
     cur.meta.alertsAsOf = desk?.asOf || "";
     return cur;
   }
@@ -202,7 +199,6 @@
     const cmp = (v, op, x) => (op === ">" ? v > x : op === ">=" ? v >= x : op === "<" ? v < x : v <= x);
     const metric = id => {
       const p = String(id).split(":");
-      if (p[0] === "kpi") { const k = arr(snap?.kpis).find(x => x.id === p[1]); return k ? numOf(k.value) : null; }
       if (p[0] === "scen") {
         for (const setId of ["iran", ...Object.keys(cur.scen)]) { if (cur.scen[setId]?.[p[1]] != null) return cur.scen[setId][p[1]]; }
         return null;
@@ -412,8 +408,8 @@
       for (const a of cur.alerts) {
         if (seenAlerts.has(a.id)) continue;
         add({
-          type: "alert", key: "alert:" + a.id, severity: 4, title: a.label, label: a.label, before: "OK", after: "Breached" + (a.v != null ? " · now " + fmtN(round1(a.v)) : ""),
-          dir: "worse", href: "#alerts", at: Date.now(), prov: { kind: a.local ? "local" : "automated", asOf: cur.meta.alertsAsOf },
+          type: "alert", key: "alert:" + a.id, severity: 4, title: a.label, label: a.label, before: "OK", after: "Breached" + (a.basis ? " · " + a.v + " · " + a.basis : a.v != null ? " · now " + fmtN(round1(a.v)) : ""),
+          dir: "worse", href: "#alerts", at: Date.now(), prov: { kind: a.local ? "local" : "automated", asOf: a.observation?.observedAt || cur.meta.alertsAsOf },
         });
       }
       if (Array.isArray(seen.cal)) {
@@ -726,16 +722,16 @@
 
   function alertVal(a) {
     if (a.v == null) return "Breached";
+    if (a.observation) return esc(a.v);
     const num = esc(fmtN(round1(a.v)));
     if (String(a.metric || "").startsWith("scen:") || /%/.test(a.label || "")) return "now " + num + "%";
-    if (String(a.metric || "") === "kpi:brent") return "now $" + num;
     return "now " + num;
   }
   function alertBlock(alerts) {
     if (!S.cur) return "";
     if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#alerts">Manage alerts</a></p>`;
     return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#alerts">${esc(a.label)}</a>
-      <span class="chg-delta" data-dir="worse">${alertVal(a)}</span><span class="chg-meta">${a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
+      <span class="chg-delta" data-dir="worse">${alertVal(a)}</span><span class="chg-meta">${a.basis ? esc(a.basis) : a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
   }
 
   /* ---------- digest ---------- */
@@ -768,7 +764,7 @@
     for (const i of hits.moves) lines.watch.push({ text: `${i.title}${i.before !== "" || i.after !== "" ? " " + (i.before !== "" ? i.before + "→" : "") + i.after : ""} (${plainProv("automated", i.prov?.asOf)})`, url: siteUrl(i.href) });
     for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: safeExt(r.url) });
     for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: safeExt(x.url) });
-    for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });
+    for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.basis ? " (" + a.v + ") · " + a.basis : a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });
     const title = `MENA Monitor digest, ${baselineText(d)}`;
     return { title, generated: clockText(now), lines };
   }
@@ -933,7 +929,7 @@
 
   window.MenaChanges = {
     items: () => structuredClone(S.diff?.items || []), count: () => S.diff?.items.length || 0,
-    markReviewed, baseline, restoreBaseline, reviewedAt, refresh: load, digestText, isReady: () => S.loaded, setAbove,
+    syncMarketAlerts, markReviewed, baseline, restoreBaseline, reviewedAt, refresh: load, digestText, isReady: () => S.loaded, setAbove,
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

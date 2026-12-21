@@ -14,4 +14,7 @@ def test_missing_change_is_unknown():
     data = {"meta": {"symbol": "BZ=F", "currency": "USD", "regularMarketPrice": 74,
                      "regularMarketTime": 100}, "timestamp": [100],
             "indicators": {"quote": [{"close": [74]}]}}
-    assert parse({"chart": {"result": [data]}}, "BZ", 101)["change"] is None
+    quote = parse({"chart": {"result": [data]}}, "BZ", 101)
+    assert quote["change"] is None
+    assert quote["at"] == 100
+    assert quote["checkedAt"] == "1970-01-01T00:01:41+00:00"

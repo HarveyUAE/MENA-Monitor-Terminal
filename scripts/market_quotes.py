@@ -2,6 +2,7 @@
 import json
 import math
 import time
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from atomic_io import write_json
@@ -29,7 +30,8 @@ def parse(payload, symbol, now):
     closes = chart["indicators"]["quote"][0]["close"]
     trend = [round(v, 3) for t, v in zip(chart["timestamp"], closes)
              if positive(v) and stamp - 86400 < t <= stamp]
-    return dict(price=price, at=stamp, change=change, trend=trend[-96:])
+    return dict(price=price, at=stamp, change=change, trend=trend[-96:],
+                checkedAt=datetime.fromtimestamp(now, timezone.utc).isoformat())
 
 
 def collect(symbol):
