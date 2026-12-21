@@ -45,7 +45,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await ctx.route(new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), r => {
       let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
       if (p.endsWith('/data/desk.json')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(desk) });
-      if (p.endsWith('/data/ai-brief.json')) return r.fulfill({ json: { version: 2, generatedAt: brief.generatedAt, brief } });
+      if (p.endsWith('/data/ai-brief.json')) return r.fulfill({ json: { version: 2, model: brief.aiModel, generatedAt: brief.generatedAt, brief } });
       const f = ROOT + p;
       if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
       r.fulfill({ status: 200, contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
@@ -89,7 +89,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await ctx.route(new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), r => {
       let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
       if (p.endsWith('/data/desk.json')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(stale) });
-      // The live AI daily brief in data/ is fresh, so leave it out of the stale case too.
+      // Neither source may supply a newer edition in the stale case.
+      if (p.endsWith('/data/feed.json')) return r.fulfill({ json: { ...feed, briefClaimIds: [] } });
       if (p.endsWith('/data/ai-brief.json')) return r.fulfill({ status: 404, body: '' });
       const f = ROOT + p;
       if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });

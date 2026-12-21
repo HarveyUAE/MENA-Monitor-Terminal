@@ -110,10 +110,13 @@
     function withAiBrief(D,ai){
       const b=ai?.brief;
       if(!D?.cols||!b||Date.now()-Date.parse(ai.generatedAt)>48*E.HOUR)return D;
+      // An empty model identifies the source-only fallback in ai-brief.json.
+      const model=String(ai.model??b.aiModel??"").trim();
+      if(!model&&(D.cols.briefs||[]).some(([id,x])=>id===b.date&&!x?.wire&&x?.bottomLine&&E.arr(x.sections).length))return D;
       const rows=(D.cols.briefs||[]).filter(([id])=>id!==b.date);
       const sources=E.arr(b.sources).map(row=>window.MenaEnglish.text(row.t)?row:
         {...row,t:window.MenaEnglish.text(String(row.t).split(":")[0])?String(row.t).split(":")[0]:"Source"});
-      return {...D,cols:{...D.cols,briefs:[[b.date,{...b,sources,aiModel:String(ai.model||""),generatedAt:ai.generatedAt}],...rows]}};
+      return {...D,cols:{...D.cols,briefs:[[b.date,{...b,sources,wire:!model,aiModel:model,generatedAt:ai.generatedAt}],...rows]}};
     }
     function publisherTag(title){
       if(/\b(sanction\w*|embargo|export controls?|asset freez\w*|OFAC|OFSI|shadow (?:fleet|banking))\b/i.test(title))return "Sanctions";

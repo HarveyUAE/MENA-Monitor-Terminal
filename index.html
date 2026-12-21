@@ -733,7 +733,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="hub-exec-row">
     <div class="hub-brief-col">
       <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
-        <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg>AI daily brief</h2><time id="todayBriefDate"></time><a class="more" href="#brief">Read the brief →</a></div>
+        <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg><span id="todayBriefKind">Daily brief</span></h2><time id="todayBriefDate"></time><a id="todayBriefLink" class="more" href="#brief">Read the brief →</a></div>
         <div class="tab-body" id="todayBriefBody"></div>
       </section>
       <section class="card hub-pulse" id="todayInsightsPulse" aria-label="Live desk pulse" hidden></section>
@@ -1166,9 +1166,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><span class="ai-tag" id="bTag">AI daily brief</span><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><span class="ai-tag" id="bTag" hidden></span><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
-  <p class="assessment-date" id="bReview">Written by AI from public reporting. No one reviews it before it goes up. Check the dated sources below.</p>
+  <p class="assessment-date" id="bReview"></p>
   <nav class="reading-tools" aria-label="Brief navigation">
     <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
     <select id="briefJump" class="btn sm" aria-label="Jump to brief section"></select>
@@ -1469,7 +1469,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="story-summary.js?v=57678ff1"></script>
 <script src="wire-clusters.js?v=c996f363"></script>
 <script src="story-model.js?v=d2829c01"></script>
-<script src="site-data.js?v=93b6f462"></script>
+<script src="site-data.js?v=212423d9"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=237455e4"></script>
 <script src="story-links.js?v=c5c89482"></script>
@@ -2425,6 +2425,20 @@ function renderWireStatus(){
 window.matchMedia("(max-width:760px)").addEventListener?.("change",()=>renderWireStatus());
 const HOUR=36e5, DAY=24*HOUR;
 const {eventKey,reportingOrigin,pickLead,eventHeadline,headlineSimilarity,clusterNews,wireEvents,filteredEvents,invalidate:invalidateWire}=window.MenaWireClusters.create({feed:()=>siteFeed,rows:()=>news,toks:s=>toks(s),arr,HOUR});
+// Editions are Dubai calendar days. Only an actual publication or generation time is an instant.
+function briefStatus(b,limit){
+  const unknown={text:"Date unavailable",overdue:true};
+  const day=b?.date;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(MenaProv.toMs(day))||day>dubaiISO())return unknown;
+  const stamp=b.publishedAt||b.generatedAt;
+  if(stamp){
+    const ms=Date.parse(stamp);
+    if(!/^\d{4}-\d{2}-\d{2}T/.test(stamp)||!Number.isFinite(ms)||ms>Date.now()+5*60e3)return unknown;
+    return dateStatus(b.publishedAt?"Published":"Generated",stamp,limit,true);
+  }
+  const overdue=Date.parse(dubaiISO())-Date.parse(day)>limit;
+  return {text:"Edition "+fmtD(day)+(overdue?" · Out of date":""),overdue};
+}
 function dateStatus(label,value,limit,flag=false) {
   const stamp=MenaProv.toMs(value);
   if(!Number.isFinite(stamp)||MenaProv.stale("snapshot",value)==="unknown")return {text:"Date unavailable",overdue:true};
@@ -2455,7 +2469,7 @@ function renderDataUpdates() {
   const items=[
     ["#wires","News wire","Last successful fetch",siteFeed?.lastSuccessfulCheck,20*60e3,"Every 15 minutes"],
     ["#situation","Situation","Checked",situation.following("all").checkedAt,30*60e3,"Every 15 minutes"],
-    ["#brief","Daily brief","Published",briefs[0]?.date,2*DAY,"Daily"],
+    ["#brief","Daily brief","Published",briefs[0],2*DAY,"Daily"],
     ["#theatres","Regional risk assessment","Assessed",regionalStamp(),MenaProv.THRESHOLDS.snapshot,"Intraday"],
     ...Object.entries(scenSets).map(([id,set])=>["#scenarios?set="+encodeURIComponent(id),SCSHORT[id]||set.title,"Assessed",set.asOf,2*DAY,"Daily assessment target"]),
     ["#scorecards","Country risk scores","Assessed",score?.asOf,MenaProv.THRESHOLDS.scores,"Every five days"],
@@ -2471,7 +2485,7 @@ function renderDataUpdates() {
     ["#tv","TV metadata","Checked",siteTV?.updated,24*HOUR,"Streams live; metadata checked separately"],
   ];
   const html=items.map(([href,title,label,stamp,limit,cadence])=>{
-    const status=dateStatus(label,stamp,limit,true);
+    const status=href==="#brief"?briefStatus(stamp,limit):dateStatus(label,stamp,limit,true);
     return `<tr><th scope="row"><a href="${href}">${esc(title)}</a></th>
       <td${status.overdue?' class="stale"':""}>${esc(status.text)}</td><td>${esc(cadence)}</td></tr>`;
   }).join("");
@@ -3714,19 +3728,33 @@ function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(Strin
     return `<div class="b-odds"><p class="bt-h">${esc(SCSHORT[id]||set.title||"Scenarios")} scenarios <span class="mute">· ${esc(MenaProv.assessment("scenarios",set.asOf))}</span> <a href="#scenarios" data-scs="${esc(id)}">Scenarios →</a></p><div class="bt-bar" role="img" aria-label="${esc(cs.map(c=>`${c.name} ${c.prob}%`).join("; "))}">${cs.map(c=>`<i style="flex:${c.prob};background:${caseC(c)}" title="${esc(c.name)} ${c.prob}%"></i>`).join("")}</div><ul class="bt-key">${cs.map(c=>`<li><i style="background:${caseC(c)}"></i>${esc(c.name)} <b>${c.prob}%</b></li>`).join("")}</ul></div>`}
   return ""}
 const dubaiISO=(days=0)=>new Date(Date.now()+4*36e5+days*864e5).toISOString().slice(0,10);
+function briefIdentity(b){
+  if(b.wire)return {kind:"Wire brief",note:"Compiled from source-attributed updates",title:b.title||"Regional wire brief"};
+  if(b.aiModel)return {kind:"AI daily brief",note:"Written by AI from public reporting",title:b.title||"AI daily brief"};
+  return {kind:"Daily brief",note:"Compiled from public reporting",title:b.title||"Daily brief"};
+}
 /* Today: the latest brief as a compact panel. Shown only while the brief is from today or yesterday (Dubai). */
 function renderTodayBrief(){const card=$("todayBrief"),body=$("todayBriefBody");if(!card||!body)return;
-  // The reviewed-claims wire list is not a written brief, so it never takes this panel (News already carries it).
-  const b=allBriefs().find(x=>!x.wire);const fresh=b?.date&&b.date>=dubaiISO(-1)&&b.bottomLine;card.hidden=!fresh;if(!fresh)return;
+  const b=briefs[0];
+  card.hidden=!(b?.bottomLine&&[dubaiISO(),dubaiISO(-1)].includes(b.date));
+  if(card.hidden)return;
+  const {kind,note,title}=briefIdentity(b);
+  $("todayBriefKind").textContent=kind;
+  $("todayBriefLink").href="#brief/"+b.date;
   const t=$("todayBriefDate");t.textContent=b.date===dubaiISO()?"Today":fmtD(b.date);t.setAttribute("datetime",b.date);
   // The headline and judgments only: the facts behind them already lead the Gulf briefing above this panel.
   const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,3),src=arr(b.sources).length;
-  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(b.title&&b.title!=="AI daily brief"&&b.title!=="Daily brief"?b.title:"Today's brief")}</a><p class="tab-bl-lead">${esc(b.bottomLine)}</p>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:""}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">Written by AI from public reporting · no human review${src?` · ${src} sources`:""}</p>`;
+  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(title)}</a><p class="tab-bl-lead">${esc(b.bottomLine)}</p>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:""}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">${esc(note)} · no human review${src?` · ${src} source${src===1?"":"s"}`:""}</p>`;
   if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}
   window.MenaTodayHub?.renderAll?.()}
-function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
+function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){renderTodayBrief();$("bTitle").textContent="Daily brief";$("bDate").textContent=$("bReview").textContent="";$("bTag").hidden=true;$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
   $("briefNotice").textContent=selDate&&selDate!==b.date?(briefArchiveRequest&&!briefArchiveDone?"Loading this edition…":"Edition unavailable. Showing the latest brief."):"";
-  $("bTitle").textContent=b.title||"AI daily brief";$("bTag").hidden=!b.title||b.title==="AI daily brief";{const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
+  const {kind,note,title}=briefIdentity(b);
+  $("bTitle").textContent=title;
+  $("bTag").textContent=kind;
+  $("bTag").hidden=title===kind;
+  $("bReview").textContent=note+". No human review. Check the dated sources below.";
+  {const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
   const sources=arr(b.sources);
   $("briefEdition").replaceChildren(...list.map((item,i)=>new Option((i?"":"Latest · ")+fmtD(item.date),i?"brief/"+item.date:"brief",false,item===b)));
   $("briefSources").textContent="Sources ("+sources.length+")";
@@ -4144,7 +4172,7 @@ function provInfo(section){
     case "markets":return {asOf:mk?.asOf||null,pipeline:PIPE_DESK};
     case "alerts":return {asOf:alertsCfg?.asOf||siteDesk?.asOf||null,pipeline:PIPE_DESK};
     case "reports":return {asOf:reports[0]?.date||null,pipeline:PIPE_DESK};
-    case "briefs":{const b=curBrief();return b?.aiModel?{asOf:b.generatedAt||b.date,pipeline:"AI daily brief",model:b.aiModel}:{asOf:b?.date||null,pipeline:PIPE_DESK}}
+    case "briefs":{const b=curBrief();return {asOf:b?.publishedAt||b?.generatedAt||b?.date||null,pipeline:b?briefIdentity(b).kind:PIPE_DESK,model:b?.aiModel||undefined}}
     case "sitassess":return {asOf:sitAssessAsOf,pipeline:"AI drafts"};
     case "insight":return {asOf:siteInsights?.generatedAt||null,pipeline:"AI drafts",model:siteInsights?.model};
   }
@@ -4737,7 +4765,7 @@ use("db").then(async db=>{
   if(!db){renderFresh("nodb");["tape","topNews","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap()},()=>{clearTimeout(timer);renderFresh("slow")});
-  db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince()},()=>{});
+  db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
     const notify=()=>{
