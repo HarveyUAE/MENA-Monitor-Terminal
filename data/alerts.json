@@ -1,6 +1,125 @@
 {
- "generated": "2026-12-21T05:30:57Z",
+ "generated": "2026-12-21T05:45:57Z",
  "alerts": [
+  {
+   "key": "b9b97e351c",
+   "eventId": "b9b97e351c",
+   "title": "Sudan army drones strike refugee camp and market in deadly Darfur attack",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T10:51:43Z",
+   "updated": "2026-12-21T05:43:46Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/20/sudan-army-drones-target-refugee-camp-and-market-in-deadly-darfur-attack/"
+  },
+  {
+   "key": "435fc31178",
+   "eventId": "435fc31178",
+   "title": "Yemeni Government Forces Repel Houthi Attacks on Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T05:34:04Z",
+   "updated": "2026-12-21T05:34:04Z",
+   "url": "https://english.aawsat.com/node/5355074"
+  },
+  {
+   "key": "3c02585630",
+   "eventId": "3c02585630",
+   "title": "Mubadala Energy makes final investment decision on Indonesian gas project",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "AE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T05:31:51Z",
+   "updated": "2026-12-21T05:31:51Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/21/mubadala-energy-makes-final-investment-decision-on-indonesian-gas-project/"
+  },
+  {
+   "key": "679e83304e",
+   "eventId": "679e83304e",
+   "title": "Two more tankers explode in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T18:45:35Z",
+   "updated": "2026-12-21T05:31:24Z",
+   "url": "https://en.mehrnews.com/news/250251/Two-more-tankers-explode-in-Strait-of-Hormuz"
+  },
   {
    "key": "f44a5b4198",
    "eventId": "f44a5b4198",
@@ -302,7 +421,7 @@
     "independentCount": 0,
     "label": "Partisan or state media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T03:41:48Z",
@@ -434,35 +553,36 @@
    "url": "https://www.iranintl.com/en/202612212278"
   },
   {
-   "key": "5ddcb0644b",
-   "eventId": "5ddcb0644b",
+   "key": "6e162a27e6",
+   "eventId": "6e162a27e6",
    "title": "Middle East War: Houthis attack Saudi port as two ships hit in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
+    "IR",
     "IN",
-    "IQ",
     "SA",
+    "US",
     "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 1,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
-    "label": "Single source"
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-21T02:29:55Z",
+   "first": "2026-12-20T17:49:13Z",
    "updated": "2026-12-21T02:29:55Z",
    "url": "https://gulfnews.com/uae/middle-east-war-houthis-attack-saudi-port-as-two-ships-hit-in-strait-of-hormuz-1.500790905"
   },
@@ -680,35 +800,6 @@
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPaGZIdGhZeXVOWDMyRGZ0YkpFM2c4V3QtcFJKa3pLNHBDSTd5RGdPTGpTUV91OGw5LThRQTFfeEdkQ1NDWmhOaEJxZHZCczMzdllpT3MxejJRV2hXdHFYWU9QSkk4N0NUOUxaeUJnemRmY2h2Z3RFRlYzZThRWkhIVTFjdTBKdjFGYjdRY1c2dHM4a210bEhfZDVWZUlqOUUtMnpKNENMQ0tMNGR2VXQ3bERDc1AzaXgtQU5xVXEwYUdFX215cDR2S2d2SFhXR0JIRFF6ZDFB?oc=5"
   },
   {
-   "key": "fc4b1692b7",
-   "eventId": "fc4b1692b7",
-   "title": "Two tankers explode off Iraqi Basra's shores",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T18:17:12Z",
-   "updated": "2026-12-20T18:45:35Z",
-   "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
-  },
-  {
    "key": "099e650dbe",
    "eventId": "ce4e0767fa",
    "title": "More than 60 Palestinians arrested in Israeli raids on occupied West Bank",
@@ -742,44 +833,13 @@
    "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
   },
   {
-   "key": "828bca1b89",
-   "eventId": "af9726b513",
-   "title": "Coalition: Houthi Drone Attack Targets Gas Company in Jeddah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Reuters"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T07:25:00Z",
-   "updated": "2026-12-20T18:20:37Z",
-   "url": "https://english.aawsat.com/node/5354774"
-  },
-  {
-   "key": "6e162a27e6",
-   "eventId": "6e162a27e6",
-   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
-   "theatre": "hormuz",
+   "key": "fc4b1692b7",
+   "eventId": "fc4b1692b7",
+   "title": "Two tankers explode off Iraqi Basra's shores",
+   "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
+    "IQ",
     "IR"
    ],
    "severity": 4,
@@ -797,12 +857,12 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-20T17:49:13Z",
-   "updated": "2026-12-20T17:49:13Z",
-   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
+   "first": "2026-12-20T18:17:12Z",
+   "updated": "2026-12-20T18:17:12Z",
+   "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
   },
   {
-   "key": "47c4215061",
+   "key": "b45c05ac88",
    "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
    "theatre": "levant",
@@ -816,22 +876,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-20T07:13:12Z",
+   "first": "2026-12-20T08:39:48Z",
    "updated": "2026-12-20T17:48:17Z",
    "url": "https://english.aawsat.com/node/5354934"
   },
@@ -865,67 +925,6 @@
    "first": "2026-12-20T13:14:44Z",
    "updated": "2026-12-20T17:36:35Z",
    "url": "https://english.aawsat.com/node/5354933"
-  },
-  {
-   "key": "3e826ac540",
-   "eventId": "3e826ac540",
-   "title": "Explosion near Tehran kills two in suspected assassination",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T12:04:00Z",
-   "updated": "2026-12-20T17:32:54Z",
-   "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
-  },
-  {
-   "key": "d6bd4e0297",
-   "eventId": "d6bd4e0297",
-   "title": "Algeria: Over 3,000 killed in road accidents in 10 months",
-   "theatre": "maghreb",
-   "tag": "Conflict",
-   "countries": [
-    "DZ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T16:53:35Z",
-   "updated": "2026-12-20T16:53:35Z",
-   "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   }
  ]
 }
