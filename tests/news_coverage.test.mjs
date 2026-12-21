@@ -33,3 +33,10 @@ test("rolling windows exclude future and invalid dates, links retain fixed windo
   assert.equal(NS.matches(report(0),fixed,deps),false);
   assert.deepEqual(NS.theatreCountsByEvent([{matchCount:1,items:rows[0].items}],"all",()=>"redsea"),[["all",1],["redsea",1]]);
 });
+
+test("feed checks show a compact error reason before technical details",()=>{
+  const {statusLabel} = require("../news-coverage.js");
+  assert.equal(statusLabel({status:"failed",error:"<HTTPError 403: 'Forbidden'>"}),"HTTP 403");
+  assert.equal(statusLabel({status:"failed",error:"ParseError('trailing data')"}),"Invalid XML");
+  assert.equal(statusLabel({status:"filtered"}),"Filtered");
+});

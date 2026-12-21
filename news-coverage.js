@@ -35,6 +35,13 @@
       topics: [...topics].sort((a,b) => b[1] - a[1]), bins, start, step };
   }
 
+  function statusLabel(row) {
+    const code = /^<?HTTPError (\d{3})/.exec(row.error || "");
+    if (code) return "HTTP " + code[1];
+    if (/^ParseError/.test(row.error)) return "Invalid XML";
+    return ({ok:"Usable", failed:"Failed", filtered:"Filtered", "partial-undated":"Missing dates"})[row.status] || row.status || "Unknown";
+  }
+
   function create(env, openWire) {
     const { $, esc, TM, topicLabel, getFeed, getClusters, eventTheatre, topicOf } = env;
     const dialog = $("newsCoverage"), pulse = $("newsPulse"), body = $("coverageBody");
@@ -85,7 +92,7 @@
       const feed = getFeed(), s = feed?.sources, edge = env.getEdge();
       const rows = Object.values(feed?.health || {}).filter(x=>x && x.name);
       const match = query.value.trim().toLowerCase();
-      const hits = rows.filter(x=>[x.name,x.status,x.error].join(" ").toLowerCase().includes(match));
+      const hits = rows.filter(x=>[x.name,x.status,statusLabel(x),x.error].join(" ").toLowerCase().includes(match));
       const ok = x => ["ok", "filtered", "partial-undated"].includes(x.status);
       const excluded = x => Object.entries(x.excluded || {}).filter(([,n])=>n>0)
         .map(([reason,n]) => String(n)+" "+reason.replace(/([A-Z])/g," $1").toLowerCase()).join(", ") || "–";
@@ -95,10 +102,10 @@
         ${fast?.attempted ? `<p>Fast feed · ${esc(fast.reachable)} of ${esc(fast.attempted)} reached · ${stamp(edge.checked)} GST${Number.isInteger(fast.contributingFeeds) ? ` · ${fast.contributingFeeds} contributing · ${Number(fast.omitted)||0} omitted by the display limit` : ""}</p>
           ${(fast.failures||[]).map(x=>`<p>${esc(x.displayName||x.source)} · ${esc(x.reason)}</p>`).join("")}` : ""}
         <p>${rows.filter(x=>x.candidates>0 && ok(x)).length} feeds had candidates before final selection. Filtered feeds had no qualifying items. A publisher can supply several feeds. Exclusions appear where recorded.</p>
-        ${!hits.length ? "<p>No matching feed records.</p>" : `<div class="cov-table"><table><thead><tr><th>Feed</th><th>Status</th><th>Candidates</th><th>Excluded entries</th><th>Last success · GST</th></tr></thead>
+        ${!hits.length ? "<p>No matching feed records.</p>" : `<div class="cov-table cov-feeds"><table><thead><tr><th>Feed</th><th>Status</th><th>Candidates</th><th>Excluded entries</th><th>Last success · GST</th></tr></thead>
         <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}</th>
-          <td class="${ok(x)?"":"cov-warning"}">${esc(x.status || "Unknown")}${x.error ? " · "+esc(x.error) : ""}</td>
-          <td>${ok(x)?esc(x.candidates ?? "–"):"–"}</td><td>${esc(excluded(x))}</td><td>${stamp(Date.parse(x.lastOk))}</td></tr>`).join("")}</tbody></table></div>`}`;
+          <td class="${ok(x)?"":"cov-warning"}">${x.error ? `<details><summary>${esc(statusLabel(x))}</summary>${esc(x.error)}</details>` : esc(statusLabel(x))}</td>
+          <td data-label="Candidates">${ok(x)?esc(x.candidates ?? "–"):"–"}</td><td data-label="Excluded entries">${esc(excluded(x))}</td><td data-label="Last success · GST">${stamp(Date.parse(x.lastOk))}</td></tr>`).join("")}</tbody></table></div>`}`;
     }
     function show(next) {
       tab = next;
@@ -132,5 +139,5 @@
     });
     return { refresh };
   }
-  return { measure, range, create };
+  return { measure, range, statusLabel, create };
 });

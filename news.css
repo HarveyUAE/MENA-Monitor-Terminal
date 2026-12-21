@@ -506,3 +506,14 @@ html.term #newsCoverage td:has(a) { padding:0 }
 @media(max-width:760px) {
   .news-bar #newsArchive { grid-column:1/-1; grid-row:3; min-height:34px }
 }
+#newsCoverage .cov-feeds summary { min-height:26px; display:list-item; cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px }
+#newsCoverage .cov-feeds details[open] { max-width:24ch; line-height:1.5 }
+@media(max-width:760px) {
+  #newsCoverage .cov-feeds :is(table,tbody) { display:block }
+  #newsCoverage .cov-feeds thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  #newsCoverage .cov-feeds tbody tr { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:10px 0; border-top:1px solid var(--line) }
+  html.term #newsCoverage .cov-feeds tbody th { position:static; min-width:0; overflow-wrap:anywhere; background:none; padding:2px 0; font-size:16px }
+  html.term #newsCoverage .cov-feeds td { padding:2px 0; text-align:right }
+  #newsCoverage .cov-feeds td[data-label] { grid-column:1/-1; display:flex; justify-content:space-between; gap:12px }
+  #newsCoverage .cov-feeds td[data-label]::before { content:attr(data-label); color:var(--mute); flex:none }
+}
