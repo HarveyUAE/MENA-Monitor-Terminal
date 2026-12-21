@@ -689,6 +689,20 @@ def leaks_ids(text):
     return bool(ID_LEAK.search(str(text or "")))
 
 
+CITE_MARK = re.compile(r"\s*\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]")
+
+
+def split_refs(text, refs):
+    """Strip citation marks like "[1, 4]" that a model writes into the text; use them when no refs were given."""
+    text = str(text or "")
+    marked = [int(n) for m in CITE_MARK.finditer(text) for n in re.findall(r"\d+", m.group(1))]
+    clean = CITE_MARK.sub("", text).strip()
+    clean = re.sub(r"\s+([.,;:])", r"\1", clean)
+    if not (isinstance(refs, list) and refs):
+        refs = marked
+    return clean, refs
+
+
 # Region words a line may use to say where a cited event matters, without a source naming them. They add no fact.
 REGION_WORDS = frozenset({"Gulf", "GCC", "MENA", "Middle", "East", "Arab", "Region", "Regional"})
 # Ordinary words that often open a sentence and are not names.
@@ -745,8 +759,8 @@ def valid_brief(raw, sources, allowed_probs=()):
         for point in section.get("points", []) if isinstance(section.get("points"), list) else []:
             if not isinstance(point, dict):
                 continue
-            text = tidy(point.get("t"))
-            refs = point.get("s", [])
+            text, refs = split_refs(point.get("t"), point.get("s", []))
+            text = tidy(text)
             refs = [int(r) for r in refs if str(r).isdigit()] if isinstance(refs, list) else []
             refs = [r for r in dict.fromkeys(refs) if 1 <= r <= len(sources)][:4]
             if not text or not grounded_point(text, refs, sources) or unknown_percentages(text, allowed):
@@ -761,8 +775,8 @@ def valid_brief(raw, sources, allowed_probs=()):
     # The model's overview lines are kept only when they pass the same grounding check as a point, against the
     # headlines they name. Their sources join the brief's list.
     def overview(key, refs_key, limit, sentence_case=False):
-        text = tidy(raw.get(key), limit)
-        refs = raw.get(refs_key, [])
+        text, refs = split_refs(raw.get(key), raw.get(refs_key, []))
+        text = tidy(text, limit)
         refs = [int(r) for r in refs if str(r).isdigit()] if isinstance(refs, list) else []
         refs = [r for r in dict.fromkeys(refs) if 1 <= r <= len(sources)][:6]
         check = text[:1].lower() + text[1:] if sentence_case else text
@@ -782,7 +796,8 @@ def valid_brief(raw, sources, allowed_probs=()):
     for point in raw.get("gulf", []) if isinstance(raw.get("gulf"), list) else []:
         if not isinstance(point, dict) or point.get("channel") not in GULF_CHANNELS:
             continue
-        text, refs = tidy(point.get("t")), point.get("s", [])
+        text, refs = split_refs(point.get("t"), point.get("s", []))
+        text = tidy(text)
         refs = [int(r) for r in refs if str(r).isdigit()] if isinstance(refs, list) else []
         refs = [r for r in dict.fromkeys(refs) if 1 <= r <= len(sources)][:4]
         if not text or not refs or unknown_percentages(text, allowed):

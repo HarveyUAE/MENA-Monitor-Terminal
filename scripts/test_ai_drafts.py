@@ -350,3 +350,14 @@ def test_sentence_opening_words_are_not_taken_as_names():
     assert grounded_point("Attacks on tankers off Basra continued.", [1], sources)
     assert not grounded_point("Tehran ordered the strikes off Basra.", [1], sources)
     assert not grounded_point("Drone strikes hit tankers off Basra, Kuwait says.", [1], sources)
+
+
+def test_citation_marks_in_text_are_stripped_and_used_as_refs():
+    from ai_drafts import split_refs
+    assert split_refs("Drones hit two tankers off Basra [4, 5].", []) == ("Drones hit two tankers off Basra.", [4, 5])
+    assert split_refs("Drones hit two tankers [4].", [2]) == ("Drones hit two tankers.", [2])
+    sources = [{"title": "Drones hit two tankers off Basra", "url": "https://x/1", "publisher": "Reuters", "note": ""}]
+    raw = {"bottomLine": "x", "sections": [{"h": "Shipping", "points": [{"t": f"Drones hit two tankers off Basra [1]."}
+                                                                        for _ in range(3)]}]}
+    brief = valid_brief(raw, sources)
+    assert brief["sections"][0]["points"][0] == {"t": "Drones hit two tankers off Basra.", "s": [0]}
