@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-21T06:45:56Z",
+ "generated": "2026-12-21T06:54:29Z",
  "alerts": [
   {
    "key": "37d1d7e60f",
    "eventId": "37d1d7e60f",
-   "title": "On International Human Solidarity Day, Saudi Arabia Highlights Aid to 175 Countries Through 9,163 Projects",
+   "title": "On Int'l Human Solidarity Day, Saudi Arabia Highlights Aid to 175 Countries Through 9,163 Projects",
    "theatre": "gulf",
    "tag": "Humanitarian",
    "countries": [
@@ -333,7 +333,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T04:47:03Z",
@@ -407,21 +407,21 @@
    "countries": [
     "SA",
     "YE",
-    "IR",
-    "US",
-    "IN"
+    "IN",
+    "IQ",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 10,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 10,
+    "outlets": 8,
     "origins": 1,
     "speaker": "Saudi-led coalition",
     "independentCount": 8,
@@ -494,6 +494,35 @@
    "first": "2026-12-21T03:05:29Z",
    "updated": "2026-12-21T03:05:29Z",
    "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
+  },
+  {
+   "key": "de89be087c",
+   "eventId": "de89be087c",
+   "title": "More ships hit in Hormuz as Iran seeks new routes to evade US blockade",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T02:30:02Z",
+   "updated": "2026-12-21T02:30:02Z",
+   "url": "https://www.iranintl.com/en/202612212278"
   },
   {
    "key": "42ff7908ee",
@@ -738,6 +767,34 @@
    "url": "https://en.mehrnews.com/news/250250/Two-tankers-explode-off-Iraqi-Basra-shores"
   },
   {
+   "key": "6e162a27e6",
+   "eventId": "6e162a27e6",
+   "title": "Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T17:49:13Z",
+   "updated": "2026-12-20T17:49:13Z",
+   "url": "https://en.irna.ir/news/86355492/Two-more-oil-tankers-hit-mines-west-of-Strait-of-Hormuz-IRGC"
+  },
+  {
    "key": "b45c05ac88",
    "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
@@ -861,69 +918,6 @@
    "first": "2026-12-20T16:53:35Z",
    "updated": "2026-12-20T16:53:35Z",
    "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
-  },
-  {
-   "key": "c9d2e36c50",
-   "eventId": "85ce21a94b",
-   "title": "Jordan executes three men over church attack that left nine dead",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "JO"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "The Jerusalem Post"
-    ],
-    "outlets": 8,
-    "origins": 2,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T08:56:00Z",
-   "updated": "2026-12-20T16:39:47Z",
-   "url": "https://www.haaretz.com/middle-east-news/2026-12-20/ty-article/jordan-executes-three-men-over-church-attack-that-left-nine-dead/000001a2-92c1-dbce-a3e2-f3edf8cd0000"
-  },
-  {
-   "key": "a724cdafc1",
-   "eventId": "301fa7d1bc",
-   "title": "Coalition vows firm response after Houthi drone strikes Jeddah gas facility",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette",
-     "Yemen Online"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T10:03:00Z",
-   "updated": "2026-12-20T16:29:36Z",
-   "url": "https://saudigazette.com.sa/article/667097/saudi-arabia/coalition-vows-firm-response-after-houthi-drone-strikes-jeddah-gas-facility"
   }
  ]
 }
