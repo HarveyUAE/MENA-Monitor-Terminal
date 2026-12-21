@@ -689,8 +689,13 @@ def leaks_ids(text):
     return bool(ID_LEAK.search(str(text or "")))
 
 
-# Region words an overview line may use to say what a cited event means, without a source naming them.
+# Region words a line may use to say where a cited event matters, without a source naming them. They add no fact.
 REGION_WORDS = frozenset({"Gulf", "GCC", "MENA", "Middle", "East", "Arab", "Region", "Regional"})
+# Ordinary words that often open a sentence and are not names.
+STARTERS = frozenset("""A Any Both Each Further More Most Fewer Several Some Such These Those Their Its It They We
+Higher Lower New Two Three Four Five Six Seven Eight Nine Ten Attacks Strikes Talks Markets Oil Gas Shipping
+Tankers Tanker Prices Officials Analysts Insurers Investors Traders Exports Imports Flows Risk Risks Security
+Fighting Protests Sanctions Drones Missiles Ships Vessels Crude Energy Pressure Diplomacy Negotiations""".split())
 
 
 def grounded_point(text, refs, sources, generic=frozenset()):
@@ -711,11 +716,16 @@ def grounded_point(text, refs, sources, generic=frozenset()):
     known = {n.replace(",", "") for n in NUMBERS.findall(evidence)}
     if any(n.replace(",", "") not in known for n in NUMBERS.findall(text)):
         return False
-    # Capitalised names and acronyms inside the sentence must be in the cited reporting.
+    # Capitalised names and acronyms inside the sentence must be in the cited reporting. A sentence's first word
+    # is capitalised by grammar, so it is not taken as a name when it reads as an ordinary word (STARTERS, or an
+    # -ed, -ing or -ly form); otherwise every sentence had to open with a publisher or place name.
+    starts = {m.group(1) for m in re.finditer(r"(?:^|[.!?;:]\s+)([A-Z][a-z]+)\b", text)}
     names = re.findall(r"\b[A-Z][a-zA-Z]{1,}(?:-[A-Z][a-zA-Z]+)?\b", text)
     vocab = set(re.findall(r"[a-z]+", evidence.casefold()))
     for name in names:
-        if name in generic or name in {"The", "An", "But", "While", "On", "In", "As", "With", "For", "At", "After", "If", "This", "That"}:
+        if name in generic or name in REGION_WORDS or name in {"The", "An", "But", "While", "On", "In", "As", "With", "For", "At", "After", "If", "This", "That"}:
+            continue
+        if name in starts and (name in STARTERS or re.search(r"(?:ed|ing|ly)$", name)):
             continue
         if not set(name.lower().split("-")) <= vocab:
             return False

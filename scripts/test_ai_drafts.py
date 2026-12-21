@@ -341,3 +341,12 @@ def test_brief_keeps_grounded_headline_and_overview_and_falls_back_to_the_lead_h
     brief = valid_brief(raw, sources)
     assert brief["title"] == "Drone hits tanker off Basra"
     assert brief["bottomLine"] == "A drone hit a tanker off Basra. Houthis struck a Jeddah gas site."
+
+
+def test_sentence_opening_words_are_not_taken_as_names():
+    from ai_drafts import grounded_point
+    sources = [{"title": "Drone strikes hit tankers off Basra", "url": "https://x/1", "publisher": "Reuters", "note": ""}]
+    assert grounded_point("Expanded strikes on tankers off Basra could raise Gulf insurance costs.", [1], sources)
+    assert grounded_point("Attacks on tankers off Basra continued.", [1], sources)
+    assert not grounded_point("Tehran ordered the strikes off Basra.", [1], sources)
+    assert not grounded_point("Drone strikes hit tankers off Basra, Kuwait says.", [1], sources)

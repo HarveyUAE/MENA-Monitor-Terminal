@@ -53,6 +53,11 @@ jobs:
           print("RAW TITLE:", raw.get("title"), raw.get("titleRefs"))
           print("RAW BOTTOM:", raw.get("bottomLine"), raw.get("bottomRefs"))
           print("RAW SECTIONS:", [(s.get("h"), len(s.get("points", []))) for s in raw.get("sections", [])])
+          for sec in raw.get("sections", []):
+              for pt in sec.get("points", []):
+                  refs = [int(r) for r in pt.get("s", []) if str(r).isdigit() and 1 <= int(r) <= len(sources)][:4]
+                  if not a.grounded_point(a.tidy(pt.get("t")), refs, sources):
+                      print("DROPPED POINT:", sec.get("h"), "|", pt.get("t"))
           b = a.valid_brief(raw, sources, [s["prob"] for s in scenarios])
           if not b:
               print("VALIDATION: rejected"); raise SystemExit(1)
