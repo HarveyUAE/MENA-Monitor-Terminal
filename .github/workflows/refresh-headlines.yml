@@ -54,7 +54,7 @@ jobs:
           python scripts/fetch_feeds.py --headlines-only
           python scripts/archive_briefings.py wire
       - name: Draft story notes (Gemini, once per new story)
-        # Summary, why it matters, theatre and topic for each new story, cached in data/story-notes.json.
+        # Summary, why it matters, theatre and topic for each new story, cached in data/story-notes.json for 4 days.
         # Re-attaches cached notes every run. A model failure never holds back the wire.
         continue-on-error: true
         timeout-minutes: 4

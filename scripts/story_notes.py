@@ -35,7 +35,7 @@ VERSION = 1
 BATCH = 8               # stories per model call
 MAX_CALLS = 2           # model calls per run (each run is about 15 minutes apart)
 BUDGET_SECONDS = 150    # stop starting new calls after this
-KEEP_DAYS = 14          # notes older than this are dropped from the cache
+KEEP_DAYS = 4           # notes older than this are dropped (stories leave the wire within about 3 days)
 RETRY_AFTER = timedelta(hours=6)
 MAX_ATTEMPTS = 2
 REPORTS_PER_STORY = 4
