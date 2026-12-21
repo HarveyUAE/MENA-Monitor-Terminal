@@ -69,7 +69,7 @@ try {
   await page.goto(new URL("#brief",base).href);
   await page.reload();
   // A full brief for the day stands over the reviewed-claims list.
-  await page.locator("#bTitle").filter({hasText:/^Desk brief for the day$/}).waitFor();
+  await page.waitForFunction(()=>document.getElementById("bTitle")?.textContent==="Desk brief for the day");
   assert.equal(deskWithDay>0,true);
   console.log("Versioned brief and article-specific evidence scope passed.");
 } finally {
