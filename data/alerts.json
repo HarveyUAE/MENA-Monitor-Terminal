@@ -1,38 +1,70 @@
 {
- "generated": "2026-12-21T11:00:53Z",
+ "generated": "2026-12-21T11:15:55Z",
  "alerts": [
   {
-   "key": "cb42327c53",
+   "key": "3833043caa",
    "eventId": "cb42327c53",
    "title": "Eisenkot and Egypt's Sissi discuss Gaza and regional stability in phone call",
    "theatre": "levant",
-   "tag": "Diplomacy",
+   "tag": "Conflict",
    "countries": [
     "EG",
-    "PS",
-    "IL"
+    "IL",
+    "PS"
    ],
    "severity": 2,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Haaretz",
-     "Arab News"
+     "Reuters"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-21T10:10:07Z",
-   "updated": "2026-12-21T10:54:21Z",
+   "first": "2026-12-21T10:22:45Z",
+   "updated": "2026-12-21T11:04:43Z",
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000"
+  },
+  {
+   "key": "72edb9e3b4",
+   "eventId": "47c4215061",
+   "title": "Israeli Drone Strikes Kill Three in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T17:21:00Z",
+   "updated": "2026-12-21T10:54:00Z",
+   "url": "https://english.aawsat.com/node/5354934"
   },
   {
    "key": "301fa7d1bc",
@@ -99,38 +131,6 @@
    "first": "2026-12-21T10:43:28Z",
    "updated": "2026-12-21T10:43:28Z",
    "url": "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "72edb9e3b4",
-   "eventId": "47c4215061",
-   "title": "Israeli Drone Strikes Kill Three in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
-   "updated": "2026-12-21T10:43:25Z",
-   "url": "https://english.aawsat.com/node/5354934"
   },
   {
    "key": "0532de68df",
@@ -279,44 +279,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "material",
    "label": "Sanctions",
    "first": "2026-12-21T09:07:41Z",
    "updated": "2026-12-21T09:07:41Z",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NRHlwSjVndUd4V2Ryc1d1WHYwZTFndU1FbXRId0lXME1tYkdYa1RaR29TSW81VlJiLVVpSFF4YVVOVFNSVG5ZY1U4THN5NDFUUnpsOElhNzFZYUMt?oc=5"
-  },
-  {
-   "key": "ae8127bc76",
-   "eventId": "ae8127bc76",
-   "title": "Israel suspected in Iranian scientist assassination",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T04:47:03Z",
-   "updated": "2026-12-21T09:04:48Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss"
   },
   {
    "key": "cf9cbd99f0",
@@ -325,28 +293,29 @@
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR"
+    "IR",
+    "IL"
    ],
    "severity": 5,
    "evidence": {
     "status": "reported",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Reported by 5 independent newsrooms"
+    "independentCount": 6,
+    "label": "Reported by 6 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-20T14:08:34Z",
-   "updated": "2026-12-21T08:56:51Z",
+   "updated": "2026-12-21T09:04:48Z",
    "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
   },
   {
@@ -930,6 +899,36 @@
    "first": "2026-12-21T02:00:05Z",
    "updated": "2026-12-21T02:00:05Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNUpCMC1SV3VGdzZFX3loUC1vblRtUExQd25OeDRGY2hoT2gtTVJKUjhBTThoTERSR0tDUXN2THU3Y0xtZFNaNDNDOUxqY1kxUmxDZEFlVkVRbkpackJDaGl6dzFmSEg5aVc3OWJRM1E2Vm1TVk5LbXpfRXdtUmg2RVdiWWFPM3h2SGFnaDF1NTRaWjN2c05qS21peDN4QU5yTm9fWl92T3daMEw5eTI3RzI0d2JBdHVM?oc=5"
+  },
+  {
+   "key": "3f034f2c24",
+   "eventId": "3f034f2c24",
+   "title": "The 12 Hours of Terror on a Tanker Struck in the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Wall Street Journal"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-20T15:26:17Z",
+   "updated": "2026-12-21T00:52:09Z",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   }
  ]
 }
