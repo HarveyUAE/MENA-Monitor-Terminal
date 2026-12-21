@@ -154,6 +154,10 @@
           ${refs[i].family!==publisher?`<small>Reporting family · ${esc(refs[i].family)}</small>`:""}</article>`;
       }).join("")}</div></section>`;
     }
+    function aiNote(note) {
+      const ok = v => typeof v==="string" && v.trim().length>=30 && v.length<=420 && !/https?:|[<>]/.test(v);
+      return note && note.kind==="ai" && ok(note.summary) && ok(note.why) ? note : null;
+    }
     function wireModel(group, archive, requestedUrl, events, feed) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(wireSource);
@@ -181,6 +185,9 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
+        // AI-drafted note (scripts/story_notes.py): shown only where the publishers give no summary, and labelled.
+        note: aiNote(event?.note),
+        significance: aiNote(event?.note)?.why || "",
         summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
         analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
@@ -385,6 +392,7 @@
       }
       if (model.analysis) return "";
       const text=cleanSummary(lead?.summary,lead?.title||model.title);
+      if (!text && model.note) return `<div class="story-summary-block" data-summary-kind="ai"><p class="story-summary">${esc(tidyText(model.note.summary))}</p><p class="story-attribution">AI-drafted from the reports below, not the publishers' words. Check the sources.</p></div>`;
       if (!text) return "";
       const publisher=shownPublisher(lead.publisher);
       return `<div class="story-summary-block" data-summary-kind="feed"><p class="story-summary">${esc(tidyText(text))}</p>${publisher?`<p class="story-attribution">Summary by ${esc(publisher)}</p>`:""}</div>`;
@@ -439,7 +447,7 @@
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
       if (saveRow) markRead(saveRow);
-      const significance=model.significance?`<p class="rd-sig rd-why-line"><strong>Why it matters.</strong> ${esc(model.significance)}</p>`:"";
+      const significance=model.significance?`<p class="rd-sig rd-why-line"><strong>Why it matters.</strong> ${esc(model.significance)}${model.note?' <span class="rd-sub">AI-drafted</span>':""}</p>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
         return m>=0&&m<60?Math.max(1,Math.round(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};
       const stamped=last||first;

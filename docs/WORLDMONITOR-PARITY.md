@@ -24,6 +24,22 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Country instability index (four component scores) | Six-dimension scorecards for 20 economies: heatmap, radar, comparison, rationale and source per score, history | Exceeds |
 | Credibility chips on news items | Admiralty grading, publisher coverage and confirmation states on each item | Already had |
 
+## Refresh cadence (checked 21 December 2026)
+
+worldmonitor.app's documentation says it polls each feed every 5 minutes (2 minutes for breaking news, 10 for
+opinion), puts failing feeds on a cool-down, and caches AI classifications for 24 hours and panel summaries for
+10 minutes.
+
+| Layer | worldmonitor.app | MENA Monitor |
+|---|---|---|
+| Live headlines | every 5 min (2 min breaking) | Worker `/wire`: about 30 fast feeds every 3 min, failing feeds rest 5 to 60 min |
+| Full collection | same poll | GitHub job every 15 min, dispatched by the Worker cron because GitHub's own scheduler skips runs |
+| AI note per story | classifier cached 24 h | Gemini summary, why it matters, theatre and topic, once per story, cached by story and URL (`scripts/story_notes.py`) |
+
+The full collection stays at 15 minutes on purpose. Each run commits about 5 MB of JSON (feed, archive, index),
+so a 5-minute cycle would triple repository growth and Pages deploys, and GitHub's cron does not keep a 5-minute
+beat. The 3-minute Worker wire already keeps the page ahead of a 5-minute poll.
+
 ## Not adopted, by design
 
 - **Worldwide scope:** 63 layer types, about 1,000 feeds, 190-country deep dives. This site is regional; adding

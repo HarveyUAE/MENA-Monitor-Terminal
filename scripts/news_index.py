@@ -308,7 +308,7 @@ def annotate_feed(feed):
 
 EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
                 "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
-                "primaryRecords", "arabicCount", "material", "digestEligible")
+                "primaryRecords", "arabicCount", "material", "digestEligible", "note")
 ITEM_FIELDS = ("t", "title", "source", "label", "url", "theatre", "tag", "grade", "eventKey", "severity", "countries",
                "reportingOrigin", "approvedUpdate")
 

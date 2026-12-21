@@ -52,7 +52,7 @@
     const news = lookup.get(feedEvent.key);
     if (!news) return feedEvent;
     const out = { ...feedEvent };
-    for (const key of ["impact", "summary", "primaryRecords", "arabicCount"]) if (out[key] == null && news[key] != null) out[key] = news[key];
+    for (const key of ["impact", "summary", "primaryRecords", "arabicCount", "note"]) if (out[key] == null && news[key] != null) out[key] = news[key];
     if (news.evidence && news.evidence.label && !(feedEvent.evidence && feedEvent.evidence.label)) out.evidence = { ...feedEvent.evidence, label: news.evidence.label };
     if (!(feedEvent.timeline || []).some((entry) => entry.kind) && news.timeline && news.timeline.length) out.timeline = resolveTimeline(news, doc);
     decorated.set(feedEvent, out);
