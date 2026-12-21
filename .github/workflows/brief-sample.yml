@@ -1,0 +1,52 @@
+name: Brief sample (temporary, PR only)
+
+# Temporary: drafts one Gemini brief with the PR's code against the current data and prints it to the log.
+# Writes nothing back to the repository. Remove before merging.
+on:
+  pull_request:
+    paths:
+      - scripts/ai_drafts.py
+      - .github/workflows/brief-sample.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Draft one brief and print it
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_MODELS: ${{ vars.AI_MODELS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        working-directory: scripts
+        run: |
+          python - <<'PY'
+          import json, tempfile
+          from pathlib import Path
+          import ai_drafts as a
+          from fetch_feeds import held_news_urls
+          root = Path("..")
+          out = Path(tempfile.mkdtemp()) / "ai-brief.json"
+          doc, status = a.update_brief(out, a.load_json(root / "data/feed.json", {}), a.load_json(root / "data/situation.json", {}),
+                                       a.Models(), a.now_utc(), 6, force=True, desk=a.load_json(root / "data/desk.json", {}),
+                                       holds=held_news_urls())
+          b = doc.get("brief", {})
+          print("STATUS", status, "MODEL", doc.get("model"), "SOURCES IN", doc.get("sourceCount"))
+          print("TITLE:", b.get("title"))
+          print("BOTTOM LINE:", b.get("bottomLine"))
+          print("ONE PARA:", b.get("onePara"))
+          print("SECTIONS:", [s["h"] + f" ({len(s['points'])})" for s in b.get("sections", [])])
+          print("SOURCES CITED:", len(b.get("sources", [])))
+          print("KEY JUDGMENTS:", json.dumps([k["t"] for k in b.get("keyJudgments", [])], ensure_ascii=False))
+          PY
