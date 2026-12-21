@@ -1,0 +1,43 @@
+# Temporary: screenshots for the AI daily brief PR. Removed before merge.
+name: Preview shots
+on:
+  push:
+    branches: [ai-daily-brief-panel]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Tidy today's automated brief as the next headline run will
+        run: |
+          cd scripts && python3 -c "
+          import json, brief_fallback as bf
+          from pathlib import Path
+          from datetime import datetime, timezone
+          p = Path('../data/desk.json'); d = json.loads(p.read_text())
+          a = json.loads(Path('../data/ai-brief.json').read_text())
+          print('tidied', bf.fill(d, a, datetime.now(timezone.utc)))
+          p.write_text(json.dumps(d, separators=(',', ':')))
+          "
+      - name: Smoke and screenshots
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          SERVE_ROOT="$PWD" node tests/ai_brief_smoke.mjs http://localhost:8765/ "$RUNNER_TEMP/out" || echo "smoke failed"
+          node .github/preview/shots.mjs "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-shots
+          path: ${{ runner.temp }}/out
