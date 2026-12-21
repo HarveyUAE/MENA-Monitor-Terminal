@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-21T06:55:09Z",
+ "generated": "2026-12-21T07:00:45Z",
  "alerts": [
+  {
+   "key": "c59da3d2a9",
+   "eventId": "c59da3d2a9",
+   "title": "3 Palestinians in Gaza killed, 5 injured in fresh Israeli attacks amid ceasefire violations",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T06:58:18Z",
+   "updated": "2026-12-21T06:58:18Z",
+   "url": "https://www.aa.com.tr/en/middle-east/3-palestinians-in-gaza-killed-5-injured-in-fresh-israeli-attacks-amid-ceasefire-violations/4165552"
+  },
+  {
+   "key": "0532de68df",
+   "eventId": "0532de68df",
+   "title": "Oil Climbs as Iran Steps Up Tanker Attacks in Mideast",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "SA",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T06:56:22Z",
+   "updated": "2026-12-21T06:56:22Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/oil-climbs-as-iran-steps-up-tanker-attacks-in-mideast-video"
+  },
   {
    "key": "37d1d7e60f",
    "eventId": "37d1d7e60f",
@@ -302,7 +363,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T04:56:12Z",
@@ -569,22 +630,22 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Wall Street Journal"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-20T15:26:17Z",
-   "updated": "2026-12-21T01:29:07Z",
+   "updated": "2026-12-21T00:52:09Z",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXFNUDkxdVM2MkdKVDRpR3JWSlVfWlVneXRWUHhoTm96NldBM0NKbVlYb3lDS28yb3hlcDd0YmRsaHNvU19EQXhkelNLdkNwZnhodWFQekdmYW9YRFBnVnlhVVQ2VDhwdnVUNEFVTFlPRk5Kai1RN0FMX05RTDFtNVRVYUJpczB5UE5VZ0t5RFlsMDkyRjNUNVJXT3AwVFctNU9UOGd3?oc=5"
   },
   {
@@ -864,67 +925,6 @@
    "first": "2026-12-20T17:36:35Z",
    "updated": "2026-12-20T17:36:35Z",
    "url": "https://english.aawsat.com/node/5354933"
-  },
-  {
-   "key": "3e826ac540",
-   "eventId": "3e826ac540",
-   "title": "Explosion near Tehran kills two in suspected assassination",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T12:04:00Z",
-   "updated": "2026-12-20T17:32:54Z",
-   "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss"
-  },
-  {
-   "key": "d6bd4e0297",
-   "eventId": "d6bd4e0297",
-   "title": "Algeria: Over 3,000 killed in road accidents in 10 months",
-   "theatre": "maghreb",
-   "tag": "Conflict",
-   "countries": [
-    "DZ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T16:53:35Z",
-   "updated": "2026-12-20T16:53:35Z",
-   "url": "https://www.newarab.com/news/algeria-over-3000-killed-road-accidents-10-months"
   }
  ]
 }
