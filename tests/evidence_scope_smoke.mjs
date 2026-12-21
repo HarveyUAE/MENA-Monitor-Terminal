@@ -37,11 +37,12 @@ try {
   await page.route(url=>url.origin!==base.origin, route=>route.abort());
   // The reviewed-claims brief fills a day that has no brief, so keep that day and later editions out of this
   // fixed-time scenario. A full brief for the day stands (checked below).
-  let keepDay=false;
+  let keepDay=false,deskWithDay=0;
   await page.route("**/data/desk.json",async route=>{
     const desk=await (await route.fetch()).json();
     const day=stamp.slice(0,10);
     desk.cols.briefs=desk.cols.briefs.filter(([date])=>date<day);
+    if(keepDay)deskWithDay++;
     if(keepDay)desk.cols.briefs.unshift([day,{date:day,title:"Desk brief for the day",bottomLine:"A full brief.",sections:[{h:"What changed",points:[{t:"A point.",s:[]}]}],sources:[]}]);
     await route.fulfill({json:desk});
   });
@@ -67,7 +68,10 @@ try {
   await page.goto(new URL("#overview",base).href);
   await page.goto(new URL("#brief",base).href);
   await page.reload();
-  await page.getByRole("heading",{name:"Desk brief for the day",exact:true}).waitFor();
+  await page.getByRole("heading",{name:"Desk brief for the day",exact:true}).waitFor({timeout:15000}).catch(async error=>{
+    console.log("brief view shows:",await page.locator("#bTitle").textContent(),"|",await page.locator("#bDate").textContent(),"| desk served with the day:",deskWithDay);
+    throw error;
+  });
   console.log("Versioned brief and article-specific evidence scope passed.");
 } finally {
   await browser.close();
