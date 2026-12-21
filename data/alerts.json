@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-21T20:45:53Z",
+ "generated": "2026-12-21T21:00:58Z",
  "alerts": [
+  {
+   "key": "f58827bd73",
+   "eventId": "f58827bd73",
+   "title": "UN official says Lebanon needs international support as UNIFIL mandate set to end",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "UN official",
+    "independentCount": 2,
+    "label": "Attributed to UN official, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T19:58:57Z",
+   "updated": "2026-12-21T20:46:28Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWWhieF80Tm1yaWtqYzFuYmhSTzBIU0s0dF83QTd1SkN2SkFnN0JOUFhXTE9sQU14Wlc2bGVCWHVoT0JXZllsVWVMaVhvS3RPdW8tX0Y0Q0NEY0tCNm1VZ1hCb3laQ1FCZzd1R3BZU19hZjFuaVBRVV8wTWtkVkQ0dHZCN29TQXJXVjdJb2stY2pkU191cG50VFlydHcxSDFZUXRlV29XNW5zZXJ1VEtrRF8zNk1XZWczQ2dhYTk3TVZNVG0wanpBSg?oc=5"
+  },
   {
    "key": "838fbe2b22",
    "eventId": "838fbe2b22",
@@ -595,17 +627,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 12,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Gulf News"
     ],
-    "outlets": 12,
+    "outlets": 11,
     "origins": 1,
-    "independentCount": 12,
-    "label": "Confirmed by 12 newsrooms"
+    "independentCount": 11,
+    "label": "Confirmed by 11 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -707,64 +739,6 @@
    "first": "2026-12-21T19:01:00Z",
    "updated": "2026-12-21T19:01:00Z",
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n577xfhakd2c"
-  },
-  {
-   "key": "7f96cca10d",
-   "eventId": "7f96cca10d",
-   "title": "UN warns of Sudan war drawing in neighbouring countries as fighting intensifies",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T18:47:14Z",
-   "updated": "2026-12-21T18:47:14Z",
-   "url": "https://www.thenationalnews.com/news/2026/12/21/un-warns-of-sudan-war-drawing-in-neighbouring-countries-as-fighting-intensifies/"
-  },
-  {
-   "key": "22403f059c",
-   "eventId": "22403f059c",
-   "title": "Oil prices choppy as market assesses Middle East attacks and supply expectations",
-   "theatre": "opec",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T18:46:17Z",
-   "updated": "2026-12-21T18:46:17Z",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5"
   },
   {
    "key": "8ea8345f57",
@@ -917,6 +891,37 @@
    "first": "2026-12-21T16:18:40Z",
    "updated": "2026-12-21T16:18:40Z",
    "url": "https://gcaptain.com/three-more-ships-attacked-as-gulf-shipping-security-crisis-deepens/"
+  },
+  {
+   "key": "3a66f8726f",
+   "eventId": "3a66f8726f",
+   "title": "Saudi Arabia attacks vessels in Yemen as insecurity spreads",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T16:04:26Z",
+   "updated": "2026-12-21T16:04:26Z",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5"
   }
  ]
 }
