@@ -24,6 +24,7 @@ ACCOUNTS = {
     "crisisgroup.org": ("Crisis Group", "xs7gq62ft7xnqwmh65zfo7jw"),
     "iea.org": ("International Energy Agency", "ppavi77mhpt7smqco4zeswop"),
     "bellingcat.com": ("Bellingcat", "sb54dpdfefflykmf5bcfvr7t"),
+    "spectatorindexen.bsky.social": ("The Spectator Index", "3gini2lzflxyj7zh4uo3hxgb"),
 }
 SITES = {
     "un": ("UN News", "https://news.un.org/en/news/region/middle-east",
@@ -104,7 +105,12 @@ def collect(key, raw, now):
                 continue
         except (ValueError, TypeError, AttributeError, OverflowError):
             continue
-        title = textwrap.shorten(" ".join(text.split()), 225, placeholder="…")
+        cleaned = re.sub(r"[\U0001F1E6-\U0001F1FF]", "", text)
+        if key == "spectatorindexen.bsky.social":
+            if len(re.findall(r"(?:^|\s)\d{1,2}\.\s+[A-Z]", cleaned)) >= 4:
+                continue
+            cleaned = re.sub(r"^(?:BREAKING|JUST IN|URGENT|UPDATE)\s*:\s*", "", cleaned.strip(), flags=re.I)
+        title = textwrap.shorten(" ".join(cleaned.split()), 225, placeholder="…")
         if re.search(r"\b(hiring|vacanc(?:y|ies)|apply now|join our team|job opening|donate now)\b", title, re.I):
             continue
         areas = regions(title)

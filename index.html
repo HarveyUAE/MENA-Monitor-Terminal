@@ -596,7 +596,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 @media(max-width:360px){#regionalTape #tsBrent:has(.ts-future){padding-inline:4px}#regionalTape #tsBrent .ts-spot{font-size:11px}}
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=8fa59050">
 <link rel="stylesheet" href="overlays.css?v=93a7181c">
 <link rel="stylesheet" href="reading.css?v=f8cdd9f6">
@@ -610,6 +609,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="workspace.css?v=74e9ee3c">
 <link rel="stylesheet" href="news.css?v=80504bbf">
 <link rel="stylesheet" href="today-dense.css?v=47002143">
+<link rel="stylesheet" href="today-hub.css?v=95bd4f55">
 </head>
 <body>
 
@@ -650,23 +650,27 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <main class="main" id="mainc" tabindex="-1"><div class="inner">
 
 <section class="view" data-view="overview">
+  <!-- Band 1: Command Masthead & Enriched Quote Tape -->
   <header class="today-head">
     <div><h1 tabindex="-1">Today</h1><time id="todayDate"></time><time id="shortDate"></time>
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
-      <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a></div>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst" title="Swap the positions of What changed and Live TV" aria-label="Dock changes beside map"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M12 3v14M2 10h10"/></svg> Dock changes</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+      <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a>
+      <a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <div class="quote-row">
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <button type="button" id="nextQuotes" aria-label="Show next market indicators" aria-controls="regionalTape" hidden>›</button>
   </div>
+
+  <!-- Band 2: Immediate Situation Triage (Briefing · Live Map · Changes/OSINT Rail) -->
   <div class="today-first" id="todayFirst">
-  <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
-    <div class="today-section-head"><h2 id="g60Title"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M3 4h14v16H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M7 9h6M7 13h6M7 17h3"/></svg>Gulf briefing</h2><a class="more" href="#wires?triage=all">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
-    <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
-    <p class="desk-caption"><span id="gulfCount"></span>Severity 3–5 · Last 36 hours</p>
-    <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
-  </section>
+    <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
+      <div class="today-section-head"><h2 id="g60Title"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M3 4h14v16H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M7 9h6M7 13h6M7 17h3"/></svg>Gulf briefing</h2><a class="more" href="#wires?triage=all">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
+      <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
+      <p class="desk-caption"><span id="gulfCount"></span>Severity 3–5 · Last 36 hours</p>
+      <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
+    </section>
 
     <section class="card today-map" aria-label="Explore the regional map">
       <div class="watch-map" id="overviewMapMount"></div>
@@ -684,6 +688,89 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <select class="btn sm" id="watchWindow"><option value="24h">24h</option><option value="72h">72h</option><option value="7d">7d</option></select>
       </div>
     </section>
+
+    <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
+      <div class="today-section-head">
+        <h2 id="todayChangesTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></svg><span class="rail-title-text">What changed</span></h2>
+        <div class="hub-rail-tabs" role="group" aria-label="Right rail feed">
+          <button type="button" class="hub-pill sm" data-rail-tab="changes" aria-pressed="true">Changes</button>
+          <button type="button" class="hub-pill sm" data-rail-tab="osint" aria-pressed="false">OSINT</button>
+        </div>
+        <span id="todayPeriod">Last 24 hours</span>
+        <span class="today-count" id="todayChangesCount"></span>
+        <span class="today-actions" id="todayChangesActions"></span>
+        <button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst" title="Swap What changed and Live TV" aria-label="Dock Live TV beside map"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M12 3v14M2 10h10"/></svg> TV</button>
+      </div>
+      <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
+      <div class="hub-osint-wrap" id="todayOsint" hidden></div>
+      <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
+    </section>
+  </div>
+
+  <!-- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Studio -->
+  <section class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
+    <div class="hub-studio-head">
+      <h2>Deep dives &amp; theatre intelligence</h2>
+      <a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a>
+      <a class="risk-clock" id="riskClock" href="#method/freshness"></a>
+      <div class="hub-studio-actions">
+        <a class="more" href="#method">Method</a>
+        <a class="more" href="#theatres">All theatres →</a>
+        <a class="more" href="#reports">Research archive →</a>
+      </div>
+    </div>
+    <ul class="ts-lights" id="tsLights" aria-label="Select a priority theatre by risk level, from 1 to 5"></ul>
+    <div class="hub-sec-lights" id="tsSecondary" role="group" aria-label="Secondary theatres"></div>
+    <div class="hub-dive-picker-row">
+      <label for="divePick">All 16 theatres</label>
+      <select id="divePick" aria-label="Choose a theatre for a deep dive"></select>
+    </div>
+    <div id="diveDetail" aria-live="polite" aria-atomic="true"></div>
+    <div class="hub-reports-shelf" id="todayReportsShelf"></div>
+  </section>
+
+  <!-- Band 4: Executive Synthesis Row (AI Daily Brief · Desk Pulse · Operator Notes) -->
+  <div class="hub-exec-row">
+    <div class="hub-brief-col">
+      <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
+        <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg>AI daily brief</h2><time id="todayBriefDate"></time><a class="more" href="#brief">Read the brief →</a></div>
+        <div class="tab-body" id="todayBriefBody"></div>
+      </section>
+      <section class="card hub-pulse" id="todayInsightsPulse" aria-label="Live desk pulse" hidden></section>
+    </div>
+    <section class="card today-impl desk-panel" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
+      <div class="today-section-head"><h2 id="todayImplTitle">Risk notes for operators</h2><a class="more" href="#brief">Daily brief</a></div>
+      <p class="assessment-date"></p>
+      <p class="desk-caption">For shipping, insurance and compliance teams. Snapshot commentary. Check current conditions and official notices before acting.</p>
+      <ul class="list" id="soWhat"></ul>
+    </section>
+  </div>
+
+  <!-- Band 5: Geoeconomic Transmission Cockpit (2x2 balanced grid) -->
+  <div class="hub-geo-grid">
+    <section class="card freight" id="todayChokeFreight" aria-labelledby="freightHeading">
+      <div class="today-section-head"><h2 id="freightHeading">Chokepoints &amp; global freight</h2><a class="more" href="#markets/chokepoints">Transit evidence →</a></div>
+      <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
+      <div class="hub-pw" id="todayPortwatch" hidden></div>
+      <div id="freightRates" aria-live="polite">Loading rates…</div>
+      <div id="freightStory" hidden></div>
+    </section>
+
+    <section class="card" id="todayBreakevens" aria-labelledby="todayBeTitle">
+      <div class="today-section-head"><h2 id="todayBeTitle">Fiscal breakeven oil prices</h2><span id="todayBeSub" class="mute"></span><a class="more" href="#markets/breakevens">Details →</a></div>
+      <div class="hub-be-wrap" id="todayBreakevensBody"><p class="mute">Loading fiscal breakevens…</p></div>
+    </section>
+
+    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
+      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
+        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf markets</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">Markets</a></div>
+      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
+      <div id="todayBenchmarks" class="scroll" hidden>
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
+        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
+      </div>
+    </section>
+
     <section class="card desk-panel watch-tv today-tv" id="watchBroadcastCard" aria-labelledby="watchBroadcastTitle">
       <div class="ch"><h2 id="watchBroadcastTitle">Al Jazeera English</h2><a class="more" href="#tv">TV wall</a></div>
       <div class="watch-tv-stage">
@@ -698,51 +785,26 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <a href="https://www.aljazeera.com/video/live/" target="_blank" rel="noopener">Broadcaster</a>
       </div>
     </section>
-    <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
-      <div class="today-section-head"><h2 id="todayChangesTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></svg>What changed</h2><span id="todayPeriod">Last 24 hours</span><span class="today-count" id="todayChangesCount"></span><span class="today-actions" id="todayChangesActions"></span></div>
-      <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
-      <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
-    </section>
-    <section class="card freight" aria-labelledby="freightHeading">
-      <div class="today-section-head"><h2 id="freightHeading">Asia–Europe &amp; global freight</h2><a class="more" href="#map/7d/shipping">Maritime incidents</a></div>
-      <div id="freightRates" aria-live="polite">Loading rates…</div>
-      <div id="freightStory" hidden></div>
-    </section>
-    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
-      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
-        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf markets</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">Markets</a></div>
-      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
-      <div id="todayBenchmarks" class="scroll" hidden>
-        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
-        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
-      </div>
-    </section>
   </div>
-  <section class="card today-strip" id="todayStrip" aria-label="Regional risk">
-    <div class="risk-head"><h2>Regional risk &amp; deep dives</h2><a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a><a class="risk-clock" id="riskClock" href="#method/freshness"></a>
-      <a class="more" href="#method">Method</a><a class="more" href="#theatres">All theatres →</a>
-    </div>
-    <ul class="ts-lights" id="tsLights" aria-label="Select a theatre by risk level, from 1 to 5"></ul>
-    <div class="dive-row">
-      <label for="divePick">Deep dives</label>
-      <select id="divePick" aria-label="Choose a theatre for a deep dive"></select>
-      <div id="diveDetail" aria-live="polite" aria-atomic="true"></div>
-    </div>
-  </section>
-  <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
-    <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg>AI daily brief</h2><time id="todayBriefDate"></time><a class="more" href="#brief">Read the brief →</a></div>
-    <div class="tab-body" id="todayBriefBody"></div>
-  </section>
-  <div class="today-hero regional-roundup">
-    <section class="card today-briefing" aria-labelledby="todayLeadTitle">
-      <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2><a class="more" href="#wires/wire">Full wire →</a></div>
-      <p class="desk-caption" id="roundupScope"></p>
-      <div id="todayLead" aria-busy="true">
-        <p class="empty">Loading the latest developments…</p>
-      </div>
+
+  <!-- Band 6: Forward Outlook, 20-Country Risk Scorecard, Calendar & Roundup -->
+  <div class="today-split">
+    <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
+      <div class="today-section-head"><h2 id="todayScenTitle">Scenarios</h2><span>Next three months</span><a class="more" href="#scenarios">All scenarios</a></div>
+      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+      <div class="hub-scen-controls" id="todayScenControls"></div>
+      <div class="hub-scen-indicators" id="todayScenIndicators"></div>
+      <details class="today-impact" id="todayImpact" open><summary class="bt-h">Impact by scenario</summary><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></details>
+      <script>try{if(matchMedia("(max-width:760px)").matches)document.getElementById("todayImpact").open=false}catch(e){}</script>
     </section>
   </div>
 
+  <div class="today-pair">
+    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
+      <div class="today-section-head"><h2 id="todayRiskTitle">Country risk scorecard</h2><div class="hub-risk-controls" id="todayRiskControls"></div><a class="more" href="#scorecards">All 20 countries</a></div>
+      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><p class="today-rank-note" id="todayRankNote"></p><div id="rankMini"></div></div>
+    </section>
+  </div>
 
   <div class="today-utility">
     <section class="card" aria-labelledby="todayNextTitle">
@@ -754,101 +816,21 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
     </section>
   </div>
-  <!-- Formerly behind "More panels": the scenario odds and their book impact, the desk's implications, and
-       chokepoint and country risk, on the page itself. Panels that repeated the rest of Today (event timelines,
-       market tiles, signals, regional signal, developments, triggered alerts, live TV, regional wire) were dropped. -->
-  <div class="today-split">
-  <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
-    <div class="today-section-head"><h2 id="todayScenTitle">Scenarios</h2><span>Next three months</span><a class="more" href="#scenarios">All scenarios</a></div>
-    <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
-    <details class="today-impact" id="todayImpact" open><summary class="bt-h">Impact by scenario</summary><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></details>
-    <script>try{if(matchMedia("(max-width:760px)").matches)document.getElementById("todayImpact").open=false}catch(e){}</script>
-  </section>
-  </div>
-  <div class="today-pair">
-    <section class="card today-impl desk-panel" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
-      <div class="today-section-head"><h2 id="todayImplTitle">Risk notes for operators</h2><a class="more" href="#brief">Daily brief</a></div>
-      <p class="assessment-date"></p>
-      <p class="desk-caption">For shipping, insurance and compliance teams. Snapshot commentary. Check current conditions and official notices before acting.</p>
-      <ul class="list" id="soWhat"></ul>
-    </section>
-    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
-      <div class="today-section-head"><h2 id="todayRiskTitle">Chokepoints and country risk</h2><a class="more" href="#scorecards">All 20 countries</a></div>
-      <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
-      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><p class="today-rank-note" id="todayRankNote"></p><div id="rankMini"></div></div>
+
+  <div class="today-hero regional-roundup">
+    <section class="card today-briefing" aria-labelledby="todayLeadTitle">
+      <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2><a class="more" href="#wires/wire">Full wire →</a></div>
+      <p class="desk-caption" id="roundupScope"></p>
+      <div id="todayLead" aria-busy="true">
+        <p class="empty">Loading the latest developments…</p>
+      </div>
     </section>
   </div>
+
+  <!-- Minimal hidden legacy mount kept for smoke-test compatibility & deferred event timeline module. -->
   <details class="card today-desk" id="todayDesk" hidden>
     <summary class="today-section-head"><h2>More panels</h2><span id="deskSummary">Timelines</span></summary>
-    <div class="today-desk-body">
-      <div class="desk-toolbar">
-        <div id="deskSwitch" role="group" aria-label="More panels">
-          <button type="button" aria-controls="todayGrid" aria-pressed="true">Timelines</button>
-          <button type="button" aria-controls="deskMarkets" aria-pressed="false">Markets</button>
-          <button type="button" aria-controls="deskScenarios" aria-pressed="false">Scenarios</button>
-          <button type="button" aria-controls="myPanels" aria-pressed="false">My panels</button>
-        </div>
-        <div class="acts today-tools">
-        <button class="btn sm" type="button" id="riskCheck">Refresh</button>
-        <div class="menu"><button class="btn sm exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div>
-      </div>
-      </div>
-      <div class="today-grid" id="todayGrid">
-        <section class="card today-events" aria-labelledby="todayEventsTitle">
-          <div class="watch-panel-head"><h2 id="todayEventsTitle">Event timelines</h2><a class="more" id="todayEventsAll" data-watch-wire-link href="#wires">Full wire</a></div>
-          <div class="today-mount" id="todayEvents" data-mount="events"><p class="empty" data-a-fallback>Loading events…</p></div>
-        </section>
-      </div>
-    <section hidden id="deskMarkets" class="card today-markets" data-desk="snapshot" aria-labelledby="todayMkTitle">
-      <div class="today-section-head"><h2 id="todayMkTitle">Energy, FX &amp; shipping</h2><a class="more" href="#markets">Markets</a></div>
-      <p class="mk-note" id="todayMkNote"></p>
-      <ul class="mk-strip" id="todayMk" aria-busy="true"><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li><li><span class="mk-tile sk" aria-hidden="true"></span></li></ul>
-    </section>
-    <section hidden id="deskScenarios" class="card today-scen" data-desk="scenarios" aria-labelledby="todayScTitle">
-      <div class="today-section-head"><h2 id="todayScTitle">Scenarios</h2><a class="more" href="#scenarios">All scenarios</a></div>
-    </section>
-      <div id="myPanels" hidden>
-      <div class="panel-options"><span id="panelCount" role="status"></span>
-        <button class="btn sm" type="button" id="layoutBtn" aria-controls="layoutBar" aria-expanded="false">Arrange panels</button>
-      </div>
-      <div class="layoutbar" id="layoutBar" hidden><span><b>Arrange panels</b> · use Earlier or Later to reorder panels, or drag on desktop</span><span style="display:flex;gap:6px;flex-wrap:wrap"><select class="btn sm" id="addPanel" aria-label="Add a panel"></select><button class="btn sm" id="resetLayout">Reset</button><button class="btn sm pri" id="doneLayout">Done</button></span></div>
-      <div class="grid ovgrid" id="ovgrid">
-        <section class="card c4 desk-panel" data-pid="implications" data-ptitle="Implications" data-desk="snapshot" aria-labelledby="soWhatTitle"><div class="ch"><h2 id="soWhatTitle">Implications</h2><a class="more" href="#brief">Daily brief</a></div></section>
-        <section class="card c4 desk-panel" data-ptitle="Country risk" data-pid="rank" data-desk="scores"><div class="ch"><h2>Country risk</h2><a class="more" href="#scorecards">Scorecards</a></div></section>
-        <section class="card c4 desk-panel" data-pid="choke" data-ptitle="Chokepoints" data-desk="snapshot">
-          <div class="ch"><h2>Chokepoints</h2><a class="more" href="#markets/chokepoints">Transit evidence</a></div>
-          <ul class="list corridor-list" id="watchChokes"><li class="empty">Loading passage assessments…</li></ul>
-        </section>
-        <section class="card c4 desk-panel" data-ptitle="Signals" data-pid="signals" data-desk="snapshot"><div class="ch"><h2>Signals</h2></div><ul class="list" id="signals"><li class="empty">—</li></ul></section>
-        <section class="card c4 desk-panel" data-pid="brief" data-ptitle="Regional signal" data-desk="insight" aria-labelledby="ovChangesTitle">
-          <div class="ch"><h2 id="ovChangesTitle">Regional signal</h2><a class="more" href="#brief">Full brief</a></div>
-          <div class="pad" id="ovChanges"><p class="mute">Loading latest assessment…</p></div>
-        </section>
-        <section class="card c4 watch-developments desk-panel" data-pid="developments" data-ptitle="Developments" aria-labelledby="riskFocusTitle">
-          <div class="ch"><h2 id="riskFocusTitle">Developments</h2><a class="more" id="watchSituation" href="#situation/all/24h">Situation timeline</a></div>
-          <div class="watch-feed-meta">
-            <span id="riskCoverage" role="status"></span>
-          </div>
-          <div id="riskEvents" class="risk-events"><p class="empty">Loading developments…</p></div>
-        </section>
-        <section class="card c4 desk-panel" data-ptitle="Triggered alerts" data-pid="alerts"><div class="ch"><h2>Triggered alerts</h2><a class="more" href="#alerts">All rules</a></div><ul class="list" id="alertMini"><li class="empty">Loading…</li></ul></section>
-
-        <section class="card c12 desk-panel" data-ptitle="Book impact by scenario" data-pid="impact" data-desk="scenarios"><div class="ch"><h2>Impact by scenario</h2><a class="more" href="#scenarios">Scenario ranges</a></div></section>
-        <section class="card c12 desk-panel monitor-wire" data-pid="wire" data-ptitle="Regional wire" aria-labelledby="monitorWireTitle">
-          <div class="watch-panel-head ch">
-            <h2 id="monitorWireTitle">Regional wire</h2>
-            <div class="wire-modes" role="group" aria-label="Headline order">
-              <button class="btn sm" type="button" data-watch-wire="priority" aria-pressed="true">Priority</button>
-              <button class="btn sm" type="button" data-watch-wire="latest" aria-pressed="false">Latest</button>
-            </div>
-            <a class="more" id="watchWireAll" data-watch-wire-link href="#wires">Full wire</a>
-          </div>
-          <div class="wire-status" id="wireStatus" data-wire-status><span data-wire-state role="status">Checking the wire…</span></div>
-          <ul class="list" id="topNews" tabindex="0" aria-label="Regional headlines"><li class="empty">Loading headlines…</li></ul>
-        </section>
-      </div>
-      </div>
-    </div>
+    <div id="todayEvents" data-mount="events"></div>
   </details>
 </section>
 
@@ -959,7 +941,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="scorecards" data-desk="scores" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Country risk</h1><span class="assessment-date" id="scoreDate"></span></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1">Country risk</h1><span class="assessment-date" id="scoreDate"></span><nav class="hub-country-toggle" aria-label="Country views"><a href="#scorecards" aria-current="page">Risk scores</a><a href="#countries">Economic data</a></nav></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
   <div class="grid">
     <div class="card c7"><div class="ch"><h2>Risk scores</h2><span class="mute" id="compareHint">Select up to 4</span>
@@ -1055,6 +1037,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="news-modes" role="group" aria-label="News view">
       <a class="btn sm" href="#wires" data-news-return="stories">Stories</a>
       <a class="btn sm" href="#wires" data-news-return="live">Wire</a>
+      <a class="btn sm" href="#situation">Timeline</a>
       <a class="btn sm" href="#wires/saved">Saved</a>
       <a class="btn sm" href="#signals" aria-current="page">Sources</a>
     </div>
@@ -1095,6 +1078,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="news-modes" role="group" aria-label="News view">
       <button type="button" class="btn sm" id="newsBriefingMode" aria-describedby="newsModeNote" aria-pressed="true">Stories</button>
       <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
+      <a class="btn sm" href="#situation">Timeline</a>
       <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
       <a class="btn sm" href="#signals">Sources</a>
     </div>
@@ -1182,7 +1166,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="reports" data-desk="reports" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Deep dives</h1></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
+    <div class="workspace-title"><h1 tabindex="-1">Research archive</h1><p class="desk-caption">Interactive theatre dossiers and flagship deep dives live on <a href="#overview">Today</a>; use this archive to search all guides, reports and think-tank publications.</p></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
   </header>
   <div class="reading-tools" id="libraryTools">
     <input id="librarySearch" type="search" placeholder="Search titles, topics and publishers" aria-label="Search deep dives">
@@ -1241,8 +1225,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </header>
   <div class="ths" id="thGrid"></div>
   <div class="desk-resources">
-<details class="card mapcard dcard" id="theatreMap"><summary class="ch"><h2>Theatre risk map</h2></summary><div class="pad"><button class="ib" data-png="map" title="Download map as PNG">Download map PNG</button></div><div class="ctrl" id="layers" role="group" aria-label="Map layers"></div><div class="mapbox" id="map"><div class="mtip" id="mtip" hidden></div><div class="info" id="mapinfo" hidden></div></div><div class="key"><span><i style="background:var(--lv1)"></i>Calm</span><span><i style="background:var(--lv2)"></i>Watch</span><span><i style="background:var(--lv3)"></i>Elevated</span><span><i style="background:var(--lv4)"></i>High</span><span><i style="background:var(--lv5)"></i>Active conflict</span><span>◆ chokepoint</span><span><i style="background:none;border:1.5px dashed #7a4fd1"></i>convergence</span><span id="legRisk">▦ country shading = risk score</span><span>– – lane coloured by status</span></div></details>
-<div class="card" data-desk="context"><div class="ch"><h2>Where views differ</h2></div><div class="pad" id="ovDis"></div></div>
+    <div class="card pad">
+      <p class="note" style="margin:0">Interactive theatre dossiers and <strong>Where views differ</strong> live in <a href="#overview">Today → Deep dives</a>. For the live interactive map, open the <a href="#map">Regional map →</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1255,7 +1240,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="countries" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1><nav class="hub-country-toggle" aria-label="Country views"><a href="#scorecards">Risk scores</a><a href="#countries" aria-current="page">Economic data</a></nav></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
   </header>
   <div class="country-controls">
     <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
@@ -1472,14 +1457,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-state.js?v=f0990f37"></script>
 <script src="news-view.js?v=31df9ed2"></script>
 <script src="story-reader.js?v=4be1c803"></script>
-<script src="briefings.js?v=c3c6b2cc"></script>
+<script src="briefings.js?v=e56a7471"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
 <script src="following.js?v=9e4ab411"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="commodities.js?v=243f1f82"></script>
-<script src="situation.js?v=62076fba"></script>
+<script src="situation.js?v=b876f6fe"></script>
 <script src="map-data.js?v=5156977e"></script>
 <script src="map.js?v=79f6ec25"></script>
+<script src="today-hub.js?v=27c9408a"></script>
 <script src="start-view.js?v=a0463573" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
 <script src="mobile-nav.js?v=78afefbf" defer onerror="this.remove()"></script>
@@ -1671,7 +1657,11 @@ function renderNav(){
           }
           picker.value=id;
           picker.onchange=()=>{const next=picker.value;picker.value=id;location.hash=next};
-          row.append(picker);
+          const tabs=document.createElement("nav");
+          tabs.className="analysis-tabs";
+          tabs.setAttribute("aria-label","Analysis sections");
+          tabs.innerHTML=group.sections.map(([key,name])=>`<a href="#${key}"${key===id?' aria-current="page"':""}>${esc(name)}</a>`).join("");
+          row.append(tabs,picker);
           if(id==="scenarios")row.append($("scPick"));
           header.prepend(row);
           continue;
@@ -1851,7 +1841,7 @@ const chnChips=id=>CHN[id]?`<span class="chn" title="Market channel">${CHN[id].m
 const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" title="Structural assessment: no fresh reporting this cycle">Structural</span>`:"";
 
 /* ---------- overview ---------- */
-function renderSignals(){const s=arr(snap?.signals).slice(0,4);$("signals").innerHTML=s.length?s.map((x,i)=>{const n=Math.max(1,Math.min(5,Number(x.level)||3));return `<li><button class="sig" data-url="${esc(safeUrl(x.url)||"")}" data-title="${esc(x.text)}"><span class="lv" style="background:${RC[n]};color:${RI[n]}" aria-label="Level ${n}">${n}</span><span>${esc(x.text)}</span></button></li>`}).join(""):`<li class="empty">No signals yet.</li>`}
+function renderSignals(){const el=$("signals");if(!el)return;const s=arr(snap?.signals).slice(0,4);el.innerHTML=s.length?s.map((x,i)=>{const n=Math.max(1,Math.min(5,Number(x.level)||3));return `<li><button class="sig" data-url="${esc(safeUrl(x.url)||"")}" data-title="${esc(x.text)}"><span class="lv" style="background:${RC[n]};color:${RI[n]}" aria-label="Level ${n}">${n}</span><span>${esc(x.text)}</span></button></li>`}).join(""):`<li class="empty">No signals yet.</li>`}
 function sparkSvg(pts,tone,kid){const P=arr(pts).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[null,Number(p?.v)]).filter(p=>isFinite(p[1]));if(P.length<2)return `<div class="spark"></div>`;const ts=P.map((p,i)=>{const d=new Date(String(p[0]).length===7?p[0]+"-15":p[0]).getTime();return isFinite(d)?d:i});const t0=Math.min(...ts),t1=Math.max(...ts)||1;const v=P.map(p=>p[1]);const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const xy=P.map((p,i)=>[t1>t0?((ts[i]-t0)/(t1-t0))*100:(i/(P.length-1))*100,26-((p[1]-mn)/r)*22]);const d=xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");const c=tone==="bad"?"var(--bad)":tone==="good"?"var(--good)":"var(--data)";const ann=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(kid)).map(a=>new Date(a.d).getTime()).filter(t=>t>=t0&&t<=t1&&t1>t0).slice(0,3).map(t=>`<line x1="${((t-t0)/(t1-t0)*100).toFixed(1)}" x2="${((t-t0)/(t1-t0)*100).toFixed(1)}" y1="0" y2="30" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join("");return `<svg class="spark" viewBox="0 -2 100 32" preserveAspectRatio="none" aria-hidden="true">${ann}<path d="${d} L100 30 L0 30Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
 const KSHORT={brent:"Brent spot",hormuz:"Hormuz tanker transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"NE Asia LNG survey",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
 function marketLabel(x,labels=MK_LAB){
@@ -1936,7 +1926,7 @@ function renderRiskNotes(){
       /tanker|vessel|shipping|strait|port\b/i.test(x.t)?"Shipping · Route and vessel exposure":
       "Regional risk · Note "+(i+1);
     const source=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./,""))} ↗</a>`:"No source linked";
-    return `<li><details><summary>${esc(topic)}</summary><p>${esc(x.t)}</p></details><small>Source · ${source}</small></li>`;
+    return `<li><div class="op-note-head"><strong>${esc(topic)}</strong><small>Source · ${source}</small></div><p class="op-note-body">${esc(x.t)}</p></li>`;
   }).join("")||'<li class="empty">No regional assessment notes available.</li>';
 }
 function quoteSeries(x){
@@ -2006,6 +1996,7 @@ function renderTodayMarkets(){
     return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)}${x.unit?`<span class="tape-unit">${esc(x.unit)}</span>`:""}</b><small>${esc(f.obsText||"Undated")}${f.behind&&!f.monthly?` · ${esc(MK_CADENCE[x.id]||"latest published")}`:""}</small>${chart}</button>`;
   }).join("");
   terminalFlow.updateList($("tapeRest"),quotes);
+  window.MenaTodayHub?.renderExtraQuotes?.();
   syncTapePager();
   }
   const el=$("todayMk");if(!el)return;
@@ -2122,15 +2113,15 @@ function renderTopNews(){
     const context=update?newsUpdate(update):"";
     return storyCard({lead,items,ranked},"compact",{detail:context,showOutlet:true});
   }).join("")||`<li class="empty">${siteFeed||news.length?(priority?"No priority developments in 12 hours. Use Latest for the full wire.":"No headlines in 24 hours."):"Waiting for headlines."}</li>`;
-  terminalFlow.updateList($("topNews"),html);
+  if($("topNews"))terminalFlow.updateList($("topNews"),html);
   renderTodayLinks();
 }
-document.querySelector(".wire-modes").addEventListener("click",event=>{
+document.querySelector(".wire-modes")?.addEventListener("click",event=>{
   const button=event.target.closest("[data-watch-wire]");
   if(!button||button.dataset.watchWire===watchWireMode)return;
   watchWireMode=button.dataset.watchWire;
   store.set("menaWatchWire",watchWireMode);
-  $("topNews").scrollTop=0;
+  if($("topNews"))$("topNews").scrollTop=0;
   renderTopNews();
 });
 function renderSince(){const bt=briefs[0]?new Date(briefs[0].date+"T02:40:00Z").getTime():null;const nN=prevVisit?news.filter(x=>isNew(x.t)):[];const nR=prevVisit?research.filter(x=>isNew(x.date+"T23:00:00")):[];const nB=bt?news.filter(x=>!x.auto&&new Date(x.t).getTime()>bt):[];const nb=prevVisit&&briefs[0]&&isNew(briefs[0].date+"T03:00:00");
@@ -2169,7 +2160,7 @@ function fitWatchPanels(){
   if(packingFrame)return;
   packingFrame=requestAnimationFrame(()=>{
     packingFrame=0;
-    if(!panelGrid.getClientRects().length)return;
+    if(!panelGrid||!panelGrid.getClientRects().length)return;
     const clearColumns=()=>{for(const panel of panelGrid.querySelectorAll(".desk-panel"))if(panel.style.gridColumn)panel.style.gridColumn=""};
     const pack=compactGrid.matches&&!editing&&!Object.values(lay?.size||{}).some(([,height])=>height>1);
     if(!pack){panelGrid.removeAttribute("data-packed");clearColumns();return}
@@ -2201,13 +2192,13 @@ function fitWatchPanels(){
 }
 if(typeof ResizeObserver==="function"){
   const packingObserver=new ResizeObserver(fitWatchPanels);
-  panelGrid.querySelectorAll(".desk-panel").forEach(panel=>packingObserver.observe(panel));
+  panelGrid?.querySelectorAll(".desk-panel").forEach(panel=>packingObserver.observe(panel));
   document.addEventListener("mena:view",fitWatchPanels);
   compactGrid.addEventListener("change",fitWatchPanels);
   wideGrid.addEventListener("change",fitWatchPanels);
 }
 function applyLayout(){
-  const g=$("ovgrid"),saved=store.get(layoutKey(),null);
+  const g=$("ovgrid");if(!g)return;const saved=store.get(layoutKey(),null);
   const panels=new Map([...g.querySelectorAll("[data-pid]")].map(el=>[el.dataset.pid,el]));
   lay=getLay(saved,[...panels.keys()]);
   const focused=document.activeElement;
@@ -2262,7 +2253,7 @@ function applyLayout(){
 const saveLay=()=>{store.set(layoutKey(),lay);applyLayout()};
 const SPANS=[3,4,5,6,7,8,12];
 function setSize(id,dw,dh){const [w,hh]=lay.size[id]||LDEF[id]||[6,1];let wi=SPANS.indexOf(w);if(wi<0)wi=3;const nw=SPANS[Math.max(0,Math.min(SPANS.length-1,wi+dw))];const nh=Math.max(1,Math.min(6,hh+dh));lay.size[id]=[nw,nh];saveLay()}
-let editing=false;function setEditing(on){editing=on;fitWatchPanels();$("ovgrid").classList.toggle("editing",on);$("layoutBar").hidden=!on;$("layoutBtn").setAttribute("aria-expanded",String(on));if(on)$("doneLayout").focus();else $("layoutBtn").focus();document.querySelectorAll("#ovgrid [data-pid]").forEach(el=>el.setAttribute("draggable",String(on)))}
+let editing=false;function setEditing(on){if(!$("ovgrid"))return;editing=on;fitWatchPanels();$("ovgrid").classList.toggle("editing",on);$("layoutBar").hidden=!on;$("layoutBtn").setAttribute("aria-expanded",String(on));if(on)$("doneLayout").focus();else $("layoutBtn").focus();document.querySelectorAll("#ovgrid [data-pid]").forEach(el=>el.setAttribute("draggable",String(on)))}
 document.addEventListener("click",event=>{
   if(event.target.closest("#layoutBtn")){setEditing(!editing);return}
   if(event.target.closest("#doneLayout")){setEditing(false);return}
@@ -2286,7 +2277,7 @@ document.addEventListener("click",event=>{
     $("addPanel").focus();
   }else setSize(id,button.dataset.lw==="+"?1:button.dataset.lw==="-"?-1:0,button.dataset.lh==="+"?1:button.dataset.lh==="-"?-1:0)
 },true);
-$("addPanel").addEventListener("change",event=>{
+$("addPanel")?.addEventListener("change",event=>{
   const select=event.currentTarget,id=select.value;
   if(!id)return;
   lay.hidden=lay.hidden.filter(key=>key!==id);
@@ -2305,6 +2296,7 @@ addEventListener("resize",()=>{if(lay)applyLayout()});
 
 // The desk shows one tool at a time. Personal grid preferences remain independent.
 function selectDesk(id){
+  if(!$("deskSwitch"))return;
   const buttons=[...$("deskSwitch").children];
   const active=buttons.find(b=>b.getAttribute("aria-controls")===id)||buttons[0];
   if(editing && id!=="myPanels"){setEditing(false);active.focus({preventScroll:true})}
@@ -2317,11 +2309,11 @@ function selectDesk(id){
   if(id==="myPanels")applyLayout();
   document.dispatchEvent(new Event("mena:desk-panel"));
 }
-$("deskSwitch").addEventListener("click",event=>{
+$("deskSwitch")?.addEventListener("click",event=>{
   const button=event.target.closest("button");
   if(button)selectDesk(button.getAttribute("aria-controls"));
 });
-$("todayDesk").addEventListener("toggle",()=>{
+$("todayDesk")?.addEventListener("toggle",()=>{
   if($("todayDesk").open)fitWatchPanels();
   document.dispatchEvent(new Event("mena:desk-panel"));
 });
@@ -2336,7 +2328,7 @@ function renderOvExtras(){
   $("todayImpact").querySelector("summary").textContent=impactTitle;
   $("ovImpact").parentElement.setAttribute("aria-label",impactTitle);
   const cs=arr(scen?.cases).filter(c=>c.impact);const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact)))];$("ovImpact").innerHTML=cs.length?`<thead><tr><th>Exposure</th>${cs.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${cs.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:"";
-  const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);$("ovDis").innerHTML=D.length?autoNote("context")+D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="margin-bottom:4px"><button class="fn fn-link" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${localAssessment(v)}${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as they are recorded.</p>`}
+  const ovDisEl=$("ovDis");if(!ovDisEl)return;const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);ovDisEl.innerHTML=D.length?autoNote("context")+D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="margin-bottom:4px"><button class="fn fn-link" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${localAssessment(v)}${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as they are recorded.</p>`}
 const gulfTime=t=>t?new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":"time unavailable";
 const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
 function renderWireStatus(){
@@ -2471,7 +2463,7 @@ function renderFreshBar(){
 /* ---------- chokepoints, transits, calendar, ledger, red herrings ---------- */
 function renderChoke(){const C=snap?.chokepoints||{};const names={hormuz:"Strait of Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
   const paths={hormuz:"#situation/hormuz/24h",babelmandeb:"#situation/redsea/24h",suez:"#situation/redsea/24h"};
-  $("watchChokes").innerHTML=Object.entries(names).map(([id,name])=>{
+  if($("watchChokes"))$("watchChokes").innerHTML=Object.entries(names).map(([id,name])=>{
     const c=C[id],level=cpSt(id),status=level?.[0]||"Unassessed";
     return `<li><a href="${paths[id]}"><b>${name}</b><span class="corridor-status" data-status="${esc(status)}">${esc(status)}</span></a>
       ${c?.figure?`<p>${esc(c.figure)}</p>`:""}</li>`;
@@ -2525,10 +2517,23 @@ function renderEvents(){
 function refreshCalendar(){
   if(calendarPending)return calendarPending;
   calendarLastFetch=Date.now();
-  calendarPending=getSiteJson("data/calendar.json",true).then(value=>{
+  calendarPending=Promise.all([
+    getSiteJson("data/calendar.json",true),
+    getSiteJson("data/calendar-regional.json",true).catch(()=>null)
+  ]).then(([value,regional])=>{
     calendarFailed=!(value?.version===1&&Array.isArray(value.items)&&Number.isFinite(Date.parse(value.checkedAt)));
-    if(!calendarFailed)events=value;
+    if(!calendarFailed){
+      const extra=Array.isArray(regional)?regional:Array.isArray(regional?.items)?regional.items:[];
+      const seen=new Set();
+      const merged=[...value.items,...extra].filter(e=>{
+        const key=e?.id||(String(e?.date||"")+"|"+String(e?.title||"").toLowerCase());
+        if(!e?.date||!e?.title||seen.has(key))return false;
+        seen.add(key);return true;
+      });
+      events={...value,items:merged};
+    }
     renderEvents();
+    renderTodayNext();
   }).finally(()=>{calendarPending=null});
   return calendarPending;
 }
@@ -2618,6 +2623,7 @@ function renderBreakevens(){
       <td>${link(be.sourceUrl,be.src)} · ${esc(vintage)}</td></tr>`;
   }).join("")+"</tbody>";
   renderBeChart(brent,vintage);
+  window.MenaTodayHub?.renderTodayBreakevens?.();
 }
 /* Bars: projected fiscal breakeven per exporter, sorted high to low. The line is Brent spot (EIA via FRED), the same series the table uses.
    Bars above the line are hatched and say "above Brent" in words; the table below stays the text alternative. */
@@ -2755,7 +2761,7 @@ function renderKw(){$("kwList").innerHTML=kw.length?kw.map((k,i)=>`<li class="al
 /* ---------- map ---------- */
 const MENA=new Set(["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Oman","Bahrain","Iran","Iraq","Egypt","Libya","Algeria","Morocco","Tunisia","Israel","Palestine","Jordan","Lebanon","Syria","Yemen","Sudan","W. Sahara"]);
 let geo=null,layers=Object.assign({theatres:true,chokepoints:true,labels:true,risk:true,lanes:true},store.get("menaLayers",{})),selT=null,geoPaths={key:"",d:""};
-const mapEl=$("map");const svgHost=document.createElement("div");mapEl.prepend(svgHost);
+const mapEl=$("map");const svgHost=document.createElement("div");if(mapEl)mapEl.prepend(svgHost);
 let geoLoading=false;
 function loadTheatreGeo(){
   if(geo||geoLoading||curView()!=="theatres")return;
@@ -2765,7 +2771,7 @@ function loadTheatreGeo(){
 document.addEventListener("mena:view",loadTheatreGeo);
 loadTheatreGeo();
 const merc=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*180/Math.PI;
-function drawMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;if($("legRisk"))$("legRisk").hidden=!layers.risk;
+function drawMap(){if(!mapEl)return;const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;if($("legRisk"))$("legRisk").hidden=!layers.risk;
   const L0=W<600?-2:-17,L1=W<600?62:63,B0=W<600?8:9,B1=W<600?41:42;const k=Math.min(W/(L1-L0),H/(merc(B1)-merc(B0)));const ox=(W-(L1-L0)*k)/2,oy=(H-(merc(B1)-merc(B0))*k)/2;
   const P=([x,y])=>[ox+(x-L0)*k,oy+(merc(B1)-merc(y))*k];const key=W+"x"+H+(geo?"g":"");
   const riskOf=n=>{const id=GID2[n];const c=id&&arr(score?.countries).find(x=>x.id===id);return c?overall(c):null};const riskKey=layers.risk?arr(score?.countries).map(c=>c.id+overall(c).toFixed(1)).join(""):"";
@@ -2780,8 +2786,9 @@ function drawMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)retu
   if(layers.labels&&geo){for(const [n,c] of [["IRAN",[55.5,31]],["SAUDI ARABIA",[44,22]],["EGYPT",[29.5,26.5]],["LIBYA",[17,24.5]],["ALGERIA",[2.5,28]],["IRAQ",[42,31.2]],["SUDAN",[31,18]],["YEMEN",[47.5,15.6]],["OMAN",[56.6,20.5]],["MOROCCO",[-7,32.6]],["TURKEY",[37,38.6]],["SYRIA",[39.5,36.4]]]){const q=P(c);if(q[0]>30&&q[0]<W-30&&q[1]>20&&q[1]<H-10&&!near(q,10))s+=`<text class="halo" x="${q[0]}" y="${q[1]}" text-anchor="middle" font-size="10.5" letter-spacing=".1em" fill="var(--mute)" pointer-events="none">${n}</text>`}}
   for(const m of mk){const cv=lvl(m.t[0]).converge;if(!cv)continue;const r=6+m.n*2.3+9,q=m.q;s+=`<circle class="conv" cx="${q[0]}" cy="${q[1]}" r="${r}" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"><title>Convergence: ${esc(arr(cv.types).join(", "))}</title></circle>`}
   svgHost.innerHTML=`<svg class="m" role="group" aria-label="Map of MENA risk theatres and chokepoints" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
-const mro=new ResizeObserver(drawMap);mro.observe(mapEl);
-function selectTheatre(id,focus){selT=id;const t=TM[id],box=$("mapinfo");if(!t){box.hidden=true;drawMap();return}const s=lvl(id);box.hidden=false;box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>${t[1]}</h3><button class="btn sm" id="mx" aria-label="Close">✕</button></div><p style="margin:6px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap">${lvBadge(id)} ${convPill(id)} ${basisPill(id)} ${s.basis==="structural"?"":arrowT(s.trend)}</p><p>${s.line?esc(s.line):t[4]}</p>${(()=>{const top=news.filter(x=>x.theatre===id).sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)).slice(0,3);return top.length?`<p style="margin-top:6px">Latest stories</p><ul class="rel">${top.map(nw=>`<li><button class="fn fn-link" style="text-align:left" data-rd="n:${news.indexOf(nw)}" data-wire-url="${esc(nw.url||"")}">${esc(nw.title)}</button></li>`).join("")}</ul>`:""})()}<p style="margin-top:8px"><a class="btn sm" href="#wires?theatre=${esc(id)}">All ${esc(MenaTaxonomy.short(id,t[1]))} stories</a> <button class="btn sm pri" data-th="${id}">Open theatre profile</button> ${theatreGuideLink(id,"Deep dive")}</p>`;drawMap();if(focus)svgHost.querySelector(`.mk[data-t="${id}"]`)?.focus()}
+if(mapEl){const mro=new ResizeObserver(drawMap);mro.observe(mapEl);}
+function selectTheatre(id,focus){if(!mapEl)return;selT=id;const t=TM[id],box=$("mapinfo");if(!t){box.hidden=true;drawMap();return}const s=lvl(id);box.hidden=false;box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>${t[1]}</h3><button class="btn sm" id="mx" aria-label="Close">✕</button></div><p style="margin:6px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap">${lvBadge(id)} ${convPill(id)} ${basisPill(id)} ${s.basis==="structural"?"":arrowT(s.trend)}</p><p>${s.line?esc(s.line):t[4]}</p>${(()=>{const top=news.filter(x=>x.theatre===id).sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)).slice(0,3);return top.length?`<p style="margin-top:6px">Latest stories</p><ul class="rel">${top.map(nw=>`<li><button class="fn fn-link" style="text-align:left" data-rd="n:${news.indexOf(nw)}" data-wire-url="${esc(nw.url||"")}">${esc(nw.title)}</button></li>`).join("")}</ul>`:""})()}<p style="margin-top:8px"><a class="btn sm" href="#wires?theatre=${esc(id)}">All ${esc(MenaTaxonomy.short(id,t[1]))} stories</a> <button class="btn sm pri" data-th="${id}">Open theatre profile</button> ${theatreGuideLink(id,"Deep dive")}</p>`;drawMap();if(focus)svgHost.querySelector(`.mk[data-t="${id}"]`)?.focus()}
+if(mapEl){
 mapEl.addEventListener("click",e=>{if(e.target.closest("#mx")){selectTheatre(null);return}const o=e.target.closest("[data-th]");if(o){openTheatre(o.dataset.th);return}const rd=e.target.closest("[data-rd]");if(rd)return;const g=e.target.closest(".mk");if(g){selectTheatre(g.dataset.t);return}const cp=e.target.closest(".cpk");if(cp){selectTheatre(cp.dataset.cp==="hormuz"?"hormuz":"redsea");return}});
 mapEl.addEventListener("mousemove",e=>{const tip=$("mtip"),r=mapEl.getBoundingClientRect();const pos=()=>{let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x>r.width-290)x-=304;if(y>r.height-140)y-=150;tip.style.left=x+"px";tip.style.top=y+"px"};
   const g=e.target.closest(".mk");if(g){const id=g.dataset.t,t=TM[id],s=lvl(id),nw=news.find(x=>x.theatre===id);tip.hidden=false;tip.innerHTML=`<b>${esc(t[1])} · ${RN[lv(id)]}</b>${esc(s.line||t[4]).slice(0,180)}${nw?`<div class="mute" style="margin-top:4px">Latest: ${esc(nw.title.slice(0,90))}</div>`:""}<div class="mute" style="margin-top:4px">Click for details</div>`;pos();return}
@@ -2789,8 +2796,9 @@ mapEl.addEventListener("mousemove",e=>{const tip=$("mtip"),r=mapEl.getBoundingCl
   const cid=e.target.closest("[data-cid]");if(cid&&cid.dataset.cid){const id=cid.dataset.cid,sc=arr(score?.countries).find(x=>x.id===id),name=CNAME[id]||id;tip.hidden=false;tip.innerHTML=`<b>${esc(name)}${sc?` · ${overall(sc).toFixed(1)}/10`:""}</b>${sc?esc(String(sc.note||"").slice(0,150)):"Click for country profile"}<div class="mute" style="margin-top:4px">Click to open profile</div>`;pos();return}
   tip.hidden=true});mapEl.addEventListener("mouseleave",()=>$("mtip").hidden=true);
 mapEl.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".mk");if(g){e.preventDefault();selectTheatre(g.dataset.t,true);return}const cp=e.target.closest(".cpk");if(cp){e.preventDefault();selectTheatre(cp.dataset.cp==="hormuz"?"hormuz":"redsea");return}const cid=e.target.closest("[data-cid]");if(cid&&cid.dataset.cid){e.preventDefault();openCountry(cid.dataset.cid)}});
-function renderLayers(){$("layers").innerHTML=[["theatres","Theatres"],["risk","Country risk"],["lanes","Shipping lanes"],["chokepoints","Chokepoints"],["labels","Labels"]].map(([k,n])=>`<button class="btn sm" data-ly="${k}" aria-pressed="${!!layers[k]}">${n}</button>`).join("")}
-$("layers").addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
+}
+function renderLayers(){if(!$("layers"))return;$("layers").innerHTML=[["theatres","Theatres"],["risk","Country risk"],["lanes","Shipping lanes"],["chokepoints","Chokepoints"],["labels","Labels"]].map(([k,n])=>`<button class="btn sm" data-ly="${k}" aria-pressed="${!!layers[k]}">${n}</button>`).join("")}
+$("layers")?.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
 
 /* ---------- alerts ---------- */
 const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
@@ -2807,7 +2815,7 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
   const mean=a.meaning||"This threshold has been crossed; review the drivers below.";
   if(!full)return `<div class="actx"><b>What it means:</b> ${esc(mean)} <a href="#alerts">More →</a></div>`;
   return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${go}">Open ${goL} →</a></div>`:""}</div>`}
-let userAlerts=store.get("menaUserAlerts",[]);
+let userAlerts=store.get("menaUserAlerts",[]),latestBreachedAlerts=[],latestMarketQuotes={};
 const webNotifyOk=()=>typeof Notification!=="undefined"&&Notification.permission==="granted";
 function evalAlerts(){const all=[...arr(alertsCfg?.rules),...arr(userAlerts).map(r=>({...r,local:true}))];return all.map(r=>{const raw=metricVal(r.metric),v=Number.isFinite(raw)?raw:null;return {...r,v,on:v!=null&&cmp(v,r.op,Number(r.value))}})}
 function syncAfCur(){const el=$("afCur");if(!el)return;const m=$("afMetric")?.value;if(!m){el.textContent="";return}const v=metricVal(m);el.textContent=!Number.isFinite(v)?"Current value unavailable":"Current value · "+v.toLocaleString("en-GB",{maximumFractionDigits:2})}
@@ -2820,7 +2828,7 @@ const alertState=a=>a.v==null?"No data":a.on?(a.standing?"Standing":"Breached"):
 const alertValText=a=>a.v==null?"—":String(a.metric||"").startsWith("scen:")||/%/.test(a.label||"")?esc(a.v)+"%":String(a.metric||"")==="kpi:brent"?"$"+esc(a.v):esc(a.v);
 $("alertFilter").addEventListener("change",renderAlerts);
 function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a.since=since[a.id];a.standing=!!a.on&&!!a.since&&Date.now()-Date.parse(a.since)>=STANDING_MS});
-  const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);badges.alerts=fresh.length;renderNav();
+  const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);latestBreachedAlerts=fresh;badges.alerts=fresh.length;renderNav();window.MenaTodayHub?.renderAll?.();
   const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
   const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
     <span class="pill ${a.v==null?"":a.on?(a.standing?"warn":"on"):"ok"}">${alertState(a)}</span>
@@ -2828,7 +2836,7 @@ function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a
     <span class="rule-value"><span class="v">${alertValText(a)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule ${esc(a.label)}">✕</button>`:""}</span>
     ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · since ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
   </li>`;
-  $("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?"No alert rules configured.":on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
+  if($("alertMini"))$("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?"No alert rules configured.":on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
   const filter=$("alertFilter").value;
   const priority=a=>a.on?(a.standing?1:0):a.v==null?2:3;
   const visible=A.filter(a=>filter==="all"||(filter==="missing"?a.v==null:a[filter])).sort((a,b)=>priority(a)-priority(b));
@@ -2841,8 +2849,9 @@ function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a
   if(isNotifOn){const was=store.get("menaAlerted",[]),seen=was.filter(id=>{const a=A.find(x=>x.id===id);return a&&(a.v==null||a.on)});const fresh=on.filter(a=>!seen.includes(a.id));fresh.forEach(a=>{const msg=`MENA Monitor alert: ${a.label} (now ${a.v})`;if(desktop?.notification?.show)desktop.notification.show({body:msg}).catch(()=>{});else if(webNotifyOk())try{new Notification("MENA Monitor",{body:msg})}catch(e){}});const next=[...seen,...fresh.map(a=>a.id)].slice(-200);if(next.length!==was.length||next.some((id,i)=>id!==was[i]))store.set("menaAlerted",next)}}
 document.addEventListener("click",e=>{if(e.target.closest("#notifyOn")){if(desktop?.notification?.show){desktop.notification.show({body:"MENA Monitor: desktop alerts are on"}).then(()=>{notifyOk=true;renderAlerts()}).catch(()=>toast("Notifications were not allowed"))}else if(typeof Notification!=="undefined"){Notification.requestPermission().then(p=>{if(p==="granted"){notifyOk=true;try{new Notification("MENA Monitor",{body:"MENA Monitor: desktop alerts are on"})}catch(e){}renderAlerts()}else toast("Notifications were not allowed")}).catch(()=>toast("Notifications were not allowed"))}}});
 document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${alertState(a)} — ${a.label}: ${a.v??"n/a"}`).join("\n"))}});
-$("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v)return;if(kw.some(k=>k.toLowerCase()===v.toLowerCase()))return toast("Already watching this term");if(kw.length>=20)return toast("Remove a term before adding another");kw=[...kw,v];store.set("menaKw",kw);$("kwIn").value="";renderKw();renderAlerts();renderNews()});
-$("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);renderKw();renderAlerts();renderNews()});
+function syncWatchlistV1(group,value,add){try{const cur=store.get("menaWatchlist.v1",{countries:[],theatres:[],chokepoints:[],keywords:[],sectors:[],searches:[]});const list=Array.isArray(cur[group])?[...cur[group]]:[];const low=String(value||"").toLowerCase();const has=list.some(x=>String(x).toLowerCase()===low);const nextList=add?(has?list:[...list,value]):list.filter(x=>String(x).toLowerCase()!==low);const next={...cur,[group]:nextList};store.set("menaWatchlist.v1",next);document.dispatchEvent(new CustomEvent("mena:watchlist",{detail:next}))}catch{}}
+$("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v)return;if(kw.some(k=>k.toLowerCase()===v.toLowerCase()))return toast("Already watching this term");if(kw.length>=20)return toast("Remove a term before adding another");kw=[...kw,v];store.set("menaKw",kw);syncWatchlistV1("keywords",v,true);$("kwIn").value="";renderKw();renderAlerts();renderNews()});
+$("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;const [removed]=kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);if(removed)syncWatchlistV1("keywords",removed,false);renderKw();renderAlerts();renderNews()});
 $("afMetric").addEventListener("change",syncAfCur);
 $("alertForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("afMetric").value,op=$("afOp").value,v=Number($("afVal").value);if(!isFinite(v))return;const lab=METRICS().find(x=>x[0]===m)?.[1]||m;const rule={id:"r"+Date.now().toString(36),label:`${lab} ${$("afOp").selectedOptions[0].text} ${v}`,metric:m,op,value:v};if(dbRef&&canEdit){const rules=[...arr(alertsCfg?.rules),rule];try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules});alertsCfg={...(alertsCfg||{}),rules};renderAlerts();toast("Rule added");$("afVal").value=""}catch(err){toast("Could not save the rule.")}}else{userAlerts=[...userAlerts,rule].slice(-40);store.set("menaUserAlerts",userAlerts);renderAlerts();toast("Rule saved in this browser");$("afVal").value=""}});
 $("alertList").addEventListener("click",async e=>{const b=e.target.closest("[data-delal]");if(!b)return;const id=b.dataset.delal;if(userAlerts.some(r=>r.id===id)){userAlerts=userAlerts.filter(r=>r.id!==id);store.set("menaUserAlerts",userAlerts);renderAlerts();toast("Rule deleted");return}if(!dbRef||!canEdit)return;try{await dbRef.doc("alerts/config").set({...(alertsCfg||{}),rules:arr(alertsCfg?.rules).filter(r=>r.id!==id)})}catch(err){toast("Could not delete the rule.")}});
@@ -3390,7 +3399,7 @@ document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){if(location.hash.slice(1)===g.dataset.go)closeDrawer();else location.hash=g.dataset.go;return}
   const cu=e.target.closest("[data-copyurl]");if(cu){copyText(`${cu.dataset.copyt}. ${cu.dataset.copyurl} (accessed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}). Via MENA Monitor.`);return}
   const ak=e.target.closest("[data-askabout]");if(ak){$("aq").value=`Analyse this development: "${ak.dataset.askabout}". Context: ${ak.dataset.asksum} What does it change for the scenarios, the country scores and investors?`;closeDrawer({navigating:true});location.hash="ask";setTimeout(()=>$("aq").focus(),50);return}
-  const cl2=e.target.closest("[data-copylink]");if(cl2){copyText(location.href.split("#")[0]+"#"+cl2.dataset.copylink);return}const w=e.target.closest("[data-watch]");if(w){const id=w.dataset.watch;watch=watch.includes(id)?watch.filter(x=>x!==id):[...watch,id];store.set("menaWatch",watch);renderTheatres();openTheatre(id);return}});
+  const cl2=e.target.closest("[data-copylink]");if(cl2){copyText(location.href.split("#")[0]+"#"+cl2.dataset.copylink);return}const w=e.target.closest("[data-watch]");if(w){const id=w.dataset.watch;const adding=!watch.includes(id);watch=adding?[...watch,id]:watch.filter(x=>x!==id);store.set("menaWatch",watch);syncWatchlistV1("theatres",id,adding);renderTheatres();openTheatre(id);return}});
 $("drX").addEventListener("click",()=>closeDrawer());
 
 /* ---------- command bar & keyboard shortcuts ---------- */
@@ -3664,8 +3673,9 @@ function renderTodayBrief(){const card=$("todayBrief"),body=$("todayBriefBody");
   const t=$("todayBriefDate");t.textContent=b.date===dubaiISO()?"Today":fmtD(b.date);t.setAttribute("datetime",b.date);
   // The headline and judgments only: the facts behind them already lead the Gulf briefing above this panel.
   const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,3),src=arr(b.sources).length;
-  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(b.title&&b.title!=="AI daily brief"&&b.title!=="Daily brief"?b.title:"Today's brief")}</a>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:`<p class="tab-bl">${esc(b.bottomLine)}</p>`}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">Written by AI from public reporting · no human review${src?` · ${src} sources`:""}</p>`;
-  if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}}
+  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(b.title&&b.title!=="AI daily brief"&&b.title!=="Daily brief"?b.title:"Today's brief")}</a><p class="tab-bl-lead">${esc(b.bottomLine)}</p>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:""}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">Written by AI from public reporting · no human review${src?` · ${src} sources`:""}</p>`;
+  if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}
+  window.MenaTodayHub?.renderAll?.()}
 function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
   $("briefNotice").textContent=selDate&&selDate!==b.date?(briefArchiveRequest&&!briefArchiveDone?"Loading this edition…":"Edition unavailable. Showing the latest brief."):"";
   $("bTitle").textContent=b.title||"AI daily brief";$("bTag").hidden=!b.title||b.title==="AI daily brief";{const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
@@ -3740,13 +3750,23 @@ function renderReports(){
   <div class="grid"><section class="bsec c6"><h3>Implications</h3><ul>${arr(r.implications).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="bsec c6"><h3>Indicators to watch</h3><ul>${arr(r.indicators).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`}
 $("rlist").addEventListener("click",e=>{const b=e.target.closest("[data-rep]");if(!b)return;location.hash="reports/"+b.dataset.rep});
 $("rCite").addEventListener("click",()=>{const r=reports.find(x=>x.id===selRep);if(r)copyText(`MENA Monitor, "${r.title}", deep dive, ${fmtD(r.date)}.`)});
+function openReportDrawer(reportId){
+  const r=reports.find(x=>x.id===reportId);if(!r)return;
+  const html=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span class="mute">${esc(r.kind||"Deep dive")} · ${esc(fmtD(r.date))}</span>${confChip(r.confidence)}<a class="btn sm" style="margin-inline-start:auto" href="#reports/${esc(r.id)}" data-go="reports/${esc(r.id)}">Standalone page ↗</a></div>
+  <h2 class="rt" id="drT">${esc(r.title)}</h2><p class="bl">${esc(r.summary||"")}</p>
+  ${arr(r.keyFindings).length?`<section class="bsec"><h3>Key findings</h3><ol class="kf">${r.keyFindings.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></section>`:""}
+  ${arr(r.sections).map(sec=>`<section class="bsec"><h3>${esc(sec.h)}</h3><p>${esc(sec.body)}</p></section>`).join("")}
+  ${arr(r.evidence).length?`<section class="bsec"><h3>Evidence</h3><div class="scroll" tabindex="0" role="region" aria-label="Report evidence"><table class="t stack"><thead><tr><th>Claim</th><th>Source</th></tr></thead><tbody>${r.evidence.map(x=>`<tr><td data-l="Claim">${esc(x.claim)}</td><td data-l="Source">${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+  ${arr(r.implications).length||arr(r.indicators).length?`<div class="grid">${arr(r.implications).length?`<section class="bsec c6"><h3>Implications</h3><ul>${r.implications.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}${arr(r.indicators).length?`<section class="bsec c6"><h3>Indicators to watch</h3><ul>${r.indicators.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}</div>`:""}`;
+  openDrawer("Deep dive",html,true);
+}
 
 /* ---------- review queue ---------- */
 function renderReview(){const open=challenges.filter(c=>c.status!=="answered").length;badges.method=open;renderNav();$("revList").innerHTML=challenges.length?challenges.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).map(c=>`<li class="item"><div class="meta"><span class="pill ${c.status==="answered"?"ok":"on"}">${c.status==="answered"?"Answered":"Open"}</span><time>${esc(fmtD(c.ts))}</time><span>${esc(c.label)}</span></div><p style="margin-top:4px">${esc(c.text)} ${safeUrl(c.url)?`<button class="fn" data-url="${esc(c.url)}" data-title="Supporting link">[link]</button>`:""}</p>${c.response?`<div class="why" style="margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--data);background:var(--panel2)"><b>Analyst response:</b> ${esc(c.response)}</div>`:""}</li>`).join(""):`<li class="empty">No challenges yet. Use ⚑ Challenge on any scenario, assumption, trigger or score.</li>`}
 
 /* ---------- live TV ---------- */
 const CH=[["Al Jazeera English","English","Middle East","Qatar-based network","https://www.youtube.com/@aljazeeraenglish/live","https://www.aljazeera.com/video/live/",""],["Al Jazeera Arabic","Arabic","Arab world","Qatar-based network","https://www.youtube.com/@aljazeera/live","https://www.aljazeera.net/live",""],["Sky News Arabia","Arabic","Gulf","Abu Dhabi based","https://www.youtube.com/@skynewsarabia/live","https://www.skynewsarabia.com/",""],["Asharq Bloomberg","Arabic","Business","Saudi-owned (SRMG), Bloomberg content","https://www.youtube.com/@AsharqNews/live","https://asharq.com/videos/live/",""],["i24NEWS English","English","Israel","Israeli broadcaster","https://www.youtube.com/@i24NEWS_EN/live","https://www.i24news.tv/en/live",""],["BBC News Arabic","Arabic","Regional","UK public broadcaster","https://www.youtube.com/@BBCNewsArabic/live","https://www.bbc.com/arabic",""],["DW News","English","Global","German public broadcaster","https://www.youtube.com/@dwnews/live","https://www.dw.com/en/live-tv/channel-english",""],["TRT World","English","Turkey","Turkish state broadcaster","https://www.youtube.com/@trtworld/live","https://www.trtworld.com/live","State"],["Bloomberg TV","English","Markets","Business","https://www.youtube.com/@markets/live","https://www.bloomberg.com/live",""],["Sky News","English","Global","UK","https://www.youtube.com/@SkyNews/live","https://news.sky.com/watch-live",""],["CNBC Arabia","Arabic","Gulf markets","Business","https://www.youtube.com/@cnbcarabiaTV/live","https://www.cnbcarabia.com/",""]];;
-$("theatreMap").addEventListener("toggle",()=>{if($("theatreMap").open)drawMap()});
+$("theatreMap")?.addEventListener("toggle",()=>{if($("theatreMap").open)drawMap()});
 const tvIdx=n=>CH.findIndex(c=>c[0]===n);const TVP={"Gulf wall":["Sky News Arabia","Asharq Bloomberg","CNBC Arabia","Al Jazeera Arabic"],"Levant and Iran wall":["Al Jazeera English","Al Jazeera Arabic","i24NEWS English","BBC News Arabic"],"Markets wall":["Bloomberg TV","Asharq Bloomberg","CNBC Arabia","Al Jazeera English"]};
 let tvNow=null;
 const TV_RENAMED={"France 24 English":"Asharq Bloomberg","Al Arabiya":"CNBC Arabia","Asharq News":"Asharq Bloomberg"};
@@ -3888,7 +3908,7 @@ const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www
 ["Think tanks: global",[["IISS","https://www.iiss.org/research/middle-east-and-north-africa/","Military balance"],["International Crisis Group","https://www.crisisgroup.org/middle-east-north-africa","Field-based analysis"],["Chatham House","https://www.chathamhouse.org/regions/middle-east-and-north-africa","Strategy, governance"],["Carnegie Middle East","https://carnegieendowment.org/middle-east","Political economy"],["CSIS","https://www.csis.org/programs/middle-east-program","US policy, energy security"],["Brookings","https://www.brookings.edu/regions/middle-east-north-africa/","Policy research"],["RAND","https://www.rand.org/topics/middle-east.html","Defence analysis"],["CFR","https://www.cfr.org/middle-east-and-north-africa","Conflict tracker"],["ECFR","https://ecfr.eu/programme/middle-east-and-north-africa/","European view"],["Quincy Institute","https://quincyinst.org","Restraint perspective, for balance"]]],
 ["Think tanks: regional and specialist",[["Washington Institute","https://www.washingtoninstitute.org","Iran, militias"],["Atlantic Council","https://www.atlanticcouncil.org/programs/middle-east-programs/","Rafik Hariri Center"],["Middle East Institute","https://www.mei.edu","Broad coverage"],["Arab Gulf States Institute","https://agsi.org","Gulf economics"],["Critical Threats / ISW","https://www.criticalthreats.org","Daily Iran updates (hawkish)"],["FDD","https://www.fdd.org","Daily brief (hawkish)"],["The Soufan Center","https://thesoufancenter.org","IntelBrief"],["INSS","https://www.inss.org.il","Israeli strategic view"],["Bourse & Bazaar Foundation","https://www.bourseandbazaar.org","Iran's economy"],["Sanaa Center","https://sanaacenter.org","Yemen"],["Rift Valley Institute","https://riftvalley.net","Sudan and the Horn"],["EDAM","https://edam.org.tr/en","Turkey"],["Emirates Policy Center","https://epc.ae","UAE analysis"],["Middle East Council on Global Affairs","https://mecouncil.org","Doha research"]]],
 ["Geoeconomics, energy and shipping",[["Oxford Institute for Energy Studies","https://www.oxfordenergy.org","Oil and gas"],["Columbia CGEP","https://www.energypolicy.columbia.edu","Energy geopolitics"],["KAPSARC","https://www.kapsarc.org","Saudi energy research"],["PIIE","https://www.piie.com","Trade, sanctions, finance"],["IMF Regional Outlook","https://www.imf.org/en/Publications/REO/MECA","Growth, breakevens"],["World Bank MENA","https://www.worldbank.org/en/region/mena","Economic updates"],["IEA Oil Market Report","https://www.iea.org/topics/oil-market-report","Balances"],["S&P Global Commodity Insights","https://www.spglobal.com/energy/en/","Platts prices, shipping"],["Lloyd's List Intelligence","https://www.lloydslistintelligence.com","Hormuz briefs"],["Kpler","https://www.kpler.com","Cargo flows"],["TankerTrackers","https://tankertrackers.com","Iranian exports"],["Windward","https://windward.ai","Maritime risk"],["Global SWF","https://globalswf.com","Sovereign funds"]]],
-["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
+["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["The Spectator Index","https://bsky.app/profile/spectatorindexen.bsky.social","Rapid-fire global & MENA breaking alerts (Bluesky RSS). Tracked as uncorroborated leads; excluded from newsroom confirmation."],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
 ["US economic statecraft",[["OFAC recent actions","https://ofac.treasury.gov/recent-actions","US designations"],["BIS export controls","https://www.bis.gov","Technology controls"]]]];
 let reg=null;function renderFeeds(){if(!reg){$("feedCard").hidden=true;return}$("feedCard").hidden=location.hash!=="#method/freshness";const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${reg.generated?gulfTime(reg.generated):"Date unavailable"} · ${ok.length}/${S0.length} returned items`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Returned items</span>':`<span class="pill absent">${String(s.status)==="200"?"Empty":esc(s.status||"—")}</span>`}</td><td class="mute t-meta">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
 S.forEach(([title],i)=>$("sourceGroup").add(new Option(title,i)));
@@ -4055,7 +4075,7 @@ function renderMarketInsights(){
 }
 function renderOverviewChanges({notify=true}={}){
   if(notify)document.dispatchEvent(new Event("mena:desk-updated"));
-  const panel=$("ovChanges"),insight=insightMarkup("watch");
+  const panel=$("ovChanges");if(!panel)return;const insight=insightMarkup("watch");
   if(insight){if(panel.innerHTML!==insight)panel.innerHTML=insight;return}
   if(!snap){panel.innerHTML='<p class="mute">Regional assessment unavailable.</p>';return}
   const first=arr(snap.soWhat).find(s=>s.t);
@@ -4127,9 +4147,30 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const p=document.qu
 
 /* ---------- Today ---------- */
 let todayChanges=null,sitAssessAsOf=null;
+const _changesCard=document.querySelector(".today-changes-lead");
+const _tvCard=$("watchBroadcastCard");
+const _changesAnchor=document.createComment("changes-home");
+const _tvAnchor=document.createComment("tv-home");
+if(_changesCard&&_tvCard){_changesCard.before(_changesAnchor);_tvCard.before(_tvAnchor);}
 function setColumnMode(on){
-  $("todayFirst").classList.toggle("three-columns",on);
-  $("columnMode").setAttribute("aria-pressed",String(on));
+  const first=$("todayFirst"),btn=$("columnMode");
+  if(!first||!btn)return;
+  first.classList.toggle("tv-top",on);
+  first.classList.toggle("three-columns",!on);
+  btn.setAttribute("aria-pressed",String(on));
+  btn.setAttribute("aria-label",on?"Dock What changed beside map":"Dock Live TV beside map");
+  const svg=btn.querySelector("svg")?.outerHTML||"";
+  btn.innerHTML=`${svg} ${on?"Changes":"TV"}`;
+  if(_changesCard&&_tvCard){
+    if(on){
+      _changesAnchor.after(_tvCard);
+      _tvAnchor.after(_changesCard);
+    }else{
+      _changesAnchor.after(_changesCard);
+      _tvAnchor.after(_tvCard);
+    }
+  }
+  if(typeof window.menaMapResize==="function")setTimeout(()=>window.menaMapResize(),60);
 }
 setColumnMode(store.get("menaColumns","2")==="3");
 $("columnMode").addEventListener("click",()=>{
@@ -4241,10 +4282,10 @@ function renderTodayLead(){
 }
 function renderTodayNext(){
   const m=$("todayNext");if(!m)return;
-  const today=calendarDate(new Date()),end=dateShift(today,6);
+  const today=calendarDate(new Date()),end=dateShift(today,13);
   const dayLab=d=>{const dt=new Date(d+"T00:00:00Z");return dt.getUTCDate()+" "+dt.toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})};
-  const cal=calendarItems(7);
-  const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,3).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 7 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
+  const cal=calendarItems(14);
+  const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,5).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}${e.context?`<span class="tn-ctx mute"> · ${esc(clip(e.context,90))}</span>`:""}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 14 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
   const watched=Object.entries(scenSets).flatMap(([id,set])=>arr(set.keyDates).filter(k=>
     /^\d{4}-\d{2}-\d{2}$/.test(k.date)&&k.date>=today&&k.date<=end&&
     !cal.some(e=>e.date===k.date&&[...toks(k.label)].filter(word=>toks(e.title).has(word)).length>=3))
@@ -4272,6 +4313,10 @@ function selectDive(id){
   for(const button of $("tsLights").querySelectorAll("[data-dive]")){
     button.setAttribute("aria-pressed",String(button.dataset.dive===id));
   }
+  if(window.MenaTodayHub?.selectTheatreDossier){
+    window.MenaTodayHub.selectTheatreDossier(id);
+    return;
+  }
   const t=lvl(id),n=lv(id),history=daysSince(t.changedAt);
   const duration=history==null?"":history<1?"Changed in the last 24h":history+(history===1?" day":" days")+" at this level";
   const html=`<div><a href="#theatres/${id}">${esc(MenaTaxonomy.short(id))} · ${n?n+"/5 · "+esc(RN[n]):"Level unavailable"}</a>
@@ -4292,6 +4337,10 @@ $("tsLights").addEventListener("click",event=>{
 });
 divePick.addEventListener("change",()=>selectDive(divePick.value));
 $("openDives").addEventListener("click",()=>{
+  if(document.documentElement.dataset.focus){
+    delete document.documentElement.dataset.focus;
+    const tf=$("toggleFocus");if(tf)tf.setAttribute("aria-pressed","false");
+  }
   $("todayStrip").scrollIntoView({block:"center"});
   divePick.focus({preventScroll:true});
 });
@@ -4406,8 +4455,8 @@ function renderGulf60(){
     const pin=place?`<button type="button" class="g60-pin" data-g60-theatre="${esc(theatre)}" aria-pressed="${on}" aria-label="Map: show ${esc(place[1])} on the map">Map</button>`:"";
     const n=Number(row.severity),theatreLevel=lv(theatre);
     const eventLabel=MenaStoryCard.severityLabel(n);
-    const eventRisk=eventLabel?`<span class="event-severity" style="color:var(--ink)">Event ${n} · ${eventLabel}</span>`:"";
-    const theatreRisk=place&&theatreLevel?`<a class="g60-theatre" style="display:inline-flex;align-items:center;min-height:24px" href="#theatres/${esc(theatre)}" title="${esc(place[1])}">Theatre ${theatreLevel} · ${RN[theatreLevel]}</a>`:"";
+    const eventRisk=eventLabel?`<span class="event-severity">Event ${n} · ${eventLabel}</span>`:"";
+    const theatreRisk=place&&theatreLevel?`<a class="g60-theatre" href="#theatres/${esc(theatre)}" title="${esc(place[1])}">Theatre ${theatreLevel} · ${RN[theatreLevel]}</a>`:"";
     const event=feedEvent(eventId),items=wireEvents().find(group=>group.lead.eventKey===event?.key)?.items||[];
     const update=event?window.MenaNewsEvidence.eventUpdates(items,event,{title:row.title})[0]:null;
     const implication=update&&approvedNews(update)?newsUpdate(update,true):"";
@@ -4455,12 +4504,7 @@ function updateTabTitle(){
 }
 document.addEventListener("mena:changes",e=>{
   const n=Number(e.detail?.count);todayChanges=isFinite(n)?n:null;badges.changes=todayChanges||0;
-  // Once the log is clear, use its space for the reader's followed topics.
-  // Move the existing card so topic buttons and alerts retain their state.
-  const watch=$("todayWatchlist").closest("section");
-  const parent=todayChanges===0 && e.detail?.available
-    ? $("todayChanges").closest("section") : document.querySelector(".today-utility");
-  if(watch.parentNode!==parent && !watch.contains(document.activeElement))parent.append(watch);
+  // Keep the followed-topics card inside .today-utility so the tabbed Changes/OSINT rail stays stable.
   const jump=$("jumpChanges");
   jump.querySelector("b").textContent=todayChanges??"";
   jump.setAttribute("aria-label",("Changes "+(todayChanges??"")+" · "+(e.detail?.reviewedAt?"since last review":"last 24 hours")));
@@ -4504,7 +4548,7 @@ function parseCmd(raw){
   const q=String(raw||"").trim().toUpperCase().replace(/\s+/g," ");if(!q)return null;
   const [a,b,...rest]=q.split(" "),argRest=rest.join(" ");
   const go=(hash,label,hint,extra)=>({label,hint,run:()=>{const to=extra?.();location.hash=typeof to==="string"&&to.startsWith("#")?to:hash}});
-  if(a==="EXP"||a==="EXPORT")return {label:"Export",hint:"Open the export dialog",run:()=>document.querySelector('[data-view="overview"] .exp')?.click()};
+  if(a==="EXP"||a==="EXPORT")return {label:"Export",hint:"Open the export dialog",run:()=>showDeskDialog(exportDialog,exportDialog.querySelector("[data-x]"),document.activeElement)};
   const t=resolveTarget(a);
   if(t){
     const fn=(b||"").toUpperCase();
@@ -4745,7 +4789,7 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   siteWireFailed=!newest||Boolean(attempted&&Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources.reachable*2<attempted);
   if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&differs(newest,siteFeed))siteFeed=newest;
   const base=siteDeskSource||window.__DESK;
-  const withBrief=siteFeed?.newsEvidenceSchema===2?withWireBrief(base):withAiBrief(base,siteAiBrief);
+  const withBrief=siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief);
   if(withBrief?.cols&&differs(withBrief,siteDesk))siteDesk=withBrief;
   renderOverviewChanges();
   renderMarketInsights();
@@ -5328,11 +5372,12 @@ function liveBrentNow(){
     clock:(age<864e5?"":ptDate(stamp.toISOString().slice(0,10))+" ")+stamp.toISOString().slice(11,16)+" UTC"};
 }
 const refreshLiveBrent=()=>{if(document.hidden)return;
-  window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).then(d=>{const q=d?.BZ;
+  window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).then(d=>{if(d&&typeof d==="object")latestMarketQuotes=d;const q=d?.BZ;
     if(Number.isFinite(q?.price)&&q.price>0&&Number.isFinite(q.at)&&q.at>0&&q.at*1000<=Date.now()+120000&&(!liveBrent||q.at*1000>=liveBrent.at)){
       liveBrent={price:q.price,change:q.change,retained:q.retained===true,at:q.at*1000};
     }else if(liveBrent)liveBrent.retained=true;
     renderTodayStrip();
+    window.MenaTodayHub?.renderExtraQuotes?.();
   }).catch(()=>{
     if(liveBrent){liveBrent.retained=true;renderTodayStrip()}
   });
@@ -5368,6 +5413,38 @@ window.MenaBriefings.start({
   findReports:model=>reports.filter(report=>model.sources.some(row=>arr(report.evidence).some(e=>
     canonicalWireUrl(e.url) && canonicalWireUrl(e.url)===canonicalWireUrl(row.url))) ||
     model.topic==="hormuz" && /hormuz/i.test(report.title)),
+});
+window.MenaTodayHub?.start({
+  getJson:window.menaSiteJson,
+  breachedAlerts:()=>latestBreachedAlerts,
+  marketQuotes:()=>latestMarketQuotes,
+  shortName:id=>MenaTaxonomy.short(id,TM[id]?.[1]||id),
+  fullName:id=>TM[id]?.[1]||id,
+  levelOf:id=>lv(id),
+  levelWord:n=>RN[n]||"",
+  attentionDays:()=>arr(att?.days),
+  channelsOf:id=>arr(CHN[id]),
+  coverageHref:s=>s?.href||window.MenaEvents?.coverageHref?.(s)||(s?.url?window.MenaBriefings?.wireHref?.(s.url):""),
+  theatreLevelObj:id=>lvl(id),
+  theatreContext:id=>ctx?.theatres?.[id]||null,
+  storiesForTheatre:id=>(window.MenaEvents?.latest?.()||[]).filter(r=>(r.origin||r.theatre)===id||r.theatre===id).slice(0,3),
+  researchForTheatre:id=>research.map((item,idx)=>({item,idx})).filter(({item})=>researchForTheatre(item,id)),
+  reportsForTheatre:id=>reports.filter(r=>researchForTheatre(r,id)),
+  reports:()=>reports,
+  research:()=>research.map((item,idx)=>({item,idx})),
+  fiscalData:()=>fiscalData,
+  brentRef,
+  exportersList:()=>EXPORTERS_LIST,
+  scenarioSets:()=>scenSets,
+  caseColor:c=>caseC(c),
+  wep,
+  scoreData:()=>score,
+  scoreColor:v=>RC[sev(v)],
+  openReportDrawer,
+  openCountryDrawer:id=>{selC=id;openCountry(id)},
+  rerenderScore:()=>renderScore(),
+  openStoryInDrawer:(href,el)=>window.MenaBriefings?.openHrefInPanel?.(href,el),
+  syncTapePager
 });
 }
 </script>

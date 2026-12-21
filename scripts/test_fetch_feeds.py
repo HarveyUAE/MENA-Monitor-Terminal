@@ -235,7 +235,8 @@ class FeedConfig(unittest.TestCase):
 
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
         direct_only = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
-                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source"}
+                       "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
+                       "The Spectator Index"}
         self.assertFalse(direct_only & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
@@ -1128,3 +1129,35 @@ def test_ap_reprints_are_one_origin():
                for outlet in ("Daily", "Times")]
     F.enrich(F.group_stories(reports), NOW)
     assert F.independent_sources(reports) == ["Associated Press"]
+
+
+def test_spectator_index_parse_cleanup_and_corroboration_isolation():
+    xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel><title>@spectatorindexen.bsky.social</title>
+      <item><link>https://bsky.app/profile/spectatorindexen.bsky.social/post/abc1</link>
+        <description>BREAKING: &#x1F1EE;&#x1F1F7; Iran's Revolutionary Guard says it will soon break US blockade</description>
+        <pubDate>21 Dec 2026 12:25 +0000</pubDate></item>
+      <item><link>https://bsky.app/profile/spectatorindexen.bsky.social/post/abc2</link>
+        <description>Nuclear reactors.&#xA;&#xA;United States: 94&#xA;China: 66&#xA;France: 57&#xA;Iran: 1</description>
+        <pubDate>21 Dec 2026 08:01 +0000</pubDate></item>
+    </channel></rss>"""
+    parsed = F.parse(xml)
+    assert len(parsed) == 2
+    assert parsed[0]["title"].startswith("BREAKING:")
+    assert parsed[0]["snippet"] == ""
+    cleaned_news = F.publisher_entry("The Spectator Index", parsed[0])
+    assert cleaned_news["title"] == "Iran's Revolutionary Guard says it will soon break US blockade"
+    assert not cleaned_news["title"].startswith("BREAKING:")
+    cleaned_trivia = F.publisher_entry("The Spectator Index", parsed[1])
+    assert cleaned_trivia["title"] == ""
+    # STRICTEST blocks weak trivia mentions even with CONFLICT_ACTOR
+    assert not F.relevance_decision("Iran population list", "The Spectator Index")[0]
+    assert F.relevance_decision(cleaned_news["title"], "The Spectator Index")[0]
+    # Corroboration isolation: 1 newsroom + The Spectator Index must NOT become confirmed
+    m1 = dict(item("Oil tanker struck in Strait of Hormuz", "Gulf News", "https://gulfnews.com/t1", grade="B3", label="regional"), _ts=NOW, eventKey="ev1")
+    m2 = dict(item("Oil tanker struck in Strait of Hormuz", "The Spectator Index", "https://bsky.app/profile/spectatorindexen.bsky.social/post/t2", grade="C3", label="aggregator"), _ts=NOW, eventKey="ev1")
+    ev = F.build_events([{"identity": None, "members": [m1, m2]}], NOW)[0]
+    assert ev["evidence"]["status"] != "confirmed"
+    assert ev["evidence"]["independentCount"] == 1
+    assert F.evidence_of([m1, m2], m1, 2)["status"] != "confirmed"
+

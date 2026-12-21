@@ -1,0 +1,122 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { pure } = require('../today-hub.js');
+
+test('attentionSeries slices trailing days and coerces missing counts to zero', () => {
+  const days = Array.from({ length: 22 }, (_, i) => ({
+    d: `2026-12-${String(i + 1).padStart(2, '0')}`,
+    counts: i % 2 === 0 ? { hormuz: i } : {},
+  }));
+  const series = pure.attentionSeries(days, 'hormuz', 5);
+  assert.equal(series.length, 5);
+  assert.deepEqual(series[0], { d: '2026-12-18', v: 0 });
+  assert.deepEqual(series[1], { d: '2026-12-19', v: 18 });
+  assert.deepEqual(pure.attentionSeries(null, 'hormuz'), []);
+});
+
+test('attentionSparkSvg supports both {v} objects and [x, v] tuples, and skips empty/zero series', () => {
+  assert.equal(pure.attentionSparkSvg([]), '');
+  assert.equal(pure.attentionSparkSvg([{ v: 0 }, { v: 0 }]), '');
+  const fromObj = pure.attentionSparkSvg([{ v: 2 }, { v: 6 }, { v: 4 }], 'var(--data)');
+  assert.match(fromObj, /^<svg class="th-att-spark"/);
+  assert.match(fromObj, /latest 4, peak 6/);
+  const fromTuple = pure.attentionSparkSvg([[0, 70], [1, 75], [2, 72]], 'var(--amber)');
+  assert.match(fromTuple, /stroke="var\(--amber\)"/);
+  assert.match(fromTuple, /latest 72, peak 75/);
+});
+
+test('formatPortwatchDelta computes signed percentages and handles missing baselines', () => {
+  assert.deepEqual(pure.formatPortwatchDelta({ name: 'Hormuz', current: 26, prior: 19 }), {
+    name: 'Hormuz',
+    current: 26,
+    prior: 19,
+    pct: ((26 - 19) / 19) * 100,
+    dir: 'up',
+    text: '+37% vs prior 7d',
+  });
+  const down = pure.formatPortwatchDelta({ name: 'Bab el-Mandeb', current: 184, prior: 210 });
+  assert.equal(down.dir, 'dn');
+  assert.equal(down.text, '-12% vs prior 7d');
+  assert.equal(pure.formatPortwatchDelta({ name: 'Suez', current: 100, prior: 0 }).text, '100 transits');
+  assert.equal(pure.formatPortwatchDelta({ name: 'Suez' }).text, 'Unavailable');
+});
+
+test('buildHoldLabel prefers explicit hold reason and otherwise computes days elapsed', () => {
+  assert.equal(
+    pure.buildHoldLabel({ reasons: ['Active hold until 28 Dec 2026'], since: '2026-12-01T00:00:00Z' }, Date.parse('2026-12-21T00:00:00Z')),
+    'Active hold until 28 Dec 2026'
+  );
+  assert.equal(
+    pure.buildHoldLabel({ since: '2026-12-20T18:00:00Z' }, Date.parse('2026-12-21T00:00:00Z')),
+    'Changed in the last 24h'
+  );
+  assert.equal(
+    pure.buildHoldLabel({ since: '2026-12-16T00:00:00Z' }, Date.parse('2026-12-21T00:00:00Z')),
+    'At this level for 5 days'
+  );
+});
+
+test('computeBreakevenRows sorts high-to-low and flags exporters above Brent spot', () => {
+  const rows = pure.computeBreakevenRows(
+    { SA: 91, AE: 52, BH: 124, QA: null },
+    [['SA', 'Saudi Arabia'], ['AE', 'UAE'], ['BH', 'Bahrain'], ['QA', 'Qatar']],
+    74
+  );
+  assert.deepEqual(rows.map(r => r.id), ['BH', 'SA', 'AE']);
+  assert.equal(rows[0].over, true);
+  assert.equal(rows[0].diff, -50);
+  assert.equal(rows[2].over, false);
+  assert.equal(rows[2].diff, 22);
+});
+
+test('filterOsintItems filters Spectator Index vs institutional leads cleanly', () => {
+  const items = [
+    { source: 'spectatorindexen.bsky.social', title: 'Iran gas alert' },
+    { source: 'ukmto', title: 'Advisory notice' },
+    { source: 'other', title: '   ' },
+  ];
+  const sourcesById = {
+    'spectatorindexen.bsky.social': { name: 'The Spectator Index' },
+    ukmto: { name: 'UKMTO' },
+  };
+  assert.equal(pure.filterOsintItems(items, sourcesById, 'all').length, 2);
+  assert.deepEqual(pure.filterOsintItems(items, sourcesById, 'spectator').map(x => x.source), ['spectatorindexen.bsky.social']);
+  assert.deepEqual(pure.filterOsintItems(items, sourcesById, 'institutional').map(x => x.source), ['ukmto']);
+});
+
+test('filterImpactKeys and filterImpactText narrow scenario exposure rows', () => {
+  const keys = ['GCC banks', 'M&A and IPO deals', 'Sovereign spreads', 'FX & pegs'];
+  assert.deepEqual(pure.filterImpactKeys(keys, 'all'), keys);
+  assert.deepEqual(pure.filterImpactKeys(keys, 'banks'), ['GCC banks']);
+  assert.deepEqual(pure.filterImpactKeys(keys, 'deals'), ['M&A and IPO deals']);
+  assert.deepEqual(pure.filterImpactKeys(keys, 'fx'), ['FX & pegs']);
+  assert.deepEqual(pure.filterImpactKeys(keys, 'sovereigns'), ['Sovereign spreads']);
+  assert.deepEqual(pure.filterImpactKeys(['General'], 'banks'), ['General']);
+  assert.equal(pure.filterImpactText('Saudi PIF and Riyadh issuance slow', 'sa'), true);
+  assert.equal(pure.filterImpactText('Egypt EGP pressure rises', 'ae'), false);
+  assert.equal(pure.filterImpactText('Egypt EGP pressure rises', 'eg'), true);
+});
+
+test('assembleDossier normalizes schema and preserves potentially unsafe text for downstream esc()', () => {
+  const d = pure.assembleDossier({
+    id: 'hormuz',
+    name: 'Hormuz',
+    levelObj: { level: 0, line: '<script>alert(1)</script>' },
+    shadow: { published: 4, gulf: { channel: 'Energy', text: 'Tanker insurance spike' }, reasons: ['Hold until 24 Dec'] },
+    guide: { question: 'Can shipping stay open?', chapters: [{ id: 'summary', entries: [] }], sources: { s1: { title: 'EIA' } } },
+    context: { deskView: 'Elevated risk', actors: [{ name: 'IRGC' }], disagree: [{ who: 'IMF', view: 'Contained' }] },
+    stories: [{ title: '1' }, { title: '2' }, { title: '3' }, { title: '4' }],
+    research: [],
+    reports: [{ id: 'r1' }],
+  });
+  assert.equal(d.level, 4);
+  assert.equal(d.line, '<script>alert(1)</script>');
+  assert.equal(d.holdLabel, 'Hold until 24 Dec');
+  assert.equal(d.gulf.channel, 'Energy');
+  assert.equal(d.stories.length, 3);
+  assert.equal(d.disagree[0].who, 'IMF');
+  assert.ok(d.chapters.summary);
+});

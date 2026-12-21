@@ -530,7 +530,7 @@ const INFRASTRUCTURE_ASSET = new RegExp(String.raw`\b(?:airport|railway|rail lin
 const INFRASTRUCTURE_DECISION = new RegExp(String.raw`\b(?:tender\w*|bids?|contracts?|project financ\w*|prequalif\w*|awards?)\b`, "i");
 const AHRAM_SUFFIX = new RegExp(String.raw`\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$`);
 const GENERIC_HEADLINE = new RegExp(String.raw`^(?:(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?)$`, "i");
-const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Sharjah24", "Splash247", "The Peninsula", "WAM", "Zawya"]);
+const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Sharjah24", "Splash247", "The Peninsula", "The Spectator Index", "WAM", "Zawya"]);
 const TIER1_GLOBAL = new Set(["AP News", "BBC News", "Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal"]);
 // No generated translations: the terminal only presents English-source headlines.
 const NON_ENGLISH_SCRIPT = /[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]/;

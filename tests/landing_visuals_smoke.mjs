@@ -72,15 +72,16 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const rates = JSON.parse(fs.readFileSync(path.join(ROOT,"data/shipping.json"),"utf8")).rates;
     const moves = await page.locator("#freightRates tbody td:last-child").allTextContents();
     check(moves.length===rates.length && moves.every((v,i)=>parseFloat(v)===rates[i].changePct),name+": freight moves match the published baseline");
-    if (!mobile) check(await page.evaluate(()=>Math.abs(document.querySelector("#watchBroadcastCard").offsetTop-document.querySelector("#gulf60").offsetTop)<5),"TV and Gulf briefing share the first row");
+    if (!mobile) check(await page.evaluate(()=>Math.abs(document.querySelector(".today-changes-lead").offsetTop-document.querySelector("#gulf60").offsetTop)<5),"What changed and Gulf briefing share the first row");
     // map key + frame
     const key = await page.locator('#todayMapKey li').allTextContents();
     check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key visible with ${key.length} entries`);
     // calendar: ongoing shows Now, never a past date
     const tn = await page.locator('#todayNext .tn-list time').allTextContents();
-    check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 7 days shows no past start dates (${tn.join(', ')})`);
+    check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 14 days shows no past start dates (${tn.join(', ')})`);
     // P2
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
+    check(await page.locator('#tsSecondary [data-dive]').count() === 10 && await page.locator('#todayReportsShelf').isVisible() && await page.locator('#todayBreakevens').isVisible(), `${name}: Deep Dives Studio, secondary theatres, reports shelf and fiscal breakevens sit on Today`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
     // Impact by scenario is open on wider screens and folded on phones, where one tap opens it.
     check(await page.locator('#todayImpact').evaluate(d => d.open) === !mobile, `${name}: impact by scenario is ${mobile ? 'folded' : 'open'}`);
@@ -101,7 +102,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.locator('#mkBeChart .be-row').first().waitFor();
     const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBeChart .be-row').length, key: document.querySelector('.be-key')?.textContent }));
     check(B.rows >= 8 && /Brent spot/.test(B.key) && /EIA/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent spot line (${B.rows} rows)`);
-    // Order: the brief beside the map, then what changed, then the levels that moved, then more developments
+    // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#tsLights button[data-dive]').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
@@ -109,16 +110,12 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const [obsDate, obsValue] = brentSeries.observations.at(-1);
     const brentText = '$' + obsValue.toFixed(2);
     await page.locator('.today-changes-lead :is(.chg-title, .chg-empty)').first().waitFor();
-    if(!mobile){
-      check(await page.evaluate(()=>document.querySelector('.today-changes-lead').getBoundingClientRect().top >= document.querySelector('#gulf60').getBoundingClientRect().bottom), "desktop changes follow the lead and map by default");
-      await page.locator("#columnMode").press("Space");
-    }
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {
         order: [top('#gulf60'), top('.today-changes-lead'), top('#todayStrip'), top('.today-briefing')],
         mapBeside: Math.abs(top('#gulf60') - top('.today-map')) < 40 || innerWidth < 900,
-        changesBeside: innerWidth >= 1280 && Math.abs(top('#gulf60') - top('.today-changes-lead')) < 40,
+        changesBeside: innerWidth >= 1100 && Math.abs(top('#gulf60') - top('.today-changes-lead')) < 40,
         stripInView: innerWidth < 1280 || top('#todayStrip') < innerHeight,
         changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
@@ -130,7 +127,12 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
       };
     });
-    check((ST.changesBeside || ST.order[0] < ST.order[1]) && ST.order[1] < ST.order[2] && ST.order[2] < ST.order[3] && ST.mapBeside && (name !== 'desktop' || ST.changesBeside), `${name}: brief beside the map${name === 'desktop' ? ' and What changed' : ', then What changed'}, then levels, then more developments`);
+    check((ST.changesBeside || ST.order[0] < ST.order[1]) && ST.order[1] < ST.order[2] && ST.order[2] < ST.order[3] && ST.mapBeside && (name !== 'desktop' || ST.changesBeside), `${name}: brief beside the map${name === 'desktop' ? ' and What changed' : ', then What changed'}, then Deep Dives Studio, then more developments`);
+    if (!mobile) {
+      await page.locator("#columnMode").click();
+      check(await page.evaluate(() => Math.abs(document.querySelector("#watchBroadcastCard").getBoundingClientRect().top - document.querySelector("#gulf60").getBoundingClientRect().top) < 40), "TV toggle swaps Live TV into row 1");
+      await page.locator("#columnMode").click();
+    }
     check(ST.stripInView, `${name}: the risk lights and Brent are on the first screen`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|More developments', `${name}: headings (${ST.heads})`);

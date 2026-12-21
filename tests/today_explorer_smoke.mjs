@@ -95,7 +95,12 @@ try {
   assert.equal(await p.inputValue('#divePick'),'hormuz');
   await p.waitForSelector('#diveDetail a[href="#wires?theatre=hormuz"]');
   await p.selectOption('#divePick','sudan');
-  assert.equal(await p.locator('[data-dive][aria-pressed=true]').count(),0);
+  assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),0);
+  assert.equal(await p.locator('#tsSecondary [data-dive="sudan"][aria-pressed=true]').count(),1);
+  await p.click('#diveDetail [data-dive-tab="actors"]');
+  await p.waitForSelector('#ddPanel-actors');
+  await p.click('#diveDetail [data-dive-tab="disagree"]');
+  await p.waitForSelector('#ddPanel-disagree');
   for(const chapter of ['summary','origins','actors']){
    await p.waitForSelector('#diveDetail a[href="#reports/theatre/sudan/'+chapter+'"]');
   }

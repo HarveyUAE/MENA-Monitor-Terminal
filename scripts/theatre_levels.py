@@ -54,14 +54,21 @@ CHANNELS = {"energy", "shipping", "trade", "capital", "security"}
 GRADE_RANK = {"A": 0, "B": 1, "C": 2}
 
 
+def is_weak(row):
+    src = str(row.get("publisher") or row.get("source") or "")
+    return row.get("label") in WEAK_LABELS or (
+        row.get("label") == "aggregator" and not src.endswith(" (via Google News)")
+    )
+
+
 def strong(row):
-    return bool(re.match(r"^[AB][1-3]$", row.get("grade") or "")) and row.get("label") not in WEAK_LABELS
+    return bool(re.match(r"^[AB][1-3]$", row.get("grade") or "")) and not is_weak(row)
 
 
 def evidence_ok(rows):
     if any(strong(row) for row in rows):
         return True
-    independent = {row["origin"].casefold() for row in rows if row.get("label") not in WEAK_LABELS}
+    independent = {row["origin"].casefold() for row in rows if not is_weak(row)}
     return len(independent) >= 2
 
 

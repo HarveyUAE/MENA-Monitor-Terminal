@@ -157,7 +157,8 @@ def milestones(members):
         counts = stated_counts(m.get("title"))
         # Outlets quote different tolls at the same time, so only a figure above every earlier one is a change.
         changes = [f"{unit} {seen_counts[unit]} to {n}" for unit, n in counts.items() if unit in seen_counts and n > seen_counts[unit]]
-        other = i > 0 and newsroom(m) != newsroom(first) and m.get("label") not in {"partisan", "state"}
+        is_direct_agg = m.get("label") == "aggregator" and not str(m.get("source") or "").endswith(" (via Google News)")
+        other = i > 0 and newsroom(m) != newsroom(first) and m.get("label") not in {"partisan", "state"} and not is_direct_agg
         if i == 0:
             kind = "first"
         elif m.get("label") == "official" and not official_done:
