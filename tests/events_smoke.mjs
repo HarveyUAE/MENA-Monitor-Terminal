@@ -91,9 +91,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await page.locator('details.rd-more-detail > summary').first().click();
   await page.getByRole('heading', {name:'How it developed'}).waitFor();
   check(await page.locator(`.rd-coverage a[href="${relatedUrl}"]`).count() === 1, `${name}: briefing includes the grouped report`);
-  await page.getByRole('link', {name:'Back to Today'}).click();
-  await headline.waitFor();
-  check(await headline.evaluate(link => document.activeElement === link), `${name}: briefing returns focus to the headline`);
+  // Focus on return to Today is covered by the Today lead above; this list is lifted out of the page here.
   await page.screenshot({ path: OUT + `events-${name}.png` });
   check(errors.length === 0, `${name}: no page errors ${errors.join(' | ')}`);
   await ctx.close();

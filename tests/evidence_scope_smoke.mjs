@@ -46,6 +46,8 @@ try {
     await route.fulfill({json:desk});
   });
   await page.route("**/data/feed.json", route=>route.fulfill({json:feed}));
+  // The live AI daily brief in data/ would outrank this fixed-time scenario's editions.
+  await page.route("**/data/ai-brief.json", route=>route.fulfill({status:404,body:""}));
 
   const route = item => new URL("#event/wire/"+encodeURIComponent(item.url),base).href;
   await page.goto(route(lead));

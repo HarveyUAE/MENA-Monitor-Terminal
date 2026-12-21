@@ -89,6 +89,7 @@ try {
     const issue = new URL(await reportLink.getAttribute("href"));
     assert.equal(issue.origin,"https://github.com");
     assert.ok(issue.searchParams.get("body").includes("https://example.test/"));
+    await reader.locator("details.event-more > summary").click();
     // Coverage, evidence and context stay collapsed until asked for; the summary and the primary action are on top.
     assert.equal(await reader.locator("details.rd-more-detail[open]").count(),0);
     await reader.locator("details.rd-more-detail > summary").click();

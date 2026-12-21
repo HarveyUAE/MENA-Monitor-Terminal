@@ -1746,10 +1746,12 @@ function route(){
     });
   }
   if(v==="overview"&&parts[1]==="live-tv"){
+    // The panel drawer is off Today, but this public link still opens the single Live TV player.
+    $("todayDesk").hidden=false;
     $("todayDesk").open=true;
     selectDesk("myPanels");
     $("watchBroadcastCard").hidden=false;
-  }
+  }else if(v==="overview")$("todayDesk").hidden=true;
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
@@ -2871,7 +2873,7 @@ function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"score
   $("heat").classList.toggle("single",columns.length===1);
   const cs=arr(s.countries).map(c=>({...c,overall:overall(c)}));
   const rk=[...cs].sort((a,b)=>b.overall-a.overall);
-  $("rankMini").innerHTML=rk.map(c=>`<button class="rrow" data-c="${esc(c.id)}" aria-label="${esc(c.name)} ${c.overall.toFixed(1)}"><span>${esc(c.name)}</span><div><div class="b" style="width:${c.overall*10}%;background:${RC[sev(c.overall)]}"></div></div><b>${c.overall.toFixed(1)}</b></button>`).join("");
+  $("rankMini").innerHTML=rk.map(c=>`<button class="rrow" data-c="${esc(c.id)}"><span>${esc(c.name)}</span> <div aria-hidden="true"><div class="b" style="width:${c.overall*10}%;background:${RC[sev(c.overall)]}"></div></div> <b>${c.overall.toFixed(1)}</b></button>`).join("");
   const sorted=[...cs].sort((a,b)=>sortKey==="name"?String(a.name).localeCompare(b.name):(Number(b[sortKey])||0)-(Number(a[sortKey])||0));
   if(!cs.find(c=>c.id===selC))selC=rk[0]?.id;cmpSel=cmpSel.filter(id=>cs.find(c=>c.id===id));
   const th=(k,n)=>`<th ${k==="name"?'class="cn"':""} ${sortKey===k?`aria-sort="${k==="name"?"ascending":"descending"}"`:""}><button data-k="${k}">${n}</button></th>`;
