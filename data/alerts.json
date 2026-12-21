@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:15:43Z",
+ "generated": "2026-12-21T18:30:49Z",
  "alerts": [
   {
    "key": "22ec867c8d",
@@ -70,7 +70,6 @@
    "countries": [
     "IQ",
     "IR",
-    "LB",
     "US"
    ],
    "severity": 3,
@@ -128,6 +127,36 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
   },
   {
+   "key": "c3d13ede42",
+   "eventId": "c3d13ede42",
+   "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Wall Street Journal"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T17:22:32Z",
+   "updated": "2026-12-21T17:22:32Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5"
+  },
+  {
    "key": "7c0519025f",
    "eventId": "7c0519025f",
    "title": "Israel kills 55 Gazans in first 10 days of Eisenkot government",
@@ -169,17 +198,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 16,
+    "newsrooms": 15,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Khaleej Times"
     ],
-    "outlets": 16,
-    "origins": 1,
-    "independentCount": 15,
-    "label": "Confirmed by 15 newsrooms"
+    "outlets": 15,
+    "origins": 0,
+    "independentCount": 14,
+    "label": "Confirmed by 14 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -270,7 +299,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-21T16:18:40Z",
@@ -897,40 +926,6 @@
    "first": "2026-12-21T08:37:50Z",
    "updated": "2026-12-21T08:37:50Z",
    "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss"
-  },
-  {
-   "key": "01ee8a2674",
-   "eventId": "f44a5b4198",
-   "title": "Two Vessels Struck by Unknown Projectiles in Strait of Hormuz, Fires Reported",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Jordan News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Fires",
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T05:24:00Z",
-   "updated": "2026-12-21T07:58:24Z",
-   "url": "https://www.kurdistan24.net/en/story/961656/two-vessels-struck-by-unknown-projectiles-in-strait-of-hormuz-fires-reported"
   }
  ]
 }
