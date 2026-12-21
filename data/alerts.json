@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-21T12:30:45Z",
+ "generated": "2026-12-21T12:45:52Z",
  "alerts": [
+  {
+   "key": "72edb9e3b4",
+   "eventId": "47c4215061",
+   "title": "Israeli Drone Strikes Kill Three in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-20T17:21:00Z",
+   "updated": "2026-12-21T12:47:21Z",
+   "url": "https://english.aawsat.com/node/5354934"
+  },
+  {
+   "key": "1442128360",
+   "eventId": "1442128360",
+   "title": "The Week in Charts: Tanker rates still far exceed pre-crisis levels as historic boom goes on | Red Sea attack lifts container futures",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T12:42:18Z",
+   "updated": "2026-12-21T12:42:18Z",
+   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQbGl1WGhKMzY2Wndib3NnVTh1NWN5YXVfaE5oTEVRbk40Y2Ntcy1rUzlyZnpwczhpNjJBRE8zUUkzQV80WEt0UTRSS29YT2VlM2hRc0lJZm5aS3pfaFFjaTFzS3BlLVRZWkdVcnVYSE1FRzBfY2N0M0EtdmlfZzBhd3Fmc2lGZjltMGZXS3VYWnN4dTctYjVkMDlaUGt3NGRNNmhNUEh5Q1o4M1FrYmlnalU5SkN2VTByaVNvakQ4YW13RU9SWDNzWXk3WmJiczRpNnAwUEpGVVhqcFRMRnFvX3dnczd0clBPclhsMnR1VEFIejJGTWVkNk5LQUM?oc=5"
+  },
   {
    "key": "41fc90809a",
    "eventId": "41fc90809a",
@@ -14,11 +74,11 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "UKMTO",
     "independentCount": 0,
@@ -28,8 +88,101 @@
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-21T00:52:09Z",
-   "updated": "2026-12-21T12:17:05Z",
+   "updated": "2026-12-21T12:33:13Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
+  },
+  {
+   "key": "c07f5a6bf8",
+   "eventId": "c07f5a6bf8",
+   "title": "Violent or Not, Every Protester Is Treated as a Rebel: A Jurist on Iran’s January Massacre",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "label": "Partisan or state media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T12:32:49Z",
+   "updated": "2026-12-21T12:32:49Z",
+   "url": "https://iranwire.com/en/features/161871-violent-or-not-every-protester-is-treated-as-a-rebel-a-jurist-on-irans-january-massacre/"
+  },
+  {
+   "key": "ccbb3be5b3",
+   "eventId": "ccbb3be5b3",
+   "title": "Iran, Hezbollah and breaking the blockade",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T12:31:39Z",
+   "updated": "2026-12-21T12:31:39Z",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdVlrblVJRkhOampUUktwX0p0Ny1Nb2tlU1JLOWx6UzFwanZDa2FzV2hEU29kUGJMS3pIOTJMZzlPM1VVNnk2bDdNWTdReVlNbFV5eUJYRERkT3JsblEtdHRYald6U3hrdnpxZlMxakNCME5fV3BmYVFNR3JvVEJhTmdfeFpCbkZv?oc=5"
+  },
+  {
+   "key": "d1ec339a04",
+   "eventId": "d1ec339a04",
+   "title": "Sisi Urges Implementation of Trump's Gaza Plan in Talks with Eisenkot",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-21T11:16:50Z",
+   "updated": "2026-12-21T12:24:56Z",
+   "url": "https://english.aawsat.com/node/5355182"
   },
   {
    "key": "139686c3c9",
@@ -79,14 +232,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Khaleej Times"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 1,
     "independentCount": 10,
     "label": "Confirmed by 10 newsrooms"
@@ -255,36 +408,6 @@
    "url": "https://www.newarab.com/news/israeli-blockade-and-bitter-cold-kill-fourth-baby-gaza"
   },
   {
-   "key": "a4ce2f3e22",
-   "eventId": "a4ce2f3e22",
-   "title": "Iran’s push for expanded shipment attacks faces fresh limits",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T11:25:00Z",
-   "updated": "2026-12-21T11:25:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamxfcHR1c1Y4WUoycFc5MlpINDFwOTFidVR6NjdPRURWUzN5ZFV0TVFWeXZ2LV9McUFKeklQN0xKZE8tZmlTZV82SHlKRWhULVQxNlBDUF80NkpFMm9IRklwT1pVSk1sUjNUOVhsUGVVQmlMZWJzUWVOaVg0YnozMU1xOUlhZWs4MWp2U3pJTkVIMTZtUENzd2c3LW1BSmxjMUM5OG5iQ0lhMFXSAbABQVVfeXFMT0U2QlVMZHVlZ043Nm5uZWg4WkpoVGlkaHQ2ZF9TOVpHcXAwUlhLeWl3T3ZEMEc5QUtYSGdodUlTMHBWVTk2SUFaN2paUWpQYXkwTGQydTF0Xy1HenplbGUzYnluc05zZGtZRTlJTGExT3d3WUREZVdKMldfZUdmWW9fWTFjQV84WTRIWHhzUDBhTEdYU20ycmR4UFNfUGpJRWNGNFQtb0Qxem9RaTBsX3Q?oc=5"
-  },
-  {
    "key": "256f78e08d",
    "eventId": "256f78e08d",
    "title": "Russia invokes freedom of navigation as Black Sea attacks escalate",
@@ -344,38 +467,6 @@
    "url": "https://iranwire.com/en/news/161866-iran-airs-images-of-irgc-mine-laying-as-us-naval-blockade-continues/"
   },
   {
-   "key": "72edb9e3b4",
-   "eventId": "47c4215061",
-   "title": "Israeli Drone Strikes Kill Three in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-20T17:21:00Z",
-   "updated": "2026-12-21T10:54:00Z",
-   "url": "https://english.aawsat.com/node/5354934"
-  },
-  {
    "key": "ab7c0f5bf5",
    "eventId": "ab7c0f5bf5",
    "title": "Twelve killed after lorry hits bus on highway in UAE's Sharjah",
@@ -398,7 +489,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T10:43:28Z",
@@ -835,96 +926,6 @@
    "first": "2026-12-21T03:41:48Z",
    "updated": "2026-12-21T03:41:48Z",
    "url": "https://iranwire.com/en/features/161841-we-should-build-a-nuclear-weapon-irans-open-debate-over-leaving-the-npt/"
-  },
-  {
-   "key": "d7b6e02a5f",
-   "eventId": "d7b6e02a5f",
-   "title": "Iran imported gold at start of conflict in preparation for weathering economic blockade - report",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T03:19:47Z",
-   "updated": "2026-12-21T03:19:47Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918829"
-  },
-  {
-   "key": "c897b2f257",
-   "eventId": "c897b2f257",
-   "title": "174 ships turned back: US tightens naval blockade on Iran as USS Levin patrols Arabian Sea",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T03:05:29Z",
-   "updated": "2026-12-21T03:05:29Z",
-   "url": "https://gulfnews.com/world/mena/174-ships-turned-back-us-tightens-naval-blockade-on-iran-as-uss-levin-patrols-arabian-sea-1.500790917"
-  },
-  {
-   "key": "de89be087c",
-   "eventId": "de89be087c",
-   "title": "More ships hit in Hormuz as Iran seeks new routes to evade US blockade",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "label": "Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T02:30:02Z",
-   "updated": "2026-12-21T02:30:02Z",
-   "url": "https://www.iranintl.com/en/202612212278"
   }
  ]
 }
