@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:15:47Z",
+ "generated": "2026-12-21T22:19:22Z",
  "alerts": [
   {
    "key": "6061192afb",
@@ -74,22 +74,22 @@
     "IR",
     "AE",
     "BH",
-    "QA"
+    "JO"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 15,
+    "newsrooms": 16,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Khaleej Times"
     ],
-    "outlets": 15,
+    "outlets": 16,
     "origins": 1,
-    "independentCount": 15,
-    "label": "Confirmed by 15 newsrooms"
+    "independentCount": 16,
+    "label": "Confirmed by 16 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -148,7 +148,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "breaking",
    "reason": "breaking",
@@ -178,7 +179,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "breaking",
    "reason": "breaking",
@@ -206,7 +208,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
    "reason": "severity",
@@ -266,7 +269,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "breaking",
    "reason": "breaking",
@@ -295,7 +299,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
    "reason": "breaking",
@@ -382,7 +387,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
    "reason": "breaking",
@@ -476,7 +482,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -538,7 +545,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -750,7 +758,8 @@
     "outlets": 1,
     "origins": 0,
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -842,7 +851,8 @@
     "origins": 0,
     "speaker": "Iran's Revolutionary Guard",
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "No independent reporting",
+    "label": "Unverified claim · No independent reporting"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -872,7 +882,8 @@
     "origins": 0,
     "speaker": "UKMTO",
     "independentCount": 0,
-    "label": "Partisan or state media only"
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
    "phase": "sustained",
    "reason": "severity",
