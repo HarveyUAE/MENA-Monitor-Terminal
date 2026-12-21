@@ -73,10 +73,15 @@ def _lead(row, now):
     from fetch_feeds import reader_safe_title, to_utc, tag_geo, ROUNDUP_TITLE
 
     title = row.get("title") or ""
+    # A single crash headline may end with "Latest updates on ... Road
+    # accident". Keep checking the entire title for conflicts and other
+    # exclusions, including live blogs and roundups about multiple incidents.
+    screened = re.sub(r"(?<=:)\s*latest updates(?= on (?:[\w’-]+ ){1,4}(?:road|highway|street) (?:accident|crash|collision)$)",
+                      "", NOTICE.sub("", title), flags=re.I)
     stamp = to_utc(row.get("publishedAt") or row.get("t"))
     if (not stamp or not -300 <= (now - stamp).total_seconds() <= 86400
             or row.get("label") == "analysis"
-            or not reader_safe_title(title) or EXCLUDE.search(NOTICE.sub("", title)) or ROUNDUP_TITLE.search(title)):
+            or not reader_safe_title(title) or EXCLUDE.search(screened) or ROUNDUP_TITLE.search(title)):
         return None
     t = NUMBER.sub(lambda m: str(NUMBER_WORDS.index(m[0])), title.lower()).replace("lorry", "truck")
     places = set(PLACES.findall(t.replace("jizan", "jazan")))

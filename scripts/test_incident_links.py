@@ -148,3 +148,13 @@ def test_rare_action_requires_nearby_time_blast_location_and_cache():
     assert group["kind"] == "possible" and group["ai"] and "Tehran" in group["reason"]
     rows[0]["t"] = (NOW-timedelta(hours=2)).isoformat()
     assert not link_incidents(rows, [], NOW, cached(titles))
+
+
+def test_ranking_a_single_crash_update_does_not_break_the_match():
+    first = "Sharjah truck-bus crash kills 12, injures 31"
+    second = "Twelve killed after lorry hits bus on highway in UAE's Sharjah"
+    lead = first + ": Latest updates on Emirates Road accident"
+    assert link([lead, second])[0]["kind"] == "matched"
+    for suffix in ("Live updates on Emirates Road accident", "Latest updates across the UAE",
+                   "Latest updates on Dubai Road accident", "Latest updates on another road accident"):
+        assert not link([first + ": " + suffix, second])
