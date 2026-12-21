@@ -18,6 +18,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -565,6 +566,17 @@ GULF_CHANNELS = {"energy", "shipping", "capital", "security"}
 DUBAI = timezone(timedelta(hours=4))
 
 
+def brief_headline(title, source):
+    """One slot per syndicated headline in the 24-hour briefing window."""
+    text = unicodedata.normalize("NFKC", title or "").casefold()
+    text = re.sub(r"[‐‑–—−]", "-", text).replace("’", "'").replace("‘", "'")
+    publisher = re.sub(r"\s*\(via google news\)$", "", (source or "").casefold()).strip()
+    if publisher:
+        text = re.sub(r"(?:\s+-\s+|\s*\|\s*)" + re.escape(publisher) + r"\s*$", "", text)
+    text = re.sub(r'["“”«»()\[\]{}!:;…]|(?<!\d)[.,]|[.,](?!\d)|-(?!\d)', " ", text)
+    return " ".join(text.split())
+
+
 def brief_sources(feed, situation, now, holds=frozenset()):
     cutoff = now - timedelta(hours=24)
     items = []
@@ -576,6 +588,13 @@ def brief_sources(feed, situation, now, holds=frozenset()):
             items.append({"title": row["title"], "url": lead["url"], "publisher": lead["publisher"],
                           "time": lead.get("publishedAt") or row["latestReportAt"], "note": lead.get("excerpt", ""), "weight": 3})
     events = {e["key"]: e for e in feed.get("events", []) if e.get("key")}
+    # Situation and the wire sometimes choose different leads for one event.
+    # Match the selected original to its durable identity before ranking.
+    story_by_link = {}
+    for report in feed.get("items", []):
+        key = report.get("eventKey")
+        if key and report.get("url"):
+            story_by_link[moderation_url(report["url"])] = events.get(key, {}).get("eventId") or key
     blocked = {r.get("eventKey") for r in feed.get("items", []) if r.get("eventKey") and not news_url_allowed(r, holds)}
     for row in feed.get("items", []):
         when = parse_time(row.get("publishedAt") or row.get("t"))
@@ -591,15 +610,17 @@ def brief_sources(feed, situation, now, holds=frozenset()):
                       "publisher": row.get("source", ""), "time": iso(when),
                       "note": note, "weight": row.get("weight", 1), "_story": key,
                       "_score": event.get("score", 0), "_pair": (family(row), row.get("tag"))})
-    seen, stories, unique, counts = set(), set(), [], {}
+    seen, stories, titles, unique, counts = set(), set(), set(), [], {}
     for item in sorted(items, key=lambda x: (x["weight"] == 3, x.get("_score", 0), bool(x["note"]),
                                              x["weight"], x["time"]), reverse=True):
         link = moderation_url(item["url"])
-        story = item.get("_story") or link
+        story = story_by_link.get(link) or item.get("_story") or link
+        headline = brief_headline(item["title"], item["publisher"])
         pair = item.get("_pair")
         if pair and counts.get(pair, 0) >= 2:
             continue
-        if link not in seen and story not in stories and item["title"]:
+        if link not in seen and story not in stories and headline and headline not in titles:
+            titles.add(headline)
             counts[pair] = counts.get(pair, 0) + 1
             seen.add(link)
             stories.add(story)

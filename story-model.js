@@ -2,6 +2,57 @@
    triage state), plus the Markets and Analysis "News moving this" lists built from it. News, Today, Markets and Analysis all call it,
    so the same story carries the same metadata on every surface. Moved out of index.html; create(E) reads page state through E. */
 (function(root){
+  // Select display rows without pooling sources, evidence or AI notes across events.
+  // Keep the caller's relevance order and fill the limit after removing repeats.
+  function distinct(rows,limit=rows.length){
+    const kept=[],ids=new Set(),urls=new Set(),titles=new Map();
+    const wire=root?.MenaWireClusters;
+    for(const row of rows){
+      if(kept.length>=limit)break;
+      const lead=row.lead||row, event=row.ranked||row;
+      const id=event.eventId||event.key||lead.eventKey;
+      const key=wire?.headlineKey?.(lead)||lead.title;
+      const prior=titles.get(key);
+      if((id&&ids.has(id))||(lead.url&&urls.has(lead.url))||
+        prior?.some(x=>wire?.sameHeadline?.(lead,x)))continue;
+      if(id)ids.add(id);
+      if(lead.url)urls.add(lead.url);
+      if(prior)prior.push(lead);else titles.set(key,[lead]);
+      kept.push(row);
+    }
+    return kept;
+  }
+
+  // Select the most relevant original inside each story before ranking stories.
+  function references(groups,score,allowed,limit=12){
+    const candidates=[];
+    for(const {items,ranked} of groups){
+      let lead,rank=-1;
+      for(const item of items){
+        if(!item.title||!allowed(item.url))continue;
+        const points=score(item.title.toLowerCase());
+        if(points>rank||(points===rank&&Date.parse(item.t)>Date.parse(lead.t))){
+          lead=item;rank=points;
+        }
+      }
+      if(lead)candidates.push({lead,ranked,rank});
+    }
+    candidates.sort((a,b)=>b.rank-a.rank||Date.parse(b.lead.t)-Date.parse(a.lead.t));
+    return distinct(candidates,limit).map(({lead})=>lead);
+  }
+  // Association only. Never use a headline to change a price, score or probability.
+  function alertMatch(row,metric,scenario){
+    const [kind,id]=metric.split(":"),impact=row.impact||{};
+    if(!id)return false;
+    if(kind==="kpi")return impact.markets?.some(x=>x.id===id)===true;
+    if(kind==="scen")return !!scenario&&impact.scenarios?.some(x=>x.set===scenario)===true;
+    if(kind==="score")return (impact.countries||row.countries||[]).includes(id);
+    if(kind==="choke"){
+      const name={hormuz:/\bhormuz\b/i,babelmandeb:/\b(?:bab[ -](?:al[ -]|el[ -])?)?mand[ae]b\b/i,suez:/\bsuez\b/i}[id];
+      return !!name&&name.test(row.title);
+    }
+    return false;
+  }
   /* create(E): E exposes the page bindings these functions read (getters, so values are always current). */
   function create(E){
     function reportUpdate(row){
@@ -77,8 +128,8 @@
        compact card, and each opens the same reader. The tail names what the story touches, as links back into that tab. */
     function storiesWhere(pred,limit=5,maxAgeH=96){
       const cutoff=Date.now()-maxAgeH*36e5;
-      return E.wireEvents().filter(c=>c.ranked&&pred(c.ranked)&&Date.parse(c.ranked.last||c.lead.t)>=cutoff)
-        .sort((a,b)=>Date.parse(b.ranked.last||0)-Date.parse(a.ranked.last||0)).slice(0,limit);
+      return distinct(E.wireEvents().filter(c=>c.ranked&&pred(c.ranked)&&Date.parse(c.ranked.last||c.lead.t)>=cutoff)
+        .sort((a,b)=>Date.parse(b.ranked.last||0)-Date.parse(a.ranked.last||0)),limit);
     }
     function storyListHtml(list,empty,tail){
       return list.length?list.map(c=>storyCard(c,"compact",{showOutlet:true,tail:tail?tail(c):""})).join(""):`<li class="empty">${E.esc(empty)}</li>`;
@@ -92,7 +143,7 @@
     };
     function renderMarketNews(){
       const panel=E.$("marketNews");if(!panel)return;
-      const list=storiesWhere(isMarketStory,15).sort((a,b)=>{
+      const list=storiesWhere(isMarketStory,Infinity).sort((a,b)=>{
         const sa=(Number(a.ranked?.severity)>=3?1:0)+(MARKET_RE.test(a.ranked?.title||"")?1:0);
         const sb=(Number(b.ranked?.severity)>=3?1:0)+(MARKET_RE.test(b.ranked?.title||"")?1:0);
         return sb-sa||Date.parse(b.ranked?.last||0)-Date.parse(a.ranked?.last||0);
@@ -104,9 +155,12 @@
     }
     function renderScenarioNews(){
       const panel=E.$("scNews");if(!panel)return;
-      const set=E.scenSel,want=(window.__scenarioRoute?.indicator||"").toLowerCase();
+      const set=E.scenSel,want=(window.__scenarioRoute?.set===set?window.__scenarioRoute.indicator||"":"").toLowerCase();
       const validScenChip=(c,x)=>!(x.indicator==="Tankers struck"&&!MARITIME_RE.test(c.ranked?.title||""));
-      const list=storiesWhere(r=>E.arr(r.impact?.scenarios).some(x=>x.set===set&&validScenChip({ranked:r},x)),5,24*14);
+      const relevant=r=>E.arr(r.impact?.scenarios).filter(x=>x.set===set&&validScenChip({ranked:r},x));
+      const matches=c=>!!want&&relevant(c.ranked).some(x=>String(x.indicator||"").toLowerCase()===want);
+      const list=storiesWhere(r=>relevant(r).length,Infinity,24*14)
+        .sort((a,b)=>Number(matches(b))-Number(matches(a))).slice(0,5);
       panel.hidden=!list.length;
       if(!list.length)return;
       const th=window.MenaTaxonomy.data.theatres.find(t=>t.scenario===set);
@@ -129,7 +183,7 @@
     function storyCard(c,variant="row",extra={}){const {reader,...opts}=extra;return MenaStoryCard.render(storyModel(c,{summary:variant==="lead"||variant==="row",reader:!!reader}),{variant,...opts})}
     return {reportUpdate, storySpark, previewText, storyModel, storiesWhere, storyListHtml, renderMarketNews, renderScenarioNews, renderTodayLinks, storyCard};
   }
-  const api={create};
+  const api={create,distinct,references,alertMatch};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaStoryModel=api;
 })(typeof window!=="undefined"?window:null);

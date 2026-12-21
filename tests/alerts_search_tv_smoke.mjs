@@ -26,7 +26,11 @@ try{
     await page.fill('#kwIn','Hormuz');
     await page.press('#kwIn','Enter');
     await page.selectOption('#afMetric','kw:Hormuz');
-    assert.ok((await page.innerText('#afCur')).endsWith(await page.innerText('#kwList .pill')));
+    const reports=Number((await page.innerText('#afCur')).split(' · ').at(-1).replaceAll(',',''));
+    await page.selectOption('#afMetric','storykw:Hormuz');
+    const stories=Number(await page.innerText('#kwList .pill'));
+    assert.ok((await page.innerText('#afCur')).endsWith(String(stories)));
+    assert.ok(stories<=reports,'a repeated report cannot add a new story');
     await page.selectOption('#alertFilter','missing');
     assert.equal(await page.locator('[data-alert-id=missing] .pill').innerText().then(v=>v.toLowerCase()),'no data');
     await fits();

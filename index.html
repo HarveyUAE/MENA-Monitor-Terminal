@@ -88,7 +88,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=f7527470">
-<link rel="stylesheet" href="map.css?v=9f2007a0">
+<link rel="stylesheet" href="map.css?v=a2d4a9d8">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -907,7 +907,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </header>
   <div class="grid">
     <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><p id="alertCount" role="status"></p><select class="btn sm" id="alertFilter" aria-label="Filter rules"><option value="all">All rules</option><option value="on">Breached</option><option value="local">My rules</option><option value="missing">No data</option></select></div><ul class="list" id="alertList"></ul></div>
-    <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><span class="mute">24h</span></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
+    <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><span class="mute">Stories · 24h</span></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
     <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:10px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute"></div><div class="af-row"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn pri" type="submit">Add rule</button><p class="note" id="afNote">Only editors can change shared rules.</p></form></div>
   </div>
 </section>
@@ -1456,7 +1456,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="terminal-flow.js?v=337920f0"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
 <script src="changes.js?v=c2854efc" defer onerror="this.remove()"></script>
-<script src="events.js?v=320ce874" defer onerror="this.remove()"></script>
+<script src="events.js?v=fff772ef" defer onerror="this.remove()"></script>
 <script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=2f1746b9" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=ff3505b9" defer onerror="this.remove()"></script>
@@ -1465,8 +1465,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-evidence.js?v=2e10ff6f"></script>
 <script src="news-index.js?v=db599f7e"></script>
 <script src="story-summary.js?v=57678ff1"></script>
-<script src="wire-clusters.js?v=6fd42cb9"></script>
-<script src="story-model.js?v=b8e7c821"></script>
+<script src="wire-clusters.js?v=c996f363"></script>
+<script src="story-model.js?v=d238abe8"></script>
 <script src="site-data.js?v=93b6f462"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=237455e4"></script>
@@ -1475,7 +1475,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-triage.js?v=1d34723f"></script>
 <script src="news-state.js?v=5d5884d4"></script>
 <script src="news-coverage.js?v=97ee18d6"></script>
-<script src="news-view.js?v=60937047"></script>
+<script src="news-view.js?v=8c1bd4c7"></script>
 <script src="story-reader.js?v=a7a571c4"></script>
 <script src="briefings.js?v=b0a807d6"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
@@ -1484,7 +1484,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=243f1f82"></script>
 <script src="situation.js?v=b876f6fe"></script>
 <script src="map-data.js?v=5156977e"></script>
-<script src="map.js?v=79f6ec25"></script>
+<script src="map.js?v=078c5278"></script>
 <script src="today-hub.js?v=bd07d2cf"></script>
 <script src="start-view.js?v=a0463573" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0c2bdadc" defer></script>
@@ -2102,7 +2102,7 @@ function priorityLane(row){
   return "diplomacy";
 }
 function diversePriority(groups,now,size=8){
-  const rows=overviewEvents(groups,now),reserved=new Set();
+  const rows=window.MenaStoryModel.distinct(overviewEvents(groups,now)),reserved=new Set();
   for(const lane of PRIORITY_LANES){const hit=rows.find(row=>!reserved.has(row)&&priorityLane(row)===lane);if(hit)reserved.add(hit)}
   const coverage=new Map(),selected=[],overflow=[],room=Math.max(0,size-reserved.size);let added=0;
   for(const row of reserved)coverage.set(row.lead.theatre,(coverage.get(row.lead.theatre)||0)+1);
@@ -2121,7 +2121,7 @@ function renderTopNews(){
   if(filter.value!==ovCtry||!filter.options.length)filter.innerHTML=ctryOpts(ovCtry);
   const byCountry=filteredEvents(news.filter(x=>inCtry(x,ovCtry)));
   const ctT=$("ctryNewsT");if(ctT)ctT.textContent=ovCtry!=="all"&&CNAME[ovCtry]?"Headlines: "+CNAME[ovCtry]:"Headlines by country";
-  $("countryNews").innerHTML=byCountry.length?byCountry.slice(0,8).map(c=>storyCard(c,"compact",{showOutlet:true})).join(""):`<li class="empty">No recent headlines for ${esc(CNAME[ovCtry]||"this country")}. Choose All countries in the menu to see the region.</li>`;
+  $("countryNews").innerHTML=byCountry.length?window.MenaStoryModel.distinct(byCountry,8).map(c=>storyCard(c,"compact",{showOutlet:true})).join(""):`<li class="empty">No recent headlines for ${esc(CNAME[ovCtry]||"this country")}. Choose All countries in the menu to see the region.</li>`;
   const now=Date.now(),groups=wireEvents(),priority=watchWireMode==="priority";
   const picks=priority?diversePriority(groups,now):groups.flatMap(({items,lead,ranked})=>{
     const latest=items.find(x=>{
@@ -2131,7 +2131,7 @@ function renderTopNews(){
     return latest?[{lead:ranked?.development?lead:latest,items,ranked,published:Date.parse(latest.t)}]:[];
   }).sort((a,b)=>b.published-a.published);
   document.querySelectorAll("[data-watch-wire]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.watchWire===watchWireMode)));
-  const html=picks.slice(0,priority?8:16).map(({lead,items=[lead],ranked})=>{
+  const html=window.MenaStoryModel.distinct(picks,priority?8:16).map(({lead,items=[lead],ranked})=>{
     const update=priority&&window.MenaNewsEvidence.eventUpdates(items,feedEvent(lead.eventKey),lead)[0];
     const context=update?newsUpdate(update):"";
     return storyCard({lead,items,ranked},"compact",{detail:context,showOutlet:true});
@@ -2776,10 +2776,17 @@ const kwHit=x=>kw.length&&kw.some(k=>(x.title+" "+(x.summary||"")).toLowerCase()
 function keywordReports(term){
   if(!news.length&&!siteFeed?.items)return null;
   const query=term.toLowerCase(),cutoff=Date.now()-864e5;
-  return news.filter(x=>Date.parse(x.t)>cutoff&&(x.title+" "+(x.summary||"")).toLowerCase().includes(query));
+  return news.filter(x=>Date.parse(x.t)>cutoff&&Date.parse(x.t)<=cutoff+864e5&&(x.title+" "+(x.summary||"")).toLowerCase().includes(query));
 }
-document.addEventListener("mena:feed-updated",renderKw);
-function renderKw(){$("kwList").innerHTML=kw.length?kw.map((k,i)=>`<li class="alrt"><span class="pill" style="--c:var(--amber)">${metricVal("kw:"+k)??"—"}</span><span><mark>${esc(k)}</mark></span><button class="ib" data-delkw="${i}" aria-label="Remove ${esc(k)}">✕</button></li>`).join(""):`<li class="empty">No keywords yet.</li>`}
+function keywordStories(term){
+  const rows=keywordReports(term);
+  return rows&&window.MenaStoryModel.distinct(filteredEvents(rows));
+}
+document.addEventListener("mena:feed-updated",()=>{
+  renderKw();
+  if(kw.length||alertsCfg?.rules?.length||userAlerts.length)renderAlerts();
+});
+function renderKw(){$("kwList").innerHTML=kw.length?kw.map((k,i)=>`<li class="alrt"><span class="pill" style="--c:var(--amber)">${metricVal("storykw:"+k)??"—"}</span><span><mark>${esc(k)}</mark></span><button class="ib" data-delkw="${i}" aria-label="Remove ${esc(k)}">✕</button></li>`).join(""):`<li class="empty">No keywords yet.</li>`}
 
 /* ---------- map ---------- */
 const MENA=new Set(["United Arab Emirates","Saudi Arabia","Qatar","Kuwait","Oman","Bahrain","Iran","Iraq","Egypt","Libya","Algeria","Morocco","Tunisia","Israel","Palestine","Jordan","Lebanon","Syria","Yemen","Sudan","W. Sahara"]);
@@ -2824,9 +2831,9 @@ function renderLayers(){if(!$("layers"))return;$("layers").innerHTML=[["theatres
 $("layers")?.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
 
 /* ---------- alerts ---------- */
-const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
+const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
 const numOf=s=>{if(s==null)return null;const raw=String(s).trim().replace(/[\u2212\u2014]/g,"-").replace(/,/g,"");if(!raw)return null;const parts=raw.split(/(?<=\d)[–-]/);const tail=parts[parts.length-1];const m=tail.match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);if(!m)return null;let x=parseFloat(m[0]);if(!isFinite(x))return null;const suf=(m[1]||"").toLowerCase();if(suf==="bn"||suf==="b")x*=1e9;else if(suf==="m")x*=1e6;else if(suf==="k")x*=1e3;return x};
-function metricVal(id){const p=String(id).split(":");if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);return k?numOf(k.value):null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5")return T.filter(t=>lv(t[0])>=5).length;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
+function metricVal(id){const p=String(id).split(":");if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);return k?numOf(k.value):null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5")return T.filter(t=>lv(t[0])>=5).length;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
   if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`<b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
@@ -2834,10 +2841,23 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
   else if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(c.narrative)].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios";goL="Scenarios"}
   else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards";goL="Scorecard"}
   else if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];if(c)drivers=arr(c.criteria).map(x=>esc(x.t));go="markets/chokepoints";goL="Chokepoints"}
-  else if(p[0]==="kw"){const k=p.slice(1).join(":").toLowerCase();drivers=(keywordReports(k)||[]).slice(0,3).map(x=>esc(x.title));go="wires";goL="Wires"}
+  else if(p[0]==="kw"||p[0]==="storykw"){
+    const term=p.slice(1).join(":"),stories=keywordStories(term)||[];
+    drivers=stories.slice(0,3).map(({lead})=>{
+      const href=window.MenaBriefings.wireHref(lead.url);
+      return href?`<a href="${esc(href)}">${esc(lead.title)}</a>`:esc(lead.title);
+    });
+    go=window.MenaNewsState.serialiseNewsRoute({q:term,hours:24,triage:"all"},{mode:"wire"}).slice(1);
+    goL="News search";
+  }
   const mean=a.meaning||"This threshold has been crossed; review the drivers below.";
   if(!full)return `<div class="actx"><b>What it means:</b> ${esc(mean)} <a href="#alerts">More →</a></div>`;
-  return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${go}">Open ${goL} →</a></div>`:""}</div>`}
+  const linked=storiesWhere(r=>window.MenaStoryModel.alertMatch(r,String(a.metric),scenSel),2,24);
+  const coverage=linked.length?`<div class="alert-news"><b>Related reporting · 24h</b><ul>${linked.map(c=>{
+    const x=c.lead,href=window.MenaBriefings.wireHref(x.url);
+    return `<li>${href?`<a href="${esc(href)}">${esc(x.title)}</a>`:esc(x.title)} <small>${esc(x.source)} · ${esc(fmtAgo(x.t))}</small></li>`;
+  }).join("")}</ul></div>`:"";
+  return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${coverage}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${esc(go)}">Open ${goL} →</a></div>`:""}</div>`}
 let userAlerts=store.get("menaUserAlerts",[]),latestBreachedAlerts=[],latestMarketQuotes={};
 const webNotifyOk=()=>typeof Notification!=="undefined"&&Notification.permission==="granted";
 function evalAlerts(){const all=[...arr(alertsCfg?.rules),...arr(userAlerts).map(r=>({...r,local:true}))];return all.map(r=>{const raw=metricVal(r.metric),v=Number.isFinite(raw)?raw:null;return {...r,v,on:v!=null&&cmp(v,r.op,Number(r.value))}})}
@@ -2949,6 +2969,7 @@ function applyScenarioRoute(){
   const r=window.__scenarioRoute;
   if(!r||curView()!=="scenarios"||!scenSets[r.set])return;
   if(scenSel!==r.set){scenSel=r.set;store.set("menaScen",scenSel);renderScenarios();return}
+  renderScenarioNews();
   if(!r.indicator)return;
   const card=$("scExtraCard");
   if(!card||card.hidden)return;
@@ -5227,12 +5248,12 @@ async function workerSample(prompt,{signal,onText,parts}={}){
 use("sample").then(s=>{sample=s||(ASK_WORKER?workerSample:null);if(!s&&ASK_WORKER){$("astate").textContent="";return}if(!s){$("ago").textContent="Copy grounded prompt for Claude / ChatGPT";$("astate").textContent="Built-in AI sampling runs inside Claude Desktop. On the public web edition, clicking above builds and copies a full ICD-203 grounded prompt with numbered sources for Claude, ChatGPT, or Gemini."}});
 function buildRefs(question){
   const words=[...new Set(question.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(w=>!["the","and","how","would","from","what","with","that","for","are","this"].includes(w));
+  const score=title=>words.reduce((points,w)=>points+Number(title.includes(w)),0);
   const ranked=(rows,n)=>{
-    const score=title=>words.reduce((points,w)=>points+Number(title.includes(w)),0);
     return rows.map(x=>({x,rank:score(String(x.title||"").toLowerCase())})).sort((a,b)=>b.rank-a.rank).slice(0,n).map(row=>row.x);
   };
   const refs=[
-    ...ranked(news,12).map(x=>({k:"news",t:x.title,s:x.source,u:x.url})),
+    ...window.MenaStoryModel.references(wireEvents(),score,safeUrl).map(x=>({k:"news",t:x.title,s:x.source,u:x.url,at:x.t})),
     ...ranked(research,6).map(x=>({k:"research",t:x.title,s:x.org,u:x.url})),
     ...arr(briefs[0]?.sources).map(x=>({k:"brief source",t:x.t,s:"",u:x.url}))
   ];
@@ -5253,7 +5274,7 @@ function buildAskPrompt(q){
   let sources="SOURCE RECORDS (cite as [n]):";
   REFS=[];
   for(const x of buildRefs(q)){
-    const line=`\n[${REFS.length+1}] ${x.t} (${x.s||x.k})`;
+    const line=`\n[${REFS.length+1}] ${x.t} (${x.s||x.k}${x.at?" · "+x.at:""})`;
     if(sources.length+line.length>limit)continue;
     sources+=line;
     REFS.push(x);

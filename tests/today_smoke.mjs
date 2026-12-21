@@ -176,6 +176,8 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.evaluate(() => { location.hash = "overview"; });
       await page.click("#jumpChanges");
       await page.waitForURL("**/#overview/changes");
+      // hashchange handles scrolling after the URL has changed.
+      await page.waitForFunction(()=>document.activeElement?.id==="todayChangesTitle");
       check(await page.locator("#todayChangesTitle").evaluate(el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom < innerHeight), "Mobile shortcut lands on the visible change heading");
     }
     // Change log link lands on the What changed block (no longer inside the collapsed desk panels); footnote: one quiet Updated time, no visible provenance chips

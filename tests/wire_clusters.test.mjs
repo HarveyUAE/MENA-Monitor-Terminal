@@ -68,3 +68,28 @@ test("wireEvents is cached until the rows or the feed change, or invalidate() is
   m.set([row("One"), row("Two")]);
   assert.notEqual(m.api.wireEvents(), second);
 });
+
+test("sameHeadline compares an exact report, not just its location or topic", () => {
+  const base = row("Hormuz: Iran’s navy seizes 3 tankers off Muscat.");
+  const copies = [
+    row("HORMUZ — Iran's navy seizes 3 tankers off Muscat"),
+    row("Hormuz, Iran's navy seizes 3 tankers off Muscat | Reuters", {source:"Reuters (via Google News)"}),
+    {title:"Hormuz – Iran’s navy seizes 3 tankers off Muscat - Gulf News", source:"Gulf News", last:t(30)},
+    {title:"Hormuz: Iran's navy seizes 3 tankers off Muscat", publishedAt:t(7)},
+  ];
+  for (const copy of copies) {
+    assert.equal(WC.sameHeadline(base, copy), true, copy.title);
+    assert.equal(WC.sameHeadline(copy, base), true);
+  }
+  for (const change of ["3:4", "seizes:releases", "seizes:does not seize", "Muscat:Salalah", ".:?"]) {
+    assert.equal(WC.sameHeadline(base, row(base.title.replace(...change.split(":")))), false);
+  }
+  assert.equal(WC.sameHeadline(base, {...base, t:t(31)}), false);
+  assert.equal(WC.sameHeadline(base, {...base, t:""}), false);
+  assert.equal(WC.sameHeadline(base, {...base, title:base.title+" - Iran"}), false);
+  assert.equal(WC.sameHeadline(row("Dubai GDP growth: -1.5%"), row("Dubai GDP growth: +1.5%")), false);
+  assert.equal(WC.sameHeadline(row("Dubai GDP growth: 1.5%"), row("Dubai GDP growth: 15%")), false);
+  assert.equal(WC.sameHeadline(row("Breaking news"),row("Breaking news")), false);
+  const rows = [base,...copies].map((item,i)=>({...item, eventKey:"k"+i}));
+  assert.equal(make(rows).api.wireEvents().length, 5, "presentation copies never pool evidence across published keys");
+});
