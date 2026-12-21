@@ -52,16 +52,26 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   if (ROOT) await ctx.route(/^http:\/\/localhost:8765\//, r => { let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html'; const f = ROOT + p;
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     r.fulfill({ status: 200, contentType: { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', geojson: 'application/json' }[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) }); });
-  // Keep the direct player pending until the test injects a media error.
+  // Supply a local video track so an empty src cannot fail before the injected error.
   // External playback itself is controlled by the broadcaster.
   await ctx.addInitScript(() => {
+    const canPlay=HTMLMediaElement.prototype.canPlayType;
+    HTMLMediaElement.prototype.canPlayType=function(type){
+      return type==="application/vnd.apple.mpegurl"?"":canPlay.call(this,type);
+    };
     window.Hls = class {
       static isSupported() { return true; }
       static Events = { ERROR: "error" };
       on() {}
       loadSource() {}
-      attachMedia() {}
-      destroy() {}
+      attachMedia(video) {
+        const canvas=document.createElement("canvas");
+        const ctx=canvas.getContext("2d");
+        this.stream=canvas.captureStream(1);
+        video.srcObject=this.stream;
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+      }
+      destroy() { this.stream?.getTracks().forEach(track=>track.stop()); }
     };
   });
   await ctx.route(/youtube-nocookie\.com/, r => r.fulfill({ body: "<html></html>", contentType: "text/html" }));
@@ -76,13 +86,12 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
 
   // Use the public deep link to reveal the optional player.
   await page.evaluate(() => { location.hash='overview/live-tv'; });
-  await page.waitForSelector('#watchBroadcastCard');
-  await page.waitForTimeout(300);
+  await page.waitForSelector('#watchBroadcastCard video');
   // Card: muted autoplay on Today, then same-channel YouTube fallback.
   await page.evaluate(() => document.getElementById('watchBroadcastCard')?.scrollIntoView());
   check(await page.evaluate(() => {
     const v = document.querySelector('#watchBroadcastCard video');
-    return v?.muted && v.autoplay && v.playsInline && v.controls;
+    return v?.muted && v.autoplay && v.playsInline && v.controls && v.srcObject?.active;
   }), `${name}: muted inline autoplay with controls`);
   const own = await page.evaluate(() => document.querySelector('#watchBroadcastCard [data-tv-funding]')?.textContent);
   check(/Qatar-funded/.test(own || ''), `${name}: AJE card shows "Qatar-funded" (${own})`);
