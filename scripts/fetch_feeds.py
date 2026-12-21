@@ -177,6 +177,7 @@ FEEDS = [
 FALLBACK_HOSTS = {
     "Arab News": "arabnews.com",
     "Morocco World News": "moroccoworldnews.com",
+    "The North Africa Post": "northafricapost.com",
     "Arabian Business": "arabianbusiness.com",
     "Enab Baladi": "english.enabbaladi.net",
     "+972 Magazine": "972mag.com",
@@ -1219,7 +1220,7 @@ def collect(now, health, background=None):
                     publisher = GN_FALLBACK.get(url)
                     if ((publisher and src_base != publisher)
                             or (src_base in FALLBACK_HOSTS and not verified_mirror(it, src_base))
-                            or (src_base in {"+972 Magazine", "News of Bahrain"} and not publisher)
+                            or (src_base in {"+972 Magazine", "News of Bahrain", "The North Africa Post"} and not publisher)
                             or BLOCKED_SRC.search(src_base) or (open_query and src_base not in TRUSTED_OUTLETS)
                             or site_bundle_stray(url, src_base)):
                         excluded["publisher"] += 1

@@ -1,5 +1,6 @@
 """Suggest alternative accounts of one incident without merging source evidence."""
 from dataclasses import dataclass
+from itertools import combinations
 import re
 
 from digest_quality import conflict
@@ -50,6 +51,11 @@ VESSEL = re.compile(r'''\b(?:M/?[TV]\s+["'‘“]?|(?:tanker|ship|vessel)\s+(?:(
 SHIP = r"(?:(?:oil|cargo|commercial|merchant|container|chemical|gas|bulk|passenger|naval) )*(?:ships?|tankers?|vessels?|freighters?|carriers?)"
 NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUMBER = re.compile(r"\b(?:" + "|".join(NUMBER_WORDS) + r")\b")
+ROAD_CRASH = re.compile(r"\b(?:road|traffic|highway|motorway) (?:accident|crash|collision)\b")
+VEHICLE = re.compile(r"\b(?:truck|bus|van|car|motorcycle|taxi|train)\b")
+CRASH_TALLY = re.compile(
+    r"""^["'“‘]?(?:the|this) (?:road |traffic )?(?:accident|collision|crash) killed (\d{1,3}) """
+    r"(?:(?:people|persons) )?and (?:wounded|injured|hurt) (\d{1,3})\b(?!,\d)", re.I)
 ACTIONS = {
     "attack": r"struck|hit[s]?|attack(?:ed|s)?|targeted|strike[s]?|under fire",
     "seizure": r"seiz(?:ed|es|ure)|detained|boarded|hijacked",
@@ -112,7 +118,7 @@ def _lead(row, now):
         if count:
             facts[field] = count[1] or count[2]
     countries, actors = tag_geo(re.sub(r"\bSissi\b", "Sisi", title, flags=re.I))
-    vehicles = set(re.findall(r"\b(?:truck|bus|van|car|motorcycle|taxi|train)\b", t))
+    vehicles = set(VEHICLE.findall(t))
     days = set(re.findall(r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", t))
     if days:
         facts["day"] = days
@@ -139,12 +145,22 @@ def _lead(row, now):
         for target in ("scientist", "judge", "minister", "journalist", "general", "commander"):
             if re.search(rf"\b{target}\b", t):
                 facts["target"] = target
-    elif vehicles and re.search(r"\b(?:crash\w*|colli\w*|accident|hits?|struck)\b", t):
+    elif ROAD_CRASH.search(t) or (vehicles and re.search(r"\b(?:crash\w*|colli\w*|accident|hits?|struck)\b", t)):
         if not facts.get("dead") or notices or re.search(r"\b(?:strike|attack|bomb|drone|explosion)\b", t):
             return None
         facts.update(action="road crash", vehicles=frozenset(vehicles))
+        # Only a publisher's opening sentence may supply missing injuries.
+        # It must name the crash and repeat the headline's death toll.
+        sentence = re.split(r"[.!?\n]", (row.get("summary") or "").strip()[:300], maxsplit=1)[0]
+        tally = CRASH_TALLY.match(sentence)
+        if tally:
+            if (tally[1] != facts["dead"] or facts.get("hurt", tally[2]) != tally[2]
+                    or EXCLUDE.search(sentence) or set(PLACES.findall(sentence.lower())) - {facts["place"]}
+                    or set(VEHICLE.findall(sentence.lower().replace("lorry", "truck"))) - vehicles):
+                return None
+            facts["hurt"] = tally[2]
         road = re.search(r"\b([A-Z][A-Za-z-]+) (?:Road|Highway|Street)\b", title)
-        if road:
+        if road and road[1].lower() != facts["place"]:
             facts["road"] = road[1].lower()
     else:
         ships = re.findall(rf"\b{SHIP}\b", t)
@@ -191,18 +207,30 @@ def _lead(row, now):
     return Lead(row["eventKey"], title, stamp.timestamp(), facts, set(countries), set(actors))
 
 
-def _pair(a, b, edges):
+def _compatible(a, b):
     left, right = a.facts, b.facts
     common = left.keys() & right.keys()
-    if any(left[k] != right[k] for k in common - {"additional"}):
-        return None
+    if any(left[k] != right[k] for k in common - {"additional", "vehicles"}):
+        return False
+    if "vehicles" in common:
+        first, second = left["vehicles"], right["vehicles"]
+        if not (first <= second or second <= first):
+            return False
     # The year in a reference such as #258/26 is not a count of tankers.
     if conflict(NOTICE.sub("UKMTO", a.title), NOTICE.sub("UKMTO", b.title)):
-        return None
+        return False
     if left.get("action") != "talks" and (
             (a.actors - b.actors and b.actors - a.actors)
             or (a.countries - b.countries and b.countries - a.countries)):
+        return False
+    return True
+
+
+def _pair(a, b, edges):
+    if not _compatible(a, b):
         return None
+    left, right = a.facts, b.facts
+    common = left.keys() & right.keys()
     elapsed = abs(a.stamp - b.stamp)
     # "Two more" may be a later batch. Never promote it to an identity match.
     if (common & {"notice", "imo", "name"}
@@ -222,7 +250,7 @@ def _pair(a, b, edges):
     if action in {"talks", "assassination"}:
         return None
     if action == "road crash":
-        if len(left["vehicles"]) < 2 or int(left["dead"]) < 2:
+        if left["vehicles"] != right["vehicles"] or len(left["vehicles"]) < 2 or int(left["dead"]) < 2:
             return None
         return "matched", f"{place} crash involving {' and '.join(sorted(left['vehicles']))}, {left['dead']} dead", False
     if common & {"imo", "name"}:
@@ -238,6 +266,32 @@ def _pair(a, b, edges):
     return "possible", f"{place} {action} involving {left['ships']} vessels within hours", ai
 
 
+def _mixed_crashes(leads):
+    """A single complete headline must independently explain every partial account."""
+    roads = [r for r in leads if r.facts.get("action") == "road crash"
+             and 10 <= int(r.facts["dead"]) < 100
+             and r.facts["place"] not in {"hormuz", "gulf of oman", "gulf of aden", "suez canal"}
+             and not r.facts["place"].startswith("bab ")]
+    proposed = {}
+    for anchor in roads:
+        facts = anchor.facts
+        if len(facts["vehicles"]) != 2 or not int(facts.get("hurt", 0)):
+            continue
+        peers = [r for r in roads if abs(r.stamp - anchor.stamp) <= 12 * 3600
+                 and (r.facts["vehicles"] == facts["vehicles"] or r.facts.get("hurt") == facts["hurt"])
+                 and _compatible(anchor, r)]
+        if not any(len(r.facts["vehicles"]) < 2 for r in peers) or len(peers) > 5:
+            continue
+        if any(abs(a.stamp - b.stamp) > 12 * 3600 or not _compatible(a, b) for a, b in combinations(peers, 2)):
+            continue
+        keys = frozenset(r.key for r in peers)
+        reason = (f"{facts['place'].title()} road crash, {facts['dead']} dead. "
+                  f"Accounts also agree on the vehicles ({' and '.join(sorted(facts['vehicles']))}) or the toll of {facts['hurt']} injured.")
+        proposed[keys] = dict(kind="matched", reason=reason, keys=sorted(keys), ai=False)
+    # Don't assign a partial account to one of two plausible crashes by input order.
+    return [info for keys, info in proposed.items() if not any(keys & other for other in proposed if keys != other)]
+
+
 def link_incidents(items, events, now, cache=None):
     """Compare current lead headlines only. Never change identity or evidence."""
     ranked = {e["key"]: e.get("title") for e in events if e.get("key")}
@@ -247,11 +301,15 @@ def link_incidents(items, events, now, cache=None):
         if key and (key not in ranked or row.get("title") == ranked[key]):
             rows.setdefault(key, row)
     leads = [lead for row in rows.values() if (lead := _lead(row, now))]
+    crashes = _mixed_crashes(leads)
+    assigned = {k for group in crashes for k in group["keys"]}
     edges = _similarities(cache, now)
     # Require the same explanation across every pair, not just a path
     # through a third lead. Each key appears in at most one group.
     groups = []
     for candidate in leads:
+        if candidate.key in assigned:
+            continue
         for group, info in groups:
             if len(group) >= 5:
                 continue
@@ -267,4 +325,4 @@ def link_incidents(items, events, now, cache=None):
             break
         else:
             groups.append(([candidate], {}))
-    return [info for _, info in groups if info][:24]
+    return (crashes + [info for _, info in groups if info])[:24]

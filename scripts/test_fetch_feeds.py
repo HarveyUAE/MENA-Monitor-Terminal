@@ -246,7 +246,8 @@ class FeedConfig(unittest.TestCase):
                                                                        "EnterpriseAM UAE", "EnterpriseAM KSA", "OilPrice", "BBC News", "France 24",
                                                                        "Middle East Economic Digest", "Amwaj.media", "Atlantic Council"}, f[0])
         self.assertEqual(set(F.GN_FALLBACK.values()), {"Arab News", "Morocco World News", "Enab Baladi",
-                         "Arabian Business", "+972 Magazine", "News of Bahrain", "Offshore Energy", "The New Arab"})
+                         "Arabian Business", "+972 Magazine", "News of Bahrain", "Offshore Energy", "The New Arab",
+                         "The North Africa Post"})
         for url, outlet in F.GN_FALLBACK.items():
             host = F.FALLBACK_HOSTS[outlet]
             self.assertEqual([f[1] for f in F.FEEDS if f[0] == "GN" and host in f[1]], [url])
@@ -1407,3 +1408,28 @@ def test_only_matched_incidents_share_display_slots():
     assert [e.get("incidentKey") for e in events] == ["incident:0", "incident:0", None]
     assert [e["eventId"] for e in events] == ["original-0", "original-1", "original-2"]
     assert all(e["evidence"] == {"independentCount": 1} for e in events)
+
+
+def test_north_africa_post_backup_checks_source_and_preserves_original():
+    name = "The North Africa Post"
+    direct = next(f for f in F.FEEDS if f[0] == name)
+    backup = next(f for f in F.FEEDS if F.GN_FALLBACK.get(f[1]) == name)
+    assert "site:northafricapost.com+" in backup[1]
+    title = "Morocco Strengthens its Position in Global Air Freight Trade"
+    article = dict(title=title + " - " + name, date=F.iso(NOW), src=name, srcUrl="https://northafricapost.com",
+                   link="https://news.google.com/rss/articles/flight")
+    items = [article, dict(article, srcUrl="https://other.example"), dict(article, src="Other News")]
+    original = dict(article, title=title, link="https://northafricapost.com/flight")
+    health = {}
+    with patch.object(F, "FEEDS", [direct, backup]), patch.object(F, "get", side_effect=[
+            (direct, None, "RemoteDisconnected"), (backup, items, ""), (direct, [original], "")]):
+        relayed, _, attempted = F.collect(NOW, health)
+        assert attempted == 2 and [row["source"] for row in relayed] == [name + " (via Google News)"]
+        assert health[F.feed_key(direct)]["status"] == "failed"
+        assert health[F.feed_key(backup)]["excluded"]["publisher"] == 2
+        assert len(F.merge(relayed, [], NOW)) == 1
+        later = NOW + timedelta(hours=1)
+        recovered, _, attempted = F.collect(later, health)
+        assert attempted == 1 and health[F.feed_key(backup)]["standby"]
+        [row] = F.merge(recovered, relayed, later)
+        assert row["url"] == original["link"] and row["source"] == name
