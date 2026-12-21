@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T11:15:55Z",
+ "generated": "2026-12-21T11:20:29Z",
  "alerts": [
   {
    "key": "3833043caa",
@@ -35,6 +35,41 @@
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-21/ty-article/.premium/eisenkot-and-egypts-sissi-discuss-gaza-and-regional-stability-in-phone-call/000001a2-980d-d9ec-afe7-d9fd4eaf0000"
   },
   {
+   "key": "301fa7d1bc",
+   "eventId": "301fa7d1bc",
+   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Key Facilities",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "AE",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Gulf News"
+    ],
+    "outlets": 16,
+    "origins": 1,
+    "independentCount": 15,
+    "label": "Confirmed by 15 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-20T13:57:20Z",
+   "updated": "2026-12-21T11:01:47Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
+  },
+  {
    "key": "72edb9e3b4",
    "eventId": "47c4215061",
    "title": "Israeli Drone Strikes Kill Three in Gaza",
@@ -65,42 +100,6 @@
    "first": "2026-12-20T17:21:00Z",
    "updated": "2026-12-21T10:54:00Z",
    "url": "https://english.aawsat.com/node/5354934"
-  },
-  {
-   "key": "301fa7d1bc",
-   "eventId": "301fa7d1bc",
-   "title": "Saudi Port Attacked as Houthis Step Up Strikes on Key Facilities",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "FR",
-    "IR",
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 16,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Gulf News"
-    ],
-    "outlets": 16,
-    "origins": 1,
-    "independentCount": 15,
-    "label": "Confirmed by 15 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-20T13:57:20Z",
-   "updated": "2026-12-21T10:53:00Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/saudi-port-attacked-as-houthis-step-up-strikes-on-key-facilities"
   },
   {
    "key": "ab7c0f5bf5",
@@ -509,7 +508,7 @@
    "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences"
   },
   {
-   "key": "a19c58de5c",
+   "key": "d30df629e6",
    "eventId": "c7148da288",
    "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
    "theatre": "iraq",
@@ -521,22 +520,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Reuters"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-20T13:40:39Z",
+   "first": "2026-12-20T14:37:00Z",
    "updated": "2026-12-21T07:30:00Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify"
   },
