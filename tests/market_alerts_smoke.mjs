@@ -46,7 +46,7 @@ try{
   assert.equal((await notes()).length,1);
   assert.match((await notes())[0],/Futures above 88.*BZ=F/);
   assert.doesNotMatch(await page.evaluate(()=>MenaChanges.digestText()),/Spot above 80/);
-  const context=await page.evaluate(()=>marketContext());
+  const context=await page.evaluate(()=>JSON.stringify(marketRecords()));
   assert.match(context,/Brent spot.*83\.33.*EIA via FRED.*2026-12-15.*Retained/);
   assert.match(context,/Brent futures.*88\.7.*Yahoo Finance BZ=F.*20:35:00/);
   assert.doesNotMatch(context,/\$91/);

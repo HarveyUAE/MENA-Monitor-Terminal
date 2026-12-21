@@ -616,7 +616,7 @@ test("worker system prompts match the copies the page uses for Claude Desktop an
     assert.ok(start > 0 && end > start, name + " not found in index.html");
     return Function("return " + html.slice(start + name.length + 7, end))();
   };
-  assert.equal(grab("ASK_INSTR", "let askParts"), ASK_SYSTEM);
+  assert.equal(grab("ASK_INSTR", "function buildAskPrompt"), ASK_SYSTEM);
 });
 
 test("the page ships with Turnstile switched off", () => {

@@ -13,6 +13,7 @@ try{
       if(window===top&&!localStorage.getItem('menaNotes'))localStorage.setItem('menaNotes',JSON.stringify([{ts:Date.now(),q:'Earlier question',a:'Earlier response'}]));
     });
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copied=text}}}));
     let mode='answer';
     await page.route('**/ask',async route=>{
       if(mode==='pending')return;
@@ -29,11 +30,17 @@ try{
     await page.press('#aq','Control+Enter');
     await page.waitForSelector('#aRefs li');
     const citation=await page.innerText('#aRefs li');
+    const entry=await page.locator("#aRefs a").first().getAttribute("href");
+    await page.click("#aCopy");
+    assert.ok((await page.evaluate(()=>window.copied)).includes(entry));
     await page.click('#aSave');
     await page.reload();
     await page.fill('#noteQuery','Saved test');
     await page.click('#notes [data-note]');
     assert.equal(await page.innerText('#aRefs li'),citation);
+    assert.equal(await page.locator("#aRefs a").first().getAttribute("href"),entry);
+    await page.click("#aCopy");
+    assert.ok((await page.evaluate(()=>window.copied)).includes(entry));
     await page.fill('#noteQuery','Earlier');
     await page.click('#notes [data-note]');
     assert.equal(await page.locator('#aRefs li').count(),0);

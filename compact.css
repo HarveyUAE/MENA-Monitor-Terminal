@@ -329,7 +329,9 @@ html.term .card.ask{padding:12px}
 #astate:empty{display:none}
 #notes .t,#aRefs button,#aout{overflow-wrap:anywhere;text-align:start}
 #aout{line-height:1.6;scroll-margin-top:95px}
-#aRefs ol{padding-left:22px}
+#aRefs ol{padding-left:30px}
+#aRefs li{margin:8px 0;overflow-wrap:anywhere}
+#aRefs a{color:var(--data);text-decoration:underline}
 #presets{max-width:52%}
 #notes .meta{justify-content:space-between}
 #notes .ib{width:auto;padding-inline:7px}
