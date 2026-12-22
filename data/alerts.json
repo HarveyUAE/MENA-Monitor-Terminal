@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-22T20:16:37Z",
+ "generated": "2026-12-22T20:30:51Z",
  "alerts": [
+  {
+   "key": "b458280f0b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arab Times"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:02:42Z",
+   "updated": "2026-12-22T20:13:00Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
+  },
   {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
@@ -221,37 +252,6 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/jerusalem-daily-french-fm-visits-gaza-crossing?traffic_source=rss"
   },
   {
-   "key": "b458280f0b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The Peninsula"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:02:42Z",
-   "updated": "2026-12-22T19:37:33Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
-  },
-  {
    "key": "5bfbc2b10d",
    "eventId": "5bfbc2b10d",
    "title": "Saudi Rail Expansion Offers Trade Lifeline Amid Maritime Disruptions",
@@ -407,7 +407,7 @@
    "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
   },
   {
-   "key": "a8bd6e8038",
+   "key": "30d9526972",
    "eventId": "d62fd80915",
    "title": "Three Iranians killed in drone strike in Iraq",
    "theatre": "iran",
@@ -436,7 +436,7 @@
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-22T07:20:54Z",
+   "first": "2026-12-22T09:08:27Z",
    "updated": "2026-12-22T19:01:37Z",
    "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
@@ -666,6 +666,34 @@
    "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPb21XTDk1NFlwc0VFZ0pDalc5b2R3RW5WVUljc21jSER4eDdPQ2c1Z3BVMWxNN1lTSGU0cU1EVGtCOV80Rlo4WVI0ZXpESGVSSHNxQ3NfZUhIUWNnSnlfeGN3clljNDI5M1VTOEVXU0RmTHloNW00SmU4VEdtZzNFSE01dmlEdFZBdXpOQ3Y0VHNIV2pENjN6dVk2Mkh2QjlIdm9kbTdfNWFldG15cTRuOHd0aEVvVllaNGxmSEw4bG1LMWhnQUMxay1QYnJlcjdYek94Uy1QY2FPTjVIa1BmWnRDQm4tQmVXVTh4MXF2S2lCYnZmS3dQa0lGZkRURHM0cWRaQ1JCUVgzZXFOMDlhY3JoYXhYYjZnOEMxZVVQWUZ0Zw?oc=5"
   },
   {
+   "key": "5c4dd5d7f2",
+   "eventId": "5c4dd5d7f2",
+   "title": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices",
+   "theatre": "opec",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T18:40:48Z",
+   "updated": "2026-12-22T18:40:48Z",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
+  },
+  {
    "key": "5d89bf2b97",
    "eventId": "5d89bf2b97",
    "title": "UN reports ‘clear progress’ in talks with Iran on Strait of Hormuz mechanism",
@@ -715,7 +743,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T18:26:34Z",
@@ -762,23 +790,22 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "IR"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -915,39 +942,6 @@
    "first": "2026-12-22T09:18:13Z",
    "updated": "2026-12-22T16:01:23Z",
    "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
-  },
-  {
-   "key": "d5284b3fc2",
-   "eventId": "d5284b3fc2",
-   "title": "Tanker Hit by Unidentified Projectile at Saudi Arabia’s Jazan Oil Terminal",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T08:25:00Z",
-   "updated": "2026-12-22T15:49:42Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
   }
  ]
 }
