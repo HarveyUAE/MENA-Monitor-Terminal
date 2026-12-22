@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-22T11:17:19Z",
+ "generated": "2026-12-22T11:30:46Z",
  "alerts": [
+  {
+   "key": "00ddd1b012",
+   "eventId": "00ddd1b012",
+   "title": "Report: Iranian scientist killed in Tehran led chemical weapons program",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz",
+     "Arab Times"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T03:02:00Z",
+   "updated": "2026-12-22T11:25:25Z",
+   "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-22/ty-article/report-iranian-scientist-killed-in-tehran-led-chemical-weapons-program/000001a2-9ca9-d738-adb7-feeb55170000"
+  },
   {
    "key": "16e785223d",
    "eventId": "16e785223d",
@@ -35,35 +66,41 @@
    "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022"
   },
   {
-   "key": "6faaa8f1eb",
-   "eventId": "6faaa8f1eb",
-   "title": "Iraqi anger mounts over deadly strike on Iranian operatives",
+   "key": "0afb7c88fd",
+   "eventId": "b47831a98d",
+   "title": "Iraq PM says drone hit vehicle after report of US strike targeting Iranians",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
+    "IR",
     "IQ",
-    "IR"
+    "US",
+    "AE",
+    "EG",
+    "IL"
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National"
+     "Reuters",
+     "Khaleej Times"
     ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "outlets": 12,
+    "origins": 2,
+    "speaker": "Iraq PM",
+    "independentCount": 8,
+    "label": "Attributed to Iraq PM, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T11:12:40Z",
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-21T19:32:03Z",
    "updated": "2026-12-22T11:12:40Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/22/iraqi-anger-mounts-over-deadly-strike-on-iranian-operatives/"
+   "url": "https://www.al-monitor.com/originals/2026/12/iraq-pm-says-drone-hit-vehicle-after-report-us-strike-targeting-iranians"
   },
   {
    "key": "1f506738c7",
@@ -129,43 +166,6 @@
    "first": "2026-12-22T10:54:26Z",
    "updated": "2026-12-22T10:54:26Z",
    "url": "https://saudigazette.com.sa/article/667140/saudi-arabia/saudi-italian-defense-ministers-discuss-strengthening-military-cooperation"
-  },
-  {
-   "key": "0afb7c88fd",
-   "eventId": "b47831a98d",
-   "title": "Iraq PM says drone hit vehicle after report of US strike targeting Iranians",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IQ",
-    "US",
-    "AE",
-    "EG",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Khaleej Times"
-    ],
-    "outlets": 11,
-    "origins": 2,
-    "speaker": "Iraq PM",
-    "independentCount": 7,
-    "label": "Attributed to Iraq PM, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-21T19:32:03Z",
-   "updated": "2026-12-22T10:54:11Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iraq-pm-says-drone-hit-vehicle-after-report-us-strike-targeting-iranians"
   },
   {
    "key": "8f4881db3f",
