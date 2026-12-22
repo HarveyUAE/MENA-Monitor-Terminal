@@ -1,6 +1,102 @@
 {
- "generated": "2026-12-22T15:45:46Z",
+ "generated": "2026-12-22T16:00:49Z",
  "alerts": [
+  {
+   "key": "6b0c79d7f1",
+   "eventId": "e3867d2bee",
+   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "GB",
+    "AE",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T06:19:49Z",
+   "updated": "2026-12-22T16:01:23Z",
+   "url": "https://www.jpost.com/middle-east/article-918959"
+  },
+  {
+   "key": "25d2a84495",
+   "eventId": "25d2a84495",
+   "title": "Yemeni army says 473 Houthis ‘neutralized’ across multiple fronts",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Yemeni army",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T14:29:10Z",
+   "updated": "2026-12-22T15:55:23Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-473-houthis-neutralized-across-multiple-fronts/4167597"
+  },
+  {
+   "key": "57112982db",
+   "eventId": "57112982db",
+   "title": "Fifth baby dies from cold as Israel restricts aid to Gaza",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T15:50:33Z",
+   "updated": "2026-12-22T15:50:33Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/fifth-baby-dies-from-cold-as-israel-restricts-aid-to-gaza?traffic_source=rss"
+  },
   {
    "key": "d5284b3fc2",
    "eventId": "d5284b3fc2",
@@ -35,9 +131,101 @@
    "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
   },
   {
-   "key": "3b0891f0c3",
+   "key": "881be1d6b3",
+   "eventId": "881be1d6b3",
+   "title": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ahram Online"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T11:48:58Z",
+   "updated": "2026-12-22T15:46:30Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/attack-sanaa-kills-17-houthis-and-saudi-backed-yemeni-government-trade-blame"
+  },
+  {
+   "key": "426525cad2",
+   "eventId": "426525cad2",
+   "title": "Iran’s hardliners push for retaliation as domestic divisions widen",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T15:45:24Z",
+   "updated": "2026-12-22T15:45:24Z",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kRkZyX05rdU5mbFBvc29SMHRqZmZCRFZ3UngwRWlzRWlVdzhsQmF1SzNpT0JfMGdwVWI2OVctMngzczJDOVd4YWl2aXhnd3h5T0xfMTBkanhOdDR2R2lYVGNpOA?oc=5"
+  },
+  {
+   "key": "830bfdc3ee",
+   "eventId": "830bfdc3ee",
+   "title": "Lebanese ex-president Michel Aoun slams port blast findings",
+   "theatre": "lebanon",
+   "tag": "Shipping",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T15:11:00Z",
+   "updated": "2026-12-22T15:42:38Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcVJ4M01FYl9sb1RGRXlUWXNzN09YSjMtb1dWLTdTVFcxS2FHeDZUS0pGRWlvYnBiOE55NHdnekJ3bmpITkh4dW5LWUYzdTF4OFpWTHVId1hsQTVjOUZvZ3NqamVIUzdaT1NhMHloSzhuSmdWcUtpWGhWS05rUUlmdmJyQ1hwWDh5ajBBcVFiNjJudExFQnIzeUlPbnZLU1RUclRQdUFjNUp6NU5JYzNiWVB0eE5CTk3SAbwBQVVfeXFMT3MwRENSLUdNYlNPdHBfZWlacTRiS2tPOTM0eVdfd3E0Zlh1QjdfdVhHcVRjTTdRSC1Zcl91Mjlyb2JJNUVBcUVaa2NHUWp4YUxHTW1hdGtsZE1uSmpNMVNYNHZrOGppbkE3OUpmMDUzOTlFWG9LOEhkT3RINHdIeUJ2NHhLNTUwVV9SUWF2R25HQzltNkZCSDZta0o4dmF1T2VCVFpKajhwcV9WZnRRcnZrN1k1R0IzVXlGUVY?oc=5"
+  },
+  {
+   "key": "f47eb46cd2",
    "eventId": "1f506738c7",
-   "title": "Kataeb Hezbollah commander, 3 Iranians killed in Iraq drone strike: sources",
+   "title": "Drone strike in Iraq kills Kataeb Hezbollah commander, 3 Iranians",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -66,9 +254,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-21T20:30:37Z",
+   "first": "2026-12-21T22:43:54Z",
    "updated": "2026-12-22T15:42:08Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/kataeb-hezbollah-commander-3-iranians-killed-iraq-drone-strike-sources"
+   "url": "https://www.al-monitor.com/originals/2026/12/drone-strike-iraq-kills-kataeb-hezbollah-commander-3-iranians"
   },
   {
    "key": "57f2251d39",
@@ -106,6 +294,35 @@
    "first": "2026-12-21T22:48:00Z",
    "updated": "2026-12-22T15:41:06Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
+  },
+  {
+   "key": "83101f2d49",
+   "eventId": "83101f2d49",
+   "title": "Four oil violating tankers explode in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:42:57Z",
+   "updated": "2026-12-22T15:36:31Z",
+   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
   },
   {
    "key": "fc1801eaa2",
@@ -170,6 +387,37 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
   },
   {
+   "key": "48729d8606",
+   "eventId": "48729d8606",
+   "title": "Iraqi PM meets US envoy over Dhi Qar attack, rejects sovereignty violations",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T15:20:16Z",
+   "updated": "2026-12-22T15:20:16Z",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9TVHdTRm16RE1sbENjcFV3cnBGbl9qNWZXdHcxZS14QTFHai1IekRpbmlQTWJTTE5uZGZ0NURMV3ZmSFRYUVlmYnZlZXFJYl9iVFM1YUxmR2k3di1IQ1YwOXo0Yw?oc=5"
+  },
+  {
    "key": "b363804a52",
    "eventId": "269c11f0e9",
    "title": "Three Iranians killed in drone strike in Iraq",
@@ -204,36 +452,6 @@
    "first": "2026-12-21T21:00:59Z",
    "updated": "2026-12-22T15:16:00Z",
    "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
-  },
-  {
-   "key": "830bfdc3ee",
-   "eventId": "830bfdc3ee",
-   "title": "Lebanese ex-president Michel Aoun slams port blast findings",
-   "theatre": "lebanon",
-   "tag": "Shipping",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T15:11:00Z",
-   "updated": "2026-12-22T15:11:00Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcVJ4M01FYl9sb1RGRXlUWXNzN09YSjMtb1dWLTdTVFcxS2FHeDZUS0pGRWlvYnBiOE55NHdnekJ3bmpITkh4dW5LWUYzdTF4OFpWTHVId1hsQTVjOUZvZ3NqamVIUzdaT1NhMHloSzhuSmdWcUtpWGhWS05rUUlmdmJyQ1hwWDh5ajBBcVFiNjJudExFQnIzeUlPbnZLU1RUclRQdUFjNUp6NU5JYzNiWVB0eE5CTk3SAbwBQVVfeXFMT3MwRENSLUdNYlNPdHBfZWlacTRiS2tPOTM0eVdfd3E0Zlh1QjdfdVhHcVRjTTdRSC1Zcl91Mjlyb2JJNUVBcUVaa2NHUWp4YUxHTW1hdGtsZE1uSmpNMVNYNHZrOGppbkE3OUpmMDUzOTlFWG9LOEhkT3RINHdIeUJ2NHhLNTUwVV9SUWF2R25HQzltNkZCSDZta0o4dmF1T2VCVFpKajhwcV9WZnRRcnZrN1k1R0IzVXlGUVY?oc=5"
   },
   {
    "key": "4c7d653c48",
@@ -698,131 +916,6 @@
    "url": "https://www.middleeasteye.net/news/oman-threatens-deport-former-guantanamo-bay-detainees-yemen"
   },
   {
-   "key": "b9fd5d7970",
-   "eventId": "b9fd5d7970",
-   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IQ",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T14:02:24Z",
-   "updated": "2026-12-22T14:02:24Z",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
-  },
-  {
-   "key": "8bd46599a7",
-   "eventId": "8bd46599a7",
-   "title": "4 vessel attacks reported in Gulf region since killing of 3 Iranians in Iraq",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T14:01:34Z",
-   "updated": "2026-12-22T14:01:34Z",
-   "url": "https://www.aa.com.tr/en/middle-east/4-vessel-attacks-reported-in-gulf-region-since-killing-of-3-iranians-in-iraq/4167472"
-  },
-  {
-   "key": "0afb7c88fd",
-   "eventId": "0afb7c88fd",
-   "title": "Three Quds Force commanders killed in reported US strike in Iraq, officials say",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Unnamed officials",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T13:59:01Z",
-   "updated": "2026-12-22T13:59:01Z",
-   "url": "https://www.iranintl.com/en/202612211687"
-  },
-  {
-   "key": "ad39a24a0f",
-   "eventId": "ad39a24a0f",
-   "title": "Turkey’s finance minister warns of ‘plan B’ over EU’s Made in Europe push",
-   "theatre": "turkey",
-   "tag": "Politics",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T13:54:57Z",
-   "updated": "2026-12-22T13:54:57Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/turkeys-finance-minister-warns-plan-b-over-eus-made-europe-push"
-  },
-  {
    "key": "00ddd1b012",
    "eventId": "00ddd1b012",
    "title": "Report: Iranian scientist killed in Tehran led chemical weapons program",
@@ -852,101 +945,6 @@
    "first": "2026-12-22T03:02:00Z",
    "updated": "2026-12-22T13:48:33Z",
    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-22/ty-article/report-iranian-scientist-killed-in-tehran-led-chemical-weapons-program/000001a2-9ca9-d738-adb7-feeb55170000"
-  },
-  {
-   "key": "65c15b095a",
-   "eventId": "65c15b095a",
-   "title": "Gulf shipping risks rise after fresh attacks reported on three vessels",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T13:40:00Z",
-   "updated": "2026-12-22T13:40:00Z",
-   "url": "https://www.arabtimesonline.com/news/gulf-shipping-risks-rise-after-fresh-attacks-reported-on-three-vessels/"
-  },
-  {
-   "key": "8f4881db3f",
-   "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T22:49:16Z",
-   "updated": "2026-12-22T13:30:04Z",
-   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
-  },
-  {
-   "key": "d50fd7498f",
-   "eventId": "d50fd7498f",
-   "title": "India confirms two sailors safe after tanker hit off Oman",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "India",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T13:20:49Z",
-   "updated": "2026-12-22T13:20:49Z",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeTNvWUtva1JoZFFuS2QxbWVrWnI4UU94SW1Wak0tczFPRVZlYThobFVvWVQ2eXJxYk1TVG9FUzZkUU9MT1FCcHh3bFlIam84RTQtOGlsekJFcmtvamZ0dk5nbFlHQUJBbjZOOXFkOEFkR2hFTUJWNU5aQ1o3d1VvRkp0Z200YTlsY2p5SzJLa1hPa2N0RUdLSnpQRFNPdmdKaks5VlBIVTMtaEE0Y1RNR1VENVVZLXdnTkx5UVRGUTRwd2w2XzRVbG1R0gHfAUFVX3lxTE5BWDZ2QlExaFNUMmRrZ2hFZXFUajZxaVRNN2JqZE5ZR2xaZXZ2VEFDNmFXeTlYUENOZ1IzR0sxcVp0d01GaDJqVzh4T3h0Uk0xcE90YjU1dmsxcWV1R3FHS0k4MTZzWXFVbnBIM1RiSjlwWTJodmhoVFBmTThvMGhwU2VDb3gycUtnSTMyeER4Nk5DbWhpN05fbDZkSDkxeUUyVlNTb1JJcDFZU0pLeU5GSGpOOTZLV2RCc1Z5dFFnQUZZS0tQc0JzRVVMUjZYUno1TXFqb3h6czhPQVBYX0E?oc=5"
   }
  ]
 }
