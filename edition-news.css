@@ -1,0 +1,272 @@
+/* Editorial surfaces. Load after the base terminal styles. */
+:where([data-view="wires"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
+  --en-ground: #08121e;
+  --en-panel: #101f30;
+  --en-rule: #2b4054;
+  --en-ink: #f4eee2;
+  --en-muted: #a9bacb;
+  --en-teal: #65e0ca;
+  --en-gold: var(--ed-gold, #f4c47b);
+  --en-serif: var(--ed-serif, "Source Serif 4", Georgia, serif);
+}
+
+:root:is([data-theme="light"], :has(> head > meta[name="color-scheme"][content="light"]))
+  :where([data-view="wires"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
+  --en-ground: #f6f4ee;
+  --en-panel: #fffdf8;
+  --en-rule: #d4dce0;
+  --en-ink: #142535;
+  --en-muted: #465b6b;
+  --en-teal: #066b5c;
+  --en-gold: #795015;
+}
+
+html.term [data-view="wires"] #feed {
+  background: var(--en-ground);
+}
+
+html.term [data-view="wires"] #feed .sl-head {
+  padding: 10px 16px;
+  background: var(--en-panel);
+  border-block: 1px solid var(--en-rule);
+}
+
+html.term [data-view="wires"] #feed .sl-head h3 {
+  color: var(--en-gold);
+  font: 600 17px/1.2 var(--en-serif);
+}
+
+html.term:not([data-density="compact"]) [data-view="wires"] #feed :is(.sc-row, .sc-wire) {
+  padding-block: 12px;
+  border-block-end-color: var(--en-rule);
+}
+
+html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc .sc-title:not(.btn):not(.more) {
+  color: var(--en-ink);
+  font-size: 16px;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+html.term [data-view="wires"] #feed .sc-lead {
+  background: var(--en-panel);
+  border-color: var(--en-rule);
+}
+
+html.term [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) {
+  background: var(--en-panel);
+  border-block-start: 2px solid var(--en-gold);
+  border-radius: 10px 10px 0 0;
+}
+
+html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-title:not(.btn):not(.more) {
+  font: 600 clamp(21px, 2vw, 29px)/1.14 var(--en-serif);
+  letter-spacing: -.025em;
+}
+
+html.term:not([data-density="compact"]) [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
+  font-size: clamp(25px, 3vw, 43px);
+  line-height: 1.08;
+}
+
+html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc .sc-sum {
+  color: var(--en-muted);
+  line-height: 1.52;
+}
+
+html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-sum {
+  font-size: 15px;
+}
+
+[data-view="wires"] #feed :is(.sc-src, .sc-time, .sc-also) {
+  color: var(--en-muted);
+}
+
+[data-view="wires"] #feed .sc-by {
+  color: var(--en-gold);
+  font-weight: 650;
+}
+
+html.term [data-view="wires"] #feed .sc :is(.sc-title, .sc-act-btn):hover,
+html.term [data-view="wires"] #feed .sc .sc-read {
+  color: var(--en-teal);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+html.term [data-view="wires"] #feed .sc:focus-within {
+  background: color-mix(in srgb, var(--en-teal) 5%, var(--en-panel));
+}
+
+[data-view="wires"] #feed :is(.sc-lead, .sc-wire) .sc-act { opacity: 1; }
+[data-view="wires"] #feed .sc-save[aria-pressed="true"] { color: var(--en-gold); }
+
+[data-view="reports"] :is(#guideLibrary, #issueDossiers, #researchLibrary, #guideSheet, #rbody),
+[data-view="brief"] :is(#bBody, .side > .card) {
+  background: var(--en-panel);
+  border-color: var(--en-rule);
+  border-radius: 10px;
+}
+
+[data-view="reports"] :is(#guideLibrary, #researchLibrary) { margin-block-end: 16px; }
+
+[data-view="reports"] :is(#guideLibrary, #issueDossiers, #researchLibrary, #guideSheet, #rbody)
+  :is(h2, h3),
+[data-view="brief"] :is(#bBody, .side) h3 {
+  color: var(--en-ink);
+  font-family: var(--en-serif);
+  letter-spacing: -.015em;
+}
+
+[data-view="reports"] #guideLibrary .guide-grid a {
+  background: var(--en-ground);
+  border-color: var(--en-rule);
+  border-radius: 10px;
+}
+
+[data-view="reports"] #guideLibrary .guide-grid a strong,
+[data-view="reports"] :is(#rfeed, #dossierEvidence) .item .t {
+  color: var(--en-ink);
+  font: 600 17px/1.35 var(--en-serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-view="reports"] :is(#rfeed, #dossierEvidence) .item {
+  padding-block: 11px;
+  border-color: var(--en-rule);
+}
+
+[data-view="reports"] :is(#rfeed, #dossierEvidence) .meta { color: var(--en-muted); }
+
+[data-view="reports"] :is(#rfeed, #dossierEvidence) .item .t:hover,
+[data-view="reports"] #guideLibrary .guide-grid a:hover strong {
+  color: var(--en-teal);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+[data-view="reports"] #issueDossiers {
+  margin-block-end: 16px;
+  border-inline-start: 2px solid var(--en-gold);
+}
+
+[data-view="reports"] #issueDossiers > summary {
+  color: var(--en-gold);
+  cursor: pointer;
+  font: 600 20px/1.25 var(--en-serif);
+}
+
+[data-view="reports"] #dossierForm label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: var(--en-muted);
+}
+
+[data-view="reports"] #dossierTopic { min-inline-size: 0; max-inline-size: 100%; }
+[data-view="reports"] #dossierEvidence .note { max-inline-size: 70ch; }
+
+[data-view="brief"] #bBody {
+  padding-inline: clamp(16px, 3vw, 38px);
+  border-block-start: 2px solid var(--en-gold);
+}
+
+[data-view="brief"] #bBody .bl {
+  max-inline-size: 58ch;
+  padding-inline-start: 16px;
+  border: 0;
+  border-inline-start: 2px solid var(--en-gold);
+  color: var(--en-ink);
+  font: 500 clamp(20px, 2.2vw, 31px)/1.37 var(--en-serif);
+  text-wrap: pretty;
+}
+
+[data-view="brief"] #bBody .bsec { padding-block: 18px; border-color: var(--en-rule); }
+[data-view="brief"] #bBody .bsec h3 { font-size: 22px; }
+[data-view="brief"] #bBody .bsec li { line-height: 1.58; }
+[data-view="brief"] :is(#bBody, #bSrcCard) :is(.fn, .srclink) { color: var(--en-teal); }
+[data-view="brief"] #bSrc li::marker { color: var(--en-gold); }
+
+html.term .story-panel .rd-head {
+  background: var(--en-panel);
+  border-block-end-color: var(--en-rule);
+}
+
+html.term .story-panel .rd-head h2 {
+  color: var(--en-ink);
+  font: 600 clamp(25px, 3vw, 42px)/1.12 var(--en-serif);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.story-view.event-paper {
+  background: var(--en-panel);
+  border-color: var(--en-rule);
+  border-radius: 10px;
+}
+
+html.term :is(.story-view, .story-panel) .story-summary-block {
+  padding: 12px 15px;
+  background: var(--en-panel);
+  border: 1px solid var(--en-rule);
+  border-inline-start: 2px solid var(--en-gold);
+  border-radius: 10px;
+}
+
+html.term :is(.story-view, .story-panel) .story-summary {
+  color: var(--en-ink);
+  font: 400 17px/1.55 var(--en-serif);
+}
+
+:is(.story-view, .story-panel) :is(.story-attribution, .rd-byline, .rd-tl-meta) {
+  color: var(--en-muted);
+}
+
+:is(.story-view, .story-panel) :is(.story-attribution a, .rd-out a, .rd-tl-title a) {
+  color: var(--en-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+:is(.story-view, .story-panel) :is(.rd-sec h3, .rd-sec-head h2) {
+  color: var(--en-ink);
+  font-family: var(--en-serif);
+}
+
+:is([data-view="wires"] #feed, [data-view="reports"] #issueDossiers,
+    [data-view="brief"] #bBody, .story-view, .story-panel)
+  :is(a, button, summary, input, select):focus-visible {
+  outline: 2px solid var(--en-teal);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc :is(.sc-title, .sc-sum) {
+    -webkit-line-clamp: unset;
+  }
+
+  html.term:not([data-density="compact"]) [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+
+  [data-view="reports"] #dossierForm label > :is(select, input) { max-inline-size: 100%; }
+  [data-view="brief"] #bBody .bsec h3 { font-size: 19px; }
+  html.term .story-panel .rd-head h2 { font-size: clamp(22px, 5.7vw, 28px); }
+}
+
+@media (pointer: coarse) {
+  [data-view="wires"] #feed .sc :is(.sc-save, .sc-act-btn),
+  [data-view="reports"] #issueDossiers > summary {
+    min-block-size: 44px;
+  }
+}
+html.term[data-density="compact"] #mainc .news-head { padding-block:4px; margin-bottom:6px; }
+html.term[data-density="compact"] #feed .sl-head { padding:5px 12px; }
+@media(min-width:1101px){
+  html.term[data-density="compact"] #feed.front-page .sc-lead { padding:8px 12px; gap:4px; }
+  html.term[data-density="compact"] #feed.front-page .sc-row { padding-block:4px; }
+}

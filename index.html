@@ -610,6 +610,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news.css?v=af1827fb">
 <link rel="stylesheet" href="today-dense.css?v=5cb06311">
 <link rel="stylesheet" href="today-hub.css?v=1831795d">
+<link rel="stylesheet" href="edition.css?v=55582ffb">
+<link rel="stylesheet" href="edition-today.css?v=4d5e8f97">
+<link rel="stylesheet" href="edition-news.css?v=8ef8090f">
+<link rel="stylesheet" href="edition-analysis.css?v=dfa8f1a0">
 </head>
 <body>
 
@@ -617,10 +621,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <div class="app" id="app">
 <header class="terminal-bar">
   <a class="terminal-brand" href="#overview" aria-label="MENA Monitor today">
-    <span class="terminal-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span>MENA Monitor</span>
+    <svg class="edition-logo" width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none">
+      <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M3 18h30M18 3c-11 10-11 20 0 30M18 3c11 10 11 20 0 30M6 10q12 6 24 0M6 26q12-6 24 0" stroke="currentColor" opacity=".62"/>
+      <path d="M6 29 16 14l5 5L31 6" stroke="var(--ed-gold)" stroke-width="2.7" stroke-linejoin="round"/>
+    </svg>
+    <span>MENA <strong>Monitor</strong></span>
   </a>
-  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview">Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires">News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#scenarios" data-v="scenarios">Analysis</a><a href="#markets" data-v="markets">Markets</a></nav>
+  <nav class="terminal-nav" id="mtabs" aria-label="Primary navigation"><a href="#overview" data-v="overview"><svg class="ed-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Today<span class="nav-alert-mark" data-nav-badge="changes" role="img" hidden></span></a><a href="#wires" data-v="wires"><svg class="ed-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h15v14a2 2 0 0 0 4 0V8h-4M3 4v14a2 2 0 0 0 2 2h15M7 8h7M7 12h7M7 16h3"/></svg>News<span class="nav-alert-mark" data-nav-badge="news" role="img" hidden></span></a><a href="#scenarios" data-v="scenarios"><svg class="ed-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></svg>Analysis</a><a href="#markets" data-v="markets"><svg class="ed-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17l7-7 4 4 9-10m-7 0h7v7"/></svg>Markets</a></nav>
   <div class="terminal-actions">
 
     <a class="btn sm ask-chip" id="askChip" href="#ask">Ask AI</a>

@@ -1,0 +1,160 @@
+/* Analysis workspaces. Shared chrome and theme switching live in the edition shell. */
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"]) {
+  --analysis-base: light-dark(#f5f1e9, #08121e);
+  --analysis-panel: light-dark(#fffdf8, #101f30);
+  --analysis-inset: light-dark(#eeeee8, #0c1928);
+  --analysis-rule: light-dark(#d5dcd9, #2b4053);
+  --analysis-text: light-dark(#182937, #f6f0e4);
+  --analysis-muted: light-dark(#4b5f6d, #afbfcd);
+  --analysis-teal: light-dark(#086b61, #65e0ca);
+  --analysis-gold: light-dark(#815314, var(--ed-gold, #f4c47b));
+  --analysis-serif: var(--ed-serif, "Source Serif 4", Georgia, serif);
+  --analysis-gap: clamp(12px, 1.6vw, 22px);
+}
+
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="theatres"]) > .grid {
+  gap: var(--analysis-gap);
+}
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
+  :is(.market-panel, .futures-board, #scBarCard, #scCases > .case, #scHistCard, #profCard, #heatDimension ~ .tools, #thGrid > .scroll, .ex-filters, .ex-sec) {
+  min-width: 0;
+}
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
+  :is(.market-rows, .market-study table, #ranges, #impact, #heat, #dimt, #cmpTable, .thtab, .ex-table, .case-estimate, .futures-strip) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
+  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .thtab, .ex-table) thead th {
+  background: var(--analysis-inset);
+  color: var(--analysis-muted);
+  border-block-end: 1px solid var(--analysis-rule);
+  font-size: .72rem;
+  letter-spacing: .055em;
+}
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
+  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .thtab, .ex-table) tbody > tr:nth-child(even) {
+  background: color-mix(in srgb, var(--analysis-inset) 66%, transparent);
+}
+
+/* Markets: lead with quoted prices, with the observation and source on their own line. */
+html.term [data-view="markets"] .futures-board {
+  background: var(--analysis-panel);
+  border: 1px solid var(--analysis-rule);
+  border-radius: 10px;
+}
+html.term [data-view="markets"] .futures-strip { gap: 1px; background: var(--analysis-rule); }
+html.term .view[data-view="markets"] .futures-strip a {
+  background: var(--analysis-inset);
+  padding: clamp(12px, 1.5vw, 20px);
+  gap: 5px 10px;
+}
+html.term .view[data-view="markets"] .futures-strip a:hover { background: var(--analysis-panel); }
+html.term .view[data-view="markets"] .futures-strip a .num {
+  color: var(--analysis-text);
+  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+html.term [data-view="markets"] .futures-strip .num strong { font-size: .75rem; letter-spacing: normal; }
+html.term [data-view="markets"] .futures-strip svg { color: var(--analysis-teal); }
+html.term [data-view="markets"] .market-rows tbody :is(td, th),
+html.term [data-view="markets"] .market-study tbody :is(td, th) { padding: 10px 12px; }
+html.term [data-view="markets"] .market-basis { margin-block: 0; padding: 12px; color: var(--analysis-muted); }
+html.term [data-view="markets"] .market-study td { white-space: nowrap; }
+html.term [data-view="markets"] .market-study small { color: var(--analysis-muted); margin-top: 3px; }
+
+/* Scenarios: emphasize each outcome and estimate, followed by supporting evidence. */
+html.term [data-view="scenarios"] #scBarCard {
+  border-inline-start: 3px solid var(--analysis-gold);
+  background: var(--analysis-inset);
+  border-radius: 10px;
+}
+html.term [data-view="scenarios"] #scCases { gap: var(--analysis-gap); align-items: stretch; }
+html.term [data-view="scenarios"] #scCases > .case {
+  background: var(--analysis-panel);
+  border: 1px solid var(--analysis-rule);
+  border-block-start: 3px solid var(--c, var(--analysis-teal));
+  border-radius: 10px;
+  padding: clamp(14px, 1.7vw, 24px);
+}
+html.term [data-view="scenarios"] #scCases .top h2 {
+  color: var(--analysis-text);
+  font: 600 clamp(1.22rem, 1.85vw, 1.65rem)/1.15 var(--analysis-serif);
+}
+html.term [data-view="scenarios"] #scCases .case-estimate {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  color: var(--analysis-text);
+  background: var(--analysis-inset);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+html.term [data-view="scenarios"] #scCases .pp-pct {
+  color: var(--analysis-gold);
+  font-size: clamp(1.45rem, 2.15vw, 2rem);
+  font-weight: 600;
+}
+html.term [data-view="scenarios"] #scCases .case > p { line-height: 1.55; }
+html.term [data-view="scenarios"] #scCases .thr { padding-inline-start: 10px; border-inline-start: 2px solid var(--analysis-gold); }
+html.term [data-view="scenarios"] #ranges { background: var(--analysis-inset); }
+html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(90px, 16%) minmax(0, 1fr); }
+
+/* Country risk: keep matrix navigation legible beside the profile and radar. */
+html.term [data-view="scorecards"] .heatwrap { min-width: 0; overflow-x: auto; }
+html.term [data-view="scorecards"] #heat { border-spacing: 4px; }
+html.term [data-view="scorecards"] #heat :is(td, th) { border-radius: 6px; }
+html.term [data-view="scorecards"] #heat tbody td:not(:first-child) { font-size: .9rem; font-weight: 600; }
+html.term [data-view="scorecards"] #heat tbody :is(th, td):first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--analysis-panel);
+  z-index: 1;
+}
+html.term .view:is([data-view="scorecards"], [data-view="scenarios"]) :is(#radar, #cmpRadar, #scoreHist, #scHist) {
+  background: var(--analysis-inset);
+  border-block: 1px solid var(--analysis-rule);
+  border-radius: 10px;
+}
+html.term [data-view="scorecards"] #prof :is(h3, dt) { color: var(--analysis-teal); }
+
+/* Exposure: keep selection controls together and allow evidence columns to breathe. */
+html.term [data-view="exposure"] [data-ex-root] { display: grid; gap: var(--analysis-gap); }
+html.term [data-view="exposure"] :is(.ex-filters, .ex-sec) {
+  background: var(--analysis-panel);
+  border: 1px solid var(--analysis-rule);
+  border-radius: 10px;
+  padding: clamp(12px, 1.8vw, 24px);
+}
+html.term [data-view="exposure"] .ex-filters { background: var(--analysis-inset); }
+html.term [data-view="exposure"] .ex-sec h3 { color: var(--analysis-text); font: 600 1.35rem/1.2 var(--analysis-serif); }
+html.term [data-view="exposure"] .ex-pick { gap: 7px; }
+html.term [data-view="exposure"] .ex-pick .ex-lab { color: var(--analysis-muted); }
+html.term [data-view="exposure"] .ex-table td.n { font-size: 1.04rem; font-weight: 600; }
+html.term [data-view="exposure"] .ex-case .n { color: var(--analysis-gold); }
+html.term [data-view="exposure"] .ex-scroll { overflow-x: auto; }
+
+/* Theatres: reading column for the assessment, compact risk and review columns. */
+html.term [data-view="theatres"] #thGrid > .scroll {
+  background: var(--analysis-panel);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+html.term [data-view="theatres"] .thtab { min-width: 720px; }
+html.term [data-view="theatres"] .thtab tbody td { padding: 12px 14px; vertical-align: top; }
+html.term [data-view="theatres"] .thtab .theatre-name {
+  color: var(--analysis-text);
+  text-align: start;
+  font: 600 1.07rem/1.2 var(--analysis-serif);
+}
+html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
+html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
+
+@media (max-width: 760px) {
+  html.term [data-view="scenarios"] #scCases > .case,
+  html.term [data-view="scorecards"] > .grid > :is(.c7, .c5) { grid-column: 1 / -1; }
+  html.term [data-view="markets"] .market-rows tbody :is(td, th) { padding: 8px 6px; }
+  html.term [data-view="markets"] .futures-strip .num { white-space: normal; }
+  html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  html.term [data-view="exposure"] .ex-head { flex-wrap: wrap; }
+  html.term [data-view="theatres"] .thtab tbody td { padding: 10px; }
+}
