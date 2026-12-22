@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-22T17:15:48Z",
+ "generated": "2026-12-22T17:30:46Z",
  "alerts": [
+  {
+   "key": "950eddd73e",
+   "eventId": "1b72db38b4",
+   "title": "Three Iranians killed in drone strike in Iraq",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US",
+    "LB",
+    "AE",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 19,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "Al-Monitor"
+    ],
+    "outlets": 22,
+    "origins": 2,
+    "independentCount": 16,
+    "label": "Confirmed by 16 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T00:49:57Z",
+   "updated": "2026-12-22T17:24:02Z",
+   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
+  },
+  {
+   "key": "09ffed5ed9",
+   "eventId": "09ffed5ed9",
+   "title": "Israeli attacks kill five Palestinians across Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Palestine News Network"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:43:00Z",
+   "updated": "2026-12-22T17:15:14Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss"
+  },
   {
    "key": "36e9c5073f",
    "eventId": "36e9c5073f",
@@ -32,6 +101,35 @@
    "first": "2026-12-22T16:46:12Z",
    "updated": "2026-12-22T17:12:54Z",
    "url": "https://www.france24.com/en/video/20261222-macron-pledges-support-for-lebanese-reconstruction"
+  },
+  {
+   "key": "dfd730350a",
+   "eventId": "dfd730350a",
+   "title": "Red Cross urges protection of healthcare after Yemen strikes",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T17:11:01Z",
+   "updated": "2026-12-22T17:11:01Z",
+   "url": "https://www.aa.com.tr/en/middle-east/red-cross-urges-protection-of-healthcare-after-yemen-strikes/4167670"
   },
   {
    "key": "40632e04d3",
@@ -98,7 +196,7 @@
   {
    "key": "1b89dd9327",
    "eventId": "1b89dd9327",
-   "title": "UK condemns Houthi attacks in Taiz governorate",
+   "title": "UK condemns Houthi attacks in Yemen's Taiz governorate",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -344,42 +442,6 @@
    "url": "https://gcaptain.com/lng-tanker-set-ablaze-as-fresh-attacks-rock-middle-east-shipping/"
   },
   {
-   "key": "950eddd73e",
-   "eventId": "1b72db38b4",
-   "title": "Three Iranians killed in drone strike in Iraq",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US",
-    "LB",
-    "AE",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 19,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times",
-     "Al-Monitor"
-    ],
-    "outlets": 22,
-    "origins": 2,
-    "independentCount": 16,
-    "label": "Confirmed by 16 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T00:49:57Z",
-   "updated": "2026-12-22T16:24:08Z",
-   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
-  },
-  {
    "key": "31a4b7b0a9",
    "eventId": "31a4b7b0a9",
    "title": "Saudi defense minister, Greek PM discuss enhancing regional security",
@@ -443,9 +505,9 @@
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
   },
   {
-   "key": "c214650db6",
+   "key": "3bbf055a72",
    "eventId": "16e785223d",
-   "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -453,31 +515,30 @@
     "IR",
     "US",
     "AE",
-    "IL",
-    "JO"
+    "JO",
+    "QA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 21,
+    "status": "confirmed",
+    "newsrooms": 20,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Gulf News"
+     "Gulf News",
+     "The National"
     ],
-    "outlets": 21,
+    "outlets": 20,
     "origins": 1,
-    "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 19,
-    "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
+    "independentCount": 18,
+    "label": "Confirmed by 18 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T23:03:10Z",
+   "first": "2026-12-22T00:38:47Z",
    "updated": "2026-12-22T16:15:13Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022"
   },
   {
    "key": "e3239df88b",
@@ -721,7 +782,7 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T15:30:28Z",
@@ -761,37 +822,6 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
   },
   {
-   "key": "48729d8606",
-   "eventId": "48729d8606",
-   "title": "Iraqi PM meets US envoy over Dhi Qar attack, rejects sovereignty violations",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T15:20:16Z",
-   "updated": "2026-12-22T15:20:16Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9TVHdTRm16RE1sbENjcFV3cnBGbl9qNWZXdHcxZS14QTFHai1IekRpbmlQTWJTTE5uZGZ0NURMV3ZmSFRYUVlmYnZlZXFJYl9iVFM1YUxmR2k3di1IQ1YwOXo0Yw?oc=5"
-  },
-  {
    "key": "4c7d653c48",
    "eventId": "4c7d653c48",
    "title": "At least four oil tankers hit off Iraq, UAE as attacks on Gulf shipping escalate",
@@ -819,7 +849,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T14:38:04Z",
+   "first": "2026-12-22T14:23:31Z",
    "updated": "2026-12-22T14:57:48Z",
    "url": "https://www.jpost.com/middle-east/article-919027"
   },
@@ -913,37 +943,6 @@
    "first": "2026-12-22T03:02:00Z",
    "updated": "2026-12-22T13:48:33Z",
    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-22/ty-article/report-iranian-scientist-killed-in-tehran-led-chemical-weapons-program/000001a2-9ca9-d738-adb7-feeb55170000"
-  },
-  {
-   "key": "65c15b095a",
-   "eventId": "65c15b095a",
-   "title": "Gulf shipping risks rise after fresh attacks reported on three vessels",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T13:40:00Z",
-   "updated": "2026-12-22T13:40:00Z",
-   "url": "https://www.arabtimesonline.com/news/gulf-shipping-risks-rise-after-fresh-attacks-reported-on-three-vessels/"
   }
  ]
 }
