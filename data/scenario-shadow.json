@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-22T14:30:36Z",
+ "generatedAt": "2026-12-22T19:35:37Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 2,
@@ -25,21 +25,21 @@
    "cases": {
     "base": {
      "prob": 46,
-     "note": "UKMTO and The National report shipping strikes off Khor Fakkan and Basra, while US strikes hit IRGC personnel in Iraq. Intermittent actions remain within the stalemate threshold, leaving probability unchanged.",
+     "note": "UKMTO logged attacks off Khor Fakkan, while The National reported tanker strikes spreading to Iraq's Basra, showing persistent maritime disruption without a multi-day air campaign.",
      "refs": [
+      {
+       "title": "UKMTO #261 · Attack · Gulf of Oman",
+       "url": "https://www.ukmto.org/recent-incidents#313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T08:58:00Z",
+       "grade": "A2"
+      },
       {
        "title": "UKMTO #262 · Attack · Gulf of Oman",
        "url": "https://www.ukmto.org/recent-incidents#1cbea1f8-0e6b-4620-a396-c630f41baeda",
        "publisher": "UKMTO",
        "publishedAt": "2026-12-22T11:16:11Z",
        "grade": "A2"
-      },
-      {
-       "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
-       "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-       "publisher": "The Guardian",
-       "publishedAt": "2026-12-22T13:27:25Z",
-       "grade": "B3"
       },
       {
        "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
@@ -52,53 +52,76 @@
     },
     "esc": {
      "prob": 38,
-     "note": "Reuters and Bloomberg report US strikes in Iraq killed IRGC figures, drawing Iranian threats of revenge. However, strikes have not hit Iranian territory or caused major GCC damage, keeping escalation probability steady.",
+     "note": "Maritime experts suspect Iran in ship attacks off Iraq and Iran vowed a response to killings in Iraq, but The Jerusalem Post reported Israel fears Washington will provide only defensive assistance.",
      "refs": [
       {
-       "title": "Revolutionary Guards, Iraq militia commander killed in Iraq attack, regional officials and Iranian media say",
+       "title": "Iran says attack that killed Iranians in Iraq will not go unanswered",
        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa2RzdTZDWG50MlRZNURSSUQ1UlNuWWI4aEhjV0FJbFdnZ1pqSldJa3BxRHk0cGtuUV96WFY5T3pMOXFlTE1oYWxZMUFXRlBJZS1vNWpNUlJxOG13QXBWb2QxUzF6TEVrbldCN0N3VzRfSDJwb29jNmN0VlhHVjFWalBod0VDY3RJaE8tR21GMDNHNHZzRWdQM2g2RGJBOFlaNFRtUzRlUklqMW1KQlE?oc=5",
        "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-22T13:43:32Z",
+       "publishedAt": "2026-12-22T19:01:37Z",
        "grade": "B3"
       },
       {
-       "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
-       "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-       "publisher": "The Guardian",
-       "publishedAt": "2026-12-22T13:27:25Z",
+       "title": "Machine guns in Tehran’s streets, snipers on rooftops: Israel’s defense establishment sizes up Iran",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-919041",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T17:59:03Z",
        "grade": "B3"
       },
       {
-       "title": "Iran Vows Revenge After Blaming US for Deadly Attack in Iraq",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-22/iran-vows-revenge-after-blaming-us-for-deadly-attack-in-iraq",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-22T12:48:22Z",
-       "grade": "B2"
+       "title": "Iran Likely Behind Ship Attacks off Iraq, Say Maritime Experts",
+       "url": "https://english.aawsat.com/node/5355721",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-22T16:39:05Z",
+       "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "BBC News reports Trump and Israeli Prime Minister Eisenkot will discuss Iran, while strikes in Iraq reported by The Guardian show armed confrontation continuing with no framework or de-escalation underway.",
+     "note": "AP News and Asharq Al-Awsat reported US lawmakers summoned Pentagon officials to testify on the conflict, while no reports indicated diplomatic progress or an easing of the blockade.",
      "refs": [
       {
-       "title": "New Israeli PM Eisenkot to meet Trump for first time, with Iran high on agenda",
-       "url": "https://www.bbc.co.uk/news/articles/cmn003y2p407o",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-22T14:07:48Z",
-       "grade": "B2"
+       "title": "Democrats are calling Hegseth and other Pentagon officials to testify about the Iran war",
+       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFZUeFBsQ2gzX091eTB0MEFtLUpJVFBqRF9IMDVDWlB6Vm5fRUNYVGpWZlI2RlVXcFdFYWhnTVhFTHhWVjhuRG52ZGF5M1J1RE9fSFc3alBsN0ZHaGpGTnhPbUJNeFNGbkMwZG9CekF3UENpckd6Mm1TQXN0ODIwOExfb2dzSGJvYTFKN1NRcnlaSE9VRjNNRWpZSzE5TndxZmVZU0I0bw?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-22T18:00:00Z",
+       "grade": "B3"
       },
       {
-       "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
-       "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-       "publisher": "The Guardian",
-       "publishedAt": "2026-12-22T13:27:25Z",
+       "title": "Pentagon Chief Summoned to Testify Before US Senate on Iran War",
+       "url": "https://english.aawsat.com/node/5355723",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-22T16:42:59Z",
        "grade": "B3"
       }
      ]
     }
    },
    "signposts": [],
+   "state": {
+    "text": "UKMTO reported attacks on an LNG tanker and cargo ship off Khor Fakkan, as The National reported strikes on tankers spreading to Iraq's Basra. Meanwhile, Reuters reported Iran vowed that an attack killing Iranians in Iraq will not go unanswered, and The Jerusalem Post reported Israeli defense officials fear Washington will stick to defensive assistance.",
+    "refs": [
+     {
+      "title": "UKMTO #261 · Attack · Gulf of Oman",
+      "url": "https://www.ukmto.org/recent-incidents#313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
+      "publisher": "UKMTO",
+      "publishedAt": "2026-12-22T08:58:00Z"
+     },
+     {
+      "title": "UKMTO #262 · Attack · Gulf of Oman",
+      "url": "https://www.ukmto.org/recent-incidents#1cbea1f8-0e6b-4620-a396-c630f41baeda",
+      "publisher": "UKMTO",
+      "publishedAt": "2026-12-22T11:16:11Z"
+     },
+     {
+      "title": "Iran says attack that killed Iranians in Iraq will not go unanswered",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa2RzdTZDWG50MlRZNURSSUQ1UlNuWWI4aEhjV0FJbFdnZ1pqSldJa3BxRHk0cGtuUV96WFY5T3pMOXFlTE1oYWxZMUFXRlBJZS1vNWpNUlJxOG13QXBWb2QxUzF6TEVrbldCN0N3VzRfSDJwb29jNmN0VlhHVjFWalBod0VDY3RJaE8tR21GMDNHNHZzRWdQM2g2RGJBOFlaNFRtUzRlUklqMW1KQlE?oc=5",
+      "publisher": "Reuters (via Google News)",
+      "publishedAt": "2026-12-22T19:01:37Z"
+     }
+    ]
+   },
    "title": "US–Iran war: the next three months",
    "names": {
     "base": "Armed stalemate",
@@ -121,15 +144,8 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Per The Jerusalem Post and Al Jazeera, the Saudi-led coalition intercepted a Houthi drone and struck Houthi targets, while UKMTO reported a tanker attack off Jazan, showing ongoing strikes without confirmed major export outages.",
+     "note": "Coalition airstrikes and Houthi drone launches continue, with UKMTO reporting an incident off Jizan and the coalition intercepting a drone, keeping conflict contained within attrition patterns.",
      "refs": [
-      {
-       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
-       "url": "https://www.jpost.com/middle-east/article-919017",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-22T13:10:31Z",
-       "grade": "B3"
-      },
       {
        "title": "UKMTO #260 · Attack · Southern Red Sea",
        "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
@@ -138,17 +154,24 @@
        "grade": "A2"
       },
       {
-       "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-       "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-22T09:07:35Z",
+       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
+       "url": "https://english.aawsat.com/node/5355756",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-22T18:53:35Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
+       "url": "https://www.jpost.com/middle-east/article-919017",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T13:10:31Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "The Jerusalem Post reported Houthi claims of targeting Jazan port and Aramco energy facilities, alongside a UKMTO report of a tanker attack off Jazan, sustaining heightened maritime and infrastructure risk without an export halt.",
+     "note": "UKMTO reported an incident involving a tanker off Jizan and Houthis claimed attacks on Jazan port and Aramco facilities, but no major export shutdown or port capture has occurred.",
      "refs": [
       {
        "title": "UKMTO #260 · Attack · Southern Red Sea",
@@ -168,26 +191,56 @@
     },
     "settle": {
      "prob": 12,
-     "note": "Per Al Jazeera and The Jerusalem Post, mutual strikes persist between the Saudi-led coalition and Houthi forces, with no truce declared or cessation of hostilities reported.",
+     "note": "Truce prospects remain distant as coalition airstrikes continue in Taiz and an attack near Sanaa killed 17 people, with Houthis and the Yemeni government trading blame.",
      "refs": [
       {
-       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
-       "url": "https://www.jpost.com/middle-east/article-919017",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-22T13:10:31Z",
+       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
+       "url": "https://english.aawsat.com/node/5355756",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-22T18:53:35Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-       "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-22T09:07:35Z",
+       "title": "Houthis and Yemen government trade blame after strike kills 17",
+       "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
+       "publisher": "BBC News",
+       "publishedAt": "2026-12-22T17:11:51Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame",
+       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdVFmelZ2Z25RMUd3U2wtTFhfZTB6TFI5YlAzQnh4MDZiRk1XNjNqclkzNlhhY1Exb0JLMXB0azJvSndLMFRZc0ZabkkzQVY1V21lTTRCZXNyZlFNaEFGSXBLMElfYkZnWlo2Y1dMVEFsdVpFdThGUXNpdDhleFR2ZklfWmpPbjh6S2M4RHJ4Q0VDV1gwX1lRdTJ6LW1FaUJuQzZQWkhNMzlGRk82RW9lMm9CLUl4aElQNHVrMW9JLTNIZVFt?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-22T16:14:54Z",
        "grade": "B3"
       }
      ]
     }
    },
    "signposts": [],
+   "state": {
+    "text": "The Saudi-led coalition conducted airstrikes in Taiz and intercepted a drone, while an attack near Sanaa killed 17 people as both sides traded blame. Meanwhile, UKMTO reported a tanker incident northwest of Jizan, and Houthis claimed attacks on Jizan port and Aramco energy facilities.",
+    "refs": [
+     {
+      "title": "UKMTO #260 · Attack · Southern Red Sea",
+      "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
+      "publisher": "UKMTO",
+      "publishedAt": "2026-12-22T07:51:43Z"
+     },
+     {
+      "title": "Houthis and Yemen government trade blame after strike kills 17",
+      "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
+      "publisher": "BBC News",
+      "publishedAt": "2026-12-22T17:11:51Z"
+     },
+     {
+      "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
+      "url": "https://english.aawsat.com/node/5355756",
+      "publisher": "Asharq Al-Awsat",
+      "publishedAt": "2026-12-22T18:53:35Z"
+     }
+    ]
+   },
    "title": "Houthi–Saudi and the Red Sea: next three months",
    "names": {
     "base": "Contained attrition",
