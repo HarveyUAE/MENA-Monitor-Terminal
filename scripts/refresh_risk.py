@@ -32,7 +32,7 @@ LADDER = ("Open", "Conditional", "Restricted", "Closed")
 CHOKE_STATUS = ("open", "recovering", "disrupted", "restricted", "closed")
 SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_TEXT_INTERVAL = timedelta(days=7)
-SCENARIO_TEXT_RETRY = timedelta(hours=6)
+SCENARIO_TEXT_RETRY = timedelta(hours=1)
 SIGN_STATUS = ("seen", "watch", "absent")
 ASSUMPTION_STATUS = ("holding", "strained", "broken")
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
@@ -473,10 +473,17 @@ def update_scenario_text(scen, reply, rows, now, model):
     reply covers is replaced; time-bound lists the reply leaves out are cleared rather than left as older analysis.
     """
     if not isinstance(reply, dict):
+        print("::notice::scenario text reply was not a JSON object")
         return False
     lookup = {r["id"]: r for r in dated(rows)}
     refs = levels.cited(reply.get("refs"), lookup)
     if not refs:
+        # A reply that cites reports item by item but leaves out the overall list still has its sources.
+        found = [item.get("ref") for c in (reply.get("cases") or {}).values() if isinstance(c, dict)
+                 for item in c.get("signposts") or [] if isinstance(item, dict)]
+        refs = levels.cited(found, lookup)
+    if not refs:
+        print("::notice::scenario text reply cited no report")
         return False
     cases = reply.get("cases") if isinstance(reply.get("cases"), dict) else {}
     planned = {}
@@ -562,14 +569,15 @@ def scenario_text(rows, buckets, models, now):
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
             continue
-        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=12000)
+        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000)
         try:
             passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
-        except DraftError:
+        except DraftError as error:
+            print(f"::notice::{key}: scenario text reply unreadable ({str(error)[:120]})")
             passed = False
         done += passed
         if not passed:
-            # Retried after SCENARIO_TEXT_RETRY rather than on every 15-minute cycle.
+            # Retried after SCENARIO_TEXT_RETRY (an hour) rather than on every 15-minute cycle.
             scen["textTriedAt"] = iso(now)
             print(f"::warning::{key}: scenario text review rejected; keeping the prior text")
     return out

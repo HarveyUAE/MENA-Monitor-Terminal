@@ -377,5 +377,7 @@ def test_scenario_text_backs_off_a_failing_set(monkeypatch):
     out = risk.scenario_text(rows, {}, model, NOW)
     assert out[0][1]["textAssessedAt"] == risk.iso(NOW) and out[1][1]["textTriedAt"] == risk.iso(NOW)
     model.complete.reset_mock()
-    again = risk.scenario_text(out, {}, model, NOW + timedelta(hours=2))
+    again = risk.scenario_text(out, {}, model, NOW + timedelta(minutes=40))
     assert model.complete.call_count == 0 and again[1][1].get("textAssessedAt") is None
+    no_refs = scen_text_reply(refs=[])
+    assert risk.update_scenario_text(scenario_set(), no_refs, CTX_ROWS, NOW, "gemini")   # sources taken from signposts
