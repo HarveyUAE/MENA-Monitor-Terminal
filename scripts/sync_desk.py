@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Safely sync data/desk.json from claude/desk-data without clobbering newer enrichment on main."""
+"""Merge a candidate data/desk.json into main without clobbering newer enrichment, and enforce holds.
+
+The site no longer reads the Claude analysis branch. The 15-minute job runs this with --holds-only, which
+applies editorial holds and moves older briefs to the archive. Merging a candidate file is kept for manual use.
+"""
 import json
 import os
 import sys
@@ -343,16 +347,18 @@ def warn_if_heavy(path=MAIN_PATH, limit=DESK_SIZE_WARN_BYTES):
 
 
 def enforce_holds_on_main(holds):
-    """Apply the holds to the already published desk, so a hold takes effect even when no candidate arrives."""
-    if not holds or not os.path.exists(MAIN_PATH):
+    """Apply the holds to the published desk and archive older briefs, with no candidate file."""
+    if not os.path.exists(MAIN_PATH):
         return 0
     with open(MAIN_PATH, encoding="utf8") as source:
         cur = json.load(source)
-    removed = apply_holds(cur, holds) if isinstance(cur, dict) else 0
-    if isinstance(cur, dict):
-        archive_old_briefs(cur, holds)
-    if removed:
+    if not isinstance(cur, dict):
+        return 0
+    removed = apply_holds(cur, holds) if holds else 0
+    moved = archive_old_briefs(cur, holds)
+    if removed or moved:
         write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)
+    if removed:
         print(f"Held URLs: removed {removed} row(s) from data/desk.json.")
     return removed
 
@@ -360,7 +366,10 @@ def enforce_holds_on_main(holds):
 def main():
     holds = held_news_urls()
     if len(sys.argv) < 2:
-        print("Usage: sync_desk.py <candidate_desk_json>", file=sys.stderr)
+        print("Usage: sync_desk.py <candidate_desk_json> | --holds-only", file=sys.stderr)
+        return 0
+    if sys.argv[1] == "--holds-only":
+        enforce_holds_on_main(holds)
         return 0
     cand_path = sys.argv[1]
     if not os.path.exists(cand_path) or os.path.getsize(cand_path) == 0:
