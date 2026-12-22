@@ -25,6 +25,10 @@ CONTEXT_INTERVAL = timedelta(days=7)
 CONTEXT_BATCH = 4
 STANCES = ("hawkish", "dovish", "neutral", "market")
 SUPPORTS = ("base", "esc", "settle", "none")
+CHOKE_INTERVAL = timedelta(hours=20)
+CHOKE_THEATRES = {"hormuz": ("hormuz", "gulf"), "babelmandeb": ("redsea", "horn"), "suez": ("redsea", "nile", "eastmed")}
+LADDER = ("Open", "Conditional", "Restricted", "Closed")
+CHOKE_STATUS = ("open", "recovering", "disrupted", "restricted", "closed")
 SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
@@ -327,6 +331,87 @@ def context(doc_ctx, evidence, models, now):
     return out
 
 
+def choke_evidence(buckets, key):
+    rows, seen = [], set()
+    for theatre in CHOKE_THEATRES[key]:
+        for row in buckets.get(theatre, []):
+            if row["url"] not in seen:
+                seen.add(row["url"])
+                rows.append(row)
+    rows.sort(key=lambda r: r["publishedAt"], reverse=True)
+    return [dict(r, id=i) for i, r in enumerate(rows[:24], 1)]
+
+
+def choke_prompt(points, evidence):
+    data = {key: {"prior": {k: point.get(k) for k in ("ladder", "status", "figure")},
+                  "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")}
+                              for r in evidence[key]]} for key, point in points.items()}
+    return """Review each shipping chokepoint from the past week's reports, for shipping, energy and insurance desks.
+The ladder is Open, Conditional, Restricted, Closed. Move at most one step, and only when the reports you cite show it.
+Every number you write must appear in the reports you cite. For each chokepoint return:
+- ladder: one of Open, Conditional, Restricted, Closed;
+- status: one of open, recovering, disrupted, restricted, closed;
+- figure: one sentence, at most 200 characters, on where traffic and risk stand now;
+- criteria: three to six dated facts, each at most 220 characters, each with ref (one report id);
+- insurance: one sentence on war-risk cover with ref, or omit it if no report covers insurance;
+- refs: the report ids you relied on overall.
+Return exactly {"chokepoints":{"hormuz":{"ladder":"Restricted","status":"restricted","figure":"...",
+"criteria":[{"t":"...","ref":1}],"insurance":{"t":"...","ref":2},"refs":[1,2]}}}
+Chokepoints and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def update_choke(point, opinion, rows, now):
+    """Apply one chokepoint's reply in place. Returns True when its facts were rewritten from cited reports."""
+    if not isinstance(opinion, dict):
+        return False
+    lookup = {r["id"]: r for r in rows}
+    refs = levels.cited(opinion.get("refs"), lookup)
+    criteria = []
+    for item in opinion.get("criteria") or []:
+        row = lookup.get(item.get("ref")) if isinstance(item, dict) and type(item.get("ref")) is int else None
+        text = tidy(item.get("t"), 240) if row else ""
+        if text and levels.grounded(text, [row]):
+            criteria.append({"t": text, "url": row["url"]})
+    figure = tidy(opinion.get("figure"), 220)
+    if not (refs and len(criteria) >= 2 and figure and levels.grounded(figure, refs)):
+        return False
+    point.update(figure=figure, criteria=criteria[:6])
+    ladder, prior = opinion.get("ladder"), point.get("ladder")
+    if ladder in LADDER and prior in LADDER and abs(LADDER.index(ladder) - LADDER.index(prior)) == 1 \
+            and levels.evidence_ok(refs):
+        point["ladder"], point["since"] = ladder, iso(now)[:10]
+        point["history"] = [*(point.get("history") or [])[-29:],
+                            {"d": iso(now)[:10], "level": ladder, "url": refs[0]["url"], "why": figure}]
+    if opinion.get("status") in CHOKE_STATUS:
+        point["status"] = opinion["status"]
+    cover = opinion.get("insurance") if isinstance(opinion.get("insurance"), dict) else {}
+    row = lookup.get(cover.get("ref")) if type(cover.get("ref")) is int else None
+    text = tidy(cover.get("t"), 240) if row else ""
+    if text and levels.grounded(text, [row]):
+        point["insurance"] = {"t": text, "url": row["url"], "stale": False}
+    elif isinstance(point.get("insurance"), dict):
+        point["insurance"]["stale"] = True
+    point["assessedAt"] = iso(now)
+    return True
+
+
+def chokepoints(snapshot, buckets, models, now):
+    """Review the chokepoint notes with Gemini. Returns a new snapshot; unreviewed chokepoints keep their notes."""
+    out = deepcopy(snapshot)
+    points = {k: v for k, v in (out.get("chokepoints") or {}).items() if k in CHOKE_THEATRES and isinstance(v, dict)}
+    evidence = {k: choke_evidence(buckets, k) for k in points}
+    points = {k: v for k, v in points.items() if evidence[k]}
+    if not points:
+        raise DraftError("No chokepoint evidence")
+    text, model = models.complete(choke_prompt(points, evidence), max_tokens=10000)
+    replies = extract_json(text).get("chokepoints") or {}
+    done = sum(update_choke(point, replies.get(key), evidence[key], now) for key, point in points.items())
+    if not done:
+        raise DraftError("No chokepoint passed review")
+    out.update(chokepointsAssessedAt=iso(now), chokepointsModel=model)
+    return out
+
+
 def scenario_moves(cases, before, after):
     moved, kept = [], []
     for case in cases:
@@ -429,15 +514,17 @@ def refresh(data, models, now, holds):
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
         ("context", None, ctx_stamp, CONTEXT_INTERVAL),
+        ("chokepoints", snap, snap.get("chokepointsAssessedAt"), CHOKE_INTERVAL),
     ):
         previous = _parse_ts(stamp)
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
                 or (kind == "profiles" and (not prof_rows or model_runs)) \
-                or (kind == "context" and (not ctx_doc or model_runs)):
+                or (kind == "context" and (not ctx_doc or model_runs)) \
+                or (kind == "chokepoints" and (not snap.get("chokepoints") or model_runs)):
             # Profiles wait for a run with no other model review, so one step stays inside its time limit.
             continue
         try:
-            model_runs += kind in ("regional", "countries", "profiles")
+            model_runs += kind in ("regional", "countries", "profiles", "context")
             if kind == "regional":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 for key, rows in evidence.items():
@@ -447,6 +534,10 @@ def refresh(data, models, now, holds):
                 new = countries(score, country_reports(feed, archive, now, holds), models, now)
             elif kind == "profiles":
                 new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
+            elif kind == "chokepoints":
+                buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                new = chokepoints(snap, {k: [r for r in rows if not sports_feature(r["title"])]
+                                         for k, rows in buckets.items()}, models, now)
             elif kind == "context":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]

@@ -2587,7 +2587,7 @@ function renderFreshBar(){
 }
 
 /* ---------- chokepoints, transits, calendar, ledger, red herrings ---------- */
-function renderChoke(){/* Chokepoint notes stop showing once they are more than 30 days old, so stale text is never shown as current. */const C=freshWithin(snap?.updated||snap?.asOf,30)?snap?.chokepoints||{}:{};const names={hormuz:"Strait of Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
+function renderChoke(){/* Chokepoint notes stop showing once they are more than 30 days old, so stale text is never shown as current. */const C=freshWithin(snap?.chokepointsAssessedAt||snap?.updated||snap?.asOf,30)?snap?.chokepoints||{}:{};const names={hormuz:"Strait of Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
   const paths={hormuz:"#situation/hormuz/24h",babelmandeb:"#situation/redsea/24h",suez:"#situation/redsea/24h"};
   if($("watchChokes"))$("watchChokes").innerHTML=Object.entries(names).map(([id,name])=>{
     const c=C[id],level=cpSt(id),status=level?.[0]||"Unassessed";
@@ -5409,7 +5409,10 @@ async function briefPdf(){const b=curBrief();if(!b)return;toast("Building brief 
 const EXL={high:5,medium:3,low:2,none:1,hurt:5,mixed:3,benefits:1};
 const exTile=(lab,s)=>{const w=String(s||"n/a").trim().split(/[\s:+,;—–-]+/)[0].toLowerCase();const n=EXL[w]||0;return `<div class="cp-tile" style="--c:${n?RC[n]:"var(--line)"}"><b>${lab}</b>${esc(s||"n/a")}</div>`};
 const SNS={high:5,medium:3,low:2};
-function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.name||CNAME[id]||id;const sc=arr(score?.countries).find(x=>x.id===id);const cap=arr(p.capital).length===2?p.capital:CAP[id];
+function openCountry(id){if(!id)return;const p0=profiles[id]||{};
+  /* A profile no new report has backed for 30 days keeps only its fixed facts; its analysis is not shown as current. */
+  const p=freshWithin(p0.assessedAt||p0.asOf,30)?p0:{id:p0.id,name:p0.name,capital:p0.capital,keywords:p0.keywords,conflictProximity:p0.conflictProximity,asOf:p0.asOf};
+  const quiet=p0.asOf&&!(p0.assessedAt&&freshWithin(p0.assessedAt,8));const name=p.name||CNAME[id]||id;const sc=arr(score?.countries).find(x=>x.id===id);const cap=arr(p.capital).length===2?p.capital:CAP[id];
   const profileTerms=window.MenaWireContext.termPattern(arr(p.keywords).filter(term=>typeof term==="string"&&term.length>2));
   // proximity
   const rel=Object.fromEntries(arr(p.conflictProximity).map(c=>[c.theatre,c.relation]));
@@ -5426,6 +5429,7 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
     <button type="button" class="btn sm" id="profileFollow" data-country="${esc(id)}">Watch</button>
     <span class="mute">${p.asOf?"Profile · "+esc(p.asOf)+(p.review?.status?" · "+esc(p.review.status):""):""}</span>
   </div>
+  ${quiet?`<p class="note">No new reports strong enough to update this profile this week${p.summary?". It was last updated "+esc(p0.asOf):", and its last analysis is more than 30 days old"}.</p>`:""}
   ${p.summary?`<p class="bl" style="margin-top:10px">${esc(p.summary)}</p>`:sc?.note?`<p class="bl" style="margin-top:10px">${esc(sc.note)}</p>`:`<p class="mute">A full country profile is unavailable. Recent reporting and nearby risk areas are shown below.</p>`}
   ${p.politics?`<p><b>Politics:</b> ${esc(p.politics)}</p>`:""}
   ${p.exposure?`<div class="cp-tiles">${exTile("Hormuz exposure",p.exposure.hormuz)}${exTile("Red Sea exposure",p.exposure.redsea)}${exTile("Oil price effect",p.exposure.oilPrice)}</div>`:""}

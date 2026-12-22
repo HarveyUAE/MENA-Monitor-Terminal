@@ -225,6 +225,12 @@ def apply_holds(doc, holds):
                     del card["src"][dim]
                     card.setdefault("why", {})[dim] = "Source withdrawn pending review."
                     removed += 1
+    for _, snap in _rows(cols.get("snapshot")):
+        for point in (snap.get("chokepoints") or {}).values() if isinstance(snap.get("chokepoints"), dict) else ():
+            facts = point.get("criteria") if isinstance(point, dict) else None
+            if isinstance(facts, list) and mentions_held(facts, holds):
+                point["criteria"] = [f for f in facts if not mentions_held(f, holds)]
+                removed += len(facts) - len(point["criteria"])
     for _, prof in _rows(cols.get("profiles")):
         sources = prof.get("sources") or []
         keep = [row for row in sources if not mentions_held(row, holds)]
