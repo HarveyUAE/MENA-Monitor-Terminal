@@ -6,6 +6,14 @@ Geopolitical and market risk across 20 MENA economies and 16 active theatres —
 
 ## Reading the region
 
+The 60-second briefing on Today separates new developments from dated desk analysis and the next item to watch. Follow topics to personalize it. Under More → Display & Density, choose Compact, Standard or Reading. The color scheme is independent of density.
+
+- **Data quality.** Open Methodology → Data freshness for feed availability, official-source check times and current assessment coverage. A retained source can be out of date even if the overall feed just refreshed. Daily tanker estimates and weekly PortWatch vessel counts have different coverage.
+- **Research.** In Deep dives, build an issue dossier from a theatre, topic or both. Export citations from the filtered research library as RIS. Matching a topic does not imply that publications independently confirm one another.
+- **Markets.** Compare dated closes or select an event date. The event study reports observed moves, with actual trading dates where available. It cannot establish causation or intraday returns from daily data.
+- **Map.** Select a reporting preset and open Event replay under Mapped developments. Replay reveals dated events within the selected time window. It uses currently retained records, so it cannot reconstruct earlier versions of a report or historical risk shading.
+- **Forecasts.** The ledger scores only after the UTC resolution date, once the desk supplies a case ID (or `other`) as `resolution.outcome` and a public HTTPS citation as `resolution.evidenceUrl`. Each valid pre-resolution date counts once. The multiclass Brier score sums squared errors across outcomes, then averages across dates. The unallocated “other” outcome has zero forecast probability. Repeated estimates of one event are not independent calibration samples.
+
 Start with Today for the Gulf briefing and changes in the last 24 hours. Use the regional map to explore locations, or follow the [situation timeline](https://harveyuae.github.io/MENA-Monitor-Terminal/#situation) by day for Hormuz, the Red Sea and Suez, or Gulf sanctions.
 
 [News desk review and coverage measurements](docs/NEWS-DESK.md)

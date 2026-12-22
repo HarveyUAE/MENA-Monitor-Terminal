@@ -6,10 +6,19 @@ import {createRequire} from "node:module";
 
 const require = createRequire(import.meta.url);
 
-const window = {};
+const window = {MenaWireClusters:require("../wire-clusters.js")};
 const document = {addEventListener(){}};
 runInNewContext(readFileSync(new URL("../story-summary.js",import.meta.url),"utf8"),{window,document,URL,fetch:async()=>({ok:false})});
 const {forRows} = window.MenaStorySummary;
+test("a stale maritime summary cannot follow an Iraq headline to a UAE incident", () => {
+  const lead = {title:"Tanker struck by unknown projectiles off coast of Iraq", url:"https://example.com/iraq", eventKey:"old"};
+  const other = {title:"Tanker hit off UAE coast", url:"https://example.com/uae", eventKey:"old"};
+  const text = "An LNG tanker was also struck by an unknown projectile seven nautical miles southeast of Khor Fakkan.";
+  for (const report of [lead,other]) {
+    const stale = {version:1,stories:{old:{...report,text,publisher:"Example"}}};
+    assert.equal(forRows([lead,other],lead,stale),null);
+  }
+});
 const text = "Kuwait's air defences intercepted drone attacks early on Monday, the military said in a statement.";
 const doc = {version:1, stories:{
   k1:{text, kind:"publisher", publisher:"Gulf News", url:"https://gulfnews.example/a"},

@@ -402,3 +402,48 @@ html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax
   html.term #todayStrip { min-height: 285px; }
 }
 .hub-shelf-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.today-editorial { margin-block: 0 12px; padding: 14px 16px; }
+.today-editorial:empty { display: none; }
+.today-editorial-head, .today-editorial-follow {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+}
+.today-editorial-head { justify-content: space-between; margin-block-end: 12px; }
+.today-editorial-head h2 { margin: 0; font-size: 1.1rem; }
+.today-editorial h3 { margin: 0 0 5px; font-size: .84rem; }
+.today-editorial p, .today-editorial ul { margin: 0; }
+.today-editorial ul { padding-inline-start: 1.1em; }
+.today-editorial li + li { margin-block-start: 5px; }
+.today-editorial a { text-decoration: underline; text-underline-offset: .18em; }
+.today-editorial small { display: block; margin-block-end: 3px; color: var(--mute); }
+.today-editorial-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px 18px;
+  font-size: .88rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+.today-editorial-grid section + section { border-inline-start: 1px solid var(--line); padding-inline-start: 14px; }
+.today-editorial-follow { border-block-start: 1px solid var(--line); margin-block-start: 12px; padding-block-start: 9px; font-size: .85rem; }
+.today-editorial-follow h3 { margin: 0; }
+.today-editorial-follow p { flex: 1 1 15rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .today-editorial { padding: 12px; }
+  .today-editorial-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .today-editorial-grid section + section { border-inline-start: 0; border-block-start: 1px solid var(--line); padding: 8px 0 0; }
+  .today-editorial-follow p { flex-basis: 100%; }
+}
+@media (min-width:1280px) {
+  html.term[data-density="compact"] #todayEditorial {
+    display:grid; grid-template-columns:minmax(0,4fr) minmax(180px,1fr);
+    column-gap:16px; padding:10px 14px; margin-bottom:0;
+  }
+  #todayEditorial .today-editorial-head { grid-column:1/-1; margin-bottom:6px; }
+  #todayEditorial .today-editorial-follow {
+    display:block; margin:0; padding:0 0 0 14px; border:0; border-inline-start:1px solid var(--line);
+  }
+  #todayEditorial .today-editorial-follow h3 { margin-bottom:5px; }
+  html.term[data-density="compact"]:not([data-focus]) #todayFirst:not(.tv-top) {
+    min-height:0;
+    grid-template-rows:clamp(395px,47vh,510px);
+  }
+  html.term[data-density="compact"] #todayFirst #gulf60 { min-height:0; overflow:auto; }
+  html.term[data-density="compact"] #todayFirst .today-map { --watch-map-height:245px; min-height:0; }
+  html.term[data-density="compact"] #todayFirst .today-map #mapCanvas { min-height:245px; }
+}

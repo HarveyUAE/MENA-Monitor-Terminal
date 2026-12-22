@@ -91,6 +91,8 @@
   const DEVELOPMENT_LIMIT = 36;
   const HIGHLIGHT_COLOR = "#38bdf8";
   const PRESETS = {
+    sanctions: ["w-sanctions", "chokepoints"],
+    economy: ["w-markets", "w-energy", "w-shipping", "pipelines", "chokepoints"],
     default: ["maritime", ...WIRE, "chokepoints"],
     // Today's card: the developments over countries shaded by their risk score, so hot spots read at a glance.
     overview: ["risk", "maritime", ...WIRE, "chokepoints"],
@@ -604,8 +606,43 @@
   }
 
   // ---------- features ----------
+  Object.assign(PRESET_LABELS, { sanctions:"Sanctions reporting", economy:"Trade and markets" });
+  // Replay dated events only. Risk shading and infrastructure are current context.
+  let replayHours = 0, replayTimer;
+  const replay = document.createElement("details");
+  replay.className = "map-replay";
+  replay.innerHTML = `<summary>Event replay</summary>
+    <label>Hours ago <input type="range" min="0" max="168" value="0" dir="rtl"></label>
+    <output>Now</output> <button class="btn sm" type="button">Play</button>
+    <button class="btn sm" type="button">Live</button>
+    <p>Replays available dated reports only. Locations may be approximate. Risk, infrastructure and live layers stay current.</p>`;
+  const slider = replay.querySelector("input"), [play, live] = replay.querySelectorAll("button");
+  $("mapActivity").before(replay);
+  function stopReplay() {
+    clearInterval(replayTimer); replayTimer = null; play.textContent = "Play";
+  }
+  function seek(hours) {
+    replayHours = hours;
+    slider.value = hours;
+    replay.querySelector("output").textContent = hours ? hours + " h ago" : "Now";
+    replay.querySelector("summary").textContent = hours ? "Event replay · " + hours + " h ago" : "Event replay";
+    if (!hours) stopReplay();
+    render();
+  }
+  slider.oninput = () => { stopReplay(); seek(+slider.value); };
+  live.onclick = () => seek(0);
+  play.onclick = () => {
+    if (replayTimer) return stopReplay();
+    if (!replayHours) seek(+slider.max);
+    play.textContent = "Pause";
+    replayTimer = setInterval(() => {
+      if (compact() || !view.getClientRects().length || document.hidden) return stopReplay();
+      seek(replayHours - 1);
+    }, 1200);
+  };
   const inWindow = item => {
     const age = Date.now() - item.time;
+    if (replayHours && !compact() && age < replayHours * 3600e3) return false;
     return age >= -5 * 60e3 && age <= (NATURAL.has(item.layer) ? DAY7 : WINDOWS[state.window] * 3600e3);
   };
   const point = (item, extra = {}) => ({type:"Feature", geometry:{type:"Point", coordinates:item.pt},
@@ -1118,6 +1155,8 @@
   }
 
   function render() {
+    slider.max = WINDOWS[state.window];
+    if (replayHours && (compact() || replayHours > +slider.max)) return seek(0);
     renderArrivals();
     shownHighlights = highlightCounts();
     renderControls();

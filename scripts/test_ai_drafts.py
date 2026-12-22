@@ -76,6 +76,15 @@ def test_failed_drafts_leave_no_entry():
     assert written == 0 and len(failures) == 2 and result["entries"] == {}
 
 
+def test_superseded_drafts_are_removed_when_refresh_fails_or_is_deferred():
+    events = [event("a", "v2"), event("b", "v2")]
+    store = {"version": 1, "entries": {key: {"evidenceVersion": "v1"} for key in ("a", "b")}}
+    result, written, pending, failures = update_assessments(
+        {"events": events}, store, FakeModels([DraftError("HTTP 429")]), NOW, 1)
+    assert (written, pending, len(failures)) == (0, 2, 1)
+    assert result["entries"] == {}
+
+
 def test_brief_maps_refs_renumbers_sources_and_drops_unsupported_points():
     sources = [{"title": f"T{i}", "url": f"https://x/{i}", "publisher": "P"} for i in range(1, 6)]
     raw = {"title": "Hormuz", "bottomLine": "Shipping risk rose; stalemate stays most likely (48%).",

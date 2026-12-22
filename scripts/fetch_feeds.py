@@ -14,7 +14,8 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digest_quality import conflict, digest_eligible, independent_sources, signatures, retrospective_feature
+from digest_quality import conflict as headline_conflict, digest_eligible, independent_sources, signatures, retrospective_feature
+from maritime_incidents import location_conflict
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 import news_index  # noqa: E402
@@ -1329,6 +1330,10 @@ def grade_rank(x):
             1 if x.get("source", "").endswith(" (via Google News)") else 0)
 
 
+def conflict(left, right):
+    return location_conflict(left, right) or headline_conflict(left, right)
+
+
 def group_stories(items, window_hours=36):
     """Group reports of the same event under one story id. The strongest report lists the other outlets
     under alsoReportedBy. Copies from the same outlet (repeats, or a Google News mirror of an article we
@@ -2294,6 +2299,7 @@ def cluster_events(items, window_hours=30):
         if profile:
             cl = next((c for c in clusters if c["identity"] == identity
                        and all(abs((m["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600
+                               and not location_conflict(x["title"], m["title"])
                                for m in c["members"])), None)
         if not profile and cl is None and len(x["_toks"]) >= 3:
             best, best_sim = None, 0.0

@@ -310,3 +310,7 @@
 .mp-possible {border-inline-start-style:dashed}
 .mp-wording {grid-column:1/-1;font:13px/1.4 var(--font-reading);color:var(--ink);overflow-wrap:anywhere}
 #mapList .mp-link {margin:4px 12px 9px}
+.map-replay { padding: .55rem .8rem; font-size: .85rem; line-height: 1.5; }
+.map-replay summary { cursor: pointer; }
+.map-replay input { width: 100%; }
+.map-feed .map-replay button { display:inline-flex; width:auto; padding:5px 10px; border:1px solid var(--line); }

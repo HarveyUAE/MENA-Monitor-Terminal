@@ -63,7 +63,7 @@ def row_body(doc, column, key):
 
 def fetch_chart(symbol):
     for host in ("query2", "query1"):
-        url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=10d&interval=1d"
+        url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=3mo&interval=1d"
         try:
             return json_bytes(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=4, max_bytes=800_000)
         except (OSError, ValueError) as error:
@@ -314,6 +314,16 @@ def reconcile(row, now, yahoo, vendor, symbol, official=()):
                preWarAnchor=anchor,
                chgSinceWar=round((row["value"]/anchor[1]-1)*100, 2) if anchor and current else None)
     row["previousCheckedAt"] = retrieved.get(previous_day) if previous else None
+    # Preserve provider-verified closes independently of the editorial sparkline.
+    # Keep enough history for a year-over-year comparison as observations accumulate.
+    lower = (date.fromisoformat(day) - timedelta(days=400)).isoformat()
+    verified = {
+        stamp: (value, provider, href)
+        for stamp, value, provider, href in row.get("verifiedCloses", [])
+        if lower <= stamp <= day and valid_price(value) and provider and href
+    }
+    verified.update({stamp: item for stamp, item in known.items() if lower <= stamp <= day})
+    row["verifiedCloses"] = [[stamp, *verified[stamp]] for stamp in sorted(verified)]
     if old_day != day and old_day not in known:
         history.pop(old_day, None)  # never promote a premature legacy quote into history
     history.update({d: item[0] for d, item in known.items() if d <= day})

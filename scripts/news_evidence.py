@@ -8,6 +8,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 from digest_quality import conflict
+from maritime_incidents import summary_matches
 
 SCHEMA = 2
 WORDS = re.compile(r"[a-z0-9]+", re.I)
@@ -94,6 +95,8 @@ def extract_update(row):
         return "", "translation-review"
     # Prefer a complete sentence. A narrower opening-clause rule follows.
     sentence = re.split(r"(?<=[!?])\s+|(?<=\.)\s+(?=[A-Z])", text, maxsplit=1)[0]
+    if not summary_matches(title, sentence):
+        return "", "conflicting-incident-location"
     # A short exact opening clause may precede supplementary detail. Never
     # remove qualifications, competing accounts or a trailing attribution.
     if len(sentence.split()) > 25 and sentence.endswith(".") and not sentence.endswith("..."):
@@ -342,7 +345,8 @@ def publisher_previews(items, excluded):
             if SENSITIVE.search(tail) or re.search(r"\b(?:but|unless|however|according|allegedly|reportedly|except|despite|though|disputed|unconfirmed|instead|said|says)\b", tail, re.I):
                 continue
         anchors, detail = alignment_terms(title), alignment_terms(preview)
-        if (len(anchors & detail) < 2 or len(detail - anchors) < 3 or conflict(title, text)):
+        if (len(anchors & detail) < 2 or len(detail - anchors) < 3 or conflict(title, text)
+                or not summary_matches(title, text)):
             continue
         output[row["sourceId"]] = [row["sourceVersion"], title, preview]
     return output

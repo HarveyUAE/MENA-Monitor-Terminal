@@ -1,0 +1,28 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+
+const base=new URL(process.argv[2]||"http://localhost:8765/");
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+try{
+  const page=await browser.newPage({viewport:{width:390,height:900}});
+  await page.clock.setFixedTime(new Date("2026-12-22T13:30:00Z"));
+  await page.route(url=>url.origin!==base.origin,route=>route.abort());
+  await page.goto(new URL("#markets",base).href);
+  const brent=page.locator("#marketStudyResults tr").filter({hasText:"Brent crude spot"});
+  await brent.waitFor();
+  assert.match(await brent.textContent(),/27 Feb 2026/);
+  assert.match(await brent.textContent(),/2 Mar 2026/);
+  assert.match(await brent.textContent(),/9 Mar 2026/);
+  await page.locator("#marketStudyDate").fill("2026-12-22");
+  await page.locator("#marketStudyResults tr").filter({hasText:/^TASI/}).getByText("21 Dec 2026").waitFor();
+  await page.locator("#commodityPeriod").selectOption("7");
+  assert.equal(await page.locator("#marketCommodities thead th").last().textContent(),"1W change");
+  await page.locator("#indexPeriod").selectOption("1");
+  assert.equal(await page.locator("#mkIdx thead th").last().textContent(),"1D return");
+  await page.goto(new URL("#markets/chokepoints",base).href);
+  const portwatch=page.locator("#chokepointDetails [data-portwatch]");
+  await portwatch.getByText("All tracked vessel transits / week").waitFor();
+  assert.match(await portwatch.textContent(),/7 Dec 2026 – 13 Dec 2026/);
+}finally{
+  await browser.close();
+}

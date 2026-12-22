@@ -14,6 +14,23 @@ const make = (rows, feed = {}) => {
   return { api, set: (r, f) => { current = r; if (f) snapshot = f; } };
 };
 
+test("legacy published maritime groups and live fallback keep distinct incidents apart", () => {
+  const headlines = [
+    "Tanker hit by unidentified projectile off Iraq",
+    "Tanker hit by unidentified projectile",
+    "Tanker hit by unidentified projectile off UAE coast",
+    "Tanker hit by unidentified projectile off Iraq's Faw",
+    "Tanker hit by unidentified projectile near Jazan",
+  ];
+  for (const eventKey of ["old", undefined]) {
+    const rows = headlines.map(title => row(title, {eventKey}));
+    const groups = make(rows, {events:[{key:"old", title:headlines[0]}]}).api.wireEvents();
+    assert.equal(groups.length, 3);
+    assert(groups.some(group=>group.items.includes(rows[0]) && group.items.includes(rows[3])));
+    assert(groups.every(group=>!group.ranked));
+  }
+});
+
 test("reports carrying the same eventKey form one published story with its ranked event", () => {
   const rows = [row("Tanker hit off Djibouti", { eventKey: "e1" }), row("UKMTO confirms tanker strike", { eventKey: "e1", t: t(7) }), row("Unrelated budget talks")];
   const { api } = make(rows, { events: [{ key: "e1", title: "UKMTO confirms tanker strike", severity: 3 }] });

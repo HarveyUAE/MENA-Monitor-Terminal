@@ -136,9 +136,9 @@
     }
     function publishedGroup(urls, items) {
       const matchedUrls = new Set(urls.map(canonicalUrl).filter(Boolean));
-      const keys = new Set(items.flatMap(row => row.eventKey && matchedUrls.has(canonicalUrl(row.url)) ? [row.eventKey] : []));
-      if (!keys.size) return [];
-      return items.filter(row => keys.has(row.eventKey)).flatMap(retainNews);
+      const leads = items.filter(row => row.eventKey && matchedUrls.has(canonicalUrl(row.url)));
+      return items.filter(row => leads.some(lead => row.eventKey===lead.eventKey &&
+        !window.MenaWireClusters?.locationConflict(lead.title,row.title))).flatMap(retainNews);
     }
     window.MenaBriefings.comparisonPanel=comparisonPanel;
     function comparisonPanel(event,items){
@@ -162,12 +162,18 @@
       const sources = group.items.map(wireSource);
       const known = primaryRecords(group).map(([label,url])=>({title:label,url,kind:"official"}));
       const official = [...new Map([...known,...sources.filter(row=>row.kind==="official")].map(row=>[row.url,row])).values()];
-      const feedRow = events?.find(row=>row.key===lead.eventKey);
+      const candidate = events?.find(row=>row.key===lead.eventKey);
+      const conflict = window.MenaWireClusters?.locationConflict;
+      const mixed = conflict && candidate && (conflict(lead.title,candidate.title) ||
+        feed?.items?.some(row=>row.eventKey===lead.eventKey && conflict(lead.title,row.title)));
+      const feedRow = mixed ? null : candidate;
       const event = feedRow ? (window.MenaNewsIndex?.decorate?.(feedRow) || feedRow) : feedRow;
       const note = archive ? null : SR.supportedNote(event, group.items, safeUrl);
       const updates = archive ? [lead].filter(row=>window.MenaNewsEvidence.update(row))
         : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
+      const alignedUpdates = updates.filter(row=>window.MenaWireClusters?.summaryMatches(
+        lead.title,window.MenaNewsEvidence.update(row).text,row.title)??true);
       return {
         history: archive ? "" : coverageHistory(feed,event),
         event, updates, ...connections(archive ? null : feed,sources),
@@ -188,7 +194,7 @@
         // AI-drafted note (scripts/story_notes.py): shown only where the publishers give no summary, and labelled.
         note, significance: note?.why || "",
         summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
-        analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
+        analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
         evidence:event?.evidence, linkStory:event||null,
@@ -384,6 +390,7 @@
         if (key && !seen.has(key)) { seen.add(key); parts.push(sentence); }
       }
       text=parts.join(" ");
+      if (window.MenaWireClusters?.summaryMatches(title,text)===false) return "";
       const norm=v=>String(v||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
       const head=norm(title), body=norm(text);
       if (text.length<40 || !body || head && (body===head || body.startsWith(head) && body.length-head.length<30)) return "";
@@ -545,7 +552,8 @@
     async function getWire(groupUrl, curatedOnly, published, events, policy) {
       const ranked = publishedGroup([groupUrl], published);
       const lead = ranked.find(row=>canonicalUrl(row.url)===groupUrl);
-      if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey)?.development}};
+      if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey &&
+        !window.MenaWireClusters?.locationConflict(lead.title,row.title))?.development}};
       const group = curatedOnly ? null : wireGroup(groupUrl);
       if (group) return {group};
       const current = [...(curatedOnly ? [] : liveNews()),...published];

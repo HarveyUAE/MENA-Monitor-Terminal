@@ -183,6 +183,9 @@ def test_prewar_anchor_survives_more_than_sixty_new_observations(key):
             day += timedelta(days=1)
         df.reconcile(row, NOW, [(day.isoformat(), base + i)], [], df.INDEXES[key][0][0])
     assert len(row["spark"]) == 60 and base_day not in dict(row["spark"])
+    assert len(row["verifiedCloses"]) >= 63
+    assert row["verifiedCloses"][-1] == [day.isoformat(), base + 63, "Yahoo Finance",
+                                          df.yahoo_url(df.INDEXES[key][0][0])]
     assert row["preWarAnchor"] == [base_day, base]
     assert row["chgSinceWar"] == round(63/base*100, 2)
 
@@ -205,6 +208,11 @@ def test_roll_one_bar_forward_with_verified_previous_close_preserves_retrieval_d
     assert row["previousCheckedAt"] == "2026-12-21T06:34:15Z" and row["closeCheckedAt"] == df.iso(NOW)
     assert row["previousSource"] == "Yahoo Finance" and row["chg1d"] == -.48
     assert ["2026-12-17", 9831.03] in row["spark"]
+    assert ["2026-12-17", 9831.03, "Mubasher", df.vendor_url("tasi")] in row["verifiedCloses"]
+    row["spark"].insert(0, ["2026-12-01", 9000])
+    df.reconcile(row, NOW, [], [], "^TASI.SR")
+    assert all(point[0] != "2026-12-01" for point in row["verifiedCloses"])
+    assert any(point[0] == "2026-12-17" for point in row["verifiedCloses"])
 
 
 def test_isolated_vendor_outage_still_repairs_legacy_one_bar_release():

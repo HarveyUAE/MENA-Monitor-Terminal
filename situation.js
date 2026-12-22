@@ -103,11 +103,7 @@
         }};
       }
       const cached = assessments[ev.id];
-      const available = new Set(ev.reports.map(row=>row.id));
-      const fields = [cached?.what,cached?.why,cached?.watch];
-      if (cached?.evidenceVersion===ev.evidenceVersion && Number.isFinite(Date.parse(cached.generatedAt)) &&
-          fields.every(line=>typeof line?.text==="string" && line.text.length<=450 &&
-            Array.isArray(line.refs) && line.refs.every(ref=>available.has(ref))) && cached.what.refs.length) {
+      if (window.MenaDataHealth.currentAssessment(ev,cached)) {
         return {...cached,method:"ai-assisted"};
       }
       return ev.insight;
@@ -206,14 +202,14 @@
         delayed ? `snapshot ${ageText(Math.round(age/6e4))} old` : "",
         loadFailed ? "latest check failed" : "",
       ].filter(Boolean);
-      return {relevant, limited, down:snapshot ? relevant.length>0 && healthy.length===0 : loadFailed, text:snapshot ?
+      const sanctions = scope === "all" || scope === "sanctions" ? window.MenaDataHealth.sanctions(snapshot,loadFailed) : "";
+      return {relevant, limited:limited || Boolean(sanctions), sanctions, down:snapshot ? relevant.length>0 && healthy.length===0 : loadFailed, text:snapshot ?
         `${limited?"Limited coverage: "+reasons.join(", "):"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
         loadFailed ? "Coverage unavailable" : "Checking coverage…"};
     }
-    function showCoverage(element, {limited, down}) {
-      /* Feed counts and check times are not shown; only a total outage says anything. */
+    function showCoverage(element, {limited, down, sanctions}) {
       element.dataset.level = limited ? "limited" : "normal";
-      element.textContent = down ? "Developments unavailable" : "";
+      element.textContent = [down ? "Developments unavailable" : "",sanctions].filter(Boolean).join(" · ");
       const wrap = element.parentElement;
       if (wrap?.classList.contains("watch-feed-meta")) wrap.hidden = !element.textContent;
     }
@@ -241,6 +237,9 @@
       const riskEventsEl = byId("riskEvents");
       if (!riskEventsEl) return;
       const health = coverage(watchScope);
+      const warning=byId("todaySanctionsWarning");
+      warning.textContent=health.sanctions;
+      warning.hidden=!health.sanctions;
       if (byId("riskCoverage")) showCoverage(byId("riskCoverage"), health);
       if ($riskCheck) {
         $riskCheck.disabled = Boolean(loading);
@@ -301,6 +300,9 @@
       const status=byId("sitStatus");
       status.dataset.level=limited?"limited":"normal";
       status.textContent=snapshot && !relevant.length ? "No feeds for this scope" : health.text;
+      const warning=byId("sitSanctionsWarning");
+      warning.textContent=health.sanctions;
+      warning.hidden=!health.sanctions;
       byId("sitSources").setAttribute("aria-expanded",String(byId("sitCoverage").parentElement.open));
       $check.disabled = Boolean(loading);
       $check.textContent = loading ? "Checking…" : "Check now";
@@ -475,6 +477,7 @@
         return {scope:event.scope,text:why?.refs?.includes(report?.id) ? why.text : ""};
       },
       describe, refresh,
+      health:()=>window.MenaDataHealth.situation(snapshot,assessments,loadFailed),
       following:scope=>{
         const health=coverage(scope);
         return {

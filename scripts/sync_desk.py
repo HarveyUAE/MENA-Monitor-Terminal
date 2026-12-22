@@ -36,12 +36,13 @@ def _parse_ts(val):
 
 
 def _latest_ts(doc):
-    stamps = [_parse_ts(doc.get("asOf"))]
+    return _parse_ts(doc.get("asOf")) or _snapshot_ts(doc) or datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _snapshot_ts(doc):
     snap_rows = _cols(doc).get("snapshot") or []
-    if snap_rows and isinstance(snap_rows[0], list) and len(snap_rows[0]) > 1 and isinstance(snap_rows[0][1], dict):
-        stamps.append(_parse_ts(snap_rows[0][1].get("updated")))
-    valid = [t for t in stamps if t is not None]
-    return max(valid) if valid else datetime(1970, 1, 1, tzinfo=timezone.utc)
+    snap = dict(_rows(snap_rows)).get("latest", {})
+    return _parse_ts(snap.get("updated")) or _parse_ts(snap.get("asOf"))
 
 
 def _newer(current, incoming, envelope_newer):
@@ -52,13 +53,24 @@ def _newer(current, incoming, envelope_newer):
     return not old or new > old or (new == old and envelope_newer)
 
 
-def _merge_rows(old_rows, new_rows, envelope_newer, accept=None):
+def _merge_rows(old_rows, new_rows, envelope_newer, accept=None, *, clock=_newer):
     merged = dict(old_rows)
     for key, row in new_rows:
         old = merged.get(key)
-        if old is None or (_newer(old, row, envelope_newer) and (accept is None or accept(old, row))):
+        if old is None or (clock(old, row, envelope_newer) and (accept is None or accept(old, row))):
             merged[key] = row
     return [[key, row] for key, row in merged.items()]
+
+
+def _brief_newer(current, incoming, envelope_newer):
+    def version(row):
+        return next((stamp for field in ("publishedAt", "generatedAt", "date")
+                     if (stamp := _parse_ts(row.get(field)))), None)
+
+    old, new = version(current), version(incoming)
+    if new and old and new != old:
+        return new > old
+    return bool(new and not old) or (old == new and envelope_newer)
 
 
 def _complete_scorecard(old, new):
@@ -138,6 +150,12 @@ def merge_desk(current, incoming):
     for key in dict.fromkeys([*preferred, *other]):
         use = preferred if _rows(preferred.get(key)) or not _rows(other.get(key)) else other
         cols[key] = deepcopy(use[key] if key in use else other[key])
+    if _rows(old.get("briefs")) or _rows(new.get("briefs")):
+        cols["briefs"] = sorted(_merge_rows(_rows(old.get("briefs")), _rows(new.get("briefs")),
+                                           envelope_newer, clock=_brief_newer), reverse=True)
+    if _rows(old.get("snapshot")) or _rows(new.get("snapshot")):
+        cols["snapshot"] = deepcopy(_merge_rows(_rows(old.get("snapshot")), _rows(new.get("snapshot")),
+                                                envelope_newer))
     for key in KEYED_MERGE:
         if _rows(old.get(key)) or _rows(new.get(key)):
             rule = _complete_scorecard if key == "scorecards" else None

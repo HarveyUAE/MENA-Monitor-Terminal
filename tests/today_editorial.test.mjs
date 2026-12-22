@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import "../today-hub.js";
+
+const {editorialBrief} = globalThis.MenaTodayHub.pure;
+const today = "2026-12-22", yesterday = "2026-12-21";
+const brief = {
+  date:yesterday,
+  sections:[{h:"What changed since yesterday",points:[{t:"Published update"}]}],
+  implications:{policy:["Possible policy response"]},
+  watch:["Watch the next announcement"],
+};
+
+test("prioritizes material changes and separates assessment and watch items", () => {
+  const model = editorialBrief({today,yesterday,brief,reviewed:true,changes:[
+    {severity:1,title:"Routine item"},
+    {severity:4,title:"Lebanon has arrested nine former military and security officials in co"},
+    {severity:4,title:"Material change",href:"#situation"},
+  ]});
+  assert.deepEqual(model.updates,[{text:"Material change",href:"#situation"}]);
+  assert.equal(model.sinceReview,true);
+  assert.equal(model.implication.text,"Possible policy response");
+  assert.equal(model.watch.text,"Watch the next announcement");
+});
+
+test("uses the dated published update and falls back to the calendar when the brief ages out", () => {
+  const followed = {text:"Matching news",href:"#wires"};
+  assert.equal(editorialBrief({today,yesterday,brief}).updates[0].text,"Published update");
+  const calendar = {text:"Upcoming event",href:"#markets"};
+  const model = editorialBrief({today,yesterday,brief:{...brief,date:"2026-12-20"},calendar,followed});
+  assert.deepEqual(model.updates,[]);
+  assert.equal(model.implication.date,"2026-12-20");
+  assert.equal(model.watch,calendar);
+  assert.equal(model.followed,followed);
+});
+
+test("a wire edition keeps the latest available desk assessment and its own date", () => {
+  const title = "Lebanon " + "long headline ".repeat(20) + "in context";
+  const model = editorialBrief({today,yesterday,brief:{date:today,wire:true,bottomLine:"Wire summary"},
+    deskBriefs:[{...brief,date:"2026-12-19"},brief],changes:[{severity:4,title}]});
+  assert.equal(model.updates[0].text,title);
+  assert.deepEqual(model.implication,{text:"Possible policy response",date:yesterday,href:"#brief/"+yesterday});
+});

@@ -121,7 +121,35 @@
     };
   }
 
+  function editorialBrief({brief, deskBriefs, today, yesterday, changes, calendar, followed, reviewed}) {
+    const edition = [today,yesterday].includes(brief?.date) ? brief : null;
+    const briefHref = edition ? "#brief/" + edition.date : "#brief";
+    const section = arr(edition?.sections).find(row => /^what changed\b/i.test(row.h));
+    // Avoid promoting clipped syndication titles. Keep the original in the wire.
+    const clipped = /(?:…|\.{3}|\b(?:in|with|from|after|over|during|under)\s+(?:a |the )?[a-z]{1,2})\s*$/;
+    const material = arr(changes).filter(row => row.severity >= 3 && row.title && !clipped.test(row.title));
+    const updates = (material.length ? material.map(row => ({
+      text:row.title, href:row.href || "#overview/changes",
+    })) : arr(section?.points).filter(point => point.t).map(point => ({
+      text:point.t, href:briefHref,
+    }))).slice(0,2);
+    const assessmentText = row => Object.values(row?.implications || {}).flatMap(arr)
+      .find(text => typeof text === "string" && text.trim()) ||
+      arr(row?.keyJudgments).find(judgment => judgment.t)?.t || row?.bottomLine;
+    const assessment = [brief,...arr(deskBriefs)].filter(row =>
+      row && !row.wire && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.date <= today && assessmentText(row))
+      .sort((a,b) => b.date.localeCompare(a.date))[0];
+    const next = arr(edition?.watch).find(text => typeof text === "string" && text.trim());
+    return {
+      updates, briefHref, edition,
+      implication:assessment && {text:assessmentText(assessment), date:assessment.date, href:"#brief/" + assessment.date},
+      watch:next ? {text:next,href:briefHref} : calendar,
+      followed, sinceReview:Boolean(reviewed && material.length),
+    };
+  }
+
   const pure = {
+    editorialBrief,
     attentionSeries,
     attentionSparkSvg,
     formatPortwatchDelta,
@@ -220,18 +248,7 @@
       }
       if (items.length) tapeRest.insertAdjacentHTML("beforeend", items.join(""));
     }
-    const hzBtn = tapeRest.querySelector('[data-kpi="hormuz"]');
-    if (hzBtn && portwatchData?.rows?.length && !hzBtn.dataset.pwStamped) {
-      const hz = portwatchData.rows.find(r => /hormuz/i.test(r.name));
-      if (hz) {
-        const d = formatPortwatchDelta(hz);
-        const sm = hzBtn.querySelector("small");
-        if (sm && d.pct !== null) {
-          sm.textContent += ` · PortWatch ${d.current}/wk (${d.pct > 0 ? "+" : ""}${d.pct.toFixed(0)}%)`;
-          hzBtn.dataset.pwStamped = "1";
-        }
-      }
-    }
+    // Weekly all-vessel counts belong in the dedicated PortWatch panel.
     cfg.syncTapePager?.();
   }
 
@@ -526,7 +543,7 @@
     if (!rows.length) { host.hidden = true; return; }
     host.hidden = false;
     const thru = portwatchData?.through ? `7d through ${portwatchData.through}` : "";
-    host.innerHTML = `<div class="hub-pw-head"><span>IMF PortWatch weekly transits</span><small>${esc(thru)}</small></div>
+    host.innerHTML = `<div class="hub-pw-head"><span>IMF PortWatch · all tracked vessels per week</span><small>${portwatchData.ok===false?"Retained · ":""}${esc(thru)}</small></div>
       <div class="hub-pw-grid">${rows.map(r => {
         const d = formatPortwatchDelta(r);
         return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;
@@ -622,8 +639,49 @@
     }
   }
 
+  function renderEditorialBrief() {
+    const mount = document.getElementById("todayEditorial");
+    if (!cfg || !mount) return;
+    const model = editorialBrief(cfg.editorialInputs());
+    const link = ({text,href}) => {
+      const url = /^#(?:brief|overview|event|wires|markets|alerts|theatres|scorecards|countries|situation|scenarios|following)(?:$|[/?])/.test(href) ? href : safeUrl(href);
+      const label = esc(text);
+      return url ? `<a dir="auto" href="${esc(url)}">${label}</a>` : `<span dir="auto">${label}</span>`;
+    };
+    const {updates, briefHref, edition, implication, watch, followed, sinceReview} = model;
+    const html = `
+      <header class="today-editorial-head"><h2>60-second briefing</h2>
+        ${edition ? `<a href="${esc(briefHref)}">${edition.wire ? "Wire brief" : "Daily brief"} · <time datetime="${esc(edition.date)}">${esc(edition.date)}</time></a>` : ""}
+      </header>
+      <div class="today-editorial-grid">
+        <section><h3>What changed</h3>
+          ${sinceReview ? '<small>Since your last review</small>' : ""}
+          ${updates.length ? `<ul>${updates.map(row => `<li>${link(row)}</li>`).join("")}</ul>` :
+            '<p>No material developments available in this briefing.</p>'}
+        </section>
+        <section><h3>Why it matters</h3>
+          ${implication ? `<small>Automated desk brief · <time datetime="${esc(implication.date)}">${esc(implication.date)}</time></small>
+            <p>${link({...implication,text:clip(implication.text,220)})}</p>` : '<p>Desk assessment unavailable.</p>'}
+        </section>
+        <section><h3>Watch next</h3>
+          ${watch ? `<p>${link(watch)}</p>` : '<p>No upcoming item available.</p>'}
+        </section>
+      </div>
+      <section class="today-editorial-follow" aria-label="Personalized briefing">
+        <h3>My watchlist</h3>
+        <p>${followed ? link(followed) : esc(cfg.watchlistEmpty() ?
+          "Follow a topic to see matching news here." : "No watchlist matches in the past 24 hours.")}</p>
+        <a href="#following">Open watchlist</a>
+      </section>`;
+    if (mount.dataset.h !== html) {
+      mount.innerHTML = html;
+      mount.dataset.h = html;
+    }
+  }
+
   function renderAll() {
     if (!cfg) return;
+    renderEditorialBrief();
     renderAlertPill();
     renderExtraQuotes();
     if (railTab === "osint") renderOsintRail();
@@ -699,7 +757,12 @@
     document.addEventListener("mena:desk-updated", renderAll);
     document.addEventListener("mena:events-updated", renderAll);
     document.addEventListener("mena:feed-updated", renderAll);
-    document.addEventListener("mena:changes", renderAlertPill);
+    document.addEventListener("mena:changes", () => {
+      renderAlertPill();
+      renderEditorialBrief();
+    });
+    document.addEventListener("mena:watchlist", renderEditorialBrief);
+    document.addEventListener("mena:view", renderEditorialBrief);
   }
 
   function start(options) {
@@ -714,6 +777,7 @@
     start,
     selectTheatreDossier,
     renderAll,
+    renderEditorialBrief,
     renderExtraQuotes,
     renderTodayBreakevens,
     renderScenarioControls,

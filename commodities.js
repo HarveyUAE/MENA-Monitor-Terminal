@@ -29,6 +29,13 @@
     const tbody=document.getElementById("commodityRows");
     const filter=document.getElementById("commodityFilter");
     const panel=document.getElementById("marketCommodities");
+    const period=document.getElementById("commodityPeriod");
+    const study=document.getElementById("marketStudyResults");
+    const studyDate=document.getElementById("marketStudyDate");
+    const {horizons,comparison,dateStamp,eventStudy}=MenaObservations;
+    for(const [id,label] of horizons)period.add(new Option(label,id));
+    period.value="war";
+    studyDate.max=new Date().toISOString().slice(0,10);
     let rows=[], loading, loadedAt=0, activeRoute="";
     const {observations,baseline}=window.MenaMarketChart;
     document.getElementById("marketCommoditiesTitle").textContent="Commodities & rates";
@@ -140,25 +147,57 @@
         const pair=comparisons[control.dataset.commodityChart];
         control.disabled=!pair?.every(id=>rows.some(row=>row.id===id&&row.points.length));
       }
-      renderRows(tbody,keys);
+      const selected=horizons.find(([id])=>id===period.value)?.[1];
+      tbody.closest("table").tHead.rows[0].cells[2].textContent=period.value==="war"?"vs pre-war":selected+" change";
+      renderRows(tbody,keys,period.value);
       if(todayAsset.value)renderRows(todayPrices,groups[todayAsset.value]);
+      if(!study.closest("[hidden]"))renderStudy();
     }
-    function renderRows(target,keys) {
+    function renderRows(target,keys,selectedPeriod="war") {
       const list=keys.map(id=>rows.find(row=>row.id===id) || (softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
       const html=list.length?list.map(row=>{
         if(!row.points.length)return `<tr><th scope="row">${esc(row.name)}</th><td colspan="2" class="mute">Unavailable</td></tr>`;
-        const last=row.points.at(-1), before=baseline(row);
+        const last=row.points.at(-1);
         // Rates move in basis points; a percent change of a rate would mislead.
-        const change=before&&!row.labels?.[last[0]]?(row.rate?Math.round((last[1]-before[1])*100):before[1]>0?(last[1]/before[1]-1)*100:null):null;
+        const result=comparison({...row,prewar:baseline(row)},selectedPeriod);
+        const change=result?(row.rate?Math.round(result.change):result.change):null;
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
           <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])+step(row)}
           <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${stale(row,last)}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
-          ${before&&change!==null?`<small>${esc(date(before[0],row))}</small>`:""}</td></tr>`;
+          ${result?`<small>${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(target.innerHTML!==html)target.innerHTML=html;
+    }
+    const oilSeries=()=>rows.filter(row=>comparisons.compare.includes(row.id));
+    function studyTable(day,series,back){
+      const dated=(row,point)=>{
+        const src=row.sources?.[point[0]];
+        return src?link(src.url,shortDate(point[0])):esc(shortDate(point[0]));
+      };
+      const body=series.map(row=>{
+        const result=eventStudy(row,day);
+        if(!result)return "";
+        const asset=back?`<a href="${esc(routeFor(row.id,day,back))}">${esc(row.name)}</a>`:esc(row.name);
+        const observed=result.base?`${format.format(result.base[1])} ${esc(row.unit||"pts")}<small>${dated(row,result.base)}</small>`:"—";
+        return `<tr><th scope="row">${asset}<small>${link(row.url,row.sourceLabel||row.source||"Source unavailable")}${row.status==="retained"?" · retained":""}</small></th><td>${observed}</td>${result.results.map(reading=>
+          reading?`<td>${reading.change>0?"+":""}${reading.change.toFixed(2)}%<small>${format.format(reading.point[1])} ${esc(row.unit||"pts")} · ${dated(row,reading.point)}</small></td>`:"<td>—</td>").join("")}</tr>`;
+      }).join("");
+      return body?`<div class="scroll market-study" tabindex="0" role="region" aria-label="Market observations around selected date"><table class="t">
+        <thead><tr><th scope="col">Instrument</th><th scope="col">Before</th><th scope="col">Event day</th><th scope="col">Day +1</th><th scope="col">Day +7</th></tr></thead>
+        <tbody>${body}</tbody></table></div>`:"<p class=\"mute\">No daily observations available.</p>";
+    }
+    function renderStudy(){
+      const day=studyDate.value;
+      if(!Number.isFinite(dateStamp(day))||day>studyDate.max){
+        study.textContent="Choose a valid date through today.";
+        return;
+      }
+      const equities=window.menaVerifiedEquitySeries?.()||[];
+      study.innerHTML=studyTable(day,[...oilSeries(),...equities])+
+        '<p class="note">Daily spot oil and verified index closes only. A dash indicates missing data. Intraday prices, monthly benchmarks and unverified closes are excluded.</p>';
     }
     function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
@@ -182,6 +221,9 @@
     }
     filter.innerHTML=Object.entries(categories).map(([key,value])=>`<option value="${key}">${value}</option>`).join("");
     filter.addEventListener("change",render);
+    period.addEventListener("change",render);
+    studyDate.addEventListener("change",renderStudy);
+    window.addEventListener("mena:equity-closes",()=>{if(!study.closest("[hidden]"))renderStudy()});
     panel.querySelector(".market-expand").addEventListener("click",()=>{filter.value="all"});
     // Both views use the same observation dates, price bases and chart drawer.
     const todayAsset=document.getElementById("todayAsset");
@@ -226,16 +268,8 @@
           return `<p>${last?`Wheat before the event month · ${format.format(last[1])} USD/metric ton · ${shortDate(last[0],true)}`:"Wheat observation unavailable."}</p>
             <a class="btn sm" href="${esc(routeFor("wheat",day,back))}">Wheat chart</a>`;
         }
-        const target=Date.parse(day),interval=86400000;
-        const points=rows.filter(row=>["brent","wti"].includes(row.id)).map(row=>{
-          const prior=row.points.filter(([d])=>Date.parse(d)<target && Date.parse(d)>=target-10*interval).at(-1);
-          const after=row.points.find(([d])=>Date.parse(d)>=target && Date.parse(d)<=target+7*interval);
-          const last=after || prior;
-          const change=after&&prior&&prior[1]>0?(after[1]/prior[1]-1)*100:null;
-          return `<li><a href="${esc(routeFor(row.id,day,back))}">${esc(row.name)}</a>
-            <span>${last?`${format.format(last[1])} USD/bbl · ${shortDate(last[0])}${after?"":" · before event"}`:"No observation in the window"}${change===null?"":` · ${change>0?"+":""}${change.toFixed(2)}% vs. ${shortDate(prior[0])}`}</span></li>`;
-        }).join("");
-        return `<ul class="price-context-list">${points}</ul>
+        return `<p class="note">Anchored to the coverage date (UTC). Moves use the last available reading within four days before that date. Days +1 and +7 may roll forward by up to three days.</p>
+          ${studyTable(day,oilSeries(),back)}
           <a class="btn sm" href="${esc(routeFor("compare",day,back))}">Compare oil</a>
           <a class="btn sm" href="${esc(routeFor("gas",day,back))}">Monthly gas charts</a>`;
       },

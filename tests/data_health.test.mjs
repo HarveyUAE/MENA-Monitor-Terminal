@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import "../data-health.js";
+
+const {currentAssessment, deskClocks, sanctions, situation} = globalThis.MenaDataHealth;
+const now = Date.parse("2026-12-22T13:20:00Z");
+const current = "2026-12-22T13:15:00Z";
+const older = "2026-12-18T23:30:00Z";
+
+test("only drafts with matching evidence and resolvable references count", () => {
+  const event = {id:"a", evidenceVersion:"v2", reports:[{id:"r1"}]};
+  const line = {text:"Assessment", refs:["r1"]};
+  const draft = {generatedAt:current,evidenceVersion:"v2",what:line,why:line,watch:line};
+  assert.equal(currentAssessment(event,draft),true);
+  assert.equal(currentAssessment(event,{...draft, evidenceVersion:"v1"}),false);
+  assert.equal(currentAssessment(event,{...draft, why:{...line,refs:["withdrawn"]}}),false);
+  assert.equal(situation({events:[event]}, {a:draft}, false).matched,1);
+  assert.equal(situation({events:[event]}, {a:{...draft,evidenceVersion:"v1"}}, false).assessedAt,null);
+});
+
+test("an official sanctions warning follows the last source success", () => {
+  const ofac = {name:"OFAC",kind:"official",scopes:["sanctions"],status:"ok",lastSuccessAt:current};
+  const snapshot = source => ({checkedAt:current,sources:{ofac:source}});
+  assert.equal(sanctions(snapshot(ofac),false,now),"");
+  assert.match(sanctions(snapshot({...ofac,status:"retained"}),false,now),/OFAC last succeeded/);
+  assert.match(sanctions(snapshot({...ofac,lastSuccessAt:older}),false,now),/2026-12-18 23:30 UTC/);
+  assert.match(sanctions(snapshot(ofac),true,now),/degraded/);
+  assert.match(sanctions(null,true,now),/unavailable/);
+});
+
+test("desk edition and independent collection clocks use their own dates", () => {
+  const clocks = Object.fromEntries(deskClocks({asOf:older,cols:{
+    briefs:[["2026-12-22",{generatedAt:current}]],snapshot:[["latest",{updated:older}]],
+  }}));
+  assert.equal(clocks["Desk edition"],"2026-12-18T23:30:00.000Z");
+  assert.equal(clocks["Regional outlook"],clocks["Desk edition"]);
+  assert.equal(clocks["Daily brief"],"2026-12-22T13:15:00.000Z");
+  assert.equal(clocks["Scenario assessment"],null);
+});

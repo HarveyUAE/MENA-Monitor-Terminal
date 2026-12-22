@@ -329,10 +329,10 @@ def update_assessments(situation, store, models, now, limit, desk=None, holds=fr
     situation = {**situation, "events": [event for event in situation.get("events", [])
                                          if all(news_url_allowed(row, holds) for row in event.get("reports", []))]}
     events = {event["id"]: event for event in situation.get("events", [])}
-    # Drop drafts for events that have left the retained window.
-    entries = {key: value for key, value in entries.items() if key in events}
-    todo = [event for event in situation.get("events", [])
-            if entries.get(event["id"], {}).get("evidenceVersion") != event["evidenceVersion"]]
+    # Publish drafts only against current evidence, even if regeneration fails or is deferred.
+    entries = {key: value for key, value in entries.items()
+               if key in events and value.get("evidenceVersion") == events[key]["evidenceVersion"]}
+    todo = [event for key, event in events.items() if key not in entries]
     written, failures = 0, []
     for event in todo[:limit]:
         try:
