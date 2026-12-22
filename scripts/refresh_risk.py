@@ -352,7 +352,8 @@ Every number you write must appear in the reports you cite. For each chokepoint 
 - ladder: one of Open, Conditional, Restricted, Closed;
 - status: one of open, recovering, disrupted, restricted, closed;
 - figure: one sentence, at most 200 characters, on where traffic and risk stand now;
-- criteria: three to six dated facts, each at most 220 characters, each with ref (one report id);
+- criteria: three to six facts, each at most 220 characters, each with ref (one report id); a fact may name its
+  report's date;
 - insurance: one sentence on war-risk cover with ref, or omit it if no report covers insurance;
 - refs: the report ids you relied on overall.
 Return exactly {"chokepoints":{"hormuz":{"ladder":"Restricted","status":"restricted","figure":"...",
@@ -360,11 +361,21 @@ Return exactly {"chokepoints":{"hormuz":{"ladder":"Restricted","status":"restric
 Chokepoints and evidence: """ + json.dumps(data, ensure_ascii=False)
 
 
+def dated(rows):
+    """The cited rows with their publication day added to the text, so a fact may give the date of its report."""
+    out = []
+    for row in rows:
+        stamp = parse_time(row.get("publishedAt"))
+        day = f" {stamp.day} {stamp:%b %Y} {stamp:%Y-%m-%d}" if stamp else ""
+        out.append(dict(row, note=(row.get("note") or "") + day))
+    return out
+
+
 def update_choke(point, opinion, rows, now):
     """Apply one chokepoint's reply in place. Returns True when its facts were rewritten from cited reports."""
     if not isinstance(opinion, dict):
         return False
-    lookup = {r["id"]: r for r in rows}
+    lookup = {r["id"]: r for r in dated(rows)}
     refs = levels.cited(opinion.get("refs"), lookup)
     criteria = []
     for item in opinion.get("criteria") or []:
@@ -500,13 +511,20 @@ def refresh(data, models, now, holds):
     prof_rows = doc["cols"].get("profiles") or []
     ctx_rows = doc["cols"].get("context") or []
     ctx_doc = dict(ctx_rows).get("theatres") if all(isinstance(r, list) and len(r) == 2 for r in ctx_rows) else None
-    ctx_stamps = [_parse_ts(t.get("assessedAt") or t.get("asOf")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
-                  if isinstance(t, dict)]
-    ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps and None not in ctx_stamps else None
-    prof_stamps = [_parse_ts(p.get("assessedAt") or p.get("asOf")) for _, p in prof_rows if isinstance(p, dict)]
-    prof_stamp = iso(max(prof_stamps)) if prof_stamps and None not in prof_stamps else None
+    # Only a Gemini review's own stamp counts, so text written before the switch is reviewed straight away.
+    ctx_stamps = [_parse_ts(t.get("assessedAt")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
+                  if isinstance(t, dict) and t.get("assessedAt")]
+    ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps else None
+    prof_stamps = [_parse_ts(p.get("assessedAt")) for _, p in prof_rows if isinstance(p, dict) and p.get("assessedAt")]
+    prof_stamp = iso(max(prof_stamps)) if prof_stamps else None
     scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
     scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
+    # A set still showing the pre-Gemini "where we are now" line is refreshed as soon as a review supplies one.
+    shadow_path = data / "scenario-shadow.json"
+    shadow = json.loads(shadow_path.read_text()) if shadow_path.exists() else {}
+    if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
+           for key, body in scen_rows):
+        scen_stamp = None
     failed, model_runs = [], 0
     for kind, baseline, stamp, interval in (
         ("regional", snap, snap.get("levelsAssessedAt") or snap.get("updated"), timedelta(hours=4)),
@@ -543,15 +561,14 @@ def refresh(data, models, now, holds):
                 new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]
                                         for k, rows in evidence.items()}, models, now)
             else:
-                path = data / "scenario-shadow.json"
-                new = scenarios(scen_rows, json.loads(path.read_text()) if path.exists() else {}, now)
+                new = scenarios(scen_rows, shadow, now)
         except DraftError as error:
             if kind == "scenarios":
                 # The review runs every six hours; until a usable one exists the prior odds stand.
                 print(f"::notice::Scenario odds kept: {error}.")
                 continue
             failed.append(kind)
-            print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
+            print(f"::warning::{kind} review rejected ({type(error).__name__}: {str(error)[:160]}). Keeping prior release.")
             continue
         except (KeyError, TypeError, ValueError, AttributeError) as error:
             failed.append(kind)
