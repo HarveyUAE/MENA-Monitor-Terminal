@@ -1,6 +1,137 @@
 {
- "generated": "2026-12-22T13:00:46Z",
+ "generated": "2026-12-22T13:15:45Z",
  "alerts": [
+  {
+   "key": "db57e6a69e",
+   "eventId": "db57e6a69e",
+   "title": "Two tankers targeted near Basra oil terminal",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T13:13:31Z",
+   "updated": "2026-12-22T13:13:31Z",
+   "url": "https://www.iraqinews.com/iraq/two-tankers-targeted-near-basra-oil-terminal-sts-suspended-december-22-2026/"
+  },
+  {
+   "key": "16e785223d",
+   "eventId": "16e785223d",
+   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IR",
+    "QA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T21:48:00Z",
+   "updated": "2026-12-22T13:13:01Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022"
+  },
+  {
+   "key": "dc44a980e9",
+   "eventId": "d9adc44c58",
+   "title": "UAE strongly condemns Houthi attack on Jazan Port",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "IR",
+    "TR",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Maritime Executive"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T08:24:09Z",
+   "updated": "2026-12-22T13:10:31Z",
+   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-jazan-port-1.500791948"
+  },
+  {
+   "key": "9252d23d27",
+   "eventId": "9252d23d27",
+   "title": "Another commercial vessel struck in Gulf of Oman",
+   "theatre": "gulf",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "GB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T13:07:19Z",
+   "updated": "2026-12-22T13:07:19Z",
+   "url": "https://en.mehrnews.com/news/250296/Another-commercial-vessel-struck-in-Gulf-of-Oman"
+  },
   {
    "key": "c9bcb48d26",
    "eventId": "c9bcb48d26",
@@ -65,38 +196,38 @@
   {
    "key": "1abe92a468",
    "eventId": "1abe92a468",
-   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
-   "theatre": "hormuz",
+   "title": "2 unidentified projectiles hit oil tanker off Iraq, UK maritime agency reports",
+   "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
     "GB",
     "IQ",
     "AE",
-    "IR",
     "KW",
     "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
+    "status": "attributed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Gulf News"
+     "Gulf News",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 8,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
+    "speaker": "UK maritime agency",
+    "independentCount": 5,
+    "label": "Attributed to UK maritime agency, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-22T06:35:23Z",
    "updated": "2026-12-22T12:56:37Z",
-   "url": "https://www.jpost.com/middle-east/article-918959"
+   "url": "https://gulfnews.com/world/mena/2-unidentified-projectiles-hit-oil-tanker-off-iraq-uk-maritime-agency-reports-1.500792294"
   },
   {
    "key": "165eea0685",
@@ -346,6 +477,40 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/22/iraqi-anger-mounts-over-deadly-strike-on-iranian-operatives/"
   },
   {
+   "key": "2cc23926fc",
+   "eventId": "8ad4c65158",
+   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IQ",
+    "AE",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Hurriyet Daily News"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:46:29Z",
+   "updated": "2026-12-22T12:33:58Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+  },
+  {
    "key": "659c108404",
    "eventId": "659c108404",
    "title": "Second Iranian-owned bank in London seeks administration after UK sanctions",
@@ -421,17 +586,17 @@
    "severity": 3,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "speaker": "regional officials and Iranian media",
     "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "label": "Reported by 3 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "material",
@@ -629,6 +794,36 @@
    "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/how-iran-is-keeping-trade-flowing-despite-us-blockade"
   },
   {
+   "key": "abf6463651",
+   "eventId": "abf6463651",
+   "title": "EU prolongs Russia sanctions and steps up pressure on oil shipping, LNG & energy networks with 74 vessels on shadow fleet blacklist",
+   "theatre": "opec",
+   "tag": "Energy",
+   "countries": [
+    "RU"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Offshore Energy"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T11:44:05Z",
+   "updated": "2026-12-22T11:44:05Z",
+   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNeVpTVFZSUzhTbFFKRUxBUVhzazdydk52UkFRN3FSN3dDQnpETFNEaUVfb3MtZlRSV2xFYmJRWVR3RU5MS25tTUxwWDl3d2hiLVlkYlJUMVlNbmtDWnV2VThFSWdEYjlvbUxGNU9RM1pNZ0NzQmNha0NLUjBSTzZ3RnhhMTJKcFVGSFN2N0UyU2pIbnpVRTF3T21HSUhHZ19lSzk2MmVRQWZyQXVFZ1gtdGliZW54TVlDQnZWdG1ENXVvUzNyaExEN3RoOGNiMFJpMXlrbUJoTzNjM0U1N21leXFpOUZSaE9ZZDBsSS1rQUd4am5OYWpGRV9qdlZ3LWlSRHFZSVhR?oc=5"
+  },
+  {
    "key": "b49e66692c",
    "eventId": "b49e66692c",
    "title": "US Welcomes Saddam Haftar’s Appointment as Libyan National Army Commander",
@@ -690,137 +885,6 @@
    "first": "2026-12-22T03:02:00Z",
    "updated": "2026-12-22T11:25:25Z",
    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-22/ty-article/report-iranian-scientist-killed-in-tehran-led-chemical-weapons-program/000001a2-9ca9-d738-adb7-feeb55170000"
-  },
-  {
-   "key": "dc44a980e9",
-   "eventId": "d9adc44c58",
-   "title": "UAE strongly condemns Houthi attack on Jazan Port",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "IR",
-    "PK",
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Maritime Executive"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T08:24:09Z",
-   "updated": "2026-12-22T11:24:43Z",
-   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-jazan-port-1.500791948"
-  },
-  {
-   "key": "16e785223d",
-   "eventId": "16e785223d",
-   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T21:48:00Z",
-   "updated": "2026-12-22T11:17:10Z",
-   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022"
-  },
-  {
-   "key": "46496684aa",
-   "eventId": "46496684aa",
-   "title": "Iran Turns to Caspian Trade Route as US Tries to Expand Blockade",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "RU",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T11:10:32Z",
-   "updated": "2026-12-22T11:10:32Z",
-   "url": "https://gcaptain.com/iran-turns-to-caspian-trade-route-as-us-tries-to-expand-blockade/"
-  },
-  {
-   "key": "bbc4b4f096",
-   "eventId": "bbc4b4f096",
-   "title": "Petroleum, local development, environment ministers discuss integrated CCUS project in Egypt",
-   "theatre": "nile",
-   "tag": "Politics",
-   "countries": [
-    "EG"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T11:08:41Z",
-   "updated": "2026-12-22T11:08:41Z",
-   "url": "https://www.egyptindependent.com/petroleum-local-development-environment-ministers-discuss-integrated-ccus-project-in-egypt/"
   },
   {
    "key": "9d3a096308",
@@ -892,69 +956,6 @@
    "first": "2026-12-21T19:32:03Z",
    "updated": "2026-12-22T10:54:11Z",
    "url": "https://www.al-monitor.com/originals/2026/12/iraq-pm-says-drone-hit-vehicle-after-report-us-strike-targeting-iranians"
-  },
-  {
-   "key": "8f4881db3f",
-   "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition says destroyed drone heading towards western Saudi Arabia",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Al Jazeera English"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 7,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T22:49:16Z",
-   "updated": "2026-12-22T10:49:55Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-22-2026"
-  },
-  {
-   "key": "2b3205db04",
-   "eventId": "2b3205db04",
-   "title": "Clashes, Road Blockades as Hezbollah Supporters Continue Protests in Beirut",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T10:48:01Z",
-   "updated": "2026-12-22T10:48:01Z",
-   "url": "https://yemenonline.info/middle-east/14933"
   }
  ]
 }
