@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T23:30:47Z",
+ "generated": "2026-12-22T23:45:46Z",
  "alerts": [
   {
    "key": "469393b69f",
@@ -305,67 +305,6 @@
    "first": "2026-12-22T21:50:47Z",
    "updated": "2026-12-22T21:50:47Z",
    "url": "https://www.aa.com.tr/en/middle-east/israeli-drones-hit-homes-in-southern-lebanon-as-warplanes-strike-bint-jbeil-district/4167896"
-  },
-  {
-   "key": "7c467e4f67",
-   "eventId": "7c467e4f67",
-   "title": "IDF shoots dead Palestinian teen in West Bank, claims he threw explosive at troops",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T21:37:32Z",
-   "updated": "2026-12-22T21:37:32Z",
-   "url": "https://www.haaretz.com/west-bank/2026-12-22/ty-article/.premium/idf-shoots-dead-palestinian-teen-in-west-bank-claims-he-threw-explosive/000001a2-9fa5-d1d0-a7b7-dfbd3a300000"
-  },
-  {
-   "key": "07643f7d67",
-   "eventId": "07643f7d67",
-   "title": "Father tries to build a life in Spain after Israel killed his wife and son",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T21:31:52Z",
-   "updated": "2026-12-22T21:31:52Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/father-tries-to-build-a-life-in-spain-after-israel-killed-his-wife-and-son?traffic_source=rss"
   },
   {
    "key": "1cf77d03a1",
@@ -932,6 +871,65 @@
    "first": "2026-12-22T16:23:29Z",
    "updated": "2026-12-22T16:23:29Z",
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
+  },
+  {
+   "key": "83101f2d49",
+   "eventId": "83101f2d49",
+   "title": "Four oil violating tankers explode in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:42:57Z",
+   "updated": "2026-12-22T15:36:31Z",
+   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "fc1801eaa2",
+   "eventId": "fc1801eaa2",
+   "title": "Attacks on Ships Near the Strait of Hormuz Average About One a Day",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T15:30:28Z",
+   "updated": "2026-12-22T15:30:28Z",
+   "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
   }
  ]
 }
