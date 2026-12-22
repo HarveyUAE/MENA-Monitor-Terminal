@@ -87,6 +87,12 @@ for (const scheme of ["dark", "light"]) {
     await page.waitForSelector("#storyReader .rd");
     assert.equal(await page.getAttribute("#storyReader", "role"), "dialog");
     assert.ok(await page.getAttribute("#storyReader", "aria-labelledby"));
+    // The sticky action bar floats over whatever sits at the bottom of the screen while the reader scrolls, and axe
+    // counts that as covering the target. Scroll the reader to its end, where the bar rests in place, before measuring.
+    await page.locator("#storyReader .rd-actions").evaluate(bar => {
+      for (let el = bar.parentElement; el; el = el.parentElement)
+        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) { el.scrollTop = el.scrollHeight; break; }
+    });
     await axe(page, L("reader"), "#storyReader");
     await page.keyboard.press("Escape");
     // No wait: the opener holds focus the moment Esc is handled.
