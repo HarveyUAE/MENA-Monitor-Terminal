@@ -190,9 +190,9 @@ def test_profile_update_rules():
     prof = profile()
     assert risk.update_profile(prof, reply(), PROFILE_ROWS, NOW, "google/gemini-flash-latest")
     assert prof["summary"].startswith("Tanker attacks") and prof["politics"] == "Leadership is stable."
-    assert prof["exposure"]["hormuz"].startswith("high") and prof["exposure"]["redsea"] == "low — old"
+    assert prof["exposure"]["hormuz"].startswith("high") and "redsea" not in prof["exposure"]
     assert prof["watch"][0] == "Fujairah loadings" and prof["keyActors"][0]["stance"].startswith("Backs")
-    assert prof["whatMoves"][0]["why"].startswith("Fujairah is") and prof["economy"]["notes"] == "Old note"
+    assert prof["whatMoves"][0]["why"].startswith("Fujairah is") and "notes" not in prof["economy"]
     assert prof["sources"] == [dict(t="Reuters: Tanker hit off Fujairah", url=ROW["url"])]
     assert prof["asOf"] == "20 Dec 2026" and prof["review"]["status"] == "Automated, no human review"
     made_up = profile()
@@ -202,7 +202,7 @@ def test_profile_update_rules():
     assert not risk.update_profile(uncited, reply(refs=[]), PROFILE_ROWS, NOW, "m")
     one = profile()
     assert risk.update_profile(one, reply(politics="Eleven ministers resigned in 9 days."), PROFILE_ROWS, NOW, "m")
-    assert one["politics"] == "Old politics."                         # a field that fails keeps its prior text
+    assert "politics" not in one                                      # a field that fails is cleared, not left stale
 
 
 def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
@@ -331,3 +331,37 @@ def test_chokepoint_fact_may_give_its_report_date():
                                   dict(t="Premiums rose to 1% of hull value (20 Dec).", ref=2)])
     assert risk.update_choke(point, reply, CHOKE_ROWS, NOW)
     assert len(point["criteria"]) == 2
+
+
+def scen_text_reply(**extra):
+    post = lambda ref: dict(text="Tanker hit off Basra.", status="seen", ref=ref)
+    return {**dict(cases={c: dict(narrative="Two tankers were hit off Basra.", markets="Brent firm.",
+                                  impact={"Banks": "Liquidity holds."}, signposts=[post(1), post(2)])
+                          for c in ("base", "esc", "settle")},
+                   assumptions={"a1": dict(status="strained", note="Baghdad pledged action.", ref=2)},
+                   indicators={"0": dict(current="Two tankers hit.", status="seen", ref=1)},
+                   decisions=dict(investors=["Check Basra exposure."], policy=["Watch Baghdad."]),
+                   keyDates=[dict(date="2026-12-28", label="Baghdad talks", ref=2), dict(date="2026-12-01", label="Old", ref=2)],
+                   confidence="Two reports agree.", refs=[1, 2]), **extra}
+
+
+def test_scenario_text_rewrite():
+    scen = scenario_set(keyAssumptions=[dict(id="a1", text="No regime war", note="Old note", status="holding"),
+                                        dict(id="a2", text="Other", note="Old")],
+                        indicators=[dict(name="Tankers hit", threshold="5 a week", current="Old"), dict(name="X", current="Old")],
+                        keyDates=[dict(date="2026-12-01", label="Old")], confidenceWhy="Old",
+                        ranges=dict(note="Desk judgment", rows=[]))
+    for c in scen["cases"]:
+        c.update(narrative="Old", markets="Old", impact={"Banks": "Old"})
+    assert risk.update_scenario_text(scen, scen_text_reply(), CTX_ROWS, NOW, "gemini")
+    base = scen["cases"][0]
+    assert base["narrative"].startswith("Two tankers") and len(base["signposts"]) == 2 and base["impact"]["Banks"] == "Liquidity holds."
+    assert scen["keyAssumptions"][0]["status"] == "strained" and "note" not in scen["keyAssumptions"][1]
+    assert scen["indicators"][0]["current"] == "Two tankers hit." and scen["indicators"][1]["current"].startswith("No new report")
+    assert [d["label"] for d in scen["keyDates"]] == ["Baghdad talks"] and "Old" not in scen["confidenceWhy"]
+    assert "Desk" not in scen["ranges"]["note"] and scen["textModel"] == "gemini"
+    thin = scenario_set()
+    reply = scen_text_reply()
+    reply["cases"]["esc"]["signposts"] = []
+    assert not risk.update_scenario_text(thin, reply, CTX_ROWS, NOW, "gemini")
+    assert thin["cases"][0].get("narrative") is None                # nothing applied when one case fails

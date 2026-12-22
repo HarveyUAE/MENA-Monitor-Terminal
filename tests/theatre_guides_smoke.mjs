@@ -19,7 +19,8 @@ try {
     await page.route("**/data/desk.json*",async route=>{
       const response=await route.fetch();
       const json=await response.json();
-      json.cols.reports=["iran","hormuz"].map(id=>[id,{id,title:id+" analysis",summary:"Test report",date:"2026-12-01"}]);
+      // Deep dives older than 30 days are hidden, so the fixture is dated a few days back.
+      json.cols.reports=["iran","hormuz"].map(id=>[id,{id,title:id+" analysis",summary:"Test report",date:new Date(Date.now()-5*864e5).toISOString().slice(0,10)}]);
       await route.fulfill({response,json});
     });
     await page.route("**/data/research.json*",route=>route.fulfill({json:{

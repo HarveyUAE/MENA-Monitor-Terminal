@@ -5051,7 +5051,7 @@ use("db").then(async db=>{
       setTimeout(()=>{notify();renderTopNews();renderMarketNews();renderScenarioNews();renderTodayLinks()},0);
     }else{notify();renderNews()}
   },()=>{});
-  db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{stampSoon();reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title);renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
+  db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{stampSoon();reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title&&freshWithin(x.date,30));renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
   db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderSince();renderFreshBar()},()=>{});
   db.collection("scenarios").onSnapshot(q=>{stampSoon();scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";reconcileRanges();renderScenarios();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
   db.collection("profiles").onSnapshot(q=>{stampSoon();profiles={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)profiles[x.id]=x});renderBreakevens();renderC()},()=>{});
@@ -5112,7 +5112,8 @@ function siteCollections(){
   if(rows.length!==lastSiteNews.length||rows.some(([id,x],i)=>id!==lastSiteNews[i][0]||x!==lastSiteNews[i][1]))lastSiteNews=rows;
   cols.news=lastSiteNews;
   const publications=new Map();
-  for(const [id,item] of [...arr(siteResearch?.items).map(item=>[item.url,item]),...arr(cols.research),...arr(siteFeed?.background).map(item=>[item.url,item])]){
+  // Research comes from the publications collector and the wire's background reading; the desk's Claude-curated list is not shown.
+  for(const [id,item] of [...arr(siteResearch?.items).map(item=>[item.url,item]),...arr(siteFeed?.background).map(item=>[item.url,item])]){
     const url=canonicalWireUrl(item?.url);
     if(url&&!publications.has(url)&&retainNews(item).length)publications.set(url,[id,item]);
   }
