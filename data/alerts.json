@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-22T10:01:06Z",
+ "generated": "2026-12-22T10:15:48Z",
  "alerts": [
+  {
+   "key": "86b49d034a",
+   "eventId": "86b49d034a",
+   "title": "Oil Prices Steady as Hormuz Attack Fears Offset Rising Saudi Exports",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T10:15:44Z",
+   "updated": "2026-12-22T10:15:44Z",
+   "url": "https://www.jordannews.jo/Section-112/Economy/Oil-Prices-Steady-as-Hormuz-Attack-Fears-Offset-Rising-Saudi-Exports-60377"
+  },
+  {
+   "key": "0090e58999",
+   "eventId": "0090e58999",
+   "title": "Yemen: The Courage of Taiz’s Women: 65-Year-Old Mother Braves Houthi Gunfire to Retrieve Her Son’s Body, Only to Be Killed Beside Him",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T10:07:24Z",
+   "updated": "2026-12-22T10:07:24Z",
+   "url": "https://yemenonline.info/special-reports/14931"
+  },
   {
    "key": "4a72973b69",
    "eventId": "4a72973b69",
@@ -32,6 +92,36 @@
    "url": "https://www.iraqinews.com/tech/iraq-upgrades-its-internet-infrastructure-for-faster-connectivity/"
   },
   {
+   "key": "0750189dc0",
+   "eventId": "0750189dc0",
+   "title": "Qatar Stock Exchange Index opens higher",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Zawya"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T09:43:00Z",
+   "updated": "2026-12-22T09:43:00Z",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQmtYUnByS0kxYlpGTzlTMnd5bkwxejgzREIzQUowWFF0RjFpa0g5X093b2VRc2J5b0lkdHRTMWo1ZTE5UkdfM0s3c0REN2RFM1hHOF91d0lmcGo1MDJLSjVyeGtONWhBU1YzX0dJd1ZoQ0tpc0pmN29ZNkVjVC1fampZd3ZFdHhLUFQ3QXlSaU1DQQ?oc=5"
+  },
+  {
    "key": "0911de3261",
    "eventId": "0911de3261",
    "title": "Iran detains family members of slain protesters to block anniversary memorials",
@@ -61,10 +151,10 @@
    "url": "https://www.iranintl.com/en/202612224682"
   },
   {
-   "key": "1abe92a468",
+   "key": "6b0c79d7f1",
    "eventId": "e3867d2bee",
    "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
-   "theatre": "iraq",
+   "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "IQ",
@@ -75,14 +165,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 0,
     "independentCount": 5,
     "label": "Confirmed by 5 newsrooms"
@@ -90,7 +180,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T06:35:23Z",
+   "first": "2026-12-22T06:19:49Z",
    "updated": "2026-12-22T09:39:31Z",
    "url": "https://www.jpost.com/middle-east/article-918959"
   },
@@ -177,7 +267,7 @@
      "Reuters",
      "Al Arabiya English"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 1,
     "independentCount": 2,
     "label": "Confirmed by 2 newsrooms"
@@ -284,38 +374,6 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTnk4SmtEZkJaSkwwQ1NmbV9fcWZ4cUUwbW1iMEtyV1hwNTg4QTZpRnVwYUxrVjVaTldxajFFRHZYTUdscS16NjN5TDlXd2lGaU1FMVJxQUducTY1RzhxNlNGTGZVb3c4NU1RZHlNN1hEbjA2ZnEyVU9oTk1jTmJ4VXJjdGhDUlVJcmJNNzdFNzZGVHUzNDdEMVRBNmRxdEpBQ1R3R09RZmJCYkxESXhUUUNzMWR6Mm8?oc=5"
   },
   {
-   "key": "e84bac0bd3",
-   "eventId": "e84bac0bd3",
-   "title": "Most Gulf bourses in red as investors grow wary of maritime risks, Saudi-Houthi conflict",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Zawya"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T08:10:32Z",
-   "updated": "2026-12-22T08:56:00Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNU84akVoM1V0NVJTa29Vc0lqYk5MUV9YMUs2X2F0dDhnbU81aHhockZWZ25UWjAtR1VOTy11bUd6RERDczJkLU9jYU1xaVJkLWltSll0aDd6TnJZNWdHcjlJUU5XcHM2RUJiQUhwdjBJVUZqTFlwcklycFE1RzFEUVJ4T1JzbXBPTXpIZXZIZ3hxRlZkWS1uNF9tSjh1Rnh2YV9BZ0wxaW8yUlhhX3dpWDRWTk1JM2lfVTJ3S1h5aDRZZ2xRRVVfTXAzbXA?oc=5"
-  },
-  {
    "key": "344bf3b0c2",
    "eventId": "344bf3b0c2",
    "title": "Hardliners blame Pezeshkian's empty intelligence post for deadly blast near Tehran",
@@ -345,38 +403,6 @@
    "first": "2026-12-22T08:49:47Z",
    "updated": "2026-12-22T08:49:47Z",
    "url": "https://www.iranintl.com/en/202612218615"
-  },
-  {
-   "key": "96b3cdeb33",
-   "eventId": "96b3cdeb33",
-   "title": "One dead, 11 rescued after six-storey building partially collapses in Turkey",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR",
-    "AE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Hurriyet Daily News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T08:13:29Z",
-   "updated": "2026-12-22T08:41:12Z",
-   "url": "https://gulfnews.com/world/mena/one-dead-11-rescued-after-six-storey-building-partially-collapses-in-turkey-1.500792369"
   },
   {
    "key": "83154df96d",
@@ -543,8 +569,8 @@
     "YE",
     "AE",
     "IR",
-    "JO",
-    "KW"
+    "KW",
+    "BH"
    ],
    "severity": 4,
    "evidence": {
@@ -634,37 +660,6 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUU9EMWZjODFpcVpva1Z6QjdmbHgtVU8zVEpEaWJXenBKYzNWcFRYTFM0STJxUnhWMW5OaWhFcGdNb3pQN2lqQklWTmw2blhac3BzSHNBdmhOa0s0Rk5WN2toVURlZFp1dzROZU5JYmpEdllHRTlfaW91SXJnckZqRFpFRkt6UGo5NmI1dE1OaWRVN2JrTEVualZELTVVejRJQ1ZSNXJB?oc=5"
   },
   {
-   "key": "1b647a4c8c",
-   "eventId": "1b647a4c8c",
-   "title": "Iraq Tells US it's Territory Won't Be Used To Attack Others",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T08:14:48Z",
-   "updated": "2026-12-22T08:14:48Z",
-   "url": "https://www.kurdistan24.net/en/story/961938/iraq-tells-us-its-territory-wont-be-used-to-attack-others"
-  },
-  {
    "key": "09ffed5ed9",
    "eventId": "09ffed5ed9",
    "title": "Girl, woman among 11 Palestinians killed in Israeli attacks across Gaza",
@@ -694,37 +689,6 @@
    "first": "2026-12-22T07:43:00Z",
    "updated": "2026-12-22T08:14:47Z",
    "url": "https://english.pnn.ps/news/48427"
-  },
-  {
-   "key": "324b8208e6",
-   "eventId": "324b8208e6",
-   "title": "Syria Sentences Informant to 7 Years in Prison over Arrests of Refugees in Lebanon",
-   "theatre": "lebanon",
-   "tag": "Humanitarian",
-   "countries": [
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T08:10:16Z",
-   "updated": "2026-12-22T08:10:16Z",
-   "url": "https://english.aawsat.com/node/5355503"
   },
   {
    "key": "65a3001d22",
@@ -947,6 +911,37 @@
    "first": "2026-12-22T03:02:00Z",
    "updated": "2026-12-22T03:02:00Z",
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5a2uhwczf2o"
+  },
+  {
+   "key": "57f2251d39",
+   "eventId": "57f2251d39",
+   "title": "Sirens sound as Kuwait comes under Iranian attack",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T22:48:00Z",
+   "updated": "2026-12-22T00:20:07Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss"
   }
  ]
 }
