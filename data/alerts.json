@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-22T19:17:12Z",
+ "generated": "2026-12-22T19:26:48Z",
  "alerts": [
+  {
+   "key": "385dcac861",
+   "eventId": "8f4881db3f",
+   "title": "Coalition Air Forces Conduct Airstrikes on Houthi Supply Sites, Troop Concentrations in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Al Jazeera English"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:20:58Z",
+   "updated": "2026-12-22T19:24:49Z",
+   "url": "https://english.aawsat.com/node/5355467"
+  },
+  {
+   "key": "fa59ef1764",
+   "eventId": "fa59ef1764",
+   "title": "Miller Expects Successful Eisenkot-Trump Meeting",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T19:14:06Z",
+   "updated": "2026-12-22T19:14:06Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-22/miller-expects-successful-eisenkot-trump-meeting-video"
+  },
   {
    "key": "ac343a5271",
    "eventId": "ac343a5271",
@@ -212,38 +275,6 @@
    "first": "2026-12-22T18:54:06Z",
    "updated": "2026-12-22T18:54:06Z",
    "url": "https://www.kurdistan24.net/en/story/962105/trump-attacks-new-york-times-over-iran-and-venezuela"
-  },
-  {
-   "key": "39582eba08",
-   "eventId": "8f4881db3f",
-   "title": "Coalition Air Forces Conduct Airstrikes on Houthi Supply Sites, Troop Concentrations in Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Al Jazeera English"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:09:40Z",
-   "updated": "2026-12-22T18:53:35Z",
-   "url": "https://english.aawsat.com/node/5355467"
   },
   {
    "key": "0f5a8f8efd",
@@ -601,22 +632,23 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -645,7 +677,7 @@
      "BBC News",
      "Reuters"
     ],
-    "outlets": 4,
+    "outlets": 5,
     "origins": 1,
     "independentCount": 3,
     "label": "Confirmed by 3 newsrooms"
@@ -914,37 +946,6 @@
    "first": "2026-12-22T07:19:33Z",
    "updated": "2026-12-22T15:24:48Z",
    "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
-  },
-  {
-   "key": "cca1f7fa76",
-   "eventId": "cca1f7fa76",
-   "title": "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T15:23:40Z",
-   "updated": "2026-12-22T15:23:40Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
   }
  ]
 }
