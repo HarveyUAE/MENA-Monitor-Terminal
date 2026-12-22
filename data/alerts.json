@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:45:53Z",
+ "generated": "2026-12-22T00:00:44Z",
  "alerts": [
   {
    "key": "f0556d76bf",
@@ -47,20 +47,20 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
-     "Arab Times"
+     "Reuters"
     ],
-    "outlets": 4,
-    "origins": 0,
+    "outlets": 5,
+    "origins": 1,
     "speaker": "Kuwait's army",
-    "independentCount": 2,
+    "independentCount": 3,
     "label": "Attributed to Kuwait's army, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-21T21:48:00Z",
@@ -249,67 +249,6 @@
    "first": "2026-12-21T22:24:55Z",
    "updated": "2026-12-21T22:24:55Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-explode-hormuz-iran-says"
-  },
-  {
-   "key": "6061192afb",
-   "eventId": "f7bc3c56a6",
-   "title": "Exclusive-An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-21T21:46:32Z",
-   "updated": "2026-12-21T22:00:18Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-emirati-firm-trump-family-ties-wanted-venezuela-gold-mine-white-houses"
-  },
-  {
-   "key": "27a6e03c96",
-   "eventId": "27a6e03c96",
-   "title": "Molotov cocktail hurled at Israeli police as protesters block Jerusalem entrance",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T22:00:08Z",
-   "updated": "2026-12-21T22:00:08Z",
-   "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-22/ty-article/.premium/molotov-cocktail-hurled-at-israeli-police-as-protesters-block-jerusalem-entrance/000001a2-9a5f-d473-a5eb-fadfbd5a0000"
   },
   {
    "key": "6efae110ee",
@@ -930,6 +869,68 @@
    "first": "2026-12-21T11:50:30Z",
    "updated": "2026-12-21T11:50:30Z",
    "url": "https://english.aawsat.com/node/5355194"
+  },
+  {
+   "key": "372188cbf7",
+   "eventId": "372188cbf7",
+   "title": "Nyala Massacre: Sudanese Army Drones Kill 133 Civilians",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T11:42:37Z",
+   "updated": "2026-12-21T11:42:37Z",
+   "url": "https://yemenonline.info/middle-east/14923"
+  },
+  {
+   "key": "0d1dc242f0",
+   "eventId": "0d1dc242f0",
+   "title": "Attacks on Ships, Facilities Intensify in Mideast",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T11:30:56Z",
+   "updated": "2026-12-21T11:30:56Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video"
   }
  ]
 }
