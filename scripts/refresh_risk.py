@@ -32,6 +32,7 @@ LADDER = ("Open", "Conditional", "Restricted", "Closed")
 CHOKE_STATUS = ("open", "recovering", "disrupted", "restricted", "closed")
 SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_TEXT_INTERVAL = timedelta(days=7)
+SCENARIO_TEXT_RETRY = timedelta(hours=6)
 SIGN_STATUS = ("seen", "watch", "absent")
 ASSUMPTION_STATUS = ("holding", "strained", "broken")
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
@@ -481,17 +482,21 @@ def update_scenario_text(scen, reply, rows, now, model):
     planned = {}
     for case in scen["cases"]:
         new = cases.get(case["id"]) if isinstance(cases.get(case["id"]), dict) else {}
+        # A case's own framing (its threshold, probability and price ranges) may be restated.
         prior = {"title": "", "note": " ".join(str(case.get(k) or "") for k in ("narrative", "markets", "threshold"))
-                 + " " + json.dumps(case.get("impact") or {}, ensure_ascii=False)}
+                 + f" {case.get('prob')}% " + json.dumps(case.get("impact") or {}, ensure_ascii=False)
+                 + " " + json.dumps(scen.get("ranges") or {}, ensure_ascii=False)}
         basis = refs + [prior]
         narrative = tidy(new.get("narrative"), 320)
         posts = []
         for post in new.get("signposts") or []:
             row = lookup.get(post.get("ref")) if isinstance(post, dict) and type(post.get("ref")) is int else None
             text = tidy(post.get("text"), 200) if row else ""
-            if text and post.get("status") in SIGN_STATUS and levels.grounded(text, [row]):
+            if text and post.get("status") in SIGN_STATUS and levels.grounded(text, [row, prior]):
                 posts.append({"text": text, "status": post["status"], "url": row["url"]})
         if not (narrative and levels.grounded(narrative, basis) and len(posts) >= 2):
+            print(f"::notice::{case['id']}: narrative {'ok' if narrative and levels.grounded(narrative, basis) else 'missing or ungrounded'}, "
+                  f"{len(posts)} usable signposts of {len(new.get('signposts') or [])}")
             return False
         markets = tidy(new.get("markets"), 180)
         impact = {k: tidy(v, 180) for k, v in (new.get("impact") or {}).items()
@@ -550,13 +555,23 @@ def scenario_text(rows, buckets, models, now):
     for key, scen in out:
         if not isinstance(scen, dict) or not scen.get("cases"):
             continue
+        fresh = _parse_ts(scen.get("textAssessedAt"))
+        tried = _parse_ts(scen.get("textTriedAt"))
+        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL) or (tried and now - tried < SCENARIO_TEXT_RETRY):
+            continue
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
             continue
         text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=12000)
-        done += update_scenario_text(scen, extract_json(text), evidence, now, model)
-    if not done:
-        raise DraftError("No scenario set passed the text review")
+        try:
+            passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
+        except DraftError:
+            passed = False
+        done += passed
+        if not passed:
+            # Retried after SCENARIO_TEXT_RETRY rather than on every 15-minute cycle.
+            scen["textTriedAt"] = iso(now)
+            print(f"::warning::{key}: scenario text review rejected; keeping the prior text")
     return out
 
 
@@ -659,8 +674,11 @@ def refresh(data, models, now, holds):
     # A set still showing the pre-Gemini "where we are now" line is refreshed as soon as a review supplies one.
     shadow_path = data / "scenario-shadow.json"
     shadow = json.loads(shadow_path.read_text()) if shadow_path.exists() else {}
-    text_stamps = [_parse_ts(b.get("textAssessedAt")) for _, b in scen_rows if isinstance(b, dict)]
-    text_stamp = iso(min(text_stamps)) if text_stamps and None not in text_stamps else None
+    # Due when any set's analysis is a week old, except a set that failed within the last six hours.
+    text_due = [b for _, b in scen_rows if isinstance(b, dict)
+                and not (_parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
+                and not (_parse_ts(b.get("textTriedAt")) and now - _parse_ts(b["textTriedAt"]) < SCENARIO_TEXT_RETRY)]
+    text_stamp = None if text_due else iso(now)
     if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
            for key, body in scen_rows):
         scen_stamp = None
