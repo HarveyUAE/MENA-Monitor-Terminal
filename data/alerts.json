@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T01:45:44Z",
+ "generated": "2026-12-22T02:00:46Z",
  "alerts": [
   {
    "key": "450fffef8e",
@@ -93,7 +93,7 @@
     "independentCount": 4,
     "label": "Claim, not confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-22T00:00:00Z",
@@ -165,36 +165,6 @@
    "first": "2026-12-21T22:48:00Z",
    "updated": "2026-12-22T00:20:07Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss"
-  },
-  {
-   "key": "1b95ff95c8",
-   "eventId": "1b95ff95c8",
-   "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
-   "theatre": "opec",
-   "tag": "Energy",
-   "countries": [
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-21T23:45:50Z",
-   "updated": "2026-12-21T23:45:50Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/gold-holds-loss-as-rally-in-crude-oil-revives-inflation-risks"
   },
   {
    "key": "fc3d613b8a",
@@ -935,6 +905,34 @@
    "first": "2026-12-21T11:50:28Z",
    "updated": "2026-12-21T12:17:05Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
+  },
+  {
+   "key": "f1f9608f0d",
+   "eventId": "f1f9608f0d",
+   "title": "Two Vessels Struck, Set Ablaze in Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T11:50:30Z",
+   "updated": "2026-12-21T11:50:30Z",
+   "url": "https://english.aawsat.com/node/5355194"
   }
  ]
 }
