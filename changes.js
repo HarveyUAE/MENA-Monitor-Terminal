@@ -590,7 +590,7 @@
       if (!items.length) {
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
-        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf briefing.</p>'}${preview.length < items.length
+        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf headlines.</p>'}${preview.length < items.length
           ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";

@@ -23,6 +23,43 @@
     const slOpen = new Set();
     const wireRegions = $("wireRegions"), feed = $("feed");
 
+    // Jump within the current results without changing filters or adding a history entry.
+    const sections = document.createElement("nav");
+    sections.className = "news-sections";
+    sections.setAttribute("aria-label", "Storylines in this view");
+    sections.hidden = true;
+    wireRegions.before(sections);
+    function showSections() {
+      const heads = [...feed.querySelectorAll(":scope > .sl-head")];
+      sections.hidden = heads.length < 2;
+      const choices = heads.map((head, index) => ({
+        index, name: esc(head.querySelector("h3").textContent),
+        count: head.querySelector(".mute:not(.sl-unread)")?.textContent || lastModel.leadRows.length,
+      }));
+      const html = sections.hidden ? "" : `<h3>Storylines</h3>
+        ${choices.map(c => `<button type="button" data-section="${c.index}"><span>${c.name}</span><b>${c.count}</b></button>`).join("")}
+        <select aria-label="Jump to storyline"><option value="">Jump</option>
+        ${choices.map(c => `<option value="${c.index}">${c.name} (${c.count})</option>`).join("")}</select>`;
+      if (sections.dataset.items !== html) {
+        sections.innerHTML = html;
+        sections.dataset.items = html;
+      }
+    }
+    function jump(index) {
+      const heading = feed.querySelectorAll(":scope > .sl-head")[index];
+      if (!heading) return;
+      heading.nextElementSibling?.querySelector(".sc-title")?.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: narrowQuery() ? "start" : "center" });
+    }
+    sections.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (button) jump(button.dataset.section);
+    });
+    sections.addEventListener("change", event => {
+      if (event.target.value) jump(event.target.value);
+      event.target.value = "";
+    });
+
     /* ---------- URL ---------- */
     const hash = () => NS.serialiseNewsRoute(state, { mode: routeMode });
     const onNews = () => env.curView() === "wires";
@@ -332,8 +369,6 @@
           + withDivider(rows.map(c => [c, card(c, "row")])) + (rest > 0 ? `<li class="sl-more"><button type="button" class="btn sm" data-sl-more="${esc(g.storyline.id)}">Show ${rest} more in ${esc(g.storyline.name)}</button></li>` : "");
       };
       const lead = leadRows.length ? `<li class="sl-head"><h3>Top developments</h3><span class="mute sl-unread" data-sl-unread="lead">${unreadNote(leadRows)}</span></li>${leadRows.map(c => card(c, "lead")).join("")}` : "";
-      // Keep the five stories as direct feed children for keyboard navigation and Back.
-      feed.classList.toggle("front-page", leadRows.length === 5);
       const publicRow = model.withPublicRow ? '<li id="newsPublic" hidden></li>' : "";
       let body;
       if (groups) body = lead + groups.map(slBody).join("") + publicRow;
@@ -348,14 +383,17 @@
           return pre + card(c, "wire");
         }).join("") + moreRow;
       } else body = withDivider(shown.map(c => [c, card(c, "row")])) + moreRow;
-      const opened = reset ? new Set() : new Set([...feed.querySelectorAll("details[open]")].map(d => d.closest("li")?.dataset.newsKey));
+      // Incident comparisons and related stories expand independently, including after a repaint.
+      const expansion = d => d.closest("li")?.dataset.newsKey + "|" + d.className;
+      const opened = reset ? new Set() : new Set([...feed.querySelectorAll("details[open]")].map(expansion));
       /* Signal's hidden stories are counted at the foot of the list, so the filter never hides material silently. */
       const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length
         ? `<li class="sc-hidden-note"><span>Signal hides ${model.hiddenBySignal} lower-severity ${model.hiddenBySignal === 1 ? "story" : "stories"}.</span> <button type="button" class="btn sm" data-empty-act="triage-all">Show them</button></li>` : "";
       const emptyRow = `<li class="empty"><span>${esc(model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
       terminalFlow.updateList(feed, cl.length ? body + hiddenNote : emptyRow, { reset, scrollReset: reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
-      for (const d of feed.querySelectorAll("details")) d.open = opened.has(d.closest("li")?.dataset.newsKey);
+      for (const d of feed.querySelectorAll("details")) d.open = opened.has(expansion(d));
+      showSections();
       semantics(cl.length > shown.length || !!feed.querySelector(".sl-more"));
       refreshUnread();
     }

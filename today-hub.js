@@ -777,7 +777,7 @@
     // In-place Story Reader intercept on Today links (preserving href for middle-click/new tab/SEO).
     document.addEventListener("click", e => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const a = e.target.closest('.view[data-view="overview"] a.g60-t, .view[data-view="overview"] #todayLead h3 a, .view[data-view="overview"] .chg-title, .view[data-view="overview"] a.dd-story-link');
+      const a = e.target.closest('.view[data-view="overview"] a:is([href^="#event/"],[href^="#wires/story/"])');
       if (!a) return;
       const href = a.getAttribute("href") || "";
       if (!/^#(?:event\/|wires\/story\/)/.test(href)) return;

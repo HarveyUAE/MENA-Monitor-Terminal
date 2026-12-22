@@ -25,6 +25,12 @@ try {
     await page.goto(new URL("#overview",base).href);
     const brief = page.locator("#todayEditorial");
     await brief.getByRole("heading",{name:"60-second briefing"}).waitFor();
+    const order = await page.locator("#todayFirst, .pulse-grid, #todayEditorial, #todayStrip").evaluateAll(
+      panels => panels.map(panel => panel.id || "markets-and-scenarios")
+    );
+    assert.deepEqual(order, ["todayFirst", "markets-and-scenarios", "todayEditorial", "todayStrip"]);
+    await page.locator("#jumpBrief").click();
+    assert.ok(await brief.evaluate(el => el === document.activeElement && el.getBoundingClientRect().top < innerHeight));
     assert.deepEqual(await brief.locator(".today-editorial-grid h3").allTextContents(),
       ["What changed","Desk assessment","Watch next"]);
     const assessment = brief.getByRole("link",{name:"A dated policy assessment."});

@@ -179,3 +179,70 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
   display:block; margin:3px 0 0; font:500 12px/1.3 var(--font-reading);
   color:#c2d4d3; letter-spacing:normal; overflow-wrap:anywhere;
 }
+
+/* Give the live feed, map and change log first priority. */
+html.term #mainc [data-view="overview"] {
+  --desk-gap: 8px;
+  --radius: 5px;
+  gap: var(--desk-gap);
+}
+html.term #mainc .today-head { margin: 0; padding: 0; gap: 4px 12px; }
+html.term #mainc .today-head h1 { font: 650 19px/1.25 var(--font-reading); }
+html.term #mainc .today-head #todayDate { color:var(--mute); font-size:13px; }
+html.term #mainc .today-head .today-cta { flex-wrap:wrap; }
+html.term #mainc .today-head .today-cta .btn { min-height:30px; }
+html.term #mainc [data-view="overview"] :is(.quote-row,.pulse-grid,#todayEditorial) { margin:0; }
+html.term #mainc #todayEditorial {
+  scroll-margin-top: calc(var(--terminal-height, 56px) + 10px);
+  border-radius:var(--radius);
+}
+html.term #mainc #todayEditorial .today-editorial-grid li:first-child {
+  font-size:clamp(18px,1.45vw,24px);
+}
+html.term #mainc #todayFirst > .card,
+html.term #mainc #todayFirst .today-map .watch-map,
+html.term #mainc .pulse-grid > .card { border-radius:var(--radius); }
+html.term #mainc #todayFirst :is(.today-section-head,.map-bar) {
+  background:var(--panel2);
+  border-bottom:1px solid var(--line);
+}
+html.term #mainc #todayFirst :is(#g60Title,#todayChangesTitle,.map-bar h2) {
+  font:600 15px/1.3 var(--font-reading);
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+html.term #mainc #todayFirst .panel-symbol { color:var(--data); }
+html.term #mainc #todayFirst #g60List { padding:0 12px; }
+html.term #mainc #todayFirst #g60List .g60-dev {
+  padding:7px 0; gap:3px; border-inline-start:0;
+}
+html.term #mainc #todayFirst .g60-k {
+  color:var(--data); min-height:24px; align-items:center;
+}
+html.term #mainc #todayFirst .g60-dev .g60-pin { top:5px; right:0; min-block-size:25px; }
+html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
+  font:650 clamp(18px,1.35vw,22px)/1.2 var(--ed-serif); color:var(--ink);
+}
+#mainc #todayFirst .g60-head a::after { content:" ›"; color:var(--data); }
+#mainc #todayFirst .g60-risk { display:flex; flex-wrap:wrap; gap:2px 10px; align-items:center; }
+#mainc #todayFirst .g60-risk:empty { display:none; }
+html.term #mainc #todayFirst .g60-dev .g60-theatre { min-height:20px; color:var(--mute); }
+html.term #mainc #todayFirst .g60-dev .event-severity {
+  color:var(--ed-gold); padding:0; border:0; background:none;
+}
+@media(min-width:1100px) {
+  html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
+    grid-template-columns:minmax(310px,1fr) minmax(410px,1.48fr) minmax(320px,1fr);
+    grid-template-rows:clamp(400px,51vh,510px);
+  }
+  html.term[data-density="compact"] #mainc #todayFirst #gulf60 { overflow:hidden; }
+  html.term[data-density="compact"] #mainc #todayFirst #g60List { overflow:auto; }
+  html.term #mainc #todayFirst .today-changes-lead { max-height:none; }
+}
+@media(max-width:760px) {
+  html.term #mainc .today-head { gap:2px; }
+  html.term #mainc .today-head .today-cta { gap:5px; }
+  html.term #mainc #todayFirst .g60-k { min-height:32px; }
+  html.term #mainc #todayFirst .g60-dev .g60-pin { min-block-size:32px; }
+}
+html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:9px; }

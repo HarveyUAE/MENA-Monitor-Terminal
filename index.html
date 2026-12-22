@@ -606,15 +606,18 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news-nav.css?v=69a5c835">
 <link rel="stylesheet" href="story.css?v=748815ad">
 <link rel="stylesheet" href="markets.css?v=4e785f60">
-<link rel="stylesheet" href="workspace.css?v=74e9ee3c">
+<link rel="stylesheet" href="workspace.css?v=47569e87">
 <link rel="stylesheet" href="news.css?v=af1827fb">
 <link rel="stylesheet" href="today-dense.css?v=5cb06311">
 <link rel="stylesheet" href="today-hub.css?v=1831795d">
 <link rel="stylesheet" href="edition.css?v=55582ffb">
-<link rel="stylesheet" href="edition-today.css?v=252a1092">
+<link rel="stylesheet" href="edition-today.css?v=a1e88935">
 <link rel="stylesheet" href="edition-news.css?v=bb1c4ebf">
 <link rel="stylesheet" href="edition-analysis.css?v=6e8fc206">
 <link rel="stylesheet" href="navigation-refine.css?v=3dff65b9">
+<link rel="stylesheet" href="pulse.css?v=e374a3c7">
+<link rel="stylesheet" href="redesign-news.css?v=c2219a81">
+<link rel="stylesheet" href="redesign-reader.css?v=4cfda3fb">
 </head>
 <body>
 
@@ -671,9 +674,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a>
       <a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
     <a href="#method/freshness" id="todaySanctionsWarning" hidden>Sanctions feed delayed</a>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" id="jumpBrief" type="button" aria-controls="todayEditorial">60-sec brief ↓</button><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
-  <section class="card today-editorial" id="todayEditorial" aria-label="60-second briefing"></section>
   <div class="quote-row">
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
   <button type="button" id="nextQuotes" aria-label="Show next market indicators" aria-controls="regionalTape" hidden>›</button>
@@ -682,7 +684,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <!-- Band 2: Immediate Situation Triage (Briefing · Live Map · Changes/OSINT Rail) -->
   <div class="today-first" id="todayFirst">
     <section class="card today-g60" id="gulf60" aria-labelledby="g60Title">
-      <div class="today-section-head"><h2 id="g60Title"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M3 4h14v16H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M7 9h6M7 13h6M7 17h3"/></svg>Gulf briefing</h2><a class="more" href="#wires?triage=all">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
+      <div class="today-section-head"><h2 id="g60Title"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M3 4h14v16H5a2 2 0 0 1-2-2z M17 9h4v9a2 2 0 0 1-2 2h-2 M7 9h6M7 13h6M7 17h3"/></svg>Gulf headlines</h2><a class="more" href="#wires?triage=all">All news →</a><span class="g60-asof" id="g60AsOf"></span></div>
       <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
       <p class="desk-caption"><span id="gulfCount"></span>Severity 3–5 · Last 36 hours</p>
       <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
@@ -722,6 +724,29 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <script>try{var d=innerWidth>760,h=+localStorage.getItem("menaChgH."+(d?"d":"m"))||(localStorage.getItem("menaSeen.v1")?(d?240:220):0);if(h)document.getElementById("todayChanges").style.minBlockSize=Math.min(Math.max(h,64),480)+"px"}catch(e){}</script>
     </section>
   </div>
+
+  <div class="today-split pulse-grid">
+    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
+      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
+        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf &amp; Egypt</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">All markets →</a></div>
+      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
+      <div id="todayBenchmarks" class="scroll" hidden>
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
+        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
+      </div>
+    </section>
+    <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
+      <div class="today-section-head"><h2 id="todayScenTitle">Scenario outlook</h2><a class="more" href="#scenarios">All scenarios →</a></div>
+      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+      <nav class="pulse-analysis" aria-label="Related analysis">
+        <a href="#scorecards">Country risk</a>
+        <a href="#exposure">Sector exposure</a>
+        <a href="#reports">Research archive</a>
+      </nav>
+    </section>
+  </div>
+
+  <section class="card today-editorial" id="todayEditorial" tabindex="-1" aria-label="60-second briefing"></section>
 
   <!-- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Studio -->
   <section class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
@@ -777,16 +802,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="hub-be-wrap" id="todayBreakevensBody"><p class="mute">Loading fiscal breakevens…</p></div>
     </section>
 
-    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
-      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
-        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf markets</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">Markets</a></div>
-      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
-      <div id="todayBenchmarks" class="scroll" hidden>
-        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
-        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
-      </div>
-    </section>
-
     <section class="card desk-panel watch-tv today-tv" id="watchBroadcastCard" aria-labelledby="watchBroadcastTitle">
       <div class="ch"><h2 id="watchBroadcastTitle">Al Jazeera English</h2><a class="more" href="#tv">TV wall</a></div>
       <div class="watch-tv-stage">
@@ -805,9 +820,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
   <!-- Band 6: Forward Outlook, 20-Country Risk Scorecard, Calendar & Roundup -->
   <div class="today-split">
-    <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
-      <div class="today-section-head"><h2 id="todayScenTitle">Scenarios</h2><span>Next three months</span><a class="more" href="#scenarios">All scenarios</a></div>
-      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+    <section class="card pulse-impact" aria-labelledby="impactTitle">
+      <div class="today-section-head"><h2 id="impactTitle">Scenario impacts</h2><a class="more" href="#scenarios">Full analysis →</a></div>
       <div class="hub-scen-controls" id="todayScenControls"></div>
       <div class="hub-scen-indicators" id="todayScenIndicators"></div>
       <details class="today-impact" id="todayImpact" open><summary class="bt-h">Impact by scenario</summary><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></details>
@@ -1501,7 +1515,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="taxonomy.js?v=9e4c2f18"></script>
 <script src="terminal-flow.js?v=337920f0"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
-<script src="changes.js?v=598f3f89" defer onerror="this.remove()"></script>
+<script src="changes.js?v=d5cfcbbc" defer onerror="this.remove()"></script>
 <script src="events.js?v=968fb5ea" defer onerror="this.remove()"></script>
 <script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=2f1746b9" defer onerror="this.remove()"></script>
@@ -1521,9 +1535,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-triage.js?v=1d34723f"></script>
 <script src="news-state.js?v=5d5884d4"></script>
 <script src="news-coverage.js?v=6ac94c92"></script>
-<script src="news-view.js?v=700cd1da"></script>
-<script src="story-reader.js?v=1febfd19"></script>
-<script src="briefings.js?v=b1f11b46"></script>
+<script src="news-view.js?v=c0107948"></script>
+<script src="story-reader.js?v=11fa1c58"></script>
+<script src="briefings.js?v=18cd8b72"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1537,8 +1551,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=0d598c15"></script>
 <script src="map-data.js?v=5156977e"></script>
 <script src="map.js?v=4264b20c"></script>
-<script src="today-hub.js?v=a306ba71"></script>
-<script src="start-view.js?v=a0463573" defer onerror="this.remove()"></script>
+<script src="today-hub.js?v=ce7f7d2b"></script>
+<script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
 <script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
 
@@ -2752,7 +2766,7 @@ function equityQuote(row){
   const change=point=>last&&point?(last[1]/point[1]-1)*100:null;
   return {row,last,prev,base,daily:change(prev),move:change(base)};
 }
-const equityChange=v=>v==null?'<span class="mute">—</span>':`<span class="t-data ${v<0?"pct-neg":"pct-pos"}">${v>0?"+":""}${v.toFixed(2)}%</span>`;
+const equityChange=(v,precision=2)=>v==null?'<span class="mute">—</span>':`<span class="t-data ${v<0?"pct-neg":"pct-pos"}">${v>0?"+":""}${v.toFixed(precision)}%</span>`;
 function equitySeries(input){
   const {row,last,prev,base}=equityQuote(input);
   const history=arr(row.spark).filter(([date])=>date<row.date&&!(row.country==="KW"&&date==="2026-02-26"));
@@ -2845,11 +2859,14 @@ function renderTodayIndices(){
     :quotes.filter(q=>q.last);
   const newest=rows.map(r=>r.last[0]).sort().at(-1);
   const fresh=rows.filter(r=>missedSessions(r.row.id,r.last[0],newest)<=1);
+  // All bars share a zero and a scale. Never infer a move from incomplete closes.
+  const scale=Math.max(0.01,...fresh.map(q=>Math.abs(q.daily||0)));
+  const bar=v=>Number.isFinite(v)?`<i class="pulse-bar" aria-hidden="true" style="--move:${50*Math.abs(v)/scale}%" data-side="${v<0?"loss":"gain"}"></i>`:"";
   $("todayMktNote").textContent=legacy?"Unverified levels":newest?`Latest close ${day(newest)}`:"Latest close";
   const short={"DFM General Index":"DFM","FTSE ADX General (FADGI)":"ADX","QE Index":"Qatar","Boursa Kuwait Premier Market Index":"Kuwait Premier","Boursa Kuwait All-Share Index":"Kuwait All-Share","Bahrain All Share Index":"Bahrain"};
-  box.innerHTML=`<caption class="watch-sr">Gulf and Egypt equity indices: ${legacy?"unverified levels":"latest close and change on the previous close"}</caption><thead><tr><th scope="col">Index</th><th scope="col" class="num">${legacy?"Level":"Close"}</th><th scope="col" class="num">Day</th><th scope="col" class="num">Date</th></tr></thead><tbody>`+
+  box.innerHTML=`<caption class="watch-sr">Gulf and Egypt equity indices: ${legacy?"unverified levels":"latest close and change on the previous close"}</caption><thead><tr><th scope="col">Index</th><th scope="col" class="num">${legacy?"Level":"Close"}</th><th scope="col" class="num">1D %</th><th scope="col" class="num">Date</th></tr></thead><tbody>`+
     (fresh.length?fresh.map(({row,last,prev,daily})=>{
-      return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)} · ${esc(row.closeSource||"Source unavailable")}">${esc(short[row.name]||row.name)}</button></th><td class="num">${num(last[1])}</td><td class="num" title="${esc(prev?`vs ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable")}">${equityChange(daily)}</td><td class="num">${esc(day(last[0]))}</td></tr>`;
+      return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)} · ${esc(row.closeSource||"Source unavailable")}">${esc(short[row.name]||row.name)}</button></th><td class="num">${num(last[1])}</td><td class="num" title="${esc(prev?`vs ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable")}">${bar(daily)}${equityChange(daily,Math.abs(daily)<0.005&&daily?3:2)}</td><td class="num">${esc(day(last[0]))}</td></tr>`;
     }).join(""):'<tr><td class="empty" colspan="4">Index closes are not available.</td></tr>')+"</tbody>";
 }
 function renderMarkets(){
@@ -4652,6 +4669,11 @@ $("tsLights").addEventListener("click",event=>{
   if(button)selectDive(button.dataset.dive);
 });
 divePick.addEventListener("change",()=>selectDive(divePick.value));
+$("jumpBrief").addEventListener("click",()=>{
+  const brief=$("todayEditorial");
+  brief.scrollIntoView({block:"start"});
+  brief.focus({preventScroll:true});
+});
 $("openDives").addEventListener("click",()=>{
   if(document.documentElement.dataset.focus){
     delete document.documentElement.dataset.focus;
@@ -4784,9 +4806,10 @@ function renderGulf60(){
       return `<div><a href="${esc(source.coverageHref(other))}">${esc(other.title)}</a><small>${esc(outlet)} · ${esc(fmtAgo(other.last))} · ${esc(other.evidence?.label||"Verification unavailable")}</small></div>`;
     }).join("")}</details>`:"";
     return `<li class="g60-dev${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
-      <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.last)}<span style="display:flex;align-items:center;flex:1 0 100%;gap:2px 10px;flex-wrap:wrap">${eventRisk}${theatreRisk}</span></div>
+      <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.last)}</div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):esc(source.leadReport(row)?.source||"Source unavailable")}</div>
+      <div class="g60-risk">${eventRisk}${theatreRisk}</div>
       ${nextCheck(row,shownLinks)}${alternatives}
       ${implication?`<details class="gulf-update"><summary>Source update</summary>${implication}</details>`:""}${pin}
     </li>`;
@@ -5051,8 +5074,8 @@ function scMiniAll(){const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b
   /* The lead scenario is the most likely case of the first set; its raise and lower conditions say what would change the assessment. */
   const lead=n===0?cs.reduce((a,c)=>(Number(c.prob)||0)>(Number(a?.prob)||0)?c:a,null):null;
   const clip2=a=>arr(a).slice(0,2).map(x=>esc(x)).join("; ");
-  const change=lead&&(arr(lead.raise).length||arr(lead.lower).length)?`<div class="scm-change"><b>What would change this assessment</b> (${esc(lead.name)})<ul>${arr(lead.raise).length?`<li>More likely if: ${clip2(lead.raise)}</li>`:""}${arr(lead.lower).length?`<li>Less likely if: ${clip2(lead.lower)}</li>`:""}</ul></div>`:"";
-  return `<div class="scm"><a class="scmh" href="#scenarios?set=${encodeURIComponent(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a><p class="assessment-date">Automated judgment · ${esc(MenaProv.assessment("scenarios",s.asOf))} ${scenarioCondition(s)}</p><div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${bandChip(bandMove(s.history,c.id,c.prob))} <span class="wep pp-word">${wep(c.prob)}</span> <span class="pp-pct" title="Model estimate">${esc(c.prob)}%</span></b></div>`).join("")}</div>${change}</div>`})}).join("");scenSel=S0;return out}
+  const change=lead&&(arr(lead.raise).length||arr(lead.lower).length)?`<details class="scm-change"><summary>What would change this assessment</summary><b>${esc(lead.name)}</b><ul>${arr(lead.raise).length?`<li>More likely if: ${clip2(lead.raise)}</li>`:""}${arr(lead.lower).length?`<li>Less likely if: ${clip2(lead.lower)}</li>`:""}</ul></details>`:"";
+  return `<div class="scm"><a class="scmh" href="#scenarios?set=${encodeURIComponent(id)}">${esc(SCSHORT[id]||s.title)} <span class="mute">· ${esc(s.horizon||"")}</span></a><p class="assessment-date">Automated judgment · ${esc(MenaProv.assessment("scenarios",s.asOf))}</p><div class="pbar">${pbar()}</div><div class="plegend">${cs.map(c=>`<div><i style="background:${caseC(c)}"></i><span>${esc(c.name)} ${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</span><b>${bandChip(bandMove(s.history,c.id,c.prob))} <span class="wep pp-word">${wep(c.prob)}</span> <span class="pp-pct" title="Model estimate">${esc(c.prob)}%</span></b></div>`).join("")}</div>${change}${scenarioCondition(s)?`<p class="pulse-condition">${scenarioCondition(s)}</p>`:""}</div>`})}).join("");scenSel=S0;return out}
 const GITHUB_FEED="https://raw.githubusercontent.com/HarveyUAE/MENA-Monitor-Terminal/main/data/feed.json";
 // Apply the collector's editorial policy to retained snapshots and browser fallback rows.
 const FINANCIAL_SUPERVISOR = /\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b/i;

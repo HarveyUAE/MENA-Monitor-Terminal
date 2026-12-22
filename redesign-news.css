@@ -1,0 +1,147 @@
+/* Storyline navigation is separate from the theatre filters. */
+.news-sections:not([hidden]) {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 8px;
+}
+.news-sections h3 {
+  margin: 0 6px 4px;
+  color: var(--en-muted);
+  font: 600 14px/1.4 var(--font-reading);
+}
+.news-sections button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 5px 6px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: 500 14px/1.25 var(--font-reading);
+  color: var(--en-ink);
+  cursor: pointer;
+}
+.news-sections button b {
+  color: var(--data);
+  font: 400 14px/1.25 var(--font-data);
+}
+.news-sections button:is(:hover,:focus-visible) {
+  color: var(--data);
+  background: var(--panel2);
+}
+.news-sections select { display: none }
+html.term [data-view=wires] #feed .sl-head {
+  scroll-margin-top: calc(var(--terminal-height) + 8px);
+  background: var(--panel2);
+  padding: 6px 12px;
+  gap: 9px;
+}
+html.term [data-view=wires] #feed .sl-head h3 {
+  font: 600 15px/1.25 var(--font-reading);
+  color: var(--en-gold);
+}
+html.term #feed .sc .sc-act { opacity: 1 }
+html.term [data-view=wires] #feed .sc a.sc-read:not(.btn):not(.more) {
+  text-decoration: none;
+  color: var(--data);
+  font-weight: 600;
+}
+html.term [data-view=wires] #feed .sc a.sc-read::after { content: " →"; margin-left: 4px }
+html.term #feed .sc .related-reports {
+  border-inline-start: 2px solid var(--data);
+  background: var(--en-ground);
+  padding-inline: 10px;
+  margin-block: 3px;
+}
+html.term #feed .related-reports summary {
+  cursor: pointer;
+  min-height: 26px;
+  color: var(--data);
+  font: 500 14px/26px var(--font-reading);
+}
+html.term #feed .related-reports > div {
+  display: grid;
+  gap: 2px;
+  padding-block: 7px;
+  border-top: 1px solid var(--line);
+}
+html.term #feed .related-reports small { color: var(--mute); font-size: 14px }
+html.term #feed .related-reports > div a { color: var(--ink); font-weight: 600 }
+html.term #feed .related-reports > div a:hover { color: var(--data) }
+@media(min-width:761px) {
+  html.term [data-view=wires] #feed .sc:not(.sc-wire) {
+    padding: 5px 14px;
+    align-items: start;
+  }
+  html.term [data-view=wires] #feed .sc .sc-side {
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--line);
+  }
+  html.term [data-view=wires] #feed .sc.sc-lead {
+    padding-inline-start: 48px;
+    background: color-mix(in srgb, var(--data) 3%, var(--panel));
+  }
+  html.term [data-view=wires] #feed .sc-lead::before {
+    display: block;
+    content: "0" attr(aria-posinset);
+    inset: 8px auto auto 12px;
+    width: auto;
+    background: none;
+    color: var(--en-gold);
+    font: 500 15px/1.3 var(--font-data);
+  }
+  html.term [data-view=wires] #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
+    font: 600 21px/1.14 var(--en-serif);
+    letter-spacing: -.015em;
+  }
+  html.term [data-view=wires] #feed .sc .sc-chips {
+    max-height: 24px;
+    overflow: hidden;
+    flex: 1 1 8rem;
+  }
+  html.term #feed .sc .sc-act-btn { padding-inline: 5px }
+  html.term #feed .sc .sc-save { font-size: 18px }
+  html.term #feed .sc .sc-sum { -webkit-line-clamp: 1 }
+  html.term #feed .sc:is(:hover,:focus-within,[aria-current=true]) {
+    background: color-mix(in srgb, var(--data) 8%, var(--panel));
+  }
+}
+@media(min-width:761px) and (hover:hover) {
+  html.term #feed .sc:not(:hover,:focus-within,[aria-current=true]) .sc-act-btn:not(.sc-read) { opacity: 0 }
+  html.term #feed .sc-act .sc-read { order: 1 }
+  html.term #feed .sc-act .sc-save { order: 2 }
+}
+@media(max-width:1100px) {
+  .news-sections:not([hidden]) { padding: 4px; border: 0; order: 2 }
+  .news-sections :is(h3,button) { display: none }
+  .news-sections select {
+    display: block;
+    width: 78px;
+    padding-inline: 7px;
+    min-height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 500 14px var(--font-reading);
+    background: var(--panel);
+    color: var(--data);
+  }
+  html.term [data-view=wires] #feed .sl-head { scroll-margin-top: calc(var(--terminal-height) + 46px) }
+}
+@media(max-width:760px) {
+  html.term #newsPulse .pulse-title { font-size: 0 }
+  html.term #newsPulse .pulse-title::before { content: "Coverage"; font-size: 14px }
+  html.term [data-view=wires] #feed .sc { padding: 6px 10px 5px 12px; row-gap: 2px }
+  html.term [data-view=wires] #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font-size: 18px }
+  html.term [data-view=wires] #feed .sc .related-reports { order: 7 }
+}
+@media(max-width:360px) {
+  html.term [data-view=wires] #nTriage .btn,
+  html.term [data-view=wires] .news-bar #summarizePanel { padding-inline: 5px; min-width: 0 }
+  html.term [data-view=wires] .news-bar #nMore { justify-self: end }
+  html.term [data-view=wires] #feed .sc .sc-chips .sc-chip {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 24px;
+  }
+}
