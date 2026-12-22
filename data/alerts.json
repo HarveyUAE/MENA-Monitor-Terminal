@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-22T08:00:47Z",
+ "generated": "2026-12-22T08:15:45Z",
  "alerts": [
+  {
+   "key": "324b8208e6",
+   "eventId": "324b8208e6",
+   "title": "Syria Sentences Informant to 7 Years in Prison over Arrests of Refugees in Lebanon",
+   "theatre": "lebanon",
+   "tag": "Humanitarian",
+   "countries": [
+    "LB",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T08:10:16Z",
+   "updated": "2026-12-22T08:10:16Z",
+   "url": "https://english.aawsat.com/node/5355503"
+  },
+  {
+   "key": "dc44a980e9",
+   "eventId": "d9adc44c58",
+   "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "PK",
+    "AE",
+    "BH"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "Al-Monitor"
+    ],
+    "outlets": 11,
+    "origins": 0,
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T08:24:09Z",
+   "updated": "2026-12-22T08:09:17Z",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes"
+  },
   {
    "key": "967aa6455f",
    "eventId": "967aa6455f",
@@ -92,8 +159,8 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-22T07:53:39Z",
-   "updated": "2026-12-22T07:53:39Z",
+   "first": "2026-12-22T07:55:05Z",
+   "updated": "2026-12-22T07:55:05Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTnk4SmtEZkJaSkwwQ1NmbV9fcWZ4cUUwbW1iMEtyV1hwNTg4QTZpRnVwYUxrVjVaTldxajFFRHZYTUdscS16NjN5TDlXd2lGaU1FMVJxQUducTY1RzhxNlNGTGZVb3c4NU1RZHlNN1hEbjA2ZnEyVU9oTk1jTmJ4VXJjdGhDUlVJcmJNNzdFNzZGVHUzNDdEMVRBNmRxdEpBQ1R3R09RZmJCYkxESXhUUUNzMWR6Mm8?oc=5"
   },
   {
@@ -131,15 +198,15 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-22/us-clears-12-billion-sale-of-missile-warning-systems-to-saudis"
   },
   {
-   "key": "2cc23926fc",
-   "eventId": "2cc23926fc",
+   "key": "8ad4c65158",
+   "eventId": "8ad4c65158",
    "title": "Iran's security chief promises revenge for 'hasty assassinations'",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
+    "IR",
     "AE",
-    "IQ",
-    "IR"
+    "IQ"
    ],
    "severity": 5,
    "evidence": {
@@ -150,17 +217,17 @@
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 1,
     "independentCount": 1,
-    "label": "Single source"
+    "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "breaking",
+   "phase": "developing",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-22T07:46:29Z",
+   "first": "2026-12-22T07:13:43Z",
    "updated": "2026-12-22T07:46:29Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVNSeXJXMWdsTjN0TzFoZnR5Mm03b2txME8tc05RLVhia1BSMEF5ZlNuZVZoMC10WndCeHFaZjZvQnJ2OHZZRmRsdUhxN3ZmNTlCelo4RDhCWDI3T3JqNkhOc2xNTU5BV1BqeVIzZkI3dUVzVFd5MHp4M1pJRTdla0hBV0w4S1NIODJvNGhsdGVpcWhrREg3eGtQVzZud01QOEpWd0E1NWhhazNLT3RtSjln?oc=5"
   },
   {
    "key": "ef35bfefc3",
@@ -281,6 +348,34 @@
    "first": "2026-12-22T07:36:14Z",
    "updated": "2026-12-22T07:36:14Z",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5"
+  },
+  {
+   "key": "b24a753a93",
+   "eventId": "b24a753a93",
+   "title": "Oil prices little changed as rising supply in Middle East offsets shipping risks",
+   "theatre": "opec",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T07:34:14Z",
+   "updated": "2026-12-22T07:34:14Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
   },
   {
    "key": "65a3001d22",
@@ -632,42 +727,6 @@
    "url": "https://www.aa.com.tr/en/middle-east/yemen-s-children-paying-highest-price-of-military-escalation-unicef/4166740"
   },
   {
-   "key": "dc44a980e9",
-   "eventId": "d9adc44c58",
-   "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "IR",
-    "BH",
-    "EG"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Al-Monitor"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "independentCount": 9,
-    "label": "Confirmed by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T08:24:09Z",
-   "updated": "2026-12-22T06:29:57Z",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes"
-  },
-  {
    "key": "445009d408",
    "eventId": "445009d408",
    "title": "Jordan’s foreign minister, Nepali counterpart discuss Israeli strike on UN position in southern Syria",
@@ -728,39 +787,6 @@
    "first": "2026-12-22T06:20:58Z",
    "updated": "2026-12-22T06:20:58Z",
    "url": "https://english.aawsat.com/node/5355467"
-  },
-  {
-   "key": "df578388d3",
-   "eventId": "df578388d3",
-   "title": "US/Israel-Iran peace deal possible? What UAE residents need to know today (Dec. 22)",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T06:12:57Z",
-   "updated": "2026-12-22T06:12:57Z",
-   "url": "https://gulfnews.com/world/mena/usisrael-iran-peace-deal-possible-latest-updates-for-uae-residents-today-dec-22-1.500792239"
   },
   {
    "key": "16e785223d",
@@ -919,36 +945,6 @@
    "first": "2026-12-21T22:48:00Z",
    "updated": "2026-12-22T00:20:07Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss"
-  },
-  {
-   "key": "6bb10426f0",
-   "eventId": "6bb10426f0",
-   "title": "Two tankers explode in Hormuz, Iran says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T22:24:55Z",
-   "updated": "2026-12-21T22:24:55Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-explode-hormuz-iran-says"
   }
  ]
 }
