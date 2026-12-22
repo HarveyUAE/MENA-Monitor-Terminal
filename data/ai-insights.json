@@ -1,53 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-22T02:24:53Z",
- "expiresAt": "2026-12-22T05:24:53Z",
+ "generatedAt": "2026-12-22T08:47:19Z",
+ "expiresAt": "2026-12-22T11:47:19Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Iranian Strike Claims on Kuwait Base Elevate Regional Defense Alert",
+   "headline": "Kuwait Base Strike Elevates Regional Security Concerns",
    "what": {
-    "text": "Iran's Revolutionary Guards claimed they attacked an air base in Kuwait, while Kuwaiti air defences responded to hostile missile and drone attacks, according to The Spectator Index and Gulf News.",
-    "refs": [
-     2,
-     3
-    ]
-   },
-   "why": {
-    "text": "If attacks on Kuwaiti territory continue, regional defense alignments and security postures could harden, potentially provoking broader military responses, per reporting by Gulf News and Al Jazeera.",
+    "text": "Iran's IRGC said it hit a US Patriot site at a Kuwait base, while Kuwait warned Iranian attacks violate international law, according to Al Jazeera and Anadolu Agency.",
     "refs": [
      3,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Official statements from Kuwait's armed forces or further operational claims by Iran's Revolutionary Guards will test whether cross-border escalation widens, per The Spectator Index and Gulf News.",
-    "refs": [
-     2,
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz Tanker Mine Incidents Stir Maritime and Crude Inflation Risks",
-   "what": {
-    "text": "Iran reported two tankers ablaze after striking mines near the Strait of Hormuz and claimed downing a US drone nearby, according to Anadolu Agency and Gulf News.",
-    "refs": [
-     7,
      0
     ]
    },
    "why": {
-    "text": "If maritime disruptions in Hormuz escalate, heightened shipping risks could offset rising supply and sustain crude-driven inflation concerns, according to Reuters and Bloomberg.",
+    "text": "If military installations face repeated strikes, regional states could pursue expanded missile defenses, following Saudi requests for US warning satellites.",
     "refs": [
-     1,
-     5
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Subsequent shipping advisories near Hormuz and upcoming oil market analysis will test whether transport risks constrain flows, per Gulf News and Bloomberg.",
+    "text": "Face-to-face talks between Donald Trump and Gadi Eisenkot addressing Iran, Lebanon, and Gaza could indicate upcoming policy and security directions, per Naharnet.",
     "refs": [
-     0,
+     5
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker Incident Near Jazan Pressures Gulf Equities",
+   "what": {
+    "text": "Arab Times reported a tanker was hit by a projectile at Saudi Arabia's Jazan oil terminal, while Reuters reported most Gulf bourses dropped over maritime risks.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "why": {
+    "text": "If attacks on tankers near regional terminals continue, elevated maritime shipping risks could further dampen investor sentiment across Gulf stock markets.",
+    "refs": [
+     2,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Talks in Moscow between Arab and Russian officials addressing regional crises and maritime security may clarify diplomatic measures, according to Ahram Online.",
+    "refs": [
      6
     ]
    }
@@ -55,52 +53,46 @@
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/world/mena/iran-claims-shooting-down-another-us-mqm-170-drone-near-hormuz-1.500792047",
-   "title": "Iran claims shooting down another US MQM-170 drone near Hormuz",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-22T01:50:07Z"
+   "url": "https://www.aa.com.tr/en/middle-east/kuwait-warns-continued-iranian-attacks-threaten-regional-security-violate-international-law/4166971",
+   "title": "Kuwait warns continued Iranian attacks threaten regional security, violate international law",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-22T08:34:40Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
-   "title": "Oil holds steady as Middle East risks offset rising supply",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-22T01:28:09Z"
+   "url": "https://www.newarab.com/news/us-approves-possible-sale-saudi-ballistic-missile-warning",
+   "title": "US approves possible sale to Saudi of ballistic missile warning",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-22T08:29:09Z"
   },
   {
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n57uw3sulr2x",
-   "title": "Iran's Revolutionary Guards say they attacked an air base in Kuwait",
-   "publisher": "The Spectator Index",
-   "publishedAt": "2026-12-22T01:16:00Z"
+   "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/",
+   "title": "Tanker Hit by Unidentified Projectile at Saudi Arabia’s Jazan Oil Terminal",
+   "publisher": "Arab Times",
+   "publishedAt": "2026-12-22T08:25:00Z"
   },
   {
-   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022",
-   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-22T00:38:47Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss",
-   "title": "Sirens sound as Kuwait comes under Iranian attack",
+   "url": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military?traffic_source=rss",
+   "title": "Iran’s IRGC says it hit US Patriot missile site at Kuwait military base",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-22T00:20:07Z"
+   "publishedAt": "2026-12-22T08:14:20Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/gold-holds-loss-as-rally-in-crude-oil-revives-inflation-risks",
-   "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-21T23:45:50Z"
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNU84akVoM1V0NVJTa29Vc0lqYk5MUV9YMUs2X2F0dDhnbU81aHhockZWZ25UWjAtR1VOTy11bUd6RERDczJkLU9jYU1xaVJkLWltSll0aDd6TnJZNWdHcjlJUU5XcHM2RUJiQUhwdjBJVUZqTFlwcklycFE1RzFEUVJ4T1JzbXBPTXpIZXZIZ3hxRlZkWS1uNF9tSjh1Rnh2YV9BZ0wxaW8yUlhhX3dpWDRWTk1JM2lfVTJ3S1h5aDRZZ2xRRVVfTXAzbXA?oc=5",
+   "title": "Most Gulf bourses in red as investors grow wary of maritime risks, Saudi-Houthi conflict",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-22T08:10:32Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/latest-oil-market-news-and-analysis-for-dec-22",
-   "title": "Latest Oil Market News and Analysis for Dec. 22",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-21T23:02:32Z"
+   "url": "https://mobile.naharnet.com/stories/en/324597-trump-and-eisenkot-to-discuss-lebanon-iran-and-gaza-in-their-first-face-to-face-talks",
+   "title": "Trump and Eisenkot to discuss Lebanon, Iran, and Gaza in their first face-to-face talks",
+   "publisher": "Naharnet",
+   "publishedAt": "2026-12-22T08:00:53Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPSFdjakVLTkRRLWUybXVNakdtUEl2bFltQmRYTmQyVGtiUkZhWjIxVWl2bFZCbVFWN2JWbXpGVENaMEoteVVfbXo1b0w2OV83cVdwNFNMM1BPazljeWJYcExKdE1vVDd5OEdVZGJwYjZ6VVVpcUxHZWVUckRONDBXZ2gya1FZRVRWamkyN3EwNjllWWYwenlrVm93bVVkdXRsb052SUZLR2RKNTZRZHJKVy1oWW5wM244VUhFNGtzUThjZWhNcFNGdnNhVXNCS3c?oc=5",
-   "title": "Iran reports 2 oil tankers ablaze after striking naval mines near Strait of Hormuz",
-   "publisher": "Anadolu Agency (via Google News)",
-   "publishedAt": "2026-12-21T22:36:51Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbXIwaXUyeldBQVVoUVFUd1VCdlFGYS1FOVZvODZVUUZ6VTQzODc2NkRYbjRudzR6NXBhajE3OWRjLWVaYUROZWV6WUhYRTB6by1yOUZWSzlKX2VyZFhrX1dBcXktRVIyQkJkaFRIMjN3SkhWMGF2eHdMMVluWThRLUtrbGJLZmpqLXJLTFJlMDFKUUxVTE1sMElYd014bXota0ZPWGhJS0JBRWtSR1BJTy1B?oc=5",
+   "title": "Egypt FM heads to Moscow for Arab-Russian talks on Palestine, regional crises and maritime security",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-22T07:42:46Z"
   }
  ]
 }
