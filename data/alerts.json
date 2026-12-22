@@ -1,37 +1,68 @@
 {
- "generated": "2026-12-22T19:26:48Z",
+ "generated": "2026-12-22T19:31:13Z",
  "alerts": [
   {
-   "key": "385dcac861",
+   "key": "d68be9651b",
+   "eventId": "d68be9651b",
+   "title": "‘A terrible liar’: French media from Left to Right bash foreign minister over Gaza visit",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "FR",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T19:26:13Z",
+   "updated": "2026-12-22T19:26:13Z",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tTWtOR0d0ZFI1MUtnOS1UVHBfVlJIRGZ2MFhobXZBZUZrT0RtcGw4YUhNcWhRNTZ2YU9ITUI4V0N6OXhrRTYwUXZPRTIxaEhfeGlzdTUtQUtaNmUzQnpz?oc=5"
+  },
+  {
+   "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
-   "title": "Coalition Air Forces Conduct Airstrikes on Houthi Supply Sites, Troop Concentrations in Taiz",
+   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "YE",
-    "SA"
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T06:20:58Z",
+   "first": "2026-12-22T06:55:54Z",
    "updated": "2026-12-22T19:24:49Z",
-   "url": "https://english.aawsat.com/node/5355467"
+   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
   },
   {
    "key": "fa59ef1764",
@@ -788,9 +819,9 @@
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
   },
   {
-   "key": "6b0c79d7f1",
+   "key": "1abe92a468",
    "eventId": "e3867d2bee",
-   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
+   "title": "2 unidentified projectiles hit oil tanker off Iraq, UK maritime agency reports",
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
@@ -801,25 +832,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
+    "status": "attributed",
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Gulf News"
+     "Gulf News",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
+    "speaker": "UK maritime agency",
+    "independentCount": 7,
+    "label": "Attributed to UK maritime agency, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T06:19:49Z",
+   "first": "2026-12-22T06:35:23Z",
    "updated": "2026-12-22T16:01:23Z",
-   "url": "https://www.jpost.com/middle-east/article-918959"
+   "url": "https://gulfnews.com/world/mena/2-unidentified-projectiles-hit-oil-tanker-off-iraq-uk-maritime-agency-reports-1.500792294"
   },
   {
    "key": "d5284b3fc2",
@@ -912,40 +944,6 @@
    "first": "2026-12-22T15:30:28Z",
    "updated": "2026-12-22T15:30:28Z",
    "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
-  },
-  {
-   "key": "674489246c",
-   "eventId": "8ad4c65158",
-   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IQ",
-    "US",
-    "AE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab News"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:19:33Z",
-   "updated": "2026-12-22T15:24:48Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
   }
  ]
 }
