@@ -24,8 +24,10 @@ try {
     const set=doc.cols.scenarios.find(([id])=>id==="iran")[1];
     const bad=width===390;
     const views=doc.cols.context.find(([id])=>id==="theatres")[1].theatres;
+    // Theatre context older than 30 days is hidden, so the fixture is dated a few days back.
+    const recent=new Date(Date.now()-3*864e5).toUTCString().slice(5,16); // "19 Dec 2026"
     for(const id of ["sudan","libya","iran","redsea"]){
-      views[id]={...views[id],asOf:"27 Nov 2026",disagree:[
+      views[id]={...views[id],asOf:recent,assessedAt:undefined,disagree:[
         {who:"Local report",stance:"neutral",view:"Local evidence",supports:"base"},
         {who:"Other report",stance:"neutral",view:"Another account",supports:"unknown-case"}
       ]};
