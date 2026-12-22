@@ -1,6 +1,135 @@
 {
- "generated": "2026-12-22T08:30:49Z",
+ "generated": "2026-12-22T08:45:46Z",
  "alerts": [
+  {
+   "key": "68fd4faad6",
+   "eventId": "68fd4faad6",
+   "title": "Kuwait warns continued Iranian attacks threaten regional security, violate international law",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T08:34:40Z",
+   "updated": "2026-12-22T08:34:40Z",
+   "url": "https://www.aa.com.tr/en/middle-east/kuwait-warns-continued-iranian-attacks-threaten-regional-security-violate-international-law/4166971"
+  },
+  {
+   "key": "cabb24f6d1",
+   "eventId": "cabb24f6d1",
+   "title": "Iranian Scientist Killed in Tehran Blast Was Leading Chemical Weapons Programme",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T08:32:00Z",
+   "updated": "2026-12-22T08:32:00Z",
+   "url": "https://www.arabtimesonline.com/news/iranian-scientist-killed-in-tehran-blast-was-leading-chemical-weapons-programme/"
+  },
+  {
+   "key": "acd8942606",
+   "eventId": "c1ccd70caf",
+   "title": "US Clears $12 Billion Sale of Missile Warning Systems to Saudis",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "US",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "The Jerusalem Post"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T00:44:11Z",
+   "updated": "2026-12-22T08:29:09Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/us-clears-12-billion-sale-of-missile-warning-systems-to-saudis"
+  },
+  {
+   "key": "1abe92a468",
+   "eventId": "e3867d2bee",
+   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ",
+    "IR",
+    "KW",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T06:35:23Z",
+   "updated": "2026-12-22T08:25:00Z",
+   "url": "https://www.jpost.com/middle-east/article-918959"
+  },
   {
    "key": "3b2568fee6",
    "eventId": "3b2568fee6",
@@ -16,17 +145,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 12,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 1,
     "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 8,
+    "independentCount": 9,
     "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
    },
    "phase": "sustained",
@@ -162,6 +291,38 @@
    "url": "https://gulfnews.com/world/mena/one-dead-11-rescued-after-six-storey-building-partially-collapses-in-turkey-1.500792369"
   },
   {
+   "key": "2cc23926fc",
+   "eventId": "8ad4c65158",
+   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "AE",
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:46:29Z",
+   "updated": "2026-12-22T08:12:14Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+  },
+  {
    "key": "324b8208e6",
    "eventId": "324b8208e6",
    "title": "Syria Sentences Informant to 7 Years in Prison over Arrests of Refugees in Lebanon",
@@ -224,39 +385,6 @@
    "url": "https://www.theguardian.com/world/2026/dec/22/deal-unify-libya-after-15-years-east-west-division-falters-incendiary-report"
   },
   {
-   "key": "1abe92a468",
-   "eventId": "e3867d2bee",
-   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Gulf News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T06:35:23Z",
-   "updated": "2026-12-22T07:59:57Z",
-   "url": "https://www.jpost.com/middle-east/article-918959"
-  },
-  {
    "key": "69c558c8d3",
    "eventId": "69c558c8d3",
    "title": "Syria signs Saudi-backed deal to restore cardiac hospital in Deir Ezzor",
@@ -288,72 +416,6 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTnk4SmtEZkJaSkwwQ1NmbV9fcWZ4cUUwbW1iMEtyV1hwNTg4QTZpRnVwYUxrVjVaTldxajFFRHZYTUdscS16NjN5TDlXd2lGaU1FMVJxQUducTY1RzhxNlNGTGZVb3c4NU1RZHlNN1hEbjA2ZnEyVU9oTk1jTmJ4VXJjdGhDUlVJcmJNNzdFNzZGVHUzNDdEMVRBNmRxdEpBQ1R3R09RZmJCYkxESXhUUUNzMWR6Mm8?oc=5"
   },
   {
-   "key": "acd8942606",
-   "eventId": "c1ccd70caf",
-   "title": "US Clears $12 Billion Sale of Missile Warning Systems to Saudis",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "US",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "The Jerusalem Post"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T00:44:11Z",
-   "updated": "2026-12-22T07:50:00Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/us-clears-12-billion-sale-of-missile-warning-systems-to-saudis"
-  },
-  {
-   "key": "8ad4c65158",
-   "eventId": "8ad4c65158",
-   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "AE",
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:13:43Z",
-   "updated": "2026-12-22T07:46:29Z",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVVNSeXJXMWdsTjN0TzFoZnR5Mm03b2txME8tc05RLVhia1BSMEF5ZlNuZVZoMC10WndCeHFaZjZvQnJ2OHZZRmRsdUhxN3ZmNTlCelo4RDhCWDI3T3JqNkhOc2xNTU5BV1BqeVIzZkI3dUVzVFd5MHp4M1pJRTdla0hBV0w4S1NIODJvNGhsdGVpcWhrREg3eGtQVzZud01QOEpWd0E1NWhhazNLT3RtSjln?oc=5"
-  },
-  {
    "key": "ef35bfefc3",
    "eventId": "ef35bfefc3",
    "title": "Iran threatens retaliation over killing of scientist linked to alleged chemical weapons program",
@@ -382,6 +444,38 @@
    "first": "2026-12-22T07:45:03Z",
    "updated": "2026-12-22T07:45:03Z",
    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNWTBZYzBKR2pjcVBra2RnZnIzWFVSYkpXOXJiRHZXSldQNHJZaEhXczAzWFVVaDRoWndkaUhxVGlLbzZ3eW15ZTZTaFZKMVZFM1kzUXRScmxBUGY1YVB4b3JiU0FmbFRmQ3FRRFd0Y2hiVUIzWEtZLU0zd1ROU3lFd01YaVNqTnI3MF9RSXl2eHVaa0NMOVlIY2tPN2Mtd05vUlZCX3VrbzFETDFFenpNWkZMYndMZXBUVEQyYzdkNlJGclB6ejl5OHlKVy0xNG04VU10VzJmUnM?oc=5"
+  },
+  {
+   "key": "99609793b6",
+   "eventId": "99609793b6",
+   "title": "Egypt FM heads to Moscow for Arab-Russian talks on Palestine, regional crises and maritime security",
+   "theatre": "levant",
+   "tag": "Shipping",
+   "countries": [
+    "EG",
+    "PS",
+    "RU"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T07:42:46Z",
+   "updated": "2026-12-22T07:42:46Z",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbXIwaXUyeldBQVVoUVFUd1VCdlFGYS1FOVZvODZVUUZ6VTQzODc2NkRYbjRudzR6NXBhajE3OWRjLWVaYUROZWV6WUhYRTB6by1yOUZWSzlKX2VyZFhrX1dBcXktRVIyQkJkaFRIMjN3SkhWMGF2eHdMMVluWThRLUtrbGJLZmpqLXJLTFJlMDFKUUxVTE1sMElYd014bXota0ZPWGhJS0JBRWtSR1BJTy1B?oc=5"
   },
   {
    "key": "5c3462ffc1",
@@ -534,40 +628,6 @@
    "url": "https://www.aa.com.tr/en/economy/turkish-benchmark-stock-index-down-at-tuesday-s-open/4166793"
   },
   {
-   "key": "4b2720a928",
-   "eventId": "4b2720a928",
-   "title": "Eisenkot To Meet Trump on Iran, US Congress Passes China Chip Curbs",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "US",
-    "AE",
-    "CN",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T06:37:36Z",
-   "updated": "2026-12-22T07:09:19Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-22/horizons-middle-east-africa-12-22-2026-video"
-  },
-  {
    "key": "df19696af7",
    "eventId": "df19696af7",
    "title": "Axios: US Confirms Dhi Qar Strike; Iran Vows Revenge",
@@ -630,37 +690,6 @@
    "first": "2026-12-21T22:49:16Z",
    "updated": "2026-12-22T06:56:06Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTjJHZjduYk5heWdzYW5BT3NrWlEzd3dvSFg4aEg1dzZsSWxucTdwckJlZV96dGF4NGxmc2xmVzdHV1RSTHFscEZ2RkU4bmlwRUhUbmVfRklFeTJ1WmRRbGdMbkRhTm45ZDRROHZoWVA2alo4WHY0UmY0NmFpZ3ZhbTZFQVlLV20zZjJoOU11ODk2b2hRY1ZmcGdMaDlubVdVUzRxNVRIVHN4cFVYZExUalFrZFhnVmJFbUFmcnVKbk5heVU?oc=5"
-  },
-  {
-   "key": "987f2b6aa2",
-   "eventId": "987f2b6aa2",
-   "title": "10 more Palestinians killed in latest Israeli violation of Gaza truce | Daily Sabah",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T06:54:54Z",
-   "updated": "2026-12-22T06:54:54Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZktkZHNGRkl4LW42M09tMFlBUzhneUJlWUVZOUdXVmZfb1ZMLTlZeFNSNVdfYVhtRDc5Y00xRWx5eE5FdmVhUWhBclF5ZVJQeVhvZzRzNnFpc1pCbDhwUlpOUFdwNFJrYWotc2k3YVhaZ2hxTDAyTnYwWmxqbU9TRFNBTzBLTzR5S0YtNmNJODJLTXFqYzFENXFvSThoblBOUXZzNU41dDFRcW1pc1BOedIBtgFBVV95cUxQd2w4U0xVOFo0TWN5OVJSNFYzY0NRNmVmczBIaWhJdmVIdjY4UlEwMUd1VlgtZ1FsY1ozR0FQQWNkUnUteWZJSnVNTGNwUlJHREoxdHVFQUxvNzViVFJnaS1vU1hHUXNZOHk2ejd2eWwtT05uQWtfTzJUYUpzRksxclVNNXotZ05uQVlZVWU4a2M1ckNsVHR1Yk1QaGFwNVE4bkg0UThJTHNkLXN1TGhzY3kwX2Eydw?oc=5"
   },
   {
    "key": "c053317585",
@@ -726,35 +755,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/21/iraq-strike-kataib-hezbollah-us/"
   },
   {
-   "key": "44dcebce95",
-   "eventId": "44dcebce95",
-   "title": "Yemen’s children paying highest price of military escalation: UNICEF",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T06:34:41Z",
-   "updated": "2026-12-22T06:34:41Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemen-s-children-paying-highest-price-of-military-escalation-unicef/4166740"
-  },
-  {
    "key": "dc44a980e9",
    "eventId": "d9adc44c58",
    "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
@@ -766,7 +766,7 @@
     "AE",
     "IR",
     "BH",
-    "GB"
+    "EG"
    ],
    "severity": 4,
    "evidence": {
@@ -855,6 +855,37 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSm1mWHF5WVVDSkJoWC0xQ2JweWM2dUlHZnF4X1dQSWdMdHg2bzQ3aXgxX0F5ck9RREt1LTVDTkx2QldnQXdSdV9aV2g4XzVxU2J5aVNRVDlYWS1zUGFlZm9fUGtNTnlnOTF0WWhFRjhSb0JRY05DYVpiYTJWTGF2NnM3Qm5rajY5elNMcC1OR2tBUThYNkQ2dnR4R3otbk5ULVYxcUVJSGgzdkdCSWFiZVVpak5odw?oc=5"
   },
   {
+   "key": "987f2b6aa2",
+   "eventId": "987f2b6aa2",
+   "title": "10 more Palestinians killed in latest Israeli violation of Gaza truce | Daily Sabah",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T05:50:00Z",
+   "updated": "2026-12-22T05:50:00Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZktkZHNGRkl4LW42M09tMFlBUzhneUJlWUVZOUdXVmZfb1ZMLTlZeFNSNVdfYVhtRDc5Y00xRWx5eE5FdmVhUWhBclF5ZVJQeVhvZzRzNnFpc1pCbDhwUlpOUFdwNFJrYWotc2k3YVhaZ2hxTDAyTnYwWmxqbU9TRFNBTzBLTzR5S0YtNmNJODJLTXFqYzFENXFvSThoblBOUXZzNU41dDFRcW1pc1BOedIBtgFBVV95cUxQd2w4U0xVOFo0TWN5OVJSNFYzY0NRNmVmczBIaWhJdmVIdjY4UlEwMUd1VlgtZ1FsY1ozR0FQQWNkUnUteWZJSnVNTGNwUlJHREoxdHVFQUxvNzViVFJnaS1vU1hHUXNZOHk2ejd2eWwtT05uQWtfTzJUYUpzRksxclVNNXotZ05uQVlZVWU4a2M1ckNsVHR1Yk1QaGFwNVE4bkg0UThJTHNkLXN1TGhzY3kwX2Eydw?oc=5"
+  },
+  {
    "key": "3dea735fd6",
    "eventId": "3dea735fd6",
    "title": "US implicated in Iraq drone strike, UN picks interim leader and Lebanon arrests nine over port explosion",
@@ -916,37 +947,6 @@
    "first": "2026-12-22T03:02:00Z",
    "updated": "2026-12-22T03:02:00Z",
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5a2uhwczf2o"
-  },
-  {
-   "key": "57f2251d39",
-   "eventId": "57f2251d39",
-   "title": "Sirens sound as Kuwait comes under Iranian attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T22:48:00Z",
-   "updated": "2026-12-22T00:20:07Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss"
   }
  ]
 }
