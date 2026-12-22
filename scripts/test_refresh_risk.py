@@ -323,3 +323,11 @@ def test_chokepoints_publish_on_snapshot():
     assert out["chokepointsAssessedAt"] == risk.iso(NOW) and out["chokepoints"]["babelmandeb"]["ladder"] == "Restricted"
     assert out["chokepoints"]["suez"]["figure"] == "Old figure." and snap["chokepoints"]["babelmandeb"]["ladder"] == "Conditional"
     assert apply_holds(dict(cols=dict(snapshot=[["latest", out]])), {ROW["url"]}) >= 1
+
+
+def test_chokepoint_fact_may_give_its_report_date():
+    point = choke()
+    reply = choke_reply(criteria=[dict(t="On 20 Dec a tanker was sunk 33 nm off Djibouti.", ref=1),
+                                  dict(t="Premiums rose to 1% of hull value (20 Dec).", ref=2)])
+    assert risk.update_choke(point, reply, CHOKE_ROWS, NOW)
+    assert len(point["criteria"]) == 2
