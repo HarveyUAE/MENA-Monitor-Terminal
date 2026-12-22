@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-22T00:00:44Z",
+ "generated": "2026-12-22T00:15:46Z",
  "alerts": [
+  {
+   "key": "1b95ff95c8",
+   "eventId": "1b95ff95c8",
+   "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
+   "theatre": "opec",
+   "tag": "Energy",
+   "countries": [
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-21T23:45:50Z",
+   "updated": "2026-12-21T23:45:50Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/gold-holds-loss-as-rally-in-crude-oil-revives-inflation-risks"
+  },
   {
    "key": "f0556d76bf",
    "eventId": "f0556d76bf",
@@ -267,17 +297,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 12,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Khaleej Times"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 0,
-    "independentCount": 12,
-    "label": "Confirmed by 12 newsrooms"
+    "independentCount": 13,
+    "label": "Confirmed by 13 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -899,38 +929,6 @@
    "first": "2026-12-21T11:42:37Z",
    "updated": "2026-12-21T11:42:37Z",
    "url": "https://yemenonline.info/middle-east/14923"
-  },
-  {
-   "key": "0d1dc242f0",
-   "eventId": "0d1dc242f0",
-   "title": "Attacks on Ships, Facilities Intensify in Mideast",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T11:30:56Z",
-   "updated": "2026-12-21T11:30:56Z",
-   "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video"
   }
  ]
 }
