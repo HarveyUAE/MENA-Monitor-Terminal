@@ -5408,7 +5408,7 @@ async function briefPdf(){const b=curBrief();if(!b)return;toast("Building brief 
   if(arr(b.sources).length){h2("Sources");b.sources.forEach((s,i)=>text(`[${i+1}] ${s.t} - ${s.url||""}`,8.5,{color:[10,111,122],after:1}))}
   K.foot();await saveFile(`MENA-Risk-Terminal-brief-${b.date}.pdf`,doc.output("blob"))}catch(e){toast("Could not build the brief PDF")}}
 const EXL={high:5,medium:3,low:2,none:1,hurt:5,mixed:3,benefits:1};
-const exTile=(lab,s)=>{const w=String(s||"n/a").trim().split(/[\s:+,;—–-]+/)[0].toLowerCase();const n=EXL[w]||0;return `<div class="cp-tile" style="--c:${n?RC[n]:"var(--line)"}"><b>${lab}</b>${esc(s||"n/a")}</div>`};
+const exTile=(lab,s)=>{const w=String(s||"n/a").trim().split(/[\s:+,;—–-]+/)[0].toLowerCase();const n=EXL[w]||0;const t=String(s||"n/a").replace(/^(\s*[\w-]+)\s+[—–]\s+/,"$1: ").replace(/\s*—\s*/g,", ");return `<div class="cp-tile" style="--c:${n?RC[n]:"var(--line)"}"><b>${lab}</b>${esc(t)}</div>`};
 const SNS={high:5,medium:3,low:2};
 function openCountry(id){if(!id)return;const p0=profiles[id]||{};
   /* A profile no new report has backed for 30 days keeps only its fixed facts; its analysis is not shown as current. */

@@ -189,7 +189,7 @@ Every number you write must appear in the reports you cite. For each country ret
 - summary: two or three plain sentences, at most 480 characters, on where the country stands now and why it matters;
 - politics: one sentence, at most 200 characters;
 - exposure: hormuz and redsea each starting with high, medium, low or none; oilPrice starting with benefits, mixed
-  or hurt; then a dash and a short reason, at most 160 characters each;
+  or hurt; then a colon and a short reason, at most 160 characters each;
 - watch: three or four short items, at most 110 characters each, to watch in the coming weeks;
 - actors: the stance of every prior key actor by its position in the prior list (0 first), at most 150 characters;
 - moves: a why for every prior "what moves it" row by its position, at most 200 characters;
