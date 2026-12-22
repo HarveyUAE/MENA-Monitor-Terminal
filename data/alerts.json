@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-22T19:38:11Z",
+ "generated": "2026-12-22T19:45:57Z",
  "alerts": [
+  {
+   "key": "fd84319af0",
+   "eventId": "fd84319af0",
+   "title": "Iran Reports US Attacks on Vessels to IMO as It Seeks to Pressure Blockade",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Maritime Executive"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:43:44Z",
+   "updated": "2026-12-22T19:43:44Z",
+   "url": "https://maritime-executive.com/article/iran-reports-us-attacks-on-vessels-to-imo-as-it-seeks-to-pressure-blockade"
+  },
+  {
+   "key": "d6e44dcb34",
+   "eventId": "8f4881db3f",
+   "title": "US okays possible sale to Saudi Arabia of missile warning, satellite control systems",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "US",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "News of Bahrain"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 8,
+    "label": "Reported by 8 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:55:54Z",
+   "updated": "2026-12-22T19:39:00Z",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWFZaRzdCV3RWVTdTdzJLM1g3Q3AwY1lnb05OWGs0WE5tYVhVc2JwQmFFNjJ3UmZRT1dwMjJDZ1hIT0hEeUZMQmZmUzd5Rnp4ZDdDcGhCM3ZyZnpOU0t6ZTNUMEkzYzNZenJBVEhNZVEyLTN4a0dnSlpqTHdPaGpYeFpCSUphbzB1aDNLTWthaFJKUFR3aGZia0hiX1lVbURjVS1XaFZ1X0ozdl9GWHUyTHlqci3SAboBQVVfeXFMT2FwRWtDNWlHVDdBVmdrZG9TaHJ4blRHeWhPSXV0dUt2bmlyWVNnTzFBOEo2YXl3QllDSWN4UU1Hb0pqU08ybEJLR0stTnRPbENWX2FXQ0NhQW9id1h2QWNubzE2eWdxdU5DMmFTUUMyTUYxY0R0TkdlZDNPanVZc2NfV1JwZVhON3ZWcEFMWnhnVDVKZ1A0Tlc0cDljY0llYW1hYWhKSlJTSndWRjZ1azdud21Ob2U5WU5B?oc=5"
+  },
   {
    "key": "5bfbc2b10d",
    "eventId": "5bfbc2b10d",
@@ -61,38 +125,6 @@
    "first": "2026-12-22T19:26:13Z",
    "updated": "2026-12-22T19:26:13Z",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tTWtOR0d0ZFI1MUtnOS1UVHBfVlJIRGZ2MFhobXZBZUZrT0RtcGw4YUhNcWhRNTZ2YU9ITUI4V0N6OXhrRTYwUXZPRTIxaEhfeGlzdTUtQUtaNmUzQnpz?oc=5"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-22T19:24:49Z",
-   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
   },
   {
    "key": "fa59ef1764",
@@ -368,6 +400,38 @@
    "first": "2026-12-22T18:54:06Z",
    "updated": "2026-12-22T18:54:06Z",
    "url": "https://www.kurdistan24.net/en/story/962105/trump-attacks-new-york-times-over-iran-and-venezuela"
+  },
+  {
+   "key": "d0f46f626d",
+   "eventId": "d0f46f626d",
+   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T09:07:35Z",
+   "updated": "2026-12-22T18:53:35Z",
+   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
   },
   {
    "key": "a574822b8f",
@@ -783,39 +847,38 @@
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
   },
   {
-   "key": "1abe92a468",
+   "key": "4ade979e64",
    "eventId": "e3867d2bee",
-   "title": "2 unidentified projectiles hit oil tanker off Iraq, UK maritime agency reports",
+   "title": "Tanker Hit off Iraq on Monday, Says Maritime Agency",
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
     "IQ",
-    "GB",
     "AE",
     "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "The National"
     ],
-    "outlets": 8,
+    "outlets": 6,
     "origins": 0,
-    "speaker": "UK maritime agency",
-    "independentCount": 7,
-    "label": "Attributed to UK maritime agency, not independently confirmed"
+    "speaker": "Maritime Agency",
+    "independentCount": 5,
+    "label": "Attributed to Maritime Agency, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T06:35:23Z",
+   "first": "2026-12-22T07:59:57Z",
    "updated": "2026-12-22T16:01:23Z",
-   "url": "https://gulfnews.com/world/mena/2-unidentified-projectiles-hit-oil-tanker-off-iraq-uk-maritime-agency-reports-1.500792294"
+   "url": "https://english.aawsat.com/node/5355501"
   },
   {
    "key": "d5284b3fc2",
@@ -878,70 +941,6 @@
    "first": "2026-12-22T14:42:57Z",
    "updated": "2026-12-22T15:36:31Z",
    "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
-  },
-  {
-   "key": "fc1801eaa2",
-   "eventId": "fc1801eaa2",
-   "title": "Attacks on Ships Near the Strait of Hormuz Average About One a Day",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T15:30:28Z",
-   "updated": "2026-12-22T15:30:28Z",
-   "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
-  },
-  {
-   "key": "674489246c",
-   "eventId": "8ad4c65158",
-   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IQ",
-    "US",
-    "AE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab News"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:19:33Z",
-   "updated": "2026-12-22T15:24:48Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
   }
  ]
 }
