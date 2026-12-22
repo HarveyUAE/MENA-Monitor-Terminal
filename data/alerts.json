@@ -1,6 +1,94 @@
 {
- "generated": "2026-12-22T16:30:47Z",
+ "generated": "2026-12-22T16:45:47Z",
  "alerts": [
+  {
+   "key": "bf4ca5f192",
+   "eventId": "bf4ca5f192",
+   "title": "Iran Likely Behind Ship Attacks off Iraq, Say Maritime Experts",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Maritime Experts",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T16:39:05Z",
+   "updated": "2026-12-22T16:39:05Z",
+   "url": "https://english.aawsat.com/node/5355721"
+  },
+  {
+   "key": "5e787d6f43",
+   "eventId": "5e787d6f43",
+   "title": "Brent Surges to $94 in Pre-Christmas Rally",
+   "theatre": "opec",
+   "tag": "Energy",
+   "countries": [],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T16:39:00Z",
+   "updated": "2026-12-22T16:39:00Z",
+   "url": "https://oilprice.com/Energy/Crude-Oil/Brent-Surges-to-94-in-Pre-Christmas-Rally.html"
+  },
+  {
+   "key": "80ab70a1f9",
+   "eventId": "80ab70a1f9",
+   "title": "LNG Tanker Set Ablaze as Fresh Attacks Rock Middle East Shipping",
+   "theatre": "opec",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T16:34:23Z",
+   "updated": "2026-12-22T16:34:23Z",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ0VtNjJGUWFmRy1lZHEySHlXN2xQNFZqU2xOc3NOOEVUY2NDWXI5QVdnUWt3Z3dxWDBmbTBfRDU3aFNQSUJOX0tHWE03Z1hfVHFtdVdyMDJWdFVsQkxfWnl3REI1azhaTG40LVlSUUh0S0x2WmljSTUyUWRpdExiZlBvdEVWODk3TnBfeFFHWQ?oc=5"
+  },
   {
    "key": "830bfdc3ee",
    "eventId": "830bfdc3ee",
@@ -32,7 +120,7 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcVJ4M01FYl9sb1RGRXlUWXNzN09YSjMtb1dWLTdTVFcxS2FHeDZUS0pGRWlvYnBiOE55NHdnekJ3bmpITkh4dW5LWUYzdTF4OFpWTHVId1hsQTVjOUZvZ3NqamVIUzdaT1NhMHloSzhuSmdWcUtpWGhWS05rUUlmdmJyQ1hwWDh5ajBBcVFiNjJudExFQnIzeUlPbnZLU1RUclRQdUFjNUp6NU5JYzNiWVB0eE5CTk3SAbwBQVVfeXFMT3MwRENSLUdNYlNPdHBfZWlacTRiS2tPOTM0eVdfd3E0Zlh1QjdfdVhHcVRjTTdRSC1Zcl91Mjlyb2JJNUVBcUVaa2NHUWp4YUxHTW1hdGtsZE1uSmpNMVNYNHZrOGppbkE3OUpmMDUzOTlFWG9LOEhkT3RINHdIeUJ2NHhLNTUwVV9SUWF2R25HQzltNkZCSDZta0o4dmF1T2VCVFpKajhwcV9WZnRRcnZrN1k1R0IzVXlGUVY?oc=5"
   },
   {
-   "key": "1b72db38b4",
+   "key": "f47eb46cd2",
    "eventId": "1b72db38b4",
    "title": "Three Iranians killed in drone strike in Iraq",
    "theatre": "iran",
@@ -53,7 +141,7 @@
     "official": false,
     "confirmers": [
      "Financial Times",
-     "Reuters"
+     "Al-Monitor"
     ],
     "outlets": 22,
     "origins": 2,
@@ -63,9 +151,40 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T21:46:32Z",
+   "first": "2026-12-21T22:43:54Z",
    "updated": "2026-12-22T16:24:08Z",
    "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
+  },
+  {
+   "key": "31a4b7b0a9",
+   "eventId": "31a4b7b0a9",
+   "title": "Saudi defense minister, Greek PM discuss enhancing regional security",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "GR",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T16:23:37Z",
+   "updated": "2026-12-22T16:23:37Z",
+   "url": "https://saudigazette.com.sa/article/667155/saudi-arabia/saudi-defense-minister-greek-pm-discuss-enhancing-regional-security"
   },
   {
    "key": "0b0ab23086",
@@ -100,7 +219,7 @@
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
   },
   {
-   "key": "16e785223d",
+   "key": "57f2251d39",
    "eventId": "16e785223d",
    "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
    "theatre": "iran",
@@ -116,14 +235,14 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 23,
+    "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 23,
+    "outlets": 22,
     "origins": 2,
     "speaker": "Iran's Revolutionary Guards",
     "independentCount": 20,
@@ -132,41 +251,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T21:48:00Z",
+   "first": "2026-12-21T22:48:00Z",
    "updated": "2026-12-22T16:15:13Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
-  },
-  {
-   "key": "4e883e5ef7",
-   "eventId": "4e883e5ef7",
-   "title": "Knesset to probe claims of Iran strike",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Knesset to probe",
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T16:10:32Z",
-   "updated": "2026-12-22T16:10:32Z",
-   "url": "https://www.france24.com/en/knesset-to-probe-claims-of-iran-strike"
   },
   {
    "key": "e3239df88b",
@@ -380,7 +467,7 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-22T14:42:57Z",
@@ -508,7 +595,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T14:23:31Z",
+   "first": "2026-12-22T14:38:04Z",
    "updated": "2026-12-22T14:57:48Z",
    "url": "https://www.jpost.com/middle-east/article-919027"
   },
@@ -546,34 +633,6 @@
    "url": "https://www.bloomberg.com/news/videos/2026-12-22/bofa-s-blanch-expects-oil-price-volatility-to-continue-video"
   },
   {
-   "key": "b24a753a93",
-   "eventId": "b24a753a93",
-   "title": "Oil prices jump 3% on escalating Middle East attacks",
-   "theatre": "opec",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T14:43:54Z",
-   "updated": "2026-12-22T14:43:54Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
-  },
-  {
    "key": "6c1076b57e",
    "eventId": "6c1076b57e",
    "title": "Four Ships Attacked off UAE and Iraq as Maritime Confrontation Grows",
@@ -597,41 +656,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T14:43:03Z",
    "updated": "2026-12-22T14:43:03Z",
    "url": "https://www.kurdistan24.net/en/story/962053/four-ships-attacked-off-uae-and-iraq-as-maritime-confrontation-grows"
-  },
-  {
-   "key": "b0d62a15bb",
-   "eventId": "b0d62a15bb",
-   "title": "Armed Forces Take Largest Share of Oil in Iran's Current Budget",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T14:40:05Z",
-   "updated": "2026-12-22T14:40:05Z",
-   "url": "https://iranwire.com/en/news/161927-armed-forces-take-largest-share-of-oil-in-irans-current-budget/"
   },
   {
    "key": "aa1223c648",
@@ -655,7 +685,7 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T14:35:58Z",
@@ -692,9 +722,9 @@
    "url": "https://www.aa.com.tr/en/middle-east/houthi-attacks-kill-214-civilians-injure-711-in-yemen-s-taiz-since-august/4167497"
   },
   {
-   "key": "061eadda4c",
+   "key": "125e587b9c",
    "eventId": "d9adc44c58",
-   "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
+   "title": "Pakistan, UAE Condemn Houthi Attack on Saudi Arabia’s Jazan Port",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -708,24 +738,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Maritime Executive",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "The Jerusalem Post"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T21:43:00Z",
+   "first": "2026-12-22T06:29:57Z",
    "updated": "2026-12-22T14:18:00Z",
-   "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan"
+   "url": "https://english.aawsat.com/node/5355471"
   },
   {
    "key": "00ddd1b012",
@@ -915,37 +945,6 @@
    "first": "2026-12-22T13:13:31Z",
    "updated": "2026-12-22T13:13:31Z",
    "url": "https://www.iraqinews.com/iraq/two-tankers-targeted-near-basra-oil-terminal-sts-suspended-december-22-2026/"
-  },
-  {
-   "key": "9252d23d27",
-   "eventId": "9252d23d27",
-   "title": "Another commercial vessel struck in Gulf of Oman",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T13:07:19Z",
-   "updated": "2026-12-22T13:07:19Z",
-   "url": "https://en.mehrnews.com/news/250296/Another-commercial-vessel-struck-in-Gulf-of-Oman"
   }
  ]
 }
