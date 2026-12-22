@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T11:15:44Z",
+ "generated": "2026-12-22T11:17:19Z",
  "alerts": [
   {
    "key": "16e785223d",
@@ -140,21 +140,21 @@
     "IR",
     "IQ",
     "US",
-    "PK",
     "AE",
-    "EG"
+    "EG",
+    "IL"
    ],
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
      "Khaleej Times"
     ],
-    "outlets": 12,
+    "outlets": 11,
     "origins": 2,
     "speaker": "Iraq PM",
     "independentCount": 7,
@@ -168,9 +168,9 @@
    "url": "https://www.al-monitor.com/originals/2026/12/iraq-pm-says-drone-hit-vehicle-after-report-us-strike-targeting-iranians"
   },
   {
-   "key": "90e581800b",
-   "eventId": "90e581800b",
-   "title": "Saudi air defenses intercept Houthi missile, drones launched toward Riyadh, eastern and western regions",
+   "key": "8f4881db3f",
+   "eventId": "8f4881db3f",
+   "title": "Saudi-led coalition says destroyed drone heading towards western Saudi Arabia",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -179,25 +179,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
+    "status": "attributed",
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Saudi Gazette",
-     "The Peninsula"
+     "Khaleej Times",
+     "Al Jazeera English"
     ],
-    "outlets": 2,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "speaker": "Saudi-led coalition",
+    "independentCount": 6,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T09:41:11Z",
+   "first": "2026-12-21T22:49:16Z",
    "updated": "2026-12-22T10:49:55Z",
-   "url": "https://saudigazette.com.sa/article/667139/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-drones-launched-toward-riyadh-eastern-and-western-regions"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-22-2026"
   },
   {
    "key": "2b3205db04",
@@ -397,17 +398,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 15,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 15,
+    "outlets": 13,
     "origins": 1,
     "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 12,
+    "independentCount": 10,
     "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
    },
    "phase": "sustained",
@@ -449,36 +450,36 @@
   {
    "key": "acd8942606",
    "eventId": "c1ccd70caf",
-   "title": "US Clears $12 Billion Sale of Missile Warning Systems to Saudis",
+   "title": "US approves possible sale to Saudi of ballistic missile warning, satellite communications system",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
     "US",
-    "YE",
-    "IR"
+    "IR",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
+    "status": "reported",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
-     "The Jerusalem Post"
+     "The Jerusalem Post",
+     "Reuters"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
+    "independentCount": 7,
+    "label": "Reported by 7 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-22T00:44:11Z",
    "updated": "2026-12-22T10:25:40Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/us-clears-12-billion-sale-of-missile-warning-systems-to-saudis"
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTkpSa3ZfSndLejktNDd0YVR6dE14SWFLdU9yN2pHdTVGSXRtY25TV0V3N3AzUGZMdXloTE94b1B1eXdpeDVFMEcyZDhmQUtjWkNrZnB4V0pLVk9MUndJQnBCa0lqVDVDWWNWQ25hNGlWbk13WEJSeDBNc3V1eVFoWm55YUNBb3Y1NlhacHJ5dV9URkhWUTlMclVZMTJ1UHd4RHN6cXZLcmd4dll0WGxKeVNuZDJ1c3pxZm5HRUZ3?oc=5"
   },
   {
    "key": "dc44a980e9",
