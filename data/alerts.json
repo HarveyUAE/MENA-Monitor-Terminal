@@ -1,9 +1,78 @@
 {
- "generated": "2026-12-22T05:30:45Z",
+ "generated": "2026-12-22T05:45:47Z",
  "alerts": [
   {
-   "key": "5c3462ffc1",
-   "eventId": "5c3462ffc1",
+   "key": "3dea735fd6",
+   "eventId": "3dea735fd6",
+   "title": "US implicated in Iraq drone strike, UN picks interim leader and Lebanon arrests nine over port explosion",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "KW",
+    "LB",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T05:42:12Z",
+   "updated": "2026-12-22T05:42:12Z",
+   "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/22/us-implicated-in-iraq-drone-strike-un-picks-interim-leader-and-lebanon-arrests-nine-over-port-explosion/"
+  },
+  {
+   "key": "3b2568fee6",
+   "eventId": "3b2568fee6",
+   "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "speaker": "Iran's Revolutionary Guards",
+    "independentCount": 7,
+    "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T21:53:52Z",
+   "updated": "2026-12-22T05:41:57Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
+  },
+  {
+   "key": "0b90b8589a",
+   "eventId": "0b90b8589a",
    "title": "2 more violating tankers catch fire in Hormuz after mines hit",
    "theatre": "hormuz",
    "tag": "Shipping",
@@ -13,22 +82,53 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 1,
+    "newsrooms": 3,
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 1,
+    "outlets": 3,
     "origins": 0,
     "independentCount": 0,
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T05:14:36Z",
-   "updated": "2026-12-22T05:14:36Z",
+   "label": "Shipping and energy",
+   "first": "2026-12-21T22:36:51Z",
+   "updated": "2026-12-22T05:32:00Z",
    "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
+  },
+  {
+   "key": "3264c90cec",
+   "eventId": "3264c90cec",
+   "title": "Palestine Weekly: New Israeli government talks change, but attacks continue",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T05:30:27Z",
+   "updated": "2026-12-22T05:30:27Z",
+   "url": "https://www.aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks?traffic_source=rss"
   },
   {
    "key": "b24a753a93",
@@ -119,36 +219,6 @@
    "url": "https://www.khaleejtimes.com/business/oil-prices-may-defy-supply-glut-as-gold-silver-face-fed-rate-pressure"
   },
   {
-   "key": "81569b4353",
-   "eventId": "81569b4353",
-   "title": "Iran’s exiled Prince Reza Pahlavi appeals for life of injured protester sentenced to death",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T03:32:43Z",
-   "updated": "2026-12-22T03:32:43Z",
-   "url": "https://gulfnews.com/world/mena/irans-exiled-prince-reza-pahlavi-appeals-for-life-of-injured-protester-sentenced-to-death-1.500792129"
-  },
-  {
    "key": "acd8942606",
    "eventId": "c1ccd70caf",
    "title": "US approves possible sale to Saudi of ballistic missile warning, satellite communications system",
@@ -183,42 +253,6 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTkpSa3ZfSndLejktNDd0YVR6dE14SWFLdU9yN2pHdTVGSXRtY25TV0V3N3AzUGZMdXloTE94b1B1eXdpeDVFMEcyZDhmQUtjWkNrZnB4V0pLVk9MUndJQnBCa0lqVDVDWWNWQ25hNGlWbk13WEJSeDBNc3V1eVFoWm55YUNBb3Y1NlhacHJ5dV9URkhWUTlMclVZMTJ1UHd4RHN6cXZLcmd4dll0WGxKeVNuZDJ1c3pxZm5HRUZ3?oc=5"
   },
   {
-   "key": "dc44a980e9",
-   "eventId": "d9adc44c58",
-   "title": "Bahrain Strongly Condemns Continued Houthi Terrorist Attacks on Saudi Arabia, Targeting of Jazan Port Pier",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "IR",
-    "KW",
-    "YE",
-    "US",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Gulf News"
-    ],
-    "outlets": 15,
-    "origins": 1,
-    "independentCount": 13,
-    "label": "Confirmed by 13 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T08:24:09Z",
-   "updated": "2026-12-22T03:31:13Z",
-   "url": "https://english.aawsat.com/node/5355318"
-  },
-  {
    "key": "16e785223d",
    "eventId": "16e785223d",
    "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
@@ -230,14 +264,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 1,
     "independentCount": 4,
     "label": "Confirmed by 4 newsrooms"
@@ -277,6 +311,42 @@
    "first": "2026-12-22T03:02:00Z",
    "updated": "2026-12-22T03:02:00Z",
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5a2uhwczf2o"
+  },
+  {
+   "key": "dc44a980e9",
+   "eventId": "d9adc44c58",
+   "title": "Bahrain Strongly Condemns Continued Houthi Terrorist Attacks on Saudi Arabia, Targeting of Jazan Port Pier",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "KW",
+    "AE",
+    "BH"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Gulf News"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T08:24:09Z",
+   "updated": "2026-12-22T02:29:17Z",
+   "url": "https://english.aawsat.com/node/5355318"
   },
   {
    "key": "8f4881db3f",
@@ -369,35 +439,6 @@
    "first": "2026-12-21T22:38:53Z",
    "updated": "2026-12-21T22:38:53Z",
    "url": "https://www.aa.com.tr/en/middle-east/saudi-coalition-intercepts-houthi-ballistic-missile-targeting-eastern-region/4166645"
-  },
-  {
-   "key": "0b90b8589a",
-   "eventId": "0b90b8589a",
-   "title": "Iran reports 2 oil tankers ablaze after striking naval mines near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T22:36:51Z",
-   "updated": "2026-12-21T22:36:51Z",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPSFdjakVLTkRRLWUybXVNakdtUEl2bFltQmRYTmQyVGtiUkZhWjIxVWl2bFZCbVFWN2JWbXpGVENaMEoteVVfbXo1b0w2OV83cVdwNFNMM1BPazljeWJYcExKdE1vVDd5OEdVZGJwYjZ6VVVpcUxHZWVUckRONDBXZ2gya1FZRVRWamkyN3EwNjllWWYwenlrVm93bVVkdXRsb052SUZLR2RKNTZRZHJKVy1oWW5wM244VUhFNGtzUThjZWhNcFNGdnNhVXNCS3c?oc=5"
   },
   {
    "key": "6bb10426f0",
@@ -893,37 +934,6 @@
    "first": "2026-12-21T12:31:39Z",
    "updated": "2026-12-21T12:31:39Z",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdVlrblVJRkhOampUUktwX0p0Ny1Nb2tlU1JLOWx6UzFwanZDa2FzV2hEU29kUGJMS3pIOTJMZzlPM1VVNnk2bDdNWTdReVlNbFV5eUJYRERkT3JsblEtdHRYald6U3hrdnpxZlMxakNCME5fV3BmYVFNR3JvVEJhTmdfeFpCbkZv?oc=5"
-  },
-  {
-   "key": "e8b20cbb37",
-   "eventId": "e8b20cbb37",
-   "title": "Erdoğan says new charter must shed ‘coup residue’",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Erdoğan",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T12:30:45Z",
-   "updated": "2026-12-21T12:30:45Z",
-   "url": "https://www.hurriyetdailynews.com/erdogan-says-new-charter-must-shed-coup-residue-230842"
   }
  ]
 }
