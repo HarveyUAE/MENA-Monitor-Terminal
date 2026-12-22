@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:45:57Z",
+ "generated": "2026-12-22T19:50:03Z",
  "alerts": [
   {
    "key": "fd84319af0",
@@ -443,24 +443,24 @@
     "KW",
     "IR",
     "US",
+    "SA",
     "AE",
-    "JO",
-    "QA"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 16,
+    "newsrooms": 18,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Al Jazeera English"
     ],
-    "outlets": 16,
+    "outlets": 18,
     "origins": 0,
-    "independentCount": 14,
-    "label": "Confirmed by 14 newsrooms"
+    "independentCount": 16,
+    "label": "Confirmed by 16 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -847,9 +847,9 @@
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
   },
   {
-   "key": "4ade979e64",
-   "eventId": "e3867d2bee",
-   "title": "Tanker Hit off Iraq on Monday, Says Maritime Agency",
+   "key": "d77bfa572e",
+   "eventId": "d77bfa572e",
+   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
@@ -859,26 +859,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
+    "status": "confirmed",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "The National"
+     "The National",
+     "Yemen Online"
     ],
-    "outlets": 6,
+    "outlets": 4,
     "origins": 0,
-    "speaker": "Maritime Agency",
-    "independentCount": 5,
-    "label": "Attributed to Maritime Agency, not independently confirmed"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T07:59:57Z",
+   "first": "2026-12-22T09:18:13Z",
    "updated": "2026-12-22T16:01:23Z",
-   "url": "https://english.aawsat.com/node/5355501"
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
   },
   {
    "key": "d5284b3fc2",
