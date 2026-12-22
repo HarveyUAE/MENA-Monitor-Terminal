@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-21T15:58:35Z",
+ "generatedAt": "2026-12-22T00:59:30Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 2,
-  "differ": 0,
+  "agree": 1,
+  "differ": 1,
   "unreviewed": 0
  },
  "sets": {
@@ -17,83 +17,83 @@
     "settle": 16
    },
    "proposed": {
-    "base": 46,
-    "esc": 38,
+    "base": 41,
+    "esc": 43,
     "settle": 16
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 46,
-     "note": "UKMTO and WSJ report continued tanker strikes, while Bloomberg notes a Saudi port was attacked. The Jerusalem Post reports Iran's oil exports remain crippled by the US naval blockade.",
+     "prob": 41,
+     "note": "Kuwait intercepted hostile missile and drone attacks, while the IRGC claimed striking a US Patriot system at a Kuwait airbase, testing the limits of armed stalemate.",
      "refs": [
       {
-       "title": "UKMTO #258 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents#91df3430-d43c-478d-a47f-0b96bfdca531",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-21T11:43:03Z",
-       "grade": "A2"
+       "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
+       "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-22T00:38:47Z",
+       "grade": "B3"
       },
       {
-       "title": "Stocks Rise on Year-End Rally Hopes; Senate Passes AI Chip Export Controls; Saudi Port Attacked",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-21/bloomberg-brief-12-21-2026-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T12:46:02Z",
-       "grade": "B2"
+       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-21T23:49:41Z",
+       "grade": "B3"
       },
       {
-       "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping",
-       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnJfWENLRC1GX0NpQS15S0dfWWFOeXJScy1FNWZBamZhd2lLUXcybm9HTDFER241V0M5Zlk0bTVKVGF5SndLWHJValRoY21MVVVVdXR3dHIzdGEzQWxNZERIYzd0NVloYXMzczh0emZGRy10T2xXdE1ZcTBXLV8yWDBrZ1huUHpXMWFBeW5RbmFCTDIyUDZ3a2Y5b0RINmhYVXNfNmlEOG1TLXozTkpaTmx2X0FMTmtfcEZ2akZrUmJrS2Vh?oc=5",
-       "publisher": "The Wall Street Journal (via Google News)",
-       "publishedAt": "2026-12-21T09:52:32Z",
+       "title": "Sirens in Kuwait after it says air defences intercepted hostile targets",
+       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-21T22:50:00Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 38,
-     "note": "Iran's army claims it can hit US targets outside West Asia, per The Jerusalem Post, amid stepped-up shipping attacks reported by WSJ and UKMTO, though multi-day strike campaigns remain absent.",
+     "prob": 43,
+     "note": "Iran's Revolutionary Guards claimed striking a US Patriot system at a Kuwait airbase amid sirens in Kuwait, and a strike in Iraq killed three Iranians and a commander, sharply raising escalation risks.",
      "refs": [
       {
-       "title": "UKMTO #258 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents#91df3430-d43c-478d-a47f-0b96bfdca531",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-21T11:43:03Z",
-       "grade": "A2"
+       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-21T23:49:41Z",
+       "grade": "B3"
       },
       {
-       "title": "Stocks Rise on Year-End Rally Hopes; Senate Passes AI Chip Export Controls; Saudi Port Attacked",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-21/bloomberg-brief-12-21-2026-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T12:46:02Z",
-       "grade": "B2"
+       "title": "Sirens in Kuwait after it says air defences intercepted hostile targets",
+       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-21T22:50:00Z",
+       "grade": "B3"
       },
       {
-       "title": "Iran's army can strike US interests beyond Middle East, Iranian army spokesperson claims",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-918896",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-21T14:43:36Z",
+       "title": "Kataeb Hezbollah commander, 3 Iranians killed in Iraq drone strike: sources",
+       "url": "https://www.al-monitor.com/originals/2026/12/kataeb-hezbollah-commander-3-iranians-killed-iraq-drone-strike-sources",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-21T20:30:37Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "The Jerusalem Post reports Trump claims Iran is desperate for a deal, but the US naval blockade continues and no formal talks or framework have been agreed.",
+     "note": "Direct strikes against Kuwait and ongoing tanker attacks in the Gulf of Oman keep de-escalation distant as US and Israeli leaders prepare further talks on the conflict.",
      "refs": [
       {
-       "title": "Trump says Iran 'desperate for deal,' accuses Democrats of undermining US pressure on regime",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-918903",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-21T15:35:11Z",
+       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
+       "publisher": "Reuters (via Google News)",
+       "publishedAt": "2026-12-21T23:49:41Z",
        "grade": "B3"
       },
       {
-       "title": "Tehran announces third government shutdown this month as Iran struggles to conserve fuel",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-918840",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-21T09:50:32Z",
-       "grade": "B3"
+       "title": "Trump, Israel’s Eisenkot Set to Discuss Iran, Regional Security",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-21/trump-israel-s-eisenkot-set-to-discuss-iran-regional-security",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-21T22:15:31Z",
+       "grade": "B2"
       }
      ]
     }
@@ -121,67 +121,74 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Contained strikes continue with an attack on Jazan port killing one person and wounding two, fitting ongoing attrition without a sustained export outage.",
+     "note": "Maritime Executive and Bloomberg report a Houthi strike on Jazan port killed a worker, while Al-Monitor notes claims on Jeddah. Cross-border strikes continue without triggering an export outage.",
      "refs": [
       {
-       "title": "Attacks on Ships, Facilities Intensify in Mideast",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T11:30:56Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Filipino worker killed in Houthi attack on Saudi port of Jazan",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/21/filipino-worker-killed-and-two-others-injured-in-houthi-attack-on-saudi-port-of-jazan/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-21T09:36:00Z",
+       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
+       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-21T21:43:00Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi Arabia says one killed, two wounded in attack on Jazan port",
-       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0Q3Y2cwcGo5cmhMdm1CazBlQ0NWLWFOQkhmUjhWd21wMW04UXFfQkJlWi1QdGtSZ0lZeTdJZG4xNnZLSXVoVFF1SnJzemNaZVNBN1R4ODU5Z0l3SHFuUkhOeUVWX3Z1RHhRTEFUTFpwYW9kLUxSTVljOU5lUUdmS1RqRWJKYWNrMkxCZlA2ZmpuUUpLSGw5N1E4U3h2S1Y2eFE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T09:16:22Z",
+       "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
+       "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-21T17:28:48Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Why Saudi Arabia’s Jazan port, key maritime hub, is in Houthis’ crosshairs",
+       "url": "https://www.al-monitor.com/originals/2026/12/why-saudi-arabias-jazan-port-key-maritime-hub-houthis-crosshairs",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-21T14:06:53Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "Attacks on regional maritime and port infrastructure continue, including Jazan port and a tanker hit off Oman, but export crisis thresholds have not been met.",
+     "note": "Bloomberg reports Houthis stepped up infrastructure strikes, with Jazan port hit and claims against Jeddah port noted by Al-Monitor, though key thresholds like Yanbu export outages remain unmet.",
      "refs": [
       {
-       "title": "UKMTO #258 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents#91df3430-d43c-478d-a47f-0b96bfdca531",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-21T11:43:03Z",
-       "grade": "A2"
+       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
+       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-21T21:43:00Z",
+       "grade": "B3"
       },
       {
-       "title": "Attacks on Ships, Facilities Intensify in Mideast",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video",
+       "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
+       "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes",
        "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T11:30:56Z",
+       "publishedAt": "2026-12-21T17:28:48Z",
        "grade": "B2"
+      },
+      {
+       "title": "Why Saudi Arabia’s Jazan port, key maritime hub, is in Houthis’ crosshairs",
+       "url": "https://www.al-monitor.com/originals/2026/12/why-saudi-arabias-jazan-port-key-maritime-hub-houthis-crosshairs",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-21T14:06:53Z",
+       "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "Ongoing strikes on Saudi infrastructure, including the Jazan port attack, indicate active conflict with no public truce announced.",
+     "note": "No truce is in effect as Maritime Executive reports a fatal Houthi strike on Jazan port and Lloyd's List reports Saudi attacks on vessels in Yemen.",
      "refs": [
       {
-       "title": "Attacks on Ships, Facilities Intensify in Mideast",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-21/attacks-on-ships-facilities-intensify-in-mideast-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T11:30:56Z",
-       "grade": "B2"
+       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
+       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-21T21:43:00Z",
+       "grade": "B3"
       },
       {
-       "title": "Saudi Arabia says one killed, two wounded in attack on Jazan port",
-       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOT0Q3Y2cwcGo5cmhMdm1CazBlQ0NWLWFOQkhmUjhWd21wMW04UXFfQkJlWi1QdGtSZ0lZeTdJZG4xNnZLSXVoVFF1SnJzemNaZVNBN1R4ODU5Z0l3SHFuUkhOeUVWX3Z1RHhRTEFUTFpwYW9kLUxSTVljOU5lUUdmS1RqRWJKYWNrMkxCZlA2ZmpuUUpLSGw5N1E4U3h2S1Y2eFE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T09:16:22Z",
+       "title": "Saudi Arabia attacks vessels in Yemen as insecurity spreads",
+       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-21T16:04:26Z",
        "grade": "B3"
       }
      ]
