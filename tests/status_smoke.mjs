@@ -21,11 +21,19 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   const snapshot = new Date(latest.levelsAssessedAt || latest.updated);
   const checked = new Date(feed.lastSuccessfulCheck || feed.checkedAt);
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
-    for (const [label, offset] of [['fresh', 15 * 60000], ['stale', 5 * 864e5]]) {
+    for (const [label, offset] of [['fresh', 15 * 60000], ['review-due', 15 * 60000], ['stale', 5 * 864e5]]) {
+      // Create independent assessment dates in the intercepted fixture only.
+      // Production may legitimately have fresh levels and overdue scenarios.
+      const fixture = structuredClone(desk);
+      const assessed = new Date(+snapshot - (label === 'review-due' ? 3 * 864e5 : 0));
+      for (const [, scenario] of fixture.cols.scenarios) {
+        scenario.asOf = assessed.toISOString().slice(0, 10);
+      }
       const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
       await ctx.route(url => url.origin !== new URL(BASE).origin, r => r.abort());
       await ctx.route(/^http:\/\/localhost:8765\//, r => {
         let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
+        if (p === '/data/desk.json') return r.fulfill({ json: fixture });
         const f = process.env.SERVE_ROOT + p;
         if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
         r.fulfill({ status: 200, contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
@@ -47,6 +55,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => /Out of date/.test(document.querySelector('#scDate').textContent));
         check(true, `${name}: the Scenarios view shows a stale flag`);
+      } else if (label === 'review-due') {
+        check(!T.stripStale && T.scStale, `${name}: fresh levels do not hide overdue scenarios`);
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);
         // Where views differ now lives in Today's Deep Dives Studio

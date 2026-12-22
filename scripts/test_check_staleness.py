@@ -176,3 +176,27 @@ def test_report_file_lists_problems_or_is_empty(tmp_path, monkeypatch):
     assert cs.main(NOW) == 0 and report.read_text() == ""
     write_all(tmp_path, feed={"lastSuccessfulCheck": stamp(timedelta(hours=4))})
     assert cs.main(NOW) == 1 and report.read_text().startswith("- data/feed.json")
+
+
+def test_only_repeated_overdue_reviews_are_deduplicated(tmp_path, monkeypatch):
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    report = tmp_path / "report.md"
+    monkeypatch.setenv("STALENESS_REPORT", str(report))
+    desk = write_all(tmp_path)["desk"]
+    for _, body in desk["cols"]["scenarios"]:
+        body["asOf"] = stamp(timedelta(days=3))
+    write_all(tmp_path, desk=desk)
+    assert cs.main(NOW) == 1
+    current = report.read_text()
+    previous = "Alert\n\n" + current.replace("4320 minutes", "4260 minutes") + "\nChecked earlier."
+    assert cs.repeat_review(current, previous)
+    assert not cs.repeat_review(current, "")
+    assert not cs.repeat_review("", previous)
+    assert not cs.repeat_review(current, previous.replace("iran", "another"))
+    assert not cs.repeat_review(current, previous.replace("2880", "1440"))
+    assert not cs.repeat_review(current, previous.replace("2026-12-03", "2026-12-02"))
+    for problem in ("data/feed.json: last updated 2026-12-01T00:00:00+00:00 (999 minutes ago, limit 90)",
+                    "data/desk.json scenarios.iran: no valid timestamp for this check",
+                    "data/desk.json scenarios.iran: timestamp 2027 is in the future"):
+        mixed = current + "- " + problem + "\n"
+        assert not cs.repeat_review(mixed, mixed)

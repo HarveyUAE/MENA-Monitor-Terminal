@@ -157,5 +157,25 @@ def main(now=None):
     return 1 if problems else 0
 
 
+def repeat_review(report, previous):
+    """Only identical overdue scenario assessments may share an existing incident."""
+    pattern = re.compile(
+        r"- data/desk\.json scenarios\.([\w-]+): last updated ([\dT:+.-]+) "
+        r"\(\d+ minutes ago, limit (\d+)\)"
+    )
+
+    def identities(body):
+        rows = [pattern.fullmatch(line) for line in body.splitlines() if line.startswith("- ")]
+        if not rows or not all(rows):
+            return None
+        return sorted(row.groups() for row in rows)
+
+    current = identities(report)
+    return bool(current and current == identities(previous))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--repeat-review"]:
+        _, _, report, previous = sys.argv
+        sys.exit(0 if repeat_review(Path(report).read_text(), Path(previous).read_text()) else 1)
     sys.exit(main())
