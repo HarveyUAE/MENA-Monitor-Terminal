@@ -1,6 +1,93 @@
 {
- "generated": "2026-12-22T05:00:55Z",
+ "generated": "2026-12-22T05:15:46Z",
  "alerts": [
+  {
+   "key": "5c3462ffc1",
+   "eventId": "5c3462ffc1",
+   "title": "2 more violating tankers catch fire in Hormuz after mines hit",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T05:14:36Z",
+   "updated": "2026-12-22T05:14:36Z",
+   "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
+  },
+  {
+   "key": "b24a753a93",
+   "eventId": "b24a753a93",
+   "title": "Oil prices inch down as rising supply in Middle East offsets shipping risks",
+   "theatre": "opec",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T04:51:24Z",
+   "updated": "2026-12-22T04:51:24Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
+  },
+  {
+   "key": "06b424fed0",
+   "eventId": "06b424fed0",
+   "title": "Iraqi Army’s return to borders surfaces as core dispute in Baghdad-Erbil talks",
+   "theatre": "iraq",
+   "tag": "Negotiations",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Amwaj.media"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T04:10:43Z",
+   "updated": "2026-12-22T04:10:43Z",
+   "url": "https://amwaj.media/en/media-monitor/iraqi-armys-return-to-borders-surfaces-as-core-dispute-in-baghdad-erbil-talks"
+  },
   {
    "key": "da84e55dd6",
    "eventId": "da84e55dd6",
@@ -184,7 +271,7 @@
     "sourceScope": "No independent reporting",
     "label": "Unverified claim · No independent reporting"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T03:02:00Z",
@@ -683,9 +770,9 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSm1mWHF5WVVDSkJoWC0xQ2JweWM2dUlHZnF4X1dQSWdMdHg2bzQ3aXgxX0F5ck9RREt1LTVDTkx2QldnQXdSdV9aV2g4XzVxU2J5aVNRVDlYWS1zUGFlZm9fUGtNTnlnOTF0WWhFRjhSb0JRY05DYVpiYTJWTGF2NnM3Qm5rajY5elNMcC1OR2tBUThYNkQ2dnR4R3otbk5ULVYxcUVJSGgzdkdCSWFiZVVpak5odw?oc=5"
   },
   {
-   "key": "8d009496d4",
+   "key": "0df4419a25",
    "eventId": "8d009496d4",
-   "title": "Iran Airs Images of IRGC Mine-Laying as U.S. Naval Blockade Continues",
+   "title": "IRGC Deputy Commander Says Iran Is Preparing to Break U.S. Naval Blockade",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -703,15 +790,16 @@
     ],
     "outlets": 2,
     "origins": 0,
+    "speaker": "IRGC Deputy Commander",
     "independentCount": 1,
     "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-21T11:21:44Z",
+   "first": "2026-12-21T13:45:08Z",
    "updated": "2026-12-21T14:39:20Z",
-   "url": "https://iranwire.com/en/news/161866-iran-airs-images-of-irgc-mine-laying-as-us-naval-blockade-continues/"
+   "url": "https://iranwire.com/en/news/161881-irgc-deputy-commander-says-iran-is-preparing-to-break-us-naval-blockade/"
   },
   {
    "key": "7ca3511b62",
@@ -836,96 +924,6 @@
    "first": "2026-12-21T12:30:45Z",
    "updated": "2026-12-21T12:30:45Z",
    "url": "https://www.hurriyetdailynews.com/erdogan-says-new-charter-must-shed-coup-residue-230842"
-  },
-  {
-   "key": "10a0f37afa",
-   "eventId": "10a0f37afa",
-   "title": "Iran's Revolutionary Guard says it will soon break US blockade",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran's Revolutionary Guard",
-    "independentCount": 0,
-    "sourceScope": "No independent reporting",
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T12:25:00Z",
-   "updated": "2026-12-21T12:25:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n56jtkpwz32r"
-  },
-  {
-   "key": "97fe810821",
-   "eventId": "97fe810821",
-   "title": "UKMTO says tanker struck by projectile north of Oman's Sohar",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T11:50:28Z",
-   "updated": "2026-12-21T12:17:05Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-tanker-struck-projectile-north-omans-sohar"
-  },
-  {
-   "key": "f1f9608f0d",
-   "eventId": "f1f9608f0d",
-   "title": "Two Vessels Struck, Set Ablaze in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T11:50:30Z",
-   "updated": "2026-12-21T11:50:30Z",
-   "url": "https://english.aawsat.com/node/5355194"
   }
  ]
 }
