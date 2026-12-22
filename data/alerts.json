@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T20:15:47Z",
+ "generated": "2026-12-22T20:16:37Z",
  "alerts": [
   {
    "key": "d6e44dcb34",
@@ -792,7 +792,7 @@
    "eventId": "d9adc44c58",
    "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
    "theatre": "redsea",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
@@ -801,21 +801,22 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post"
+     "The Jerusalem Post",
+     "Rigzone"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
     "speaker": "Yemen's Houthis",
-    "independentCount": 1,
+    "independentCount": 2,
     "label": "Attributed to Yemen's Houthis, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
+   "label": "GCC security",
    "first": "2026-12-22T13:10:31Z",
    "updated": "2026-12-22T16:52:11Z",
    "url": "https://www.jpost.com/middle-east/article-919017"
