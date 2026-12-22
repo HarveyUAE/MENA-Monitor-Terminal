@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-22T20:00:57Z",
+ "generated": "2026-12-22T20:04:04Z",
  "alerts": [
+  {
+   "key": "9c554f9b50",
+   "eventId": "9c554f9b50",
+   "title": "AI is everywhere, from Iran airstrikes to muddy fields: 2026 in review",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Breaking Defense"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T20:03:02Z",
+   "updated": "2026-12-22T20:03:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNWdTUlpQQzI5Y19GUXJtN2Q0UnpoZ29jR3FwNHlaa3ZJLXc3NTNqTWZyN2NScHFWN2JnTTdEalk5OEwxeDNxbmppdHRVNUlrOVJES1NGSTUyWWNYS1dyNmIyTEJiZmFsY0Y4XzdYQldQV3BwVllZTVhXOFEwc2N2Y1czSU5BeThaSTcxOG9YenJEd2NLc3F6a0F6cEY3a2FVcmFleE1OQU8?oc=5"
+  },
   {
    "key": "000c7d7328",
    "eventId": "000c7d7328",
@@ -915,35 +945,6 @@
    "first": "2026-12-22T08:25:00Z",
    "updated": "2026-12-22T15:49:42Z",
    "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
-  },
-  {
-   "key": "83101f2d49",
-   "eventId": "83101f2d49",
-   "title": "Four oil violating tankers explode in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T14:42:57Z",
-   "updated": "2026-12-22T15:36:31Z",
-   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
   }
  ]
 }
