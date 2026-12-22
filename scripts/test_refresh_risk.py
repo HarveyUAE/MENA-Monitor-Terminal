@@ -367,6 +367,21 @@ def test_scenario_text_rewrite():
     assert thin["cases"][0].get("narrative") is None                # nothing applied when one case fails
 
 
+def test_scenario_text_accepts_lists_and_string_refs():
+    scen = scenario_set(keyAssumptions=[dict(id="a1", text="No regime war")],
+                        indicators=[dict(name="Tankers hit", threshold="5 a week")])
+    reply = scen_text_reply()
+    cases = []
+    for cid, case in reply["cases"].items():
+        case["signposts"] = [dict(p, ref=str(p["ref"])) for p in case["signposts"]]
+        cases.append(dict(case, id=cid))
+    reply.update(cases=cases, assumptions=[dict(reply["assumptions"]["a1"], id="a1")],
+                 indicators=[dict(reply["indicators"]["0"], ref="1")])
+    assert risk.update_scenario_text(scen, reply, CTX_ROWS, NOW, "gemini")
+    assert scen["cases"][0]["narrative"].startswith("Two tankers") and scen["keyAssumptions"][0]["status"] == "strained"
+    assert scen["indicators"][0]["current"] == "Two tankers hit."
+
+
 def test_scenario_text_backs_off_a_failing_set(monkeypatch):
     monkeypatch.setattr(risk, "evidence_for", lambda key, buckets: CTX_ROWS)
     rows = [["iran", scenario_set()], ["redsea", scenario_set()]]

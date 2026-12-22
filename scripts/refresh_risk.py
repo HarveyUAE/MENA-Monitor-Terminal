@@ -463,7 +463,38 @@ Return:
   characters, "ref": id};
 - confidence: one sentence of at most 180 characters on how far the evidence goes;
 - refs: the report ids you relied on.
-Return one JSON object with exactly these keys. Scenario set: """ + json.dumps(frame, ensure_ascii=False)
+Return one JSON object with exactly these keys, shaped like {"cases":{"<case id>":{"narrative":"...","markets":"...",
+"impact":{"<key>":"..."},"signposts":[{"text":"...","status":"watch","ref":1}]}},"assumptions":{"<assumption id>":
+{"status":"holding","note":"...","ref":1}},"indicators":{"0":{"current":"...","status":"seen","ref":1}},
+"decisions":{"investors":["..."],"policy":["..."]},"keyDates":[{"date":"2027-01-15","label":"...","ref":1}],
+"confidence":"...","refs":[1]}. Scenario set: """ + json.dumps(frame, ensure_ascii=False)
+
+
+def keyed(value, names=None):
+    """A reply's per-item object as a dict: models sometimes return a list of objects carrying their id (or name)."""
+    if isinstance(value, dict):
+        out = dict(value)
+    elif isinstance(value, list):
+        out = {}
+        for i, item in enumerate(value):
+            if isinstance(item, dict):
+                key = item.get("id", item.get("index", item.get("position", i)))
+                out[str(key)] = item
+    else:
+        return {}
+    for key, name in (names or {}).items():
+        if key not in out and name in out:
+            out[key] = out[name]
+    return out
+
+
+def ref_id(value):
+    """A cited report id, accepting "12" as well as 12."""
+    if type(value) is int:
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
 
 
 def update_scenario_text(scen, reply, rows, now, model):
@@ -479,13 +510,13 @@ def update_scenario_text(scen, reply, rows, now, model):
     refs = levels.cited(reply.get("refs"), lookup)
     if not refs:
         # A reply that cites reports item by item but leaves out the overall list still has its sources.
-        found = [item.get("ref") for c in (reply.get("cases") or {}).values() if isinstance(c, dict)
+        found = [ref_id(item.get("ref")) for c in keyed(reply.get("cases")).values() if isinstance(c, dict)
                  for item in c.get("signposts") or [] if isinstance(item, dict)]
         refs = levels.cited(found, lookup)
     if not refs:
         print("::notice::scenario text reply cited no report")
         return False
-    cases = reply.get("cases") if isinstance(reply.get("cases"), dict) else {}
+    cases = keyed(reply.get("cases"), {c["id"]: c.get("name") for c in scen["cases"] if c.get("name")})
     planned = {}
     for case in scen["cases"]:
         new = cases.get(case["id"]) if isinstance(cases.get(case["id"]), dict) else {}
@@ -497,7 +528,7 @@ def update_scenario_text(scen, reply, rows, now, model):
         narrative = tidy(new.get("narrative"), 320)
         posts = []
         for post in new.get("signposts") or []:
-            row = lookup.get(post.get("ref")) if isinstance(post, dict) and type(post.get("ref")) is int else None
+            row = lookup.get(ref_id(post.get("ref"))) if isinstance(post, dict) else None
             text = tidy(post.get("text"), 200) if row else ""
             if text and post.get("status") in SIGN_STATUS and levels.grounded(text, [row, prior]):
                 posts.append({"text": text, "status": post["status"], "url": row["url"]})
@@ -517,19 +548,20 @@ def update_scenario_text(scen, reply, rows, now, model):
             case["markets"] = plan["markets"]
         if plan["impact"]:
             case["impact"] = {**case.get("impact", {}), **plan["impact"]}
-    notes = reply.get("assumptions") if isinstance(reply.get("assumptions"), dict) else {}
+    notes = keyed(reply.get("assumptions"))
     for a in scen.get("keyAssumptions") or []:
-        new = notes.get(a.get("id")) if isinstance(notes.get(a.get("id")), dict) else {}
-        row = lookup.get(new.get("ref")) if type(new.get("ref")) is int else None
+        new = notes.get(str(a.get("id"))) or notes.get(a.get("id"))
+        new = new if isinstance(new, dict) else {}
+        row = lookup.get(ref_id(new.get("ref")))
         note = tidy(new.get("note"), 220) if row else ""
         if note and levels.grounded(note, [row]) and new.get("status") in ASSUMPTION_STATUS:
             a.update(note=note, status=new["status"], url=row["url"])
         else:
             a.pop("note", None)
-    given = reply.get("indicators") if isinstance(reply.get("indicators"), dict) else {}
+    given = keyed(reply.get("indicators"))
     for index, ind in enumerate(scen.get("indicators") or []):
         new = given.get(str(index)) if isinstance(given.get(str(index)), dict) else {}
-        row = lookup.get(new.get("ref")) if type(new.get("ref")) is int else None
+        row = lookup.get(ref_id(new.get("ref")))
         current = tidy(new.get("current"), 180) if row else ""
         if current and levels.grounded(current, [row]) and new.get("status") in SIGN_STATUS:
             ind.update(current=current, status=new["status"], source=row["url"])
@@ -540,7 +572,7 @@ def update_scenario_text(scen, reply, rows, now, model):
                              if t and levels.grounded(t, refs)][:3] for k in ("investors", "policy")}
     dates = []
     for item in reply.get("keyDates") or []:
-        row = lookup.get(item.get("ref")) if isinstance(item, dict) and type(item.get("ref")) is int else None
+        row = lookup.get(ref_id(item.get("ref"))) if isinstance(item, dict) else None
         when = parse_time(str(item.get("date") or "") + "T00:00:00Z") if row else None
         label = tidy(item.get("label"), 160) if row else ""
         if when and when >= now - timedelta(days=1) and label and levels.grounded(label, [row]):
