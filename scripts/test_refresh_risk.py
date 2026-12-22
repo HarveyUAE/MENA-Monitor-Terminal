@@ -233,3 +233,52 @@ def test_holds_reach_profiles_and_scenario_sources():
     doc = dict(cols=dict(profiles=[["AE", prof]], scenarios=[["iran", scen]]))
     assert apply_holds(doc, {held}) == 3
     assert held not in json.dumps(doc) and prof["review"]["status"].startswith("Evidence withdrawn")
+
+
+def theatre(**extra):
+    return {**dict(asOf="27 Nov 2026", deskView="Old view.", actors=[dict(name="Baghdad", aims="Old", redlines="Old", leverage="Old")],
+                   disagree=[dict(who="Old", view="Old", url="https://old.example")]), **extra}
+
+
+CTX_ROWS = [dict(ROW, id=1, title="Tanker hit off Basra", note="Two tankers were hit off Basra.", publisher="Reuters"),
+            dict(ROW, id=2, url="https://example.com/2", title="Iraq vows to stop attacks", note="Baghdad pledged action.",
+                 publisher="Al-Monitor")]
+
+
+def ctx_reply(**extra):
+    return {**dict(view="Iraq's exports face direct threat after two tankers were hit (moderate confidence).",
+                   actors={"0": dict(aims="Keep exports moving.", redlines="Strikes on Basra terminals.", leverage="Oil revenue.")},
+                   views=[dict(ref=1, view="Attacks are spreading south.", stance="hawkish", supports="esc", confidence="moderate"),
+                          dict(ref=2, view="Baghdad can contain militias.", stance="dovish", supports="base", confidence="low"),
+                          dict(ref=9, view="Unknown report.", stance="neutral", supports="base", confidence="low")],
+                   refs=[1, 2]), **extra}
+
+
+def test_context_update_rules():
+    th = theatre()
+    assert risk.update_context(th, ctx_reply(), CTX_ROWS, NOW)
+    assert th["deskView"].startswith("Iraq's exports") and th["actors"][0]["aims"] == "Keep exports moving."
+    assert [v["who"] for v in th["disagree"]] == ["Reuters", "Al-Monitor"] and th["asOf"] == "20 Dec 2026"
+    one = theatre()
+    assert risk.update_context(one, ctx_reply(views=[dict(ref=1, view="Attacks spread.", stance="hawkish", supports="esc",
+                                                          confidence="moderate")]), CTX_ROWS, NOW)
+    assert one["disagree"][0]["who"] == "Old"                          # one reading is not a disagreement
+    made_up = theatre()
+    assert not risk.update_context(made_up, ctx_reply(view="At least 5 tankers were hit."), CTX_ROWS, NOW)
+    assert made_up["deskView"] == "Old view."
+
+
+def test_refresh_reviews_context_after_other_reviews(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    doc = json.loads((tmp_path / 'desk.json').read_text())
+    doc["cols"]["context"] = [["theatres", dict(asOf="2026-11-27", theatres=dict(iraq=theatre(), gulf=theatre()))]]
+    doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)
+    doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
+    (tmp_path / 'desk.json').write_text(json.dumps(doc))
+    monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict(iraq=CTX_ROWS, gulf=CTX_ROWS))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(theatres=dict(iraq=ctx_reply(), gulf=ctx_reply()))), "gemini"
+    risk.refresh(tmp_path, model, NOW, set())
+    ctx = json.loads((tmp_path / 'desk.json').read_text())['cols']['context'][0][1]
+    assert ctx["review"]["by"] == "gemini" and ctx["theatres"]["gulf"]["deskView"].startswith("Iraq's")
+    assert apply_holds(dict(cols=dict(context=[["theatres", ctx]])), {CTX_ROWS[0]["url"]}) == 2

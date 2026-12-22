@@ -2014,6 +2014,9 @@ function renderWatchMarkets(kpis){
 
 /* The snapshot can predate a new theatre assessment. Keep its wording and
    evidence available, but never promote it to a current instruction. */
+/* Analysis older than this is no longer shown as current: the weekly Gemini reviews keep live sections well inside it. */
+function freshWithin(value,days){const t=Date.parse(String(value||"").replace(/,/g,""));return Number.isFinite(t)&&Date.now()-t<days*864e5}
+function freshContext(v){return !!v&&freshWithin(v.assessedAt||v.asOf,30)}
 function renderRiskNotes(){
   // Operator notes come from the newest AI daily brief (Gemini), not from the frozen desk snapshot.
   const box=$("soWhat");if(!box)return;
@@ -2436,7 +2439,7 @@ function renderOvExtras(){
   $("todayImpact").querySelector("summary").textContent=impactTitle;
   $("ovImpact").parentElement.setAttribute("aria-label",impactTitle);
   const cs=arr(scen?.cases).filter(c=>c.impact);const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact)))];$("ovImpact").innerHTML=cs.length?`<thead><tr><th>Exposure</th>${cs.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${cs.map(c=>`<td>${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:"";
-  const ovDisEl=$("ovDis");if(!ovDisEl)return;const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1);ovDisEl.innerHTML=D.length?autoNote("context")+D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="margin-bottom:4px"><button class="fn fn-link" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${localAssessment(v)}${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as they are recorded.</p>`}
+  const ovDisEl=$("ovDis");if(!ovDisEl)return;const D=Object.entries(ctx?.theatres||{}).filter(([id,v])=>arr(v.disagree).length>1&&freshContext(v));ovDisEl.innerHTML=D.length?autoNote("context")+D.map(([id,v])=>`<div style="margin-bottom:12px"><h3 style="margin-bottom:4px"><button class="fn fn-link" data-th="${esc(id)}">${esc(TM[id]?.[1]||id)}</button></h3>${localAssessment(v)}${disRow(v,id)}</div>`).join(""):`<p class="mute">Competing views appear here as they are recorded.</p>`}
 const gulfTime=t=>t?new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":"time unavailable";
 const wireChecked=feed=>Date.parse(feed?.lastSuccessfulCheck||feed?.updated)||0;
 function renderWireStatus(){
@@ -2584,7 +2587,7 @@ function renderFreshBar(){
 }
 
 /* ---------- chokepoints, transits, calendar, ledger, red herrings ---------- */
-function renderChoke(){const C=snap?.chokepoints||{};const names={hormuz:"Strait of Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
+function renderChoke(){/* Chokepoint notes stop showing once they are more than 30 days old, so stale text is never shown as current. */const C=freshWithin(snap?.updated||snap?.asOf,30)?snap?.chokepoints||{}:{};const names={hormuz:"Strait of Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez Canal"};
   const paths={hormuz:"#situation/hormuz/24h",babelmandeb:"#situation/redsea/24h",suez:"#situation/redsea/24h"};
   if($("watchChokes"))$("watchChokes").innerHTML=Object.entries(names).map(([id,name])=>{
     const c=C[id],level=cpSt(id),status=level?.[0]||"Unassessed";
@@ -3687,10 +3690,11 @@ window.menaSiteJson("data/primary-records.json",{maxAgeMs:36e5}).then(doc=>{
   for(const row of arr(doc.records))if(safeUrl(row?.report)&&safeUrl(row?.url)&&row.label)PRIMARY_RECORDS[recordKey(row.report)]=[String(row.label),row.url];
   if(typeof NV!=="undefined")NV.render();
 }).catch(()=>{});
-function openTheatre(id){const t=TM[id];if(!t)return;const s=lvl(id);const c=ctx?.theatres?.[id]||{};const rel=news.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,6);const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
+function openTheatre(id){const t=TM[id];if(!t)return;const s=lvl(id);const c0=ctx?.theatres?.[id]||{};const c=freshContext(c0)?c0:{};const rel=news.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,6);const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
   openDrawer("Theatre profile",`<p class="eyebrow">${esc(t[2])}</p><h2 class="rt" id="drT">${esc(t[1])}</h2>
   <nav class="guide-breadcrumb" aria-label="Deep dives"><a href="${theatreGuideHref(id)}">Deep dive · ${esc(MenaTaxonomy.short(id))}</a><a href="${theatreGuideHref(id,"research")}">Related research</a></nav>
   <p style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(id)} ${flagPill(id)} ${convPill(id)} ${basisPill(id)} ${chnChips(id)} ${s.basis==="structural"?"":arrowT(s.trend)+` <span class="mute t-body">${cwWord(s.trend)}</span>`}</p>${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review · ${esc(snap.levelsModel)}<br>${esc(arr(s.reasons).join(" · "))}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
+  ${c.asOf?`<p class="note">Context · ${esc(c.asOf)}${c.assessedAt?" · Automated, no human review":""}</p>`:""}
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
   ${arr(c.disagree).length?`<h3 class="sub">Where views differ</h3>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:18px">${esc(x)}</li>`).join("")}</ul>
@@ -4112,10 +4116,10 @@ const TV_OLD_CH=["Al Jazeera English","Al Jazeera Arabic","Al Arabiya","Sky News
 function tvSelMigrate(){let sel=store.get("menaTvSel",[]);if(store.get("menaTvSelV",0)===2)return sel;const seen=new Set(),out=[];(Array.isArray(sel)?sel:[]).forEach(i=>{let n=TV_OLD_CH[i];if(!n)return;n=TV_RENAMED[n]||n;const k=tvIdx(n);if(k>=0&&!seen.has(k)&&out.length<4){seen.add(k);out.push(k)}});store.set("menaTvSel",out);store.set("menaTvSelV",2);return out}
 let tvLang="All",tvSel=tvSelMigrate(),browserApp=null,isMac=false;
 function tvUrl(c){return c[4]}
-function tvLead(c){const x=tvNow?.channels?.[c[0]];return x?.lead?`<div class="tvlead"><b>NOW LEADING</b>${esc(x.lead)}</div>`:""}
+function tvLead(c){const x=freshWithin(tvNow?.asOf,2)?tvNow?.channels?.[c[0]]:null;return x?.lead?`<div class="tvlead"><b>NOW LEADING</b>${esc(x.lead)}</div>`:""}
 function renderTV(){const canPlay=!!desktop?.childProcess;const canClaude=!canPlay&&!!mcp;
   $("tvAsOf").textContent="";
-  const T0=CH.map((c,i)=>[c,i]).filter(([c])=>tvNow?.channels?.[c[0]]);$("tvTiles").innerHTML=T0.map(([c,i])=>`<div class="card tile"><div class="ttop"><b>${esc(c[0])}</b><span class="label">${esc(c[1])}</span></div><p class="lead">${esc(tvNow.channels[c[0]].lead)}</p><div class="acts3">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button><button class="btn sm" data-dock="${i}">Dock beside terminal</button>`:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button>`:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch here</button>`:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a><a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a>${safeUrl(tvNow.channels[c[0]].url)?`<button class="btn sm" data-url="${esc(tvNow.channels[c[0]].url)}" data-title="${esc(c[0]+": "+tvNow.channels[c[0]].lead)}">Story</button>`:""}</div></div>`).join("");
+  const T0=freshWithin(tvNow?.asOf,2)?CH.map((c,i)=>[c,i]).filter(([c])=>tvNow?.channels?.[c[0]]):[];$("tvTiles").innerHTML=T0.map(([c,i])=>`<div class="card tile"><div class="ttop"><b>${esc(c[0])}</b><span class="label">${esc(c[1])}</span></div><p class="lead">${esc(tvNow.channels[c[0]].lead)}</p><div class="acts3">${canPlay?`<button class="btn sm pri" data-play="${i}">▶ Play</button><button class="btn sm" data-dock="${i}">Dock beside terminal</button>`:canClaude?`<button class="btn sm pri" data-claude="${i}">▶ Watch in Claude</button>`:""}${SITE&&siteTV?.channels?.[c[0]]?`<button class="btn sm pri" data-tvhere="${i}">▶ Watch here</button>`:""}<a class="btn sm" href="${esc(c[5])}" target="_blank" rel="noopener">Site ↗</a><a class="btn sm" href="${esc(tvUrl(c))}" target="_blank" rel="noopener">YouTube ↗</a>${safeUrl(tvNow.channels[c[0]].url)?`<button class="btn sm" data-url="${esc(tvNow.channels[c[0]].url)}" data-title="${esc(c[0]+": "+tvNow.channels[c[0]].lead)}">Story</button>`:""}</div></div>`).join("");
   renderSiteTV();$("tvLead").hidden=SITE;$("tvLead").textContent=SITE?"":"Live news channels for the region."+(canPlay?" Play any channel in a compact player window beside the terminal, or tile up to four as a watch wall.":" Install the terminal as a Mac app to play them in player windows beside the terminal.");
   $("tvActs").innerHTML=canPlay?`<button class="btn" id="tvDockWall" ${tvSel.length?"":"disabled"}>Dock selected beside terminal</button>`+Object.keys(TVP).map(k=>`<button class="btn" data-tvp="${esc(k)}">▶ ${esc(k)}</button>`).join("")+`<button class="btn pri" id="tvWall" ${tvSel.length?"":"disabled"}>Open watch wall (${tvSel.length})</button><button class="btn" id="tvCloseAll">Close players</button>`:"";
   $("tvFil").innerHTML=["All","Arabic","English","Business","Gulf","Levant","Global"].map(l=>`<button class="btn sm" data-tvl="${l}" aria-pressed="${l===tvLang}">${l}</button>`).join("");
@@ -5817,7 +5821,7 @@ window.MenaTodayHub?.start({
   channelsOf:id=>arr(CHN[id]),
   coverageHref:s=>s?.href||window.MenaEvents?.coverageHref?.(s)||(s?.url?window.MenaBriefings?.wireHref?.(s.url):""),
   theatreLevelObj:id=>lvl(id),
-  theatreContext:id=>ctx?.theatres?.[id]||null,
+  theatreContext:id=>freshContext(ctx?.theatres?.[id])?ctx.theatres[id]:null,
   storiesForTheatre:id=>(window.MenaEvents?.latest?.()||[]).filter(r=>(r.origin||r.theatre)===id||r.theatre===id).slice(0,3),
   researchForTheatre:id=>research.map((item,idx)=>({item,idx})).filter(({item})=>researchForTheatre(item,id)),
   reportsForTheatre:id=>reports.filter(r=>researchForTheatre(r,id)),

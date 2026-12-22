@@ -21,6 +21,10 @@ PROFILE_INTERVAL = timedelta(days=7)
 PROFILE_BATCH = 4
 EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
                   "oilPrice": ("benefits", "mixed", "hurt")}
+CONTEXT_INTERVAL = timedelta(days=7)
+CONTEXT_BATCH = 4
+STANCES = ("hawkish", "dovish", "neutral", "market")
+SUPPORTS = ("base", "esc", "settle", "none")
 SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
@@ -248,6 +252,81 @@ def profiles(rows, reports, models, now):
     return out
 
 
+def context_prompt(theatres, evidence):
+    data = {key: {"prior": {k: th.get(k) for k in ("deskView", "actors")},
+                  "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")}
+                              for r in evidence.get(key, [])[:20]]} for key, th in theatres.items()}
+    return """Update the context for each regional theatre from the past week's reports. Write for investors,
+risk analysts and shipping or energy desks. Use only the reports given; keep a prior judgment the reports do not
+change. Every number you write must appear in the reports you cite. For each theatre return:
+- view: two plain sentences, at most 420 characters: the overall judgment now and why, with a confidence word;
+- actors: updates by position in the prior list (0 first), each with aims, redlines and leverage of at most
+  150 characters; leave out actors the reports say nothing new about;
+- views: two or three differing readings from different reports: ref (one report id), view (at most 200
+  characters, what that report argues), stance (hawkish, dovish, neutral or market), supports (base, esc, settle or
+  none), confidence (low, moderate or high);
+- refs: the report ids you relied on.
+Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
+"views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
+Theatres and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def update_context(th, opinion, rows, now):
+    """Apply one theatre's reply in place. Returns True when its overall view was rewritten from cited reports."""
+    if not isinstance(opinion, dict):
+        return False
+    lookup = {r["id"]: r for r in rows}
+    refs = levels.cited(opinion.get("refs"), lookup)
+    view = tidy(opinion.get("view"), 440)
+    if not (refs and view and levels.grounded(view, refs)):
+        return False
+    th["deskView"] = view
+    actors = th.get("actors") or []
+    for index, update in (opinion.get("actors") or {}).items() if isinstance(opinion.get("actors"), dict) else ():
+        if not (str(index).isdigit() and int(index) < len(actors) and isinstance(update, dict)):
+            continue
+        for field in ("aims", "redlines", "leverage"):
+            text = tidy(update.get(field), 170)
+            if text and levels.grounded(text, refs):
+                actors[int(index)][field] = text
+    views = []
+    for item in opinion.get("views") or []:
+        row = lookup.get(item.get("ref")) if isinstance(item, dict) and type(item.get("ref")) is int else None
+        text = tidy(item.get("view"), 220) if row else ""
+        if not (text and levels.grounded(text, [row]) and item.get("stance") in STANCES
+                and item.get("supports") in SUPPORTS and item.get("confidence") in ("low", "moderate", "high")):
+            continue
+        if any(v["url"] == row["url"] for v in views):
+            continue
+        views.append({"who": row["publisher"], "view": text, "url": row["url"], "stance": item["stance"],
+                      "supports": item["supports"], "confidence": item["confidence"],
+                      "evidence": tidy(row["title"], 200)})
+    if len(views) >= 2:
+        th["disagree"] = views[:3]
+    th.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now))
+    return True
+
+
+def context(doc_ctx, evidence, models, now):
+    """Review every theatre's context with Gemini. Returns a new context document."""
+    out = deepcopy(doc_ctx)
+    theatres = out.get("theatres") if isinstance(out.get("theatres"), dict) else {}
+    keys = [k for k, th in theatres.items() if isinstance(th, dict) and evidence.get(k)]
+    reviewed, used = 0, []
+    for start in range(0, len(keys), CONTEXT_BATCH):
+        batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH]}
+        text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000)
+        used.append(model)
+        replies = extract_json(text).get("theatres") or {}
+        for key, th in batch.items():
+            reviewed += update_context(th, replies.get(key), evidence[key], now)
+    if reviewed < max(1, len(theatres) // 2):
+        raise DraftError(f"Only {reviewed} of {len(theatres)} theatres had cited reports")
+    out.update(asOf=iso(now)[:10], review={"by": ", ".join(dict.fromkeys(used)), "date": iso(now)[:10],
+                                          "status": "Automated, no human review"})
+    return out
+
+
 def scenario_moves(cases, before, after):
     moved, kept = [], []
     for case in cases:
@@ -334,6 +413,11 @@ def refresh(data, models, now, holds):
     score = dict(doc["cols"]["scorecards"])["latest"]
     scen_rows = doc["cols"].get("scenarios") or []
     prof_rows = doc["cols"].get("profiles") or []
+    ctx_rows = doc["cols"].get("context") or []
+    ctx_doc = dict(ctx_rows).get("theatres") if all(isinstance(r, list) and len(r) == 2 for r in ctx_rows) else None
+    ctx_stamps = [_parse_ts(t.get("assessedAt") or t.get("asOf")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
+                  if isinstance(t, dict)]
+    ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps and None not in ctx_stamps else None
     prof_stamps = [_parse_ts(p.get("assessedAt") or p.get("asOf")) for _, p in prof_rows if isinstance(p, dict)]
     prof_stamp = iso(max(prof_stamps)) if prof_stamps and None not in prof_stamps else None
     scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
@@ -344,14 +428,16 @@ def refresh(data, models, now, holds):
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
+        ("context", None, ctx_stamp, CONTEXT_INTERVAL),
     ):
         previous = _parse_ts(stamp)
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
-                or (kind == "profiles" and (not prof_rows or model_runs)):
+                or (kind == "profiles" and (not prof_rows or model_runs)) \
+                or (kind == "context" and (not ctx_doc or model_runs)):
             # Profiles wait for a run with no other model review, so one step stays inside its time limit.
             continue
         try:
-            model_runs += kind in ("regional", "countries")
+            model_runs += kind in ("regional", "countries", "profiles")
             if kind == "regional":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 for key, rows in evidence.items():
@@ -361,6 +447,10 @@ def refresh(data, models, now, holds):
                 new = countries(score, country_reports(feed, archive, now, holds), models, now)
             elif kind == "profiles":
                 new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
+            elif kind == "context":
+                evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]
+                                        for k, rows in evidence.items()}, models, now)
             else:
                 path = data / "scenario-shadow.json"
                 new = scenarios(scen_rows, json.loads(path.read_text()) if path.exists() else {}, now)
@@ -377,8 +467,8 @@ def refresh(data, models, now, holds):
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
-        if kind in ("scenarios", "profiles"):
-            doc["cols"][kind] = new
+        if kind in ("scenarios", "profiles", "context"):
+            doc["cols"][kind] = [["theatres", new]] if kind == "context" else new
             write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
             print(f"Published {kind} review at {iso(now)}")
             continue

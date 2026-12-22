@@ -232,6 +232,12 @@ def apply_holds(doc, holds):
             prof["sources"] = keep
             prof["review"] = {**(prof.get("review") or {}), "status": "Evidence withdrawn pending review"}
             removed += len(sources) - len(keep)
+    for _, ctx in _rows(cols.get("context")):
+        for th in (ctx.get("theatres") or {}).values() if isinstance(ctx.get("theatres"), dict) else ():
+            views = th.get("disagree") if isinstance(th, dict) else None
+            if isinstance(views, list) and mentions_held(views, holds):
+                th["disagree"] = [v for v in views if not mentions_held(v, holds)]
+                removed += len(views) - len(th["disagree"])
     for _, scen in _rows(cols.get("scenarios")):
         for change in scen.get("changes") or []:
             urls = change.get("src") or []
