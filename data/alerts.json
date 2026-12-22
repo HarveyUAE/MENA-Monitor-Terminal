@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:00:44Z",
+ "generated": "2026-12-22T19:03:28Z",
  "alerts": [
   {
    "key": "039cfd7035",
@@ -452,23 +452,22 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "IR"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
