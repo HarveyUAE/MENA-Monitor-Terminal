@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-22T11:30:46Z",
+ "generated": "2026-12-22T11:45:46Z",
  "alerts": [
+  {
+   "key": "861ae9125f",
+   "eventId": "861ae9125f",
+   "title": "Gaza death toll from Israeli war nears 75,000 as 9 more Palestinians killed",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T11:35:29Z",
+   "updated": "2026-12-22T11:35:29Z",
+   "url": "https://www.aa.com.tr/en/middle-east/gaza-death-toll-from-israeli-war-nears-75-000-as-9-more-palestinians-killed/4167240"
+  },
   {
    "key": "00ddd1b012",
    "eventId": "00ddd1b012",
@@ -72,8 +102,8 @@
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IR",
     "IQ",
+    "IR",
     "US",
     "AE",
     "EG",
@@ -82,14 +112,14 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
      "Khaleej Times"
     ],
-    "outlets": 12,
+    "outlets": 10,
     "origins": 2,
     "speaker": "Iraq PM",
     "independentCount": 8,
@@ -491,21 +521,21 @@
     "SA",
     "YE",
     "AE",
+    "IR",
     "KW",
-    "BH",
-    "GB"
+    "PK"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Gulf News"
     ],
-    "outlets": 8,
+    "outlets": 9,
     "origins": 0,
     "independentCount": 7,
     "label": "Confirmed by 7 newsrooms"
@@ -729,95 +759,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
   },
   {
-   "key": "4a72973b69",
-   "eventId": "4a72973b69",
-   "title": "Iraq upgrades its internet infrastructure for faster connectivity",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T09:45:15Z",
-   "updated": "2026-12-22T09:45:15Z",
-   "url": "https://www.iraqinews.com/tech/iraq-upgrades-its-internet-infrastructure-for-faster-connectivity/"
-  },
-  {
-   "key": "0750189dc0",
-   "eventId": "0750189dc0",
-   "title": "Qatar Stock Exchange Index opens higher",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "QA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T09:43:00Z",
-   "updated": "2026-12-22T09:43:00Z",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQmtYUnByS0kxYlpGTzlTMnd5bkwxejgzREIzQUowWFF0RjFpa0g5X093b2VRc2J5b0lkdHRTMWo1ZTE5UkdfM0s3c0REN2RFM1hHOF91d0lmcGo1MDJLSjVyeGtONWhBU1YzX0dJd1ZoQ0tpc0pmN29ZNkVjVC1fampZd3ZFdHhLUFQ3QXlSaU1DQQ?oc=5"
-  },
-  {
-   "key": "0911de3261",
-   "eventId": "0911de3261",
-   "title": "Iran detains family members of slain protesters to block anniversary memorials",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T09:41:48Z",
-   "updated": "2026-12-22T09:41:48Z",
-   "url": "https://www.iranintl.com/en/202612224682"
-  },
-  {
    "key": "6b0c79d7f1",
    "eventId": "e3867d2bee",
    "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
@@ -881,39 +822,6 @@
    "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
   },
   {
-   "key": "e669230d5f",
-   "eventId": "e669230d5f",
-   "title": "Britain holds firm on Israel sanctions as France signals diplomatic retreat",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "FR",
-    "GB",
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T09:30:45Z",
-   "updated": "2026-12-22T09:30:45Z",
-   "url": "https://www.thenationalnews.com/news/uk/2026/12/22/britain-holds-firm-on-israel-sanctions-as-france-signals-diplomatic-retreat/"
-  },
-  {
    "key": "2cc23926fc",
    "eventId": "8ad4c65158",
    "title": "Iran's security chief promises revenge for 'hasty assassinations'",
@@ -945,6 +853,101 @@
    "first": "2026-12-22T07:46:29Z",
    "updated": "2026-12-22T09:15:52Z",
    "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+  },
+  {
+   "key": "57f2251d39",
+   "eventId": "57f2251d39",
+   "title": "Sirens sound as Kuwait comes under Iranian attack",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The Peninsula"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T22:48:00Z",
+   "updated": "2026-12-22T08:57:56Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss"
+  },
+  {
+   "key": "09ffed5ed9",
+   "eventId": "09ffed5ed9",
+   "title": "Girl, woman among 11 Palestinians killed in Israeli attacks across Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Palestine News Network"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:43:00Z",
+   "updated": "2026-12-22T07:43:00Z",
+   "url": "https://english.pnn.ps/news/48427"
+  },
+  {
+   "key": "65a3001d22",
+   "eventId": "65a3001d22",
+   "title": "Iran hits Kuwaiti air base, Iranians killed in Iraq strike",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:24:47Z",
+   "updated": "2026-12-22T07:24:47Z",
+   "url": "https://www.newarab.com/news/iran-hits-kuwaiti-air-base-iranians-killed-iraq-strike"
   }
  ]
 }
