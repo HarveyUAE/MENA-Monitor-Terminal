@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-22T19:52:21Z",
+ "generated": "2026-12-22T19:54:41Z",
  "alerts": [
+  {
+   "key": "6c32f90792",
+   "eventId": "6c32f90792",
+   "title": "Iran vows retaliation for Iraq strike as hardliners demand swift action",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T19:50:00Z",
+   "updated": "2026-12-22T19:50:00Z",
+   "url": "https://www.iranintl.com/en/202612221255"
+  },
   {
    "key": "fd84319af0",
    "eventId": "fd84319af0",
@@ -278,7 +310,7 @@
    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORHAxLXU5cWtwWjNzbm04VTZsNDhkOFoxRWJqWHVCdjJmcEpMQkxnSnFwM1R4S296andxeWEtUFBMSGRjVFZyeExFcEhEaGF1aTRFVTRoQ3hhc1ZETWhQWThtY0wzNEVCZUJJVDA0SDUzMWVKTVpFUnRDNXlsWUVCb1BtemZHOVRXUmF2TUNDbDlPRHM3OGFETWZON0QyWDhHdFdrZkt2WGJ1UDA4bzJsTFJ5WUk0NlBXaHExOW53YzdEYVBaZnBPSThrWnI3WVBPeDlyWUtOQ0Q0XzUwYkJ5LXFn?oc=5"
   },
   {
-   "key": "83cc94836c",
+   "key": "a8bd6e8038",
    "eventId": "d62fd80915",
    "title": "Three Iranians killed in drone strike in Iraq",
    "theatre": "iran",
@@ -292,22 +324,22 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 12,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Financial Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 15,
+    "outlets": 14,
     "origins": 2,
-    "independentCount": 9,
-    "label": "Confirmed by 9 newsrooms"
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-22T06:46:00Z",
+   "first": "2026-12-22T07:20:54Z",
    "updated": "2026-12-22T19:01:37Z",
    "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
@@ -726,22 +758,23 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -910,35 +943,6 @@
    "first": "2026-12-22T08:25:00Z",
    "updated": "2026-12-22T15:49:42Z",
    "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
-  },
-  {
-   "key": "83101f2d49",
-   "eventId": "83101f2d49",
-   "title": "Four oil violating tankers explode in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T14:42:57Z",
-   "updated": "2026-12-22T15:36:31Z",
-   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
   }
  ]
 }
