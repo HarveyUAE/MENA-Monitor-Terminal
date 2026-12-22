@@ -1,6 +1,164 @@
 {
- "generated": "2026-12-22T09:31:14Z",
+ "generated": "2026-12-22T09:45:45Z",
  "alerts": [
+  {
+   "key": "0911de3261",
+   "eventId": "0911de3261",
+   "title": "Iran detains family members of slain protesters to block anniversary memorials",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T09:41:48Z",
+   "updated": "2026-12-22T09:41:48Z",
+   "url": "https://www.iranintl.com/en/202612224682"
+  },
+  {
+   "key": "1abe92a468",
+   "eventId": "e3867d2bee",
+   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "GB",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Gulf News"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T06:35:23Z",
+   "updated": "2026-12-22T09:39:31Z",
+   "url": "https://www.jpost.com/middle-east/article-918959"
+  },
+  {
+   "key": "5c3462ffc1",
+   "eventId": "0b90b8589a",
+   "title": "2 more violating tankers catch fire in Hormuz after mines hit",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 3,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T05:14:36Z",
+   "updated": "2026-12-22T09:39:09Z",
+   "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
+  },
+  {
+   "key": "e669230d5f",
+   "eventId": "e669230d5f",
+   "title": "Britain holds firm on Israel sanctions as France signals diplomatic retreat",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "FR",
+    "GB",
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T09:30:45Z",
+   "updated": "2026-12-22T09:30:45Z",
+   "url": "https://www.thenationalnews.com/news/uk/2026/12/22/britain-holds-firm-on-israel-sanctions-as-france-signals-diplomatic-retreat/"
+  },
+  {
+   "key": "2cc23926fc",
+   "eventId": "8ad4c65158",
+   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "AE",
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Al Arabiya English"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:46:29Z",
+   "updated": "2026-12-22T09:15:52Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+  },
   {
    "key": "4262525282",
    "eventId": "4262525282",
@@ -31,38 +189,6 @@
    "first": "2026-12-22T09:13:53Z",
    "updated": "2026-12-22T09:13:53Z",
    "url": "https://english.aawsat.com/node/5355523"
-  },
-  {
-   "key": "2cc23926fc",
-   "eventId": "8ad4c65158",
-   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "AE",
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:46:29Z",
-   "updated": "2026-12-22T09:08:27Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
   },
   {
    "key": "8f4881db3f",
@@ -126,40 +252,6 @@
    "first": "2026-12-22T08:59:50Z",
    "updated": "2026-12-22T08:59:50Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTnk4SmtEZkJaSkwwQ1NmbV9fcWZ4cUUwbW1iMEtyV1hwNTg4QTZpRnVwYUxrVjVaTldxajFFRHZYTUdscS16NjN5TDlXd2lGaU1FMVJxQUducTY1RzhxNlNGTGZVb3c4NU1RZHlNN1hEbjA2ZnEyVU9oTk1jTmJ4VXJjdGhDUlVJcmJNNzdFNzZGVHUzNDdEMVRBNmRxdEpBQ1R3R09RZmJCYkxESXhUUUNzMWR6Mm8?oc=5"
-  },
-  {
-   "key": "1abe92a468",
-   "eventId": "e3867d2bee",
-   "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "GB",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Gulf News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T06:35:23Z",
-   "updated": "2026-12-22T08:59:26Z",
-   "url": "https://www.jpost.com/middle-east/article-918959"
   },
   {
    "key": "e84bac0bd3",
@@ -457,17 +549,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 17,
+    "newsrooms": 18,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 17,
+    "outlets": 18,
     "origins": 2,
     "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 13,
+    "independentCount": 14,
     "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
    },
    "phase": "sustained",
@@ -506,38 +598,6 @@
    "first": "2026-12-22T08:18:09Z",
    "updated": "2026-12-22T08:18:09Z",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUU9EMWZjODFpcVpva1Z6QjdmbHgtVU8zVEpEaWJXenBKYzNWcFRYTFM0STJxUnhWMW5OaWhFcGdNb3pQN2lqQklWTmw2blhac3BzSHNBdmhOa0s0Rk5WN2toVURlZFp1dzROZU5JYmpEdllHRTlfaW91SXJnckZqRFpFRkt6UGo5NmI1dE1OaWRVN2JrTEVualZELTVVejRJQ1ZSNXJB?oc=5"
-  },
-  {
-   "key": "73b205d679",
-   "eventId": "73b205d679",
-   "title": "QatarEnergy to supply South Korea's Kogas with LNG in three-year deal",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "KR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T07:36:14Z",
-   "updated": "2026-12-22T08:16:36Z",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/qatarenergy-to-supply-south-koreas-kogas-with-lng-in-three-year-deal/"
   },
   {
    "key": "1b647a4c8c",
@@ -594,7 +654,7 @@
     "independentCount": 1,
     "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T07:43:00Z",
@@ -696,125 +756,6 @@
    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOaGp2XzBOQkJBcTY1UUh2Nk1vTGxDekl6azJ3Sk55cElmalVXUGJPVVR3VWJoYzBMMXZGRlhCWDM2NGNyTHRqbi1rcTZOM3BnbXh5TUxISDBDNWZOMjNZR3p2aC1GbkFTRWktWDY4bzVJREZtUjB0aHU4T2JJbTdtaUZGQnBqSFQ5SXF0RUtHYzBOUFZLdkNRR2tMLXVYclJYdlFhRF9LWnlNV2dYek0zWkdXLWVOLXd6bDU1WWtpc2FoQk0wOWpQTzl3dzRZZWdzR1lFSlVvNGJPZ0lhMk5pag?oc=5"
   },
   {
-   "key": "ef35bfefc3",
-   "eventId": "ef35bfefc3",
-   "title": "Iran threatens retaliation over killing of scientist linked to alleged chemical weapons program",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T07:45:03Z",
-   "updated": "2026-12-22T07:45:03Z",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNWTBZYzBKR2pjcVBra2RnZnIzWFVSYkpXOXJiRHZXSldQNHJZaEhXczAzWFVVaDRoWndkaUhxVGlLbzZ3eW15ZTZTaFZKMVZFM1kzUXRScmxBUGY1YVB4b3JiU0FmbFRmQ3FRRFd0Y2hiVUIzWEtZLU0zd1ROU3lFd01YaVNqTnI3MF9RSXl2eHVaa0NMOVlIY2tPN2Mtd05vUlZCX3VrbzFETDFFenpNWkZMYndMZXBUVEQyYzdkNlJGclB6ejl5OHlKVy0xNG04VU10VzJmUnM?oc=5"
-  },
-  {
-   "key": "99609793b6",
-   "eventId": "99609793b6",
-   "title": "Egypt FM heads to Moscow for Arab-Russian talks on Palestine, regional crises and maritime security",
-   "theatre": "levant",
-   "tag": "Shipping",
-   "countries": [
-    "EG",
-    "PS",
-    "RU"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T07:42:46Z",
-   "updated": "2026-12-22T07:42:46Z",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbXIwaXUyeldBQVVoUVFUd1VCdlFGYS1FOVZvODZVUUZ6VTQzODc2NkRYbjRudzR6NXBhajE3OWRjLWVaYUROZWV6WUhYRTB6by1yOUZWSzlKX2VyZFhrX1dBcXktRVIyQkJkaFRIMjN3SkhWMGF2eHdMMVluWThRLUtrbGJLZmpqLXJLTFJlMDFKUUxVTE1sMElYd014bXota0ZPWGhJS0JBRWtSR1BJTy1B?oc=5"
-  },
-  {
-   "key": "5c3462ffc1",
-   "eventId": "0b90b8589a",
-   "title": "2 more violating tankers catch fire in Hormuz after mines hit",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T05:14:36Z",
-   "updated": "2026-12-22T07:37:07Z",
-   "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
-  },
-  {
-   "key": "b24a753a93",
-   "eventId": "b24a753a93",
-   "title": "Oil prices little changed as rising supply in Middle East offsets shipping risks",
-   "theatre": "opec",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T07:34:14Z",
-   "updated": "2026-12-22T07:34:14Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
-  },
-  {
    "key": "65a3001d22",
    "eventId": "65a3001d22",
    "title": "Iran hits Kuwaiti air base, Iranians killed in Iraq strike",
@@ -891,8 +832,8 @@
     "YE",
     "AE",
     "IR",
-    "BH",
-    "IQ"
+    "JO",
+    "BH"
    ],
    "severity": 4,
    "evidence": {
@@ -946,6 +887,71 @@
    "first": "2026-12-22T05:35:18Z",
    "updated": "2026-12-22T05:50:00Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSm1mWHF5WVVDSkJoWC0xQ2JweWM2dUlHZnF4X1dQSWdMdHg2bzQ3aXgxX0F5ck9RREt1LTVDTkx2QldnQXdSdV9aV2g4XzVxU2J5aVNRVDlYWS1zUGFlZm9fUGtNTnlnOTF0WWhFRjhSb0JRY05DYVpiYTJWTGF2NnM3Qm5rajY5elNMcC1OR2tBUThYNkQ2dnR4R3otbk5ULVYxcUVJSGgzdkdCSWFiZVVpak5odw?oc=5"
+  },
+  {
+   "key": "987f2b6aa2",
+   "eventId": "987f2b6aa2",
+   "title": "10 more Palestinians killed in latest Israeli violation of Gaza truce | Daily Sabah",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T05:50:00Z",
+   "updated": "2026-12-22T05:50:00Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZktkZHNGRkl4LW42M09tMFlBUzhneUJlWUVZOUdXVmZfb1ZMLTlZeFNSNVdfYVhtRDc5Y00xRWx5eE5FdmVhUWhBclF5ZVJQeVhvZzRzNnFpc1pCbDhwUlpOUFdwNFJrYWotc2k3YVhaZ2hxTDAyTnYwWmxqbU9TRFNBTzBLTzR5S0YtNmNJODJLTXFqYzFENXFvSThoblBOUXZzNU41dDFRcW1pc1BOedIBtgFBVV95cUxQd2w4U0xVOFo0TWN5OVJSNFYzY0NRNmVmczBIaWhJdmVIdjY4UlEwMUd1VlgtZ1FsY1ozR0FQQWNkUnUteWZJSnVNTGNwUlJHREoxdHVFQUxvNzViVFJnaS1vU1hHUXNZOHk2ejd2eWwtT05uQWtfTzJUYUpzRksxclVNNXotZ05uQVlZVWU4a2M1ckNsVHR1Yk1QaGFwNVE4bkg0UThJTHNkLXN1TGhzY3kwX2Eydw?oc=5"
+  },
+  {
+   "key": "3dea735fd6",
+   "eventId": "3dea735fd6",
+   "title": "US implicated in Iraq drone strike, UN picks interim leader and Lebanon arrests nine over port explosion",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "KW",
+    "LB",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T05:42:12Z",
+   "updated": "2026-12-22T05:42:12Z",
+   "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/22/us-implicated-in-iraq-drone-strike-un-picks-interim-leader-and-lebanon-arrests-nine-over-port-explosion/"
   }
  ]
 }
