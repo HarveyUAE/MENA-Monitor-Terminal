@@ -1,6 +1,34 @@
 {
- "generated": "2026-12-22T19:03:28Z",
+ "generated": "2026-12-22T19:05:34Z",
  "alerts": [
+  {
+   "key": "b458280f0b",
+   "eventId": "b458280f0b",
+   "title": "Nakilat announces LNG carrier Al Shamal struck by unidentified object while sailing in Arabian Gulf",
+   "theatre": "opec",
+   "tag": "Energy",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T19:02:42Z",
+   "updated": "2026-12-22T19:02:42Z",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORHAxLXU5cWtwWjNzbm04VTZsNDhkOFoxRWJqWHVCdjJmcEpMQkxnSnFwM1R4S296andxeWEtUFBMSGRjVFZyeExFcEhEaGF1aTRFVTRoQ3hhc1ZETWhQWThtY0wzNEVCZUJJVDA0SDUzMWVKTVpFUnRDNXlsWUVCb1BtemZHOVRXUmF2TUNDbDlPRHM3OGFETWZON0QyWDhHdFdrZkt2WGJ1UDA4bzJsTFJ5WUk0NlBXaHExOW53YzdEYVBaZnBPSThrWnI3WVBPeDlyWUtOQ0Q0XzUwYkJ5LXFn?oc=5"
+  },
   {
    "key": "039cfd7035",
    "eventId": "039cfd7035",
@@ -29,6 +57,37 @@
    "first": "2026-12-22T18:11:02Z",
    "updated": "2026-12-22T18:56:40Z",
    "url": "https://en.mehrnews.com/news/250301/Iran-proposes-EAEU-ECO-cooperation-mechanism"
+  },
+  {
+   "key": "051cef440c",
+   "eventId": "051cef440c",
+   "title": "Trump Attacks New York Times Over Iran And Venezuela",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T18:54:06Z",
+   "updated": "2026-12-22T18:54:06Z",
+   "url": "https://www.kurdistan24.net/en/story/962105/trump-attacks-new-york-times-over-iran-and-venezuela"
   },
   {
    "key": "39582eba08",
@@ -63,9 +122,9 @@
    "url": "https://english.aawsat.com/node/5355467"
   },
   {
-   "key": "29e41d6d3a",
+   "key": "8856485aed",
    "eventId": "16e785223d",
-   "title": "Kuwait Intercepts Missile Attack as Iran’s Guards Say Targeted Patriot System",
+   "title": "Kuwait intercepts Iranian drone, missiles over one week after last attack",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -83,8 +142,8 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
+     "Khaleej Times",
+     "Al Jazeera English"
     ],
     "outlets": 18,
     "origins": 0,
@@ -94,9 +153,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T05:41:57Z",
+   "first": "2026-12-22T05:52:27Z",
    "updated": "2026-12-22T18:52:13Z",
-   "url": "https://english.aawsat.com/node/5355461"
+   "url": "https://www.khaleejtimes.com/world/gulf/kuwait-intercepts-iranian-drone-missiles-december-22"
   },
   {
    "key": "736ed328b7",
@@ -410,7 +469,7 @@
    "url": "https://www.iranintl.com/en/202612228154"
   },
   {
-   "key": "246e202cd1",
+   "key": "619e121712",
    "eventId": "d62fd80915",
    "title": "Three Iranians killed in drone strike in Iraq",
    "theatre": "iran",
@@ -425,22 +484,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 14,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Financial Times",
-     "Khaleej Times"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 17,
+    "outlets": 16,
     "origins": 2,
-    "independentCount": 11,
-    "label": "Confirmed by 11 newsrooms"
+    "independentCount": 10,
+    "label": "Confirmed by 10 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T05:36:51Z",
+   "first": "2026-12-22T05:56:24Z",
    "updated": "2026-12-22T17:24:02Z",
    "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
@@ -452,22 +511,23 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -566,68 +626,6 @@
    "first": "2026-12-22T17:07:43Z",
    "updated": "2026-12-22T17:07:43Z",
    "url": "https://yemenonline.info/middle-east/14941"
-  },
-  {
-   "key": "4bb56b2839",
-   "eventId": "4bb56b2839",
-   "title": "Israeli Strike on a Car Kills at Least Three in Gaza City, Rescue Teams Say",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Rescue Teams",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T17:05:00Z",
-   "updated": "2026-12-22T17:05:00Z",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPSDhVN3I5OG9wRUNkZmFZamI2QkF3bV9RYUtUM1NfdnNNMl9qWG1mQlNaMDJkNEhNR3VsVE5UNkwzLVRwNEgtbnozQnA1OWh0aFlJN3FEMGFQQWt5a1hMZzBuNVJKUUxzaWZ0anRGcnlQMi1weFlzWDFwTXNWQVYwOXIweElFMHQteWF3YnFUbXlYVmtiSjRlbTl1bi1OVWpDdFpBTVB1eXEzS3ZXWXFqTTlvRGNvSnhqOHJNel9LR1ZnU2ZYUHBqbS1iSVJIUVh6WnM0eXpSUS1wVEhFd1hHaXpIeE1wQUtBREVjZ3k5VGQyWE55WlhWVERwb044V1I1?oc=5"
-  },
-  {
-   "key": "1b89dd9327",
-   "eventId": "1b89dd9327",
-   "title": "UK condemns Houthi attacks in Yemen's Taiz governorate",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T17:03:38Z",
-   "updated": "2026-12-22T17:03:38Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/uk-condemns-houthi-attacks-taiz-governorate"
   },
   {
    "key": "125e587b9c",
