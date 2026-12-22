@@ -29,7 +29,20 @@
   color: var(--data);
   background: var(--panel2);
 }
-.news-sections select { display: none }
+/* One "Jump to storyline" menu at every width: a button per storyline repeated the theatre rail beside it
+   and pushed the News view past its control budget (tests/wire_controls_smoke.mjs). */
+.news-sections :is(h3,button) { display: none }
+.news-sections select {
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  padding-inline: 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 500 14px var(--font-reading);
+  background: var(--panel);
+  color: var(--en-ink);
+}
 html.term [data-view=wires] #feed .sl-head {
   scroll-margin-top: calc(var(--terminal-height) + 8px);
   background: var(--panel2);
