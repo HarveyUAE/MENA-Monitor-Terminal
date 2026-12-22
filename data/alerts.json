@@ -1,6 +1,43 @@
 {
- "generated": "2026-12-22T15:00:50Z",
+ "generated": "2026-12-22T15:15:56Z",
  "alerts": [
+  {
+   "key": "57f2251d39",
+   "eventId": "57f2251d39",
+   "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "US",
+    "AE",
+    "IL",
+    "JO"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 16,
+    "origins": 1,
+    "speaker": "Iran's Revolutionary Guards",
+    "independentCount": 15,
+    "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T22:48:00Z",
+   "updated": "2026-12-22T15:16:32Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
+  },
   {
    "key": "4c7d653c48",
    "eventId": "4c7d653c48",
@@ -34,41 +71,37 @@
    "url": "https://www.jpost.com/middle-east/article-919027"
   },
   {
-   "key": "57f2251d39",
-   "eventId": "57f2251d39",
-   "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
+   "key": "c251c1899e",
+   "eventId": "c251c1899e",
+   "title": "Conflicts in Iran, Ukraine Will Continue to Weigh on Oil Prices, Blanch Says",
    "theatre": "iran",
-   "tag": "Conflict",
+   "tag": "Energy",
    "countries": [
     "IR",
-    "KW",
-    "US",
-    "AE",
-    "IL",
-    "QA"
+    "UA",
+    "US"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 15,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
+     "Bloomberg"
     ],
-    "outlets": 15,
-    "origins": 1,
-    "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 14,
-    "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Blanch",
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T22:48:00Z",
-   "updated": "2026-12-22T14:49:05Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T14:56:46Z",
+   "updated": "2026-12-22T14:56:46Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-22/bofa-s-blanch-expects-oil-price-volatility-to-continue-video"
   },
   {
    "key": "d70e221fe4",
@@ -101,6 +134,34 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZm5kdjFjMmR4UXVWY29CWDRCOTR3LWtSRUFNTHY5amc3TVJONjhNMXVCWmJHc25iaURweDg2U0wtaFhxR0ZiU196aUVsNFlOQkdmbllnYmVId1hxTWhiVzhodXVRZjBPb3RrYWxjVk1rcGt4eFB3WTRFcW5lQ0luSnNJalZHaGJzdDBrS19KT3hIamZIWmU0eURfbDBJT2NGMklVSlFPaHpKdG1oamhVeUdtM3Nkek0?oc=5"
   },
   {
+   "key": "16c7c38397",
+   "eventId": "b24a753a93",
+   "title": "Oil prices jump 3% on escalating Middle East attacks",
+   "theatre": "opec",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T13:56:22Z",
+   "updated": "2026-12-22T14:43:54Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
+  },
+  {
    "key": "6c1076b57e",
    "eventId": "6c1076b57e",
    "title": "Four Ships Attacked off UAE and Iraq as Maritime Confrontation Grows",
@@ -130,35 +191,6 @@
    "first": "2026-12-22T14:43:03Z",
    "updated": "2026-12-22T14:43:03Z",
    "url": "https://www.kurdistan24.net/en/story/962053/four-ships-attacked-off-uae-and-iraq-as-maritime-confrontation-grows"
-  },
-  {
-   "key": "f757f14001",
-   "eventId": "f757f14001",
-   "title": "Another offending tanker catches fire in Strait of Hormuz: Iranian Navy",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T09:39:09Z",
-   "updated": "2026-12-22T14:42:57Z",
-   "url": "https://en.irna.ir/news/86356754/Another-offending-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
   },
   {
    "key": "b0d62a15bb",
@@ -263,9 +295,9 @@
    "countries": [
     "SA",
     "YE",
-    "AE",
     "IR",
     "KW",
+    "AE",
     "EG"
    ],
    "severity": 4,
@@ -599,34 +631,6 @@
    "url": "https://www.iranintl.com/en/202612211687"
   },
   {
-   "key": "b24a753a93",
-   "eventId": "b24a753a93",
-   "title": "Oil prices jump more than 3% on escalating Middle East attacks",
-   "theatre": "opec",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T13:38:17Z",
-   "updated": "2026-12-22T13:56:22Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
-  },
-  {
    "key": "00ddd1b012",
    "eventId": "00ddd1b012",
    "title": "Report: Iranian scientist killed in Tehran led chemical weapons program",
@@ -748,7 +752,7 @@
    "url": "https://www.arabtimesonline.com/news/gulf-shipping-risks-rise-after-fresh-attacks-reported-on-three-vessels/"
   },
   {
-   "key": "f54aac497f",
+   "key": "134e75852a",
    "eventId": "1f506738c7",
    "title": "Kataeb Hezbollah commander, 3 Iranians killed in Iraq drone strike: sources",
    "theatre": "iran",
@@ -756,30 +760,30 @@
    "countries": [
     "IQ",
     "IR",
-    "LB",
     "IL",
+    "LB",
     "PS",
     "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al-Monitor",
      "Al Jazeera English"
     ],
-    "outlets": 12,
+    "outlets": 11,
     "origins": 0,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-21T19:41:29Z",
+   "first": "2026-12-21T20:27:28Z",
    "updated": "2026-12-22T13:36:01Z",
    "url": "https://www.al-monitor.com/originals/2026/12/kataeb-hezbollah-commander-3-iranians-killed-iraq-drone-strike-sources"
   },
