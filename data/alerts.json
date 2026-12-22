@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-22T00:45:47Z",
+ "generated": "2026-12-22T01:00:48Z",
  "alerts": [
+  {
+   "key": "e8b559d97f",
+   "eventId": "e8b559d97f",
+   "title": "Iran's Revolutionary Guards say they struck US Patriot system at Kuwait airbase",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Iran's Revolutionary Guards",
+    "independentCount": 2,
+    "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T23:49:41Z",
+   "updated": "2026-12-22T00:48:45Z",
+   "url": "https://www.thenationalnews.com/news/2026/12/22/kuwait-attack-iran-drones/"
+  },
   {
    "key": "16e785223d",
    "eventId": "16e785223d",
@@ -60,7 +94,7 @@
     "independentCount": 1,
     "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-21T22:48:00Z",
@@ -98,39 +132,6 @@
    "first": "2026-12-22T00:00:00Z",
    "updated": "2026-12-22T00:00:00Z",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/iran-war-live-irgc-claims-kuwait-attack-3-iranians-killed-in-iraq-strike?traffic_source=rss"
-  },
-  {
-   "key": "e8b559d97f",
-   "eventId": "e8b559d97f",
-   "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "KW",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T23:49:41Z",
-   "updated": "2026-12-21T23:49:41Z",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5"
   },
   {
    "key": "1b95ff95c8",
@@ -216,7 +217,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-21T22:50:00Z",
@@ -246,7 +247,7 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-21T22:49:16Z",
