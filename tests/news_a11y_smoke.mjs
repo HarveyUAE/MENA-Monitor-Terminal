@@ -45,6 +45,9 @@ for (const scheme of ["dark", "light"]) {
     await page.addScriptTag({ path: AXE.pathname });
 
     // ---- Stories ----
+    // On phones the theatre chips stick to the top while the page scrolls, and axe counts a row passing under them
+    // as covered. Measure with the page at rest at the top, as a reader first sees it.
+    await page.evaluate(() => scrollTo(0, 0));
     await axe(page, L("Stories"));
     assert.equal(await page.locator('[data-view="wires"]:not([hidden]) h1').count(), 1, "one h1");
     assert.equal(await page.getAttribute("#feed", "role"), "feed");
