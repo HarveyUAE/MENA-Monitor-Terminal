@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-22T18:00:53Z",
+ "generated": "2026-12-22T18:06:24Z",
  "alerts": [
+  {
+   "key": "57112982db",
+   "eventId": "57112982db",
+   "title": "Fifth baby dies from cold as Israel restricts aid to Gaza",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The Guardian"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T15:50:33Z",
+   "updated": "2026-12-22T18:01:51Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/fifth-baby-dies-from-cold-as-israel-restricts-aid-to-gaza?traffic_source=rss"
+  },
   {
    "key": "2b824fa3f2",
    "eventId": "2b824fa3f2",
@@ -31,6 +63,38 @@
    "first": "2026-12-22T17:58:30Z",
    "updated": "2026-12-22T17:58:30Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNFZqWGlnckVrdEo3MUM2cXJSUF94N2cxQnZkd1NRWmxEamxRU2ZTM09VOFJjQ01wY3lzRGZIajJmRVdTV184dUsyMjBkSnJHMVdXbjRRdm9fTnF2WDVIcFRxN2dseU1zRHh4eDlneTQ4azFCUzVjNEV1UEszLWNVeTBnampBMXY5YzVVT1Y0cXdRS2k4V1hfQWl0eGg2QjBTU29va19nT19oeWJDa2FfVl9EbWE?oc=5"
+  },
+  {
+   "key": "c71fded847",
+   "eventId": "c71fded847",
+   "title": "Gaza rescuers say five killed in Israeli strikes",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Gaza rescuers",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T17:38:00Z",
+   "updated": "2026-12-22T17:45:12Z",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdExKaEN3UUxKcURkZ0swNVRiTlhjdUloSzZVMGVyZFJ2UWdPOUxkdXAtWFhmNFRaSWItU2dsOGdHNUVSYjNMRUlQeGVURUlhbzNQLXAyNDBGeEJlVG9XWXlSNGhHMHZ3blBSVVVPWVhSUFhTeDlIc2VqdkU1UHktb0xYTFVCWkFKLXVRUm1BclIzVVJtNlNmTGYtUmhHOTAzeDhGczQ5U3drd9IBrwFBVV95cUxOX1ZSSE9YU3N4NWYyU045MnhWOGZOWDBFakxOWWlDbGdsaDZhamF5SE5BaVNIM1kzM2VLZEFoRTR4VFBsSHhjUlhEY19oa1ZvZ0lBaVBJaUlEZUIyYWZDTXA3a09EREQyaTBhaGVsdUhGWjdqVHEtc0hEZ0FDWU1yMFVITDFEOFE2eFA4elU5Mkh4QjN6c19IZll4X0ZkZ2NOa09oRWNENjh4STFraUFB?oc=5"
   },
   {
    "key": "bf4ca5f192",
@@ -64,38 +128,6 @@
    "first": "2026-12-22T16:39:05Z",
    "updated": "2026-12-22T17:38:00Z",
    "url": "https://english.aawsat.com/node/5355721"
-  },
-  {
-   "key": "c71fded847",
-   "eventId": "c71fded847",
-   "title": "Gaza rescuers say five killed in Israeli strikes",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Gaza rescuers",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T17:38:00Z",
-   "updated": "2026-12-22T17:38:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdExKaEN3UUxKcURkZ0swNVRiTlhjdUloSzZVMGVyZFJ2UWdPOUxkdXAtWFhmNFRaSWItU2dsOGdHNUVSYjNMRUlQeGVURUlhbzNQLXAyNDBGeEJlVG9XWXlSNGhHMHZ3blBSVVVPWVhSUFhTeDlIc2VqdkU1UHktb0xYTFVCWkFKLXVRUm1BclIzVVJtNlNmTGYtUmhHOTAzeDhGczQ5U3drd9IBrwFBVV95cUxOX1ZSSE9YU3N4NWYyU045MnhWOGZOWDBFakxOWWlDbGdsaDZhamF5SE5BaVNIM1kzM2VLZEFoRTR4VFBsSHhjUlhEY19oa1ZvZ0lBaVBJaUlEZUIyYWZDTXA3a09EREQyaTBhaGVsdUhGWjdqVHEtc0hEZ0FDWU1yMFVITDFEOFE2eFA4elU5Mkh4QjN6c19IZll4X0ZkZ2NOa09oRWNENjh4STFraUFB?oc=5"
   },
   {
    "key": "df2de30647",
@@ -596,7 +628,7 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4tVXppR3JsX3FvRkNTS3BJU0ZNU29rWU1FV3p0dnE1cnJhVmxUd1ZUZ0ViQWpYVW9KQUM1TVJlS2kwV0ZzaFhQWm85Z0hNWmxud3dEVVpTQ0lscE9id25fSmJZZlNCMHVHYlNuWi1oSUt1bjdvTVVmRlZ4SQ?oc=5"
   },
   {
-   "key": "d62fd80915",
+   "key": "54df621d47",
    "eventId": "d62fd80915",
    "title": "Three Iranians killed in drone strike in Iraq",
    "theatre": "iran",
@@ -612,22 +644,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 17,
+    "newsrooms": 16,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Financial Times",
      "Al-Monitor"
     ],
-    "outlets": 20,
+    "outlets": 19,
     "origins": 2,
-    "independentCount": 15,
-    "label": "Confirmed by 15 newsrooms"
+    "independentCount": 14,
+    "label": "Confirmed by 14 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T03:14:00Z",
+   "first": "2026-12-22T03:30:20Z",
    "updated": "2026-12-22T16:24:08Z",
    "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
@@ -729,36 +761,6 @@
    "first": "2026-12-22T05:41:57Z",
    "updated": "2026-12-22T16:15:13Z",
    "url": "https://english.aawsat.com/node/5355461"
-  },
-  {
-   "key": "e3239df88b",
-   "eventId": "e3239df88b",
-   "title": "Sharp Sudan-Chad exchange as UNSC warns of regional escalation",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Radio Dabanga"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T16:02:44Z",
-   "updated": "2026-12-22T16:02:44Z",
-   "url": "https://www.dabangasudan.org/en/all-news/article/sharp-sudan-chad-exchange-as-unsc-warns-of-regional-escalation"
   },
   {
    "key": "6b0c79d7f1",
