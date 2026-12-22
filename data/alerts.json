@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-22T21:15:47Z",
+ "generated": "2026-12-22T21:28:57Z",
  "alerts": [
+  {
+   "key": "1cf77d03a1",
+   "eventId": "1cf77d03a1",
+   "title": "US military disables cargo ship after it attempted to ‘violate’ blockade against Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T21:24:29Z",
+   "updated": "2026-12-22T21:24:29Z",
+   "url": "https://www.aa.com.tr/en/middle-east/us-military-disables-cargo-ship-after-it-attempted-to-violate-blockade-against-iran/4167878"
+  },
   {
    "key": "9f991fe628",
    "eventId": "9f991fe628",
@@ -256,14 +286,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Arab Times"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
     "independentCount": 3,
     "label": "Confirmed by 3 newsrooms"
@@ -522,37 +552,6 @@
    "first": "2026-12-22T19:36:07Z",
    "updated": "2026-12-22T19:36:07Z",
    "url": "https://english.aawsat.com/node/5355764"
-  },
-  {
-   "key": "d68be9651b",
-   "eventId": "d68be9651b",
-   "title": "‘A terrible liar’: French media from Left to Right bash foreign minister over Gaza visit",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "FR",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T19:26:13Z",
-   "updated": "2026-12-22T19:26:13Z",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tTWtOR0d0ZFI1MUtnOS1UVHBfVlJIRGZ2MFhobXZBZUZrT0RtcGw4YUhNcWhRNTZ2YU9ITUI4V0N6OXhrRTYwUXZPRTIxaEhfeGlzdTUtQUtaNmUzQnpz?oc=5"
   },
   {
    "key": "881be1d6b3",
