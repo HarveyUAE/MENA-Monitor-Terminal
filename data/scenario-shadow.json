@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-22T00:59:30Z",
+ "generatedAt": "2026-12-22T14:30:36Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 1,
-  "differ": 1,
+  "agree": 2,
+  "differ": 0,
   "unreviewed": 0
  },
  "sets": {
@@ -17,83 +17,83 @@
     "settle": 16
    },
    "proposed": {
-    "base": 41,
-    "esc": 43,
+    "base": 46,
+    "esc": 38,
     "settle": 16
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 41,
-     "note": "Kuwait intercepted hostile missile and drone attacks, while the IRGC claimed striking a US Patriot system at a Kuwait airbase, testing the limits of armed stalemate.",
+     "prob": 46,
+     "note": "UKMTO and The National report shipping strikes off Khor Fakkan and Basra, while US strikes hit IRGC personnel in Iraq. Intermittent actions remain within the stalemate threshold, leaving probability unchanged.",
      "refs": [
       {
-       "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
-       "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-22T00:38:47Z",
+       "title": "UKMTO #262 · Attack · Gulf of Oman",
+       "url": "https://www.ukmto.org/recent-incidents#1cbea1f8-0e6b-4620-a396-c630f41baeda",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T11:16:11Z",
+       "grade": "A2"
+      },
+      {
+       "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
+       "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+       "publisher": "The Guardian",
+       "publishedAt": "2026-12-22T13:27:25Z",
        "grade": "B3"
       },
       {
-       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T23:49:41Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Sirens in Kuwait after it says air defences intercepted hostile targets",
-       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-21T22:50:00Z",
+       "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
+       "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-22T14:02:24Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 43,
-     "note": "Iran's Revolutionary Guards claimed striking a US Patriot system at a Kuwait airbase amid sirens in Kuwait, and a strike in Iraq killed three Iranians and a commander, sharply raising escalation risks.",
+     "prob": 38,
+     "note": "Reuters and Bloomberg report US strikes in Iraq killed IRGC figures, drawing Iranian threats of revenge. However, strikes have not hit Iranian territory or caused major GCC damage, keeping escalation probability steady.",
      "refs": [
       {
-       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
+       "title": "Revolutionary Guards, Iraq militia commander killed in Iraq attack, regional officials and Iranian media say",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa2RzdTZDWG50MlRZNURSSUQ1UlNuWWI4aEhjV0FJbFdnZ1pqSldJa3BxRHk0cGtuUV96WFY5T3pMOXFlTE1oYWxZMUFXRlBJZS1vNWpNUlJxOG13QXBWb2QxUzF6TEVrbldCN0N3VzRfSDJwb29jNmN0VlhHVjFWalBod0VDY3RJaE8tR21GMDNHNHZzRWdQM2g2RGJBOFlaNFRtUzRlUklqMW1KQlE?oc=5",
        "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T23:49:41Z",
+       "publishedAt": "2026-12-22T13:43:32Z",
        "grade": "B3"
       },
       {
-       "title": "Sirens in Kuwait after it says air defences intercepted hostile targets",
-       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-21T22:50:00Z",
+       "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
+       "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+       "publisher": "The Guardian",
+       "publishedAt": "2026-12-22T13:27:25Z",
        "grade": "B3"
       },
       {
-       "title": "Kataeb Hezbollah commander, 3 Iranians killed in Iraq drone strike: sources",
-       "url": "https://www.al-monitor.com/originals/2026/12/kataeb-hezbollah-commander-3-iranians-killed-iraq-drone-strike-sources",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-21T20:30:37Z",
-       "grade": "B3"
+       "title": "Iran Vows Revenge After Blaming US for Deadly Attack in Iraq",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-22/iran-vows-revenge-after-blaming-us-for-deadly-attack-in-iraq",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-22T12:48:22Z",
+       "grade": "B2"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "Direct strikes against Kuwait and ongoing tanker attacks in the Gulf of Oman keep de-escalation distant as US and Israeli leaders prepare further talks on the conflict.",
+     "note": "BBC News reports Trump and Israeli Prime Minister Eisenkot will discuss Iran, while strikes in Iraq reported by The Guardian show armed confrontation continuing with no framework or de-escalation underway.",
      "refs": [
       {
-       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T23:49:41Z",
-       "grade": "B3"
+       "title": "New Israeli PM Eisenkot to meet Trump for first time, with Iran high on agenda",
+       "url": "https://www.bbc.co.uk/news/articles/cmn003y2p407o",
+       "publisher": "BBC News",
+       "publishedAt": "2026-12-22T14:07:48Z",
+       "grade": "B2"
       },
       {
-       "title": "Trump, Israel’s Eisenkot Set to Discuss Iran, Regional Security",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-21/trump-israel-s-eisenkot-set-to-discuss-iran-regional-security",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T22:15:31Z",
-       "grade": "B2"
+       "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
+       "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+       "publisher": "The Guardian",
+       "publishedAt": "2026-12-22T13:27:25Z",
+       "grade": "B3"
       }
      ]
     }
@@ -121,74 +121,67 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Maritime Executive and Bloomberg report a Houthi strike on Jazan port killed a worker, while Al-Monitor notes claims on Jeddah. Cross-border strikes continue without triggering an export outage.",
+     "note": "Per The Jerusalem Post and Al Jazeera, the Saudi-led coalition intercepted a Houthi drone and struck Houthi targets, while UKMTO reported a tanker attack off Jazan, showing ongoing strikes without confirmed major export outages.",
      "refs": [
       {
-       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-21T21:43:00Z",
+       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
+       "url": "https://www.jpost.com/middle-east/article-919017",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T13:10:31Z",
        "grade": "B3"
       },
       {
-       "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
-       "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T17:28:48Z",
-       "grade": "B2"
+       "title": "UKMTO #260 · Attack · Southern Red Sea",
+       "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T07:51:43Z",
+       "grade": "A2"
       },
       {
-       "title": "Why Saudi Arabia’s Jazan port, key maritime hub, is in Houthis’ crosshairs",
-       "url": "https://www.al-monitor.com/originals/2026/12/why-saudi-arabias-jazan-port-key-maritime-hub-houthis-crosshairs",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-21T14:06:53Z",
+       "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+       "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-22T09:07:35Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "Bloomberg reports Houthis stepped up infrastructure strikes, with Jazan port hit and claims against Jeddah port noted by Al-Monitor, though key thresholds like Yanbu export outages remain unmet.",
+     "note": "The Jerusalem Post reported Houthi claims of targeting Jazan port and Aramco energy facilities, alongside a UKMTO report of a tanker attack off Jazan, sustaining heightened maritime and infrastructure risk without an export halt.",
      "refs": [
       {
-       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-21T21:43:00Z",
-       "grade": "B3"
+       "title": "UKMTO #260 · Attack · Southern Red Sea",
+       "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T07:51:43Z",
+       "grade": "A2"
       },
       {
-       "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
-       "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T17:28:48Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Why Saudi Arabia’s Jazan port, key maritime hub, is in Houthis’ crosshairs",
-       "url": "https://www.al-monitor.com/originals/2026/12/why-saudi-arabias-jazan-port-key-maritime-hub-houthis-crosshairs",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-21T14:06:53Z",
+       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
+       "url": "https://www.jpost.com/middle-east/article-919017",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T13:10:31Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "No truce is in effect as Maritime Executive reports a fatal Houthi strike on Jazan port and Lloyd's List reports Saudi attacks on vessels in Yemen.",
+     "note": "Per Al Jazeera and The Jerusalem Post, mutual strikes persist between the Saudi-led coalition and Houthi forces, with no truce declared or cessation of hostilities reported.",
      "refs": [
       {
-       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-21T21:43:00Z",
+       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
+       "url": "https://www.jpost.com/middle-east/article-919017",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T13:10:31Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi Arabia attacks vessels in Yemen as insecurity spreads",
-       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-21T16:04:26Z",
+       "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+       "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-22T09:07:35Z",
        "grade": "B3"
       }
      ]
