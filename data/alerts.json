@@ -1,6 +1,68 @@
 {
- "generated": "2026-12-22T22:00:45Z",
+ "generated": "2026-12-22T22:15:47Z",
  "alerts": [
+  {
+   "key": "1473b8f1b4",
+   "eventId": "1473b8f1b4",
+   "title": "UN reports ‘clear progress’ on Hormuz mechanism after Tehran talks",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T22:12:46Z",
+   "updated": "2026-12-22T22:12:46Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-reports-clear-progress-hormuz-mechanism-after-tehran-talks"
+  },
+  {
+   "key": "d77bfa572e",
+   "eventId": "d77bfa572e",
+   "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Yemen Online"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 5,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T09:18:13Z",
+   "updated": "2026-12-22T22:12:09Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5"
+  },
   {
    "key": "324c21998e",
    "eventId": "324c21998e",
@@ -451,7 +513,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T20:03:02Z",
@@ -841,72 +903,6 @@
    "first": "2026-12-22T16:23:29Z",
    "updated": "2026-12-22T16:23:29Z",
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
-  },
-  {
-   "key": "d77bfa572e",
-   "eventId": "d77bfa572e",
-   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "AE",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Yemen Online"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T09:18:13Z",
-   "updated": "2026-12-22T16:01:23Z",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
-  },
-  {
-   "key": "d5284b3fc2",
-   "eventId": "d5284b3fc2",
-   "title": "Tanker Hit by Unidentified Projectile at Saudi Arabia’s Jazan Oil Terminal",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T08:25:00Z",
-   "updated": "2026-12-22T15:49:42Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
   },
   {
    "key": "83101f2d49",
